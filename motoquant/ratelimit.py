@@ -19,6 +19,7 @@ fuse.
 
 from __future__ import annotations
 
+import heapq
 import hmac
 import ipaddress
 import logging
@@ -39,6 +40,8 @@ _LOCK = threading.Lock()
 
 # Bound the table so hostile traffic can't grow memory without limit.
 _MAX_KEYS = 10_000
+# After an overflow, evict down to this many keys (see _evict_locked).
+_EVICT_TARGET = _MAX_KEYS * 9 // 10
 
 # Global kill-switch for tests / emergencies.
 RATE_LIMIT_ENABLED = os.environ.get("MOTOQUANT_RATE_LIMIT", "true").lower() not in (
@@ -516,9 +519,16 @@ def _evict_locked(now: float) -> None:
         # by expiry time (t0 + own window) — not by start time — keeps a
         # long-window counter that started hours ago (and still has hours to
         # run) ahead of a minute-bucket that is about to lapse anyway.
-        to_drop = len(_WINDOWS) - _MAX_KEYS + 1
-        by_expiry = sorted(_WINDOWS.items(), key=lambda kv: kv[1][0] + kv[1][2])
-        for k, _ in by_expiry[:to_drop]:
+        #
+        # Shed down to _EVICT_TARGET, not to just under the cap: dropping one
+        # key at a time meant that under a sustained distinct-key flood every
+        # other request re-scanned and re-sorted the whole 10k-key table while
+        # holding the lock every request needs.
+        to_drop = len(_WINDOWS) - _EVICT_TARGET
+        by_expiry = heapq.nsmallest(
+            to_drop, _WINDOWS.items(), key=lambda kv: kv[1][0] + kv[1][2]
+        )
+        for k, _ in by_expiry:
             _WINDOWS.pop(k, None)
 
 
