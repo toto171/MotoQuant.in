@@ -159,7 +159,7 @@ If the website proxies `/api/*` to the API (the Vercel setup in section 4),
 every visitor reaches the API from Vercel's addresses and would share one
 set of limits. Set the same random value of at least 16 characters as
 `MOTOQUANT_PROXY_SECRET` on both the Vercel project and the API service.
-The site's middleware (`web/middleware.js`) then sends each visitor's IP
+The site's proxy (`web/proxy.js`) then sends each visitor's IP
 with that secret, and the API keys its limits on it. The API ignores the
 header from anyone without the secret. While the secret is set, one visitor
 can also run at most 2 background jobs at a time.

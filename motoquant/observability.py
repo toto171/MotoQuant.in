@@ -102,7 +102,7 @@ def init_sentry(*, app_name: str = "motoquant-api") -> bool:
     # data to events. Our LLM layer owns provider-error handling and
     # redaction. The OpenAI one stays off too (the chat layer is Claude only;
     # this guards against a stray install). (`disabled_integrations` needs
-    # sentry-sdk >= 2.11; see the floor in requirements-api.txt.)
+    # sentry-sdk >= 2.11; the floor is now 3.0, see requirements-api.txt.)
     disabled_integrations: list[Any] = []
     try:
         from sentry_sdk.integrations.openai import OpenAIIntegration
@@ -117,24 +117,49 @@ def init_sentry(*, app_name: str = "motoquant-api") -> bool:
     except Exception:  # noqa: BLE001 - ImportError, or sentry's DidNotEnable
         pass
 
+    # sentry-sdk 3 replaced send_default_pii with per-category data_collection
+    # switches whose defaults collect MORE than 2.x did (user identity, cookies
+    # and every HTTP body). Keep the 2.x posture: none of that unless the
+    # operator opts in with SENTRY_SEND_PII=true. Header values whose names
+    # look like credentials are filtered by the SDK's own denylist, and
+    # scrub_event / scrub_span below remove ours whatever the setting.
+    send_pii = os.environ.get("SENTRY_SEND_PII", "").lower() == "true"
+    data_collection: dict[str, Any] = {
+        "user_info": send_pii,
+        "cookies": {"mode": "denylist" if send_pii else "off"},
+        "http_bodies": ["incoming_request"] if send_pii else [],
+        # Chat prompts and replies never go to Sentry (the LLM layer owns
+        # provider errors and redaction; see disabled_integrations).
+        "gen_ai": {"inputs": False, "outputs": False},
+        "mcp": {"inputs": False, "outputs": False},
+    }
+
     sentry_sdk.init(
         dsn=dsn,
         environment=environment,
         release=release,
         traces_sample_rate=sample_rate,
-        # Send PII (e.g. usernames) only if explicitly opted in. Default off
-        # to keep us on the safe side of DPDP Act + similar privacy regs.
-        send_default_pii=os.environ.get("SENTRY_SEND_PII", "").lower() == "true",
-        # Auto-instrument FastAPI requests + capture WARNING+ logs as breadcrumbs
+        data_collection=data_collection,
+        # Auto-instrument FastAPI requests; INFO+ log lines become breadcrumbs
+        # and ERROR+ become events. In sentry-sdk 3, LoggingIntegration's
+        # ``level`` means "send as Sentry Logs" (it meant breadcrumbs in 2.x);
+        # it stays None so log lines, which can quote visitor input, are not
+        # shipped as a separate stream.
         integrations=[
-            FastApiIntegration(transaction_style="endpoint"),
-            LoggingIntegration(level=logging.INFO, event_level=logging.ERROR),
+            FastApiIntegration(),
+            LoggingIntegration(
+                level=None,
+                breadcrumb_level=logging.INFO,
+                event_level=logging.ERROR,
+            ),
         ],
         disabled_integrations=disabled_integrations,
         # Scrub keys out of every event (kept on even with SENTRY_SEND_PII),
         # then tag it with the app name so multi-app projects can filter.
+        # sentry-sdk 3 streams spans instead of transaction events, so the
+        # trace data is scrubbed span by span.
         before_send=lambda event, _hint: _before_send(event, app_name),
-        before_send_transaction=lambda event, _hint: scrub_event(event),
+        before_send_span=lambda span, _hint: scrub_span(span),
     )
     _INITIALISED = True
     # STDOUT on purpose (see the ImportError branch above): only fires when a
@@ -226,6 +251,37 @@ def scrub_event(event: dict[str, Any]) -> dict[str, Any]:
         return None  # type: ignore[return-value]
 
 
+def _is_secret_attribute(name: Any) -> bool:
+    """A span attribute that carries a credential header's value, e.g.
+    ``http.request.header.x-anthropic-key`` or ``...header.authorization``."""
+    if not isinstance(name, str):
+        return False
+    norm = name.strip().lower().replace("_", "-")
+    return any(norm == h or norm.endswith("." + h) for h in _SECRET_HEADERS)
+
+
+def scrub_span(span: dict[str, Any]) -> dict[str, Any]:
+    """Redact credential headers and every ``sk-ant-`` substring in a span.
+
+    A span cannot be dropped from ``before_send_span`` (the SDK keeps the
+    original if the callback returns anything but a span), so on a scrubber
+    failure the span goes out with its attributes and name removed instead.
+    """
+    try:
+        out = _scrub(span)
+        attrs = out.get("attributes")
+        if isinstance(attrs, dict):
+            out["attributes"] = {
+                k: (_REDACTED if _is_secret_attribute(k) else v)
+                for k, v in attrs.items()
+            }
+        return out
+    except Exception:  # noqa: BLE001
+        span["attributes"] = {}
+        span["name"] = _REDACTED
+        return span
+
+
 def _before_send(event: dict[str, Any], app_name: str) -> dict[str, Any] | None:
     scrubbed = scrub_event(event)
     return None if scrubbed is None else _tag_app(scrubbed, app_name)
@@ -242,4 +298,4 @@ def _tag_app(event: dict[str, Any], app_name: str) -> dict[str, Any]:
     return event
 
 
-__all__ = ["init_sentry", "is_initialised", "scrub_event"]
+__all__ = ["init_sentry", "is_initialised", "scrub_event", "scrub_span"]

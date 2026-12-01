@@ -291,7 +291,7 @@ class TestScrubEvent:
         with patch("sentry_sdk.init") as mock_init:
             assert obs.init_sentry() is True
         kwargs = mock_init.call_args.kwargs
-        assert kwargs["send_default_pii"] is True
+        assert kwargs["data_collection"]["user_info"] is True
         k = _key()
         event = {
             "message": k,
@@ -301,8 +301,46 @@ class TestScrubEvent:
         assert k not in repr(sent)
         assert "x-anthropic-key" not in sent["request"]["headers"]
         assert sent["tags"]["app"] == "motoquant-api"
-        tx = kwargs["before_send_transaction"](
-            {"request": {"headers": {"Authorization": "Bearer x"}}, "message": k}, {}
+        span = kwargs["before_send_span"](
+            {
+                "name": "POST /api/chat",
+                "attributes": {
+                    "http.request.header.authorization": "Bearer x",
+                    "http.request.header.accept": "*/*",
+                    "note": f"key={k}",
+                },
+            },
+            {},
         )
-        assert tx["request"]["headers"] == {}
-        assert k not in repr(tx)
+        assert span["attributes"]["http.request.header.authorization"] == "[redacted]"
+        assert span["attributes"]["http.request.header.accept"] == "*/*"
+        assert k not in repr(span)
+
+    def test_pii_collection_is_off_by_default(self, monkeypatch):
+        """sentry-sdk 3 collects user info, cookies and HTTP bodies unless told
+        not to; without SENTRY_SEND_PII none of them may be collected."""
+        pytest.importorskip("sentry_sdk")
+        monkeypatch.setenv("SENTRY_DSN", "https://key@o0.ingest.sentry.io/1")
+        monkeypatch.delenv("SENTRY_SEND_PII", raising=False)
+        with patch("sentry_sdk.init") as mock_init:
+            assert obs.init_sentry() is True
+        dc = mock_init.call_args.kwargs["data_collection"]
+        assert dc["user_info"] is False
+        assert dc["cookies"] == {"mode": "off"}
+        assert dc["http_bodies"] == []
+        assert dc["gen_ai"] == {"inputs": False, "outputs": False}
+
+    def test_init_is_accepted_by_the_installed_sdk(self, monkeypatch):
+        """Call the real sentry_sdk.init (no network: nothing is captured), so
+        an option the installed SDK no longer takes fails here, not in prod."""
+        sentry_sdk = pytest.importorskip("sentry_sdk")
+        monkeypatch.setenv("SENTRY_DSN", "https://key@o0.ingest.sentry.io/1")
+        monkeypatch.setattr(obs, "_INITIALISED", False)
+        try:
+            assert obs.init_sentry() is True
+            opts = sentry_sdk.get_client().options
+            assert opts["data_collection"]["user_info"] is False
+            assert opts["before_send_span"] is not None
+        finally:
+            sentry_sdk.init(dsn=None)
+            monkeypatch.setattr(obs, "_INITIALISED", False)

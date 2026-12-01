@@ -16,14 +16,15 @@
 |---|---|---|---|
 | Quarter-mile, fixed dt | 430–650 ms/sim | **8.5 ms** (loop) / 13.6 ms end to end (busy host); 5.1 / 8.9 ms on a quiet one | ~5–16 ms/sim under node 22, host-dependent |
 | Parity vs Python | — | **bit-identical**: every channel, every step, all 541 catalog bikes (fixed + adaptive + top speed) + 327 stress variants, 1,959/1,959 cases (1,936 bit-identical on every channel; the other 23 raise the same exception on both engines) | ET / trap / every split / sample count / loop step count / final dt **identical** on all 59 fixture cases and all 1,082 every-bike catalog runs (2026-11-05, schema 5); position, velocity and rpm channels bit-identical; force-type channels (and, since the round-2 tyre heat balance, `T_tire` on 25 of 1,082 runs) carry 1-ULP noise (see below) |
-| Size | — | 0.96 MB abi3 `.so` | **285 KB raw / 99 KB gzip** (284,637 B / 99,402 B, schema 5) |
+| Size | — | 0.96 MB abi3 `.so` | **284 KB raw / 99 KB gzip** (284,224 B / 99,286 B, schema 5) |
 
 Numbers: `make native-parity` (full sweep, 2026-11-05:
 `reports/native_parity_2026-11-05.json`; host x86_64, Python 3.13.16, NumPy
 2.4.6, `exp_impl=svml_ha`, `exact=True`) and `node web/scripts/engine-parity.mjs`
-(`make wasm`). The other sweeps are kept as `reports/native_parity_2026-10-23.json`
-and `reports/native_parity_2026-11-10.json` (the newest: 1,938/1,938 cases, no
-failures, worst ΔET 0). Speed on that host (serial bench, 23 bikes): Python
+(`make wasm`). The other sweeps are kept as `reports/native_parity_2026-10-23.json`,
+`reports/native_parity_2026-11-10.json` and `reports/native_parity_2026-12-01.json`
+(the newest, after the move to PyO3 0.30: 1,938/1,938 cases, no failures, worst
+ΔET 0, the same 1,913 channel-bit-identical cases as 2026-11-10). Speed on that host (serial bench, 23 bikes): Python
 332 ms/sim fixed dt vs native 7.9 ms end to end / 4.6 ms in Rust (42× / 72×);
 adaptive 226 vs 5.6 / 3.0 ms.
 
