@@ -28,6 +28,30 @@ simulated times.
   own gain is under the noise floor (`min_delta_et_ms`) on a 0.1 ms joint
   improvement; its pool now carries the same noise floor as the knapsack.
 
+### Added — automated intake review (2026-12-01)
+- `motoquant/scraper/intake_review.py` reviews every spec before import, so
+  mined data no longer waits on a person reading a triage report. It
+  normalises mass labels (kerb, curb, wet, ready to ride, without fuel, dry)
+  and moves a figure filed in the wrong field; flags a dry mass from a
+  manufacturer that publishes only kerb masses when it reads as the kerb
+  figure against same-class peers (and fixes it for mined data); reconciles
+  readings of one bike from several sources by rule (unit conversion,
+  primary source or two-source majority, otherwise hold back or drop the
+  field); and checks dry/kerb pairs, power-to-weight, mass against peers and
+  gearing.
+- The importer holds back a spec with a `reject` finding and records each
+  `flag` in `data_provenance` with 0.03 less confidence. `import --spec-json`
+  takes several files, reconciles them, applies the review's fixes and can
+  write `--review-report`; `scripts/scrape_bike_specs.py` exports reviewed,
+  fixed specs.
+- `make intake-review` (`scripts/check_intake_review.py`, in CI and
+  `make check`) pins the curated catalog's findings in
+  `tests/data/intake_review_baseline.json`: 196 of 540 bikes are flagged
+  today, 187 of them an unattested dry mass from a kerb-only manufacturer
+  that reads as the kerb figure. A test also checks that the shipped
+  database carries the mass each curated spec derives. No catalog data or
+  simulated time changes.
+
 ### Changed — "other" class split by bike type (2026-12-01)
 - The catch-all `other` physics class is split into `adventure`,
   `touring`, `cruiser_700_1300`, `big_road_1100p` and `commuter_sub150`

@@ -29,6 +29,7 @@ from ..models import (
     TireParams,
 )
 from .gear_ratios import lookup_gear_ratios
+from .intake_review import IntakeReview, review_spec
 from .sourced_gearing import sourced_gearing_for
 from .spec import BikeSpec, ValidationResult
 from .validator import score_spec, validate_spec
@@ -1370,27 +1371,41 @@ def spec_to_bike_config(spec: BikeSpec) -> BikeConfig:
 # ────────────────────────────────────────────────────────
 
 
+# Confidence lost per intake-review flag (the validator charges 0.03 per
+# warning; a flag is the same order of doubt).
+REVIEW_FLAG_PENALTY = 0.03
+
+
 def import_spec(
     db,  # MotoQuantDB
     spec: BikeSpec,
     validation_result: ValidationResult | None = None,
     dry_run: bool = False,
+    review: IntakeReview | None = None,
 ) -> tuple[int, int] | None:
     """
     Import a BikeSpec into MotoQuantDB.
 
     Steps:
       1. Validate (if not already done)
-      2. Convert to BikeConfig via spec_to_bike_config()
-      3. Upsert manufacturer + model + config
-      4. Write per-field provenance records
-      5. Return (model_id, config_id) or None if invalid / dry_run
+      2. Automated intake review (``intake_review.review_spec``): a
+         ``reject`` finding holds the bike back, each ``flag`` lowers the
+         confidence by REVIEW_FLAG_PENALTY and is written to provenance
+      3. Convert to BikeConfig via spec_to_bike_config()
+      4. Upsert manufacturer + model + config
+      5. Write per-field provenance records
+      6. Return (model_id, config_id) or None if invalid / dry_run
+
+    The review never changes the spec here: fixes are applied by the
+    automated intake front-ends (``intake_review.review_intake``) before
+    they call this, so the curated catalog imports exactly as it reseeds.
 
     Args:
         db:                MotoQuantDB instance (initialized)
         spec:              BikeSpec to import
         validation_result: Pre-computed result (skip re-validation if provided)
         dry_run:           If True, validate but don't write to DB
+        review:            Pre-computed intake review (reviewed here if None)
 
     Returns:
         (model_id, config_id) on success, None on failure.
@@ -1407,6 +1422,17 @@ def import_spec(
             + "; ".join(validation_result.errors)
         )
         return None
+
+    if review is None:
+        review = review_spec(spec)
+    if review.rejected:
+        logger.warning(
+            f"Held back by intake review: {spec.manufacturer} {spec.model_name} — "
+            + "; ".join(f.message for f in review.findings if f.severity == "reject")
+        )
+        return None
+    confidence = max(0.0, confidence - REVIEW_FLAG_PENALTY * len(review.flags))
+    validation_result.overall_confidence = confidence
 
     if dry_run:
         logger.info(
@@ -1444,6 +1470,19 @@ def import_spec(
                 )
             except Exception as e:
                 logger.debug(f"Provenance write error for {field_name}: {e}")
+        for finding in review.flags:
+            try:
+                db.bikes.add_provenance(
+                    entity_id=config_id,
+                    entity_type="bike_config",
+                    field_path=f"review.{finding.field or 'spec'}",
+                    source_type="intake_review",
+                    source_url=spec.source_url,
+                    confidence=confidence,
+                    notes=f"{finding.code}: {finding.message}",
+                )
+            except Exception as e:
+                logger.debug(f"Review provenance write error: {e}")
 
         logger.info(
             f"Imported: {spec.manufacturer} {spec.model_name} "
@@ -1462,6 +1501,7 @@ def import_batch(
     specs: list[BikeSpec],
     dry_run: bool = False,
     stop_on_error: bool = False,
+    reviews: list[IntakeReview] | None = None,
 ) -> dict[str, int]:
     """
     Import a list of BikeSpec objects into the database.
@@ -1470,13 +1510,21 @@ def import_batch(
     monkeypatch import_spec without needing to replace the whole batch function.
 
     Returns summary counts:
-        {"imported": N, "skipped_invalid": N, "errors": N, "dry_run": bool}
+        {"imported": N, "skipped_invalid": N, "held_back_review": N,
+         "flagged_review": N, "errors": N, "dry_run": bool}
+
+    ``reviews`` (aligned with ``specs``) supplies each spec's intake review,
+    as ``intake_review.review_intake`` returns them in ``accepted_reviews``.
+    ``held_back_review`` counts specs the automated intake review rejected;
+    ``flagged_review`` counts imported specs that carry review flags.
     """
     imported = 0
     skipped = 0
+    held_back = 0
+    flagged = 0
     errors = 0
 
-    for spec in specs:
+    for i, spec in enumerate(specs):
         result = validate_spec(spec)
         score = score_spec(spec, result)
         result.overall_confidence = score
@@ -1489,8 +1537,23 @@ def import_batch(
             skipped += 1
             continue
 
+        # A review handed in by the intake front-end (review_intake) also
+        # carries what reconciling the sources found; otherwise review here.
+        review = reviews[i] if reviews is not None else review_spec(spec)
+        if review.rejected:
+            logger.warning(
+                f"Held back by intake review: {spec.manufacturer} "
+                f"{spec.model_name} — "
+                + "; ".join(
+                    f.message for f in review.findings if f.severity == "reject"
+                )
+            )
+            held_back += 1
+            continue
+        flagged += bool(review.flags)
+
         try:
-            ids = import_spec(db, spec, result, dry_run)
+            ids = import_spec(db, spec, result, dry_run, review=review)
             if ids is None and not dry_run:
                 # import_spec returns None on failure (invalid spec or DB error)
                 errors += 1
@@ -1507,6 +1570,8 @@ def import_batch(
     return {
         "imported": imported,
         "skipped_invalid": skipped,
+        "held_back_review": held_back,
+        "flagged_review": flagged,
         "errors": errors,
         "dry_run": dry_run,
     }

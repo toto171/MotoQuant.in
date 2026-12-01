@@ -152,10 +152,15 @@ def main(argv: list[str]) -> int:
         print(
             f"new models: {len(DEC2026_EXPANSION_BIKES)} specs, "
             f"imported {summary['imported']}, invalid {summary['skipped_invalid']}, "
+            f"held back {summary['held_back_review']}, "
             f"errors {summary['errors']}; bike models {before} -> {after}"
             + (" [dry run]" if dry_run else "")
         )
-        if summary["skipped_invalid"] or summary["errors"]:
+        if (
+            summary["skipped_invalid"]
+            or summary["errors"]
+            or summary.get("held_back_review")
+        ):
             return 1
         if not dry_run:
             n = fill_fitments(db, _new_bike_ids(db))
