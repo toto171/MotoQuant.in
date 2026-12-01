@@ -30,6 +30,7 @@ from motoquant.defaults import gsxr1000_k5
 from motoquant.scraper import gear_ratios as G
 from motoquant.scraper.importer import import_batch, spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+from motoquant.scraper.sourced_gearing import sourced_gearing_for
 
 ROOT = Path(__file__).resolve().parent.parent
 K5 = gsxr1000_k5()
@@ -81,8 +82,11 @@ def test_spec_without_own_cassette_builds_and_runs(mfr, model, year):
         mfr, model, year, spec.category, spec.displacement_cc, None
     )[0]
     assert None not in lu_ratios
+    # A bike with manufacturer-documented gearing builds with that instead.
+    sourced = sourced_gearing_for(mfr, model, year)
+    expected = sourced["ratios"] if sourced else lu_ratios
     cfg = spec_to_bike_config(spec)
-    assert len(cfg.drivetrain.gear_ratios) == len(lu_ratios)
+    assert len(cfg.drivetrain.gear_ratios) == len(expected)
     assert all(g > 0 for g in cfg.drivetrain.gear_ratios)
     res = MotoQuantEngine(cfg).run(max_time=3.0)
     assert res.x[-1] > 10.0

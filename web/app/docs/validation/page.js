@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '250 published tests (263 matched). Weighted bias −0.011s, weighted mean absolute error 0.24s, top-10 mean error ±0.005s, and where small bikes still miss.',
+  description: '250 published tests (263 matched). Weighted bias −0.040s, weighted mean absolute error 0.24s, top-10 mean error ±0.005s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '250 published tests (263 matched). Weighted bias −0.011s, weighted mean absolute error 0.24s, top-10 mean error ±0.005s, and where small bikes still miss.',
+      '250 published tests (263 matched). Weighted bias −0.040s, weighted mean absolute error 0.24s, top-10 mean error ±0.005s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -39,8 +39,8 @@ const TOP10 = [
   { rank: 6,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target: 10.45, sim: 10.4552, delta:  0.005, source: 'Cycle World 2008' },
   { rank: 7,  name: 'BMW S 1000 RR',             year: 2019, cc: '999 cc',  target: 9.85,  sim: 9.8446,  delta: -0.005, source: 'Cycle World 2019' },
   { rank: 8,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target: 14.30, sim: 14.3058, delta:  0.006, source: 'Cycle World (period test)' },
-  { rank: 9,  name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9072,  delta:  0.007, source: 'MCN 2006' },
-  { rank: 10, name: 'Triumph Speed Triple 1050', year: 2005, cc: '1050 cc', target: 11.01, sim: 11.0190, delta:  0.009, source: 'Sport Rider 2005' },
+  { rank: 9,  name: 'Kawasaki Ninja 300',        year: 2013, cc: '296 cc',  target: 14.10, sim: 14.0939, delta: -0.006, source: 'MotoStatz GPS test' },
+  { rank: 10, name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9072,  delta:  0.007, source: 'MCN 2006' },
 ];
 
 // Per-cluster weighted bias and weighted |Δ|, 1 December 2026 sweep
@@ -53,17 +53,17 @@ const CLUSTERS = [
   { name: 'Litre sport ≥195 hp', bias: '−0.024s', status: 'closed', note: 'N=28 · weighted |Δ| 0.165s' },
   { name: 'Cruiser 1300+', bias: '−0.070s', status: 'open', note: 'N=4 · weighted |Δ| 0.183s. Only four matches, so treat it as indicative.' },
   { name: '500–700cc twin', bias: '+0.038s', status: 'closed', note: 'N=6 · weighted |Δ| 0.169s. Only six matches.' },
-  { name: '200–300cc entry', bias: '+0.252s', status: 'open', note: 'N=14 · weighted |Δ| 0.312s. Predicted slow on average.' },
-  { name: 'Singles 300–500cc', bias: '−0.265s', status: 'open', note: 'N=17 · weighted |Δ| 0.620s (unweighted 1.339s). Predicted quick, with wide spread from derived benchmarks.' },
-  { name: '300–500cc twin', bias: '+0.093s', status: 'open', note: 'N=8 · weighted |Δ| 0.260s' },
-  { name: '150–200cc entry', bias: '−0.170s', status: 'open', note: 'N=13 · weighted |Δ| 0.650s (unweighted 1.154s). Wide spread against the instrumented Racelogic rows.' },
+  { name: '200–300cc entry', bias: '−0.216s', status: 'open', note: 'N=14 · weighted |Δ| 0.523s. Predicted quick on average since these bikes moved to their manufacturers\' real gearing (December 2026); the class retune waits for the rest of the sourced gearing.' },
+  { name: 'Singles 300–500cc', bias: '−0.292s', status: 'open', note: 'N=17 · weighted |Δ| 0.582s (unweighted 1.296s). Predicted quick, with wide spread from derived benchmarks.' },
+  { name: '300–500cc twin', bias: '−0.124s', status: 'open', note: 'N=8 · weighted |Δ| 0.204s' },
+  { name: '150–200cc entry', bias: '−0.200s', status: 'open', note: 'N=13 · weighted |Δ| 0.670s (unweighted 1.166s). Wide spread against the instrumented Racelogic rows.' },
   { name: 'Small-cc I4 screamers', bias: '−0.195s', status: 'open', note: 'N=2 · weighted |Δ| 0.270s. Two matches are too few to call this cluster closed.' },
   { name: '2-stroke vintage', bias: '+0.259s', status: 'open', note: 'N=9 · weighted |Δ| 0.339s. Predicted slow on average.' },
   { name: 'Adventure 700cc+', bias: '−0.484s', status: 'open', note: 'N=17 · weighted |Δ| 0.550s. Predicted quick: the heavy ADV bikes launch harder in the sim than in tests. Split out of “Other” in December 2026; retune waits for sourced gearing.' },
   { name: 'Big-bore road 1100cc+', bias: '+0.196s', status: 'open', note: 'N=11 · weighted |Δ| 0.251s. Predicted slow (Hayabusa Gen3, B-King, Bandit 1250, CB1100). Split out of “Other”.' },
   { name: 'Cruiser 700–1300cc', bias: '−0.061s', status: 'open', note: 'N=9 · weighted |Δ| 0.268s. Split out of “Other”.' },
   { name: 'Touring', bias: '−0.011s', status: 'open', note: 'N=4 · weighted |Δ| 0.118s. Only four matches, so treat it as indicative.' },
-  { name: 'Commuter under 150cc', bias: '+0.934s', status: 'open', note: 'N=1 · one owner timeslip (Grom), so not a measurement of the class.' },
+  { name: 'Commuter under 150cc', bias: '−0.881s', status: 'open', note: 'N=1 · one owner timeslip (Grom), so not a measurement of the class.' },
 ];
 
 export default function ValidationPage() {
@@ -99,7 +99,7 @@ export default function ValidationPage() {
           {[
             { num: '0.24s', label: 'Weighted |Δ|' },
             { num: '0.188s', label: 'Median |Δ|' },
-            { num: '−0.011s', label: 'Weighted bias (sim − real)' },
+            { num: '−0.040s', label: 'Weighted bias (sim − real)' },
             { num: '±0.005s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -111,9 +111,9 @@ export default function ValidationPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { num: '78', label: 'Within ±0.10s' },
-            { num: '139', label: 'Within ±0.20s' },
-            { num: '220', label: 'Within ±0.50s' },
-            { num: '242', label: 'Within ±1.00s' },
+            { num: '136', label: 'Within ±0.20s' },
+            { num: '217', label: 'Within ±0.50s' },
+            { num: '243', label: 'Within ±1.00s' },
           ].map((s, i) => (
             <div key={i} className="card p-4 text-center">
               <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/263</span></div>

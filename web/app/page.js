@@ -65,7 +65,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0243, mae: 0.1646, n: 28 },
   { name: 'Sport bikes, 600–1000 cc', bias: -0.0193, mae: 0.1454, n: 76 },
   { name: 'Sport twins, 600–1300 cc', bias: 0.0329, mae: 0.1992, n: 44 },
-  { name: 'All bikes, weighted overall', bias: -0.0109, mae: 0.2362, n: 263 },
+  { name: 'All bikes, weighted overall', bias: -0.0401, mae: 0.2425, n: 263 },
 ];
 
 // MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest
@@ -80,8 +80,8 @@ const TOP10 = [
   { rank: 6,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target: 10.45, sim: 10.4552, delta:  0.005, source: 'Cycle World 2008' },
   { rank: 7,  name: 'BMW S 1000 RR',             year: 2019, cc: '999 cc',  target: 9.85,  sim: 9.8446,  delta: -0.005, source: 'Cycle World 2019' },
   { rank: 8,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target: 14.30, sim: 14.3058, delta:  0.006, source: 'Cycle World (period test)' },
-  { rank: 9,  name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9072,  delta:  0.007, source: 'MCN 2006' },
-  { rank: 10, name: 'Triumph Speed Triple 1050', year: 2005, cc: '1050 cc', target: 11.01, sim: 11.0190, delta:  0.009, source: 'Sport Rider 2005' },
+  { rank: 9,  name: 'Kawasaki Ninja 300',        year: 2013, cc: '296 cc',  target: 14.10, sim: 14.0939, delta: -0.006, source: 'MotoStatz GPS test' },
+  { rank: 10, name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9072,  delta:  0.007, source: 'MCN 2006' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -97,7 +97,7 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 const ACCURACY_TILES = [
   { num: '250',     label: 'published tests checked' },
   { num: '78',      label: 'within 0.10 s' },
-  { num: '139',     label: 'within 0.20 s' },
+  { num: '136',     label: 'within 0.20 s' },
   { num: '±0.005 s', label: 'average error, 10 best' },
 ];
 

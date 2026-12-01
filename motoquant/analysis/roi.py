@@ -1464,7 +1464,19 @@ def find_best_build(
     # the budget can never be exceeded, and handles free parts uniformly.
     _cand_ids = [r.part_id for r in candidates]
     position_of = _sprocket_positions(parts_repo, _cand_ids)
-    pool = [r for r in individual if r.is_compatible and r.price_inr <= budget_inr]
+    # The joint gearing re-choice in refine_build draws its sprockets from
+    # this pool, so it carries the same noise floor as the knapsack: a
+    # sprocket that alone gains less than ``min_delta_et_ms`` must not enter
+    # the build on a sub-noise joint improvement (refine_build accepts any
+    # gain above 0.1 ms). Surfaced when sourced gearing moved the Duke 390's
+    # sprocket gains (December 2026).
+    pool = [
+        r
+        for r in individual
+        if r.is_compatible
+        and r.price_inr <= budget_inr
+        and (allow_negative_parts or passes_noise_floor(gain_of(r), min_delta_et_ms))
+    ]
     slot_of = _part_slots_from_repo(parts_repo, [r.part_id for r in pool])
 
     def group_key(r):

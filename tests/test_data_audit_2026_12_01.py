@@ -132,8 +132,10 @@ def test_retuned_knobs_are_the_tuners_choice():
 
 
 def test_published_accuracy_is_the_newest_and_improved():
+    # Later sweeps (sourced gearing, December 2026) publish newer reports;
+    # this audit's own report must still be among them and improved.
     newest = sorted((ROOT / "reports").glob("acc_final_*.json"))[-1]
-    assert newest == ACC
+    assert ACC.exists() and newest.name >= ACC.name
     new = json.loads(ACC.read_text())
     old = json.loads((ROOT / "reports" / "acc_final_2026_11_10.json").read_text())
     assert new["overall"]["n"] == old["overall"]["n"] == 263

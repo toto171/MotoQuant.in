@@ -307,7 +307,7 @@ ACCURACY_PATTERNS = [
         "overall weighted bias (prose)",
     ),
     (
-        r"essentially zero \(([+\u2212-]0\.\d{3,4}) s",
+        r"(?:essentially zero|is small) \(([+\u2212-]0\.\d{3,4}) s",
         "acc_w_bias",
         "overall weighted bias (blog)",
     ),
