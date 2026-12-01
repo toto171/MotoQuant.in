@@ -9,6 +9,17 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — "other" class split by bike type (2026-12-01)
+- The catch-all `other` physics class is split into `adventure`,
+  `touring`, `cruiser_700_1300`, `big_road_1100p` and `commuter_sub150`
+  (115 catalog bikes). Its one error figure (0.315 s) hid adventure bikes
+  simulating 0.48 s quick and big road fours 0.20 s slow.
+- No simulated time moves: each new class carries the old `other` knobs
+  until it is retuned, which waits for the sourced gearing data. Per-class
+  figures, per-bike residuals and the retune plan:
+  `reports/class_split_2026_12_01.md`. The accuracy page, whitepaper and
+  validation docs show the new classes.
+
 ### Added — accuracy tracked over time (2026-12-01)
 - `reports/accuracy/baseline.json` records the simulator's accuracy against
   published quarter-mile runs (weighted mean |ET error|, bias, trap error,

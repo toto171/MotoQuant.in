@@ -73,6 +73,12 @@ CLUSTER_LABELS = {
     "entry-150-200": "Entry (150-200cc)",
     "two-stroke": "Two-stroke",
     "cruiser-1300+": "Cruiser (1300cc+)",
+    # 2026-12 split of "other"
+    "adventure": "Adventure (700cc+)",
+    "touring": "Touring",
+    "cruiser-700-1300": "Cruiser (700-1300cc)",
+    "big-road-1100+": "Big-bore road (1100cc+)",
+    "commuter-sub150": "Commuter (under 150cc)",
     "other": "Other",
     "unknown": "Other",
 }

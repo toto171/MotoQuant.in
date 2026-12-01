@@ -21,14 +21,14 @@ export const metadata = {
   openGraph: {
     title: 'Whitepaper: the physics behind MotoQuant',
     description:
-      '15 sub-models integrated with RK4 at 1 ms, a cylinder-aware 12-cluster taxonomy, and validation weighted by source quality. CI holds the reference bikes to four decimals.',
+      '15 sub-models integrated with RK4 at 1 ms, a cylinder-aware 16-cluster taxonomy, and validation weighted by source quality. CI holds the reference bikes to four decimals.',
     url: 'https://motoquant.in/whitepaper',
     type: 'article',
     images: [OG_IMAGE],
   },
 };
 
-const ABSTRACT = `MotoQuant predicts motorcycle quarter-mile drag-racing elapsed times from first principles. The model couples 15 independent sub-models through a fixed-step fourth-order Runge–Kutta integrator running at one-millisecond resolution: engine torque (Willans friction), rear-tyre grip with load sensitivity and thermal evolution, gear-shift and clutch slip dynamics, weight transfer and rider centre-of-gravity shift, aerodynamic drag with per-bike Cd × A, environmental conditions (density altitude, surface μ, ambient temp), and parasitic loss budget. In the 1 December 2026 sweep the model is checked against 250 published quarter-mile tests, weighted by source quality (263 matches to catalog bikes), across a cylinder-aware 12-cluster taxonomy. Overall weighted bias is −0.011 s and the weighted mean absolute error is 0.24 s. Litre sport bikes, where most benchmarks come from instrumented magazine tests, are off by 0.15 to 0.17 s on average (weighted); across the ten cleanest validated runs the mean absolute error is ±0.005 s. CI holds three reference baselines (GSX-R 1000 K5, YZF-R1 4C8 and Suzuki Hayabusa Gen1) exactly to the fourth decimal place; they move only in a deliberate accuracy pass backed by a full sweep.`;
+const ABSTRACT = `MotoQuant predicts motorcycle quarter-mile drag-racing elapsed times from first principles. The model couples 15 independent sub-models through a fixed-step fourth-order Runge–Kutta integrator running at one-millisecond resolution: engine torque (Willans friction), rear-tyre grip with load sensitivity and thermal evolution, gear-shift and clutch slip dynamics, weight transfer and rider centre-of-gravity shift, aerodynamic drag with per-bike Cd × A, environmental conditions (density altitude, surface μ, ambient temp), and parasitic loss budget. In the 1 December 2026 sweep the model is checked against 250 published quarter-mile tests, weighted by source quality (263 matches to catalog bikes), across a cylinder-aware 16-cluster taxonomy. Overall weighted bias is −0.011 s and the weighted mean absolute error is 0.24 s. Litre sport bikes, where most benchmarks come from instrumented magazine tests, are off by 0.15 to 0.17 s on average (weighted); across the ten cleanest validated runs the mean absolute error is ±0.005 s. CI holds three reference baselines (GSX-R 1000 K5, YZF-R1 4C8 and Suzuki Hayabusa Gen1) exactly to the fourth decimal place; they move only in a deliberate accuracy pass backed by a full sweep.`;
 
 const SECTIONS = [
   {
@@ -73,7 +73,7 @@ const SECTIONS = [
     n: '3',
     title: 'Category-flavoured physics',
     body: [
-      'A single set of physics constants would either over-tune for litre-class superbikes (which dominate published benchmarks) or under-tune for small-cc commuters where engine inertia, basket inertia, and chassis fluid mass are systematically smaller. Every catalog bike is auto-tagged into one of a cylinder-aware 12-cluster taxonomy (litre_sport_195p, litre_sport_600_1000, sport_twin_600_1300, mid_twin_500_700, mid_twin_300_500, single_300_500, small_i4_screamer, entry_200_300, entry_150_200, two_stroke, cruiser_1300p, other), with per-cluster knobs for over-clutching factor, engine-deceleration limit, parasitic loss multiplier, and launch RPM floor. The July 2026 revision split twins, singles, and small-cc I4 screamers out of the original displacement-only buckets, after the sweep showed sport twins simming ~0.2 s fast and small-cc I4s ~1.1 s slow. It then re-centred every cluster against the full weighted corpus.',
+      'A single set of physics constants would either over-tune for litre-class superbikes (which dominate published benchmarks) or under-tune for small-cc commuters where engine inertia, basket inertia, and chassis fluid mass are systematically smaller. Every catalog bike is auto-tagged into one of a cylinder-aware 16-cluster taxonomy (litre_sport_195p, litre_sport_600_1000, sport_twin_600_1300, mid_twin_500_700, mid_twin_300_500, single_300_500, small_i4_screamer, entry_200_300, entry_150_200, two_stroke, cruiser_1300p, adventure, touring, cruiser_700_1300, big_road_1100p, commuter_sub150, plus an other fallback), with per-cluster knobs for over-clutching factor, engine-deceleration limit, parasitic loss multiplier, and launch RPM floor. The July 2026 revision split twins, singles, and small-cc I4 screamers out of the original displacement-only buckets, after the sweep showed sport twins simming ~0.2 s fast and small-cc I4s ~1.1 s slow. It then re-centred every cluster against the full weighted corpus. In December 2026 the old catch-all “other” cluster was split by bike type, because its residuals cancelled out: adventure bikes simulate about half a second quick while heavy road fours simulate about 0.2 s slow. The new classes keep the old knobs until they are retuned on sourced gearing data.',
       'The dispatch is backward compatible: bikes built before the taxonomy existed reproduce their pre-April-30 results bit-exactly through an "unknown" profile that keeps the legacy code path. Our three reference baselines (K5, R1, Hayabusa) drifted by 0.0000 s over the whole taxonomy roll-out.',
     ],
   },
@@ -117,7 +117,11 @@ const SECTIONS = [
         ['Small-cc I4 screamer',         '2',   '−0.195 s', '0.270 s'],
         ['Two-stroke',                   '9',   '+0.259 s', '0.339 s'],
         ['Cruiser 1300+',                '4',   '−0.070 s', '0.183 s'],
-        ['Other',                        '42',  '−0.054 s', '0.315 s'],
+        ['Adventure 700+',               '17',  '−0.484 s', '0.550 s'],
+        ['Big-bore road 1100+',          '11',  '+0.196 s', '0.251 s'],
+        ['Cruiser 700–1300',             '9',   '−0.061 s', '0.268 s'],
+        ['Touring',                      '4',   '−0.011 s', '0.118 s'],
+        ['Commuter <150',                '1',   '+0.934 s', '0.934 s'],
         ['All clusters · weighted',      '263', '−0.011 s', '0.24 s'],
       ],
     },

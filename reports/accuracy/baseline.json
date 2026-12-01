@@ -1,5 +1,29 @@
 {
  "clusters": {
+  "adventure": {
+   "label": "Adventure (700cc+)",
+   "n": 17,
+   "trap_w_mean_abs_kmh": 11.66,
+   "w_bias": -0.4839,
+   "w_mean_abs": 0.5502,
+   "w_sum": 6.1
+  },
+  "big-road-1100+": {
+   "label": "Big-bore road (1100cc+)",
+   "n": 11,
+   "trap_w_mean_abs_kmh": 6.06,
+   "w_bias": 0.1956,
+   "w_mean_abs": 0.2506,
+   "w_sum": 8.9
+  },
+  "commuter-sub150": {
+   "label": "Commuter (under 150cc)",
+   "n": 1,
+   "trap_w_mean_abs_kmh": 9.77,
+   "w_bias": 0.9339,
+   "w_mean_abs": 0.9339,
+   "w_sum": 0.3
+  },
   "cruiser-1300+": {
    "label": "Cruiser (1300cc+)",
    "n": 4,
@@ -7,6 +31,14 @@
    "w_bias": -0.0697,
    "w_mean_abs": 0.183,
    "w_sum": 2.8
+  },
+  "cruiser-700-1300": {
+   "label": "Cruiser (700-1300cc)",
+   "n": 9,
+   "trap_w_mean_abs_kmh": 5.02,
+   "w_bias": -0.0608,
+   "w_mean_abs": 0.268,
+   "w_sum": 6.9
   },
   "entry-150-200": {
    "label": "Entry (150-200cc)",
@@ -56,14 +88,6 @@
    "w_mean_abs": 0.1692,
    "w_sum": 2.5
   },
-  "other": {
-   "label": "Other",
-   "n": 42,
-   "trap_w_mean_abs_kmh": 7.39,
-   "w_bias": -0.0537,
-   "w_mean_abs": 0.3147,
-   "w_sum": 25.9
-  },
   "single-300-500": {
    "label": "Singles (300-500cc)",
    "n": 17,
@@ -87,6 +111,14 @@
    "w_bias": 0.0329,
    "w_mean_abs": 0.1992,
    "w_sum": 34.4
+  },
+  "touring": {
+   "label": "Touring",
+   "n": 4,
+   "trap_w_mean_abs_kmh": 6.95,
+   "w_bias": -0.0112,
+   "w_mean_abs": 0.1177,
+   "w_sum": 3.7
   },
   "two-stroke": {
    "label": "Two-stroke",
