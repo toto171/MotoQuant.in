@@ -8,9 +8,9 @@
  "n_matched": 263,
  "overall": {
   "n": 263,
-  "w_mean_abs": 0.2437,
-  "w_bias": -0.0488,
-  "raw_mean_abs": 0.3755
+  "w_mean_abs": 0.2436,
+  "w_bias": -0.0483,
+  "raw_mean_abs": 0.3754
  },
  "distribution": {
   "within_0_05": 41,
@@ -22,37 +22,37 @@
  "clusters": {
   "litre-sport-600-1000": {
    "n": 76,
-   "w_mean_abs": 0.15,
-   "w_bias": -0.0261,
-   "raw_mean_abs": 0.1541,
+   "w_mean_abs": 0.1517,
+   "w_bias": -0.025,
+   "raw_mean_abs": 0.1565,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 44,
-   "w_mean_abs": 0.1839,
-   "w_bias": 0.0352,
-   "raw_mean_abs": 0.2015,
+   "w_mean_abs": 0.1818,
+   "w_bias": 0.0333,
+   "raw_mean_abs": 0.1982,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
    "n": 28,
-   "w_mean_abs": 0.1742,
-   "w_bias": -0.0241,
-   "raw_mean_abs": 0.1693,
+   "w_mean_abs": 0.173,
+   "w_bias": -0.0229,
+   "raw_mean_abs": 0.1681,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
    "n": 17,
-   "w_mean_abs": 0.5935,
-   "w_bias": -0.3482,
-   "raw_mean_abs": 1.3233,
+   "w_mean_abs": 0.5885,
+   "w_bias": -0.3432,
+   "raw_mean_abs": 1.3193,
    "label": "Singles (300-500cc)"
   },
   "adventure": {
    "n": 17,
-   "w_mean_abs": 0.4941,
-   "w_bias": -0.4296,
-   "raw_mean_abs": 0.5051,
+   "w_mean_abs": 0.4914,
+   "w_bias": -0.4269,
+   "raw_mean_abs": 0.5057,
    "label": "Adventure (700cc+)"
   },
   "entry-200-300": {
@@ -120,9 +120,9 @@
   },
   "small-i4-screamer": {
    "n": 2,
-   "w_mean_abs": 0.2562,
-   "w_bias": -0.2081,
-   "raw_mean_abs": 0.26,
+   "w_mean_abs": 0.2591,
+   "w_bias": -0.2052,
+   "raw_mean_abs": 0.276,
    "label": "Small-cc I4 screamers"
   },
   "commuter-sub150": {
@@ -134,23 +134,6 @@
   }
  },
  "bikes": [
-  {
-   "make": "Kawasaki",
-   "model": "Z 650",
-   "year": 2017,
-   "disp_cc": 649,
-   "real_et": 12.4,
-   "sim_et": 12.3961,
-   "delta": -0.0039,
-   "abs_delta": 0.0039,
-   "real_trap": 177.0,
-   "sim_trap": 171.9,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz 2017",
-   "weight": 0.5,
-   "quality": "aggregator"
-  },
   {
    "make": "Aprilia",
    "model": "Tuono 660 Factory",
@@ -386,6 +369,23 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "FastestLaps/zeroto60 (11.56s @ 114.1mph, 0-60 3.61s)",
+   "weight": 0.5,
+   "quality": "aggregator"
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Z 650",
+   "year": 2017,
+   "disp_cc": 649,
+   "real_et": 12.4,
+   "sim_et": 12.417,
+   "delta": 0.017,
+   "abs_delta": 0.017,
+   "real_trap": 177.0,
+   "sim_trap": 171.4,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "MotoStatz 2017",
    "weight": 0.5,
    "quality": "aggregator"
   },
@@ -934,6 +934,23 @@
    "quality": "magazine"
   },
   {
+   "make": "Yamaha",
+   "model": "SR400",
+   "year": 2014,
+   "disp_cc": 399,
+   "real_et": 16.7,
+   "sim_et": 16.6391,
+   "delta": -0.0609,
+   "abs_delta": 0.0609,
+   "real_trap": 0.0,
+   "sim_trap": 123.4,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "0to60times aggregator (no trap published)",
+   "weight": 0.5,
+   "quality": "unknown"
+  },
+  {
    "make": "MV Agusta",
    "model": "Brutale 1000 RR",
    "year": 2019,
@@ -1291,23 +1308,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Honda",
-   "model": "CB1000R",
-   "year": 2021,
-   "disp_cc": 998,
-   "real_et": 10.8,
-   "sim_et": 10.7147,
-   "delta": -0.0853,
-   "abs_delta": 0.0853,
-   "real_trap": 205,
-   "sim_trap": 214.6,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "DERIVED (ProfessCars/MotorBikeCatalog est ~10.8s; 143hp I4 naked)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Royal Enfield",
    "model": "Continental GT 650",
    "year": 2018,
@@ -1597,23 +1597,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "BMW",
-   "model": "R 1300 GS",
-   "year": 2024,
-   "disp_cc": 1300,
-   "real_et": 11.0,
-   "sim_et": 10.89,
-   "delta": -0.11,
-   "abs_delta": 0.11,
-   "real_trap": 195,
-   "sim_trap": 210.9,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "DERIVED (ProfessCars est ~11.0s; 145hp boxer ADV, top ~120mph)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Ducati",
    "model": "1299 Panigale",
    "year": 2015,
@@ -1714,23 +1697,6 @@
    "source": "Cycle World 2015",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "Yamaha",
-   "model": "SR400",
-   "year": 2014,
-   "disp_cc": 399,
-   "real_et": 16.7,
-   "sim_et": 16.5714,
-   "delta": -0.1286,
-   "abs_delta": 0.1286,
-   "real_trap": 0.0,
-   "sim_trap": 123.7,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "0to60times aggregator (no trap published)",
-   "weight": 0.5,
-   "quality": "unknown"
   },
   {
    "make": "Yamaha",
@@ -2125,6 +2091,23 @@
   },
   {
    "make": "Honda",
+   "model": "CB1000R",
+   "year": 2021,
+   "disp_cc": 998,
+   "real_et": 10.8,
+   "sim_et": 10.6382,
+   "delta": -0.1618,
+   "abs_delta": 0.1618,
+   "real_trap": 205,
+   "sim_trap": 213.8,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "DERIVED (ProfessCars/MotorBikeCatalog est ~10.8s; 143hp I4 naked)",
+   "weight": 0.1,
+   "quality": "derived"
+  },
+  {
+   "make": "Honda",
    "model": "CBR500R",
    "year": 2022,
    "disp_cc": 471,
@@ -2171,6 +2154,23 @@
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "DERIVED (660 triple 94hp faired; Trident 660 base 12.0s, MotoStatz)",
+   "weight": 0.1,
+   "quality": "derived"
+  },
+  {
+   "make": "BMW",
+   "model": "R 1300 GS",
+   "year": 2024,
+   "disp_cc": 1300,
+   "real_et": 11.0,
+   "sim_et": 10.8281,
+   "delta": -0.1719,
+   "abs_delta": 0.1719,
+   "real_trap": 195,
+   "sim_trap": 210.0,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "DERIVED (ProfessCars est ~11.0s; 145hp boxer ADV, top ~120mph)",
    "weight": 0.1,
    "quality": "derived"
   },
@@ -2328,6 +2328,23 @@
    "quality": "magazine"
   },
   {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2021,
+   "disp_cc": 998,
+   "real_et": 10.0,
+   "sim_et": 9.8167,
+   "delta": -0.1833,
+   "abs_delta": 0.1833,
+   "real_trap": 241,
+   "sim_trap": 246.7,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World 2021",
+   "weight": 0.7,
+   "quality": "magazine"
+  },
+  {
    "make": "Suzuki",
    "model": "Hayabusa",
    "year": 2008,
@@ -2358,23 +2375,6 @@
    "cluster": "big-road-1100+",
    "cluster_label": "Big-bore road (1100cc+)",
    "source": "Sport Rider 2021",
-   "weight": 0.7,
-   "quality": "magazine"
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R1",
-   "year": 2004,
-   "disp_cc": 998,
-   "real_et": 10.3,
-   "sim_et": 10.112,
-   "delta": -0.188,
-   "abs_delta": 0.188,
-   "real_trap": 238,
-   "sim_trap": 236.9,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 2004",
    "weight": 0.7,
    "quality": "magazine"
   },
@@ -2494,6 +2494,23 @@
    "cluster": "litre-sport-195+",
    "cluster_label": "Litre hyper-sport (195 hp+)",
    "source": "Cycle World 2020",
+   "weight": 0.7,
+   "quality": "magazine"
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2004,
+   "disp_cc": 998,
+   "real_et": 10.3,
+   "sim_et": 10.0987,
+   "delta": -0.2013,
+   "abs_delta": 0.2013,
+   "real_trap": 238,
+   "sim_trap": 236.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 2004",
    "weight": 0.7,
    "quality": "magazine"
   },
@@ -2649,23 +2666,6 @@
    "source": "MCN dragstrip test (instrumented; no trap published)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-10R",
-   "year": 2021,
-   "disp_cc": 998,
-   "real_et": 10.0,
-   "sim_et": 9.7819,
-   "delta": -0.2181,
-   "abs_delta": 0.2181,
-   "real_trap": 241,
-   "sim_trap": 247.5,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World 2021",
-   "weight": 0.7,
-   "quality": "magazine"
   },
   {
    "make": "Ducati",
@@ -2872,6 +2872,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "Honda",
+   "model": "CB750 Hornet",
+   "year": 2023,
+   "disp_cc": 755,
+   "real_et": 11.8,
+   "sim_et": 11.5444,
+   "delta": -0.2556,
+   "abs_delta": 0.2556,
+   "real_trap": 211,
+   "sim_trap": 193.4,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "DERIVED (MotorBikeCatalog est ~11.8s; 90hp 755 twin, top ~131 mph)",
+   "weight": 0.1,
+   "quality": "derived"
+  },
+  {
    "make": "KTM",
    "model": "RC 390",
    "year": 2022,
@@ -2889,23 +2906,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Honda",
-   "model": "CB750 Hornet",
-   "year": 2023,
-   "disp_cc": 755,
-   "real_et": 11.8,
-   "sim_et": 11.5384,
-   "delta": -0.2616,
-   "abs_delta": 0.2616,
-   "real_trap": 211,
-   "sim_trap": 194.3,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "DERIVED (MotorBikeCatalog est ~11.8s; 90hp 755 twin, top ~131 mph)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Kawasaki",
    "model": "Ninja ZX-10R",
    "year": 2006,
@@ -2921,23 +2921,6 @@
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2006 C1)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-4RR",
-   "year": 2023,
-   "disp_cc": 399,
-   "real_et": 12.0,
-   "sim_et": 12.2645,
-   "delta": 0.2645,
-   "abs_delta": 0.2645,
-   "real_trap": 177,
-   "sim_trap": 181.5,
-   "cluster": "small-i4-screamer",
-   "cluster_label": "Small-cc I4 screamers",
-   "source": "Corner Speed 2026 prose estimate (low-12s @ 110 mph; Cycle-World-dyno-referenced, not a timed run)",
-   "weight": 0.1,
-   "quality": "estimate"
   },
   {
    "make": "KTM",
@@ -3145,23 +3128,6 @@
   },
   {
    "make": "Kawasaki",
-   "model": "Z1000",
-   "year": 2014,
-   "disp_cc": 1043,
-   "real_et": 10.38,
-   "sim_et": 10.6754,
-   "delta": 0.2954,
-   "abs_delta": 0.2954,
-   "real_trap": 205,
-   "sim_trap": 212.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 2014 (timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
-   "make": "Kawasaki",
    "model": "Z H2",
    "year": 2020,
    "disp_cc": 998,
@@ -3176,6 +3142,23 @@
    "source": "Cycle World 2020",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-4RR",
+   "year": 2023,
+   "disp_cc": 399,
+   "real_et": 12.0,
+   "sim_et": 12.2966,
+   "delta": 0.2966,
+   "abs_delta": 0.2966,
+   "real_trap": 177,
+   "sim_trap": 181.6,
+   "cluster": "small-i4-screamer",
+   "cluster_label": "Small-cc I4 screamers",
+   "source": "Corner Speed 2026 prose estimate (low-12s @ 110 mph; Cycle-World-dyno-referenced, not a timed run)",
+   "weight": 0.1,
+   "quality": "estimate"
   },
   {
    "make": "Suzuki",
@@ -3637,6 +3620,23 @@
    "quality": "aggregator"
   },
   {
+   "make": "Kawasaki",
+   "model": "Z1000",
+   "year": 2014,
+   "disp_cc": 1043,
+   "real_et": 10.38,
+   "sim_et": 10.7684,
+   "delta": 0.3884,
+   "abs_delta": 0.3884,
+   "real_trap": 205,
+   "sim_trap": 210.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 2014 (timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "Yamaha",
    "model": "XSR900 GP",
    "year": 2024,
@@ -3773,23 +3773,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Honda",
-   "model": "NC750X",
-   "year": 2021,
-   "disp_cc": 745,
-   "real_et": 13.5,
-   "sim_et": 13.0399,
-   "delta": -0.4601,
-   "abs_delta": 0.4601,
-   "real_trap": 201,
-   "sim_trap": 159.5,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "DERIVED (MotorBikeCatalog QM ~13.5s; 58hp 745 twin, top ~125mph)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Harley-Davidson",
    "model": "Fat Bob 114 (2018-2026)",
    "year": 2018,
@@ -3822,6 +3805,23 @@
    "source": "MotorBikeCatalog 2011 (verified, 81.2 mph)",
    "weight": 0.5,
    "quality": "aggregator"
+  },
+  {
+   "make": "Honda",
+   "model": "NC750X",
+   "year": 2021,
+   "disp_cc": 745,
+   "real_et": 13.5,
+   "sim_et": 13.0056,
+   "delta": -0.4944,
+   "abs_delta": 0.4944,
+   "real_trap": 201,
+   "sim_trap": 159.4,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "DERIVED (MotorBikeCatalog QM ~13.5s; 58hp 745 twin, top ~125mph)",
+   "weight": 0.1,
+   "quality": "derived"
   },
   {
    "make": "Benelli",
@@ -3994,6 +3994,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "Kawasaki",
+   "model": "W800",
+   "year": 2019,
+   "disp_cc": 773.0,
+   "real_et": 13.8,
+   "sim_et": 14.4308,
+   "delta": 0.6308,
+   "abs_delta": 0.6308,
+   "real_trap": 0.0,
+   "sim_trap": 148.2,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "FastestLaps (W800 Cafe; no trap published)",
+   "weight": 0.5,
+   "quality": "aggregator"
+  },
+  {
    "make": "Yamaha",
    "model": "RD500LC",
    "year": 1984,
@@ -4145,23 +4162,6 @@
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
    "weight": 0.1,
    "quality": "derived"
-  },
-  {
-   "make": "Kawasaki",
-   "model": "W800",
-   "year": 2019,
-   "disp_cc": 773.0,
-   "real_et": 13.8,
-   "sim_et": 14.5838,
-   "delta": 0.7838,
-   "abs_delta": 0.7838,
-   "real_trap": 0.0,
-   "sim_trap": 148.9,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "FastestLaps (W800 Cafe; no trap published)",
-   "weight": 0.5,
-   "quality": "aggregator"
   },
   {
    "make": "Yamaha",
@@ -4436,6 +4436,23 @@
    "quality": "derived"
   },
   {
+   "make": "Kawasaki",
+   "model": "Versys 1000",
+   "year": 2019,
+   "disp_cc": 1043.0,
+   "real_et": 12.96,
+   "sim_et": 11.4166,
+   "delta": -1.5434,
+   "abs_delta": 1.5434,
+   "real_trap": 160,
+   "sim_trap": 192.5,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "KawasakiVersysForum owner timeslip (12.96s @ 99.15 mph)",
+   "weight": 0.3,
+   "quality": "forum_or_timeslip"
+  },
+  {
    "make": "TVS",
    "model": "Apache RTR 200",
    "year": 2007,
@@ -4466,23 +4483,6 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "Versys 1000 platform (1043 I4, owner timeslip)",
-   "weight": 0.3,
-   "quality": "forum_or_timeslip"
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Versys 1000",
-   "year": 2019,
-   "disp_cc": 1043.0,
-   "real_et": 12.96,
-   "sim_et": 11.3309,
-   "delta": -1.6291,
-   "abs_delta": 1.6291,
-   "real_trap": 160,
-   "sim_trap": 192.1,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "KawasakiVersysForum owner timeslip (12.96s @ 99.15 mph)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
   },

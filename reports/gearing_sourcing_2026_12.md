@@ -337,3 +337,44 @@ apply-now decision. The plausibility gate clears one more bike
 Retune leads: the Diavel V4 runs 0.34 s slow on its documented gearing,
 the VFR800F 0.43 s slow and the CB1100 0.38 s slow, so the big-bore and
 cruiser classes look short of launch or power at the top of the range.
+
+### Batch 7: 18 more bikes (1 December 2026)
+
+Two research rounds covered the chunks that earlier rounds could not reach
+before the fetch limit. Each finding was re-read on its cited page by an
+independent checker; findings that came only from a Japanese-market sheet
+were also searched against export documents.
+
+Applied from export (US, EU or AU) documents: Kawasaki Z1000 (2014),
+Ninja ZX-10R (2021), ZRX1200R, Ninja 400, Ninja 650 (2020), Z650 (2017)
+and Z650RS, Versys 1000 (2019), Ninja ZX-4RR, W800 (2019); Yamaha VMAX 1200,
+YZF-R1 (2004), SR400 (2014); Honda NC750X (2021, manual gearbox); BMW
+R 1300 GS. Most Kawasaki figures come from Kawasaki Australia spec pages of
+a later model year in the same generation.
+
+Applied with the final drive confirmed on an export document and the gear
+set from the Japanese sheet: Suzuki Hayabusa (2008; Suzuki's 2008 export
+catalogue prints primary 83/52 and final 43/18), Honda CB1000R (2021) and
+CB750 Hornet (American Honda prints 15/44 and 16/45).
+
+Held: Suzuki TL1000R, RG500 Gamma and Honda RC30 (Japanese sheets only, no
+export document found yet), and the BMW R 1250 GS, whose press-kit PDF now
+redirects to a page without the specification table.
+
+Weighted ET error 0.2437 → 0.2436 s (bias −0.048 s). No class crossed the
+regression gate; 600-1000 sport rose 0.0017 s and the two small-cc I4 runs
+0.0029 s, while singles fell 0.005 s and adventure 0.003 s.
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Kawasaki W800 (2019) | 0.5 | +0.78 | +0.63 |
+| Kawasaki Z1000 (2014) | 1.0 | +0.30 | +0.39 |
+| Kawasaki Versys 1000 (2019) | 0.3 | −1.63 | −1.54 |
+| Kawasaki Ninja ZX-10R (2021) | 0.7 | −0.22 | −0.18 |
+| Yamaha SR400 (2014) | 0.5 | −0.13 | −0.06 |
+| Yamaha YZF-R1 (2004) | 0.7 | −0.19 | −0.20 |
+| Kawasaki Z650 (2017) | 0.5 | −0.004 | +0.017 |
+
+Retune and data leads: the Versys 1000 runs 1.5 s quick against a 0.3-weight
+benchmark, which points at the benchmark or the engine data; the W800 runs
+0.6 s slow and the Z1000 0.4 s slow on their documented gearing.
