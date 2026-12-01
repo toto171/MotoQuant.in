@@ -378,3 +378,61 @@ regression gate; 600-1000 sport rose 0.0017 s and the two small-cc I4 runs
 Retune and data leads: the Versys 1000 runs 1.5 s quick against a 0.3-weight
 benchmark, which points at the benchmark or the engine data; the W800 runs
 0.6 s slow and the Z1000 0.4 s slow on their documented gearing.
+
+### Batch 8: 20 more bikes (1 December 2026)
+
+Three research rounds over the benchmarked bikes still without a document.
+Each finding was re-read on its cited page by an independent checker, with
+an extra market or generation check wherever the document was Japanese, a
+later model year, or a different market from the benchmark.
+
+Applied: BMW R nineT (US rider's manual, shaft 2.910) and S1000XR (2020
+rider's manual); Ducati 959 Panigale and 1299 Panigale (Ducati's Italian
+MY2016 catalogue; the January 2015 1299 catalogue prints the same figures);
+Honda CBR600RR (2007; PC40 export manual for the gear set and primary,
+American Honda's 2007 release for the US 42T rear, so 16/42 rather than the
+export 16/41); Indian FTR 1200 S (2019 US spec page, primary from the 2022
+owner's manual); Kawasaki Vulcan S (AU full-power and LAMS pages agree),
+Ninja 1000 (2011 US manual; the primary from the 2015 manual reproduces the
+printed 5.055 overall top-gear ratio) and Ninja ZX-10R (2013 US manual of
+the 2011-2015 generation); Suzuki GSX-R600 (K6 export service manual
+covering E-03) and GSX-R1000 (K3 export service manual; 2017 from the
+Japanese GSX-R1000R sheet with primary and final confirmed on Suzuki's
+export page); Triumph Street Triple 765 RS (2020-on handbook), Speed
+Triple 1050 (03.2005 service manual plus handbook) and Tiger 900 Rally (2020
+handbook); Yamaha YZF-R6 (2009 US manual of the 13S generation); Aprilia
+RSV4 (2009 and 2021 service manuals) and RS250 (workshop manual); Hyosung
+GT650R (service manual plus EFI owner's manual).
+
+Not applied: the 2007 YZF-R1 (the catalog twin of the pinned 4C8 reference,
+which a test keeps out of the table). Its US owner's manual prints 5th 30/22,
+6th 33/26 and 45/17, where the pinned 4C8 config uses 1.348, 1.208 and 43/17;
+the owner is deciding whether to move the pin.
+
+Held: Kawasaki ZX-6R 2019 (the sheet is the 2024-on ZX636J), Yamaha R15 V4
+(ASEAN manual only, no Indian document), Kawasaki Z H2 SE (Japanese page
+only; the export base Z H2 sheet is identical), Suzuki GSX-R1000 2009 (only
+the 2016 manual of that generation), Triumph Street Triple 675 2007 (the
+handbook found is the 2013-on generation, and its 1st gear does not match
+its own teeth), Yamaha FJR1300 2013 (the 2013 US manual prints a 5-speed;
+the catalog row lists 6 gears for 2013-2022 and needs splitting).
+
+Weighted ET error 0.2428 → 0.2434 s (bias −0.051 s). Litre-sport-195+ rose
+0.0033 s, 600-1000 sport 0.0012 s and sport twins 0.0008 s; mid twins
+500-700 fell 0.016 s and cruisers 700-1300 0.003 s.
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Aprilia RSV4 1000 (2009) | 0.7 | −0.27 | −0.44 |
+| Aprilia RSV4 Factory (2021) | 0.7 | −0.17 | −0.29 |
+| Ducati 1299 Panigale (2015) | 0.7 | −0.11 | −0.02 |
+| Aprilia RS250 (1995) | 0.1 | −0.11 | −0.04 |
+| Triumph Street Triple 765 RS (2020) | 1.0 | +0.19 | +0.12 |
+| Triumph Speed Triple 1050 (2005) | 0.7 | +0.009 | −0.073 |
+| Honda CBR600RR (2007) | 1.0 | +0.08 | −0.03 |
+| Kawasaki Vulcan S (2015) | 1.0 | +0.10 | +0.06 |
+| Suzuki GSX-R1000 (2017) | 0.7 | −0.04 | −0.003 |
+
+Retune and data leads: both RSV4 generations now run 0.3-0.4 s quick on
+Aprilia's documented gearing, the 959 Panigale 0.34 s quick, the Hyosung
+GT650R 0.48 s quick, and the R nineT and Ninja 1000 (2011) still 0.3 s slow.

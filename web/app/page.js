@@ -62,26 +62,26 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0229, mae: 0.1730, n: 28 },
-  { name: 'Sport bikes, 600–1000 cc', bias: -0.0250, mae: 0.1517, n: 76 },
-  { name: 'Sport twins, 600–1300 cc', bias: 0.0333, mae: 0.1818, n: 44 },
-  { name: 'All bikes, weighted overall', bias: -0.0492, mae: 0.2428, n: 263 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0262, mae: 0.1763, n: 28 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.0294, mae: 0.1529, n: 76 },
+  { name: 'Sport twins, 600–1300 cc', bias: 0.0339, mae: 0.1826, n: 44 },
+  { name: 'All bikes, weighted overall', bias: -0.0511, mae: 0.2434, n: 262 },
 ];
 
 // MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest
 // differences among non-derived benchmarks, mean ±0.010 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
-  { rank: 1,  name: 'Aprilia Tuono 660 Factory', year: 2022, cc: '659 cc',  target: 11.33, sim: 11.3258, delta: -0.004, source: 'MotoStatz (Dragy)' },
-  { rank: 2,  name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9043,  delta:  0.004, source: 'MCN 2006' },
-  { rank: 3,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target: 14.30, sim: 14.3058, delta:  0.006, source: 'Cycle World (period test)' },
-  { rank: 4,  name: 'Kawasaki Ninja ZX-10R',     year: 2011, cc: '998 cc',  target: 10.08, sim: 10.0718, delta: -0.008, source: 'Sport Rider, July 2011' },
-  { rank: 5,  name: 'Triumph Speed Triple 1050', year: 2005, cc: '1050 cc', target: 11.01, sim: 11.0190, delta:  0.009, source: 'Sport Rider 2005' },
-  { rank: 6,  name: 'Kawasaki Ninja ZX-9R',      year: 2000, cc: '899 cc',  target: 10.62, sim: 10.6087, delta: -0.011, source: 'MotoStatz (Dragy)' },
-  { rank: 7,  name: 'Honda CBR650R E-Clutch',    year: 2024, cc: '649 cc',  target: 11.45, sim: 11.4386, delta: -0.011, source: 'MotoStatz (instrumented)' },
-  { rank: 8,  name: 'Honda CBR1100XX Blackbird', year: 1997, cc: '1137 cc', target: 10.27, sim: 10.2844, delta:  0.014, source: 'Cycle World 1997' },
-  { rank: 9,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5450, delta:  0.015, source: 'Cycle World 2004' },
-  { rank: 10, name: 'Honda CBR900RR',            year: 1998, cc: '918 cc',  target: 10.54, sim: 10.5550, delta:  0.015, source: 'Sport Rider 1998' },
+  { rank: 1,  name: 'Suzuki GSX-R1000',          year: 2017, cc: '999 cc',  target: 9.95,  sim: 9.9471,  delta: -0.003, source: 'Cycle World 2017' },
+  { rank: 2,  name: 'Aprilia Tuono 660 Factory', year: 2022, cc: '659 cc',  target: 11.33, sim: 11.3258, delta: -0.004, source: 'MotoStatz (Dragy)' },
+  { rank: 3,  name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9043,  delta:  0.004, source: 'MCN 2006' },
+  { rank: 4,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target: 14.30, sim: 14.3058, delta:  0.006, source: 'Cycle World (period test)' },
+  { rank: 5,  name: 'Kawasaki Ninja ZX-9R',      year: 2000, cc: '899 cc',  target: 10.62, sim: 10.6087, delta: -0.011, source: 'MotoStatz (Dragy)' },
+  { rank: 6,  name: 'Honda CBR650R E-Clutch',    year: 2024, cc: '649 cc',  target: 11.45, sim: 11.4386, delta: -0.011, source: 'MotoStatz (instrumented)' },
+  { rank: 7,  name: 'Honda CBR1100XX Blackbird', year: 1997, cc: '1137 cc', target: 10.27, sim: 10.2844, delta:  0.014, source: 'Cycle World 1997' },
+  { rank: 8,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5450, delta:  0.015, source: 'Cycle World 2004' },
+  { rank: 9,  name: 'Honda CBR900RR',            year: 1998, cc: '918 cc',  target: 10.54, sim: 10.5550, delta:  0.015, source: 'Sport Rider 1998' },
+  { rank: 10, name: 'Honda CBR929RR Fireblade',  year: 2000, cc: '929 cc',  target: 10.31, sim: 10.3256, delta:  0.016, source: 'Sport Rider 2000' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -96,8 +96,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (1 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '250',     label: 'published tests checked' },
-  { num: '76',      label: 'within 0.10 s' },
-  { num: '137',     label: 'within 0.20 s' },
+  { num: '79',      label: 'within 0.10 s' },
+  { num: '136',     label: 'within 0.20 s' },
   { num: '±0.010 s', label: 'average error, 10 best' },
 ];
 
