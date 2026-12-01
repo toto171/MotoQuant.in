@@ -147,7 +147,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Three reference baselines are locked: GSX-R 1000 K5 (10.0436 s), YZF-R1 4C8 (10.1092 s), and Hayabusa Gen1 (10.1100 s). Every code change must keep these to four decimals. They catch "improvements" that quietly broke the engine.',
+    text: 'Three reference baselines are locked: GSX-R 1000 K5 (10.1687 s), YZF-R1 4C8 (10.2077 s), and Hayabusa Gen1 (10.1824 s). Every code change must keep these to four decimals. They catch "improvements" that quietly broke the engine.',
   },
   {
     type: 'p',
@@ -281,9 +281,9 @@ export default function Page() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                ['GSX-R 1000 K5', '10.0436'],
-                ['YZF-R1 4C8', '10.1092'],
-                ['Hayabusa Gen1', '10.1100'],
+                ['GSX-R 1000 K5', '10.1687'],
+                ['YZF-R1 4C8', '10.2077'],
+                ['Hayabusa Gen1', '10.1824'],
               ].map(([bike, et]) => (
                 <div key={bike}>
                   <div className="flex items-end gap-1">

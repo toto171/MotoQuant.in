@@ -151,7 +151,7 @@ running it twice.
 
 ### T18: A catalog bike and a reference preset do not run in the same air
 `/api/simulate` with `bike_id=1` and `python -m motoquant.run sim --bike-id 1`
-answer about 0.1 s slower than the pinned 10.0436 s for the same K5. Nothing
+answer about 0.1 s slower than the pinned 10.1687 s for the same K5. Nothing
 is broken. A config loaded from the DB gets the default environment (Aamby
 Valley, 679 m, 22 °C; see the `motoquant/database/bridge.py` docstring),
 while `motoquant.gsxr1000_k5()` and the other two presets run at sea level,

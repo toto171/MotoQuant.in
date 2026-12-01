@@ -68,6 +68,6 @@ numbers in `SKILL.md`.
 | `CategoryProfile` | The knob set attached to a cluster: over-clutch factor, engine-decel limit, launch floor, grip scale. |
 | `mu_peak` | Peak tire friction coefficient. Rear tire only, because drive traction is rear physics. |
 | Pacejka B/C/D/E | Magic-formula tire coefficients; `D` is essentially peak grip. |
-| Pinned baselines | GSX-R 1000 K5 **10.0436 s**, YZF-R1 4C8 **10.1092 s**, Hayabusa Gen1 **10.1100 s**, bit-identical and CI-gated. Any change that moves them is a regression unless deliberately re-based with a full benchmark sweep. |
+| Pinned baselines | GSX-R 1000 K5 **10.1687 s**, YZF-R1 4C8 **10.2077 s**, Hayabusa Gen1 **10.1824 s**, bit-identical and CI-gated. Any change that moves them is a regression unless deliberately re-based with a full benchmark sweep. |
 | Surrogate | A trained numpy model that approximates the simulator for fast search inside the build optimizer. It is a *cache of the physics*, regenerated whenever the physics changes. |
 | Weighted benchmark sweep | The accuracy measurement: every catalog bike simulated against published real-world ETs, each weighted by source quality (instrumented 1.0 → derived 0.1). Current (2026-12-01, sourced gearing batch 7): **263 matched, weighted mean \|error\| 0.2436 s, bias -0.0483 s** (`reports/acc_final_2026_12_01_gearing_b7.json`). |

@@ -17,7 +17,7 @@ tiers, quotas or license keys, and none may come back
 Three reference bikes are pinned **bit-identical** and gated in CI:
 
 ```
-GSX-R 1000 K5 → 10.0436 s   YZF-R1 4C8 → 10.1092 s   Hayabusa Gen1 → 10.1100 s
+GSX-R 1000 K5 → 10.1687 s   YZF-R1 4C8 → 10.2077 s   Hayabusa Gen1 → 10.1824 s
 ```
 
 A change that moves any of them by even 1e-9 s is a regression, however

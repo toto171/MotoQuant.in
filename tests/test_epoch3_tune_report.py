@@ -7,12 +7,17 @@ code that is checked in.
   adds the per-cluster residual SD vs HEAD and the within-band counts;
 * the old-vs-new chain starts at the EXACT published 2026-08-08 metric
   (HEAD labels, legacy binding + weights: 276 / 0.2629 / +0.0073);
-* every tuned knob set in the report is exactly what
-  motoquant/category_profiles.py ships (wheelie_margin included), inside the
-  round-3 bounds, and launch_rpm_factor is set only by the families that may
-  set it ('margin+lr' under the 1-SE rule, 'grip+margin+lr' = gate escape);
-* the reference fit is the shipped reference profile and the references
-  simulate to the report's pinned ETs;
+* every tuned knob set in the report is inside the round-3 bounds, and
+  launch_rpm_factor is set only by the families that may set it ('margin+lr'
+  under the 1-SE rule, 'grip+margin+lr' = gate escape). What
+  motoquant/category_profiles.py ships is the report's knob set with the two
+  launch fits retired: the 2026-12 physics core
+  (reports/physics_core_2026_12.md) replaced wheelie_margin and
+  launch_rpm_factor with one universal launch control, so those two are the
+  neutral 1.0 / None in every profile and the report's values are history;
+* the reference profile ships the report's grip scale with the same two
+  knobs neutral, and the references simulate to the newest published
+  accuracy report;
 * the shipped set is the owner's choice for litre_sport_195p
   ('alt_litre195_margin', 2026-11-05): the gate records exactly the two
   accepted dry-mass inversions (HP4 Race, Panigale V4R) and no litre bike
@@ -63,9 +68,12 @@ ACCEPTED_INVERSIONS = {"Ducati Panigale V4R", "BMW HP4 Race"}
 #: reports/gearing_sourcing_2026_12.md.
 #: Kerb-weight batch 5 (2026-12-01) stored BMW's fully fuelled 171.4 kg for
 #: the HP4 Race, and at that mass it is monotone, so it leaves the list.
-CURRENT_INVERSIONS = (ACCEPTED_INVERSIONS - {"BMW HP4 Race"}) | {
+#: The 2026-12 physics core made the Panigale V4R and the Streetfighter V4
+#: monotone and added the Ninja ZX-10RR (-10 kg 0.7 ms slower); the Ninja H2R
+#: stays (10.3 ms). Sizes are bounded in tests/test_epoch3_tune_profiles.py.
+CURRENT_INVERSIONS = {
     "Kawasaki Ninja H2R",
-    "Ducati Streetfighter V4",
+    "Kawasaki Ninja ZX-10RR",
 }
 
 
@@ -133,6 +141,10 @@ def test_chain_starts_at_the_published_metric(report):
 RETUNED_2026_12 = {"sport_twin_600_1300", "other", "cruiser_1300p"}
 
 
+#: The launch fits the 2026-12 physics core retired, at their neutral values.
+RETIRED_LAUNCH_FITS = {"wheelie_margin": 1.0, "launch_rpm_factor": None}
+
+
 def test_report_knobs_are_the_shipped_knobs(report):
     clusters = report["tuning"]["clusters"]
     assert clusters
@@ -141,7 +153,8 @@ def test_report_knobs_are_the_shipped_knobs(report):
             continue
         prof = cp.get_profile(tag)
         assert prof.name == tag
-        assert {k: getattr(prof, k) for k in KNOBS} == rec["theta"], tag
+        want = {**rec["theta"], **RETIRED_LAUNCH_FITS}
+        assert {k: getattr(prof, k) for k in KNOBS} == want, tag
 
 
 def test_knobs_inside_the_round3_bounds(report):
@@ -161,21 +174,28 @@ def test_reference_fit_is_the_shipped_reference_profile(report):
     best = report["reference_fit"]["best"]
     prof = cp.get_profile(cp.CATEGORY_REFERENCE_LITRE_195P)
     assert prof.mu_peak_scale == best["mu_peak_scale"]
-    assert prof.wheelie_margin == best["wheelie_margin"]
+    # the fitted reference margin (0.72) is retired with the class fits
+    assert best["wheelie_margin"] == 0.72
+    assert prof.wheelie_margin == RETIRED_LAUNCH_FITS["wheelie_margin"]
     assert prof.launch_rpm_factor is None
     assert best["all_within_tol"] and best["order_ok"]
     assert all(v["monotone"] for v in best["mass_gate"].values())
 
 
 def test_references_simulate_to_the_report(report):
+    """The references simulate to the pins of the newest published accuracy
+    report. (This report's own reference ETs, 10.0436 / 10.1092 / 10.1100 s,
+    belong to the round-3 physics and are history since the 2026-12 physics
+    core.)"""
+    assert report["references"] == {"K5": 10.0436, "R1": 10.1092, "Hayabusa": 10.11}
+    final = json.loads(newest_acc_report(ROOT / "reports").read_text())
     for label, fn in (
         ("K5", gsxr1000_k5),
         ("R1", yzfr1_4c8),
         ("Hayabusa", hayabusa_gen1),
     ):
         r = engine_select.make_engine(fn()).run(max_time=26.0)
-        assert float(r.time_quarter) == report["references_full"][label]["et_s_full"]
-        assert round(float(r.time_quarter), 4) == report["references"][label]
+        assert round(float(r.time_quarter), 4) == final["references"][label]
 
 
 def test_report_gate(report):

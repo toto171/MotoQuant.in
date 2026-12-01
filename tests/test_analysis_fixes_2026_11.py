@@ -491,13 +491,20 @@ _CASES = [
 # 2026) removes the front/rear sprocket interplay the case needs, so these
 # tests pin that drivetrain: what they check is the optimizer's swap pass on
 # real parts, not the bike's current gearing.
+# The 2026-12 physics core (tyre slip raises engine speed at a given road
+# speed) moved the bike's best gearing, and on 16/45 the knapsack's own pick
+# became the optimum, so the case no longer reached the swap pass. A search
+# over nearby final drives on the new physics found the same interplay at
+# 16/43 with the same candidates and budget: the knapsack buys sprockets, the
+# gearing re-choice drops them, and only the swap pass spends the freed
+# budget on the fork kit (13.9583 s against 13.9662 s without it).
 _SWAP_CASE_DRIVETRAIN = {
     DUKE_390: {
         "primary_ratio": 2.2,
         "gear_ratios": [3.23, 2.153, 1.571, 1.272, 1.089, 0.927],
         "front_sprocket": 16,
-        "rear_sprocket": 45,
-        "final_drive_ratio": 2.8125,
+        "rear_sprocket": 43,
+        "final_drive_ratio": 2.6875,
     },
 }
 

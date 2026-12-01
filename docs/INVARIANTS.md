@@ -6,8 +6,8 @@ invariant on purpose, change its enforcement and this doc in the same PR.
 
 ## I1: Reference baselines are bit-identical
 
-**What.** `GSX-R 1000 K5 = 10.0436 s`, `YZF-R1 4C8 = 10.1092 s`,
-`Hayabusa Gen1 = 10.1100 s` (full precision in `scripts/check_baselines.py`).
+**What.** `GSX-R 1000 K5 = 10.1687 s`, `YZF-R1 4C8 = 10.2077 s`,
+`Hayabusa Gen1 = 10.1824 s` (full precision in `scripts/check_baselines.py`).
 A refactor must produce Δ = 0.0000. The deliberate 2026-10/11 accuracy epoch
 re-pinned them on 2026-11-05 (previous pins 9.9331 / 10.1436 / 10.3633;
 evidence in `reports/acc_final_2026_11_05.json`). Since that epoch, ET is

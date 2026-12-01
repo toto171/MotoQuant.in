@@ -17,6 +17,7 @@ from ..constants import (
     DEFAULT_TREAD_WIDTH_M,
     ROAD_THERMAL_EFFUSIVITY,
     TREAD_RUBBER_DENSITY_KGM3,
+    TYRE_RELAXATION_LENGTH_M,
 )
 from ..models import BikeConfig
 
@@ -47,6 +48,29 @@ def tread_heat_partition(thermal_conductivity: float, specific_heat: float) -> f
     return e_tread / (e_tread + ROAD_THERMAL_EFFUSIVITY)
 
 
+def magic_formula_peak_slip(B: float, C: float, E: float) -> float:
+    """Slip ratio at which the Magic Formula's longitudinal force peaks.
+
+    ``F = D sin(C atan(phi))`` with ``phi = B k - E (B k - atan(B k))`` peaks
+    where ``C atan(phi) = pi / 2``; bisection on ``u = B k`` (phi is monotone
+    in u for E < 1). A curve with ``C <= 1`` has no interior peak — it only
+    approaches its asymptote — so the conventional 0.15 stands in. The
+    result is rounded to 12 places so a last-bit difference between two
+    hosts' ``atan`` / ``tan`` cannot leak into the resolved config.
+    """
+    if not (C > 1.0) or not (B > 0.0) or not (E < 1.0):
+        return 0.15
+    phi_pk = math.tan(math.pi / (2.0 * C))
+    lo, hi = 0.0, 50.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if mid - E * (mid - math.atan(mid)) < phi_pk:
+            lo = mid
+        else:
+            hi = mid
+    return round(0.5 * (lo + hi) / B, 12)
+
+
 class TireModel:
     """Tire grip, thermal, and geometry model."""
 
@@ -65,6 +89,18 @@ class TireModel:
             * tire.rear_rolling_radius_m
             * tread_section_width_m(tire.rear_size)
         )
+        # Longitudinal slip on the rising branch of the Magic Formula
+        # (2026-12 physics core; see slip_at).
+        self.slip_peak = magic_formula_peak_slip(
+            tire.pacejka_B, tire.pacejka_C, tire.pacejka_E
+        )
+        bc = tire.pacejka_B * tire.pacejka_C
+        # Slip per unit of force utilisation at small slip: 1 / (B C), the
+        # inverse of the curve's initial stiffness. Never above the peak slip.
+        self.slip_lin = min(1.0 / bc, self.slip_peak) if bc > 0.0 else self.slip_peak
+        self.slip_span = self.slip_peak - self.slip_lin
+        # Distance rolled while the slip settles to a new force.
+        self.relaxation_length_m = TYRE_RELAXATION_LENGTH_M
 
     def friction_coeff(self, N_rear: float, T_tire: float, v: float) -> float:
         """
@@ -92,6 +128,26 @@ class TireModel:
         # Track prep
         mu_final = mu_pressure * self.mu_prep
         return mu_final
+
+    def slip_at(self, utilisation: float) -> float:
+        """Longitudinal slip ratio at which the tyre makes ``utilisation`` of
+        its peak force (0..1), on the rising branch of its Magic Formula
+        curve.
+
+        Closed form (no iteration, so the Rust core reproduces it bit for
+        bit): ``k = rho / (B C) + (k_peak - 1 / (B C)) s^3`` with
+        ``s = 1 - sqrt(1 - rho)``. It has the curve's exact initial
+        stiffness and its exact peak slip, and stays within 2 % of the
+        inverted Magic Formula in between (B 10, C 1.65, E -0.5: 0.0185 at
+        rho 0.3 against 0.0186; 0.0482 at 0.7 against 0.0491). At or past
+        the peak it returns the peak slip.
+        """
+        if utilisation >= 1.0:
+            return self.slip_peak
+        if utilisation <= 0.0:
+            return 0.0
+        s = 1.0 - math.sqrt(1.0 - utilisation)
+        return self.slip_lin * utilisation + self.slip_span * (s * s * s)
 
     def max_force(self, N_rear: float, T_tire: float, v: float) -> float:
         """Maximum longitudinal force the rear tire can deliver (N)."""

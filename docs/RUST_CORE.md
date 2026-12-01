@@ -383,7 +383,7 @@ libm).
 - `--build-arg MOTOQUANT_NATIVE=0` produces a pure-Python image.
 - Verified 2026-10-24 by building and booting both variants. `/api/health`
   reports `engine: native` and `engine: python`
-  (`fallback_reason: unavailable`) respectively, and K5 = 10.0436 s from both.
+  (`fallback_reason: unavailable`) respectively, and K5 = 10.1687 s from both.
 
 The browser needs a *resolved* config. Today the fixtures carry them. The
 production path is a server route that returns

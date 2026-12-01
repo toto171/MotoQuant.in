@@ -1604,24 +1604,26 @@ CORPUS = [
         move="slower",
     ),
     C("bullet at 15C", "bullet", "Bullet", env={"ambient_temp_c": 15.0}, move="faster"),
-    # Track prep adds grip, so it only moves the ET of a bike whose launch is
-    # traction-limited. With the 1-ft rollout timing and the October 2026
-    # launch calibration these two small singles are not (the prep reaches
-    # the tyre field, checked through env, and the ET moves by ~0.1 ms); the
-    # stock Gen2 Hayabusa row carries no prep and gains about a tenth.
+    # Track prep adds grip. Until the 2026-12 physics core that only moved
+    # the ET of a bike whose launch was traction-limited, and these two small
+    # singles are not (the ET moved by ~0.1 ms). The tyre now slips in
+    # proportion to how much of its grip it is using, so more grip means less
+    # slip loss on every bike: both gain about 0.01 s (measured 10.6 and
+    # 12.4 ms). The stock Gen2 Hayabusa row carries no prep and gains about a
+    # tenth.
     C(
         "pulsar ns200 with rubber buildup",
         "ns200",
         "NS 200",
         env={"track_prep": TRACK_RUBBER},
-        move="negligible",
+        move="faster",
     ),
     C(
         "apache rr 310 with vht",
         "rr310",
         "Apache RR 310",
         env={"track_prep": TRACK_VHT},
-        move="negligible",
+        move="faster",
     ),
     C(
         "hayabusa gen2 with rubber buildup",

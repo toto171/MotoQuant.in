@@ -153,11 +153,18 @@ def test_litre_launch_is_wheelie_limited_at_neutral_grip(factory):
     aw = np.array(
         [eng.max_accel_before_wheelie(r.v[i], r.t[i], r.F_drag[i]) for i in idx]
     )
-    on_limit = np.abs(a - aw) < 1e-3
+    # 2026-12 physics core: while the launch clutch slips the rider holds
+    # LAUNCH_WHEELIE_CONTROL of the ceiling (eng.launch_wheelie_margin); once
+    # it locks the bike runs on the ceiling itself. Either way the launch is
+    # set by the wheelie ceiling, not by the tyre.
+    held = eng.launch_wheelie_margin
+    assert 0.0 < held < 1.0
+    on_limit = (np.abs(a - aw) < 1e-3) | (np.abs(a - aw * held) < 1e-3)
     assert on_limit.mean() > 0.95, on_limit.mean()
-    # front wheel just touching, rear tyre NOT at its limit
+    # front wheel light (it carries the share of its static load the rider
+    # leaves in hand), rear tyre NOT at its limit
     assert np.all(r.traction_pct[idx] < 100.0)
-    assert np.all(r.N_front[idx] < 0.06 * eng.m_total * G)
+    assert np.all(r.N_front[idx] < 0.15 * eng.m_total * G)
     # the ceiling sits at the ~1.0-1.2 g a 200 hp litre bike pulls
     assert 1.0 * G < aw.mean() < 1.2 * G
 

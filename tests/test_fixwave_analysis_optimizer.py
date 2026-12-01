@@ -180,8 +180,10 @@ class TestForcedInductionSlot:
         boost_first = _full_et(repo, cfg, [143, 56])
         assert na_first == pytest.approx(boost_first, abs=1e-9)
         # The exhaust's gain survives on top of the nitrous in the boost-first
-        # order too (the old bridge made it dead: [143, 56] == [143]).
-        assert boost_first < _full_et(repo, cfg, [143]) - 0.02
+        # order too (the old bridge made it dead: [143, 56] == [143]). It is
+        # worth 0.019 s on the 2026-12 physics core, where tyre slip takes a
+        # share of every power gain.
+        assert boost_first < _full_et(repo, cfg, [143]) - 0.01
         assert res.optimized_et_s == pytest.approx(round(na_first, 4), abs=1e-4)
 
 

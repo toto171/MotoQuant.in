@@ -517,7 +517,7 @@ def _build_payload(n_parts: int) -> dict:
         "goal": "min_et",
         "budget_inr": 150000.0,
         "profile": "street_legal",
-        "base_et_s": 10.0436,
+        "base_et_s": 10.1687,
         "base_trap_kmh": 236.2,
         "optimized_et_s": 9.9,
         "optimized_trap_kmh": 240.1,

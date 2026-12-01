@@ -57,15 +57,15 @@ class TestReferenceBaselines(unittest.TestCase):
 
     def test_k5_unchanged(self):
         r = _run(gsxr1000_k5())
-        self.assertAlmostEqual(r.time_quarter, 10.0436, delta=0.02)
+        self.assertAlmostEqual(r.time_quarter, 10.1687, delta=0.02)
 
     def test_r1_unchanged(self):
         r = _run(yzfr1_4c8())
-        self.assertAlmostEqual(r.time_quarter, 10.1092, delta=0.02)
+        self.assertAlmostEqual(r.time_quarter, 10.2077, delta=0.02)
 
     def test_hayabusa_unchanged(self):
         r = _run(hayabusa_gen1())
-        self.assertAlmostEqual(r.time_quarter, 10.1100, delta=0.02)
+        self.assertAlmostEqual(r.time_quarter, 10.1824, delta=0.02)
 
 
 class TestClusterBiases(unittest.TestCase):

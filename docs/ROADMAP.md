@@ -53,7 +53,7 @@ limit. In order, the limits are:
   growing.
 - The next levers from the accuracy epoch (rollout timing, combined centre
   of mass in the wheelie limit, aero pitch moment, tyre heat balance; pins
-  10.0436 / 10.1092 / 10.1100). In the order of
+  10.1687 / 10.2077 / 10.1824). In the order of
   [reports/session_2026_11_05_handoff.md](../reports/session_2026_11_05_handoff.md):
   a launch model fitted to measured 60-ft times, per-source rollout
   evidence, the two-stroke power-curve ladder, and measured centre-of-mass

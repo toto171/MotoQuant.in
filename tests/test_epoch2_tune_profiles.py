@@ -165,7 +165,8 @@ def _monotone(cfg):
     [
         # the two bikes that are mass-inverted under NEUTRAL knobs (2nd-gear
         # wheelie threshold / traction). Round 3 selected sport_twin_600_1300
-        # over the gate-feasible points, so the 1199 Panigale is monotone.
+        # over the gate-feasible points, so the 1199 Panigale is monotone;
+        # it stays monotone on the 2026-12 physics core without that fit.
         # For litre_sport_195p the OWNER DECISION of 2026-11-05 shipped the
         # CV choice (wheelie_margin 0.69, 'alt_litre195_margin') over the
         # gate escape, ACCEPTING the HP4 Race inversion (-10 kg 9.8 ms
@@ -191,12 +192,15 @@ def test_selected_knobs_keep_bikes_mass_monotone(mfr, model, year):
 )
 def test_whole_catalog_mass_monotone():
     """scripts/check_mass_monotonicity.py's catalog probe (spec path, +-10 kg)
-    reports no inversions with the shipped knobs EXCEPT the one accepted with
-    the owner's litre_sport_195p choice of 2026-11-05 (Panigale V4R 2.5 ms;
+    reports no inversions with the shipped knobs EXCEPT the accepted ones of
+    the litre_sport_195p class. History: the owner's choice of 2026-11-05
+    accepted the Panigale V4R (2.5 ms) and the HP4 Race (9.8 ms;
     reports/acc_epoch3_2026_11_03.json
-    tuning.clusters.litre_sport_195p.owner_decision). The HP4 Race, accepted
-    then at 9.8 ms, is monotone since kerb-weight batch 5 stored BMW's fully
-    fuelled weight (2026-12-01)."""
+    tuning.clusters.litre_sport_195p.owner_decision); the HP4 Race became
+    monotone with kerb-weight batch 5 (2026-12-01), and sourced gearing
+    batch 3 added the Ninja H2R (8.7 ms) and the Streetfighter V4 (0.1 ms),
+    kept by the owner's apply-now decision
+    (reports/gearing_sourcing_2026_12.md)."""
     mono = _mono()
     rows = mono.probe_catalog(
         neutral=False, workers=1, with_fractions=False, probes=("dry",)
@@ -204,17 +208,18 @@ def test_whole_catalog_mass_monotone():
     summ = mono.summarize_catalog(rows)
     assert summ["errors"] == 0
     inverted = {r["name"] for r in rows if r.get("inversions")}
-    # Plus two from sourced gearing batch 3 (2026-12-01): on their
-    # manufacturer gearing the Ninja H2R (8.7 ms) and Streetfighter V4
-    # (0.1 ms) run slower at -10 kg with the litre_sport_195p knobs. Kept by
-    # the owner's apply-now decision, for the retune once all sourced
-    # gearing is in (reports/gearing_sourcing_2026_12.md).
+    # 2026-12 physics core (reports/physics_core_2026_12.md): the Panigale
+    # V4R and the Streetfighter V4 are monotone again, the Ninja H2R stays
+    # (-10 kg 10.3 ms slower) and the Ninja ZX-10RR joins it (-10 kg 0.7 ms
+    # slower). Both are wheelie-ceiling effects: the lighter bike's higher
+    # combined centre of gravity lowers its ceiling. Three inversions became
+    # two; their size is bounded in
+    # tests/test_epoch3_tune_profiles.py::test_litre195_accepted_mass_inversions_stay_small.
     assert inverted == {
-        "Ducati Panigale V4R",
         "Kawasaki Ninja H2R",
-        "Ducati Streetfighter V4",
+        "Kawasaki Ninja ZX-10RR",
     }, inverted
-    assert summ["inversions"] == 3
+    assert summ["inversions"] == 2
 
 
 @pytest.mark.parametrize(

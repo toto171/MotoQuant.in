@@ -59,8 +59,8 @@ weighted error from 0.25 s to 0.24 s
 Top speed is less accurate than quarter-mile time.
 
 Three reference bikes are pinned bit-identical and gated in CI:
-GSX-R 1000 K5 **10.0436 s**, YZF-R1 4C8 **10.1092 s** and Hayabusa Gen1
-**10.1100 s** at sea level ([docs/INVARIANTS.md](docs/INVARIANTS.md)).
+GSX-R 1000 K5 **10.1687 s**, YZF-R1 4C8 **10.2077 s** and Hayabusa Gen1
+**10.1824 s** at sea level ([docs/INVARIANTS.md](docs/INVARIANTS.md)).
 
 ## Quick start
 
@@ -82,7 +82,7 @@ One simulation from Python:
 import motoquant
 
 engine = motoquant.MotoQuantEngine(motoquant.gsxr1000_k5())
-print(f"{engine.run().time_quarter:.4f} s")  # 10.0436
+print(f"{engine.run().time_quarter:.4f} s")  # 10.1687
 ```
 
 The command line works on any catalog bike at any venue:

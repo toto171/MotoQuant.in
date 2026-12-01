@@ -212,7 +212,7 @@ network: handshake, `tools/list` schema validation, `tools/call` in local mode
 against a temp copy of `motoquant.db`, both `gearing_impact` paths (the HTTP
 one served by a loopback stub), and every malformed-input branch. The gearing
 test asserts that setup A at the K5's stock 17/42 reproduces the pinned
-`10.0436 s` baseline. That proves the sprocket override goes through the
+`10.1687 s` baseline. That proves the sprocket override goes through the
 production config builder, not a parallel implementation.
 
 ```bash
