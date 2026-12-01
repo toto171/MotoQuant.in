@@ -123,6 +123,12 @@ TAG_TO_CLUSTER = {
     "mid_twin_300_500": "mid-twin-300-500",
     "entry_200_300": "entry-200-300",
     "entry_150_200": "entry-150-200",
+    # 2026-12 split of "other" (mirrors sweep_with_clusters.TAG_TO_CLUSTER)
+    "adventure": "adventure",
+    "touring": "touring",
+    "cruiser_700_1300": "cruiser-700-1300",
+    "big_road_1100p": "big-road-1100+",
+    "commuter_sub150": "commuter-sub150",
     "other": "other",
     "unknown": "other",
 }
