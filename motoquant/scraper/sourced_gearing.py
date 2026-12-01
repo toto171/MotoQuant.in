@@ -419,6 +419,390 @@ SOURCED_GEARING: list[dict] = [
         "source": "Bajaj Pulsar 150/180 DTS-i Service Station Manual, doc 71110987 Rev 03 (2016)",
         "evidence": "oem_document",
     },
+    # --- Batch 2 (2026-12-01 research, each figure re-read by an independent
+    # checker on the cited page) ---
+    {
+        "bikes": [
+            ("Ducati", "Multistrada V4", 2021),
+        ],
+        "primary": 1.8,
+        "ratios": [3.0769, 2.25, 1.7895, 1.4762, 1.2609, 1.08],
+        "front": 16,
+        "rear": 42,
+        "source": "Ducati Multistrada V4 MY2024 engine/technical specifications page "
+        "(ducati.com): primary 1.8:1, 1=40/13 2=36/16 3=34/19 4=31/21 5=29/23 "
+        "6=27/25, sprockets z16/z42",
+        "url": "https://www.ducati.com/au/en/bikes/multistrada/multistrada-v4-2024/engine",
+        "evidence": "oem_document",
+        "note": "MY2024 page; 2021-2023 and 2025-2026 not separately read.",
+    },
+    {
+        "bikes": [
+            ("Ducati", "Monster 1200", 2014),
+        ],
+        "primary": 1.84,
+        "ratios": [2.4667, 1.7647, 1.35, 1.0909, 0.9583, 0.88],
+        "front": 15,
+        "rear": 41,
+        "source": "Ducati MY17 Monster technical specifications (EN), Monster 1200/1200 S/"
+        "1200 R: primary 1.84:1, 1=37/15 2=30/17 3=27/20 4=24/22 5=23/24 6=22/25, "
+        "sprockets Z15/Z41",
+        "url": "https://www.moto4.ru/downloads/my17_ducati_monster_tech_spec_en.pdf",
+        "evidence": "oem_document",
+        "note": "Ducati's spec sheet, dealer-hosted; MY17 from the file name. The "
+        "2014-2016 pre-Euro 4 Monster 1200 is not separately read.",
+    },
+    {
+        "bikes": [
+            ("Ducati", "Scrambler 1100", 2018),
+        ],
+        "primary": 1.85,
+        "ratios": [2.4667, 1.7647, 1.4, 1.1818, 1.0435, 0.9583],
+        "front": 15,
+        "rear": 39,
+        "source": "Ducati Scrambler 1100 / 1100 Special / 1100 Sport technical data "
+        "(Italian, 2018): primary 1,85:1, 1=37/15 2=30/17 3=28/20 4=26/22 5=24/23 "
+        "6=23/24, pignone 15, corona 39",
+        "url": "https://asset.moto.it/pricelist/moto/b50fc56dd836e0c344f8c46a6195c11b/"
+        "manuale_scrambler_1100_2018.pdf",
+        "evidence": "oem_document",
+        "note": "Ducati's technical-data text hosted by moto.it; the file names no "
+        "publisher, so manufacturer provenance is inferred from its content.",
+    },
+    {
+        "bikes": [
+            ("Ducati", "999", 2003),
+        ],
+        "primary": 1.8438,
+        "ratios": [2.4667, 1.7647, 1.4, 1.1818, 1.0435, 0.9583],
+        "front": 15,
+        "rear": 36,
+        "source": "Ducati Superbike 999/999S owner's manual 2004, technical data p.188: "
+        "primary 32/59, gears 15/37 17/30 20/28 22/26 23/24 24/23, final 15/36",
+        "url": "https://manualowl.com/am/Ducati/2004-Superbike%20999/Manual/10468?page=188",
+        "evidence": "oem_document",
+        "note": "MY2004 manual; 2003 and 2005-2006 not separately read.",
+    },
+    {
+        "bikes": [
+            ("Ducati", "1199 Panigale", 2012),
+        ],
+        "primary": 1.7667,
+        "ratios": [2.4667, 1.875, 1.5, 1.25, 1.0909, 0.9583],
+        "front": 15,
+        "rear": 39,
+        "source": "Ducati Superbike 1199 Panigale owner's manual 2014, technical data "
+        "p.288: primary 30/53, gears 15/37 16/30 18/27 20/25 22/24 24/23, final 15/39",
+        "url": "https://www.manualowl.com/am/Ducati/2014-Superbike%201199%20Panigale/"
+        "Manual/10291?page=288",
+        "evidence": "oem_document",
+        "note": "MY2014 manual; 2012-2013 not separately read.",
+    },
+    {
+        "bikes": [
+            ("MV Agusta", "Brutale 1000 RR", 2019),
+        ],
+        "primary": 1.7083,
+        "ratios": [2.6429, 2.0625, 1.7222, 1.5, 1.3182, 1.1905],
+        "front": 15,
+        "rear": 41,
+        "source": "MV Agusta Brutale 1000 RR technical specifications MY21/22 (dated "
+        "08/06/21): primary 48/82, gears 14/37 16/33 18/31 20/30 22/29 21/25, "
+        "final 15/41",
+        "url": "https://mvagusta.com/media/645757b2-f73e-4744-a86f-a66856965058/"
+        "Brutale_1000_RR_my22_en.pdf",
+        "evidence": "oem_document",
+        "note": "MY21/22 sheet; 2019-2020 and 2023-2024 not separately read.",
+    },
+    {
+        "bikes": [
+            ("Honda", "NT1100", 2022),
+        ],
+        "primary": 1.863,
+        "ratios": [2.562, 1.761, 1.375, 1.133, 0.972, 0.882],
+        "front": 16,
+        "rear": 40,
+        "source": "Honda Japan press release 2021-12-17, NT1100 (8BL-SC84) 主要諸元: "
+        "変速比 2.562/1.761/1.375/1.133/0.972/0.882, 減速比 1次/2次 1.863/2.500",
+        "url": "https://global.honda/jp/news/2021/2211217-nt1100.html",
+        "evidence": "oem_document",
+        "note": "Japan sells the NT1100 with DCT only, so these are the DCT figures. "
+        "Only the final ratio 2.500 is printed; 16/40 reproduces it.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CL250", 2023),
+        ],
+        "primary": 2.807,
+        "ratios": [3.416, 2.25, 1.65, 1.35, 1.166, 1.038],
+        "front": 14,
+        "rear": 37,
+        "source": "Honda Japan press releases, CL250 (8BK-MC57) 主要諸元, 2025-09-19 "
+        "(read by the checker) and 2023-03-16 (read by the researcher): 減速比 "
+        "2.807/2.642, 変速比 3.416/2.250/1.650/1.350/1.166/1.038",
+        "url": "https://global.honda/jp/news/2025/2250919-cl250.html",
+        "evidence": "two_sources",
+        "note": "Only the final ratio 2.642 is printed; 37/14 = 2.643 is the tooth pair "
+        "that truncates to it.",
+    },
+    {
+        "bikes": [
+            ("Kawasaki", "Ninja ZX-14R", 2012),
+        ],
+        "primary": 1.556,
+        "ratios": [2.611, 1.947, 1.545, 1.333, 1.154, 1.036],
+        "front": 17,
+        "rear": 42,
+        "source": "Kawasaki Ninja ZX-14R / ZX-14R ABS (ZX1400E/F) owner's manual, 2013: "
+        "primary 1.556 (84/54), gears 47/18 37/19 34/22 32/24 30/26 29/28, "
+        "final 2.471 (42/17)",
+        "url": "https://www.cyclechaos.com/images/1/19/"
+        "2013_Kawasaki_Ninja_ZX-14R_ABS_owners_manual.pdf",
+        "evidence": "oem_document",
+        "note": "Third-party copy of the Kawasaki manual; MY2013 of the generation "
+        "that started in 2012. Later years not separately read.",
+    },
+    {
+        "bikes": [
+            ("Kawasaki", "Z900RS", 2018),
+        ],
+        "primary": 1.627,
+        "ratios": [2.917, 2.059, 1.65, 1.409, 1.222, 0.967],
+        "front": 15,
+        "rear": 42,
+        "source": "Kawasaki Australia Z900RS spec sheet (ZR900CSFBN, MY2025): primary "
+        "1.627 (83/51), gears 35/12 35/17 33/20 31/22 33/27 29/30, final 2.800 (42/15)",
+        "url": "https://www.kawasaki.com.au/en-au/products/ProductSpecSheetPDF/2025-z900rs",
+        "evidence": "oem_document",
+        "note": "Later model year of the same ZR900C generation; 2018 not separately read.",
+    },
+    {
+        "bikes": [
+            ("Kawasaki", "Z H2", 2020),
+        ],
+        "primary": 1.48,
+        "ratios": [3.077, 2.471, 2.045, 1.727, 1.524, 1.348],
+        "front": 18,
+        "rear": 46,
+        "source": "Kawasaki Australia Z H2 spec sheet (ZR1000KSFAN, MY2025): primary "
+        "1.480 (74/50), gears 40/13 42/17 45/22 38/22 32/21 31/23, final 2.556 (46/18)",
+        "url": "https://www.kawasaki.com.au/en-au/products/ProductSpecSheetPDF/2025-z-h2",
+        "evidence": "oem_document",
+        "note": "Later model year of the single Z H2 generation; 2020 not separately read.",
+    },
+    {
+        "bikes": [
+            ("Kawasaki", "Z900", 2020),
+        ],
+        "primary": 1.627,
+        "ratios": [2.692, 2.059, 1.65, 1.409, 1.222, 1.034],
+        "front": 15,
+        "rear": 44,
+        "source": "Kawasaki Australia Z900 spec sheet (ZR900FRFBN, MY2024): primary "
+        "1.627 (83/51), gears 35/13 35/17 33/20 31/22 33/27 30/29, final 2.933 (44/15)",
+        "url": "https://www.kawasaki.com.au/en-au/products/ProductSpecSheetPDF/2024-z900",
+        "evidence": "oem_document",
+        "note": "MY2024 of the 2020-2024 generation; 2020 not separately read.",
+    },
+    {
+        "bikes": [
+            ("Yamaha", "VMAX 1700", 2009),
+        ],
+        "primary": 1.508,
+        "ratios": [2.375, 1.81, 1.4, 1.115, 0.935],
+        "front": 0,
+        "rear": 0,
+        "final_ratio": 3.082,
+        "source": "Yamaha Motor Japan press releases, VMAX (EBL-RP22J) 2009-03-10 and "
+        "2011-06-09: 1次/2次減速比 1.508/3.082, 変速比 2.375/1.810/1.400/1.115/0.935",
+        "url": "https://global.yamaha-motor.com/jp/news/2009/0310/vmax.html",
+        "evidence": "two_sources",
+        "note": "Shaft drive: 3.082 is the printed secondary (middle gear and bevel "
+        "combined). Japanese-market model of the same generation.",
+    },
+    {
+        "bikes": [
+            ("Yamaha", "MT-10", 2016),
+        ],
+        "primary": 1.634,
+        "ratios": [2.6, 2.176, 1.842, 1.578, 1.38, 1.25],
+        "front": 16,
+        "rear": 43,
+        "source": "Yamaha Motor Japan press release 2017-03-10, MT-10 / MT-10 SP "
+        "(2BL-RN50J): 1次/2次減速比 1.634 (67/41) / 2.687 (43/16), 変速比 "
+        "2.600/2.176/1.842/1.578/1.380/1.250",
+        "url": "https://global.yamaha-motor.com/jp/news/2017/0310/mt-10.html",
+        "evidence": "oem_document",
+        "note": "Japanese release of the first generation (sold in Europe from 2016).",
+    },
+    {
+        "bikes": [
+            ("Yamaha", "FZ1 Fazer", 2006),
+        ],
+        "primary": 1.512,
+        "ratios": [2.533, 2.063, 1.762, 1.522, 1.35, 1.208],
+        "front": 17,
+        "rear": 45,
+        "source": "Yamaha FZ1-S Fazer owner's manual (2006/2007), specifications "
+        "pp.89-90: primary 65/43, secondary 45/17, gears 38/15 33/16 37/21 35/23 "
+        "27/20 29/24",
+        "url": "https://www.manualslib.com/manual/1161587/Yamaha-Fz1-S.html?page=89",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [
+            ("Yamaha", "FZ6 Fazer", 2004),
+        ],
+        "primary": 1.955,
+        "ratios": [2.846, 1.947, 1.556, 1.333, 1.19, 1.083],
+        "front": 16,
+        "rear": 46,
+        "source": "Yamaha Fazer FZ6-SHG / FZ6-SAHG owner's manual, specifications "
+        "pp.92-93: primary 86/44, secondary 46/16, gears 37/13 37/19 28/18 32/24 "
+        "25/21 26/24",
+        "url": "https://www.manualslib.com/manual/611183/Yamaha-Fz6-Shg.html?page=92",
+        "evidence": "oem_document",
+        "note": "2007-on S2 manual of the 2004-2009 generation; the 2004 manual was "
+        "not read.",
+    },
+    {
+        "bikes": [
+            ("Yamaha", "MT-07", 2018),
+        ],
+        "primary": 1.925,
+        "ratios": [2.846, 2.125, 1.631, 1.3, 1.09, 0.964],
+        "front": 16,
+        "rear": 43,
+        "source": "Yamaha Motor Japan press release 2018-03-09, MT-07 ABS (2BL-RM19J): "
+        "1次/2次減速比 1.925 (77/40) / 2.687 (43/16), 変速比 "
+        "2.846/2.125/1.631/1.300/1.090/0.964",
+        "url": "https://global.yamaha-motor.com/jp/news/2018/0309/mt-07.html",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [
+            ("Yamaha", "YZF-R7", 2022),
+        ],
+        "primary": 1.925,
+        "ratios": [2.846, 2.125, 1.631, 1.3, 1.09, 0.964],
+        "front": 16,
+        "rear": 42,
+        "source": "Yamaha Motor Japan press release 2021-12-16, YZF-R7 ABS (8BL-RM39J): "
+        "1次/2次減速比 1.925 (77/40) / 2.625 (42/16), 変速比 "
+        "2.846/2.125/1.631/1.300/1.090/0.964",
+        "url": "https://global.yamaha-motor.com/jp/news/2021/1216/yzf-r7.html",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [
+            ("Honda", "CRF1100L Africa Twin", 2020),
+            ("Honda", "CRF1100L Africa Twin Adventure Sports", 2020),
+            ("Honda", "Rebel 1100", 2021),
+        ],
+        "primary": 1.717,
+        "ratios": [2.866, 1.888, 1.48, 1.23, 1.064, 0.972],
+        "front": 16,
+        "rear": 42,
+        "source": "Honda Japan press releases, CRF1100L Africa Twin / Adventure Sports "
+        "(2BL-SD10) 2019-10-23 and Rebel 1100 (8BL-SC83) 2020-12-18: manual gearbox "
+        "変速比 2.866/1.888/1.480/1.230/1.064/0.972, 減速比 1.717/2.625",
+        "url": "https://global.honda/jp/news/2019/2191023-crf1100l.html",
+        "evidence": "two_sources",
+        "note": "Manual-gearbox figures (DCT differs). Only the final ratio 2.625 is "
+        "printed; 16/42 reproduces it.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CBR1000RR-R Fireblade SP", 2020),
+        ],
+        "primary": 1.63,
+        "ratios": [2.615, 2.058, 1.7, 1.478, 1.333, 1.214],
+        "front": 16,
+        "rear": 40,
+        "source": "Honda Japan press release 2022-02-25, CBR1000RR-R FIREBLADE / SP "
+        "(8BL-SC82): 変速比 2.615/2.058/1.700/1.478/1.333/1.214, 1次減速比 1.630; it "
+        "states the rear sprocket grew from the previous model's 40 teeth to 43 "
+        "(final 2.687 = 43/16), so the 2020-21 final is 40/16 = 2.500",
+        "url": "https://global.honda/jp/news/2022/2220225-cbr1000rr-r.html",
+        "evidence": "oem_document",
+        "note": "Figures for year_from 2020; the 2022-2023 years of this catalog key "
+        "run 16/43. The 2020 release itself was not re-read.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CBR1000RR-R Fireblade SP", 2024),
+        ],
+        "primary": 1.687,
+        "ratios": [2.461, 1.947, 1.65, 1.454, 1.291, 1.16],
+        "front": 16,
+        "rear": 44,
+        "source": "Honda Japan press release 2024-02-22, CBR1000RR-R FIREBLADE / SP "
+        "(8BL-SC82): 変速比 2.461/1.947/1.650/1.454/1.291/1.160, 減速比 1.687/2.750",
+        "url": "https://global.honda/jp/news/2024/2240222-cbr1000rrr.html",
+        "evidence": "oem_document",
+        "note": "Only the final ratio 2.750 is printed; 16/44 reproduces it.",
+    },
+    {
+        "bikes": [
+            ("Suzuki", "GSX1400 (2001-2008)", 2001),
+        ],
+        "primary": 1.509,
+        "ratios": [2.916, 1.937, 1.526, 1.285, 1.136, 1.0],
+        "front": 18,
+        "rear": 41,
+        "source": "Suzuki Digital Library spec sheet, GSX1400 (BC-GY71A), every year "
+        "2001-2009: 一次減速比 1.509, 変速比 2.916/1.937/1.526/1.285/1.136/1.000, "
+        "二次減速比 2.277",
+        "url": "https://www.suzuki.co.jp/suzuki_digital_library/pdf/2_moto/ss4/028.pdf",
+        "evidence": "oem_document",
+        "note": "Japanese domestic sheet. No teeth printed: 41/18 = 2.2778 is the pair "
+        "Suzuki truncates to 2.277.",
+    },
+    {
+        "bikes": [
+            ("KTM", "890 Duke R", 2020),
+        ],
+        "primary": 1.9231,
+        "ratios": [2.8462, 2.0, 1.55, 1.2727, 1.0833, 0.9565],
+        "front": 16,
+        "rear": 41,
+        "source": "KTM 890 DUKE R owner's manual, technical data pp.127/131: primary "
+        "39:75, gears 13:37 17:34 20:31 22:28 24:26 23:22, secondary 16:41",
+        "url": "https://www.manualslib.com/manual/3105336/Ktm-890-Duke-R.html?page=127",
+        "evidence": "oem_document",
+        "note": "Manual of the same generation (researcher dates it MY2022); 2020 not "
+        "separately read.",
+    },
+    {
+        "bikes": [
+            ("Husqvarna", "701 Supermoto", 2016),
+        ],
+        "primary": 2.1944,
+        "ratios": [2.5, 1.75, 1.3333, 1.0952, 0.9565, 0.8696],
+        "front": 16,
+        "rear": 42,
+        "source": "Husqvarna 701 Supermoto 2016 owner's manual, technical data: primary "
+        "36:79, gears 14:35 16:28 21:28 21:23 23:22 23:20, secondary 16:42",
+        "url": "https://manualslib.com/manual/1459618/Husqvarna-701-Supermoto-2016.html"
+        "?page=188",
+        "evidence": "oem_document",
+        "note": "MY2016 (catalog year_from); 2017-2023 not separately read.",
+    },
+    {
+        "bikes": [
+            ("MV Agusta", "Brutale 1000 RR Assen", 2024),
+        ],
+        "primary": 1.7083,
+        "ratios": [2.6429, 2.0625, 1.7222, 1.5, 1.3182, 1.1905],
+        "front": 15,
+        "rear": 41,
+        "source": "MV Agusta Brutale 1000 RR Assen technical specifications (MY 24 - "
+        "17/09/24): primary 48/82, gears 14/37 16/33 18/31 20/30 22/29 21/25, "
+        "final 15/41",
+        "url": "https://mvagusta.com/media/723c92eb-3cb7-4cd7-9ee9-2fc44c7e5504/"
+        "Brutale_1000_RR_Assen_my24_en.pdf",
+        "evidence": "oem_document",
+    },
 ]
 
 

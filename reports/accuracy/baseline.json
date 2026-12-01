@@ -3,9 +3,9 @@
   "adventure": {
    "label": "Adventure (700cc+)",
    "n": 17,
-   "trap_w_mean_abs_kmh": 11.66,
-   "w_bias": -0.4839,
-   "w_mean_abs": 0.5502,
+   "trap_w_mean_abs_kmh": 11.47,
+   "w_bias": -0.4373,
+   "w_mean_abs": 0.5036,
    "w_sum": 6.1
   },
   "big-road-1100+": {
@@ -28,16 +28,16 @@
    "label": "Cruiser (1300cc+)",
    "n": 4,
    "trap_w_mean_abs_kmh": 6.66,
-   "w_bias": -0.0697,
-   "w_mean_abs": 0.183,
+   "w_bias": -0.0595,
+   "w_mean_abs": 0.1735,
    "w_sum": 2.8
   },
   "cruiser-700-1300": {
    "label": "Cruiser (700-1300cc)",
    "n": 9,
-   "trap_w_mean_abs_kmh": 5.02,
-   "w_bias": -0.0608,
-   "w_mean_abs": 0.268,
+   "trap_w_mean_abs_kmh": 5.23,
+   "w_bias": -0.0468,
+   "w_mean_abs": 0.282,
    "w_sum": 6.9
   },
   "entry-150-200": {
@@ -59,17 +59,17 @@
   "litre-sport-195+": {
    "label": "Litre hyper-sport (195 hp+)",
    "n": 28,
-   "trap_w_mean_abs_kmh": 7.71,
-   "w_bias": -0.0243,
-   "w_mean_abs": 0.1646,
+   "trap_w_mean_abs_kmh": 7.93,
+   "w_bias": -0.0264,
+   "w_mean_abs": 0.1721,
    "w_sum": 20.7
   },
   "litre-sport-600-1000": {
    "label": "600-1000 sport (I4/triple)",
    "n": 76,
-   "trap_w_mean_abs_kmh": 5.09,
-   "w_bias": -0.0193,
-   "w_mean_abs": 0.1454,
+   "trap_w_mean_abs_kmh": 5.03,
+   "w_bias": -0.0183,
+   "w_mean_abs": 0.1462,
    "w_sum": 64.6
   },
   "mid-twin-300-500": {
@@ -92,8 +92,8 @@
    "label": "Singles (300-500cc)",
    "n": 17,
    "trap_w_mean_abs_kmh": 3.28,
-   "w_bias": -0.2917,
-   "w_mean_abs": 0.5823,
+   "w_bias": -0.299,
+   "w_mean_abs": 0.5896,
    "w_sum": 6.8
   },
   "small-i4-screamer": {
@@ -107,9 +107,9 @@
   "sport-twin-600-1300": {
    "label": "Sport twins (600-1300cc)",
    "n": 44,
-   "trap_w_mean_abs_kmh": 6.71,
-   "w_bias": 0.0329,
-   "w_mean_abs": 0.1992,
+   "trap_w_mean_abs_kmh": 6.75,
+   "w_bias": 0.037,
+   "w_mean_abs": 0.1901,
    "w_sum": 34.4
   },
   "touring": {
@@ -137,11 +137,11 @@
  "overall": {
   "n": 263,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 6.06,
-  "w_bias": -0.0401,
-  "w_mean_abs": 0.2425,
+  "trap_w_mean_abs_kmh": 6.07,
+  "w_bias": -0.0373,
+  "w_mean_abs": 0.241,
   "w_sum": 182.8,
-  "within_0_10": 78,
+  "within_0_10": 79,
   "within_0_20": 136
  },
  "references": {

@@ -9,6 +9,16 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — real gearing from manufacturer documents, batch 2 (2026-12-01)
+- 25 more entries (29 bikes) in `motoquant/scraper/sourced_gearing.py`:
+  Ducati, MV Agusta, Honda, Kawasaki, Yamaha, Suzuki, KTM and Husqvarna
+  litre and mid bikes, each figure re-read on its cited page by an
+  independent checker. Shaft-drive entries (VMAX 1700) carry the printed
+  final reduction as `final_ratio`; `tests/test_sourced_gearing.py` checks
+  them. Weighted ET error 0.2425 → 0.2410 s; the 700–1300 cc cruiser class
+  moves 0.268 → 0.282 s (Rebel 1100), recorded under the owner's
+  apply-now decision. Plausibility gate 140 → 135 flagged. Surrogate v2.11.
+
 ### Changed — real gearing from manufacturer documents, batch 1 (2026-12-01)
 - New `motoquant/scraper/sourced_gearing.py`: gearing read from owner's and
   service manuals, spec sheets and press releases, each entry citing its
