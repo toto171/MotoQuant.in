@@ -322,9 +322,10 @@ def write_report(
         f"- Skipped or invalid: **{len(skipped)}**",
         f"- Fetch stats: {fetcher.stats}",
         "",
-        "> Every accepted spec passed the automated intake review "
-        "(motoquant/scraper/intake_review.py); its rule-based fixes are already "
-        "applied to the exported JSON. Import with:",
+        "> Scraped specs are **UNVERIFIED** by any person. Every accepted spec "
+        "passed the automated intake review (motoquant/scraper/intake_review.py), "
+        "and its rule-based fixes are already applied to the exported JSON. "
+        "Import with:",
         f"> `python -m motoquant.run --db /tmp/scrape-check.db import "
         f"--spec-json {out_json} --dry-run`",
         "",
