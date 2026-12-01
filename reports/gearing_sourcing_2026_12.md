@@ -87,3 +87,50 @@ bike runs; the sim gives about 18 s.
 ## Later batches
 
 Added below as each brand batch lands.
+
+### Batch 2: 29 larger bikes (1 December 2026)
+
+Research covered every catalog bike without sourced gearing in 19 brand
+groups; it found documents for 42 gearboxes. Each entry was then re-read on
+its cited page by a second, independent checker before it could land. The
+web-fetch limit (about 100 page reads an hour, shared) stopped part of that
+checking, so batch 2 applies the 25 entries (29 bikes) whose figures the
+checker found printed on the page, and the rest wait for a second round.
+
+Applied: Ducati Multistrada V4, Monster 1200, Scrambler 1100, 999, 1199
+Panigale; MV Agusta Brutale 1000 RR and RR Assen; Honda NT1100, CL250,
+CRF1100L Africa Twin and Adventure Sports, Rebel 1100, CBR1000RR-R Fireblade
+SP (2020 and 2024); Kawasaki Ninja ZX-14R, Z900, Z900RS, Z H2; Yamaha VMAX
+1700 (shaft: the printed 3.082 secondary), MT-10, FZ1 Fazer, FZ6 Fazer,
+MT-07, YZF-R7; Suzuki GSX1400; KTM 890 Duke R; Husqvarna 701 Supermoto.
+Sources: Honda and Yamaha Japan press releases, Kawasaki Australia spec
+sheets, Suzuki's digital library, Ducati, KTM, Husqvarna and Yamaha owner's
+manuals, MV Agusta spec sheets.
+
+Weighted ET error 0.2425 → 0.2410 s (bias −0.040 → −0.037 s). The gearing
+plausibility gate clears 5 more bikes (140 → 135 flagged).
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Ducati Multistrada V4 | 1.0 | −0.52 | −0.29 |
+| Ducati 1199 Panigale | 1.0 | −0.21 | −0.09 |
+| KTM 890 Duke R | 1.0 | −0.15 | −0.07 |
+| Yamaha MT-07 | 1.0 | +0.09 | +0.04 |
+| Honda Rebel 1100 | 1.0 | +0.08 | +0.18 |
+| Honda CBR1000RR-R Fireblade SP (2020) | 0.7 | −0.11 | −0.25 |
+| Kawasaki Z H2 | 0.7 | +0.26 | +0.34 |
+| Honda Africa Twin / Adventure Sports | 0.3 | −1.03 / −1.06 | −0.94 / −0.99 |
+| Husqvarna 701 Supermoto | 0.5 | −0.98 | −1.08 |
+
+The adventure class moves from 0.550 to 0.504 s (Multistrada V4 and Africa
+Twin on their real gearing) but still runs about 0.44 s quick: a launch or
+mass issue for the retune, not gearing. The Rebel 1100 moves the 700–1300 cc
+cruiser class from 0.268 to 0.282 s, recorded under the owner's
+apply-now decision.
+
+Still waiting for a second check (fetch limit): Streetfighter V4/V4S,
+Panigale V4, 1098, ZZR1400, ZX-12R, Z900 (2025), Ninja 1100SX, Ninja H2R,
+Versys 650, ZX-6R (2024), MT-01, FJR1300, YZF-R1 (2009, 2015), MT-09 family,
+XSR700, CBR650R family, GSF1250 Bandit, MV Superveloce/F4. Not applied: KTM
+1190 RC8 R (only a 2014 manual, the catalog bike is 2009–2013) and the
+FJR1300 (the catalog lists 6 gears; the 2013 model is a 5-speed).

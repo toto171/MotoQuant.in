@@ -73,7 +73,9 @@ def test_gearing_corrections_reach_the_config(model):
 @pytest.mark.parametrize("model", sorted(PRIMARY_ONLY))
 def test_primary_no_longer_the_tier2_default(model):
     d = spec_to_bike_config(_spec(model)).drivetrain
-    assert d.primary_ratio == pytest.approx(PRIMARY_ONLY[model])
+    # Sourced gearing (Dec 2026) carries the manual's tooth pair to 4 places:
+    # the 701 Supermoto's 79/36 is 2.1944 against this list's 2.194.
+    assert d.primary_ratio == pytest.approx(PRIMARY_ONLY[model], abs=5e-4)
 
 
 @pytest.mark.parametrize(

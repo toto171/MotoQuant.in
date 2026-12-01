@@ -38,6 +38,14 @@ for _s in ALL_KNOWN_BIKES:
         _s
     )
 
+
+def _final(entry: dict) -> float:
+    """Final reduction: the printed shaft ratio, else rear/front teeth."""
+    if entry["front"] == 0:
+        return entry["final_ratio"]
+    return entry["rear"] / entry["front"]
+
+
 _ENTRY_IDS = [
     f"{e['bikes'][0][0]} {e['bikes'][0][1]} {e['bikes'][0][2]}" for e in SOURCED_GEARING
 ]
@@ -58,12 +66,18 @@ def test_entry_is_physically_sane_and_cited(entry):
     assert 1.4 <= ratios[0] <= 4.5
     assert 0.6 <= ratios[-1] <= 1.6
     assert 1.0 <= entry["primary"] <= 4.5
-    assert 10 <= entry["front"] <= 25
-    assert 30 <= entry["rear"] <= 60
-    # Overall reduction in top gear: every road bike sits between ~3.5
-    # (litre superbike) and ~11 (100 cc commuter).
-    top = entry["primary"] * ratios[-1] * entry["rear"] / entry["front"]
-    assert 3.5 <= top <= 11.5, f"top-gear overall reduction {top:.2f}"
+    if entry["front"] == 0:
+        # Shaft drive: no teeth, the document's final reduction instead.
+        assert entry["rear"] == 0
+        assert 2.0 <= entry["final_ratio"] <= 4.0
+    else:
+        assert 10 <= entry["front"] <= 25
+        assert 30 <= entry["rear"] <= 60
+    # Overall reduction in top gear: every road bike sits between ~3.4
+    # (Suzuki GSX1400, a tall-geared torque bike: 1.509 x 1.000 x 2.277) and
+    # ~11 (100 cc commuter).
+    top = entry["primary"] * ratios[-1] * _final(entry)
+    assert 3.3 <= top <= 11.5, f"top-gear overall reduction {top:.2f}"
     assert entry["source"].strip()
     assert entry["evidence"] in EVIDENCE
 
@@ -91,9 +105,7 @@ def test_production_path_uses_sourced_gearing():
                 entry["front"],
                 entry["rear"],
             )
-            assert dt.final_drive_ratio == pytest.approx(
-                entry["rear"] / entry["front"], abs=1e-12
-            )
+            assert dt.final_drive_ratio == pytest.approx(_final(entry), abs=1e-12)
             n += 1
     assert n == sum(len(e["bikes"]) for e in SOURCED_GEARING)
 
