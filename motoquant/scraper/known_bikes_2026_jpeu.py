@@ -189,8 +189,8 @@ YAMAHA_VMAX_1200_1985 = spec_from_dict(
 #     2.105 / 1.761 / 1.521 / 1.347 / 1.208 (6th = 29/24), stock final
 #     16T/43T (= 2.687)
 #   - Only wet mass is published by Suzuki; dry_mass_kg deliberately omitted
-#     so the importer's documented wet-25 kg conversion applies (162 kg —
-#     consistent with the catalogue's 2008-2010 entry at 162 kg dry).
+#     so the importer derives dry as wet less its fluid payload (~166 kg;
+#     the catalogue's 2008-2010 entry is 162 kg dry).
 SUZUKI_GSXR600_L1_2011 = spec_from_dict(
     {
         "manufacturer": "Suzuki",
@@ -219,7 +219,7 @@ SUZUKI_GSXR600_L1_2011 = spec_from_dict(
         "rear_sprocket": 43,
         "chain_pitch": "520",
         "wet_mass_kg": 187.0,  # Suzuki kerb figure — dry omitted on
-        # purpose (importer converts wet-25)
+        # purpose (importer derives dry from wet)
         "wheelbase_mm": 1385.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -277,9 +277,9 @@ SUZUKI_GSXR750_L1_2011 = spec_from_dict(
         "rear_sprocket": 45,
         "chain_pitch": "525",  # RK525ROZ5Y OEM
         "wet_mass_kg": 190.0,  # Suzuki kerb figure — dry omitted
-        # (importer wet-25 → 165 kg, in line
-        # with the 163 kg dry of the catalogue
-        # 2008-2010 GSX-R 750)
+        # (importer derives dry ≈ 167 kg, in
+        # line with the 163 kg dry of the
+        # catalogue 2008-2010 GSX-R 750)
         "wheelbase_mm": 1390.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -478,8 +478,8 @@ TRIUMPH_SPEED_TRIPLE_1050_2005 = spec_from_dict(
 #     135 PS (133 bhp) top end, 111 Nm @ 7,750 rpm, 214 kg fully fuelled
 #   - autoevolution Speed Triple (2011-2012): wheelbase 1,435 mm
 #   - motorcyclespecs 2011: rear tire 190/55ZR17 (up from 180/55 on gen 1)
-#   - Only wet mass published → dry omitted (importer wet-25 → 189 kg,
-#     matching Triumph's gen-1 dry figure — sanity-consistent)
+#   - Only wet mass published → dry omitted (importer derives dry from wet,
+#     close to Triumph's gen-1 dry figure — sanity-consistent)
 #   - gear cassette unverified → gear_ratios/sprockets OMITTED (same Tier-1
 #     "speed triple" lookup as gen 1).
 TRIUMPH_SPEED_TRIPLE_1050_2011 = spec_from_dict(
