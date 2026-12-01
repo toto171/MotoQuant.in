@@ -51,7 +51,7 @@ requests>=2.32.4,<3
 # Soft-dep: motoquant.observability.init_sentry() no-ops if SENTRY_DSN env
 # var is not set. Enable on Render by setting SENTRY_DSN to your project's
 # DSN URL (https://...sentry.io/...).
-# Floor 2.11.0: CVE-2024-40647 (env-var exposure, fixed 2.8.0) + the
-# `disabled_integrations` init kwarg used by motoquant/observability.py
-# (added in 2.11.0).
-sentry-sdk[fastapi]>=2.11.0,<3
+# Floor 3.0.0: observability.py uses the 3.x options (`data_collection`
+# in place of send_default_pii, `before_send_span` for streamed spans), which
+# 2.x does not accept. (3.x also covers CVE-2024-40647, fixed in 2.8.0.)
+sentry-sdk[fastapi]>=3.0.0,<4
