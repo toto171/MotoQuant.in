@@ -17,10 +17,11 @@
 
 import Link from 'next/link';
 import {
-  Gauge, Wrench, Settings2, GitCompare, GitFork, Github, PlusCircle, Flag, BookOpen,
+  Gauge, Wrench, Settings2, GitCompare, GitFork, PlusCircle, Flag, BookOpen,
 } from 'lucide-react';
 
 import SiteNav from '../components/SiteNav';
+import Github from '../components/GithubIcon';
 import SiteFooter from '../components/SiteFooter';
 import SimulatorWidget from '../components/SimulatorWidget';
 import StructuredData, { FAQ_ITEMS, faqSchema, SITE_URL, OG_IMAGE } from './StructuredData';

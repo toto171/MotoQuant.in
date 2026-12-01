@@ -230,7 +230,7 @@ def _effective_hops(peer: str | None, has_xff: bool = False) -> int:
 
 
 #: Shared secret between the website's proxy and the API. When it is set on
-#: both sides, the site's /api middleware (web/middleware.js) sends the
+#: both sides, the site's /api middleware (web/proxy.js) sends the
 #: visitor's IP in PROXY_CLIENT_IP_HEADER together with the secret in
 #: PROXY_AUTH_HEADER. Without it every visitor who reaches the API through the
 #: site appears as one of Vercel's egress addresses and shares their rate-limit

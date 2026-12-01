@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import {
   Gauge, Wrench, Flag, GitCompareArrows, CloudSun, Upload, MessageSquare,
-  Share2, Code2, Github, ArrowRight,
+  Share2, Code2, ArrowRight,
 } from 'lucide-react';
 import SiteNav from '../../components/SiteNav';
+import Github from '../../components/GithubIcon';
 import SiteFooter from '../../components/SiteFooter';
 import PageHeader from '../../components/PageHeader';
 import Term from '../../components/Term';
