@@ -30,7 +30,7 @@ export default function ValidationPage() {
         <PageHero
           kicker="Accuracy"
           title="How accurate is the simulator?"
-          sub={`We compare it with 250 published timeslips from Cycle World, Sport Rider, MCN and MotoStatz (${accuracyData.n_matched} bike-to-timeslip matches). On average it is within about a quarter of a second, and neither systematically quick nor slow.`}
+          sub={`We compare it with 249 published timeslips from Cycle World, Sport Rider, MCN and MotoStatz (${accuracyData.n_matched} bike-to-timeslip matches). On average it is within about a quarter of a second, and neither systematically quick nor slow.`}
         >
           <p className="max-w-2xl rounded-xl border border-accent/25 bg-accent/5 px-4 py-3 text-base leading-relaxed text-white/85">
             Each dot below is one real run plotted against MotoQuant&apos;s prediction. A dot on the diagonal line is a

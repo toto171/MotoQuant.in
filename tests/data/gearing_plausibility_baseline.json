@@ -269,17 +269,9 @@
    139.975,
    3
   ],
-  "Bajaj|Pulsar NS250|2024-2026": [
-   154.472,
-   4
-  ],
   "Bajaj|Pulsar NS400Z|2024-2026": [
    163.856,
    3
-  ],
-  "Bajaj|Pulsar P125|2024-2026": [
-   118.849,
-   2
   ],
   "Bajaj|Pulsar P150|2023-2024": [
    136.289,
@@ -569,20 +561,12 @@
    114.435,
    3
   ],
-  "Hero|Hunk 160R|2022-2026": [
-   128.775,
-   2
-  ],
   "Hero|Karizma R|2003-2014": [
    131.761,
    3
   ],
   "Hero|Karizma XMR 210|2023-2026": [
    164.537,
-   4
-  ],
-  "Hero|Karizma XMR 250|2024-2025": [
-   171.001,
    4
   ],
   "Hero|Mavrick 440|2024-2026": [
@@ -1653,10 +1637,6 @@
    299.006,
    6
   ],
-  "Suzuki|Intruder 250|2018-2022": [
-   137.949,
-   3
-  ],
   "Suzuki|Katana|2019-2024": [
    258.588,
    6
@@ -1713,9 +1693,9 @@
    131.055,
    5
   ],
-  "TVS|Apache RTR 165 RP|2024-2026": [
-   138.527,
-   3
+  "TVS|Apache RTR 165 RP|2021-2022": [
+   139.741,
+   2
   ],
   "TVS|Apache RTR 180|2009-2024": [
    135.869,
@@ -1724,10 +1704,6 @@
   "TVS|Apache RTR 200 4V|2016-2024": [
    124.779,
    5
-  ],
-  "TVS|Apache RTR 200|2007-2015": [
-   133.441,
-   3
   ],
   "TVS|Apache RTR 310|2024-2025": [
    181.637,
@@ -2323,20 +2299,8 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "Bajaj|Pulsar NS250|2024-2026": {
-   "apk": 1.168,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "generic-primary"
-  },
   "Bajaj|Pulsar NS400Z|2024-2026": {
    "apk": 1.345,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Bajaj|Pulsar P125|2024-2026": {
-   "apk": 1.621,
    "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2443,12 +2407,6 @@
    "criteria": "a",
    "bucket": "generic-primary"
   },
-  "Hero|Hunk 160R|2022-2026": {
-   "apk": 1.836,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "Hero|Karizma R|2003-2014": {
    "apk": 1.227,
    "gear_gap": 2,
@@ -2457,12 +2415,6 @@
   },
   "Hero|Karizma XMR 210|2023-2026": {
    "apk": 1.307,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Hero|Karizma XMR 250|2024-2025": {
-   "apk": 1.514,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2755,12 +2707,6 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "Suzuki|Intruder 250|2018-2022": {
-   "apk": 1.303,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "Suzuki|RGV250 Gamma|1991-1996": {
    "apk": 1.803,
    "gear_gap": 4,
@@ -2785,15 +2731,9 @@
    "criteria": "ab",
    "bucket": "tier1-unverified"
   },
-  "TVS|Apache RTR 165 RP|2024-2026": {
-   "apk": 1.57,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "TVS|Apache RTR 200|2007-2015": {
-   "apk": 1.338,
-   "gear_gap": 2,
+  "TVS|Apache RTR 165 RP|2021-2022": {
+   "apk": 1.596,
+   "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
   },

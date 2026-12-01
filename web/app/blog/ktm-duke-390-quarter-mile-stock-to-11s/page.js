@@ -197,7 +197,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The simulator at motoquant.in has the 2022 KTM Duke 390 in its catalog of 543 bikes, along with the 2024 third-generation Duke 390 (the longer-stroke 399 cc version), the RC 390, the Adventure 390 and 14 other 390-class platforms. The parts catalog has Powertronic, DNA, Eurogrip, SC-Project, Akrapovic, JT sprockets, DID chains and a few dozen other aftermarket options for Indian riders, each priced in INR and checked for fitment against the bike. You can vary rider weight, ambient temperature, density altitude, tire compound, sprocket combination and any set of compatible mods. Each simulation returns ET, trap, splits and a cost-per-tenth ranking in roughly fifty milliseconds.',
+    text: 'The simulator at motoquant.in has the 2022 KTM Duke 390 in its catalog of 537 bikes, along with the 2024 third-generation Duke 390 (the longer-stroke 399 cc version), the RC 390, the Adventure 390 and 14 other 390-class platforms. The parts catalog has Powertronic, DNA, Eurogrip, SC-Project, Akrapovic, JT sprockets, DID chains and a few dozen other aftermarket options for Indian riders, each priced in INR and checked for fitment against the bike. You can vary rider weight, ambient temperature, density altitude, tire compound, sprocket combination and any set of compatible mods. Each simulation returns ET, trap, splits and a cost-per-tenth ranking in roughly fifty milliseconds.',
   },
   {
     type: 'p',

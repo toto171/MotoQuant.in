@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '250 published tests (263 matched). Weighted bias −0.048s, weighted mean absolute error 0.24s, top-10 mean error ±0.010s, and where small bikes still miss.',
+  description: '249 published tests (262 matched). Weighted bias −0.049s, weighted mean absolute error 0.24s, top-10 mean error ±0.010s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '250 published tests (263 matched). Weighted bias −0.048s, weighted mean absolute error 0.24s, top-10 mean error ±0.010s, and where small bikes still miss.',
+      '249 published tests (262 matched). Weighted bias −0.049s, weighted mean absolute error 0.24s, top-10 mean error ±0.010s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -55,8 +55,8 @@ const CLUSTERS = [
   { name: '500–700cc twin', bias: '+0.041s', status: 'closed', note: 'N=6 · weighted |Δ| 0.154s. Only six matches.' },
   { name: '200–300cc entry', bias: '−0.247s', status: 'open', note: 'N=14 · weighted |Δ| 0.533s. Predicted quick on average since these bikes moved to their manufacturers\' real gearing (December 2026); the class retune waits for the rest of the sourced gearing.' },
   { name: 'Singles 300–500cc', bias: '−0.343s', status: 'open', note: 'N=17 · weighted |Δ| 0.589s (unweighted 1.319s). Predicted quick, with wide spread from derived benchmarks.' },
-  { name: '300–500cc twin', bias: '−0.126s', status: 'open', note: 'N=8 · weighted |Δ| 0.208s' },
-  { name: '150–200cc entry', bias: '−0.300s', status: 'open', note: 'N=13 · weighted |Δ| 0.669s (unweighted 1.220s). Wide spread against the instrumented Racelogic rows.' },
+  { name: '300–500cc twin', bias: '−0.126s', status: 'open', note: 'N=8 · weighted |Δ| 0.209s' },
+  { name: '150–200cc entry', bias: '−0.325s', status: 'open', note: 'N=12 · weighted |Δ| 0.657s (unweighted 1.191s). Wide spread against the instrumented Racelogic rows.' },
   { name: 'Small-cc I4 screamers', bias: '−0.205s', status: 'open', note: 'N=2 · weighted |Δ| 0.259s. Two matches are too few to call this cluster closed.' },
   { name: '2-stroke vintage', bias: '+0.246s', status: 'open', note: 'N=9 · weighted |Δ| 0.326s. Predicted slow on average.' },
   { name: 'Adventure 700cc+', bias: '−0.427s', status: 'open', note: 'N=17 · weighted |Δ| 0.491s. Predicted quick: the heavy ADV bikes launch harder in the sim than in tests. Split out of “Other” in December 2026; retune waits for sourced gearing.' },
@@ -73,8 +73,8 @@ export default function ValidationPage() {
         <p className="eyebrow mb-2">Accuracy</p>
         <h1 className="font-display font-bold text-3xl md:text-4xl text-white mb-4 tracking-tight">Benchmark results, December 2026</h1>
         <p className="text-white/70 text-base leading-relaxed mb-5">
-          Results of the 1 December 2026 sweep against 250 published tests, weighted by source quality
-          (263 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
+          Results of the 1 December 2026 sweep against 249 published tests, weighted by source quality
+          (262 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
           comparison is made.
         </p>
         <p className="rounded-xl border border-accent/25 bg-accent/5 px-4 py-3 text-base leading-relaxed text-white/85">
@@ -94,12 +94,12 @@ export default function ValidationPage() {
 
       {/* Headline stats */}
       <section className="mb-14">
-        <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (263 matched benchmarks)</h2>
+        <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (262 matched benchmarks)</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           {[
             { num: '0.24s', label: 'Weighted |Δ|' },
             { num: '0.188s', label: 'Median |Δ|' },
-            { num: '−0.048s', label: 'Weighted bias (sim − real)' },
+            { num: '−0.049s', label: 'Weighted bias (sim − real)' },
             { num: '±0.010s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -116,7 +116,7 @@ export default function ValidationPage() {
             { num: '243', label: 'Within ±1.00s' },
           ].map((s, i) => (
             <div key={i} className="card p-4 text-center">
-              <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/263</span></div>
+              <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/262</span></div>
               <div className="text-xs text-white/60 mt-1">{s.label}</div>
             </div>
           ))}

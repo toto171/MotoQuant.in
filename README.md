@@ -24,7 +24,7 @@ bike at any strip. Everything here is free under the
   integrated every millisecond (RK4, 15 sub-models, Python and NumPy). An
   optional [Rust core](docs/RUST_CORE.md) gives bit-identical results about
   40 times faster, natively or in the browser through WebAssembly.
-- It knows the bikes: 543 bikes, 546 parts, 254 tyres and 20 venues ship
+- It knows the bikes: 537 bikes, 546 parts, 254 tyres and 20 venues ship
   in a seeded SQLite file (`motoquant.db`). A compatibility engine shows a
   part only for the bikes it fits.
 - It gives advice: cost per tenth for every part, a budget-constrained
@@ -38,11 +38,11 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 250 published quarter-mile tests (magazine
-road tests, instrumented GPS runs and timeslips), matched to 263 catalog
+The simulator is checked against 249 published quarter-mile tests (magazine
+road tests, instrumented GPS runs and timeslips), matched to 262 catalog
 bikes. Weighted by how trustworthy each source is, the simulated time is off
-by **0.24 s** on average, with a bias of **−0.01 s**; 139 matches land within
-0.20 s. The figures come from `reports/acc_final_2026_12_01.json`, and every
+by **0.24 s** on average, with a bias of **−0.05 s**; 137 matches land within
+0.20 s. The figures come from `reports/acc_final_2026_12_01_phantoms.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 

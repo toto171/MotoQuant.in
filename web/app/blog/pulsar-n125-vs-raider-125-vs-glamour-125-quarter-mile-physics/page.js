@@ -18,7 +18,6 @@ export const metadata = {
     "pulsar n125 top speed india",
     "pulsar n125 vs raider 125",
     "pulsar n125 vs glamour 125",
-    "pulsar n125 vs p125",
     "tvs raider 125 quarter mile",
     "tvs raider 125 drag time",
     "raider 125 vs n125",
@@ -37,6 +36,7 @@ export const metadata = {
     url: `https://motoquant.in/blog/${SLUG}`,
     type: "article",
     publishedTime: "2026-05-31T00:00:00Z",
+    modifiedTime: "2026-12-01T00:00:00Z",
     images: [OG_IMAGE],
   },
 };
@@ -44,7 +44,11 @@ export const metadata = {
 const CONTENT = [
   {
     type: "lead",
-    text: "MotoQuant sims the TVS Raider 125 at 20.63 seconds, the Bajaj Pulsar N125 at 20.70 seconds and the Hero Glamour 125 at 21.28 seconds over a flat quarter mile. Across all four India-spec 125cc commuters in the catalog (Raider 125, Pulsar N125, Pulsar P125, Glamour 125), trap speeds sit within 3 km/h of each other and ETs within 0.65 seconds. Almost no Indian publication has ever timed any of them on a strip, because people shopping for these bikes search for fuel economy, not drag times. The physics can still say which is the fastest 125cc commuter you can buy in India for under 1.1 lakh, and where the cheapest tenth is on each.",
+    text: "MotoQuant sims the TVS Raider 125 at 20.63 seconds, the Bajaj Pulsar N125 at 20.70 seconds and the Hero Glamour 125 at 21.28 seconds over a flat quarter mile. Across the four India-spec 125cc commuters in the catalog (Raider 125, Pulsar N125, Glamour 125 and the older Pulsar 125 Neon), trap speeds sit within 3 km/h of each other and ETs within 0.85 seconds. Almost no Indian publication has ever timed any of them on a strip, because people shopping for these bikes search for fuel economy, not drag times. The physics can still say which is the fastest 125cc commuter you can buy in India for under 1.1 lakh, and where the cheapest tenth is on each.",
+  },
+  {
+    type: "callout",
+    text: "Correction, 1 December 2026: an earlier version of this post also compared a \"Bajaj Pulsar P125\". Bajaj has never sold a bike by that name; the catalog entry was a duplicate of the Pulsar 125, and it has been removed from the MotoQuant catalog and from this comparison.",
   },
   {
     type: "h2",
@@ -71,7 +75,6 @@ const CONTENT = [
     rows: [
       ["Bike", "Sim ET", "Sim trap", "60-ft", "1/8-mile", "Top gear at trap"],
       ["TVS Raider 125 (2021-2026)", "20.63 s", "107.8 km/h", "3.75 s", "13.42 s", "5th, ~9,800 rpm"],
-      ["Bajaj Pulsar P125 (2024-2026)", "20.68 s", "108.3 km/h", "3.76 s", "13.44 s", "5th, ~9,900 rpm"],
       ["Bajaj Pulsar N125 (2024-2026)", "20.70 s", "108.3 km/h", "3.78 s", "13.46 s", "5th, ~9,900 rpm"],
       ["Hero Glamour 125 (2020-2026)", "21.28 s", "105.7 km/h", "3.92 s", "13.90 s", "5th, ~9,700 rpm"],
       ["Bajaj Pulsar 125 Neon (2019-2024)", "21.46 s", "107.2 km/h", "4.09 s", "14.15 s", "5th, ~9,800 rpm"],
@@ -79,7 +82,7 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "All of these ETs fall inside the simulator's entry_150_200 cluster bias band, which currently reads +0.5 to +1.4 seconds slow against instrumented real-world data on small-cc commuters. So a real Indian strip should confirm something closer to 19.2 to 19.5 seconds on the Raider and the Pulsar siblings, and 19.8 to 20.3 seconds on the Glamour 125 and the older Pulsar 125 Neon. That assumes a competent rider on a warmed bike with sticky aftermarket rubber. The order does not change when you sweep rider weight, ambient temperature or density altitude, so the bike that is faster on the sim is faster on the strip.",
+    text: "All of these ETs fall inside the simulator's entry_150_200 cluster bias band, which currently reads +0.5 to +1.4 seconds slow against instrumented real-world data on small-cc commuters. So a real Indian strip should confirm something closer to 19.2 to 19.5 seconds on the Raider and the Pulsar N125, and 19.8 to 20.3 seconds on the Glamour 125 and the older Pulsar 125 Neon. That assumes a competent rider on a warmed bike with sticky aftermarket rubber. The order does not change when you sweep rider weight, ambient temperature or density altitude, so the bike that is faster on the sim is faster on the strip.",
   },
   {
     type: "callout",
@@ -98,7 +101,6 @@ const CONTENT = [
     rows: [
       ["Bike", "Peak hp", "Peak torque", "Dry mass", "Hp/tonne dry", "F/R sprockets"],
       ["TVS Raider 125", "11.22 @ 7,500", "11.2 Nm @ 6,000", "115 kg", "97.6", "14F / 41R"],
-      ["Bajaj Pulsar P125", "11.64 @ 8,500", "11.0 Nm @ 7,000", "120 kg", "97.0", "14F / 44R"],
       ["Bajaj Pulsar N125", "11.64 @ 8,500", "11.0 Nm @ 7,000", "118 kg", "98.6", "14F / 43R"],
       ["Hero Glamour 125", "10.59 @ 7,500", "10.6 Nm @ 6,000", "114 kg", "92.9", "14F / 41R"],
       ["Pulsar 125 Neon", "12.00 @ 8,500", "10.8 Nm @ 6,500", "123 kg", "97.6", "16F / 44R"],
@@ -106,11 +108,11 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "On the spec sheet the Pulsar N125 and P125 lead on peak power at 11.64 hp, but the Raider 125 has the highest hp per tonne of dry mass among the new-generation 125s at 97.6. The Glamour 125 is the lightest bike here at 114 kg dry, but it gives up roughly a full horsepower to the Pulsar siblings, and that costs it 0.6 seconds of ET. The older Pulsar 125 Neon makes the most peak power in the group at 12.0 hp but is also the heaviest at 123 kg. Its 16F front sprocket lifts the overall gearing enough that the bike runs out of low-end pull below 5,000 rpm, a real problem for a commuter that spends most of its life under that figure.",
+    text: "On the spec sheet the Pulsar N125 leads the new-generation 125s on peak power at 11.64 hp, but the Raider 125 has the highest hp per tonne of dry mass among the new-generation 125s at 97.6. The Glamour 125 is the lightest bike here at 114 kg dry, but it gives up roughly a full horsepower to the Pulsar N125, and that costs it 0.6 seconds of ET. The older Pulsar 125 Neon makes the most peak power in the group at 12.0 hp but is also the heaviest at 123 kg. Its 16F front sprocket lifts the overall gearing enough that the bike runs out of low-end pull below 5,000 rpm, a real problem for a commuter that spends most of its life under that figure.",
   },
   {
     type: "p",
-    text: "Front sprocket count is the third lever, and it matters more on these bikes than on any other class MotoQuant sims. A 125cc commuter has so little reserve torque that the ratio between countershaft and rear wheel decides whether second gear pulls cleanly off a 2,000 rpm idle or bogs. The N125 ships from Bajaj with 14F / 43R, which is shorter than the P125's 14F / 44R only on paper; it is actually 0.4 percent taller overall because the smaller rear sprocket dominates. That small difference is why the P125 sims 0.02 seconds quicker than the N125 despite being 2 kg heavier with an identical engine. In practice the two are the same chassis with different bodywork and different sprocket choices.",
+    text: "Front sprocket count is the third lever, and it matters more on these bikes than on any other class MotoQuant sims. A 125cc commuter has so little reserve torque that the ratio between countershaft and rear wheel decides whether second gear pulls cleanly off a 2,000 rpm idle or bogs. The N125 ships from Bajaj with 14F / 43R and the Raider 125 and Glamour 125 with 14F / 41R, while the older Pulsar 125 Neon runs a much taller 16F / 44R, which is most of why it trails the group.",
   },
   {
     type: "h2",
@@ -118,7 +120,7 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "The TVS Raider 125 is the most recent design in this comparison: launched in 2021, then refreshed in 2023 with a digital console, an LED projector headlight and a slightly revised intake. The engine is the same Apache 125-derived air-cooled SOHC two-valve single, 124.8 cc, with a 53.5 mm bore and 55.5 mm stroke. Peak power is a conservative 11.22 hp because TVS tunes for emissions headroom rather than top-end pull, but peak torque arrives at 6,000 rpm against 7,000-8,500 rpm on the Pulsar siblings. That low-rpm torque, the 115 kg dry mass and closely spaced first three gears give the Raider 125 the best 60-foot time in the group at 3.75 seconds.",
+    text: "The TVS Raider 125 is the most recent design in this comparison: launched in 2021, then refreshed in 2023 with a digital console, an LED projector headlight and a slightly revised intake. The engine is the same Apache 125-derived air-cooled SOHC two-valve single, 124.8 cc, with a 53.5 mm bore and 55.5 mm stroke. Peak power is a conservative 11.22 hp because TVS tunes for emissions headroom rather than top-end pull, but peak torque arrives at 6,000 rpm against 6,500-7,000 rpm on the Pulsars. That low-rpm torque, the 115 kg dry mass and closely spaced first three gears give the Raider 125 the best 60-foot time in the group at 3.75 seconds.",
   },
   {
     type: "p",
@@ -130,19 +132,11 @@ const CONTENT = [
   },
   {
     type: "h2",
-    text: "Where the Pulsar N125 catches up",
+    text: "Where the Pulsar N125 gives up its tenths",
   },
   {
     type: "p",
-    text: "The Pulsar N125 is the newest bike in the group, launched in 2024 as the naked-roadster sibling of the Pulsar P125 commuter. Bajaj builds it on the same DTS-i SOHC two-valve single as the P125, with sharper styling, a 17-inch front wheel, a sportier rider triangle and a 14F / 43R sprocket pair instead of 14F / 44R. Both make 11.64 hp and 11.0 Nm at peak. The sim has the N125 0.02 seconds slower than the P125, which is inside the noise floor of any quarter-mile measurement system. At the strip the two bikes are functionally identical.",
-  },
-  {
-    type: "p",
-    text: "What the N125 changes against the P125 is launch geometry. Its 17-inch front wheel sits 2 mm taller than the P125's at axle height, which puts slightly more weight on the front contact patch and gives a little more rolling-radius compliance at the rear. None of this matters at a 105 km/h trap. All of it matters in the first 18 metres, while the bike is fighting clutch slip. A commuter who launches from idle with a feathered throttle will find the N125 slightly more forgiving. An enthusiast who launches at 5,000 rpm with a full clutch dump will finish dead even on either.",
-  },
-  {
-    type: "callout",
-    text: "If you own a Pulsar P125 and are wondering whether to trade up to the N125, the simulator says no on ET: the gap is inside the noise. You would be paying for the styling, the front wheel size and roughly 8 kg less luggage capacity. Trade up for the looks, not for tenths.",
+    text: "The Pulsar N125 is the newest bike in the group, launched in 2024 on Bajaj's 124.4 cc DTS-i SOHC two-valve single. It makes 11.64 hp and 11.0 Nm at peak, the most power of the new-generation 125s, yet the sim has it 0.07 seconds behind the Raider 125. The gap opens in the first 60 feet (3.78 s against 3.75 s), where the N125's torque peak, 1,000 rpm higher than the Raider's, gives it less pull off the line, and it never closes. At a 108 km/h trap the two bikes are functionally identical.",
   },
   {
     type: "h2",
@@ -150,7 +144,7 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "The Hero Glamour 125 is the lightest bike in the comparison at 114 kg dry, and the slowest by 0.6 seconds. Almost all of that gap comes from one number on the spec sheet: 10.59 hp peak power, 1.05 hp down on the Pulsar siblings and 0.63 hp down on the Raider 125. The Glamour's engine is older; the OBD2B refresh of Hero's air-cooled single is closely related to the Passion XPro engine going back to the early 2010s. Hero tunes it for fuel economy first, longevity second and acceleration last. The OEM exhaust is more restrictive than the Bajaj or TVS units, the intake plenum is smaller and the cam profile is mild.",
+    text: "The Hero Glamour 125 is the lightest bike in the comparison at 114 kg dry, and the slowest by 0.6 seconds. Almost all of that gap comes from one number on the spec sheet: 10.59 hp peak power, 1.05 hp down on the Pulsar N125 and 0.63 hp down on the Raider 125. The Glamour's engine is older; the OBD2B refresh of Hero's air-cooled single is closely related to the Passion XPro engine going back to the early 2010s. Hero tunes it for fuel economy first, longevity second and acceleration last. The OEM exhaust is more restrictive than the Bajaj or TVS units, the intake plenum is smaller and the cam profile is mild.",
   },
   {
     type: "p",
@@ -166,7 +160,7 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "Both Bajaj Pulsar siblings, the Raider 125 and the Glamour 125 run 428-pitch chains and 17-inch wheels, so their aftermarket parts overlap almost completely. MotoQuant's parts-ROI engine ranks mods by ET gained per rupee, and the order is clear on every bike in the group:",
+    text: "The Pulsar N125, the Raider 125 and the Glamour 125 run 428-pitch chains and 17-inch wheels, so their aftermarket parts overlap almost completely. MotoQuant's parts-ROI engine ranks mods by ET gained per rupee, and the order is clear on every bike in the group:",
   },
   {
     type: "table",
@@ -205,7 +199,7 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "Bajaj discontinued the Neon in 2024, when the N125 and P125 launched on a lighter, purpose-built platform. It is still on dealer floors as old stock and turns up often on the used market at 70,000-85,000 rupees, which makes it the cheapest 125 in this comparison by a wide margin. If you are buying used and ET is not the deciding factor, the Neon is fine: it cruises better than the N125 and its chassis is more substantial. If ET does decide it, the N125 or P125 will beat it by roughly 0.75 seconds for an extra 15,000 rupees.",
+    text: "Bajaj discontinued the Neon in 2024, when the N125 launched on a lighter, purpose-built platform. It is still on dealer floors as old stock and turns up often on the used market at 70,000-85,000 rupees, which makes it the cheapest 125 in this comparison by a wide margin. If you are buying used and ET is not the deciding factor, the Neon is fine: it cruises better than the N125 and its chassis is more substantial. If ET does decide it, the N125 will beat it by roughly 0.75 seconds for an extra 15,000 rupees.",
   },
   {
     type: "h2",
@@ -213,7 +207,7 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "The fastest 125cc commuter you can buy new in India in May 2026 is the TVS Raider 125, by 0.05 seconds of ET over the Pulsar P125 and 0.07 seconds over the Pulsar N125. That gap is inside the noise floor of any reasonable measurement system, and rider variance and chain wear will probably hide it on a typical Indian strip day. Second place goes to whichever of the Pulsar N125 or P125 you like the look of; at the trap line the two are functionally identical. The Glamour 125 is 0.6 seconds slower and 25,000 rupees a year cheaper to fuel. The Pulsar 125 Neon is the slowest in the group because of its gearing and mass, and it is also the cheapest way in on the used market.",
+    text: "The fastest 125cc commuter you can buy new in India in May 2026 is the TVS Raider 125, by 0.07 seconds of ET over the Pulsar N125. That gap is inside the noise floor of any reasonable measurement system, and rider variance and chain wear will probably hide it on a typical Indian strip day. At the trap line the two are functionally identical. The Glamour 125 is 0.6 seconds slower and 25,000 rupees a year cheaper to fuel. The Pulsar 125 Neon is the slowest in the group because of its gearing and mass, and it is also the cheapest way in on the used market.",
   },
   {
     type: "p",
@@ -225,7 +219,7 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "The MotoQuant simulator at motoquant.in lets you sweep rider weight, ambient temperature, density altitude, tyre choice and the full Indian parts catalog across all four bikes side by side. The Raider 125, N125, P125 and Glamour 125 share enough mod paths (same chain pitch, same wheel size, overlapping sprocket options) that the same 2,550 rupee budget fits all four. Try it on each and see which platform gives back the most ET. Pick the bike, set your local conditions, and the simulator reports ET, trap speed, 60-foot time, 1/8 mile and top-gear rpm at the trap line within roughly 50 milliseconds.",
+    text: "The MotoQuant simulator at motoquant.in lets you sweep rider weight, ambient temperature, density altitude, tyre choice and the full Indian parts catalog across all four bikes side by side. The Raider 125, N125 and Glamour 125 share enough mod paths (same chain pitch, same wheel size, overlapping sprocket options) that the same 2,550 rupee budget fits all three. Try it on each and see which platform gives back the most ET. Pick the bike, set your local conditions, and the simulator reports ET, trap speed, 60-foot time, 1/8 mile and top-gear rpm at the trap line within roughly 50 milliseconds.",
   },
   {
     type: "p",
@@ -322,6 +316,7 @@ export default function PostPage() {
           description: DESCRIPTION,
           slug: SLUG,
           datePublished: "2026-05-31",
+          dateModified: "2026-12-01",
         })}
       />
       <SiteNav />
@@ -440,7 +435,7 @@ export default function PostPage() {
           <div className="flex-1">
             <div className="font-display font-bold text-white mb-1">Run the 125cc shootout yourself</div>
             <div className="text-white/60 text-sm">
-              Free simulator: pick the Pulsar N125, Raider 125, Glamour 125 or P125, set your local conditions and watch the ET change live.
+              Free simulator: pick the Pulsar N125, Raider 125, Glamour 125 or Pulsar 125 Neon, set your local conditions and watch the ET change live.
             </div>
           </div>
           <Link

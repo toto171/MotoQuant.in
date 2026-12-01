@@ -17,7 +17,7 @@ const THINGS = [
     q: 'How fast is my bike?',
     body: (
       <>
-        Pick any of the 543 bikes and see its <Term k="et">quarter-mile time</Term>, its{' '}
+        Pick any of the 537 bikes and see its <Term k="et">quarter-mile time</Term>, its{' '}
         <Term k="trap">finish-line speed</Term> and how it launches. Set your weight and where you are racing and the
         answer changes with them.
       </>
@@ -135,7 +135,7 @@ export default function FeaturesPage() {
             <div className="card card-pad">
               <h2 className="mb-2 font-display text-lg font-semibold text-white">Can I trust the numbers?</h2>
               <p className="mb-4 text-base leading-relaxed text-white/75">
-                We check the simulator against 250 published timeslips and show every result, including where it is
+                We check the simulator against 249 published timeslips and show every result, including where it is
                 weakest.
               </p>
               <Link href="/validation" className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-bright">

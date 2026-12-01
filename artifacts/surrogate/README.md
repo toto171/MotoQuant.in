@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.21, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_21.npz` | v2.21 training dataset (9,168 rows × 26 features) | 648 KB |
+| `surrogate_numpy.npz` | **v2.22, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_22.npz` | v2.22 training dataset (9,057 rows × 26 features) | 641 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,24 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.22 (December 1, 2026)
+
+Regen trigger: six catalog entries with no real bike behind them removed
+and the Apache RTR 165 RP moved to its 2021-2022 band
+(reports/kerb_weights_2026_12.md). Same recipe as v2.21: 537 bikes → 9,058
+tasks, 9,057 valid rows (one perturbation of the Passion XPro 110 at 2,350 m
+fell outside the ET range filter); hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.21 | v2.22 |
+|---|---|---|
+| Holdout MAE | 71.9 ms (n=1,367) | 73.2 ms (n=1,351) |
+| Holdout RMSE | 113.3 ms | 121.3 ms |
+| Holdout R² | 0.9986 | 0.9984 |
+| Trap MAE | 1.00 km/h | 0.99 km/h |
+
+Reference sanity (surrogate − physics): K5 +0.037 / R1 +0.031 / Hayabusa
+−0.012 s.
 
 ## v2.21 (December 1, 2026)
 

@@ -5760,40 +5760,13 @@ BAJAJ_AVENGER_STREET_220_2015 = spec_from_dict(
 )
 
 # ── TVS (Indian market) ───────────────────────────────────────────────
-TVS_APACHE_RTR_200_2007 = spec_from_dict(
-    {
-        "manufacturer": "TVS",
-        "model_name": "Apache RTR 200",
-        "model_code": "RTR200-Gen1",
-        "year_from": 2007,
-        "year_to": 2015,
-        "category": "naked",
-        "displacement_cc": 197.75,
-        "bore_mm": 66.0,
-        "stroke_mm": 57.8,
-        "compression_ratio": 9.5,
-        "cylinders": 1,
-        "peak_power_hp": 20.0,
-        "peak_power_rpm": 8500,
-        "peak_torque_nm": 18.1,
-        "peak_torque_rpm": 7000,
-        "fuel_system": "carb",
-        "cooling": "oil",
-        "valve_config": "sohc",
-        "gears": 5,
-        "gear_ratios": [2.923, 1.895, 1.500, 1.227, 1.053],
-        "front_sprocket": 15,
-        "rear_sprocket": 42,
-        "chain_pitch": "520",
-        "dry_mass_kg": 138.0,
-        "wheelbase_mm": 1326.0,
-        "front_tire_size": "90/90-17",
-        "rear_tire_size": "110/80-17",
-        "cd": 0.80,
-        "frontal_area_m2": 0.55,
-    },
-    source_name="spec_sheet",
-)
+# ── TVS Apache RTR 200 (2007-2015) — REMOVED 2026-12-01 ─────────────────────
+# This entry was removed: no production model found. TVS launched the
+# Apache RTR 200 4V in 2016; the 2007-2015 Apaches were the RTR 160 and
+# RTR 180 (the RTR 180 is in the catalog).
+# Removed with the other entries that have no real bike behind them, on the
+# owner's decision of 2026-12-01 (see reports/kerb_weights_2026_12.md);
+# scripts/patch_2026_12_01_remove_phantoms.py removes the database row.
 
 TVS_RONIN_225_2022 = spec_from_dict(
     {
@@ -6275,47 +6248,13 @@ SUZUKI_GIXXER_250_2019 = spec_from_dict(
     source_name="spec_sheet",
 )
 
-SUZUKI_INTRUDER_250_2018 = spec_from_dict(
-    {
-        "manufacturer": "Suzuki",
-        "model_name": "Intruder 250",
-        "model_code": "Intruder250",
-        "year_from": 2018,
-        "year_to": 2022,
-        "category": "cruiser",
-        "displacement_cc": 249.0,
-        "bore_mm": 76.0,
-        "stroke_mm": 54.9,
-        "compression_ratio": 10.7,
-        "cylinders": 1,
-        "peak_power_hp": 26.1,
-        "peak_power_rpm": 9000,
-        "peak_torque_nm": 22.2,
-        "peak_torque_rpm": 7500,
-        "fuel_system": "fi",
-        "cooling": "oil",
-        "valve_config": "sohc",
-        # GEARAUDIT 2026-06-13: 5->6 speed. The Intruder 250 (BS6) uses the
-        # 249cc oil-cooled SG250 engine shared with the Gixxer 250/SF 250 and
-        # is a 6-speed — confirmed ZigWheels/BikeWale/RushLane (engine + 6-speed
-        # box from Gixxer SF 250). Ratios + F14/R43 sprockets identical to the
-        # catalogue Gixxer 250 entry (same engine, same final drive).
-        # Sources: zigwheels.com/news-features/news/suzuki-intruder-250-india-launch-soon (6-speed);
-        # rushlane.com/suzuki-intruder-250-cruiser-plans (Gixxer 250 engine).
-        "gears": 6,
-        "gear_ratios": [2.800, 1.895, 1.500, 1.261, 1.087, 0.960],
-        "front_sprocket": 14,
-        "rear_sprocket": 43,
-        "chain_pitch": "520",
-        "dry_mass_kg": 168.0,
-        "wheelbase_mm": 1370.0,
-        "front_tire_size": "110/80-17",
-        "rear_tire_size": "140/60-17",
-        "cd": 0.90,
-        "frontal_area_m2": 0.58,
-    },
-    source_name="spec_sheet",
-)
+# ── Suzuki Intruder 250 (2018-2022) — REMOVED 2026-12-01 ────────────────────
+# This entry was removed: no production model found. Suzuki India sold
+# the Intruder 150 in these years; no Intruder 250 was found on any Suzuki page, and the one
+# spec page found was an empty placeholder.
+# Removed with the other entries that have no real bike behind them, on the
+# owner's decision of 2026-12-01 (see reports/kerb_weights_2026_12.md);
+# scripts/patch_2026_12_01_remove_phantoms.py removes the database row.
 
 # ── Mahindra / Hyosung / Hero (Indian market) ─────────────────────────
 MAHINDRA_MOJO_XT300_2015 = spec_from_dict(
@@ -12141,39 +12080,13 @@ TVS_APACHE_RTR_310_2024 = spec_from_dict(
     source_name="spec_sheet",
 )
 
-HERO_KARIZMA_XMR_250_2024 = spec_from_dict(
-    {
-        "manufacturer": "Hero",
-        "model_name": "Karizma XMR 250",
-        "year_from": 2024,
-        "year_to": 2025,
-        "category": "sport",
-        "displacement_cc": 249,
-        "bore_mm": 67.0,
-        "stroke_mm": 71.0,
-        "compression_ratio": 10.0,
-        "cylinders": 1,
-        "peak_power_hp": 27.0,
-        "peak_power_rpm": 10000,
-        "peak_torque_nm": 23.5,
-        "peak_torque_rpm": 8000,
-        "fuel_system": "fi",
-        "cooling": "liquid",
-        "valve_config": "sohc",
-        "gears": 6,
-        "gear_ratios": [3.500, 2.384, 1.750, 1.333, 1.077, 0.909],
-        "front_sprocket": 17,
-        "rear_sprocket": 45,
-        "chain_pitch": "520",
-        "dry_mass_kg": 159.0,
-        "wheelbase_mm": 1310.0,
-        "front_tire_size": "110/70R17",
-        "rear_tire_size": "140/70R17",
-        "cd": 0.72,
-        "frontal_area_m2": 0.37,
-    },
-    source_name="spec_sheet",
-)
+# ── Hero Karizma XMR 250 (2024-2025) — REMOVED 2026-12-01 ───────────────────
+# This entry was removed: not on sale. Hero showed the bike in 2024,
+# but it had not gone on sale as of October 2026. Re-add it from Hero's
+# published specification once it does.
+# Removed with the other entries that have no real bike behind them, on the
+# owner's decision of 2026-12-01 (see reports/kerb_weights_2026_12.md);
+# scripts/patch_2026_12_01_remove_phantoms.py removes the database row.
 
 ROYAL_ENFIELD_CLASSIC_350_HALCYON_2024 = spec_from_dict(
     {
@@ -12967,7 +12880,6 @@ ALL_KNOWN_BIKES = [
     BAJAJ_PULSAR_F250_2021,
     BAJAJ_PULSAR_NS400Z_2024,
     # TVS
-    TVS_APACHE_RTR_200_2007,
     TVS_RONIN_225_2022,
     # Yamaha (India)
     YAMAHA_FZ25_2017,
@@ -12983,7 +12895,6 @@ ALL_KNOWN_BIKES = [
     # Suzuki (India)
     SUZUKI_GIXXER_SF_250_2019,
     SUZUKI_GIXXER_250_2019,
-    SUZUKI_INTRUDER_250_2018,
     # Mahindra
     MAHINDRA_MOJO_XT300_2015,
     # Hyosung
@@ -13174,7 +13085,6 @@ ALL_KNOWN_BIKES = [
     BAJAJ_PULSAR_N160_2023,
     BAJAJ_PULSAR_P150_2023,
     TVS_APACHE_RTR_310_2024,
-    HERO_KARIZMA_XMR_250_2024,
     ROYAL_ENFIELD_CLASSIC_350_HALCYON_2024,
     ROYAL_ENFIELD_BEAR_650_2024,
     ROYAL_ENFIELD_GOAN_CLASSIC_350_2024,

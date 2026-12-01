@@ -63,7 +63,7 @@ const POSTS = [
     title:
       "Pulsar N125 vs Raider 125 vs Glamour 125: Which 125cc commuter is the fastest?",
     excerpt:
-      "MotoQuant simulates the TVS Raider 125 at 20.63s, Pulsar P125 at 20.68s, Pulsar N125 at 20.70s and Glamour 125 at 21.28s on a flat quarter mile. India's most-bought motorcycle class has no published ET data, because buyers in this segment look up fuel economy, not drag times. The Raider 125 wins by 0.07s on a sharper ignition map and 5 kg less mass; the Glamour 125 trails by 0.65s but saves ₹25,000/year in petrol. Top of the cost-per-tenth list: a ₹450 13F sprocket (~0.20s) and a ₹2,100 sport-rubber rear (~0.18s), the cheapest tenth in the MotoQuant catalog on any bike under 200cc.",
+      "MotoQuant simulates the TVS Raider 125 at 20.63s, Pulsar N125 at 20.70s and Glamour 125 at 21.28s on a flat quarter mile. India's most-bought motorcycle class has no published ET data, because buyers in this segment look up fuel economy, not drag times. The Raider 125 wins by 0.07s on a sharper ignition map and 5 kg less mass; the Glamour 125 trails by 0.65s but saves ₹25,000/year in petrol. Top of the cost-per-tenth list: a ₹450 13F sprocket (~0.20s) and a ₹2,100 sport-rubber rear (~0.18s), the cheapest tenth in the MotoQuant catalog on any bike under 200cc.",
   },
   {
     slug: "royal-enfield-interceptor-650-quarter-mile-physics",

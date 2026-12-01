@@ -2757,17 +2757,9 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         128,
         "DERIVED (0-100 ~10.3s x1.6 BS6, BikeDekho)",
     ),
-    # TVS Apache RTR 200 (197.75cc single naked, 2007-2015) — DERIVED (0.1).
-    # IndianAutosBlog VBox 0-100 km/h ~9-10s ×1.6 ~= 16.0s for the 2V.
-    # URL: https://indianautosblog.com/tvs-apache-rtr-200-4v-top-speed-test-p323630
-    (
-        "TVS",
-        "Apache RTR 200",
-        2010,
-        16.00,
-        125,
-        "DERIVED (0-100 ~9-10s x1.6 2V VBox, IndianAutosBlog)",
-    ),
+    # (A DERIVED 16.0 s @ 125 km/h row for a "TVS Apache RTR 200 (2007-2015)"
+    # was removed on 2026-12-01 with that catalog entry: no such bike existed,
+    # and the cited IndianAutosBlog test is of the 2016+ RTR 200 4V.)
     # ── 2026-06-13 benchmark-coverage agent (pass 3) ─────────────────────────
     # Same source bar / platform-substitution + DERIVED policy as passes 1-2.
     #
