@@ -527,8 +527,9 @@ SOURCED_GEARING: list[dict] = [
         "source": "Honda Japan press release 2021-12-17, NT1100 (8BL-SC84) 主要諸元: "
         "変速比 2.562/1.761/1.375/1.133/0.972/0.882, 減速比 1次/2次 1.863/2.500",
         "url": "https://global.honda/jp/news/2021/2211217-nt1100.html",
-        "evidence": "oem_document",
-        "note": "Japan sells the NT1100 with DCT only, so these are the DCT figures. "
+        "evidence": "two_sources",
+        "note": "Export check: the Honda Europe NT1100 owner's manual MLF250 prints the same DCT figures and 16T/40T sprockets (https://webom.hondamotopub.com/webom/HMEE/MLF250/html/GSP002001.html). "
+        "Japan sells the NT1100 with DCT only, so these are the DCT figures. "
         "Only the final ratio 2.500 is printed; 16/40 reproduces it.",
     },
     {
@@ -619,7 +620,8 @@ SOURCED_GEARING: list[dict] = [
         "2011-06-09: 1次/2次減速比 1.508/3.082, 変速比 2.375/1.810/1.400/1.115/0.935",
         "url": "https://global.yamaha-motor.com/jp/news/2009/0310/vmax.html",
         "evidence": "two_sources",
-        "note": "Shaft drive: 3.082 is the printed secondary (middle gear and bevel "
+        "note": "Export check: the US 2009 VMX17Y(C) owner's manual prints the same primary 86/57 (1.509 rounded), gears and secondary 3.082 (https://www.manualsdir.com/manuals/227315/yamaha-vmx17yc.html?page=100). "
+        "Shaft drive: 3.082 is the printed secondary (middle gear and bevel "
         "combined). Japanese-market model of the same generation.",
     },
     {
@@ -634,8 +636,9 @@ SOURCED_GEARING: list[dict] = [
         "(2BL-RN50J): 1次/2次減速比 1.634 (67/41) / 2.687 (43/16), 変速比 "
         "2.600/2.176/1.842/1.578/1.380/1.250",
         "url": "https://global.yamaha-motor.com/jp/news/2017/0310/mt-10.html",
-        "evidence": "oem_document",
-        "note": "Japanese release of the first generation (sold in Europe from 2016).",
+        "evidence": "two_sources",
+        "note": "Export check: the export MTN1000 owner's manual prints the same primary 67/41, gears and 43/16 final (https://manualslib.com/manual/1287441/Yamaha-Mt-10.html?page=103). "
+        "Japanese release of the first generation (sold in Europe from 2016).",
     },
     {
         "bikes": [
@@ -710,7 +713,8 @@ SOURCED_GEARING: list[dict] = [
         "変速比 2.866/1.888/1.480/1.230/1.064/0.972, 減速比 1.717/2.625",
         "url": "https://global.honda/jp/news/2019/2191023-crf1100l.html",
         "evidence": "two_sources",
-        "note": "Manual-gearbox figures (DCT differs). Only the final ratio 2.625 is "
+        "note": "Export check: the European CRF1100 owner's manual prints the same manual-gearbox ratios and 1.717 / 2.625 (https://www.manualslib.com/manual/2804522/Honda-Crf1100.html?page=366); it does not cover the Rebel 1100. "
+        "Manual-gearbox figures (DCT differs). Only the final ratio 2.625 is "
         "printed; 16/42 reproduces it.",
     },
     {
@@ -720,15 +724,16 @@ SOURCED_GEARING: list[dict] = [
         "primary": 1.63,
         "ratios": [2.615, 2.058, 1.7, 1.478, 1.333, 1.214],
         "front": 16,
-        "rear": 40,
+        "rear": 43,
         "source": "Honda Japan press release 2022-02-25, CBR1000RR-R FIREBLADE / SP "
-        "(8BL-SC82): 変速比 2.615/2.058/1.700/1.478/1.333/1.214, 1次減速比 1.630; it "
-        "states the rear sprocket grew from the previous model's 40 teeth to 43 "
-        "(final 2.687 = 43/16), so the 2020-21 final is 40/16 = 2.500",
-        "url": "https://global.honda/jp/news/2022/2220225-cbr1000rr-r.html",
+        "(8BL-SC82): 変速比 2.615/2.058/1.700/1.478/1.333/1.214, 1次減速比 1.630; "
+        "American Honda 2021 CBR1000RR-R Fireblade SP specifications: Final Drive "
+        "16T/43T",
+        "url": "https://hondanews.com/en-US/releases/release-47ef5ef525f391ae783334075a03521c-2021-honda-cbr1000rr-r-fireblade-sp-specifications",
         "evidence": "oem_document",
-        "note": "Figures for year_from 2020; the 2022-2023 years of this catalog key "
-        "run 16/43. The 2020 release itself was not re-read.",
+        "note": "US final drive (the benchmark is a Cycle World test). The Japanese "
+        "and European 2020-21 bikes ran 16/40 (the 2022 Japanese release says the "
+        "rear grew from 40 to 43 teeth); the US bike ran 16/43 from its first year.",
     },
     {
         "bikes": [
@@ -741,8 +746,9 @@ SOURCED_GEARING: list[dict] = [
         "source": "Honda Japan press release 2024-02-22, CBR1000RR-R FIREBLADE / SP "
         "(8BL-SC82): 変速比 2.461/1.947/1.650/1.454/1.291/1.160, 減速比 1.687/2.750",
         "url": "https://global.honda/jp/news/2024/2240222-cbr1000rrr.html",
-        "evidence": "oem_document",
-        "note": "Only the final ratio 2.750 is printed; 16/44 reproduces it.",
+        "evidence": "two_sources",
+        "note": "Export check: the Honda Europe owner's manual MKR241 prints the same primary, gears and final with 16T/44T sprockets (https://webom.hondamotopub.com/webom/HMEE/MKR241/html/GSP002001.html). "
+        "Only the final ratio 2.750 is printed; 16/44 reproduces it.",
     },
     {
         "bikes": [
@@ -756,8 +762,9 @@ SOURCED_GEARING: list[dict] = [
         "2001-2009: 一次減速比 1.509, 変速比 2.916/1.937/1.526/1.285/1.136/1.000, "
         "二次減速比 2.277",
         "url": "https://www.suzuki.co.jp/suzuki_digital_library/pdf/2_moto/ss4/028.pdf",
-        "evidence": "oem_document",
-        "note": "Japanese domestic sheet. No teeth printed: 41/18 = 2.2778 is the pair "
+        "evidence": "two_sources",
+        "note": "Export check: the UK/EU/AU GSX1400 service manual prints the same figures and the 41/18 sprockets (https://www.manualslib.com/manual/1142073/Suzuki-Gsx1400.html?page=10). "
+        "Japanese domestic sheet. No teeth printed: 41/18 = 2.2778 is the pair "
         "Suzuki truncates to 2.277.",
     },
     {
@@ -872,7 +879,8 @@ SOURCED_GEARING: list[dict] = [
         "source": "Honda Japan press releases: CBR650R 2019; CB650R and CBR650R 2021 (2BL-RH03); CB650R and CBR650R 2024 including E-Clutch (8BL-RH17); also the honda.co.jp CBR650R_SPEC_SP.pdf",
         "url": "https://global.honda/jp/news/2019/2190121-cbr650r.html",
         "evidence": "two_sources",
-        "note": "Only the final ratio 2.800 is printed; 15/42 reproduces it. E-Clutch shares the table.",
+        "note": "Export check: the US 2019 CBR650R owner's manual prints the same ratios and 1.690 / 2.800, and American Honda's 2024 CBR650R sheet prints 15T/42T. "
+        "Only the final ratio 2.800 is printed; 15/42 reproduces it. E-Clutch shares the table.",
     },
     {
         "bikes": [
@@ -949,7 +957,8 @@ SOURCED_GEARING: list[dict] = [
         "source": "Yamaha Motor Japan press releases 2011-03-04 and 2013-01-11, YZF-R1 (RN24J / N521E) Japanese-market model, 主要仕様諸元",
         "url": "https://global.yamaha-motor.com/jp/news/2011/0304/yzf-r1.html",
         "evidence": "two_sources",
-        "note": "Japanese-market 2011 and 2013 models of the 2009-2014 crossplane generation.",
+        "note": "Export check: the US 2009 YZFR1Y(C) owner's manual prints the same primary 65/43, gears and 47/17 final (https://www.manualsdir.com/manuals/229927/yamaha-yzfr1yc.html?page=105). "
+        "Japanese-market 2011 and 2013 models of the 2009-2014 crossplane generation.",
     },
     {
         "bikes": [
@@ -1000,8 +1009,9 @@ SOURCED_GEARING: list[dict] = [
         "rear": 43,
         "source": "Yamaha Motor Japan press releases: MT-07 2018 (RM19J) and 2021 (RM33J); XSR700 2020 (RM22J) and 2022 (RM41J), 主要仕様諸元",
         "url": "https://global.yamaha-motor.com/jp/news/2018/0309/mt-07.html",
-        "evidence": "oem_document",
-        "note": "2020 XSR700 (RM22J), same M410E engine and gearing as the 2018 MT-07.",
+        "evidence": "two_sources",
+        "note": "Export check: the US 2018 XSR700 owner's manual prints the same primary 77/40, gears and 43/16 final (https://www.manualslib.com/manual/3658296/Yamaha-Xsr700-2017.html?page=91). "
+        "2020 XSR700 (RM22J), same M410E engine and gearing as the 2018 MT-07.",
     },
     {
         "bikes": [
@@ -1322,7 +1332,7 @@ SOURCED_GEARING: list[dict] = [
         "source": "Honda CBR929RR service manual, General Information, Drive Train",
         "url": "https://www.moto4.ru/downloads/Honda_CBR929RR_Service_manual.pdf",
         "evidence": "oem_document",
-        "note": "Primary 73/48; gears 35/13, 29/15, 32/20, 28/20, 27/21, 25/21; final 43/16. The CBR954RR manual page prints the same figures except 5th, which its text did not show, so the 954 waits for a full read.",
+        "note": "Primary 73/48; gears 35/13, 29/15, 32/20, 28/20, 27/21, 25/21; final 43/16. The CBR954RR has its own entry with the same gearbox.",
     },
     {
         "bikes": [
@@ -1494,6 +1504,97 @@ SOURCED_GEARING: list[dict] = [
         "url": "https://ducatipolska.pl/plik/45514f5419f3bec8cbf4d40989dc22c8.pdf",
         "evidence": "two_sources",
         "note": "Same gearing as the Streetfighter V4 / V4 S entry. SP2 page: https://www.ducati.com/ca/en/bikes/streetfighter/streetfighter-v4-sp2",
+    },
+    {
+        "bikes": [
+            ("Honda", "CBR 600RR (2013-2020)", 2013),
+        ],
+        "primary": 2.111,
+        "ratios": [2.75, 2.0, 1.666, 1.444, 1.304, 1.208],
+        "front": 16,
+        "rear": 42,
+        "source": "American Honda owner's manual 31MJC620, 2015 CBR600RR/CBR600RA (Type PC40), Specifications: gears 2.750/2.000/1.666/1.444/1.304/1.208, reduction ratios (primary / final) 2.111 / 2.625, engine sprocket 16T, rear wheel sprocket 42T; the 2016 CBR600RRG/RAG owner's manual prints the same ratios",
+        "url": "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.2015_31mjc620_cbr600rr.pdf",
+        "evidence": "two_sources",
+        "note": "US/Canada figures (the benchmark is a US test). The Japanese EBL-PC40 sheet prints final 2.500 and the general-export (E type) manual 2.562; primary and gearbox are the same in all three. 2015 manual, same 2013-2020 generation.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CB1100", 2013),
+        ],
+        "primary": 1.652,
+        "ratios": [3.166, 2.062, 1.545, 1.25, 1.111],
+        "front": 18,
+        "rear": 39,
+        "source": "American Honda 2013 CB1100/A owner's manual 31MGC600, Specifications: reduction ratios (primary / final) 1.652 / 2.166, gears 3.166/2.062/1.545/1.250/1.111, engine sprocket 18T, rear wheel sprocket 39T; Honda Europe 2013 CB1100 press pack: primary 1.652 (76/46), 1st-4th 38/12, 33/16, 34/22, 25/20, final 2.166 (39/18)",
+        "url": "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.2013_31mgc600_cb1100.pdf",
+        "evidence": "two_sources",
+        "note": "2013 five-speed. The EU press pack prints 5th as (30/29), a misprint; 5th 1.111 is from the US manual. Matches the Japanese EBL-SC65 sheet. Later six-speed CB1100 versions are not covered.",
+    },
+    {
+        "bikes": [
+            ("Honda", "VFR800F Interceptor", 2014),
+        ],
+        "primary": 1.939,
+        "ratios": [2.846, 2.062, 1.578, 1.291, 1.111, 0.965],
+        "front": 16,
+        "rear": 43,
+        "source": "Honda VFR800F / Interceptor owner's manual (US edition, Type RC79), Specifications: gears 2.846/2.062/1.578/1.291/1.111/0.965, reduction ratios (primary / final) 1.939 / 2.687",
+        "url": "https://www.manualslib.com/manual/3878735/Honda-Vfr800f.html?page=143",
+        "evidence": "oem_document",
+        "note": "Teeth not printed: 43/16 = 2.6875 is the pair Honda truncates to 2.687. Same figures as the Japanese RC79 sheet.",
+    },
+    {
+        "bikes": [
+            ("Honda", "NS400R", 1985),
+        ],
+        "primary": 2.481,
+        "ratios": [2.5, 1.714, 1.333, 1.111, 0.965, 0.866],
+        "front": 16,
+        "rear": 40,
+        "source": "Honda Italia 'Engine Room' NS400R page (72 CV export model): primary 2,481; gears 2,500 (40/16), 1,714 (36/21), 1,333 (32/24), 1,111 (30/27), 0,965 (28/29), 0,866; final chain 2,5; overall 15,506 ... 5,371",
+        "url": "https://www.honda.it/motorcycles/engine-room/honda-ns400r/index.html",
+        "evidence": "two_sources",
+        "note": "Manufacturer heritage page; agrees with the Japanese NC19 figures. Final printed as a ratio only: 40/16 reproduces 2.5. The page's sixth-gear pair (36/20) is a typo; the printed ratio 0,866 is confirmed by the printed overall 5,371.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CBR954RR Fireblade", 2002),
+        ],
+        "primary": 1.521,
+        "ratios": [2.692, 1.933, 1.6, 1.4, 1.286, 1.19],
+        "front": 16,
+        "rear": 43,
+        "source": "Honda CBR954RR service manual (export), General Information: primary 1.520 (73/48), final 2.687 (43/16), gears 35/13, 29/15, 32/20, 28/20, 25/21; Honda Fact Book CBR954RR (BC-SC50) 主要諸元: 変速比 2.692/1.933/1.600/1.400/1.285/1.190",
+        "url": "https://www.manualslib.com/manual/1203455/Honda-954.html?page=7",
+        "evidence": "two_sources",
+        "note": "5th (1.285 printed, 27/21) comes from the Japanese Fact Book of the same SC50 gearbox; the Japanese final 2.562 (41/16) differs and the export 43/16 is used. Same gearbox as the CBR929RR entry.",
+    },
+    {
+        "bikes": [
+            ("Ducati", "Diavel V4", 2023),
+        ],
+        "primary": 1.8,
+        "ratios": [3.0769, 2.25, 1.7895, 1.4762, 1.2609, 1.08],
+        "front": 16,
+        "rear": 43,
+        "source": "Ducati Diavel V4 technical specifications, MY23 global English press sheet: primary 1.80:1; ratios 40/13, 36/16, 34/19, 31/21, 29/23, 27/25; final chain z16/z43",
+        "url": "https://motograndprix.gr/gmcms/media/_2022/Νέα Αγοράς/Ducati/MY23_DiavelV4_techspec_ENG _GLOBAL__UC450549_Mid.pdf",
+        "evidence": "two_sources",
+        "note": "Base Diavel V4 (the V4 RS has 3rd 36/20 and a z15 front). The MY27 Ducati page prints the same figures. The sheet is hosted by a press site; the model year comes from its file name.",
+    },
+    {
+        "bikes": [
+            ("KTM", "690 Duke R", 2012),
+        ],
+        "primary": 2.1944,
+        "ratios": [2.5, 1.75, 1.3333, 1.0952, 0.9565, 0.8696],
+        "front": 16,
+        "rear": 40,
+        "source": "KTM 690 Duke / 690 Duke R owner's manual MY2015 (EU), technical data: primary 36:79; gears 14:35, 16:28, 21:28, 21:23, 23:22, 23:20; secondary drive ratio 16:40",
+        "url": "https://www.manualslib.com/manual/1044031/Ktm-690-Duke.html?page=167",
+        "evidence": "oem_document",
+        "note": "2015 manual of the 2012-2015 generation; it covers the Duke and Duke R with one gearing table. The 5th/6th pairs are assigned by printed order.",
     },
 ]
 

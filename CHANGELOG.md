@@ -9,6 +9,17 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — real gearing from manufacturer documents, batch 6 (2026-12-01)
+- Export-market audit of the 18 entries taken from Japanese spec sheets:
+  nine match export manuals and now cite both documents; the CBR1000RR-R
+  Fireblade SP (2020) uses American Honda's 16/43 final drive instead of
+  the Japanese 16/40 (`reports/gearing_sourcing_2026_12.md`, batch 6).
+- Seven held bikes now carry export-confirmed gearing: CBR600RR (2013,
+  US 16/42), CB1100 (2013), VFR800F (2014), NS400R, CBR954RR, Diavel V4
+  (2023) and 690 Duke R (2012). Weighted ET error 0.2422 → 0.2426 s
+  (cruiser 700-1300 dip from the Diavel V4, allowed under the apply-now
+  decision); plausibility gate 130 → 129 flagged. Surrogate v2.18.
+
 ### Changed — published kerb weights, batch 3 (2026-12-01)
 - 26 Suzuki, Triumph, BMW, Moto Guzzi and Harley-Davidson bikes the intake
   reviewer flagged now carry the published kerb (curb / wet / running-order)

@@ -8,23 +8,23 @@
  "n_matched": 263,
  "overall": {
   "n": 263,
-  "w_mean_abs": 0.2422,
-  "w_bias": -0.0474,
-  "raw_mean_abs": 0.3715
+  "w_mean_abs": 0.2426,
+  "w_bias": -0.0478,
+  "raw_mean_abs": 0.3716
  },
  "distribution": {
   "within_0_05": 43,
-  "within_0_10": 78,
-  "within_0_20": 139,
-  "within_0_50": 217,
+  "within_0_10": 77,
+  "within_0_20": 137,
+  "within_0_50": 218,
   "within_1_00": 243
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 76,
-   "w_mean_abs": 0.1478,
-   "w_bias": -0.025,
-   "raw_mean_abs": 0.1522,
+   "w_mean_abs": 0.1501,
+   "w_bias": -0.0261,
+   "raw_mean_abs": 0.1541,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
@@ -36,9 +36,9 @@
   },
   "litre-sport-195+": {
    "n": 28,
-   "w_mean_abs": 0.1756,
-   "w_bias": -0.0254,
-   "raw_mean_abs": 0.1707,
+   "w_mean_abs": 0.174,
+   "w_bias": -0.0239,
+   "raw_mean_abs": 0.1691,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
@@ -71,23 +71,23 @@
   },
   "big-road-1100+": {
    "n": 11,
-   "w_mean_abs": 0.2574,
-   "w_bias": 0.1977,
-   "raw_mean_abs": 0.2382,
+   "w_mean_abs": 0.2363,
+   "w_bias": 0.1766,
+   "raw_mean_abs": 0.2211,
    "label": "Big-bore road (1100cc+)"
   },
   "cruiser-700-1300": {
    "n": 9,
-   "w_mean_abs": 0.3043,
-   "w_bias": -0.0798,
-   "raw_mean_abs": 0.3274,
+   "w_mean_abs": 0.3355,
+   "w_bias": -0.0485,
+   "raw_mean_abs": 0.3514,
    "label": "Cruiser (700-1300cc)"
   },
   "two-stroke": {
    "n": 9,
-   "w_mean_abs": 0.3391,
-   "w_bias": 0.2593,
-   "raw_mean_abs": 0.5397,
+   "w_mean_abs": 0.3259,
+   "w_bias": 0.2461,
+   "raw_mean_abs": 0.5303,
    "label": "Two-stroke"
   },
   "mid-twin-300-500": {
@@ -1325,23 +1325,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Honda",
-   "model": "CBR 600RR (2013-2020)",
-   "year": 2013,
-   "disp_cc": 599.0,
-   "real_et": 10.92,
-   "sim_et": 10.8365,
-   "delta": -0.0835,
-   "abs_delta": 0.0835,
-   "real_trap": 211,
-   "sim_trap": 214.8,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotoStatz 2017 (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Kawasaki",
    "model": "Ninja ZX-10R",
    "year": 2008,
@@ -1716,23 +1699,6 @@
    "quality": "magazine"
   },
   {
-   "make": "Ducati",
-   "model": "Diavel V4",
-   "year": 2023,
-   "disp_cc": 1158,
-   "real_et": 10.3,
-   "sim_et": 10.4249,
-   "delta": 0.1249,
-   "abs_delta": 0.1249,
-   "real_trap": 225,
-   "sim_trap": 219.2,
-   "cluster": "cruiser-700-1300",
-   "cluster_label": "Cruiser (700-1300cc)",
-   "source": "MCN 2023 (Bruce Dunn instrumented, regular 10.3s standing quarters)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Yamaha",
    "model": "YZF-R1M",
    "year": 2015,
@@ -1869,6 +1835,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "Honda",
+   "model": "CBR 600RR (2013-2020)",
+   "year": 2013,
+   "disp_cc": 599.0,
+   "real_et": 10.92,
+   "sim_et": 10.7831,
+   "delta": -0.1369,
+   "abs_delta": 0.1369,
+   "real_trap": 211,
+   "sim_trap": 214.7,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "MotoStatz 2017 (Dragy, stock instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "MV Agusta",
    "model": "F4 1000 R",
    "year": 2010,
@@ -1969,23 +1952,6 @@
    "source": "Corner Speed Blog road test (magazine tier; no trap published)",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "Honda",
-   "model": "CBR954RR Fireblade",
-   "year": 2002,
-   "disp_cc": 954.0,
-   "real_et": 10.49,
-   "sim_et": 10.3384,
-   "delta": -0.1516,
-   "abs_delta": 0.1516,
-   "real_trap": 224,
-   "sim_trap": 230.4,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 2002 (timing-strip, vs GSX-R1000 vs YZF-R1 comparison)",
-   "weight": 1.0,
-   "quality": "instrumented"
   },
   {
    "make": "Yamaha",
@@ -2515,6 +2481,23 @@
    "quality": "aggregator"
   },
   {
+   "make": "Honda",
+   "model": "CBR1000RR-R Fireblade SP",
+   "year": 2020,
+   "disp_cc": 999,
+   "real_et": 9.95,
+   "sim_et": 9.7489,
+   "delta": -0.2011,
+   "abs_delta": 0.2011,
+   "real_trap": 240,
+   "sim_trap": 252.8,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World 2020",
+   "weight": 0.7,
+   "quality": "magazine"
+  },
+  {
    "make": "Yamaha",
    "model": "YZF-R15 V3",
    "year": 2018,
@@ -2598,6 +2581,23 @@
    "source": "Cycle World 2020",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "Honda",
+   "model": "CBR954RR Fireblade",
+   "year": 2002,
+   "disp_cc": 954.0,
+   "real_et": 10.49,
+   "sim_et": 10.2839,
+   "delta": -0.2061,
+   "abs_delta": 0.2061,
+   "real_trap": 224,
+   "sim_trap": 231.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 2002 (timing-strip, vs GSX-R1000 vs YZF-R1 comparison)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "Suzuki",
@@ -2802,23 +2802,6 @@
    "source": "MotoStatz 2026 (Dragy, stock instrumented)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Honda",
-   "model": "CBR1000RR-R Fireblade SP",
-   "year": 2020,
-   "disp_cc": 999,
-   "real_et": 9.95,
-   "sim_et": 9.7026,
-   "delta": -0.2474,
-   "abs_delta": 0.2474,
-   "real_trap": 240,
-   "sim_trap": 255.3,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World 2020",
-   "weight": 0.7,
-   "quality": "magazine"
   },
   {
    "make": "Yamaha",
@@ -3416,6 +3399,23 @@
    "quality": "magazine"
   },
   {
+   "make": "Ducati",
+   "model": "Diavel V4",
+   "year": 2023,
+   "disp_cc": 1158,
+   "real_et": 10.3,
+   "sim_et": 10.6407,
+   "delta": 0.3407,
+   "abs_delta": 0.3407,
+   "real_trap": 225,
+   "sim_trap": 219.9,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "MCN 2023 (Bruce Dunn instrumented, regular 10.3s standing quarters)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "Bajaj",
    "model": "Pulsar NS200 BS6",
    "year": 2020,
@@ -3484,6 +3484,23 @@
    "quality": "magazine"
   },
   {
+   "make": "Honda",
+   "model": "NS400R",
+   "year": 1985,
+   "disp_cc": 387.0,
+   "real_et": 13.03,
+   "sim_et": 13.3929,
+   "delta": 0.3629,
+   "abs_delta": 0.3629,
+   "real_trap": 164.2,
+   "sim_trap": 173.1,
+   "cluster": "two-stroke",
+   "cluster_label": "Two-stroke",
+   "source": "period magazine road test (via motorcyclespecs.co.za archive)",
+   "weight": 0.7,
+   "quality": "magazine"
+  },
+  {
    "make": "KTM",
    "model": "Duke 390",
    "year": 2017,
@@ -3516,6 +3533,23 @@
    "source": "Cycle World 2019",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "Honda",
+   "model": "CB1100",
+   "year": 2013,
+   "disp_cc": 1140.0,
+   "real_et": 11.79,
+   "sim_et": 12.1658,
+   "delta": 0.3758,
+   "abs_delta": 0.3758,
+   "real_trap": 178,
+   "sim_trap": 175.7,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "BMW",
@@ -3584,23 +3618,6 @@
    "source": "Cycle World 2021",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "Honda",
-   "model": "VFR800F Interceptor",
-   "year": 2014,
-   "disp_cc": 782.0,
-   "real_et": 11.14,
-   "sim_et": 11.5358,
-   "delta": 0.3958,
-   "abs_delta": 0.3958,
-   "real_trap": 198,
-   "sim_trap": 190.4,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotoStatz (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
   },
   {
    "make": "Yamaha",
@@ -3722,6 +3739,23 @@
    "quality": "magazine"
   },
   {
+   "make": "Honda",
+   "model": "VFR800F Interceptor",
+   "year": 2014,
+   "disp_cc": 782.0,
+   "real_et": 11.14,
+   "sim_et": 11.5726,
+   "delta": 0.4326,
+   "abs_delta": 0.4326,
+   "real_trap": 198,
+   "sim_trap": 190.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "MotoStatz (Dragy, stock instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "TVS",
    "model": "Apache RTR 310",
    "year": 2024,
@@ -3737,23 +3771,6 @@
    "source": "DERIVED (RR 310 platform 312cc; RR 310 verified 15.46 @135 FastestLaps)",
    "weight": 0.1,
    "quality": "derived"
-  },
-  {
-   "make": "Honda",
-   "model": "NS400R",
-   "year": 1985,
-   "disp_cc": 387.0,
-   "real_et": 13.03,
-   "sim_et": 13.4778,
-   "delta": 0.4478,
-   "abs_delta": 0.4478,
-   "real_trap": 164.2,
-   "sim_trap": 156.1,
-   "cluster": "two-stroke",
-   "cluster_label": "Two-stroke",
-   "source": "period magazine road test (via motorcyclespecs.co.za archive)",
-   "weight": 0.7,
-   "quality": "magazine"
   },
   {
    "make": "Honda",
@@ -3924,23 +3941,6 @@
    "source": "zeroto60times aggregator (no trap published)",
    "weight": 0.5,
    "quality": "unknown"
-  },
-  {
-   "make": "Honda",
-   "model": "CB1100",
-   "year": 2013,
-   "disp_cc": 1140.0,
-   "real_et": 11.79,
-   "sim_et": 12.354,
-   "delta": 0.564,
-   "abs_delta": 0.564,
-   "real_trap": 178,
-   "sim_trap": 176.5,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)",
-   "weight": 1.0,
-   "quality": "instrumented"
   },
   {
    "make": "Ducati",

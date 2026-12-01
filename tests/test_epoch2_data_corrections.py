@@ -64,8 +64,10 @@ def test_gearing_corrections_reach_the_config(model):
     assert spec.primary_ratio == primary
     assert spec.gear_ratios == ratios
     d = spec_to_bike_config(spec).drivetrain
-    assert d.primary_ratio == pytest.approx(primary)
-    assert list(d.gear_ratios) == pytest.approx(ratios)
+    # A sourced_gearing entry for the same bike may carry the exact tooth-pair
+    # ratios (690 Duke R: 79/36 = 2.1944) where the spec rounds to 3 decimals.
+    assert d.primary_ratio == pytest.approx(primary, abs=5e-4)
+    assert list(d.gear_ratios) == pytest.approx(ratios, abs=5e-4)
     assert (d.front_sprocket, d.rear_sprocket) == (front, rear)
     assert d.final_ratio == pytest.approx(rear / front)
 

@@ -11,9 +11,9 @@
   "big-road-1100+": {
    "label": "Big-bore road (1100cc+)",
    "n": 11,
-   "trap_w_mean_abs_kmh": 6.35,
-   "w_bias": 0.1977,
-   "w_mean_abs": 0.2574,
+   "trap_w_mean_abs_kmh": 6.44,
+   "w_bias": 0.1765,
+   "w_mean_abs": 0.2363,
    "w_sum": 8.9
   },
   "commuter-sub150": {
@@ -35,9 +35,9 @@
   "cruiser-700-1300": {
    "label": "Cruiser (700-1300cc)",
    "n": 9,
-   "trap_w_mean_abs_kmh": 5.33,
-   "w_bias": -0.0798,
-   "w_mean_abs": 0.3043,
+   "trap_w_mean_abs_kmh": 5.21,
+   "w_bias": -0.0486,
+   "w_mean_abs": 0.3355,
    "w_sum": 6.9
   },
   "entry-150-200": {
@@ -59,17 +59,17 @@
   "litre-sport-195+": {
    "label": "Litre hyper-sport (195 hp+)",
    "n": 28,
-   "trap_w_mean_abs_kmh": 7.98,
-   "w_bias": -0.0254,
-   "w_mean_abs": 0.1755,
+   "trap_w_mean_abs_kmh": 7.89,
+   "w_bias": -0.0239,
+   "w_mean_abs": 0.174,
    "w_sum": 20.7
   },
   "litre-sport-600-1000": {
    "label": "600-1000 sport (I4/triple)",
    "n": 76,
-   "trap_w_mean_abs_kmh": 5.14,
-   "w_bias": -0.025,
-   "w_mean_abs": 0.1478,
+   "trap_w_mean_abs_kmh": 5.16,
+   "w_bias": -0.0261,
+   "w_mean_abs": 0.1501,
    "w_sum": 64.6
   },
   "mid-twin-300-500": {
@@ -123,9 +123,9 @@
   "two-stroke": {
    "label": "Two-stroke",
    "n": 9,
-   "trap_w_mean_abs_kmh": 9.02,
-   "w_bias": 0.2593,
-   "w_mean_abs": 0.3391,
+   "trap_w_mean_abs_kmh": 9.17,
+   "w_bias": 0.2461,
+   "w_mean_abs": 0.3259,
    "w_sum": 4.5
   }
  },
@@ -137,12 +137,12 @@
  "overall": {
   "n": 263,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 6.14,
-  "w_bias": -0.0474,
-  "w_mean_abs": 0.2422,
+  "trap_w_mean_abs_kmh": 6.15,
+  "w_bias": -0.0478,
+  "w_mean_abs": 0.2426,
   "w_sum": 182.8,
-  "within_0_10": 78,
-  "within_0_20": 139
+  "within_0_10": 77,
+  "within_0_20": 137
  },
  "references": {
   "Hayabusa": 10.11,
