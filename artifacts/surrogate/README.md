@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.16, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_16.npz` | v2.16 training dataset (9,168 rows × 26 features) | 648 KB |
+| `surrogate_numpy.npz` | **v2.17, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_17.npz` | v2.17 training dataset (9,168 rows × 26 features) | 648 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,24 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.17 (December 1, 2026)
+
+Regen trigger: published kerb weights, batch 3 (reports/kerb_weights_2026_12.md):
+manufacturer kerb figures for 26 Suzuki, Triumph, BMW, Moto Guzzi and
+Harley-Davidson bikes and seven cited Triumph dry weights. Same recipe as
+v2.16: 543 bikes → 9,168 tasks, 9,168/9,168 valid rows; hidden 128,64, 600
+epochs, 3 restarts.
+
+| Metric (ET) | v2.16 | v2.17 |
+|---|---|---|
+| Holdout MAE | 71.1 ms (n=1,367) | 70.6 ms (n=1,367) |
+| Holdout RMSE | 107.0 ms | 107.4 ms |
+| Holdout R² | 0.9987 | 0.9987 |
+| Trap MAE | 1.02 km/h | 1.01 km/h |
+
+Reference sanity (surrogate − physics): K5 +0.044 / R1 −0.025 / Hayabusa
++0.003 s.
 
 ## v2.16 (December 1, 2026)
 

@@ -65,7 +65,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0254, mae: 0.1755, n: 28 },
   { name: 'Sport bikes, 600–1000 cc', bias: -0.0247, mae: 0.1490, n: 76 },
   { name: 'Sport twins, 600–1300 cc', bias: 0.0360, mae: 0.1869, n: 44 },
-  { name: 'All bikes, weighted overall', bias: -0.0464, mae: 0.2424, n: 263 },
+  { name: 'All bikes, weighted overall', bias: -0.0474, mae: 0.2422, n: 263 },
 ];
 
 // MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest
@@ -96,7 +96,7 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (1 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '250',     label: 'published tests checked' },
-  { num: '79',      label: 'within 0.10 s' },
+  { num: '78',      label: 'within 0.10 s' },
   { num: '139',     label: 'within 0.20 s' },
   { num: '±0.007 s', label: 'average error, 10 best' },
 ];

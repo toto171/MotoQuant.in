@@ -118,7 +118,7 @@
    6
   ],
   "BMW|K1600 GT|2022-2026": [
-   263.356,
+   262.922,
    6
   ],
   "BMW|M 1000 RR|2025-2025": [
@@ -142,7 +142,7 @@
    6
   ],
   "BMW|R 1250 GS|2019-2025": [
-   235.326,
+   235.657,
    6
   ],
   "BMW|R 1250 RT|2021-2024": [
@@ -162,7 +162,7 @@
    6
   ],
   "BMW|R nineT|2014-2023": [
-   224.284,
+   224.42,
    5
   ],
   "BMW|R1200GS|2013-2018": [
@@ -554,7 +554,7 @@
    5
   ],
   "Harley-Davidson|V-Rod Muscle|2009-2017": [
-   225.866,
+   225.968,
    5
   ],
   "Harley-Davidson|VRSCA V-Rod|2002-2006": [
@@ -1414,7 +1414,7 @@
    5
   ],
   "Moto Guzzi|V85 TT|2019-2026": [
-   196.856,
+   197.148,
    5
   ],
   "Norton|Commando 961 SP|2023-2026": [
@@ -1530,7 +1530,7 @@
    6
   ],
   "Suzuki|GSX-8S|2023-2026": [
-   191.939,
+   192.004,
    6
   ],
   "Suzuki|GSX-8T (2025-2026)|2025-2026": [
@@ -1586,7 +1586,7 @@
    6
   ],
   "Suzuki|GSX-R125|2017-2026": [
-   151.42,
+   152.044,
    3
   ],
   "Suzuki|GSX-R750 K5|2005-2006": [
@@ -1594,11 +1594,11 @@
    6
   ],
   "Suzuki|GSX-S1000GT|2022-2026": [
-   272.958,
+   272.972,
    6
   ],
   "Suzuki|GSX-S1000GX|2024-2026": [
-   267.906,
+   267.928,
    6
   ],
   "Suzuki|GSX-S1000|2021-2024": [
@@ -1606,11 +1606,11 @@
    6
   ],
   "Suzuki|GSX-S125|2017-2026": [
-   130.573,
+   130.943,
    2
   ],
   "Suzuki|GSX-S750|2015-2021": [
-   255.02,
+   254.964,
    6
   ],
   "Suzuki|GSX-S950 (2022-2026)|2022-2026": [
@@ -1626,19 +1626,19 @@
    5
   ],
   "Suzuki|Gixxer 155|2014-2024": [
-   124.493,
+   124.631,
    5
   ],
   "Suzuki|Gixxer 250|2019-2025": [
-   146.48,
+   146.687,
    6
   ],
   "Suzuki|Gixxer SF 150|2019-2026": [
-   131.052,
+   131.149,
    5
   ],
   "Suzuki|Gixxer SF 250|2019-2025": [
-   162.002,
+   162.32,
    6
   ],
   "Suzuki|Hayabusa 25th Anniversary|2024-2024": [
@@ -1698,7 +1698,7 @@
    6
   ],
   "Suzuki|V-Strom SX 250|2022-2026": [
-   144.033,
+   143.999,
    6
   ],
   "TVS|Apache RR 310|2018-2024": [
@@ -1750,7 +1750,7 @@
    6
   ],
   "Triumph|Bonneville T100|2017-2026": [
-   203.68,
+   203.571,
    4
   ],
   "Triumph|Bonneville T120|2016-2026": [
@@ -1758,7 +1758,7 @@
    5
   ],
   "Triumph|Daytona 660|2024-2025": [
-   245.08,
+   245.156,
    5
   ],
   "Triumph|Daytona 675|2013-2017": [
@@ -1774,7 +1774,7 @@
    6
   ],
   "Triumph|Rocket 3 Storm R (2024-2026)|2024-2026": [
-   261.882,
+   261.818,
    6
   ],
   "Triumph|Scrambler 1200 XE|2023-2026": [
@@ -1786,11 +1786,11 @@
    6
   ],
   "Triumph|Speed 400|2023-2024": [
-   168.321,
+   168.96,
    6
   ],
   "Triumph|Speed T4|2024-2026": [
-   154.761,
+   154.997,
    4
   ],
   "Triumph|Speed Triple 1050 (2005-2010)|2005-2010": [
@@ -1802,7 +1802,7 @@
    6
   ],
   "Triumph|Speed Triple 1200 RR|2022-2026": [
-   306.536,
+   306.698,
    6
   ],
   "Triumph|Speed Triple 1200 RS|2021-2024": [
@@ -1810,11 +1810,11 @@
    6
   ],
   "Triumph|Speed Twin 1200 RS|2024-2026": [
-   220.759,
+   220.814,
    6
   ],
   "Triumph|Speed Twin 1200|2019-2026": [
-   225.02,
+   225.168,
    6
   ],
   "Triumph|Speed Twin 900|2019-2024": [
@@ -1842,7 +1842,7 @@
    5
   ],
   "Triumph|Tiger 1200 GT Pro|2022-2026": [
-   238.394,
+   238.53,
    4
   ],
   "Triumph|Tiger 900 GT Pro (2024-2026)|2024-2026": [
@@ -1850,11 +1850,11 @@
    5
   ],
   "Triumph|Tiger 900 Rally|2020-2026": [
-   212.333,
+   212.85,
    6
   ],
   "Triumph|Tiger Sport 660|2022-2026": [
-   222.151,
+   222.12,
    4
   ],
   "Triumph|Tiger Sport 800|2025-2026": [
@@ -1862,7 +1862,7 @@
    6
   ],
   "Triumph|Trident 660|2021-2026": [
-   209.678,
+   209.93,
    5
   ],
   "Triumph|Trident 800 (2026)|2026-2026": [
@@ -2750,13 +2750,13 @@
    "bucket": "tier1-unverified"
   },
   "Suzuki|GSX-R125|2017-2026": {
-   "apk": 1.37,
+   "apk": 1.365,
    "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
   },
   "Suzuki|GSX-S125|2017-2026": {
-   "apk": 2.141,
+   "apk": 2.135,
    "gear_gap": 4,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2828,19 +2828,19 @@
    "bucket": "generic-primary"
   },
   "Triumph|Speed T4|2024-2026": {
-   "apk": 1.301,
+   "apk": 1.299,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
   },
   "Triumph|Tiger 1200 GT Pro|2022-2026": {
-   "apk": 1.329,
+   "apk": 1.328,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "tall-by-design"
   },
   "Triumph|Tiger Sport 660|2022-2026": {
-   "apk": 1.165,
+   "apk": 1.166,
    "gear_gap": 2,
    "criteria": "b",
    "bucket": "tall-by-design"

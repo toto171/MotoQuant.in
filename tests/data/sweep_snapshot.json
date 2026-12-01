@@ -887,12 +887,12 @@
       "trap_ms": 47.259063
     },
     "Bonneville T100 (2017-2026)|2017": {
-      "eighth_s": 8.469564,
-      "et_s": 13.277828,
+      "eighth_s": 8.571807,
+      "et_s": 13.423241,
       "finished": true,
-      "sixty_ft_s": 2.023023,
-      "trap_kmh": 164.1289,
-      "trap_ms": 45.59137
+      "sixty_ft_s": 2.055508,
+      "trap_kmh": 162.7779,
+      "trap_ms": 45.216075
     },
     "Bonneville T120 (2016-2026)|2016": {
       "eighth_s": 8.042204,
@@ -1391,12 +1391,12 @@
       "trap_ms": 41.302106
     },
     "Daytona 660 (2024-2025)|2024": {
-      "eighth_s": 7.619647,
-      "et_s": 11.773423,
+      "eighth_s": 7.612372,
+      "et_s": 11.758473,
       "finished": true,
-      "sixty_ft_s": 1.900867,
-      "trap_kmh": 190.9813,
-      "trap_ms": 53.050372
+      "sixty_ft_s": 1.902025,
+      "trap_kmh": 191.3106,
+      "trap_ms": 53.141821
     },
     "Daytona 675 (2013-2017)|2013": {
       "eighth_s": 7.192115,
@@ -1727,20 +1727,20 @@
       "trap_ms": 49.53948
     },
     "GSX-8R (2024-2026)|2024": {
-      "eighth_s": 7.78969,
-      "et_s": 12.107809,
+      "eighth_s": 7.789834,
+      "et_s": 12.108013,
       "finished": true,
-      "sixty_ft_s": 1.915827,
-      "trap_kmh": 182.6253,
-      "trap_ms": 50.729238
+      "sixty_ft_s": 1.915883,
+      "trap_kmh": 182.6226,
+      "trap_ms": 50.728492
     },
     "GSX-8S (2023-2026)|2023": {
-      "eighth_s": 7.887527,
-      "et_s": 12.358363,
+      "eighth_s": 7.777077,
+      "et_s": 12.194865,
       "finished": true,
-      "sixty_ft_s": 1.89848,
-      "trap_kmh": 175.3418,
-      "trap_ms": 48.706047
+      "sixty_ft_s": 1.860749,
+      "trap_kmh": 177.3625,
+      "trap_ms": 49.26735
     },
     "GSX-8T (2025-2026)|2025": {
       "eighth_s": 7.840767,
@@ -1855,12 +1855,12 @@
       "trap_ms": 66.28277
     },
     "GSX-R125 (2017-2026)|2017": {
-      "eighth_s": 12.796226,
-      "et_s": 19.588099,
+      "eighth_s": 12.572858,
+      "et_s": 19.280424,
       "finished": true,
-      "sixty_ft_s": 3.309657,
-      "trap_kmh": 116.5882,
-      "trap_ms": 32.3856
+      "sixty_ft_s": 3.240142,
+      "trap_kmh": 117.9114,
+      "trap_ms": 32.753167
     },
     "GSX-R750 K5 (2005-2006)|2005": {
       "eighth_s": 6.886612,
@@ -1879,36 +1879,36 @@
       "trap_ms": 60.16411
     },
     "GSX-S1000GT (2022-2026)|2022": {
-      "eighth_s": 6.900253,
-      "et_s": 10.482141,
+      "eighth_s": 6.893553,
+      "et_s": 10.469607,
       "finished": true,
-      "sixty_ft_s": 1.835105,
-      "trap_kmh": 221.7143,
-      "trap_ms": 61.587296
+      "sixty_ft_s": 1.836042,
+      "trap_kmh": 222.0907,
+      "trap_ms": 61.691854
     },
     "GSX-S1000GX (2024-2026)|2024": {
-      "eighth_s": 7.039766,
-      "et_s": 10.708636,
+      "eighth_s": 7.030284,
+      "et_s": 10.69109,
       "finished": true,
-      "sixty_ft_s": 1.883245,
-      "trap_kmh": 214.974,
-      "trap_ms": 59.714993
+      "sixty_ft_s": 1.884352,
+      "trap_kmh": 215.4563,
+      "trap_ms": 59.84898
     },
     "GSX-S125 (2017-2026)|2017": {
-      "eighth_s": 13.874443,
-      "et_s": 21.043972,
+      "eighth_s": 13.583951,
+      "et_s": 20.669184,
       "finished": true,
-      "sixty_ft_s": 3.653114,
-      "trap_kmh": 108.492,
-      "trap_ms": 30.136669
+      "sixty_ft_s": 3.567223,
+      "trap_kmh": 109.6049,
+      "trap_ms": 30.445802
     },
     "GSX-S750 (2015-2021)|2015": {
-      "eighth_s": 7.28634,
-      "et_s": 11.22975,
+      "eighth_s": 7.305213,
+      "et_s": 11.265591,
       "finished": true,
-      "sixty_ft_s": 1.869883,
-      "trap_kmh": 199.586,
-      "trap_ms": 55.440557
+      "sixty_ft_s": 1.867177,
+      "trap_kmh": 198.745,
+      "trap_ms": 55.206938
     },
     "GSX-S950 (2022-2026)|2022": {
       "eighth_s": 7.468724,
@@ -1951,36 +1951,36 @@
       "trap_ms": 48.669043
     },
     "Gixxer 155 (2014-2024)|2014": {
-      "eighth_s": 11.871403,
-      "et_s": 19.132413,
+      "eighth_s": 11.795922,
+      "et_s": 19.02268,
       "finished": true,
-      "sixty_ft_s": 2.516785,
-      "trap_kmh": 107.0403,
-      "trap_ms": 29.733429
+      "sixty_ft_s": 2.495598,
+      "trap_kmh": 107.4963,
+      "trap_ms": 29.860073
     },
     "Gixxer 250 (2019-2025)|2019": {
-      "eighth_s": 10.03226,
-      "et_s": 16.12842,
+      "eighth_s": 9.900216,
+      "et_s": 15.940052,
       "finished": true,
-      "sixty_ft_s": 2.178492,
-      "trap_kmh": 127.2868,
-      "trap_ms": 35.357453
+      "sixty_ft_s": 2.138161,
+      "trap_kmh": 128.3493,
+      "trap_ms": 35.652592
     },
     "Gixxer SF 150 (2019-2026)|2019": {
-      "eighth_s": 11.933911,
-      "et_s": 19.119907,
+      "eighth_s": 11.893302,
+      "et_s": 19.060316,
       "finished": true,
-      "sixty_ft_s": 2.557055,
-      "trap_kmh": 108.776,
-      "trap_ms": 30.215544
+      "sixty_ft_s": 2.545631,
+      "trap_kmh": 109.041,
+      "trap_ms": 30.28916
     },
     "Gixxer SF 250 (2019-2025)|2019": {
-      "eighth_s": 10.011744,
-      "et_s": 15.947279,
+      "eighth_s": 9.878312,
+      "et_s": 15.753094,
       "finished": true,
-      "sixty_ft_s": 2.196264,
-      "trap_kmh": 132.1187,
-      "trap_ms": 36.699651
+      "sixty_ft_s": 2.15607,
+      "trap_kmh": 133.3868,
+      "trap_ms": 37.051884
     },
     "Glamour 125 (2020-2026)|2020": {
       "eighth_s": 13.936295,
@@ -2175,12 +2175,12 @@
       "trap_ms": 60.692697
     },
     "K1600 GT (2022-2026)|2022": {
-      "eighth_s": 7.167272,
-      "et_s": 11.043713,
+      "eighth_s": 7.231965,
+      "et_s": 11.172948,
       "finished": true,
-      "sixty_ft_s": 1.769689,
-      "trap_kmh": 203.4334,
-      "trap_ms": 56.50928
+      "sixty_ft_s": 1.779566,
+      "trap_kmh": 200.5351,
+      "trap_ms": 55.704194
     },
     "KLR 650 (2022-2024)|2022": {
       "eighth_s": 10.11885,
@@ -3031,12 +3031,12 @@
       "trap_ms": 53.579652
     },
     "R 1250 GS (2019-2025)|2019": {
-      "eighth_s": 7.28473,
-      "et_s": 11.321645,
+      "eighth_s": 7.248292,
+      "et_s": 11.235964,
       "finished": true,
-      "sixty_ft_s": 1.786717,
-      "trap_kmh": 194.8855,
-      "trap_ms": 54.134852
+      "sixty_ft_s": 1.790315,
+      "trap_kmh": 195.5092,
+      "trap_ms": 54.308102
     },
     "R 1250 RT (2021-2024)|2021": {
       "eighth_s": 7.335278,
@@ -3071,12 +3071,12 @@
       "trap_ms": 41.348711
     },
     "R nineT (2014-2023)|2014": {
-      "eighth_s": 7.569598,
-      "et_s": 11.774468,
+      "eighth_s": 7.423376,
+      "et_s": 11.57014,
       "finished": true,
-      "sixty_ft_s": 1.909099,
-      "trap_kmh": 186.8366,
-      "trap_ms": 51.899061
+      "sixty_ft_s": 1.855652,
+      "trap_kmh": 189.3054,
+      "trap_ms": 52.584829
     },
     "R1200GS (2013-2018)|2013": {
       "eighth_s": 7.432377,
@@ -3343,12 +3343,12 @@
       "trap_ms": 57.442037
     },
     "Rocket 3 Storm R (2024-2026)|2024": {
-      "eighth_s": 7.03995,
-      "et_s": 10.833475,
+      "eighth_s": 7.044638,
+      "et_s": 10.846274,
       "finished": true,
-      "sixty_ft_s": 1.763807,
-      "trap_kmh": 207.5249,
-      "trap_ms": 57.645806
+      "sixty_ft_s": 1.762946,
+      "trap_kmh": 207.0729,
+      "trap_ms": 57.520261
     },
     "Ronin 225 (2022-2025)|2022": {
       "eighth_s": 11.589625,
@@ -3575,20 +3575,20 @@
       "trap_ms": 32.587759
     },
     "Speed 400 (2023-2024)|2023": {
-      "eighth_s": 9.242108,
-      "et_s": 14.808467,
+      "eighth_s": 8.979021,
+      "et_s": 14.408453,
       "finished": true,
-      "sixty_ft_s": 1.961003,
-      "trap_kmh": 139.9722,
-      "trap_ms": 38.88116
+      "sixty_ft_s": 1.899108,
+      "trap_kmh": 143.3702,
+      "trap_ms": 39.825062
     },
     "Speed T4 (2024-2026)|2024": {
-      "eighth_s": 10.13601,
-      "et_s": 16.105643,
+      "eighth_s": 10.003267,
+      "et_s": 15.916634,
       "finished": true,
-      "sixty_ft_s": 2.320748,
-      "trap_kmh": 130.6423,
-      "trap_ms": 36.289532
+      "sixty_ft_s": 2.279135,
+      "trap_kmh": 131.7265,
+      "trap_ms": 36.590699
     },
     "Speed Triple 1050 (2005-2010)|2005": {
       "eighth_s": 7.286889,
@@ -3607,12 +3607,12 @@
       "trap_ms": 57.508469
     },
     "Speed Triple 1200 RR (2022-2026)|2022": {
-      "eighth_s": 6.673605,
-      "et_s": 10.024549,
+      "eighth_s": 6.655903,
+      "et_s": 9.958364,
       "finished": true,
-      "sixty_ft_s": 1.840255,
-      "trap_kmh": 238.8823,
-      "trap_ms": 66.356201
+      "sixty_ft_s": 1.850056,
+      "trap_kmh": 240.7356,
+      "trap_ms": 66.870986
     },
     "Speed Triple 1200 RS (2021-2024)|2021": {
       "eighth_s": 6.84206,
@@ -3623,20 +3623,20 @@
       "trap_ms": 63.107407
     },
     "Speed Twin 1200 (2019-2026)|2019": {
-      "eighth_s": 7.637742,
-      "et_s": 11.927337,
+      "eighth_s": 7.572874,
+      "et_s": 11.798593,
       "finished": true,
-      "sixty_ft_s": 1.859592,
-      "trap_kmh": 182.5202,
-      "trap_ms": 50.700057
+      "sixty_ft_s": 1.868666,
+      "trap_kmh": 185.1877,
+      "trap_ms": 51.441027
     },
     "Speed Twin 1200 RS (2024-2026)|2024": {
-      "eighth_s": 7.491685,
-      "et_s": 11.589932,
+      "eighth_s": 7.450997,
+      "et_s": 11.508529,
       "finished": true,
-      "sixty_ft_s": 1.861013,
-      "trap_kmh": 192.4599,
-      "trap_ms": 53.461074
+      "sixty_ft_s": 1.866922,
+      "trap_kmh": 194.4377,
+      "trap_ms": 54.010463
     },
     "Speed Twin 900 (2019-2024)|2019": {
       "eighth_s": 8.181048,
@@ -3887,12 +3887,12 @@
       "trap_ms": 30.759442
     },
     "Tiger 1200 GT Pro (2022-2026)|2022": {
-      "eighth_s": 7.15488,
-      "et_s": 11.101705,
+      "eighth_s": 7.133625,
+      "et_s": 11.038936,
       "finished": true,
-      "sixty_ft_s": 1.792826,
-      "trap_kmh": 197.4788,
-      "trap_ms": 54.855233
+      "sixty_ft_s": 1.799236,
+      "trap_kmh": 199.3879,
+      "trap_ms": 55.385518
     },
     "Tiger 900 GT Pro (2024-2026)|2024": {
       "eighth_s": 7.391097,
@@ -3903,20 +3903,20 @@
       "trap_ms": 52.519796
     },
     "Tiger 900 Rally (2020-2026)|2020": {
-      "eighth_s": 7.598088,
-      "et_s": 11.991976,
+      "eighth_s": 7.506574,
+      "et_s": 11.807205,
       "finished": true,
-      "sixty_ft_s": 1.811922,
-      "trap_kmh": 177.0895,
-      "trap_ms": 49.191525
+      "sixty_ft_s": 1.818546,
+      "trap_kmh": 180.6698,
+      "trap_ms": 50.186047
     },
     "Tiger Sport 660 (2022-2026)|2022": {
-      "eighth_s": 8.016841,
-      "et_s": 12.439189,
+      "eighth_s": 8.032484,
+      "et_s": 12.460541,
       "finished": true,
-      "sixty_ft_s": 1.983272,
-      "trap_kmh": 178.5287,
-      "trap_ms": 49.591314
+      "sixty_ft_s": 1.988316,
+      "trap_kmh": 178.3138,
+      "trap_ms": 49.531624
     },
     "Tiger Sport 800 (2025-2026)|2025": {
       "eighth_s": 7.361411,
@@ -3943,12 +3943,12 @@
       "trap_ms": 55.528374
     },
     "Trident 660 (2021-2026)|2021": {
-      "eighth_s": 7.946926,
-      "et_s": 12.443703,
+      "eighth_s": 7.885088,
+      "et_s": 12.331812,
       "finished": true,
-      "sixty_ft_s": 1.91082,
-      "trap_kmh": 174.5066,
-      "trap_ms": 48.474065
+      "sixty_ft_s": 1.91646,
+      "trap_kmh": 176.3359,
+      "trap_ms": 48.982204
     },
     "Trident 800 (2026)|2026": {
       "eighth_s": 7.362228,
@@ -4023,12 +4023,12 @@
       "trap_ms": 29.672039
     },
     "V-Rod Muscle (2009-2017)|2009": {
-      "eighth_s": 7.449068,
-      "et_s": 11.700147,
+      "eighth_s": 7.435182,
+      "et_s": 11.67214,
       "finished": true,
-      "sixty_ft_s": 1.785721,
-      "trap_kmh": 183.9596,
-      "trap_ms": 51.099878
+      "sixty_ft_s": 1.787034,
+      "trap_kmh": 184.5624,
+      "trap_ms": 51.267344
     },
     "V-Strom 1050 (2020-2026)|2020": {
       "eighth_s": 7.575718,
@@ -4055,12 +4055,12 @@
       "trap_ms": 49.183014
     },
     "V-Strom SX 250 (2022-2026)|2022": {
-      "eighth_s": 10.020314,
-      "et_s": 16.136295,
+      "eighth_s": 10.042963,
+      "et_s": 16.168326,
       "finished": true,
-      "sixty_ft_s": 2.189495,
-      "trap_kmh": 126.3391,
-      "trap_ms": 35.094186
+      "sixty_ft_s": 2.1966,
+      "trap_kmh": 126.1632,
+      "trap_ms": 35.045337
     },
     "V100 Mandello S (2022-2026)|2022": {
       "eighth_s": 7.475174,
@@ -4079,12 +4079,12 @@
       "trap_ms": 66.285788
     },
     "V85 TT (2019-2026)|2019": {
-      "eighth_s": 8.241945,
-      "et_s": 13.033867,
+      "eighth_s": 8.100615,
+      "et_s": 12.837517,
       "finished": true,
-      "sixty_ft_s": 1.919527,
-      "trap_kmh": 163.0593,
-      "trap_ms": 45.294243
+      "sixty_ft_s": 1.874748,
+      "trap_kmh": 164.9504,
+      "trap_ms": 45.819543
     },
     "VFR800F Interceptor (2014-2021)|2014": {
       "eighth_s": 7.567547,
