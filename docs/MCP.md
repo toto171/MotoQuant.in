@@ -234,13 +234,13 @@ ground truth and will over-claim on your behalf.
 
 ## Limits
 
-* Accuracy is **weighted mean |error| ≈ 0.25 s over 263 matched benchmarks**
-  (`reports/acc_final_2026_11_10.json`). That is good enough to rank builds
+* Accuracy is **weighted mean |error| ≈ 0.24 s over 263 matched benchmarks**
+  (`reports/acc_final_2026_12_01.json`). That is good enough to rank builds
   and answer what-if questions. It does not promise that a given bike will
   run an exact ET.
 * Top-speed predictions are weaker than ET: over 83 matched top-speed
   benchmarks the mean |error| is ~13 km/h with a ~+7 km/h (sim fast) bias
-  (`reports/acc_final_2026_11_10.json` `topspeed`).
+  (`reports/acc_final_2026_12_01.json` `topspeed`).
 * The parts catalog is Indian-market priced (INR) and does not cover engine
   internals (cams, big-bore). "Stage 3" is approximated with bolt-on power
   adders.

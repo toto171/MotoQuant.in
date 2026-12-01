@@ -7,7 +7,7 @@ import StructuredData, { SITE_URL, OG_IMAGE } from '../StructuredData';
 const TITLE =
   'What you can do with MotoQuant';
 const DESCRIPTION =
-  'Pick a bike from the 534-bike catalog and see its quarter-mile time, find the best parts for your budget, get a race-day setup and compare two bikes.';
+  'Pick a bike from the 543-bike catalog and see its quarter-mile time, find the best parts for your budget, get a race-day setup and compare two bikes.';
 
 export const metadata = {
   title: { absolute: TITLE }, // already names MotoQuant: no suffix

@@ -91,7 +91,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Getting the right gear ratios for 534 different bikes took months. We maintain a Tier-1 lookup table with 150+ named-model entries derived from service manuals (R15 V4: 14F/48R, primary 2.83, gears 2.833 / 1.875 / 1.429 / 1.16 / 0.963 / 0.84; those numbers come from the YZF-R15 service manual, not from a forum). Bikes without a Tier-1 entry fall back to category-based defaults (sport-1000, naked-mid, cruiser-big, etc.) which are still better than generic numbers but lose the per-model detail.',
+    text: 'Getting the right gear ratios for 543 different bikes took months. We maintain a Tier-1 lookup table with 150+ named-model entries derived from service manuals (R15 V4: 14F/48R, primary 2.83, gears 2.833 / 1.875 / 1.429 / 1.16 / 0.963 / 0.84; those numbers come from the YZF-R15 service manual, not from a forum). Bikes without a Tier-1 entry fall back to category-based defaults (sport-1000, naked-mid, cruiser-big, etc.) which are still better than generic numbers but lose the per-model detail.',
   },
   {
     type: 'p',
@@ -119,7 +119,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Aero is F_drag = 0.5 × rho × v² × Cd × A. The catch is that Cd × A changes with time. The rider transitions from an upright staging stance to a tucked aerodynamic position over roughly 2 seconds after launch, dropping Cd × A by 30–40 %. We model this transition with a sigmoid curve: at 0 seconds, the rider is upright (Cd × A = ~0.55); at 2 seconds, fully tucked (Cd × A = ~0.32). Cd and frontal area come from per-bike values; we measured or estimated each one of the 534 bikes individually after discovering that 71 % of the catalog had inherited a generic 0.32 Cd that is closer to a passenger car than a motorcycle.',
+    text: 'Aero is F_drag = 0.5 × rho × v² × Cd × A. The catch is that Cd × A changes with time. The rider transitions from an upright staging stance to a tucked aerodynamic position over roughly 2 seconds after launch, dropping Cd × A by 30–40 %. We model this transition with a sigmoid curve: at 0 seconds, the rider is upright (Cd × A = ~0.55); at 2 seconds, fully tucked (Cd × A = ~0.32). Cd and frontal area come from per-bike values; we measured or estimated each one of the 543 bikes individually after discovering that 71 % of the catalog had inherited a generic 0.32 Cd that is closer to a passenger car than a motorcycle.',
   },
   {
     type: 'p',
@@ -151,7 +151,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Current state across 263 matched benchmarks (10 November 2026 sweep): the overall source-quality-weighted mean absolute error is 0.25 seconds, and the weighted bias is essentially zero (+0.023 s), so the simulator is not systematically optimistic or pessimistic. Across the ten cleanest validated runs the mean absolute error is ±0.006 s, and 130 of the 263 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.146 s weighted |Δ| for 600–1000 cc fours and triples, 0.171 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (most Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips).',
+    text: 'Current state across 263 matched benchmarks (1 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is essentially zero (−0.011 s), so the simulator is not systematically optimistic or pessimistic. Across the ten cleanest validated runs the mean absolute error is ±0.005 s, and 139 of the 263 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.145 s weighted |Δ| for 600–1000 cc fours and triples, 0.165 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (most Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips).',
   },
   {
     type: 'h2',
@@ -179,7 +179,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The sub-models are tested independently. test_validation.py exercises physics conservation laws (energy in == energy out + heat). test_no_silent_failures.py runs all 534 catalog bikes and asserts each finishes within the time budget or is on an explicit DNF whitelist for vintage low-power 2-strokes. test_submodel_kaizen.py catches silent failure modes in clutch, tire thermal, braking, and rider dynamics. The full suite has about 6,200 tests; integration tests exercise the surrogate models, ROI engine, and recommendations layer.',
+    text: 'The sub-models are tested independently. test_validation.py exercises physics conservation laws (energy in == energy out + heat). test_no_silent_failures.py runs all 543 catalog bikes and asserts each finishes within the time budget or is on an explicit DNF whitelist for vintage low-power 2-strokes. test_submodel_kaizen.py catches silent failure modes in clutch, tire thermal, braking, and rider dynamics. The full suite has about 6,200 tests; integration tests exercise the surrogate models, ROI engine, and recommendations layer.',
   },
   {
     type: 'h2',
@@ -295,7 +295,7 @@ export default function Page() {
               ))}
             </div>
             <p className="text-white/60 text-xs mt-4">
-              The bias, mean absolute error and within-tolerance figures in this post come from the 10 November 2026 sweep against 250 published benchmarks (263 matched).
+              The bias, mean absolute error and within-tolerance figures in this post come from the 1 December 2026 sweep against 250 published benchmarks (263 matched).
             </p>
           </div>
         </footer>

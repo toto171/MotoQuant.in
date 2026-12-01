@@ -7,6 +7,8 @@ into the catalog database through the normal validator-gated importer
 (``import_batch``), then links OEM tire fitments for those nine bikes only.
 (``seed_bike_tire_fitments`` would also fill six older bikes whose empty
 fitment slot was left empty on purpose by the fitment-integrity patch.)
+Finally it re-picks the OEM front tyre of the Hayabusa 25th Anniversary,
+whose front size the data audit corrected from 18 to 17 inches.
 
 Idempotent: ``import_batch`` upserts on (manufacturer, model, years), so a
 second run writes the same rows and adds nothing; a fitment is linked only
@@ -91,6 +93,50 @@ def fill_fitments(db: MotoQuantDB, bike_ids: list[int]) -> int:
 SCRAPED_AT = "2026-12-01T00:00:00"
 
 
+def refit_stale_fronts(db: MotoQuantDB) -> int:
+    """Re-pick the OEM front tyre where the data audit changed the front size.
+
+    The Hayabusa 25th Anniversary spec had a 120/70ZR18 front (corrected to
+    the Gen3's 120/70ZR17), so its OEM front fitment was an 18-inch GP-110.
+    A slot whose default OEM tyre no longer matches the config's front size
+    is re-picked (link_bike_fitment supersedes the old default); a matching
+    slot is left alone, so a second run changes nothing.
+    """
+    count = 0
+    for manufacturer, model_name in (("Suzuki", "Hayabusa 25th Anniversary (2024)"),):
+        row = db._conn.execute(
+            """SELECT bm.id, bc.tire_params FROM bike_models bm
+               JOIN manufacturers m ON m.id = bm.manufacturer_id
+               JOIN bike_configs bc ON bc.bike_model_id = bm.id
+                    AND bc.is_current = 1 AND bc.config_name = 'stock'
+               WHERE m.name = ? AND bm.model_name = ?""",
+            (manufacturer, model_name),
+        ).fetchone()
+        if row is None:
+            continue
+        bike_id, size = row[0], json.loads(row[1]).get("front_size")
+        current = db._conn.execute(
+            """SELECT t.size_designation FROM bike_tire_fitments f
+               JOIN tire_models t ON t.id = f.tire_model_id
+               WHERE f.bike_model_id = ? AND f.position = 'front'
+                 AND f.fitment_type = 'oem' AND f.is_default = 1""",
+            (bike_id,),
+        ).fetchone()
+        if not size or (current is not None and current[0] == size):
+            continue
+        tire = pick_oem_tire(db, "front", size)
+        if tire:
+            db.tires.link_bike_fitment(
+                bike_model_id=bike_id,
+                tire_model_id=tire["id"],
+                position="front",
+                fitment_type="oem",
+                is_default=True,
+            )
+            count += 1
+    return count
+
+
 def main(argv: list[str]) -> int:
     logging.getLogger("motoquant").setLevel(logging.ERROR)
     dry_run = "--dry-run" in argv
@@ -114,6 +160,7 @@ def main(argv: list[str]) -> int:
         if not dry_run:
             n = fill_fitments(db, _new_bike_ids(db))
             print(f"tire fitments filled: {n}")
+            print(f"stale front fitments re-picked: {refit_stale_fronts(db)}")
     finally:
         db.close()
     return 0

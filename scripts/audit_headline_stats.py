@@ -322,7 +322,7 @@ ACCURACY_PATTERNS = [
         "landing overall bias row",
     ),
     (
-        r"seg: '(0\.\d{3})', pre: '\+', post: 's', label: 'Weighted bias'",
+        r"seg: '([+\u2212-]?0\.\d{3})', (?:pre: '\+', )?post: 's', label: 'Weighted bias'",
         "acc_w_bias",
         "whitepaper bias tile",
     ),
@@ -1114,7 +1114,11 @@ def _scan_file(path: Path, pattern: str, truth_value):
         for m in re.finditer(pattern, line):
             declared = m.group(1)
             try:
-                declared_num = float(declared) if "." in declared else int(declared)
+                # A typographic minus (U+2212) is a minus sign, not a parse
+                # failure: without this, every negative bias written with it
+                # was skipped instead of checked.
+                num = declared.replace("\u2212", "-")
+                declared_num = float(num) if "." in num else int(num)
             except ValueError:
                 continue
             if isinstance(truth_value, str):
@@ -1158,7 +1162,8 @@ def _patch_file(path: Path, pattern: str, truth_value) -> int:
         nonlocal edits
         declared = m.group(1)
         try:
-            declared_num = float(declared) if "." in declared else int(declared)
+            num = declared.replace("\u2212", "-")
+            declared_num = float(num) if "." in num else int(num)
         except ValueError:
             return m.group(0)
         if tol is not None:

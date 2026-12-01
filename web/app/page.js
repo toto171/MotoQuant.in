@@ -10,7 +10,7 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "534 bikes" / "546 parts" / "254 tires" /
+ * (`num: N, label: 'BIKES'`), the "543 bikes" / "546 parts" / "254 tires" /
  * "20 venues" / "250 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
@@ -27,7 +27,7 @@ import StructuredData, { FAQ_ITEMS, faqSchema, SITE_URL, OG_IMAGE } from './Stru
 
 const HOME_TITLE = 'Motorcycle quarter-mile and drag race simulator | MotoQuant';
 const HOME_DESCRIPTION =
-  "Free quarter-mile simulator for 534 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
+  "Free quarter-mile simulator for 543 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
 
 export const metadata = {
   title: { absolute: HOME_TITLE },
@@ -55,48 +55,49 @@ const SUGGEST_URL = `${REPO_URL}/issues/new?template=suggest-bike.yml`;
 const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 
 // ─── Accuracy: the clusters where published data is good ──────────────
-// Per the 10 November 2026 weighted sweep (reports/acc_final_2026_11_10.json).
+// Per the 1 December 2026 weighted sweep (reports/acc_final_2026_12_01.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
-// (reports/session_2026_11_10_epoch.md); shown in full on /docs/validation.
+// (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
+// shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0106, mae: 0.1712, n: 29 },
-  { name: 'Sport bikes, 600–1000 cc', bias: -0.0163, mae: 0.1462, n: 76 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0008, mae: 0.2083, n: 44 },
-  { name: 'All bikes, weighted overall', bias: 0.0226, mae: 0.2495, n: 263 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0243, mae: 0.1646, n: 28 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.0193, mae: 0.1454, n: 76 },
+  { name: 'Sport twins, 600–1300 cc', bias: 0.0329, mae: 0.1992, n: 44 },
+  { name: 'All bikes, weighted overall', bias: -0.0109, mae: 0.2362, n: 263 },
 ];
 
-// MUST equal the docs/validation TOP10 (10 November 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.006 s; DERIVED estimates
+// MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest
+// differences among non-derived benchmarks, mean ±0.005 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
   { rank: 1,  name: 'Kawasaki Ninja ZX-10R',     year: 2011, cc: '998 cc',  target: 10.08, sim: 10.0786, delta: -0.001, source: 'Sport Rider, July 2011' },
-  { rank: 2,  name: 'Aprilia RS 660 Factory',    year: 2025, cc: '659 cc',  target: 11.24, sim: 11.2439, delta:  0.004, source: 'MotoStatz (Dragy)' },
-  { rank: 3,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5347, delta:  0.005, source: 'Cycle World 2004' },
-  { rank: 4,  name: 'BMW M 1000 RR',             year: 2021, cc: '999 cc',  target: 9.80,  sim: 9.8051,  delta:  0.005, source: 'Cycle World 2021' },
-  { rank: 5,  name: 'BMW S 1000 RR',             year: 2019, cc: '999 cc',  target: 9.85,  sim: 9.8446,  delta: -0.005, source: 'Cycle World 2019' },
-  { rank: 6,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target: 14.30, sim: 14.3058, delta:  0.006, source: 'Cycle World (period test)' },
-  { rank: 7,  name: 'Yamaha VMAX 1700',          year: 2009, cc: '1679 cc', target: 10.30, sim: 10.3063, delta:  0.006, source: 'Cycle World 2009' },
-  { rank: 8,  name: 'Suzuki SV650X',             year: 2018, cc: '645 cc',  target: 12.10, sim: 12.1075, delta:  0.007, source: 'motorcyclespecs.com' },
-  { rank: 9,  name: 'Triumph Speed Triple 1050', year: 2005, cc: '1050 cc', target: 11.01, sim: 11.0190, delta:  0.009, source: 'Sport Rider 2005' },
-  { rank: 10, name: 'Yamaha MT-10',              year: 2016, cc: '998 cc',  target: 10.35, sim: 10.3610, delta:  0.011, source: 'Cycle World 2016' },
+  { rank: 2,  name: 'Kawasaki Z650',             year: 2017, cc: '649 cc',  target: 12.40, sim: 12.3961, delta: -0.004, source: 'MotoStatz 2017' },
+  { rank: 3,  name: 'Aprilia Tuono 660 Factory', year: 2022, cc: '659 cc',  target: 11.33, sim: 11.3258, delta: -0.004, source: 'MotoStatz (Dragy)' },
+  { rank: 4,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5347, delta:  0.005, source: 'Cycle World 2004' },
+  { rank: 5,  name: 'BMW M 1000 RR',             year: 2021, cc: '999 cc',  target: 9.80,  sim: 9.8051,  delta:  0.005, source: 'Cycle World 2021' },
+  { rank: 6,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target: 10.45, sim: 10.4552, delta:  0.005, source: 'Cycle World 2008' },
+  { rank: 7,  name: 'BMW S 1000 RR',             year: 2019, cc: '999 cc',  target: 9.85,  sim: 9.8446,  delta: -0.005, source: 'Cycle World 2019' },
+  { rank: 8,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target: 14.30, sim: 14.3058, delta:  0.006, source: 'Cycle World (period test)' },
+  { rank: 9,  name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9072,  delta:  0.007, source: 'MCN 2006' },
+  { rank: 10, name: 'Triumph Speed Triple 1050', year: 2005, cc: '1050 cc', target: 11.01, sim: 11.0190, delta:  0.009, source: 'Sport Rider 2005' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
-  { num: 534, label: 'BIKES' },
+  { num: 543, label: 'BIKES' },
   { num: 546, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
 ];
 const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 'venues' };
 
-// Aggregate accuracy tiles (10 November 2026 sweep).
+// Aggregate accuracy tiles (1 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '250',     label: 'published tests checked' },
-  { num: '72',      label: 'within 0.10 s' },
-  { num: '130',     label: 'within 0.20 s' },
-  { num: '±0.006 s', label: 'average error, 10 best' },
+  { num: '78',      label: 'within 0.10 s' },
+  { num: '139',     label: 'within 0.20 s' },
+  { num: '±0.005 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [
@@ -129,7 +130,7 @@ const TASKS = [
 const STEPS = [
   {
     title: 'Pick your bike',
-    body: 'Choose from 534 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
+    body: 'Choose from 543 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
   },
   {
     title: 'Say where you are racing',
@@ -194,7 +195,7 @@ export default function HomePage() {
                   Open the simulator
                 </Link>
                 <Link href="/bikes" className="btn-ghost">
-                  Browse 534 bikes
+                  Browse 543 bikes
                 </Link>
               </div>
 

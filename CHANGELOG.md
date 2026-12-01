@@ -5,8 +5,31 @@ in `reports/`. Format loosely follows [Keep a Changelog](https://keepachangelog.
 
 ## [Unreleased]
 
-Changes merged after 2.0.0. Nothing here moves the physics: the K5, R1 and
-Hayabusa baselines are bit-identical.
+Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
+bit-identical throughout; the December data audit moves catalog bikes'
+simulated times.
+
+### Changed — bike data audit and nine new models (2026-12-01)
+- 25 catalog bikes had the manufacturer's kerb (wet, full-tank) weight
+  stored as dry mass, so the simulator added fuel and fluids on top and ran
+  them 10–25 kg heavy. They now carry the published kerb weight, each with
+  its source in the code. Also fixed: Hayabusa Gen3 / 25th Anniversary power
+  (140 kW = 187.7 hp) and the 25th Anniversary's bore, stroke, wheelbase and
+  front tyre; the 2025 Panigale V4's gearing and chassis figures.
+- The importer derives dry mass from a published kerb mass by subtracting
+  the same fluid payload it adds back (was a flat 25 kg), so a bike with only
+  a kerb figure simulates at exactly kerb + rider.
+- Nine 2025–2026 models: Suzuki GSX-8T and GSX-R1000R, Triumph Trident 800,
+  Yamaha MT-07, Kawasaki Z900, BMW R 1300 R, Aprilia Tuono V4 Factory,
+  KTM 160 Duke, Royal Enfield Scram 440 (543 bikes).
+- Re-ran the round-3 tuner on the corrected data: new knobs for sport twins,
+  "other" and cruisers. Weighted ET error 0.2495 → 0.2362 s, bias +0.023 →
+  −0.011 s, 139 of 263 within 0.20 s (was 130); no class got worse
+  (`reports/acc_final_2026_12_01.json`, `reports/data_audit_2026_12_01.md`).
+- Database, regression snapshot, stock leaderboard, accuracy page data and
+  the browser surrogate (v2.9, holdout ET MAE 76.6 → 71.0 ms) regenerated.
+- `audit_headline_stats.py` now reads a typographic minus (−) as a minus
+  sign; negative figures written with it were skipped instead of checked.
 
 ### Changed — hosting and launch (PRs #160–#166)
 - The API is served from `api.motoquant.in` (#160).
