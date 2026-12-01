@@ -246,7 +246,14 @@ KAWASAKI_Z_H2_SX_SE_PLUS_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 248.0,  # wet 267 - ~19 fuel = 248 dry-ish
+        # 2026-12 kerb-weight fix: replaces the 248 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Kawasaki Motors
+        # Corp. USA spec sheet, 2025 Ninja H2 SX SE ABS "Curb Weight 590.9 lb*"
+        # (https://kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-h2-sx-se-abs).
+        # 590.9 lb = 268 kg; Kawasaki's curb weight includes all fluids and a full tank.
+        # Figure from the 2025 Ninja H2 SX SE ABS sheet, the top US trim of this
+        # generation.
+        "wet_mass_kg": 268.0,
         "wheelbase_mm": 1480.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -991,7 +998,12 @@ YAMAHA_R15M_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 48,
         "chain_pitch": "428",
-        "dry_mass_kg": 134.0,  # 142 kg kerb - ~8 kg fuel (11 L tank)
+        # 2026-12 kerb-weight fix: replaces the 134 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page "Kerb Weight | 141 kg"
+        # (https://www.autocarindia.com/bikes/yamaha/r15m/specifications). Page shows
+        # the current model; the launch-year figure was not separately published.
+        "wet_mass_kg": 141.0,
         "wheelbase_mm": 1325.0,
         "front_tire_size": "100/80R17",
         "rear_tire_size": "140/70R17",
@@ -1357,7 +1369,14 @@ KAWASAKI_ELIMINATOR_450_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 46,  # Ninja 400 ran 45; Eliminator taller for cruise
         "chain_pitch": "520",
-        "dry_mass_kg": 167.0,  # 176 kg kerb - ~9 kg fuel (12 L)
+        # 2026-12 kerb-weight fix: replaces the 167 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Kawasaki Motors
+        # Corp. USA spec sheet, 2024 Eliminator "Curb Weight 388.1 lb* (ABS), 385.9 lb*
+        # (non-ABS)"
+        # (https://kawasaki.com/en-us/products/ProductSpecSheetPDF/2024-eliminator).
+        # 388.1 lb = 176 kg; Kawasaki's curb weight includes all fluids and a full tank.
+        # ABS model; non-ABS 175.0 kg.
+        "wet_mass_kg": 176.0,
         "wheelbase_mm": 1520.0,  # long for stability per cruiser brief
         "front_tire_size": "130/70R18",
         "rear_tire_size": "150/80R16",
@@ -1459,7 +1478,11 @@ YAMAHA_TRACER_9_GT_2021 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,  # MT-09 ran 43; Tracer GT taller for tourer
         "chain_pitch": "520",
-        "dry_mass_kg": 206.0,  # 220 kg kerb - ~14 kg fuel (18.4 L)
+        # 2026-12 kerb-weight fix: replaces the 206 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Yamaha Motor
+        # Corporation USA spec page "Wet Weight***: 485 lbs (2022 TRACER 9 GT)"
+        # (https://www.yamahamotorsports.com/models/23-tracer-9-gt/specs).
+        "wet_mass_kg": 220.0,
         "wheelbase_mm": 1500.0,  # longer than MT-09 1430 for stability
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -2273,7 +2296,13 @@ KAWASAKI_Z900RS_2018 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 203.0,  # 215 kg kerb - ~12 kg fuel (17 L tank)
+        # 2026-12 kerb-weight fix: replaces the 203 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Kawasaki Motors
+        # Corp. USA spec sheet, 2022 Z900RS "Curb Weight 474.1 lb (50-State Model)*"
+        # (https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2022-Z900RS).
+        # 474.1 lb = 215 kg; Kawasaki's curb weight includes all fluids and a full tank.
+        # 2022 sheet (50-state model), same generation.
+        "wet_mass_kg": 215.0,
         "wheelbase_mm": 1470.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -2793,7 +2822,12 @@ YAMAHA_YZF_R125_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 48,
         "chain_pitch": "428",
-        "dry_mass_kg": 133.0,  # 142 kg kerb - ~8.5 kg fuel (11.5 L tank)
+        # 2026-12 kerb-weight fix: replaces the 133 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS model page
+        # (European spec table) "Kerb Weight (with ABS) | 142 kg"
+        # (https://1000ps.com/en-gb/model/3204/yamaha-r125/2020). Figure is for
+        # 2019-2023; 2024 is quoted at 144 kg.
+        "wet_mass_kg": 142.0,
         "wheelbase_mm": 1355.0,
         "front_tire_size": "100/80-17",  # Indian/EU bias-ply notation
         "rear_tire_size": "140/70-17",
@@ -3353,7 +3387,15 @@ KAWASAKI_NINJA_500_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 40,  # taller than Ninja 400's 45 — sport-tour tune
         "chain_pitch": "520",
-        "dry_mass_kg": 160.0,  # 171 kg DIN kerb - ~11 kg fuel (14 L)
+        # 2026-12 kerb-weight fix: replaces the 160 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Kawasaki Motors
+        # Corp. USA spec sheet, 2024 Ninja 500 "Curb Weight 374.9 lb*(ABS) / 377.1 lb*
+        # (ABS) 50-State Model, 370.4 lb* (non-ABS) / 372.6 lb* (non-ABS) 50-State
+        # Model"
+        # (https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2024-ninja-500).
+        # 374.9 lb = 170.1 kg; Kawasaki's curb weight includes all fluids and a full
+        # tank. ABS, 49-state model.
+        "wet_mass_kg": 170.1,
         "wheelbase_mm": 1375.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -3422,7 +3464,11 @@ YAMAHA_MT25_2014 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,  # same as R3 (MY2019+ final drive)
         "chain_pitch": "520",
-        "dry_mass_kg": 155.0,  # 165 kg kerb - ~10 kg fuel (14 L tank)
+        # 2026-12 kerb-weight fix: replaces the 155 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: detikOto (Indonesian
+        # press, launch spec list) "Berat Isi : 165 Kg"
+        # (https://oto.detik.com/motor/d-2935241/ini-spesifikasi-yamaha-mt-25).
+        "wet_mass_kg": 165.0,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "140/70R17",
@@ -4003,7 +4049,13 @@ KAWASAKI_KLX_230_2020 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 134.0,  # Kawasaki spec dry / 142 kg kerb - 8 kg fuel
+        # 2026-12 kerb-weight fix: the 134 kg previously stored as dry mass is the
+        # published kerb figure. Source: Total Motorcycle (reprints Kawasaki USA and
+        # Canada spec tables), 2020 Kawasaki KLX230 "Curb Weight 293.3 lb. / 297.7 lb.
+        # CA model**"
+        # (https://www.totalmotorcycle.com/motorcycles/2020/2020-kawasaki-klx230). 293.3
+        # lb = 133 kg; Kawasaki's curb weight includes all fluids and a full tank.
+        "wet_mass_kg": 133.0,
         "wheelbase_mm": 1395.0,
         "front_tire_size": "2.75-21",  # 21" knobby front (IRC GP-21F)
         "rear_tire_size": "4.10-18",  # 18" knobby rear (IRC GP-22R)
@@ -4069,7 +4121,11 @@ YAMAHA_XSR125_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 48,
         "chain_pitch": "428",
-        "dry_mass_kg": 131.0,  # 140 kg kerb - ~8 kg fuel (11 L tank, ~590 g/L petrol + ~3 kg engine oil/coolant residual)
+        # 2026-12 kerb-weight fix: replaces the 131 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS model page
+        # (European spec table) "Kerb Weight (with ABS) | 140 kg"
+        # (https://1000ps.com/en-gb/model/10653/yamaha-xsr125/2021).
+        "wet_mass_kg": 140.0,
         "wheelbase_mm": 1330.0,  # 25 mm shorter than YZF-R125 (1355 mm) per Yamaha spec
         "front_tire_size": "110/70-17",  # Sport Heritage retro sizing (vs R125's 100/80)
         "rear_tire_size": "140/70-17",
@@ -4261,7 +4317,12 @@ YAMAHA_XSR900_GP_2024 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,  # XSR900 base = R45; GP gets taller R43 final drive
         "chain_pitch": "525",
-        "dry_mass_kg": 200.0,  # 217 kg kerb - ~17 kg fluids (14 L fuel + oils)
+        # 2026-12 kerb-weight fix: the 200 kg previously stored as dry mass is the
+        # published kerb figure. Source: Yamaha Motor Australia model page (spec table)
+        # "Wet Weight (kg) 200"
+        # (https://www.yamaha-motor.com.au/products/motorcycle/road/sport-heritage/xsr900-gp).
+        # Figure is from the MY26 page.
+        "wet_mass_kg": 200.0,
         "wheelbase_mm": 1500.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -4330,7 +4391,13 @@ KAWASAKI_ZX4R_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,  # base R = R45 (taller for sport touring); RR = R46
         "chain_pitch": "520",
-        "dry_mass_kg": 191.0,  # 2 kg heavier than ZX-4RR (cost-down trim parts)
+        # 2026-12 kerb-weight fix: replaces the 191 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Kawasaki (Latin
+        # America / Hawaii site) spec sheet, 2024 Ninja ZX-4R ABS "Curb Weight 414.5
+        # lb*"
+        # (https://hawaii.kawasaki-la.com/en-la/products/ProductSpecSheetPDF/2024-ninja-zx-4r-abs).
+        # 414.5 lb = 188 kg; Kawasaki's curb weight includes all fluids and a full tank.
+        "wet_mass_kg": 188.0,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -5822,8 +5889,13 @@ KAWASAKI_NINJA_1000SX_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,  # F15/R41 520-pitch per Kawasaki USA spec page
         "chain_pitch": "520",
-        "dry_mass_kg": 221.0,  # 235 kg kerb − 13.5 kg fuel (18 L @ 0.75 kg/L)
-        # − 0.5 kg other fluids = ~221 kg dry
+        # 2026-12 kerb-weight fix: replaces the 221 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Kawasaki Motors
+        # Corp. USA spec sheet, 2020 Ninja 1000SX "Curb Weight 513.8 lb US / 516 lb CA*"
+        # (https://kawasaki.com/en-us/products/ProductSpecSheetPDF/2020-ninja-1000sx).
+        # 513.8 lb = 233.1 kg; Kawasaki's curb weight includes all fluids and a full
+        # tank.
+        "wet_mass_kg": 233.1,
         "wheelbase_mm": 1440.0,  # unchanged from 2011-2019 per Kawasaki spec
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -5886,8 +5958,12 @@ YAMAHA_TRACER_7_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,  # F16/R43 520-pitch — Yamaha EU parts catalogue
         "chain_pitch": "520",
-        "dry_mass_kg": 196.0,  # 213 kg kerb (Yamaha EU 2023) − 12.75 kg fuel
-        # (17 L @ 0.75 kg/L) − ~4.25 kg fluids ≈ 196 kg dry
+        # 2026-12 kerb-weight fix: the 196 kg previously stored as dry mass is the
+        # published kerb figure. Source: 1000PS model page (European spec table) "Kerb
+        # Weight (with ABS) | 196 kg"
+        # (https://www.1000ps.com/en-gb/model/10359/yamaha-tracer-7/2021). Figure is for
+        # 2021-2024; the 2025 update is quoted at 203 kg.
+        "wet_mass_kg": 196.0,
         "wheelbase_mm": 1460.0,  # Yamaha Tracer 7 EU spec sheet 2023
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -6434,7 +6510,12 @@ YAMAHA_XSR155_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,  # F14/R42 428-pitch — Yamaha Indonesia spec
         "chain_pitch": "428",
-        "dry_mass_kg": 127.0,  # 134 kg kerb - ~7 kg fuel (10.4L) ≈ 127 kg dry
+        # 2026-12 kerb-weight fix: replaces the 127 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: detikOto first
+        # impression (Indonesian press) "Yamaha XSR punya berat isi 134 kg, dengan
+        # kapasitas tangki 10,4 liter."
+        # (https://oto.detik.com/motor/d-4806333/impresi-pertama-yamaha-xsr155-motor-klasik-beraura-modern).
+        "wet_mass_kg": 134.0,
         "wheelbase_mm": 1330.0,  # Yamaha XSR155 Indonesia spec sheet
         "front_tire_size": "110/70-17",  # Yamaha OEM IRC GP-101 (SE Asia notation)
         "rear_tire_size": "140/70-17",
@@ -7005,8 +7086,12 @@ KAWASAKI_VERSYS_1000_SE_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 260.0,  # 260 kg dry — Kawasaki EU spec sheet KLZ1000H
-        # (+5 kg vs 255 kg base KLZ1000D for KECS hardware)
+        # 2026-12 kerb-weight fix: replaces the 260 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS model
+        # database, Kawasaki Versys 1000 SE 2022 "Kerb Weight (with ABS) 257 kg"
+        # (https://www.1000ps.com/en-us/model/9567/kawasaki-versys-1000-se/2022).
+        # European SE, without the US model's standard luggage.
+        "wet_mass_kg": 257.0,
         "wheelbase_mm": 1520.0,  # same as base Versys 1000
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -7684,9 +7769,13 @@ KAWASAKI_KLX300_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 50,  # F14/R50 520-pitch per MCN inspection
         "chain_pitch": "520",
-        "dry_mass_kg": 131.0,  # 142 kg wet − 11 kg fluids (8.7L fuel
-        # = ~6.5 kg + oil + coolant) per MCN
-        # weighbridge
+        # 2026-12 kerb-weight fix: replaces the 131 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Kawasaki
+        # (kawasaki.com Hawaii/LatAm site) spec sheet, 2021 KLX300 "Curb Weight 302.1
+        # lb*"
+        # (https://hawaii.kawasaki.com/en-la/products/ProductSpecSheetPDF/2021-klx300).
+        # 302.1 lb = 137 kg; Kawasaki's curb weight includes all fluids and a full tank.
+        "wet_mass_kg": 137.0,
         "wheelbase_mm": 1470.0,  # Kawasaki US spec sheet
         "front_tire_size": "3.00-21",  # 21" front, knobby dual-sport bias-ply
         # — hyphen format per CLAUDE.md May 4
@@ -9697,9 +9786,11 @@ YAMAHA_MT15_V1_2019 = spec_from_dict(
         "front_sprocket": 14,  # F14 / R42 — Yamaha OEM sprocket spec
         "rear_sprocket": 52,  # Rolon NMR F348 OEM kit (14T/52T) — shorter than R15's 48T
         "chain_pitch": "428",  # 428 pitch — R155 platform OEM chain
-        "dry_mass_kg": 134.0,  # 134 kg dry (139 kg kerb minus ~5 kg oil
-        # + small 10L tank)
-        # Yamaha India spec sheet 2019
+        # 2026-12 kerb-weight fix: replaces the 134 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Yamaha Motor India
+        # press release "weight (with oil and a full fuel tank) of 138 kg"
+        # (https://www.yamaha-motor-india.com/news-yamaha-unleashes-the-dark-side-of-japan.html).
+        "wet_mass_kg": 138.0,
         "wheelbase_mm": 1330.0,  # 1330 mm — Yamaha spec
         "front_tire_size": "100/80R17",  # Narrower 100-section (vs R15 V3's 100/70)
         # upright naked riding position
@@ -9937,9 +10028,12 @@ KAWASAKI_NINJA_H2_SX_2018 = spec_from_dict(
         "front_sprocket": 17,  # F17 / R41 — Kawasaki OEM sprocket
         "rear_sprocket": 41,  # (525-pitch — confirmed service manual)
         "chain_pitch": "525",  # 525 pitch — H2 SX standard
-        "dry_mass_kg": 238.0,  # 238 kg dry — Kawasaki spec 2018
-        # (SE variant 248 kg; base is lighter
-        # without Öhlins electronic forks)
+        # 2026-12 kerb-weight fix: replaces the 238 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Motorcycle.com spec
+        # database, 2018 Kawasaki Ninja H2 SX "Wet Weight (lbs/kg) 564.5 / 256"
+        # (https://www.motorcycle.com/specs/kawasaki/sport/2018/ninja-reg-h2-tm/sx.html).
+        # Base model, US market.
+        "wet_mass_kg": 256.0,
         "wheelbase_mm": 1480.0,  # 1480 mm — Kawasaki spec
         "front_tire_size": "120/70ZR17",  # Bridgestone Battlax Hypersport OEM
         "rear_tire_size": "190/55ZR17",  # 190-section rear (same as SE/SE+)
@@ -10225,10 +10319,12 @@ YAMAHA_MT09_Y_AMT_2024 = spec_from_dict(
         # manual MT-09 — service manual)
         "rear_sprocket": 45,
         "chain_pitch": "525",  # 525 pitch — MT-09 platform standard
-        "dry_mass_kg": 201.0,  # 201 kg dry — Yamaha Y-AMT spec
-        # (was 193 kg on manual MT-09; +8 kg
-        # from AMT actuator + larger battery;
-        # kerb 222 kg incl. 14 L fuel + oils)
+        # 2026-12 kerb-weight fix: replaces the 201 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Yamaha Motor
+        # Australia model page (spec table) "Wet Weight (kg) 196"
+        # (https://www.yamaha-motor.com.au/products/motorcycle/road/maximum-torque/mt-09-y-amt).
+        # Figure is from the MY26 page.
+        "wet_mass_kg": 196.0,
         "wheelbase_mm": 1430.0,  # 1430 mm — Yamaha spec (unchanged
         # from manual MT-09 — same chassis)
         "front_tire_size": "120/70ZR17",  # Bridgestone Battlax S22 OEM
@@ -10835,11 +10931,11 @@ YAMAHA_TENERE_700_WORLD_RAID_2022 = spec_from_dict(
         # secondary reduction for off-road)
         "rear_sprocket": 46,
         "chain_pitch": "525",  # 525 pitch — Yamaha CP2 ADV std
-        "dry_mass_kg": 220.0,  # 220 kg wet (incl. dual 11 L tanks
-        # = 23 L total fuel + oils);
-        # Yamaha spec — World Raid is
-        # +16 kg vs std T7 from extra
-        # 7 L fuel + Kayaba suspension
+        # 2026-12 kerb-weight fix: the 220 kg previously stored as dry mass is the
+        # published kerb figure. Source: 1000PS model database (prints Yamaha spec
+        # table) "Kerb Weight (with ABS) 220 kg"
+        # (https://www.1000ps.com/en-gb/model/11098/yamaha-tenere-700-world-raid/2022).
+        "wet_mass_kg": 220.0,
         "wheelbase_mm": 1595.0,  # 1595 mm — Yamaha spec
         # (+5 mm vs std T7 from rally
         # geometry tweak)

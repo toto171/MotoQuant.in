@@ -9,6 +9,21 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — published kerb weights, batch 2 (2026-12-01)
+- 42 Kawasaki and Yamaha bikes the intake reviewer flagged now carry the
+  manufacturer's published kerb (curb / wet) weight in `wet_mass_kg`, each
+  quoted inline with its source and re-read on the cited page by an
+  independent checker (48 of 50 checked figures confirmed). Seven are held
+  for a better source (unlabelled or conflicting figures, or a band that
+  spans a weight change). The ZRX1200R keeps Kawasaki's published dry
+  weight, now cited.
+- ZRX1200R: Kawasaki's published five-speed gearing replaces a six-ratio
+  placeholder. Ninja H2R: 305.8 hp (228.0 kW); 310 was the PS figure.
+- Weighted ET error 0.2411 s (unchanged), bias −0.041 → −0.046 s. Cruiser
+  1300+ (the VMAX, 22 kg lighter at Yamaha's wet figure) moves
+  0.174 → 0.190 s, recorded as an accepted dip until the post-data retune.
+  Surrogate v2.14.
+
 ### Changed — published kerb weights, batch 1 (2026-12-01)
 - 54 Honda and Bajaj bikes the intake reviewer flagged now carry the
   manufacturer's published kerb (curb / wet / ready-to-ride) weight in

@@ -95,10 +95,13 @@ def _spec(key: str):
 
 #: Catalog data the round-2 goldens were recorded with, where a later
 #: sourced data fix changed it. The 2026-12 data audit moved the 2017 R6's
-#: 190 kg from dry_mass_kg (where it double-counted fluids) to wet_mass_kg;
-#: the golden is a physics code-path check, so it keeps the round-2 input.
+#: 190 kg from dry_mass_kg (where it double-counted fluids) to wet_mass_kg,
+#: and the 2026-12 kerb-weight fix replaced the 2021 ZX-10R's unsourced dry
+#: 201 kg with Kawasaki's published curb weight. The golden is a physics
+#: code-path check, so it keeps the round-2 input.
 R2_SPEC_DATA = {
     "Yamaha|YZF-R6|2017": {"dry_mass_kg": 190.0, "wet_mass_kg": None},
+    "Kawasaki|Ninja ZX-10R|2021": {"dry_mass_kg": 201.0, "wet_mass_kg": None},
 }
 
 
