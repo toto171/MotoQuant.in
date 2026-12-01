@@ -621,7 +621,12 @@ BAJAJ_PULSAR_NS160_2017 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 49,
         "chain_pitch": "428",
-        "dry_mass_kg": 138.0,  # 144 kg kerb - ~6 kg fuel = ~138 dry
+        # 2026-12 kerb-weight fix: replaces the 138 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Bajaj Auto India
+        # Pulsar NS160 specifications page "Kerb weight 152 kg"
+        # (https://www.bajajauto.com/motor-bikes/pulsar-ns160/specifications). Bajaj's
+        # figure for the current model; no launch-year figure is published online.
+        "wet_mass_kg": 152.0,
         "wheelbase_mm": 1363.0,
         "front_tire_size": "80/100-17",
         "rear_tire_size": "110/80-17",
@@ -669,7 +674,13 @@ HONDA_CB_HORNET_160R_2016 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 44,
         "chain_pitch": "428",
-        "dry_mass_kg": 127.0,  # 137 kg kerb - ~10 kg fuel = ~127 dry
+        # 2026-12 kerb-weight fix: replaces the 127 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: IndianAutosBlog spec
+        # comparison X-Blade vs CB Hornet 160R (17/02/2018) "Kerb Weight138 kg / 140 kg
+        # (CBS)"
+        # (https://indianautosblog.com/honda-x-blade-vs-honda-cb-hornet-160r-spec-comparo-p298954).
+        # Standard model; CBS 140 kg.
+        "wet_mass_kg": 138.0,
         "wheelbase_mm": 1346.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -1151,7 +1162,11 @@ HONDA_CB200X_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "428",
-        "dry_mass_kg": 138.0,  # 147 kg kerb - ~9 kg fuel (12 L)
+        # 2026-12 kerb-weight fix: replaces the 138 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motorcycle &
+        # Scooter India official CB200X brochure PDF "Kerb weight 147 kg"
+        # (https://honda2wheelersindia.com/assets/pdf/CB_200X_Latest_Brochure.pdf).
+        "wet_mass_kg": 147.0,
         "wheelbase_mm": 1347.0,
         "front_tire_size": "100/80R17",
         "rear_tire_size": "130/70R17",
@@ -1774,7 +1789,11 @@ HONDA_SHINE_125_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 37,
         "chain_pitch": "428",
-        "dry_mass_kg": 104.0,  # 113 kg kerb - ~9 kg fuel (10.5 L tank)
+        # 2026-12 kerb-weight fix: replaces the 104 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motorcycle &
+        # Scooter India official Shine 125 brochure PDF "Kerb Weight 113 kg"
+        # (https://edge.sitecorecloud.io/hondamotorc388f-hmsi8ece-prodb777-e813/media/Project/HONDA2WI/honda2wheelersindia/motorcycle/shine-125/Brochure/Shine125-bruchure.pdf).
+        "wet_mass_kg": 113.0,
         "wheelbase_mm": 1266.0,
         "front_tire_size": "80/100-18",
         "rear_tire_size": "80/100-18",
@@ -2125,7 +2144,13 @@ HONDA_SP125_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 37,
         "chain_pitch": "428",
-        "dry_mass_kg": 108.0,  # 117 kg kerb - ~9 kg fuel (11 L tank)
+        # 2026-12 kerb-weight fix: replaces the 108 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motorcycle &
+        # Scooter India official SP125 Sports Edition brochure PDF (dated 19/09/23)
+        # "KERB WEIGHT 116 kg"
+        # (https://www.honda2wheelersindia.com/assets/pdf/SP125_Sports_Brochure_latest_File.pdf).
+        # Figure from the Sports Edition brochure.
+        "wet_mass_kg": 116.0,
         "wheelbase_mm": 1285.0,
         "front_tire_size": "80/100-18",
         "rear_tire_size": "80/100-18",
@@ -2184,7 +2209,11 @@ BAJAJ_PULSAR_NS125_2021 = spec_from_dict(
         "front_sprocket": 13,
         "rear_sprocket": 42,
         "chain_pitch": "428",
-        "dry_mass_kg": 134.0,  # 144 kg kerb - ~10 kg fuel (12 L tank)
+        # 2026-12 kerb-weight fix: replaces the 134 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: BikeDekho Pulsar
+        # NS125 specifications page "Kerb Weight | 144 kg"
+        # (https://www.bikedekho.com/bajaj/pulsar-ns-125/specifications).
+        "wet_mass_kg": 144.0,
         "wheelbase_mm": 1353.0,
         "front_tire_size": "80/100-17",  # 17" alloy sport wheels
         "rear_tire_size": "100/90-17",
@@ -2532,7 +2561,13 @@ HONDA_CB125R_2018 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,
         "chain_pitch": "428",
-        "dry_mass_kg": 122.0,  # 130 kg kerb - ~7.5 kg fuel (10.1 L tank)
+        # 2026-12 kerb-weight fix: replaces the 122 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # 2018 CB125R press release "Kerb Weight 126kg"
+        # (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/118607/2018-honda-cb125r).
+        # Figure is for the 2018 model; the 2021 update with the 11 kW engine is quoted
+        # at about 130 kg.
+        "wet_mass_kg": 126.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -2988,7 +3023,13 @@ HONDA_UNICORN_160_BS6_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,  # OEM kit "128 15 45" per 2Wheelerspares
         "chain_pitch": "428",
-        "dry_mass_kg": 130.0,  # 139 kg kerb - ~9 kg fuel (13 L tank)
+        # 2026-12 kerb-weight fix: replaces the 130 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: ZigWheels (India)
+        # news article, 27 Feb 2020, Unicorn BS6 vs BS4 Unicorns "This has bumped up the
+        # kerb weight of the bike to 140kg, 4kg more than the old 160."
+        # (https://zigwheels.com/news-features/news/honda-unicorn-bs6-v-honda-cb-unicorn-bs4-v-honda-cb-unicorn-160-bs4-whats-different/37653).
+        # 2020 BS6 launch figure; later versions are quoted at 139 kg.
+        "wet_mass_kg": 140.0,
         "wheelbase_mm": 1336.0,
         "front_tire_size": "80/100-17",
         "rear_tire_size": "110/80-17",
@@ -3106,7 +3147,11 @@ BAJAJ_PULSAR_N150_2022 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 46,
         "chain_pitch": "428",
-        "dry_mass_kg": 144.0,  # 153 kg kerb - ~9 kg fuel (9 L tank)
+        # 2026-12 kerb-weight fix: the 144 kg previously stored as dry mass is the
+        # published kerb figure. Source: Bajaj Auto India Pulsar N150 specifications
+        # page (discontinued-bikes section) "Kerb Weight 145 kg"
+        # (https://www.bajajauto.com/discontinued-bikes/pulsar/pulsar-n150/specifications).
+        "wet_mass_kg": 145.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -3230,7 +3275,12 @@ BAJAJ_AVENGER_160_2016 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "428",
-        "dry_mass_kg": 139.0,  # 148 kg kerb - ~9 kg fuel (12 L tank)
+        # 2026-12 kerb-weight fix: replaces the 139 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Bajaj Auto India
+        # Avenger 160 Street specifications page (discontinued-bikes section) "Kerb
+        # Weight 156 kg"
+        # (https://www.bajajauto.com/discontinued-bikes/Avenger/avenger-street-160/specifications).
+        "wet_mass_kg": 156.0,
         "wheelbase_mm": 1350.0,
         "front_tire_size": "90/90-17",
         "rear_tire_size": "110/80-17",
@@ -3559,7 +3609,12 @@ HONDA_CRF300L_RALLY_2021 = spec_from_dict(
         "front_sprocket": 13,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 140.0,  # 153 kg kerb - ~10 kg fuel (12.8 L) - ~3 kg oil
+        # 2026-12 kerb-weight fix: replaces the 140 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # press kit (hondanews.eu), 21YM Honda CRF300 RALLY, 1 Dec 2020 "Kerb Weight |
+        # 153kg"
+        # (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/322976/21ym-honda-crf300-rally).
+        "wet_mass_kg": 153.0,
         "wheelbase_mm": 1455.0,
         "front_tire_size": "80/100-21",  # 21" off-road front
         "rear_tire_size": "120/80-18",  # 18" off-road rear
@@ -4343,7 +4398,12 @@ BAJAJ_PULSAR_N125_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,  # sportier than P125's R44
         "chain_pitch": "428",
-        "dry_mass_kg": 118.0,  # 123 kg kerb - ~5 kg fuel (11 L tank)
+        # 2026-12 kerb-weight fix: replaces the 118 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: ZigWheels Pulsar
+        # N125 specifications "Kerb Weight 125 Kg (LED Disc BT)"
+        # (https://zigwheels.com/bajaj-bikes/pulsar-n125/specifications). LED Disc BT is
+        # the base variant; LED Disc is listed at 127.5 kg.
+        "wet_mass_kg": 125.0,
         "wheelbase_mm": 1267.0,
         "front_tire_size": "80/100-17",
         "rear_tire_size": "100/90-17",
@@ -4729,7 +4789,11 @@ HONDA_CB500X_2019 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 197.0,  # Honda EU spec sheet (216 kg wet - 19 kg fuel)
+        # 2026-12 kerb-weight fix: the 197 kg previously stored as dry mass is the
+        # published kerb figure. Source: Honda Motor Europe press release
+        # (hondanews.eu), 2019 Honda CB500X "Kerb Weight | 197kg"
+        # (https://hondanews.eu/eu/cs/motorcycles/media/pressreleases/155720/2019-honda-cb500x).
+        "wet_mass_kg": 197.0,
         "wheelbase_mm": 1455.0,  # longer than CB500F (1410 mm) for stability
         "front_tire_size": "110/80R19",  # 19-inch front — adventure setup
         "rear_tire_size": "160/60R17",
@@ -5337,7 +5401,12 @@ HONDA_CMX500_REBEL_2017 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,  # CMX500 uses F15/R40 vs CB500F F15/R41 (16" rear wheel)
         "chain_pitch": "520",  # 520-pitch O-ring — Honda 61MFG00 service manual
-        "dry_mass_kg": 175.0,  # 191 kg wet − 16 kg fluids — MCN weighbridge 2017
+        # 2026-12 kerb-weight fix: replaces the 175 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: MCNews.com.au, '2017
+        # Honda CMX500 Rebel LAMS specifications' table (Australian market, spec table
+        # not explicitly attributed to Honda) "Wet weight: 190kg"
+        # (https://mcnews.com.au/?p=159457).
+        "wet_mass_kg": 190.0,
         "wheelbase_mm": 1490.0,
         "front_tire_size": "130/90-16",  # 16" rear wheel cruiser format (Indian/cruiser bias-ply)
         "rear_tire_size": "150/80-16",  # 16" rear wheel cruiser format
@@ -5591,7 +5660,11 @@ BAJAJ_FREEDOM_125_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 37,  # F14/R37 — Bajaj parts catalogue
         "chain_pitch": "428",  # 428-pitch O-ring — Indian commuter standard
-        "dry_mass_kg": 138.0,  # 147 kg kerb − 9 kg fluids (petrol+CNG+oil)
+        # 2026-12 kerb-weight fix: replaces the 138 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: BikeDekho Freedom
+        # 125 specifications page "Kerb Weight | 147.8 kg"
+        # (https://bikedekho.com/bajaj/freedom-125/specifications).
+        "wet_mass_kg": 147.8,
         "wheelbase_mm": 1340.0,
         "front_tire_size": "80/100-17",  # Indian commuter bias-ply notation
         "rear_tire_size": "100/90-17",  # Indian commuter bias-ply notation
@@ -5948,9 +6021,12 @@ HONDA_GROM_MSX125_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 34,  # F15/R34 420-pitch — Honda parts catalogue JC92
         "chain_pitch": "420",
-        "dry_mass_kg": 104.0,  # 104 kg dry (Honda) / 105 kg wet incl. ~4.4 kg
-        # fuel (6 L @ 0.73 kg/L) ≈ 100.6 kg dry; Honda
-        # press kit cites 104 kg DIN dry
+        # 2026-12 kerb-weight fix: the 104 kg previously stored as dry mass is the
+        # published kerb figure. Source: Padgett's Motorcycles (Honda dealer) reprint of
+        # Honda Motor Europe 22YM MSX125 Grom press kit (specs marked provisional) "Kerb
+        # Weight | 103kg"
+        # (https://www.padgettsmotorcycles.com/honda/22ym-honda-msx125-grom/).
+        "wet_mass_kg": 103.0,
         "wheelbase_mm": 1200.0,  # Honda Grom JC92 spec sheet 2024
         "front_tire_size": "120/70-12",  # 12-inch wheels — small-bike notation
         "rear_tire_size": "130/70-12",
@@ -6074,7 +6150,11 @@ HONDA_X_BLADE_160_BS6_2018 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 39,  # F14/R39 520-pitch — Honda India spec
         "chain_pitch": "520",
-        "dry_mass_kg": 133.0,  # 133 kg dry — Honda India official spec
+        # 2026-12 kerb-weight fix: replaces the 133 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: IndianAutosBlog spec
+        # comparison X-Blade vs CB Hornet 160R (17/02/2018) "Kerb Weight140 kg"
+        # (https://indianautosblog.com/honda-x-blade-vs-honda-cb-hornet-160r-spec-comparo-p298954).
+        "wet_mass_kg": 140.0,
         "wheelbase_mm": 1325.0,  # Honda X-Blade spec sheet
         "front_tire_size": "80/100-17",  # Honda India OEM fitment
         "rear_tire_size": "100/80-17",
@@ -6208,7 +6288,12 @@ HONDA_CB650F_2014 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,  # F15/R42 525-pitch — Honda EU spec
         "chain_pitch": "525",
-        "dry_mass_kg": 187.0,  # 187 kg dry — Honda EU homologation
+        # 2026-12 kerb-weight fix: replaces the 187 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # 2014 CB650F press pack (hondanews.eu) "Kerb Weight | 206kg (ABS: 208kg)"
+        # (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/35049/cb650f-press-pack).
+        # ABS model; non-ABS 206 kg.
+        "wet_mass_kg": 208.0,
         "wheelbase_mm": 1450.0,  # Honda CB650F 2014-2018 spec sheet
         "front_tire_size": "120/70ZR17",  # Honda OEM Dunlop Sportmax D214
         "rear_tire_size": "180/55ZR17",
@@ -6423,8 +6508,12 @@ HONDA_MONKEY_125_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 37,  # Honda parts catalogue JB03 — taller than Grom R34
         "chain_pitch": "420",  # 420-pitch (lighter than 428) — Honda OEM Monkey/Grom
-        "dry_mass_kg": 104.0,  # 104 kg dry per Honda DIN — JB03 spec sheet
-        # (kerb 107 kg incl. 5.6L fuel @ 0.73 kg/L ≈ 4 kg)
+        # 2026-12 kerb-weight fix: the 104 kg previously stored as dry mass is the
+        # published kerb figure. Source: American Honda 2022 Monkey ABS features and
+        # benefits "Wet weight is a mere 231 pounds"
+        # (https://hondanews.com/en-US/powersports/releases/2022-honda-monkey-abs-features-benefits).
+        # 231 lb = 104.8 kg.
+        "wet_mass_kg": 104.8,
         "wheelbase_mm": 1145.0,  # Honda Monkey 125 JB03 spec sheet 2024
         "front_tire_size": "120/80-12",  # 12-inch balloon tire — Honda OEM Vee Rubber V303
         "rear_tire_size": "130/80-12",
@@ -6501,9 +6590,13 @@ HONDA_NT1100_2022 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,  # F16/R42 525 — identical to CRF1100L AT package
         "chain_pitch": "525",
-        "dry_mass_kg": 218.0,  # 238 kg kerb − 20 kg fluids (20.4L fuel ~15 kg +
-        # ~5 kg coolant/oil) — Honda DIN dry citation
-        # consistent with 218 kg figure in MCN review.
+        # 2026-12 kerb-weight fix: replaces the 218 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # press kit (hondanews.eu), 2022 Honda NT1100 "Kerb Weight: 238Kg - MT / 248Kg -
+        # DCT"
+        # (https://hondanews.eu/eu/lt/motorcycles/media/pressreleases/348076/2022-honda-nt1100).
+        # Manual gearbox; the DCT is 248 kg.
+        "wet_mass_kg": 238.0,
         "wheelbase_mm": 1535.0,  # Honda NT1100 spec sheet 2024
         "front_tire_size": "120/70ZR17",  # Honda OEM Metzeler Roadtec 01 SE
         "rear_tire_size": "180/55ZR17",
@@ -7101,8 +7194,11 @@ HONDA_CL500_2023 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,  # Honda EU spec sheet — F15/R41 standard 520
         "chain_pitch": "520",
-        "dry_mass_kg": 177.0,  # 192 kg wet − 15 kg fluids (12L fuel + 3L
-        # other) — Honda EU spec sheet + MCN weighbridge
+        # 2026-12 kerb-weight fix: replaces the 177 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # press kit (hondanews.eu), 23YM Honda CL500 "Kerb Weight | 192kg"
+        # (https://hondanews.eu/eu/lv/cars/media/pressreleases/421074/23ym-honda-cl500).
+        "wet_mass_kg": 192.0,
         "wheelbase_mm": 1485.0,  # Honda EU spec sheet — scrambler longer than CB500F
         "front_tire_size": "110/80-19",  # 19" front wheel — scrambler convention
         # (validator accepts hyphen format per
@@ -7950,8 +8046,11 @@ HONDA_X_ADV_750_2021 = spec_from_dict(
         # catalogue (chain drive — shaft
         # not used despite scooter looks)
         "chain_pitch": "520",
-        "dry_mass_kg": 220.0,  # 236 kg kerb − ~16 kg fluids
-        # (13.2L fuel + oil)
+        # 2026-12 kerb-weight fix: replaces the 220 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # press kit (hondanews.eu), 21YM Honda X-ADV "Kerb Weight | 236kg"
+        # (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/312518/21ym-honda-x-adv).
+        "wet_mass_kg": 236.0,
         "wheelbase_mm": 1590.0,  # Honda spec sheet — long
         # wheelbase for scooter stability
         "front_tire_size": "120/70R17",  # 17" front — ADV cast spoked
@@ -8366,8 +8465,12 @@ BAJAJ_PULSAR_NS200_BS6_2020 = spec_from_dict(
         "rear_sprocket": 43,  # F14/R43 520 — Bajaj NS200 OEM
         # sprocket kit (same as RS200)
         "chain_pitch": "520",
-        "dry_mass_kg": 148.0,  # 156 kg kerb - 10 kg fuel
-        # (12 L tank) - ~2 kg fluids
+        # 2026-12 kerb-weight fix: replaces the 148 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Bajaj Auto India
+        # Pulsar NS200 specifications page "Kerb weight 158 kg"
+        # (https://www.bajajauto.com/motor-bikes/pulsar-ns200/specifications). Bajaj's
+        # figure for the current model; no 2020 figure is published online.
+        "wet_mass_kg": 158.0,
         "wheelbase_mm": 1363.0,  # NS200 wheelbase per Bajaj spec
         "front_tire_size": "100/80-17",  # Indian bias notation (same as
         # NS200 RS200 OEM fitment)
@@ -8437,9 +8540,11 @@ HONDA_SP160_2023 = spec_from_dict(
         # chain-sprocket kit listing on
         # hondamotorcycle.co.in genuine parts
         "chain_pitch": "428",
-        "dry_mass_kg": 137.0,  # 146 kg kerb - 8.4 kg fuel
-        # (10 L tank @ 0.84 kg/L petrol)
-        # - ~0.6 kg other fluids
+        # 2026-12 kerb-weight fix: the 137 kg previously stored as dry mass is the
+        # published kerb figure. Source: BikeWale (India) Honda SP160 spec table "Kerb
+        # Weight (kg) | 138 | 140" (https://bikewale.com/honda-bikes/sp160). Single-disc
+        # model; dual disc 140 kg.
+        "wet_mass_kg": 138.0,
         "wheelbase_mm": 1345.0,  # Honda SP160 spec (same as CB
         # Shine SP / Unicorn 160 platform)
         "front_tire_size": "80/100-18",  # 18" front — Honda Indian-market
@@ -9064,9 +9169,13 @@ HONDA_CBR650R_E_CLUTCH_2024 = spec_from_dict(
         # (unchanged from 2019-2023 CBR650R)
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 191.0,  # 191 kg dry (kerb 211 kg minus ~20 kg
-        # fluids); +2 kg vs 2019-2023 CBR650R
-        # due to E-Clutch actuator + ECU
+        # 2026-12 kerb-weight fix: replaces the 191 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # press kit (hondanews.eu), 24YM Honda CBR650R, 07 Nov 2023 "Kerb Weight: 209kg
+        # (E-Clutch 211kg)"
+        # (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/457024/24ym-honda-cbr650r).
+        # E-Clutch model; the manual is 209 kg.
+        "wet_mass_kg": 211.0,
         "wheelbase_mm": 1450.0,  # 1450 mm — unchanged from 2019-2023
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -9278,9 +9387,13 @@ HONDA_CL250_2023 = spec_from_dict(
         "front_sprocket": 15,  # F15/R39 520 per Honda Thailand spec
         "rear_sprocket": 39,
         "chain_pitch": "520",
-        "dry_mass_kg": 158.0,  # 158 kg dry (172 kg kerb minus ~14 kg
-        # fluids — 12L fuel + oil + coolant)
-        # Honda Japan press kit
+        # 2026-12 kerb-weight fix: replaces the 158 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Co.
+        # Japan CL250 (8BK-MC57) news-release spec sheet, 16 Mar 2023 "vehicle weight
+        # (sharyo juryo) 172 kg"
+        # (https://global.honda/content/dam/site/global-jp/news/cq_img/2023-new/03/2230316-cl250_link.pdf).
+        # The Japanese vehicle weight includes fuel and all fluids.
+        "wet_mass_kg": 172.0,
         "wheelbase_mm": 1485.0,  # 1485 mm — Honda CL250 spec sheet
         # (scrambler-spec, longer than CB250R
         # at 1355 mm thanks to 19" front wheel)
@@ -10336,10 +10449,12 @@ HONDA_CRF250L_2021 = spec_from_dict(
         "chain_pitch": "520",  # 520 pitch — CRF250L standard
         # (heavier than 428 on smaller-cc
         # commuters for dual-sport abuse)
-        "dry_mass_kg": 132.0,  # 132 kg dry — Honda spec 2021
-        # (kerb 140 kg incl. 7.8 L tank +
-        # oils; -4 kg vs 2017-2020 from
-        # new aluminium twin-spar frame)
+        # 2026-12 kerb-weight fix: replaces the 132 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Co.
+        # Japan CRF250L news release, 13 Nov 2020 "vehicle weight (sharyo juryo) CRF250L
+        # 140 kg" (https://global.honda/jp/news/2020/2201113-crf250.html). The Japanese
+        # vehicle weight includes fuel and all fluids.
+        "wet_mass_kg": 140.0,
         "wheelbase_mm": 1455.0,  # 1455 mm — Honda spec
         "front_tire_size": "3.00-21",  # 21" dual-sport front (IRC GP-21F
         # OEM); bias-ply notation per

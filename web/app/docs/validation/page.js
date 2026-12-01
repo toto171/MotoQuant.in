@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '250 published tests (263 matched). Weighted bias −0.038s, weighted mean absolute error 0.24s, top-10 mean error ±0.004s, and where small bikes still miss.',
+  description: '250 published tests (263 matched). Weighted bias −0.041s, weighted mean absolute error 0.24s, top-10 mean error ±0.004s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '250 published tests (263 matched). Weighted bias −0.038s, weighted mean absolute error 0.24s, top-10 mean error ±0.004s, and where small bikes still miss.',
+      '250 published tests (263 matched). Weighted bias −0.041s, weighted mean absolute error 0.24s, top-10 mean error ±0.004s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -48,22 +48,22 @@ const TOP10 = [
 // 2026). N is the number of matches.
 // Badge rule: "Closed" = weighted |bias| ≤ 0.05s AND weighted |Δ| ≤ 0.30s.
 const CLUSTERS = [
-  { name: '600–1000cc sport (I4/triple)', bias: '−0.022s', status: 'closed', note: 'N=76 · weighted |Δ| 0.143s. The largest cluster and the tightest.' },
+  { name: '600–1000cc sport (I4/triple)', bias: '−0.021s', status: 'closed', note: 'N=76 · weighted |Δ| 0.144s. The largest cluster and the tightest.' },
   { name: 'Sport twins 600–1300cc', bias: '+0.037s', status: 'closed', note: 'N=44 · weighted |Δ| 0.190s' },
   { name: 'Litre sport ≥195 hp', bias: '−0.026s', status: 'closed', note: 'N=28 · weighted |Δ| 0.181s' },
   { name: 'Cruiser 1300+', bias: '−0.060s', status: 'open', note: 'N=4 · weighted |Δ| 0.174s. Only four matches, so treat it as indicative.' },
   { name: '500–700cc twin', bias: '+0.047s', status: 'closed', note: 'N=6 · weighted |Δ| 0.160s. Only six matches.' },
-  { name: '200–300cc entry', bias: '−0.216s', status: 'open', note: 'N=14 · weighted |Δ| 0.523s. Predicted quick on average since these bikes moved to their manufacturers\' real gearing (December 2026); the class retune waits for the rest of the sourced gearing.' },
-  { name: 'Singles 300–500cc', bias: '−0.299s', status: 'open', note: 'N=17 · weighted |Δ| 0.590s (unweighted 1.302s). Predicted quick, with wide spread from derived benchmarks.' },
-  { name: '300–500cc twin', bias: '−0.124s', status: 'open', note: 'N=8 · weighted |Δ| 0.204s' },
-  { name: '150–200cc entry', bias: '−0.200s', status: 'open', note: 'N=13 · weighted |Δ| 0.670s (unweighted 1.166s). Wide spread against the instrumented Racelogic rows.' },
+  { name: '200–300cc entry', bias: '−0.229s', status: 'open', note: 'N=14 · weighted |Δ| 0.514s. Predicted quick on average since these bikes moved to their manufacturers\' real gearing (December 2026); the class retune waits for the rest of the sourced gearing.' },
+  { name: 'Singles 300–500cc', bias: '−0.305s', status: 'open', note: 'N=17 · weighted |Δ| 0.584s (unweighted 1.279s). Predicted quick, with wide spread from derived benchmarks.' },
+  { name: '300–500cc twin', bias: '−0.126s', status: 'open', note: 'N=8 · weighted |Δ| 0.209s' },
+  { name: '150–200cc entry', bias: '−0.237s', status: 'open', note: 'N=13 · weighted |Δ| 0.665s (unweighted 1.130s). Wide spread against the instrumented Racelogic rows.' },
   { name: 'Small-cc I4 screamers', bias: '−0.195s', status: 'open', note: 'N=2 · weighted |Δ| 0.270s. Two matches are too few to call this cluster closed.' },
   { name: '2-stroke vintage', bias: '+0.259s', status: 'open', note: 'N=9 · weighted |Δ| 0.339s. Predicted slow on average.' },
-  { name: 'Adventure 700cc+', bias: '−0.437s', status: 'open', note: 'N=17 · weighted |Δ| 0.504s. Predicted quick: the heavy ADV bikes launch harder in the sim than in tests. Split out of “Other” in December 2026; retune waits for sourced gearing.' },
+  { name: 'Adventure 700cc+', bias: '−0.442s', status: 'open', note: 'N=17 · weighted |Δ| 0.508s. Predicted quick: the heavy ADV bikes launch harder in the sim than in tests. Split out of “Other” in December 2026; retune waits for sourced gearing.' },
   { name: 'Big-bore road 1100cc+', bias: '+0.199s', status: 'open', note: 'N=11 · weighted |Δ| 0.254s. Predicted slow (Hayabusa Gen3, B-King, Bandit 1250, CB1100). Split out of “Other”.' },
   { name: 'Cruiser 700–1300cc', bias: '−0.047s', status: 'open', note: 'N=9 · weighted |Δ| 0.282s. Split out of “Other”.' },
   { name: 'Touring', bias: '−0.012s', status: 'open', note: 'N=4 · weighted |Δ| 0.117s. Only four matches, so treat it as indicative.' },
-  { name: 'Commuter under 150cc', bias: '−0.881s', status: 'open', note: 'N=1 · one owner timeslip (Grom), so not a measurement of the class.' },
+  { name: 'Commuter under 150cc', bias: '−1.179s', status: 'open', note: 'N=1 · one owner timeslip (Grom), so not a measurement of the class.' },
 ];
 
 export default function ValidationPage() {
@@ -99,7 +99,7 @@ export default function ValidationPage() {
           {[
             { num: '0.24s', label: 'Weighted |Δ|' },
             { num: '0.188s', label: 'Median |Δ|' },
-            { num: '−0.038s', label: 'Weighted bias (sim − real)' },
+            { num: '−0.041s', label: 'Weighted bias (sim − real)' },
             { num: '±0.004s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -110,8 +110,8 @@ export default function ValidationPage() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { num: '80', label: 'Within ±0.10s' },
-            { num: '136', label: 'Within ±0.20s' },
+            { num: '78', label: 'Within ±0.10s' },
+            { num: '137', label: 'Within ±0.20s' },
             { num: '218', label: 'Within ±0.50s' },
             { num: '244', label: 'Within ±1.00s' },
           ].map((s, i) => (

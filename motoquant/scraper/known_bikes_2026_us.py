@@ -789,8 +789,14 @@ HONDA_CBR1100XX_1997 = spec_from_dict(
         "front_sprocket": 17,  # F17/R45, 530 chain
         "rear_sprocket": 45,
         "chain_pitch": "530",
-        "dry_mass_kg": 223.0,  # Honda claim (carb gen)
-        "wet_mass_kg": 246.0,  # + 22 L fuel + fluids
+        # Honda published a dry weight for this generation: "Dry Weight
+        # (without fluids): 223 kg (491.6 pounds)" (Total Motorcycle reprint of
+        # the manufacturer specifications,
+        # https://www.totalmotorcycle.com/motorcyclespecshandbook/honda/1997-honda-CBR1100XXSuperBlackbird/).
+        # 2026-12 kerb-weight fix: the 246 kg wet mass that sat beside it was
+        # an estimate (dry + 22 L fuel + fluids), not a published figure, so it
+        # is gone and the importer adds its own fluid payload to the dry mass.
+        "dry_mass_kg": 223.0,
         "wheelbase_mm": 1490.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",

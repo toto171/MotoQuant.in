@@ -304,6 +304,15 @@ KERB_ONLY_SINCE = {
     "yezdi": 1900,
 }
 
+# Where between the two readings of a kerb-only maker's "dry" figure the
+# line is drawn: it reads as dry only when it sits at least this share of the
+# fluid payload below the peers' median kerb mass. The midpoint (0.5) treats
+# both readings as equally likely, but these makers publish no dry figure, so
+# the kerb reading is the likelier one and the line sits nearer the dry end.
+# At 0.5 the audit's YZF-R7 (188 kg kerb) slipped through once the catalog's
+# own mid-size kerb figures were corrected upwards (2026-12 kerb-weight fix).
+KERB_PRIOR_SHARE = 0.75
+
 # Sources whose label for a figure can be taken at its word. An aggregator
 # (bikez and the like) relabels freely, so its "Dry weight" is no evidence.
 PRIMARY_SOURCES = {"manufacturer", "service_manual", "spec_sheet", "dyno_validated"}
@@ -522,12 +531,14 @@ def _check_kerb_only_oem(
     since = _kerb_only_oem_since(spec)
     if since is None or _dry_label_attested(spec):
         return
+    if normalize_mass_label(_raw_label(spec, "dry_mass_kg")) in (WET, NO_FUEL):
+        return  # the source says what it is; _check_mass_labels moves it
     value = float(spec.dry_mass_kg)
     fluids = fluid_mass_kg(spec)
     masses = _peer_kerb_masses(spec, peers, trusted_only=True)
     if len(masses) >= PEER_MIN:
         median = statistics.median(masses)
-        if value <= median - fluids / 2:
+        if value <= median - KERB_PRIOR_SHARE * fluids:
             return  # reads as a dry weight
         verdict = (
             f"reads as the kerb figure: read as dry it would make a "

@@ -3,9 +3,9 @@
   "adventure": {
    "label": "Adventure (700cc+)",
    "n": 17,
-   "trap_w_mean_abs_kmh": 11.47,
-   "w_bias": -0.4373,
-   "w_mean_abs": 0.5036,
+   "trap_w_mean_abs_kmh": 11.56,
+   "w_bias": -0.4416,
+   "w_mean_abs": 0.5079,
    "w_sum": 6.1
   },
   "big-road-1100+": {
@@ -19,9 +19,9 @@
   "commuter-sub150": {
    "label": "Commuter (under 150cc)",
    "n": 1,
-   "trap_w_mean_abs_kmh": 10.84,
-   "w_bias": -0.8811,
-   "w_mean_abs": 0.8811,
+   "trap_w_mean_abs_kmh": 11.93,
+   "w_bias": -1.1789,
+   "w_mean_abs": 1.1789,
    "w_sum": 0.3
   },
   "cruiser-1300+": {
@@ -43,17 +43,17 @@
   "entry-150-200": {
    "label": "Entry (150-200cc)",
    "n": 13,
-   "trap_w_mean_abs_kmh": 3.84,
-   "w_bias": -0.1995,
-   "w_mean_abs": 0.6704,
+   "trap_w_mean_abs_kmh": 3.67,
+   "w_bias": -0.237,
+   "w_mean_abs": 0.6646,
    "w_sum": 7.6
   },
   "entry-200-300": {
    "label": "Entry (200-300cc)",
    "n": 14,
-   "trap_w_mean_abs_kmh": 5.41,
-   "w_bias": -0.2161,
-   "w_mean_abs": 0.5227,
+   "trap_w_mean_abs_kmh": 5.31,
+   "w_bias": -0.2286,
+   "w_mean_abs": 0.5141,
    "w_sum": 7.2
   },
   "litre-sport-195+": {
@@ -67,17 +67,17 @@
   "litre-sport-600-1000": {
    "label": "600-1000 sport (I4/triple)",
    "n": 76,
-   "trap_w_mean_abs_kmh": 5.03,
-   "w_bias": -0.022,
-   "w_mean_abs": 0.1428,
+   "trap_w_mean_abs_kmh": 5.06,
+   "w_bias": -0.0207,
+   "w_mean_abs": 0.1435,
    "w_sum": 64.6
   },
   "mid-twin-300-500": {
    "label": "Mid twins (300-500cc)",
    "n": 8,
-   "trap_w_mean_abs_kmh": 5.44,
-   "w_bias": -0.1239,
-   "w_mean_abs": 0.2037,
+   "trap_w_mean_abs_kmh": 5.49,
+   "w_bias": -0.1261,
+   "w_mean_abs": 0.2085,
    "w_sum": 4.7
   },
   "mid-twin-500-700": {
@@ -91,9 +91,9 @@
   "single-300-500": {
    "label": "Singles (300-500cc)",
    "n": 17,
-   "trap_w_mean_abs_kmh": 3.28,
-   "w_bias": -0.299,
-   "w_mean_abs": 0.5896,
+   "trap_w_mean_abs_kmh": 3.23,
+   "w_bias": -0.3048,
+   "w_mean_abs": 0.5838,
    "w_sum": 6.8
   },
   "small-i4-screamer": {
@@ -138,11 +138,11 @@
   "n": 263,
   "n_timing_fallback": 0,
   "trap_w_mean_abs_kmh": 6.08,
-  "w_bias": -0.0383,
-  "w_mean_abs": 0.2409,
+  "w_bias": -0.0408,
+  "w_mean_abs": 0.2411,
   "w_sum": 182.8,
-  "within_0_10": 80,
-  "within_0_20": 136
+  "within_0_10": 78,
+  "within_0_20": 137
  },
  "references": {
   "Hayabusa": 10.11,
