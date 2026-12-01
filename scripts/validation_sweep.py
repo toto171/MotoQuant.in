@@ -3325,6 +3325,12 @@ BENCHMARKS.extend(_US_ET)
 BENCHMARKS.extend(_JPEU_ET)
 BENCHMARKS.extend(_WORLD_ET)
 
+from motoquant.scraper.known_bikes_2026_dec import (  # noqa: E402
+    ET_BENCHMARKS as _DEC2026_ET,
+)
+
+BENCHMARKS.extend(_DEC2026_ET)
+
 REFERENCE_BIKES: list[tuple[str, int, callable, float, float, str]] = [
     ("Suzuki GSX-R 1000 K5", 2005, gsxr1000_k5, 9.97, 238, "Cycle World 2005"),
     ("Yamaha YZF-R1 4C8", 2007, yzfr1_4c8, 10.30, 240, "Sport Rider 2007"),

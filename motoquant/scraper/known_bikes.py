@@ -12688,3 +12688,8 @@ ALL_KNOWN_BIKES.extend(WORLD_EXPANSION_BIKES)
 # July 2026 GAP-1: six China-brand additions (Kove 800X / Kove 450 Rally /
 # QJ SRK 921 / Zontes 703F / Benda Chinchilla 500 / CFMoto 800MT Sport).
 ALL_KNOWN_BIKES.extend(CHINA_EXPANSION_BIKES)
+
+# December 2026 current-year expansion (2025-2026 models; no ET rows yet).
+from .known_bikes_2026_dec import DEC2026_EXPANSION_BIKES  # noqa: E402
+
+ALL_KNOWN_BIKES.extend(DEC2026_EXPANSION_BIKES)

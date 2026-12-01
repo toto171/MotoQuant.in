@@ -89,7 +89,7 @@ RESEED_CHAIN := reseed_configs_from_specs \
   patch_2026_10_23_drop_monetization patch_2026_10_24_parts_data \
   patch_2026_10_24_config_sync patch_2026_11_05_reference_rows \
   patch_2026_11_10_catalog_fixes patch_2026_11_10_epoch \
-  patch_2026_11_10_remove_accounts
+  patch_2026_11_10_remove_accounts patch_2026_12_01_new_models
 
 .PHONY: reseed
 reseed: ## Rebuild the catalog's bike configs from the specs, then run every data patch in order
