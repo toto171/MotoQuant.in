@@ -1,0 +1,120 @@
+{
+ "clusters": {
+  "cruiser-1300+": {
+   "label": "Cruiser (1300cc+)",
+   "n": 4,
+   "trap_w_mean_abs_kmh": 6.66,
+   "w_bias": -0.0697,
+   "w_mean_abs": 0.183,
+   "w_sum": 2.8
+  },
+  "entry-150-200": {
+   "label": "Entry (150-200cc)",
+   "n": 13,
+   "trap_w_mean_abs_kmh": 3.99,
+   "w_bias": -0.1702,
+   "w_mean_abs": 0.6502,
+   "w_sum": 7.6
+  },
+  "entry-200-300": {
+   "label": "Entry (200-300cc)",
+   "n": 14,
+   "trap_w_mean_abs_kmh": 5.49,
+   "w_bias": 0.2522,
+   "w_mean_abs": 0.3118,
+   "w_sum": 7.2
+  },
+  "litre-sport-195+": {
+   "label": "Litre hyper-sport (195 hp+)",
+   "n": 28,
+   "trap_w_mean_abs_kmh": 7.71,
+   "w_bias": -0.0243,
+   "w_mean_abs": 0.1646,
+   "w_sum": 20.7
+  },
+  "litre-sport-600-1000": {
+   "label": "600-1000 sport (I4/triple)",
+   "n": 76,
+   "trap_w_mean_abs_kmh": 5.09,
+   "w_bias": -0.0193,
+   "w_mean_abs": 0.1454,
+   "w_sum": 64.6
+  },
+  "mid-twin-300-500": {
+   "label": "Mid twins (300-500cc)",
+   "n": 8,
+   "trap_w_mean_abs_kmh": 5.41,
+   "w_bias": 0.0934,
+   "w_mean_abs": 0.2595,
+   "w_sum": 4.7
+  },
+  "mid-twin-500-700": {
+   "label": "Mid twins (500-700cc)",
+   "n": 6,
+   "trap_w_mean_abs_kmh": 6.05,
+   "w_bias": 0.0384,
+   "w_mean_abs": 0.1692,
+   "w_sum": 2.5
+  },
+  "other": {
+   "label": "Other",
+   "n": 42,
+   "trap_w_mean_abs_kmh": 7.39,
+   "w_bias": -0.0537,
+   "w_mean_abs": 0.3147,
+   "w_sum": 25.9
+  },
+  "single-300-500": {
+   "label": "Singles (300-500cc)",
+   "n": 17,
+   "trap_w_mean_abs_kmh": 3.38,
+   "w_bias": -0.2654,
+   "w_mean_abs": 0.6195,
+   "w_sum": 6.8
+  },
+  "small-i4-screamer": {
+   "label": "Small-cc I4 screamers",
+   "n": 2,
+   "trap_w_mean_abs_kmh": 6.68,
+   "w_bias": -0.1945,
+   "w_mean_abs": 0.27,
+   "w_sum": 1.1
+  },
+  "sport-twin-600-1300": {
+   "label": "Sport twins (600-1300cc)",
+   "n": 44,
+   "trap_w_mean_abs_kmh": 6.71,
+   "w_bias": 0.0329,
+   "w_mean_abs": 0.1992,
+   "w_sum": 34.4
+  },
+  "two-stroke": {
+   "label": "Two-stroke",
+   "n": 9,
+   "trap_w_mean_abs_kmh": 9.02,
+   "w_bias": 0.2593,
+   "w_mean_abs": 0.3391,
+   "w_sum": 4.5
+  }
+ },
+ "engine": "NativeEngine",
+ "metric": "weighted mean |sim ET - published ET| (s) over every catalog bike bound to a published standing quarter-mile, epoch binding and source weights (scripts/phys_weighted_sweep.py), each row timed under its own convention",
+ "metric_version": 1,
+ "n_bikes_swept": 540,
+ "n_sim_failures": 0,
+ "overall": {
+  "n": 263,
+  "n_timing_fallback": 0,
+  "trap_w_mean_abs_kmh": 6.07,
+  "w_bias": -0.0109,
+  "w_mean_abs": 0.2362,
+  "w_sum": 182.8,
+  "within_0_10": 78,
+  "within_0_20": 139
+ },
+ "references": {
+  "Hayabusa": 10.11,
+  "K5": 10.0436,
+  "R1": 10.1092
+ }
+}

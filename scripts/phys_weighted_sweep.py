@@ -110,6 +110,47 @@ def bind(rec, bm, rules=HEADLINE_RULES):
     return (te, tt, src, wfn(src))
 
 
+def sweep_bike(i, spec):
+    """Simulate one catalog spec the way the published sweep does: the
+    default run (timed from the 1-ft rollout) plus the same run timed from
+    first motion. Returns the swept record (``error`` set on failure)."""
+    try:
+        cfg = spec_to_bike_config(spec)
+        r = make_engine(cfg).run(use_adaptive_dt=False, max_time=26.0)
+        fin = bool(r.finished_quarter)
+        t60 = getattr(r, "time_60ft", None)
+        # the same run timed from first motion (rows timed that way)
+        r0 = make_engine(cfg).run(use_adaptive_dt=False, max_time=26.0, rollout_m=0.0)
+        fin0 = bool(r0.finished_quarter)
+        return {
+            "i": i,
+            "manufacturer": spec.manufacturer,
+            "model": spec.model_name,
+            "year_from": spec.year_from,
+            "year_to": spec.year_to,
+            "disp_cc": spec.displacement_cc,
+            "power_hp": spec.peak_power_hp,
+            "stroke_type": getattr(spec, "stroke_type", 4) or 4,
+            "category": getattr(spec, "category", None),
+            "cylinders": getattr(spec, "cylinders", None),
+            "finished": fin,
+            "sim_et": float(r.time_quarter) if fin else None,
+            "sim_trap_kmh": float(r.speed_quarter * 3.6) if fin else None,
+            "sim_t60": float(t60) if fin and t60 is not None else None,
+            "sim_et_first_motion": float(r0.time_quarter) if fin0 else None,
+            "sim_t60_first_motion": (
+                float(r0.time_60ft) if fin0 and r0.time_60ft > 0 else None
+            ),
+        }
+    except Exception as exc:
+        return {
+            "i": i,
+            "manufacturer": spec.manufacturer,
+            "model": spec.model_name,
+            "error": f"{type(exc).__name__}: {exc}"[:200],
+        }
+
+
 def run_chunk(state_dir, chunk_size):
     sd = Path(state_dir)
     sd.mkdir(parents=True, exist_ok=True)
@@ -121,51 +162,8 @@ def run_chunk(state_dir, chunk_size):
     if start >= len(ALL_KNOWN_BIKES):
         print(f"DONE all {len(ALL_KNOWN_BIKES)} bikes already swept.")
         return 0
-    rows = []
     t0 = time.time()
-    for i in range(start, end):
-        spec = ALL_KNOWN_BIKES[i]
-        try:
-            cfg = spec_to_bike_config(spec)
-            r = make_engine(cfg).run(use_adaptive_dt=False, max_time=26.0)
-            fin = bool(r.finished_quarter)
-            t60 = getattr(r, "time_60ft", None)
-            # the same run timed from first motion (rows timed that way)
-            r0 = make_engine(cfg).run(
-                use_adaptive_dt=False, max_time=26.0, rollout_m=0.0
-            )
-            fin0 = bool(r0.finished_quarter)
-            rows.append(
-                {
-                    "i": i,
-                    "manufacturer": spec.manufacturer,
-                    "model": spec.model_name,
-                    "year_from": spec.year_from,
-                    "year_to": spec.year_to,
-                    "disp_cc": spec.displacement_cc,
-                    "power_hp": spec.peak_power_hp,
-                    "stroke_type": getattr(spec, "stroke_type", 4) or 4,
-                    "category": getattr(spec, "category", None),
-                    "cylinders": getattr(spec, "cylinders", None),
-                    "finished": fin,
-                    "sim_et": float(r.time_quarter) if fin else None,
-                    "sim_trap_kmh": float(r.speed_quarter * 3.6) if fin else None,
-                    "sim_t60": float(t60) if fin and t60 is not None else None,
-                    "sim_et_first_motion": float(r0.time_quarter) if fin0 else None,
-                    "sim_t60_first_motion": (
-                        float(r0.time_60ft) if fin0 and r0.time_60ft > 0 else None
-                    ),
-                }
-            )
-        except Exception as exc:
-            rows.append(
-                {
-                    "i": i,
-                    "manufacturer": spec.manufacturer,
-                    "model": spec.model_name,
-                    "error": f"{type(exc).__name__}: {exc}"[:200],
-                }
-            )
+    rows = [sweep_bike(i, ALL_KNOWN_BIKES[i]) for i in range(start, end)]
     # append to chunk file
     (sd / f"chunk_{start:04d}.json").write_text(json.dumps(rows))
     prog.write_text(json.dumps({"next": end, "total": len(ALL_KNOWN_BIKES)}))
@@ -216,16 +214,14 @@ def scored_sim_et(rec, src, timing="row"):
     return et, False
 
 
-def score_rows(rows, rules=HEADLINE_RULES, timing="row"):
-    """Bind + score swept rows under one rule set (``timing``: "row" = each
-    benchmark row's own convention, "1ft" = everything at the 1-ft
-    rollout)."""
+def scored_deltas(rows, rules=HEADLINE_RULES, timing="row"):
+    """Bind + score swept rows under one rule set, one dict per matched row:
+    ``cluster``, ``delta_s`` (sim - published ET), ``weight``, ``src``,
+    ``delta_trap_kmh`` (None without a published trap) and ``fell_back``
+    (``timing``: "row" = each benchmark row's own convention, "1ft" =
+    everything at the 1-ft rollout)."""
     bm = _bench_map()
-    n_fallback = 0
-    by_cluster: dict = {}
-    trap_by_cluster: dict = {}
-    overall = []
-    trap_overall = []
+    out = []
     for rec in rows:
         if rec.get("error") or rec.get("sim_et") is None:
             continue
@@ -234,7 +230,6 @@ def score_rows(rows, rules=HEADLINE_RULES, timing="row"):
             continue
         te, tt, src, w = hit
         sim_et, fell_back = scored_sim_et(rec, src, timing)
-        n_fallback += fell_back
         cl = cluster_for(
             rec["manufacturer"],
             rec["model"],
@@ -244,17 +239,45 @@ def score_rows(rows, rules=HEADLINE_RULES, timing="row"):
             rec["category"],
             cylinders=rec.get("cylinders"),
         )
-        d = sim_et - te
-        by_cluster.setdefault(cl, []).append((d, w, src))
-        overall.append((d, w))
+        dt = None
         if tt and rec.get("sim_trap_kmh") is not None:
             dt = rec["sim_trap_kmh"] - tt
-            trap_by_cluster.setdefault(cl, []).append((dt, w))
-            trap_overall.append((dt, w))
+        out.append(
+            {
+                "manufacturer": rec["manufacturer"],
+                "model": rec["model"],
+                "year_from": rec.get("year_from"),
+                "cluster": cl,
+                "delta_s": sim_et - te,
+                "weight": w,
+                "src": src,
+                "delta_trap_kmh": dt,
+                "fell_back": fell_back,
+            }
+        )
+    return out
+
+
+def score_rows(rows, rules=HEADLINE_RULES, timing="row"):
+    """Bind + score swept rows under one rule set (``timing``: "row" = each
+    benchmark row's own convention, "1ft" = everything at the 1-ft
+    rollout)."""
+    by_cluster: dict = {}
+    trap_by_cluster: dict = {}
+    overall = []
+    trap_overall = []
+    scored = scored_deltas(rows, rules, timing)
+    for s in scored:
+        cl, d, w = s["cluster"], s["delta_s"], s["weight"]
+        by_cluster.setdefault(cl, []).append((d, w, s["src"]))
+        overall.append((d, w))
+        if s["delta_trap_kmh"] is not None:
+            trap_by_cluster.setdefault(cl, []).append((s["delta_trap_kmh"], w))
+            trap_overall.append((s["delta_trap_kmh"], w))
     return {
         "binding_policy": RULES[rules][0],
         "timing": timing,
-        "n_timing_fallback": n_fallback,
+        "n_timing_fallback": sum(s["fell_back"] for s in scored),
         "clusters": {cl: wstats(items) for cl, items in sorted(by_cluster.items())},
         "overall": wstats(overall),
         "trap_clusters": {

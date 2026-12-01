@@ -9,6 +9,18 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Added — accuracy tracked over time (2026-12-01)
+- `reports/accuracy/baseline.json` records the simulator's accuracy against
+  published quarter-mile runs (weighted mean |ET error|, bias, trap error,
+  per class) at every commit, and `reports/accuracy/history.jsonl` the trend
+  (backfilled from the published sweeps since July 2026).
+- `make accuracy` re-measures in ~10 s on the Rust core and fails on a
+  regression (overall +0.001 s, any class +0.010 s, trap +0.10 km/h, fewer
+  matched runs, new simulation failures) or on a change that was not
+  recorded; `make accuracy-update NOTE="..."` records one. The new
+  `Accuracy` workflow runs it on every pull request and push that can move
+  accuracy and uploads each commit's measurement (docs/INVARIANTS.md I10).
+
 ### Changed — bike data audit and nine new models (2026-12-01)
 - 25 catalog bikes had the manufacturer's kerb (wet, full-tank) weight
   stored as dry mass, so the simulator added fuel and fluids on top and ran

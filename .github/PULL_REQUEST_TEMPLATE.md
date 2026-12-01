@@ -31,5 +31,6 @@ Closes #
 - [ ] `make check` passes and `make test` is green.
 - [ ] Every new function has a test that fails if the function does nothing.
 - [ ] Anything that caches the physics is regenerated (`make regen`) if simulated times moved.
+- [ ] `make accuracy` passes; if simulated times moved, the new accuracy is recorded (`make accuracy-update NOTE="..."`) and the per-class table is in this PR.
 - [ ] Web changes build (`make web-build`); changed counts pass `make audit`.
 - [ ] No credentials, `.env` files or personal data in the diff.

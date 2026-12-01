@@ -28,6 +28,12 @@ ANY edit to `physics.py`, `submodels/*`, `defaults.py`, `category_profiles.py`
 or `scraper/importer.py`, run `make baselines`. The full list of invariants
 is in **[docs/INVARIANTS.md](docs/INVARIANTS.md)**.
 
+Accuracy against published runs is tracked the same way (I10): after any
+change to the physics, the specs or the benchmarks, run `make accuracy`. If
+it reports a change, record it with `make accuracy-update NOTE="what
+changed"` and commit `reports/accuracy/`; the `Accuracy` CI workflow fails on
+a regression or an unrecorded change.
+
 ## 1. The loop
 
 ```bash
@@ -71,7 +77,8 @@ change.
    instant-estimate model and the browser engine fixtures (see the
    regeneration list in [CONTRIBUTING.md](CONTRIBUTING.md)).
 8. **Record what you measured.** A change that moves accuracy carries its
-   sweep result in the pull request; a larger investigation gets a short
+   sweep result in the pull request and its `make accuracy-update` line in
+   `reports/accuracy/history.jsonl`; a larger investigation gets a short
    write-up in `reports/`.
 
 ## 3. Where things live

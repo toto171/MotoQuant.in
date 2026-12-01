@@ -158,3 +158,25 @@ path with no file behind it, two different licences named in two places.
 **Enforcement.** `tests/test_docs_truth_2026_11.py` (in `make test-fast` and
 the PR fast tier) and the `Docs truth` workflow, which runs it on docs-only
 changes that the code-filtered CI would skip.
+
+## I10: Accuracy never gets worse unnoticed
+
+**What.** `reports/accuracy/baseline.json` is the simulator's accuracy
+against published quarter-mile runs at this commit: the weighted mean
+|sim ET − published ET| overall and per class, bias, trap-speed error,
+matched-run count (the metric of `scripts/phys_weighted_sweep.py`, epoch
+rules). `reports/accuracy/history.jsonl` gains a line each time it changes.
+A change may not make the overall error worse by more than 0.001 s, any
+class worse by more than 0.010 s or trap error worse by more than 0.10 km/h,
+lose matched runs, or add simulation failures, unless the regression is
+recorded on purpose with a reason. Any change in accuracy, better or worse,
+is recorded with `make accuracy-update NOTE="..."` in the same pull request.
+
+**Why.** Data and physics pull requests moved accuracy by accident and
+nobody saw it until the next audit. Recording every change also gives the
+trend over time (`make accuracy-history`).
+
+**Enforcement.** `make accuracy` / `scripts/accuracy_tracker.py check`
+(exit 1 on a regression or an unrecorded change), the `Accuracy` workflow
+(`.github/workflows/accuracy.yml`, which also uploads each commit's
+measurement), and `tests/test_accuracy_tracker.py`.
