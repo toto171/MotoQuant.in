@@ -231,8 +231,16 @@ def test_a_genuine_dry_figure_from_a_kerb_only_oem_is_left_alone():
 # ── Pair, power-to-weight and gearing checks ────────────────────────────
 
 
+def _africa_twin_dry_equals_kerb():
+    """The Africa Twin as it stood before the 2026-12 kerb-weight fix: Honda's
+    226 kg wet figure entered in both mass fields."""
+    spec = copy.deepcopy(_spec("Honda", "CRF1100L Africa Twin", 2020))
+    spec.dry_mass_kg = spec.wet_mass_kg = 226.0
+    return spec
+
+
 def test_dry_equal_to_kerb_is_kept_as_kerb():
-    spec = _spec("Honda", "CRF1100L Africa Twin", 2020)
+    spec = _africa_twin_dry_equals_kerb()
     review = IR.review_spec(spec)
     assert "dry-equals-kerb" in review.codes
     fixed = IR.apply_review_fixes(spec, review)
@@ -384,7 +392,7 @@ def test_identity_key_ignores_spelling():
 
 
 def test_import_records_flags_and_lowers_confidence(mdb):
-    spec = _spec("Honda", "CRF1100L Africa Twin", 2020)  # dry == kerb
+    spec = _africa_twin_dry_equals_kerb()
     review = IR.review_spec(spec)
     assert review.flags and not review.rejected
     _model_id, config_id = import_spec(mdb, copy.deepcopy(spec))

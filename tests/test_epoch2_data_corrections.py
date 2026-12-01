@@ -118,11 +118,17 @@ OIL_COOLANT_ALLOWANCE_KG = 4.0
 )
 def test_dry_entry_is_curb_minus_fuel(model, curb_kg, fuel_l):
     """The old entries put the CURB mass in the dry field and the importer
-    then added its own fluid payload on top. Now: dry = curb - fuel, and the
-    importer's running mass (dry + its fluid payload) sits within the
-    oil/coolant allowance of the published curb mass."""
+    then added its own fluid payload on top. Round 2 stored dry = curb - fuel;
+    the 2026-12 kerb-weight fix stores the published curb figure itself as
+    wet_mass_kg. Either way the importer's running mass (dry + its fluid
+    payload) sits within the oil/coolant allowance of the published curb
+    mass."""
     spec = _spec(model)
-    assert spec.dry_mass_kg == pytest.approx(curb_kg - fuel_l * 0.74, abs=0.06)
+    if spec.wet_mass_kg is not None:
+        assert spec.dry_mass_kg is None
+        assert spec.wet_mass_kg == pytest.approx(curb_kg, abs=0.06)
+    else:
+        assert spec.dry_mass_kg == pytest.approx(curb_kg - fuel_l * 0.74, abs=0.06)
     c = spec_to_bike_config(spec).chassis
     running = c.dry_mass_kg + c.fluid_mass_kg
     assert curb_kg - 5.0 <= running <= curb_kg + OIL_COOLANT_ALLOWANCE_KG

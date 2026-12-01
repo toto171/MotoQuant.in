@@ -443,7 +443,11 @@ HONDA_CBR1000RR_2017 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 195.0,
+        # 2026-12 kerb-weight fix: the 195 kg previously stored as dry mass is the
+        # published kerb figure. Source: Honda Hungary press kit (Honda Motor Europe
+        # 2017 CBR1000RR Fireblade SP) "Menetkesz tomeg [ready-to-ride mass] 195 kg"
+        # (https://www.honda.hu/content/dam/local/hungary/motorcylces/Hirek/CBR1000RR_Fireblade_SP_sajtoanyag.pdf).
+        "wet_mass_kg": 195.0,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1330,7 +1334,13 @@ HONDA_CBR650R_2019 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 191.0,
+        # 2026-12 kerb-weight fix: replaces the 191 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # press release (hondanews.eu), 2019 Honda CBR650R, 06 Nov 2018 "Kerb Weight |
+        # 207kg"
+        # (https://hondanews.eu/eu/cs/motorcycles/media/pressreleases/155724/2019-honda-cbr650r).
+        # 2019 model; later model years are quoted at 208-209 kg.
+        "wet_mass_kg": 207.0,
         "wheelbase_mm": 1450.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -3165,7 +3175,12 @@ BAJAJ_PULSAR_NS200_2017 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 48,
         "chain_pitch": "520",
-        "dry_mass_kg": 160.0,
+        # 2026-12 kerb-weight fix: the 160 kg previously stored as dry mass is the
+        # published kerb figure. Source: Bajaj Auto India Pulsar NS200 specifications
+        # page "Kerb weight 158 kg"
+        # (https://www.bajajauto.com/motor-bikes/pulsar-ns200/specifications). Bajaj's
+        # figure for the current model; no launch-year figure is published online.
+        "wet_mass_kg": 158.0,
         "wheelbase_mm": 1337.0,
         "front_tire_size": "100/70R17",
         "rear_tire_size": "130/70R17",
@@ -3200,7 +3215,11 @@ BAJAJ_PULSAR_RS200_2015 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 48,
         "chain_pitch": "520",
-        "dry_mass_kg": 165.0,
+        # 2026-12 kerb-weight fix: the 165 kg previously stored as dry mass is the
+        # published kerb figure. Source: BikeDekho spec page, Bajaj Pulsar RS 200
+        # [2015-2024] "Kerb Weight | 165 Kgs"
+        # (https://www.bikedekho.com/bajaj/pulsar-rs-200-2015-2024).
+        "wet_mass_kg": 165.0,
         "wheelbase_mm": 1337.0,
         "front_tire_size": "100/70R17",
         "rear_tire_size": "130/70R17",
@@ -3307,7 +3326,12 @@ BAJAJ_PULSAR_220F_2007 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 50,
         "chain_pitch": "520",
-        "dry_mass_kg": 155.0,
+        # 2026-12 kerb-weight fix: replaces the 155 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Bajaj Auto India
+        # Pulsar 220F specifications page "Kerb Weight 160 kg"
+        # (https://www.bajajauto.com/motor-bikes/pulsar-220f/specifications). Bajaj's
+        # figure for the current model; no launch-year figure is published online.
+        "wet_mass_kg": 160.0,
         "wheelbase_mm": 1320.0,
         "front_tire_size": "100/70R17",
         "rear_tire_size": "130/70R17",
@@ -3790,7 +3814,12 @@ HONDA_CB300R_2019 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 168.0,
+        # 2026-12 kerb-weight fix: replaces the 168 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: American Honda 2019
+        # CB300R specifications "Curb Weight: 317 lbs. (CB300R ABS)"
+        # (https://hondanews.com/en-US/powersports/releases/release-44042217f67e4ee0b997261464f36828-2019-honda-cb300r-specifications).
+        # 317 lb = 143.8 kg, ready to ride with a full tank.
+        "wet_mass_kg": 143.8,
         "wheelbase_mm": 1350.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -4341,7 +4370,11 @@ HONDA_CB650R_2021 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 202.0,
+        # 2026-12 kerb-weight fix: the 202 kg previously stored as dry mass is the
+        # published kerb figure. Source: Padgett's Motorcycles (Honda dealer) reprint of
+        # Honda Motor Europe 22YM CB650R press kit "Kerb Weight | 202.5kg"
+        # (https://www.padgettsmotorcycles.com/?p=42447).
+        "wet_mass_kg": 202.5,
         "wheelbase_mm": 1450.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -4376,7 +4409,11 @@ HONDA_CBR500R_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 192.0,
+        # 2026-12 kerb-weight fix: the 192 kg previously stored as dry mass is the
+        # published kerb figure. Source: Padgett's Motorcycles (Honda dealer) reprint of
+        # Honda Motor Europe 22YM CBR500R press kit "Kerb Weight | 192kg"
+        # (https://www.padgettsmotorcycles.com/?p=42417).
+        "wet_mass_kg": 192.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -5351,7 +5388,11 @@ BAJAJ_PULSAR_NS200_2012 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 145.0,
+        # 2026-12 kerb-weight fix: the 145 kg previously stored as dry mass is the
+        # published kerb figure. Source: Motorcycle.com, 2012 Bajaj Pulsar 200NS review
+        # spec table (1 Apr 2012) "Curb Weight | 145kg (319 lbs)"
+        # (https://www.motorcycle.com/manufacturer/2012-bajaj-pulsar-200ns-review-91269.htm).
+        "wet_mass_kg": 145.0,
         "wheelbase_mm": 1363.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -5386,7 +5427,13 @@ BAJAJ_AVENGER_CRUISE_220_2015 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 160.0,
+        # 2026-12 kerb-weight fix: replaces the 160 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Bajaj Auto India
+        # Avenger 220 Cruise specifications page "Kerb Weight 163 kg"
+        # (https://www.bajajauto.com/motor-bikes/avenger-cruise-220/specifications).
+        # Bajaj's figure for the current model; no launch-year figure is published
+        # online.
+        "wet_mass_kg": 163.0,
         "wheelbase_mm": 1480.0,
         "front_tire_size": "90/90-17",
         "rear_tire_size": "130/90-15",
@@ -5421,7 +5468,11 @@ BAJAJ_PULSAR_N250_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 162.0,
+        # 2026-12 kerb-weight fix: the 162 kg previously stored as dry mass is the
+        # published kerb figure. Source: Bajaj Auto press release, 28 Oct 2021 launch of
+        # Pulsar N250/F250 "Kerb weight(kg) | 162 (N250), 164 (F250)"
+        # (https://www.bajajauto.com/news-media/press-releases/release---bajaj-auto-launches-two-all-new-pulsar-250s-the-biggest-pulsars-yet).
+        "wet_mass_kg": 162.0,
         "wheelbase_mm": 1352.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -5456,7 +5507,11 @@ BAJAJ_PULSAR_F250_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 164.0,
+        # 2026-12 kerb-weight fix: the 164 kg previously stored as dry mass is the
+        # published kerb figure. Source: Bajaj Auto press release, 28 Oct 2021 launch of
+        # Pulsar N250/F250 "Kerb weight(kg) | 162 (N250), 164 (F250)"
+        # (https://www.bajajauto.com/news-media/press-releases/release---bajaj-auto-launches-two-all-new-pulsar-250s-the-biggest-pulsars-yet).
+        "wet_mass_kg": 164.0,
         "wheelbase_mm": 1351.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -5491,7 +5546,12 @@ BAJAJ_PULSAR_NS400Z_2024 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 172.0,
+        # 2026-12 kerb-weight fix: the 172 kg previously stored as dry mass is the
+        # published kerb figure. Source: Bajaj Auto Sri Lanka model page
+        # (bajajauto.com/en-lk) "Kerb Weight - 174 Kg"
+        # (https://www.bajajauto.com/en-lk/bikes/pulsar-ns400z). Bajaj Sri Lanka page;
+        # the Indian brochure table carries the same model.
+        "wet_mass_kg": 174.0,
         "wheelbase_mm": 1355.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "140/70-17",
@@ -5871,7 +5931,11 @@ HONDA_CB350_HNESS_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 181.0,
+        # 2026-12 kerb-weight fix: the 181 kg previously stored as dry mass is the
+        # published kerb figure. Source: Honda Motorcycle & Scooter India (HMSI)
+        # official CB350 H'ness brochure PDF "Kerb weight (kg) 181"
+        # (https://edge.sitecorecloud.io/hondamotorc388f-hmsi8ece-prodb777-e813/media/Project/HONDA2WI/honda2wheelersindia/motorcycle/CB350-Hness/cb350-hness-Brochure.pdf).
+        "wet_mass_kg": 181.0,
         "wheelbase_mm": 1441.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "130/70-18",
@@ -5906,7 +5970,12 @@ HONDA_CB350RS_2021 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 179.0,
+        # 2026-12 kerb-weight fix: the 179 kg previously stored as dry mass is the
+        # published kerb figure. Source: Honda Motorcycle & Scooter India official
+        # CB350RS brochure (PDF copy hosted by BikeDekho) "Kerb weight 179kg"
+        # (https://cdn.bikedekho.com/upload/E-brochure/Honda%20CB350RS/1728-CB350RS_brochure.pdf).
+        # Honda India brochure, copy hosted by BikeDekho.
+        "wet_mass_kg": 179.0,
         "wheelbase_mm": 1441.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "150/70-17",
@@ -7537,7 +7606,11 @@ HONDA_VFR800_2014 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 219.0,
+        # 2026-12 kerb-weight fix: replaces the 219 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # 2014 VFR800F press pack (hondanews.eu), 4 Nov 2013 "Kerb Weight: 242kg"
+        # (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/35085/2014-vfr800f-press-pack).
+        "wet_mass_kg": 242.0,
         "wheelbase_mm": 1460.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -7581,7 +7654,12 @@ HONDA_CB500F_2019 = spec_from_dict(
         # https://www.padgettsmotorcycles.com/honda/21ym-honda-cb500f/), then
         # the importer added its own 12.2 kg fluid payload on top. Dry ~=
         # 189 - 17.1 L x 0.74 kg/L (12.7) = 176.3 kg (oil + coolant ignored).
-        "dry_mass_kg": 176.3,
+        # 2026-12 kerb-weight fix: replaces the 176.3 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Honda Motor Europe
+        # press release (hondanews.eu), 2019 Honda CB500F, 6 Nov 2018 "Kerb Weight |
+        # 189kg"
+        # (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/155718/2019-honda-cb500f).
+        "wet_mass_kg": 189.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -7616,7 +7694,12 @@ HONDA_AFRICA_TWIN_1100_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 226.0,
+        # 2026-12 kerb-weight fix: the 226 kg previously stored as dry mass is the
+        # published kerb figure. Source: Honda Canada press release (hondanews.ca), 2020
+        # Honda Africa Twin, 23 Sep 2019 "Wet weight is 4 kg (8.8 lb) lighter, at 226 kg
+        # (498 lb)."
+        # (https://hondanews.ca/en-CA/hci-power/releases/release-6b762a2251af77961fd0a35574728b5e3805c9cd-2020-honda-africa-twin).
+        # Honda publishes no dry weight for it; the release does not say manual or DCT.
         "wet_mass_kg": 226.0,
         "wheelbase_mm": 1575.0,
         "front_tire_size": "90/90-21",
@@ -9678,7 +9761,12 @@ HONDA_SUPRA_GTR150_2018 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "428",
-        "dry_mass_kg": 122.0,
+        # 2026-12 kerb-weight fix: replaces the 122 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Wahana Honda
+        # (official Astra Honda Motor main dealer, Jakarta) product spec page "Berat
+        # Kosong : 119 Kg" (https://www.wahanahonda.com/produk/honda-supra-gtr-150).
+        # Astra Honda's 'berat kosong' is its curb-weight figure (fuel and fluids in).
+        "wet_mass_kg": 119.0,
         "wheelbase_mm": 1286.0,
         "front_tire_size": "70/90-17",
         "rear_tire_size": "80/90-17",
@@ -9713,7 +9801,12 @@ HONDA_SONIC_150R_2015 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 39,
         "chain_pitch": "428",
-        "dry_mass_kg": 114.0,
+        # 2026-12 kerb-weight fix: the 114 kg previously stored as dry mass is the
+        # published kerb figure. Source: Wahana Honda (official Astra Honda Motor main
+        # dealer, Jakarta) product spec page "Berat Kosong: 114 Kg"
+        # (https://www.wahanahonda.com/produk/honda-sonic-150r). Astra Honda's 'berat
+        # kosong' is its curb-weight figure (fuel and fluids in).
+        "wet_mass_kg": 114.0,
         "wheelbase_mm": 1275.0,
         "front_tire_size": "70/90-17",
         "rear_tire_size": "80/90-17",
@@ -9748,7 +9841,14 @@ HONDA_CB150R_STREETFIRE_2017 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "428",
-        "dry_mass_kg": 133.0,
+        # 2026-12 kerb-weight fix: replaces the 133 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Oto.com (Indonesia),
+        # 6 May 2021, new vs old CB150R StreetFire "Jika sebelumnya berat kosong
+        # mencapai 136 kg [previously the kerb weight was 136 kg]"
+        # (https://www.oto.com/berita-motor/honda-cb150r-streetfire-baru-meluncur-apa-saja-bedanya-dengan-model-lama).
+        # Figure for the model sold before the May 2021 update; the update is 134-135
+        # kg.
+        "wet_mass_kg": 136.0,
         "wheelbase_mm": 1311.0,
         "front_tire_size": "90/80-17",
         "rear_tire_size": "130/70-17",
@@ -9783,7 +9883,13 @@ HONDA_CBR150R_2021 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "428",
-        "dry_mass_kg": 136.0,
+        # 2026-12 kerb-weight fix: the 136 kg previously stored as dry mass is the
+        # published kerb figure. Source: Wahana Honda (official Astra Honda Motor main
+        # dealer, Jakarta) product spec page "Berat Kosong : 137 kg (Non ABS)/139 kg
+        # (ABS)" (https://www.wahanahonda.com/produk/honda-cbr150r). Astra Honda's
+        # 'berat kosong' is its curb-weight figure (fuel and fluids in). Non-ABS; ABS
+        # 139 kg.
+        "wet_mass_kg": 137.0,
         "wheelbase_mm": 1311.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -9826,7 +9932,14 @@ HONDA_CBR250RR_2017 = spec_from_dict(
         # OPEN (not verified): the 42 hp rating looks like the 2020+ 41 PS
         # update while the bound benchmark is a 2017 bike; the primary comes
         # from a Tier-1 entry (1.9) that cites no source.
-        "dry_mass_kg": 154.3,
+        # 2026-12 kerb-weight fix: replaces the 154.3 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: detikOto
+        # (Indonesia), 'Ini Spesifikasi Resmi Honda CBR250RR', 25 Oct 2016 (reprints
+        # Astra Honda's official spec table) "Curb Mas (kg) 168 (ABS), 165 (STD)"
+        # (https://oto.detik.com/motor/d-3328745/ini-spesifikasi-resmi-honda-cbr250rr).
+        # 2017 STD model; ABS 168 kg. The catalog's 42 hp is the later SP engine's
+        # rating.
+        "wet_mass_kg": 165.0,
         "wheelbase_mm": 1389.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "140/70-17",
@@ -11560,7 +11673,11 @@ BAJAJ_PULSAR_N160_2023 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 46,
         "chain_pitch": "428",
-        "dry_mass_kg": 145.0,
+        # 2026-12 kerb-weight fix: replaces the 145 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: BikeDekho Pulsar
+        # N160 specifications page "Kerb Weight | 151 kg"
+        # (https://bikedekho.com/bajaj/pulsar-n160/specifications).
+        "wet_mass_kg": 151.0,
         "wheelbase_mm": 1330.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "140/70R17",
@@ -11594,7 +11711,12 @@ BAJAJ_PULSAR_P150_2023 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 48,
         "chain_pitch": "428",
-        "dry_mass_kg": 139.0,
+        # 2026-12 kerb-weight fix: the 139 kg previously stored as dry mass is the
+        # published kerb figure. Source: Bajaj Auto press release, 22 Nov 2022 launch of
+        # the Pulsar P150 "Kerb weight 140 kg (Pulsar 150 SD - Single Seat)"
+        # (https://www.bajajauto.com/news-media/press-releases/bajaj-auto-launches-the-all-new-pulsar-p150-re-imagined-and-re-engineered).
+        # The twin-disc split-seat variant is 141 kg.
+        "wet_mass_kg": 140.0,
         "wheelbase_mm": 1320.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "130/70R17",
@@ -11803,7 +11925,11 @@ HONDA_SP_160_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 44,
         "chain_pitch": "428",
-        "dry_mass_kg": 130.0,
+        # 2026-12 kerb-weight fix: replaces the 130 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: BikeWale (India)
+        # Honda SP160 spec table "Kerb Weight (kg) | 138 | 140"
+        # (https://bikewale.com/honda-bikes/sp160). Single-disc model; dual disc 140 kg.
+        "wet_mass_kg": 138.0,
         "wheelbase_mm": 1310.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "130/70R17",
