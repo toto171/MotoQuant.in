@@ -328,14 +328,21 @@ KAWASAKI_ZRX1200R_2001 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 5,
-        # Internal cassette unpublished by the manufacturer — this is the
-        # MotoQuant Tier-2 category cassette the importer selects, made
-        # EXPLICIT per the test_all_known_bikes_have_gear_ratios contract
-        # (every spec ships a cassette; behaviour identical to the
-        # implicit fallback, and replaceable when a service manual surfaces).
-        "gear_ratios": [2.6, 2.0, 1.619, 1.4, 1.25, 1.143],
-        "primary_ratio": 1.6,
-        # gear_ratios / sprockets omitted — see source note above.
+        # 2026-12 intake-review fix (gear-count-mismatch): the entry carried
+        # a six-ratio Tier-2 placeholder cassette on a five-speed box. Now
+        # the published gearing, from Total Motorcycle's reprint of the
+        # manufacturer specifications ("Transmission type: 5 speed"; "Gear
+        # Ratios: 1st 2.733, 2nd 1.947, 3th 1.478, 4th 1.192, 5th 1.035";
+        # "Primary Drive Ratio: 1.637 (95/58)"; "Final Drive: Chain, 2.470
+        # (42/17)"),
+        # https://www.totalmotorcycle.com/motorcyclespecshandbook/kawasaki/2004-kawasaki-ZRX1200R
+        "gear_ratios": [2.733, 1.947, 1.478, 1.192, 1.035],
+        "primary_ratio": 1.637,
+        "front_sprocket": 17,
+        "rear_sprocket": 42,
+        # Kawasaki published a dry weight in this era: "Dry weight: 492
+        # lbs." (Total Motorcycle 2005 ZRX1200R, reprinting Kawasaki's spec,
+        # https://www.totalmotorcycle.com/photos/2005models/2005models-Kawasaki-ZRX1200R.htm).
         "dry_mass_kg": 223.0,
         "wheelbase_mm": 1465.0,
         "front_tire_size": "120/70ZR17",

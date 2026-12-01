@@ -54,7 +54,7 @@ export default function ValidationPage() {
               </div>
             ))}
             <div className="flex flex-col gap-1">
-              <p className="font-display text-3xl font-bold tabular-nums text-accent">±0.005 s</p>
+              <p className="font-display text-3xl font-bold tabular-nums text-accent">±0.006 s</p>
               <p className="text-sm text-white/65">Top-10 mean error</p>
             </div>
           </div>

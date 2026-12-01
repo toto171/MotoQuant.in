@@ -199,15 +199,15 @@ Held back, waiting for a better-matched document:
   a 2023 document is needed before applying. On the MY27 figures the sim
   moved from 0.13 s to 0.34 s slow.
 
-Weighted ET error 0.2411 → 0.2394 s (within 0.10 s: 78 → 79). The
+Weighted ET error 0.2411 → 0.2393 s (within 0.10 s: 78 → 80). The
 plausibility gate clears one more bike (133 → 132 flagged).
 
 | Bike | Weight | Before (s) | After (s) |
 |---|---|---|---|
-| Ducati DesertX | 1.0 | −0.43 | −0.29 |
+| Ducati DesertX | 1.0 | −0.43 | −0.28 |
 | Ducati 848 EVO (2011) | 1.0 | −0.26 | −0.15 |
 | Ducati 848 EVO (2008) | 1.0 | −0.11 | −0.03 |
-| Kawasaki Ninja H2 | 1.0 | +0.39 | +0.31 |
+| Kawasaki Ninja H2 | 1.0 | +0.43 | +0.32 |
 | MV Agusta F4 1000 R | 1.0 | −0.20 | −0.14 |
 | Indian Scout (2015) | 0.7 | +0.05 | −0.11 |
 | Indian Scout Bobber (2025) | 0.5 | −0.99 | −1.18 |
