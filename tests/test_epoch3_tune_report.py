@@ -54,6 +54,16 @@ KNOBS = (
 LR_FAMILIES = {"margin+lr", "grip+margin+lr"}
 #: Dry-mass inversions accepted with the owner's litre_sport_195p choice.
 ACCEPTED_INVERSIONS = {"Ducati Panigale V4R", "BMW HP4 Race"}
+#: The shipped catalog today. Sourced gearing batch 3 (2026-12-01) put the
+#: Ninja H2R and Streetfighter V4 on their manufacturer gearing, and on it the
+#: litre_sport_195p knobs make them 8.7 ms and 0.1 ms slower at -10 kg. Kept by
+#: the owner's apply-now decision (real gearing first, retune after all of it
+#: is in); the inversions are listed for that retune in
+#: reports/gearing_sourcing_2026_12.md.
+CURRENT_INVERSIONS = ACCEPTED_INVERSIONS | {
+    "Kawasaki Ninja H2R",
+    "Ducati Streetfighter V4",
+}
 
 
 @pytest.fixture(scope="module")
@@ -234,7 +244,7 @@ def test_full_remeasure_reproduces_the_published_report():
     ts = {k: v for k, v in res["topspeed"]["summary"].items() if k != "plateau_count"}
     assert ts == {k: v for k, v in final["topspeed"].items() if k != "plateau_count"}
     assert {x["name"] for x in res["mass_gate"]["catalog"]["inverted"]} == (
-        ACCEPTED_INVERSIONS
+        CURRENT_INVERSIONS
     )
 
 
