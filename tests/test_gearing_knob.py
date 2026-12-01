@@ -130,9 +130,16 @@ def test_shaft_belt_specs_keep_zero_sprockets_and_table_ratio():
         _shaft_belt_final_drive,
         spec_to_bike_config,
     )
+    from motoquant.scraper.sourced_gearing import sourced_gearing_for
 
     k5_fabrication = 42.0 / 17.0  # 2.4706 — the old fallthrough value
     for spec in _sentinel_specs():
+        if sourced_gearing_for(spec.manufacturer, spec.model_name, spec.year_from):
+            # A manufacturer document wins over the table (the K1300S runs
+            # its angle drive x bevel 2.946, not the table's bare 2.82
+            # bevel; belt bikes carry pulley teeth). Pinned exactly in
+            # tests/test_sourced_gearing.py.
+            continue
         cfg = spec_to_bike_config(spec)
         d = cfg.drivetrain
         assert d.front_sprocket == 0 and d.rear_sprocket == 0, (

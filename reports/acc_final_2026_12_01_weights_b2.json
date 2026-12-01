@@ -1,5 +1,6 @@
 {
   "_doc": "Accuracy sweep of 1 December 2026 after published kerb weights batch 2 (reports/kerb_weights_2026_12.md): manufacturer kerb weights for 42 Kawasaki and Yamaha bikes, plus sourced ZRX1200R gearing and the H2R's kW-derived power, each figure re-read on its cited page by an independent checker, applied without a class retune by the owner's decision. Produced by scripts/phys_weighted_sweep.py run/report (NativeEngine) over all 540 catalog specs, same shape and rules as reports/acc_final_2026_12_01.json. 'topspeed' summarises reports/sweep_topspeed_2026-12-01.json (re-run on this catalog). Trap in km/h (sim - published).",
+  "generated_at": "2026-12-01T13:58:04Z",
   "references": {
     "K5": 10.0436,
     "R1": 10.1092,

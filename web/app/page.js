@@ -62,26 +62,26 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0258, mae: 0.1810, n: 28 },
-  { name: 'Sport bikes, 600–1000 cc', bias: -0.0220, mae: 0.1428, n: 76 },
-  { name: 'Sport twins, 600–1300 cc', bias: 0.0368, mae: 0.1903, n: 44 },
-  { name: 'All bikes, weighted overall', bias: -0.0464, mae: 0.2411, n: 263 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0343, mae: 0.1755, n: 28 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.0243, mae: 0.1444, n: 76 },
+  { name: 'Sport twins, 600–1300 cc', bias: 0.0404, mae: 0.1821, n: 44 },
+  { name: 'All bikes, weighted overall', bias: -0.0460, mae: 0.2393, n: 263 },
 ];
 
 // MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.005 s; DERIVED estimates
+// differences among non-derived benchmarks, mean ±0.006 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
   { rank: 1,  name: 'Kawasaki Ninja ZX-10R',     year: 2011, cc: '998 cc',  target: 10.08, sim: 10.0786, delta: -0.001, source: 'Sport Rider, July 2011' },
-  { rank: 2,  name: 'Yamaha VMAX 1700',          year: 2009, cc: '1679 cc', target: 10.30, sim: 10.3015, delta:  0.002, source: 'Cycle World 2009' },
-  { rank: 3,  name: 'Kawasaki Z650',             year: 2017, cc: '649 cc',  target: 12.40, sim: 12.3961, delta: -0.004, source: 'MotoStatz 2017' },
-  { rank: 4,  name: 'Aprilia Tuono 660 Factory', year: 2022, cc: '659 cc',  target: 11.33, sim: 11.3258, delta: -0.004, source: 'MotoStatz (Dragy)' },
-  { rank: 5,  name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9043,  delta:  0.004, source: 'MCN 2006' },
-  { rank: 6,  name: 'BMW M 1000 RR',             year: 2021, cc: '999 cc',  target: 9.80,  sim: 9.8051,  delta:  0.005, source: 'Cycle World 2021' },
-  { rank: 7,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target: 10.45, sim: 10.4552, delta:  0.005, source: 'Cycle World 2008' },
-  { rank: 8,  name: 'BMW S 1000 RR',             year: 2019, cc: '999 cc',  target: 9.85,  sim: 9.8446,  delta: -0.005, source: 'Cycle World 2019' },
-  { rank: 9,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target: 14.30, sim: 14.3058, delta:  0.006, source: 'Cycle World (period test)' },
-  { rank: 10, name: 'Kawasaki Ninja 300',        year: 2013, cc: '296 cc',  target: 14.10, sim: 14.0939, delta: -0.006, source: 'MotoStatz GPS test' },
+  { rank: 2,  name: 'Kawasaki Z650',             year: 2017, cc: '649 cc',  target: 12.40, sim: 12.3961, delta: -0.004, source: 'MotoStatz 2017' },
+  { rank: 3,  name: 'Aprilia Tuono 660 Factory', year: 2022, cc: '659 cc',  target: 11.33, sim: 11.3258, delta: -0.004, source: 'MotoStatz (Dragy)' },
+  { rank: 4,  name: 'Kawasaki ZZR1400',          year: 2006, cc: '1352 cc', target: 9.90,  sim: 9.9043,  delta:  0.004, source: 'MCN 2006' },
+  { rank: 5,  name: 'BMW M 1000 RR',             year: 2021, cc: '999 cc',  target: 9.80,  sim: 9.8051,  delta:  0.005, source: 'Cycle World 2021' },
+  { rank: 6,  name: 'BMW S 1000 RR',             year: 2019, cc: '999 cc',  target: 9.85,  sim: 9.8446,  delta: -0.005, source: 'Cycle World 2019' },
+  { rank: 7,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target: 14.30, sim: 14.3058, delta:  0.006, source: 'Cycle World (period test)' },
+  { rank: 8,  name: 'Kawasaki Ninja 300',        year: 2013, cc: '296 cc',  target: 14.10, sim: 14.0939, delta: -0.006, source: 'MotoStatz GPS test' },
+  { rank: 9,  name: 'Triumph Speed Triple 1050', year: 2005, cc: '1050 cc', target: 11.01, sim: 11.0190, delta:  0.009, source: 'Sport Rider 2005' },
+  { rank: 10, name: 'Kawasaki Ninja ZX-9R',      year: 2000, cc: '899 cc',  target: 10.62, sim: 10.6087, delta: -0.011, source: 'MotoStatz (Dragy)' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -96,9 +96,9 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (1 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '250',     label: 'published tests checked' },
-  { num: '78',      label: 'within 0.10 s' },
-  { num: '137',     label: 'within 0.20 s' },
-  { num: '±0.005 s', label: 'average error, 10 best' },
+  { num: '80',      label: 'within 0.10 s' },
+  { num: '139',     label: 'within 0.20 s' },
+  { num: '±0.006 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [

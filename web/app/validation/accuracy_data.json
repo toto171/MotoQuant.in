@@ -8,37 +8,37 @@
  "n_matched": 263,
  "overall": {
   "n": 263,
-  "w_mean_abs": 0.2411,
-  "w_bias": -0.0464,
-  "raw_mean_abs": 0.3646
+  "w_mean_abs": 0.2393,
+  "w_bias": -0.046,
+  "raw_mean_abs": 0.3641
  },
  "distribution": {
-  "within_0_05": 44,
-  "within_0_10": 78,
-  "within_0_20": 137,
+  "within_0_05": 45,
+  "within_0_10": 80,
+  "within_0_20": 139,
   "within_0_50": 218,
-  "within_1_00": 244
+  "within_1_00": 243
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 76,
-   "w_mean_abs": 0.1448,
-   "w_bias": -0.0246,
-   "raw_mean_abs": 0.1483,
+   "w_mean_abs": 0.1444,
+   "w_bias": -0.0243,
+   "raw_mean_abs": 0.1488,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 44,
-   "w_mean_abs": 0.1882,
-   "w_bias": 0.0339,
-   "raw_mean_abs": 0.1996,
+   "w_mean_abs": 0.1821,
+   "w_bias": 0.0404,
+   "raw_mean_abs": 0.1944,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
    "n": 28,
-   "w_mean_abs": 0.1807,
-   "w_bias": -0.0291,
-   "raw_mean_abs": 0.1763,
+   "w_mean_abs": 0.1755,
+   "w_bias": -0.0343,
+   "raw_mean_abs": 0.1725,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
@@ -50,9 +50,9 @@
   },
   "adventure": {
    "n": 17,
-   "w_mean_abs": 0.5171,
-   "w_bias": -0.4509,
-   "raw_mean_abs": 0.5146,
+   "w_mean_abs": 0.493,
+   "w_bias": -0.4267,
+   "raw_mean_abs": 0.5059,
    "label": "Adventure (700cc+)"
   },
   "entry-200-300": {
@@ -71,16 +71,16 @@
   },
   "big-road-1100+": {
    "n": 11,
-   "w_mean_abs": 0.255,
-   "w_bias": 0.2001,
-   "raw_mean_abs": 0.2363,
+   "w_mean_abs": 0.2574,
+   "w_bias": 0.1977,
+   "raw_mean_abs": 0.2382,
    "label": "Big-bore road (1100cc+)"
   },
   "cruiser-700-1300": {
    "n": 9,
-   "w_mean_abs": 0.282,
-   "w_bias": -0.0468,
-   "raw_mean_abs": 0.2981,
+   "w_mean_abs": 0.3009,
+   "w_bias": -0.0765,
+   "raw_mean_abs": 0.3249,
    "label": "Cruiser (700-1300cc)"
   },
   "two-stroke": {
@@ -99,9 +99,9 @@
   },
   "mid-twin-500-700": {
    "n": 6,
-   "w_mean_abs": 0.1604,
-   "w_bias": 0.0473,
-   "raw_mean_abs": 0.2838,
+   "w_mean_abs": 0.1623,
+   "w_bias": 0.0492,
+   "raw_mean_abs": 0.2919,
    "label": "Mid twins (500-700cc)"
   },
   "touring": {
@@ -114,7 +114,7 @@
   "cruiser-1300+": {
    "n": 4,
    "w_mean_abs": 0.1902,
-   "w_bias": -0.0769,
+   "w_bias": -0.077,
    "raw_mean_abs": 0.1902,
    "label": "Cruiser (1300cc+)"
   },
@@ -235,23 +235,6 @@
    "source": "Cycle World 2021",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "Buell",
-   "model": "1125R",
-   "year": 2008,
-   "disp_cc": 1125.0,
-   "real_et": 10.45,
-   "sim_et": 10.4552,
-   "delta": 0.0052,
-   "abs_delta": 0.0052,
-   "real_trap": 215,
-   "sim_trap": 225.4,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)",
-   "weight": 1.0,
-   "quality": "instrumented"
   },
   {
    "make": "BMW",
@@ -543,23 +526,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Royal Enfield",
-   "model": "Interceptor 650",
-   "year": 2018,
-   "disp_cc": 648,
-   "real_et": 13.8,
-   "sim_et": 13.7774,
-   "delta": -0.0226,
-   "abs_delta": 0.0226,
-   "real_trap": 150,
-   "sim_trap": 150.7,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "DERIVED (0-100 5.92s x1.6 stock, IndianAutosBlog; 648cc twin)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Aprilia",
    "model": "RSV Mille",
    "year": 2001,
@@ -577,19 +543,19 @@
    "quality": "instrumented"
   },
   {
-   "make": "BMW",
-   "model": "K1300S",
+   "make": "Buell",
+   "model": "1125R",
    "year": 2008,
-   "disp_cc": 1293.0,
-   "real_et": 10.22,
-   "sim_et": 10.1951,
-   "delta": -0.0249,
-   "abs_delta": 0.0249,
-   "real_trap": 217,
-   "sim_trap": 220.8,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Motorcycle Consumer News 2009 (stock instrumented)",
+   "disp_cc": 1125.0,
+   "real_et": 10.45,
+   "sim_et": 10.4753,
+   "delta": 0.0253,
+   "abs_delta": 0.0253,
+   "real_trap": 215,
+   "sim_trap": 224.4,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -677,6 +643,57 @@
    "source": "Cycle World 2015",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "Aprilia",
+   "model": "RS 660",
+   "year": 2021,
+   "disp_cc": 659,
+   "real_et": 11.24,
+   "sim_et": 11.2703,
+   "delta": 0.0303,
+   "abs_delta": 0.0303,
+   "real_trap": 200,
+   "sim_trap": 202.4,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "MotoStatz 2021 (Dragy, stock instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "Royal Enfield",
+   "model": "Interceptor 650",
+   "year": 2018,
+   "disp_cc": 648,
+   "real_et": 13.8,
+   "sim_et": 13.8305,
+   "delta": 0.0305,
+   "abs_delta": 0.0305,
+   "real_trap": 150,
+   "sim_trap": 150.6,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "DERIVED (0-100 5.92s x1.6 stock, IndianAutosBlog; 648cc twin)",
+   "weight": 0.1,
+   "quality": "derived"
+  },
+  {
+   "make": "Ducati",
+   "model": "848 EVO",
+   "year": 2008,
+   "disp_cc": 849,
+   "real_et": 10.75,
+   "sim_et": 10.7177,
+   "delta": -0.0323,
+   "abs_delta": 0.0323,
+   "real_trap": 210,
+   "sim_trap": 224.3,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Sport Rider 1/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "Kawasaki",
@@ -832,23 +849,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Aprilia",
-   "model": "RS 660",
-   "year": 2021,
-   "disp_cc": 659,
-   "real_et": 11.24,
-   "sim_et": 11.2855,
-   "delta": 0.0455,
-   "abs_delta": 0.0455,
-   "real_trap": 200,
-   "sim_trap": 202.2,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz 2021 (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Honda",
    "model": "CBR929RR Fireblade",
    "year": 2000,
@@ -862,6 +862,23 @@
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2000 SC44)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "BMW",
+   "model": "K1300S",
+   "year": 2008,
+   "disp_cc": 1293.0,
+   "real_et": 10.22,
+   "sim_et": 10.174,
+   "delta": -0.046,
+   "abs_delta": 0.046,
+   "real_trap": 217,
+   "sim_trap": 222.6,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Motorcycle Consumer News 2009 (stock instrumented)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -915,23 +932,6 @@
    "source": "MotoStatz (Dragy, stock instrumented 2019+ 636cc)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Indian",
-   "model": "Scout",
-   "year": 2015,
-   "disp_cc": 1133,
-   "real_et": 11.93,
-   "sim_et": 11.983,
-   "delta": 0.053,
-   "abs_delta": 0.053,
-   "real_trap": 0.0,
-   "sim_trap": 183.5,
-   "cluster": "cruiser-700-1300",
-   "cluster_label": "Cruiser (700-1300cc)",
-   "source": "Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)",
-   "weight": 0.7,
-   "quality": "magazine"
   },
   {
    "make": "Aprilia",
@@ -1291,6 +1291,23 @@
    "quality": "platform_substitution"
   },
   {
+   "make": "Royal Enfield",
+   "model": "Continental GT 650",
+   "year": 2018,
+   "disp_cc": 648,
+   "real_et": 13.9,
+   "sim_et": 13.8201,
+   "delta": -0.0799,
+   "abs_delta": 0.0799,
+   "real_trap": 155,
+   "sim_trap": 151.2,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "FastestLaps + Mantra Racing (verified)",
+   "weight": 0.5,
+   "quality": "aggregator"
+  },
+  {
    "make": "Yamaha",
    "model": "YZF-R6",
    "year": 2006,
@@ -1425,6 +1442,23 @@
    "source": "AccelerationTimes 2021 (DERIVED)",
    "weight": 0.1,
    "quality": "derived"
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja 1000SX",
+   "year": 2020,
+   "disp_cc": 1043,
+   "real_et": 10.81,
+   "sim_et": 10.7176,
+   "delta": -0.0924,
+   "abs_delta": 0.0924,
+   "real_trap": 212,
+   "sim_trap": 213.3,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "MotoStatz 2022 (Dragy, stock instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "MV Agusta",
@@ -1563,21 +1597,21 @@
    "quality": "instrumented"
   },
   {
-   "make": "Kawasaki",
-   "model": "Ninja 1000SX",
-   "year": 2020,
-   "disp_cc": 1043,
-   "real_et": 10.81,
-   "sim_et": 10.7043,
-   "delta": -0.1057,
-   "abs_delta": 0.1057,
-   "real_trap": 212,
-   "sim_trap": 213.0,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotoStatz 2022 (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
+   "make": "Indian",
+   "model": "Scout",
+   "year": 2015,
+   "disp_cc": 1133,
+   "real_et": 11.93,
+   "sim_et": 11.8247,
+   "delta": -0.1053,
+   "abs_delta": 0.1053,
+   "real_trap": 0.0,
+   "sim_trap": 182.9,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)",
+   "weight": 0.7,
+   "quality": "magazine"
   },
   {
    "make": "BMW",
@@ -1595,23 +1629,6 @@
    "source": "DERIVED (134hp boxer; ProfessCars-class, slightly slower than R1300GS)",
    "weight": 0.1,
    "quality": "derived"
-  },
-  {
-   "make": "Ducati",
-   "model": "848 EVO",
-   "year": 2008,
-   "disp_cc": 849,
-   "real_et": 10.75,
-   "sim_et": 10.6414,
-   "delta": -0.1086,
-   "abs_delta": 0.1086,
-   "real_trap": 210,
-   "sim_trap": 222.6,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider 1/11 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented"
   },
   {
    "make": "Kawasaki",
@@ -1886,21 +1903,21 @@
    "quality": "instrumented"
   },
   {
-   "make": "Royal Enfield",
-   "model": "Continental GT 650",
-   "year": 2018,
-   "disp_cc": 648,
-   "real_et": 13.9,
-   "sim_et": 13.7617,
-   "delta": -0.1383,
-   "abs_delta": 0.1383,
-   "real_trap": 155,
-   "sim_trap": 151.3,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "FastestLaps + Mantra Racing (verified)",
-   "weight": 0.5,
-   "quality": "aggregator"
+   "make": "MV Agusta",
+   "model": "F4 1000 R",
+   "year": 2010,
+   "disp_cc": 998.0,
+   "real_et": 10.21,
+   "sim_et": 10.0714,
+   "delta": -0.1386,
+   "abs_delta": 0.1386,
+   "real_trap": 240,
+   "sim_trap": 241.4,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 9/10 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "Suzuki",
@@ -2039,6 +2056,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "Ducati",
+   "model": "848 EVO",
+   "year": 2011,
+   "disp_cc": 849.0,
+   "real_et": 10.75,
+   "sim_et": 10.5955,
+   "delta": -0.1545,
+   "abs_delta": 0.1545,
+   "real_trap": 210,
+   "sim_trap": 226.1,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Sport Rider 1/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "Honda",
    "model": "CBR900RR Fireblade",
    "year": 1992,
@@ -2122,6 +2156,23 @@
    "source": "MotoStatz 2024 (Dragy, stock instrumented, 96.3 mph trap)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "MV Agusta",
+   "model": "F3 RR",
+   "year": 2024,
+   "disp_cc": 798,
+   "real_et": 10.5,
+   "sim_et": 10.3388,
+   "delta": -0.1612,
+   "abs_delta": 0.1612,
+   "real_trap": 228,
+   "sim_trap": 231.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)",
+   "weight": 0.5,
+   "quality": "platform_substitution"
   },
   {
    "make": "Honda",
@@ -2224,23 +2275,6 @@
    "source": "Cycle World 2018",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "Benelli",
-   "model": "TNT 600i",
-   "year": 2014,
-   "disp_cc": 600,
-   "real_et": 12.6,
-   "sim_et": 12.4248,
-   "delta": -0.1752,
-   "abs_delta": 0.1752,
-   "real_trap": 173.8,
-   "sim_trap": 175.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotorbikeCatalog 2014",
-   "weight": 0.5,
-   "quality": "aggregator"
   },
   {
    "make": "Suzuki",
@@ -2532,23 +2566,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "MV Agusta",
-   "model": "F3 RR",
-   "year": 2024,
-   "disp_cc": 798,
-   "real_et": 10.5,
-   "sim_et": 10.2977,
-   "delta": -0.2023,
-   "abs_delta": 0.2023,
-   "real_trap": 228,
-   "sim_trap": 232.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)",
-   "weight": 0.5,
-   "quality": "platform_substitution"
-  },
-  {
    "make": "Yamaha",
    "model": "FZR1000 EXUP",
    "year": 1989,
@@ -2581,23 +2598,6 @@
    "source": "Cycle World 2020",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "MV Agusta",
-   "model": "F4 1000 R",
-   "year": 2010,
-   "disp_cc": 998.0,
-   "real_et": 10.21,
-   "sim_et": 10.0061,
-   "delta": -0.2039,
-   "abs_delta": 0.2039,
-   "real_trap": 240,
-   "sim_trap": 240.7,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 9/10 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented"
   },
   {
    "make": "Honda",
@@ -2974,23 +2974,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Ducati",
-   "model": "848 EVO",
-   "year": 2011,
-   "disp_cc": 849.0,
-   "real_et": 10.75,
-   "sim_et": 10.4877,
-   "delta": -0.2623,
-   "abs_delta": 0.2623,
-   "real_trap": 210,
-   "sim_trap": 224.1,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider 1/11 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Kawasaki",
    "model": "Ninja ZX-4RR",
    "year": 2023,
@@ -3093,6 +3076,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "MV Agusta",
+   "model": "F3 800",
+   "year": 2014,
+   "disp_cc": 798,
+   "real_et": 10.62,
+   "sim_et": 10.3409,
+   "delta": -0.2791,
+   "abs_delta": 0.2791,
+   "real_trap": 216,
+   "sim_trap": 229.6,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 2014 (Sport Rider sportbike-performance-numbers, timing-strip 2014)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "BMW",
    "model": "S1000R",
    "year": 2021,
@@ -3127,23 +3127,6 @@
    "quality": "platform_substitution"
   },
   {
-   "make": "MV Agusta",
-   "model": "F3 800",
-   "year": 2014,
-   "disp_cc": 798,
-   "real_et": 10.62,
-   "sim_et": 10.3378,
-   "delta": -0.2822,
-   "abs_delta": 0.2822,
-   "real_trap": 216,
-   "sim_trap": 229.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 2014 (Sport Rider sportbike-performance-numbers, timing-strip 2014)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Kawasaki",
    "model": "Versys 650",
    "year": 2015,
@@ -3159,6 +3142,23 @@
    "source": "zeroto60times aggregator listing",
    "weight": 0.5,
    "quality": "unknown"
+  },
+  {
+   "make": "Ducati",
+   "model": "DesertX",
+   "year": 2022,
+   "disp_cc": 937.0,
+   "real_et": 11.84,
+   "sim_et": 11.5554,
+   "delta": -0.2846,
+   "abs_delta": 0.2846,
+   "real_trap": 178,
+   "sim_trap": 191.4,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "MotoStatz (Dragy, stock instrumented, 110.5 mph trap)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "Suzuki",
@@ -3331,6 +3331,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "Kawasaki",
+   "model": "Ninja H2",
+   "year": 2015,
+   "disp_cc": 998,
+   "real_et": 9.62,
+   "sim_et": 9.9396,
+   "delta": 0.3196,
+   "abs_delta": 0.3196,
+   "real_trap": 247,
+   "sim_trap": 243.1,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "MCN 2015",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "Aprilia",
    "model": "Tuono 1000 R",
    "year": 2006,
@@ -3397,6 +3414,23 @@
    "source": "Rider Magazine 2/2009 (instrumented, Infineon dragstrip timed runs)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "Benelli",
+   "model": "TNT 600i",
+   "year": 2014,
+   "disp_cc": 600,
+   "real_et": 12.6,
+   "sim_et": 12.2678,
+   "delta": -0.3322,
+   "abs_delta": 0.3322,
+   "real_trap": 173.8,
+   "sim_trap": 175.9,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "MotorbikeCatalog 2014",
+   "weight": 0.5,
+   "quality": "aggregator"
   },
   {
    "make": "Suzuki",
@@ -3637,23 +3671,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Kawasaki",
-   "model": "Ninja H2",
-   "year": 2015,
-   "disp_cc": 998,
-   "real_et": 9.62,
-   "sim_et": 10.0458,
-   "delta": 0.4258,
-   "abs_delta": 0.4258,
-   "real_trap": 247,
-   "sim_trap": 242.3,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "MCN 2015",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Royal Enfield",
    "model": "Super Meteor 650",
    "year": 2023,
@@ -3669,23 +3686,6 @@
    "source": "DERIVED (648 twin cruiser, 0-100 ~6s x1.6; Bennetts/BikeDekho)",
    "weight": 0.1,
    "quality": "derived"
-  },
-  {
-   "make": "Ducati",
-   "model": "DesertX",
-   "year": 2022,
-   "disp_cc": 937.0,
-   "real_et": 11.84,
-   "sim_et": 11.408,
-   "delta": -0.432,
-   "abs_delta": 0.432,
-   "real_trap": 178,
-   "sim_trap": 191.2,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "MotoStatz (Dragy, stock instrumented, 110.5 mph trap)",
-   "weight": 1.0,
-   "quality": "instrumented"
   },
   {
    "make": "Hyosung",
@@ -3795,9 +3795,9 @@
    "year": 2018,
    "disp_cc": 1868,
    "real_et": 12.76,
-   "sim_et": 12.2941,
-   "delta": -0.4659,
-   "abs_delta": 0.4659,
+   "sim_et": 12.294,
+   "delta": -0.466,
+   "abs_delta": 0.466,
    "real_trap": 0.0,
    "sim_trap": 173.5,
    "cluster": "cruiser-1300+",
@@ -4011,23 +4011,6 @@
    "quality": "magazine"
   },
   {
-   "make": "Royal Enfield",
-   "model": "Shotgun 650",
-   "year": 2024,
-   "disp_cc": 648.0,
-   "real_et": 13.9,
-   "sim_et": 14.5555,
-   "delta": 0.6555,
-   "abs_delta": 0.6555,
-   "real_trap": 150,
-   "sim_trap": 142.5,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "DERIVED (648 twin platform, Super Meteor 650 sibling)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "KTM",
    "model": "690 Duke R",
    "year": 2012,
@@ -4077,6 +4060,23 @@
    "source": "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.6s, top 147 km/h)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "Royal Enfield",
+   "model": "Shotgun 650",
+   "year": 2024,
+   "disp_cc": 648.0,
+   "real_et": 13.9,
+   "sim_et": 14.6041,
+   "delta": 0.7041,
+   "abs_delta": 0.7041,
+   "real_trap": 150,
+   "sim_trap": 142.7,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "DERIVED (648 twin platform, Super Meteor 650 sibling)",
+   "weight": 0.1,
+   "quality": "derived"
   },
   {
    "make": "Suzuki",
@@ -4266,23 +4266,6 @@
    "quality": "forum_or_timeslip"
   },
   {
-   "make": "Indian",
-   "model": "Scout Bobber",
-   "year": 2025,
-   "disp_cc": 1250,
-   "real_et": 12.7,
-   "sim_et": 11.7069,
-   "delta": -0.9931,
-   "abs_delta": 0.9931,
-   "real_trap": 0.0,
-   "sim_trap": 188.4,
-   "cluster": "cruiser-700-1300",
-   "cluster_label": "Cruiser (700-1300cc)",
-   "source": "TopSpeed.com aggregator summary (no trap published)",
-   "weight": 0.5,
-   "quality": "unknown"
-  },
-  {
    "make": "Honda",
    "model": "CRF1100L Africa Twin",
    "year": 2020,
@@ -4366,6 +4349,23 @@
    "source": "hondagrom.net owner drag-strip timeslip (stock)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
+  },
+  {
+   "make": "Indian",
+   "model": "Scout Bobber",
+   "year": 2025,
+   "disp_cc": 1250,
+   "real_et": 12.7,
+   "sim_et": 11.5187,
+   "delta": -1.1813,
+   "abs_delta": 1.1813,
+   "real_trap": 0.0,
+   "sim_trap": 189.5,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "TopSpeed.com aggregator summary (no trap published)",
+   "weight": 0.5,
+   "quality": "unknown"
   },
   {
    "make": "Bajaj",
