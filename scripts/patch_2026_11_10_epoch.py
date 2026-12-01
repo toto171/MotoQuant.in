@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from motoquant.scraper.importer import _fluid_mass_from_spec  # noqa: E402
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES  # noqa: E402
 
 # (manufacturer, model, removed (model_code, year_from), surviving (model_code, year_from))
@@ -118,7 +119,9 @@ def _sync_survivor(conn, row, spec, log) -> int:
     new_name = f"{name} ({spec.year_from}-{year_to})"
     dry = spec.dry_mass_kg
     if dry is None and spec.wet_mass_kg:
-        dry = spec.wet_mass_kg - 25.0  # the importer's wet -> dry convention
+        # The importer's wet -> dry convention: kerb less the fluid payload
+        # the chassis adds back (2026-12 data audit; was a flat wet - 25).
+        dry = spec.wet_mass_kg - _fluid_mass_from_spec(spec)
     wanted = {
         "model_name": new_name,
         "year_from": spec.year_from,

@@ -1,0 +1,6134 @@
+{
+ "_doc": "2026-12-01 data audit: scripts/tune_epoch3_2026_11_03.py tune re-run unchanged (grouped 5-fold CV, 1-SE rule toward neutral, hard dry-mass gate, thin-cluster donors) on the corrected kerb masses. Per-cluster 'insample_grid' dropped to keep the file small; regenerate with the same command. Shipped: every cluster's 'theta' EXCEPT litre_sport_195p, which keeps the owner's 2026-11-05 choice (wheelie_margin 0.69 at rated rubber; see 'not_shipped'). Accuracy: reports/acc_final_2026_12_01.json; write-up: reports/data_audit_2026_12_01.md.",
+ "not_shipped": {
+  "litre_sport_195p": {
+   "tuner_theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.05,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": 0.475,
+    "cd_floor": 0.25,
+    "wheelie_margin": 0.97
+   },
+   "shipped": {
+    "mu_peak_scale": 1.0,
+    "wheelie_margin": 0.69,
+    "launch_rpm_factor": null
+   },
+   "why": "The gate escape (grip+margin+lr) is the only family that clears the two accepted dry-mass inversions (HP4 Race, Panigale V4R); its CV error 0.528 s is more than twice the shipped margin choice's 0.250 s, and it takes the class from 0.165 to 0.452 s in-sample. Same call as the owner's 2026-11-05 decision."
+  }
+ },
+ "policy": "epoch",
+ "labels": "current",
+ "timing": "row",
+ "lam_s_per_kmh": 0.01,
+ "folds": 5,
+ "min_fit_rows": 8,
+ "min_fit_groups": 6,
+ "eps_s": 0.001,
+ "thin_donors": {
+  "cruiser_1300p": "other",
+  "small_i4_screamer": null,
+  "mid_twin_500_700": null
+ },
+ "mu_grid": [
+  0.97,
+  0.98,
+  0.99,
+  1.0,
+  1.01,
+  1.02,
+  1.03,
+  1.04,
+  1.05,
+  1.06,
+  1.07,
+  1.08,
+  1.09,
+  1.1
+ ],
+ "wm_grid": [
+  0.65,
+  0.66,
+  0.67,
+  0.68,
+  0.69,
+  0.7,
+  0.71,
+  0.72,
+  0.73,
+  0.74,
+  0.75,
+  0.76,
+  0.77,
+  0.78,
+  0.79,
+  0.8,
+  0.81,
+  0.82,
+  0.83,
+  0.84,
+  0.85,
+  0.86,
+  0.87,
+  0.88,
+  0.89,
+  0.9,
+  0.91,
+  0.92,
+  0.93,
+  0.94,
+  0.95,
+  0.96,
+  0.97,
+  0.98,
+  0.99,
+  1.0
+ ],
+ "lr_grid_4t_margin_lr_family": [
+  0.45,
+  0.475,
+  0.5,
+  0.525,
+  0.55,
+  0.575,
+  0.6,
+  0.625,
+  0.65,
+  0.675,
+  0.7,
+  0.725,
+  0.75
+ ],
+ "launch_rpm_factor": "retired as a bias corrector; only the 'margin+lr' family (1-SE / gate-feasible constrained selection) may set it",
+ "point_order": [
+  "mu_peak_scale",
+  "wheelie_margin",
+  "launch_rpm_factor"
+ ],
+ "bounds": {
+  "mu_peak_scale": [
+   0.97,
+   1.1
+  ],
+  "wheelie_margin": [
+   0.65,
+   1.0
+  ],
+  "launch_rpm_factor": [
+   0.45,
+   0.75
+  ]
+ },
+ "families": [
+  "neutral",
+  "grip",
+  "margin",
+  "grip+margin",
+  "margin+lr"
+ ],
+ "ndist": "2*|mu-1| + |1-wm| (+1 + |lr-0.55| if lr set); tie-break inside eps",
+ "grid_wall_s": 434.8,
+ "n_grid_sims": 241036,
+ "wall_s": 2280.1,
+ "clusters": {
+  "litre_sport_600_1000": {
+   "n_rows": 76,
+   "n_groups": 73,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.5178,
+    "et_w_mean_abs": 0.4638,
+    "et_w_bias": -0.4559,
+    "trap_w_mean_abs": 5.4058,
+    "trap_w_bias": 4.5378,
+    "w_sum": 64.6
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.5178,
+      "et_w_mean_abs": 0.4638,
+      "et_w_bias": -0.4559,
+      "trap_w_mean_abs": 5.4058,
+      "trap_w_bias": 4.5378,
+      "w_sum": 64.6
+     },
+     "cv": {
+      "J": 0.5178,
+      "et_w_mean_abs": 0.4638,
+      "et_w_bias": -0.4559,
+      "trap_w_mean_abs": 5.4058,
+      "trap_w_bias": 4.5378,
+      "w_sum": 64.6
+     },
+     "cv_fold_J": [
+      0.4606,
+      0.4642,
+      0.5144,
+      0.4818,
+      0.6952
+     ],
+     "cv_se": 0.044,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.496,
+      "et_w_mean_abs": 0.4428,
+      "et_w_bias": -0.4349,
+      "trap_w_mean_abs": 5.3225,
+      "trap_w_bias": 4.4063,
+      "w_sum": 64.6
+     },
+     "cv": {
+      "J": 0.496,
+      "et_w_mean_abs": 0.4428,
+      "et_w_bias": -0.4349,
+      "trap_w_mean_abs": 5.3225,
+      "trap_w_bias": 4.4063,
+      "w_sum": 64.6
+     },
+     "cv_fold_J": [
+      0.4365,
+      0.445,
+      0.4894,
+      0.465,
+      0.6718
+     ],
+     "cv_se": 0.0435,
+     "fold_points": [
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      0.72,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.1963,
+      "et_w_mean_abs": 0.1454,
+      "et_w_bias": -0.0193,
+      "trap_w_mean_abs": 5.0874,
+      "trap_w_bias": 3.8989,
+      "w_sum": 64.6
+     },
+     "cv": {
+      "J": 0.201,
+      "et_w_mean_abs": 0.1501,
+      "et_w_bias": -0.0225,
+      "trap_w_mean_abs": 5.0911,
+      "trap_w_bias": 3.9034,
+      "w_sum": 64.6
+     },
+     "cv_fold_J": [
+      0.181,
+      0.2165,
+      0.1583,
+      0.1819,
+      0.2748
+     ],
+     "cv_se": 0.0203,
+     "fold_points": [
+      [
+       1.0,
+       0.72,
+       null
+      ],
+      [
+       1.0,
+       0.71,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.72,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      1.0,
+      0.72,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.1963,
+      "et_w_mean_abs": 0.1454,
+      "et_w_bias": -0.0193,
+      "trap_w_mean_abs": 5.0874,
+      "trap_w_bias": 3.8989,
+      "w_sum": 64.6
+     },
+     "cv": {
+      "J": 0.2005,
+      "et_w_mean_abs": 0.1496,
+      "et_w_bias": -0.0191,
+      "trap_w_mean_abs": 5.0921,
+      "trap_w_bias": 3.9037,
+      "w_sum": 64.6
+     },
+     "cv_fold_J": [
+      0.181,
+      0.2165,
+      0.1559,
+      0.1819,
+      0.2748
+     ],
+     "cv_se": 0.0206,
+     "fold_points": [
+      [
+       1.0,
+       0.72,
+       null
+      ],
+      [
+       1.0,
+       0.71,
+       null
+      ],
+      [
+       1.01,
+       0.72,
+       null
+      ],
+      [
+       1.0,
+       0.72,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ]
+     ]
+    },
+    "margin+lr": {
+     "point": [
+      1.0,
+      0.73,
+      0.65
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.193,
+      "et_w_mean_abs": 0.1426,
+      "et_w_bias": -0.011,
+      "trap_w_mean_abs": 5.0394,
+      "trap_w_bias": 3.7841,
+      "w_sum": 64.6
+     },
+     "cv": {
+      "J": 0.1973,
+      "et_w_mean_abs": 0.147,
+      "et_w_bias": -0.0118,
+      "trap_w_mean_abs": 5.0386,
+      "trap_w_bias": 3.7782,
+      "w_sum": 64.6
+     },
+     "cv_fold_J": [
+      0.1866,
+      0.2163,
+      0.1481,
+      0.1866,
+      0.2539
+     ],
+     "cv_se": 0.0176,
+     "fold_points": [
+      [
+       1.0,
+       0.73,
+       0.65
+      ],
+      [
+       1.0,
+       0.73,
+       0.625
+      ],
+      [
+       1.0,
+       0.73,
+       0.65
+      ],
+      [
+       1.0,
+       0.73,
+       0.65
+      ],
+      [
+       1.0,
+       0.74,
+       0.65
+      ]
+     ]
+    }
+   },
+   "best_cv": "margin+lr",
+   "eligible_1se": [
+    "margin",
+    "grip+margin",
+    "margin+lr"
+   ],
+   "candidate_order": [
+    "grip+margin",
+    "margin",
+    "margin+lr",
+    "grip",
+    "neutral"
+   ],
+   "selection_rule": "1-SE: best CV 'margin+lr' J=0.1973 + SE 0.0176 -> simplest eligible of ['margin', 'grip+margin', 'margin+lr']",
+   "gate_tried": [
+    {
+     "family": "grip+margin",
+     "point": [
+      1.0,
+      0.72,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.00612,
+     "min_margin_bike": "Suzuki GSX-R 1000"
+    }
+   ],
+   "selected": "grip+margin",
+   "point": [
+    1.0,
+    0.72,
+    null
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 0.72
+   },
+   "selected_insample": {
+    "J": 0.1963,
+    "et_w_mean_abs": 0.1454,
+    "et_w_bias": -0.0193,
+    "trap_w_mean_abs": 5.0874,
+    "trap_w_bias": 3.8989,
+    "w_sum": 64.6
+   }
+  },
+  "sport_twin_600_1300": {
+   "n_rows": 44,
+   "n_groups": 40,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.5198,
+    "et_w_mean_abs": 0.4471,
+    "et_w_bias": -0.4211,
+    "trap_w_mean_abs": 7.2651,
+    "trap_w_bias": 4.4599,
+    "w_sum": 34.4
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.5198,
+      "et_w_mean_abs": 0.4471,
+      "et_w_bias": -0.4211,
+      "trap_w_mean_abs": 7.2651,
+      "trap_w_bias": 4.4599,
+      "w_sum": 34.4
+     },
+     "cv": {
+      "J": 0.5198,
+      "et_w_mean_abs": 0.4471,
+      "et_w_bias": -0.4211,
+      "trap_w_mean_abs": 7.2651,
+      "trap_w_bias": 4.4599,
+      "w_sum": 34.4
+     },
+     "cv_fold_J": [
+      0.62,
+      0.3386,
+      0.5763,
+      0.4953,
+      0.486
+     ],
+     "cv_se": 0.0482,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.5114,
+      "et_w_mean_abs": 0.4393,
+      "et_w_bias": -0.4104,
+      "trap_w_mean_abs": 7.2108,
+      "trap_w_bias": 4.3992,
+      "w_sum": 34.4
+     },
+     "cv": {
+      "J": 0.5114,
+      "et_w_mean_abs": 0.4393,
+      "et_w_bias": -0.4104,
+      "trap_w_mean_abs": 7.2108,
+      "trap_w_bias": 4.3992,
+      "w_sum": 34.4
+     },
+     "cv_fold_J": [
+      0.611,
+      0.3446,
+      0.5669,
+      0.4802,
+      0.4777
+     ],
+     "cv_se": 0.0457,
+     "fold_points": [
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      0.72,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.2792,
+      "et_w_mean_abs": 0.2101,
+      "et_w_bias": -0.0285,
+      "trap_w_mean_abs": 6.9151,
+      "trap_w_bias": 3.8944,
+      "w_sum": 34.4
+     },
+     "cv": {
+      "J": 0.2887,
+      "et_w_mean_abs": 0.2195,
+      "et_w_bias": -0.0125,
+      "trap_w_mean_abs": 6.9192,
+      "trap_w_bias": 3.8774,
+      "w_sum": 34.4
+     },
+     "cv_fold_J": [
+      0.2834,
+      0.4315,
+      0.3253,
+      0.2529,
+      0.2003
+     ],
+     "cv_se": 0.039,
+     "fold_points": [
+      [
+       1.0,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.68,
+       null
+      ],
+      [
+       1.0,
+       0.72,
+       null
+      ],
+      [
+       1.0,
+       0.71,
+       null
+      ],
+      [
+       1.0,
+       0.71,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      0.98,
+      0.71,
+      null
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.2777,
+      "et_w_mean_abs": 0.209,
+      "et_w_bias": -0.0018,
+      "trap_w_mean_abs": 6.8718,
+      "trap_w_bias": 3.8365,
+      "w_sum": 34.4
+     },
+     "cv": {
+      "J": 0.2919,
+      "et_w_mean_abs": 0.2231,
+      "et_w_bias": 0.004,
+      "trap_w_mean_abs": 6.8844,
+      "trap_w_bias": 3.8331,
+      "w_sum": 34.4
+     },
+     "cv_fold_J": [
+      0.2748,
+      0.4501,
+      0.331,
+      0.2566,
+      0.2034
+     ],
+     "cv_se": 0.042,
+     "fold_points": [
+      [
+       1.0,
+       0.72,
+       null
+      ],
+      [
+       0.98,
+       0.67,
+       null
+      ],
+      [
+       0.97,
+       0.73,
+       null
+      ],
+      [
+       0.98,
+       0.7,
+       null
+      ],
+      [
+       0.98,
+       0.7,
+       null
+      ]
+     ]
+    },
+    "margin+lr": {
+     "point": [
+      1.0,
+      0.72,
+      0.55
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.2628,
+      "et_w_mean_abs": 0.1953,
+      "et_w_bias": 0.0196,
+      "trap_w_mean_abs": 6.7482,
+      "trap_w_bias": 3.6773,
+      "w_sum": 34.4
+     },
+     "cv": {
+      "J": 0.2887,
+      "et_w_mean_abs": 0.2212,
+      "et_w_bias": 0.0136,
+      "trap_w_mean_abs": 6.7436,
+      "trap_w_bias": 3.6656,
+      "w_sum": 34.4
+     },
+     "cv_fold_J": [
+      0.3247,
+      0.4184,
+      0.304,
+      0.2593,
+      0.1797
+     ],
+     "cv_se": 0.0392,
+     "fold_points": [
+      [
+       1.0,
+       0.77,
+       0.475
+      ],
+      [
+       1.0,
+       0.7,
+       0.55
+      ],
+      [
+       1.0,
+       0.73,
+       0.55
+      ],
+      [
+       1.0,
+       0.74,
+       0.475
+      ],
+      [
+       1.0,
+       0.72,
+       0.55
+      ]
+     ]
+    }
+   },
+   "best_cv": "margin",
+   "eligible_1se": [
+    "margin",
+    "grip+margin",
+    "margin+lr"
+   ],
+   "candidate_order": [
+    "margin",
+    "margin+lr",
+    "grip+margin",
+    "grip",
+    "neutral"
+   ],
+   "selection_rule": "1-SE: best CV 'margin' J=0.2887 + SE 0.0390 -> simplest eligible of ['margin', 'grip+margin', 'margin+lr']",
+   "gate_tried": [
+    {
+     "family": "margin",
+     "point": [
+      1.0,
+      0.72,
+      null
+     ],
+     "inversions": 2,
+     "inverted": [
+      {
+       "name": "Ducati 1199 Panigale",
+       "cluster": "sport_twin_600_1300",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.629823797909543,
+       "et_plus10": 9.627235308766345,
+       "et_minus10": 9.639553825453445
+      },
+      {
+       "name": "Ducati 1199 Panigale",
+       "cluster": "sport_twin_600_1300",
+       "kind": [
+        "+10kg sea_dry faster",
+        "-10kg sea_dry slower"
+       ],
+       "probe": "sea_dry",
+       "size_s": 0.01265,
+       "et": 9.62183510799306,
+       "et_plus10": 9.615699346559259,
+       "et_minus10": 9.634481679307989
+      }
+     ],
+     "min_margin_s": -0.00973,
+     "min_margin_bike": "Ducati 1199 Panigale"
+    },
+    {
+     "family": "margin+lr",
+     "point": [
+      1.0,
+      0.72,
+      0.55
+     ],
+     "inversions": 1,
+     "inverted": [
+      {
+       "name": "Ducati 1199 Panigale",
+       "cluster": "sport_twin_600_1300",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.724808930031525,
+       "et_plus10": 9.730704429404357,
+       "et_minus10": 9.726153180249236
+      }
+     ],
+     "min_margin_s": -0.00134,
+     "min_margin_bike": "Ducati 1199 Panigale"
+    },
+    {
+     "family": "grip+margin",
+     "point": [
+      0.98,
+      0.71,
+      null
+     ],
+     "inversions": 1,
+     "inverted": [
+      {
+       "name": "Ducati 1199 Panigale",
+       "cluster": "sport_twin_600_1300",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.65607900464608,
+       "et_plus10": 9.653501925821612,
+       "et_minus10": 9.66291001164143
+      }
+     ],
+     "min_margin_s": -0.00683,
+     "min_margin_bike": "Ducati 1199 Panigale"
+    },
+    {
+     "family": "grip",
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "inversions": 1,
+     "inverted": [
+      {
+       "name": "Ducati 1199 Panigale",
+       "cluster": "sport_twin_600_1300",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.138590903122486,
+       "et_plus10": 9.137477570273342,
+       "et_minus10": 9.143377429077354
+      }
+     ],
+     "min_margin_s": -0.00479,
+     "min_margin_bike": "Ducati 1199 Panigale"
+    },
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 1,
+     "inverted": [
+      {
+       "name": "Ducati 1199 Panigale",
+       "cluster": "sport_twin_600_1300",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.12920593258349,
+       "et_plus10": 9.129283814404676,
+       "et_minus10": 9.135953816379818
+      }
+     ],
+     "min_margin_s": -0.00675,
+     "min_margin_bike": "Ducati 1199 Panigale"
+    }
+   ],
+   "feasibility_log": [
+    {
+     "stage": "grid",
+     "gate": "full",
+     "n_points": 972,
+     "n_screen_pass": 153,
+     "n_feasible": 153
+    }
+   ],
+   "feasible": {
+    "n_feasible": 153,
+    "n_grid": 972,
+    "n_screen_pass": 153,
+    "points": {
+     "1.00|0.65|0.45": {
+      "min_margin_s": 0.00012
+     },
+     "1.00|0.66|0.45": {
+      "min_margin_s": 0.00021
+     },
+     "1.00|0.67|0.45": {
+      "min_margin_s": 0.00037
+     },
+     "1.00|0.68|0.45": {
+      "min_margin_s": 0.00043
+     },
+     "1.00|0.69|0.45": {
+      "min_margin_s": 0.00053
+     },
+     "1.00|0.70|0.45": {
+      "min_margin_s": 0.00039
+     },
+     "1.00|0.70|0.475": {
+      "min_margin_s": 7e-05
+     },
+     "1.00|0.71|0.45": {
+      "min_margin_s": 0.00073
+     },
+     "1.00|0.71|0.475": {
+      "min_margin_s": 0.0001
+     },
+     "1.00|0.72|0.45": {
+      "min_margin_s": 0.00085
+     },
+     "1.00|0.72|0.475": {
+      "min_margin_s": 0.00028
+     },
+     "1.00|0.73|0.45": {
+      "min_margin_s": 0.00088
+     },
+     "1.00|0.73|0.475": {
+      "min_margin_s": 0.00032
+     },
+     "1.00|0.74|0.45": {
+      "min_margin_s": 0.00105
+     },
+     "1.00|0.74|0.475": {
+      "min_margin_s": 0.00052
+     },
+     "1.00|0.75|0.45": {
+      "min_margin_s": 0.00116
+     },
+     "1.00|0.75|0.475": {
+      "min_margin_s": 0.00062
+     },
+     "1.00|0.75|0.5": {
+      "min_margin_s": 7e-05
+     },
+     "1.00|0.76|0.45": {
+      "min_margin_s": 0.00129
+     },
+     "1.00|0.76|0.475": {
+      "min_margin_s": 0.00093
+     },
+     "1.00|0.76|0.5": {
+      "min_margin_s": 0.0003
+     },
+     "1.00|0.77|0.45": {
+      "min_margin_s": 0.00131
+     },
+     "1.00|0.77|0.475": {
+      "min_margin_s": 0.00074
+     },
+     "1.00|0.77|0.5": {
+      "min_margin_s": 0.00022
+     },
+     "1.00|0.78|0.45": {
+      "min_margin_s": 0.00143
+     },
+     "1.00|0.78|0.475": {
+      "min_margin_s": 0.00087
+     },
+     "1.00|0.78|0.5": {
+      "min_margin_s": 0.00035
+     },
+     "1.00|0.79|0.45": {
+      "min_margin_s": 0.00154
+     },
+     "1.00|0.79|0.475": {
+      "min_margin_s": 0.00098
+     },
+     "1.00|0.79|0.5": {
+      "min_margin_s": 0.00052
+     },
+     "1.00|0.80|0.45": {
+      "min_margin_s": 0.00181
+     },
+     "1.00|0.80|0.475": {
+      "min_margin_s": 0.00124
+     },
+     "1.00|0.80|0.5": {
+      "min_margin_s": 0.00055
+     },
+     "1.00|0.81|0.45": {
+      "min_margin_s": 0.00176
+     },
+     "1.00|0.81|0.475": {
+      "min_margin_s": 0.00123
+     },
+     "1.00|0.81|0.5": {
+      "min_margin_s": 0.00065
+     },
+     "1.00|0.81|0.525": {
+      "min_margin_s": 0.00015
+     },
+     "1.00|0.82|0.45": {
+      "min_margin_s": 0.00189
+     },
+     "1.00|0.82|0.475": {
+      "min_margin_s": 0.00148
+     },
+     "1.00|0.82|0.5": {
+      "min_margin_s": 0.00093
+     },
+     "1.00|0.82|0.525": {
+      "min_margin_s": 0.00033
+     },
+     "1.00|0.83|0.45": {
+      "min_margin_s": 0.00198
+     },
+     "1.00|0.83|0.475": {
+      "min_margin_s": 0.00156
+     },
+     "1.00|0.83|0.5": {
+      "min_margin_s": 0.00099
+     },
+     "1.00|0.83|0.525": {
+      "min_margin_s": 0.0005
+     },
+     "1.00|0.84|0.45": {
+      "min_margin_s": 0.00212
+     },
+     "1.00|0.84|0.475": {
+      "min_margin_s": 0.00156
+     },
+     "1.00|0.84|0.5": {
+      "min_margin_s": 0.00101
+     },
+     "1.00|0.84|0.525": {
+      "min_margin_s": 0.00056
+     },
+     "1.00|0.84|0.55": {
+      "min_margin_s": 1e-05
+     },
+     "1.00|0.85|0.45": {
+      "min_margin_s": 0.00235
+     },
+     "1.00|0.85|0.475": {
+      "min_margin_s": 0.00179
+     },
+     "1.00|0.85|0.5": {
+      "min_margin_s": 0.00124
+     },
+     "1.00|0.85|0.525": {
+      "min_margin_s": 0.00066
+     },
+     "1.00|0.85|0.55": {
+      "min_margin_s": 9e-05
+     },
+     "1.00|0.86|0.45": {
+      "min_margin_s": 0.00256
+     },
+     "1.00|0.86|0.475": {
+      "min_margin_s": 0.00178
+     },
+     "1.00|0.86|0.5": {
+      "min_margin_s": 0.00116
+     },
+     "1.00|0.86|0.525": {
+      "min_margin_s": 0.00063
+     },
+     "1.00|0.86|0.55": {
+      "min_margin_s": 0.0001
+     },
+     "1.00|0.87|0.45": {
+      "min_margin_s": 0.00268
+     },
+     "1.00|0.87|0.475": {
+      "min_margin_s": 0.00181
+     },
+     "1.00|0.87|0.5": {
+      "min_margin_s": 0.00139
+     },
+     "1.00|0.87|0.525": {
+      "min_margin_s": 0.00084
+     },
+     "1.00|0.87|0.55": {
+      "min_margin_s": 0.00034
+     },
+     "1.00|0.88|0.45": {
+      "min_margin_s": 0.00213
+     },
+     "1.00|0.88|0.475": {
+      "min_margin_s": 0.00194
+     },
+     "1.00|0.88|0.5": {
+      "min_margin_s": 0.00149
+     },
+     "1.00|0.88|0.525": {
+      "min_margin_s": 0.00097
+     },
+     "1.00|0.88|0.55": {
+      "min_margin_s": 0.00041
+     },
+     "1.00|0.89|0.45": {
+      "min_margin_s": 0.00231
+     },
+     "1.00|0.89|0.475": {
+      "min_margin_s": 0.00214
+     },
+     "1.00|0.89|0.5": {
+      "min_margin_s": 0.00151
+     },
+     "1.00|0.89|0.525": {
+      "min_margin_s": 0.001
+     },
+     "1.00|0.89|0.55": {
+      "min_margin_s": 0.00045
+     },
+     "1.00|0.90|0.45": {
+      "min_margin_s": 0.00245
+     },
+     "1.00|0.90|0.475": {
+      "min_margin_s": 0.00225
+     },
+     "1.00|0.90|0.5": {
+      "min_margin_s": 0.00173
+     },
+     "1.00|0.90|0.525": {
+      "min_margin_s": 0.00118
+     },
+     "1.00|0.90|0.55": {
+      "min_margin_s": 0.00056
+     },
+     "1.00|0.90|0.575": {
+      "min_margin_s": 0.00013
+     },
+     "1.00|0.91|0.45": {
+      "min_margin_s": 0.00265
+     },
+     "1.00|0.91|0.475": {
+      "min_margin_s": 0.00251
+     },
+     "1.00|0.91|0.5": {
+      "min_margin_s": 0.00176
+     },
+     "1.00|0.91|0.525": {
+      "min_margin_s": 0.00119
+     },
+     "1.00|0.91|0.55": {
+      "min_margin_s": 0.00068
+     },
+     "1.00|0.91|0.575": {
+      "min_margin_s": 0.00015
+     },
+     "1.00|0.92|0.45": {
+      "min_margin_s": 0.00275
+     },
+     "1.00|0.92|0.475": {
+      "min_margin_s": 0.00261
+     },
+     "1.00|0.92|0.5": {
+      "min_margin_s": 0.00194
+     },
+     "1.00|0.92|0.525": {
+      "min_margin_s": 0.00139
+     },
+     "1.00|0.92|0.55": {
+      "min_margin_s": 0.00079
+     },
+     "1.00|0.92|0.575": {
+      "min_margin_s": 0.00032
+     },
+     "1.00|0.93|0.45": {
+      "min_margin_s": 0.00292
+     },
+     "1.00|0.93|0.475": {
+      "min_margin_s": 0.0027
+     },
+     "1.00|0.93|0.5": {
+      "min_margin_s": 0.00203
+     },
+     "1.00|0.93|0.525": {
+      "min_margin_s": 0.00144
+     },
+     "1.00|0.93|0.55": {
+      "min_margin_s": 0.0009
+     },
+     "1.00|0.93|0.575": {
+      "min_margin_s": 0.00039
+     },
+     "1.00|0.94|0.45": {
+      "min_margin_s": 0.00305
+     },
+     "1.00|0.94|0.475": {
+      "min_margin_s": 0.00293
+     },
+     "1.00|0.94|0.5": {
+      "min_margin_s": 0.00214
+     },
+     "1.00|0.94|0.525": {
+      "min_margin_s": 0.00154
+     },
+     "1.00|0.94|0.55": {
+      "min_margin_s": 0.00101
+     },
+     "1.00|0.94|0.575": {
+      "min_margin_s": 0.00055
+     },
+     "1.00|0.95|0.45": {
+      "min_margin_s": 0.00319
+     },
+     "1.00|0.95|0.475": {
+      "min_margin_s": 0.00289
+     },
+     "1.00|0.95|0.5": {
+      "min_margin_s": 0.0022
+     },
+     "1.00|0.95|0.525": {
+      "min_margin_s": 0.00171
+     },
+     "1.00|0.95|0.55": {
+      "min_margin_s": 0.00119
+     },
+     "1.00|0.95|0.575": {
+      "min_margin_s": 0.00057
+     },
+     "1.00|0.95|0.6": {
+      "min_margin_s": 0.00014
+     },
+     "1.00|0.96|0.45": {
+      "min_margin_s": 0.0033
+     },
+     "1.00|0.96|0.475": {
+      "min_margin_s": 0.003
+     },
+     "1.00|0.96|0.5": {
+      "min_margin_s": 0.00252
+     },
+     "1.00|0.96|0.525": {
+      "min_margin_s": 0.00177
+     },
+     "1.00|0.96|0.55": {
+      "min_margin_s": 0.00122
+     },
+     "1.00|0.96|0.575": {
+      "min_margin_s": 0.00071
+     },
+     "1.00|0.96|0.6": {
+      "min_margin_s": 0.00018
+     },
+     "1.00|0.97|0.45": {
+      "min_margin_s": 0.00347
+     },
+     "1.00|0.97|0.475": {
+      "min_margin_s": 0.0031
+     },
+     "1.00|0.97|0.5": {
+      "min_margin_s": 0.00262
+     },
+     "1.00|0.97|0.525": {
+      "min_margin_s": 0.00188
+     },
+     "1.00|0.97|0.55": {
+      "min_margin_s": 0.00135
+     },
+     "1.00|0.97|0.575": {
+      "min_margin_s": 0.0008
+     },
+     "1.00|0.97|0.6": {
+      "min_margin_s": 0.00029
+     },
+     "1.00|0.97|0.7": {
+      "min_margin_s": 0.00257
+     },
+     "1.00|0.98|0.45": {
+      "min_margin_s": 0.00363
+     },
+     "1.00|0.98|0.475": {
+      "min_margin_s": 0.00308
+     },
+     "1.00|0.98|0.5": {
+      "min_margin_s": 0.0027
+     },
+     "1.00|0.98|0.525": {
+      "min_margin_s": 0.00196
+     },
+     "1.00|0.98|0.55": {
+      "min_margin_s": 0.00145
+     },
+     "1.00|0.98|0.575": {
+      "min_margin_s": 0.0009
+     },
+     "1.00|0.98|0.6": {
+      "min_margin_s": 0.00045
+     },
+     "1.00|0.98|0.7": {
+      "min_margin_s": 0.01684
+     },
+     "1.00|0.99|0.45": {
+      "min_margin_s": 0.00371
+     },
+     "1.00|0.99|0.475": {
+      "min_margin_s": 0.00324
+     },
+     "1.00|0.99|0.5": {
+      "min_margin_s": 0.00282
+     },
+     "1.00|0.99|0.525": {
+      "min_margin_s": 0.00206
+     },
+     "1.00|0.99|0.55": {
+      "min_margin_s": 0.00154
+     },
+     "1.00|0.99|0.575": {
+      "min_margin_s": 0.00101
+     },
+     "1.00|0.99|0.6": {
+      "min_margin_s": 0.0005
+     },
+     "1.00|0.99|0.625": {
+      "min_margin_s": -0.0
+     },
+     "1.00|0.99|0.7": {
+      "min_margin_s": 0.00829
+     },
+     "1.00|1.00|0.45": {
+      "min_margin_s": 0.00383
+     },
+     "1.00|1.00|0.475": {
+      "min_margin_s": 0.00336
+     },
+     "1.00|1.00|0.5": {
+      "min_margin_s": 0.00287
+     },
+     "1.00|1.00|0.525": {
+      "min_margin_s": 0.00219
+     },
+     "1.00|1.00|0.55": {
+      "min_margin_s": 0.00164
+     },
+     "1.00|1.00|0.575": {
+      "min_margin_s": 0.00112
+     },
+     "1.00|1.00|0.6": {
+      "min_margin_s": 0.0006
+     },
+     "1.00|1.00|0.625": {
+      "min_margin_s": 9e-05
+     },
+     "1.00|1.00|0.7": {
+      "min_margin_s": 0.00161
+     }
+    }
+   },
+   "no_worse_than_neutral_alternative": {
+    "family": "margin+lr",
+    "point": [
+     1.0,
+     0.72,
+     0.55
+    ],
+    "insample": {
+     "J": 0.2628,
+     "et_w_mean_abs": 0.1953,
+     "et_w_bias": 0.0196,
+     "trap_w_mean_abs": 6.7482,
+     "trap_w_bias": 3.6773,
+     "w_sum": 34.4
+    },
+    "inverted": [
+     {
+      "name": "Ducati 1199 Panigale",
+      "cluster": "sport_twin_600_1300",
+      "kind": [
+       "-10kg slower"
+      ],
+      "et": 9.724808930031525,
+      "et_plus10": 9.730704429404357,
+      "et_minus10": 9.726153180249236
+     }
+    ]
+   },
+   "unconstrained": {
+    "best_cv": "margin",
+    "eligible_1se": [
+     "margin",
+     "grip+margin",
+     "margin+lr"
+    ],
+    "candidate_order": [
+     "margin",
+     "margin+lr",
+     "grip+margin",
+     "grip",
+     "neutral"
+    ],
+    "selection_rule": "1-SE: best CV 'margin' J=0.2887 + SE 0.0390 -> simplest eligible of ['margin', 'grip+margin', 'margin+lr']"
+   },
+   "constrained": {
+    "families": {
+     "margin+lr": {
+      "point": [
+       1.0,
+       0.74,
+       0.475
+      ],
+      "complexity": 2,
+      "insample": {
+       "J": 0.2663,
+       "et_w_mean_abs": 0.1992,
+       "et_w_bias": 0.0329,
+       "trap_w_mean_abs": 6.7131,
+       "trap_w_bias": 3.6288,
+       "w_sum": 34.4
+      },
+      "cv": {
+       "J": 0.2809,
+       "et_w_mean_abs": 0.2135,
+       "et_w_bias": 0.0102,
+       "trap_w_mean_abs": 6.7375,
+       "trap_w_bias": 3.6594,
+       "w_sum": 34.4
+      },
+      "cv_fold_J": [
+       0.3247,
+       0.3514,
+       0.3072,
+       0.2593,
+       0.18
+      ],
+      "cv_se": 0.0301,
+      "fold_points": [
+       [
+        1.0,
+        0.77,
+        0.475
+       ],
+       [
+        1.0,
+        0.74,
+        0.475
+       ],
+       [
+        1.0,
+        0.75,
+        0.5
+       ],
+       [
+        1.0,
+        0.74,
+        0.475
+       ],
+       [
+        1.0,
+        0.74,
+        0.475
+       ]
+      ]
+     }
+    },
+    "best_cv": "margin+lr",
+    "eligible_1se": [
+     "margin+lr"
+    ],
+    "candidate_order": [
+     "margin+lr"
+    ],
+    "selection_rule": "1-SE: best CV 'margin+lr' J=0.2809 + SE 0.0301 -> simplest eligible of ['margin+lr']"
+   },
+   "gate_note": "no unconstrained family choice is inversion-free; selected by CV + 1-SE over the gate-feasible grid points only (153 of 972)",
+   "selected": "margin+lr",
+   "point": [
+    1.0,
+    0.74,
+    0.475
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": 0.475,
+    "cd_floor": 0.25,
+    "wheelie_margin": 0.74
+   },
+   "selected_insample": {
+    "J": 0.2663,
+    "et_w_mean_abs": 0.1992,
+    "et_w_bias": 0.0329,
+    "trap_w_mean_abs": 6.7131,
+    "trap_w_bias": 3.6288,
+    "w_sum": 34.4
+   }
+  },
+  "other": {
+   "n_rows": 42,
+   "n_groups": 40,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.4404,
+    "et_w_mean_abs": 0.3676,
+    "et_w_bias": -0.1703,
+    "trap_w_mean_abs": 7.2817,
+    "trap_w_bias": 3.1269,
+    "w_sum": 25.9
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.4404,
+      "et_w_mean_abs": 0.3676,
+      "et_w_bias": -0.1703,
+      "trap_w_mean_abs": 7.2817,
+      "trap_w_bias": 3.1269,
+      "w_sum": 25.9
+     },
+     "cv": {
+      "J": 0.4404,
+      "et_w_mean_abs": 0.3676,
+      "et_w_bias": -0.1703,
+      "trap_w_mean_abs": 7.2817,
+      "trap_w_bias": 3.1269,
+      "w_sum": 25.9
+     },
+     "cv_fold_J": [
+      0.4318,
+      0.5064,
+      0.5346,
+      0.4059,
+      0.3328
+     ],
+     "cv_se": 0.0361,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.4003,
+      "et_w_mean_abs": 0.3288,
+      "et_w_bias": -0.0743,
+      "trap_w_mean_abs": 7.1485,
+      "trap_w_bias": 2.8276,
+      "w_sum": 25.9
+     },
+     "cv": {
+      "J": 0.4003,
+      "et_w_mean_abs": 0.3288,
+      "et_w_bias": -0.0743,
+      "trap_w_mean_abs": 7.1485,
+      "trap_w_bias": 2.8276,
+      "w_sum": 25.9
+     },
+     "cv_fold_J": [
+      0.3702,
+      0.5147,
+      0.477,
+      0.3608,
+      0.2673
+     ],
+     "cv_se": 0.0442,
+     "fold_points": [
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      0.77,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.3806,
+      "et_w_mean_abs": 0.3079,
+      "et_w_bias": -0.0174,
+      "trap_w_mean_abs": 7.2687,
+      "trap_w_bias": 2.8701,
+      "w_sum": 25.9
+     },
+     "cv": {
+      "J": 0.388,
+      "et_w_mean_abs": 0.3153,
+      "et_w_bias": -0.0138,
+      "trap_w_mean_abs": 7.2762,
+      "trap_w_bias": 2.8656,
+      "w_sum": 25.9
+     },
+     "cv_fold_J": [
+      0.3177,
+      0.479,
+      0.4423,
+      0.3958,
+      0.2802
+     ],
+     "cv_se": 0.0372,
+     "fold_points": [
+      [
+       1.0,
+       0.77,
+       null
+      ],
+      [
+       1.0,
+       0.77,
+       null
+      ],
+      [
+       1.0,
+       0.75,
+       null
+      ],
+      [
+       1.0,
+       0.75,
+       null
+      ],
+      [
+       1.0,
+       0.79,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      0.97,
+      0.79,
+      null
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.3748,
+      "et_w_mean_abs": 0.3029,
+      "et_w_bias": 0.0206,
+      "trap_w_mean_abs": 7.1982,
+      "trap_w_bias": 2.6984,
+      "w_sum": 25.9
+     },
+     "cv": {
+      "J": 0.3836,
+      "et_w_mean_abs": 0.3117,
+      "et_w_bias": 0.0161,
+      "trap_w_mean_abs": 7.1954,
+      "trap_w_bias": 2.734,
+      "w_sum": 25.9
+     },
+     "cv_fold_J": [
+      0.3157,
+      0.4963,
+      0.4297,
+      0.3958,
+      0.2431
+     ],
+     "cv_se": 0.0442,
+     "fold_points": [
+      [
+       0.97,
+       0.79,
+       null
+      ],
+      [
+       0.97,
+       0.79,
+       null
+      ],
+      [
+       0.97,
+       0.78,
+       null
+      ],
+      [
+       1.0,
+       0.75,
+       null
+      ],
+      [
+       0.97,
+       0.79,
+       null
+      ]
+     ]
+    },
+    "margin+lr": {
+     "point": [
+      1.0,
+      0.81,
+      0.6
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.3724,
+      "et_w_mean_abs": 0.3003,
+      "et_w_bias": -0.0056,
+      "trap_w_mean_abs": 7.2096,
+      "trap_w_bias": 2.748,
+      "w_sum": 25.9
+     },
+     "cv": {
+      "J": 0.3926,
+      "et_w_mean_abs": 0.3205,
+      "et_w_bias": 0.0188,
+      "trap_w_mean_abs": 7.2043,
+      "trap_w_bias": 2.7094,
+      "w_sum": 25.9
+     },
+     "cv_fold_J": [
+      0.3169,
+      0.4854,
+      0.4255,
+      0.3657,
+      0.3534
+     ],
+     "cv_se": 0.0297,
+     "fold_points": [
+      [
+       1.0,
+       0.81,
+       0.625
+      ],
+      [
+       1.0,
+       0.82,
+       0.6
+      ],
+      [
+       1.0,
+       0.8,
+       0.6
+      ],
+      [
+       1.0,
+       0.8,
+       0.625
+      ],
+      [
+       1.0,
+       0.87,
+       0.525
+      ]
+     ]
+    }
+   },
+   "best_cv": "grip+margin",
+   "eligible_1se": [
+    "grip",
+    "margin",
+    "grip+margin",
+    "margin+lr"
+   ],
+   "candidate_order": [
+    "margin",
+    "grip",
+    "grip+margin",
+    "margin+lr",
+    "neutral"
+   ],
+   "selection_rule": "1-SE: best CV 'grip+margin' J=0.3836 + SE 0.0442 -> simplest eligible of ['grip', 'margin', 'grip+margin', 'margin+lr']",
+   "gate_tried": [
+    {
+     "family": "margin",
+     "point": [
+      1.0,
+      0.77,
+      null
+     ],
+     "inversions": 2,
+     "inverted": [
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg rider faster",
+        "-10kg rider slower"
+       ],
+       "probe": "rider",
+       "size_s": 0.01807,
+       "et": 11.093301060249106,
+       "et_plus10": 11.08176786892652,
+       "et_minus10": 11.111366822233068
+      },
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.01969,
+       "et": 11.094174115856786,
+       "et_plus10": 11.079448258438264,
+       "et_minus10": 11.113863790526176
+      }
+     ],
+     "min_margin_s": 0.01574,
+     "min_margin_bike": "Triumph Speed Triple 1200 RS"
+    },
+    {
+     "family": "grip",
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "inversions": 5,
+     "inverted": [
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg rider faster",
+        "-10kg rider slower"
+       ],
+       "probe": "rider",
+       "size_s": 0.02189,
+       "et": 11.240884228756208,
+       "et_plus10": 11.223985419157033,
+       "et_minus10": 11.26277890960017
+      },
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.02356,
+       "et": 11.244051792679048,
+       "et_plus10": 11.225668779306687,
+       "et_minus10": 11.267606940495277
+      },
+      {
+       "name": "Kawasaki Ninja H2 SX SE+",
+       "cluster": "other",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 10.328537313301226,
+       "et_plus10": 10.283177273644132,
+       "et_minus10": 10.332835662803959
+      },
+      {
+       "name": "Ducati Diavel 1260 S (2019-2022)",
+       "cluster": "other",
+       "kind": [
+        "+10kg rider faster",
+        "-10kg rider slower"
+       ],
+       "probe": "rider",
+       "size_s": 0.01245,
+       "et": 10.954511218752767,
+       "et_plus10": 10.947044642997792,
+       "et_minus10": 10.966965667568878
+      },
+      {
+       "name": "Ducati Diavel 1260 S (2019-2022)",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.01427,
+       "et": 10.951912123959838,
+       "et_plus10": 10.942899861839363,
+       "et_minus10": 10.966185051324258
+      }
+     ],
+     "min_margin_s": -0.04536,
+     "min_margin_bike": "Kawasaki Ninja H2 SX SE+"
+    },
+    {
+     "family": "grip+margin",
+     "point": [
+      0.97,
+      0.79,
+      null
+     ],
+     "inversions": 5,
+     "inverted": [
+      {
+       "name": "Harley-Davidson Pan America 1250",
+       "cluster": "other",
+       "kind": [
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.01014,
+       "et": 11.619794703548802,
+       "et_plus10": 11.62209278475749,
+       "et_minus10": 11.62993283478619
+      },
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg rider faster",
+        "-10kg rider slower"
+       ],
+       "probe": "rider",
+       "size_s": 0.02174,
+       "et": 11.272009501478912,
+       "et_plus10": 11.255035838057786,
+       "et_minus10": 11.293748147838803
+      },
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.02323,
+       "et": 11.275424685604705,
+       "et_plus10": 11.257105109970233,
+       "et_minus10": 11.298651013337283
+      },
+      {
+       "name": "Ducati Diavel 1260 S (2019-2022)",
+       "cluster": "other",
+       "kind": [
+        "+10kg rider faster",
+        "-10kg rider slower"
+       ],
+       "probe": "rider",
+       "size_s": 0.01219,
+       "et": 10.987057618264085,
+       "et_plus10": 10.979614375023694,
+       "et_minus10": 10.999249022472004
+      },
+      {
+       "name": "Ducati Diavel 1260 S (2019-2022)",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.01403,
+       "et": 10.985078948430518,
+       "et_plus10": 10.975779232077059,
+       "et_minus10": 10.999112865920145
+      }
+     ],
+     "min_margin_s": 0.00649,
+     "min_margin_bike": "KTM 1290 Super Duke R"
+    },
+    {
+     "family": "margin+lr",
+     "point": [
+      1.0,
+      0.81,
+      0.6
+     ],
+     "inversions": 4,
+     "inverted": [
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg rider faster",
+        "-10kg rider slower"
+       ],
+       "probe": "rider",
+       "size_s": 0.01948,
+       "et": 11.126362224776804,
+       "et_plus10": 11.113750988447896,
+       "et_minus10": 11.145837667052609
+      },
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.02109,
+       "et": 11.12705428290971,
+       "et_plus10": 11.111151550969893,
+       "et_minus10": 11.14814693225132
+      },
+      {
+       "name": "Kawasaki Ninja H2 SX SE+",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.01071,
+       "et": 10.285807247150569,
+       "et_plus10": 10.281328322231492,
+       "et_minus10": 10.296513694033491
+      },
+      {
+       "name": "Ducati Diavel 1260 S (2019-2022)",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.01177,
+       "et": 10.858975758580963,
+       "et_plus10": 10.852134923529006,
+       "et_minus10": 10.87074263920683
+      }
+     ],
+     "min_margin_s": 0.01599,
+     "min_margin_bike": "Triumph Speed Triple 1200 RS"
+    },
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 3,
+     "inverted": [
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg rider faster",
+        "-10kg rider slower"
+       ],
+       "probe": "rider",
+       "size_s": 0.01818,
+       "et": 11.05893964364008,
+       "et_plus10": 11.04765793627079,
+       "et_minus10": 11.07712131525073
+      },
+      {
+       "name": "KTM 1290 Super Adventure R",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.0196,
+       "et": 11.059780260541679,
+       "et_plus10": 11.044946934238416,
+       "et_minus10": 11.079375584708973
+      },
+      {
+       "name": "Ducati Diavel 1260 S (2019-2022)",
+       "cluster": "other",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.01013,
+       "et": 10.780278428820411,
+       "et_plus10": 10.774910838766077,
+       "et_minus10": 10.790410805002526
+      }
+     ],
+     "min_margin_s": 0.01797,
+     "min_margin_bike": "Triumph Speed Triple 1200 RS"
+    }
+   ],
+   "feasibility_log": [
+    {
+     "stage": "grid",
+     "gate": "full",
+     "n_points": 972,
+     "n_screen_pass": 252,
+     "n_feasible": 250
+    }
+   ],
+   "feasible": {
+    "n_feasible": 250,
+    "n_grid": 972,
+    "n_screen_pass": 252,
+    "points": {
+     "0.99|0.65|None": {
+      "min_margin_s": 0.00821
+     },
+     "1.00|0.65|0.45": {
+      "min_margin_s": 0.00693
+     },
+     "1.00|0.65|0.475": {
+      "min_margin_s": 0.00667
+     },
+     "1.00|0.65|0.5": {
+      "min_margin_s": 0.00635
+     },
+     "1.00|0.65|0.525": {
+      "min_margin_s": 0.00624
+     },
+     "1.00|0.65|0.55": {
+      "min_margin_s": 0.0066
+     },
+     "1.00|0.65|0.575": {
+      "min_margin_s": 0.00693
+     },
+     "1.00|0.65|0.6": {
+      "min_margin_s": 0.00736
+     },
+     "1.00|0.65|0.625": {
+      "min_margin_s": 0.00766
+     },
+     "1.00|0.65|0.7": {
+      "min_margin_s": 0.00885
+     },
+     "1.00|0.65|0.725": {
+      "min_margin_s": 0.00925
+     },
+     "1.00|0.65|0.75": {
+      "min_margin_s": 0.0095
+     },
+     "1.00|0.65|None": {
+      "min_margin_s": 0.0082
+     },
+     "1.00|0.66|0.475": {
+      "min_margin_s": 0.00742
+     },
+     "1.00|0.66|0.5": {
+      "min_margin_s": 0.00719
+     },
+     "1.00|0.66|0.525": {
+      "min_margin_s": 0.00697
+     },
+     "1.00|0.66|0.55": {
+      "min_margin_s": 0.00716
+     },
+     "1.00|0.66|0.575": {
+      "min_margin_s": 0.00748
+     },
+     "1.00|0.66|0.6": {
+      "min_margin_s": 0.00792
+     },
+     "1.00|0.66|0.625": {
+      "min_margin_s": 0.00823
+     },
+     "1.00|0.66|0.65": {
+      "min_margin_s": 0.00876
+     },
+     "1.00|0.66|0.675": {
+      "min_margin_s": 0.00911
+     },
+     "1.00|0.66|0.725": {
+      "min_margin_s": 0.00981
+     },
+     "1.00|0.66|0.75": {
+      "min_margin_s": 0.01005
+     },
+     "1.00|0.66|None": {
+      "min_margin_s": 0.00887
+     },
+     "1.01|0.65|None": {
+      "min_margin_s": 0.00914
+     },
+     "1.01|0.66|None": {
+      "min_margin_s": 0.00911
+     },
+     "1.01|0.67|None": {
+      "min_margin_s": 0.00926
+     },
+     "1.02|0.65|None": {
+      "min_margin_s": 0.01068
+     },
+     "1.02|0.66|None": {
+      "min_margin_s": 0.01044
+     },
+     "1.02|0.67|None": {
+      "min_margin_s": 0.01062
+     },
+     "1.02|0.68|None": {
+      "min_margin_s": 0.01075
+     },
+     "1.02|0.69|None": {
+      "min_margin_s": 0.01441
+     },
+     "1.03|0.65|None": {
+      "min_margin_s": 0.01366
+     },
+     "1.03|0.66|None": {
+      "min_margin_s": 0.01368
+     },
+     "1.03|0.67|None": {
+      "min_margin_s": 0.01359
+     },
+     "1.03|0.68|None": {
+      "min_margin_s": 0.01362
+     },
+     "1.03|0.69|None": {
+      "min_margin_s": 0.01359
+     },
+     "1.03|0.70|None": {
+      "min_margin_s": 0.01549
+     },
+     "1.04|0.65|None": {
+      "min_margin_s": 0.01626
+     },
+     "1.04|0.66|None": {
+      "min_margin_s": 0.01614
+     },
+     "1.04|0.67|None": {
+      "min_margin_s": 0.01652
+     },
+     "1.04|0.68|None": {
+      "min_margin_s": 0.01655
+     },
+     "1.04|0.69|None": {
+      "min_margin_s": 0.01668
+     },
+     "1.04|0.70|None": {
+      "min_margin_s": 0.01666
+     },
+     "1.04|0.71|None": {
+      "min_margin_s": 0.01663
+     },
+     "1.05|0.65|None": {
+      "min_margin_s": 0.01626
+     },
+     "1.05|0.66|None": {
+      "min_margin_s": 0.01614
+     },
+     "1.05|0.67|None": {
+      "min_margin_s": 0.01652
+     },
+     "1.05|0.68|None": {
+      "min_margin_s": 0.01655
+     },
+     "1.05|0.69|None": {
+      "min_margin_s": 0.01669
+     },
+     "1.05|0.70|None": {
+      "min_margin_s": 0.01673
+     },
+     "1.05|0.71|None": {
+      "min_margin_s": 0.01684
+     },
+     "1.05|0.72|None": {
+      "min_margin_s": 0.01694
+     },
+     "1.05|0.73|None": {
+      "min_margin_s": 0.01699
+     },
+     "1.05|0.76|None": {
+      "min_margin_s": 0.01731
+     },
+     "1.05|0.79|None": {
+      "min_margin_s": 0.01757
+     },
+     "1.05|0.80|None": {
+      "min_margin_s": 0.01784
+     },
+     "1.05|0.81|None": {
+      "min_margin_s": 0.01792
+     },
+     "1.05|0.82|None": {
+      "min_margin_s": 0.01798
+     },
+     "1.05|0.83|None": {
+      "min_margin_s": 0.01811
+     },
+     "1.05|0.84|None": {
+      "min_margin_s": 0.01835
+     },
+     "1.05|0.85|None": {
+      "min_margin_s": 0.02139
+     },
+     "1.05|0.86|None": {
+      "min_margin_s": 0.02148
+     },
+     "1.05|0.87|None": {
+      "min_margin_s": 0.02153
+     },
+     "1.05|0.88|None": {
+      "min_margin_s": 0.02157
+     },
+     "1.05|0.89|None": {
+      "min_margin_s": 0.02166
+     },
+     "1.05|0.90|None": {
+      "min_margin_s": 0.02185
+     },
+     "1.05|0.91|None": {
+      "min_margin_s": 0.02195
+     },
+     "1.05|0.92|None": {
+      "min_margin_s": 0.02205
+     },
+     "1.05|0.93|None": {
+      "min_margin_s": 0.02203
+     },
+     "1.05|0.94|None": {
+      "min_margin_s": 0.02214
+     },
+     "1.05|0.95|None": {
+      "min_margin_s": 0.02226
+     },
+     "1.05|0.96|None": {
+      "min_margin_s": 0.0223
+     },
+     "1.05|0.97|None": {
+      "min_margin_s": 0.02248
+     },
+     "1.05|0.98|None": {
+      "min_margin_s": 0.02255
+     },
+     "1.05|0.99|None": {
+      "min_margin_s": 0.02264
+     },
+     "1.05|1.00|None": {
+      "min_margin_s": 0.02275
+     },
+     "1.06|0.65|None": {
+      "min_margin_s": 0.01626
+     },
+     "1.06|0.66|None": {
+      "min_margin_s": 0.01615
+     },
+     "1.06|0.67|None": {
+      "min_margin_s": 0.01652
+     },
+     "1.06|0.68|None": {
+      "min_margin_s": 0.01655
+     },
+     "1.06|0.69|None": {
+      "min_margin_s": 0.01669
+     },
+     "1.06|0.70|None": {
+      "min_margin_s": 0.01673
+     },
+     "1.06|0.71|None": {
+      "min_margin_s": 0.01684
+     },
+     "1.06|0.72|None": {
+      "min_margin_s": 0.01694
+     },
+     "1.06|0.73|None": {
+      "min_margin_s": 0.01699
+     },
+     "1.06|0.76|None": {
+      "min_margin_s": 0.01733
+     },
+     "1.06|0.79|None": {
+      "min_margin_s": 0.01757
+     },
+     "1.06|0.80|None": {
+      "min_margin_s": 0.01784
+     },
+     "1.06|0.81|None": {
+      "min_margin_s": 0.01792
+     },
+     "1.06|0.82|None": {
+      "min_margin_s": 0.01798
+     },
+     "1.06|0.83|None": {
+      "min_margin_s": 0.01811
+     },
+     "1.06|0.84|None": {
+      "min_margin_s": 0.01833
+     },
+     "1.06|0.85|None": {
+      "min_margin_s": 0.02067
+     },
+     "1.06|0.86|None": {
+      "min_margin_s": 0.02153
+     },
+     "1.06|0.87|None": {
+      "min_margin_s": 0.02166
+     },
+     "1.06|0.88|None": {
+      "min_margin_s": 0.02163
+     },
+     "1.06|0.89|None": {
+      "min_margin_s": 0.02173
+     },
+     "1.06|0.90|None": {
+      "min_margin_s": 0.02194
+     },
+     "1.06|0.91|None": {
+      "min_margin_s": 0.02204
+     },
+     "1.06|0.92|None": {
+      "min_margin_s": 0.02213
+     },
+     "1.06|0.93|None": {
+      "min_margin_s": 0.02214
+     },
+     "1.06|0.94|None": {
+      "min_margin_s": 0.02223
+     },
+     "1.06|0.95|None": {
+      "min_margin_s": 0.02236
+     },
+     "1.06|0.96|None": {
+      "min_margin_s": 0.02246
+     },
+     "1.06|0.97|None": {
+      "min_margin_s": 0.02253
+     },
+     "1.06|0.98|None": {
+      "min_margin_s": 0.0226
+     },
+     "1.06|0.99|None": {
+      "min_margin_s": 0.02269
+     },
+     "1.06|1.00|None": {
+      "min_margin_s": 0.02282
+     },
+     "1.07|0.65|None": {
+      "min_margin_s": 0.01626
+     },
+     "1.07|0.66|None": {
+      "min_margin_s": 0.01615
+     },
+     "1.07|0.67|None": {
+      "min_margin_s": 0.01652
+     },
+     "1.07|0.68|None": {
+      "min_margin_s": 0.01655
+     },
+     "1.07|0.69|None": {
+      "min_margin_s": 0.01669
+     },
+     "1.07|0.70|None": {
+      "min_margin_s": 0.01673
+     },
+     "1.07|0.71|None": {
+      "min_margin_s": 0.01684
+     },
+     "1.07|0.72|None": {
+      "min_margin_s": 0.01694
+     },
+     "1.07|0.73|None": {
+      "min_margin_s": 0.01699
+     },
+     "1.07|0.75|None": {
+      "min_margin_s": 0.0172
+     },
+     "1.07|0.76|None": {
+      "min_margin_s": 0.01733
+     },
+     "1.07|0.78|None": {
+      "min_margin_s": 0.01753
+     },
+     "1.07|0.79|None": {
+      "min_margin_s": 0.01757
+     },
+     "1.07|0.80|None": {
+      "min_margin_s": 0.01784
+     },
+     "1.07|0.81|None": {
+      "min_margin_s": 0.01792
+     },
+     "1.07|0.82|None": {
+      "min_margin_s": 0.01798
+     },
+     "1.07|0.83|None": {
+      "min_margin_s": 0.01811
+     },
+     "1.07|0.84|None": {
+      "min_margin_s": 0.01833
+     },
+     "1.07|0.85|None": {
+      "min_margin_s": 0.01887
+     },
+     "1.07|0.86|None": {
+      "min_margin_s": 0.01882
+     },
+     "1.07|0.87|None": {
+      "min_margin_s": 0.01895
+     },
+     "1.07|0.88|None": {
+      "min_margin_s": 0.01905
+     },
+     "1.07|0.89|None": {
+      "min_margin_s": 0.01915
+     },
+     "1.07|0.90|None": {
+      "min_margin_s": 0.01924
+     },
+     "1.07|0.91|None": {
+      "min_margin_s": 0.01933
+     },
+     "1.07|0.92|None": {
+      "min_margin_s": 0.01941
+     },
+     "1.07|0.93|None": {
+      "min_margin_s": 0.01949
+     },
+     "1.07|0.94|None": {
+      "min_margin_s": 0.01958
+     },
+     "1.07|0.95|None": {
+      "min_margin_s": 0.01966
+     },
+     "1.07|0.96|None": {
+      "min_margin_s": 0.01979
+     },
+     "1.07|0.97|None": {
+      "min_margin_s": 0.01989
+     },
+     "1.07|0.98|None": {
+      "min_margin_s": 0.01997
+     },
+     "1.07|0.99|None": {
+      "min_margin_s": 0.02002
+     },
+     "1.07|1.00|None": {
+      "min_margin_s": 0.02013
+     },
+     "1.08|0.65|None": {
+      "min_margin_s": 0.01626
+     },
+     "1.08|0.66|None": {
+      "min_margin_s": 0.01615
+     },
+     "1.08|0.67|None": {
+      "min_margin_s": 0.01652
+     },
+     "1.08|0.68|None": {
+      "min_margin_s": 0.01655
+     },
+     "1.08|0.69|None": {
+      "min_margin_s": 0.01669
+     },
+     "1.08|0.70|None": {
+      "min_margin_s": 0.01673
+     },
+     "1.08|0.71|None": {
+      "min_margin_s": 0.01684
+     },
+     "1.08|0.72|None": {
+      "min_margin_s": 0.01694
+     },
+     "1.08|0.73|None": {
+      "min_margin_s": 0.017
+     },
+     "1.08|0.75|None": {
+      "min_margin_s": 0.0172
+     },
+     "1.08|0.76|None": {
+      "min_margin_s": 0.01733
+     },
+     "1.08|0.77|None": {
+      "min_margin_s": 0.0174
+     },
+     "1.08|0.78|None": {
+      "min_margin_s": 0.01753
+     },
+     "1.08|0.79|None": {
+      "min_margin_s": 0.01757
+     },
+     "1.08|0.80|None": {
+      "min_margin_s": 0.01784
+     },
+     "1.08|0.81|None": {
+      "min_margin_s": 0.01792
+     },
+     "1.08|0.82|None": {
+      "min_margin_s": 0.01798
+     },
+     "1.08|0.83|None": {
+      "min_margin_s": 0.01811
+     },
+     "1.08|0.84|None": {
+      "min_margin_s": 0.01833
+     },
+     "1.08|0.85|None": {
+      "min_margin_s": 0.01887
+     },
+     "1.08|0.86|None": {
+      "min_margin_s": 0.0188
+     },
+     "1.08|0.87|None": {
+      "min_margin_s": 0.01894
+     },
+     "1.08|0.88|None": {
+      "min_margin_s": 0.01904
+     },
+     "1.08|0.89|None": {
+      "min_margin_s": 0.01909
+     },
+     "1.08|0.90|None": {
+      "min_margin_s": 0.0192
+     },
+     "1.08|0.91|None": {
+      "min_margin_s": 0.01928
+     },
+     "1.08|0.92|None": {
+      "min_margin_s": 0.01936
+     },
+     "1.08|0.93|None": {
+      "min_margin_s": 0.01948
+     },
+     "1.08|0.94|None": {
+      "min_margin_s": 0.01954
+     },
+     "1.08|0.95|None": {
+      "min_margin_s": 0.01966
+     },
+     "1.08|0.96|None": {
+      "min_margin_s": 0.01975
+     },
+     "1.08|0.97|None": {
+      "min_margin_s": 0.01985
+     },
+     "1.08|0.98|None": {
+      "min_margin_s": 0.01993
+     },
+     "1.08|0.99|None": {
+      "min_margin_s": 0.01998
+     },
+     "1.08|1.00|None": {
+      "min_margin_s": 0.02011
+     },
+     "1.09|0.65|None": {
+      "min_margin_s": 0.01628
+     },
+     "1.09|0.66|None": {
+      "min_margin_s": 0.01614
+     },
+     "1.09|0.67|None": {
+      "min_margin_s": 0.01652
+     },
+     "1.09|0.68|None": {
+      "min_margin_s": 0.01655
+     },
+     "1.09|0.69|None": {
+      "min_margin_s": 0.01664
+     },
+     "1.09|0.70|None": {
+      "min_margin_s": 0.01673
+     },
+     "1.09|0.71|None": {
+      "min_margin_s": 0.01684
+     },
+     "1.09|0.72|None": {
+      "min_margin_s": 0.01691
+     },
+     "1.09|0.73|None": {
+      "min_margin_s": 0.01701
+     },
+     "1.09|0.74|None": {
+      "min_margin_s": 0.01709
+     },
+     "1.09|0.75|None": {
+      "min_margin_s": 0.0172
+     },
+     "1.09|0.76|None": {
+      "min_margin_s": 0.01733
+     },
+     "1.09|0.77|None": {
+      "min_margin_s": 0.0174
+     },
+     "1.09|0.78|None": {
+      "min_margin_s": 0.01753
+     },
+     "1.09|0.79|None": {
+      "min_margin_s": 0.01757
+     },
+     "1.09|0.80|None": {
+      "min_margin_s": 0.01784
+     },
+     "1.09|0.81|None": {
+      "min_margin_s": 0.01792
+     },
+     "1.09|0.82|None": {
+      "min_margin_s": 0.01799
+     },
+     "1.09|0.83|None": {
+      "min_margin_s": 0.01811
+     },
+     "1.09|0.84|None": {
+      "min_margin_s": 0.01833
+     },
+     "1.09|0.85|None": {
+      "min_margin_s": 0.01886
+     },
+     "1.09|0.86|None": {
+      "min_margin_s": 0.0188
+     },
+     "1.09|0.87|None": {
+      "min_margin_s": 0.01894
+     },
+     "1.09|0.88|None": {
+      "min_margin_s": 0.01904
+     },
+     "1.09|0.89|None": {
+      "min_margin_s": 0.01909
+     },
+     "1.09|0.90|None": {
+      "min_margin_s": 0.01922
+     },
+     "1.09|0.91|None": {
+      "min_margin_s": 0.01928
+     },
+     "1.09|0.92|None": {
+      "min_margin_s": 0.01936
+     },
+     "1.09|0.93|None": {
+      "min_margin_s": 0.01948
+     },
+     "1.09|0.94|None": {
+      "min_margin_s": 0.01955
+     },
+     "1.09|0.95|None": {
+      "min_margin_s": 0.01966
+     },
+     "1.09|0.96|None": {
+      "min_margin_s": 0.01975
+     },
+     "1.09|0.97|None": {
+      "min_margin_s": 0.01985
+     },
+     "1.09|0.98|None": {
+      "min_margin_s": 0.01992
+     },
+     "1.09|0.99|None": {
+      "min_margin_s": 0.01998
+     },
+     "1.09|1.00|None": {
+      "min_margin_s": 0.0201
+     },
+     "1.10|0.65|None": {
+      "min_margin_s": 0.01628
+     },
+     "1.10|0.66|None": {
+      "min_margin_s": 0.01614
+     },
+     "1.10|0.67|None": {
+      "min_margin_s": 0.01652
+     },
+     "1.10|0.68|None": {
+      "min_margin_s": 0.01656
+     },
+     "1.10|0.69|None": {
+      "min_margin_s": 0.01664
+     },
+     "1.10|0.70|None": {
+      "min_margin_s": 0.01673
+     },
+     "1.10|0.71|None": {
+      "min_margin_s": 0.01684
+     },
+     "1.10|0.72|None": {
+      "min_margin_s": 0.01691
+     },
+     "1.10|0.73|None": {
+      "min_margin_s": 0.01701
+     },
+     "1.10|0.74|None": {
+      "min_margin_s": 0.01709
+     },
+     "1.10|0.75|None": {
+      "min_margin_s": 0.01721
+     },
+     "1.10|0.77|None": {
+      "min_margin_s": 0.01743
+     },
+     "1.10|0.78|None": {
+      "min_margin_s": 0.01753
+     },
+     "1.10|0.79|None": {
+      "min_margin_s": 0.01757
+     },
+     "1.10|0.80|None": {
+      "min_margin_s": 0.01784
+     },
+     "1.10|0.81|None": {
+      "min_margin_s": 0.01792
+     },
+     "1.10|0.82|None": {
+      "min_margin_s": 0.01799
+     },
+     "1.10|0.83|None": {
+      "min_margin_s": 0.0181
+     },
+     "1.10|0.84|None": {
+      "min_margin_s": 0.01833
+     },
+     "1.10|0.85|None": {
+      "min_margin_s": 0.01886
+     },
+     "1.10|0.86|None": {
+      "min_margin_s": 0.0188
+     },
+     "1.10|0.87|None": {
+      "min_margin_s": 0.01894
+     },
+     "1.10|0.88|None": {
+      "min_margin_s": 0.01904
+     },
+     "1.10|0.89|None": {
+      "min_margin_s": 0.01909
+     },
+     "1.10|0.90|None": {
+      "min_margin_s": 0.01922
+     },
+     "1.10|0.91|None": {
+      "min_margin_s": 0.01928
+     },
+     "1.10|0.92|None": {
+      "min_margin_s": 0.01936
+     },
+     "1.10|0.93|None": {
+      "min_margin_s": 0.01947
+     },
+     "1.10|0.94|None": {
+      "min_margin_s": 0.01957
+     },
+     "1.10|0.95|None": {
+      "min_margin_s": 0.01965
+     },
+     "1.10|0.96|None": {
+      "min_margin_s": 0.01975
+     },
+     "1.10|0.97|None": {
+      "min_margin_s": 0.01985
+     },
+     "1.10|0.98|None": {
+      "min_margin_s": 0.01992
+     },
+     "1.10|0.99|None": {
+      "min_margin_s": 0.01999
+     },
+     "1.10|1.00|None": {
+      "min_margin_s": 0.0201
+     }
+    }
+   },
+   "no_worse_than_neutral_alternative": null,
+   "unconstrained": {
+    "best_cv": "grip+margin",
+    "eligible_1se": [
+     "grip",
+     "margin",
+     "grip+margin",
+     "margin+lr"
+    ],
+    "candidate_order": [
+     "margin",
+     "grip",
+     "grip+margin",
+     "margin+lr",
+     "neutral"
+    ],
+    "selection_rule": "1-SE: best CV 'grip+margin' J=0.3836 + SE 0.0442 -> simplest eligible of ['grip', 'margin', 'grip+margin', 'margin+lr']"
+   },
+   "constrained": {
+    "families": {
+     "grip": {
+      "point": [
+       1.05,
+       1.0,
+       null
+      ],
+      "complexity": 1,
+      "insample": {
+       "J": 0.5107,
+       "et_w_mean_abs": 0.4365,
+       "et_w_bias": -0.2904,
+       "trap_w_mean_abs": 7.4204,
+       "trap_w_bias": 3.4331,
+       "w_sum": 25.9
+      },
+      "cv": {
+       "J": 0.5107,
+       "et_w_mean_abs": 0.4365,
+       "et_w_bias": -0.2904,
+       "trap_w_mean_abs": 7.4204,
+       "trap_w_bias": 3.4331,
+       "w_sum": 25.9
+      },
+      "cv_fold_J": [
+       0.5009,
+       0.5416,
+       0.5928,
+       0.4937,
+       0.4387
+      ],
+      "cv_se": 0.0257,
+      "fold_points": [
+       [
+        1.05,
+        1.0,
+        null
+       ],
+       [
+        1.05,
+        1.0,
+        null
+       ],
+       [
+        1.05,
+        1.0,
+        null
+       ],
+       [
+        1.05,
+        1.0,
+        null
+       ],
+       [
+        1.05,
+        1.0,
+        null
+       ]
+      ]
+     },
+     "margin": {
+      "point": [
+       1.0,
+       0.66,
+       null
+      ],
+      "complexity": 1,
+      "insample": {
+       "J": 0.4348,
+       "et_w_mean_abs": 0.3623,
+       "et_w_bias": 0.1551,
+       "trap_w_mean_abs": 7.2484,
+       "trap_w_bias": 2.7074,
+       "w_sum": 25.9
+      },
+      "cv": {
+       "J": 0.4348,
+       "et_w_mean_abs": 0.3623,
+       "et_w_bias": 0.1551,
+       "trap_w_mean_abs": 7.2484,
+       "trap_w_bias": 2.7074,
+       "w_sum": 25.9
+      },
+      "cv_fold_J": [
+       0.3285,
+       0.4903,
+       0.5043,
+       0.4898,
+       0.3341
+      ],
+      "cv_se": 0.0401,
+      "fold_points": [
+       [
+        1.0,
+        0.66,
+        null
+       ],
+       [
+        1.0,
+        0.66,
+        null
+       ],
+       [
+        1.0,
+        0.66,
+        null
+       ],
+       [
+        1.0,
+        0.66,
+        null
+       ],
+       [
+        1.0,
+        0.66,
+        null
+       ]
+      ]
+     },
+     "grip+margin": {
+      "point": [
+       1.07,
+       0.73,
+       null
+      ],
+      "complexity": 2,
+      "insample": {
+       "J": 0.3896,
+       "et_w_mean_abs": 0.3157,
+       "et_w_bias": -0.0528,
+       "trap_w_mean_abs": 7.3959,
+       "trap_w_bias": 3.1426,
+       "w_sum": 25.9
+      },
+      "cv": {
+       "J": 0.3946,
+       "et_w_mean_abs": 0.3207,
+       "et_w_bias": -0.0561,
+       "trap_w_mean_abs": 7.388,
+       "trap_w_bias": 3.1356,
+       "w_sum": 25.9
+      },
+      "cv_fold_J": [
+       0.3256,
+       0.4627,
+       0.4418,
+       0.4256,
+       0.2904
+      ],
+      "cv_se": 0.0341,
+      "fold_points": [
+       [
+        1.08,
+        0.73,
+        null
+       ],
+       [
+        1.05,
+        0.76,
+        null
+       ],
+       [
+        1.05,
+        0.73,
+        null
+       ],
+       [
+        1.08,
+        0.73,
+        null
+       ],
+       [
+        1.08,
+        0.73,
+        null
+       ]
+      ]
+     },
+     "margin+lr": {
+      "point": [
+       1.0,
+       0.66,
+       0.725
+      ],
+      "complexity": 2,
+      "insample": {
+       "J": 0.4371,
+       "et_w_mean_abs": 0.3648,
+       "et_w_bias": 0.1467,
+       "trap_w_mean_abs": 7.2335,
+       "trap_w_bias": 2.77,
+       "w_sum": 25.9
+      },
+      "cv": {
+       "J": 0.4453,
+       "et_w_mean_abs": 0.3726,
+       "et_w_bias": 0.1609,
+       "trap_w_mean_abs": 7.2718,
+       "trap_w_bias": 2.6954,
+       "w_sum": 25.9
+      },
+      "cv_fold_J": [
+       0.3259,
+       0.5102,
+       0.5134,
+       0.4995,
+       0.3471
+      ],
+      "cv_se": 0.0421,
+      "fold_points": [
+       [
+        1.0,
+        0.66,
+        0.725
+       ],
+       [
+        1.0,
+        0.66,
+        0.725
+       ],
+       [
+        1.0,
+        0.66,
+        0.675
+       ],
+       [
+        1.0,
+        0.66,
+        0.675
+       ],
+       [
+        1.0,
+        0.66,
+        0.725
+       ]
+      ]
+     }
+    },
+    "best_cv": "grip+margin",
+    "eligible_1se": [
+     "grip+margin"
+    ],
+    "candidate_order": [
+     "grip+margin",
+     "margin",
+     "margin+lr",
+     "grip"
+    ],
+    "selection_rule": "1-SE: best CV 'grip+margin' J=0.3946 + SE 0.0341 -> simplest eligible of ['grip+margin']"
+   },
+   "gate_note": "no unconstrained family choice is inversion-free; selected by CV + 1-SE over the gate-feasible grid points only (250 of 972)",
+   "selected": "grip+margin",
+   "point": [
+    1.07,
+    0.73,
+    null
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.07,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 0.73
+   },
+   "selected_insample": {
+    "J": 0.3896,
+    "et_w_mean_abs": 0.3157,
+    "et_w_bias": -0.0528,
+    "trap_w_mean_abs": 7.3959,
+    "trap_w_bias": 3.1426,
+    "w_sum": 25.9
+   }
+  },
+  "litre_sport_195p": {
+   "n_rows": 28,
+   "n_groups": 24,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.6413,
+    "et_w_mean_abs": 0.5588,
+    "et_w_bias": -0.5588,
+    "trap_w_mean_abs": 8.2465,
+    "trap_w_bias": 6.4869,
+    "w_sum": 20.7
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.6413,
+      "et_w_mean_abs": 0.5588,
+      "et_w_bias": -0.5588,
+      "trap_w_mean_abs": 8.2465,
+      "trap_w_bias": 6.4869,
+      "w_sum": 20.7
+     },
+     "cv": {
+      "J": 0.6413,
+      "et_w_mean_abs": 0.5588,
+      "et_w_bias": -0.5588,
+      "trap_w_mean_abs": 8.2465,
+      "trap_w_bias": 6.4869,
+      "w_sum": 20.7
+     },
+     "cv_fold_J": [
+      0.6309,
+      0.5082,
+      0.5615,
+      0.7655,
+      0.771
+     ],
+     "cv_se": 0.053,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.6073,
+      "et_w_mean_abs": 0.5272,
+      "et_w_bias": -0.5232,
+      "trap_w_mean_abs": 8.0036,
+      "trap_w_bias": 6.1635,
+      "w_sum": 20.7
+     },
+     "cv": {
+      "J": 0.6073,
+      "et_w_mean_abs": 0.5272,
+      "et_w_bias": -0.5232,
+      "trap_w_mean_abs": 8.0036,
+      "trap_w_bias": 6.1635,
+      "w_sum": 20.7
+     },
+     "cv_fold_J": [
+      0.5869,
+      0.4792,
+      0.5307,
+      0.7365,
+      0.7324
+     ],
+     "cv_se": 0.0524,
+     "fold_points": [
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      0.68,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.2401,
+      "et_w_mean_abs": 0.1632,
+      "et_w_bias": -0.0015,
+      "trap_w_mean_abs": 7.6911,
+      "trap_w_bias": 5.5674,
+      "w_sum": 20.7
+     },
+     "cv": {
+      "J": 0.25,
+      "et_w_mean_abs": 0.173,
+      "et_w_bias": 0.0005,
+      "trap_w_mean_abs": 7.7005,
+      "trap_w_bias": 5.5609,
+      "w_sum": 20.7
+     },
+     "cv_fold_J": [
+      0.1552,
+      0.2134,
+      0.3126,
+      0.3144,
+      0.2372
+     ],
+     "cv_se": 0.0304,
+     "fold_points": [
+      [
+       1.0,
+       0.69,
+       null
+      ],
+      [
+       1.0,
+       0.67,
+       null
+      ],
+      [
+       1.0,
+       0.67,
+       null
+      ],
+      [
+       1.0,
+       0.69,
+       null
+      ],
+      [
+       1.0,
+       0.68,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      0.97,
+      0.69,
+      null
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.2326,
+      "et_w_mean_abs": 0.158,
+      "et_w_bias": -0.0035,
+      "trap_w_mean_abs": 7.4604,
+      "trap_w_bias": 5.2924,
+      "w_sum": 20.7
+     },
+     "cv": {
+      "J": 0.2356,
+      "et_w_mean_abs": 0.161,
+      "et_w_bias": 0.0003,
+      "trap_w_mean_abs": 7.4621,
+      "trap_w_bias": 5.2899,
+      "w_sum": 20.7
+     },
+     "cv_fold_J": [
+      0.1435,
+      0.1997,
+      0.292,
+      0.2993,
+      0.2282
+     ],
+     "cv_se": 0.0292,
+     "fold_points": [
+      [
+       0.97,
+       0.69,
+       null
+      ],
+      [
+       0.97,
+       0.68,
+       null
+      ],
+      [
+       0.97,
+       0.69,
+       null
+      ],
+      [
+       0.97,
+       0.69,
+       null
+      ],
+      [
+       0.97,
+       0.69,
+       null
+      ]
+     ]
+    },
+    "margin+lr": {
+     "point": [
+      1.0,
+      0.69,
+      0.65
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.2097,
+      "et_w_mean_abs": 0.1357,
+      "et_w_bias": 0.0074,
+      "trap_w_mean_abs": 7.4059,
+      "trap_w_bias": 5.2673,
+      "w_sum": 20.7
+     },
+     "cv": {
+      "J": 0.2125,
+      "et_w_mean_abs": 0.1384,
+      "et_w_bias": 0.0031,
+      "trap_w_mean_abs": 7.4102,
+      "trap_w_bias": 5.2738,
+      "w_sum": 20.7
+     },
+     "cv_fold_J": [
+      0.1284,
+      0.218,
+      0.2514,
+      0.2631,
+      0.1924
+     ],
+     "cv_se": 0.0241,
+     "fold_points": [
+      [
+       1.0,
+       0.7,
+       0.65
+      ],
+      [
+       1.0,
+       0.69,
+       0.65
+      ],
+      [
+       1.0,
+       0.69,
+       0.65
+      ],
+      [
+       1.0,
+       0.69,
+       0.65
+      ],
+      [
+       1.0,
+       0.69,
+       0.65
+      ]
+     ]
+    }
+   },
+   "best_cv": "margin+lr",
+   "eligible_1se": [
+    "grip+margin",
+    "margin+lr"
+   ],
+   "candidate_order": [
+    "margin+lr",
+    "grip+margin",
+    "margin",
+    "grip",
+    "neutral"
+   ],
+   "selection_rule": "1-SE: best CV 'margin+lr' J=0.2125 + SE 0.0241 -> simplest eligible of ['grip+margin', 'margin+lr']",
+   "gate_tried": [
+    {
+     "family": "margin+lr",
+     "point": [
+      1.0,
+      0.69,
+      0.65
+     ],
+     "inversions": 4,
+     "inverted": [
+      {
+       "name": "Aprilia RSV4 Factory",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.983227974291571,
+       "et_plus10": 9.98581355631676,
+       "et_minus10": 9.983829899064594
+      },
+      {
+       "name": "Ducati Panigale V4R",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.69192309425041,
+       "et_plus10": 9.692022737949394,
+       "et_minus10": 9.693650751368466
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.752973073652488,
+       "et_plus10": 9.754447782846572,
+       "et_minus10": 9.762705810747502
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg sea_dry faster",
+        "-10kg sea_dry slower"
+       ],
+       "probe": "sea_dry",
+       "size_s": 0.01955,
+       "et": 9.728557142643444,
+       "et_plus10": 9.72676780563053,
+       "et_minus10": 9.748105486742999
+      }
+     ],
+     "min_margin_s": -0.00973,
+     "min_margin_bike": "BMW HP4 Race"
+    },
+    {
+     "family": "grip+margin",
+     "point": [
+      0.97,
+      0.69,
+      null
+     ],
+     "inversions": 11,
+     "inverted": [
+      {
+       "name": "Honda CBR1000RR-R Fireblade SP",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.882982305792176,
+       "et_plus10": 9.882851682599865,
+       "et_minus10": 9.8878693285804
+      },
+      {
+       "name": "Kawasaki Ninja ZX-10RR",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.800558834729951,
+       "et_plus10": 9.833896923700946,
+       "et_minus10": 9.805539636227417
+      },
+      {
+       "name": "BMW M1000RR",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.839341378605575,
+       "et_plus10": 9.841052390936975,
+       "et_minus10": 9.84005405430765
+      },
+      {
+       "name": "Aprilia RSV4 Factory",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.916523806342786,
+       "et_plus10": 9.918533413165914,
+       "et_minus10": 9.917951900321405
+      },
+      {
+       "name": "MV Agusta Brutale 1000 RR",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 10.150871619637861,
+       "et_plus10": 10.156243002303805,
+       "et_minus10": 10.151074721958796
+      },
+      {
+       "name": "Ducati Panigale V4R",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.710994389617438,
+       "et_plus10": 9.708605310779593,
+       "et_minus10": 9.714904227427716
+      },
+      {
+       "name": "Ducati Panigale V4",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.751005077543217,
+       "et_plus10": 9.756338346794228,
+       "et_minus10": 9.752786539759022
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.796261451398184,
+       "et_plus10": 9.791036768583433,
+       "et_minus10": 9.81122325217078
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg sea_dry faster",
+        "-10kg sea_dry slower"
+       ],
+       "probe": "sea_dry",
+       "size_s": 0.01817,
+       "et": 9.773361316011881,
+       "et_plus10": 9.760936017831533,
+       "et_minus10": 9.791535878854251
+      },
+      {
+       "name": "Aprilia RSV4 1100 Factory FW1A",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.682930748770238,
+       "et_plus10": 9.680660935850591,
+       "et_minus10": 9.691313268908974
+      },
+      {
+       "name": "Aprilia RSV4 1100 Factory FW1A",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg sea_dry faster",
+        "-10kg sea_dry slower"
+       ],
+       "probe": "sea_dry",
+       "size_s": 0.01041,
+       "et": 9.669195613109455,
+       "et_plus10": 9.66133781721939,
+       "et_minus10": 9.679610094998916
+      }
+     ],
+     "min_margin_s": -0.01496,
+     "min_margin_bike": "BMW HP4 Race"
+    },
+    {
+     "family": "margin",
+     "point": [
+      1.0,
+      0.68,
+      null
+     ],
+     "inversions": 3,
+     "inverted": [
+      {
+       "name": "Ducati Panigale V4R",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.6973872412525,
+       "et_plus10": 9.696578365052927,
+       "et_minus10": 9.700290143665606
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.775214428710543,
+       "et_plus10": 9.776485444108047,
+       "et_minus10": 9.78515433668931
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg sea_dry faster",
+        "-10kg sea_dry slower"
+       ],
+       "probe": "sea_dry",
+       "size_s": 0.02005,
+       "et": 9.750650185464544,
+       "et_plus10": 9.748662768601859,
+       "et_minus10": 9.770695610717596
+      }
+     ],
+     "min_margin_s": -0.00994,
+     "min_margin_bike": "BMW HP4 Race"
+    },
+    {
+     "family": "grip",
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "inversions": 4,
+     "inverted": [
+      {
+       "name": "Kawasaki Ninja ZX-14R",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg sea_rider faster",
+        "-10kg sea_rider slower"
+       ],
+       "probe": "sea_rider",
+       "size_s": 0.01289,
+       "et": 9.519676644479288,
+       "et_plus10": 9.513905569320482,
+       "et_minus10": 9.532563935264509
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg faster",
+        "-10kg slower"
+       ],
+       "et": 9.237181132121759,
+       "et_plus10": 9.236051656262694,
+       "et_minus10": 9.247633646946053
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "+10kg sea_dry faster",
+        "-10kg sea_dry slower"
+       ],
+       "probe": "sea_dry",
+       "size_s": 0.01357,
+       "et": 9.238536695952181,
+       "et_plus10": 9.230634599818492,
+       "et_minus10": 9.252111563891868
+      },
+      {
+       "name": "Aprilia RSV4 1100 Factory FW1A",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.13334076832316,
+       "et_plus10": 9.135550003674208,
+       "et_minus10": 9.13730769535487
+      }
+     ],
+     "min_margin_s": -0.01045,
+     "min_margin_bike": "BMW HP4 Race"
+    },
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 2,
+     "inverted": [
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg slower"
+       ],
+       "et": 9.187129217004179,
+       "et_plus10": 9.192719330300315,
+       "et_minus10": 9.192385193035525
+      },
+      {
+       "name": "BMW HP4 Race",
+       "cluster": "litre_sport_195p",
+       "kind": [
+        "-10kg sea_dry slower"
+       ],
+       "probe": "sea_dry",
+       "size_s": 0.01472,
+       "et": 9.178854610788193,
+       "et_plus10": 9.1817827087021,
+       "et_minus10": 9.193570315377984
+      }
+     ],
+     "min_margin_s": -0.00526,
+     "min_margin_bike": "BMW HP4 Race"
+    }
+   ],
+   "feasibility_log": [
+    {
+     "stage": "grid",
+     "gate": "full",
+     "n_points": 972,
+     "n_screen_pass": 0,
+     "n_feasible": 0
+    },
+    {
+     "stage": "escape",
+     "gate": "full",
+     "n_points": 6084,
+     "n_screen_pass": 45,
+     "n_feasible": 45
+    }
+   ],
+   "feasible": {
+    "n_feasible": 45,
+    "n_grid": 7056,
+    "n_screen_pass": 45,
+    "points": {
+     "1.02|1.00|0.45": {
+      "min_margin_s": 0.00025
+     },
+     "1.03|0.94|0.45": {
+      "min_margin_s": 0.00021
+     },
+     "1.03|0.95|0.45": {
+      "min_margin_s": 0.00035
+     },
+     "1.03|0.96|0.45": {
+      "min_margin_s": 0.00052
+     },
+     "1.03|0.97|0.45": {
+      "min_margin_s": 0.0006
+     },
+     "1.03|0.98|0.45": {
+      "min_margin_s": 0.0007
+     },
+     "1.03|0.99|0.45": {
+      "min_margin_s": 0.00086
+     },
+     "1.03|1.00|0.45": {
+      "min_margin_s": 0.00112
+     },
+     "1.04|0.89|0.45": {
+      "min_margin_s": 0.00091
+     },
+     "1.04|0.90|0.45": {
+      "min_margin_s": 0.00111
+     },
+     "1.04|0.91|0.45": {
+      "min_margin_s": 0.00123
+     },
+     "1.04|0.92|0.45": {
+      "min_margin_s": 0.00129
+     },
+     "1.04|0.93|0.45": {
+      "min_margin_s": 0.00142
+     },
+     "1.04|0.94|0.45": {
+      "min_margin_s": 0.00154
+     },
+     "1.04|0.95|0.45": {
+      "min_margin_s": 0.00167
+     },
+     "1.04|0.96|0.45": {
+      "min_margin_s": 0.00185
+     },
+     "1.04|0.97|0.45": {
+      "min_margin_s": 0.00194
+     },
+     "1.04|0.98|0.45": {
+      "min_margin_s": 0.00204
+     },
+     "1.04|0.99|0.45": {
+      "min_margin_s": 0.0022
+     },
+     "1.04|1.00|0.45": {
+      "min_margin_s": 0.00249
+     },
+     "1.05|0.81|0.45": {
+      "min_margin_s": 0.0013
+     },
+     "1.05|0.82|0.45": {
+      "min_margin_s": 0.00143
+     },
+     "1.05|0.83|0.45": {
+      "min_margin_s": 0.00156
+     },
+     "1.05|0.84|0.45": {
+      "min_margin_s": 0.00163
+     },
+     "1.05|0.85|0.45": {
+      "min_margin_s": 0.00163
+     },
+     "1.05|0.86|0.45": {
+      "min_margin_s": 0.00188
+     },
+     "1.05|0.87|0.45": {
+      "min_margin_s": 0.002
+     },
+     "1.05|0.88|0.45": {
+      "min_margin_s": 0.00212
+     },
+     "1.05|0.89|0.45": {
+      "min_margin_s": 0.0022
+     },
+     "1.05|0.90|0.45": {
+      "min_margin_s": 0.00242
+     },
+     "1.05|0.91|0.45": {
+      "min_margin_s": 0.00251
+     },
+     "1.05|0.92|0.45": {
+      "min_margin_s": 0.00258
+     },
+     "1.05|0.93|0.45": {
+      "min_margin_s": 0.0027
+     },
+     "1.05|0.94|0.45": {
+      "min_margin_s": 0.00282
+     },
+     "1.05|0.95|0.45": {
+      "min_margin_s": 0.00296
+     },
+     "1.05|0.96|0.45": {
+      "min_margin_s": 0.00314
+     },
+     "1.05|0.97|0.45": {
+      "min_margin_s": 0.00321
+     },
+     "1.05|0.97|0.475": {
+      "min_margin_s": 0.00011
+     },
+     "1.05|0.98|0.45": {
+      "min_margin_s": 0.0033
+     },
+     "1.05|0.98|0.475": {
+      "min_margin_s": 0.0002
+     },
+     "1.05|0.99|0.45": {
+      "min_margin_s": 0.00346
+     },
+     "1.05|0.99|0.475": {
+      "min_margin_s": 0.00029
+     },
+     "1.05|1.00|0.45": {
+      "min_margin_s": 0.00376
+     },
+     "1.05|1.00|0.475": {
+      "min_margin_s": 0.00044
+     },
+     "1.06|1.00|0.45": {
+      "min_margin_s": 0.00037
+     }
+    }
+   },
+   "no_worse_than_neutral_alternative": null,
+   "unconstrained": {
+    "best_cv": "margin+lr",
+    "eligible_1se": [
+     "grip+margin",
+     "margin+lr"
+    ],
+    "candidate_order": [
+     "margin+lr",
+     "grip+margin",
+     "margin",
+     "grip",
+     "neutral"
+    ],
+    "selection_rule": "1-SE: best CV 'margin+lr' J=0.2125 + SE 0.0241 -> simplest eligible of ['grip+margin', 'margin+lr']"
+   },
+   "constrained": {
+    "families": {
+     "grip+margin+lr": {
+      "point": [
+       1.05,
+       0.97,
+       0.475
+      ],
+      "complexity": 3,
+      "insample": {
+       "J": 0.5282,
+       "et_w_mean_abs": 0.4515,
+       "et_w_bias": -0.0276,
+       "trap_w_mean_abs": 7.6702,
+       "trap_w_bias": 5.156,
+       "w_sum": 20.7
+      },
+      "cv": {
+       "J": 0.5282,
+       "et_w_mean_abs": 0.4515,
+       "et_w_bias": -0.0276,
+       "trap_w_mean_abs": 7.6702,
+       "trap_w_bias": 5.156,
+       "w_sum": 20.7
+      },
+      "cv_fold_J": [
+       0.4959,
+       0.7387,
+       0.4131,
+       0.5949,
+       0.4397
+      ],
+      "cv_se": 0.0594,
+      "fold_points": [
+       [
+        1.05,
+        0.97,
+        0.475
+       ],
+       [
+        1.05,
+        0.97,
+        0.475
+       ],
+       [
+        1.05,
+        0.97,
+        0.475
+       ],
+       [
+        1.05,
+        0.97,
+        0.475
+       ],
+       [
+        1.05,
+        0.97,
+        0.475
+       ]
+      ]
+     }
+    },
+    "best_cv": "grip+margin+lr",
+    "eligible_1se": [
+     "grip+margin+lr"
+    ],
+    "candidate_order": [
+     "grip+margin+lr"
+    ],
+    "selection_rule": "1-SE: best CV 'grip+margin+lr' J=0.5282 + SE 0.0594 -> simplest eligible of ['grip+margin+lr']"
+   },
+   "gate_note": "no unconstrained family choice is inversion-free; selected by CV + 1-SE over the gate-feasible grid points only (45 of 7056)",
+   "selected": "grip+margin+lr",
+   "point": [
+    1.05,
+    0.97,
+    0.475
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.05,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": 0.475,
+    "cd_floor": 0.25,
+    "wheelie_margin": 0.97
+   },
+   "selected_insample": {
+    "J": 0.5282,
+    "et_w_mean_abs": 0.4515,
+    "et_w_bias": -0.0276,
+    "trap_w_mean_abs": 7.6702,
+    "trap_w_bias": 5.156,
+    "w_sum": 20.7
+   }
+  },
+  "single_300_500": {
+   "n_rows": 17,
+   "n_groups": 15,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.6533,
+    "et_w_mean_abs": 0.6195,
+    "et_w_bias": -0.2654,
+    "trap_w_mean_abs": 3.3827,
+    "trap_w_bias": 1.4886,
+    "w_sum": 6.8
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.6533,
+      "et_w_mean_abs": 0.6195,
+      "et_w_bias": -0.2654,
+      "trap_w_mean_abs": 3.3827,
+      "trap_w_bias": 1.4886,
+      "w_sum": 6.8
+     },
+     "cv": {
+      "J": 0.6533,
+      "et_w_mean_abs": 0.6195,
+      "et_w_bias": -0.2654,
+      "trap_w_mean_abs": 3.3827,
+      "trap_w_bias": 1.4886,
+      "w_sum": 6.8
+     },
+     "cv_fold_J": [
+      0.3688,
+      0.7731,
+      0.2642,
+      0.6083,
+      1.3839
+     ],
+     "cv_se": 0.1974,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      0.99,
+      1.0,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.6528,
+      "et_w_mean_abs": 0.619,
+      "et_w_bias": -0.2615,
+      "trap_w_mean_abs": 3.382,
+      "trap_w_bias": 1.4826,
+      "w_sum": 6.8
+     },
+     "cv": {
+      "J": 0.6594,
+      "et_w_mean_abs": 0.6254,
+      "et_w_bias": -0.2701,
+      "trap_w_mean_abs": 3.4018,
+      "trap_w_bias": 1.4968,
+      "w_sum": 6.8
+     },
+     "cv_fold_J": [
+      0.3856,
+      0.7728,
+      0.2642,
+      0.6134,
+      1.3837
+     ],
+     "cv_se": 0.1959,
+     "fold_points": [
+      [
+       1.06,
+       1.0,
+       null
+      ],
+      [
+       0.99,
+       1.0,
+       null
+      ],
+      [
+       0.99,
+       1.0,
+       null
+      ],
+      [
+       0.98,
+       1.0,
+       null
+      ],
+      [
+       0.99,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      0.67,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.5543,
+      "et_w_mean_abs": 0.5207,
+      "et_w_bias": -0.0527,
+      "trap_w_mean_abs": 3.3631,
+      "trap_w_bias": 1.413,
+      "w_sum": 6.8
+     },
+     "cv": {
+      "J": 0.5633,
+      "et_w_mean_abs": 0.5295,
+      "et_w_bias": -0.0697,
+      "trap_w_mean_abs": 3.3729,
+      "trap_w_bias": 1.4228,
+      "w_sum": 6.8
+     },
+     "cv_fold_J": [
+      0.2074,
+      0.3768,
+      0.2915,
+      0.5885,
+      1.3765
+     ],
+     "cv_se": 0.2118,
+     "fold_points": [
+      [
+       1.0,
+       0.7,
+       null
+      ],
+      [
+       1.0,
+       0.67,
+       null
+      ],
+      [
+       1.0,
+       0.67,
+       null
+      ],
+      [
+       1.0,
+       0.67,
+       null
+      ],
+      [
+       1.0,
+       0.67,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      1.04,
+      0.66,
+      null
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.5529,
+      "et_w_mean_abs": 0.5193,
+      "et_w_bias": -0.0466,
+      "trap_w_mean_abs": 3.3589,
+      "trap_w_bias": 1.4193,
+      "w_sum": 6.8
+     },
+     "cv": {
+      "J": 0.5703,
+      "et_w_mean_abs": 0.5364,
+      "et_w_bias": -0.0717,
+      "trap_w_mean_abs": 3.3892,
+      "trap_w_bias": 1.4287,
+      "w_sum": 6.8
+     },
+     "cv_fold_J": [
+      0.2202,
+      0.3768,
+      0.2969,
+      0.5959,
+      1.3795
+     ],
+     "cv_se": 0.211,
+     "fold_points": [
+      [
+       1.07,
+       0.7,
+       null
+      ],
+      [
+       1.05,
+       0.67,
+       null
+      ],
+      [
+       1.04,
+       0.66,
+       null
+      ],
+      [
+       0.98,
+       0.67,
+       null
+      ],
+      [
+       1.04,
+       0.66,
+       null
+      ]
+     ]
+    },
+    "margin+lr": {
+     "point": [
+      1.0,
+      0.66,
+      0.65
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.5511,
+      "et_w_mean_abs": 0.5174,
+      "et_w_bias": -0.0373,
+      "trap_w_mean_abs": 3.3687,
+      "trap_w_bias": 1.4154,
+      "w_sum": 6.8
+     },
+     "cv": {
+      "J": 0.5691,
+      "et_w_mean_abs": 0.5357,
+      "et_w_bias": -0.028,
+      "trap_w_mean_abs": 3.3408,
+      "trap_w_bias": 1.3879,
+      "w_sum": 6.8
+     },
+     "cv_fold_J": [
+      0.1761,
+      0.3801,
+      0.2863,
+      0.592,
+      1.4484
+     ],
+     "cv_se": 0.2284,
+     "fold_points": [
+      [
+       1.0,
+       0.66,
+       0.65
+      ],
+      [
+       1.0,
+       0.67,
+       0.65
+      ],
+      [
+       1.0,
+       0.67,
+       0.6
+      ],
+      [
+       1.0,
+       0.66,
+       0.65
+      ],
+      [
+       1.0,
+       0.67,
+       0.5
+      ]
+     ]
+    }
+   },
+   "best_cv": "margin",
+   "eligible_1se": [
+    "neutral",
+    "grip",
+    "margin",
+    "grip+margin",
+    "margin+lr"
+   ],
+   "candidate_order": [
+    "neutral",
+    "margin",
+    "grip",
+    "margin+lr",
+    "grip+margin"
+   ],
+   "selection_rule": "1-SE: best CV 'margin' J=0.5633 + SE 0.2118 -> simplest eligible of ['neutral', 'grip', 'margin', 'grip+margin', 'margin+lr']",
+   "gate_tried": [
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.07107,
+     "min_margin_bike": "Husqvarna 701 Supermoto"
+    }
+   ],
+   "selected": "neutral",
+   "point": [
+    1.0,
+    1.0,
+    null
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 1.0
+   },
+   "selected_insample": {
+    "J": 0.6533,
+    "et_w_mean_abs": 0.6195,
+    "et_w_bias": -0.2654,
+    "trap_w_mean_abs": 3.3827,
+    "trap_w_bias": 1.4886,
+    "w_sum": 6.8
+   }
+  },
+  "entry_200_300": {
+   "n_rows": 14,
+   "n_groups": 13,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.3666,
+    "et_w_mean_abs": 0.3118,
+    "et_w_bias": 0.2522,
+    "trap_w_mean_abs": 5.4888,
+    "trap_w_bias": 4.386,
+    "w_sum": 7.2
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.3666,
+      "et_w_mean_abs": 0.3118,
+      "et_w_bias": 0.2522,
+      "trap_w_mean_abs": 5.4888,
+      "trap_w_bias": 4.386,
+      "w_sum": 7.2
+     },
+     "cv": {
+      "J": 0.3666,
+      "et_w_mean_abs": 0.3118,
+      "et_w_bias": 0.2522,
+      "trap_w_mean_abs": 5.4888,
+      "trap_w_bias": 4.386,
+      "w_sum": 7.2
+     },
+     "cv_fold_J": [
+      0.2049,
+      0.3307,
+      0.2742,
+      1.3976,
+      0.725
+     ],
+     "cv_se": 0.222,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.3666,
+      "et_w_mean_abs": 0.3118,
+      "et_w_bias": 0.2522,
+      "trap_w_mean_abs": 5.4888,
+      "trap_w_bias": 4.386,
+      "w_sum": 7.2
+     },
+     "cv": {
+      "J": 0.3666,
+      "et_w_mean_abs": 0.3118,
+      "et_w_bias": 0.2522,
+      "trap_w_mean_abs": 5.4889,
+      "trap_w_bias": 4.3861,
+      "w_sum": 7.2
+     },
+     "cv_fold_J": [
+      0.2049,
+      0.3307,
+      0.2742,
+      1.3976,
+      0.725
+     ],
+     "cv_se": 0.222,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       0.99,
+       1.0,
+       null
+      ],
+      [
+       0.98,
+       1.0,
+       null
+      ],
+      [
+       0.99,
+       1.0,
+       null
+      ],
+      [
+       0.99,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      0.73,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.3598,
+      "et_w_mean_abs": 0.305,
+      "et_w_bias": 0.2589,
+      "trap_w_mean_abs": 5.4832,
+      "trap_w_bias": 4.3804,
+      "w_sum": 7.2
+     },
+     "cv": {
+      "J": 0.3666,
+      "et_w_mean_abs": 0.3118,
+      "et_w_bias": 0.2522,
+      "trap_w_mean_abs": 5.4888,
+      "trap_w_bias": 4.386,
+      "w_sum": 7.2
+     },
+     "cv_fold_J": [
+      0.2049,
+      0.3307,
+      0.2742,
+      1.3976,
+      0.725
+     ],
+     "cv_se": 0.222,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      1.0,
+      0.73,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.3598,
+      "et_w_mean_abs": 0.305,
+      "et_w_bias": 0.2589,
+      "trap_w_mean_abs": 5.4832,
+      "trap_w_bias": 4.3804,
+      "w_sum": 7.2
+     },
+     "cv": {
+      "J": 0.3666,
+      "et_w_mean_abs": 0.3118,
+      "et_w_bias": 0.2522,
+      "trap_w_mean_abs": 5.4888,
+      "trap_w_bias": 4.386,
+      "w_sum": 7.2
+     },
+     "cv_fold_J": [
+      0.2049,
+      0.3307,
+      0.2742,
+      1.3976,
+      0.725
+     ],
+     "cv_se": 0.222,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.73,
+       null
+      ]
+     ]
+    },
+    "margin+lr": {
+     "point": [
+      1.0,
+      1.0,
+      0.65
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.3661,
+      "et_w_mean_abs": 0.3113,
+      "et_w_bias": 0.2639,
+      "trap_w_mean_abs": 5.4816,
+      "trap_w_bias": 4.3784,
+      "w_sum": 7.2
+     },
+     "cv": {
+      "J": 0.3661,
+      "et_w_mean_abs": 0.3113,
+      "et_w_bias": 0.2639,
+      "trap_w_mean_abs": 5.4816,
+      "trap_w_bias": 4.3784,
+      "w_sum": 7.2
+     },
+     "cv_fold_J": [
+      0.1871,
+      0.3336,
+      0.2809,
+      1.4341,
+      0.7314
+     ],
+     "cv_se": 0.2298,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       0.65
+      ],
+      [
+       1.0,
+       0.75,
+       0.65
+      ],
+      [
+       1.0,
+       0.75,
+       0.65
+      ],
+      [
+       1.0,
+       1.0,
+       0.65
+      ],
+      [
+       1.0,
+       0.75,
+       0.65
+      ]
+     ]
+    }
+   },
+   "best_cv": "margin+lr",
+   "eligible_1se": [
+    "neutral",
+    "grip",
+    "margin",
+    "grip+margin",
+    "margin+lr"
+   ],
+   "candidate_order": [
+    "neutral",
+    "grip",
+    "margin+lr",
+    "margin",
+    "grip+margin"
+   ],
+   "selection_rule": "1-SE: best CV 'margin+lr' J=0.3661 + SE 0.2298 -> simplest eligible of ['neutral', 'grip', 'margin', 'grip+margin', 'margin+lr']",
+   "gate_tried": [
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.15489,
+     "min_margin_bike": "Kawasaki Ninja 300"
+    }
+   ],
+   "selected": "neutral",
+   "point": [
+    1.0,
+    1.0,
+    null
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 1.0
+   },
+   "selected_insample": {
+    "J": 0.3666,
+    "et_w_mean_abs": 0.3118,
+    "et_w_bias": 0.2522,
+    "trap_w_mean_abs": 5.4888,
+    "trap_w_bias": 4.386,
+    "w_sum": 7.2
+   }
+  },
+  "entry_150_200": {
+   "n_rows": 13,
+   "n_groups": 12,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.6901,
+    "et_w_mean_abs": 0.6502,
+    "et_w_bias": -0.1702,
+    "trap_w_mean_abs": 3.988,
+    "trap_w_bias": 0.033,
+    "w_sum": 7.6
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.6901,
+      "et_w_mean_abs": 0.6502,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.988,
+      "trap_w_bias": 0.033,
+      "w_sum": 7.6
+     },
+     "cv": {
+      "J": 0.6901,
+      "et_w_mean_abs": 0.6502,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.988,
+      "trap_w_bias": 0.033,
+      "w_sum": 7.6
+     },
+     "cv_fold_J": [
+      0.6842,
+      0.7812,
+      0.1503,
+      3.6874,
+      1.3039
+     ],
+     "cv_se": 0.6192,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.6901,
+      "et_w_mean_abs": 0.6502,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.988,
+      "trap_w_bias": 0.033,
+      "w_sum": 7.6
+     },
+     "cv": {
+      "J": 0.6901,
+      "et_w_mean_abs": 0.6502,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.988,
+      "trap_w_bias": 0.033,
+      "w_sum": 7.6
+     },
+     "cv_fold_J": [
+      0.6842,
+      0.7812,
+      0.1503,
+      3.6874,
+      1.3039
+     ],
+     "cv_se": 0.6192,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.6901,
+      "et_w_mean_abs": 0.6502,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.988,
+      "trap_w_bias": 0.033,
+      "w_sum": 7.6
+     },
+     "cv": {
+      "J": 0.6901,
+      "et_w_mean_abs": 0.6502,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.988,
+      "trap_w_bias": 0.033,
+      "w_sum": 7.6
+     },
+     "cv_fold_J": [
+      0.6842,
+      0.7812,
+      0.1503,
+      3.6874,
+      1.3039
+     ],
+     "cv_se": 0.6192,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.6901,
+      "et_w_mean_abs": 0.6502,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.988,
+      "trap_w_bias": 0.033,
+      "w_sum": 7.6
+     },
+     "cv": {
+      "J": 0.6901,
+      "et_w_mean_abs": 0.6502,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.988,
+      "trap_w_bias": 0.033,
+      "w_sum": 7.6
+     },
+     "cv_fold_J": [
+      0.6842,
+      0.7812,
+      0.1503,
+      3.6874,
+      1.3039
+     ],
+     "cv_se": 0.6192,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin+lr": {
+     "point": [
+      1.0,
+      1.0,
+      0.65
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.6842,
+      "et_w_mean_abs": 0.6444,
+      "et_w_bias": -0.1702,
+      "trap_w_mean_abs": 3.9836,
+      "trap_w_bias": 0.0422,
+      "w_sum": 7.6
+     },
+     "cv": {
+      "J": 0.6925,
+      "et_w_mean_abs": 0.6526,
+      "et_w_bias": -0.1661,
+      "trap_w_mean_abs": 3.9854,
+      "trap_w_bias": 0.0406,
+      "w_sum": 7.6
+     },
+     "cv_fold_J": [
+      0.7089,
+      0.7818,
+      0.155,
+      3.606,
+      1.2691
+     ],
+     "cv_se": 0.602,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       0.7
+      ],
+      [
+       1.0,
+       1.0,
+       0.65
+      ],
+      [
+       1.0,
+       1.0,
+       0.625
+      ],
+      [
+       1.0,
+       1.0,
+       0.65
+      ],
+      [
+       1.0,
+       1.0,
+       0.65
+      ]
+     ]
+    }
+   },
+   "best_cv": "neutral",
+   "eligible_1se": [
+    "neutral",
+    "grip",
+    "margin",
+    "grip+margin",
+    "margin+lr"
+   ],
+   "candidate_order": [
+    "neutral",
+    "grip",
+    "margin",
+    "grip+margin",
+    "margin+lr"
+   ],
+   "selection_rule": "1-SE: best CV 'neutral' J=0.6901 + SE 0.6192 -> simplest eligible of ['neutral', 'grip', 'margin', 'grip+margin', 'margin+lr']",
+   "gate_tried": [
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.20016,
+     "min_margin_bike": "KTM Duke 200"
+    }
+   ],
+   "selected": "neutral",
+   "point": [
+    1.0,
+    1.0,
+    null
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 1.0
+   },
+   "selected_insample": {
+    "J": 0.6901,
+    "et_w_mean_abs": 0.6502,
+    "et_w_bias": -0.1702,
+    "trap_w_mean_abs": 3.988,
+    "trap_w_bias": 0.033,
+    "w_sum": 7.6
+   }
+  },
+  "two_stroke": {
+   "n_rows": 9,
+   "n_groups": 9,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.566,
+    "et_w_mean_abs": 0.476,
+    "et_w_bias": -0.0504,
+    "trap_w_mean_abs": 8.9983,
+    "trap_w_bias": 2.5027,
+    "w_sum": 4.5
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.566,
+      "et_w_mean_abs": 0.476,
+      "et_w_bias": -0.0504,
+      "trap_w_mean_abs": 8.9983,
+      "trap_w_bias": 2.5027,
+      "w_sum": 4.5
+     },
+     "cv": {
+      "J": 0.566,
+      "et_w_mean_abs": 0.476,
+      "et_w_bias": -0.0504,
+      "trap_w_mean_abs": 8.9983,
+      "trap_w_bias": 2.5027,
+      "w_sum": 4.5
+     },
+     "cv_fold_J": [
+      0.7204,
+      0.5133,
+      0.4519,
+      0.6926,
+      0.4656
+     ],
+     "cv_se": 0.0573,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.5407,
+      "et_w_mean_abs": 0.4514,
+      "et_w_bias": -0.0148,
+      "trap_w_mean_abs": 8.9281,
+      "trap_w_bias": 2.4083,
+      "w_sum": 4.5
+     },
+     "cv": {
+      "J": 0.5407,
+      "et_w_mean_abs": 0.4514,
+      "et_w_bias": -0.0148,
+      "trap_w_mean_abs": 8.9281,
+      "trap_w_bias": 2.4083,
+      "w_sum": 4.5
+     },
+     "cv_fold_J": [
+      0.7165,
+      0.4639,
+      0.4225,
+      0.6926,
+      0.4656
+     ],
+     "cv_se": 0.0628,
+     "fold_points": [
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      0.66,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.4293,
+      "et_w_mean_abs": 0.3391,
+      "et_w_bias": 0.2593,
+      "trap_w_mean_abs": 9.0189,
+      "trap_w_bias": 2.1775,
+      "w_sum": 4.5
+     },
+     "cv": {
+      "J": 0.4494,
+      "et_w_mean_abs": 0.3592,
+      "et_w_bias": 0.2507,
+      "trap_w_mean_abs": 9.0205,
+      "trap_w_bias": 2.1686,
+      "w_sum": 4.5
+     },
+     "cv_fold_J": [
+      0.2917,
+      0.503,
+      0.3524,
+      0.694,
+      0.1729
+     ],
+     "cv_se": 0.0902,
+     "fold_points": [
+      [
+       1.0,
+       0.7,
+       null
+      ],
+      [
+       1.0,
+       0.66,
+       null
+      ],
+      [
+       1.0,
+       0.65,
+       null
+      ],
+      [
+       1.0,
+       0.66,
+       null
+      ],
+      [
+       1.0,
+       0.67,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      0.97,
+      0.66,
+      null
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.4196,
+      "et_w_mean_abs": 0.3299,
+      "et_w_bias": 0.2691,
+      "trap_w_mean_abs": 8.9643,
+      "trap_w_bias": 2.1167,
+      "w_sum": 4.5
+     },
+     "cv": {
+      "J": 0.457,
+      "et_w_mean_abs": 0.3668,
+      "et_w_bias": 0.2399,
+      "trap_w_mean_abs": 9.0201,
+      "trap_w_bias": 2.1694,
+      "w_sum": 4.5
+     },
+     "cv_fold_J": [
+      0.3348,
+      0.503,
+      0.3524,
+      0.694,
+      0.173
+     ],
+     "cv_se": 0.0879,
+     "fold_points": [
+      [
+       0.97,
+       0.73,
+       null
+      ],
+      [
+       1.0,
+       0.66,
+       null
+      ],
+      [
+       0.97,
+       0.65,
+       null
+      ],
+      [
+       0.97,
+       0.66,
+       null
+      ],
+      [
+       0.97,
+       0.67,
+       null
+      ]
+     ]
+    }
+   },
+   "best_cv": "margin",
+   "eligible_1se": [
+    "margin",
+    "grip+margin"
+   ],
+   "candidate_order": [
+    "margin",
+    "grip+margin",
+    "grip",
+    "neutral"
+   ],
+   "selection_rule": "1-SE: best CV 'margin' J=0.4494 + SE 0.0902 -> simplest eligible of ['margin', 'grip+margin']",
+   "gate_tried": [
+    {
+     "family": "margin",
+     "point": [
+      1.0,
+      0.66,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.0525,
+     "min_margin_bike": "Suzuki RG500 Gamma"
+    }
+   ],
+   "selected": "margin",
+   "point": [
+    1.0,
+    0.66,
+    null
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 0.66
+   },
+   "selected_insample": {
+    "J": 0.4293,
+    "et_w_mean_abs": 0.3391,
+    "et_w_bias": 0.2593,
+    "trap_w_mean_abs": 9.0189,
+    "trap_w_bias": 2.1775,
+    "w_sum": 4.5
+   }
+  },
+  "mid_twin_300_500": {
+   "n_rows": 8,
+   "n_groups": 8,
+   "thin": false,
+   "k": 5,
+   "neutral_insample": {
+    "J": 0.3136,
+    "et_w_mean_abs": 0.2595,
+    "et_w_bias": 0.0934,
+    "trap_w_mean_abs": 5.413,
+    "trap_w_bias": 2.322,
+    "w_sum": 4.7
+   },
+   "families": {
+    "neutral": {
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "complexity": 0,
+     "insample": {
+      "J": 0.3136,
+      "et_w_mean_abs": 0.2595,
+      "et_w_bias": 0.0934,
+      "trap_w_mean_abs": 5.413,
+      "trap_w_bias": 2.322,
+      "w_sum": 4.7
+     },
+     "cv": {
+      "J": 0.3136,
+      "et_w_mean_abs": 0.2595,
+      "et_w_bias": 0.0934,
+      "trap_w_mean_abs": 5.413,
+      "trap_w_bias": 2.322,
+      "w_sum": 4.7
+     },
+     "cv_fold_J": [
+      0.5374,
+      0.1377,
+      0.4266,
+      0.2187,
+      0.4216
+     ],
+     "cv_se": 0.0736,
+     "fold_points": [
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "grip": {
+     "point": [
+      0.98,
+      1.0,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.3121,
+      "et_w_mean_abs": 0.258,
+      "et_w_bias": 0.0952,
+      "trap_w_mean_abs": 5.4152,
+      "trap_w_bias": 2.3188,
+      "w_sum": 4.7
+     },
+     "cv": {
+      "J": 0.3137,
+      "et_w_mean_abs": 0.2596,
+      "et_w_bias": 0.0939,
+      "trap_w_mean_abs": 5.4121,
+      "trap_w_bias": 2.3215,
+      "w_sum": 4.7
+     },
+     "cv_fold_J": [
+      0.5365,
+      0.1377,
+      0.4279,
+      0.2187,
+      0.4216
+     ],
+     "cv_se": 0.0736,
+     "fold_points": [
+      [
+       0.98,
+       1.0,
+       null
+      ],
+      [
+       1.0,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.98,
+       1.0,
+       null
+      ],
+      [
+       0.98,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin": {
+     "point": [
+      1.0,
+      0.81,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.3118,
+      "et_w_mean_abs": 0.2577,
+      "et_w_bias": 0.0952,
+      "trap_w_mean_abs": 5.415,
+      "trap_w_bias": 2.32,
+      "w_sum": 4.7
+     },
+     "cv": {
+      "J": 0.3805,
+      "et_w_mean_abs": 0.3258,
+      "et_w_bias": 0.1657,
+      "trap_w_mean_abs": 5.4749,
+      "trap_w_bias": 2.2601,
+      "w_sum": 4.7
+     },
+     "cv_fold_J": [
+      0.5374,
+      0.3474,
+      0.4266,
+      0.2187,
+      0.4216
+     ],
+     "cv_se": 0.0525,
+     "fold_points": [
+      [
+       1.0,
+       0.81,
+       null
+      ],
+      [
+       1.0,
+       0.65,
+       null
+      ],
+      [
+       1.0,
+       0.81,
+       null
+      ],
+      [
+       1.0,
+       0.81,
+       null
+      ],
+      [
+       1.0,
+       0.81,
+       null
+      ]
+     ]
+    },
+    "grip+margin": {
+     "point": [
+      0.97,
+      1.0,
+      null
+     ],
+     "complexity": 1,
+     "insample": {
+      "J": 0.3114,
+      "et_w_mean_abs": 0.2572,
+      "et_w_bias": 0.098,
+      "trap_w_mean_abs": 5.4173,
+      "trap_w_bias": 2.3155,
+      "w_sum": 4.7
+     },
+     "cv": {
+      "J": 0.3808,
+      "et_w_mean_abs": 0.3261,
+      "et_w_bias": 0.166,
+      "trap_w_mean_abs": 5.4743,
+      "trap_w_bias": 2.2599,
+      "w_sum": 4.7
+     },
+     "cv_fold_J": [
+      0.5374,
+      0.3474,
+      0.4279,
+      0.2187,
+      0.4215
+     ],
+     "cv_se": 0.0526,
+     "fold_points": [
+      [
+       1.0,
+       0.8,
+       null
+      ],
+      [
+       1.0,
+       0.65,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ],
+      [
+       0.97,
+       1.0,
+       null
+      ]
+     ]
+    },
+    "margin+lr": {
+     "point": [
+      1.0,
+      0.81,
+      0.6
+     ],
+     "complexity": 2,
+     "insample": {
+      "J": 0.3107,
+      "et_w_mean_abs": 0.2569,
+      "et_w_bias": 0.1218,
+      "trap_w_mean_abs": 5.3828,
+      "trap_w_bias": 2.278,
+      "w_sum": 4.7
+     },
+     "cv": {
+      "J": 0.3956,
+      "et_w_mean_abs": 0.3412,
+      "et_w_bias": 0.2011,
+      "trap_w_mean_abs": 5.4344,
+      "trap_w_bias": 2.2124,
+      "w_sum": 4.7
+     },
+     "cv_fold_J": [
+      0.4899,
+      0.3532,
+      0.4494,
+      0.2991,
+      0.461
+     ],
+     "cv_se": 0.0361,
+     "fold_points": [
+      [
+       1.0,
+       0.8,
+       0.625
+      ],
+      [
+       1.0,
+       0.65,
+       0.6
+      ],
+      [
+       1.0,
+       0.8,
+       0.625
+      ],
+      [
+       1.0,
+       1.0,
+       0.575
+      ],
+      [
+       1.0,
+       0.81,
+       0.6
+      ]
+     ]
+    }
+   },
+   "best_cv": "neutral",
+   "eligible_1se": [
+    "neutral",
+    "grip",
+    "margin",
+    "grip+margin"
+   ],
+   "candidate_order": [
+    "neutral",
+    "grip",
+    "margin",
+    "grip+margin",
+    "margin+lr"
+   ],
+   "selection_rule": "1-SE: best CV 'neutral' J=0.3136 + SE 0.0736 -> simplest eligible of ['neutral', 'grip', 'margin', 'grip+margin']",
+   "gate_tried": [
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.12594,
+     "min_margin_bike": "Kawasaki Z500"
+    }
+   ],
+   "selected": "neutral",
+   "point": [
+    1.0,
+    1.0,
+    null
+   ],
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 1.0
+   },
+   "selected_insample": {
+    "J": 0.3136,
+    "et_w_mean_abs": 0.2595,
+    "et_w_bias": 0.0934,
+    "trap_w_mean_abs": 5.413,
+    "trap_w_bias": 2.322,
+    "w_sum": 4.7
+   }
+  },
+  "mid_twin_500_700": {
+   "n_rows": 6,
+   "n_groups": 6,
+   "thin": true,
+   "k": null,
+   "neutral_insample": {
+    "J": 0.2297,
+    "et_w_mean_abs": 0.1692,
+    "et_w_bias": 0.0384,
+    "trap_w_mean_abs": 6.0465,
+    "trap_w_bias": -1.088,
+    "w_sum": 2.5
+   },
+   "selected": "thin",
+   "selection_rule": "thin cluster (n_rows 6, n_groups 6; need >= 8 rows and >= 6 benchmark rows): not fitted \u2014 donor knobs or neutral (THIN_DONORS)",
+   "donor": null,
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 1.0
+   },
+   "point": [
+    1.0,
+    1.0,
+    null
+   ],
+   "selected_insample": {
+    "J": 0.2297,
+    "et_w_mean_abs": 0.1692,
+    "et_w_bias": 0.0384,
+    "trap_w_mean_abs": 6.0465,
+    "trap_w_bias": -1.088,
+    "w_sum": 2.5
+   },
+   "gate_tried": [
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.06371,
+     "min_margin_bike": "Yamaha Tenere 700"
+    }
+   ]
+  },
+  "cruiser_1300p": {
+   "n_rows": 4,
+   "n_groups": 4,
+   "thin": true,
+   "k": null,
+   "neutral_insample": {
+    "J": 0.2825,
+    "et_w_mean_abs": 0.2196,
+    "et_w_bias": 0.0342,
+    "trap_w_mean_abs": 6.2879,
+    "trap_w_bias": 6.2879,
+    "w_sum": 2.8
+   },
+   "selected": "thin",
+   "selection_rule": "thin cluster (n_rows 4, n_groups 4; need >= 8 rows and >= 6 benchmark rows): not fitted \u2014 donor knobs or neutral (THIN_DONORS)",
+   "donor": "other",
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.07,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 0.73
+   },
+   "point": [
+    1.07,
+    0.73,
+    null
+   ],
+   "selected_insample": {
+    "J": 0.2495,
+    "et_w_mean_abs": 0.183,
+    "et_w_bias": -0.0697,
+    "trap_w_mean_abs": 6.6563,
+    "trap_w_bias": 6.6563,
+    "w_sum": 2.8
+   },
+   "gate_tried": [
+    {
+     "family": "donor",
+     "point": [
+      1.07,
+      0.73,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.02749,
+     "min_margin_bike": "Indian Sport Chief (2023-2026)"
+    }
+   ]
+  },
+  "small_i4_screamer": {
+   "n_rows": 2,
+   "n_groups": 2,
+   "thin": true,
+   "k": null,
+   "neutral_insample": {
+    "J": 0.3367,
+    "et_w_mean_abs": 0.27,
+    "et_w_bias": -0.1945,
+    "trap_w_mean_abs": 6.6757,
+    "trap_w_bias": 6.6757,
+    "w_sum": 1.1
+   },
+   "selected": "thin",
+   "selection_rule": "thin cluster (n_rows 2, n_groups 2; need >= 8 rows and >= 6 benchmark rows): not fitted \u2014 donor knobs or neutral (THIN_DONORS)",
+   "donor": null,
+   "theta": {
+    "over_clutch_factor": 0.0,
+    "max_engine_decel_rads2": 0.0,
+    "launch_floor_factor": 0.0,
+    "mu_peak_override": null,
+    "mu_peak_scale": 1.0,
+    "parasitic_mult": 1.0,
+    "launch_rpm_factor": null,
+    "cd_floor": 0.25,
+    "wheelie_margin": 1.0
+   },
+   "point": [
+    1.0,
+    1.0,
+    null
+   ],
+   "selected_insample": {
+    "J": 0.3367,
+    "et_w_mean_abs": 0.27,
+    "et_w_bias": -0.1945,
+    "trap_w_mean_abs": 6.6757,
+    "trap_w_bias": 6.6757,
+    "w_sum": 1.1
+   },
+   "gate_tried": [
+    {
+     "family": "neutral",
+     "point": [
+      1.0,
+      1.0,
+      null
+     ],
+     "inversions": 0,
+     "inverted": [],
+     "min_margin_s": 0.11936,
+     "min_margin_bike": "Kawasaki Ninja ZX-4RR"
+    }
+   ]
+  }
+ }
+}

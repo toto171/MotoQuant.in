@@ -7652,8 +7652,9 @@ HONDA_CB1100_2013 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 42,
         "chain_pitch": "530",
-        # 2026-12 data audit: the 237.0 kg previously stored as dry mass is a
-        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # 2026-12 data audit: the 237.0 kg previously stored as dry mass was an
+        # estimate (Honda's kerb weight less 11 kg), which the importer's
+        # fluid model then put ~10 kg above kerb. Published kerb weight:
         # Honda US 2013 CB1100 spec release: "Curb Weight 540 pounds" (244.9 kg, full tank).
         "wet_mass_kg": 245.0,
         "wheelbase_mm": 1490.0,

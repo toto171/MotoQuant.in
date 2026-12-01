@@ -114,10 +114,18 @@ def test_chain_starts_at_the_published_metric(report):
     )
 
 
+#: Clusters whose shipped knobs come from the 2026-12 data audit retune
+#: (reports/tune_2026_12_01.json, checked in tests/test_data_audit_2026_12_01.py)
+#: rather than from this round-3 report.
+RETUNED_2026_12 = {"sport_twin_600_1300", "other", "cruiser_1300p"}
+
+
 def test_report_knobs_are_the_shipped_knobs(report):
     clusters = report["tuning"]["clusters"]
     assert clusters
     for tag, rec in clusters.items():
+        if tag in RETUNED_2026_12:
+            continue
         prof = cp.get_profile(tag)
         assert prof.name == tag
         assert {k: getattr(prof, k) for k in KNOBS} == rec["theta"], tag

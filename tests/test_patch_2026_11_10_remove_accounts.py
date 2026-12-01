@@ -64,7 +64,16 @@ def _tables(path):
         conn.close()
 
 
+def _bike_count(path):
+    conn = sqlite3.connect(path)
+    try:
+        return conn.execute("SELECT COUNT(*) FROM bike_models").fetchone()[0]
+    finally:
+        conn.close()
+
+
 def test_drops_account_tables_and_column_keeps_runs(db):
+    bikes_before = _bike_count(db)
     summary = patch_mod.apply(db, verbose=False)
     assert summary["dropped_tables"] == list(patch_mod.DEAD_TABLES)
     assert summary["dropped_columns"] == ["sim_runs.user_id"]
@@ -82,7 +91,7 @@ def test_drops_account_tables_and_column_keeps_runs(db):
         conn.close()
     assert "user_id" not in cols
     assert runs == 1
-    assert bikes == 534
+    assert bikes == bikes_before  # the catalog is untouched
 
 
 def test_second_run_changes_nothing(db):
