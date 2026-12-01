@@ -377,10 +377,15 @@ _PROFILES: dict[str, CategoryProfile] = {
         # peak) at rated rubber (constrained CV J 0.293 +- 0.034). Cluster
         # w|d| 0.210 / bias -0.004 (neutral 0.449 / -0.403); mean 60 ft
         # 1.88 s.
+        # 2026-12 data audit retune (same round-3 tuner, re-run on the
+        # corrected kerb masses): gate-constrained CV + 1-SE again picks
+        # 'margin+lr', now margin 0.74 / clutch dump 0.475 x redline.
+        # Cluster w|d| 0.2017 -> 0.1992 s (bias -0.014 -> +0.033).
+        # reports/data_audit_2026_12_01.md.
         mu_peak_scale=1.0,  # 2026-10 epoch round 3 (round 2: 0.95)
         parasitic_mult=1.0,
-        launch_rpm_factor=0.50,  # 2026-10 epoch round 3 (gate-constrained)
-        wheelie_margin=0.75,  # 2026-10 epoch round 3
+        launch_rpm_factor=0.475,  # 2026-12 data audit (gate-constrained)
+        wheelie_margin=0.74,  # 2026-12 data audit
         notes="Sport/naked twins 600-1300cc (848 EVO, RS 660, MT-07, 1125R).",
     ),
     CATEGORY_SMALL_I4_SCREAMER: CategoryProfile(
@@ -710,7 +715,12 @@ _PROFILES: dict[str, CategoryProfile] = {
         # the cluster's own rows worse than neutral (in-sample J 0.398 vs
         # 0.283; bias +0.23 vs +0.03 s), and a donor is a prior, not a licence
         # to degrade a cluster. (Round 1's donor knobs were neutral too.)
-        mu_peak_scale=1.0,
+        # 2026-12 data audit retune: still THIN (n=4); the donor 'other'
+        # now selects grip 1.07 / margin 0.73, and on this cluster's own
+        # rows that IMPROVES on neutral (w|d| 0.220 -> 0.183 s, bias +0.034
+        # -> -0.070), so the donor knobs are taken this time.
+        mu_peak_scale=1.07,  # 2026-12 data audit (donor 'other')
+        wheelie_margin=0.73,  # 2026-12 data audit (donor 'other')
         # Cruisers & muscle bikes (VMAX 1700, Rocket 3) torque off the
         # line. Heavy flywheel.
         # 2026-06-11 calibration: both benchmarked rows (VMAX 1700 +0.477,
@@ -765,8 +775,13 @@ _PROFILES: dict[str, CategoryProfile] = {
         # is within 1 SE, so the simpler set wins). Cluster w|d| 0.367 /
         # bias +0.154 (neutral 0.385 / -0.162); mean 60 ft 1.95 s. The
         # margin-0.76 alternative is reported ('conservative_alternatives').
-        mu_peak_scale=1.0,  # 2026-10 epoch round 3 (round 2: 0.95)
-        wheelie_margin=0.66,  # 2026-10 epoch round 3 (gate-constrained)
+        # 2026-12 data audit retune (same tuner, corrected kerb masses): no
+        # margin-only point passes the gate any more, and the gate-feasible
+        # CV + 1-SE choice is the grip+margin set round 3 had found within
+        # 1 SE: 1.07 / 0.73 (CV J 0.395 +- 0.034). Cluster w|d| 0.362 ->
+        # 0.315 s, bias +0.155 -> -0.054. reports/data_audit_2026_12_01.md.
+        mu_peak_scale=1.07,  # 2026-12 data audit (gate-constrained)
+        wheelie_margin=0.73,  # 2026-12 data audit (gate-constrained)
         # Catch-all for ADV / touring / scooter / unknown. Conservative
         # mid-tier over-clutching, generous tuck timing.
         # 2026-06-11 calibration: the 15 benchmarked "other" bikes (heavy
