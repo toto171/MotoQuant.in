@@ -41,12 +41,12 @@ bike at any strip. Everything here is free under the
 The simulator is checked against 249 published quarter-mile tests (magazine
 road tests, instrumented GPS runs and timeslips), matched to 262 catalog
 bikes. Weighted by how trustworthy each source is, the simulated time is off
-by **0.24 s** on average, with a bias of **−0.05 s**; 137 matches land within
-0.20 s. The figures come from `reports/acc_final_2026_12_01_phantoms.json`, and every
+by **0.24 s** on average, with a bias of **−0.01 s**; 140 matches land within
+0.20 s. The figures come from `reports/acc_final_2026_12_01_physics_core.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 
-Accuracy is uneven. Sport bikes do best (litre bikes average 0.15–0.17 s).
+Accuracy is uneven. Sport bikes do best (litre bikes average 0.13–0.16 s).
 Small bikes are the weakest class, because few instrumented tests exist for
 them and their catalog gearing is still inferred. Published gearing for 53 of
 them was measured, but it made the fit worse, so it is recorded and not
@@ -56,6 +56,10 @@ A December 2026 data audit found 25 bikes whose kerb weight had been entered
 as dry weight; correcting them, and re-tuning on the corrected data, took the
 weighted error from 0.25 s to 0.24 s
 ([`reports/data_audit_2026_12_01.md`](reports/data_audit_2026_12_01.md)).
+The December 2026 physics-core change added tyre slip and replaced twelve
+fitted class launch numbers with one constant; it cut the finish-line speed
+error from 6.15 to 5.26 km/h
+([`reports/physics_core_2026_12.md`](reports/physics_core_2026_12.md)).
 Top speed is less accurate than quarter-mile time.
 
 Three reference bikes are pinned bit-identical and gated in CI:

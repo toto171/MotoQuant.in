@@ -98,6 +98,4 @@ def test_sub_limit_slip_rises_monotonically_with_utilisation():
     assert ks[0] == 0.0
     assert ks[-1] == eng._tire.slip_peak
     assert np.all(np.diff(ks) > 0.0)
-    assert ks[20] == pytest.approx(
-        us[20] / (t.pacejka_B * t.pacejka_C), rel=1e-3
-    )
+    assert ks[20] == pytest.approx(us[20] / (t.pacejka_B * t.pacejka_C), rel=1e-3)

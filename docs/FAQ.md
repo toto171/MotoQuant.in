@@ -15,7 +15,7 @@ Yes to both. Everything (the simulator, parts ROI, build optimizer, autotune, Dr
 - Students, who get a working model of motorcycle physics to learn from.
 
 ### Is it accurate?
-MotoQuant is validated against 249 published benchmarks (magazine road tests, instrumented GPS runs and timeslips), weighted by source quality. Across 262 matches to catalog bikes the weighted mean error is about **0.24 s** and the mean bias **−0.05 s**. Reference bikes, simulated at sea level: GSX-R 1000 K5 10.04 s vs 9.97 s (Cycle World), YZF-R1 10.11 s vs 10.30 s (Sport Rider), Hayabusa Gen1 10.11 s vs 10.40 s (Cycle World). Small-cc bikes are the weakest class: few instrumented benchmarks exist for them, and many still carry a generic primary gear ratio in the catalog. For a bike not in the library the result is an estimate. Use it to guide a decision, not as a guarantee. The full breakdown is at motoquant.in/validation.
+MotoQuant is validated against 249 published benchmarks (magazine road tests, instrumented GPS runs and timeslips), weighted by source quality. Across 262 matches to catalog bikes the weighted mean error is about **0.24 s** and the mean bias **−0.01 s**. Reference bikes, simulated at sea level: GSX-R 1000 K5 10.17 s vs 9.97 s (Cycle World), YZF-R1 10.21 s vs 10.30 s (Sport Rider), Hayabusa Gen1 10.18 s vs 10.40 s (Cycle World). Small-cc bikes are the weakest class: few instrumented benchmarks exist for them, and many still carry a generic primary gear ratio in the catalog. For a bike not in the library the result is an estimate. Use it to guide a decision, not as a guarantee. The full breakdown is at motoquant.in/validation.
 
 ### Where does the simulator run?
 - The web simulator on motoquant.in: enter your bike and mods and get an ET in about 50 ms.
@@ -103,7 +103,7 @@ A dyno (dynamometer) measures the real power at the wheels. If you import your d
 Drag force = 0.5 × ρ × Cd × A × v². Each bike has a drag coefficient (Cd) and a frontal area (A) based on its design. Sport bikes (Cd ≈ 0.65) are more slippery than naked bikes (Cd ≈ 0.80). In a quarter mile, aero is about 5–10 % of your total power loss.
 
 ### What about tyre physics?
-The rear tyre's grip limit is its peak friction coefficient times the load on the rear wheel. The coefficient drops slightly as load rises, and it changes with tread temperature, tyre pressure (which rises as the tyre warms) and track preparation. The tread heats from wheel slip and loses heat to the road and the air, so grip changes during the run. The model also includes a Pacejka slip curve, but the simulation does not use it yet.
+The rear tyre's grip limit is its peak friction coefficient times the load on the rear wheel. The coefficient drops slightly as load rises, and it changes with tread temperature, tyre pressure (which rises as the tyre warms) and track preparation. The tread heats from wheel slip and loses heat to the road and the air, so grip changes during the run. The simulation reads the tyre's slip off its Pacejka (Magic Formula) curve: the driven wheel turns a little faster than the road, and the power lost in that slip does not reach the road.
 
 ### How does weight affect acceleration?
 In two ways, and the simulator models both:

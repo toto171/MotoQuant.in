@@ -103,7 +103,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The tire model returns the most longitudinal force the rear tire can deliver: a peak friction coefficient (μ_peak) times the load on the tire. μ_peak falls with load, follows the tread temperature through an optimum window, changes with tire pressure as the tire heats, and scales with the track surface and any prep. Each of the 254 tires in the library (drag slicks, sport touring, race compounds, Indian commuter rubber from MRF and CEAT) carries its own μ_peak and thermal window. The library also stores Pacejka Magic Formula coefficients (B, C, D, E) for every tire, and the full slip curve is coded, but the integrator does not use it yet: a launch is limited by the peak, not by where on the slip curve the tire sits.',
+    text: 'The tire model returns the most longitudinal force the rear tire can deliver: a peak friction coefficient (μ_peak) times the load on the tire. μ_peak falls with load, follows the tread temperature through an optimum window, changes with tire pressure as the tire heats, and scales with the track surface and any prep. Each of the 254 tires in the library (drag slicks, sport touring, race compounds, Indian commuter rubber from MRF and CEAT) carries its own μ_peak and thermal window. The library also stores Pacejka Magic Formula coefficients (B, C, D, E) for every tire. Since December 2026 the integrator reads the tire\'s slip off the rising branch of that curve: the driven wheel turns a few percent faster than the road, and the power that slip takes does not reach the road. The grip limit itself is still the peak of the curve.',
   },
   {
     type: 'p',
@@ -151,7 +151,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Current state across 262 matched benchmarks (1 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is small (−0.049 s, slightly quick while real manual gearing is phased in ahead of a class retune). Across the ten cleanest validated runs the mean absolute error is ±0.010 s, and 137 of the 262 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.149 s weighted |Δ| for 600–1000 cc fours and triples, 0.176 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (most Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips).',
+    text: 'Current state across 262 matched benchmarks (1 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is essentially zero (−0.006 s). Across the ten cleanest validated runs the mean absolute error is ±0.009 s, and 140 of the 262 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.156 s weighted |Δ| for 600–1000 cc fours and triples, 0.132 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (most Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips).',
   },
   {
     type: 'h2',

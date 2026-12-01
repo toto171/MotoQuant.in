@@ -140,8 +140,9 @@ TYRE_RELAXATION_LENGTH_M = 0.2
 # ceiling. ONE number for every motorcycle: it replaces the per-class
 # CategoryProfile.wheelie_margin values of the 2026-11 epoch (0.66-0.74 from
 # rest to the 60-ft line), which stay wired as a neutral 1.0 multiplier.
-# 0.80 is the weighted-sweep minimum over 0.78-0.83 on the 263 benchmarked
-# runs (reports/physics_core_2026_12.md).
+# 0.80 is the weighted-sweep minimum over 0.70-1.00 on the 262 benchmarked
+# runs; 0.01 either way moves the catalog about 0.02 s
+# (reports/physics_core_2026_12.md).
 LAUNCH_WHEELIE_CONTROL = 0.80
 
 # ═══════════════════════════════════════════

@@ -259,3 +259,15 @@ of those makes, record its label as `raw_data={"dry_mass_label": "..."}`.
 curated bike and fails on a new finding, and
 `tests/test_intake_review.py::test_shipped_database_carries_the_mass_its_spec_derives`
 fails when the shipped database's mass drifts from what the spec derives.
+
+### T29: Giving tyre slip back to a chassis-dyno curve makes more grip slower
+The 2026-12 physics core charges the power lost to tyre slip,
+`kappa / (1 + kappa)` of the wheel power, to every torque curve. A dyno
+curve is measured at the wheel, so it is tempting to refund the road slip to
+it, on the argument that the drum already saw the tyre. Do not: slip falls as
+grip rises, so the refund falls too, and thrust then drops when the track is
+prepped or a slick is fitted. With a wheelie bar on, more grip gave a slower
+60 ft. The loss is charged to dyno curves in full, as rolling resistance is
+(`reports/physics_core_2026_12.md`).
+`tests/test_review_fixes_nlp_2026_11.py` and `tests/test_nlp_fixes_2026_11.py`
+hold track prep and slicks to a gain, never a loss.

@@ -53,7 +53,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Even the reference bikes are not perfect matches. The Suzuki GSX-R1000 K5 simulates at 10.04 s against 9.97 s in Cycle World, the Yamaha YZF-R1 at 10.11 s against 10.30 s in Sport Rider, and the Hayabusa at 10.11 s against 10.40 s in Cycle World. Those three are pinned in the test suite so that no change can move them by accident; they are a fixed point for the code, not a claim that the model is exact.',
+    text: 'Even the reference bikes are not perfect matches. The Suzuki GSX-R1000 K5 simulates at 10.17 s against 9.97 s in Cycle World, the Yamaha YZF-R1 at 10.21 s against 10.30 s in Sport Rider, and the Hayabusa at 10.18 s against 10.40 s in Cycle World. Those three are pinned in the test suite so that no change can move them by accident; they are a fixed point for the code, not a claim that the model is exact.',
   },
   {
     type: 'callout',

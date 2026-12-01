@@ -109,7 +109,7 @@ export function softwareApplicationSchema() {
     downloadUrl: `${SITE_URL}/simulator`,
     softwareVersion: '1.0',
     description:
-      'Physics-based quarter-mile drag racing simulator for motorcycles. 15-submodel engine (engine, drivetrain, clutch, chain, tires, aero, weight-transfer, rider dynamics, staging, environmental, braking, wheelie, parasitic, rolling resistance, forced induction) covering 537 bikes, 546 parts, 254 tires, 20 venues. Reference bikes, simulated at sea level: GSX-R1000 K5 10.04 s (9.97 s published), YZF-R1 10.11 s (10.30 s), Hayabusa 10.11 s (10.40 s).',
+      'Physics-based quarter-mile drag racing simulator for motorcycles. 15-submodel engine (engine, drivetrain, clutch, chain, tires, aero, weight-transfer, rider dynamics, staging, environmental, braking, wheelie, parasitic, rolling resistance, forced induction) covering 537 bikes, 546 parts, 254 tires, 20 venues. Reference bikes, simulated at sea level: GSX-R1000 K5 10.17 s (9.97 s published), YZF-R1 10.21 s (10.30 s), Hayabusa 10.18 s (10.40 s).',
     publisher: { '@id': `${SITE_URL}/#organization` },
     author: { '@id': `${SITE_URL}/#organization` },
     offers: {
@@ -144,7 +144,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'How accurate is the quarter-mile prediction?',
-    a: 'Across 263 matches with published magazine tests and Dragy runs, the simulated time is off by 0.25 s on average (weighted by how trustworthy each source is), and 130 land within 0.20 s of the published time. Sport bikes do best; small bikes are less well covered by published tests and carry a wider margin. The three reference bikes, simulated at sea level: Suzuki GSX-R1000 K5 10.04 s against 9.97 s in Cycle World; Yamaha YZF-R1 10.11 s against 10.30 s in Sport Rider; Suzuki Hayabusa 10.11 s against 10.40 s in Cycle World.',
+    a: 'Across 262 matches with published magazine tests and Dragy runs, the simulated time is off by 0.24 s on average (weighted by how trustworthy each source is), and 140 land within 0.20 s of the published time. Sport bikes do best; small bikes are less well covered by published tests and carry a wider margin. The three reference bikes, simulated at sea level: Suzuki GSX-R1000 K5 10.17 s against 9.97 s in Cycle World; Yamaha YZF-R1 10.21 s against 10.30 s in Sport Rider; Suzuki Hayabusa 10.18 s against 10.40 s in Cycle World.',
   },
   {
     q: 'Which bikes are included?',

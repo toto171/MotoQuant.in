@@ -135,8 +135,8 @@ deltas.
 ### "Is a Hayabusa faster than a K5 GSX-R?"
 
 `compare_bikes(a_bike_preset="gsxr1000_k5", b_bike_preset="hayabusa_gen1")`
-→ 10.044 s vs 10.110 s; the K5 wins by 0.07 s despite giving away
-displacement, because it is 60 kg lighter. Mention the conditions: both ran
+→ 10.169 s vs 10.182 s; the K5 wins by 0.01 s despite giving away
+displacement, because it is about 50 kg lighter. Mention the conditions: both ran
 at the same venue and rider mass, which is what makes the comparison mean something.
 
 ## How to answer well
@@ -161,8 +161,8 @@ at the same venue and rider mass, which is what makes the comparison mean someth
    chain pitch, engine layout, displacement and stroke type, so use it.
 5. State the accuracy honestly. Weighted mean error is about **0.24 s
    across 262 matched real-world benchmarks** (bias ≈ −0.01 s, so it is not
-   systematically optimistic). Some small classes (entry 200-300cc,
-   two-strokes, 300-500cc singles) still carry ±0.2-0.27 s of class bias.
+   systematically optimistic). Some classes (adventure, big-bore road,
+   500-700cc twins) still carry 0.2-0.4 s of class bias.
    That is good enough to rank builds and answer what-ifs, and *not* good
    enough to promise a given bike will run a given ET. Say so when someone
    is about to bet money.

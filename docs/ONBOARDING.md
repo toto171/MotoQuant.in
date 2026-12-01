@@ -53,11 +53,11 @@ The main limits are data (instrumented Dragy timeslips and sourced gear ratios f
 
 ### Pending and known gaps
 - Small bikes are the weakest class. Part of the cause is data: the class needs real Dragy timeslips. Part is the catalog: many small bikes run a generic primary gear ratio. Manufacturer gearing for 53 of them is sourced and measured, but applying it needs a re-tune of the small-bike classes first (`reports/gearing_experiment_2026_11_10.md`).
-- Class bias remains on entry 200–300 cc, 300–500 cc singles and two-strokes. The spread of the three reference bikes is compressed, and two litre bikes carry millisecond-level dry-mass inversions. `reports/session_2026_11_05_handoff.md` documents all of these.
+- Class bias remains on adventure bikes, big-bore road bikes, 500–700 cc twins and two-strokes (`reports/physics_core_2026_12.md`). The spread of the three reference bikes is compressed (they simulate within 0.04 s of each other; their published times span 0.43 s), and two litre bikes carry millisecond-level dry-mass inversions. `reports/session_2026_11_05_handoff.md` has the background.
 - Top speed is weaker than ET.
 - Catalog bikes simulate at their stored default venue conditions, while the three reference presets run at sea level. Every result states its conditions, but the two defaults differ.
 - Exact full simulations in the browser: the Rust core is compiled to WebAssembly and parity-proven, but the simulator UI still runs full sims on the server.
-- Epoch-gated physics work: Pacejka slip force, 4-branch clutch dispatch, staging dead time. Do not wire these in casually; each one moves the pinned baselines.
+- Epoch-gated physics work: a tyre force solve past the peak of the slip curve (wheelspin; slip on the rising branch shipped in the 2026-12 physics core), 4-branch clutch dispatch, staging dead time. Do not wire these in casually; each one moves the pinned baselines.
 - Full backlog: `docs/ROADMAP.md`.
 
 ---

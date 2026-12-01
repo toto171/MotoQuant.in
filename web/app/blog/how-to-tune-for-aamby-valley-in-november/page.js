@@ -91,7 +91,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Litre-class superbikes (Hayabusa Gen1, ZX-10R, S 1000 RR) lose about 10.5% of their power, or 17–22 hp. The simulator puts these bikes 0.08 s (S 1000 RR, 2019) to 0.17 s (ZX-10R, 2021) slower at Aamby in November than at sea level; a stock Hayabusa Gen1 goes from 10.11 s to 10.22 s. Most of the launch is traction-limited, so the main concern is the power cut at high speed. Run the most aggressive launch map the tyre can hold.',
+    text: 'Litre-class superbikes (Hayabusa Gen1, ZX-10R, S 1000 RR) lose about 10.5% of their power, or 17–22 hp. The simulator puts these bikes 0.08 s (S 1000 RR, 2019) to 0.17 s (ZX-10R, 2021) slower at Aamby in November than at sea level; a stock Hayabusa Gen1 goes from 10.18 s to 10.29 s. Most of the launch is traction-limited, so the main concern is the power cut at high speed. Run the most aggressive launch map the tyre can hold.',
   },
   {
     type: 'p',

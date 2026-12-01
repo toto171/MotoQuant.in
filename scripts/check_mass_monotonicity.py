@@ -169,9 +169,7 @@ def limiter_fractions(eng, sim) -> dict:
         aw = eng.max_accel_before_wheelie(
             float(sim.v[i]), float(sim.t[i]), float(sim.F_drag[i])
         )
-        wl[i] = (
-            abs(a_ms2[i] - aw) < 1e-3 or abs(a_ms2[i] - aw * launch_margin) < 1e-3
-        )
+        wl[i] = abs(a_ms2[i] - aw) < 1e-3 or abs(a_ms2[i] - aw * launch_margin) < 1e-3
     for g in sorted({int(x) for x in gears}):
         m = gears == g
         cnt = int(m.sum())

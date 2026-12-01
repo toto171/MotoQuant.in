@@ -10,7 +10,11 @@ invariant on purpose, change its enforcement and this doc in the same PR.
 `Hayabusa Gen1 = 10.1824 s` (full precision in `scripts/check_baselines.py`).
 A refactor must produce Δ = 0.0000. The deliberate 2026-10/11 accuracy epoch
 re-pinned them on 2026-11-05 (previous pins 9.9331 / 10.1436 / 10.3633;
-evidence in `reports/acc_final_2026_11_05.json`). Since that epoch, ET is
+evidence in `reports/acc_final_2026_11_05.json`). The 2026-12 physics core
+(tyre slip and one launch constant) re-pinned them on 2026-12-01 (previous
+pins 10.0436 / 10.1092 / 10.1100; evidence in
+`reports/acc_final_2026_12_01_physics_core.json` and
+`reports/physics_core_2026_12.md`). Since the 2026-10/11 epoch, ET is
 timed from the 1-ft beam rollout: ET = t(402.336 m) − t(0.3048 m).
 
 **Why.** These three are the only hand-curated, human-validated configs, and

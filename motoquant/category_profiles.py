@@ -237,8 +237,9 @@ class CategoryProfile:
 # 2026-12 PHYSICS CORE (reports/physics_core_2026_12.md). Three universal
 # physics changes replaced the per-class launch fits: tyre longitudinal slip
 # on the Magic Formula rising branch (the driven wheel turns faster than the
-# road, so the engine sits higher in its rev range and a crank curve loses
-# kappa/(1+kappa) of its power in the contact patch), a tyre relaxation
+# road, so the engine sits higher in its rev range and every torque curve,
+# crank or chassis-dyno, loses kappa/(1+kappa) of its power in the contact
+# patch), a tyre relaxation
 # length, and ONE launch-control constant (constants.LAUNCH_WHEELIE_CONTROL,
 # the share of the wheelie ceiling held while the launch clutch slips).
 # Every profile's wheelie_margin went to the neutral 1.0 and the sport-twin

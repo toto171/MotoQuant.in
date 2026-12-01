@@ -338,10 +338,18 @@ class TestAutotuneHeadlineIsQuickest(unittest.TestCase):
                     self.assertLessEqual(
                         comb, r[knob]["delta_et_s"] + 1e-9, (bike_id, knob)
                     )
-                # a knob that is not part of the winning setup is withdrawn
+                # A knob that is not part of the winning setup recommends no
+                # change. For the launch RPM that is either a withdrawn change
+                # (no RPM, not adjustable) or the sweep's own "no change", the
+                # stock RPM. Since the 2026-12 physics core no launch RPM
+                # beats stock on the Hayabusa (bike 3), which is the second.
                 if "launch_rpm" not in r["combined"]["knobs"]:
-                    self.assertIsNone(r["launch_rpm"]["recommended_rpm"])
-                    self.assertFalse(r["launch_rpm"]["adjustable"])
+                    lr = r["launch_rpm"]
+                    self.assertFalse(lr["changed"])
+                    if lr["recommended_rpm"] is None:
+                        self.assertFalse(lr["adjustable"])
+                    else:
+                        self.assertEqual(lr["recommended_rpm"], lr["stock_rpm"])
                 if "gearing" not in r["combined"]["knobs"]:
                     self.assertEqual(
                         r["gearing"]["recommended_rear"], r["gearing"]["stock_rear"]
