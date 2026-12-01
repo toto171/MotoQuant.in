@@ -65,11 +65,11 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0258, mae: 0.1810, n: 28 },
   { name: 'Sport bikes, 600–1000 cc', bias: -0.0220, mae: 0.1428, n: 76 },
   { name: 'Sport twins, 600–1300 cc', bias: 0.0368, mae: 0.1903, n: 44 },
-  { name: 'All bikes, weighted overall', bias: -0.0408, mae: 0.2411, n: 263 },
+  { name: 'All bikes, weighted overall', bias: -0.0464, mae: 0.2411, n: 263 },
 ];
 
 // MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.004 s; DERIVED estimates
+// differences among non-derived benchmarks, mean ±0.005 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
   { rank: 1,  name: 'Kawasaki Ninja ZX-10R',     year: 2011, cc: '998 cc',  target: 10.08, sim: 10.0786, delta: -0.001, source: 'Sport Rider, July 2011' },
@@ -98,7 +98,7 @@ const ACCURACY_TILES = [
   { num: '250',     label: 'published tests checked' },
   { num: '78',      label: 'within 0.10 s' },
   { num: '137',     label: 'within 0.20 s' },
-  { num: '±0.004 s', label: 'average error, 10 best' },
+  { num: '±0.005 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [

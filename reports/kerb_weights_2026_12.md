@@ -124,6 +124,95 @@ was already simulated 0.88 s quick; Honda's 103 kg kerb is about 10 kg
 lighter than the old dry + fluids, which widens that physics gap. Recorded
 as an accepted dip under the owner's retune-after-real-data decision.
 
+## Batch 2: Kawasaki and Yamaha (42 bikes)
+
+50 figures researched and checked: 48 confirmed as cited, one mismatch and
+one not found.
+
+- **Kawasaki (21 applied):** 24 of 24 confirmed. Most figures come from
+  Kawasaki's own US, Latin America, UK and Europe spec sheets, which give
+  curb weight with all fluids and a full tank. The ZRX1200R keeps its 223 kg
+  dry figure, now cited ("Dry weight: 492 lbs."), because that is what
+  Kawasaki published for it. The Ninja ZX-25R and Ninja RR Mono 250
+  (Indonesia) are held: their pages give a weight with no kerb or dry label.
+- **Yamaha (21 applied):** 24 of 25 confirmed. Held for a better source:
+  MT-125 (the checker found 138 kg only for MY2020, with 142 kg for every
+  year after, so the band's figure is unclear); FZ-S FI V3 (its page gives
+  134 kg in the table and 135 kg in its FAQ); Y15ZR and Exciter 150 (the
+  same 115 kg is labelled dry by the Malaysian press and kerb by
+  zigwheels.vn); Y15ZR V2 (not found).
+- Where a band spans a model update the figure is for the start of the band
+  and the inline note gives the later figure (Tracer 7: 196 kg, 203 kg from
+  2025; YZF-R125: 142 kg, 144 kg in 2024). Several Indian, Vietnamese and
+  Australian pages print only the current model's figure; the note says so.
+
+Two other sourced corrections ride along:
+
+- **ZRX1200R gearing:** the placeholder category cassette is replaced with
+  Kawasaki's published ratios (2.733 / 1.947 / 1.478 / 1.192 / 1.035,
+  primary 1.637, 17/42 final drive) from the manufacturer specifications
+  reprinted in Total Motorcycle's 2004 spec handbook. The entry had carried
+  a six-ratio placeholder on a five-speed gearbox; the intake reviewer's
+  gear-count flag on it clears.
+- **Ninja H2R power:** 310 hp was the PS figure. Kawasaki UK quotes
+  228.0 kW (310 PS), which is 305.8 hp.
+
+| Bike | Stored dry (kg) | Sim kerb before (kg) | Published kerb (kg) | Sim mass change (kg) | Source |
+|---|---|---|---|---|---|
+| Kawasaki Ninja ZX-6R (2019-2024) | 193 | 206.7 | 193 | -13.7 | maker, kawasaki.com |
+| Kawasaki Ninja ZX-10R (2021-2024) | 201 | 218.0 | 207 | -11.0 | maker, hawaii.kawasaki.com |
+| Kawasaki Ninja H2 (2015-2023) | 215 | 232.0 | 238 | +6.0 | press, asset.moto.it |
+| Kawasaki Ninja H2R (2015-2026) | 216 | 233.0 | 216 | -17.0 | maker, kawasaki.co.uk |
+| Kawasaki Z1000 (2014-2021) | 207 | 224.4 | 221 | -3.4 | press, totalmotorcycle.com |
+| Kawasaki Ninja ZX-4RR (2023-2026) | 189 | 200.6 | 188 | -12.6 | maker, kawasaki.com |
+| Kawasaki Z H2 (2020-2025) | 240 | 257.0 | 239 | -18.0 | maker, kawasaki.com |
+| Kawasaki Z800 (2013-2016) | 231 | 246.3 | 229 | -17.3 | press, totalmotorcycle.com |
+| Kawasaki Versys 1000 (2019-2024) | 255 | 272.4 | 253 | -19.4 | press, bennetts.co.uk |
+| Kawasaki W800 (2019-2026) | 221 | 236.0 | 225 | -11.0 | maker, hawaii.kawasaki.com |
+| Kawasaki Z H2 SE (2024-2025) | 239 | 256.0 | 241 | -15.0 | maker, kawasaki.com |
+| Kawasaki Ninja H2 SX SE+ (2024-2026) | 248 | 265.0 | 268 | +3.0 | maker, kawasaki.com |
+| Kawasaki Eliminator 450 (2024-2026) | 167 | 179.1 | 176 | -3.1 | maker, kawasaki.com |
+| Kawasaki Z900RS (2018-2026) | 203 | 219.5 | 215 | -4.5 | maker, kawasaki.com |
+| Kawasaki Ninja 500 (2024-2026) | 160 | 172.1 | 170.1 | -2.0 | maker, kawasaki.com |
+| Kawasaki KLX 230 (2020-2026) | 134 | 144.1 | 133 | -11.1 | press, totalmotorcycle.com |
+| Kawasaki Ninja ZX-4R (2024-2026) | 191 | 202.6 | 188 | -14.6 | maker, hawaii.kawasaki-la.com |
+| Kawasaki Ninja 1000SX (2020-2026) | 221 | 238.4 | 233.1 | -5.3 | maker, kawasaki.com |
+| Kawasaki Versys 1000 SE (2022-2024) | 260 | 277.4 | 257 | -20.4 | press, 1000ps.com |
+| Kawasaki KLX300 (2021-2026) | 131 | 141.6 | 137 | -4.6 | maker, hawaii.kawasaki.com |
+| Kawasaki Ninja H2 SX (2018-2023) | 238 | 255.0 | 256 | +1.0 | press, motorcycle.com |
+| Yamaha FZ-X (2021-2024) | 142 | 151.3 | 139 | -12.3 | press, autocarindia.com |
+| Yamaha VMAX 1700 (2009-2020) | 310 | 332.0 | 309.8 | -22.2 | press, motorcycle.com |
+| Yamaha YZF-R15 V2 (2011-2017) | 136 | 145.3 | 136 | -9.3 | press, bikewale.com |
+| Yamaha YZF-R15 V3 (2018-2021) | 139 | 148.4 | 139 | -9.4 | maker, yamaha-motor-india.com |
+| Yamaha Super Tenere XT1200Z (2014-2021) | 261 | 279.8 | 261 | -18.8 | press, 1000ps.com |
+| Yamaha Exciter 155 VVA (Vietnam) (2021-2026) | 118 | 127.4 | 121 | -6.4 | press, zigwheels.vn |
+| Yamaha Aerox 155 (SE Asia) (2020-2026) | 122 | 131.4 | 122 | -9.4 | press, gridoto.com |
+| Yamaha YZF-R25 (Indonesia) (2014-2018) | 155.4 | 165.6 | 166 | +0.4 | press, oto.detik.com |
+| Yamaha FZS 25 (2023-2024) | 155 | 165.2 | 154 | -11.2 | press, bikedekho.com |
+| Yamaha SR400 (2014-2020) | 178 | 189.6 | 174 | -15.6 | press, bikesales.com.au |
+| Yamaha YZF-R15M (2021-2024) | 134 | 143.4 | 141 | -2.4 | press, autocarindia.com |
+| Yamaha Tracer 9 GT (2021-2026) | 206 | 222.0 | 220 | -2.0 | maker, yamahamotorsports.com |
+| Yamaha YZF-R125 (2019-2024) | 133 | 142.1 | 142 | -0.1 | press, 1000ps.com |
+| Yamaha MT-25 (2014-2026) | 155 | 165.2 | 165 | -0.2 | press, oto.detik.com |
+| Yamaha XSR125 (2021-2026) | 131 | 140.1 | 140 | -0.1 | press, 1000ps.com |
+| Yamaha XSR900 GP (2024-2026) | 200 | 216.0 | 200 | -16.0 | maker, yamaha-motor.com.au |
+| Yamaha Tracer 7 (2020-2026) | 196 | 210.2 | 196 | -14.2 | press, 1000ps.com |
+| Yamaha XSR155 (2019-2026) | 127 | 136.4 | 134 | -2.4 | press, oto.detik.com |
+| Yamaha MT-15 V1 (2019-2020) | 134 | 143.4 | 138 | -5.4 | maker, yamaha-motor-india.com |
+| Yamaha MT-09 Y-AMT (2024-2026) | 201 | 217.0 | 196 | -21.0 | maker, yamaha-motor.com.au |
+| Yamaha Tenere 700 World Raid (2022-2026) | 220 | 234.2 | 220 | -14.2 | press, 1000ps.com |
+
+Accuracy over the same 263 matched runs: weighted ET error 0.2411 → 0.2411 s,
+bias −0.041 → −0.046 s. Classes that moved: 600–1000 sport 0.1435 → 0.1448,
+sport twins 0.1903 → 0.1882, adventure 0.5079 → 0.5171, singles 300–500
+0.5838 → 0.5820, entry 150–200 0.6646 → 0.6518, cruiser 1300+
+0.1735 → 0.1902, touring 0.1169 → 0.1227, small-cc I4 0.2700 → 0.2563,
+big-bore road 0.2537 → 0.2550. Most bikes get lighter in the sim (the old
+"dry" figure plus the importer's fluids sat above the published kerb
+weight), so the model runs slightly quicker on average. The cruiser 1300+
+dip is the VMAX 1700, 22 kg lighter at Yamaha's 683 lb wet figure. Recorded
+as accepted dips under the owner's retune-after-real-data decision.
+
 ## Other catalog issues found along the way (not changed here)
 
 - **Bajaj Pulsar NS250 (2024–2026):** no such production model was found;
