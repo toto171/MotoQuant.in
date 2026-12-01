@@ -367,8 +367,11 @@ ACCURACY_PATTERNS = [
 
 
 def _newest_acc_report():
-    files = sorted((REPO / "reports").glob(ACC_REPORT_GLOB))
-    return files[-1] if files else None
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    from motoquant.acc_reports import newest_acc_report
+
+    return newest_acc_report(REPO / "reports")
 
 
 def _accuracy_truth():

@@ -36,6 +36,7 @@ from pathlib import Path
 import pytest
 
 from motoquant import category_profiles as cp, engine_select
+from motoquant.acc_reports import newest_acc_report
 from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -212,9 +213,7 @@ def test_full_remeasure_reproduces_the_published_report():
     taken from. (This report, acc_epoch3, is a record of its day: the
     catalog changed after it, so its own headline is no longer reproducible
     and is not compared.)"""
-    final = json.loads(
-        sorted((ROOT / "reports").glob("acc_final_*.json"))[-1].read_text()
-    )
+    final = json.loads(newest_acc_report(ROOT / "reports").read_text())
     t3 = _tuner()
     t3.TE.setup_root(None)
     res = t3.T2.measure(

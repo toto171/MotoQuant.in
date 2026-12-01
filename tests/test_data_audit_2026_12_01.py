@@ -19,6 +19,7 @@ from pathlib import Path
 import pytest
 
 from motoquant import category_profiles as cp
+from motoquant.acc_reports import newest_acc_report
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 from motoquant.scraper.known_bikes_2026_dec import DEC2026_EXPANSION_BIKES
@@ -134,7 +135,7 @@ def test_retuned_knobs_are_the_tuners_choice():
 def test_published_accuracy_is_the_newest_and_improved():
     # Later sweeps (sourced gearing, December 2026) publish newer reports;
     # this audit's own report must still be among them and improved.
-    newest = sorted((ROOT / "reports").glob("acc_final_*.json"))[-1]
+    newest = newest_acc_report(ROOT / "reports")
     assert ACC.exists() and newest.name >= ACC.name
     new = json.loads(ACC.read_text())
     old = json.loads((ROOT / "reports" / "acc_final_2026_11_10.json").read_text())

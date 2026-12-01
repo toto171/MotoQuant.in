@@ -170,3 +170,56 @@ Streetfighter V4 (0.1 ms) run slower 10 kg lighter, the same wheelie-limited
 artefact the gate already accepts for the Panigale V4R and HP4 Race in the
 litre_sport_195p class. They are listed in the gate tests as accepted under
 the owner's apply-now decision, and belong to that class's retune.
+
+### Batch 4: 18 more bikes (1 December 2026)
+
+A third research round found documents for 20 more gearboxes; an
+independent re-read confirmed 19 and corrected one. Applied: Kawasaki
+Ninja H2 (2015) and Ninja 1000SX (2020); Aprilia RS 660; Ducati 848 EVO
+(2008 and 2011 rows) and DesertX; BMW K1300S (shaft, angle drive × bevel
+= 2.946); Harley-Davidson Fat Bob 114; MV Agusta F4 1000 R (2010), F3 800
+and F3 RR; Indian Scout (2015) and Scout Bobber (2025); Buell 1125R;
+Benelli TNT 600i; Royal Enfield Continental GT 650, Interceptor 650 and
+Shotgun 650.
+
+The four belt-drive bikes (Fat Bob, Scout, Scout Bobber, 1125R) carry
+`"drive": "belt"` with their pulley teeth. `tests/test_sourced_gearing.py`
+now has a belt branch in the sanity bounds and checks that the drive type
+the physics runs (shaft, belt or chain) matches the document for every entry.
+
+Held back, waiting for a better-matched document:
+
+- Suzuki GSX-R 750 (1985), Honda CBR 600RR (2007 and 2013 rows) and Honda
+  CB1100: the only documents found are Japanese-market spec sheets. The
+  catalog figures are export bikes (the 1985 GSX-R 750 at 108 hp against
+  the Japanese 77 PS), and export final drives often differ, so these wait
+  for a US or European manual.
+- Ducati Diavel V4 (2023): the only full gearing is the MY27 page. A Diavel
+  V4 RS sheet prints a different 3rd gear and a 15-tooth front sprocket, so
+  a 2023 document is needed before applying. On the MY27 figures the sim
+  moved from 0.13 s to 0.34 s slow.
+
+Weighted ET error 0.2411 → 0.2394 s (within 0.10 s: 78 → 79). The
+plausibility gate clears one more bike (133 → 132 flagged).
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Ducati DesertX | 1.0 | −0.43 | −0.29 |
+| Ducati 848 EVO (2011) | 1.0 | −0.26 | −0.15 |
+| Ducati 848 EVO (2008) | 1.0 | −0.11 | −0.03 |
+| Kawasaki Ninja H2 | 1.0 | +0.39 | +0.31 |
+| MV Agusta F4 1000 R | 1.0 | −0.20 | −0.14 |
+| Indian Scout (2015) | 0.7 | +0.05 | −0.11 |
+| Indian Scout Bobber (2025) | 0.5 | −0.99 | −1.18 |
+| Benelli TNT 600i | 0.5 | −0.18 | −0.33 |
+
+The cruiser-700-1300 class rises 0.282 → 0.301 s, recorded as an allowed
+regression: the Scout Bobber was already a second quick on its old gearing,
+so the gap is in its engine or mass data rather than its gearing. It joins
+the retune leads with the Ninja H2 (0.3 s slow) and the TNT 600i.
+
+Data lead: the importer's shaft table (`_SHAFT_BELT_FINAL_DRIVE`, token
+`k1300`) gives the K1300 family the bare 2.82 bevel. The K1300S manual
+prints an angle drive (1.045) ahead of it, so the true final reduction is
+2.946. The K1300S now runs the document; other K1300 rows keep the table
+value until a document for each is read.

@@ -306,6 +306,10 @@ def report(state_dir, out_json):
 
     head = score_rows(rows, HEADLINE_RULES)
     out = {
+        # When the report was written: motoquant/acc_reports.py ranks the
+        # newest report by it (names stop sorting by date once two work
+        # streams publish on the same day).
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "references": refs,
         "engine": engine_class().__name__,
         "n_bikes_swept": len(rows),

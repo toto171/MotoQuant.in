@@ -23,7 +23,21 @@ simulated times.
   check. Ten more bikes are flagged for the next batches.
 - Weighted ET error 0.2409 → 0.2411 s, bias −0.038 → −0.041 s. The single
   commuter run (Grom) moves 0.881 → 1.179 s, recorded as an accepted dip
-  until the post-data retune. Surrogate v2.13.
+  until the post-data retune. Surrogate v2.14.
+
+### Changed — real gearing from manufacturer documents, batch 4 (2026-12-01)
+- 17 more entries (18 bikes) in `motoquant/scraper/sourced_gearing.py`:
+  Kawasaki Ninja H2, Ninja 1000SX; Aprilia RS 660; Ducati 848 EVO,
+  DesertX; BMW K1300S; Harley-Davidson Fat Bob 114; MV Agusta F4 1000 R,
+  F3 800, F3 RR; Indian Scout, Scout Bobber; Buell 1125R; Benelli TNT 600i;
+  Royal Enfield Continental GT 650, Interceptor 650, Shotgun 650.
+  Belt-drive entries carry `"drive": "belt"`, and the tests check the drive
+  type the physics runs against the document. Weighted ET error
+  0.2411 → 0.2394 s; plausibility gate 133 → 132 flagged. Surrogate v2.14.
+- The newest accuracy report is now picked by its `generated_at` stamp
+  (`motoquant/acc_reports.py`, written by `phys_weighted_sweep.py report`)
+  instead of by file name: `..._gearing_b4` sorted before `..._weights_b1`
+  although it was measured later. The audit and the report tests share it.
 
 ### Changed — real gearing from manufacturer documents, batch 3 (2026-12-01)
 - 18 more entries (25 bikes) in `motoquant/scraper/sourced_gearing.py`

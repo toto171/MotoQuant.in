@@ -70,7 +70,13 @@ def test_entry_is_physically_sane_and_cited(entry):
         # Shaft drive: no teeth, the document's final reduction instead.
         assert entry["rear"] == 0
         assert 2.0 <= entry["final_ratio"] <= 4.0
+    elif entry.get("drive") == "belt":
+        # Toothed-belt pulleys carry far more teeth than chain sprockets
+        # (Harley-Davidson 32/66, Buell 27/70).
+        assert 20 <= entry["front"] <= 40
+        assert 50 <= entry["rear"] <= 80
     else:
+        assert entry.get("drive", "chain") == "chain"
         assert 10 <= entry["front"] <= 25
         assert 30 <= entry["rear"] <= 60
     # Overall reduction in top gear: every road bike sits between ~2.7
@@ -106,6 +112,10 @@ def test_production_path_uses_sourced_gearing():
                 entry["rear"],
             )
             assert dt.final_drive_ratio == pytest.approx(_final(entry), abs=1e-12)
+            # The drive type the physics sees (efficiency, chain slack) must
+            # agree with the document: a belt entry must not run as a chain.
+            expected = "shaft" if entry["front"] == 0 else entry.get("drive", "chain")
+            assert dt.drive_type == expected, f"{key}: {dt.drive_type} != {expected}"
             n += 1
     assert n == sum(len(e["bikes"]) for e in SOURCED_GEARING)
 
