@@ -1,0 +1,120 @@
+name: Accuracy
+
+# Tracks simulated-vs-published quarter-mile accuracy, overall and per class,
+# on every change that can move it (scripts/accuracy_tracker.py,
+# docs/INVARIANTS.md I10). Fails when:
+#   - accuracy got worse than reports/accuracy/baseline.json beyond the
+#     tolerances (overall +0.001 s, any class +0.010 s, trap +0.10 km/h,
+#     fewer matched runs, more bikes that fail to simulate), or
+#   - accuracy changed at all and the baseline + history were not updated
+#     (make accuracy-update NOTE="..."), so the history in
+#     reports/accuracy/history.jsonl cannot skip a change.
+# Every run uploads its measurement as an artifact, and the job summary shows
+# the per-class table, so each commit on main carries its own record.
+#
+# The sweep runs on the Rust core (~10 s for the whole catalog; it is
+# bit-identical to the Python reference, which native.yml proves), so the
+# job's cost is the wheel build.
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "motoquant/**"
+      - "rust/**"
+      - "scripts/accuracy_tracker.py"
+      - "scripts/phys_weighted_sweep.py"
+      - "scripts/sweep_lib.py"
+      - "scripts/sweep_with_clusters.py"
+      - "scripts/validation_sweep.py"
+      - "scripts/gen_accuracy_viz_data.py"
+      - "reports/accuracy/**"
+      - "requirements-api.lock"
+      - ".github/workflows/accuracy.yml"
+  pull_request:
+    branches: [main]
+    # (same list as push — kept literal, no YAML anchors)
+    paths:
+      - "motoquant/**"
+      - "rust/**"
+      - "scripts/accuracy_tracker.py"
+      - "scripts/phys_weighted_sweep.py"
+      - "scripts/sweep_lib.py"
+      - "scripts/sweep_with_clusters.py"
+      - "scripts/validation_sweep.py"
+      - "scripts/gen_accuracy_viz_data.py"
+      - "reports/accuracy/**"
+      - "requirements-api.lock"
+      - ".github/workflows/accuracy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: accuracy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  accuracy:
+    name: Sim-vs-published accuracy gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Same toolchain as native.yml and the Dockerfile.
+      RUST_TOOLCHAIN: "1.97.0"
+      CARGO_TERM_COLOR: always
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 (the production interpreter)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-api.lock
+
+      - name: Install Rust toolchain (rustup, minimal profile)
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+
+      - name: Cache cargo registry and build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+          key: accuracy-cargo-${{ env.RUST_TOOLCHAIN }}-${{ hashFiles('rust/Cargo.lock') }}
+          restore-keys: accuracy-cargo-${{ env.RUST_TOOLCHAIN }}-
+
+      - name: Install Python deps (pinned lockfile, like the Docker image)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-api.lock
+          pip install -e . --no-deps
+          pip install "maturin>=1.5,<2"
+
+      - name: Build + install the Rust core
+        working-directory: rust
+        run: |
+          rm -rf target/wheels
+          python -m maturin build --release --locked -m motoquant-core/Cargo.toml -o target/wheels
+          pip install --force-reinstall --no-deps target/wheels/motoquant_core-*.whl
+
+      - name: Measure accuracy and compare with the committed baseline
+        run: >
+          python scripts/accuracy_tracker.py check --require-native
+          --out accuracy-measured.json
+          --summary-md "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the measurement
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accuracy-${{ github.sha }}
+          path: accuracy-measured.json
+          if-no-files-found: ignore
+          retention-days: 90

@@ -72,6 +72,18 @@ fmt-check: ## Ruff format check (no writes) — what CI enforces
 baselines: ## Assert the K5/R1/Hayabusa reference baselines are bit-identical
 	$(PY) scripts/check_baselines.py
 
+.PHONY: accuracy
+accuracy: ## Re-measure sim-vs-published accuracy (overall + per class) and fail on a regression or an unrecorded change (~10 s with `make native`)
+	$(PY) scripts/accuracy_tracker.py check
+
+.PHONY: accuracy-update
+accuracy-update: ## Record a deliberate accuracy change: make accuracy-update NOTE="what changed" [ALLOW_REGRESSION="why"]
+	$(PY) scripts/accuracy_tracker.py update --note "$(NOTE)" $(if $(ALLOW_REGRESSION),--allow-regression "$(ALLOW_REGRESSION)",)
+
+.PHONY: accuracy-history
+accuracy-history: ## Print the recorded accuracy trend (CLASS=other for one class)
+	$(PY) scripts/accuracy_tracker.py history $(if $(CLASS),--class "$(CLASS)",)
+
 .PHONY: audit
 audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
 	$(PY) scripts/audit_headline_stats.py

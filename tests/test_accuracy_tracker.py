@@ -1,0 +1,261 @@
+"""Accuracy tracking over time (scripts/accuracy_tracker.py, INVARIANTS I10).
+
+Pins:
+
+* the summary statistics (weighted |error|, bias, within-0.10/0.20 counts,
+  per-class split) on synthetic rows;
+* the comparison rules: what counts as a regression (beyond the overall /
+  class / trap tolerances, lost coverage, new simulation failures) and what
+  counts as an unrecorded change;
+* ``check`` and ``update`` exit codes and files, driven through ``main``;
+* the end-to-end measurement on a slice of the real catalog equals
+  ``phys_weighted_sweep.score_rows`` on the same swept rows (the published
+  sweep's own numbers, not a re-implementation);
+* the committed baseline is consistent with the history, the pinned
+  reference times and the current class taxonomy.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from scripts import accuracy_tracker as at  # noqa: E402
+
+
+def _row(cluster, delta, weight=1.0, trap=None):
+    return {
+        "cluster": cluster,
+        "delta_s": delta,
+        "weight": weight,
+        "src": "test",
+        "delta_trap_kmh": trap,
+        "fell_back": False,
+    }
+
+
+def _summary(rows=None):
+    rows = rows or [
+        _row("other", 0.30, 1.0, 5.0),
+        _row("other", -0.10, 0.5, -3.0),
+        _row("litre-sport-600-1000", 0.05, 1.0, 2.0),
+        _row("litre-sport-600-1000", -0.15, 0.7),
+    ]
+    return at.summarize(rows, 10, 0, {"K5": 10.0436}, "NativeEngine")
+
+
+def test_summarize_weights_and_counts():
+    s = _summary()
+    o = s["overall"]
+    assert o["n"] == 4
+    assert o["w_sum"] == 3.2
+    # (0.30*1 + 0.10*0.5 + 0.05*1 + 0.15*0.7) / 3.2
+    assert o["w_mean_abs"] == round((0.30 + 0.05 + 0.05 + 0.105) / 3.2, 4)
+    assert o["w_bias"] == round((0.30 - 0.05 + 0.05 - 0.105) / 3.2, 4)
+    assert o["within_0_10"] == 2 and o["within_0_20"] == 3
+    # trap only over rows that have a published trap
+    assert o["trap_w_mean_abs_kmh"] == round((5.0 + 1.5 + 2.0) / 2.5, 2)
+    assert set(s["clusters"]) == {"other", "litre-sport-600-1000"}
+    assert s["clusters"]["other"]["n"] == 2
+    assert s["clusters"]["other"]["w_mean_abs"] == round(0.35 / 1.5, 4)
+    assert s["metric_version"] == at.METRIC_VERSION
+
+
+def test_compare_identical_is_clean():
+    s = _summary()
+    assert at.compare(s, copy.deepcopy(s)) == ([], [])
+
+
+def test_compare_overall_regression_beyond_tolerance():
+    base = _summary()
+    cur = copy.deepcopy(base)
+    cur["overall"]["w_mean_abs"] += at.OVERALL_TOL_S + 0.0005
+    reg, ch = at.compare(base, cur)
+    assert any("overall ET error" in r for r in reg)
+    assert ch
+
+
+def test_compare_small_worsening_is_a_change_not_a_regression():
+    base = _summary()
+    cur = copy.deepcopy(base)
+    cur["overall"]["w_mean_abs"] += at.OVERALL_TOL_S / 2
+    reg, ch = at.compare(base, cur)
+    assert reg == []
+    assert any("w_mean_abs" in c for c in ch)
+
+
+def test_compare_class_regression_and_improvement():
+    base = _summary()
+    worse = copy.deepcopy(base)
+    worse["clusters"]["other"]["w_mean_abs"] += at.CLASS_TOL_S + 0.001
+    reg, _ = at.compare(base, worse)
+    assert any("class other" in r for r in reg)
+
+    better = copy.deepcopy(base)
+    better["clusters"]["other"]["w_mean_abs"] -= 0.05
+    reg, ch = at.compare(base, better)
+    assert reg == [] and any("class other" in c for c in ch)
+
+
+def test_compare_coverage_failures_and_trap():
+    base = _summary()
+    cur = copy.deepcopy(base)
+    cur["overall"]["n"] -= 1
+    assert any("coverage" in r for r in at.compare(base, cur)[0])
+
+    cur = copy.deepcopy(base)
+    cur["n_sim_failures"] = 1
+    assert any("fail to simulate" in r for r in at.compare(base, cur)[0])
+
+    cur = copy.deepcopy(base)
+    cur["overall"]["trap_w_mean_abs_kmh"] += at.TRAP_TOL_KMH + 0.05
+    assert any("trap" in r for r in at.compare(base, cur)[0])
+
+
+def test_compare_new_and_removed_classes_are_changes():
+    base = _summary()
+    rows = [
+        _row("adventure", 0.30, 1.0, 5.0),
+        _row("other", -0.10, 0.5, -3.0),
+        _row("litre-sport-600-1000", 0.05, 1.0, 2.0),
+        _row("litre-sport-600-1000", -0.15, 0.7),
+    ]
+    cur = _summary(rows)
+    reg, ch = at.compare(base, cur)
+    assert any("new class adventure" in c for c in ch)
+    # 'other' keeps existing with one row; its error moved
+    assert any("class other" in c for c in ch)
+
+
+def test_compare_metric_version_change_asks_for_update():
+    base = _summary()
+    cur = copy.deepcopy(base)
+    cur["metric_version"] = base["metric_version"] + 1
+    reg, ch = at.compare(base, cur)
+    assert reg == [] and any("metric version" in c for c in ch)
+
+
+@pytest.fixture
+def tmp_tracker(tmp_path, monkeypatch):
+    """Point the tracker at temp files and a fake measurement."""
+    monkeypatch.setattr(at, "BASELINE_PATH", tmp_path / "baseline.json")
+    monkeypatch.setattr(at, "HISTORY_PATH", tmp_path / "history.jsonl")
+    state = {"summary": _summary()}
+    monkeypatch.setattr(at, "measure", lambda **kw: copy.deepcopy(state["summary"]))
+    return tmp_path, state
+
+
+def test_update_then_check_round_trip(tmp_tracker):
+    tmp, state = tmp_tracker
+    assert at.main(["update", "--note", "first"]) == 0
+    assert json.loads((tmp / "baseline.json").read_text()) == state["summary"]
+    hist = at.read_history(tmp / "history.jsonl")
+    assert len(hist) == 1 and hist[0]["note"] == "first"
+    assert at.main(["check"]) == 0
+    # an unchanged update records nothing
+    assert at.main(["update", "--note", "again"]) == 0
+    assert len(at.read_history(tmp / "history.jsonl")) == 1
+
+
+def test_check_fails_on_unrecorded_improvement(tmp_tracker):
+    tmp, state = tmp_tracker
+    at.main(["update", "--note", "first"])
+    state["summary"]["overall"]["w_mean_abs"] -= 0.01
+    assert at.main(["check"]) == 1
+    assert at.main(["update", "--note", "better"]) == 0
+    assert at.main(["check"]) == 0
+    assert len(at.read_history(tmp / "history.jsonl")) == 2
+
+
+def test_update_refuses_regression_without_reason(tmp_tracker):
+    tmp, state = tmp_tracker
+    at.main(["update", "--note", "first"])
+    state["summary"]["clusters"]["other"]["w_mean_abs"] += 0.05
+    assert at.main(["check"]) == 1
+    assert at.main(["update", "--note", "worse"]) == 1
+    assert len(at.read_history(tmp / "history.jsonl")) == 1
+    assert at.main(["update", "--note", "worse", "--allow-regression", "why"]) == 0
+    hist = at.read_history(tmp / "history.jsonl")
+    assert hist[-1]["regression_accepted"] == "why"
+    assert at.main(["check"]) == 0
+
+
+def test_update_requires_a_note(tmp_tracker):
+    _, state = tmp_tracker
+    at.main(["update", "--note", "first"])
+    state["summary"]["overall"]["w_mean_abs"] -= 0.01
+    assert at.main(["update"]) == 1
+
+
+def test_check_writes_summary_markdown(tmp_tracker, tmp_path):
+    at.main(["update", "--note", "first"])
+    md = tmp_path / "summary.md"
+    out = tmp_path / "measured.json"
+    assert at.main(["check", "--summary-md", str(md), "--out", str(out)]) == 0
+    text = md.read_text()
+    assert "Simulation accuracy" in text and "`other`" in text
+    assert json.loads(out.read_text())["overall"]["n"] == 4
+
+
+def test_measure_matches_published_sweep_on_a_slice():
+    """Production path: the tracker's numbers on real catalog bikes equal
+    phys_weighted_sweep.score_rows on the same swept records."""
+    from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+    from scripts import phys_weighted_sweep as pws
+
+    bm = pws._bench_map()
+    picked = []
+    for spec in ALL_KNOWN_BIKES:
+        rec = {
+            "manufacturer": spec.manufacturer,
+            "model": spec.model_name,
+            "year_from": spec.year_from,
+            "year_to": spec.year_to,
+        }
+        if pws.bind(rec, bm) is not None:
+            picked.append(spec)
+        if len(picked) == 8:
+            break
+    assert len(picked) == 8
+    got = at.measure(specs=picked)
+    rows = [pws.sweep_bike(i, s) for i, s in enumerate(picked)]
+    want = pws.score_rows(rows)
+    assert got["overall"]["n"] == want["overall"]["n"] == 8
+    assert got["overall"]["w_mean_abs"] == want["overall"]["w_mean_abs"]
+    assert got["overall"]["w_bias"] == want["overall"]["w_bias"]
+    for cl, st in want["clusters"].items():
+        assert got["clusters"][cl]["w_mean_abs"] == st["w_mean_abs"]
+        assert got["clusters"][cl]["n"] == st["n"]
+    assert got["references"]["K5"] == 10.0436
+
+
+def test_committed_baseline_is_consistent():
+    from scripts.check_baselines import BASELINES
+    from scripts.sweep_with_clusters import TAG_TO_CLUSTER
+
+    base = at.load_baseline()
+    assert base["metric_version"] == at.METRIC_VERSION
+    pins = {
+        "K5": BASELINES["GSX-R 1000 K5"][1],
+        "R1": BASELINES["YZF-R1 4C8"][1],
+        "Hayabusa": BASELINES["Hayabusa Gen1"][1],
+    }
+    for k, v in pins.items():
+        assert base["references"][k] == round(v, 4)
+    assert set(base["clusters"]) <= set(TAG_TO_CLUSTER.values())
+    assert sum(c["n"] for c in base["clusters"].values()) == base["overall"]["n"]
+    hist = at.read_history()
+    assert hist, "reports/accuracy/history.jsonl is empty"
+    last = hist[-1]
+    assert last["overall"] == base["overall"]
+    assert {k: v["w_mean_abs"] for k, v in last["clusters"].items()} == {
+        k: v["w_mean_abs"] for k, v in base["clusters"].items()
+    }
+    dates = [h["date"] for h in hist]
+    assert dates == sorted(dates)

@@ -202,6 +202,7 @@ simulated times, regenerate them in the same pull request:
 | Instant-estimate model | the recipe in `artifacts/surrogate/README.md` | `tests/test_surrogate_numpy_artifact.py` |
 | Browser physics engine (Rust → wasm) | `make wasm` | `node web/scripts/engine-parity.mjs` |
 | Accuracy report and the `/validation` data | `scripts/phys_weighted_sweep.py`, then `scripts/gen_accuracy_viz_data.py` | `make audit` |
+| Tracked accuracy baseline and history | `make accuracy-update NOTE="..."` | `make accuracy`, the `Accuracy` workflow |
 
 ---
 

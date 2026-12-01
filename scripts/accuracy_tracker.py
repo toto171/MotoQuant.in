@@ -1,0 +1,471 @@
+#!/usr/bin/env python3
+"""accuracy_tracker.py -- track simulated-vs-published accuracy over time.
+
+The headline accuracy number (the weighted mean |sim ET - published ET| of
+``scripts/phys_weighted_sweep.py``, epoch rules) used to be measured by hand
+for the pull requests that meant to move it. A data or physics change that
+moved it by accident went unnoticed. This script makes the number a gate:
+
+* ``reports/accuracy/baseline.json`` holds the current accuracy, overall and
+  per class. It is committed, so every commit carries the accuracy it ships.
+* ``reports/accuracy/history.jsonl`` gains one line each time the baseline is
+  updated, so the trend is in the repository (``git log -p`` on the file
+  shows which commit moved what).
+* ``check`` re-measures and FAILS when accuracy got worse than the baseline
+  beyond the tolerances below, or when it changed in any way and the
+  baseline was not updated (so the history cannot silently skip a change).
+* ``update`` re-measures, refuses to record a regression unless one is
+  explicitly accepted with a reason, writes the baseline and appends history.
+
+The measurement is exactly the published sweep: every catalog bike in
+``ALL_KNOWN_BIKES`` simulated by ``phys_weighted_sweep.sweep_bike`` (1-ft
+rollout and first-motion runs), bound and weighted by
+``phys_weighted_sweep.scored_deltas`` (epoch binding, source weights
+instrumented 1.0 / magazine 0.7 / aggregator 0.5 / forum 0.3 / derived 0.1),
+grouped by ``sweep_with_clusters.cluster_for``. It reads the specs, not
+``motoquant.db``. With the Rust core built (``make native``) a full
+measurement takes ~10 s; the Python reference gives identical numbers in
+~5 min.
+
+Usage::
+
+    python scripts/accuracy_tracker.py check   [--out JSON] [--summary-md MD] [--require-native]
+    python scripts/accuracy_tracker.py update  --note "what changed" [--allow-regression "why"]
+    python scripts/accuracy_tracker.py history [--class CLUSTER]
+
+``make accuracy`` runs ``check``; ``make accuracy-update NOTE="..."`` runs
+``update``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import subprocess
+import sys
+import warnings
+from datetime import datetime, timezone
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+logging.getLogger("motoquant").setLevel(logging.ERROR)
+warnings.filterwarnings("ignore")
+
+BASELINE_PATH = _REPO_ROOT / "reports" / "accuracy" / "baseline.json"
+HISTORY_PATH = _REPO_ROOT / "reports" / "accuracy" / "history.jsonl"
+
+#: Bump when the measurement itself changes (binding rules, source weights,
+#: timing convention, statistics). A version change makes ``check`` ask for
+#: an update instead of comparing numbers that do not mean the same thing.
+METRIC_VERSION = 1
+METRIC = (
+    "weighted mean |sim ET - published ET| (s) over every catalog bike bound "
+    "to a published standing quarter-mile, epoch binding and source weights "
+    "(scripts/phys_weighted_sweep.py), each row timed under its own convention"
+)
+
+# ── Regression tolerances ──────────────────────────────────────────────────
+#: Overall weighted mean |ET error| may not grow by more than this (s).
+OVERALL_TOL_S = 0.001
+#: A class's weighted mean |ET error| may not grow by more than this (s).
+#: Classes are thin (2-76 rows), so the band is wider than the overall one.
+CLASS_TOL_S = 0.010
+#: Overall weighted mean |trap speed error| may not grow by more than this.
+TRAP_TOL_KMH = 0.10
+#: Two measured values closer than this are the same number (the stored
+#: figures are rounded to 4 decimals).
+SAME_EPS = 5e-5
+
+
+# ── Measurement ────────────────────────────────────────────────────────────
+def _round(x, nd=4):
+    return None if x is None else round(float(x), nd)
+
+
+def _wstats(items):
+    """Weighted |error| / bias over ``(delta, weight)`` pairs."""
+    if not items:
+        return {"n": 0, "w_sum": 0.0, "w_mean_abs": None, "w_bias": None}
+    W = sum(w for _, w in items) or 1e-9
+    return {
+        "n": len(items),
+        "w_sum": round(W, 2),
+        "w_mean_abs": round(sum(abs(d) * w for d, w in items) / W, 4),
+        "w_bias": round(sum(d * w for d, w in items) / W, 4),
+    }
+
+
+def summarize(scored, n_swept, n_failed, references, engine):
+    """Turn ``phys_weighted_sweep.scored_deltas`` rows into the tracked
+    summary (pure function; the unit tests drive it with synthetic rows)."""
+    from scripts.gen_accuracy_viz_data import CLUSTER_LABELS
+
+    by_cluster: dict = {}
+    for s in scored:
+        by_cluster.setdefault(s["cluster"], []).append(s)
+
+    def block(rows):
+        st = _wstats([(r["delta_s"], r["weight"]) for r in rows])
+        trap = [
+            (r["delta_trap_kmh"], r["weight"])
+            for r in rows
+            if r.get("delta_trap_kmh") is not None
+        ]
+        Wt = sum(w for _, w in trap) or 1e-9
+        st["trap_w_mean_abs_kmh"] = (
+            round(sum(abs(d) * w for d, w in trap) / Wt, 2) if trap else None
+        )
+        return st
+
+    overall = block(scored)
+    overall["within_0_10"] = sum(1 for s in scored if abs(s["delta_s"]) <= 0.10)
+    overall["within_0_20"] = sum(1 for s in scored if abs(s["delta_s"]) <= 0.20)
+    overall["n_timing_fallback"] = sum(1 for s in scored if s.get("fell_back"))
+    clusters = {}
+    for cl in sorted(by_cluster):
+        clusters[cl] = {"label": CLUSTER_LABELS.get(cl, cl), **block(by_cluster[cl])}
+    return {
+        "metric": METRIC,
+        "metric_version": METRIC_VERSION,
+        "engine": engine,
+        "n_bikes_swept": n_swept,
+        "n_sim_failures": n_failed,
+        "references": references,
+        "overall": overall,
+        "clusters": clusters,
+    }
+
+
+def measure(specs=None, require_native=False):
+    """Sweep ``specs`` (default: the whole catalog) and summarise."""
+    from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
+    from motoquant.engine_select import engine_class, make_engine
+    from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+    from scripts.phys_weighted_sweep import HEADLINE_RULES, scored_deltas, sweep_bike
+
+    engine = engine_class().__name__
+    if require_native and engine != "NativeEngine":
+        raise SystemExit(
+            f"--require-native: the Rust core is not in use (engine {engine}); "
+            "build it with `make native`"
+        )
+    specs = ALL_KNOWN_BIKES if specs is None else specs
+    rows = [sweep_bike(i, spec) for i, spec in enumerate(specs)]
+    n_failed = sum(1 for r in rows if r.get("error") or r.get("sim_et") is None)
+    refs = {}
+    for label, fn in [
+        ("K5", gsxr1000_k5),
+        ("R1", yzfr1_4c8),
+        ("Hayabusa", hayabusa_gen1),
+    ]:
+        r = make_engine(fn()).run(use_adaptive_dt=False, max_time=26.0)
+        refs[label] = round(float(r.time_quarter), 4)
+    scored = scored_deltas(rows, HEADLINE_RULES)
+    return summarize(scored, len(rows), n_failed, refs, engine)
+
+
+# ── Comparison ─────────────────────────────────────────────────────────────
+def _differs(a, b):
+    if a is None or b is None:
+        return a is not b
+    return abs(float(a) - float(b)) > SAME_EPS
+
+
+def compare(base, cur):
+    """Return ``(regressions, changes)``: lists of human-readable lines.
+
+    A regression is a change for the worse beyond the tolerances; a change
+    is any difference at all in a tracked figure (regressions included).
+    """
+    regressions: list[str] = []
+    changes: list[str] = []
+    if base.get("metric_version") != cur.get("metric_version"):
+        changes.append(
+            f"metric version {base.get('metric_version')} -> "
+            f"{cur.get('metric_version')}: the measurement itself changed"
+        )
+        return regressions, changes
+
+    bo, co = base["overall"], cur["overall"]
+    d = co["w_mean_abs"] - bo["w_mean_abs"]
+    if d > OVERALL_TOL_S:
+        regressions.append(
+            f"overall ET error {bo['w_mean_abs']:.4f} -> {co['w_mean_abs']:.4f} s "
+            f"(+{d:.4f} s, tolerance {OVERALL_TOL_S} s)"
+        )
+    if co["n"] < bo["n"]:
+        regressions.append(
+            f"matched runs {bo['n']} -> {co['n']}: benchmark coverage shrank"
+        )
+    if cur["n_sim_failures"] > base["n_sim_failures"]:
+        regressions.append(
+            f"bikes that fail to simulate {base['n_sim_failures']} -> "
+            f"{cur['n_sim_failures']}"
+        )
+    bt, ct = bo.get("trap_w_mean_abs_kmh"), co.get("trap_w_mean_abs_kmh")
+    if bt is not None and ct is not None and ct - bt > TRAP_TOL_KMH:
+        regressions.append(
+            f"overall trap error {bt:.2f} -> {ct:.2f} km/h "
+            f"(+{ct - bt:.2f}, tolerance {TRAP_TOL_KMH} km/h)"
+        )
+    for key in ("w_mean_abs", "w_bias", "n", "w_sum", "trap_w_mean_abs_kmh"):
+        if _differs(bo.get(key), co.get(key)):
+            changes.append(f"overall {key}: {bo.get(key)} -> {co.get(key)}")
+    for key in ("within_0_10", "within_0_20", "n_timing_fallback"):
+        if bo.get(key) != co.get(key):
+            changes.append(f"overall {key}: {bo.get(key)} -> {co.get(key)}")
+    for key in ("n_bikes_swept", "n_sim_failures"):
+        if base.get(key) != cur.get(key):
+            changes.append(f"{key}: {base.get(key)} -> {cur.get(key)}")
+
+    bc, cc = base["clusters"], cur["clusters"]
+    for cl in sorted(set(bc) | set(cc)):
+        if cl not in cc:
+            changes.append(f"class {cl} no longer exists (had {bc[cl]['n']} runs)")
+            continue
+        if cl not in bc:
+            changes.append(f"new class {cl} ({cc[cl]['n']} runs)")
+            continue
+        b, c = bc[cl], cc[cl]
+        d = c["w_mean_abs"] - b["w_mean_abs"]
+        if d > CLASS_TOL_S:
+            regressions.append(
+                f"class {cl}: ET error {b['w_mean_abs']:.4f} -> "
+                f"{c['w_mean_abs']:.4f} s (+{d:.4f} s, tolerance {CLASS_TOL_S} s)"
+            )
+        for key in ("n", "w_mean_abs", "w_bias", "w_sum"):
+            if _differs(b.get(key), c.get(key)):
+                changes.append(f"class {cl} {key}: {b.get(key)} -> {c.get(key)}")
+    return regressions, changes
+
+
+# ── Reporting ──────────────────────────────────────────────────────────────
+def _fmt(x, nd=4):
+    return "—" if x is None else f"{x:.{nd}f}"
+
+
+def table_md(base, cur):
+    """Markdown table: overall + every class, baseline vs now."""
+    lines = [
+        "| Class | Runs | Baseline error (s) | Now (s) | Change (s) | Bias now (s) |",
+        "|---|---|---|---|---|---|",
+    ]
+
+    def row(name, b, c):
+        bn = b["w_mean_abs"] if b else None
+        cn = c["w_mean_abs"] if c else None
+        ch = "—" if bn is None or cn is None else f"{cn - bn:+.4f}"
+        n = c["n"] if c else 0
+        bias = c.get("w_bias") if c else None
+        return (
+            f"| {name} | {n} | {_fmt(bn)} | {_fmt(cn)} | {ch} | "
+            f"{'—' if bias is None else f'{bias:+.4f}'} |"
+        )
+
+    lines.append(row("**All matched runs**", base["overall"], cur["overall"]))
+    names = sorted(
+        set(base["clusters"]) | set(cur["clusters"]),
+        key=lambda k: -(cur["clusters"].get(k) or base["clusters"][k])["n"],
+    )
+    for cl in names:
+        c = cur["clusters"].get(cl)
+        b = base["clusters"].get(cl)
+        label = (c or b).get("label", cl)
+        lines.append(row(f"{label} (`{cl}`)", b, c))
+    return "\n".join(lines)
+
+
+def _git_head():
+    try:
+        sha = subprocess.run(
+            ["git", "rev-parse", "--short=12", "HEAD"],
+            cwd=_REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=_REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        return sha + ("+changes" if dirty else "")
+    except Exception:
+        return None
+
+
+def history_entry(summary, note, allowed=None, measured_on=None):
+    """One history line: the summary minus its constant fields."""
+    return {
+        "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "measured_on": measured_on,
+        "note": note,
+        "regression_accepted": allowed,
+        "metric_version": summary["metric_version"],
+        "engine": summary["engine"],
+        "n_bikes_swept": summary["n_bikes_swept"],
+        "overall": summary["overall"],
+        "clusters": {
+            cl: {k: v[k] for k in ("n", "w_mean_abs", "w_bias")}
+            for cl, v in summary["clusters"].items()
+        },
+    }
+
+
+def load_baseline(path=None):
+    return json.loads(Path(path or BASELINE_PATH).read_text())
+
+
+def write_baseline(summary, path=None):
+    path = path or BASELINE_PATH
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n")
+
+
+def append_history(entry, path=None):
+    path = path or HISTORY_PATH
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a") as f:
+        f.write(json.dumps(entry, sort_keys=True) + "\n")
+
+
+def read_history(path=None):
+    p = Path(path or HISTORY_PATH)
+    if not p.exists():
+        return []
+    return [json.loads(line) for line in p.read_text().splitlines() if line.strip()]
+
+
+# ── Commands ───────────────────────────────────────────────────────────────
+def cmd_check(args):
+    cur = measure(require_native=args.require_native)
+    if args.out:
+        Path(args.out).write_text(json.dumps(cur, indent=1, sort_keys=True) + "\n")
+    base = load_baseline()
+    regressions, changes = compare(base, cur)
+    table = table_md(base, cur)
+    o = cur["overall"]
+    head = (
+        f"Accuracy: {o['w_mean_abs']:.4f} s weighted mean |ET error| over "
+        f"{o['n']} matched runs (bias {o['w_bias']:+.4f} s, baseline "
+        f"{base['overall']['w_mean_abs']:.4f} s) [{cur['engine']}]"
+    )
+    if regressions:
+        verdict = "FAIL: accuracy regressed."
+        advice = (
+            "Fix the regression, or if it is deliberate and justified, record "
+            'it: make accuracy-update NOTE="..." ALLOW_REGRESSION="why".'
+        )
+    elif changes:
+        verdict = "FAIL: accuracy changed but the committed baseline was not updated."
+        advice = (
+            'Record it: make accuracy-update NOTE="what changed", then commit '
+            "reports/accuracy/baseline.json and reports/accuracy/history.jsonl."
+        )
+    else:
+        verdict = "OK: accuracy matches the committed baseline."
+        advice = ""
+    detail = [f"- REGRESSION: {r}" for r in regressions]
+    detail += [f"- changed: {c}" for c in changes]
+    text = "\n".join([head, "", table, "", verdict, *detail, "", advice]).rstrip()
+    print(text)
+    if args.summary_md:
+        with open(args.summary_md, "a") as f:
+            f.write("## Simulation accuracy\n\n" + text + "\n")
+    return 1 if (regressions or changes) else 0
+
+
+def cmd_update(args):
+    cur = measure(require_native=args.require_native)
+    base = load_baseline() if BASELINE_PATH.exists() else None
+    if base is not None:
+        regressions, changes = compare(base, cur)
+        print(table_md(base, cur))
+        if not changes and not regressions:
+            print("Accuracy unchanged; nothing to record.")
+            return 0
+        if regressions and not args.allow_regression:
+            print("\nRefusing to record a regression:")
+            for r in regressions:
+                print(f"- {r}")
+            print(
+                'Pass --allow-regression "why" (ALLOW_REGRESSION=... in make) to accept it.'
+            )
+            return 1
+    if not args.note:
+        print('--note "what changed" is required (NOTE=... in make).')
+        return 1
+    write_baseline(cur)
+    append_history(
+        history_entry(cur, args.note, args.allow_regression, measured_on=_git_head())
+    )
+    o = cur["overall"]
+    print(
+        f"\nRecorded: {o['w_mean_abs']:.4f} s over {o['n']} runs "
+        f"(bias {o['w_bias']:+.4f} s). Commit reports/accuracy/baseline.json and "
+        "reports/accuracy/history.jsonl with the change."
+    )
+    return 0
+
+
+def cmd_history(args):
+    hist = read_history()
+    if args.cls:
+        print("| Date | Runs | Error (s) | Bias (s) | Note |\n|---|---|---|---|---|")
+        for h in hist:
+            c = h.get("clusters", {}).get(args.cls)
+            if c is None:
+                continue
+            print(
+                f"| {h['date']} | {c['n']} | {_fmt(c['w_mean_abs'])} | "
+                f"{c['w_bias']:+.4f} | {h['note']} |"
+            )
+        return 0
+    print("| Date | Runs | Error (s) | Bias (s) | Within 0.20 s | Note |")
+    print("|---|---|---|---|---|---|")
+    for h in hist:
+        o = h["overall"]
+        w20 = o.get("within_0_20")
+        print(
+            f"| {h['date']} | {o['n']} | {_fmt(o['w_mean_abs'])} | "
+            f"{o['w_bias']:+.4f} | {'—' if w20 is None else w20} | {h['note']} |"
+        )
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check", help="measure and compare with the committed baseline")
+    c.add_argument("--out", help="also write the measurement to this JSON file")
+    c.add_argument("--summary-md", help="append the report to this markdown file")
+    c.add_argument(
+        "--require-native",
+        action="store_true",
+        help="fail unless the Rust core is in use",
+    )
+    c.set_defaults(func=cmd_check)
+    u = sub.add_parser("update", help="measure, write the baseline, append history")
+    u.add_argument("--note", help="what changed (goes into the history line)")
+    u.add_argument(
+        "--allow-regression", metavar="WHY", help="accept a regression, with the reason"
+    )
+    u.add_argument("--require-native", action="store_true")
+    u.set_defaults(func=cmd_update)
+    h = sub.add_parser("history", help="print the recorded trend")
+    h.add_argument("--class", dest="cls", help="one class's trend (cluster key)")
+    h.set_defaults(func=cmd_history)
+    args = ap.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
