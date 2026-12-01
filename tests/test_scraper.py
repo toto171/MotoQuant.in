@@ -673,7 +673,7 @@ class TestImportBatch:
         call_count = [0]
         original_import = import_spec
 
-        def counting_import(db, spec, result=None, dry_run=False):
+        def counting_import(db, spec, result=None, dry_run=False, review=None):
             call_count[0] += 1
             if call_count[0] == 2:
                 return None  # simulate error on second call
