@@ -29,6 +29,7 @@ from ..models import (
     TireParams,
 )
 from .gear_ratios import lookup_gear_ratios
+from .sourced_gearing import sourced_gearing_for
 from .spec import BikeSpec, ValidationResult
 from .validator import score_spec, validate_spec
 
@@ -961,6 +962,19 @@ def _build_drivetrain_from_spec(
     primary = primary or lu_primary
     primary = primary or base.primary_ratio
 
+    # Sourced gearing (2026-12): figures read from a manufacturer document
+    # (owner's/service manual, parts catalogue, OEM spec sheet) override every
+    # other gearing input for the exact catalog bike they name. The spec's
+    # own cassette is frequently a family placeholder (Classic 350 carried a
+    # 2.917 first and a 1.92 primary against Royal Enfield's 2.615 / 2.313),
+    # so a cited document always wins. See sourced_gearing.py.
+    sourced = sourced_gearing_for(spec.manufacturer, spec.model_name, spec.year_from)
+    if sourced is not None:
+        ratios = list(sourced["ratios"])
+        primary = float(sourced["primary"])
+        front = int(sourced["front"])
+        rear = int(sourced["rear"])
+
     # July 3, 2026 sentinel fix: front/rear_sprocket == 0 is the DOCUMENTED
     # shaft/belt sentinel — NOT a missing value — so it must be merged with
     # `is None` semantics. The old `front = front or lu_front or base...`
@@ -980,6 +994,10 @@ def _build_drivetrain_from_spec(
         front = 0
         rear = 0
         final_drive_ratio = _shaft_belt_final_drive(spec)
+        if sourced is not None and sourced.get("final_ratio"):
+            # Shaft final drive from the manufacturer document (bevel ×
+            # secondary as printed); there are no teeth to carry.
+            final_drive_ratio = float(sourced["final_ratio"])
     else:
         front = front or base.front_sprocket
         rear = rear or base.rear_sprocket

@@ -486,6 +486,31 @@ _CASES = [
     (DUKE_390, 55_603, [2, 18, 214, 215, 232, 262]),
 ]
 
+# The Duke 390 case was found on the catalog gearing of the time (primary 2.2,
+# 16/45). Sourced gearing (KTM owner's manual: primary 2.667, 15/45; December
+# 2026) removes the front/rear sprocket interplay the case needs, so these
+# tests pin that drivetrain: what they check is the optimizer's swap pass on
+# real parts, not the bike's current gearing.
+_SWAP_CASE_DRIVETRAIN = {
+    DUKE_390: {
+        "primary_ratio": 2.2,
+        "gear_ratios": [3.23, 2.153, 1.571, 1.272, 1.089, 0.927],
+        "front_sprocket": 16,
+        "rear_sprocket": 45,
+        "final_drive_ratio": 2.8125,
+    },
+}
+
+
+def _swap_cfg(db, bike):
+    cfg = _cfg(db, bike)
+    pinned = _SWAP_CASE_DRIVETRAIN.get(bike)
+    if pinned:
+        cfg = copy.deepcopy(cfg)
+        for k, v in pinned.items():
+            setattr(cfg.drivetrain, k, list(v) if isinstance(v, list) else v)
+    return cfg
+
 
 def _brute_force_optimum(db, bike, budget, cands):
     """(best ET, part-id set) over every buildable subset of ``cands``: one
@@ -493,7 +518,7 @@ def _brute_force_optimum(db, bike, budget, cands):
     each scored by a full combined sim."""
     import itertools
 
-    cfg = _cfg(db, bike)
+    cfg = _swap_cfg(db, bike)
     memo = roi_mod.SimMemo()
     rows = [
         p
@@ -532,7 +557,7 @@ def _brute_force_optimum(db, bike, budget, cands):
 class TestSwapRepairRealCatalog:
     def _optimize(self, db, bike, budget, cands):
         return bo.optimize_build(
-            _cfg(db, bike),
+            _swap_cfg(db, bike),
             budget,
             _Subset(db.parts, cands),
             bike_model_id=bike,
@@ -559,7 +584,7 @@ class TestSwapRepairRealCatalog:
         from motoquant.analysis.roi import _run_et
 
         bike, budget, cands = _CASES[0]
-        cfg = _cfg(db, bike)
+        cfg = _swap_cfg(db, bike)
         res = self._optimize(db, bike, budget, cands)
         assert len(res.parts) >= 2
         joint_cfg = db.parts.apply_multiple(res.applied_part_ids, cfg)

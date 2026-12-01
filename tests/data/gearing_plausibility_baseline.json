@@ -218,8 +218,8 @@
    2
   ],
   "Bajaj|Pulsar 150|2009-2023": [
-   126.363,
-   3
+   125.773,
+   5
   ],
   "Bajaj|Pulsar 200|2007-2012": [
    127.285,
@@ -594,8 +594,8 @@
    2
   ],
   "Hero|Splendor Plus|2020-2026": [
-   103.603,
-   2
+   103.295,
+   4
   ],
   "Hero|XPulse 200T|2021-2026": [
    131.997,
@@ -614,8 +614,8 @@
    2
   ],
   "Hero|Xtreme 160R|2020-2024": [
-   128.073,
-   3
+   126.904,
+   5
   ],
   "Hero|Xtreme 200R|2018-2024": [
    133.852,
@@ -630,8 +630,8 @@
    3
   ],
   "Honda|CB 300R|2019-2024": [
-   155.614,
-   3
+   155.563,
+   6
   ],
   "Honda|CB Hornet 160R|2016-2022": [
    128.778,
@@ -678,12 +678,12 @@
    4
   ],
   "Honda|CB500F|2019-2026": [
-   180.433,
-   4
+   180.471,
+   6
   ],
   "Honda|CB500X|2019-2024": [
-   177.061,
-   4
+   176.997,
+   5
   ],
   "Honda|CB650F|2014-2018": [
    235.701,
@@ -706,8 +706,8 @@
    6
   ],
   "Honda|CBR 250R|2011-2019": [
-   163.718,
-   3
+   160.59,
+   6
   ],
   "Honda|CBR 600RR (2013-2020)|2013-2020": [
    271.747,
@@ -742,11 +742,11 @@
    3
   ],
   "Honda|CBR300R|2014-2018": [
-   168.895,
-   3
+   168.809,
+   6
   ],
   "Honda|CBR500R|2022-2026": [
-   198.883,
+   198.817,
    6
   ],
   "Honda|CBR600RR (2024-2026)|2024-2026": [
@@ -786,8 +786,8 @@
    4
   ],
   "Honda|CMX500 Rebel|2017-2026": [
-   169.872,
-   3
+   170.031,
+   5
   ],
   "Honda|CR500R|1989-2001": [
    162.993,
@@ -810,8 +810,8 @@
    3
   ],
   "Honda|Grom MSX125|2022-2026": [
-   115.218,
-   2
+   115.373,
+   5
   ],
   "Honda|H'ness CB350|2020-2025": [
    128.782,
@@ -842,8 +842,8 @@
    6
   ],
   "Honda|NX500|2024-2026": [
-   176.251,
-   4
+   176.282,
+   5
   ],
   "Honda|RC213V-S|2015-2016": [
    317.859,
@@ -1010,8 +1010,8 @@
    6
   ],
   "KTM|125 Duke|2017-2026": [
-   133.732,
-   4
+   133.656,
+   6
   ],
   "KTM|1290 Super Adventure R|2021-2026": [
    243.032,
@@ -1030,8 +1030,8 @@
    6
   ],
   "KTM|250 Adventure|2020-2026": [
-   158.329,
-   3
+   158.308,
+   5
   ],
   "KTM|250 SX|2020-2024": [
    167.225,
@@ -1046,11 +1046,11 @@
    3
   ],
   "KTM|390 Adventure|2020-2026": [
-   163.914,
-   4
+   163.903,
+   6
   ],
   "KTM|390 Duke Gen 3|2024-2026": [
-   197.862,
+   194.276,
    6
   ],
   "KTM|390 Duke|2023-2024": [
@@ -1098,35 +1098,35 @@
    6
   ],
   "KTM|Duke 200|2017-2023": [
-   149.274,
-   4
+   149.219,
+   6
   ],
   "KTM|Duke 250|2017-2023": [
-   159.204,
-   5
+   159.214,
+   6
   ],
   "KTM|Duke 390|2013-2016": [
-   170.322,
-   4
+   170.335,
+   6
   ],
   "KTM|Duke 390|2017-2023": [
-   175.647,
+   175.154,
    6
   ],
   "KTM|RC 125|2017-2026": [
-   144.327,
-   4
+   143.509,
+   6
   ],
   "KTM|RC 200|2022-2024": [
-   164.971,
-   5
+   164.446,
+   6
   ],
   "KTM|RC 390 Gen 3|2024-2026": [
    199.912,
    6
   ],
   "KTM|RC 390|2022-2024": [
-   193.443,
+   183.426,
    6
   ],
   "Kawasaki|750 H2 Mach IV|1972-1975": [
@@ -1166,8 +1166,8 @@
    6
   ],
   "Kawasaki|Ninja 300|2013-2024": [
-   187.284,
-   5
+   187.228,
+   6
   ],
   "Kawasaki|Ninja 400|2018-2024": [
    203.185,
@@ -1310,8 +1310,8 @@
    6
   ],
   "Kawasaki|Z400|2019-2026": [
-   177.111,
-   4
+   177.199,
+   6
   ],
   "Kawasaki|Z500|2024-2026": [
    189.084,
@@ -1442,20 +1442,20 @@
    5
   ],
   "Royal Enfield|Bullet 350|2023-2026": [
-   124.216,
-   3
+   124.35,
+   4
   ],
   "Royal Enfield|Bullet 500|2008-2020": [
    138.4,
    4
   ],
   "Royal Enfield|Classic 350 Halcyon|2024-2025": [
-   141.387,
+   141.554,
    5
   ],
   "Royal Enfield|Classic 350|2021-2026": [
-   124.047,
-   3
+   124.182,
+   4
   ],
   "Royal Enfield|Classic 650|2025-2026": [
    170.342,
@@ -1466,36 +1466,36 @@
    5
   ],
   "Royal Enfield|Goan Classic 350|2024-2025": [
-   141.387,
+   141.554,
    5
   ],
   "Royal Enfield|Guerrilla 450|2024-2026": [
-   164.161,
-   4
+   164.267,
+   6
   ],
   "Royal Enfield|Himalayan 411|2016-2023": [
-   133.17,
-   3
+   133.257,
+   4
   ],
   "Royal Enfield|Himalayan 450|2024-2024": [
-   159.362,
-   4
+   159.323,
+   6
   ],
   "Royal Enfield|Hunter 350|2022-2026": [
-   132.463,
-   4
+   132.533,
+   5
   ],
   "Royal Enfield|Interceptor 650|2018-2024": [
    172.876,
    5
   ],
   "Royal Enfield|Meteor 350|2020-2026": [
-   124.883,
+   124.993,
    4
   ],
   "Royal Enfield|Scram 411|2022-2026": [
-   137.7,
-   3
+   137.951,
+   5
   ],
   "Royal Enfield|Scram 440 (2025-2026)|2025-2026": [
    140.15,
@@ -1626,20 +1626,20 @@
    5
   ],
   "Suzuki|Gixxer 155|2014-2024": [
-   124.541,
-   3
+   124.493,
+   5
   ],
   "Suzuki|Gixxer 250|2019-2025": [
-   146.379,
-   3
+   146.48,
+   6
   ],
   "Suzuki|Gixxer SF 150|2019-2026": [
-   131.017,
-   3
+   131.052,
+   5
   ],
   "Suzuki|Gixxer SF 250|2019-2025": [
-   162.064,
-   4
+   162.002,
+   6
   ],
   "Suzuki|Hayabusa 25th Anniversary|2024-2024": [
    299.0,
@@ -1698,31 +1698,31 @@
    6
   ],
   "Suzuki|V-Strom SX 250|2022-2026": [
-   143.927,
-   3
+   144.033,
+   6
   ],
   "TVS|Apache RR 310|2018-2024": [
    175.967,
    3
   ],
   "TVS|Apache RTR 160 2V|2018-2026": [
-   129.387,
-   3
+   129.224,
+   5
   ],
   "TVS|Apache RTR 160 4V|2018-2024": [
-   133.408,
-   3
+   131.073,
+   5
   ],
   "TVS|Apache RTR 165 RP|2024-2026": [
    138.527,
    3
   ],
   "TVS|Apache RTR 180|2009-2024": [
-   133.528,
-   2
+   135.853,
+   5
   ],
   "TVS|Apache RTR 200 4V|2016-2024": [
-   127.358,
+   124.782,
    5
   ],
   "TVS|Apache RTR 200|2007-2015": [
@@ -1738,8 +1738,8 @@
    2
   ],
   "TVS|Raider 125|2021-2026": [
-   118.642,
-   3
+   118.121,
+   5
   ],
   "TVS|Ronin 225|2022-2025": [
    131.912,
@@ -1782,12 +1782,12 @@
    6
   ],
   "Triumph|Scrambler 400X|2023-2026": [
-   158.319,
-   4
+   158.221,
+   6
   ],
   "Triumph|Speed 400|2023-2024": [
-   168.296,
-   3
+   168.321,
+   6
   ],
   "Triumph|Speed T4|2024-2026": [
    154.761,
@@ -1898,8 +1898,8 @@
    5
   ],
   "Yamaha|FZ25|2017-2023": [
-   135.144,
-   3
+   135.13,
+   5
   ],
   "Yamaha|FZ6 Fazer|2004-2009": [
    226.256,
@@ -1910,16 +1910,16 @@
    5
   ],
   "Yamaha|FZS 25|2023-2024": [
-   152.845,
-   3
+   151.973,
+   5
   ],
   "Yamaha|MT-01|2005-2012": [
    182.52,
    5
   ],
   "Yamaha|MT-03|2020-2025": [
-   174.286,
-   3
+   174.392,
+   6
   ],
   "Yamaha|MT-07 (2025-2026)|2025-2026": [
    204.8,
@@ -1966,8 +1966,8 @@
    6
   ],
   "Yamaha|MT-25|2014-2026": [
-   172.995,
-   3
+   173.029,
+   6
   ],
   "Yamaha|RD350|1973-1975": [
    163.588,
@@ -2110,12 +2110,12 @@
    6
   ],
   "Yamaha|YZF-R25 (Indonesia)|2014-2018": [
-   181.832,
-   4
+   181.875,
+   6
   ],
   "Yamaha|YZF-R3|2015-2022": [
-   188.133,
-   4
+   188.115,
+   6
   ],
   "Yamaha|YZF-R6 (13S)|2008-2016": [
    282.901,
@@ -2260,12 +2260,6 @@
   "Bajaj|Pulsar 125 Neon|2019-2024": {
    "apk": 1.907,
    "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Bajaj|Pulsar 150|2009-2023": {
-   "apk": 1.403,
-   "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
   },
@@ -2491,12 +2485,6 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "Hero|Splendor Plus|2020-2026": {
-   "apk": 1.783,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "Hero|Xpulse 200|2019-2025": {
    "apk": 1.349,
    "gear_gap": 2,
@@ -2515,12 +2503,6 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "Hero|Xtreme 160R|2020-2024": {
-   "apk": 1.466,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
-  },
   "Hero|Xtreme 200R|2018-2024": {
    "apk": 1.575,
    "gear_gap": 2,
@@ -2538,12 +2520,6 @@
    "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
-  },
-  "Honda|CB 300R|2019-2024": {
-   "apk": 1.691,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
   },
   "Honda|CB Hornet 160R|2016-2022": {
    "apk": 1.79,
@@ -2581,24 +2557,6 @@
    "criteria": "b",
    "bucket": "generic-primary"
   },
-  "Honda|CB500F|2019-2026": {
-   "apk": 1.198,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "generic-primary"
-  },
-  "Honda|CB500X|2019-2024": {
-   "apk": 1.221,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "generic-primary"
-  },
-  "Honda|CBR 250R|2011-2019": {
-   "apk": 1.341,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
-  },
   "Honda|CBR150R (Indonesia)|2021-2026": {
    "apk": 1.677,
    "gear_gap": 3,
@@ -2611,12 +2569,6 @@
    "criteria": "ab",
    "bucket": "tier1-unverified"
   },
-  "Honda|CBR300R|2014-2018": {
-   "apk": 1.365,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "Honda|CL250|2023-2026": {
    "apk": 1.548,
    "gear_gap": 3,
@@ -2627,12 +2579,6 @@
    "apk": 1.187,
    "gear_gap": 2,
    "criteria": "b",
-   "bucket": "generic-primary"
-  },
-  "Honda|CMX500 Rebel|2017-2026": {
-   "apk": 1.287,
-   "gear_gap": 3,
-   "criteria": "ab",
    "bucket": "generic-primary"
   },
   "Honda|CRF1100L Africa Twin|2020-2026": {
@@ -2649,12 +2595,6 @@
   },
   "Honda|CRF300L Rally|2021-2026": {
    "apk": 1.43,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Honda|Grom MSX125|2022-2026": {
-   "apk": 1.723,
    "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2681,12 +2621,6 @@
    "apk": 1.414,
    "gear_gap": 3,
    "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Honda|NX500|2024-2026": {
-   "apk": 1.179,
-   "gear_gap": 2,
-   "criteria": "b",
    "bucket": "generic-primary"
   },
   "Honda|RS150R (Malaysia)|2017-2026": {
@@ -2773,52 +2707,16 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "KTM|125 Duke|2017-2026": {
-   "apk": 1.239,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "generic-primary"
-  },
   "KTM|1290 Super Adventure R|2021-2026": {
    "apk": 1.292,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "tall-by-design"
   },
-  "KTM|250 Adventure|2020-2026": {
-   "apk": 1.47,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "KTM|390 Adventure SW|2024-2025": {
    "apk": 1.666,
    "gear_gap": 3,
    "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "KTM|390 Adventure|2020-2026": {
-   "apk": 1.308,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "KTM|Duke 200|2017-2023": {
-   "apk": 1.241,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "tier1-unverified"
-  },
-  "KTM|Duke 390|2013-2016": {
-   "apk": 1.271,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "KTM|RC 125|2017-2026": {
-   "apk": 1.121,
-   "gear_gap": 2,
-   "criteria": "b",
    "bucket": "generic-primary"
   },
   "Kawasaki|KLX 230|2020-2026": {
@@ -2857,12 +2755,6 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "Kawasaki|Z400|2019-2026": {
-   "apk": 1.131,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "generic-primary"
-  },
   "MV Agusta|Superveloce 1000 Serie Oro|2025-2025": {
    "apk": 1.373,
    "gear_gap": 2,
@@ -2883,42 +2775,6 @@
   },
   "QJ Motor|SRK 400|2022-2026": {
    "apk": 1.111,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "generic-primary"
-  },
-  "Royal Enfield|Bullet 350|2023-2026": {
-   "apk": 1.261,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Royal Enfield|Classic 350|2021-2026": {
-   "apk": 1.262,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Royal Enfield|Guerrilla 450|2024-2026": {
-   "apk": 1.415,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Royal Enfield|Himalayan 411|2016-2023": {
-   "apk": 1.265,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Royal Enfield|Himalayan 450|2024-2024": {
-   "apk": 1.354,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
-  },
-  "Royal Enfield|Scram 411|2022-2026": {
-   "apk": 1.223,
    "gear_gap": 2,
    "criteria": "b",
    "bucket": "generic-primary"
@@ -2953,30 +2809,6 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "Suzuki|Gixxer 155|2014-2024": {
-   "apk": 1.338,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Suzuki|Gixxer 250|2019-2025": {
-   "apk": 1.317,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Suzuki|Gixxer SF 150|2019-2026": {
-   "apk": 1.238,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "generic-primary"
-  },
-  "Suzuki|Gixxer SF 250|2019-2025": {
-   "apk": 1.158,
-   "gear_gap": 2,
-   "criteria": "b",
-   "bucket": "generic-primary"
-  },
   "Suzuki|Intruder 250|2018-2022": {
    "apk": 1.303,
    "gear_gap": 3,
@@ -3001,39 +2833,15 @@
    "criteria": "ab",
    "bucket": "tall-by-design"
   },
-  "Suzuki|V-Strom SX 250|2022-2026": {
-   "apk": 1.37,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "TVS|Apache RR 310|2018-2024": {
    "apk": 1.697,
    "gear_gap": 3,
    "criteria": "ab",
    "bucket": "tier1-unverified"
   },
-  "TVS|Apache RTR 160 2V|2018-2026": {
-   "apk": 1.376,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
-  },
-  "TVS|Apache RTR 160 4V|2018-2024": {
-   "apk": 1.504,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
-  },
   "TVS|Apache RTR 165 RP|2024-2026": {
    "apk": 1.57,
    "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "TVS|Apache RTR 180|2009-2024": {
-   "apk": 1.639,
-   "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
   },
@@ -3055,12 +2863,6 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "TVS|Raider 125|2021-2026": {
-   "apk": 1.57,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "TVS|Ronin 225|2022-2025": {
    "apk": 1.225,
    "gear_gap": 2,
@@ -3072,18 +2874,6 @@
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
-  },
-  "Triumph|Scrambler 400X|2023-2026": {
-   "apk": 1.262,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Triumph|Speed 400|2023-2024": {
-   "apk": 1.475,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
   },
   "Triumph|Speed T4|2024-2026": {
    "apk": 1.301,
@@ -3133,38 +2923,14 @@
    "criteria": "ab",
    "bucket": "tier1-unverified"
   },
-  "Yamaha|FZ25|2017-2023": {
-   "apk": 1.311,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "Yamaha|FZ6 Fazer|2004-2009": {
    "apk": 1.093,
    "gear_gap": 2,
    "criteria": "b",
    "bucket": "generic-primary"
   },
-  "Yamaha|FZS 25|2023-2024": {
-   "apk": 1.265,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Yamaha|MT-03|2020-2025": {
-   "apk": 1.392,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "Yamaha|MT-125|2020-2026": {
    "apk": 1.569,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Yamaha|MT-25|2014-2026": {
-   "apk": 1.334,
    "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -3213,18 +2979,6 @@
   },
   "Yamaha|Y15ZR V2 (Malaysia)|2021-2026": {
    "apk": 1.316,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Yamaha|YZF-R25 (Indonesia)|2014-2018": {
-   "apk": 1.291,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Yamaha|YZF-R3|2015-2022": {
-   "apk": 1.255,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"

@@ -151,7 +151,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Current state across 263 matched benchmarks (1 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is essentially zero (−0.011 s), so the simulator is not systematically optimistic or pessimistic. Across the ten cleanest validated runs the mean absolute error is ±0.005 s, and 139 of the 263 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.145 s weighted |Δ| for 600–1000 cc fours and triples, 0.165 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (most Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips).',
+    text: 'Current state across 263 matched benchmarks (1 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is small (−0.040 s, slightly quick while real manual gearing is phased in ahead of a class retune). Across the ten cleanest validated runs the mean absolute error is ±0.005 s, and 136 of the 263 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.145 s weighted |Δ| for 600–1000 cc fours and triples, 0.165 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (most Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips).',
   },
   {
     type: 'h2',

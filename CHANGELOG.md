@@ -9,6 +9,25 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — real gearing from manufacturer documents, batch 1 (2026-12-01)
+- New `motoquant/scraper/sourced_gearing.py`: gearing read from owner's and
+  service manuals, spec sheets and press releases, each entry citing its
+  document. It overrides the spec's own cassette and the lookup tables in
+  `importer._build_drivetrain_from_spec`; `tests/test_sourced_gearing.py`
+  guards it.
+- Batch 1 applies the 53 small and mid bikes researched in November (KTM
+  125–390, Honda 250–500, Royal Enfield 350/411/450, TVS, Hero, Yamaha
+  R3/R25/FZ25, Suzuki Gixxer, Kawasaki Z400/Ninja 300, Triumph 400s, Bajaj
+  Pulsar 150). Weighted ET error 0.2362 → 0.2425 s: the 200–300 cc class
+  knobs were fitted to gearing far too tall, so the class now runs quick.
+  By the owner's decision the dip is accepted and the class retune waits
+  until all sourced gearing is in. The gearing plausibility gate clears 41
+  bikes (181 → 140 flagged). Surrogate v2.10. Write-up:
+  `reports/gearing_sourcing_2026_12.md`.
+- Fix: `find_best_build`'s joint gearing re-choice could add a sprocket whose
+  own gain is under the noise floor (`min_delta_et_ms`) on a 0.1 ms joint
+  improvement; its pool now carries the same noise floor as the knapsack.
+
 ### Changed — "other" class split by bike type (2026-12-01)
 - The catch-all `other` physics class is split into `adventure`,
   `touring`, `cruiser_700_1300`, `big_road_1100p` and `commuter_sub150`

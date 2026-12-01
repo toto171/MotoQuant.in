@@ -19,9 +19,9 @@
   "commuter-sub150": {
    "label": "Commuter (under 150cc)",
    "n": 1,
-   "trap_w_mean_abs_kmh": 9.77,
-   "w_bias": 0.9339,
-   "w_mean_abs": 0.9339,
+   "trap_w_mean_abs_kmh": 10.84,
+   "w_bias": -0.8811,
+   "w_mean_abs": 0.8811,
    "w_sum": 0.3
   },
   "cruiser-1300+": {
@@ -43,17 +43,17 @@
   "entry-150-200": {
    "label": "Entry (150-200cc)",
    "n": 13,
-   "trap_w_mean_abs_kmh": 3.99,
-   "w_bias": -0.1702,
-   "w_mean_abs": 0.6502,
+   "trap_w_mean_abs_kmh": 3.84,
+   "w_bias": -0.1995,
+   "w_mean_abs": 0.6704,
    "w_sum": 7.6
   },
   "entry-200-300": {
    "label": "Entry (200-300cc)",
    "n": 14,
-   "trap_w_mean_abs_kmh": 5.49,
-   "w_bias": 0.2522,
-   "w_mean_abs": 0.3118,
+   "trap_w_mean_abs_kmh": 5.41,
+   "w_bias": -0.2161,
+   "w_mean_abs": 0.5227,
    "w_sum": 7.2
   },
   "litre-sport-195+": {
@@ -75,9 +75,9 @@
   "mid-twin-300-500": {
    "label": "Mid twins (300-500cc)",
    "n": 8,
-   "trap_w_mean_abs_kmh": 5.41,
-   "w_bias": 0.0934,
-   "w_mean_abs": 0.2595,
+   "trap_w_mean_abs_kmh": 5.44,
+   "w_bias": -0.1239,
+   "w_mean_abs": 0.2037,
    "w_sum": 4.7
   },
   "mid-twin-500-700": {
@@ -91,9 +91,9 @@
   "single-300-500": {
    "label": "Singles (300-500cc)",
    "n": 17,
-   "trap_w_mean_abs_kmh": 3.38,
-   "w_bias": -0.2654,
-   "w_mean_abs": 0.6195,
+   "trap_w_mean_abs_kmh": 3.28,
+   "w_bias": -0.2917,
+   "w_mean_abs": 0.5823,
    "w_sum": 6.8
   },
   "small-i4-screamer": {
@@ -137,12 +137,12 @@
  "overall": {
   "n": 263,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 6.07,
-  "w_bias": -0.0109,
-  "w_mean_abs": 0.2362,
+  "trap_w_mean_abs_kmh": 6.06,
+  "w_bias": -0.0401,
+  "w_mean_abs": 0.2425,
   "w_sum": 182.8,
   "within_0_10": 78,
-  "within_0_20": 139
+  "within_0_20": 136
  },
  "references": {
   "Hayabusa": 10.11,

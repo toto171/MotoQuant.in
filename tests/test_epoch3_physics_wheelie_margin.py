@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import dataclasses
 import statistics
+from unittest import mock
 
 import pytest
 
@@ -25,6 +26,7 @@ from motoquant import category_profiles as cp
 from motoquant.constants import SIXTY_FOOT_M, G
 from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 from motoquant.physics import MotoQuantEngine
+from motoquant.scraper import importer
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 
@@ -109,8 +111,14 @@ def _cfg(key: str, round2_data: bool = False):
     if key in refs:
         return refs[key]()
     spec = _spec(key)
-    if round2_data and key in R2_SPEC_DATA:
-        spec = dataclasses.replace(spec, **R2_SPEC_DATA[key])
+    if round2_data:
+        if key in R2_SPEC_DATA:
+            spec = dataclasses.replace(spec, **R2_SPEC_DATA[key])
+        # Round 2 ran on the gearing the catalog carried then. Sourced
+        # gearing (December 2026) overrides it for some of these bikes, so
+        # the bit-identity check builds them without it.
+        with mock.patch.object(importer, "sourced_gearing_for", lambda *a: None):
+            return spec_to_bike_config(spec)
     return spec_to_bike_config(spec)
 
 
