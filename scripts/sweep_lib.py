@@ -143,9 +143,11 @@ SAME_PLATFORM_FALLBACKS: dict[tuple[str, str], frozenset] = {
     ("aprilia", "rs 660 extrema"): frozenset({("rs 660", 2021)}),
     # Z H2 SE = Z H2 with Showa Skyhook + Brembo Stylema (same 998 cc SC).
     ("kawasaki", "z h2 se"): frozenset({("z h2", 2020)}),
-    # The 25th Anniversary is a Gen3 (2021+) Hayabusa — borrow the 2021 Gen3
-    # row, NOT the 2008 Gen2 row the legacy first-entry fallback picked.
-    ("suzuki", "hayabusa 25th anniversary"): frozenset({("hayabusa", 2021)}),
+    # The 25th Anniversary is a Gen3 (2021+) Hayabusa. It borrowed the 2021
+    # Gen3 row until 2026-12-02, when that row was removed (it cited a
+    # "Sport Rider 2021" test that does not exist). Add the entry back when a
+    # measured Gen3 test is in the corpus; it must not fall to the 2008 Gen2
+    # row.
     # Halcyon is a Classic 350 trim; the Goan is the Classic-350-based bobber
     # (same J-series 349 cc + frame). The bound row is DERIVED (w 0.1).
     ("royal enfield", "classic 350 halcyon"): frozenset({("classic 350", 2021)}),

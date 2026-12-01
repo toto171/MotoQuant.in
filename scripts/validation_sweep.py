@@ -86,7 +86,11 @@ warnings.filterwarnings("ignore")
 BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # Hayabusa family
     ("Suzuki", "Hayabusa", 2008, 9.85, 250, "Cycle World 2008"),
-    ("Suzuki", "Hayabusa", 2021, 9.75, 248, "Sport Rider 2021"),
+    # 2026-12-02: the third-generation Hayabusa row ("Sport Rider 2021",
+    # 9.75 @ 248) was removed. Sport Rider stopped publishing in 2017 and no
+    # test with these figures could be found. The 2021 bike has no benchmark
+    # until a measured test is read (Cycle World, 8 June 2021, "2022 Suzuki
+    # Hayabusa First Track and Performance Test", is the one to read).
     # Kawasaki ZX / H2
     ("Kawasaki", "Ninja ZX-14R", 2012, 9.47, 246, "Cycle World 2012"),
     ("Kawasaki", "ZZR1400", 2006, 9.90, 242, "MCN 2006"),
@@ -111,11 +115,47 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     ),
     ("Kawasaki", "Z H2", 2020, 9.95, 240, "Cycle World 2020"),
     # GSX-R 1000 family
-    ("Suzuki", "GSX-R 1000", 2007, 10.00, 239, "Sport Rider 2007"),
-    ("Suzuki", "GSX-R 1000", 2009, 10.00, 239, "Sport Rider 2009"),
+    # ACCURACY 2026-12-02: every row that cited a bare "Sport Rider YYYY" was
+    # checked against the Sport Rider archive
+    # (cycleworld.com/sport-rider/tech/sportbike-performance-numbers/), read
+    # twice independently. The old rows were rounded approximations, not the
+    # published tests (GSX-R 1000 2007 carried 10.00 @ 239; the 7/07 test is
+    # 9.741 @ 149.31 mph). Each row below now carries the archive's time and
+    # speed for the issue named in its label. See
+    # reports/benchmark_source_check_2026_12.md.
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2007,
+        9.741,
+        240.3,
+        "Sport Rider 7/07 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2009,
+        9.77,
+        238.2,
+        "Sport Rider 8/09 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     ("Suzuki", "GSX-R 1000", 2017, 9.95, 240, "Cycle World 2017"),
-    ("Suzuki", "GSX-R 1000", 2003, 10.10, 236, "Sport Rider 2003"),
-    ("Suzuki", "GSX-R 1000", 2001, 10.20, 235, "Sport Rider 2001"),
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2003,
+        10.09,
+        227.6,
+        "Sport Rider 8/03 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2001,
+        10.10,
+        228.0,
+        "Sport Rider 6/01 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     # GSX-R 750 K5/K6 — Cycle World 2005 Open Sportbike Shootout, timing-strip
     ("Suzuki", "GSX-R750 K5", 2005, 10.43, 216, "Cycle World 2005 (timing-strip)"),
     # BMW
@@ -131,30 +171,101 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # rows added (previously the 2004 figure shadowed all early gens —
     # flagged in CLAUDE.md Apr 27). 2011 aligned 10.10/240 -> archive
     # 10.08 @ 146.1 mph (7/11).
-    ("Kawasaki", "Ninja ZX-10R", 2004, 9.92, 237.2, "Sport Rider 6/04 (archive)"),
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2004,
+        9.92,
+        237.2,
+        "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     # July 6, 2026 dedup: the bare 2006/2008 Ninja ZX-10R rows that lived here
     # duplicated the fully-documented C1/C2 rows added 2026-06-11 further down
     # (identical values; these earlier copies shadowed nothing but double-
     # counted the key). Removed; see the documented rows for provenance.
-    ("Kawasaki", "Ninja ZX-10R", 2011, 10.08, 235.1, "Sport Rider 7/11 (archive)"),
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2011,
+        10.08,
+        235.1,
+        "Sport Rider 7/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     ("Kawasaki", "Ninja ZX-10R", 2021, 10.00, 241, "Cycle World 2021"),
-    # ZX-6R 636 second-gen — Sport Rider 2009 Middleweight Shootout, timing-strip
-    ("Kawasaki", "Ninja ZX-6R", 2009, 10.69, 211, "Sport Rider 2009 (timing-strip)"),
+    # ZX-6R (2009). The archive's 6/09 test is 10.57 @ 131.9 mph; the row
+    # carried 10.69 @ 211 before 2026-12-02.
+    (
+        "Kawasaki",
+        "Ninja ZX-6R",
+        2009,
+        10.57,
+        212.3,
+        "Sport Rider 6/09 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     # CBR1000RR family
-    ("Honda", "CBR1000RR", 2008, 10.20, 238, "Sport Rider 2008"),
+    (
+        "Honda",
+        "CBR1000RR",
+        2008,
+        9.73,
+        237.9,
+        "Sport Rider 6/08 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     ("Honda", "CBR1000RR-R", 2020, 9.95, 240, "Cycle World 2020"),
-    ("Honda", "CBR 1000RR Fireblade SP", 2017, 10.10, 238, "Sport Rider 2017"),
-    ("Honda", "CBR 1000RR Fireblade", 2004, 10.30, 234, "Sport Rider 2004"),
+    # 2026-12-02: the old row cited "Sport Rider 2017" (10.10 @ 238); the
+    # archive has no 2017 Fireblade test. Replaced by MotoStatz's own run on
+    # the 2017 CBR1000RR (same engine as the SP), read twice. The page gives
+    # two times for one run: 10.17 s in the text and 10.09 s in its table,
+    # both at 151 mph. The text figure is used, at aggregator weight.
+    # https://motostatz.com/17-19-honda-cbr1000rr-0-60-and-0-100-acceleration/
+    (
+        "Honda",
+        "CBR 1000RR Fireblade SP",
+        2017,
+        10.17,
+        243.0,
+        "MotoStatz 2017 CBR1000RR (10.17 @ 151 mph in the text; the page's table says 10.09)",
+    ),
+    (
+        "Honda",
+        "CBR 1000RR Fireblade",
+        2004,
+        10.16,
+        228.7,
+        "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     # Ducati
     ("Ducati", "Panigale V4", 2018, 10.00, 240, "Cycle World 2018"),
     ("Ducati", "Panigale V4R", 2019, 10.05, 238, "Cycle World 2019"),
     ("Ducati", "1199 Panigale", 2012, 9.91, 235, "Motorcycle Consumer News 2012"),
-    ("Ducati", "1299 Panigale", 2015, 9.95, 238, "Sport Rider 2015"),
+    # The archive's only 1299 test is the Panigale S of 9/15.
+    (
+        "Ducati",
+        "1299 Panigale",
+        2015,
+        10.36,
+        239.5,
+        "Sport Rider 9/15 1299 Panigale S (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     ("Ducati", "1098", 2007, 10.40, 230, "Cycle World 2007"),
     ("Ducati", "Streetfighter V4", 2020, 10.10, 235, "Cycle World 2020"),
     # Yamaha R1 family
-    ("Yamaha", "YZF-R1", 2004, 10.30, 238, "Sport Rider 2004"),
-    ("Yamaha", "YZF-R1", 2009, 10.20, 240, "Sport Rider 2009"),
+    (
+        "Yamaha",
+        "YZF-R1",
+        2004,
+        9.93,
+        237.2,
+        "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
+    (
+        "Yamaha",
+        "YZF-R1",
+        2009,
+        9.82,
+        232.1,
+        "Sport Rider 7/09 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     ("Yamaha", "YZF-R1", 2015, 10.10, 242, "Cycle World 2015"),
     ("Yamaha", "YZF-R1M", 2015, 10.05, 243, "Cycle World 2015"),
     ("Yamaha", "VMAX 1700", 2009, 10.30, 217, "Cycle World 2009"),
@@ -162,10 +273,37 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # MT-09 third-gen (890cc CP3) — Cycle World 2021 road test, timing-strip
     ("Yamaha", "MT-09", 2021, 10.95, 204, "Cycle World 2021 (timing-strip)"),
     # Various
-    ("Kawasaki", "Ninja ZX-9R", 2000, 10.50, 230, "Sport Rider 2000"),
-    ("Suzuki", "TL1000R", 1998, 10.50, 231, "Cycle World 1998"),
+    (
+        "Kawasaki",
+        "Ninja ZX-9R",
+        2000,
+        10.06,
+        223.6,
+        "Sport Rider 4/00 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
+    # TL1000R: the old "Cycle World 1998" row (10.50 @ 231) could not be
+    # traced and its finish-line speed was flagged by the benchmark review.
+    # Replaced 2026-12-02 by the archive's 12/98 test, 10.75 @ 130.21 mph.
+    (
+        "Suzuki",
+        "TL1000R",
+        1998,
+        10.75,
+        209.6,
+        "Sport Rider 12/98 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     ("Aprilia", "RSV4 Factory", 2021, 10.05, 238, "Cycle World 2021"),
-    ("Aprilia", "RSV4 1000", 2009, 10.40, 230, "Sport Rider 2009"),
+    # RSV4: the archive has no 2009 test. The old row (10.40 @ 230) paired
+    # the RSV4 R's time with the RSV4 Factory's speed. This is the RSV4 R
+    # test of 6/10, 10.38 @ 140.1 mph (the Factory of 4/10 ran 10.01 @ 143.22).
+    (
+        "Aprilia",
+        "RSV4 1000",
+        2009,
+        10.38,
+        225.5,
+        "Sport Rider 6/10 RSV4 R (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     ("KTM", "1290 Super Duke R", 2022, 10.15, 230, "Cycle World 2022"),
     # Rocket 3 R 2020 — trap-speed transcription fixed 2026-05-31 (urgent inbox
     # item). Cycle World "Rickey Gadson and the Triumph Rocket 3 R" feature
@@ -450,15 +588,16 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # Suzuki GSX-S1000 (999 cc I4 naked, 2021-2024) — Sport Rider's published
     # sportbike-performance-numbers table at cycleworld.com/sport-rider/tech/
     # sportbike-performance-numbers (Sport Rider's timing-strip results for
-    # the GSX-S1000 naked: 10.6s @ 214 km/h / 133 mph). Same Sport Rider
-    # source bar as the GSX-R 1000 K7/K9/L7 entries above.
+    # the faired GSX-S1000F of 1/16: 10.64 @ 132.68 mph, 213.5 km/h; the
+    # row carried a rounded 10.60 @ 214 before 2026-12-02). Same engine and
+    # chassis as the naked.
     (
         "Suzuki",
         "GSX-S1000",
         2022,
-        10.60,
-        214,
-        "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip)",
+        10.64,
+        213.5,
+        "Sport Rider 1/16 GSX-S1000F (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
     # Triumph Street Triple 765 RS (765 cc triple, 2020-2024) — MotoStatz
     # Dragy instrumented: 10.79s @ 132 mph (212 km/h). MotoStatz is the same
@@ -864,12 +1003,9 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # (~220 km/h). Article explicitly names the device: "The best
     # quarter-mile time via our Dragy 10.62 @ 137 mph." Stock 2003 F-gen
     # confirmed. Catalog entry KAWASAKI_NINJA_ZX9R covers 2000-2003.
-    # NOTE: The existing Sport Rider 2000 benchmark for the same catalog
-    # entry (10.50s @ 230 km/h) has a suspect trap-vs-ET combination — a
-    # 10.50 ET should trap ~135 mph (217 km/h) for a 143 hp middleweight,
-    # not 143 mph (230 km/h). The MotoStatz 10.62 @ 137 mph figure is more
-    # internally consistent and may indicate the SR-2000 trap figure was a
-    # transcription error from the original 'Sport Rider 2000' source.
+    # NOTE: the "Sport Rider 2000" row for the same catalog entry carried
+    # 10.50s @ 230 km/h until 2026-12-02; the archive's 4/00 test is
+    # 10.06 @ 138.96 mph and the row now carries it.
     # Adding the 2003 data point as a parallel reference; the matcher in
     # validation_sweep.py::run_sweep will continue to bind the existing
     # 2000 entry first (sequential iteration + first-year-match wins).
@@ -1655,13 +1791,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # tourer fits the 11.0-11.5 sport-touring band (B-King-class chassis
     # weight, more conservative final drive than ZX-10R). First-gen
     # Z1000-platform-based, pre-2014 refresh that bumped power slightly.
+    # 2026-12-02: the row had been changed to an "MCN 2011" time of 10.40 s
+    # that kept this test's finish-line speed, so its time and speed came
+    # from two different runs (the benchmark review flagged it). The MCN
+    # figure could not be traced. Restored to the one test that was read:
+    # Sport Rider 4/11 and 8/11, 11.30 @ 123.46 mph. Sport Rider's two
+    # later Ninja 1000 tests agree with it (12/14: 11.24 @ 126.37;
+    # 1/16: 11.00 @ 127.58).
     (
         "Kawasaki",
         "Ninja 1000",
         2011,
-        10.40,
-        199,
-        "MCN 2011 (Bruce Dunn instrumented; the old SR 11.30 row is contradicted by the 25lb-heavier 2010 Z1000 at 10.55 and the 2022 1000SX Dragy 10.81)",
+        11.30,
+        198.7,
+        "Sport Rider 4/11 (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
     # Yamaha FZ6 '04 → catalog FZ6 Fazer covers 2004-2009. CW timing
     # strip: 11.53s @ 117.4 mph (~188.9 km/h). 600 cc detuned R6 mill,
@@ -3030,15 +3173,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "FastestLaps/zeroto60 (11.56s @ 114.1mph, 0-60 3.61s)",
     ),
     # Suzuki GSX-S1000GT (999cc I4 sport-tourer, 2022-2026) — DERIVED-platform.
-    # The GSX-S1000 naked (10.60 @ 214 Sport Rider, in list) shares the 150hp
-    # I4; the GT is the faired sport-tourer (similar weight) so ~10.6s.
+    # The GSX-S1000F (10.64 @ 213.5 Sport Rider 1/16, in list) shares the
+    # 150hp I4; the GT is the faired sport-tourer (similar weight).
     (
         "Suzuki",
         "GSX-S1000GT",
         2022,
-        10.60,
-        214,
-        "GSX-S1000 platform 10.6s (Sport Rider); GT sport-tourer, 150hp I4",
+        10.64,
+        213.5,
+        "GSX-S1000 platform 10.64s (Sport Rider 1/16); GT sport-tourer, 150hp I4",
     ),
     # KTM 790 Adventure (799cc parallel-twin ADV, 2019-2022) — DERIVED (0.1).
     # The 790 Duke ran 11.01s @ 124 mph on MotoStatz; the Adventure shares the

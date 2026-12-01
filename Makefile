@@ -13,7 +13,7 @@ FAST_TESTS := tests/test_validation.py tests/test_scraper.py \
               tests/test_two_stroke.py tests/test_compatibility.py \
               tests/test_submodel_kaizen.py tests/test_category_dispatch.py \
               tests/test_docs_truth_2026_11.py tests/test_intake_review.py \
-              tests/test_benchmark_review.py
+              tests/test_benchmark_review.py tests/test_benchmark_sources.py
 
 .DEFAULT_GOAL := help
 

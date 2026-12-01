@@ -12,7 +12,7 @@ were done long before they were removed from here.
 ## Where the project stands
 
 MotoQuant is free and open source under Apache-2.0. The engine is checked
-against 249 published tests (240 matches to catalog bikes), the site is live
+against 248 published tests (238 matches to catalog bikes), the site is live
 at motoquant.in, and the test suite is large. Code is no longer the main
 limit. In order, the limits are:
 

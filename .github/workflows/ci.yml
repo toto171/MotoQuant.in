@@ -128,7 +128,7 @@ jobs:
           tests/test_submodel_kaizen.py tests/test_category_dispatch.py
           tests/test_physics_invariants.py tests/test_regression_snapshot.py
           tests/test_docs_truth_2026_11.py tests/test_intake_review.py
-          tests/test_benchmark_review.py
+          tests/test_benchmark_review.py tests/test_benchmark_sources.py
           -q --maxfail=5
 
       - name: Run pytest (full suite + coverage — main pushes)

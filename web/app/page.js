@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "249 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "248 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -62,26 +62,26 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: 0.0250, mae: 0.1332, n: 28 },
-  { name: 'Sport bikes, 600–1000 cc', bias: 0.0142, mae: 0.1563, n: 76 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0238, mae: 0.1803, n: 42 },
-  { name: 'All bikes, weighted overall', bias: 0.0085, mae: 0.2129, n: 240 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: 0.0263, mae: 0.1329, n: 28 },
+  { name: 'Sport bikes, 600–1000 cc', bias: 0.0382, mae: 0.1906, n: 75 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0417, mae: 0.1893, n: 42 },
+  { name: 'All bikes, weighted overall', bias: 0.0112, mae: 0.2272, n: 238 },
 ];
 
 // MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.009 s; DERIVED estimates
+// differences among non-derived benchmarks, mean ±0.011 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
   { rank: 1,  name: 'Yamaha YZF-R6',             year: 2006, cc: '599 cc',  target: 10.854, sim: 10.8567, delta:  0.003, source: 'Sport Rider (timing strip)' },
-  { rank: 2,  name: 'Yamaha YZF-R1',             year: 2009, cc: '998 cc',  target: 10.20, sim: 10.2028, delta:  0.003, source: 'Sport Rider 2009' },
-  { rank: 3,  name: 'Kawasaki Ninja ZX-10RR',    year: 2021, cc: '998 cc',  target: 9.95,  sim: 9.9549, delta:  0.005, source: 'MotoStatz (Dragy)' },
-  { rank: 4,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5363, delta:  0.006, source: 'Cycle World 2004' },
-  { rank: 5,  name: 'Kawasaki Z900',             year: 2020, cc: '948 cc',  target: 10.95, sim: 10.9573, delta:  0.007, source: 'Cycle World 2017' },
-  { rank: 6,  name: 'Ducati Streetfighter V4',   year: 2020, cc: '1103 cc', target: 10.10, sim: 10.1106, delta:  0.011, source: 'Cycle World 2020' },
-  { rank: 7,  name: 'Ducati Streetfighter V4S',  year: 2024, cc: '1103 cc', target: 10.20, sim: 10.1867, delta: -0.013, source: 'MotoStatz (Dragy)' },
-  { rank: 8,  name: 'Bajaj Pulsar NS200',        year: 2012, cc: '199 cc',  target: 17.30, sim: 17.2855, delta: -0.015, source: 'Otomotif (Racelogic)' },
-  { rank: 9,  name: 'Honda CBR1100XX Blackbird', year: 1997, cc: '1137 cc', target: 10.27, sim: 10.2846, delta:  0.015, source: 'Cycle World 1997' },
-  { rank: 10, name: 'Kawasaki ZX-9R Ninja',      year: 1994, cc: '899 cc',  target: 10.65, sim: 10.6345, delta: -0.015, source: 'Cycle World, May 1994' },
+  { rank: 2,  name: 'Kawasaki Ninja ZX-10RR',    year: 2021, cc: '998 cc',  target: 9.95,  sim: 9.9549, delta:  0.005, source: 'MotoStatz (Dragy)' },
+  { rank: 3,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5363, delta:  0.006, source: 'Cycle World 2004' },
+  { rank: 4,  name: 'Kawasaki Z900',             year: 2020, cc: '948 cc',  target: 10.95, sim: 10.9573, delta:  0.007, source: 'Cycle World 2017' },
+  { rank: 5,  name: 'Ducati Streetfighter V4',   year: 2020, cc: '1103 cc', target: 10.10, sim: 10.1106, delta:  0.011, source: 'Cycle World 2020' },
+  { rank: 6,  name: 'Ducati Streetfighter V4S',  year: 2024, cc: '1103 cc', target: 10.20, sim: 10.1867, delta: -0.013, source: 'MotoStatz (Dragy)' },
+  { rank: 7,  name: 'Bajaj Pulsar NS200',        year: 2012, cc: '199 cc',  target: 17.30, sim: 17.2855, delta: -0.015, source: 'Otomotif (Racelogic)' },
+  { rank: 8,  name: 'Honda CBR1100XX Blackbird', year: 1997, cc: '1137 cc', target: 10.27, sim: 10.2846, delta:  0.015, source: 'Cycle World 1997' },
+  { rank: 9,  name: 'Kawasaki ZX-9R Ninja',      year: 1994, cc: '899 cc',  target: 10.65, sim: 10.6345, delta: -0.015, source: 'Cycle World, May 1994' },
+  { rank: 10, name: 'Yamaha XSR700',             year: 2018, cc: '689 cc',  target: 12.22, sim: 12.2041, delta: -0.016, source: 'MotoStatz (Dragy)' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -95,10 +95,10 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 
 // Aggregate accuracy tiles (1 December 2026 sweep).
 const ACCURACY_TILES = [
-  { num: '249',     label: 'published tests checked' },
-  { num: '75',      label: 'within 0.10 s' },
-  { num: '138',     label: 'within 0.20 s' },
-  { num: '±0.009 s', label: 'average error, 10 best' },
+  { num: '248',     label: 'published tests checked' },
+  { num: '71',      label: 'within 0.10 s' },
+  { num: '127',     label: 'within 0.20 s' },
+  { num: '±0.011 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [
@@ -201,7 +201,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 249 published quarter-mile tests.
+                Checked against 248 published quarter-mile tests.
               </p>
             </div>
 
@@ -258,7 +258,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 240 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.21 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 238 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.23 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

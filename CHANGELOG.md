@@ -9,6 +9,32 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them.
 
+### Fixed — benchmark rows that did not match their source (2026-12-01)
+- **Every row that names Sport Rider now carries what Sport Rider printed.**
+  The 53 such rows were compared with the magazine's performance archive,
+  read twice. 14 rows carried rounded or mixed figures up to 0.47 s from the
+  test (GSX-R 1000 2007: 10.00 s, the test is 9.741 s; CBR1000RR 2008:
+  10.20 s, the test is 9.73 s) and now carry the archive's time and speed.
+- **Two rows cited tests that do not exist.** The "Sport Rider 2021"
+  Hayabusa row is removed (the magazine closed in 2017), and the "Sport Rider
+  2017" Fireblade SP row is replaced by a MotoStatz run at aggregator weight.
+- **TL1000R and Ninja 1000** carry the archive test in place of figures that
+  could not be traced. The Ninja 1000 row had a time from one source and a
+  finish-line speed from another.
+- **Accuracy.** No simulated time changes. Matched runs 240 → 238; weighted
+  ET error 0.2129 → 0.2272 s, bias +0.009 → +0.011 s; finish-line speed
+  error 5.09 → 4.90 km/h. Litre sport 600-1000 0.1563 → 0.1906 s. The
+  approximate rows sat closer to the sim than the real tests do. The
+  benchmark review's spreads moved with the corrected rows: two holds
+  released (Africa Twin Adventure Sports, Pulsar NS 200 2017), two added
+  (Tiger 900 GT Pro, Daytona 660).
+- **`LAUNCH_WHEELIE_CONTROL` stays at 0.80**: re-scanned against the
+  corrected rows (0.244 s at 0.76, 0.223 s at 0.80, 0.233 s at 0.84).
+- **Guard.** `scripts/sport_rider_archive.json` holds the 52 archive rows
+  the benchmarks cite; `tests/test_benchmark_sources.py` (fast tier) fails
+  on a row that differs from it or is labelled with a bare year. Write-up:
+  `reports/benchmark_source_check_2026_12.md`; trap T31.
+
 ### Added — automated benchmark review (2026-12-01)
 - **`scripts/benchmark_review.py`** checks every bound benchmark row without
   a simulation: its time, its finish-line speed and the ratio of that speed

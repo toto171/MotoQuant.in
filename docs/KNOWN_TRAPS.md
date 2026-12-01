@@ -287,3 +287,18 @@ A held bike has no benchmark; it is not a bike the sim gets right. Never
 hold a measured row, and never edit the holds file by hand: rewrite it with
 `python scripts/check_benchmark_review.py --write`, then run `make accuracy`
 (`reports/benchmark_review_2026_12.md`).
+
+### T31: A benchmark row that names a magazine is not always that magazine's test
+Fourteen rows labelled "Sport Rider" and a year were rounded approximations
+(GSX-R 1000 2007 at 10.00 s; the test is 9.741 s), two cited tests that do
+not exist (a "Sport Rider 2021" Hayabusa, four years after the magazine
+closed), and one had its time swapped for a quicker figure from elsewhere
+while keeping the old finish-line speed. The approximations sat closer to
+the sim than the real tests: correcting them moved the litre-sport error
+from 0.156 to 0.191 s. A label is not evidence. A row from Sport Rider must
+equal its entry in `scripts/sport_rider_archive.json`
+(`tests/test_benchmark_sources.py`), and a new entry is read from the archive
+page twice. Do not replace a published test with a figure that fits the sim
+better, and do not pair one test's time with another's speed. The rows
+labelled "Cycle World" and a year have not been checked this way yet
+(`reports/benchmark_source_check_2026_12.md`).

@@ -38,10 +38,10 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 249 published quarter-mile tests (magazine
-road tests, instrumented GPS runs and timeslips), matched to 240 catalog
+The simulator is checked against 248 published quarter-mile tests (magazine
+road tests, instrumented GPS runs and timeslips), matched to 238 catalog
 bikes. Weighted by how trustworthy each source is, the simulated time is off
-by **0.21 s** on average, with a bias of **+0.01 s**; 138 matches land within
+by **0.23 s** on average, with a bias of **+0.01 s**; 127 matches land within
 0.20 s. An automated review holds 22 further matches, estimates and owner
 runs that contradict the measured tests, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md)).

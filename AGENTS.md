@@ -38,6 +38,10 @@ contradicts the measured tests is held in `scripts/benchmark_holds.json` and
 not scored. A change to a benchmark row, or to a benchmarked bike's power or
 mass, can move a row across the cut; rewrite the file with
 `python scripts/check_benchmark_review.py --write` and record the accuracy.
+A row carries what its source printed, not a rounded version of it: a row
+that names Sport Rider must equal its entry in
+`scripts/sport_rider_archive.json`, and a new entry there is read from the
+archive page twice.
 
 ## 1. The loop
 
