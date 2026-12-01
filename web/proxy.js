@@ -1,3 +1,6 @@
+// Next.js 16 renamed the "middleware" file convention to "proxy"; this was
+// web/middleware.js before the Next 16 upgrade and behaves the same.
+//
 // Tells the API who the visitor is (see motoquant/ratelimit.py).
 //
 // Every /api request reaches the backend from Vercel's servers, so without
@@ -20,7 +23,7 @@ export function visitorIp(headers) {
   return raw.split(',')[0].trim();
 }
 
-export function middleware(request) {
+export function proxy(request) {
   const headers = new Headers(request.headers);
   // Never forward values a visitor supplied for these.
   headers.delete(AUTH_HEADER);

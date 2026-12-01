@@ -273,7 +273,7 @@ mod python {
         rollout_m: f64,
     ) -> PyResult<Bound<'py, PyDict>> {
         let owned = config_json.to_owned();
-        let res = py.allow_threads(move || -> Result<_, SimError> {
+        let res = py.detach(move || -> Result<_, SimError> {
             let cfg = ResolvedConfig::from_json(&owned)?;
             crate::simulate(&cfg, distance, max_time, adaptive, rollout_m)
         });
@@ -318,7 +318,7 @@ mod python {
     #[pyfunction]
     fn simulate_binary<'py>(py: Python<'py>, request_json: &[u8]) -> Bound<'py, PyBytes> {
         let owned = request_json.to_vec();
-        let out = py.allow_threads(move || crate::simulate_request_bytes(&owned));
+        let out = py.detach(move || crate::simulate_request_bytes(&owned));
         PyBytes::new(py, &out)
     }
 
