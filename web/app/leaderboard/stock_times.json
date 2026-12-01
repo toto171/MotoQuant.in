@@ -90,6 +90,17 @@
    "trap_kmh": 257.2
   },
   {
+   "id": 63,
+   "manufacturer": "Aprilia",
+   "model": "RSV4 Factory (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 1099.0,
+   "et_s": 9.862,
+   "trap_kmh": 250.6
+  },
+  {
    "id": 56,
    "manufacturer": "Ducati",
    "model": "1199 Panigale (2012-2014)",
@@ -167,17 +178,6 @@
    "trap_kmh": 244.9
   },
   {
-   "id": 57,
-   "manufacturer": "Ducati",
-   "model": "1299 Panigale (2015-2017)",
-   "year_from": 2015,
-   "year_to": 2017,
-   "category": "sport",
-   "displacement_cc": 1285.0,
-   "et_s": 9.94,
-   "trap_kmh": 249.2
-  },
-  {
    "id": 58,
    "manufacturer": "Ducati",
    "model": "Panigale V4 (2018-2024)",
@@ -222,17 +222,6 @@
    "trap_kmh": 240.7
   },
   {
-   "id": 10,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 1000 (2017-2023)",
-   "year_from": 2017,
-   "year_to": 2023,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 9.965,
-   "trap_kmh": 246.5
-  },
-  {
    "id": 28,
    "manufacturer": "Honda",
    "model": "CBR 1000RR Fireblade SP (2017-2019)",
@@ -255,6 +244,17 @@
    "trap_kmh": 248.6
   },
   {
+   "id": 57,
+   "manufacturer": "Ducati",
+   "model": "1299 Panigale (2015-2017)",
+   "year_from": 2015,
+   "year_to": 2017,
+   "category": "sport",
+   "displacement_cc": 1285.0,
+   "et_s": 9.985,
+   "trap_kmh": 247.4
+  },
+  {
    "id": 329,
    "manufacturer": "Norton",
    "model": "V4SV (2022-2026)",
@@ -264,17 +264,6 @@
    "displacement_cc": 1200.0,
    "et_s": 9.985,
    "trap_kmh": 238.6
-  },
-  {
-   "id": 63,
-   "manufacturer": "Aprilia",
-   "model": "RSV4 Factory (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 1099.0,
-   "et_s": 9.986,
-   "trap_kmh": 248.3
   },
   {
    "id": 295,
@@ -332,6 +321,17 @@
    "trap_kmh": 236.7
   },
   {
+   "id": 10,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000 (2017-2023)",
+   "year_from": 2017,
+   "year_to": 2023,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.009,
+   "trap_kmh": 245.1
+  },
+  {
    "id": 8,
    "manufacturer": "Suzuki",
    "model": "GSX-R 1000 (2007-2008)",
@@ -385,6 +385,17 @@
    "displacement_cc": 1340.0,
    "et_s": 10.042,
    "trap_kmh": 233.2
+  },
+  {
+   "id": 62,
+   "manufacturer": "Aprilia",
+   "model": "RSV4 1000 (2009-2014)",
+   "year_from": 2009,
+   "year_to": 2014,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.046,
+   "trap_kmh": 237.0
   },
   {
    "id": 778,
@@ -651,15 +662,15 @@
    "trap_kmh": 228.0
   },
   {
-   "id": 62,
-   "manufacturer": "Aprilia",
-   "model": "RSV4 1000 (2009-2014)",
-   "year_from": 2009,
-   "year_to": 2014,
+   "id": 40,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R (2011-2015)",
+   "year_from": 2011,
+   "year_to": 2015,
    "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.222,
-   "trap_kmh": 235.7
+   "displacement_cc": 998.0,
+   "et_s": 10.223,
+   "trap_kmh": 233.1
   },
   {
    "id": 108,
@@ -680,19 +691,8 @@
    "year_to": 2004,
    "category": "sport",
    "displacement_cc": 999.0,
-   "et_s": 10.231,
-   "trap_kmh": 230.5
-  },
-  {
-   "id": 40,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-10R (2011-2015)",
-   "year_from": 2011,
-   "year_to": 2015,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.237,
-   "trap_kmh": 233.0
+   "et_s": 10.246,
+   "trap_kmh": 231.3
   },
   {
    "id": 60,
@@ -904,6 +904,17 @@
    "trap_kmh": 225.2
   },
   {
+   "id": 55,
+   "manufacturer": "Ducati",
+   "model": "959 Panigale (2016-2019)",
+   "year_from": 2016,
+   "year_to": 2019,
+   "category": "sport",
+   "displacement_cc": 955.0,
+   "et_s": 10.436,
+   "trap_kmh": 226.3
+  },
+  {
    "id": 64,
    "manufacturer": "Aprilia",
    "model": "Tuono V4 1100 (2021-2024)",
@@ -1010,8 +1021,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 999.0,
-   "et_s": 10.521,
-   "trap_kmh": 215.2
+   "et_s": 10.505,
+   "trap_kmh": 213.7
   },
   {
    "id": 14,
@@ -1067,17 +1078,6 @@
    "displacement_cc": 1158.0,
    "et_s": 10.625,
    "trap_kmh": 215.5
-  },
-  {
-   "id": 55,
-   "manufacturer": "Ducati",
-   "model": "959 Panigale (2016-2019)",
-   "year_from": 2016,
-   "year_to": 2019,
-   "category": "sport",
-   "displacement_cc": 955.0,
-   "et_s": 10.667,
-   "trap_kmh": 225.1
   },
   {
    "id": 767,
@@ -1285,8 +1285,8 @@
    "year_to": 2019,
    "category": "sport",
    "displacement_cc": 1043.0,
-   "et_s": 10.832,
-   "trap_kmh": 209.4
+   "et_s": 10.835,
+   "trap_kmh": 209.6
   },
   {
    "id": 1722,
@@ -1342,6 +1342,17 @@
    "displacement_cc": 636.0,
    "et_s": 10.858,
    "trap_kmh": 214.2
+  },
+  {
+   "id": 205,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S) (2008-2016)",
+   "year_from": 2008,
+   "year_to": 2016,
+   "category": "sport",
+   "displacement_cc": 599.0,
+   "et_s": 10.865,
+   "trap_kmh": 214.4
   },
   {
    "id": 125,
@@ -1410,15 +1421,15 @@
    "trap_kmh": 205.8
   },
   {
-   "id": 205,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R6 (13S) (2008-2016)",
-   "year_from": 2008,
-   "year_to": 2016,
+   "id": 4,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600 (2006-2007)",
+   "year_from": 2006,
+   "year_to": 2007,
    "category": "sport",
    "displacement_cc": 599.0,
-   "et_s": 10.902,
-   "trap_kmh": 214.9
+   "et_s": 10.895,
+   "trap_kmh": 209.7
   },
   {
    "id": 238,
@@ -1465,15 +1476,15 @@
    "trap_kmh": 211.2
   },
   {
-   "id": 4,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 600 (2006-2007)",
-   "year_from": 2006,
-   "year_to": 2007,
+   "id": 30,
+   "manufacturer": "Honda",
+   "model": "CBR 600RR (2007-2012)",
+   "year_from": 2007,
+   "year_to": 2012,
    "category": "sport",
    "displacement_cc": 599.0,
-   "et_s": 10.926,
-   "trap_kmh": 209.6
+   "et_s": 10.925,
+   "trap_kmh": 210.6
   },
   {
    "id": 21,
@@ -1619,26 +1630,15 @@
    "trap_kmh": 209.6
   },
   {
-   "id": 30,
-   "manufacturer": "Honda",
-   "model": "CBR 600RR (2007-2012)",
-   "year_from": 2007,
-   "year_to": 2012,
-   "category": "sport",
-   "displacement_cc": 599.0,
-   "et_s": 11.025,
-   "trap_kmh": 209.8
-  },
-  {
-   "id": 105,
-   "manufacturer": "Indian",
-   "model": "FTR 1200 S (2019-2024)",
-   "year_from": 2019,
+   "id": 96,
+   "manufacturer": "Triumph",
+   "model": "Street Triple 765 RS (2020-2024)",
+   "year_from": 2020,
    "year_to": 2024,
-   "category": "muscle",
-   "displacement_cc": 1203.0,
-   "et_s": 11.03,
-   "trap_kmh": 202.1
+   "category": "naked",
+   "displacement_cc": 765.0,
+   "et_s": 11.038,
+   "trap_kmh": 205.4
   },
   {
    "id": 243,
@@ -1661,6 +1661,17 @@
    "displacement_cc": 599.0,
    "et_s": 11.05,
    "trap_kmh": 209.6
+  },
+  {
+   "id": 105,
+   "manufacturer": "Indian",
+   "model": "FTR 1200 S (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "muscle",
+   "displacement_cc": 1203.0,
+   "et_s": 11.056,
+   "trap_kmh": 202.0
   },
   {
    "id": 107,
@@ -1729,15 +1740,15 @@
    "trap_kmh": 201.6
   },
   {
-   "id": 96,
+   "id": 4616,
    "manufacturer": "Triumph",
-   "model": "Street Triple 765 RS (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
+   "model": "Speed Triple 1050 (2005-2010)",
+   "year_from": 2005,
+   "year_to": 2010,
    "category": "naked",
-   "displacement_cc": 765.0,
-   "et_s": 11.105,
-   "trap_kmh": 206.1
+   "displacement_cc": 1050.0,
+   "et_s": 11.1,
+   "trap_kmh": 204.4
   },
   {
    "id": 324,
@@ -1760,17 +1771,6 @@
    "displacement_cc": 948.0,
    "et_s": 11.143,
    "trap_kmh": 201.0
-  },
-  {
-   "id": 4616,
-   "manufacturer": "Triumph",
-   "model": "Speed Triple 1050 (2005-2010)",
-   "year_from": 2005,
-   "year_to": 2010,
-   "category": "naked",
-   "displacement_cc": 1050.0,
-   "et_s": 11.149,
-   "trap_kmh": 203.5
   },
   {
    "id": 111,
@@ -2213,6 +2213,17 @@
    "trap_kmh": 189.4
   },
   {
+   "id": 226,
+   "manufacturer": "BMW",
+   "model": "R nineT (2014-2023)",
+   "year_from": 2014,
+   "year_to": 2023,
+   "category": "naked",
+   "displacement_cc": 1170.0,
+   "et_s": 11.552,
+   "trap_kmh": 188.6
+  },
+  {
    "id": 743,
    "manufacturer": "Aprilia",
    "model": "Tuono 660 Factory (2022-2026)",
@@ -2222,17 +2233,6 @@
    "displacement_cc": 659.0,
    "et_s": 11.562,
    "trap_kmh": 196.2
-  },
-  {
-   "id": 226,
-   "manufacturer": "BMW",
-   "model": "R nineT (2014-2023)",
-   "year_from": 2014,
-   "year_to": 2023,
-   "category": "naked",
-   "displacement_cc": 1170.0,
-   "et_s": 11.57,
-   "trap_kmh": 189.3
   },
   {
    "id": 296,
@@ -2543,17 +2543,6 @@
    "trap_kmh": 185.2
   },
   {
-   "id": 127,
-   "manufacturer": "Triumph",
-   "model": "Tiger 900 Rally (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 888.0,
-   "et_s": 11.807,
-   "trap_kmh": 180.7
-  },
-  {
    "id": 202,
    "manufacturer": "Honda",
    "model": "CRF1100L Africa Twin (2020-2026)",
@@ -2629,6 +2618,17 @@
    "displacement_cc": 1037.0,
    "et_s": 11.863,
    "trap_kmh": 183.5
+  },
+  {
+   "id": 127,
+   "manufacturer": "Triumph",
+   "model": "Tiger 900 Rally (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 888.0,
+   "et_s": 11.877,
+   "trap_kmh": 181.2
   },
   {
    "id": 210,
@@ -3236,6 +3236,17 @@
    "trap_kmh": 166.7
   },
   {
+   "id": 162,
+   "manufacturer": "Hyosung",
+   "model": "GT650R (2010-2017)",
+   "year_from": 2010,
+   "year_to": 2017,
+   "category": "sport",
+   "displacement_cc": 647.0,
+   "et_s": 12.689,
+   "trap_kmh": 173.9
+  },
+  {
    "id": 135,
    "manufacturer": "CFMoto",
    "model": "700CL-X Sport (2022-2026)",
@@ -3267,17 +3278,6 @@
    "displacement_cc": 1200.0,
    "et_s": 12.725,
    "trap_kmh": 170.1
-  },
-  {
-   "id": 162,
-   "manufacturer": "Hyosung",
-   "model": "GT650R (2010-2017)",
-   "year_from": 2010,
-   "year_to": 2017,
-   "category": "sport",
-   "displacement_cc": 647.0,
-   "et_s": 12.737,
-   "trap_kmh": 173.8
   },
   {
    "id": 214,
@@ -3452,7 +3452,7 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 649.0,
-   "et_s": 13.358,
+   "et_s": 13.359,
    "trap_kmh": 155.6
   },
   {
@@ -3500,17 +3500,6 @@
    "trap_kmh": 160.7
   },
   {
-   "id": 286,
-   "manufacturer": "Aprilia",
-   "model": "RS250 (1995-2002)",
-   "year_from": 1995,
-   "year_to": 2002,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 13.486,
-   "trap_kmh": 155.0
-  },
-  {
    "id": 3602,
    "manufacturer": "KTM",
    "model": "RC 390 Gen 3 (2024-2026)",
@@ -3531,6 +3520,17 @@
    "displacement_cc": 451.0,
    "et_s": 13.584,
    "trap_kmh": 154.6
+  },
+  {
+   "id": 286,
+   "manufacturer": "Aprilia",
+   "model": "RS250 (1995-2002)",
+   "year_from": 1995,
+   "year_to": 2002,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 13.611,
+   "trap_kmh": 173.8
   },
   {
    "id": 737,
