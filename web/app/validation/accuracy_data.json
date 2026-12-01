@@ -5,19 +5,19 @@
   "R1": 10.2077,
   "Hayabusa": 10.1824
  },
- "n_matched": 262,
+ "n_matched": 240,
  "overall": {
-  "n": 262,
-  "w_mean_abs": 0.2362,
-  "w_bias": -0.007,
-  "raw_mean_abs": 0.3609
+  "n": 240,
+  "w_mean_abs": 0.2129,
+  "w_bias": 0.0085,
+  "raw_mean_abs": 0.2307
  },
  "distribution": {
   "within_0_05": 35,
-  "within_0_10": 76,
-  "within_0_20": 140,
-  "within_0_50": 222,
-  "within_1_00": 245
+  "within_0_10": 75,
+  "within_0_20": 138,
+  "within_0_50": 217,
+  "within_1_00": 235
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -28,10 +28,10 @@
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
-   "n": 44,
-   "w_mean_abs": 0.181,
-   "w_bias": -0.0254,
-   "raw_mean_abs": 0.192,
+   "n": 42,
+   "w_mean_abs": 0.1803,
+   "w_bias": -0.0238,
+   "raw_mean_abs": 0.1872,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -42,32 +42,11 @@
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
-   "n": 17,
-   "w_mean_abs": 0.5434,
-   "w_bias": -0.0954,
-   "raw_mean_abs": 1.2652,
-   "label": "Singles (300-500cc)"
-  },
-  "adventure": {
-   "n": 17,
-   "w_mean_abs": 0.4527,
-   "w_bias": -0.3613,
-   "raw_mean_abs": 0.4651,
-   "label": "Adventure (700cc+)"
-  },
-  "entry-200-300": {
-   "n": 14,
-   "w_mean_abs": 0.4422,
-   "w_bias": -0.101,
-   "raw_mean_abs": 0.6517,
-   "label": "Entry (200-300cc)"
-  },
-  "entry-150-200": {
    "n": 12,
-   "w_mean_abs": 0.6389,
-   "w_bias": -0.1868,
-   "raw_mean_abs": 1.1801,
-   "label": "Entry (150-200cc)"
+   "w_mean_abs": 0.3058,
+   "w_bias": 0.0774,
+   "raw_mean_abs": 0.3183,
+   "label": "Singles (300-500cc)"
   },
   "big-road-1100+": {
    "n": 11,
@@ -76,6 +55,20 @@
    "raw_mean_abs": 0.2259,
    "label": "Big-bore road (1100cc+)"
   },
+  "adventure": {
+   "n": 11,
+   "w_mean_abs": 0.2657,
+   "w_bias": -0.15,
+   "raw_mean_abs": 0.2344,
+   "label": "Adventure (700cc+)"
+  },
+  "entry-200-300": {
+   "n": 10,
+   "w_mean_abs": 0.3882,
+   "w_bias": -0.1869,
+   "raw_mean_abs": 0.3684,
+   "label": "Entry (200-300cc)"
+  },
   "cruiser-700-1300": {
    "n": 9,
    "w_mean_abs": 0.3359,
@@ -83,12 +76,12 @@
    "raw_mean_abs": 0.3554,
    "label": "Cruiser (700-1300cc)"
   },
-  "two-stroke": {
-   "n": 9,
-   "w_mean_abs": 0.3619,
-   "w_bias": 0.1474,
-   "raw_mean_abs": 0.5614,
-   "label": "Two-stroke"
+  "entry-150-200": {
+   "n": 8,
+   "w_mean_abs": 0.5347,
+   "w_bias": -0.1073,
+   "raw_mean_abs": 0.5262,
+   "label": "Entry (150-200cc)"
   },
   "mid-twin-300-500": {
    "n": 8,
@@ -96,6 +89,13 @@
    "w_bias": 0.0578,
    "raw_mean_abs": 0.1898,
    "label": "Mid twins (300-500cc)"
+  },
+  "two-stroke": {
+   "n": 8,
+   "w_mean_abs": 0.3657,
+   "w_bias": 0.1552,
+   "raw_mean_abs": 0.6069,
+   "label": "Two-stroke"
   },
   "mid-twin-500-700": {
    "n": 6,
@@ -1034,23 +1034,6 @@
    "source": "Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Triumph",
-   "model": "Tiger 900 Rally",
-   "year": 2020,
-   "disp_cc": 888,
-   "real_et": 11.7,
-   "sim_et": 11.7703,
-   "delta": 0.0703,
-   "abs_delta": 0.0703,
-   "real_trap": 200,
-   "sim_trap": 181.9,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "DERIVED (888 triple 94hp; MCN 0-60 ~3.5-3.7s; top 202 km/h)",
-   "weight": 0.1,
-   "quality": "derived"
   },
   {
    "make": "Yamaha",
@@ -2498,23 +2481,6 @@
    "quality": "unknown"
   },
   {
-   "make": "Aprilia",
-   "model": "RS250",
-   "year": 1995,
-   "disp_cc": 249.0,
-   "real_et": 13.4,
-   "sim_et": 13.2027,
-   "delta": -0.1973,
-   "abs_delta": 0.1973,
-   "real_trap": 160,
-   "sim_trap": 178.9,
-   "cluster": "two-stroke",
-   "cluster_label": "Two-stroke",
-   "source": "MotorBikeCatalog 1998 (estimated)",
-   "weight": 0.1,
-   "quality": "estimate"
-  },
-  {
    "make": "Suzuki",
    "model": "GSX-R 750",
    "year": 1985,
@@ -3008,23 +2974,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Honda",
-   "model": "CB750 Hornet",
-   "year": 2023,
-   "disp_cc": 755,
-   "real_et": 11.8,
-   "sim_et": 11.5293,
-   "delta": -0.2707,
-   "abs_delta": 0.2707,
-   "real_trap": 211,
-   "sim_trap": 191.7,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "DERIVED (MotorBikeCatalog est ~11.8s; 90hp 755 twin, top ~131 mph)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Yamaha",
    "model": "Tracer 9 GT",
    "year": 2021,
@@ -3297,23 +3246,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Yamaha",
-   "model": "Tracer 7",
-   "year": 2020,
-   "disp_cc": 689,
-   "real_et": 12.4,
-   "sim_et": 12.085,
-   "delta": -0.315,
-   "abs_delta": 0.315,
-   "real_trap": 195,
-   "sim_trap": 177.2,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "DERIVED (689 CP2; MT-07 12.13 base + touring weight)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Suzuki",
    "model": "RG500 Gamma",
    "year": 1985,
@@ -3514,23 +3446,6 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Honda",
-   "model": "NC750X",
-   "year": 2021,
-   "disp_cc": 745,
-   "real_et": 13.5,
-   "sim_et": 13.1416,
-   "delta": -0.3584,
-   "abs_delta": 0.3584,
-   "real_trap": 201,
-   "sim_trap": 157.6,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "DERIVED (MotorBikeCatalog QM ~13.5s; 58hp 745 twin, top ~125mph)",
    "weight": 0.1,
    "quality": "derived"
   },
@@ -4199,91 +4114,6 @@
   },
   {
    "make": "Bajaj",
-   "model": "Pulsar RS 200",
-   "year": 2015,
-   "disp_cc": 199,
-   "real_et": 15.7,
-   "sim_et": 16.5627,
-   "delta": 0.8627,
-   "abs_delta": 0.8627,
-   "real_trap": 132,
-   "sim_trap": 131.0,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Honda",
-   "model": "CRF1100L Africa Twin Adventure Sports",
-   "year": 2020,
-   "disp_cc": 1084,
-   "real_et": 12.7,
-   "sim_et": 11.8107,
-   "delta": -0.8893,
-   "abs_delta": 0.8893,
-   "real_trap": 166,
-   "sim_trap": 181.5,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
-   "weight": 0.3,
-   "quality": "forum_or_timeslip"
-  },
-  {
-   "make": "Bajaj",
-   "model": "Pulsar NS 200",
-   "year": 2017,
-   "disp_cc": 199,
-   "real_et": 15.7,
-   "sim_et": 16.6189,
-   "delta": 0.9189,
-   "abs_delta": 0.9189,
-   "real_trap": 130,
-   "sim_trap": 127.8,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "DERIVED (0-100 ~9.7-10s x1.6, ZigWheels/TopSpeedIndia)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Honda",
-   "model": "CRF1100L Africa Twin",
-   "year": 2020,
-   "disp_cc": 1084.0,
-   "real_et": 12.7,
-   "sim_et": 11.7639,
-   "delta": -0.9361,
-   "abs_delta": 0.9361,
-   "real_trap": 166,
-   "sim_trap": 182.7,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
-   "weight": 0.3,
-   "quality": "forum_or_timeslip"
-  },
-  {
-   "make": "Yamaha",
-   "model": "FZ25",
-   "year": 2017,
-   "disp_cc": 249.0,
-   "real_et": 16.0,
-   "sim_et": 16.9386,
-   "delta": 0.9386,
-   "abs_delta": 0.9386,
-   "real_trap": 127,
-   "sim_trap": 119.3,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Bajaj",
    "model": "Pulsar NS400Z",
    "year": 2024,
    "disp_cc": 373.3,
@@ -4368,125 +4198,6 @@
    "quality": "unknown"
   },
   {
-   "make": "Bajaj",
-   "model": "Dominar 400",
-   "year": 2019,
-   "disp_cc": 373,
-   "real_et": 13.2,
-   "sim_et": 14.4674,
-   "delta": 1.2674,
-   "abs_delta": 1.2674,
-   "real_trap": 140,
-   "sim_trap": 144.1,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "DERIVED (0-100 8.23s x1.6, CarBlogIndia; top speed 148 km/h)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Bajaj",
-   "model": "Pulsar N250",
-   "year": 2021,
-   "disp_cc": 249.07,
-   "real_et": 15.45,
-   "sim_et": 16.7755,
-   "delta": 1.3255,
-   "abs_delta": 1.3255,
-   "real_trap": 135,
-   "sim_trap": 125.2,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Versys 1000",
-   "year": 2019,
-   "disp_cc": 1043.0,
-   "real_et": 12.96,
-   "sim_et": 11.4545,
-   "delta": -1.5055,
-   "abs_delta": 1.5055,
-   "real_trap": 160,
-   "sim_trap": 190.4,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "KawasakiVersysForum owner timeslip (12.96s @ 99.15 mph)",
-   "weight": 0.3,
-   "quality": "forum_or_timeslip"
-  },
-  {
-   "make": "Honda",
-   "model": "CB300F",
-   "year": 2022,
-   "disp_cc": 293.52,
-   "real_et": 15.2,
-   "sim_et": 16.7215,
-   "delta": 1.5215,
-   "abs_delta": 1.5215,
-   "real_trap": 138,
-   "sim_trap": 125.3,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "DERIVED (293cc CB300R platform, ~15.2s)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Versys 1000 SE",
-   "year": 2022,
-   "disp_cc": 1043.0,
-   "real_et": 12.96,
-   "sim_et": 11.391,
-   "delta": -1.569,
-   "abs_delta": 1.569,
-   "real_trap": 160,
-   "sim_trap": 189.3,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "Versys 1000 platform (1043 I4, owner timeslip)",
-   "weight": 0.3,
-   "quality": "forum_or_timeslip"
-  },
-  {
-   "make": "Bajaj",
-   "model": "Pulsar F250",
-   "year": 2021,
-   "disp_cc": 249.07,
-   "real_et": 15.0,
-   "sim_et": 16.6547,
-   "delta": 1.6547,
-   "abs_delta": 1.6547,
-   "real_trap": 130,
-   "sim_trap": 127.0,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "DERIVED (faired N250 sibling, ~0.9s quicker than N250; CarBlogIndia)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Honda",
-   "model": "CB350RS",
-   "year": 2021,
-   "disp_cc": 348.36,
-   "real_et": 15.5,
-   "sim_et": 17.3965,
-   "delta": 1.8965,
-   "abs_delta": 1.8965,
-   "real_trap": 138,
-   "sim_trap": 117.1,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Honda",
    "model": "NSR250R SP",
    "year": 1990,
@@ -4502,91 +4213,6 @@
    "source": "MotorBikeCatalog (estimated 1991 MC21)",
    "weight": 0.1,
    "quality": "estimate"
-  },
-  {
-   "make": "Hero",
-   "model": "Xpulse 200",
-   "year": 2019,
-   "disp_cc": 199.6,
-   "real_et": 21.6,
-   "sim_et": 17.6354,
-   "delta": -3.9646,
-   "abs_delta": 3.9646,
-   "real_trap": 123,
-   "sim_trap": 111.9,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "DERIVED (0-100 13.5s x1.6 4V, Autocar India; top ~123 km/h)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Hero",
-   "model": "XPulse 200T",
-   "year": 2021,
-   "disp_cc": 199.6,
-   "real_et": 21.6,
-   "sim_et": 17.3942,
-   "delta": -4.2058,
-   "abs_delta": 4.2058,
-   "real_trap": 120,
-   "sim_trap": 116.1,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "DERIVED (XPulse 200 platform, touring variant)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Royal Enfield",
-   "model": "Classic 350",
-   "year": 2021,
-   "disp_cc": 349.34,
-   "real_et": 22.5,
-   "sim_et": 17.9824,
-   "delta": -4.5176,
-   "abs_delta": 4.5176,
-   "real_trap": 115,
-   "sim_trap": 111.7,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "DERIVED (0-100 ~14s x1.6, ZigWheels; top speed ~115-120 km/h)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Royal Enfield",
-   "model": "Goan Classic 350",
-   "year": 2024,
-   "disp_cc": 349,
-   "real_et": 22.5,
-   "sim_et": 17.5148,
-   "delta": -4.9852,
-   "abs_delta": 4.9852,
-   "real_trap": 115,
-   "sim_trap": 118.8,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "DERIVED (0-100 ~14s x1.6, ZigWheels; top speed ~115-120 km/h)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
-   "make": "Royal Enfield",
-   "model": "Classic 350 Halcyon",
-   "year": 2024,
-   "disp_cc": 349,
-   "real_et": 22.5,
-   "sim_et": 17.4776,
-   "delta": -5.0224,
-   "abs_delta": 5.0224,
-   "real_trap": 115,
-   "sim_trap": 119.0,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "DERIVED (0-100 ~14s x1.6, ZigWheels; top speed ~115-120 km/h)",
-   "weight": 0.1,
-   "quality": "derived"
   }
  ]
 }

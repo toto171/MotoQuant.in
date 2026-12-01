@@ -9,6 +9,31 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them.
 
+### Added — automated benchmark review (2026-12-01)
+- **`scripts/benchmark_review.py`** checks every bound benchmark row without
+  a simulation: its time, its finish-line speed and the ratio of that speed
+  to the mean speed of the run, each against a quadratic fit over the 177
+  rows measured by an instrument or a magazine. A row more than 3.5 robust
+  standard deviations out is flagged. An estimate or an owner's run that is
+  flagged is **held** (`scripts/benchmark_holds.json`) and
+  `sweep_lib.bind_benchmark_for_record` no longer scores it; a measured row
+  that is flagged is advisory and still scores.
+- **22 bindings held, 5 advisory.** The held rows are times made as
+  "0-100 km/h x 1.6" (Classic 350, XPulse 200, the Pulsar 200s and 250s),
+  top speeds in the finish-line speed column (NC750X, CB750 Hornet,
+  Tracer 7) and four owner timeslips far below the bike (Versys 1000,
+  Africa Twin).
+- **Accuracy.** No simulated time changes. Matched runs 262 → 240; weighted
+  ET error 0.2362 → 0.2129 s, bias −0.007 → +0.009 s; unweighted error
+  0.3609 → 0.2307 s. Adventure 0.4527 → 0.2657 s, singles 300-500
+  0.5435 → 0.3058 s, entry 150-200 0.6389 → 0.5347 s, entry 200-300
+  0.4422 → 0.3882 s. The figures with the held rows scored stay in
+  `reports/acc_final_2026_12_01_benchmark_review.json`.
+- **Gate.** `make benchmark-review` runs in `make check`, `make health` and
+  CI and fails when the holds file differs from what the reviewer computes.
+  Write-up: `reports/benchmark_review_2026_12.md`; trap T30 in
+  `docs/KNOWN_TRAPS.md`.
+
 ### Changed — physics core: tyre slip and one launch constant (2026-12-01)
 - **Tyre longitudinal slip.** The run loop reads the slip ratio off the
   rising branch of the tyre's Magic Formula curve

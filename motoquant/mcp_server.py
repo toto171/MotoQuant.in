@@ -75,7 +75,7 @@ INSTRUCTIONS = (
     "it was computed for (venue or default, altitude, air, surface) — quote "
     "them with the number; parts_skipped lists requested part ids that were "
     "not fitted. Published "
-    "accuracy: weighted mean |error| ~0.24 s across 262 matched real-world "
+    "accuracy: weighted mean |error| ~0.21 s across 240 matched real-world "
     "benchmarks — good for ranking builds and what-ifs, not for claiming a "
     "specific bike will run an exact ET."
 )

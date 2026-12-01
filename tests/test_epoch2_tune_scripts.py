@@ -155,7 +155,8 @@ def test_trap_66ft_is_the_strip_average(t2):
 
 def test_bind_rows_carry_the_row_timing_convention(t2):
     rows = t2.bind_rows("epoch", t2.CTX["benchmarks"])
-    assert len(rows) > 250
+    # 262 bikes bind, less the bindings the benchmark review holds
+    assert len(rows) > 230
     for r in rows:
         conv, basis = sweep_lib.timing_convention_meta(r["source"])
         assert (r["timing"], r["timing_basis"]) == (conv, basis)

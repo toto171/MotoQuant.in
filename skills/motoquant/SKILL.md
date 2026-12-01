@@ -159,8 +159,8 @@ at the same venue and rider mass, which is what makes the comparison mean someth
 4. Pass `bike_id` to `search_parts`. Without it you will happily suggest a
    530-pitch sprocket for a 428-chain commuter. The fitment engine checks
    chain pitch, engine layout, displacement and stroke type, so use it.
-5. State the accuracy honestly. Weighted mean error is about **0.24 s
-   across 262 matched real-world benchmarks** (bias ≈ −0.01 s, so it is not
+5. State the accuracy honestly. Weighted mean error is about **0.21 s
+   across 240 matched real-world benchmarks** (bias ≈ +0.01 s, so it is not
    systematically optimistic). Some classes (adventure, big-bore road,
    500-700cc twins) still carry 0.2-0.4 s of class bias.
    That is good enough to rank builds and answer what-ifs, and *not* good

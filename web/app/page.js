@@ -64,8 +64,8 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: 0.0250, mae: 0.1332, n: 28 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0142, mae: 0.1563, n: 76 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0254, mae: 0.1810, n: 44 },
-  { name: 'All bikes, weighted overall', bias: -0.0070, mae: 0.2362, n: 262 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0238, mae: 0.1803, n: 42 },
+  { name: 'All bikes, weighted overall', bias: 0.0085, mae: 0.2129, n: 240 },
 ];
 
 // MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest
@@ -96,8 +96,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (1 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '249',     label: 'published tests checked' },
-  { num: '76',      label: 'within 0.10 s' },
-  { num: '140',     label: 'within 0.20 s' },
+  { num: '75',      label: 'within 0.10 s' },
+  { num: '138',     label: 'within 0.20 s' },
   { num: '±0.009 s', label: 'average error, 10 best' },
 ];
 
@@ -258,7 +258,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 262 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.24 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 240 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.21 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

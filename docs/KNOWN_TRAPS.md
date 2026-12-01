@@ -271,3 +271,19 @@ prepped or a slick is fitted. With a wheelie bar on, more grip gave a slower
 (`reports/physics_core_2026_12.md`).
 `tests/test_review_fixes_nlp_2026_11.py` and `tests/test_nlp_fixes_2026_11.py`
 hold track prep and slicks to a gain, never a loss.
+
+### T30: An estimate in the benchmark table looks like a measurement
+A benchmark row is a tuple of numbers and a source string, and a time made
+by multiplying a 0-100 km/h time by 1.6, a top speed typed into the
+finish-line speed column, or an owner's casual pass all fit the tuple. At
+weight 0.1 to 0.3 a few of them still set whole class figures: in December
+2026, 22 such rows carried 1.6 % of the weight and 11 % of the weighted
+error, and four owner timeslips made the adventure class look 0.36 s quick.
+`scripts/benchmark_review.py` checks each row's time, finish-line speed and
+their ratio against the rows measured by an instrument or a magazine, and
+`make benchmark-review` (in `make check` and CI) fails until an estimate or
+owner run that contradicts them is held in `scripts/benchmark_holds.json`.
+A held bike has no benchmark; it is not a bike the sim gets right. Never
+hold a measured row, and never edit the holds file by hand: rewrite it with
+`python scripts/check_benchmark_review.py --write`, then run `make accuracy`
+(`reports/benchmark_review_2026_12.md`).

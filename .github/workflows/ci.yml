@@ -103,6 +103,13 @@ jobs:
         # any reject on a curated bike fails. No simulation (~1 s).
         run: python scripts/check_intake_review.py
 
+      - name: Benchmark review gate (benchmark rows vs holds file)
+        # Automated benchmark reviewer: every row's time, finish-line speed
+        # and their ratio against the measured corpus. An estimate or owner
+        # run that fails must be held (scripts/benchmark_holds.json), and a
+        # hold must still have its reason. No simulation (~1 s).
+        run: python scripts/check_benchmark_review.py
+
       - name: Seed dev database
         run: |
           python -m motoquant.run --db /tmp/ci.db db init
@@ -121,6 +128,7 @@ jobs:
           tests/test_submodel_kaizen.py tests/test_category_dispatch.py
           tests/test_physics_invariants.py tests/test_regression_snapshot.py
           tests/test_docs_truth_2026_11.py tests/test_intake_review.py
+          tests/test_benchmark_review.py
           -q --maxfail=5
 
       - name: Run pytest (full suite + coverage — main pushes)

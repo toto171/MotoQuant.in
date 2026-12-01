@@ -2,11 +2,11 @@
  "clusters": {
   "adventure": {
    "label": "Adventure (700cc+)",
-   "n": 17,
-   "trap_w_mean_abs_kmh": 9.77,
-   "w_bias": -0.3613,
-   "w_mean_abs": 0.4527,
-   "w_sum": 6.1
+   "n": 11,
+   "trap_w_mean_abs_kmh": 5.51,
+   "w_bias": -0.15,
+   "w_mean_abs": 0.2657,
+   "w_sum": 4.7
   },
   "big-road-1100+": {
    "label": "Big-bore road (1100cc+)",
@@ -42,19 +42,19 @@
   },
   "entry-150-200": {
    "label": "Entry (150-200cc)",
-   "n": 12,
-   "trap_w_mean_abs_kmh": 3.63,
-   "w_bias": -0.1868,
-   "w_mean_abs": 0.6389,
-   "w_sum": 7.5
+   "n": 8,
+   "trap_w_mean_abs_kmh": 3.58,
+   "w_bias": -0.1073,
+   "w_mean_abs": 0.5347,
+   "w_sum": 7.1
   },
   "entry-200-300": {
    "label": "Entry (200-300cc)",
-   "n": 14,
-   "trap_w_mean_abs_kmh": 4.34,
-   "w_bias": -0.101,
-   "w_mean_abs": 0.4422,
-   "w_sum": 7.2
+   "n": 10,
+   "trap_w_mean_abs_kmh": 4.11,
+   "w_bias": -0.1869,
+   "w_mean_abs": 0.3882,
+   "w_sum": 6.8
   },
   "litre-sport-195+": {
    "label": "Litre hyper-sport (195 hp+)",
@@ -90,11 +90,11 @@
   },
   "single-300-500": {
    "label": "Singles (300-500cc)",
-   "n": 17,
-   "trap_w_mean_abs_kmh": 2.9,
-   "w_bias": -0.0954,
-   "w_mean_abs": 0.5435,
-   "w_sum": 6.8
+   "n": 12,
+   "trap_w_mean_abs_kmh": 2.4,
+   "w_bias": 0.0774,
+   "w_mean_abs": 0.3058,
+   "w_sum": 6.3
   },
   "small-i4-screamer": {
    "label": "Small-cc I4 screamers",
@@ -106,11 +106,11 @@
   },
   "sport-twin-600-1300": {
    "label": "Sport twins (600-1300cc)",
-   "n": 44,
-   "trap_w_mean_abs_kmh": 5.87,
-   "w_bias": -0.0254,
-   "w_mean_abs": 0.181,
-   "w_sum": 34.4
+   "n": 42,
+   "trap_w_mean_abs_kmh": 5.8,
+   "w_bias": -0.0238,
+   "w_mean_abs": 0.1803,
+   "w_sum": 34.2
   },
   "touring": {
    "label": "Touring",
@@ -122,11 +122,11 @@
   },
   "two-stroke": {
    "label": "Two-stroke",
-   "n": 9,
-   "trap_w_mean_abs_kmh": 8.8,
-   "w_bias": 0.1474,
-   "w_mean_abs": 0.3619,
-   "w_sum": 4.5
+   "n": 8,
+   "trap_w_mean_abs_kmh": 8.52,
+   "w_bias": 0.1552,
+   "w_mean_abs": 0.3657,
+   "w_sum": 4.4
   }
  },
  "engine": "NativeEngine",
@@ -135,14 +135,14 @@
  "n_bikes_swept": 534,
  "n_sim_failures": 0,
  "overall": {
-  "n": 262,
+  "n": 240,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 5.28,
-  "w_bias": -0.007,
-  "w_mean_abs": 0.2362,
-  "w_sum": 182.7,
-  "within_0_10": 76,
-  "within_0_20": 140
+  "trap_w_mean_abs_kmh": 5.09,
+  "w_bias": 0.0085,
+  "w_mean_abs": 0.2129,
+  "w_sum": 179.7,
+  "within_0_10": 75,
+  "within_0_20": 138
  },
  "references": {
   "Hayabusa": 10.1824,

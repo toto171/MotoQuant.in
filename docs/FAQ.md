@@ -15,7 +15,7 @@ Yes to both. Everything (the simulator, parts ROI, build optimizer, autotune, Dr
 - Students, who get a working model of motorcycle physics to learn from.
 
 ### Is it accurate?
-MotoQuant is validated against 249 published benchmarks (magazine road tests, instrumented GPS runs and timeslips), weighted by source quality. Across 262 matches to catalog bikes the weighted mean error is about **0.24 s** and the mean bias **−0.01 s**. Reference bikes, simulated at sea level: GSX-R 1000 K5 10.17 s vs 9.97 s (Cycle World), YZF-R1 10.21 s vs 10.30 s (Sport Rider), Hayabusa Gen1 10.18 s vs 10.40 s (Cycle World). Small-cc bikes are the weakest class: few instrumented benchmarks exist for them, and many still carry a generic primary gear ratio in the catalog. For a bike not in the library the result is an estimate. Use it to guide a decision, not as a guarantee. The full breakdown is at motoquant.in/validation.
+MotoQuant is validated against 249 published benchmarks (magazine road tests, instrumented GPS runs and timeslips), weighted by source quality. Across 240 matches to catalog bikes the weighted mean error is about **0.21 s** and the mean bias **+0.01 s**. Reference bikes, simulated at sea level: GSX-R 1000 K5 10.17 s vs 9.97 s (Cycle World), YZF-R1 10.21 s vs 10.30 s (Sport Rider), Hayabusa Gen1 10.18 s vs 10.40 s (Cycle World). Small-cc bikes are the weakest class: few instrumented benchmarks exist for them, and many still carry a generic primary gear ratio in the catalog. For a bike not in the library the result is an estimate. Use it to guide a decision, not as a guarantee. The full breakdown is at motoquant.in/validation.
 
 ### Where does the simulator run?
 - The web simulator on motoquant.in: enter your bike and mods and get an ET in about 50 ms.

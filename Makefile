@@ -12,7 +12,8 @@ PYTEST ?= $(PY) -m pytest
 FAST_TESTS := tests/test_validation.py tests/test_scraper.py \
               tests/test_two_stroke.py tests/test_compatibility.py \
               tests/test_submodel_kaizen.py tests/test_category_dispatch.py \
-              tests/test_docs_truth_2026_11.py tests/test_intake_review.py
+              tests/test_docs_truth_2026_11.py tests/test_intake_review.py \
+              tests/test_benchmark_review.py
 
 .DEFAULT_GOAL := help
 
@@ -88,6 +89,10 @@ accuracy-history: ## Print the recorded accuracy trend (CLASS=other for one clas
 intake-review: ## Automated intake review of the curated catalog vs its baseline (no sims, ~1 s)
 	$(PY) scripts/check_intake_review.py
 
+.PHONY: benchmark-review
+benchmark-review: ## Automated review of the benchmark rows vs scripts/benchmark_holds.json (no sims, ~1 s)
+	$(PY) scripts/check_benchmark_review.py
+
 .PHONY: audit
 audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
 	$(PY) scripts/audit_headline_stats.py
@@ -144,7 +149,7 @@ test-slow: ## Slow integration tests (full physics on parts, recommendations)
 
 # ── The pre-PR gate ────────────────────────────────────────────────────────
 .PHONY: check
-check: lint fmt-check baselines intake-review test-fast ## Fast pre-PR gate (lint+fmt+baselines+intake review+fast tests)
+check: lint fmt-check baselines intake-review benchmark-review test-fast ## Fast pre-PR gate (lint+fmt+baselines+intake and benchmark reviews+fast tests)
 	@echo ""
 	@echo "✓ Fast gate passed. Run 'make test' for the full suite before opening a PR."
 
