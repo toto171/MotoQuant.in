@@ -667,9 +667,13 @@ def fetch_price(url: str) -> PriceResult | None:
     Falls back to the generic HTML extractor for unknown domains so we always
     attempt a fetch rather than silently skipping new retailers.
     """
-    netloc = urlparse(url).netloc.lower().lstrip("www.")
+    # Match on the hostname (no port, no userinfo) and on whole labels:
+    # ``lstrip("www.")`` strips any run of leading "w"/"." characters (so
+    # "web.example.com" became "eb.example.com"), and a substring test let
+    # "notamazon.in" route to the amazon.in adapter.
+    host = (urlparse(url).hostname or "").lower()
     for domain, fn in ADAPTERS.items():
-        if domain in netloc:
+        if host == domain or host.endswith("." + domain):
             return fn(url)
     # Generic fallback — works for most WooCommerce / Shopify storefronts
     raw = _throttled_fetch(url)
@@ -681,7 +685,7 @@ def fetch_price(url: str) -> PriceResult | None:
         in_stock=_extract_in_stock(html),
         fetched_at=_now_utc(),
         source_url=url,
-        retailer=netloc,
+        retailer=host.removeprefix("www."),
     )
 
 
