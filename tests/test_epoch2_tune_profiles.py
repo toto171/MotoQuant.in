@@ -169,19 +169,10 @@ def _monotone(cfg):
         # For litre_sport_195p the OWNER DECISION of 2026-11-05 shipped the
         # CV choice (wheelie_margin 0.69, 'alt_litre195_margin') over the
         # gate escape, ACCEPTING the HP4 Race inversion (-10 kg 9.8 ms
-        # slower; it inverts at neutral too) — bounded, not hidden, by
-        # tests/test_epoch3_tune_profiles.py::
-        # test_litre195_accepted_mass_inversions_stay_small.
-        pytest.param(
-            "BMW",
-            "HP4 Race",
-            None,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason="accepted residual of the owner-chosen litre_sport_195p "
-                "knobs (2026-11-05): -10 kg 9.8 ms slower",
-            ),
-        ),
+        # slower). That inversion went away with kerb-weight batch 5
+        # (2026-12-01): at BMW's fully fuelled 171.4 kg instead of 146 kg dry
+        # plus estimated fluids, the HP4 Race is monotone again.
+        ("BMW", "HP4 Race", None),
         ("Ducati", "1199 Panigale", None),
         ("Honda", "CBR1000RR", None),
         ("Kawasaki", "Ninja ZX-10R", 2021),
@@ -200,10 +191,12 @@ def test_selected_knobs_keep_bikes_mass_monotone(mfr, model, year):
 )
 def test_whole_catalog_mass_monotone():
     """scripts/check_mass_monotonicity.py's catalog probe (spec path, +-10 kg)
-    reports no inversions with the shipped knobs EXCEPT the two accepted with
-    the owner's litre_sport_195p choice of 2026-11-05 (HP4 Race 9.8 ms,
-    Panigale V4R 2.5 ms; reports/acc_epoch3_2026_11_03.json
-    tuning.clusters.litre_sport_195p.owner_decision)."""
+    reports no inversions with the shipped knobs EXCEPT the one accepted with
+    the owner's litre_sport_195p choice of 2026-11-05 (Panigale V4R 2.5 ms;
+    reports/acc_epoch3_2026_11_03.json
+    tuning.clusters.litre_sport_195p.owner_decision). The HP4 Race, accepted
+    then at 9.8 ms, is monotone since kerb-weight batch 5 stored BMW's fully
+    fuelled weight (2026-12-01)."""
     mono = _mono()
     rows = mono.probe_catalog(
         neutral=False, workers=1, with_fractions=False, probes=("dry",)
@@ -217,12 +210,11 @@ def test_whole_catalog_mass_monotone():
     # the owner's apply-now decision, for the retune once all sourced
     # gearing is in (reports/gearing_sourcing_2026_12.md).
     assert inverted == {
-        "BMW HP4 Race",
         "Ducati Panigale V4R",
         "Kawasaki Ninja H2R",
         "Ducati Streetfighter V4",
     }, inverted
-    assert summ["inversions"] == 4
+    assert summ["inversions"] == 3
 
 
 @pytest.mark.parametrize(

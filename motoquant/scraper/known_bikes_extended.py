@@ -81,7 +81,13 @@ BMW_HP4_RACE_2017 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 146.0,
+        # 2026-12 kerb-weight fix: BMW's fully fuelled (road-ready, unladen) weight
+        # replaces its 146 kg dry figure, so the sim carries BMW's own fuel and fluids
+        # rather than the importer's estimate. Source: Bennetts BikeSocial (reprints
+        # BMW spec table and claims) "BMW is claiming a dry weight of just 146kg, and
+        # even track-ready with a full 17.5l of fuel in the tank, it's just 171.4kg."
+        # (https://www.bennetts.co.uk/bikesocial/news-and-views/news/2017/april/bmw-hp4-race-in-detail).
+        "wet_mass_kg": 171.4,
         "wheelbase_mm": 1432.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -347,7 +353,11 @@ HERO_XTREME_200S_4V_2023 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "428",
-        "dry_mass_kg": 158.0,  # 165 kg kerb - ~7 kg fuel = ~158 dry
+        # 2026-12 kerb-weight fix: replaces the 158 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: ZigWheels spec page
+        # "Kerb Weight 155 Kg" (https://zigwheels.com/hero-bikes/xtreme/specifications).
+        # 2024 page; the page says the bike was discontinued in December 2024.
+        "wet_mass_kg": 155.0,
         "wheelbase_mm": 1335.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -1792,7 +1802,13 @@ BAJAJ_PULSAR_150_2009 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,
         "chain_pitch": "428",
-        "dry_mass_kg": 138.0,  # 144 kg kerb - 6 kg fuel (15 L tank)
+        # 2026-12 kerb-weight fix: replaces the 138 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Bajaj Auto owner's
+        # manual, Pulsar 150 / 180 (BS IV), REV. 09, AUG 18 "Vehicle Kerb Weight : Non
+        # ABS 144 kg" (https://www.bajajauto.com/pdf/pulsar_150_180.pdf). BS IV non-ABS
+        # figure (manual revised Aug 2018); the BS VI manual gives 148 kg single disc
+        # and 150 kg twin disc. The 2009 figure was not found.
+        "wet_mass_kg": 144.0,
         "wheelbase_mm": 1320.0,
         "front_tire_size": "80/100-17",
         "rear_tire_size": "100/90-17",
@@ -3190,7 +3206,13 @@ YAMAHA_FZ_S_FI_V3_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "428",
-        "dry_mass_kg": 127.0,  # 135 kg kerb - ~8 kg fuel (13 L tank)
+        # 2026-12 kerb-weight fix: replaces the 127 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: ZigWheels India
+        # Yamaha FZS-FI V3 spec page "Kerb Weight 134 Kg"
+        # (https://www.zigwheels.com/yamaha-bikes/fz-s-fi-version-30/specifications/).
+        # Spec-table figure for the final (2026) model; the same page's Q&A says 135 kg.
+        # The 2019 figure was not found.
+        "wet_mass_kg": 134.0,
         "wheelbase_mm": 1330.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "140/60-17",
@@ -4276,7 +4298,14 @@ YAMAHA_MT125_2020 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 48,
         "chain_pitch": "428",
-        "dry_mass_kg": 131.0,  # 140 kg kerb - ~8 kg fuel (11 L tank + residual oils)
+        # 2026-12 kerb-weight fix: replaces the 131 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS Yamaha MT-125
+        # model page (European spec table and history) "Kerb Weight 138 kg (2020 table);
+        # history 2021-2027: 142 kg"
+        # (https://www.1000ps.com/en-gb/model/7818/yamaha-mt-125/2020). 1000PS lists 142
+        # kg for 2021-2027 and 138 kg for 2014-2020; the catalog band is the
+        # second-generation bike, so the 142 kg figure is used.
+        "wet_mass_kg": 142.0,
         "wheelbase_mm": 1325.0,  # Yamaha spec; slightly shorter than XSR125 (1330) for sharper handling
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -9999,9 +10028,13 @@ BAJAJ_PULSAR_125_NEON_2019 = spec_from_dict(
         "front_sprocket": 16,  # F16 / R44 — Bajaj OEM sprocket
         "rear_sprocket": 44,  # (same chain pitch as Pulsar 150)
         "chain_pitch": "428",  # 428 pitch — Bajaj Pulsar 125 standard
-        "dry_mass_kg": 123.0,  # 123 kg dry (137 kg kerb minus ~14 kg
-        # fluids — 11.5L fuel + oil)
-        # ZigWheels comparison Nov 2019
+        # 2026-12 kerb-weight fix: replaces the 123 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: BikeWale launch news
+        # (13 Aug 2019) "The Bajaj Pulsar 125 Neon comes with an 11.5-litre fuel-tank
+        # and kerb weight of 140 kg."
+        # (https://www.bikewale.com/news/bajaj-pulsar-125-neon-launched-prices-start-at-rs-64000/).
+        # 2019 launch figure; Bajaj's BS VI Pulsar 125 manual gives 144-146 kg.
+        "wet_mass_kg": 140.0,
         "wheelbase_mm": 1305.0,  # 1305 mm — Bajaj spec sheet
         "front_tire_size": "80/100-17",  # Bajaj OEM tire spec (bias-ply, Indian
         # standard notation for 125cc class)

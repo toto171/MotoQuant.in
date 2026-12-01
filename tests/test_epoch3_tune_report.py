@@ -61,7 +61,9 @@ ACCEPTED_INVERSIONS = {"Ducati Panigale V4R", "BMW HP4 Race"}
 #: the owner's apply-now decision (real gearing first, retune after all of it
 #: is in); the inversions are listed for that retune in
 #: reports/gearing_sourcing_2026_12.md.
-CURRENT_INVERSIONS = ACCEPTED_INVERSIONS | {
+#: Kerb-weight batch 5 (2026-12-01) stored BMW's fully fuelled 171.4 kg for
+#: the HP4 Race, and at that mass it is monotone, so it leaves the list.
+CURRENT_INVERSIONS = (ACCEPTED_INVERSIONS - {"BMW HP4 Race"}) | {
     "Kawasaki Ninja H2R",
     "Ducati Streetfighter V4",
 }

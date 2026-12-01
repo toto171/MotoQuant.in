@@ -51,9 +51,9 @@
   "entry-200-300": {
    "label": "Entry (200-300cc)",
    "n": 14,
-   "trap_w_mean_abs_kmh": 5.33,
-   "w_bias": -0.2334,
-   "w_mean_abs": 0.5189,
+   "trap_w_mean_abs_kmh": 5.45,
+   "w_bias": -0.2474,
+   "w_mean_abs": 0.5328,
    "w_sum": 7.2
   },
   "litre-sport-195+": {
@@ -137,11 +137,11 @@
  "overall": {
   "n": 263,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 6.15,
-  "w_bias": -0.0483,
-  "w_mean_abs": 0.2432,
+  "trap_w_mean_abs_kmh": 6.16,
+  "w_bias": -0.0488,
+  "w_mean_abs": 0.2437,
   "w_sum": 182.8,
-  "within_0_10": 77,
+  "within_0_10": 76,
   "within_0_20": 137
  },
  "references": {
