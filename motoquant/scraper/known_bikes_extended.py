@@ -435,7 +435,12 @@ TVS_APACHE_RTR_180_2009 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "428",
-        "dry_mass_kg": 131.0,  # 139 kg kerb - ~8 kg fuel = ~131 dry
+        # 2026-12 kerb-weight fix: replaces the 131 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page, TVS Apache RTR 180 (2026) "Kerb Weight 140 kg"
+        # (https://www.autocarindia.com/bikes/tvs/apache-rtr-180/specifications).
+        # Current-model figure; the 2009 weight was not found.
+        "wet_mass_kg": 140.0,
         "wheelbase_mm": 1300.0,
         "front_tire_size": "90/90-17",
         "rear_tire_size": "110/80-17",
@@ -535,7 +540,12 @@ HERO_MAVRICK_440_2024 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 44,
         "chain_pitch": "520",
-        "dry_mass_kg": 178.0,  # 187 kg kerb - ~9 kg fuel = ~178 dry
+        # 2026-12 kerb-weight fix: replaces the 178 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Hero MotoCorp India
+        # Mavrick page (bcipl.heromotocorp.com host) "Kerb weight: Alloy - 187 Kg, Spoke
+        # - 191 Kg" (https://bcipl.heromotocorp.com/en-in/motorcycles/mavrick.html).
+        # Base (spoke-wheel) variant; the alloy-wheel variants are 187 kg.
+        "wet_mass_kg": 191.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -1119,7 +1129,12 @@ HONDA_CB750_HORNET_2023 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 179.0,  # 190 kg kerb - ~11 kg fuel (15.2 L)
+        # 2026-12 kerb-weight fix: replaces the 179 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS model data,
+        # Honda CB750 Hornet 2023 "Kerb Weight (with ABS) 190 kg"
+        # (https://www.1000ps.com/en-gb/model/11343/honda-cb750-hornet/2023). 190 kg for
+        # 2023-2024; 1000PS lists 192 kg from 2025.
+        "wet_mass_kg": 190.0,
         "wheelbase_mm": 1420.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -1946,7 +1961,12 @@ SUZUKI_V_STROM_800DE_2023 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,  # shorter than GSX-8R 16/43 for off-road
         "chain_pitch": "525",
-        "dry_mass_kg": 216.0,  # 230 kg kerb - ~14 kg fuel (20 L)
+        # 2026-12 kerb-weight fix: replaces the 216 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Suzuki Motor USA
+        # (suzukicycles.com) 2025 V-STROM 800DE spec page "Curb Weight 230 kg (507 lb.)"
+        # (https://suzukicycles.com/adventure/2025/v-strom-800de). 2025 US figure; the
+        # 2023 launch figure was not checked.
+        "wet_mass_kg": 230.0,
         "wheelbase_mm": 1570.0,  # long for stability per ADV brief
         "front_tire_size": "90/90R21",
         "rear_tire_size": "150/70R17",
@@ -2138,7 +2158,12 @@ HERO_SPLENDOR_PLUS_2020 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 39,
         "chain_pitch": "428",
-        "dry_mass_kg": 90.0,  # 97 kg kerb - ~7 kg fuel (9.8 L tank)
+        # 2026-12 kerb-weight fix: replaces the 90 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Hero MotoCorp India
+        # Splendor+ page (bcipl.heromotocorp.com host) "Kerb Weight 112 kg"
+        # (https://bcipl.heromotocorp.com/en-in/motorcycles/splendor-plus.html). Undated
+        # Hero page; power matches the BS6 bike.
+        "wet_mass_kg": 112.0,
         "wheelbase_mm": 1236.0,
         "front_tire_size": "2.75-18",  # Indian bias-ply commuter
         "rear_tire_size": "2.75-18",  # same — narrow drum-brake spec
@@ -2389,7 +2414,12 @@ TRIUMPH_STREET_TRIPLE_765R_2023 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 47,
         "chain_pitch": "525",
-        "dry_mass_kg": 176.0,  # 188 kg kerb - ~12 kg fuel (17 L tank)
+        # 2026-12 kerb-weight fix: replaces the 176 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Triumph media kit,
+        # 2023 Street Triple range "Wet weight* 189 kg"
+        # (https://triumph-mediakits.com/en/motorcycles/roadsters/2023-street-triple-range.html).
+        # MY23 media kit; the R is the first of the kit's three columns (R, RS, Moto2).
+        "wet_mass_kg": 189.0,
         "wheelbase_mm": 1402.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -2736,7 +2766,12 @@ ROYAL_ENFIELD_CLASSIC_650_2025 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,
         "chain_pitch": "525",
-        "dry_mass_kg": 232.0,  # 243 kg kerb - ~11 kg fuel (14.7 L tank)
+        # 2026-12 kerb-weight fix: replaces the 232 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield
+        # Classic 650 technical specifications (English) PDF "Kerb Weight (90% Fuel +
+        # Oil) 243 kg"
+        # (https://royalenfield.com/content/dam/open-pdf/royal-enfield-classic-650-technical-specifications-english.pdf).
+        "wet_mass_kg": 243.0,
         "wheelbase_mm": 1475.0,
         "front_tire_size": "100/90R19",
         "rear_tire_size": "140/70R18",
@@ -3026,7 +3061,12 @@ TVS_APACHE_RTR_160_2V_2018 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,
         "chain_pitch": "428",
-        "dry_mass_kg": 131.0,  # 140 kg kerb - ~9 kg fuel (13 L tank)
+        # 2026-12 kerb-weight fix: replaces the 131 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page, TVS Apache RTR 160 (2V, 2026) "Kerb Weight 138 kg"
+        # (https://www.autocarindia.com/bikes/tvs/apache-rtr-160/specifications).
+        # Current-model figure; the 2018 weight was not found.
+        "wet_mass_kg": 138.0,
         "wheelbase_mm": 1300.0,
         "front_tire_size": "90/90-17",
         "rear_tire_size": "110/80-17",
@@ -3277,7 +3317,12 @@ HERO_XPULSE_200T_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 52,  # 52T (vs XPulse 200's 50T) per OEM kit
         "chain_pitch": "428",
-        "dry_mass_kg": 153.0,  # 162 kg kerb - ~9 kg fuel (12 L tank)
+        # 2026-12 kerb-weight fix: the 153 kg previously stored as dry mass is the
+        # published kerb figure. Source: Autocar India launch news, 15 March 2021
+        # "putting the BS6 200T's weight at 154kg"
+        # (https://autocarindia.com/bike-news/2021-hero-xpulse-200t-launched-at-rs-113-lakh-420214).
+        # 2021 BS6 launch figure (the 2019 BS4 bike was 150 kg).
+        "wet_mass_kg": 154.0,
         "wheelbase_mm": 1367.0,
         "front_tire_size": "100/90-17",
         "rear_tire_size": "130/70-17",
@@ -3885,7 +3930,12 @@ RE_BULLET_350_J_2023 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 39,
         "chain_pitch": "428",
-        "dry_mass_kg": 185.0,  # 195 kg kerb - ~10 kg fuel (13 L tank)
+        # 2026-12 kerb-weight fix: replaces the 185 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield 'The
+        # new Bullet 350' brochure PDF (2023) "KERB WEIGHT 195KG"
+        # (https://royalenfield.COM/content/dam/open-pdf/bullet-brochure.pdf). The 2023
+        # brochure prints no fuel qualifier.
+        "wet_mass_kg": 195.0,
         "wheelbase_mm": 1390.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "120/80-18",
@@ -4596,7 +4646,13 @@ HERO_GLAMOUR_125_2020 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 41,
         "chain_pitch": "428",
-        "dry_mass_kg": 114.0,  # 122 kg kerb - ~8 kg fuel (10 L tank)
+        # 2026-12 kerb-weight fix: replaces the 114 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Hero MotoCorp India
+        # Glamour brochure PDF "Kerb Weight (kg) 121.3 (Drum Self Cast) / 122.5 (Disc
+        # Self Cast)"
+        # (https://www.heromotocorp.com/content/dam/hero-aem-website/in/documents/product-brochures/Glamour_Brochure.pdf).
+        # Drum variant; the disc variant is 122.5 kg.
+        "wet_mass_kg": 121.3,
         "wheelbase_mm": 1265.0,
         "front_tire_size": "80/100-18",
         "rear_tire_size": "80/100-18",
@@ -4669,7 +4725,12 @@ TVS_RAIDER_125_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 41,
         "chain_pitch": "428",
-        "dry_mass_kg": 115.0,  # 123 kg kerb - ~8 kg fuel (10 L tank)
+        # 2026-12 kerb-weight fix: replaces the 115 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: TVS Motor Raider
+        # specifications page "123 KG (SSE , iGO, Split Seat) / 124 KG (Single Seat ,
+        # Drum)" (https://www.tvsmotor.com/tvs-raider/Specifications). Lightest current
+        # variants; 127 kg for the TFT models.
+        "wet_mass_kg": 123.0,
         "wheelbase_mm": 1326.0,
         "front_tire_size": "80/100-17",
         "rear_tire_size": "100/90-17",  # TVS specification (was 100/80-17)
@@ -5172,7 +5233,12 @@ HONDA_CB1000_HORNET_2025 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 44,  # 44 vs Fireblade's 42 — longer cruise
         "chain_pitch": "525",  # 525-pitch O-ring — Honda CB1000H-25 spec
-        "dry_mass_kg": 196.0,  # 211 kg kerb (MCN weighbridge) − 15 kg fluids ≈ 196 dry
+        # 2026-12 kerb-weight fix: replaces the 196 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS model data,
+        # Honda CB1000 Hornet 2025 "Kerb Weight (with ABS) 211 kg"
+        # (https://1000ps.com/en-gb/model/12213/honda-cb1000-hornet/2025). The table
+        # does not separate the base and SP models.
+        "wet_mass_kg": 211.0,
         "wheelbase_mm": 1455.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -5287,7 +5353,11 @@ JAWA_42_BOBBER_2023 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "428",  # 428-pitch — Indian single-cylinder standard
-        "dry_mass_kg": 175.0,  # 185 kg wet (BikeWale) − 10 kg fluids ≈ 175 dry
+        # 2026-12 kerb-weight fix: replaces the 175 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India Jawa
+        # 42 Bobber specifications "Kerb Weight 185 kg"
+        # (https://www.autocarindia.com/bikes/jawa/42-bobber/specifications).
+        "wet_mass_kg": 185.0,
         "wheelbase_mm": 1430.0,
         "front_tire_size": "100/90-18",
         "rear_tire_size": "150/80-16",
@@ -6219,7 +6289,12 @@ HERO_XTREME_200R_2018 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,  # F14/R43 520-pitch — Hero spec sheet
         "chain_pitch": "520",
-        "dry_mass_kg": 148.0,  # 148 kg DIN dry — Hero India spec sheet
+        # 2026-12 kerb-weight fix: the 148 kg previously stored as dry mass is the
+        # published kerb figure. Source: BikeDekho spec page, Hero Xtreme 200R BS4 "Kerb
+        # Weight 149 kg" (https://bikedekho.com/hero/xtreme-200r-bs4/specifications).
+        # BS4 bike; the page says it was discontinued in May 2020, so the catalog band
+        # looks too long.
+        "wet_mass_kg": 149.0,
         "wheelbase_mm": 1355.0,  # Hero Xtreme 200R spec sheet 2020
         "front_tire_size": "100/80-17",  # Hero OEM — MRF / CEAT Indian notation
         "rear_tire_size": "130/70-17",
@@ -7971,8 +8046,12 @@ HERO_PASSION_XPRO_110_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 40,  # F14/R40 428 per Autocar India
         "chain_pitch": "428",
-        "dry_mass_kg": 111.0,  # 122 kg kerb − ~11 kg fluids
-        # (9.6L fuel = ~7.2 kg + oil)
+        # 2026-12 kerb-weight fix: replaces the 111 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Hero MotoCorp
+        # Bangladesh Passion Xpro Xtec page "Kerb weight 121 kg"
+        # (https://www.heromotocorp.com/en-bd/passion-x-pro-xtec/). Bangladesh Passion
+        # XPro Xtec, the only Passion XPro on sale in 2024-2026.
+        "wet_mass_kg": 121.0,
         "wheelbase_mm": 1255.0,  # Hero spec sheet
         "front_tire_size": "80/100-18",  # 18" front commuter tube-type
         "rear_tire_size": "80/100-18",  # 18" rear — same size F/R (typical
@@ -8549,8 +8628,11 @@ TVS_NTORQ_125_RACE_XP_2021 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "belt",  # belt final drive
         "final_drive": "belt",
-        "dry_mass_kg": 109.0,  # 118 kg kerb - 4.2 kg fuel
-        # (5 L tank) - 4.8 kg fluids
+        # 2026-12 kerb-weight fix: the 109 kg previously stored as dry mass is the
+        # published kerb figure. Source: ZigWheels variant page, TVS NTorq 125 Race XP
+        # "Kerb Weight 111 Kg" (https://zigwheels.com/tvs-bikes/ntorq-125/race-xp).
+        # Spec-table figure; the same page's Q&A says about 109 kg.
+        "wet_mass_kg": 111.0,
         "wheelbase_mm": 1275.0,  # TVS NTorq 125 wheelbase — spec
         "front_tire_size": "90/90-12",  # 12" scooter front wheel
         "rear_tire_size": "90/90-12",  # 12" scooter rear wheel
@@ -9250,9 +9332,12 @@ HERO_XPULSE_210_2025 = spec_from_dict(
         # due to extra 6th gear)
         "rear_sprocket": 50,
         "chain_pitch": "428",
-        "dry_mass_kg": 155.0,  # 155 kg dry (kerb 167 kg minus ~12 kg
-        # fluids); +5 kg vs Xpulse 200 due to
-        # oil cooler + heavier 4V head
+        # 2026-12 kerb-weight fix: replaces the 155 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page, Hero Xpulse 210 (2026) "Kerb Weight 170 kg"
+        # (https://www.autocarindia.com/bikes/hero-motocorp/xpulse-210/specifications).
+        # Page does not say Base or Top variant.
+        "wet_mass_kg": 170.0,
         "wheelbase_mm": 1410.0,  # 1410 mm — unchanged from Xpulse 200
         # (same chassis carryover per Hero)
         "front_tire_size": "90/90-21",  # 21" front — dual-sport spec (knobby
@@ -9735,9 +9820,12 @@ HERO_XTREME_125R_2024 = spec_from_dict(
         "front_sprocket": 14,  # F14 / R45 chain — Hero OEM
         "rear_sprocket": 45,
         "chain_pitch": "428",  # 428 pitch — Indian 125 standard
-        "dry_mass_kg": 125.0,  # 125 kg dry (136 kg kerb minus ~11 kg
-        # fluids — 10L tank + oil)
-        # Hero MotoCorp spec sheet
+        # 2026-12 kerb-weight fix: replaces the 125 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page, Hero Xtreme 125R (2026) "Kerb Weight 137 kg"
+        # (https://www.autocarindia.com/bikes/hero-motocorp/xtreme-125r/specifications).
+        # One weight for all variants (IBS and ABS).
+        "wet_mass_kg": 137.0,
         "wheelbase_mm": 1285.0,  # 1285 mm — Hero spec
         "front_tire_size": "90/90-17",  # 17-inch with bias-ply notation
         "rear_tire_size": "120/80-17",  # 120-section rear (sportier than
@@ -10927,10 +11015,12 @@ SUZUKI_GSX_S950_2022 = spec_from_dict(
         # 99500-39A50-01E confirmed)
         "rear_sprocket": 44,
         "chain_pitch": "525",  # 525 pitch — Suzuki GSX-S platform
-        "dry_mass_kg": 196.0,  # 196 kg dry — Suzuki spec 2022
-        # (kerb 214 kg incl. 19 L fuel +
-        # oils; -1 kg vs GSX-S1000 from
-        # lighter intake snorkel assembly)
+        # 2026-12 kerb-weight fix: replaces the 196 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS model data,
+        # Suzuki GSX-S950 2022 "Kerb Weight (with ABS) 214 kg"
+        # (https://www.1000ps.com/en-gb/model/10704/suzuki-gsx-s950/2022). 1000PS lists
+        # 214 kg for 2021-2026, the same as the GSX-S1000.
+        "wet_mass_kg": 214.0,
         "wheelbase_mm": 1460.0,  # 1460 mm — Suzuki spec
         # (identical to GSX-S1000)
         "front_tire_size": "120/70ZR17",  # Dunlop Roadsport 2 OEM

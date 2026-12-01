@@ -521,7 +521,12 @@ KAWASAKI_ZX10R_2011 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 182.0,
+        # 2026-12 kerb-weight fix: replaces the 182 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Motorcycle.com spec
+        # page, 2011 Kawasaki Ninja ZX-10R "Wet Weight (lbs/kg): 436.6 / 198"
+        # (https://www.motorcycle.com/specs/kawasaki/sport/2011/ninja/zx-10r/detail.html).
+        # 2011 non-ABS figure; the ABS bike is 3 kg heavier.
+        "wet_mass_kg": 198.0,
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1138,7 +1143,13 @@ YAMAHA_R1M_2015 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 183.0,
+        # 2026-12 kerb-weight fix: replaces the 183 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Total Motorcycle
+        # (reprint of Yamaha US/Canada/UK-EU spec tables), 2015 YZF-R1M "Wet weight
+        # (including full oil and fuel tank) 200 kg"
+        # (https://www.totalmotorcycle.com/motorcycles/2015/2015-Yamaha-YZF-R1M). 2015
+        # EU figure (US 443 lb, Canada 201 kg); the 2020 update was not checked.
+        "wet_mass_kg": 200.0,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1323,7 +1334,13 @@ HONDA_CB1000R_2021 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 196.0,
+        # 2026-12 kerb-weight fix: replaces the 196 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS model data,
+        # Honda CB 1000 R 2021 "Kerb Weight (with ABS) 212 kg"
+        # (https://www.1000ps.com/en-gb/model/3258/honda-cb-1000-r/2021). 1000PS lists
+        # 212 kg for 2018-2024; Honda US gives 467 lb ready to ride for the 2021 Black
+        # Edition.
+        "wet_mass_kg": 212.0,
         "wheelbase_mm": 1455.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1889,7 +1906,11 @@ SUZUKI_GSX_S1000_2021 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 44,
         "chain_pitch": "520",
-        "dry_mass_kg": 197.0,
+        # 2026-12 kerb-weight fix: replaces the 197 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Suzuki Motor USA
+        # (suzukicycles.com) 2022 GSX-S1000 spec page "Curb Weight 214 kg (472 lb.)"
+        # (https://suzukicycles.com/street/2020/gsx-s1000). 2022 US figure.
+        "wet_mass_kg": 214.0,
         "wheelbase_mm": 1460.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -3456,7 +3477,12 @@ TVS_APACHE_RTR_200_4V_2016 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 48,
         "chain_pitch": "520",
-        "dry_mass_kg": 142.0,
+        # 2026-12 kerb-weight fix: replaces the 142 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page, TVS Apache RTR 200 4V (2026) "Kerb Weight 152 kg"
+        # (https://www.autocarindia.com/bikes/tvs/apache-rtr-200-4v/specifications).
+        # Current-model figure; the 2016 launch weight was not found.
+        "wet_mass_kg": 152.0,
         "wheelbase_mm": 1330.0,
         "front_tire_size": "100/70R17",
         "rear_tire_size": "130/70R17",
@@ -3491,7 +3517,13 @@ TVS_APACHE_RTR_160_4V_2018 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 48,
         "chain_pitch": "428",
-        "dry_mass_kg": 129.0,
+        # 2026-12 kerb-weight fix: replaces the 129 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: TVS Motor Apache RTR
+        # 160 4V leaflet PDF "Kerb Weight 146 kg"
+        # (https://tvsmotor.com:443/tvs-apache/-/media/Brand-Pages/Apache/Brochure/Apache-160-4V-Leaflet.pdf).
+        # Undated leaflet for the current dual-channel ABS bike; the 2018 weight was not
+        # found.
+        "wet_mass_kg": 146.0,
         "wheelbase_mm": 1320.0,
         "front_tire_size": "90/80R17",
         "rear_tire_size": "120/70R17",
@@ -3551,7 +3583,14 @@ ROYAL_ENFIELD_CONTINENTAL_GT_650_2018 = spec_from_dict(
         # 198-214 kg kerb) stored as dry mass, so the importer added fluids on
         # top of it. 182.0 is the dry-convention figure the removed duplicate
         # carried.
-        "dry_mass_kg": 182.0,
+        # 2026-12 kerb-weight fix: replaces the 182 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Total Motorcycle
+        # 2019 Royal Enfield Continental GT 650 guide (reprints OEM spec, North America
+        # launch) "Kerb Weight: 198 kg (no fuel); Fuel Capacity: 12.5 Ltr"
+        # (https://www.totalmotorcycle.com/motorcycles/2019/2019-royal-enfield-continental-gt-650).
+        # Royal Enfield's figure excludes fuel: 198 kg plus a full 12.5 L tank at 0.74
+        # kg/L (the intake reviewer's no-fuel conversion) is 207.2 kg.
+        "wet_mass_kg": 207.2,
         "wheelbase_mm": 1398.0,  # Autocar India / 1000PS (was 1412)
         "front_tire_size": "100/90R19",
         "rear_tire_size": "130/70R17",
@@ -3595,7 +3634,14 @@ ROYAL_ENFIELD_INTERCEPTOR_650_2018 = spec_from_dict(
         # 202-218 kg kerb) stored as dry mass, so the importer added fluids on
         # top of it. 181.0 is the dry-convention figure the removed duplicate
         # carried.
-        "dry_mass_kg": 181.0,
+        # 2026-12 kerb-weight fix: replaces the 181 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield India
+        # Interceptor 650 technical specifications PDF "Kerb weight: 202 kg (without
+        # fuel); Fuel capacity: 13.7 litres"
+        # (https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/interceptor/specifications/Royal%20Enfield%20Interceptor%20650.pdf).
+        # Royal Enfield's figure excludes fuel: 202 kg plus a full 13.7 L tank at 0.74
+        # kg/L (the intake reviewer's no-fuel conversion) is 212.1 kg.
+        "wet_mass_kg": 212.1,
         "wheelbase_mm": 1398.0,  # Autocar India (was 1412)
         "front_tire_size": "100/90R19",
         "rear_tire_size": "130/70R17",
@@ -3630,7 +3676,12 @@ ROYAL_ENFIELD_HIMALAYAN_450_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 47,
         "chain_pitch": "520",
-        "dry_mass_kg": 190.0,
+        # 2026-12 kerb-weight fix: replaces the 190 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield
+        # Himalayan 450 technical specifications PDF "Kerb Weight (90% Fuel + Oil) 196
+        # kg"
+        # (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-new-himalayan-450-technical-specifications.pdf).
+        "wet_mass_kg": 196.0,
         "wheelbase_mm": 1465.0,
         "front_tire_size": "90/90R21",
         "rear_tire_size": "130/80R17",
@@ -4244,7 +4295,13 @@ HERO_XTREME_160R_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 50,
         "chain_pitch": "520",
-        "dry_mass_kg": 128.0,
+        # 2026-12 kerb-weight fix: replaces the 128 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page, Hero Xtreme 160R (2V) "The Xtreme 160R has a 790mm seat height and a
+        # kerb weight of 139.5kg."
+        # (https://www.autocarindia.com/bikes/hero-motocorp/xtreme-160r/specifications).
+        # Current 2V page; one weight for both disc variants.
+        "wet_mass_kg": 139.5,
         "wheelbase_mm": 1310.0,
         "front_tire_size": "80/100R17",
         "rear_tire_size": "120/70R17",
@@ -5745,7 +5802,12 @@ TVS_RONIN_225_2022 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 160.0,
+        # 2026-12 kerb-weight fix: the 160 kg previously stored as dry mass is the
+        # published kerb figure. Source: TVS Motor Ronin Specifications & Features PDF
+        # "Kerb Weight 159 kg (RONIN SS & DS); 160 kg (RONIN TD)"
+        # (https://www.tvsmotor.com/tvs-ronin/-/media/U368Media/File/TVS-Ronin-Specifications--Features.pdf).
+        # Base SS and DS figure; the TD is 160 kg.
+        "wet_mass_kg": 159.0,
         "wheelbase_mm": 1357.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "130/70-17",
@@ -6368,7 +6430,12 @@ HERO_KARIZMA_R_2003 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 39,
         "chain_pitch": "428",
-        "dry_mass_kg": 153.0,
+        # 2026-12 kerb-weight fix: replaces the 153 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: BikeWale spec page,
+        # [2003-2014] Hero Karizma "Kerb Weight 150 kg"
+        # (https://bikewale.com/hero-bikes/2003-2014-karizma). BikeWale lists one weight
+        # for the whole 2003-2014 generation.
+        "wet_mass_kg": 150.0,
         "wheelbase_mm": 1355.0,
         "front_tire_size": "80/100-18",
         "rear_tire_size": "100/90-18",
@@ -6403,7 +6470,12 @@ HERO_KARIZMA_XMR_210_2023 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 44,
         "chain_pitch": "520",
-        "dry_mass_kg": 160.0,
+        # 2026-12 kerb-weight fix: replaces the 160 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page, Hero Karizma XMR (2026) "Kerb Weight 163.5 kg"
+        # (https://www.autocarindia.com/bikes/hero-motocorp/karizma-xmr/specifications).
+        # Current-model page.
+        "wet_mass_kg": 163.5,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "140/70-17",
@@ -6438,7 +6510,13 @@ HERO_XPULSE_200_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 50,
         "chain_pitch": "428",
-        "dry_mass_kg": 156.0,
+        # 2026-12 kerb-weight fix: the 156 kg previously stored as dry mass is the
+        # published kerb figure. Source: Autocar India launch news, 1 May 2019 "The 200
+        # is the heavier bike at 154kg, while the 200T has a slightly lighter kerb
+        # weight of 150kg."
+        # (https://autocarindia.com/bike-news/hero-xpulse-200-200t-launched-from-rs-94000-412555).
+        # 2019 launch figure.
+        "wet_mass_kg": 154.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "90/90-21",
         "rear_tire_size": "120/80-18",
@@ -6474,7 +6552,12 @@ RE_CLASSIC_350_J_2021 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 39,
         "chain_pitch": "428",
-        "dry_mass_kg": 195.0,
+        # 2026-12 kerb-weight fix: the 195 kg previously stored as dry mass is the
+        # published kerb figure. Source: Royal Enfield 'New Classic 350' specification
+        # PDF "KERB WEIGHT 195 KG (WITH 90% FUEL & OIL)"
+        # (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-new-classic-350.pdf).
+        # Sheet is the current J-platform model.
+        "wet_mass_kg": 195.0,
         "wheelbase_mm": 1390.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "120/80-18",
@@ -6509,7 +6592,14 @@ RE_METEOR_350_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 39,
         "chain_pitch": "428",
-        "dry_mass_kg": 191.0,
+        # 2026-12 kerb-weight fix: replaces the 191 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield India
+        # Meteor 350 technical specification PDF "Kerb Weight (Without Fuel) 191 kg;
+        # Fuel Capacity 15 Litres"
+        # (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-meteor-350-technical-specification-india.pdf).
+        # Royal Enfield's figure excludes fuel: 191 kg plus a full 15 L tank at 0.74
+        # kg/L (the intake reviewer's no-fuel conversion) is 202.1 kg.
+        "wet_mass_kg": 202.1,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "140/70-17",
@@ -6570,7 +6660,13 @@ RE_HUNTER_350_2022 = spec_from_dict(
         # kit KAA00059/A. Was 39 (this entry) / 40 (deleted extended twin).
         "rear_sprocket": 42,
         "chain_pitch": "428",
-        "dry_mass_kg": 181.0,
+        # 2026-12 kerb-weight fix: replaces the 181 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield Hunter
+        # 350 technical specifications PDF (launch sheet) "Mass - wet (kg) 181 178"
+        # (https://royalenfield.COM/content/dam/open-pdf/royal-enfield-hunter-350-technical-specifications.pdf).
+        # Columns are Metro (dual-channel ABS) 181 kg and Retro (base) 178 kg; the base
+        # Retro figure is used.
+        "wet_mass_kg": 178.0,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "140/70-17",
@@ -6605,7 +6701,13 @@ RE_THUNDERBIRD_350_2012 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "428",
-        "dry_mass_kg": 195.0,
+        # 2026-12 kerb-weight fix: the 195 kg previously stored as dry mass is the
+        # published kerb figure. Source: Royal Enfield India Thunderbird 350
+        # specification sheet (PDF) "Kerb weight 197 Kg (with 90% fuel & oil)"
+        # (https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/thunderbird/thunderbird-350/specifications/thunderbird-350-specifications.pdf).
+        # Undated sheet for the late (dual-channel ABS) bike; the 2012 figure was not
+        # found.
+        "wet_mass_kg": 197.0,
         "wheelbase_mm": 1350.0,
         "front_tire_size": "90/90-19",
         "rear_tire_size": "120/80-18",
@@ -6640,7 +6742,14 @@ RE_BULLET_500_2008 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 38,
         "chain_pitch": "428",
-        "dry_mass_kg": 194.0,
+        # 2026-12 kerb-weight fix: the 194 kg previously stored as dry mass is the
+        # published kerb figure. Source: Royal Enfield 'new Bullet 500' specification
+        # sheet (PDF, royalenfield.com home platform) "Kerb weight 196 kg (with 90% fuel
+        # & oil)"
+        # (https://www.royalenfield.com/content/dam/re-platform-images/home/motorcycles/specifications/spec-pdfs/new-bullet-500.pdf).
+        # Undated 'Bullet 500 Black' sheet with dual-channel ABS (late in the band); the
+        # 2008 figure was not found. The UK sheet gives 195 kg.
+        "wet_mass_kg": 196.0,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "90/90-19",
         "rear_tire_size": "110/80-18",
@@ -6710,7 +6819,14 @@ RE_SCRAM_411_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 185.0,
+        # 2026-12 kerb-weight fix: replaces the 185 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield Scram
+        # 411 specifications PDF "KERB WEIGHT (WITHOUT FUEL) 185 KG; FUEL CAPACITY 15
+        # LITRES (APPROX)"
+        # (https://www.royalenfield.com/content/dam/royal-enfield/scram/specifications/scram-411-specifications.pdf).
+        # Royal Enfield's figure excludes fuel: 185 kg plus a full 15 L tank at 0.74
+        # kg/L (the intake reviewer's no-fuel conversion) is 196.1 kg.
+        "wet_mass_kg": 196.1,
         "wheelbase_mm": 1455.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "120/90-17",
@@ -6745,7 +6861,11 @@ RE_SHOTGUN_650_2024 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 240.0,
+        # 2026-12 kerb-weight fix: the 240 kg previously stored as dry mass is the
+        # published kerb figure. Source: Royal Enfield UK Shotgun 650 tech specs PDF
+        # "Kerb Weight 240 kg (with 90% fuel & oil)"
+        # (https://www.royalenfield.com/content/dam/royal-enfield/united-kingdom/motorcycles/technical-specifications/royal-enfield-shotgun-650-tech-specs-uk-english.pdf).
+        "wet_mass_kg": 240.0,
         "wheelbase_mm": 1465.0,
         "front_tire_size": "100/90-18",
         "rear_tire_size": "150/70-17",
@@ -6780,7 +6900,12 @@ RE_GUERRILLA_450_2024 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 185.0,
+        # 2026-12 kerb-weight fix: the 185 kg previously stored as dry mass is the
+        # published kerb figure. Source: Royal Enfield India Guerrilla 450 technical
+        # specifications PDF "Kerb Weight (90% Fuel + Oil) 185 kg"
+        # (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-guerrilla-450-technical-specifications_IN.pdf).
+        # Sheet is the 2026 model.
+        "wet_mass_kg": 185.0,
         "wheelbase_mm": 1440.0,
         "front_tire_size": "120/70-17",
         "rear_tire_size": "160/60-17",
@@ -6855,7 +6980,12 @@ JAWA_PERAK_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 175.0,
+        # 2026-12 kerb-weight fix: replaces the 175 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India Jawa
+        # Perak specifications (2026) "Kerb Weight 187 kg"
+        # (https://www.autocarindia.com/bikes/jawa/perak/specifications). Page shows the
+        # current model.
+        "wet_mass_kg": 187.0,
         "wheelbase_mm": 1438.0,
         "front_tire_size": "90/90-18",
         "rear_tire_size": "120/80-17",
@@ -6907,7 +7037,12 @@ YEZDI_ROADSTER_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 184.0,  # published kerb weight (was an unsourced 188)
+        # 2026-12 kerb-weight fix: the 184 kg previously stored as dry mass is the
+        # published kerb figure. Source: GaadiWaadi, 'Yezdi Roadster vs Adventure vs
+        # Scrambler key differences' (20 Jan 2022, launch) "Roadster 184 kg"
+        # (https://gaadiwaadi.com/yezdi-roadster-vs-adventure-vs-scrambler-key-differences-explained/).
+        # From the article's kerb-weight comparison, 20 Jan 2022 launch.
+        "wet_mass_kg": 184.0,
         "wheelbase_mm": 1440.0,
         # 18" front / 17" rear per the factory tyre specification.
         "front_tire_size": "100/90-18",
@@ -6943,7 +7078,12 @@ YEZDI_SCRAMBLER_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 182.0,
+        # 2026-12 kerb-weight fix: the 182 kg previously stored as dry mass is the
+        # published kerb figure. Source: GaadiWaadi, 'Yezdi Roadster vs Adventure vs
+        # Scrambler key differences' (20 Jan 2022, launch) "Scrambler 182 kg"
+        # (https://gaadiwaadi.com/yezdi-roadster-vs-adventure-vs-scrambler-key-differences-explained/).
+        # From the article's kerb-weight comparison, 20 Jan 2022 launch.
+        "wet_mass_kg": 182.0,
         "wheelbase_mm": 1435.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "140/80-17",
@@ -6991,7 +7131,12 @@ YEZDI_ADVENTURE_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 187.0,
+        # 2026-12 kerb-weight fix: the 187 kg previously stored as dry mass is the
+        # published kerb figure. Source: GaadiWaadi, 'Yezdi Roadster vs Adventure vs
+        # Scrambler key differences' (20 Jan 2022, launch) "ADV weighs 188 kg"
+        # (https://gaadiwaadi.com/yezdi-roadster-vs-adventure-vs-scrambler-key-differences-explained/).
+        # From the article's kerb-weight comparison, 20 Jan 2022 launch.
+        "wet_mass_kg": 188.0,
         "wheelbase_mm": 1465.0,
         # 21"/17" ADV wheel pair (was 100/90-19 + 140/80-17 here and
         # 100/90-19 + 130/80-17 on the deleted twin — both wrong up front).
@@ -7494,7 +7639,12 @@ TRIUMPH_SCRAMBLER_400X_2023 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 44,
         "chain_pitch": "520",
-        "dry_mass_kg": 179.0,
+        # 2026-12 kerb-weight fix: the 179 kg previously stored as dry mass is the
+        # published kerb figure. Source: Triumph Motorcycles UK specification page "Wet
+        # Weight 179 kg"
+        # (https://triumphmotorcycles.co.uk/motorcycles/classic/scrambler-400-x/specification).
+        # Undated Triumph page.
+        "wet_mass_kg": 179.0,
         "wheelbase_mm": 1418.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "140/80-17",
@@ -11934,7 +12084,12 @@ TVS_APACHE_RTR_310_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 176.0,
+        # 2026-12 kerb-weight fix: replaces the 176 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page, TVS Apache RTR 310 (2026) "Kerb Weight 169 kg"
+        # (https://www.autocarindia.com/bikes/tvs/apache-rtr-310/specifications).
+        # Current-model page.
+        "wet_mass_kg": 169.0,
         "wheelbase_mm": 1330.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "140/70R17",
@@ -12002,7 +12157,14 @@ ROYAL_ENFIELD_CLASSIC_350_HALCYON_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 48,
         "chain_pitch": "520",
-        "dry_mass_kg": 202.0,
+        # 2026-12 kerb-weight fix: replaces the 202 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield India
+        # Classic 350 technical specifications (PDF) "KERB WEIGHT 195 KG (WITH 90% FUEL
+        # & OIL)"
+        # (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-classic-350-technical-speifications-india.pdf).
+        # General Classic 350 sheet (2025); Halcyon is a Classic 350 trim and is not
+        # named separately.
+        "wet_mass_kg": 195.0,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "130/90-16",
@@ -12036,7 +12198,13 @@ ROYAL_ENFIELD_BEAR_650_2024 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 47,
         "chain_pitch": "520",
-        "dry_mass_kg": 252.0,
+        # 2026-12 kerb-weight fix: replaces the 252 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield Bear
+        # 650 technical specification (English) PDF "Kerb Weight (90% Fuel + Oil) 214
+        # kg"
+        # (https://royalenfield.com/content/dam/open-pdf/royal-enfield-bear-650-technical-specification_english.pdf).
+        # Stored 252 kg matched no published figure.
+        "wet_mass_kg": 214.0,
         "wheelbase_mm": 1495.0,
         "front_tire_size": "90/90-21",
         "rear_tire_size": "120/90-17",
@@ -12070,7 +12238,11 @@ ROYAL_ENFIELD_GOAN_CLASSIC_350_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 48,
         "chain_pitch": "520",
-        "dry_mass_kg": 202.0,
+        # 2026-12 kerb-weight fix: replaces the 202 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield UK
+        # Goan Classic 350 tech specs PDF "Kerb Weight 197 kg (with 90% fuel & oil)"
+        # (https://www.royalenfield.com/content/dam/royal-enfield/united-kingdom/motorcycles/technical-specifications/royal-enfield-goan-classic-350-tech-specs-uk-english.pdf).
+        "wet_mass_kg": 197.0,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "130/90-16",

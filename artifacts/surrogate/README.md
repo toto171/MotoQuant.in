@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.18, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_18.npz` | v2.18 training dataset (9,168 rows × 26 features) | 648 KB |
+| `surrogate_numpy.npz` | **v2.19, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_19.npz` | v2.19 training dataset (9,168 rows × 26 features) | 648 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,23 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.19 (December 1, 2026)
+
+Regen trigger: published kerb weights, batch 4 (reports/kerb_weights_2026_12.md):
+manufacturer kerb figures for 51 Royal Enfield, Jawa, Yezdi, Hero, TVS and
+other flagged bikes. Same recipe as v2.18: 543 bikes → 9,168 tasks,
+9,168/9,168 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.18 | v2.19 |
+|---|---|---|
+| Holdout MAE | 69.7 ms (n=1,367) | 72.2 ms (n=1,367) |
+| Holdout RMSE | 108.5 ms | 111.5 ms |
+| Holdout R² | 0.9987 | 0.9986 |
+| Trap MAE | 0.99 km/h | 1.01 km/h |
+
+Reference sanity (surrogate − physics): K5 −0.003 / R1 −0.045 / Hayabusa
+−0.008 s.
 
 ## v2.18 (December 1, 2026)
 

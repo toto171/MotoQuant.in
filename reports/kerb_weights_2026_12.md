@@ -289,6 +289,119 @@ off-peers: Suzuki's 264 kg curb weight is genuine, and its sport peers got
 lighter as their kerb figures were corrected. Both are baselined, like
 VFR800F.
 
+## Batch 4: Royal Enfield, Jawa, Yezdi, Hero, TVS and 10 others (51 bikes)
+
+53 figures checked by the independent reader: 52 confirmed, one rejected
+(the Apache RTR 165 RP page is for the 2021-2023 bike, not the catalog's
+2024-2026 band, so it is held).
+
+- **Royal Enfield (16), Jawa (2), Yezdi (3):** Royal Enfield's own spec
+  sheets for most. Royal Enfield prints kerb weight two ways: "with 90% fuel
+  and oil", stored as published, and "without fuel" for the Continental GT
+  650, Interceptor 650, Meteor 350 and Scram 411. The no-fuel figures get a
+  full tank added at 0.74 kg/L, the reviewer's own conversion, with the tank
+  size read from the same page (198 kg + 12.5 L = 207.2 kg for the
+  Continental GT). The Bear 650 carried 252 kg; Royal Enfield gives 214 kg.
+  The Hunter 350 takes the base Retro's 178 kg (the Metro is 181 kg). The
+  Yezdi figures come from a launch report printing the maker's table.
+- **Hero (12), TVS (8):** heromotocorp.com and tvsmotor.com pages and
+  brochures where they load, Autocar India, BikeWale, BikeDekho and
+  ZigWheels spec tables otherwise. Several pages show only the current
+  model; the comment says so where the band's launch-year weight was not
+  found. The Splendor Plus carried 90 kg; Hero gives 112 kg.
+- **Suzuki (3), Honda (3), Triumph (2), Yamaha (1), Kawasaki (1):** bikes
+  the reviewer flagged that were not in the earlier batches. For nine of
+  them the stored figure was a plausible dry weight (stored + the reviewer's
+  fluid allowance lands within 4 kg of the published kerb weight), so the
+  sim barely moves; the published kerb figure now replaces it with a
+  source. The Scrambler 400 X carried Triumph's 179 kg wet weight as dry.
+- Held: Apache RTR 165 RP (figure for another model year), Jawa 42 (the only
+  figure found belongs to the standard Jawa), Himalayan 411 (no fuel
+  qualifier, conflicts with the stored figure), Karizma XMR 250 and Xtreme
+  200S 4V (not reached), Hunk 160R, Apache RTR 200 2007-2015 and Yezdi 250
+  Classic (not found).
+
+| Bike | Stored (kg) | Sim kerb before (kg) | Published (kg) | Sim mass change (kg) | Source |
+|---|---|---|---|---|---|
+| Royal Enfield Continental GT 650 (2018-2024) | 182 dry | 195.8 | 207.2 kerb | +11.4 | press, totalmotorcycle.com |
+| Royal Enfield Interceptor 650 (2018-2024) | 181 dry | 194.8 | 212.1 kerb | +17.3 | maker, royalenfield.com |
+| Royal Enfield Himalayan 450 (2024-2024) | 190 dry | 202.1 | 196 kerb | -6.1 | maker, royalenfield.com |
+| Royal Enfield Classic 350 (2021-2026) | 195 dry | 206.1 | 195 kerb | -11.1 | maker, royalenfield.com |
+| Royal Enfield Meteor 350 (2020-2026) | 191 dry | 202.1 | 202.1 kerb | -0.0 | maker, royalenfield.com |
+| Royal Enfield Hunter 350 (2022-2026) | 181 dry | 192.1 | 178 kerb | -14.1 | maker, royalenfield.com |
+| Royal Enfield Scram 411 (2022-2026) | 185 dry | 196.7 | 196.1 kerb | -0.6 | maker, royalenfield.com |
+| Royal Enfield Shotgun 650 (2024-2026) | 240 dry | 253.8 | 240 kerb | -13.8 | maker, royalenfield.com |
+| Royal Enfield Guerrilla 450 (2024-2026) | 185 dry | 197.1 | 185 kerb | -12.1 | maker, royalenfield.com |
+| Jawa Perak (2020-2026) | 175 dry | 186.0 | 187 kerb | +1.0 | press, autocarindia.com |
+| Yezdi Roadster (2022-2026) | 184 dry | 195.0 | 184 kerb | -11.0 | press, gaadiwaadi.com |
+| Yezdi Scrambler (2022-2026) | 182 dry | 193.0 | 182 kerb | -11.0 | press, gaadiwaadi.com |
+| Yezdi Adventure (2022-2026) | 187 dry | 198.0 | 188 kerb | -10.0 | press, gaadiwaadi.com |
+| Royal Enfield Bear 650 (2024-2025) | 252 dry | 265.8 | 214 kerb | -51.8 | maker, royalenfield.com |
+| Royal Enfield Goan Classic 350 (2024-2025) | 202 dry | 213.1 | 197 kerb | -16.1 | maker, royalenfield.com |
+| Royal Enfield Classic 650 (2025-2026) | 232 dry | 245.8 | 243 kerb | -2.8 | maker, royalenfield.com |
+| Royal Enfield Bullet 350 (2023-2026) | 185 dry | 196.1 | 195 kerb | -1.1 | maker, royalenfield.com |
+| Jawa 42 Bobber (2023-2026) | 175 dry | 186.0 | 185 kerb | -1.0 | press, autocarindia.com |
+| Royal Enfield Thunderbird 350 (2012-2019) | 195 dry | 206.1 | 197 kerb | -9.1 | maker, royalenfield.com |
+| Royal Enfield Bullet 500 (2008-2020) | 194 dry | 206.5 | 196 kerb | -10.5 | maker, royalenfield.com |
+| Royal Enfield Classic 350 Halcyon (2024-2025) | 202 dry | 213.1 | 195 kerb | -18.1 | maker, royalenfield.com |
+| TVS Apache RTR 200 4V (2016-2024) | 142 dry | 151.8 | 152 kerb | +0.2 | press, autocarindia.com |
+| TVS Apache RTR 160 4V (2018-2024) | 129 dry | 138.4 | 146 kerb | +7.6 | maker, tvsmotor.com |
+| Hero Xtreme 160R (2020-2024) | 128 dry | 137.5 | 139.5 kerb | +2.0 | press, autocarindia.com |
+| TVS Ronin 225 (2022-2025) | 160 dry | 170.0 | 159 kerb | -11.0 | maker, tvsmotor.com |
+| Hero Karizma R (2003-2014) | 153 dry | 163.0 | 150 kerb | -13.0 | press, bikewale.com |
+| Hero Karizma XMR 210 (2023-2026) | 160 dry | 169.9 | 163.5 kerb | -6.4 | press, autocarindia.com |
+| Hero Xpulse 200 (2019-2025) | 156 dry | 165.8 | 154 kerb | -11.8 | press, autocarindia.com |
+| TVS Apache RTR 310 (2024-2025) | 176 dry | 186.8 | 169 kerb | -17.8 | press, autocarindia.com |
+| TVS Apache RTR 180 (2009-2024) | 131 dry | 140.6 | 140 kerb | -0.6 | press, autocarindia.com |
+| Hero Mavrick 440 (2024-2026) | 178 dry | 190.0 | 191 kerb | +1.0 | maker, bcipl.heromotocorp.com |
+| Hero Splendor Plus (2020-2026) | 90 dry | 98.9 | 112 kerb | +13.1 | maker, bcipl.heromotocorp.com |
+| TVS Apache RTR 160 2V (2018-2026) | 131 dry | 140.4 | 138 kerb | -2.4 | press, autocarindia.com |
+| Hero XPulse 200T (2021-2026) | 153 dry | 162.8 | 154 kerb | -8.8 | press, autocarindia.com |
+| Hero Glamour 125 (2020-2026) | 114 dry | 123.1 | 121.3 kerb | -1.8 | maker, heromotocorp.com |
+| TVS Raider 125 (2021-2026) | 115 dry | 124.1 | 123 kerb | -1.1 | maker, tvsmotor.com |
+| Hero Xtreme 200R (2018-2024) | 148 dry | 157.8 | 149 kerb | -8.8 | press, bikedekho.com |
+| Hero Passion XPro 110 (2024-2026) | 111 dry | 120.0 | 121 kerb | +1.0 | maker, heromotocorp.com |
+| TVS NTorq 125 Race XP (2021-2026) | 109 dry | 118.1 | 111 kerb | -7.1 | press, zigwheels.com |
+| Hero Xpulse 210 (2025-2026) | 155 dry | 164.9 | 170 kerb | +5.1 | press, autocarindia.com |
+| Hero Xtreme 125R (2024-2026) | 125 dry | 134.1 | 137 kerb | +2.9 | press, autocarindia.com |
+| Suzuki GSX-S1000 (2021-2024) | 197 dry | 214.0 | 214 kerb | +0.0 | maker, suzukicycles.com |
+| Yamaha YZF-R1M (2015-2023) | 183 dry | 200.0 | 200 kerb | +0.0 | press, totalmotorcycle.com |
+| Honda CB1000R (2021-2024) | 196 dry | 213.0 | 212 kerb | -1.0 | press, 1000ps.com |
+| Kawasaki Ninja ZX-10R (2011-2015) | 182 dry | 199.0 | 198 kerb | -1.0 | press, motorcycle.com |
+| Triumph Scrambler 400X (2023-2026) | 179 dry | 190.6 | 179 kerb | -11.6 | maker, triumphmotorcycles.co.uk |
+| Honda CB750 Hornet (2023-2026) | 179 dry | 193.8 | 190 kerb | -3.8 | press, 1000ps.com |
+| Suzuki V-Strom 800DE (2023-2026) | 216 dry | 231.0 | 230 kerb | -1.0 | maker, suzukicycles.com |
+| Triumph Street Triple 765 R (2023-2026) | 176 dry | 190.9 | 189 kerb | -1.9 | maker, triumph-mediakits.com |
+| Honda CB1000 Hornet (2025-2026) | 196 dry | 213.0 | 211 kerb | -2.0 | press, 1000ps.com |
+| Suzuki GSX-S950 (2022-2026) | 196 dry | 213.0 | 214 kerb | +1.0 | press, 1000ps.com |
+
+Accuracy over the same 263 matched runs: weighted ET error 0.2426 → 0.2432 s,
+bias −0.048 s. Classes that moved: mid twins 500–700 0.1623 → 0.1537, sport
+twins 0.1830 → 0.1839, singles 300–500 0.5868 → 0.5935, entry 150–200
+0.6634 → 0.6692, adventure 0.4936 → 0.4941. The singles and entry dips come
+from the Classic 350 family and the Xpulse 200 and 200T, now lighter at their
+published kerb weights; their benchmarks were already 4–5 s slower than the
+sim, which points at the benchmarks or at small-single physics rather than at
+mass. The Apache RTR 310 moved from 0.44 s slow to 0.05 s. Recorded as
+accepted dips under the owner's retune-after-real-data decision.
+
+Three of the reviewer's own regression cases no longer trip it: the audit's
+old kerb-as-dry Vulcan S (226 kg), MT-03 (168 kg) and Z400 (167 kg). They
+were caught before only because their peers' figures were untrusted, which
+left too few peers to test. With the peers now sourced (Royal Enfield 650
+cruisers at 240–243 kg; Royal Enfield, Yezdi and Hero 350–450 cc roadsters
+at 178–191 kg), each figure plus its fluids sits inside the peers' spread,
+so the peer test cannot tell dry from kerb, as with the R3 before. Moving
+the line far enough to catch them (`KERB_PRIOR_SHARE` 1.1) would also flag
+five curated bikes, among them the 2017 Bonneville Bobber's 228 kg, a dry
+figure from Triumph's press kit. The line stays at 0.75 and the three join
+the R3 among the cases the test does not claim.
+
+The reviewer now also flags three Bajaj bikes from the original worklist
+(Pulsar 125 Neon, Pulsar 200 2007–2012, Pulsar P125) and the Ninja 300
+(2013–2024), because their peers' medians moved. They are baselined and
+queued for the next batch.
+
 ## Other catalog issues found along the way (not changed here)
 
 - **Bajaj Pulsar NS250 (2024–2026):** no such production model was found;
@@ -310,3 +423,10 @@ VFR800F.
   RS arrived with the 2025 update.
 - **BMW HP4 Race:** the stored 146 kg dry figure is unverified (the press
   release that gives 171 kg fully fuelled could not be re-read).
+- **TVS Apache RTR 200 (2007–2015):** no evidence this model exists; TVS
+  launched the Apache RTR 200 4V in 2016, and the 2007–2015 Apaches were the
+  RTR 160 and 180. It needs a decision on whether the entry should exist.
+- **Year bands that look wrong:** Hero Xtreme 200R runs to 2024, but it was
+  discontinued in May 2020. The Passion XPro 110 (2024–2026) fits only the
+  Bangladesh Passion XPro Xtec; the Indian model ended around 2019. The
+  Apache RTR 165 RP's only published weight is for the 2021–2023 batch.
