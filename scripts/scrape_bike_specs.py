@@ -78,10 +78,7 @@ from motoquant.scraper.fetcher import (  # noqa: E402
     PoliteFetcher,
     RobotsDisallowedError,
 )
-from motoquant.scraper.intake_review import (  # noqa: E402
-    apply_review_fixes,
-    review_spec,
-)
+from motoquant.scraper.intake_review import review_and_fix  # noqa: E402
 from motoquant.scraper.validator import validate_spec  # noqa: E402
 
 # BikeSpec fields worth exporting for `import --spec-json` (identity +
@@ -277,13 +274,7 @@ def run_scrape(
             # Automated intake review: rule-based fixes (mass labels, kerb-
             # only manufacturers, dry == kerb) are applied to the exported
             # spec; a spec that still fails a check is held back.
-            first = review_spec(spec)
-            spec = apply_review_fixes(spec, first)
-            review = review_spec(spec)
-            fixed = [f for f in first.findings if f.fix]
-            review.findings = fixed + [
-                f for f in review.findings if f.code not in {x.code for x in fixed}
-            ]
+            spec, review = review_and_fix(spec)
             row["spec"] = spec
             row["review"] = review
         if validation.is_valid and row["review"].rejected:

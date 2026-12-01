@@ -574,3 +574,106 @@ def test_shipped_database_carries_the_mass_its_spec_derives():
         path = str(db.path)
         db.close()
         os.unlink(path)
+
+
+# ── Regressions from the independent review of this module ──────────────
+
+
+def test_without_fuel_figure_is_not_rejected_on_the_second_pass():
+    base = _spec("Yamaha", "YZF-R6", 2017)
+    for field_name in ("dry_mass_kg", "wet_mass_kg"):
+        mined = _mined(base, dry_mass_kg=None, wet_mass_kg=None, fuel_capacity_l=17.0)
+        setattr(mined, field_name, 180.0)
+        mined.raw_data = {
+            field_name.replace("_kg", "_label"): "Weight without fuel",
+        }
+        result = IR.review_intake([mined])
+        assert result.rejected == [], result.reviews[0].as_dict()
+        (fixed,) = result.accepted
+        assert fixed.wet_mass_kg == pytest.approx(180.0 + 17.0 * 0.74, abs=0.05)
+        assert fixed.dry_mass_kg is None
+
+
+def test_one_primary_source_outweighs_two_aggregators():
+    base = _spec("Yamaha", "YZF-R6", 2017)
+    oem = _mined(base, source="manufacturer", peak_power_hp=118.0)
+    a = _mined(base, source="bikez", peak_power_hp=100.3)
+    b = _mined(base, source="bikeswiki", peak_power_hp=100.3)
+    merged, review = IR.reconcile_sources([a, b, oem])
+    assert merged.peak_power_hp == 118.0
+    assert merged.field_confidence.get("peak_power_hp", 0) < 0.97
+
+
+def test_a_duplicate_reading_is_not_a_confirmation():
+    base = _mined(_spec("Yamaha", "YZF-R6", 2017), source="bikez")
+    merged, review = IR.reconcile_sources([base, copy.deepcopy(base)])
+    assert merged.source_name == "bikez"
+    assert review.findings == []
+
+
+def test_numeric_exact_fields_compare_as_numbers():
+    base = _spec("Yamaha", "YZF-R6", 2017)
+    a = _mined(base, source="bikez", gears=6)
+    b = _mined(base, source="bikeswiki", gears=6.0)
+    merged, review = IR.reconcile_sources([a, b])
+    assert merged.gears == 6
+    assert "sources-disagree-dropped" not in review.codes
+
+
+def test_fixes_run_to_a_fixpoint():
+    # A Yamaha figure labelled "Dry weight" but filed as wet: moved to dry,
+    # then (kerb-only manufacturer, aggregator label) moved back to kerb.
+    base = _spec("Yamaha", "YZF-R6", 2017)
+    mined = _mined(
+        base,
+        dry_mass_kg=None,
+        wet_mass_kg=190.0,
+        raw_data={"wet_mass_label": "Dry weight"},
+    )
+    fixed, review = IR.review_and_fix(mined)
+    assert not any("not applied" in f.message for f in review.findings)
+    assert fixed.wet_mass_kg == 190.0 and fixed.dry_mass_kg is None
+
+
+def test_a_confirmed_kerb_reading_is_kept_as_kerb():
+    base = _spec("Yamaha", "YZF-R6", 2017)
+    dry_src = _mined(
+        base,
+        source="bikez",
+        dry_mass_kg=176.6,
+        wet_mass_kg=None,
+        raw_data={"dry_mass_label": "Dry weight"},
+    )
+    kerb_src = _mined(base, source="bikeswiki", dry_mass_kg=None, wet_mass_kg=190.0)
+    result = IR.review_intake([dry_src, kerb_src])
+    (fixed,) = result.accepted
+    assert fixed.wet_mass_kg == 190.0 and fixed.dry_mass_kg is None
+
+
+@pytest.mark.parametrize(
+    "label,kind",
+    [
+        ("Unfuelled weight", IR.NO_FUEL),
+        ("Weight, tank empty", IR.NO_FUEL),
+        ("Weight (fuel tank full)", IR.WET),
+        ("Weight with all fluids", IR.WET),
+    ],
+)
+def test_more_labels_normalise(label, kind):
+    assert IR.normalize_mass_label(label) == kind
+
+
+def test_reconciliation_findings_reach_provenance(mdb):
+    base = _spec("Yamaha", "YZF-R6", 2017)
+    oem = _mined(base, source="manufacturer", peak_power_hp=118.0)
+    agg = _mined(base, source="bikez", peak_power_hp=130.0)
+    result = IR.review_intake([oem, agg])
+    summary = import_batch(mdb, result.accepted, reviews=result.accepted_reviews)
+    assert summary["imported"] == 1
+    notes = [
+        r["notes"]
+        for r in mdb.conn.execute(
+            "SELECT notes FROM data_provenance WHERE source_type = 'intake_review'"
+        )
+    ]
+    assert any(n.startswith("sources-disagree") for n in notes)

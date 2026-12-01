@@ -1675,6 +1675,7 @@ def cmd_import(args):
         from .scraper.known_bikes import ALL_KNOWN_BIKES
 
         specs = ALL_KNOWN_BIKES
+        reviews = None
         print(f"\n  Importing {len(specs)} curated known bikes…")
     elif args.spec_json:
         import json as _json
@@ -1710,13 +1711,14 @@ def cmd_import(args):
                 fh.write(intake.to_markdown())
             print(f"    review report → {args.review_report}")
         specs = intake.accepted
+        reviews = intake.accepted_reviews
     else:
         print("  Error: specify --known-bikes or --spec-json FILE")
         db.close()
         return
 
     dry_run = args.dry_run
-    summary = import_batch(db, specs, dry_run=dry_run)
+    summary = import_batch(db, specs, dry_run=dry_run, reviews=reviews)
 
     status = "[DRY RUN] " if dry_run else ""
     print(f"  {status}Results:")

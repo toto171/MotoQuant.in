@@ -81,6 +81,8 @@ WET = "wet"  # kerb / curb / wet / ready to ride, full or 90 % tank
 # Checked in this order: "without fuel" must win over "weight", and a
 # "dry" in "dry weight ... ready to ride" is rarer than the reverse.
 _NO_FUEL_PATTERNS = (
+    r"un-?fuell?ed",
+    r"tank\s+empty",
     r"without\s+fuel",
     r"w/?o\s+fuel",
     r"no\s+fuel",
@@ -96,6 +98,8 @@ _WET_PATTERNS = (
     r"road[\s-]+ready",
     r"running\s+order",
     r"full(?:y)?\s+(?:fuel|tank)",
+    r"tank\s+full",
+    r"(?:all|with)\s+(?:the\s+)?fluids",
     r"with\s+(?:full\s+)?fuel",
     r"\d+\s*%\s*fuel",
     r"fuel(?:led|ed)",
@@ -355,6 +359,18 @@ def _is_primary_source(spec: BikeSpec) -> bool:
     return (spec.source_name or "").lower() in PRIMARY_SOURCES
 
 
+# The label a converted figure is filed under: a plain "kerb" that reads as
+# WET on the next pass, with the source's own wording kept alongside.
+KERB_LABEL = "kerb"
+
+
+def _converted_labels(original: str | None) -> dict[str, Any]:
+    out: dict[str, Any] = {"dry_mass_label": None, "wet_mass_label": KERB_LABEL}
+    if original:
+        out["mass_label_source"] = original
+    return out
+
+
 def _check_mass_labels(spec: BikeSpec, review: IntakeReview) -> None:
     for field_name in ("dry_mass_kg", "wet_mass_kg"):
         value = getattr(spec, field_name)
@@ -373,11 +389,17 @@ def _check_mass_labels(spec: BikeSpec, review: IntakeReview) -> None:
             continue
         if kind == _FIELD_KIND[field_name]:
             continue
-        if kind == WET:
-            target_kg = float(value)
-        elif kind == NO_FUEL:
-            target_kg = round(kerb_basis_kg(value, NO_FUEL, spec), 1)
-        else:  # a "dry" label on a figure stored as wet
+        if kind == DRY:  # a "dry" label on a figure stored as wet
+            if spec.dry_mass_kg is not None and field_name == "wet_mass_kg":
+                if abs(spec.dry_mass_kg - value) > SAME_FIGURE_KG:
+                    review.add(
+                        "mass-label-conflict",
+                        REJECT,
+                        field_name,
+                        f"wet_mass_kg={value:g} is labelled {label!r} but "
+                        f"dry_mass_kg={spec.dry_mass_kg:g}",
+                    )
+                    continue
             review.add(
                 "mass-label-dry-in-wet",
                 FLAG,
@@ -391,27 +413,42 @@ def _check_mass_labels(spec: BikeSpec, review: IntakeReview) -> None:
                 },
             )
             continue
-        existing = spec.wet_mass_kg
-        if existing and abs(existing - target_kg) > SAME_FIGURE_KG:
+        # WET or NO_FUEL: the figure belongs in wet_mass_kg on a kerb basis.
+        target_kg = (
+            float(value)
+            if kind == WET
+            else round(kerb_basis_kg(value, NO_FUEL, spec), 1)
+        )
+        other = spec.wet_mass_kg if field_name == "dry_mass_kg" else None
+        if other and abs(other - target_kg) > SAME_FIGURE_KG:
             review.add(
                 "mass-label-conflict",
                 REJECT,
                 field_name,
-                f"dry_mass_kg={value:g} is labelled {label!r} (kerb basis "
-                f"{target_kg:g} kg) but wet_mass_kg={existing:g}",
+                f"{field_name}={value:g} is labelled {label!r} (kerb basis "
+                f"{target_kg:g} kg) but wet_mass_kg={other:g}",
             )
             continue
+        what = "includes fluids" if kind == WET else "has oil and coolant but no fuel"
+        fix: dict[str, Any] = {
+            "wet_mass_kg": target_kg,
+            "raw_data": (
+                {"dry_mass_label": None, "wet_mass_label": label}
+                if kind == WET
+                else _converted_labels(label)
+            ),
+        }
+        if field_name == "dry_mass_kg":
+            fix["dry_mass_kg"] = None
         review.add(
-            "mass-label-kerb-in-dry",
+            "mass-label-kerb-in-dry"
+            if field_name == "dry_mass_kg"
+            else "mass-label-no-fuel",
             FLAG,
             field_name,
-            f"dry_mass_kg={value:g} is labelled {label!r} by its source, so it "
-            f"includes fluids; moved to wet_mass_kg={target_kg:g}",
-            fix={
-                "dry_mass_kg": None,
-                "wet_mass_kg": target_kg,
-                "raw_data": {"dry_mass_label": None, "wet_mass_label": label},
-            },
+            f"{field_name}={value:g} is labelled {label!r} by its source, so it "
+            f"{what}; filed as wet_mass_kg={target_kg:g}",
+            fix=fix,
         )
 
 
@@ -800,6 +837,7 @@ class _Reading:
     spec: BikeSpec
     trust: float
     label: str | None = None  # for masses: the kind the figure was given as
+    converted: bool = False  # value rewritten from another unit by _unit_fix
 
 
 def identity_key(spec: BikeSpec) -> tuple[str, str, int | None]:
@@ -842,6 +880,7 @@ def _unit_fix(name: str, readings: list[_Reading], tol: float) -> list[str]:
                         f"converted to {r.value * factor:.1f}"
                     )
                     r.value = r.value * factor
+                    r.converted = True
                     break
     return notes
 
@@ -867,26 +906,54 @@ def _mass_readings(specs: list[BikeSpec]) -> list[_Reading]:
     return readings
 
 
+def _sources(group: list[_Reading], *, unconverted: bool = False) -> set[str]:
+    return {r.spec.source_name for r in group if not (unconverted and r.converted)}
+
+
+def _group_trust(group: list[_Reading]) -> float:
+    """Summed trust, each source counted once (a duplicate row is no vote)."""
+    best: dict[str, float] = {}
+    for r in group:
+        best[r.spec.source_name] = max(best.get(r.spec.source_name, 0.0), r.trust)
+    return sum(best.values())
+
+
 def _resolve(
     name: str,
     readings: list[_Reading],
     tol: float,
     review: IntakeReview,
-) -> _Reading | None:
-    """Pick the agreed value, or the rule-backed winner, or None."""
+) -> tuple[_Reading | None, bool]:
+    """Pick the agreed value, or the rule-backed winner, or None.
+
+    Returns ``(reading, confirmed)``; ``confirmed`` is True only when two
+    distinct sources, neither converted from another unit, back the value.
+
+    Rules, in order: one cluster -> it. A primary source (trust >=
+    PRIMARY_TRUST) outweighs any number of aggregators, so when every
+    primary reading sits in one cluster, that cluster wins. Without a
+    primary, the winner needs two distinct sources and more summed trust
+    than the runner-up. Otherwise the field is unresolved.
+    """
     if len(readings) == 1:
-        return readings[0]
+        return readings[0], False
     for note in _unit_fix(name, readings, tol):
         review.add("source-unit-converted", FLAG, name, note)
-    groups = _clusters(readings, tol)
-    best = max(groups[0], key=lambda r: r.trust)
+    groups = sorted(_clusters(readings, tol), key=lambda g: -_group_trust(g))
     if len(groups) == 1:
-        return best
+        best = max(groups[0], key=lambda r: r.trust)
+        return best, len(_sources(groups[0], unconverted=True)) >= 2
     summary = "; ".join(f"{r.spec.source_name}={r.value:g}" for g in groups for r in g)
-    win_trust = sum(r.trust for r in groups[0])
-    runner_up = sum(r.trust for r in groups[1])
-    backed = len(groups[0]) >= 2 or best.trust >= PRIMARY_TRUST
-    if backed and win_trust > runner_up:
+    primary_groups = [g for g in groups if any(r.trust >= PRIMARY_TRUST for r in g)]
+    winner = None
+    if len(primary_groups) == 1:
+        winner = primary_groups[0]
+    elif not primary_groups:
+        top, runner = groups[0], groups[1]
+        if len(_sources(top)) >= 2 and _group_trust(top) > _group_trust(runner):
+            winner = top
+    if winner is not None:
+        best = max(winner, key=lambda r: r.trust)
         review.add(
             "sources-disagree",
             FLAG,
@@ -894,24 +961,79 @@ def _resolve(
             f"sources disagree on {name} ({summary}); took {best.value:g} "
             f"from {best.spec.source_name}",
         )
-        return best
+        return best, len(_sources(winner, unconverted=True)) >= 2
+    reason = (
+        "primary sources disagree with each other"
+        if len(primary_groups) > 1
+        else "none is a primary source or backed by a second source"
+    )
     if name in CRITICAL_FIELDS:
         review.add(
             "sources-disagree-unresolved",
             REJECT,
             name,
-            f"sources disagree on {name} ({summary}) and none is a primary "
-            "source or backed by a second source",
+            f"sources disagree on {name} ({summary}) and {reason}",
         )
     else:
         review.add(
             "sources-disagree-dropped",
             FLAG,
             name,
-            f"sources disagree on {name} ({summary}); left unset so the "
-            "importer's own lookup applies",
+            f"sources disagree on {name} ({summary}) and {reason}; left unset "
+            "so the importer's own lookup applies",
         )
-    return None
+    return None, False
+
+
+def _exact_key(value: Any) -> Any:
+    if isinstance(value, (int, float)):
+        return float(value)
+    return str(value).replace(" ", "").upper()
+
+
+def _resolve_exact(
+    name: str, ordered: list[BikeSpec], review: IntakeReview
+) -> tuple[bool, Any, bool]:
+    """(present, value, confirmed) for a field compared exactly."""
+    values = [(getattr(s, name), s) for s in ordered if getattr(s, name) is not None]
+    if not values:
+        return False, None, False
+    readings = [
+        _Reading(value=i, spec=s, trust=_trust(s)) for i, (_, s) in enumerate(values)
+    ]
+    groups: dict[Any, list[_Reading]] = {}
+    for (v, _), r in zip(values, readings, strict=True):
+        groups.setdefault(_exact_key(v), []).append(r)
+    clusters = sorted(groups.values(), key=lambda g: -_group_trust(g))
+    if len(clusters) == 1:
+        return True, values[0][0], len(_sources(clusters[0])) >= 2
+    detail = "; ".join(f"{s.source_name}={v}" for v, s in values)
+    primary = [g for g in clusters if any(r.trust >= PRIMARY_TRUST for r in g)]
+    winner = None
+    if len(primary) == 1:
+        winner = primary[0]
+    elif not primary and len(_sources(clusters[0])) >= 2:
+        if _group_trust(clusters[0]) > _group_trust(clusters[1]):
+            winner = clusters[0]
+    if winner is not None:
+        best = max(winner, key=lambda r: r.trust)
+        value = values[best.value][0]
+        review.add(
+            "sources-disagree",
+            FLAG,
+            name,
+            f"sources disagree on {name} ({detail}); took {value} from "
+            f"{best.spec.source_name}",
+        )
+        return True, value, len(_sources(winner)) >= 2
+    review.add(
+        "sources-disagree-dropped",
+        FLAG,
+        name,
+        f"sources disagree on {name} ({detail}); left unset so the importer's "
+        "own lookup applies",
+    )
+    return True, None, False
 
 
 def reconcile_sources(specs: Sequence[BikeSpec]) -> tuple[BikeSpec, IntakeReview]:
@@ -943,44 +1065,17 @@ def reconcile_sources(specs: Sequence[BikeSpec]) -> tuple[BikeSpec, IntakeReview
         ]
         if not readings:
             continue
-        chosen = _resolve(name, readings, tol, review)
+        chosen, ok = _resolve(name, readings, tol, review)
         setattr(merged, name, None if chosen is None else chosen.value)
-        if chosen is not None and len(readings) > 1:
+        if ok:
             confirmed.append(name)
 
     for name in EXACT_FIELDS + TEXT_FIELDS:
-        values = [
-            (getattr(s, name), s) for s in ordered if getattr(s, name) is not None
-        ]
-        if not values:
-            continue
-        norm = {str(v).replace(" ", "").upper() for v, _ in values}
-        if len(norm) == 1:
-            setattr(merged, name, values[0][0])
-            if len(values) > 1:
-                confirmed.append(name)
-            continue
-        top = values[0]
-        if _trust(top[1]) >= PRIMARY_TRUST:
-            setattr(merged, name, top[0])
-            review.add(
-                "sources-disagree",
-                FLAG,
-                name,
-                f"sources disagree on {name} ("
-                + "; ".join(f"{s.source_name}={v}" for v, s in values)
-                + f"); took {top[0]} from {top[1].source_name}",
-            )
-        else:
-            setattr(merged, name, None)
-            review.add(
-                "sources-disagree-dropped",
-                FLAG,
-                name,
-                f"sources disagree on {name} ("
-                + "; ".join(f"{s.source_name}={v}" for v, s in values)
-                + "); left unset so the importer's own lookup applies",
-            )
+        present, value, ok = _resolve_exact(name, ordered, review)
+        if present:
+            setattr(merged, name, value)
+        if ok:
+            confirmed.append(name)
 
     _merge_gear_ratios(ordered, merged, review, confirmed)
     _merge_mass(ordered, merged, review, confirmed)
@@ -1012,7 +1107,8 @@ def _merge_gear_ratios(
     )
     if agree:
         merged.gear_ratios = list(first)
-        confirmed.append("gear_ratios")
+        if len({s.source_name for _, s in sets}) >= 2:
+            confirmed.append("gear_ratios")
     elif _trust(top_spec) >= PRIMARY_TRUST:
         merged.gear_ratios = list(first)
         review.add(
@@ -1043,28 +1139,39 @@ def _merge_mass(
         return
     if len(readings) > 1:
         _flag_same_number_different_label(ordered, review)
-    chosen = _resolve("kerb_mass_kg", readings, TOLERANCES["kerb_mass_kg"], review)
+    tol = TOLERANCES["kerb_mass_kg"]
+    chosen, ok = _resolve("kerb_mass_kg", readings, tol, review)
     if chosen is None:
         merged.dry_mass_kg = merged.wet_mass_kg = None
         return
-    if len(readings) > 1:
+    if ok:
         confirmed.append("kerb_mass_kg")
-    src = chosen.spec
-    # Carry the chosen source's own figure in the field its label says.
+    # A kerb figure in the agreeing set wins over a dry one: it is what the
+    # simulator carries, and the kerb-only check cannot second-guess it.
+    agreeing = [r for r in readings if _agree(r.value, chosen.value, tol)]
+    kerb_kind = [r for r in agreeing if r.label in (WET, NO_FUEL)]
     raw = {**(merged.raw_data or {})}
-    if chosen.label == DRY:
+    if kerb_kind:
+        pick = max(kerb_kind, key=lambda r: r.trust)
+        merged.wet_mass_kg = round(pick.value, 1)
+        merged.dry_mass_kg = None
+        src_label = _raw_label(pick.spec, "wet_mass_kg") or _raw_label(
+            pick.spec, "dry_mass_kg"
+        )
+        if pick.label == WET:
+            raw.update(
+                {"dry_mass_label": None, "wet_mass_label": src_label or KERB_LABEL}
+            )
+        else:
+            raw.update(_converted_labels(src_label))
+    else:
+        src = chosen.spec
         merged.dry_mass_kg = src.dry_mass_kg or src.wet_mass_kg
-        merged.wet_mass_kg = src.wet_mass_kg if src.dry_mass_kg else None
+        merged.wet_mass_kg = None
         raw["dry_mass_label"] = _raw_label(src, "dry_mass_kg") or _raw_label(
             src, "wet_mass_kg"
         )
-    else:
-        merged.wet_mass_kg = round(chosen.value, 1)
-        merged.dry_mass_kg = None
-        raw["dry_mass_label"] = None
-        raw["wet_mass_label"] = (
-            _raw_label(src, "wet_mass_kg") or _raw_label(src, "dry_mass_kg") or "kerb"
-        )
+        raw["wet_mass_label"] = None
     merged.raw_data = raw
 
 
@@ -1103,6 +1210,7 @@ def _flag_same_number_different_label(
 class IntakeResult:
     accepted: list[BikeSpec]
     reviews: list[IntakeReview]
+    accepted_reviews: list[IntakeReview] = field(default_factory=list)
 
     @property
     def rejected(self) -> list[IntakeReview]:
@@ -1145,34 +1253,72 @@ class IntakeResult:
         return "\n".join(lines)
 
 
+MAX_FIX_PASSES = 4
+
+
+def review_and_fix(
+    spec: BikeSpec, peers: Sequence[BikeSpec] | None = None
+) -> tuple[BikeSpec, IntakeReview]:
+    """Apply review fixes until a pass proposes none (at most MAX_FIX_PASSES).
+
+    One fix can expose another (a "dry" label moved onto a kerb-only
+    manufacturer's figure, say), so a single pass is not enough. The
+    returned review lists every fix applied on the way, then whatever the
+    final pass still finds.
+    """
+    current = spec
+    applied: list[Finding] = []
+    seen = []
+    for _ in range(MAX_FIX_PASSES):
+        review = review_spec(current, peers)
+        fixes = [f for f in review.findings if f.fix]
+        if not fixes or review.rejected:
+            break
+        state = (current.dry_mass_kg, current.wet_mass_kg, dict(current.raw_data or {}))
+        if state in seen:  # a fix undoing another: stop where we are
+            break
+        seen.append(state)
+        applied += fixes
+        current = apply_review_fixes(current, review)
+    else:
+        review = review_spec(current, peers)
+    out = IntakeReview(bike=review.bike, sources=list(review.sources))
+    out.findings = applied + [f for f in review.findings if not f.fix]
+    # A fix the last pass still proposes was not applied: keep it, minus fix.
+    for f in review.findings:
+        if f.fix:
+            out.add(f.code, f.severity, f.field, f.message + " (not applied)")
+    return current, out
+
+
 def review_intake(
     specs: Iterable[BikeSpec], peers: Sequence[BikeSpec] | None = None
 ) -> IntakeResult:
     """The automated intake: group, reconcile, fix, review, gate.
 
     Readings of the same bike (same manufacturer, model and first year)
-    from different sources are reconciled into one spec; each spec then
-    has its review fixes applied and is reviewed again, and only specs with
-    no ``reject`` finding are returned for import.
+    from different sources are reconciled into one spec; each spec then has
+    its review fixes applied (:func:`review_and_fix`), and only specs with
+    no ``reject`` finding are returned for import, each with its review in
+    ``accepted_reviews`` so the importer records what reconciliation found.
     """
     groups: dict[tuple, list[BikeSpec]] = {}
     for spec in specs:
         groups.setdefault(identity_key(spec), []).append(spec)
     accepted: list[BikeSpec] = []
+    accepted_reviews: list[IntakeReview] = []
     reviews: list[IntakeReview] = []
     for group in groups.values():
         merged, review = reconcile_sources(group)
-        first = review_spec(merged, peers)
-        fixed = apply_review_fixes(merged, first)
-        final = review_spec(fixed, peers)
-        # Report what was fixed along with what remains.
-        fixed_codes = {f.code for f in first.findings if f.fix}
-        review.findings += [f for f in first.findings if f.code in fixed_codes]
-        review.findings += [f for f in final.findings if f.code not in fixed_codes]
+        fixed, final = review_and_fix(merged, peers)
+        review.findings += final.findings
         reviews.append(review)
         if not review.rejected:
             accepted.append(fixed)
-    return IntakeResult(accepted=accepted, reviews=reviews)
+            accepted_reviews.append(review)
+    return IntakeResult(
+        accepted=accepted, reviews=reviews, accepted_reviews=accepted_reviews
+    )
 
 
 # ────────────────────────────────────────────────────────

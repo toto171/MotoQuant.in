@@ -1483,6 +1483,7 @@ def import_batch(
     specs: list[BikeSpec],
     dry_run: bool = False,
     stop_on_error: bool = False,
+    reviews: list[IntakeReview] | None = None,
 ) -> dict[str, int]:
     """
     Import a list of BikeSpec objects into the database.
@@ -1494,6 +1495,8 @@ def import_batch(
         {"imported": N, "skipped_invalid": N, "held_back_review": N,
          "flagged_review": N, "errors": N, "dry_run": bool}
 
+    ``reviews`` (aligned with ``specs``) supplies each spec's intake review,
+    as ``intake_review.review_intake`` returns them in ``accepted_reviews``.
     ``held_back_review`` counts specs the automated intake review rejected;
     ``flagged_review`` counts imported specs that carry review flags.
     """
@@ -1503,7 +1506,7 @@ def import_batch(
     flagged = 0
     errors = 0
 
-    for spec in specs:
+    for i, spec in enumerate(specs):
         result = validate_spec(spec)
         score = score_spec(spec, result)
         result.overall_confidence = score
@@ -1516,7 +1519,9 @@ def import_batch(
             skipped += 1
             continue
 
-        review = review_spec(spec)
+        # A review handed in by the intake front-end (review_intake) also
+        # carries what reconciling the sources found; otherwise review here.
+        review = reviews[i] if reviews is not None else review_spec(spec)
         if review.rejected:
             logger.warning(
                 f"Held back by intake review: {spec.manufacturer} "
