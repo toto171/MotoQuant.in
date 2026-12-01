@@ -213,6 +213,82 @@ weight), so the model runs slightly quicker on average. The cruiser 1300+
 dip is the VMAX 1700, 22 kg lighter at Yamaha's 683 lb wet figure. Recorded
 as accepted dips under the owner's retune-after-real-data decision.
 
+## Batch 3: Suzuki, Triumph, BMW and others (33 bikes)
+
+38 figures checked by the independent reader: 37 confirmed, one unreachable
+(the BMW HP4 Race press release now redirects to the newsroom home page, so
+it is held).
+
+- **Suzuki (12), BMW (3), Moto Guzzi (1), Harley-Davidson (1):** published
+  kerb or running-order weights. The R 1250 GS, R nineT and V85 TT carried the
+  kerb figure in both fields, so the sim added fluids on top of it; the dry
+  copy is removed. The K1600 GT keeps BMW's 343 kg kerb weight; the 290 kg
+  dry figure beside it is not supported by any page read and is removed. The
+  V-Rod Muscle takes Harley-Davidson's 305 kg running-order weight.
+- **Triumph (9 kerb):** Triumph's own US, UK and India pages, or its spec
+  tables reprinted by Total Motorcycle.
+- **Triumph (7 dry):** the reviewer assumed Triumph publishes only kerb
+  weights from 2016. It does not: the 2016 T120 and Thruxton 1200 R, 2017
+  T100, 2019 Street Twin and Speed Twin, 2020 Tiger 900 Rally and the
+  Rocket 3 R (still in 2024) are published with a dry weight. These keep a
+  dry figure for the start of their band, now cited, with the source's own
+  "Dry Weight" label in `raw_data`, which the reviewer accepts from a
+  primary source. Three stored figures were wrong: Tiger 900 Rally 228 kg
+  (the MY24 Rally Pro wet weight) is now 196 kg, Speed Twin 1200 216 kg (the
+  2021 wet weight) is now 196 kg, and T100 203 kg (no published figure) is
+  now 213 kg.
+- Held: HP4 Race (unreachable), Intruder 250 (not found; see below).
+
+| Bike | Stored (kg) | Sim kerb before (kg) | Published (kg) | Sim mass change (kg) | Source |
+|---|---|---|---|---|---|
+| Harley-Davidson V-Rod Muscle (2009-2017) | 292 dry | 311.2 | 305.3 kerb | -5.9 | press, totalmotorcycle.com |
+| Suzuki GSX-8S (2023-2026) | 202 dry | 217.0 | 202 kerb | -15.0 | maker, suzukicycles.com |
+| BMW R 1250 GS (2019-2025) | 249 dry / 249 wet | 268.3 | 249 kerb | -19.3 | press, 1000ps.com |
+| Suzuki Gixxer SF 250 (2019-2025) | 161 dry | 171.2 | 161 kerb | -10.2 | press, s3.ap-south-1.amazonaws.com |
+| Suzuki Gixxer 250 (2019-2025) | 156 dry | 166.2 | 156 kerb | -10.2 | press, s3.ap-south-1.amazonaws.com |
+| BMW R nineT (2014-2023) | 222 dry / 222 wet | 240.5 | 222 kerb | -18.5 | press, 1000ps.com |
+| Moto Guzzi V85 TT (2019-2026) | 229 dry / 229 wet | 244.7 | 229 kerb | -15.7 | press, 1000ps.com |
+| Suzuki GSX-S1000GX (2024-2026) | 218 dry | 235.0 | 232 kerb | -3.0 | maker, globalsuzuki.com |
+| Suzuki GSX-8R (2024-2026) | 190 dry | 205.0 | 205 kerb | +0.0 | maker, suzukicycles.com |
+| Suzuki Gixxer 155 (2014-2024) | 130 dry | 139.4 | 135 kerb | -4.4 | press, bikedekho.com |
+| Suzuki Gixxer SF 150 (2019-2026) | 139 dry | 148.4 | 146 kerb | -2.4 | press, autocarindia.com |
+| Suzuki GSX-S750 (2015-2021) | 193 dry | 207.7 | 213.2 kerb | +5.5 | press, totalmotorcycle.com |
+| Suzuki GSX-S125 (2017-2026) | 134 dry | 143.1 | 133 kerb | -10.1 | press, 1000ps.com |
+| BMW K1600 GT (2022-2026) | 290 dry / 343 wet | 312.0 | 343 kerb | +31.0 | press, 1000ps.com |
+| Suzuki GSX-R125 (2017-2026) | 134 dry | 143.1 | 134 kerb | -9.1 | press, 1000ps.com |
+| Suzuki GSX-S1000GT (2022-2026) | 211 dry | 228.0 | 226 kerb | -2.0 | press, 1000ps.com |
+| Suzuki V-Strom SX 250 (2022-2026) | 155 dry | 165.2 | 167 kerb | +1.8 | press, s3.ap-south-1.amazonaws.com |
+| Triumph Speed 400 (2023-2024) | 188 dry | 199.6 | 170 kerb | -29.6 | maker, triumphmotorcycles.co.uk |
+| Triumph Trident 660 (2021-2026) | 189 dry | 202.9 | 189 kerb | -13.9 | maker, triumphmotorcycles.com |
+| Triumph Tiger 1200 GT Pro (2022-2026) | 245 dry | 263.4 | 245 kerb | -18.4 | press, totalmotorcycle.com |
+| Triumph Daytona 660 (2024-2025) | 189 dry | 202.9 | 200.9 kerb | -2.0 | maker, triumphmotorcycles.com |
+| Triumph Speed T4 (2024-2026) | 179 dry | 190.1 | 180 kerb | -10.1 | maker, triumphmotorcycles.in |
+| Triumph Tiger Sport 660 (2022-2026) | 191 dry | 204.9 | 206.4 kerb | +1.5 | maker, triumphmotorcycles.com |
+| Triumph Speed Triple 1200 RR (2022-2026) | 199 dry | 217.4 | 199 kerb | -18.4 | press, totalmotorcycle.com |
+| Triumph Speed Twin 1200 RS (2024-2026) | 210 dry | 228.8 | 215.9 kerb | -12.9 | maker, triumphmotorcycles.com |
+| Triumph Rocket 3 Storm R (2024-2026) | 291 dry | 313.0 | 317 kerb | +4.0 | maker, triumphmotorcycles.co.uk |
+| Triumph Speed Twin 900 (2019-2024) | 198 dry | 214.1 | 198 dry | +0.0 | press, motorcycle.com |
+| Triumph Rocket 3 R (2020-2026) | 291 dry | 313.0 | 291 dry | +0.0 | maker, triumphmotorcycles.com |
+| Triumph Tiger 900 Rally (2020-2026) | 228 dry | 244.0 | 196 dry | -32.0 | press, totalmotorcycle.com |
+| Triumph Bonneville T120 (2016-2026) | 224 dry | 242.8 | 224 dry | +0.0 | press, totalmotorcycle.com |
+| Triumph Thruxton 1200 R (2016-2022) | 203 dry | 221.8 | 203 dry | +0.0 | press, totalmotorcycle.com |
+| Triumph Speed Twin 1200 (2019-2026) | 216 dry | 234.8 | 196 dry | -20.0 | press, totalmotorcycle.com |
+| Triumph Bonneville T100 (2017-2026) | 203 dry | 219.1 | 213 dry | +10.0 | press, totalmotorcycle.com |
+
+Accuracy over the same 263 matched runs: weighted ET error 0.2424 → 0.2422 s,
+bias −0.046 → −0.047 s. Classes that moved: 600–1000 sport 0.1490 → 0.1478,
+sport twins 0.1869 → 0.1830, singles 300–500 0.5820 → 0.5868, adventure
+0.4942 → 0.4936, entry 200–300 0.5138 → 0.5189, cruiser 700–1300
+0.3009 → 0.3043, cruiser 1300+ 0.1902 → 0.2212. The cruiser 1300+ dip is the
+K1600 GT, now 31 kg heavier at BMW's published kerb weight; it was already
+simulated slow. Recorded as accepted dips under the owner's
+retune-after-real-data decision.
+
+The intake reviewer now also flags the 2021 and 25th Anniversary Hayabusa as
+off-peers: Suzuki's 264 kg curb weight is genuine, and its sport peers got
+lighter as their kerb figures were corrected. Both are baselined, like
+VFR800F.
+
 ## Other catalog issues found along the way (not changed here)
 
 - **Bajaj Pulsar NS250 (2024–2026):** no such production model was found;
@@ -226,3 +302,11 @@ as accepted dips under the owner's retune-after-real-data decision.
 - **Likely duplicate entries:** Honda "SP 160" (2024–2025) and "SP160"
   (2023–2026); Bajaj "Pulsar NS 200" (2017–2024) and "Pulsar NS200 BS6"
   (2020–2026) overlap.
+- **Suzuki Intruder 250 (2018–2022):** no evidence this model exists; Suzuki
+  India sold the Intruder 150 in those years, and the one page found is an
+  empty placeholder. It needs a decision on whether the entry should exist.
+- **Triumph Speed T4:** the catalog has 28.6 hp; Triumph India quotes 31 PS.
+- **Triumph Speed Twin 1200 RS:** the catalog band starts in 2024, but the
+  RS arrived with the 2025 update.
+- **BMW HP4 Race:** the stored 146 kg dry figure is unverified (the press
+  release that gives 171 kg fully fuelled could not be re-read).

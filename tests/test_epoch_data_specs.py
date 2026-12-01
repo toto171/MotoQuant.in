@@ -83,7 +83,12 @@ def test_vrsc_pair_harmonised():
     muscle = _spec("Harley-Davidson", "V-Rod Muscle")
     vrsca = _spec("Harley-Davidson", "VRSCA V-Rod")
     assert muscle.category == vrsca.category == "cruiser"
-    assert muscle.dry_mass_kg > vrsca.dry_mass_kg
+    # The Muscle carries H-D's running-order weight (2026-12 kerb-weight
+    # fix), so compare what the sim derives rather than the raw fields.
+    assert (
+        spec_to_bike_config(muscle).chassis.dry_mass_kg
+        > spec_to_bike_config(vrsca).chassis.dry_mass_kg
+    )
     assert (muscle.bore_mm, muscle.stroke_mm) == (105.0, 72.0)
     assert muscle.peak_torque_nm == pytest.approx(115.0)
     mu_m = spec_to_bike_config(muscle).tires.mu_peak

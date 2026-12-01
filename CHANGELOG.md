@@ -9,6 +9,24 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — published kerb weights, batch 3 (2026-12-01)
+- 26 Suzuki, Triumph, BMW, Moto Guzzi and Harley-Davidson bikes the intake
+  reviewer flagged now carry the published kerb (curb / wet / running-order)
+  weight in `wet_mass_kg`, quoted inline and re-read on the cited page by an
+  independent checker (37 of 38 checked figures confirmed). The R 1250 GS,
+  R nineT and V85 TT no longer count fluids twice; the K1600 GT loses an
+  unsupported 290 kg dry figure.
+- Triumph published genuine dry weights after 2016 (T120, Thruxton 1200 R,
+  T100, Street Twin, Speed Twin 1200, Tiger 900 Rally, Rocket 3 R). These
+  keep a cited dry figure with the source's "Dry Weight" label in
+  `raw_data`, which the reviewer accepts; three stored figures were wrong
+  and are corrected (Tiger 900 Rally 228 → 196 kg, Speed Twin 1200
+  216 → 196 kg, T100 203 → 213 kg).
+- Weighted ET error 0.2424 → 0.2422 s, bias −0.046 → −0.047 s. Cruiser
+  1300+ (the K1600 GT, 31 kg heavier at BMW's kerb weight) moves
+  0.190 → 0.221 s, recorded as an accepted dip until the post-data retune.
+  Surrogate v2.17.
+
 ### Changed — real gearing from manufacturer documents, batch 5 (2026-12-01)
 - 18 more entries (19 bikes) in `motoquant/scraper/sourced_gearing.py`:
   Hero Xpulse 200, XPulse 200T; Kawasaki Ninja ZX-10R (2006, 2008); Honda

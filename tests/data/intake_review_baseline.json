@@ -1,24 +1,13 @@
 {
  "about": "Intake-review findings on the curated catalog, pinned so a new one fails CI. Regenerate with `python scripts/check_intake_review.py --write-baseline`.",
  "counts": {
-  "dry-equals-kerb": 3,
-  "dry-kerb-gap-wide": 1,
-  "dry-mass-from-kerb-only-oem": 72,
-  "mass-off-peers": 3,
+  "dry-mass-from-kerb-only-oem": 45,
+  "mass-off-peers": 4,
   "power-to-weight-high": 2
  },
  "flagged": {
   "BMW|HP4 Race|2017-2018": [
    "power-to-weight-high"
-  ],
-  "BMW|K1600 GT|2022-2026": [
-   "dry-kerb-gap-wide"
-  ],
-  "BMW|R 1250 GS|2019-2025": [
-   "dry-equals-kerb"
-  ],
-  "BMW|R nineT|2014-2023": [
-   "dry-equals-kerb"
   ],
   "Bajaj|Avenger Street 220|2015-2024": [
    "dry-mass-from-kerb-only-oem"
@@ -28,9 +17,6 @@
   ],
   "Bajaj|Pulsar NS250|2024-2026": [
    "dry-mass-from-kerb-only-oem"
-  ],
-  "Harley-Davidson|V-Rod Muscle|2009-2017": [
-   "mass-off-peers"
   ],
   "Hero|Hunk 160R|2022-2026": [
    "dry-mass-from-kerb-only-oem"
@@ -79,9 +65,6 @@
   ],
   "Kawasaki|Ninja ZX-25R (Indonesia)|2020-2026": [
    "dry-mass-from-kerb-only-oem"
-  ],
-  "Moto Guzzi|V85 TT|2019-2026": [
-   "dry-equals-kerb"
   ],
   "Royal Enfield|Bear 650|2024-2025": [
    "dry-mass-from-kerb-only-oem"
@@ -134,40 +117,16 @@
   "Royal Enfield|Thunderbird 350|2012-2019": [
    "dry-mass-from-kerb-only-oem"
   ],
-  "Suzuki|GSX-8R|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
+  "Suzuki|Hayabusa 25th Anniversary|2024-2024": [
+   "mass-off-peers"
   ],
-  "Suzuki|GSX-8S|2023-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Suzuki|GSX-R125|2017-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Suzuki|GSX-S1000GT|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Suzuki|GSX-S125|2017-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Suzuki|GSX-S750|2015-2021": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Suzuki|Gixxer 250|2019-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Suzuki|Gixxer SF 150|2019-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Suzuki|Gixxer SF 250|2019-2025": [
-   "dry-mass-from-kerb-only-oem"
+  "Suzuki|Hayabusa|2021-2024": [
+   "mass-off-peers"
   ],
   "Suzuki|Intruder 250|2018-2022": [
    "dry-mass-from-kerb-only-oem"
   ],
   "Suzuki|V-Strom 800DE|2023-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Suzuki|V-Strom SX 250|2022-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
   "TVS|Apache RTR 165 RP|2024-2026": [
@@ -182,58 +141,7 @@
   "TVS|Ronin 225|2022-2025": [
    "dry-mass-from-kerb-only-oem"
   ],
-  "Triumph|Bonneville T100|2017-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Bonneville T120|2016-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Daytona 660|2024-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Rocket 3 R|2020-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Rocket 3 Storm R (2024-2026)|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
   "Triumph|Scrambler 400X|2023-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Speed 400|2023-2024": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Speed T4|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Speed Triple 1200 RR|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Speed Twin 1200 RS|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Speed Twin 1200|2019-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Speed Twin 900|2019-2024": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Street Triple 765 R|2023-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Thruxton 1200 R|2016-2022": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Tiger 1200 GT Pro|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Tiger 900 Rally|2020-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Tiger Sport 660|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Trident 660|2021-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
   "Yamaha|MT-125|2020-2026": [

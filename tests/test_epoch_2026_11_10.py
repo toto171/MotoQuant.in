@@ -90,7 +90,6 @@ def test_collapsed_pair_year_range(manufacturer, model, year_from, year_to):
         # dry-convention figures (the removed rows' 202 kg was a kerb weight)
         ("Royal Enfield", "Continental GT 650", 2018, 182.0),
         ("Royal Enfield", "Interceptor 650", 2018, 181.0),
-        ("Suzuki", "V-Strom SX 250", 2022, 155.0),
         ("Aprilia", "Tuono 457", 2025, 159.0),
         ("Honda", "CBR1000RR-R Fireblade SP", 2020, 183.0),
     ],
@@ -107,6 +106,9 @@ def test_dry_mass_follows_the_dry_convention(manufacturer, model, year_from, dry
         ("Honda", "CBR1000RR-R Fireblade SP", 2024, 201.0),
         ("Honda", "Hornet 2.0", 2020, 142.0),
         ("Royal Enfield", "Super Meteor 650", 2023, 241.0),
+        # 2026-12 kerb-weight fix: Suzuki India's brochure "Kerb mass 167 kg"
+        # replaces the 155 kg dry-convention figure
+        ("Suzuki", "V-Strom SX 250", 2022, 167.0),
     ],
 )
 def test_kerb_mass_is_what_the_sim_carries(manufacturer, model, year_from, kerb_kg):
