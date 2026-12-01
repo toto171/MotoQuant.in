@@ -223,3 +223,53 @@ Data lead: the importer's shaft table (`_SHAFT_BELT_FINAL_DRIVE`, token
 prints an angle drive (1.045) ahead of it, so the true final reduction is
 2.946. The K1300S now runs the document; other K1300 rows keep the table
 value until a document for each is read.
+
+### Batch 5: 19 more bikes (1 December 2026)
+
+Research round 4 found documents for 24 gearboxes; the independent re-read
+confirmed 19, corrected 2 and left 3 waiting. Applied: Hero Xpulse 200 and
+XPulse 200T; Kawasaki Ninja ZX-10R (2006 and 2008 rows); Honda CBR929RR,
+VTR1000 SP2, CBR1000RR Fireblade (2004), CBR1000RR (2008), CBR1000RR
+Fireblade SP (2017); Ducati Monster 937, Panigale V2, Streetfighter V4 SP;
+BMW S 1000 RR (2015 and 2019 rows), M 1000 RR, R 1200 GS (2013); Triumph
+Trident 660; Yamaha YZF-R6 (5SL, 2003) and YZF-R6 (2006).
+
+**Japanese-market documents.** Six findings came from Honda or Yamaha Japan
+spec sheets only, so the re-read also searched for an export document. It
+mattered: the American Honda 2004 CBR1000RR sheet prints a 16/41 final
+drive against the Japanese 2.500, and the export 2008-2012 CBR1000RR owner's
+manual prints a different 2nd-6th gear set (2.285 / 1.777 / 1.500 / 1.333 /
+1.214 / 1.137) and a 2.625 final against the Japanese EBL-SC59's
+1.631 / 1.333 / 1.137 / 1.033 / 0.967 and 2.562. Both rows use the export
+figures. The 2017 Fireblade SP's export documents match its Japanese
+release. The Tracer 9 GT, VFR800F and NS400R found no export document and
+wait. Earlier batches took about 18 entries from Japanese sheets alone;
+they are being checked against export documents next.
+
+Also held: the CBR954RR (its manual page did not show 5th gear), the
+690 Duke R (5th, 6th and the sprockets are on pages not yet read) and the
+2007-2012 Street Triple (its handbook prints 1st as "2.615:1 (16/37)",
+which contradicts itself).
+
+Weighted ET error 0.2393 → 0.2424 s (bias −0.046 s), recorded as an allowed
+regression under the owner's apply-now decision. The plausibility gate
+clears two more bikes (132 → 130 flagged).
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Honda VTR1000 SP2 (RC51) | 1.0 | +0.24 | +0.42 |
+| Yamaha YZF-R6 (5SL, 2003) | 1.0 | +0.15 | +0.30 |
+| Ducati Streetfighter V4 SP | 0.5 | −0.28 | −0.11 |
+| Honda CBR1000RR (2008) | 0.7 | −0.21 | −0.33 |
+| Honda CBR 1000RR Fireblade (2004) | 0.7 | −0.03 | −0.13 |
+| Honda CBR 1000RR Fireblade SP (2017) | 0.7 | −0.11 | −0.19 |
+| Ducati Panigale V2 | 1.0 | +0.18 | −0.13 |
+| BMW M 1000 RR | 0.7 | +0.01 | +0.06 |
+| Yamaha YZF-R6 (2006) | 1.0 | −0.08 | −0.03 |
+| Hero Xpulse 200 | 0.1 | −3.38 | −3.91 |
+
+Retune and data leads: the Hero Xpulse 200 and 200T run 3.9 and 4.2 s
+quick against derived benchmarks of weight 0.1, which points at the
+benchmark or the engine data, not gearing. The VTR1000 SP2 and the 5SL
+R6 run 0.3-0.4 s slow on their documented gearing, and the three Honda
+CBR1000RR rows run 0.13-0.33 s quick.

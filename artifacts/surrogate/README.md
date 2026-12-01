@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.15, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_15.npz` | v2.15 training dataset (9,168 rows × 26 features) | 648 KB |
+| `surrogate_numpy.npz` | **v2.16, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_16.npz` | v2.16 training dataset (9,168 rows × 26 features) | 648 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,23 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.16 (December 1, 2026)
+
+Regen trigger: sourced gearing batch 5 (reports/gearing_sourcing_2026_12.md):
+manufacturer-document gearing for 19 more bikes. Same recipe as v2.15:
+543 bikes → 9,168 tasks, 9,168/9,168 valid rows; hidden 128,64, 600
+epochs, 3 restarts.
+
+| Metric (ET) | v2.15 | v2.16 |
+|---|---|---|
+| Holdout MAE | 71.7 ms (n=1,367) | 71.1 ms (n=1,367) |
+| Holdout RMSE | 110.9 ms | 107.0 ms |
+| Holdout R² | 0.9986 | 0.9987 |
+| Trap MAE | 1.03 km/h | 1.02 km/h |
+
+Reference sanity (surrogate − physics): K5 +0.006 / R1 −0.040 / Hayabusa
+−0.017 s.
 
 ## v2.15 (December 1, 2026)
 

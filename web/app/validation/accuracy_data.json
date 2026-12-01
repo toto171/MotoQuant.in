@@ -8,13 +8,13 @@
  "n_matched": 263,
  "overall": {
   "n": 263,
-  "w_mean_abs": 0.2393,
-  "w_bias": -0.046,
-  "raw_mean_abs": 0.3641
+  "w_mean_abs": 0.2424,
+  "w_bias": -0.0464,
+  "raw_mean_abs": 0.3694
  },
  "distribution": {
-  "within_0_05": 45,
-  "within_0_10": 80,
+  "within_0_05": 43,
+  "within_0_10": 79,
   "within_0_20": 139,
   "within_0_50": 218,
   "within_1_00": 243
@@ -22,23 +22,23 @@
  "clusters": {
   "litre-sport-600-1000": {
    "n": 76,
-   "w_mean_abs": 0.1444,
-   "w_bias": -0.0243,
-   "raw_mean_abs": 0.1488,
+   "w_mean_abs": 0.149,
+   "w_bias": -0.0247,
+   "raw_mean_abs": 0.154,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 44,
-   "w_mean_abs": 0.1821,
-   "w_bias": 0.0404,
-   "raw_mean_abs": 0.1944,
+   "w_mean_abs": 0.1869,
+   "w_bias": 0.036,
+   "raw_mean_abs": 0.1981,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
    "n": 28,
-   "w_mean_abs": 0.1755,
-   "w_bias": -0.0343,
-   "raw_mean_abs": 0.1725,
+   "w_mean_abs": 0.1756,
+   "w_bias": -0.0254,
+   "raw_mean_abs": 0.1707,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
@@ -50,9 +50,9 @@
   },
   "adventure": {
    "n": 17,
-   "w_mean_abs": 0.493,
-   "w_bias": -0.4267,
-   "raw_mean_abs": 0.5059,
+   "w_mean_abs": 0.4942,
+   "w_bias": -0.4255,
+   "raw_mean_abs": 0.5068,
    "label": "Adventure (700cc+)"
   },
   "entry-200-300": {
@@ -64,9 +64,9 @@
   },
   "entry-150-200": {
    "n": 13,
-   "w_mean_abs": 0.6518,
-   "w_bias": -0.2836,
-   "raw_mean_abs": 1.122,
+   "w_mean_abs": 0.6634,
+   "w_bias": -0.2952,
+   "raw_mean_abs": 1.1897,
    "label": "Entry (150-200cc)"
   },
   "big-road-1100+": {
@@ -220,40 +220,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "BMW",
-   "model": "M1000RR",
-   "year": 2021,
-   "disp_cc": 999,
-   "real_et": 9.8,
-   "sim_et": 9.8051,
-   "delta": 0.0051,
-   "abs_delta": 0.0051,
-   "real_trap": 245,
-   "sim_trap": 251.8,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World 2021",
-   "weight": 0.7,
-   "quality": "magazine"
-  },
-  {
-   "make": "BMW",
-   "model": "S 1000 RR",
-   "year": 2019,
-   "disp_cc": 999,
-   "real_et": 9.85,
-   "sim_et": 9.8446,
-   "delta": -0.0054,
-   "abs_delta": 0.0054,
-   "real_trap": 243,
-   "sim_trap": 247.9,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World 2019",
-   "weight": 0.7,
-   "quality": "magazine"
-  },
-  {
    "make": "Yamaha",
    "model": "RD350",
    "year": 1973,
@@ -386,6 +352,23 @@
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 1998 SC33)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "Honda",
+   "model": "CBR929RR Fireblade",
+   "year": 2000,
+   "disp_cc": 929.0,
+   "real_et": 10.31,
+   "sim_et": 10.3256,
+   "delta": 0.0156,
+   "abs_delta": 0.0156,
+   "real_trap": 216,
+   "sim_trap": 229.3,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2000 SC44)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -594,23 +577,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Honda",
-   "model": "CBR 1000RR Fireblade",
-   "year": 2004,
-   "disp_cc": 998,
-   "real_et": 10.3,
-   "sim_et": 10.2726,
-   "delta": -0.0274,
-   "abs_delta": 0.0274,
-   "real_trap": 234,
-   "sim_trap": 233.9,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 2004",
-   "weight": 0.7,
-   "quality": "magazine"
-  },
-  {
    "make": "Kawasaki",
    "model": "Ninja 400",
    "year": 2018,
@@ -626,23 +592,6 @@
    "source": "MotoStatz 2018",
    "weight": 0.5,
    "quality": "aggregator"
-  },
-  {
-   "make": "BMW",
-   "model": "S 1000 RR",
-   "year": 2015,
-   "disp_cc": 999,
-   "real_et": 9.9,
-   "sim_et": 9.9301,
-   "delta": 0.0301,
-   "abs_delta": 0.0301,
-   "real_trap": 240,
-   "sim_trap": 244.6,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World 2015",
-   "weight": 0.7,
-   "quality": "magazine"
   },
   {
    "make": "Aprilia",
@@ -679,6 +628,23 @@
    "quality": "derived"
   },
   {
+   "make": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2006,
+   "disp_cc": 599,
+   "real_et": 10.854,
+   "sim_et": 10.8228,
+   "delta": -0.0312,
+   "abs_delta": 0.0312,
+   "real_trap": 205,
+   "sim_trap": 214.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "Ducati",
    "model": "848 EVO",
    "year": 2008,
@@ -711,6 +677,23 @@
    "source": "Cycle World May 1994 (timing-strip, B1 49-state model)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "BMW",
+   "model": "S 1000 RR",
+   "year": 2019,
+   "disp_cc": 999,
+   "real_et": 9.85,
+   "sim_et": 9.8841,
+   "delta": 0.0341,
+   "abs_delta": 0.0341,
+   "real_trap": 243,
+   "sim_trap": 247.8,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World 2019",
+   "weight": 0.7,
+   "quality": "magazine"
   },
   {
    "make": "Kawasaki",
@@ -849,23 +832,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Honda",
-   "model": "CBR929RR Fireblade",
-   "year": 2000,
-   "disp_cc": 929.0,
-   "real_et": 10.31,
-   "sim_et": 10.3559,
-   "delta": 0.0459,
-   "abs_delta": 0.0459,
-   "real_trap": 216,
-   "sim_trap": 227.6,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2000 SC44)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "BMW",
    "model": "K1300S",
    "year": 2008,
@@ -969,23 +935,6 @@
   },
   {
    "make": "Kawasaki",
-   "model": "Ninja ZX-10R",
-   "year": 2008,
-   "disp_cc": 998,
-   "real_et": 9.93,
-   "sim_et": 9.9873,
-   "delta": 0.0573,
-   "abs_delta": 0.0573,
-   "real_trap": 236,
-   "sim_trap": 239.0,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2008 C2)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
-   "make": "Kawasaki",
    "model": "750 H2 Mach IV",
    "year": 1972,
    "disp_cc": 748.0,
@@ -1068,6 +1017,23 @@
    "source": "Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "BMW",
+   "model": "M1000RR",
+   "year": 2021,
+   "disp_cc": 999,
+   "real_et": 9.8,
+   "sim_et": 9.8625,
+   "delta": 0.0625,
+   "abs_delta": 0.0625,
+   "real_trap": 245,
+   "sim_trap": 251.8,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World 2021",
+   "weight": 0.7,
+   "quality": "magazine"
   },
   {
    "make": "Suzuki",
@@ -1189,6 +1155,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "BMW",
+   "model": "S 1000 RR",
+   "year": 2015,
+   "disp_cc": 999,
+   "real_et": 9.9,
+   "sim_et": 9.9696,
+   "delta": 0.0696,
+   "abs_delta": 0.0696,
+   "real_trap": 240,
+   "sim_trap": 244.5,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World 2015",
+   "weight": 0.7,
+   "quality": "magazine"
+  },
+  {
    "make": "KTM",
    "model": "890 Duke",
    "year": 2020,
@@ -1308,23 +1291,6 @@
    "quality": "aggregator"
   },
   {
-   "make": "Yamaha",
-   "model": "YZF-R6",
-   "year": 2006,
-   "disp_cc": 599,
-   "real_et": 10.854,
-   "sim_et": 10.7738,
-   "delta": -0.0802,
-   "abs_delta": 0.0802,
-   "real_trap": 205,
-   "sim_trap": 215.5,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Honda",
    "model": "CB1000R",
    "year": 2021,
@@ -1389,6 +1355,23 @@
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "MotoStatz 2017 (Dragy, stock instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2008,
+   "disp_cc": 998,
+   "real_et": 9.93,
+   "sim_et": 10.0137,
+   "delta": 0.0837,
+   "abs_delta": 0.0837,
+   "real_trap": 236,
+   "sim_trap": 238.3,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2008 C2)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -1614,6 +1597,23 @@
    "quality": "magazine"
   },
   {
+   "make": "Ducati",
+   "model": "Streetfighter V4 SP",
+   "year": 2022,
+   "disp_cc": 1103.0,
+   "real_et": 10.2,
+   "sim_et": 10.0933,
+   "delta": -0.1067,
+   "abs_delta": 0.1067,
+   "real_trap": 240,
+   "sim_trap": 245.0,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "MotoStatz (Dragy, Streetfighter V4 1103 platform, 149 mph trap)",
+   "weight": 0.5,
+   "quality": "platform_substitution"
+  },
+  {
    "make": "BMW",
    "model": "R 1250 GS",
    "year": 2019,
@@ -1699,23 +1699,6 @@
    "quality": "estimate"
   },
   {
-   "make": "Honda",
-   "model": "CBR 1000RR Fireblade SP",
-   "year": 2017,
-   "disp_cc": 999,
-   "real_et": 10.1,
-   "sim_et": 9.9867,
-   "delta": -0.1133,
-   "abs_delta": 0.1133,
-   "real_trap": 238,
-   "sim_trap": 243.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 2017",
-   "weight": 0.7,
-   "quality": "magazine"
-  },
-  {
    "make": "Suzuki",
    "model": "GSX-R 600",
    "year": 2006,
@@ -1748,6 +1731,23 @@
    "source": "Otomotif Racelogic instrumented 402m comparo (Indonesia, Kawasaki Bajaj Pulsar 200NS)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2004,
+   "disp_cc": 998,
+   "real_et": 10.3,
+   "sim_et": 10.1752,
+   "delta": -0.1248,
+   "abs_delta": 0.1248,
+   "real_trap": 234,
+   "sim_trap": 234.9,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 2004",
+   "weight": 0.7,
+   "quality": "magazine"
   },
   {
    "make": "Ducati",
@@ -1833,6 +1833,23 @@
    "source": "Sport Rider 2009",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "Ducati",
+   "model": "Panigale V2",
+   "year": 2020,
+   "disp_cc": 955,
+   "real_et": 10.44,
+   "sim_et": 10.3077,
+   "delta": -0.1323,
+   "abs_delta": 0.1323,
+   "real_trap": 228,
+   "sim_trap": 229.7,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "MotoStatz 2022 (Dragy, stock instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "Kawasaki",
@@ -1967,23 +1984,6 @@
    "cluster": "mid-twin-300-500",
    "cluster_label": "Mid twins (300-500cc)",
    "source": "MotoStatz (GPS instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R6 (5SL)",
-   "year": 2003,
-   "disp_cc": 599.0,
-   "real_et": 10.54,
-   "sim_et": 10.69,
-   "delta": 0.15,
-   "abs_delta": 0.15,
-   "real_trap": 214,
-   "sim_trap": 217.9,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2005 5SL)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -2362,23 +2362,6 @@
    "quality": "derived"
   },
   {
-   "make": "Ducati",
-   "model": "Panigale V2",
-   "year": 2020,
-   "disp_cc": 955,
-   "real_et": 10.44,
-   "sim_et": 10.6233,
-   "delta": 0.1833,
-   "abs_delta": 0.1833,
-   "real_trap": 228,
-   "sim_trap": 229.0,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz 2022 (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Suzuki",
    "model": "Hayabusa",
    "year": 2008,
@@ -2498,6 +2481,23 @@
    "quality": "derived"
   },
   {
+   "make": "Honda",
+   "model": "CBR 1000RR Fireblade SP",
+   "year": 2017,
+   "disp_cc": 999,
+   "real_et": 10.1,
+   "sim_et": 9.9072,
+   "delta": -0.1928,
+   "abs_delta": 0.1928,
+   "real_trap": 238,
+   "sim_trap": 244.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 2017",
+   "weight": 0.7,
+   "quality": "magazine"
+  },
+  {
    "make": "TVS",
    "model": "Apache RR 310",
    "year": 2018,
@@ -2600,23 +2600,6 @@
    "quality": "magazine"
   },
   {
-   "make": "Honda",
-   "model": "CBR1000RR",
-   "year": 2008,
-   "disp_cc": 999,
-   "real_et": 10.2,
-   "sim_et": 9.9943,
-   "delta": -0.2057,
-   "abs_delta": 0.2057,
-   "real_trap": 238,
-   "sim_trap": 244.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 2008",
-   "weight": 0.7,
-   "quality": "magazine"
-  },
-  {
    "make": "Suzuki",
    "model": "GSX-S1000",
    "year": 2021,
@@ -2702,23 +2685,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Ducati",
-   "model": "Monster 937",
-   "year": 2021,
-   "disp_cc": 937.0,
-   "real_et": 11.33,
-   "sim_et": 11.1052,
-   "delta": -0.2248,
-   "abs_delta": 0.2248,
-   "real_trap": 190,
-   "sim_trap": 201.4,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz 2023 (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Kawasaki",
    "model": "ZRX1200R (2001-2008)",
    "year": 2001,
@@ -2787,23 +2753,6 @@
    "quality": "derived"
   },
   {
-   "make": "Honda",
-   "model": "VTR1000 SP2 (RC51)",
-   "year": 2002,
-   "disp_cc": 999.0,
-   "real_et": 10.49,
-   "sim_et": 10.7249,
-   "delta": 0.2349,
-   "abs_delta": 0.2349,
-   "real_trap": 214,
-   "sim_trap": 214.3,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider 10/02 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Ducati",
    "model": "Scrambler 1100",
    "year": 2018,
@@ -2821,23 +2770,6 @@
    "quality": "forum_or_timeslip"
   },
   {
-   "make": "Triumph",
-   "model": "Trident 660",
-   "year": 2021,
-   "disp_cc": 660,
-   "real_et": 12.0,
-   "sim_et": 12.2358,
-   "delta": 0.2358,
-   "abs_delta": 0.2358,
-   "real_trap": 178.6,
-   "sim_trap": 177.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotoStatz 2021",
-   "weight": 0.5,
-   "quality": "aggregator"
-  },
-  {
    "make": "Yamaha",
    "model": "YZF-R1",
    "year": 2002,
@@ -2853,6 +2785,23 @@
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002 5PW)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "Triumph",
+   "model": "Trident 660",
+   "year": 2021,
+   "disp_cc": 660,
+   "real_et": 12.0,
+   "sim_et": 12.2409,
+   "delta": 0.2409,
+   "abs_delta": 0.2409,
+   "real_trap": 178.6,
+   "sim_trap": 177.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "MotoStatz 2021",
+   "weight": 0.5,
+   "quality": "aggregator"
   },
   {
    "make": "Yamaha",
@@ -2902,6 +2851,23 @@
    "cluster": "entry-150-200",
    "cluster_label": "Entry (150-200cc)",
    "source": "MotoStatz 2021 (instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "Ducati",
+   "model": "Monster 937",
+   "year": 2021,
+   "disp_cc": 937.0,
+   "real_et": 11.33,
+   "sim_et": 11.0811,
+   "delta": -0.2489,
+   "abs_delta": 0.2489,
+   "real_trap": 190,
+   "sim_trap": 202.4,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "MotoStatz 2023 (Dragy, stock instrumented)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -2975,6 +2941,23 @@
   },
   {
    "make": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2006,
+   "disp_cc": 998,
+   "real_et": 9.764,
+   "sim_et": 10.0276,
+   "delta": 0.2636,
+   "abs_delta": 0.2636,
+   "real_trap": 240,
+   "sim_trap": 237.8,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2006 C1)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "Kawasaki",
    "model": "Ninja ZX-4RR",
    "year": 2023,
    "disp_cc": 399,
@@ -3004,23 +2987,6 @@
    "cluster": "entry-150-200",
    "cluster_label": "Entry (150-200cc)",
    "source": "MotoStatz (GPS instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-10R",
-   "year": 2006,
-   "disp_cc": 998,
-   "real_et": 9.764,
-   "sim_et": 10.0337,
-   "delta": 0.2697,
-   "abs_delta": 0.2697,
-   "real_trap": 240,
-   "sim_trap": 238.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2006 C1)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -3110,23 +3076,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "Ducati",
-   "model": "Streetfighter V4 SP",
-   "year": 2022,
-   "disp_cc": 1103.0,
-   "real_et": 10.2,
-   "sim_et": 9.9184,
-   "delta": -0.2816,
-   "abs_delta": 0.2816,
-   "real_trap": 240,
-   "sim_trap": 244.7,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "MotoStatz (Dragy, Streetfighter V4 1103 platform, 149 mph trap)",
-   "weight": 0.5,
-   "quality": "platform_substitution"
-  },
-  {
    "make": "Kawasaki",
    "model": "Versys 650",
    "year": 2015,
@@ -3208,6 +3157,23 @@
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2008 4C8)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R6 (5SL)",
+   "year": 2003,
+   "disp_cc": 599.0,
+   "real_et": 10.54,
+   "sim_et": 10.8345,
+   "delta": 0.2945,
+   "abs_delta": 0.2945,
+   "real_trap": 214,
+   "sim_trap": 217.3,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2005 5SL)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -3433,6 +3399,23 @@
    "quality": "aggregator"
   },
   {
+   "make": "Honda",
+   "model": "CBR1000RR",
+   "year": 2008,
+   "disp_cc": 999,
+   "real_et": 10.2,
+   "sim_et": 9.8677,
+   "delta": -0.3323,
+   "abs_delta": 0.3323,
+   "real_trap": 238,
+   "sim_trap": 245.2,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 2008",
+   "weight": 0.7,
+   "quality": "magazine"
+  },
+  {
    "make": "Suzuki",
    "model": "Gixxer 250",
    "year": 2019,
@@ -3501,23 +3484,6 @@
    "quality": "magazine"
   },
   {
-   "make": "BMW",
-   "model": "R1200GS",
-   "year": 2013,
-   "disp_cc": 1170.0,
-   "real_et": 11.07,
-   "sim_et": 11.4328,
-   "delta": 0.3628,
-   "abs_delta": 0.3628,
-   "real_trap": 192.2,
-   "sim_trap": 192.3,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "zeroto60times aggregator (BMW list)",
-   "weight": 0.5,
-   "quality": "unknown"
-  },
-  {
    "make": "KTM",
    "model": "Duke 390",
    "year": 2017,
@@ -3550,6 +3516,23 @@
    "source": "Cycle World 2019",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "BMW",
+   "model": "R1200GS",
+   "year": 2013,
+   "disp_cc": 1170.0,
+   "real_et": 11.07,
+   "sim_et": 11.4472,
+   "delta": 0.3772,
+   "abs_delta": 0.3772,
+   "real_trap": 192.2,
+   "sim_trap": 190.8,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "zeroto60times aggregator (BMW list)",
+   "weight": 0.5,
+   "quality": "unknown"
   },
   {
    "make": "Suzuki",
@@ -3667,6 +3650,23 @@
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "Honda",
+   "model": "VTR1000 SP2 (RC51)",
+   "year": 2002,
+   "disp_cc": 999.0,
+   "real_et": 10.49,
+   "sim_et": 10.9137,
+   "delta": 0.4237,
+   "abs_delta": 0.4237,
+   "real_trap": 214,
+   "sim_trap": 215.5,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Sport Rider 10/02 (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -4526,11 +4526,11 @@
    "year": 2019,
    "disp_cc": 199.6,
    "real_et": 21.6,
-   "sim_et": 18.2243,
-   "delta": -3.3757,
-   "abs_delta": 3.3757,
+   "sim_et": 17.69,
+   "delta": -3.91,
+   "abs_delta": 3.91,
    "real_trap": 123,
-   "sim_trap": 111.9,
+   "sim_trap": 111.6,
    "cluster": "entry-150-200",
    "cluster_label": "Entry (150-200cc)",
    "source": "DERIVED (0-100 13.5s x1.6 4V, Autocar India; top ~123 km/h)",
@@ -4543,11 +4543,11 @@
    "year": 2021,
    "disp_cc": 199.6,
    "real_et": 21.6,
-   "sim_et": 17.7492,
-   "delta": -3.8508,
-   "abs_delta": 3.8508,
+   "sim_et": 17.4038,
+   "delta": -4.1962,
+   "abs_delta": 4.1962,
    "real_trap": 120,
-   "sim_trap": 116.3,
+   "sim_trap": 116.0,
    "cluster": "entry-150-200",
    "cluster_label": "Entry (150-200cc)",
    "source": "DERIVED (XPulse 200 platform, touring variant)",

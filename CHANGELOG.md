@@ -9,6 +9,17 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — real gearing from manufacturer documents, batch 5 (2026-12-01)
+- 18 more entries (19 bikes) in `motoquant/scraper/sourced_gearing.py`:
+  Hero Xpulse 200, XPulse 200T; Kawasaki Ninja ZX-10R (2006, 2008); Honda
+  CBR929RR, VTR1000 SP2, CBR1000RR (2004, 2008), CBR1000RR SP (2017);
+  Ducati Monster 937, Panigale V2, Streetfighter V4 SP; BMW S 1000 RR
+  (2015, 2019), M 1000 RR, R 1200 GS (2013); Triumph Trident 660; Yamaha
+  YZF-R6 (2003, 2006). Japanese-market sheets were checked against export
+  documents: the 2004 and 2008 CBR1000RR use the export figures, which
+  differ. Weighted ET error 0.2393 → 0.2424 s (allowed regression);
+  plausibility gate 132 → 130 flagged. Surrogate v2.16.
+
 ### Changed — real gearing from manufacturer documents, batch 4 (2026-12-01)
 - 17 more entries (18 bikes) in `motoquant/scraper/sourced_gearing.py`:
   Kawasaki Ninja H2, Ninja 1000SX; Aprilia RS 660; Ducati 848 EVO,
