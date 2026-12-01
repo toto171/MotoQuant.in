@@ -468,6 +468,47 @@ retune-after-real-data decision.
 The reviewer now also flags the Mahindra Mojo XT300 (2015–2020): its peers'
 median moved. It is baselined and queued.
 
+## Where it stands (end of batch 5)
+
+Of the 196 bikes on the original worklist, 183 are resolved: 181 carry a
+cited published weight (kerb, or a dry figure the maker itself labelled),
+and two were flagged for something else and are fixed (the ZRX1200R's gear
+count in batch 2; the 1997 CBR1100XX is no longer off-peers once its peers
+were corrected, and its 223 kg dry figure is confirmed). Ten more bikes the
+tightened reviewer flagged (batch 4) and the Ninja 300 were fixed too: 194
+bikes in five PRs (#180, #181, #184, #186, #187), every figure quoted inline
+and re-read on its page by an independent checker. Taken batch by batch
+(gearing batches ran in between), the weighted ET error moved 0.2409 →
+0.2411, 0.2411 → 0.2411, 0.2424 → 0.2422, 0.2426 → 0.2432 and 0.2432 →
+0.2437 s: about +0.001 s in all, as sourced masses replaced figures that had
+been absorbing model error. The retune waits for all real data.
+
+The intake reviewer now flags 14 bikes (it flagged 196). Seven are known and
+accepted: the HP4 Race and H2R power-to-weight, VFR800F, Ninja H2 SX and both
+2021+ Hayabusas off-peers (each on a cited figure). The rest are below.
+
+Still held, no labelled figure found after two passes (13 remaining on the
+worklist):
+
+- **No labelled published figure:** Honda RS150R (Malaysia) and Winner X
+  (Vietnam), Yamaha Y15ZR V2 and Exciter 150, Kawasaki Ninja ZX-25R
+  (Indonesia; only a later Philippine 183 kg is labelled). Unlabelled
+  figures were found for all five; none is stored until a page labels it.
+- **Entries that need a decision, not a figure:**
+  - No production model found: Suzuki Intruder 250 (2018-2022), TVS Apache
+    RTR 200 (2007-2015), Hero Hunk 160R (2022-2026), Bajaj Pulsar NS250
+    (2024-2026).
+  - Duplicate: Bajaj Pulsar P125 (2024-2026); its 124.4 cc and 11.64 hp are
+    the Pulsar 125.
+  - Not on sale: Hero Karizma XMR 250 (2024-2025).
+  - Wrong year band: TVS Apache RTR 165 RP is a 200-unit 2021 limited edition
+    (148 kg kerb), not a 2024-2026 model.
+  - Historic: Yezdi 250 Classic (1978-1996); no published figure reachable.
+- **Newly flagged, sources disagree:** Mahindra Mojo XT300 (2015-2020).
+  Autocar India's launch table says 185 kg kerb, BikeDekho's pre-launch
+  report 166 kg and 91wheels 160 kg, and Autocar's own power-to-weight line
+  implies 165 kg. Held for a Mahindra brochure.
+
 ## Other catalog issues found along the way (not changed here)
 
 - **Bajaj Pulsar NS250 (2024–2026):** no such production model was found;
