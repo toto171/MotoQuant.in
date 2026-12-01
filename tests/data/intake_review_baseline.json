@@ -1,22 +1,13 @@
 {
  "about": "Intake-review findings on the curated catalog, pinned so a new one fails CI. Regenerate with `python scripts/check_intake_review.py --write-baseline`.",
  "counts": {
-  "dry-mass-from-kerb-only-oem": 8,
+  "dry-mass-from-kerb-only-oem": 3,
   "mass-off-peers": 4,
   "power-to-weight-high": 2
  },
  "flagged": {
   "BMW|HP4 Race|2017-2018": [
    "power-to-weight-high"
-  ],
-  "Bajaj|Pulsar NS250|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Hero|Hunk 160R|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Hero|Karizma XMR 250|2024-2025": [
-   "dry-mass-from-kerb-only-oem"
   ],
   "Honda|VFR800F Interceptor|2014-2021": [
    "mass-off-peers"
@@ -38,12 +29,6 @@
   ],
   "Suzuki|Hayabusa|2021-2024": [
    "mass-off-peers"
-  ],
-  "Suzuki|Intruder 250|2018-2022": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "TVS|Apache RTR 165 RP|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
   ],
   "Yezdi|250 Classic|1978-1996": [
    "dry-mass-from-kerb-only-oem"

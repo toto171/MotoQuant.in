@@ -14,8 +14,9 @@ Idempotent: ``import_batch`` upserts on (manufacturer, model, years), so a
 second run writes the same rows and adds nothing; a fitment is linked only
 for a (bike, position) slot with no OEM fitment yet.
 
-Chain position: last in ``RESEED_CHAIN`` (after
-``patch_2026_11_10_remove_accounts``). The reseed at the head of the chain
+Chain position: in ``RESEED_CHAIN`` after
+``patch_2026_11_10_remove_accounts`` and before
+``patch_2026_12_01_remove_phantoms``. The reseed at the head of the chain
 refreshes the configs of bikes already in the database; this patch is the
 step that inserts the new ones.
 

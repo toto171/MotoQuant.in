@@ -483,7 +483,7 @@ and re-read on its page by an independent checker. Taken batch by batch
 0.2437 s: about +0.001 s in all, as sourced masses replaced figures that had
 been absorbing model error. The retune waits for all real data.
 
-The intake reviewer now flags 14 bikes (it flagged 196). Seven are known and
+The intake reviewer now flags 14 bikes (it flagged 196). Six are known and
 accepted: the HP4 Race and H2R power-to-weight, VFR800F, Ninja H2 SX and both
 2021+ Hayabusas off-peers (each on a cited figure). The rest are below.
 
@@ -509,12 +509,61 @@ worklist):
   report 166 kg and 91wheels 160 kg, and Autocar's own power-to-weight line
   implies 165 kg. Held for a Mahindra brochure.
 
+## Entries with no real bike behind them (owner's decision, 2026-12-01)
+
+The owner chose to remove the six entries above that describe no bike that
+was ever sold, and to move the RTR 165 RP to its real band:
+
+| Entry | Why it went |
+|---|---|
+| Suzuki Intruder 250 (2018-2022) | No production model found; Suzuki India sold the Intruder 150 in those years |
+| TVS Apache RTR 200 (2007-2015) | No production model found; the RTR 200 4V arrived in 2016 |
+| Hero Hunk 160R (2022-2026) | No production model found; Hero's 160 cc roadster is the Xtreme 160R |
+| Bajaj Pulsar NS250 (2024-2026) | No production model found; its cited sources could not be traced |
+| Bajaj Pulsar P125 (2024-2026) | Duplicate of the Pulsar 125 under a name Bajaj never used |
+| Hero Karizma XMR 250 (2024-2025) | Not on sale as of October 2026 |
+
+The specs keep tombstone comments saying why, and
+`scripts/patch_2026_12_01_remove_phantoms.py` (last in `RESEED_CHAIN`)
+removes each database row with its configs, dyno curves, provenance and tyre
+fitments. The catalog is 537 bikes.
+
+The TVS Apache RTR 165 RP now runs 2021-2022: TVS launched it on
+23 December 2021 and limited it to 200 units (Autocar India's launch
+report), and no later batch was found. It carries the published 148 kg kerb
+weight ("Kerb Weight 148 Kg" on 91wheels; "At 148kg" in Autocar India's
+report) in place of a 137 kg dry guess, and the launch figures of 19.16 PS
+(18.90 hp) at 10,000 rpm and 14.2 Nm at 8,750 rpm, read on both pages (the
+entry had 18.71 hp at 9,750 rpm and peak torque at 7,250 rpm). Its gearing
+is unchanged: the service bulletin the entry cited could not be traced, so
+it stays an estimate until a sourced figure lands.
+
+The removed Apache RTR 200 (2007-2015) had a DERIVED 0.1-weight benchmark
+(16.0 s from a 0-100 km/h time whose cited test is of the RTR 200 4V); it
+goes with the entry. That is the only accuracy change: 263 → 262 matched
+runs, weighted ET error 0.2436 → 0.2428 s, bias −0.0483 → −0.0492 s, and in
+entry 150–200, 13 → 12 runs, 0.6692 → 0.6572 s. The RTR 165 RP has no
+benchmark. The Pulsar N125 vs Raider 125 vs Glamour 125 blog post compared
+the Pulsar P125 too; it now leaves it out and says why.
+
+## Where it stands now
+
+Of the 196 bikes on the original worklist, 190 are resolved: the 183 above,
+the six removed entries and the RTR 165 RP. Six remain, held for a figure a
+page actually labels: Honda RS150R and Winner X, Yamaha Y15ZR V2 and
+Exciter 150, Kawasaki Ninja ZX-25R, and the historic Yezdi 250 Classic. The
+Mojo XT300, flagged after the worklist was drawn up, is held for a Mahindra
+brochure because its sources disagree.
+
+The intake reviewer flags 9 bikes: the six accepted ones (HP4 Race and H2R
+power-to-weight; VFR800F, Ninja H2 SX and both 2021+ Hayabusas off-peers)
+and the ZX-25R, Mojo XT300 and Yezdi 250 Classic.
+
 ## Other catalog issues found along the way (not changed here)
 
 - **Bajaj Pulsar NS250 (2024–2026):** no such production model was found;
   the entry's cited sources (a "service manual excerpt", a parts catalog
-  number) could not be traced. It needs a decision on whether the entry
-  should exist.
+  number) could not be traced. Removed on 2026-12-01 (see above).
 - **Power figures that belong to another year or market:** CB125R (14.7 hp
   is the 2021+ 11 kW engine; 126 kg is the 2018 model), CL250 (26.5 hp vs
   Honda Japan's 24 PS), CBR250RR Indonesia (42 hp is the later SP), Unicorn
@@ -524,7 +573,7 @@ worklist):
   (2020–2026) overlap.
 - **Suzuki Intruder 250 (2018–2022):** no evidence this model exists; Suzuki
   India sold the Intruder 150 in those years, and the one page found is an
-  empty placeholder. It needs a decision on whether the entry should exist.
+  empty placeholder. Removed on 2026-12-01 (see above).
 - **Triumph Speed T4:** the catalog has 28.6 hp; Triumph India quotes 31 PS.
 - **Triumph Speed Twin 1200 RS:** the catalog band starts in 2024, but the
   RS arrived with the 2025 update.
@@ -532,8 +581,9 @@ worklist):
   release that gives 171 kg fully fuelled could not be re-read).
 - **TVS Apache RTR 200 (2007–2015):** no evidence this model exists; TVS
   launched the Apache RTR 200 4V in 2016, and the 2007–2015 Apaches were the
-  RTR 160 and 180. It needs a decision on whether the entry should exist.
+  RTR 160 and 180. Removed on 2026-12-01 (see above).
 - **Year bands that look wrong:** Hero Xtreme 200R runs to 2024, but it was
   discontinued in May 2020. The Passion XPro 110 (2024–2026) fits only the
   Bangladesh Passion XPro Xtec; the Indian model ended around 2019. The
-  Apache RTR 165 RP's only published weight is for the 2021–2023 batch.
+  Apache RTR 165 RP's only published weight is for the 2021–2023 batch
+  (now on its 2021-2022 band, see above).

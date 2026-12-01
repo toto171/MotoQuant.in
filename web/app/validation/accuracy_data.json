@@ -5,12 +5,12 @@
   "R1": 10.1092,
   "Hayabusa": 10.11
  },
- "n_matched": 263,
+ "n_matched": 262,
  "overall": {
-  "n": 263,
-  "w_mean_abs": 0.2436,
-  "w_bias": -0.0483,
-  "raw_mean_abs": 0.3754
+  "n": 262,
+  "w_mean_abs": 0.2428,
+  "w_bias": -0.0492,
+  "raw_mean_abs": 0.3709
  },
  "distribution": {
   "within_0_05": 41,
@@ -63,10 +63,10 @@
    "label": "Entry (200-300cc)"
   },
   "entry-150-200": {
-   "n": 13,
-   "w_mean_abs": 0.6692,
-   "w_bias": -0.2997,
-   "raw_mean_abs": 1.2201,
+   "n": 12,
+   "w_mean_abs": 0.6572,
+   "w_bias": -0.3246,
+   "raw_mean_abs": 1.1906,
    "label": "Entry (150-200cc)"
   },
   "big-road-1100+": {
@@ -4451,23 +4451,6 @@
    "source": "KawasakiVersysForum owner timeslip (12.96s @ 99.15 mph)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
-  },
-  {
-   "make": "TVS",
-   "model": "Apache RTR 200",
-   "year": 2007,
-   "disp_cc": 197.75,
-   "real_et": 16.0,
-   "sim_et": 17.5738,
-   "delta": 1.5738,
-   "abs_delta": 1.5738,
-   "real_trap": 125,
-   "sim_trap": 119.9,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "DERIVED (0-100 ~9-10s x1.6 2V VBox, IndianAutosBlog)",
-   "weight": 0.1,
-   "quality": "derived"
   },
   {
    "make": "Kawasaki",

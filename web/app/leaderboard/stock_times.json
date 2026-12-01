@@ -4501,17 +4501,6 @@
    "trap_kmh": 131.9
   },
   {
-   "id": 309,
-   "manufacturer": "Hero",
-   "model": "Karizma XMR 250 (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 15.986,
-   "trap_kmh": 135.6
-  },
-  {
    "id": 73,
    "manufacturer": "Bajaj",
    "model": "Dominar 250 (2020-2024)",
@@ -4609,17 +4598,6 @@
    "displacement_cc": 249.0,
    "et_s": 16.366,
    "trap_kmh": 128.5
-  },
-  {
-   "id": 3600,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar NS250 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 248.8,
-   "et_s": 16.406,
-   "trap_kmh": 131.5
   },
   {
    "id": 160,
@@ -4862,17 +4840,6 @@
    "displacement_cc": 443.0,
    "et_s": 17.052,
    "trap_kmh": 121.9
-  },
-  {
-   "id": 159,
-   "manufacturer": "Suzuki",
-   "model": "Intruder 250 (2018-2022)",
-   "year_from": 2018,
-   "year_to": 2022,
-   "category": "cruiser",
-   "displacement_cc": 249.0,
-   "et_s": 17.058,
-   "trap_kmh": 122.6
   },
   {
    "id": 172,
@@ -5150,17 +5117,6 @@
    "trap_kmh": 116.4
   },
   {
-   "id": 146,
-   "manufacturer": "TVS",
-   "model": "Apache RTR 200 (2007-2015)",
-   "year_from": 2007,
-   "year_to": 2015,
-   "category": "naked",
-   "displacement_cc": 197.75,
-   "et_s": 18.03,
-   "trap_kmh": 118.1
-  },
-  {
    "id": 147,
    "manufacturer": "TVS",
    "model": "Ronin 225 (2022-2025)",
@@ -5361,13 +5317,13 @@
   {
    "id": 739,
    "manufacturer": "TVS",
-   "model": "Apache RTR 165 RP (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
+   "model": "Apache RTR 165 RP (2021-2022)",
+   "year_from": 2021,
+   "year_to": 2022,
    "category": "naked",
    "displacement_cc": 164.9,
-   "et_s": 18.743,
-   "trap_kmh": 118.4
+   "et_s": 18.663,
+   "trap_kmh": 118.8
   },
   {
    "id": 748,
@@ -5799,17 +5755,6 @@
    "trap_kmh": 100.3
   },
   {
-   "id": 760,
-   "manufacturer": "Hero",
-   "model": "Hunk 160R (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 163.2,
-   "et_s": 20.388,
-   "trap_kmh": 108.3
-  },
-  {
    "id": 733,
    "manufacturer": "Yamaha",
    "model": "FZ-S FI V3 (2019-2026)",
@@ -5841,17 +5786,6 @@
    "displacement_cc": 124.4,
    "et_s": 20.999,
    "trap_kmh": 102.7
-  },
-  {
-   "id": 745,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar P125 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 124.4,
-   "et_s": 21.052,
-   "trap_kmh": 102.4
   },
   {
    "id": 718,
