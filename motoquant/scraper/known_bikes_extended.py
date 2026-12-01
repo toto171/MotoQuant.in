@@ -941,7 +941,10 @@ TRIUMPH_SPEED_T4_2024 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,  # Speed 400 ran 44; T4 taller for lower-rev tune
         "chain_pitch": "520",
-        "dry_mass_kg": 179.0,
+        # 2026-12 kerb-weight fix: the 179 kg previously stored as dry mass is the
+        # published kerb figure. Source: Triumph Motorcycles India "Wet Weight 180 kg"
+        # (https://www.triumphmotorcycles.in/motorcycles/classic/speed-t4/specification).
+        "wet_mass_kg": 180.0,
         "wheelbase_mm": 1377.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -1241,7 +1244,12 @@ SUZUKI_GSX_S1000GX_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 44,
         "chain_pitch": "525",  # GX runs heavier 525 vs S1000's 520 — tourer load
-        "dry_mass_kg": 218.0,  # 232 kg kerb - ~14 kg fuel (19 L)
+        # 2026-12 kerb-weight fix: replaces the 218 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Suzuki Motor
+        # Corporation global product page, 2024 GSX-S1000GX "Curb mass 232 kg (511
+        # lbs.)"
+        # (https://www.globalsuzuki.com/motorcycle/smgs/products/2024gsx-s1000gx/).
+        "wet_mass_kg": 232.0,
         "wheelbase_mm": 1460.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -1428,7 +1436,12 @@ TRIUMPH_TIGER_SPORT_660_2022 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 47,
         "chain_pitch": "520",
-        "dry_mass_kg": 191.0,  # 206 kg kerb - ~15 kg fuel (17.2 L) - oil
+        # 2026-12 kerb-weight fix: replaces the 191 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Triumph Motorcycles
+        # USA "Wet Weight 455 lbs"
+        # (https://www.triumphmotorcycles.com/motorcycles/prior-model-years/tiger-sport-660-2022).
+        # 455 lb = 206.4 kg, 2022 model; the 2025 update is quoted at 211 kg.
+        "wet_mass_kg": 206.4,
         "wheelbase_mm": 1418.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -1533,7 +1546,11 @@ SUZUKI_GSX_8R_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 190.0,  # 205 kg kerb - ~10 kg fuel (14 L) - oil/batt
+        # 2026-12 kerb-weight fix: replaces the 190 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Suzuki Motor USA
+        # (suzukicycles.com) 2025 GSX-8R specifications "Curb Weight 205 kg (452 lb.)"
+        # (https://www.suzukicycles.com/street/2025/gsx-8r).
+        "wet_mass_kg": 205.0,
         "wheelbase_mm": 1465.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -1866,7 +1883,12 @@ SUZUKI_GIXXER_155_2014 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,
         "chain_pitch": "428",
-        "dry_mass_kg": 130.0,  # 139 kg kerb - 9 kg fuel (12 L tank)
+        # 2026-12 kerb-weight fix: replaces the 130 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: BikeDekho, Suzuki
+        # Gixxer (2014-2018) page "The kerb weight of just 135kg makes it flickable in
+        # the city" (https://www.bikedekho.com/suzuki/gixxer-2014-2018/specifications).
+        # Figure is for the 2014-2018 first generation.
+        "wet_mass_kg": 135.0,
         "wheelbase_mm": 1335.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "140/60-17",
@@ -2044,7 +2066,14 @@ TRIUMPH_BONNEVILLE_T100_2017 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 203.0,  # 213 kg kerb - ~10.5 kg fuel (14.5 L)
+        # 2026-12 kerb-weight fix: Triumph's published dry weight for the start of this
+        # band. Source: Total Motorcycle (reprint of Triumph OEM 2017 T100 European spec
+        # table) "Dry Weight 213 kg"
+        # (https://www.totalmotorcycle.com/motorcycles/2017/2017-Triumph-Street-Bonneville-T100).
+        # Replaces 203 kg, which matched no published figure. Triumph quotes 228 kg wet
+        # for the current model.
+        "dry_mass_kg": 213.0,
+        "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1450.0,
         "front_tire_size": "100/90R18",  # 18" front classic wheel
         "rear_tire_size": "150/70R17",
@@ -3595,7 +3624,13 @@ TRIUMPH_SPEED_TRIPLE_1200_RR_2022 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 40,
         "chain_pitch": "525",
-        "dry_mass_kg": 199.0,  # 217 kg kerb - ~17 kg fuel (15.5 L) - ~1 kg oil
+        # 2026-12 kerb-weight fix: the 199 kg previously stored as dry mass is the
+        # published kerb figure. Source: Total Motorcycle (reprint of Triumph OEM 2022
+        # spec tables) "Wet weight 199 kg"
+        # (https://www.totalmotorcycle.com/motorcycles/2022/2022-triumph-speed-triple-1200rr/).
+        # European table; the US and Canada tables print the same weight (438 lb) under
+        # Dry Weight.
+        "wet_mass_kg": 199.0,
         "wheelbase_mm": 1439.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -3979,7 +4014,13 @@ SUZUKI_GIXXER_SF_150_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,
         "chain_pitch": "428",
-        "dry_mass_kg": 139.0,  # 148 kg kerb - ~9 kg fuel (12 L tank)
+        # 2026-12 kerb-weight fix: replaces the 139 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India, 2019
+        # Suzuki Gixxer SF review "it is 146kg now, compared to the older bike's 141kg
+        # kerb weight."
+        # (https://autocarindia.com/bike-reviews/2019-suzuki-gixxer-sf-review-test-ride-412803).
+        # Figure is the 2019 launch figure.
+        "wet_mass_kg": 146.0,
         "wheelbase_mm": 1340.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "140/60R17",
@@ -4910,7 +4951,12 @@ SUZUKI_GSXS750_2015 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "520",  # 520-pitch per Suzuki spec sheet
-        "dry_mass_kg": 193.0,  # Suzuki EU spec: 214 kg wet - 21 kg fuel
+        # 2026-12 kerb-weight fix: replaces the 193 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Total Motorcycle
+        # (reprint of Suzuki USA 2015 spec sheet) "Curb Weight 470 lbs"
+        # (https://www.totalmotorcycle.com/motorcycles/2015/2015-Suzuki-GSX-S750.htm).
+        # 470 lb = 213.2 kg.
+        "wet_mass_kg": 213.2,
         "wheelbase_mm": 1455.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -5181,7 +5227,12 @@ TRIUMPH_SPEED_TWIN_1200_RS_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "525",  # 525-pitch — Triumph spec sheet ST1200RS
-        "dry_mass_kg": 210.0,  # 210 kg dry — Cycle World first ride confirmed
+        # 2026-12 kerb-weight fix: replaces the 210 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Triumph Motorcycles
+        # USA "Wet Weight 476 lb"
+        # (https://www.triumphmotorcycles.com/motorcycles/classic/bonneville-speed-twin-1200/specification).
+        # 476 lb = 215.9 kg. The RS arrived with the 2025 update.
+        "wet_mass_kg": 215.9,
         "wheelbase_mm": 1413.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -5408,7 +5459,11 @@ SUZUKI_GSXS125_2017 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,
         "chain_pitch": "428",  # 428-pitch O-ring — Visordown GSX-S125 first ride 2016
-        "dry_mass_kg": 134.0,  # 134 kg dry — Suzuki India spec / Visordown EU spec
+        # 2026-12 kerb-weight fix: the 134 kg previously stored as dry mass is the
+        # published kerb figure. Source: 1000PS.com comparison GSX-S125 2017 vs GSX-R125
+        # 2017 "Kerb Weight 133 kg"
+        # (https://www.1000ps.com/en-gb/comparison/250446/suzuki-gsx-s125-2017-vs-suzuki-gsx-r-125-2017).
+        "wet_mass_kg": 133.0,
         "wheelbase_mm": 1280.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "140/70R17",
@@ -7216,9 +7271,11 @@ BMW_K1600_GT_2022 = spec_from_dict(
         "front_sprocket": 0,  # shaft drive — validator accepts 0 lower bound
         "rear_sprocket": 0,  # shaft drive — Paralever final drive
         "chain_pitch": None,  # no chain — shaft final drive
-        "dry_mass_kg": 290.0,  # 343 kg wet kerb − 26.5L fuel (18.5kg) − 7L
+        # 2026-12 kerb-weight fix: replaces the 290 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS.com model
+        # data, BMW K 1600 GT 2022 "Kerb Weight (with ABS) 343 kg"
+        # (https://www.1000ps.com/en-gb/model/6244/bmw-k-1600-gt/2022).
         "wet_mass_kg": 343.0,
-        # other fluids = 290 kg dry est (BMW EU spec sheet)
         "wheelbase_mm": 1618.0,  # BMW EU spec sheet K48
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -7350,9 +7407,11 @@ SUZUKI_GSXR125_2017 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,  # F14/R45 428-pitch — typical small-cc geometry
         "chain_pitch": "428",
-        "dry_mass_kg": 134.0,  # 134 kg dry — autoevolution/ultimatespecs/
-        # servicemanualsgsxr.com (previous 119 kg mistakenly treated this
-        # figure as kerb and subtracted ~15 kg fluids from it)
+        # 2026-12 kerb-weight fix: the 134 kg previously stored as dry mass is the
+        # published kerb figure. Source: 1000PS.com comparison GSX-S125 2017 vs GSX-R125
+        # 2017 "Kerb Weight 134 kg"
+        # (https://www.1000ps.com/en-gb/comparison/250446/suzuki-gsx-s125-2017-vs-suzuki-gsx-r-125-2017).
+        "wet_mass_kg": 134.0,
         "wheelbase_mm": 1300.0,  # Suzuki EU spec sheet — short for sport handling
         "front_tire_size": "90/80-17",  # bias-ply hyphen format per CLAUDE.md May 4
         # validator widening (Indian/SEA small-cc)
@@ -7697,9 +7756,11 @@ SUZUKI_GSXS1000GT_2022 = spec_from_dict(
         "rear_sprocket": 44,  # F17/R44 525 per MCN visual inspection
         # (matches GSX-S1000 stock)
         "chain_pitch": "525",
-        "dry_mass_kg": 211.0,  # 226 kg wet − 15 kg fluids (19L fuel
-        # = ~14 kg + oil + coolant) per MCN
-        # weighbridge
+        # 2026-12 kerb-weight fix: replaces the 211 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: 1000PS.com model
+        # data, Suzuki GSX-S1000GT 2022 "Kerb Weight (with ABS) 226 kg"
+        # (https://1000ps.com/en-gb/model/10830/suzuki-gsx-s1000gt/2022).
+        "wet_mass_kg": 226.0,
         "wheelbase_mm": 1460.0,  # Suzuki EU spec sheet — unchanged
         # from GSX-S1000 naked
         "front_tire_size": "120/70ZR17",
@@ -8415,8 +8476,11 @@ SUZUKI_V_STROM_SX_250_2022 = spec_from_dict(
         # Gixxer 250 F14/R43 for ADV
         # low-speed crawl bias)
         "chain_pitch": "520",
-        "dry_mass_kg": 155.0,  # 167 kg kerb - 12 kg fuel
-        # (12 L tank)
+        # 2026-12 kerb-weight fix: replaces the 155 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Suzuki Motorcycle
+        # India V-Strom SX brochure (Feb 2025) "Kerb mass 167 kg"
+        # (https://s3.ap-south-1.amazonaws.com/suzuki-website-s3/public-live/uploads/brochure/pdf/V-STROM_SX_FEB-25.pdf).
+        "wet_mass_kg": 167.0,
         "wheelbase_mm": 1440.0,
         "front_tire_size": "100/90-19",  # 19" front — typical small
         # ADV (vs 17" road bikes)
@@ -10166,9 +10230,11 @@ TRIUMPH_ROCKET3_STORM_R_2024 = spec_from_dict(
         # bevel gear (3.273:1 final ratio
         # baked into final-drive constant)
         "chain_pitch": None,  # No chain — shaft drive
-        "dry_mass_kg": 291.0,  # 291 kg dry — Triumph spec 2024
-        # (kerb 320 kg incl. 18 L tank + oils;
-        # unchanged from 2020-2023 Rocket 3)
+        # 2026-12 kerb-weight fix: replaces the 291 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Triumph Motorcycles
+        # UK "Wet Weight 317 kg"
+        # (https://www.triumphmotorcycles.co.uk/motorcycles/rocket-3/rocket-3/rocket-3-storm-r-2024).
+        "wet_mass_kg": 317.0,
         "wheelbase_mm": 1677.0,  # 1677 mm — Triumph spec (long muscle
         # cruiser wheelbase for stability)
         "front_tire_size": "150/80R17",  # Avon Cobra Chrome OEM — wide front

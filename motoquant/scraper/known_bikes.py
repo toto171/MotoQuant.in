@@ -2831,7 +2831,13 @@ HARLEY_VROD_MUSCLE = spec_from_dict(
         "chain_pitch": "belt",
         # Was 254 kg — lighter than the 270 kg VRSCA, though the Muscle is
         # the heavier bike. 1000ps.com 2009 VRSCF: 292 kg dry.
-        "dry_mass_kg": 292.0,
+        # 2026-12 kerb-weight fix: replaces the 292 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Total Motorcycle
+        # (reprint of Harley-Davidson 2009 US and Canada spec sheets) "In Running Order
+        # 673 lbs. (305.27 kg)"
+        # (https://www.totalmotorcycle.com/2009-Harley-Davidson-VRSC-VRSCFV-RodMuscle.htm).
+        # 673 lb = 305.3 kg, Harley-Davidson's running-order weight.
+        "wet_mass_kg": 305.3,
         "wheelbase_mm": 1625.0,
         "front_tire_size": "120/70ZR19",
         "rear_tire_size": "240/40ZR18",
@@ -4079,7 +4085,11 @@ TRIUMPH_SPEED_400_2023 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 44,
         "chain_pitch": "520",
-        "dry_mass_kg": 188.0,
+        # 2026-12 kerb-weight fix: replaces the 188 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Triumph Motorcycles
+        # UK "Wet Weight 170 kg"
+        # (https://www.triumphmotorcycles.co.uk/motorcycles/classic/speed-400/speed-400-2024).
+        "wet_mass_kg": 170.0,
         "wheelbase_mm": 1402.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -4114,7 +4124,14 @@ TRIUMPH_SPEED_TWIN_900_2019 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
+        # 2026-12 kerb-weight fix: the stored figure is Triumph's published dry weight
+        # for the start of this band. Source: motorcycle.com spec page, 2019 Triumph
+        # Street Twin "Dry Weight (lbs/kg) 436.5 / 198"
+        # (https://www.motorcycle.com/specs/triumph/standard/2019/street-twin/base/detail.html).
+        # The 2019 bike was sold as the Street Twin. Triumph quotes 216 kg wet for the
+        # 2023 Speed Twin 900.
         "dry_mass_kg": 198.0,
+        "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1425.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -4683,7 +4700,11 @@ SUZUKI_GSX8S_2023 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 202.0,
+        # 2026-12 kerb-weight fix: the 202 kg previously stored as dry mass is the
+        # published kerb figure. Source: Suzuki Motor USA (suzukicycles.com) 2026 GSX-8S
+        # specifications "Curb Weight 202 kg (445 lb.)"
+        # (https://www.suzukicycles.com/street/2026/gsx-8s).
+        "wet_mass_kg": 202.0,
         "wheelbase_mm": 1465.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -4879,10 +4900,13 @@ TRIUMPH_ROCKET_3_2020 = spec_from_dict(
         "rear_sprocket": 47,
         "chain_pitch": "shaft",  # 2026-07-06: final drive metadata (importer's _infer_chain_pitch
         # doesn't read this yet — see patch_2026_07_06_catalog_integrity.py)
-        "dry_mass_kg": 291.0,  # April 24, 2026 — corrected from 317.5
-        # (Triumph official dry weight for R is 291kg;
-        # 317.5kg was the WET kerb weight). Spec
-        # field semantics: dry_mass_kg.
+        # 2026-12 kerb-weight fix: the stored figure is Triumph's published dry weight
+        # for the start of this band. Source: Triumph Motorcycles USA, MY24 Rocket 3 R
+        # specification "Dry Weight 641.5lb (291kg)"
+        # (https://www.triumphmotorcycles.com/motorcycles/rocket-3/rocket-3/rocket-3-r/specification).
+        # Triumph publishes no wet figure for this model.
+        "dry_mass_kg": 291.0,
+        "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1677.0,
         "front_tire_size": "150/80R17",
         "rear_tire_size": "240/50R16",
@@ -4921,7 +4945,12 @@ TRIUMPH_TRIDENT_660_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 189.0,
+        # 2026-12 kerb-weight fix: the 189 kg previously stored as dry mass is the
+        # published kerb figure. Source: Triumph Motorcycles USA "Wet Weight 416.7 lb
+        # (189 kg)"
+        # (https://www.triumphmotorcycles.com/motorcycles/previous-model-year/trident-660-2021).
+        # 416.7 lb = 189 kg.
+        "wet_mass_kg": 189.0,
         "wheelbase_mm": 1401.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -4956,7 +4985,13 @@ TRIUMPH_TIGER_900_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 44,
         "chain_pitch": "525",
-        "dry_mass_kg": 228.0,
+        # 2026-12 kerb-weight fix: Triumph's published dry weight for the start of this
+        # band. Source: Total Motorcycle (reprint of Triumph OEM 2020 Tiger 900 Rally
+        # spec tables) "Dry Weight 196 kg"
+        # (https://www.totalmotorcycle.com/motorcycles/2020/2020-triumph-tiger-900-rally).
+        # Replaces 228 kg, which is the MY24 Rally Pro wet weight (a different variant).
+        "dry_mass_kg": 196.0,
+        "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1551.0,
         "front_tire_size": "90/90R21",
         "rear_tire_size": "150/70R17",
@@ -4993,7 +5028,10 @@ BMW_R1250GS_2019 = spec_from_dict(
         "front_sprocket": 0,
         "rear_sprocket": 0,
         "chain_pitch": "shaft",
-        "dry_mass_kg": 249.0,
+        # 2026-12 kerb-weight fix: the 249 kg previously stored as dry mass is the
+        # published kerb figure. Source: 1000PS.com model data, BMW R 1250 GS 2019 "Kerb
+        # Weight (with ABS) 249 kg"
+        # (https://www.1000ps.com/en-gb/model/9500/bmw-r-1250-gs/2019).
         "wet_mass_kg": 249.0,
         "wheelbase_mm": 1573.0,
         "front_tire_size": "120/70R19",
@@ -6104,7 +6142,11 @@ SUZUKI_GIXXER_SF_250_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 161.0,
+        # 2026-12 kerb-weight fix: the 161 kg previously stored as dry mass is the
+        # published kerb figure. Source: Suzuki Motorcycle India Gixxer SF 250 / Gixxer
+        # 250 brochure "Kerb Mass (GIXXER SF 250): 161 kg"
+        # (https://s3.ap-south-1.amazonaws.com/suzuki-website-s3/public-live/uploads/brochure/pdf/gixxer-(for-both-sf-250-and-sf)-a4-6-pager-min-25.pdf).
+        "wet_mass_kg": 161.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "140/60-17",
@@ -6139,7 +6181,11 @@ SUZUKI_GIXXER_250_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 156.0,
+        # 2026-12 kerb-weight fix: the 156 kg previously stored as dry mass is the
+        # published kerb figure. Source: Suzuki Motorcycle India Gixxer SF 250 / Gixxer
+        # 250 brochure "Kerb Mass (GIXXER 250): 156 kg"
+        # (https://s3.ap-south-1.amazonaws.com/suzuki-website-s3/public-live/uploads/brochure/pdf/gixxer-(for-both-sf-250-and-sf)-a4-6-pager-min-25.pdf).
+        "wet_mass_kg": 156.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "140/60-17",
@@ -8669,7 +8715,11 @@ BMW_RNINET_2014 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "shaft",
         "final_drive": "shaft",
-        "dry_mass_kg": 222.0,
+        # 2026-12 kerb-weight fix: the 222 kg previously stored as dry mass is the
+        # published kerb figure. Source: 1000PS.com model data, BMW R nineT 2014 "Kerb
+        # Weight (with ABS) 222 kg"
+        # (https://www.1000ps.com/en-gb/model/7553/bmw-r-ninet/2014). 1000PS lists 221
+        # kg for 2021-2023.
         "wet_mass_kg": 222.0,
         "wheelbase_mm": 1476.0,
         "front_tire_size": "120/70ZR17",
@@ -9163,7 +9213,13 @@ TRIUMPH_BONNEVILLE_T120_2016 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 43,
         "chain_pitch": "525",
+        # 2026-12 kerb-weight fix: the stored figure is Triumph's published dry weight
+        # for the start of this band. Source: Total Motorcycle (reprint of Triumph OEM
+        # 2016 T120 spec tables) "Dry Weight 494 lbs (224 Kg)"
+        # (https://www.totalmotorcycle.com/motorcycles/2016/2016-Triumph-Bonneville-T120/).
+        # Triumph quotes 236 kg wet for the current model.
         "dry_mass_kg": 224.0,
+        "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1450.0,
         "front_tire_size": "100/90-18",
         "rear_tire_size": "150/70-17",
@@ -9198,7 +9254,12 @@ TRIUMPH_THRUXTON_1200_2016 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 42,
         "chain_pitch": "525",
+        # 2026-12 kerb-weight fix: the stored figure is Triumph's published dry weight
+        # for the start of this band. Source: Total Motorcycle (reprint of Triumph OEM
+        # 2016 Thruxton 1200R spec tables) "Dry Weight 448 lbs (203 Kg)"
+        # (https://www.totalmotorcycle.com/motorcycles/2016/2016-Triumph-Thruxton1200R).
         "dry_mass_kg": 203.0,
+        "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -9233,7 +9294,13 @@ TRIUMPH_SPEED_TWIN_1200_2019 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 216.0,
+        # 2026-12 kerb-weight fix: Triumph's published dry weight for the start of this
+        # band. Source: Total Motorcycle (reprint of Triumph OEM 2019 Speed Twin spec
+        # tables) "Dry Weight 432 lbs (196kg)"
+        # (https://www.totalmotorcycle.com/motorcycles/2019/2019-triumph-speed-twin/).
+        # Replaces 216 kg, which is the 2021 model's wet weight.
+        "dry_mass_kg": 196.0,
+        "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1413.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -9269,7 +9336,13 @@ TRIUMPH_TIGER_1200_2022 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "shaft",
         "final_drive": "shaft",
-        "dry_mass_kg": 245.0,
+        # 2026-12 kerb-weight fix: the 245 kg previously stored as dry mass is the
+        # published kerb figure. Source: Total Motorcycle (reprint of Triumph OEM 2022
+        # spec tables) "Wet weight* ... 245 kg"
+        # (https://www.totalmotorcycle.com/motorcycles/2022/2022-triumph-triger-1200gt-pro).
+        # European table, GT Pro column; the footnote defines the figure as 90% fuel,
+        # mass in running order.
+        "wet_mass_kg": 245.0,
         "wheelbase_mm": 1560.0,
         "front_tire_size": "120/70R19",
         "rear_tire_size": "150/70R18",
@@ -9614,7 +9687,11 @@ MOTO_GUZZI_V85_TT_2019 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "shaft",
         "final_drive": "shaft",
-        "dry_mass_kg": 229.0,
+        # 2026-12 kerb-weight fix: the 229 kg previously stored as dry mass is the
+        # published kerb figure. Source: 1000PS.com model data, Moto Guzzi V85 TT 2019
+        # "Kerb Weight (with ABS) 229 kg"
+        # (https://www.1000ps.com/en-gb/model/9251/moto-guzzi-v85-tt/2019). 1000PS lists
+        # 230 kg from 2022.
         "wet_mass_kg": 229.0,
         "wheelbase_mm": 1530.0,
         "front_tire_size": "110/80R19",
@@ -11628,7 +11705,12 @@ TRIUMPH_DAYTONA_660_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 189.0,
+        # 2026-12 kerb-weight fix: replaces the 189 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Triumph Motorcycles
+        # USA "Wet Weight 443 lbs"
+        # (https://www.triumphmotorcycles.com/motorcycles/sport/daytona-660/specification).
+        # 443 lb = 200.9 kg.
+        "wet_mass_kg": 200.9,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
