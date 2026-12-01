@@ -273,3 +273,67 @@ quick against derived benchmarks of weight 0.1, which points at the
 benchmark or the engine data, not gearing. The VTR1000 SP2 and the 5SL
 R6 run 0.3-0.4 s slow on their documented gearing, and the three Honda
 CBR1000RR rows run 0.13-0.33 s quick.
+
+### Batch 6: export-market audit and 7 held bikes (1 December 2026)
+
+Earlier batches took 18 entries from Japanese-market spec sheets alone.
+Batch 5 showed that a Japanese sheet can differ from the export bike, so
+each of those entries was checked against an export (US, EU or AU)
+manufacturer document, and the 11 held bikes were searched again.
+
+**Audit result.** Nine entries match export documents figure for figure,
+and their entries now cite both (evidence `two_sources`): YZF-R1 (2009),
+VMAX 1700, GSX1400, CBR1000RR-R SP (2024), MT-10, the CBR650R family,
+XSR700, the Africa Twin family and NT1100. The MT-07, MT-09 family and
+YZF-R7 export manuals confirm the gear sets but were not read through to
+the primary and final drive. One entry differs: American Honda's 2021
+CBR1000RR-R Fireblade SP sheet prints a 16/43 final drive, while the
+Japanese and European 2020-21 bikes ran 16/40. The benchmark is a Cycle
+World test, so the row now uses 16/43. No export document could be read
+yet for the Bandit 1250, the 2015 R1, CL250, Z400 or the Gixxer 250
+family; they keep their Japanese figures until one is.
+
+**Held bikes now applied.** Each figure was re-read on its cited page by an
+independent checker:
+
+- CBR600RR (2013-2020): the 2015 American Honda owner's manual prints
+  16/42 (2.625). The Japanese sheet prints 2.500 and the general-export
+  manual 2.562; primary and gearbox are the same in all three. The US
+  figure is used because the benchmark is a US test.
+- CB1100 (2013): the 2013 American Honda manual prints 18/39, the same as
+  the Japanese sheet (the EU press pack's 5th-gear pair 30/29 is a
+  misprint).
+- VFR800F (2014): US owner's manual, same as the Japanese RC79 sheet.
+- NS400R (1985): Honda Italia's NS400R page (72 CV export bike), same as
+  the Japanese figures.
+- CBR954RR (2002): export service manual (final 43/16 against the Japanese
+  41/16) plus the Fact Book for 5th gear.
+- Diavel V4 (2023): Ducati's MY23 press spec sheet, the same figures as
+  the MY27 page.
+- 690 Duke R (2012): the 2015 KTM owner's manual covering the Duke and
+  Duke R.
+
+Still held: the 2007-2012 CBR600RR (no 2007-2012 export final drive yet),
+the Tracer 9 GT (gears confirmed, primary and final not), the 1985
+GSX-R750 and the 2007-2012 Street Triple.
+
+Weighted ET error 0.2422 → 0.2426 s (bias −0.048 s). Cruiser 700-1300
+moves 0.304 → 0.336 s because the Diavel V4 now runs Ducati's printed
+gearing; it is recorded as an allowed regression under the owner's
+apply-now decision. The plausibility gate clears one more bike
+(130 → 129 flagged).
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Ducati Diavel V4 (2023) | 1.0 | +0.12 | +0.34 |
+| Honda CB1100 (2013) | 1.0 | +0.56 | +0.38 |
+| Honda NS400R (1985) | 0.7 | +0.45 | +0.36 |
+| Honda CBR954RR (2002) | 1.0 | −0.15 | −0.21 |
+| Honda CBR600RR (2013) | 1.0 | −0.08 | −0.14 |
+| Honda CBR1000RR-R SP (2020) | 0.7 | −0.25 | −0.20 |
+| Honda VFR800F (2014) | 1.0 | +0.40 | +0.43 |
+| KTM 690 Duke R (2012) | 0.5 | −0.66 | −0.66 |
+
+Retune leads: the Diavel V4 runs 0.34 s slow on its documented gearing,
+the VFR800F 0.43 s slow and the CB1100 0.38 s slow, so the big-bore and
+cruiser classes look short of launch or power at the top of the range.

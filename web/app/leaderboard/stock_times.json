@@ -35,17 +35,6 @@
    "trap_kmh": 253.7
   },
   {
-   "id": 29,
-   "manufacturer": "Honda",
-   "model": "CBR1000RR-R Fireblade SP (2020-2023)",
-   "year_from": 2020,
-   "year_to": 2023,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 9.756,
-   "trap_kmh": 251.2
-  },
-  {
    "id": 331,
    "manufacturer": "Aprilia",
    "model": "RSV4 1100 Factory FW1A (2025-2026)",
@@ -55,6 +44,17 @@
    "displacement_cc": 1099.0,
    "et_s": 9.774,
    "trap_kmh": 256.2
+  },
+  {
+   "id": 29,
+   "manufacturer": "Honda",
+   "model": "CBR1000RR-R Fireblade SP (2020-2023)",
+   "year_from": 2020,
+   "year_to": 2023,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 9.803,
+   "trap_kmh": 248.9
   },
   {
    "id": 291,
@@ -860,6 +860,17 @@
    "trap_kmh": 226.2
   },
   {
+   "id": 198,
+   "manufacturer": "Honda",
+   "model": "CBR954RR Fireblade (2002-2003)",
+   "year_from": 2002,
+   "year_to": 2003,
+   "category": "sport",
+   "displacement_cc": 954.0,
+   "et_s": 10.383,
+   "trap_kmh": 227.3
+  },
+  {
    "id": 4609,
    "manufacturer": "Honda",
    "model": "CBR1100XX Super Blackbird (1997-1998)",
@@ -902,17 +913,6 @@
    "displacement_cc": 1077.0,
    "et_s": 10.436,
    "trap_kmh": 226.6
-  },
-  {
-   "id": 198,
-   "manufacturer": "Honda",
-   "model": "CBR954RR Fireblade (2002-2003)",
-   "year_from": 2002,
-   "year_to": 2003,
-   "category": "sport",
-   "displacement_cc": 954.0,
-   "et_s": 10.437,
-   "trap_kmh": 226.3
   },
   {
    "id": 801,
@@ -1012,17 +1012,6 @@
    "displacement_cc": 999.0,
    "et_s": 10.521,
    "trap_kmh": 215.2
-  },
-  {
-   "id": 123,
-   "manufacturer": "Ducati",
-   "model": "Diavel V4 (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 1158.0,
-   "et_s": 10.53,
-   "trap_kmh": 215.7
   },
   {
    "id": 14,
@@ -1221,6 +1210,17 @@
    "displacement_cc": 998.0,
    "et_s": 10.74,
    "trap_kmh": 218.5
+  },
+  {
+   "id": 123,
+   "manufacturer": "Ducati",
+   "model": "Diavel V4 (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 1158.0,
+   "et_s": 10.763,
+   "trap_kmh": 216.1
   },
   {
    "id": 322,
@@ -1487,6 +1487,17 @@
    "trap_kmh": 212.1
   },
   {
+   "id": 4585,
+   "manufacturer": "Honda",
+   "model": "CBR 600RR (2013-2020)",
+   "year_from": 2013,
+   "year_to": 2020,
+   "category": "sport",
+   "displacement_cc": 599.0,
+   "et_s": 10.937,
+   "trap_kmh": 212.1
+  },
+  {
    "id": 204,
    "manufacturer": "Yamaha",
    "model": "YZF-R6 (5SL) (2003-2005)",
@@ -1496,17 +1507,6 @@
    "displacement_cc": 599.0,
    "et_s": 10.949,
    "trap_kmh": 213.4
-  },
-  {
-   "id": 4585,
-   "manufacturer": "Honda",
-   "model": "CBR 600RR (2013-2020)",
-   "year_from": 2013,
-   "year_to": 2020,
-   "category": "sport",
-   "displacement_cc": 599.0,
-   "et_s": 10.963,
-   "trap_kmh": 211.4
   },
   {
    "id": 4629,
@@ -2466,6 +2466,17 @@
    "trap_kmh": 184.4
   },
   {
+   "id": 200,
+   "manufacturer": "Honda",
+   "model": "VFR800F Interceptor (2014-2021)",
+   "year_from": 2014,
+   "year_to": 2021,
+   "category": "sport",
+   "displacement_cc": 782.0,
+   "et_s": 11.753,
+   "trap_kmh": 188.1
+  },
+  {
    "id": 301,
    "manufacturer": "Triumph",
    "model": "Daytona 660 (2024-2025)",
@@ -2486,17 +2497,6 @@
    "displacement_cc": 895.0,
    "et_s": 11.762,
    "trap_kmh": 187.9
-  },
-  {
-   "id": 200,
-   "manufacturer": "Honda",
-   "model": "VFR800F Interceptor (2014-2021)",
-   "year_from": 2014,
-   "year_to": 2021,
-   "category": "sport",
-   "displacement_cc": 782.0,
-   "et_s": 11.77,
-   "trap_kmh": 187.0
   },
   {
    "id": 4635,
@@ -3049,6 +3049,17 @@
    "trap_kmh": 172.9
   },
   {
+   "id": 203,
+   "manufacturer": "Honda",
+   "model": "CB1100 (2013-2020)",
+   "year_from": 2013,
+   "year_to": 2020,
+   "category": "naked",
+   "displacement_cc": 1140.0,
+   "et_s": 12.438,
+   "trap_kmh": 174.2
+  },
+  {
    "id": 704,
    "manufacturer": "Triumph",
    "model": "Tiger Sport 660 (2022-2026)",
@@ -3223,17 +3234,6 @@
    "displacement_cc": 689.0,
    "et_s": 12.652,
    "trap_kmh": 166.7
-  },
-  {
-   "id": 203,
-   "manufacturer": "Honda",
-   "model": "CB1100 (2013-2020)",
-   "year_from": 2013,
-   "year_to": 2020,
-   "category": "naked",
-   "displacement_cc": 1140.0,
-   "et_s": 12.68,
-   "trap_kmh": 172.9
   },
   {
    "id": 135,
@@ -3544,6 +3544,17 @@
    "trap_kmh": 157.5
   },
   {
+   "id": 345,
+   "manufacturer": "Honda",
+   "model": "NS400R (1985-1987)",
+   "year_from": 1985,
+   "year_to": 1987,
+   "category": "sport",
+   "displacement_cc": 387.0,
+   "et_s": 13.622,
+   "trap_kmh": 167.2
+  },
+  {
    "id": 114,
    "manufacturer": "Honda",
    "model": "CBR500R (2022-2026)",
@@ -3586,17 +3597,6 @@
    "displacement_cc": 399.0,
    "et_s": 13.684,
    "trap_kmh": 151.6
-  },
-  {
-   "id": 345,
-   "manufacturer": "Honda",
-   "model": "NS400R (1985-1987)",
-   "year_from": 1985,
-   "year_to": 1987,
-   "category": "sport",
-   "displacement_cc": 387.0,
-   "et_s": 13.689,
-   "trap_kmh": 152.7
   },
   {
    "id": 67,
