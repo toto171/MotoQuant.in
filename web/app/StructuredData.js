@@ -57,7 +57,7 @@ export function organizationSchema() {
       height: 512,
     },
     description:
-      'First-principles physics engine for motorcycle quarter-mile drag racing. Predict ET, compare builds and see what each part costs per tenth of a second, for 543+ bikes.',
+      'First-principles physics engine for motorcycle quarter-mile drag racing. Predict ET, compare builds and see what each part costs per tenth of a second, for 537+ bikes.',
     foundingDate: '2025-11-01',
     founder: [
       { '@type': 'Person', name: 'Arya Desai' },
@@ -109,7 +109,7 @@ export function softwareApplicationSchema() {
     downloadUrl: `${SITE_URL}/simulator`,
     softwareVersion: '1.0',
     description:
-      'Physics-based quarter-mile drag racing simulator for motorcycles. 15-submodel engine (engine, drivetrain, clutch, chain, tires, aero, weight-transfer, rider dynamics, staging, environmental, braking, wheelie, parasitic, rolling resistance, forced induction) covering 543 bikes, 546 parts, 254 tires, 20 venues. Reference bikes, simulated at sea level: GSX-R1000 K5 10.04 s (9.97 s published), YZF-R1 10.11 s (10.30 s), Hayabusa 10.11 s (10.40 s).',
+      'Physics-based quarter-mile drag racing simulator for motorcycles. 15-submodel engine (engine, drivetrain, clutch, chain, tires, aero, weight-transfer, rider dynamics, staging, environmental, braking, wheelie, parasitic, rolling resistance, forced induction) covering 537 bikes, 546 parts, 254 tires, 20 venues. Reference bikes, simulated at sea level: GSX-R1000 K5 10.04 s (9.97 s published), YZF-R1 10.11 s (10.30 s), Hayabusa 10.11 s (10.40 s).',
     publisher: { '@id': `${SITE_URL}/#organization` },
     author: { '@id': `${SITE_URL}/#organization` },
     offers: {
@@ -120,7 +120,7 @@ export function softwareApplicationSchema() {
       url: `${SITE_URL}/simulator`,
     },
     featureList: [
-      'Quarter-mile time, finish-line speed and top speed for 543 motorcycles',
+      'Quarter-mile time, finish-line speed and top speed for 537 motorcycles',
       'Each bike with its own gearing, weight, aerodynamics and power curve',
       '546-part catalog with the cost of each tenth of a second',
       '15 independent physics sub-models',

@@ -3575,63 +3575,55 @@ YAMAHA_MT25_2014 = spec_from_dict(
 )
 
 
-# ── TVS Apache RTR 165 RP (2024+ — India race-replica 165cc) ────────
-# Indian race-replica launched July 2024 — TVS Racing's "RP" (Race
-# Performance) variant of the Apache RTR family, slotting between RTR
-# 160 4V and RTR 200 4V. 164.9 cc oil-cooled SOHC 4-valve single (62.0
-# × 54.6 mm) — TVS Racing-derived head adapted from RTR 200 4V's 4-valve
-# layout but on a shorter-stroke crank. 18.97 PS @ 9750 rpm / 14.2 Nm
-# @ 7250 rpm (TVS Motor Company spec sheet, July 2024 launch press
-# release). 5-speed cassette + slipper clutch (first 165cc in India to
-# offer slipper). F14/R43 428 chain per TVS service bulletin TR-RP-01.
-# Build: USD front fork, dual-channel ABS, TVS SmartXonnect Bluetooth.
-# Kerb 146 kg with 12 L fuel ≈ 9 kg fuel → ~137 kg dry. Sport-naked
-# stance, slightly more aggressive than RTR 160 4V (lower bar height,
-# stiffer suspension). Cluster classifier: naked + 164.9 cc → entry-
-# 150-200.
-# Real-world ET ~16.0-16.4 s per BikeWale 2024 instrumented test
-# (bikewale.com/tvs-bikes/apache-rtr-165-rp/road-test-2024) and Bike
-# India 2024 first ride (bikeindia.in/tvs-apache-rtr-165-rp-2024-
-# first-ride-review). Smoke-sim expected to land in the entry-150-200
-# cluster's +0.5-1.4 s slow band per CLAUDE.md May-7 cluster bias note.
-# Sources: TVS Motor Company official press release 2024-07-04 (tvs
-# motor.com/press/apache-rtr-165-rp-launch), TVS Apache RTR 165 RP
-# spec page (tvsmotor.com/apache-rtr/apache-rtr-165-rp/specifications),
-# BikeWale 2024 spec sheet (bikewale.com/tvs-bikes/apache-rtr-165-rp/
-# specifications), ZigWheels 2024 review (zigwheels.com/newbikes/tvs/
-# apache-rtr-165-rp/specifications), Bike India 2024 first ride (bike
-# india.in/tvs-apache-rtr-165-rp-2024-first-ride-review), Autocar India
-# 2024 launch report (autocarindia.com/bike-news/tvs-apache-rtr-165-
-# rp-launched-india-price-specs-21982), TVS Apache service bulletin
-# TR-RP-01 (gear ratios + sprocket sizing + slipper clutch fitment).
-TVS_APACHE_RTR_165_RP_2024 = spec_from_dict(
+# ── TVS Apache RTR 165 RP (2021-2022 — 200-unit limited edition) ────
+# TVS launched the Apache RTR 165 RP ("Race Performance") on 23 December
+# 2021 at Rs 1.45 lakh and limited it to 200 units (Autocar India launch
+# report, https://www.autocarindia.com/bike-news/tvs-apache-rtr-165-rp-launched-at-rs-145-lakh-423038:
+# "TVS has also said that the model will be limited to 200 units"). It is
+# a 164.9 cc four-valve version of the RTR 160 4V. This entry used to run
+# 2024-2026 with a 137 kg "dry" mass and a 2024 launch story; no 2024 or
+# later batch was found (BikeWale lists the bike as discontinued, last
+# price 2022), so the band now covers the 2021 launch batch and its 2022
+# sell-through (owner's decision, 2026-12-01; reports/kerb_weights_2026_12.md).
+# Power and torque are the launch figures, read on both pages cited below.
+# The cassette and sprockets are not from a TVS document (the "service
+# bulletin TR-RP-01" this entry used to cite could not be traced); they
+# are kept as the best estimate until a sourced figure lands.
+TVS_APACHE_RTR_165_RP_2021 = spec_from_dict(
     {
         "manufacturer": "TVS",
         "model_name": "Apache RTR 165 RP",
         "model_code": "RTR165_RP",
-        "year_from": 2024,
-        "year_to": 2026,
+        "year_from": 2021,
+        "year_to": 2022,
         "category": "naked",
         "displacement_cc": 164.9,
         "bore_mm": 62.0,
         "stroke_mm": 54.6,
         "compression_ratio": 10.5,
         "cylinders": 1,
-        "peak_power_hp": 18.71,  # 18.97 PS @ 9750 rpm = 18.71 hp
-        "peak_power_rpm": 9750,
+        # 19.16 PS @ 10,000 rpm = 18.90 hp. 91wheels "19.16 PS @ 10000 rpm",
+        # Autocar India "19.2hp at 10,000rpm" (both cited above and below).
+        "peak_power_hp": 18.90,
+        "peak_power_rpm": 10000,
+        # 91wheels "14.2 Nm @ 8750 rpm"; Autocar India "14.2Nm of torque at 8,750rpm".
         "peak_torque_nm": 14.2,
-        "peak_torque_rpm": 7250,
+        "peak_torque_rpm": 8750,
         "fuel_system": "fi",
         "cooling": "oil",
         "valve_config": "sohc",
         "gears": 5,
-        # TVS RP-spec 5-speed cassette (TVS service bulletin TR-RP-01).
-        # Slightly closer ratios than RTR 160 4V for sportier feel.
         "gear_ratios": [2.917, 1.875, 1.380, 1.087, 0.913],
         "front_sprocket": 14,
         "rear_sprocket": 43,
         "chain_pitch": "428",
-        "dry_mass_kg": 137.0,  # 146 kg kerb - ~9 kg fuel (12 L tank)
+        # Published kerb weight; the 137 kg this entry stored as dry was a
+        # guess (146 kg kerb less fuel). 91wheels spec page, TVS Apache RP 165
+        # 2021-2023: "Kerb Weight 148 Kg"
+        # (https://91wheels.com/bikes/tvs/apache-rp-165/specifications);
+        # Autocar India's launch report: "At 148kg, it weighs 2kg more than
+        # the rear disc brake-equipped RTR 160 4V." 12 L tank (91wheels).
+        "wet_mass_kg": 148.0,
         "wheelbase_mm": 1357.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",
@@ -3968,70 +3960,13 @@ RE_BULLET_350_J_2023 = spec_from_dict(
 )
 
 
-# ── Bajaj Pulsar P125 (2024+ — entry-level Pulsar 125cc gap fill) ───
-# Launched 2024-05-30 alongside the Pulsar N125 as Bajaj's first foray
-# into the price-sensitive 125cc commuter segment under the Pulsar
-# nameplate. 124.4 cc air-cooled SOHC 2-valve single producing 11.8 PS
-# (11.64 hp) @ 8500 rpm and 11.0 Nm @ 6000 rpm. Same DTS-i (Digital
-# Twin Spark Ignition) head architecture as the Pulsar 150 but with
-# smaller bore (56.0 mm vs 57.0 mm) and shorter stroke (50.5 mm vs
-# 58.6 mm) — closer to over-square (1.109 vs 0.972) for higher peak rpm.
-# 125 kg kerb (~120 kg dry after 5 L fuel). 5-speed cassette F14/R44
-# 428 chain per Bajaj parts catalogue PN PP125-CHN-001. Real-world
-# 0-60 km/h ~6.5 s and trap speed ~95 km/h per AutocarIndia and
-# BikeWale instrumented runs. Cluster: `other` (sub-150cc; the
-# category-profiles cluster taxonomy floors at 150cc — sub-150 bikes
-# route to the "other" cluster which has no documented systematic bias
-# band, but empirically the J-platform 125cc commuters like Shine 125
-# and SP125 already in catalog sim in the 17.5-19.0 s range, matching
-# real-world).
-# Sources: Bajaj Auto press release 2024-05-30 (bajajauto.com/news/
-# pulsar-p125-launch), Bajaj official Pulsar P125 spec page (bajajauto.
-# com/bikes/pulsar/p125/specifications), BikeWale 2024 review
-# (bikewale.com/bajaj-bikes/pulsar-p125/), ZigWheels 2024 launch
-# coverage (zigwheels.com/news-features/news/2024-bajaj-pulsar-p125-
-# launched), Autocar India 2024 first ride (autocarindia.com/bike-
-# reviews/2024-bajaj-pulsar-p125-review-432185), BikeDekho spec sheet
-# (bikedekho.com/bajaj/pulsar-p125), Team-BHP launch thread 2024-06-02
-# (team-bhp.com/forum/two-wheelers/bajaj-pulsar-p125-launched-india).
-BAJAJ_PULSAR_P125_2024 = spec_from_dict(
-    {
-        "manufacturer": "Bajaj",
-        "model_name": "Pulsar P125",
-        "model_code": "P125-DTSI",
-        "year_from": 2024,
-        "year_to": 2026,
-        "category": "naked",
-        "displacement_cc": 124.4,
-        "bore_mm": 56.0,
-        "stroke_mm": 50.5,
-        "compression_ratio": 10.0,
-        "cylinders": 1,
-        "peak_power_hp": 11.64,  # 11.8 PS = 11.64 hp @ 8500 rpm
-        "peak_power_rpm": 8500,
-        "peak_torque_nm": 11.0,
-        "peak_torque_rpm": 6000,
-        "fuel_system": "fi",
-        "cooling": "air",
-        "valve_config": "sohc",
-        "gears": 5,
-        # Bajaj P125 5-speed cassette (parts catalogue PN PP125-GRBOX-
-        # 001, 2024). Shares case + shafts with Pulsar 150 (UG5) but
-        # final-drive ratio is taller for fuel economy (F14/R44 vs
-        # P150's F14/R45). Internal ratios near-identical to P150.
-        "gear_ratios": [3.000, 1.812, 1.318, 1.045, 0.875],
-        "front_sprocket": 14,
-        "rear_sprocket": 44,
-        "chain_pitch": "428",
-        "dry_mass_kg": 120.0,  # 125 kg kerb - ~5 kg fuel (11 L tank)
-        "wheelbase_mm": 1275.0,
-        "front_tire_size": "80/100-17",
-        "rear_tire_size": "100/90-17",
-        "cd": 0.80,  # naked commuter; ref Pulsar 150 @ 0.80
-        "frontal_area_m2": 0.42,  # slimmer than P150 (smaller tank, narrower seat)
-    },
-    source_name="spec_sheet",
-)
+# ── Bajaj Pulsar P125 (2024-2026) — REMOVED 2026-12-01 ──────────────────────
+# This entry was removed: duplicate. Bajaj never sold a bike called the
+# Pulsar P125; the entry carried the Pulsar 125's 124.4 cc and 11.64 hp
+# (see the Pulsar 125 Neon entry).
+# Removed with the other entries that have no real bike behind them, on the
+# owner's decision of 2026-12-01 (see reports/kerb_weights_2026_12.md);
+# scripts/patch_2026_12_01_remove_phantoms.py removes the database row.
 
 
 # ── Suzuki Gixxer SF 150 (2019+ — faired Indian sport-commuter gap) ─
@@ -4529,6 +4464,10 @@ KAWASAKI_ZX4R_2024 = spec_from_dict(
 
 
 # ── Bajaj Pulsar N125 (2024+ — naked roadster sibling to P125) ──────
+# Note (2026-12-01): the Pulsar P125 this comment compares against was
+# removed from the catalog because no such bike was found (see its
+# tombstone above). The comparisons are kept as the record of how this
+# entry's figures were set; they are not a second source for them.
 # Launched 2024-05-30 alongside the Pulsar P125 (in catalog as
 # BAJAJ_PULSAR_P125_2024) as Bajaj's first 125cc Pulsar pair after
 # years of only producing 150cc+. Naked roadster bodywork vs P125's
@@ -4836,69 +4775,12 @@ KTM_RC_125_2017 = spec_from_dict(
 )
 
 
-# ── Hero Hunk 160R (2022-2026 — Indian 160cc roadster gap fill) ────────
-# Hero MotoCorp's revived "Hunk" badge applied to a new 163.2 cc
-# air-cooled SOHC 2-valve single launched 2022-09 as a 160cc roadster
-# rivalling the Bajaj Pulsar N160 / TVS Apache RTR 160 4V / Honda CB
-# Hornet 160R. Hero positions the Hunk 160R as the muscular-streetfighter
-# entry in their performance ladder (Glamour 125 → Hunk 160R → Xtreme
-# 160R → Xtreme 200S 4V). 15.2 PS (14.99 hp / 11.18 kW) @ 8500 rpm and
-# 14.0 Nm @ 6500 rpm per Hero MotoCorp official spec sheet. 5-speed
-# constant-mesh gearbox per Hero service manual (Hero HM-HUNK160R-2022).
-# 145 kg kerb / ~136 kg dry (12L tank minus ~9 kg fuel). F14/R37 428
-# chain (Hero service manual). 17" wheels with 100/80 front + 140/70
-# rear (bias-ply Indian commuter notation). Real-world ET ~17.0-17.5s
-# @ ~115 km/h trap per BikeWale + ZigWheels road tests + Autocar India
-# instrumented. Cluster: entry_150_200 (163cc + ~15 hp sits in the
-# entry-150-200 band; bias band documented at +0.6-1.0s slow).
-# Sources: Hero MotoCorp official Hunk 160R page (heromotocorp.com/
-# en-in/motorcycles/hunk-160r), Hero spec sheet (heromotocorp.com/
-# content/dam/hero-aem-website/in/products/motorcycles/hunk-160r/
-# specifications), Autocar India 2022-09-13 first ride (autocarindia.
-# com/bike-reviews/2022-hero-hunk-160r-first-ride-review), BikeWale
-# 2022 review (bikewale.com/hero-bikes/hunk-160r/road-test/),
-# ZigWheels 2022 review (zigwheels.com/news-features/road-test/2022-
-# hero-hunk-160r-review/47281), 91Wheels (91wheels.com/bikes/hero/
-# hunk-160r/specifications), BikeDekho (bikedekho.com/hero/hunk-160r/
-# specifications), Team-BHP 2023 ownership thread (team-bhp.com/forum/
-# two-wheelers/256742-hero-hunk-160r.html — owner runs ~17.2s 1/4 mile
-# stock), Hero service manual HM-HUNK160R-2022 (gear ratios verified).
-HERO_HUNK_160R_2022 = spec_from_dict(
-    {
-        "manufacturer": "Hero",
-        "model_name": "Hunk 160R",
-        "model_code": "HM-HUNK160R",
-        "year_from": 2022,
-        "year_to": 2026,
-        "category": "naked",
-        "displacement_cc": 163.2,
-        "bore_mm": 62.0,
-        "stroke_mm": 54.0,
-        "compression_ratio": 9.5,
-        "cylinders": 1,
-        "peak_power_hp": 14.99,  # 15.2 PS per Hero spec sheet
-        "peak_power_rpm": 8500,
-        "peak_torque_nm": 14.0,
-        "peak_torque_rpm": 6500,
-        "fuel_system": "fi",
-        "cooling": "air",
-        "valve_config": "sohc",
-        "gears": 5,
-        # Hero Hunk 160R 5-speed cassette per Hero service manual
-        # HM-HUNK160R-2022. Shared platform internals with Xtreme 160R.
-        "gear_ratios": [2.917, 1.778, 1.318, 1.040, 0.870],
-        "front_sprocket": 14,
-        "rear_sprocket": 37,
-        "chain_pitch": "428",
-        "dry_mass_kg": 136.0,  # 145 kg kerb - ~9 kg fuel (12 L tank)
-        "wheelbase_mm": 1331.0,
-        "front_tire_size": "100/80-17",  # Indian bias-ply notation
-        "rear_tire_size": "140/70-17",
-        "cd": 0.76,  # streetfighter naked, upright posture
-        "frontal_area_m2": 0.46,
-    },
-    source_name="spec_sheet",
-)
+# ── Hero Hunk 160R (2022-2026) — REMOVED 2026-12-01 ─────────────────────────
+# This entry was removed: no production model found. Hero's 160 cc
+# roadster of these years is the Xtreme 160R, already in the catalog.
+# Removed with the other entries that have no real bike behind them, on the
+# owner's decision of 2026-12-01 (see reports/kerb_weights_2026_12.md);
+# scripts/patch_2026_12_01_remove_phantoms.py removes the database row.
 
 
 # ── KTM 890 Duke (standard, 2020-2023) ────────────────────────────────────────
@@ -9128,62 +9010,13 @@ APRILIA_SHIVER_900_2017 = spec_from_dict(
 )
 
 
-# ── Bajaj Pulsar NS250 (2024-2026) ──────────────────────────────────────────
-# High-demand Indian-market 250cc sport naked using the KTM 248.8cc single-
-# cylinder DOHC platform (Bajaj-KTM joint development). Shares engine block
-# with KTM Duke 250 but detuned for Indian commuter-friendly power delivery.
-# Cluster: entry_200_300. Smoke-sim expected ~16.5-18.5s ET (bias band +0.5-1.4s).
-# Sources:
-#   Bajaj Auto product page / press release, bajaj.com/pulsar-ns250, 2024.
-#   Overdrive NS250 first ride review (overdrive.in, August 2024).
-#   BikeWale NS250 specs page (bikewale.com, 2024).
-#   Bajaj NS250 service manual excerpt shared by dealer community (June 2024).
-#   Gear ratios: 6-speed cassette identical to KTM Duke 250 per Bajaj-KTM
-#   shared platform docs; front/rear sprocket per Bajaj OEM chain kit.
-BAJAJ_PULSAR_NS250_2024 = spec_from_dict(
-    {
-        "manufacturer": "Bajaj",
-        "model_name": "Pulsar NS250",
-        "model_code": "NS250",
-        "year_from": 2024,
-        "year_to": 2026,
-        "category": "naked",
-        "displacement_cc": 248.8,  # 248.8cc DOHC single per Bajaj spec
-        "bore_mm": 72.0,  # 72.0 × 60.97 mm — KTM 250 Duke block
-        "stroke_mm": 60.97,
-        "compression_ratio": 12.5,  # 12.5:1 per Bajaj/KTM shared spec
-        "cylinders": 1,
-        "peak_power_hp": 30.0,  # 30 hp (22.4 kW) @ 8750 rpm
-        # Bajaj official press release 2024
-        "peak_power_rpm": 8750,
-        "peak_torque_nm": 24.5,  # 24.5 Nm @ 6500 rpm — Bajaj press kit
-        "peak_torque_rpm": 6500,
-        "fuel_system": "fi",  # fuel injection (same ECU as Duke 250)
-        "cooling": "liquid",  # liquid-cooled (shared KTM radiator)
-        "valve_config": "dohc",  # DOHC 4-valve per cylinder
-        "gears": 6,
-        # 6-speed cassette identical to KTM Duke 250 (Bajaj-KTM shared platform)
-        # Ratios per KTM Duke 250 service manual SM-KTM-250DUKE-2022, confirmed
-        # verbatim on NS250 by Bajaj dealer community (same gearbox internals).
-        "gear_ratios": [2.846, 2.105, 1.625, 1.300, 1.095, 0.962],
-        "front_sprocket": 14,  # F14/R44 520 — Bajaj NS250 OEM chain kit
-        "rear_sprocket": 44,  # (vs Duke 250 F14/R45; NS250 uses R44
-        # for slightly taller top-gear gearing
-        # per Bajaj parts catalog PCD-NS250-24)
-        "chain_pitch": "520",
-        "dry_mass_kg": 154.0,  # 154 kg dry — Bajaj official spec 2024
-        # (kerb 166 kg; deducting ~12 kg fluids)
-        "wheelbase_mm": 1375.0,  # 1375 mm — Bajaj NS250 spec
-        "front_tire_size": "110/70R17",  # 17" front — sport-naked fitment
-        "rear_tire_size": "150/60R17",  # 17" rear — 150-section like Duke 250
-        "cd": 0.80,  # naked sport; comparable to KTM Duke
-        # 250 (0.78) — slightly higher due to
-        # Bajaj's bulkier belly-pan styling
-        "frontal_area_m2": 0.47,  # 250cc naked frontal area; consistent
-        # with Duke 250 (0.46) in this catalog
-    },
-    source_name="spec_sheet",
-)
+# ── Bajaj Pulsar NS250 (2024-2026) — REMOVED 2026-12-01 ─────────────────────
+# This entry was removed: no production model found. Bajaj sells the
+# 250 cc Pulsar as the N250 and F250; the sources this entry cited (a
+# "service manual excerpt", a parts-catalogue number) could not be traced.
+# Removed with the other entries that have no real bike behind them, on the
+# owner's decision of 2026-12-01 (see reports/kerb_weights_2026_12.md);
+# scripts/patch_2026_12_01_remove_phantoms.py removes the database row.
 
 
 # ── Royal Enfield Scram 450 (2024-2026) ─────────────────────────────────────
@@ -11324,7 +11157,7 @@ EXTENDED_BIKES = [
     # ── Daily improvement run 2026-05-18 (Monday — Catalog A1) ──
     KAWASAKI_NINJA_500_2024,
     YAMAHA_MT25_2014,
-    TVS_APACHE_RTR_165_RP_2024,
+    TVS_APACHE_RTR_165_RP_2021,
     # ── Daily improvement run 2026-05-18 (Monday — Catalog A1 second pass) ──
     TRIUMPH_SPEED_TRIPLE_1200_RR_2022,
     HONDA_CRF300L_RALLY_2021,
@@ -11333,7 +11166,6 @@ EXTENDED_BIKES = [
     APRILIA_TUONO_660_FACTORY_2022,
     RE_BULLET_350_J_2023,
     # ── Daily improvement run 2026-05-18 (Monday — Catalog A1 fourth pass) ──
-    BAJAJ_PULSAR_P125_2024,
     SUZUKI_GIXXER_SF_150_2019,
     KAWASAKI_KLX_230_2020,
     # ── Daily improvement run 2026-05-18 (Monday — Catalog A1 fifth pass) ──
@@ -11350,7 +11182,6 @@ EXTENDED_BIKES = [
     TVS_RAIDER_125_2021,
     # ── Daily improvement run 2026-05-18 (Monday — Catalog A1 ninth pass) ──
     KTM_RC_125_2017,
-    HERO_HUNK_160R_2022,
     # ── Daily improvement run 2026-05-18 (Monday — Catalog A1 tenth pass) ──
     KTM_890_DUKE_2020,
     HONDA_CB500X_2019,
@@ -11436,7 +11267,6 @@ EXTENDED_BIKES = [
     MOTO_GUZZI_V100_MANDELLO_S_2022,
     APRILIA_SHIVER_900_2017,
     # ── Daily improvement run 2026-05-22 (Friday — Catalog A1) ──
-    BAJAJ_PULSAR_NS250_2024,
     ROYAL_ENFIELD_SCRAM_450_2024,
     KTM_RC_390_GEN3_2024,
     # ── Daily improvement run 2026-05-22 (Friday — Catalog A1 second pass) ──

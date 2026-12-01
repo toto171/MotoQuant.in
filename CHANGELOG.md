@@ -9,6 +9,26 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Removed — catalog entries with no real bike behind them (2026-12-01)
+- Six entries the kerb-weight work could not source, removed on the
+  owner's decision: Suzuki Intruder 250 (2018-2022), TVS Apache RTR 200
+  (2007-2015), Hero Hunk 160R (2022-2026) and Bajaj Pulsar NS250
+  (2024-2026), for which no production model was found; Bajaj Pulsar P125
+  (2024-2026), a duplicate of the Pulsar 125 under a name Bajaj never used;
+  and Hero Karizma XMR 250, not on sale as of October 2026. The specs keep
+  tombstone comments, and `scripts/patch_2026_12_01_remove_phantoms.py`
+  (last in `RESEED_CHAIN`) removes the database rows. 537 bikes.
+- TVS Apache RTR 165 RP moves to 2021-2022, the 200-unit limited edition
+  TVS launched in December 2021, with its published 148 kg kerb weight and
+  launch figures of 19.16 PS (18.90 hp) at 10,000 rpm and 14.2 Nm at
+  8,750 rpm, read on two pages.
+- The derived benchmark for the removed Apache RTR 200 (2007-2015) goes
+  with it (its cited test is of the 2016+ RTR 200 4V): 262 matched runs,
+  weighted ET error 0.2436 → 0.2428 s, bias −0.048 → −0.049 s. Surrogate
+  v2.22.
+- The Pulsar N125 vs Raider 125 vs Glamour 125 blog post no longer compares
+  the Pulsar P125 and carries a correction note.
+
 ### Changed — real gearing from manufacturer documents, batch 7 (2026-12-01)
 - 18 more bikes (17 entries) in `motoquant/scraper/sourced_gearing.py`, each figure
   re-read on its cited page by an independent checker: Kawasaki Z1000

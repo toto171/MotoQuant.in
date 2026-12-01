@@ -34,7 +34,7 @@ export const BLOG_DATES = {
   'ktm-duke-390-quarter-mile-stock-to-11s': { published: '2026-06-01' },
   'ktm-duke-390-vs-rc-390-quarter-mile-physics': { published: '2026-05-18' },
   'motoquant-2-0-is-open-source': { published: '2026-11-10' },
-  'pulsar-n125-vs-raider-125-vs-glamour-125-quarter-mile-physics': { published: '2026-05-31' },
+  'pulsar-n125-vs-raider-125-vs-glamour-125-quarter-mile-physics': { published: '2026-05-31', modified: '2026-12-01' },
   'pulsar-ns200-vs-apache-rtr-200-quarter-mile-physics': { published: '2026-05-18' },
   'pulsar-ns400z-quarter-mile-physics': { published: '2026-05-18' },
   're-continental-gt-650-quarter-mile-physics': { published: '2026-05-18' },

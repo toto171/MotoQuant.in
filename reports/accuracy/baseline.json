@@ -42,11 +42,11 @@
   },
   "entry-150-200": {
    "label": "Entry (150-200cc)",
-   "n": 13,
-   "trap_w_mean_abs_kmh": 3.57,
-   "w_bias": -0.2996,
-   "w_mean_abs": 0.6692,
-   "w_sum": 7.6
+   "n": 12,
+   "trap_w_mean_abs_kmh": 3.55,
+   "w_bias": -0.3246,
+   "w_mean_abs": 0.6572,
+   "w_sum": 7.5
   },
   "entry-200-300": {
    "label": "Entry (200-300cc)",
@@ -132,15 +132,15 @@
  "engine": "NativeEngine",
  "metric": "weighted mean |sim ET - published ET| (s) over every catalog bike bound to a published standing quarter-mile, epoch binding and source weights (scripts/phys_weighted_sweep.py), each row timed under its own convention",
  "metric_version": 1,
- "n_bikes_swept": 540,
+ "n_bikes_swept": 534,
  "n_sim_failures": 0,
  "overall": {
-  "n": 263,
+  "n": 262,
   "n_timing_fallback": 0,
   "trap_w_mean_abs_kmh": 6.15,
-  "w_bias": -0.0483,
-  "w_mean_abs": 0.2436,
-  "w_sum": 182.8,
+  "w_bias": -0.0492,
+  "w_mean_abs": 0.2428,
+  "w_sum": 182.7,
   "within_0_10": 76,
   "within_0_20": 137
  },

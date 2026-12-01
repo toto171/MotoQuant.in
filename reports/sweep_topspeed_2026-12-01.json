@@ -2,10 +2,10 @@
   "summary": {
     "date": "2026-12-01",
     "engine": "NativeEngine",
-    "n_bikes_simmed": 540,
+    "n_bikes_simmed": 534,
     "n_fails": 0,
-    "plateau_count": 540,
-    "wall_time_s": 9.1,
+    "plateau_count": 534,
+    "wall_time_s": 9.0,
     "benchmarks_matched": 83,
     "mean_abs_delta_kmh": 12.6,
     "median_abs_delta_kmh": 11.4,
@@ -2257,22 +2257,6 @@
     },
     {
       "manufacturer": "TVS",
-      "model": "Apache RTR 200",
-      "year": 2007,
-      "disp_cc": 197.75,
-      "power_hp": 20.0,
-      "mass_kg": 138.0,
-      "stroke_type": 4,
-      "v_max_kmh": 133.5,
-      "time_to_term_s": 36.46,
-      "dist_to_term_m": 1059.0,
-      "gear_at_term": 3,
-      "rpm_at_term": 9056.0,
-      "power_at_term_kw": 14.6,
-      "reached_plateau": true
-    },
-    {
-      "manufacturer": "TVS",
       "model": "Ronin 225",
       "year": 2022,
       "disp_cc": 225.9,
@@ -2461,22 +2445,6 @@
       "gear_at_term": 6,
       "rpm_at_term": 10180.0,
       "power_at_term_kw": 18.9,
-      "reached_plateau": true
-    },
-    {
-      "manufacturer": "Suzuki",
-      "model": "Intruder 250",
-      "year": 2018,
-      "disp_cc": 249.0,
-      "power_hp": 26.1,
-      "mass_kg": 168.0,
-      "stroke_type": 4,
-      "v_max_kmh": 138.0,
-      "time_to_term_s": 34.05,
-      "dist_to_term_m": 1030.0,
-      "gear_at_term": 3,
-      "rpm_at_term": 10797.0,
-      "power_at_term_kw": 19.0,
       "reached_plateau": true
     },
     {
@@ -4832,22 +4800,6 @@
       "reached_plateau": true
     },
     {
-      "manufacturer": "Hero",
-      "model": "Karizma XMR 250",
-      "year": 2024,
-      "disp_cc": 249,
-      "power_hp": 27.0,
-      "mass_kg": 159.0,
-      "stroke_type": 4,
-      "v_max_kmh": 171.6,
-      "time_to_term_s": 47.08,
-      "dist_to_term_m": 1791.0,
-      "gear_at_term": 4,
-      "rpm_at_term": 9720.0,
-      "power_at_term_kw": 19.4,
-      "reached_plateau": true
-    },
-    {
       "manufacturer": "Royal Enfield",
       "model": "Classic 350 Halcyon",
       "year": 2024,
@@ -6098,17 +6050,17 @@
     {
       "manufacturer": "TVS",
       "model": "Apache RTR 165 RP",
-      "year": 2024,
+      "year": 2021,
       "disp_cc": 164.9,
-      "power_hp": 18.71,
-      "mass_kg": 137.0,
+      "power_hp": 18.9,
+      "mass_kg": null,
       "stroke_type": 4,
-      "v_max_kmh": 138.9,
-      "time_to_term_s": 38.22,
-      "dist_to_term_m": 1118.0,
-      "gear_at_term": 3,
-      "rpm_at_term": 9416.0,
-      "power_at_term_kw": 13.3,
+      "v_max_kmh": 139.8,
+      "time_to_term_s": 40.25,
+      "dist_to_term_m": 1202.0,
+      "gear_at_term": 2,
+      "rpm_at_term": 12874.0,
+      "power_at_term_kw": 13.5,
       "reached_plateau": true
     },
     {
@@ -6189,22 +6141,6 @@
       "gear_at_term": 4,
       "rpm_at_term": 6850.0,
       "power_at_term_kw": 14.9,
-      "reached_plateau": true
-    },
-    {
-      "manufacturer": "Bajaj",
-      "model": "Pulsar P125",
-      "year": 2024,
-      "disp_cc": 124.4,
-      "power_hp": 11.64,
-      "mass_kg": 120.0,
-      "stroke_type": 4,
-      "v_max_kmh": 119.0,
-      "time_to_term_s": 42.4,
-      "dist_to_term_m": 1076.0,
-      "gear_at_term": 2,
-      "rpm_at_term": 10872.0,
-      "power_at_term_kw": 8.2,
       "reached_plateau": true
     },
     {
@@ -6381,22 +6317,6 @@
       "gear_at_term": 6,
       "rpm_at_term": 11989.0,
       "power_at_term_kw": 10.2,
-      "reached_plateau": true
-    },
-    {
-      "manufacturer": "Hero",
-      "model": "Hunk 160R",
-      "year": 2022,
-      "disp_cc": 163.2,
-      "power_hp": 14.99,
-      "mass_kg": 136.0,
-      "stroke_type": 4,
-      "v_max_kmh": 129.1,
-      "time_to_term_s": 43.38,
-      "dist_to_term_m": 1184.0,
-      "gear_at_term": 2,
-      "rpm_at_term": 9481.0,
-      "power_at_term_kw": 10.8,
       "reached_plateau": true
     },
     {
@@ -7389,22 +7309,6 @@
       "gear_at_term": 6,
       "rpm_at_term": 9640.0,
       "power_at_term_kw": 36.6,
-      "reached_plateau": true
-    },
-    {
-      "manufacturer": "Bajaj",
-      "model": "Pulsar NS250",
-      "year": 2024,
-      "disp_cc": 248.8,
-      "power_hp": 30.0,
-      "mass_kg": 154.0,
-      "stroke_type": 4,
-      "v_max_kmh": 154.6,
-      "time_to_term_s": 38.59,
-      "dist_to_term_m": 1310.0,
-      "gear_at_term": 4,
-      "rpm_at_term": 10133.0,
-      "power_at_term_kw": 19.5,
       "reached_plateau": true
     },
     {

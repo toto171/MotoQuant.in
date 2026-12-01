@@ -170,9 +170,8 @@ def test_no_nonpositive_ratio(spec):
 # the count. Each tuple: (model_name, model_code, expected_gear_count).
 # Sources are documented inline in known_bikes*.py next to each spec.
 GEARAUDIT_PINNED_COUNTS: list[tuple[str, str, int]] = [
-    # Suzuki Intruder 250 (BS6) — 249cc oil-cooled SG250 engine shared with the
-    # Gixxer 250 / SF 250 → 6-speed (ZigWheels/BikeWale/RushLane). Was 5.
-    ("Intruder 250", "Intruder250", 6),
+    # (The Suzuki Intruder 250 pin was dropped on 2026-12-01 with the entry:
+    # no such production model was found.)
     # Suzuki V-Strom SX 250 (DR-Z250SX) — same SG250 engine as Gixxer 250 →
     # 6-speed (the prior "Gixxer 250 5-speed" comment was factually wrong). Was 5.
     ("V-Strom SX 250", "DR-Z250SX", 6),
