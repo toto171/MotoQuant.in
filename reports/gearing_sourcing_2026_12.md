@@ -134,3 +134,39 @@ Versys 650, ZX-6R (2024), MT-01, FJR1300, YZF-R1 (2009, 2015), MT-09 family,
 XSR700, CBR650R family, GSF1250 Bandit, MV Superveloce/F4. Not applied: KTM
 1190 RC8 R (only a 2014 manual, the catalog bike is 2009–2013) and the
 FJR1300 (the catalog lists 6 gears; the 2013 model is a 5-speed).
+
+### Batch 3: 25 more bikes (1 December 2026)
+
+A second checking round, run once the fetch limit had reset, confirmed 18 of
+the 19 entries batch 2 left waiting. Applied: Ducati Streetfighter V4 and
+V4 S, Panigale V4, 1098; MV Agusta Superveloce 1000 Serie Oro and F4 RC;
+Kawasaki ZZR1400, Ninja ZX-12R, Z900 (2025), Ninja 1100SX, Ninja H2R,
+Versys 650, ZX-6R (2024); Yamaha MT-01, YZF-R1 (2009 and 2015), YZF-R1M,
+XSR700, MT-09, MT-09 SP, XSR900; Honda CBR650R, CB650R, CBR650R E-Clutch;
+Suzuki GSF1250 Bandit.
+
+Held back: the FJR1300 (its 2013 document is a 5-speed, the catalog lists 6
+gears; the catalog row needs splitting first) and the F4 1000 R (its gear
+ratios sit on a manual page the checker did not open).
+
+Weighted ET error 0.2410 → 0.2409 s (bias −0.037 → −0.038 s). The
+plausibility gate clears 2 more bikes (135 → 133 flagged).
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Kawasaki Ninja H2R | 1.0 | +0.01 | −0.30 |
+| Yamaha MT-09 / MT-09 SP | 1.0 | +0.20 | +0.08 |
+| Ducati Streetfighter V4 | 0.7 | −0.17 | +0.10 |
+| Ducati Streetfighter V4 S | 0.5 | −0.15 | +0.08 |
+| Ducati Panigale V4 | 0.7 | −0.28 | −0.18 |
+| Yamaha YZF-R1M (2015) | 0.7 | −0.07 | −0.13 |
+| Suzuki GSF1250 Bandit | 1.0 | +0.68 | +0.71 |
+
+The H2R swinging to 0.3 s quick on its real gearing, and the Bandit 1250
+still running 0.7 s slow, are leads for the 195 hp+ and big-road retune.
+
+Mass-monotonicity gate: on their real gearing the Ninja H2R (8.7 ms) and the
+Streetfighter V4 (0.1 ms) run slower 10 kg lighter, the same wheelie-limited
+artefact the gate already accepts for the Panigale V4R and HP4 Race in the
+litre_sport_195p class. They are listed in the gate tests as accepted under
+the owner's apply-now decision, and belong to that class's retune.
