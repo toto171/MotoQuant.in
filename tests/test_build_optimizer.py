@@ -236,10 +236,21 @@ class TestOptimizeRoute:
             pytest.skip("catalog DB unavailable")
         from fastapi.testclient import TestClient
 
-        os.environ.setdefault("MOTOQUANT_DB", DB_PATH)
-        from motoquant.api import app
+        # Point the API at the catalog explicitly and drop any cached
+        # connection: under xdist another module on this worker can leave
+        # MOTOQUANT_DB (and the API's connection) on its own scratch DB, and
+        # setdefault() then kept that DB, which has no bike_models table.
+        prior = os.environ.get("MOTOQUANT_DB")
+        os.environ["MOTOQUANT_DB"] = DB_PATH
+        import motoquant.api as api_mod
 
-        return TestClient(app)
+        api_mod._db_conn = None
+        yield TestClient(api_mod.app)
+        api_mod._db_conn = None
+        if prior is None:
+            os.environ.pop("MOTOQUANT_DB", None)
+        else:
+            os.environ["MOTOQUANT_DB"] = prior
 
     def test_optimize_endpoint(self, client):
         # use a real catalog bike_id; pick the first litre bike id via the API
