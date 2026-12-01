@@ -112,6 +112,17 @@
    "trap_kmh": 243.7
   },
   {
+   "id": 41,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 9.889,
+   "trap_kmh": 245.3
+  },
+  {
    "id": 4623,
    "manufacturer": "Bimota",
    "model": "Tesi H2 (2021-2026)",
@@ -176,17 +187,6 @@
    "displacement_cc": 1103.0,
    "et_s": 9.949,
    "trap_kmh": 246.2
-  },
-  {
-   "id": 41,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-10R (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 9.95,
-   "trap_kmh": 242.9
   },
   {
    "id": 50,
@@ -574,6 +574,17 @@
    "trap_kmh": 230.5
   },
   {
+   "id": 16,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1 (2004-2006)",
+   "year_from": 2004,
+   "year_to": 2006,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.183,
+   "trap_kmh": 232.1
+  },
+  {
    "id": 4610,
    "manufacturer": "Kawasaki",
    "model": "Ninja ZX-12R (2000-2006)",
@@ -583,17 +594,6 @@
    "displacement_cc": 1199.0,
    "et_s": 10.189,
    "trap_kmh": 229.2
-  },
-  {
-   "id": 16,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R1 (2004-2006)",
-   "year_from": 2004,
-   "year_to": 2006,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.196,
-   "trap_kmh": 233.0
   },
   {
    "id": 300,
@@ -1212,6 +1212,17 @@
    "trap_kmh": 218.5
   },
   {
+   "id": 32,
+   "manufacturer": "Honda",
+   "model": "CB1000R (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 998.0,
+   "et_s": 10.747,
+   "trap_kmh": 210.3
+  },
+  {
    "id": 123,
    "manufacturer": "Ducati",
    "model": "Diavel V4 (2023-2026)",
@@ -1267,17 +1278,6 @@
    "trap_kmh": 215.6
   },
   {
-   "id": 32,
-   "manufacturer": "Honda",
-   "model": "CB1000R (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 998.0,
-   "et_s": 10.83,
-   "trap_kmh": 211.1
-  },
-  {
    "id": 216,
    "manufacturer": "Kawasaki",
    "model": "Ninja 1000 (Z1000SX) (2011-2019)",
@@ -1298,17 +1298,6 @@
    "displacement_cc": 947.0,
    "et_s": 10.836,
    "trap_kmh": 211.1
-  },
-  {
-   "id": 46,
-   "manufacturer": "Kawasaki",
-   "model": "Z1000 (2014-2021)",
-   "year_from": 2014,
-   "year_to": 2021,
-   "category": "naked",
-   "displacement_cc": 1043.0,
-   "et_s": 10.841,
-   "trap_kmh": 208.5
   },
   {
    "id": 4586,
@@ -1375,6 +1364,17 @@
    "displacement_cc": 599.0,
    "et_s": 10.875,
    "trap_kmh": 212.4
+  },
+  {
+   "id": 46,
+   "manufacturer": "Kawasaki",
+   "model": "Z1000 (2014-2021)",
+   "year_from": 2014,
+   "year_to": 2021,
+   "category": "naked",
+   "displacement_cc": 1043.0,
+   "et_s": 10.882,
+   "trap_kmh": 208.9
   },
   {
    "id": 231,
@@ -1509,6 +1509,17 @@
    "trap_kmh": 213.4
   },
   {
+   "id": 702,
+   "manufacturer": "BMW",
+   "model": "R 1300 GS (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 1300.0,
+   "et_s": 10.95,
+   "trap_kmh": 208.2
+  },
+  {
    "id": 4629,
    "manufacturer": "Kawasaki",
    "model": "Ninja 1100SX (2025-2026)",
@@ -1540,17 +1551,6 @@
    "displacement_cc": 893.0,
    "et_s": 10.98,
    "trap_kmh": 208.3
-  },
-  {
-   "id": 702,
-   "manufacturer": "BMW",
-   "model": "R 1300 GS (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 1300.0,
-   "et_s": 10.992,
-   "trap_kmh": 207.3
   },
   {
    "id": 4617,
@@ -2092,17 +2092,6 @@
    "trap_kmh": 194.2
   },
   {
-   "id": 215,
-   "manufacturer": "Kawasaki",
-   "model": "Versys 1000 (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 1043.0,
-   "et_s": 11.477,
-   "trap_kmh": 189.1
-  },
-  {
    "id": 130,
    "manufacturer": "Aprilia",
    "model": "RS 660 (2021-2026)",
@@ -2211,6 +2200,17 @@
    "displacement_cc": 806.0,
    "et_s": 11.537,
    "trap_kmh": 192.3
+  },
+  {
+   "id": 215,
+   "manufacturer": "Kawasaki",
+   "model": "Versys 1000 (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 1043.0,
+   "et_s": 11.545,
+   "trap_kmh": 189.4
   },
   {
    "id": 743,
@@ -2444,6 +2444,17 @@
    "trap_kmh": 185.1
   },
   {
+   "id": 699,
+   "manufacturer": "Honda",
+   "model": "CB750 Hornet (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 755.0,
+   "et_s": 11.726,
+   "trap_kmh": 189.8
+  },
+  {
    "id": 790,
    "manufacturer": "Honda",
    "model": "NT1100 (2022-2026)",
@@ -2530,17 +2541,6 @@
    "displacement_cc": 1200.0,
    "et_s": 11.799,
    "trap_kmh": 185.2
-  },
-  {
-   "id": 699,
-   "manufacturer": "Honda",
-   "model": "CB750 Hornet (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 755.0,
-   "et_s": 11.806,
-   "trap_kmh": 190.4
   },
   {
    "id": 127,
@@ -3148,17 +3148,6 @@
    "trap_kmh": 175.2
   },
   {
-   "id": 116,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-4RR (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 399.0,
-   "et_s": 12.545,
-   "trap_kmh": 177.9
-  },
-  {
    "id": 752,
    "manufacturer": "Kawasaki",
    "model": "Ninja ZX-4R (2024-2026)",
@@ -3181,15 +3170,15 @@
    "trap_kmh": 170.3
   },
   {
-   "id": 89,
+   "id": 116,
    "manufacturer": "Kawasaki",
-   "model": "Z 650 (2017-2024)",
-   "year_from": 2017,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 649.0,
-   "et_s": 12.59,
-   "trap_kmh": 169.0
+   "model": "Ninja ZX-4RR (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 399.0,
+   "et_s": 12.599,
+   "trap_kmh": 177.7
   },
   {
    "id": 273,
@@ -3201,6 +3190,17 @@
    "displacement_cc": 499.0,
    "et_s": 12.615,
    "trap_kmh": 177.6
+  },
+  {
+   "id": 89,
+   "manufacturer": "Kawasaki",
+   "model": "Z 650 (2017-2024)",
+   "year_from": 2017,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 649.0,
+   "et_s": 12.616,
+   "trap_kmh": 169.7
   },
   {
    "id": 133,
@@ -3390,17 +3390,6 @@
    "trap_kmh": 160.3
   },
   {
-   "id": 774,
-   "manufacturer": "Honda",
-   "model": "NC750X (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 745.0,
-   "et_s": 13.247,
-   "trap_kmh": 157.0
-  },
-  {
    "id": 88,
    "manufacturer": "Kawasaki",
    "model": "Ninja 400 (2018-2024)",
@@ -3421,6 +3410,17 @@
    "displacement_cc": 1890.0,
    "et_s": 13.256,
    "trap_kmh": 160.8
+  },
+  {
+   "id": 774,
+   "manufacturer": "Honda",
+   "model": "NC750X (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 745.0,
+   "et_s": 13.288,
+   "trap_kmh": 158.0
   },
   {
    "id": 4606,
@@ -4072,6 +4072,17 @@
    "trap_kmh": 141.5
   },
   {
+   "id": 217,
+   "manufacturer": "Kawasaki",
+   "model": "W800 (2019-2026)",
+   "year_from": 2019,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 773.0,
+   "et_s": 14.803,
+   "trap_kmh": 145.6
+  },
+  {
    "id": 274,
    "manufacturer": "Yamaha",
    "model": "RZV500R (Japan) (1984-1986)",
@@ -4158,17 +4169,6 @@
    "displacement_cc": 499.6,
    "et_s": 14.963,
    "trap_kmh": 139.8
-  },
-  {
-   "id": 217,
-   "manufacturer": "Kawasaki",
-   "model": "W800 (2019-2026)",
-   "year_from": 2019,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 773.0,
-   "et_s": 14.975,
-   "trap_kmh": 146.4
   },
   {
    "id": 272,
@@ -4787,17 +4787,6 @@
    "trap_kmh": 126.6
   },
   {
-   "id": 326,
-   "manufacturer": "Yamaha",
-   "model": "SR400 (2014-2020)",
-   "year_from": 2014,
-   "year_to": 2020,
-   "category": "cruiser",
-   "displacement_cc": 399.0,
-   "et_s": 16.966,
-   "trap_kmh": 121.4
-  },
-  {
    "id": 144,
    "manufacturer": "Bajaj",
    "model": "Pulsar F250 (2021-2024)",
@@ -4840,6 +4829,17 @@
    "displacement_cc": 293.52,
    "et_s": 17.032,
    "trap_kmh": 124.2
+  },
+  {
+   "id": 326,
+   "manufacturer": "Yamaha",
+   "model": "SR400 (2014-2020)",
+   "year_from": 2014,
+   "year_to": 2020,
+   "category": "cruiser",
+   "displacement_cc": 399.0,
+   "et_s": 17.035,
+   "trap_kmh": 121.1
   },
   {
    "id": 755,

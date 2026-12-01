@@ -9,6 +9,17 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — real gearing from manufacturer documents, batch 7 (2026-12-01)
+- 18 more bikes (17 entries) in `motoquant/scraper/sourced_gearing.py`, each figure
+  re-read on its cited page by an independent checker: Kawasaki Z1000
+  (2014), Ninja ZX-10R (2021), ZRX1200R, Ninja 400, Ninja 650 (2020),
+  Z650 (2017), Z650RS, Versys 1000 (2019), Ninja ZX-4RR, W800 (2019);
+  Yamaha VMAX 1200, YZF-R1 (2004), SR400 (2014); Honda NC750X (2021),
+  CB1000R (2021), CB750 Hornet; Suzuki Hayabusa (2008); BMW R 1300 GS.
+  The Hayabusa, CB1000R and CB750 Hornet take their gear sets from
+  Japanese sheets, with the final drive confirmed on export documents.
+  Weighted ET error 0.2437 → 0.2436 s. Surrogate v2.21.
+
 ### Changed — published kerb weights, batch 5 (2026-12-01)
 - 13 bikes held in earlier batches now carry a cited weight, found by new
   routes (Bajaj owner's manuals, sister models sold under another name) and

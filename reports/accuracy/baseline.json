@@ -3,9 +3,9 @@
   "adventure": {
    "label": "Adventure (700cc+)",
    "n": 17,
-   "trap_w_mean_abs_kmh": 11.89,
-   "w_bias": -0.4296,
-   "w_mean_abs": 0.4941,
+   "trap_w_mean_abs_kmh": 11.9,
+   "w_bias": -0.4269,
+   "w_mean_abs": 0.4914,
    "w_sum": 6.1
   },
   "big-road-1100+": {
@@ -59,17 +59,17 @@
   "litre-sport-195+": {
    "label": "Litre hyper-sport (195 hp+)",
    "n": 28,
-   "trap_w_mean_abs_kmh": 7.9,
-   "w_bias": -0.0241,
-   "w_mean_abs": 0.1742,
+   "trap_w_mean_abs_kmh": 7.87,
+   "w_bias": -0.0229,
+   "w_mean_abs": 0.173,
    "w_sum": 20.7
   },
   "litre-sport-600-1000": {
    "label": "600-1000 sport (I4/triple)",
    "n": 76,
-   "trap_w_mean_abs_kmh": 5.17,
-   "w_bias": -0.0261,
-   "w_mean_abs": 0.15,
+   "trap_w_mean_abs_kmh": 5.15,
+   "w_bias": -0.025,
+   "w_mean_abs": 0.1517,
    "w_sum": 64.6
   },
   "mid-twin-300-500": {
@@ -92,24 +92,24 @@
    "label": "Singles (300-500cc)",
    "n": 17,
    "trap_w_mean_abs_kmh": 3.42,
-   "w_bias": -0.3482,
-   "w_mean_abs": 0.5935,
+   "w_bias": -0.3432,
+   "w_mean_abs": 0.5885,
    "w_sum": 6.8
   },
   "small-i4-screamer": {
    "label": "Small-cc I4 screamers",
    "n": 2,
    "trap_w_mean_abs_kmh": 6.86,
-   "w_bias": -0.2082,
-   "w_mean_abs": 0.2563,
+   "w_bias": -0.2053,
+   "w_mean_abs": 0.2592,
    "w_sum": 1.1
   },
   "sport-twin-600-1300": {
    "label": "Sport twins (600-1300cc)",
    "n": 44,
-   "trap_w_mean_abs_kmh": 6.9,
-   "w_bias": 0.0352,
-   "w_mean_abs": 0.1839,
+   "trap_w_mean_abs_kmh": 6.91,
+   "w_bias": 0.0333,
+   "w_mean_abs": 0.1818,
    "w_sum": 34.4
   },
   "touring": {
@@ -137,9 +137,9 @@
  "overall": {
   "n": 263,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 6.16,
-  "w_bias": -0.0488,
-  "w_mean_abs": 0.2437,
+  "trap_w_mean_abs_kmh": 6.15,
+  "w_bias": -0.0483,
+  "w_mean_abs": 0.2436,
   "w_sum": 182.8,
   "within_0_10": 76,
   "within_0_20": 137
