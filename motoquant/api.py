@@ -283,6 +283,25 @@ async def _validation_error_handler(request: Request, exc: RequestValidationErro
     return JSONResponse(status_code=422, content=content)
 
 
+def _json_response(payload: dict) -> Response:
+    """Serialize a plain-JSON payload straight to a response.
+
+    Returning a dict makes FastAPI walk it with ``jsonable_encoder`` first,
+    one Python call per value; for the ~10k-number simulate time series that
+    walk cost more than the Rust simulation itself. The body is byte-for-byte
+    what ``JSONResponse`` would render. A payload json cannot take as-is (a
+    numpy scalar, a NaN) falls back to the encoder and ``JSONResponse``, so
+    errors surface exactly as before.
+    """
+    try:
+        body = json.dumps(
+            payload, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+        ).encode("utf-8")
+    except (TypeError, ValueError):
+        return JSONResponse(jsonable_encoder(payload))
+    return Response(body, media_type="application/json")
+
+
 # ─── DB helper ────────────────────────────────────────────────────────────
 
 _db_conn = None  # module-level singleton -- one connection, reused across requests
@@ -1917,14 +1936,32 @@ def _simulate_impl(req: SimulateRequest, progress=None):
     _require_finish(sim)
 
     # Down-sample to ~100 Hz (every 10th point at 1 ms default dt)
-    step = max(1, len(sim.t) // 1000)
-    idx = list(range(0, len(sim.t), step))
+    import numpy as np
 
-    def _safe_array(arr, transform, fallback=None):
-        """Safely extract + transform a sim array, guarding against None/empty."""
+    n_t = len(sim.t)
+    step = max(1, n_t // 1000)
+
+    def _safe_array(arr, ndigits=None, scale=None, divide=None, as_int=False):
+        """Down-sample a sim array and round it for JSON.
+
+        The samples are taken with one numpy slice (indices 0, step, ... below
+        ``len(sim.t)``, as before) and scaled in numpy, which is the same
+        IEEE-754 double operation as scaling each Python float. Rounding stays
+        Python's ``round`` on Python floats, so every value is identical to
+        the old per-element ``round(float(arr[i]) * k, n)`` loop, at a
+        fraction of its cost (the loop dominated the route's Python time).
+        """
         if arr is None or (hasattr(arr, "__len__") and len(arr) == 0):
-            return [] if fallback is None else fallback
-        return [transform(arr[i]) for i in idx if i < len(arr)]
+            return []
+        a = np.asarray(arr)[:n_t:step]
+        if as_int:
+            return [int(v) for v in a.tolist()]
+        a = a.astype(np.float64, copy=False)
+        if scale is not None:
+            a = a * scale
+        if divide is not None:
+            a = a / divide
+        return [round(v, ndigits) for v in a.tolist()]
 
     # Robust manufacturer extraction
     _mfr = "Unknown"
@@ -1971,18 +2008,18 @@ def _simulate_impl(req: SimulateRequest, progress=None):
             "rider_mass_kg": round(float(cfg.chassis.rider_mass_kg), 1),
         },
         "timeseries": {
-            "t_s": _safe_array(sim.t, lambda v: round(float(v), 4)),
-            "v_kmh": _safe_array(sim.v, lambda v: round(float(v) * 3.6, 2)),
-            "x_m": _safe_array(sim.x, lambda v: round(float(v), 2)),
-            "rpm": _safe_array(sim.rpm, lambda v: round(float(v), 0)),
-            "gear": _safe_array(sim.gear, lambda v: int(v)),
-            "accel_g": _safe_array(sim.a, lambda v: round(float(v) / 9.81, 3)),
+            "t_s": _safe_array(sim.t, 4),
+            "v_kmh": _safe_array(sim.v, 2, scale=3.6),
+            "x_m": _safe_array(sim.x, 2),
+            "rpm": _safe_array(sim.rpm, 0),
+            "gear": _safe_array(sim.gear, as_int=True),
+            "accel_g": _safe_array(sim.a, 3, divide=9.81),
             # SimResult.traction_pct is already a 0-100 percentage.
-            "traction_pct": _safe_array(sim.traction_pct, lambda v: round(float(v), 1)),
-            "tire_temp_c": _safe_array(sim.T_tire, lambda v: round(float(v), 1)),
-            "power_kw": _safe_array(sim.power_kw, lambda v: round(float(v), 1)),
-            "F_drive_N": _safe_array(sim.F_drive, lambda v: round(float(v), 0)),
-            "F_drag_N": _safe_array(sim.F_drag, lambda v: round(float(v), 0)),
+            "traction_pct": _safe_array(sim.traction_pct, 1),
+            "tire_temp_c": _safe_array(sim.T_tire, 1),
+            "power_kw": _safe_array(sim.power_kw, 1),
+            "F_drive_N": _safe_array(sim.F_drive, 0),
+            "F_drag_N": _safe_array(sim.F_drag, 0),
         },
     }
 
@@ -2001,7 +2038,7 @@ def _simulate_impl(req: SimulateRequest, progress=None):
 )
 def simulate(req: SimulateRequest):
     """Synchronous full simulation (see ``_simulate_impl``)."""
-    return _simulate_impl(req)
+    return _json_response(_simulate_impl(req))
 
 
 @app.post(

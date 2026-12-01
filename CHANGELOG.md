@@ -3,6 +3,62 @@
 Notable changes, newest first. Investigation write-ups that entries cite are
 in `reports/`. Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [Unreleased]
+
+Changes merged after 2.0.0. Nothing here moves the physics: the K5, R1 and
+Hayabusa baselines are bit-identical.
+
+### Changed — hosting and launch (PRs #160–#166)
+- The API is served from `api.motoquant.in` (#160).
+- Launch hardening (#161): a fix for the deadlock that hung the API under
+  concurrent requests, per-visitor rate limits behind the site proxy, page
+  metadata, sitemap and `llms.txt` fixes, and the live-QA bugs (place search,
+  unfinished runs, optimizer input). Next.js moved to 15.5.29.
+- Live weather is fetched in the visitor's browser from Open-Meteo and sent to
+  `/api/venues/resolve` as an `observed` reading, so the API no longer hits
+  Open-Meteo's per-IP limit from Render's shared address (#163). The privacy
+  page says what Open-Meteo receives.
+- Per-IP limits on Render key on Cloudflare's `CF-Connecting-IP`, trusted
+  only when the hop Render vouches for is a Cloudflare address, after stepping
+  over Render's private proxy hops (#164, #166). `GET /api/whoami` shows which
+  address the limits count a caller as (#165).
+
+### Fixed — 2026-12-01 audit
+- Retail price adapters matched a URL's host with `lstrip("www.")` and a
+  substring test, so `web.example.com` became `eb.example.com` and
+  `notamazon.in` was routed to the amazon.in adapter. They now match the
+  hostname by whole labels.
+- The chat agent's `web_fetch` also drops caller headers (a search API key)
+  when a redirect downgrades the same host from https to http.
+- `POST /api/simulate` builds its time series with one numpy slice per array
+  and writes the JSON body directly, skipping FastAPI's per-value encoder
+  walk. The response bytes are unchanged; the route's Python overhead falls
+  by about 60 % (profiled: 1.39 M to 0.27 M function calls per 10 requests).
+- The rate limiter sheds to 90 % of its key table on overflow, instead of
+  re-sorting the whole table on every other request during a distinct-key
+  flood.
+
+### Removed — housekeeping
+- `scripts/sweep_chunked.py`: ran the 287-bike sweep in slices to fit a 45 s
+  per-command limit of an old sandbox, and nothing references it. The
+  sweeps run through `scripts/validation_sweep.py` and
+  `scripts/phys_weighted_sweep.py`.
+- `docs/RUST_CORE.md` no longer cites a `native_parity_2026-11-03.json` that
+  does not exist, and names the newest parity record.
+
+### Dependencies
+- `requirements-api.lock` regenerated: anthropic 2.15.0, fastapi 0.165.0,
+  uvicorn 0.55.0, sentry-sdk 2.77.0, pydantic 2.14.4, python-multipart
+  0.0.34, certifi 2026.11.20 and other patch releases. `pip-audit` reports no
+  known vulnerabilities.
+- `web/package-lock.json` refreshed within the declared ranges (React 19.3.1,
+  animejs 4.5.0, postcss 8.5.34, autoprefixer 10.7.1). This clears a moderate
+  `postcss-selector-parser` advisory; `npm audit` reports none.
+- `rust/Cargo.lock` is unchanged on purpose: the lock is part of the source
+  fingerprint the committed wasm engine is checked against, so even patch
+  bumps (itoa, syn, target-lexicon are available) need `make wasm` and a
+  parity run, which belongs with the Rust core work.
+
 ## [2.0.0] — 2026-11-10 — Open source, no accounts, Rust core, accuracy epoch, plain-language site
 
 MotoQuant 2.0 is the first release as free, open-source software under the
