@@ -63,8 +63,8 @@ limit. In order, the limits are:
   slip curve, four-branch clutch dispatch, staging dead time) waits for a deliberate accuracy pass with a
   full sweep as evidence (ADR-0002).
 - A wider speed-limiter annotation pass. The limiter model works; top speed
-  is still weaker than ET: off by about 11.7 km/h on average and about
-  4.1 km/h too fast overall (newest `reports/acc_final_*.json`).
+  is still weaker than ET: off by about 11.4 km/h on average and about
+  4.9 km/h too fast overall (newest `reports/acc_final_*.json`).
 
 ## P1: community data
 

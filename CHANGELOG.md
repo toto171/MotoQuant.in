@@ -6,8 +6,44 @@ in `reports/`. Format loosely follows [Keep a Changelog](https://keepachangelog.
 ## [Unreleased]
 
 Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
-bit-identical throughout; the December data audit moves catalog bikes'
-simulated times.
+bit-identical through the December data audit, which moves catalog bikes'
+simulated times; the physics-core change below re-pins them.
+
+### Changed — physics core: tyre slip and one launch constant (2026-12-01)
+- **Tyre longitudinal slip.** The run loop reads the slip ratio off the
+  rising branch of the tyre's Magic Formula curve
+  (`TireModel.slip_at`). The driven wheel and the engine turn `1 + kappa`
+  faster than the road speed gives, and `kappa / (1 + kappa)` of the wheel
+  power is lost in the contact patch, on crank and chassis-dyno curves
+  alike. A 0.2 m tyre relaxation length (`TYRE_RELAXATION_LENGTH_M`) lets
+  the slip follow the force. The launch clutch now locks from above only.
+- **One launch constant.** `LAUNCH_WHEELIE_CONTROL = 0.80` of the wheelie
+  ceiling is held while the launch clutch slips, on every bike. It replaces
+  the twelve fitted `CategoryProfile.wheelie_margin` values (now 1.0, a
+  multiplier on the constant) and the sport-twin `launch_rpm_factor` 0.475.
+  Class grip values are untouched.
+- **Accuracy** (262 runs): weighted ET error 0.2434 → 0.2362 s, bias
+  −0.051 → −0.007 s; trap error 6.19 → 5.28 km/h, trap bias +3.88 →
+  +1.08 km/h; top-speed error 12.5 → 11.4 km/h. Eight classes improve.
+  Five dip by more than the tracker's tolerance and are recorded as
+  accepted until the retune that follows the sourced-gearing work: mid
+  twins 500-700 (0.1375 → 0.2366 s), touring (0.1227 → 0.1859 s),
+  two-stroke (0.3242 → 0.3619 s), mid twins 300-500 (0.2085 → 0.2408 s)
+  and cruiser 1300+ (0.2212 → 0.2405 s).
+- **Reference pins move by design**: K5 10.0436 → 10.1687 s, R1 10.1092 →
+  10.2077 s, Hayabusa 10.1100 → 10.1824 s. The K5 band in
+  `tests/test_validation.py` is ±0.25 s around 9.97 s.
+- **Mass gate**: 2 dry-mass inversions, down from 3 (Ninja H2R, 10.3 ms;
+  Ninja ZX-10RR, 0.7 ms). The Panigale V4R and Streetfighter V4 are
+  monotone.
+- Track prep and slick tyres now give a small gain on every bike, because
+  they cut the slip loss.
+- Resolved-config schema 6 (`tire.slip_peak`, `slip_lin`, `slip_span`,
+  `relaxation_length_m`; `wheelie.margin_window_m` removed); native and
+  browser engines rebuilt, parity fixtures and every cache regenerated.
+  Surrogate v2.24.
+- Write-up with the scan of the constant, the class table and the ideas
+  that were tried and dropped: `reports/physics_core_2026_12.md`.
 
 ### Changed — real gearing from manufacturer documents, batch 8 (2026-12-01)
 - 20 more bikes in `motoquant/scraper/sourced_gearing.py`, each figure

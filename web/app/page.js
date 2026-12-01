@@ -62,10 +62,10 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: 0.0262, mae: 0.1318, n: 28 },
-  { name: 'Sport bikes, 600–1000 cc', bias: 0.0163, mae: 0.1562, n: 76 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0255, mae: 0.1796, n: 44 },
-  { name: 'All bikes, weighted overall', bias: -0.0062, mae: 0.2362, n: 262 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: 0.0250, mae: 0.1332, n: 28 },
+  { name: 'Sport bikes, 600–1000 cc', bias: 0.0142, mae: 0.1563, n: 76 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0254, mae: 0.1810, n: 44 },
+  { name: 'All bikes, weighted overall', bias: -0.0070, mae: 0.2362, n: 262 },
 ];
 
 // MUST equal the docs/validation TOP10 (1 December 2026 sweep — the 10 smallest

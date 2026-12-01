@@ -2,22 +2,22 @@
 
 Three changes to the run loop and one constant replace the thirteen launch
 numbers that were fitted class by class in the 2026-11 epoch. On the 262
-benchmarked runs the weighted quarter-mile error goes from 0.2428 s to
-0.2362 s, the trap-speed error from 6.15 to 5.26 km/h, and the top-speed
-error from 12.6 to 11.7 km/h. Eight classes are closer to their published
+benchmarked runs the weighted quarter-mile error goes from 0.2434 s to
+0.2362 s, the trap-speed error from 6.19 to 5.28 km/h, and the top-speed
+error from 12.5 to 11.4 km/h. Eight classes are closer to their published
 times and eight are further away. The three pinned reference times move by
 design.
 
 Everything here is measured with the shipped code on the catalog as it stands
-after PR #190 (537 bikes). The sweep is
+after PR #191 (537 bikes). The sweep is
 `reports/acc_final_2026_12_01_physics_core.json`; the one before it is
-`reports/acc_final_2026_12_01_phantoms.json`.
+`reports/acc_final_2026_12_01_gearing_b8.json`.
 
 ## What was wrong
 
 The sweep before this change had two faults that no class knob could fix.
 
-- **Trap speeds were high everywhere.** The weighted trap bias was +3.84 km/h
+- **Trap speeds were high everywhere.** The weighted trap bias was +3.88 km/h
   (+2.0 %), and it was positive in 14 of the 16 classes. The engine was geared
   straight to the road: a driven tyre was assumed to roll without slip, so
   every watt at the wheel became thrust.
@@ -80,16 +80,16 @@ else as shipped:
 
 | Share of the ceiling held | Weighted ET error | ET bias | Trap error | Trap bias |
 |---|---|---|---|---|
-| 0.70 | 0.3608 s | +0.235 s | 5.23 km/h | +0.41 km/h |
-| 0.75 | 0.2683 s | +0.103 s | 5.23 km/h | +0.75 km/h |
-| 0.78 | 0.2409 s | +0.035 s | 5.25 km/h | +0.92 km/h |
-| 0.79 | 0.2373 s | +0.014 s | 5.26 km/h | +0.97 km/h |
-| **0.80** | **0.2362 s** | **−0.006 s** | **5.26 km/h** | **+1.02 km/h** |
-| 0.81 | 0.2371 s | −0.026 s | 5.27 km/h | +1.06 km/h |
-| 0.82 | 0.2397 s | −0.044 s | 5.28 km/h | +1.11 km/h |
-| 0.83 | 0.2437 s | −0.062 s | 5.28 km/h | +1.15 km/h |
-| 0.85 | 0.2571 s | −0.096 s | 5.29 km/h | +1.22 km/h |
-| 1.00 (no launch control) | 0.3905 s | −0.275 s | 5.40 km/h | +1.65 km/h |
+| 0.70 | 0.3600 s | +0.234 s | 5.24 km/h | +0.47 km/h |
+| 0.75 | 0.2678 s | +0.102 s | 5.25 km/h | +0.82 km/h |
+| 0.78 | 0.2406 s | +0.034 s | 5.27 km/h | +0.99 km/h |
+| 0.79 | 0.2373 s | +0.013 s | 5.28 km/h | +1.04 km/h |
+| **0.80** | **0.2362 s** | **−0.007 s** | **5.28 km/h** | **+1.08 km/h** |
+| 0.81 | 0.2371 s | −0.026 s | 5.29 km/h | +1.13 km/h |
+| 0.82 | 0.2400 s | −0.045 s | 5.30 km/h | +1.17 km/h |
+| 0.83 | 0.2443 s | −0.063 s | 5.30 km/h | +1.21 km/h |
+| 0.85 | 0.2581 s | −0.097 s | 5.31 km/h | +1.29 km/h |
+| 1.00 (no launch control) | 0.3940 s | −0.279 s | 5.42 km/h | +1.72 km/h |
 
 The constant is fitted, and the sweep is sensitive to it: a change of 0.01
 moves the whole catalog by about 0.02 s. It binds on small bikes as well as
@@ -104,21 +104,24 @@ Weighted sweep, 262 matched runs, 537 bikes.
 
 | | Before | After |
 |---|---|---|
-| Weighted ET error | 0.2428 s | 0.2362 s |
-| ET bias | −0.049 s | −0.006 s |
-| Unweighted ET error | 0.3709 s | 0.3607 s |
-| Runs within 0.10 s | 76 | 76 |
-| Runs within 0.20 s | 137 | 140 |
+| Weighted ET error | 0.2434 s | 0.2362 s |
+| ET bias | −0.051 s | −0.007 s |
+| Unweighted ET error | 0.3714 s | 0.3609 s |
+| Runs within 0.05 s | 42 | 35 |
+| Runs within 0.10 s | 79 | 76 |
+| Runs within 0.20 s | 136 | 140 |
 | Runs within 0.50 s | 218 | 222 |
 | Runs within 1.00 s | 243 | 245 |
-| Trap error (248 runs) | 6.15 km/h | 5.26 km/h |
-| Trap bias | +3.84 km/h | +1.02 km/h |
-| Top-speed error (83 benchmarks) | 12.6 km/h | 11.7 km/h |
-| Top-speed bias | +6.6 km/h | +4.1 km/h |
-| Top speeds within 10 km/h | 36 | 43 |
+| Trap error (248 runs) | 6.19 km/h | 5.28 km/h |
+| Trap bias | +3.88 km/h | +1.08 km/h |
+| Top-speed error (83 benchmarks) | 12.5 km/h | 11.4 km/h |
+| Top-speed bias | +7.6 km/h | +4.9 km/h |
+| Top speeds within 10 km/h | 37 | 43 |
 
-Runs within 0.05 s go from 41 to 37. By bike, 128 runs are closer to their
-published time, 121 are further away and 13 are unchanged to 0.005 s.
+The closest matches thin out: 42 runs were within 0.05 s and 35 are now,
+and 79 were within 0.10 s against 76 now. More runs are within 0.20 s,
+0.50 s and 1.00 s. By bike, 125 runs are closer to their published time,
+124 are further away and 13 are unchanged to 0.005 s.
 
 ### By class
 
@@ -127,18 +130,18 @@ quicker than the published time).
 
 | Class | Runs | Before | After | Change |
 |---|---|---|---|---|
-| 600-1000 sport | 76 | 0.1517 s (−0.025) | 0.1562 s (+0.016) | +0.0045 |
-| Sport twins 600-1300 | 44 | 0.1818 s (+0.033) | 0.1796 s (−0.026) | −0.0022 |
-| Litre hyper-sport 195 hp+ | 28 | 0.1730 s (−0.023) | 0.1318 s (+0.026) | −0.0412 |
+| 600-1000 sport | 76 | 0.1529 s (−0.029) | 0.1563 s (+0.014) | +0.0034 |
+| Sport twins 600-1300 | 44 | 0.1826 s (+0.034) | 0.1810 s (−0.025) | −0.0016 |
+| Litre hyper-sport 195 hp+ | 28 | 0.1763 s (−0.026) | 0.1332 s (+0.025) | −0.0431 |
 | Singles 300-500 | 17 | 0.5885 s (−0.343) | 0.5435 s (−0.095) | −0.0450 |
-| Adventure | 17 | 0.4914 s (−0.427) | 0.4529 s (−0.363) | −0.0385 |
+| Adventure | 17 | 0.4916 s (−0.426) | 0.4527 s (−0.361) | −0.0389 |
 | Entry 200-300 | 14 | 0.5328 s (−0.247) | 0.4422 s (−0.101) | −0.0906 |
 | Entry 150-200 | 12 | 0.6572 s (−0.325) | 0.6389 s (−0.187) | −0.0183 |
 | Big-bore road 1100+ | 11 | 0.2363 s (+0.177) | 0.2445 s (+0.223) | +0.0082 |
-| Two-stroke | 9 | 0.3259 s (+0.246) | 0.3634 s (+0.146) | +0.0375 |
-| Cruiser 700-1300 | 9 | 0.3355 s (−0.049) | 0.3401 s (−0.024) | +0.0046 |
+| Two-stroke | 9 | 0.3242 s (+0.248) | 0.3619 s (+0.147) | +0.0377 |
+| Cruiser 700-1300 | 9 | 0.3324 s (−0.046) | 0.3359 s (−0.019) | +0.0035 |
 | Mid twins 300-500 | 8 | 0.2085 s (−0.126) | 0.2408 s (+0.058) | +0.0323 |
-| Mid twins 500-700 | 6 | 0.1537 s (+0.041) | 0.2537 s (+0.227) | +0.1000 |
+| Mid twins 500-700 | 6 | 0.1375 s (+0.025) | 0.2366 s (+0.210) | +0.0991 |
 | Touring | 4 | 0.1227 s (−0.011) | 0.1859 s (+0.038) | +0.0632 |
 | Cruiser 1300+ | 4 | 0.2212 s (−0.046) | 0.2405 s (+0.011) | +0.0193 |
 | Small-cc I4 screamers | 2 | 0.2592 s (−0.205) | 0.1109 s (−0.029) | −0.1483 |
@@ -157,15 +160,15 @@ are 0.10 to 0.24 s slower than before.
 - **Trap speed explains about a fifth of it.** Over the 248 runs with a
   published trap speed, a weighted fit of the relative ET error against the
   relative trap error has a correlation of −0.55 and brings the weighted ET
-  error of those runs from 0.231 s to 0.183 s. A bike that traps low and runs
+  error of those runs from 0.231 s to 0.184 s. A bike that traps low and runs
   slow has too little power or too much mass or drag in the catalog, which
   is a data fault, not a launch fault. Mid twins 500-700 trap 1.7 % low and
   big-bore road bikes 1.8 % low; with the trap error taken out their errors
-  fall to 0.125 s and 0.141 s. Adventure bikes trap 4.0 % high and run
+  fall to 0.142 s and 0.141 s. Adventure bikes trap 4.0 % high and run
   0.36 s quick: their drag area or power figures need a sourced review.
 - **Within-class scatter sets the floor.** If every class were given its
   own best constant time shift, the weighted error would only fall from
-  0.2362 s to 0.223 s (the same floor was 0.226 s before this change). The
+  0.2362 s to 0.223 s (the same floor was 0.227 s before this change). The
   rest is spread between bikes of the same class: the
   singles (0.54 s) and entry classes (0.44 and 0.64 s) carry many times
   converted from 0-100 km/h figures, and the two-stroke class includes an
@@ -195,16 +198,19 @@ next to it. All three references are mass-monotone from −20 to +20 kg.
 `scripts/check_mass_monotonicity.py` on the catalog: 2 bikes run quicker
 with 10 kg more dry mass or slower with 10 kg less, down from 3.
 
-| Bike | Step | Before this change |
+| Bike | Step now | Before this change |
 |---|---|---|
-| Kawasaki Ninja H2R | −10 kg is 10.3 ms slower, +10 kg is 8.6 ms quicker | inverted, 8.7 ms |
+| Kawasaki Ninja H2R | −10 kg is 10.3 ms slower, +10 kg is 8.6 ms quicker | −10 kg 11.7 ms slower, +10 kg 9.7 ms quicker |
 | Kawasaki Ninja ZX-10RR | −10 kg is 0.7 ms slower | monotone |
+| Ducati Panigale V4R | monotone | −10 kg 2.6 ms slower, +10 kg 0.9 ms quicker |
+| Ducati Streetfighter V4 | monotone | −10 kg 0.1 ms slower |
 
-The Panigale V4R and the Streetfighter V4 are monotone now. Both remaining
-bikes are wheelie-limited through first gear. There the acceleration is set
-by the ceiling, not by the mass, and a lighter bike has a higher combined
-centre of mass with the same rider on it, so a lower ceiling. The rider-mass
-probe has no inversion.
+Both remaining bikes are wheelie-limited through first gear. There the
+acceleration is set by the ceiling, not by the mass, and a lighter bike has
+a higher combined centre of mass with the same rider on it, so a lower
+ceiling. The rider-mass probes have no inversion before or after. The
+sea-level dry-mass probe, which is not part of the gate, shows 6 bikes,
+down from 9.
 
 ## Parity
 
@@ -217,7 +223,7 @@ probe has no inversion.
   speed and every split with zero difference. On an every-bike check (1,074
   runs) 1,073 times are identical and one differs by 3.6e-15 s. The engine
   speed now depends on the slip, so the rpm channel carries the same
-  last-bit noise as the force channels (15 of the 70 fixture cases).
+  last-bit noise as the force channels (14 of the 70 fixture cases).
 - `motoquant.db` is not changed by this work: a reseed on a copy only moved
   the `updated_at` stamps.
 

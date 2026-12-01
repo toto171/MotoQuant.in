@@ -58,7 +58,7 @@ weighted error from 0.25 s to 0.24 s
 ([`reports/data_audit_2026_12_01.md`](reports/data_audit_2026_12_01.md)).
 The December 2026 physics-core change added tyre slip and replaced twelve
 fitted class launch numbers with one constant; it cut the finish-line speed
-error from 6.15 to 5.26 km/h
+error from 6.19 to 5.28 km/h
 ([`reports/physics_core_2026_12.md`](reports/physics_core_2026_12.md)).
 Top speed is less accurate than quarter-mile time.
 

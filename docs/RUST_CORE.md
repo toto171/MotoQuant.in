@@ -16,7 +16,7 @@
 | | Python reference | Rust native (PyO3) | Rust wasm32 (browser) |
 |---|---|---|---|
 | Quarter-mile, fixed dt | 430–650 ms/sim | **8.5 ms** (loop) / 13.6 ms end to end (busy host); 5.1 / 8.9 ms on a quiet one | ~5–16 ms/sim under node 22, host-dependent |
-| Parity vs Python | — | **bit-identical**: every channel, every step, all 537 catalog bikes (fixed + adaptive + top speed) + 327 stress variants, 1,947/1,947 cases (1,922 bit-identical on every channel; the other 25 raise the same exception on both engines; 2026-12-01, schema 6) | ET / trap / every split / sample count / loop step count / final dt **identical** on all 70 fixture cases; on the 1,074 every-bike catalog runs 1,073 times are identical and one differs by 3.6e-15 s (2026-12-01, schema 6); force-type channels, and since schema 6 `rpm` on 152 of the 1,074 runs, carry 1-ULP noise (see below) |
+| Parity vs Python | — | **bit-identical**: every channel, every step, all 537 catalog bikes (fixed + adaptive + top speed) + 327 stress variants, 1,947/1,947 cases (1,922 bit-identical on every channel; the other 25 raise the same exception on both engines; 2026-12-01, schema 6) | ET / trap / every split / sample count / loop step count / final dt **identical** on all 70 fixture cases; on the 1,074 every-bike catalog runs 1,073 times are identical and one differs by 3.6e-15 s (2026-12-01, schema 6); force-type channels, and since schema 6 `rpm` on 155 of the 1,074 runs, carry 1-ULP noise (see below) |
 | Size | — | 0.96 MB abi3 `.so` | **286 KB raw / 100 KB gzip** (285,515 B / 99,851 B, schema 6) |
 
 Numbers: `make native-parity` (full sweep, 2026-11-05:
@@ -28,8 +28,8 @@ Numbers: `make native-parity` (full sweep, 2026-11-05:
 1,947/1,947 cases on the 537-bike catalog, no failures, worst ΔET 0, 1,922
 bit-identical on every channel and the other 25 raising the same exception
 on both engines; Python 3.13.18, NumPy 2.5.3). Speed on that host (serial
-bench, 23 bikes): Python 399 ms/sim fixed dt vs native 8.9 ms end to end /
-5.6 ms in Rust (45× / 72×); adaptive 264 vs 6.1 / 3.5 ms.
+bench, 23 bikes): Python 388 ms/sim fixed dt vs native 8.9 ms end to end /
+5.5 ms in Rust (44× / 70×); adaptive 259 vs 6.2 / 3.6 ms.
 
 ## Architecture: "Python resolves, Rust integrates"
 
@@ -319,7 +319,7 @@ Results:
     catalog, and the step-count / dt checks would catch one.
 * Schema 6 (2026-12-01, 70-case fixture and 1,074 every-bike runs): the
   engine speed now depends on the tyre slip, a force-type quantity, so the
-  same 1-ULP noise reaches `rpm` (15 of the 70 fixture cases, 152 of the
+  same 1-ULP noise reaches `rpm` (14 of the 70 fixture cases, 155 of the
   1,074 catalog runs) and, through the torque curve, can reach the
   trajectory. All 70 fixture cases still show zero time difference. On the
   catalog, 1,073 of 1,074 times are identical; one run (Speed Triple 1200
