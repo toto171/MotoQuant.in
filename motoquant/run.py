@@ -1675,31 +1675,57 @@ def cmd_import(args):
         from .scraper.known_bikes import ALL_KNOWN_BIKES
 
         specs = ALL_KNOWN_BIKES
+        reviews = None
         print(f"\n  Importing {len(specs)} curated known bikes…")
     elif args.spec_json:
         import json as _json
 
         from .scraper.bikez import spec_from_dict
+        from .scraper.intake_review import review_intake
 
-        with open(args.spec_json) as fh:
-            data = _json.load(fh)
-        if isinstance(data, list):
-            specs = [spec_from_dict(d) for d in data]
-        else:
-            specs = [spec_from_dict(data)]
-        print(f"\n  Importing {len(specs)} bikes from {args.spec_json}…")
+        paths = args.spec_json
+        if isinstance(paths, str):
+            paths = [paths]
+        specs = []
+        for path in paths:
+            with open(path) as fh:
+                data = _json.load(fh)
+            rows = data if isinstance(data, list) else [data]
+            specs += [spec_from_dict(d) for d in rows]
+        print(f"\n  Reviewing {len(specs)} spec(s) from {', '.join(paths)}…")
+        # Automated intake review: reconcile readings of the same bike,
+        # apply rule-based fixes, hold back anything still rejected.
+        intake = review_intake(specs)
+        s = intake.summary()
+        print(
+            f"    {s['bikes']} bike(s): {s['accepted']} accepted "
+            f"({s['flagged']} with flags), {s['rejected']} held back"
+        )
+        for review in intake.rejected:
+            reasons = "; ".join(
+                f.message for f in review.findings if f.severity == "reject"
+            )
+            print(f"    held back: {review.bike} — {reasons}")
+        if getattr(args, "review_report", None):
+            with open(args.review_report, "w", encoding="utf-8") as fh:
+                fh.write(intake.to_markdown())
+            print(f"    review report → {args.review_report}")
+        specs = intake.accepted
+        reviews = intake.accepted_reviews
     else:
         print("  Error: specify --known-bikes or --spec-json FILE")
         db.close()
         return
 
     dry_run = args.dry_run
-    summary = import_batch(db, specs, dry_run=dry_run)
+    summary = import_batch(db, specs, dry_run=dry_run, reviews=reviews)
 
     status = "[DRY RUN] " if dry_run else ""
     print(f"  {status}Results:")
     print(f"    Imported:        {summary['imported']}")
     print(f"    Skipped invalid: {summary['skipped_invalid']}")
+    print(f"    Held back:       {summary.get('held_back_review', 0)}")
+    print(f"    With flags:      {summary.get('flagged_review', 0)}")
     print(f"    Errors:          {summary['errors']}")
 
     if not dry_run:
@@ -3392,7 +3418,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_import_src.add_argument(
         "--spec-json",
         metavar="FILE",
-        help="Path to JSON file with bike spec(s) to import",
+        nargs="+",
+        help=(
+            "JSON file(s) with bike spec(s) to import. Readings of the same "
+            "bike from several files are reconciled and every spec goes "
+            "through the automated intake review before import"
+        ),
+    )
+    p_import.add_argument(
+        "--review-report",
+        metavar="FILE",
+        help="Write the intake review (markdown) for --spec-json here",
     )
     p_import.add_argument(
         "--dry-run", action="store_true", help="Validate without writing to DB"

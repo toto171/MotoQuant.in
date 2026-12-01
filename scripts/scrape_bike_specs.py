@@ -22,13 +22,18 @@ Two gates stand between a fetched page and the import-ready JSON:
     from the URL slug, so a 404 body or a drifted layout would otherwise
     validate clean. Pages that fail this are reported as FAILURES.
   * the **validator gate** (``validate_spec``) — physical bounds.
+  * the **intake review** (``intake_review.review_spec``) — mass labels,
+    kerb-only manufacturers, dry/kerb pairs, power-to-weight, same-class
+    peers and gearing. Its rule-based fixes are applied to the exported
+    spec; a spec that still fails is held back (kind ``review``).
 
 Exit codes: 0 = specs accepted and nothing failed, 1 = nothing accepted,
 2 = specs accepted but some pages failed to fetch/parse (read the report).
 
-Scraped specs are UNVERIFIED data. The honest-data contract applies: an
-operator (or session) must adjudicate the triage report BEFORE importing —
-nothing here writes to motoquant.db.
+No human adjudication step: the exported JSON is what passed the
+automated review, and ``import --spec-json`` reviews it again (and
+reconciles readings of the same bike from several files). Nothing here
+writes to motoquant.db.
 
 Install deps:  pip install -r requirements-scrape.txt
 This tooling must never become a production (requirements-api.txt) dep.
@@ -73,6 +78,7 @@ from motoquant.scraper.fetcher import (  # noqa: E402
     PoliteFetcher,
     RobotsDisallowedError,
 )
+from motoquant.scraper.intake_review import review_and_fix  # noqa: E402
 from motoquant.scraper.validator import validate_spec  # noqa: E402
 
 # BikeSpec fields worth exporting for `import --spec-json` (identity +
@@ -265,6 +271,20 @@ def run_scrape(
         validation = validate_spec(spec)
         row["validation"] = validation
         if validation.is_valid:
+            # Automated intake review: rule-based fixes (mass labels, kerb-
+            # only manufacturers, dry == kerb) are applied to the exported
+            # spec; a spec that still fails a check is held back.
+            spec, review = review_and_fix(spec)
+            row["spec"] = spec
+            row["review"] = review
+        if validation.is_valid and row["review"].rejected:
+            row["kind"] = "review"
+            row["reason"] = "; ".join(
+                f.message for f in row["review"].findings if f.severity == "reject"
+            )
+            rejected.append(row)
+            print(f"  -- held back by intake review: {url} — {row['reason']}")
+        elif validation.is_valid:
             row["export"] = spec_to_export_dict(spec)
             accepted.append(row)
             print(
@@ -302,23 +322,37 @@ def write_report(
         f"- Skipped or invalid: **{len(skipped)}**",
         f"- Fetch stats: {fetcher.stats}",
         "",
-        "> Scraped specs are **UNVERIFIED**. Adjudicate below, then dry-run:",
+        "> Scraped specs are **UNVERIFIED** by any person. Every accepted spec "
+        "passed the automated intake review (motoquant/scraper/intake_review.py), "
+        "and its rule-based fixes are already applied to the exported JSON. "
+        "Import with:",
         f"> `python -m motoquant.run --db /tmp/scrape-check.db import "
         f"--spec-json {out_json} --dry-run`",
         "",
         "## Accepted",
         "",
-        "| Bike | Year | cc | hp | kg | Tier | Warnings |",
-        "|---|---|---|---|---|---|---|",
+        "| Bike | Year | cc | hp | kg | Tier | Warnings | Review |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for row in accepted:
         s = row["spec"]
         v = row["validation"]
         warns = "; ".join(v.warnings) if v.warnings else "—"
+        review = row.get("review")
+        notes = (
+            "; ".join(f"`{f.code}` {f.message}" for f in review.findings)
+            if review and review.findings
+            else "—"
+        )
+        mass = (
+            f"{s.wet_mass_kg} kerb"
+            if s.wet_mass_kg
+            else (f"{s.dry_mass_kg} dry" if s.dry_mass_kg else "?")
+        )
         lines.append(
             f"| {s.manufacturer} {s.model_name} | {s.year_from or '?'} "
             f"| {s.displacement_cc or '?'} | {s.peak_power_hp or '?'} "
-            f"| {s.dry_mass_kg or s.wet_mass_kg or '?'} | {row['tier']} | {warns} |"
+            f"| {mass} | {row['tier']} | {warns} | {notes} |"
         )
     lines += [
         "",
@@ -439,7 +473,7 @@ def main(argv: list[str] | None = None) -> int:
         f"\nDone: {len(accepted)} accepted / {len(failures)} fetch-parse "
         f"failures / {len(rejected) - len(failures)} skipped."
         f"\n  specs  → {out_json}\n  triage → {report_path}"
-        f"\nNext: adjudicate the triage report, then dry-run the import."
+        f"\nNext: dry-run the import (the intake review has already run)."
     )
     if not accepted:
         return 1

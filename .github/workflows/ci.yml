@@ -97,6 +97,12 @@ jobs:
         # 7.6 ms — one more legitimate epoch away from a false red).
         run: python scripts/check_baselines.py
 
+      - name: Intake review gate (curated catalog vs baseline)
+        # Automated data reviewer: mass labels, kerb-only manufacturers,
+        # dry/kerb pairs, power-to-weight, peers, gearing. A new finding or
+        # any reject on a curated bike fails. No simulation (~1 s).
+        run: python scripts/check_intake_review.py
+
       - name: Seed dev database
         run: |
           python -m motoquant.run --db /tmp/ci.db db init
@@ -114,7 +120,7 @@ jobs:
           tests/test_two_stroke.py tests/test_compatibility.py
           tests/test_submodel_kaizen.py tests/test_category_dispatch.py
           tests/test_physics_invariants.py tests/test_regression_snapshot.py
-          tests/test_docs_truth_2026_11.py
+          tests/test_docs_truth_2026_11.py tests/test_intake_review.py
           -q --maxfail=5
 
       - name: Run pytest (full suite + coverage — main pushes)
