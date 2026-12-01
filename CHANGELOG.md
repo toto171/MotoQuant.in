@@ -46,6 +46,25 @@ Hayabusa baselines are bit-identical.
 - `docs/RUST_CORE.md` no longer cites a `native_parity_2026-11-03.json` that
   does not exist, and names the newest parity record.
 
+### Changed — major-version upgrades
+- Website: Next.js 16.4.6, framer-motion 14, lucide-react 1.x and recharts 3.
+  Next 16 renames the `middleware` file to `proxy`, so `web/middleware.js` is
+  now `web/proxy.js` (same code). lucide-react 1.0 dropped brand icons, so
+  the GitHub mark is `web/components/GithubIcon.js` (the same outline). The
+  `postcss` and `sharp` npm overrides are gone: Next 16 ships fixed versions,
+  and `npm audit` reports none.
+- sentry-sdk 3. It replaces `send_default_pii` with `data_collection`, whose
+  defaults collect user info, cookies and request bodies; MotoQuant turns
+  all of that off unless `SENTRY_SEND_PII=true`, and never sends chat
+  prompts or replies. Traces are now streamed spans, scrubbed by
+  `scrub_span` the way events are scrubbed. Log lines stay breadcrumbs and
+  are not sent as Sentry Logs.
+- Rust core: PyO3 0.30 (`allow_threads` is now `detach`), plus the itoa, syn
+  and target-lexicon patch releases. The wasm engine and parity fixtures are
+  rebuilt; the full parity sweep (`reports/native_parity_2026-12-01.json`)
+  is 1,938/1,938 with worst ΔET 0, and the browser parity check passes on
+  all 59 cases.
+
 ### Dependencies
 - `requirements-api.lock` regenerated: anthropic 2.15.0, fastapi 0.165.0,
   uvicorn 0.55.0, sentry-sdk 2.77.0, pydantic 2.14.4, python-multipart
@@ -54,10 +73,6 @@ Hayabusa baselines are bit-identical.
 - `web/package-lock.json` refreshed within the declared ranges (React 19.3.1,
   animejs 4.5.0, postcss 8.5.34, autoprefixer 10.7.1). This clears a moderate
   `postcss-selector-parser` advisory; `npm audit` reports none.
-- `rust/Cargo.lock` is unchanged on purpose: the lock is part of the source
-  fingerprint the committed wasm engine is checked against, so even patch
-  bumps (itoa, syn, target-lexicon are available) need `make wasm` and a
-  parity run, which belongs with the Rust core work.
 
 ## [2.0.0] — 2026-11-10 — Open source, no accounts, Rust core, accuracy epoch, plain-language site
 
