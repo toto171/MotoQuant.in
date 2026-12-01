@@ -73,11 +73,11 @@ def test_entry_is_physically_sane_and_cited(entry):
     else:
         assert 10 <= entry["front"] <= 25
         assert 30 <= entry["rear"] <= 60
-    # Overall reduction in top gear: every road bike sits between ~3.4
-    # (Suzuki GSX1400, a tall-geared torque bike: 1.509 x 1.000 x 2.277) and
-    # ~11 (100 cc commuter).
+    # Overall reduction in top gear: every road bike sits between ~2.7
+    # (Yamaha MT-01, a 1670 cc twin revving to 5,500: 1.479 x 0.800 x 2.294
+    # per its owner's manual) and ~11 (100 cc commuter).
     top = entry["primary"] * ratios[-1] * _final(entry)
-    assert 3.3 <= top <= 11.5, f"top-gear overall reduction {top:.2f}"
+    assert 2.5 <= top <= 11.5, f"top-gear overall reduction {top:.2f}"
     assert entry["source"].strip()
     assert entry["evidence"] in EVIDENCE
 

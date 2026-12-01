@@ -211,8 +211,18 @@ def test_whole_catalog_mass_monotone():
     summ = mono.summarize_catalog(rows)
     assert summ["errors"] == 0
     inverted = {r["name"] for r in rows if r.get("inversions")}
-    assert inverted == {"BMW HP4 Race", "Ducati Panigale V4R"}, inverted
-    assert summ["inversions"] == 2
+    # Plus two from sourced gearing batch 3 (2026-12-01): on their
+    # manufacturer gearing the Ninja H2R (8.7 ms) and Streetfighter V4
+    # (0.1 ms) run slower at -10 kg with the litre_sport_195p knobs. Kept by
+    # the owner's apply-now decision, for the retune once all sourced
+    # gearing is in (reports/gearing_sourcing_2026_12.md).
+    assert inverted == {
+        "BMW HP4 Race",
+        "Ducati Panigale V4R",
+        "Kawasaki Ninja H2R",
+        "Ducati Streetfighter V4",
+    }, inverted
+    assert summ["inversions"] == 4
 
 
 @pytest.mark.parametrize(

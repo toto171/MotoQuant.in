@@ -9,6 +9,16 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — real gearing from manufacturer documents, batch 3 (2026-12-01)
+- 18 more entries (25 bikes) in `motoquant/scraper/sourced_gearing.py`
+  from a second checking round: Ducati Streetfighter V4/V4 S, Panigale V4,
+  1098; MV Agusta Superveloce/F4 RC; Kawasaki ZZR1400, ZX-12R, Z900 (2025),
+  Ninja 1100SX, H2R, Versys 650, ZX-6R (2024); Yamaha MT-01, YZF-R1/R1M,
+  XSR700, MT-09/SP, XSR900; Honda CBR650R family; Suzuki Bandit 1250.
+  Weighted ET error 0.2410 → 0.2409 s; plausibility gate 135 → 133 flagged.
+  The sourced-gearing sanity bound now admits the MT-01's 2.7 top-gear
+  reduction. Surrogate v2.12.
+
 ### Changed — real gearing from manufacturer documents, batch 2 (2026-12-01)
 - 25 more entries (29 bikes) in `motoquant/scraper/sourced_gearing.py`:
   Ducati, MV Agusta, Honda, Kawasaki, Yamaha, Suzuki, KTM and Husqvarna
