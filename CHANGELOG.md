@@ -9,6 +9,22 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — published kerb weights, batch 1 (2026-12-01)
+- 54 Honda and Bajaj bikes the intake reviewer flagged now carry the
+  manufacturer's published kerb (curb / wet / ready-to-ride) weight in
+  `wet_mass_kg`, each quoted inline with its source and re-read on the
+  cited page by an independent checker. Most stored "dry" figures were kerb
+  minus fuel or unsourced, 8–25 kg under the published figure; the CB300R
+  was 24 kg over. The Blackbird keeps Honda's 223 kg dry figure and loses an
+  estimated wet figure.
+- Intake reviewer: a kerb-only maker's "dry" figure reads as dry only three
+  quarters of the fluid payload below its peers' median (was half), and a
+  figure whose source label says wet or without fuel is left to the label
+  check. Ten more bikes are flagged for the next batches.
+- Weighted ET error 0.2409 → 0.2411 s, bias −0.038 → −0.041 s. The single
+  commuter run (Grom) moves 0.881 → 1.179 s, recorded as an accepted dip
+  until the post-data retune. Surrogate v2.13.
+
 ### Changed — real gearing from manufacturer documents, batch 3 (2026-12-01)
 - 18 more entries (25 bikes) in `motoquant/scraper/sourced_gearing.py`
   from a second checking round: Ducati Streetfighter V4/V4 S, Panigale V4,

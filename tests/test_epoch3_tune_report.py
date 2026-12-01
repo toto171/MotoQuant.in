@@ -231,7 +231,11 @@ def test_full_remeasure_reproduces_the_published_report():
     }
     for name, rec in published.items():
         got = res["scorings"][name]
-        assert got["overall"] == rec["overall"], name
+        # the two tools sum the unweighted ET mean in a different order, so
+        # it can land either side of a 4th-decimal rounding boundary
+        got_o, rec_o = dict(got["overall"]), dict(rec["overall"])
+        assert abs(got_o.pop("raw_mean_abs") - rec_o.pop("raw_mean_abs")) <= 1.5e-4
+        assert got_o == rec_o, name
         trap = rec["trap_overall"]
         for key in ("n", "w_mean_abs_kmh", "w_bias_kmh"):
             assert got["trap_overall"][key] == trap[key], (name, key)
