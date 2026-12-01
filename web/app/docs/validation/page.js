@@ -44,7 +44,8 @@ const TOP10 = [
 ];
 
 // Per-cluster weighted bias and weighted |Δ|, 1 December 2026 sweep
-// (reports/acc_final_2026_12_01.json, clusters). N is the number of matches.
+// (reports/accuracy/baseline.json, clusters; classes as split on 1 December
+// 2026). N is the number of matches.
 // Badge rule: "Closed" = weighted |bias| ≤ 0.05s AND weighted |Δ| ≤ 0.30s.
 const CLUSTERS = [
   { name: '600–1000cc sport (I4/triple)', bias: '−0.019s', status: 'closed', note: 'N=76 · weighted |Δ| 0.145s. The largest cluster and the tightest.' },
@@ -58,7 +59,11 @@ const CLUSTERS = [
   { name: '150–200cc entry', bias: '−0.170s', status: 'open', note: 'N=13 · weighted |Δ| 0.650s (unweighted 1.154s). Wide spread against the instrumented Racelogic rows.' },
   { name: 'Small-cc I4 screamers', bias: '−0.195s', status: 'open', note: 'N=2 · weighted |Δ| 0.270s. Two matches are too few to call this cluster closed.' },
   { name: '2-stroke vintage', bias: '+0.259s', status: 'open', note: 'N=9 · weighted |Δ| 0.339s. Predicted slow on average.' },
-  { name: 'Other', bias: '−0.054s', status: 'open', note: 'N=42 · weighted |Δ| 0.315s. A mixed bucket of heavy adventure bikes and tourers.' },
+  { name: 'Adventure 700cc+', bias: '−0.484s', status: 'open', note: 'N=17 · weighted |Δ| 0.550s. Predicted quick: the heavy ADV bikes launch harder in the sim than in tests. Split out of “Other” in December 2026; retune waits for sourced gearing.' },
+  { name: 'Big-bore road 1100cc+', bias: '+0.196s', status: 'open', note: 'N=11 · weighted |Δ| 0.251s. Predicted slow (Hayabusa Gen3, B-King, Bandit 1250, CB1100). Split out of “Other”.' },
+  { name: 'Cruiser 700–1300cc', bias: '−0.061s', status: 'open', note: 'N=9 · weighted |Δ| 0.268s. Split out of “Other”.' },
+  { name: 'Touring', bias: '−0.011s', status: 'open', note: 'N=4 · weighted |Δ| 0.118s. Only four matches, so treat it as indicative.' },
+  { name: 'Commuter under 150cc', bias: '+0.934s', status: 'open', note: 'N=1 · one owner timeslip (Grom), so not a measurement of the class.' },
 ];
 
 export default function ValidationPage() {
@@ -206,12 +211,14 @@ export default function ValidationPage() {
         <h2 className="font-display font-bold text-2xl text-white mb-4">Per-cluster bias</h2>
         <p className="text-white/60 text-sm mb-6">
           Positive bias means the simulator predicts slower than reality. Clusters follow a cylinder-aware
-          12-cluster taxonomy that splits twins, singles and small four-cylinder bikes out of plain
+          16-cluster taxonomy that splits twins, singles and small four-cylinder bikes out of plain
           displacement buckets. A cluster is marked <span className="text-brand-accent">Closed</span> only when its
           weighted bias is inside ±0.05s <em>and</em> its weighted |Δ| is inside 0.30s, so a centred cluster that
           still scatters widely stays <span className="text-brand-amber">Open</span>. Four clusters are closed. The
           small-bike, single and two-stroke clusters are open, with biases of up to a quarter of a second in
-          either direction; the known causes are listed under Known limitations below.
+          either direction; the known causes are listed under Known limitations below. The old “Other” bucket was
+          split by bike type in December 2026: its adventure bikes run about half a second quick and its heavy road
+          fours about 0.2 s slow, errors that used to cancel out in one number.
         </p>
         <div className="card border-brand-orange/20 overflow-hidden">
           {CLUSTERS.map((c, i) => (

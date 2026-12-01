@@ -57,6 +57,14 @@ ROUND3_KNOBS = {
     # gate-constrained grip + margin (2026-12 data audit retune; round 3 was
     # margin 0.66 at rated rubber)
     cp.CATEGORY_OTHER: {"mu_peak_scale": 1.07, "wheelie_margin": 0.73},
+    # 2026-12 class split of 'other': each new class starts as an exact copy
+    # of 'other' (the split moves no simulated time); retuned only once the
+    # sourced gearing data is in.
+    cp.CATEGORY_ADVENTURE: {"mu_peak_scale": 1.07, "wheelie_margin": 0.73},
+    cp.CATEGORY_TOURING: {"mu_peak_scale": 1.07, "wheelie_margin": 0.73},
+    cp.CATEGORY_CRUISER_700_1300: {"mu_peak_scale": 1.07, "wheelie_margin": 0.73},
+    cp.CATEGORY_BIG_ROAD_1100P: {"mu_peak_scale": 1.07, "wheelie_margin": 0.73},
+    cp.CATEGORY_COMMUTER_SUB150: {"mu_peak_scale": 1.07, "wheelie_margin": 0.73},
     cp.CATEGORY_TWO_STROKE: {"wheelie_margin": 0.66},
     cp.CATEGORY_REFERENCE_LITRE_195P: {"wheelie_margin": 0.72},
     # thin cluster: the donor 'other' knobs, taken in the 2026-12 data audit

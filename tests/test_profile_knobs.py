@@ -102,7 +102,20 @@ ACTIVE_MU_OVERRIDES: dict[str, float] = {}
 
 # 2026-12 data audit retune (reports/tune_2026_12_01.json): 'other' takes
 # the gate-constrained grip + margin set, cruiser_1300p its donor's knobs.
-ACTIVE_MU_SCALES: dict[str, float] = {"other": 1.07, "cruiser_1300p": 1.07}
+# 2026-12 class split: the five classes split out of 'other' start as exact
+# copies of its knobs.
+_SPLIT_FROM_OTHER = (
+    "adventure",
+    "touring",
+    "cruiser_700_1300",
+    "big_road_1100p",
+    "commuter_sub150",
+)
+ACTIVE_MU_SCALES: dict[str, float] = {
+    "other": 1.07,
+    "cruiser_1300p": 1.07,
+    **dict.fromkeys(_SPLIT_FROM_OTHER, 1.07),
+}
 
 # Round-3 launch knobs. litre_sport_195p 0.69 = the CV choice shipped by
 # OWNER DECISION 2026-11-05 ('alt_litre195_margin') over the gate escape.
@@ -114,6 +127,7 @@ ACTIVE_WHEELIE_MARGINS = {
     "other": 0.73,  # 2026-12 data audit (round 3: 0.66)
     "cruiser_1300p": 0.73,  # 2026-12 data audit (donor 'other')
     "reference_litre_195p": 0.72,
+    **dict.fromkeys(_SPLIT_FROM_OTHER, 0.73),  # 2026-12 class split
 }
 
 ACTIVE_LAUNCH_RPM_FACTORS = {
