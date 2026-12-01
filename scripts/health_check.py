@@ -144,6 +144,18 @@ def check_catalog() -> Check:
     return c
 
 
+def check_intake_review() -> Check:
+    c = Check("intake review")
+    rc, out = _run([sys.executable, os.path.join("scripts", "check_intake_review.py")])
+    last = out.strip().splitlines()[-1] if out.strip() else ""
+    if rc == 0:
+        c.detail = f"catalog matches baseline ({last})"
+    else:
+        c.status = "fail"
+        c.detail = f"{last} — run `python scripts/check_intake_review.py`"
+    return c
+
+
 def check_headline_stats() -> Check:
     c = Check("headline-stat drift")
     script = os.path.join("scripts", "audit_headline_stats.py")
@@ -257,6 +269,7 @@ CHECKS = [
     check_baselines,
     check_ruff,
     check_catalog,
+    check_intake_review,
     check_headline_stats,
     check_tests_collect,
     check_git,

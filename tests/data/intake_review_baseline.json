@@ -1,0 +1,605 @@
+{
+ "about": "Intake-review findings on the curated catalog, pinned so a new one fails CI. Regenerate with `python scripts/check_intake_review.py --write-baseline`.",
+ "counts": {
+  "dry-equals-kerb": 4,
+  "dry-kerb-gap-wide": 1,
+  "dry-mass-from-kerb-only-oem": 187,
+  "gear-count-mismatch": 1,
+  "mass-off-peers": 5,
+  "power-to-weight-high": 2
+ },
+ "flagged": {
+  "BMW|HP4 Race|2017-2018": [
+   "power-to-weight-high"
+  ],
+  "BMW|K1600 GT|2022-2026": [
+   "dry-kerb-gap-wide"
+  ],
+  "BMW|R 1250 GS|2019-2025": [
+   "dry-equals-kerb"
+  ],
+  "BMW|R nineT|2014-2023": [
+   "dry-equals-kerb"
+  ],
+  "Bajaj|Avenger Cruise 220|2015-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Avenger Street 160|2016-2020": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Avenger Street 220|2015-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Freedom 125|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar 125 Neon|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar 150|2009-2023": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar 200|2007-2012": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar 220F|2007-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar F250|2021-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar N125|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar N150|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar N160|2023-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar N250|2021-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar NS 200|2017-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar NS125|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar NS160|2017-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar NS200 BS6|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar NS200|2012-2016": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar NS250|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar NS400Z|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar P125|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar P150|2023-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar RS 200|2015-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Harley-Davidson|V-Rod Muscle|2009-2017": [
+   "mass-off-peers"
+  ],
+  "Hero|Glamour 125|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Hunk 160R|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Karizma R|2003-2014": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Karizma XMR 210|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Karizma XMR 250|2024-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Mavrick 440|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Passion XPro 110|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Splendor Plus|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|XPulse 200T|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Xpulse 200|2019-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Xpulse 210|2025-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Xtreme 125R|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Xtreme 160R|2020-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Xtreme 200R|2018-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Hero|Xtreme 200S 4V|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB 300R|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB Hornet 160R|2016-2022": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB125R|2018-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB150R StreetFire (Indonesia)|2017-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB200X|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB350RS|2021-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB500F|2019-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB500X|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB650F|2014-2018": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CB650R|2021-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CBR 1000RR Fireblade SP|2017-2019": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CBR1100XX Super Blackbird (1997-1998)|1997-1998": [
+   "mass-off-peers"
+  ],
+  "Honda|CBR150R (Indonesia)|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CBR250RR (Indonesia)|2017-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CBR500R|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CBR650R E-Clutch|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CBR650R|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CL250|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CL500|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CMX500 Rebel|2017-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CRF1100L Africa Twin|2020-2026": [
+   "dry-equals-kerb"
+  ],
+  "Honda|CRF250L (2021-2024)|2021-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|CRF300L Rally|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|Grom MSX125|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|H'ness CB350|2020-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|Monkey 125|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|NT1100|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|RS150R (Malaysia)|2017-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|SP 125|2019-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|SP 160|2024-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|SP160|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|Shine 125|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|Sonic 150R (Indonesia)|2015-2022": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|Supra GTR 150 (Indonesia)|2018-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|Unicorn|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|VFR800F Interceptor|2014-2021": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|Winner X (Vietnam)|2019-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|X-ADV 750|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Honda|X-Blade 160|2018-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Jawa|42 Bobber|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Jawa|Jawa 42|2018-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Jawa|Perak|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Eliminator 450|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|KLX 230|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|KLX300|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja 1000SX|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja 500|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja H2 SX (2018-2023)|2018-2023": [
+   "dry-mass-from-kerb-only-oem",
+   "mass-off-peers"
+  ],
+  "Kawasaki|Ninja H2 SX SE+|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja H2R|2015-2026": [
+   "dry-mass-from-kerb-only-oem",
+   "power-to-weight-high"
+  ],
+  "Kawasaki|Ninja H2|2015-2023": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja RR Mono 250 (Indonesia)|2014-2017": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja ZX-10R|2021-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja ZX-25R (Indonesia)|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja ZX-4RR|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja ZX-4R|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Ninja ZX-6R|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Versys 1000 SE|2022-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Versys 1000|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|W800|2019-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Z H2 SE|2024-2025": [
+   "dry-mass-from-kerb-only-oem",
+   "mass-off-peers"
+  ],
+  "Kawasaki|Z H2|2020-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Z1000|2014-2021": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|Z800|2013-2016": [
+   "dry-mass-from-kerb-only-oem",
+   "mass-off-peers"
+  ],
+  "Kawasaki|Z900RS|2018-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Kawasaki|ZRX1200R (2001-2008)|2001-2008": [
+   "gear-count-mismatch"
+  ],
+  "Moto Guzzi|V85 TT|2019-2026": [
+   "dry-equals-kerb"
+  ],
+  "Royal Enfield|Bear 650|2024-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Bullet 350|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Bullet 500|2008-2020": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Classic 350 Halcyon|2024-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Classic 350|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Classic 650|2025-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Continental GT 650|2018-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Goan Classic 350|2024-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Guerrilla 450|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Himalayan 411|2016-2023": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Himalayan 450|2024-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Hunter 350|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Interceptor 650|2018-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Meteor 350|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Scram 411|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Shotgun 650|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Royal Enfield|Thunderbird 350|2012-2019": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|GSX-8R|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|GSX-8S|2023-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|GSX-R125|2017-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|GSX-S1000GT|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|GSX-S1000GX|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|GSX-S125|2017-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|GSX-S750|2015-2021": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|Gixxer 155|2014-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|Gixxer 250|2019-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|Gixxer SF 150|2019-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|Gixxer SF 250|2019-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|Intruder 250|2018-2022": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Suzuki|V-Strom SX 250|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Apache RTR 160 2V|2018-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Apache RTR 160 4V|2018-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Apache RTR 165 RP|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Apache RTR 180|2009-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Apache RTR 200 4V|2016-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Apache RTR 200|2007-2015": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Apache RTR 310|2024-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|NTorq 125 Race XP|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Raider 125|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "TVS|Ronin 225|2022-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Bonneville T100|2017-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Bonneville T120|2016-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Daytona 660|2024-2025": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Rocket 3 R|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Rocket 3 Storm R (2024-2026)|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Speed 400|2023-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Speed T4|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Speed Triple 1200 RR|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Speed Twin 1200 RS|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Speed Twin 1200|2019-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Speed Twin 900|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Thruxton 1200 R|2016-2022": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Tiger 1200 GT Pro|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Tiger 900 Rally|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Tiger Sport 660|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Triumph|Trident 660|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Aerox 155 (SE Asia)|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Exciter 150 (Vietnam)|2015-2020": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Exciter 155 VVA (Vietnam)|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|FZ-S FI V3|2019-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|FZ-X|2021-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|FZS 25|2023-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|MT-09 Y-AMT (2024-2026)|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|MT-125|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|MT-15 V1|2019-2020": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|MT-25|2014-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|SR400|2014-2020": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Super Tenere XT1200Z|2014-2021": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Tenere 700 World Raid (2022-2026)|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Tracer 7|2020-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Tracer 9 GT|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|VMAX 1700|2009-2020": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|XSR125|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|XSR155|2019-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|XSR900 GP|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Y15ZR (Malaysia)|2015-2020": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|Y15ZR V2 (Malaysia)|2021-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|YZF-R125|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|YZF-R15 V2|2011-2017": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|YZF-R15 V3|2018-2021": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|YZF-R15M|2021-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yamaha|YZF-R25 (Indonesia)|2014-2018": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yezdi|250 Classic|1978-1996": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yezdi|Adventure|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yezdi|Roadster|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Yezdi|Scrambler|2022-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ]
+ }
+}
