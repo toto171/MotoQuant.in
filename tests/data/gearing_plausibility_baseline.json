@@ -110,7 +110,7 @@
    2
   ],
   "BMW|HP4 Race|2017-2018": [
-   346.35,
+   346.239,
    6
   ],
   "BMW|K1300S|2008-2016": [
@@ -198,7 +198,7 @@
    3
   ],
   "Bajaj|Avenger Street 220|2015-2024": [
-   124.612,
+   124.751,
    3
   ],
   "Bajaj|Dominar 250|2020-2024": [
@@ -214,15 +214,15 @@
    2
   ],
   "Bajaj|Pulsar 125 Neon|2019-2024": [
-   117.868,
+   117.614,
    2
   ],
   "Bajaj|Pulsar 150|2009-2023": [
-   125.773,
+   125.845,
    5
   ],
   "Bajaj|Pulsar 200|2007-2012": [
-   127.285,
+   127.504,
    3
   ],
   "Bajaj|Pulsar 220F|2007-2024": [
@@ -622,7 +622,7 @@
    3
   ],
   "Hero|Xtreme 200S 4V|2023-2026": [
-   139.161,
+   139.536,
    3
   ],
   "Hero|Xtreme 250R|2024-2025": [
@@ -998,7 +998,7 @@
    5
   ],
   "Jawa|Jawa 42|2018-2026": [
-   142.175,
+   142.367,
    4
   ],
   "Jawa|Perak|2020-2026": [
@@ -1166,7 +1166,7 @@
    6
   ],
   "Kawasaki|Ninja 300|2013-2024": [
-   187.228,
+   187.433,
    6
   ],
   "Kawasaki|Ninja 400|2018-2024": [
@@ -1198,7 +1198,7 @@
    6
   ],
   "Kawasaki|Ninja RR Mono 250 (Indonesia)|2014-2017": [
-   170.402,
+   170.931,
    4
   ],
   "Kawasaki|Ninja ZX-10RR|2021-2024": [
@@ -1474,7 +1474,7 @@
    6
   ],
   "Royal Enfield|Himalayan 411|2016-2023": [
-   133.257,
+   133.589,
    4
   ],
   "Royal Enfield|Himalayan 450|2024-2024": [
@@ -1886,7 +1886,7 @@
    5
   ],
   "Yamaha|FZ-S FI V3|2019-2026": [
-   119.9,
+   119.976,
    3
   ],
   "Yamaha|FZ-X|2021-2024": [
@@ -1954,7 +1954,7 @@
    6
   ],
   "Yamaha|MT-125|2020-2026": [
-   127.357,
+   127.301,
    3
   ],
   "Yamaha|MT-15 V1|2019-2020": [
@@ -2240,7 +2240,7 @@
    "bucket": "generic-primary"
   },
   "Bajaj|Avenger Street 220|2015-2024": {
-   "apk": 1.414,
+   "apk": 1.413,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2258,13 +2258,13 @@
    "bucket": "generic-primary"
   },
   "Bajaj|Pulsar 125 Neon|2019-2024": {
-   "apk": 1.907,
+   "apk": 1.912,
    "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
   },
   "Bajaj|Pulsar 200|2007-2012": {
-   "apk": 1.411,
+   "apk": 1.408,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2492,7 +2492,7 @@
    "bucket": "generic-primary"
   },
   "Hero|Xtreme 200S 4V|2023-2026": {
-   "apk": 1.455,
+   "apk": 1.451,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2660,7 +2660,7 @@
    "bucket": "generic-primary"
   },
   "Jawa|Jawa 42|2018-2026": {
-   "apk": 1.25,
+   "apk": 1.248,
    "gear_gap": 2,
    "criteria": "b",
    "bucket": "generic-primary"
@@ -2696,7 +2696,7 @@
    "bucket": "generic-primary"
   },
   "Kawasaki|Ninja RR Mono 250 (Indonesia)|2014-2017": {
-   "apk": 1.301,
+   "apk": 1.297,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2858,7 +2858,7 @@
    "bucket": "generic-primary"
   },
   "Yamaha|FZ-S FI V3|2019-2026": {
-   "apk": 1.349,
+   "apk": 1.348,
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"

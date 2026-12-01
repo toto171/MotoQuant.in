@@ -4005,7 +4005,13 @@ KAWASAKI_NINJA_300_2013 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 167.6,
+        # 2026-12 kerb-weight fix: replaces the 167.6 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Total Motorcycle
+        # (reprints Kawasaki USA/Canada/UK/Australia 2013 spec sheets) "Curb Mass 172 kg
+        # / 174 kg (ABS)"
+        # (https://www.totalmotorcycle.com/motorcycles/2013models/2013-Kawasaki-Ninja300R).
+        # 2013 non-ABS figure; ABS is 174 kg.
+        "wet_mass_kg": 172.0,
         "wheelbase_mm": 1340.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "140/70R17",
@@ -5498,7 +5504,14 @@ BAJAJ_PULSAR_200_2007 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 145.0,
+        # 2026-12 kerb-weight fix: the 145 kg previously stored as dry mass is the
+        # published kerb figure. Source: Rearset blog, "Bajaj Pulsar 200: Full Specs"
+        # (29 Jan 2007), reprinting a spec list posted in the BajajPulsar Yahoo group
+        # "Vehicle kerb weight: 145 Kg"
+        # (https://rearset.blogspot.com/2007/01/bajaj-pulsar-200-full-specs.html).
+        # Secondary source: a 2007 blog post reprinting the launch spec list; no Bajaj
+        # page for this bike was reachable.
+        "wet_mass_kg": 145.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "90/90-17",
         "rear_tire_size": "120/80-17",
@@ -5731,7 +5744,12 @@ BAJAJ_AVENGER_STREET_220_2015 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 157.0,
+        # 2026-12 kerb-weight fix: replaces the 157 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Autocar India spec
+        # page "Kerb Weight 160 kg"
+        # (https://www.autocarindia.com/bikes/bajaj/avenger-220-street/specifications).
+        # Current-model figure; the 2015 launch weight was not found.
+        "wet_mass_kg": 160.0,
         "wheelbase_mm": 1480.0,
         "front_tire_size": "90/90-17",
         "rear_tire_size": "130/90-15",
@@ -6784,7 +6802,13 @@ RE_HIMALAYAN_411_2016 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 199.0,
+        # 2026-12 kerb-weight fix: replaces the 199 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Royal Enfield
+        # Himalayan specification sheet (PDF) "Kerb Weight 191 kg"
+        # (https://www.royalenfield.com/content/dam/re-platform-images/himalayan/specification-pdf/Himalayan.pdf).
+        # BS IV launch bike (24.5 bhp sheet), no fuel qualifier printed. The later
+        # dual-ABS bike is 199 kg in running order (Royal Enfield Indonesia).
+        "wet_mass_kg": 191.0,
         "wheelbase_mm": 1465.0,
         "front_tire_size": "90/90-21",
         "rear_tire_size": "120/90-17",
@@ -6945,7 +6969,13 @@ JAWA_42_2018 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 170.0,
+        # 2026-12 kerb-weight fix: the 170 kg previously stored as dry mass is the
+        # published kerb figure. Source: BikeAdvice, "Jawa, Forty Two & Perak BS6
+        # Weights Listed" (12 Jun 2020) "Forty Two 170 kg (BS4) 172 kg (BS6)"
+        # (https://bikeadvice.in/bs6-jawa-weight-forty-two-perak/). BS4 figure from the
+        # table's 'Forty Two' row; BS6 is 172 kg. DriveSpark's 2018 launch report also
+        # gives 170 kg kerb.
+        "wet_mass_kg": 170.0,
         "wheelbase_mm": 1369.0,
         "front_tire_size": "90/90-18",
         "rear_tire_size": "120/80-17",
@@ -10280,7 +10310,13 @@ YAMAHA_Y15ZR_2015 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "428",
+        # 2026-12 kerb-weight fix: the stored figure is Yamaha's published dry weight
+        # for the start of this band. Source: Bikes Republic 2015 Yamaha Y15ZR launch
+        # article (spec table) "Dry weight 115 kg"
+        # (https://www.bikesrepublic.com/bm/gallery-2015-yamaha-y15zr-launched-at-berjaya-times-square-rm8000-ish-incl-gst/).
+        # 2015 launch model; the 2019 update is about 2 kg heavier.
         "dry_mass_kg": 115.0,
+        "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1280.0,
         "front_tire_size": "70/90-17",
         "rear_tire_size": "80/90-17",
@@ -10567,7 +10603,13 @@ KAWASAKI_NINJA_RR_MONO_2014 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 152.0,
+        # 2026-12 kerb-weight fix: the 152 kg previously stored as dry mass is the
+        # published kerb figure. Source: 1000PS Kawasaki Ninja 250 SL 2015 spec table
+        # "Kerb Weight 151 kg; Kerb Weight (with ABS) 152 kg"
+        # (https://www.1000ps.com/en-gb/model/8020/kawasaki-ninja-250-sl/2015). Sold as
+        # the Ninja 250SL outside Indonesia; 1000PS's 2015 250SL table, non-ABS (ABS 152
+        # kg).
+        "wet_mass_kg": 151.0,
         "wheelbase_mm": 1330.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "130/70-17",

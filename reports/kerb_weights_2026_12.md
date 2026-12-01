@@ -402,6 +402,72 @@ The reviewer now also flags three Bajaj bikes from the original worklist
 (2013–2024), because their peers' medians moved. They are baselined and
 queued for the next batch.
 
+## Batch 5: held bikes, second pass (13 bikes)
+
+The bikes held in batches 1-4 were researched again by new routes (owner's
+manuals, Royal Enfield's and Kawasaki's other markets, sister models sold
+under another name). 10 of 10 checked figures were confirmed by the
+independent reader. Three Yamaha figures were read and re-read in batch 2
+and held then; they are settled here (the MT-125's re-read flagged the year
+band, see below).
+
+- **Bajaj (4):** the Pulsar 150 from Bajaj's BS IV owner's manual, the
+  Avenger Street 220, Pulsar 125 Neon and the 2007 Pulsar 200 from Indian
+  press. The Pulsar 200's only source is a 2007 blog post reprinting the
+  launch spec list; it agrees with the stored figure.
+- **Himalayan 411:** Royal Enfield's BS IV sheet gives 191 kg. The stored
+  199 kg is the later dual-ABS bike's running-order weight.
+- **Jawa 42, Xtreme 200S 4V:** press tables with a row for the exact model.
+- **Ninja 300, Ninja RR Mono 250:** Kawasaki's curb mass (the RR Mono is the
+  Ninja 250SL sold outside Indonesia; the stored 152 kg was the ABS figure).
+- **BMW HP4 Race:** BMW's fully fuelled 171.4 kg replaces its 146 kg dry
+  figure, so the sim carries BMW's own fluids. The reviewer still flags its
+  power-to-weight (1.25 hp/kg), like the H2R; it is a track bike. At the
+  heavier, published mass its accepted 9.8 ms mass inversion (−10 kg ran
+  slower under the litre-sport knobs) is gone.
+- **Yamaha (3):** MT-125 takes 142 kg, 1000PS's figure for 2021-2027 (it
+  lists 138 kg up to 2020, but the catalog band is the second-generation
+  bike). FZ-S FI V3 takes the 134 kg spec-table figure (the page's Q&A says
+  135). The Y15ZR keeps 115 kg as a cited dry figure: Yamaha Malaysia's
+  launch table labels it "Dry weight".
+- Still held: Ninja ZX-25R (only a later Philippine "Curb Mass" of 183 kg is
+  labelled), RS150R, Winner X, Y15ZR V2 and Exciter 150 (no labelled
+  figure; the Exciter's stored 115 kg may be the Y15ZR's dry weight copied
+  across).
+- Entries that need a decision rather than a figure: Pulsar P125 (no such
+  model; its 124.4 cc and 11.64 hp match the Pulsar 125 Neon), Karizma XMR
+  250 (not on sale as of October 2026), Apache RTR 165 RP (a 200-unit 2021
+  limited edition; the 2024-2026 band looks wrong), Hunk 160R, Intruder
+  250, Apache RTR 200 (2007-2015), Pulsar NS250 and Yezdi 250 Classic.
+
+| Bike | Stored (kg) | Sim kerb before (kg) | Published (kg) | Sim mass change (kg) | Source |
+|---|---|---|---|---|---|
+| Bajaj Pulsar 200 (2007-2012) | 145 dry | 154.8 | 145 kerb | -9.8 | press, rearset.blogspot.com |
+| Bajaj Avenger Street 220 (2015-2024) | 157 dry | 167.0 | 160 kerb | -7.0 | press, autocarindia.com |
+| Bajaj Pulsar 150 (2009-2023) | 138 dry | 147.3 | 144 kerb | -3.3 | maker, bajajauto.com |
+| Bajaj Pulsar 125 Neon (2019-2024) | 123 dry | 132.1 | 140 kerb | +7.9 | press, bikewale.com |
+| Royal Enfield Himalayan 411 (2016-2023) | 199 dry | 210.7 | 191 kerb | -19.7 | maker, royalenfield.com |
+| Jawa 42 (2018-2026) | 170 dry | 180.6 | 170 kerb | -10.6 | press, bikeadvice.in |
+| Hero Xtreme 200S 4V (2023-2026) | 158 dry | 167.8 | 155 kerb | -12.8 | press, zigwheels.com |
+| Kawasaki Ninja 300 (2013-2024) | 167.6 dry | 178.3 | 172 kerb | -6.3 | press, totalmotorcycle.com |
+| Kawasaki Ninja RR Mono 250 (Indonesia) (2014-2017) | 152 dry | 162.2 | 151 kerb | -11.2 | press, 1000ps.com |
+| BMW HP4 Race (2017-2018) | 146 dry | 163.0 | 171.4 kerb | +8.4 | press, bennetts.co.uk |
+| Yamaha MT-125 (2020-2026) | 131 dry | 140.1 | 142 kerb | +1.9 | press, 1000ps.com |
+| Yamaha FZ-S FI V3 (2019-2026) | 127 dry | 136.3 | 134 kerb | -2.3 | press, zigwheels.com |
+| Yamaha Y15ZR (Malaysia) (2015-2020) | 115 dry | 124.3 | 115 dry | +0.0 | press, bikesrepublic.com |
+
+Accuracy over the same 263 matched runs: weighted ET error 0.2432 → 0.2437 s,
+bias −0.048 → −0.049 s. The only class that moved is entry 200–300,
+0.5189 → 0.5328: the Ninja 300, now 6 kg lighter at Kawasaki's 172 kg curb
+mass, went from 0.006 s to 0.106 s quick against its instrumented run, so it
+leaves the top-10 table (the 2004 FZ6 Fazer replaces it; top-10 mean
+±0.009 s). Its old near-perfect match rested on a mass 6 kg above
+Kawasaki's figure. Recorded as an accepted dip under the owner's
+retune-after-real-data decision.
+
+The reviewer now also flags the Mahindra Mojo XT300 (2015–2020): its peers'
+median moved. It is baselined and queued.
+
 ## Other catalog issues found along the way (not changed here)
 
 - **Bajaj Pulsar NS250 (2024–2026):** no such production model was found;

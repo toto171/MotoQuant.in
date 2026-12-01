@@ -8,13 +8,13 @@
  "n_matched": 263,
  "overall": {
   "n": 263,
-  "w_mean_abs": 0.2432,
-  "w_bias": -0.0483,
-  "raw_mean_abs": 0.3751
+  "w_mean_abs": 0.2437,
+  "w_bias": -0.0488,
+  "raw_mean_abs": 0.3755
  },
  "distribution": {
-  "within_0_05": 42,
-  "within_0_10": 77,
+  "within_0_05": 41,
+  "within_0_10": 76,
   "within_0_20": 137,
   "within_0_50": 218,
   "within_1_00": 243
@@ -57,9 +57,9 @@
   },
   "entry-200-300": {
    "n": 14,
-   "w_mean_abs": 0.5189,
-   "w_bias": -0.2334,
-   "raw_mean_abs": 0.6911,
+   "w_mean_abs": 0.5329,
+   "w_bias": -0.2474,
+   "raw_mean_abs": 0.6982,
    "label": "Entry (200-300cc)"
   },
   "entry-150-200": {
@@ -201,23 +201,6 @@
    "source": "Cycle World 1993 'RD Days' (period RD350 test, 14.3s @ 89.8 mph)",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja 300",
-   "year": 2013,
-   "disp_cc": 296,
-   "real_et": 14.1,
-   "sim_et": 14.0939,
-   "delta": -0.0061,
-   "abs_delta": 0.0061,
-   "real_trap": 150,
-   "sim_trap": 150.3,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "MotoStatz GPS test (instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented"
   },
   {
    "make": "Kawasaki",
@@ -1561,6 +1544,23 @@
    "source": "Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja 300",
+   "year": 2013,
+   "disp_cc": 296,
+   "real_et": 14.1,
+   "sim_et": 13.9936,
+   "delta": -0.1064,
+   "abs_delta": 0.1064,
+   "real_trap": 150,
+   "sim_trap": 151.1,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "MotoStatz GPS test (instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "Ducati",

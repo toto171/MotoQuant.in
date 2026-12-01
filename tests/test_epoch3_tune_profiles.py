@@ -203,21 +203,10 @@ def test_references_mass_monotone_every_probe(fn, field, sea_level):
 @pytest.mark.parametrize(
     "mfr,model,year",
     [
-        pytest.param(
-            "BMW",
-            "HP4 Race",
-            None,
-            marks=pytest.mark.xfail(
-                strict=True,
-                reason=(
-                    "accepted residual of the owner-chosen litre_sport_195p "
-                    "margin 0.69 (2026-11-05): -10 kg is ~9.8 ms SLOWER "
-                    "(2nd-gear wheelie limit; lower system CoG of the "
-                    "heavier bike raises its ceiling). Bounded by "
-                    "test_litre195_accepted_mass_inversions_stay_small."
-                ),
-            ),
-        ),
+        # Accepted as a 9.8 ms inversion with the owner's litre_sport_195p
+        # margin 0.69 (2026-11-05); monotone since kerb-weight batch 5 stored
+        # BMW's fully fuelled 171.4 kg (2026-12-01).
+        ("BMW", "HP4 Race", None),
         ("Ducati", "1199 Panigale", None),
         ("Kawasaki", "Ninja H2 SX SE+", None),
         ("KTM", "1290 Super Adventure R", None),

@@ -9,6 +9,18 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — published kerb weights, batch 5 (2026-12-01)
+- 13 bikes held in earlier batches now carry a cited weight, found by new
+  routes (Bajaj owner's manuals, sister models sold under another name) and
+  re-read by an independent checker (10 of 10 confirmed): four Bajaj, the
+  Himalayan 411 (191 kg; the stored 199 kg was the later bike), Jawa 42,
+  Xtreme 200S 4V, Ninja 300, Ninja RR Mono 250, HP4 Race (BMW's fully
+  fuelled 171.4 kg), MT-125, FZ-S FI V3, and the Y15ZR's 115 kg as a cited
+  dry figure (`reports/kerb_weights_2026_12.md`, batch 5).
+- Weighted ET error 0.2432 → 0.2437 s, bias −0.049 s (entry 200-300 dip from
+  the Ninja 300, now 6 kg lighter at Kawasaki's curb mass, accepted under
+  the retune-after-real-data decision). Surrogate v2.20.
+
 ### Changed — published kerb weights, batch 4 (2026-12-01)
 - 51 flagged bikes now carry the published kerb weight in `wet_mass_kg`,
   quoted inline and re-read on the cited page by an independent checker (52
