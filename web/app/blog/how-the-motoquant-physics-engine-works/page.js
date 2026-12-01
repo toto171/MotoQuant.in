@@ -103,7 +103,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The tire model returns the most longitudinal force the rear tire can deliver: a peak friction coefficient (μ_peak) times the load on the tire. μ_peak falls with load, follows the tread temperature through an optimum window, changes with tire pressure as the tire heats, and scales with the track surface and any prep. Each of the 254 tires in the library (drag slicks, sport touring, race compounds, Indian commuter rubber from MRF and CEAT) carries its own μ_peak and thermal window. The library also stores Pacejka Magic Formula coefficients (B, C, D, E) for every tire, and the full slip curve is coded, but the integrator does not use it yet: a launch is limited by the peak, not by where on the slip curve the tire sits.',
+    text: 'The tire model returns the most longitudinal force the rear tire can deliver: a peak friction coefficient (μ_peak) times the load on the tire. μ_peak falls with load, follows the tread temperature through an optimum window, changes with tire pressure as the tire heats, and scales with the track surface and any prep. Each of the 254 tires in the library (drag slicks, sport touring, race compounds, Indian commuter rubber from MRF and CEAT) carries its own μ_peak and thermal window. The library also stores Pacejka Magic Formula coefficients (B, C, D, E) for every tire. Since December 2026 the integrator reads the tire\'s slip off the rising branch of that curve: the driven wheel turns a few percent faster than the road, and the power that slip takes does not reach the road. The grip limit itself is still the peak of the curve.',
   },
   {
     type: 'p',
@@ -147,11 +147,11 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Three reference baselines are locked: GSX-R 1000 K5 (10.0436 s), YZF-R1 4C8 (10.1092 s), and Hayabusa Gen1 (10.1100 s). Every code change must keep these to four decimals. They catch "improvements" that quietly broke the engine.',
+    text: 'Three reference baselines are locked: GSX-R 1000 K5 (10.1687 s), YZF-R1 4C8 (10.2077 s), and Hayabusa Gen1 (10.1824 s). Every code change must keep these to four decimals. They catch "improvements" that quietly broke the engine.',
   },
   {
     type: 'p',
-    text: 'Current state across 262 matched benchmarks (1 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is small (−0.051 s, slightly quick while real manual gearing is phased in ahead of a class retune). Across the ten cleanest validated runs the mean absolute error is ±0.010 s, and 136 of the 262 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.149 s weighted |Δ| for 600–1000 cc fours and triples, 0.176 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (most Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips).',
+    text: 'Current state across 262 matched benchmarks (1 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is essentially zero (−0.007 s). Across the ten cleanest validated runs the mean absolute error is ±0.009 s, and 140 of the 262 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.156 s weighted |Δ| for 600–1000 cc fours and triples, 0.133 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (most Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips).',
   },
   {
     type: 'h2',
@@ -281,9 +281,9 @@ export default function Page() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                ['GSX-R 1000 K5', '10.0436'],
-                ['YZF-R1 4C8', '10.1092'],
-                ['Hayabusa Gen1', '10.1100'],
+                ['GSX-R 1000 K5', '10.1687'],
+                ['YZF-R1 4C8', '10.2077'],
+                ['Hayabusa Gen1', '10.1824'],
               ].map(([bike, et]) => (
                 <div key={bike}>
                   <div className="flex items-end gap-1">

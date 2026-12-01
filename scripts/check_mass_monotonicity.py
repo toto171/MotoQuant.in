@@ -147,9 +147,10 @@ def limiter_fractions(eng, sim) -> dict:
 
     traction-limited: the rear tyre's force cap binds (traction_pct == 100).
     wheelie-limited: the net acceleration equals the wheelie ceiling (within
-    1e-3 m/s^2; the ceiling is re-evaluated with the engine's own method and,
-    in 1st gear, scaled by the profile's ``wheelie_margin`` exactly as the
-    run loop does).
+    1e-3 m/s^2; the ceiling is re-evaluated with the engine's own method. A
+    step also counts when it sits on the launch-control share of the ceiling,
+    ``eng.launch_wheelie_margin``, which the run loop holds while the launch
+    clutch slips).
     """
     from motoquant.constants import G
 
@@ -160,7 +161,7 @@ def limiter_fractions(eng, sim) -> dict:
     a_ms2 = sim.a * G
     gears = np.asarray(sim.gear)
     trac = np.asarray(sim.traction_pct) >= 100.0 - 1e-9
-    margin = getattr(getattr(eng, "_profile", None), "wheelie_margin", 1.0)
+    launch_margin = float(getattr(eng, "launch_wheelie_margin", 1.0))
     wl = np.zeros(n, dtype=bool)
     for i in range(n):
         if trac[i]:
@@ -168,9 +169,7 @@ def limiter_fractions(eng, sim) -> dict:
         aw = eng.max_accel_before_wheelie(
             float(sim.v[i]), float(sim.t[i]), float(sim.F_drag[i])
         )
-        if gears[i] == 1 and margin != 1.0:
-            aw = aw * margin
-        wl[i] = abs(a_ms2[i] - aw) < 1e-3
+        wl[i] = abs(a_ms2[i] - aw) < 1e-3 or abs(a_ms2[i] - aw * launch_margin) < 1e-3
     for g in sorted({int(x) for x in gears}):
         m = gears == g
         cnt = int(m.sum())

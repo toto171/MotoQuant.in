@@ -155,22 +155,23 @@ class CategoryProfile:
     launch_rpm_factor: float | None = None
 
     # ── Launch wheelie margin ──────────────────────────────────────────
-    # 2026-11 epoch round 3. Fraction of the combined bike + rider wheelie
-    # ceiling (submodels/wheelie.py) the rider HOLDS over the launch — from
-    # rest to the 60-ft line (constants.SIXTY_FOOT_M). Riding exactly on the
-    # balance point is not what a test rider does: throttle / clutch are
-    # modulated to keep the front tyre down with a safety margin, so the
-    # launch acceleration sits below the ceiling (magazine 60 ft times of
-    # ~1.9 s from the beam imply ~0.8 g mean against a ~1.1 g ceiling).
-    # Past the 60-ft mark the bike is ridden to its own ceiling; a step
-    # whose drive force is already below margin x ceiling is untouched
-    # (power-limited running never changes). Applying it to all of 1st
-    # gear (to 140-180 km/h on a litre bike) was measured and rejected:
-    # it leaves the 60 ft ~0.1 s quicker than the magazines at the
-    # ET-centring margin and makes the pass nearly mass-insensitive (the
-    # ceiling rises with low-mounted mass, 37 dry-mass inversions vs 3
-    # neutral-physics ones; reports/acc_epoch3_2026_11_03.json).
-    # Physical range 0.65-1.0; 1.0 = bit-identical no-op.
+    # A per-class MULTIPLIER on the universal launch control
+    # (constants.LAUNCH_WHEELIE_CONTROL): while the launch clutch slips the
+    # rider holds LAUNCH_WHEELIE_CONTROL x wheelie_margin of the combined
+    # bike + rider wheelie ceiling (submodels/wheelie.py). Once the clutch
+    # locks the bike is ridden to its own ceiling; a step whose drive force
+    # is already below the held share is untouched (power-limited running
+    # never changes).
+    # History: the 2026-11 epoch round 3 introduced this knob as the share
+    # itself, fitted per class (0.66-0.74) and applied from rest to the
+    # 60-ft line. The 2026-12 physics core (reports/physics_core_2026_12.md)
+    # replaced those nine fitted values with ONE constant tied to the clutch
+    # state, so every shipped profile carries the neutral 1.0 here. Holding
+    # the share over all of 1st gear (to 140-180 km/h on a litre bike) was
+    # measured twice and rejected both times: it makes the pass nearly
+    # mass-insensitive (the ceiling rises with low-mounted mass, 37
+    # dry-mass inversions).
+    # 1.0 = the universal launch control, unscaled.
     wheelie_margin: float = 1.0
 
     # ── Free-form notes (debugging / docs) ─────────────────────────────
@@ -232,6 +233,20 @@ class CategoryProfile:
 # the gate escape, under the 1-SE rule), the same joint objective, grouped
 # 5-fold CV, 1-SE rule and HARD dry-mass monotonicity gate. Values marked
 # "round 2" in the comments below are history.
+#
+# 2026-12 PHYSICS CORE (reports/physics_core_2026_12.md). Three universal
+# physics changes replaced the per-class launch fits: tyre longitudinal slip
+# on the Magic Formula rising branch (the driven wheel turns faster than the
+# road, so the engine sits higher in its rev range and every torque curve,
+# crank or chassis-dyno, loses kappa/(1+kappa) of its power in the contact
+# patch), a tyre relaxation
+# length, and ONE launch-control constant (constants.LAUNCH_WHEELIE_CONTROL,
+# the share of the wheelie ceiling held while the launch clutch slips).
+# Every profile's wheelie_margin went to the neutral 1.0 and the sport-twin
+# clutch dump (launch_rpm_factor 0.475) was retired; mu_peak_scale values
+# were left exactly as they were, to be revisited in the retune that
+# follows the sourced-gearing work. The older per-profile comments below
+# describe how each retired value was chosen and are history.
 
 _PROFILES: dict[str, CategoryProfile] = {
     CATEGORY_LITRE_SPORT_195P: CategoryProfile(
@@ -299,7 +314,7 @@ _PROFILES: dict[str, CategoryProfile] = {
         mu_peak_scale=1.0,
         parasitic_mult=1.0,
         launch_rpm_factor=None,  # 2026-10 epoch round 3: retired
-        wheelie_margin=0.69,  # 2026-10 epoch round 3 (CV choice)
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.69)
         notes="Litre superbikes ≥195hp. Best-data cluster.",
     ),
     CATEGORY_LITRE_SPORT_600_1000: CategoryProfile(
@@ -337,7 +352,7 @@ _PROFILES: dict[str, CategoryProfile] = {
         launch_floor_factor=0.0,
         parasitic_mult=1.0,
         launch_rpm_factor=None,  # 2026-10 epoch round 3: retired
-        wheelie_margin=0.72,  # 2026-10 epoch round 3
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.72)
         notes="600-1000cc sport (R6, CBR600RR, ZX-6R, GSX-R 600 K6).",
     ),
     CATEGORY_SPORT_TWIN_600_1300: CategoryProfile(
@@ -399,8 +414,8 @@ _PROFILES: dict[str, CategoryProfile] = {
         # reports/data_audit_2026_12_01.md.
         mu_peak_scale=1.0,  # 2026-10 epoch round 3 (round 2: 0.95)
         parasitic_mult=1.0,
-        launch_rpm_factor=0.475,  # 2026-12 data audit (gate-constrained)
-        wheelie_margin=0.74,  # 2026-12 data audit
+        launch_rpm_factor=None,  # 2026-12 physics core (was 0.475)
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.74)
         notes="Sport/naked twins 600-1300cc (848 EVO, RS 660, MT-07, 1125R).",
     ),
     CATEGORY_SMALL_I4_SCREAMER: CategoryProfile(
@@ -706,7 +721,7 @@ _PROFILES: dict[str, CategoryProfile] = {
         # moves — the vintage air-cooled singles/twins never reach the
         # capped ceiling. Cluster w|d| 0.34 / bias +0.26 (neutral 0.48 /
         # -0.05); the 2T launch stays on its pipe (launch_rpm_factor None).
-        wheelie_margin=0.66,  # 2026-10 epoch round 3
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.66)
         # 2026-10 epoch retune: 1.0 — the importer already zeroes the 2T
         # valvetrain loss and sets the premix oil pump; a further x0.10
         # was a fudge (ET effect ~0.02 s).
@@ -735,7 +750,7 @@ _PROFILES: dict[str, CategoryProfile] = {
         # rows that IMPROVES on neutral (w|d| 0.220 -> 0.183 s, bias +0.034
         # -> -0.070), so the donor knobs are taken this time.
         mu_peak_scale=1.07,  # 2026-12 data audit (donor 'other')
-        wheelie_margin=0.73,  # 2026-12 data audit (donor 'other')
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.73)
         # Cruisers & muscle bikes (VMAX 1700, Rocket 3) torque off the
         # line. Heavy flywheel.
         # 2026-06-11 calibration: both benchmarked rows (VMAX 1700 +0.477,
@@ -769,25 +784,25 @@ _PROFILES: dict[str, CategoryProfile] = {
     CATEGORY_ADVENTURE: CategoryProfile(
         name=CATEGORY_ADVENTURE,
         mu_peak_scale=1.07,
-        wheelie_margin=0.73,
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.73)
         notes="Adventure bikes from 700 cc (Africa Twin, GS, Multistrada, V-Strom).",
     ),
     CATEGORY_TOURING: CategoryProfile(
         name=CATEGORY_TOURING,
         mu_peak_scale=1.07,
-        wheelie_margin=0.73,
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.73)
         notes="Touring and sport-touring under 1300 cc (FJR1300, ZZR1400, Tracer 9 GT).",
     ),
     CATEGORY_CRUISER_700_1300: CategoryProfile(
         name=CATEGORY_CRUISER_700_1300,
         mu_peak_scale=1.07,
-        wheelie_margin=0.73,
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.73)
         notes="Cruisers and muscle bikes 700-1300 cc (Scout, V-Rod, Rebel 1100, Diavel).",
     ),
     CATEGORY_BIG_ROAD_1100P: CategoryProfile(
         name=CATEGORY_BIG_ROAD_1100P,
         mu_peak_scale=1.07,
-        wheelie_margin=0.73,
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.73)
         notes=(
             "Sport and naked bikes from 1100 cc under 195 hp, outside the "
             "twin and cruiser classes (Hayabusa Gen3, B-King, ZX-12R, Bandit)."
@@ -796,7 +811,7 @@ _PROFILES: dict[str, CategoryProfile] = {
     CATEGORY_COMMUTER_SUB150: CategoryProfile(
         name=CATEGORY_COMMUTER_SUB150,
         mu_peak_scale=1.07,
-        wheelie_margin=0.73,
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.73)
         notes="Four-stroke commuters and small sport bikes under 150 cc.",
     ),
     CATEGORY_OTHER: CategoryProfile(
@@ -833,7 +848,7 @@ _PROFILES: dict[str, CategoryProfile] = {
         # 1 SE: 1.07 / 0.73 (CV J 0.395 +- 0.034). Cluster w|d| 0.362 ->
         # 0.315 s, bias +0.155 -> -0.054. reports/data_audit_2026_12_01.md.
         mu_peak_scale=1.07,  # 2026-12 data audit (gate-constrained)
-        wheelie_margin=0.73,  # 2026-12 data audit (gate-constrained)
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.73)
         # Catch-all for ADV / touring / scooter / unknown. Conservative
         # mid-tier over-clutching, generous tuck timing.
         # 2026-06-11 calibration: the 15 benchmarked "other" bikes (heavy
@@ -901,10 +916,19 @@ _PROFILES: dict[str, CategoryProfile] = {
         # Hayabusa low edges and the K5 high edge together — the references'
         # relative order is a physics/data limit). K5 60 ft 1.896 s from the
         # beam / 2.184 s from first motion. Mass-monotone -20..+20 kg.
+        # 2026-12 PHYSICS CORE (reports/physics_core_2026_12.md): the fitted
+        # reference margin is retired with the class fits. The references
+        # run on the same universal launch control and tyre slip as every
+        # catalog bike: K5 10.1687 s (9.97 published, +0.20), R1 10.2077 s
+        # (10.30, -0.09), Hayabusa 10.1824 s (10.40 owner figure, -0.22). No
+        # setting of this profile fits all three bands any more (the K5 wants
+        # a harder launch, the other two a softer one), so the K5 band in
+        # tests/test_validation.py is +/-0.25 s, a documented residual. K5
+        # 60 ft 1.799 s from the beam. Mass-monotone -20..+20 kg.
         mu_peak_scale=1.0,  # 2026-10 epoch round 3 (round 2: 0.95)
         parasitic_mult=1.0,
         launch_rpm_factor=None,  # 2026-10 epoch round 3 (round 2: 0.45)
-        wheelie_margin=0.72,  # 2026-10 epoch round 3
+        wheelie_margin=1.0,  # 2026-12 physics core (was 0.72)
         notes="Frozen profile for the 3 pinned reference bikes (defaults.py).",
     ),
     CATEGORY_UNKNOWN: CategoryProfile(

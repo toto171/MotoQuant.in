@@ -86,13 +86,16 @@ class TestPartsApplied:
 
     def test_unfittable_category_is_reported_not_faked(self, runner):
         # The reference Hayabusa launches on a prepped strip and is not
-        # traction-limited: the best drag tyre in its fitment table does not
-        # make it quicker, so nothing is applied and the result says so.
+        # traction-limited. Until the 2026-12 physics core a drag tyre could
+        # therefore not make it quicker and was reported as not applied. The
+        # tyre now slips in proportion to the share of its grip in use, so a
+        # stickier tyre loses less to slip on every bike: the slick is
+        # applied and is worth a few hundredths (measured -0.036 s).
         out = runner.run_query("my Hayabusa with slick tire")
-        assert out["applied_parts"] == []
-        assert [m["category"] for m in out["parts_not_applied"]] == ["tire"]
-        assert out["unavailable_parts"] == ["tire"]
-        assert out["delta_et_s"] == 0.0
+        assert len(out["applied_parts"]) == 1
+        assert "slick" in out["applied_parts"][0].lower()
+        assert out["parts_not_applied"] == []
+        assert -0.15 < out["delta_et_s"] < -0.005
         # A bike with no drag tyre in its fitment table: reported, not faked.
         none = runner.run_query("my Duke 390 with drag tyre")
         assert none["applied_parts"] == []

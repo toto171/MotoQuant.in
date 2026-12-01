@@ -46,7 +46,6 @@ from .constants import (
     RADS_TO_RPM,
     ROLLOUT_M,
     RPM_TO_RADS,
-    SIXTY_FOOT_M,
     G,
 )
 from .models import CLUTCH_SLIDER, DRIVE_CHAIN, BikeConfig
@@ -68,8 +67,13 @@ log = logging.getLogger(__name__)
 #: heat; the finish line moved from ``rollout_m + distance`` to ``distance``);
 #: 5 = the epoch's round 3 (``wheelie`` gains ``margin`` / ``margin_window_m``
 #: — the profile's launch wheelie margin, CategoryProfile.wheelie_margin, held
-#: from rest to the 60-ft line).
-SCHEMA_VERSION = 5
+#: from rest to the 60-ft line); 6 = the 2026-12 physics core (``tire`` gains
+#: the rear tyre's slip curve ``slip_peak`` / ``slip_lin`` / ``slip_span`` and
+#: its ``relaxation_length_m``;
+#: ``wheelie.margin`` is now the share of the ceiling held while the launch
+#: clutch slips — constants.LAUNCH_WHEELIE_CONTROL x the profile's
+#: multiplier — and ``wheelie.margin_window_m`` is gone).
+SCHEMA_VERSION = 6
 
 #: The crate whose sources the extension's ``SOURCE_FINGERPRINT`` hashes.
 CRATE_DIR = Path(__file__).resolve().parent.parent / "rust" / "motoquant-core"
@@ -497,6 +501,12 @@ def resolve_engine(eng: MotoQuantEngine, *, exp_impl: str | None = None) -> dict
             "t_tire_launch": _f(eng.T_tire_launch),
             "heat_partition": _f(eng._tire.heat_partition),
             "conv_area_m2": _f(eng._tire.conv_area_m2),
+            # schema 6: longitudinal slip on the rising branch of the Magic
+            # Formula (TireModel.slip_at).
+            "slip_peak": _f(eng._tire.slip_peak),
+            "slip_lin": _f(eng._tire.slip_lin),
+            "slip_span": _f(eng._tire.slip_span),
+            "relaxation_length_m": _f(eng._tire.relaxation_length_m),
         },
         "env": {
             "rho": _f(eng.rho),
@@ -529,10 +539,10 @@ def resolve_engine(eng: MotoQuantEngine, *, exp_impl: str | None = None) -> dict
             "counter_rotating": bool(e.counter_rotating),
             "wheelie_bar": bool(c.wheelie.wheelie_bar),
             "bar_length_mm": _f(c.wheelie.bar_length_mm),
-            # schema 5: launch wheelie margin, held from rest to the 60-ft
-            # line (CategoryProfile.wheelie_margin; 1.0 = no-op).
-            "margin": _f(prof.wheelie_margin),
-            "margin_window_m": _f(SIXTY_FOOT_M),
+            # schema 6: share of the wheelie ceiling held while the launch
+            # clutch slips (constants.LAUNCH_WHEELIE_CONTROL x
+            # CategoryProfile.wheelie_margin).
+            "margin": _f(eng.launch_wheelie_margin),
         },
         "parasitic": {
             "alternator_present": bool(par.alternator_present),

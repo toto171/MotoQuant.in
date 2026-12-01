@@ -53,17 +53,18 @@ limit. In order, the limits are:
   growing.
 - The next levers from the accuracy epoch (rollout timing, combined centre
   of mass in the wheelie limit, aero pitch moment, tyre heat balance; pins
-  10.0436 / 10.1092 / 10.1100). In the order of
+  10.0436 / 10.1092 / 10.1100 at the time; 10.1687 / 10.2077 / 10.1824 since
+  the 2026-12 physics core). In the order of
   [reports/session_2026_11_05_handoff.md](../reports/session_2026_11_05_handoff.md):
   a launch model fitted to measured 60-ft times, per-source rollout
   evidence, the two-stroke power-curve ladder, and measured centre-of-mass
   data in place of the 52 % front and 810 mm seat-height defaults.
-- Physics that would move the pins (Pacejka slip force, four-branch clutch
-  dispatch, staging dead time) waits for a deliberate accuracy pass with a
+- Physics that would move the pins (a tyre force solve past the peak of the
+  slip curve, four-branch clutch dispatch, staging dead time) waits for a deliberate accuracy pass with a
   full sweep as evidence (ADR-0002).
 - A wider speed-limiter annotation pass. The limiter model works; top speed
-  is still weaker than ET: off by about 12.7 km/h on average and about
-  6.8 km/h too fast overall (newest `reports/acc_final_*.json`).
+  is still weaker than ET: off by about 11.4 km/h on average and about
+  4.9 km/h too fast overall (newest `reports/acc_final_*.json`).
 
 ## P1: community data
 

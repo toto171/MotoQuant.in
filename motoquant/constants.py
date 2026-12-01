@@ -109,6 +109,43 @@ CONV_H_EXP = 0.78
 DEFAULT_TREAD_WIDTH_M = 0.18
 
 # ═══════════════════════════════════════════
+# TYRE SLIP AND LAUNCH CONTROL (2026-12 physics core)
+# ═══════════════════════════════════════════
+# A driven tyre only makes force while it slips: the contact patch moves
+# slower than the tread (longitudinal slip kappa = wheel speed / road speed
+# - 1). The run loop reads kappa off the rising branch of the tyre's own
+# Magic Formula curve (submodels/tire.py: TireModel.slip_at) and uses it
+# twice: the engine turns (1 + kappa) faster than a rigid wheel would at the
+# same road speed, and the power the slip dissipates, kappa / (1 + kappa) of
+# the wheel power, never reaches the road. That loss is charged to every
+# torque curve, chassis-dyno curves included, as rolling resistance is.
+# Before this the engine was geared to the road speed with no slip, and the
+# catalog trapped 2.0 % high on the weighted sweep; it is 0.6 % now
+# (reports/physics_core_2026_12.md).
+
+# Distance a tyre rolls while its slip settles to a new force (the
+# longitudinal relaxation length): the carcass has to wind up before the
+# tread slips at the new rate. It is a length of the order of the contact
+# patch; every sweep figure is the same to four decimals for 0.1, 0.2 and
+# 0.4 m. The wheel-speed slip in the run loop follows the force over this
+# distance; without it the slip of one step would be set by the force of the
+# last alone, and on an engine whose torque falls steeply with rpm (a
+# two-stroke coming off its pipe) that pair oscillates from step to step.
+TYRE_RELAXATION_LENGTH_M = 0.2
+
+# Fraction of the wheelie ceiling a rider holds while the launch clutch is
+# still slipping. Feeding the clutch and the throttle together from rest,
+# nobody balances the front wheel exactly on the limit; once the clutch has
+# locked the throttle alone holds it and the bike is ridden to its own
+# ceiling. ONE number for every motorcycle: it replaces the per-class
+# CategoryProfile.wheelie_margin values of the 2026-11 epoch (0.66-0.74 from
+# rest to the 60-ft line), which stay wired as a neutral 1.0 multiplier.
+# 0.80 is the weighted-sweep minimum over 0.70-1.00 on the 262 benchmarked
+# runs; 0.01 either way moves the catalog about 0.02 s
+# (reports/physics_core_2026_12.md).
+LAUNCH_WHEELIE_CONTROL = 0.80
+
+# ═══════════════════════════════════════════
 # LAND SPEED RECORD / TOP SPEED CONSTANTS
 # ═══════════════════════════════════════════
 ONE_MILE_M = 1609.344  # 1 statute mile — Texas Mile, Ohio Mile, Elvington

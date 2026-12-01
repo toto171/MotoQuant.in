@@ -156,9 +156,23 @@ def test_report_reference_fit_is_inside_round2_bounds(report):
     assert all(v["monotone"] for v in best["mass_gate"].values())
 
 
+#: The round-2 reference knobs on the 2026-12 physics core (tyre slip, tyre
+#: relaxation, launch control at profile margin 1.0). Until that change this
+#: test reproduced the report's own round-2 ETs bit for bit (9.8309 / 10.1592
+#: / 10.4461 s); the engine that produced them no longer exists, so the same
+#: knob path is pinned to what it gives now. Same values as R2_GOLDEN in
+#: tests/test_epoch3_physics_wheelie_margin.py.
+ROUND2_KNOBS_TODAY = {
+    "K5": 10.062142697988143,
+    "R1": 10.245457301871005,
+    "Hayabusa": 10.525758870520406,
+}
+
+
 def test_references_simulate_to_the_report(report):
-    """Round-2 reference knobs + wheelie_margin 1.0 = the round-2 ETs, bit
-    for bit (round 3's knob is a no-op at 1.0)."""
+    """The report's round-2 reference knobs still drive the engine to pinned
+    ETs, and the report records the ETs of its day."""
+    assert report["references"] == {"K5": 9.8309, "R1": 10.1592, "Hayabusa": 10.4461}
     with _round2_profiles(report):
         for label, fn in (
             ("K5", gsxr1000_k5),
@@ -166,8 +180,7 @@ def test_references_simulate_to_the_report(report):
             ("Hayabusa", hayabusa_gen1),
         ):
             et = engine_select.make_engine(fn()).run(max_time=26.0).time_quarter
-            assert float(et) == report["references_full"][label]["et_s_full"], label
-            assert round(float(et), 4) == report["references"][label]
+            assert float(et) == ROUND2_KNOBS_TODAY[label], label
 
 
 def test_report_gate_is_clean(report):

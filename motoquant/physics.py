@@ -16,12 +16,14 @@ After clutch locks, omega_e is derived from v and gear ratio.
 """
 
 import copy
+import math
 from dataclasses import dataclass, field
 
 import numpy as np
 
 from .constants import (
     EIGHTH_MILE_M,
+    LAUNCH_WHEELIE_CONTROL,
     ONE_KM_M,
     ONE_MILE_M,
     QUARTER_MILE_M,
@@ -67,6 +69,7 @@ from .submodels.cog import system_cog
 # engines refuse the same arguments with the same ValueError message.
 MAX_RUN_DISTANCE_M = 1.0e6
 MAX_RUN_TIME_S = 600.0
+
 
 # ═══════════════════════════════════════════
 # SIMULATION STATE
@@ -314,6 +317,14 @@ class MotoQuantEngine:
             )
         self._profile = get_profile(tag)
 
+        # Share of the wheelie ceiling held while the launch clutch slips:
+        # the universal rider constant times the profile's multiplier
+        # (neutral 1.0 in every shipped profile). Serialised for the Rust
+        # core by native.resolve_engine.
+        self.launch_wheelie_margin = (
+            LAUNCH_WHEELIE_CONTROL * self._profile.wheelie_margin
+        )
+
         # ── Profile knob wiring (July 3, 2026 — track_surface pattern) ─────
         # cd_floor: minimum permissible effective Cd, applied to the rider-
         # dynamic Cd*A each step as cd_floor × frontal_area. Every profile
@@ -403,6 +414,10 @@ class MotoQuantEngine:
 
     def pacejka_force(self, slip_ratio: float, N_rear: float, T_tire: float) -> float:
         return self._tire.pacejka_force(slip_ratio, N_rear, T_tire)
+
+    def tire_slip(self, utilisation: float) -> float:
+        """Rear-tyre slip ratio at ``utilisation`` (0..1) of its peak force."""
+        return self._tire.slip_at(utilisation)
 
     def tire_thermal_rate(
         self,
@@ -622,10 +637,11 @@ class MotoQuantEngine:
         _top_gear_idx = cfg.drivetrain.num_gears - 1
         _shift_time_s = cfg.drivetrain.total_shift_time_ms / 1000.0
         _cd_a_floor = self._cd_a_floor
-        # 2026-11 epoch round 3: the profile's launch wheelie margin
-        # (CategoryProfile.wheelie_margin; 1.0 = the bit-identical no-op,
-        # the multiply is skipped entirely).
-        _wheelie_margin = self._profile.wheelie_margin
+        # 2026-12 physics core: the share of the wheelie ceiling held while
+        # the launch clutch slips — the universal rider constant times the
+        # profile's multiplier (CategoryProfile.wheelie_margin, 1.0 in every
+        # shipped profile). See constants.LAUNCH_WHEELIE_CONTROL.
+        _launch_margin = self.launch_wheelie_margin
         # Factory speed limiter (July 17, 2026): converted to m/s once, out of
         # the hot loop. None (and a defensive 0/negative) = unrestricted — the
         # unlimited path pays only an `is not None` check per clamp site and
@@ -641,6 +657,16 @@ class MotoQuantEngine:
         # recomputed with byte-identical args (rpm == omega_e*RADS_TO_RPM
         # while the clutch is unlocked); reuse the value instead.
         T_e_curve = 0.0
+        # 2026-12 physics core: rear-tyre longitudinal slip (TireModel.slip_at),
+        # a state carried from one step to the next (it relaxes towards the
+        # slip the current force needs). The driven wheel — and with it the
+        # gearbox input — turns (1 + kappa) faster than the road speed alone
+        # would have it.
+        kappa = 0.0
+        _slip_peak = self._tire.slip_peak
+        _slip_lin = self._tire.slip_lin
+        _slip_span = self._tire.slip_span
+        _slip_relax_m = self._tire.relaxation_length_m
 
         # Collect output arrays
         n_max = int(max_time / dt) + 1
@@ -710,8 +736,11 @@ class MotoQuantEngine:
             r_eff = self.tire_effective_radius(omega_w)
             omega_w = v / max(r_eff, 0.15)
 
+            # Driven-wheel surface speed: the road speed plus the tyre's slip
+            # (kappa from the previous step's force).
+            v_drv = v * (1.0 + kappa)
             if clutch_locked:
-                rpm = self.engine_rpm_from_speed(v, gear, r_eff)
+                rpm = self.engine_rpm_from_speed(v_drv, gear, r_eff)
                 omega_e = rpm * RPM_TO_RADS
             else:
                 rpm = omega_e * RADS_TO_RPM
@@ -722,7 +751,7 @@ class MotoQuantEngine:
                 if shift_timer <= 0:
                     gear = shift_target_gear
                     shifting = False
-                    rpm = self.engine_rpm_from_speed(v, gear, r_eff)
+                    rpm = self.engine_rpm_from_speed(v_drv, gear, r_eff)
                     omega_e = rpm * RPM_TO_RADS
 
             if not shifting and clutch_locked:
@@ -750,10 +779,16 @@ class MotoQuantEngine:
             # ── Clutch engagement (launch phase) ──
             if not clutch_locked and not shifting:
                 i_total = cfg.drivetrain.overall_ratio(gear)
-                omega_input = omega_w * i_total
+                omega_input = omega_w * i_total * (1.0 + kappa)
                 slip_speed = omega_e - omega_input
 
-                if abs(slip_speed) < _lock_thresh and v > 1.0:
+                # One-sided: the clutch locks once the gearbox input has
+                # caught the engine. The old two-sided window
+                # (|slip_speed| < 10 rpm) could be stepped over when the input
+                # speed jumped by more than its width in one step, leaving
+                # the clutch "slipping" for the rest of the run with the
+                # engine pinned at the redline clip.
+                if slip_speed < _lock_thresh and v > 1.0:
                     clutch_locked = True
                     omega_e = omega_input
                     # Lock-transition step: this IS the first locked step, so
@@ -930,6 +965,13 @@ class MotoQuantEngine:
             T_w = self.wheel_torque(T_e, gear)
             T_w = self.chain_torque_modifier(T_w, v, t)
             F_drive = T_w / max(r_eff, 0.01)
+            # The wheel turns (1 + kappa) faster than the road passes under
+            # it, so of the wheel power T_w * omega_wheel only 1 / (1 + kappa)
+            # reaches the road as F_drive * v: the tyre's slip loss. It is
+            # charged in full to chassis-dyno curves too, exactly as rolling
+            # resistance is. Refunding the road slip to a dyno curve was
+            # tried and rejected: thrust then FALLS as grip rises (less slip,
+            # smaller refund), so track prep could slow a bike down.
 
             # ── Time-varying Cd*A from RiderDynamicsModel ──
             # Rider transitions from upright staging stance to tuck over
@@ -970,14 +1012,14 @@ class MotoQuantEngine:
             # traction cap was evaluated at the UNcapped demand's load
             # transfer: a rear load above the whole bike's weight.)
             a_wheelie = self.max_accel_before_wheelie(v, t, F_aero)
-            # 2026-11 epoch round 3: over the LAUNCH — from rest to the
-            # 60-ft line — the rider holds only ``wheelie_margin`` of the
-            # ceiling (throttle / clutch modulation keeping the front down).
-            # Past the 60-ft mark the bike is ridden to its own ceiling; a
-            # step already below the capped ceiling (power-limited) is
-            # untouched.
-            if _wheelie_margin != 1.0 and x < SIXTY_FOOT_M:
-                a_wheelie = a_wheelie * _wheelie_margin
+            # 2026-12 physics core: while the launch clutch is still
+            # slipping the rider holds only `_launch_margin` of the ceiling
+            # (clutch and throttle fed together from rest); once it has
+            # locked, the bike is ridden to its own ceiling. A step already
+            # below the capped ceiling (power-limited) is untouched. This
+            # replaces the 2026-11 per-class margin over the first 60 ft.
+            if not clutch_locked:
+                a_wheelie = a_wheelie * _launch_margin
             if (F_drive - F_aero - F_rr) / m_eff > a_wheelie:
                 F_drive = a_wheelie * m_eff + F_aero + F_rr
 
@@ -1004,18 +1046,36 @@ class MotoQuantEngine:
                     N_f, N_r = self.weight_transfer(a_cap, v, t, F_aero)
                     F_max_tire = self.tire_max_force(N_r, T_tire, v)
                     F_cap = min(F_demand, F_max_tire)
-                # 2026-10 epoch: continuous at the traction limit. Below the
-                # limit slip = 0.05·F/F_max (→ 0.05 at the limit, the model's
-                # slip at peak force); the excess branch used to restart from
-                # 0 — a spinning tyre read LESS slip (and generated less
-                # friction heat) than a gripping one. Now it starts at 0.05
-                # and grows with the excess demand, capped at 0.3 as before.
+                # Continuous at the traction limit (2026-10 epoch): the slip
+                # the tyre reports — and heats by — starts at its peak-force
+                # slip and grows with the excess demand, capped at 0.3.
+                # 2026-12 physics core: that peak is the Magic Formula's own
+                # (it was a flat 0.05), and the wheel-speed slip `kappa` sits
+                # AT the peak — the rider holds the tyre there; wheelspin past
+                # it is not integrated.
+                _kappa_ss = _slip_peak
                 slip_ratio = min(
-                    0.3, 0.05 + (F_demand - F_max_tire) / max(F_max_tire, 1.0) * 0.1
+                    0.3,
+                    _slip_peak + (F_demand - F_max_tire) / max(F_max_tire, 1.0) * 0.1,
                 )
                 F_drive = F_cap
             else:
-                slip_ratio = abs(F_drive) / max(F_max_tire, 1.0) * 0.05
+                # Below the limit the slip follows the rising branch of the
+                # tyre's Magic Formula curve (TireModel.slip_at, inlined).
+                _util = abs(F_drive) / max(F_max_tire, 1.0)
+                if _util >= 1.0:
+                    slip_ratio = _slip_peak
+                else:
+                    _s = 1.0 - math.sqrt(1.0 - _util)
+                    slip_ratio = _slip_lin * _util + _slip_span * (_s * _s * _s)
+                _kappa_ss = slip_ratio if F_drive >= 0.0 else -slip_ratio
+            # The wheel-speed slip follows the force over a relaxation length
+            # of travel (TireModel.relaxation_length_m): a tyre has to
+            # roll that far before its carcass has wound up to a new slip.
+            # Implicit-Euler step of d(kappa)/dx = (kappa_ss - kappa) / sigma
+            # — stable for any step size, plain arithmetic for the Rust core.
+            _relax = v * dt / _slip_relax_m
+            kappa = (kappa + _relax * _kappa_ss) / (1.0 + _relax)
 
             # ── Net acceleration (including track gradient) ──
             a_net = (F_drive - F_aero - F_rr - self.F_gradient) / m_eff

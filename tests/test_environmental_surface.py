@@ -24,9 +24,9 @@ import motoquant
 from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 
 _BASELINES = {
-    "K5": (gsxr1000_k5, 10.0436),
-    "R1": (yzfr1_4c8, 10.1092),
-    "Hayabusa": (hayabusa_gen1, 10.1100),
+    "K5": (gsxr1000_k5, 10.1687),
+    "R1": (yzfr1_4c8, 10.2077),
+    "Hayabusa": (hayabusa_gen1, 10.1824),
 }
 
 

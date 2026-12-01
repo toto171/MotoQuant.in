@@ -723,14 +723,21 @@ impl<'a> Engine<'a> {
         let redline_omega_clip = c.launch.redline_omega_clip;
         let t_clutch_cap = c.clutch.t_cap;
         let top_gear_idx = overall.len() - 1;
-        let wheelie_margin = c.wheelie.margin;
-        let wheelie_margin_window = c.wheelie.margin_window_m;
+        // Schema 6: share of the wheelie ceiling held while the launch
+        // clutch slips.
+        let launch_margin = c.wheelie.margin;
         let shift_time_s = c.drivetrain.shift_time_s;
         let cd_a_floor = c.aero.cd_a_floor;
         let v_limiter = c.drivetrain.v_limiter;
         let at_wheel = c.engine.at_wheel;
         let boosted = c.fi.boost_type != BoostType::Na;
         let mut t_e_curve = 0.0;
+        // Schema 6: rear-tyre longitudinal slip, carried from one step to the
+        // next. The driven wheel turns (1 + kappa) faster than the road speed.
+        let mut kappa: f64 = 0.0;
+        let slip_peak = c.tire.slip_peak;
+        let slip_lin = c.tire.slip_lin;
+        let slip_span = c.tire.slip_span;
 
         // n_max = int(max_time / dt) + 1, then np.zeros(n_max) — mirrored
         // exception-for-exception: int(nan) -> ValueError, int(±inf) ->
@@ -797,8 +804,10 @@ impl<'a> Engine<'a> {
             r_eff = self.tire_effective_radius(omega_w);
             omega_w = v / py_max(r_eff, 0.15);
 
+            // Driven-wheel surface speed: road speed plus the tyre's slip.
+            let v_drv = v * (1.0 + kappa);
             if clutch_locked {
-                rpm = self.engine_rpm_from_speed(v, gear, r_eff);
+                rpm = self.engine_rpm_from_speed(v_drv, gear, r_eff);
                 omega_e = rpm * rpm_to_rads;
             } else {
                 rpm = omega_e * rads_to_rpm;
@@ -810,7 +819,7 @@ impl<'a> Engine<'a> {
                 if shift_timer <= 0.0 {
                     gear = shift_target_gear;
                     shifting = false;
-                    rpm = self.engine_rpm_from_speed(v, gear, r_eff);
+                    rpm = self.engine_rpm_from_speed(v_drv, gear, r_eff);
                     omega_e = rpm * rpm_to_rads;
                 }
             }
@@ -838,11 +847,13 @@ impl<'a> Engine<'a> {
             // ── Clutch engagement (launch phase) ──
             if !clutch_locked && !shifting {
                 let i_total = overall[gear];
-                let omega_input = omega_w * i_total;
+                let omega_input = omega_w * i_total * (1.0 + kappa);
                 let slip_speed = omega_e - omega_input;
                 let q_clutch;
 
-                if slip_speed.abs() < lock_thresh && v > 1.0 {
+                // One-sided: locks once the gearbox input has caught the
+                // engine (physics.py).
+                if slip_speed < lock_thresh && v > 1.0 {
                     clutch_locked = true;
                     omega_e = omega_input;
                     let rpm_lock = omega_e * rads_to_rpm;
@@ -949,10 +960,10 @@ impl<'a> Engine<'a> {
 
             // ── Wheelie limit (schema 4: before the load transfer) ──
             let mut a_wheelie = self.max_accel_before_wheelie(v, t, m_total, f_aero);
-            // schema 5: the rider holds `wheelie.margin` of the ceiling over
-            // the launch (rest to the 60-ft line); 1.0 skips it.
-            if wheelie_margin != 1.0 && x < wheelie_margin_window {
-                a_wheelie *= wheelie_margin;
+            // schema 6: the rider holds `wheelie.margin` of the ceiling while
+            // the launch clutch slips.
+            if !clutch_locked {
+                a_wheelie *= launch_margin;
             }
             if (f_drive - f_aero - f_rr) / m_eff > a_wheelie {
                 f_drive = a_wheelie * m_eff + f_aero + f_rr;
@@ -964,6 +975,7 @@ impl<'a> Engine<'a> {
             n_r = nr0;
 
             // ── Traction limit ──
+            let kappa_ss;
             f_max_tire = self.tire_max_force(n_r, t_tire);
             if f_drive > f_max_tire {
                 let f_demand = f_drive;
@@ -976,13 +988,30 @@ impl<'a> Engine<'a> {
                     f_max_tire = self.tire_max_force(n_r, t_tire);
                     f_cap = py_min(f_demand, f_max_tire);
                 }
-                // 2026-10 epoch: continuous at the traction limit.
-                slip_ratio =
-                    py_min(0.3, 0.05 + (f_demand - f_max_tire) / py_max(f_max_tire, 1.0) * 0.1);
+                // Continuous at the traction limit: the tyre sits at its
+                // peak slip; the reported / heating slip grows with the
+                // excess demand from there.
+                kappa_ss = slip_peak;
+                slip_ratio = py_min(
+                    0.3,
+                    slip_peak + (f_demand - f_max_tire) / py_max(f_max_tire, 1.0) * 0.1,
+                );
                 f_drive = f_cap;
             } else {
-                slip_ratio = f_drive.abs() / py_max(f_max_tire, 1.0) * 0.05;
+                // Rising branch of the Magic Formula (TireModel.slip_at).
+                let util = f_drive.abs() / py_max(f_max_tire, 1.0);
+                if util >= 1.0 {
+                    slip_ratio = slip_peak;
+                } else {
+                    let s = 1.0 - (1.0 - util).sqrt();
+                    slip_ratio = slip_lin * util + slip_span * (s * s * s);
+                }
+                kappa_ss = if f_drive >= 0.0 { slip_ratio } else { -slip_ratio };
             }
+            // Tyre relaxation: implicit-Euler step of
+            // d(kappa)/dx = (kappa_ss - kappa) / sigma (physics.py).
+            let relax = v * dt / c.tire.relaxation_length_m;
+            kappa = (kappa + relax * kappa_ss) / (1.0 + relax);
 
             // ── Net acceleration ──
             a_net = (f_drive - f_aero - f_rr - f_gradient) / m_eff;

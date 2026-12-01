@@ -32,9 +32,9 @@ from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 _SYNTH_TAG = "test_synth_profile_knobs"
 
 _BASELINES = {
-    "K5": (gsxr1000_k5, 10.0436),
-    "R1": (yzfr1_4c8, 10.1092),
-    "Hayabusa": (hayabusa_gen1, 10.1100),
+    "K5": (gsxr1000_k5, 10.1687),
+    "R1": (yzfr1_4c8, 10.2077),
+    "Hayabusa": (hayabusa_gen1, 10.1824),
 }
 
 
@@ -117,23 +117,17 @@ ACTIVE_MU_SCALES: dict[str, float] = {
     **dict.fromkeys(_SPLIT_FROM_OTHER, 1.07),
 }
 
-# Round-3 launch knobs. litre_sport_195p 0.69 = the CV choice shipped by
-# OWNER DECISION 2026-11-05 ('alt_litre195_margin') over the gate escape.
-ACTIVE_WHEELIE_MARGINS = {
-    "litre_sport_195p": 0.69,
-    "litre_sport_600_1000": 0.72,
-    "sport_twin_600_1300": 0.74,  # 2026-12 data audit (round 3: 0.75)
-    "two_stroke": 0.66,
-    "other": 0.73,  # 2026-12 data audit (round 3: 0.66)
-    "cruiser_1300p": 0.73,  # 2026-12 data audit (donor 'other')
-    "reference_litre_195p": 0.72,
-    **dict.fromkeys(_SPLIT_FROM_OTHER, 0.73),  # 2026-12 class split
-}
+# Launch knobs. The 2026-12 physics core (reports/physics_core_2026_12.md)
+# retired every per-class launch fit of round 3: one universal constant,
+# constants.LAUNCH_WHEELIE_CONTROL, is the share of the wheelie ceiling held
+# while the launch clutch slips, and wheelie_margin is a multiplier on it.
+# No profile sets either knob. (Retired: wheelie_margin 0.69 litre_sport_195p,
+# 0.72 litre_sport_600_1000 and reference_litre_195p, 0.74 sport twins with a
+# 0.475 x redline clutch dump, 0.66 two_stroke, 0.73 'other', its five split
+# classes and cruiser_1300p.)
+ACTIVE_WHEELIE_MARGINS: dict[str, float] = {}
 
-ACTIVE_LAUNCH_RPM_FACTORS = {
-    # gate-constrained 'margin+lr' choice (1199 Panigale mass inversion)
-    "sport_twin_600_1300": 0.475,  # 2026-12 data audit (round 3: 0.50)
-}
+ACTIVE_LAUNCH_RPM_FACTORS: dict[str, float] = {}
 
 # July 17, 2026: the LIVE CategoryProfile knob inventory, pinned as an exact
 # set. The six dead knobs (tuck_transition_time_s, cd_ceiling, pacejka_C,
@@ -151,8 +145,9 @@ LIVE_PROFILE_KNOBS = {
     "mu_peak_scale",
     "parasitic_mult",
     "launch_rpm_factor",
-    # 2026-10/11 epoch round 3: wired in physics.py (and the Rust core,
-    # schema 5); liveness-tested below.
+    # 2026-10/11 epoch round 3: wired in physics.py and the Rust core; since
+    # the 2026-12 physics core a multiplier on the universal launch control
+    # (schema 6); liveness-tested below.
     "wheelie_margin",
 }
 
@@ -241,13 +236,13 @@ def test_cd_floor_moves_et():
 
 
 def test_wheelie_margin_moves_et():
-    """Liveness for the round-3 epoch knob: holding a smaller share of the
-    wheelie ceiling to the 60-ft line must slow the wheelie-limited K5
-    launch; riding the full ceiling (1.0) must be quicker than the shipped
-    reference margin."""
+    """Liveness for the launch-margin multiplier: holding a smaller share of
+    the wheelie ceiling while the launch clutch slips must slow the
+    wheelie-limited K5 launch, and holding a larger one (1.25 x the universal
+    0.80 = the full ceiling) must be quicker than the shipped neutral 1.0."""
     base = _et(gsxr1000_k5())
     timid = _et_with_profile(wheelie_margin=0.50)
-    full = _et_with_profile(wheelie_margin=1.0)
+    full = _et_with_profile(wheelie_margin=1.25)
     assert timid > base + 0.05, (
         f"wheelie_margin is dead (timid): {timid:.4f} vs base {base:.4f}"
     )

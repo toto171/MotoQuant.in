@@ -7,7 +7,7 @@ import PostBikeLinks from '../../../components/PostBikeLinks';
 const SLUG = 'hayabusa-quarter-mile-physics-what-limits-9-6-seconds';
 const TITLE = 'Hayabusa quarter-mile physics: what limits the 9.6';
 const DESCRIPTION =
-  'MotoQuant simulates the Suzuki Hayabusa Gen1 at exactly 10.1100 seconds, a reference baseline CI holds to four decimals. What stops a stock Hayabusa from running 9.6 on a strip, and where the missing half-second comes from on a drag-prepped build.';
+  'MotoQuant simulates the Suzuki Hayabusa Gen1 at exactly 10.1824 seconds, a reference baseline CI holds to four decimals. What stops a stock Hayabusa from running 9.6 on a strip, and where the missing half-second comes from on a drag-prepped build.';
 
 export const metadata = {
   title: 'Hayabusa quarter mile: what limits the 9.6 s',
@@ -40,23 +40,23 @@ export const metadata = {
 const CONTENT = [
   {
     type: 'lead',
-    text: 'MotoQuant simulates the Suzuki Hayabusa Gen1 at exactly 10.1100 seconds, a reference baseline pinned to four decimal places that every physics commit has to preserve. A drag-prepped Hayabusa with a stretched swingarm, 14-tooth front sprocket, sticky DOT drag rear and a Power Commander tune runs the strip in 9.5 to 9.7 seconds. The four to six tenths between those numbers come from traction, geometry, gearing and air, not from engine power. This post shows where each tenth comes from, what it costs in rupees, and why a stock Hayabusa cannot break 10 seconds however good the rider is.',
+    text: 'MotoQuant simulates the Suzuki Hayabusa Gen1 at exactly 10.1824 seconds, a reference baseline pinned to four decimal places that every physics commit has to preserve. A drag-prepped Hayabusa with a stretched swingarm, 14-tooth front sprocket, sticky DOT drag rear and a Power Commander tune runs the strip in 9.5 to 9.7 seconds. The four to six tenths between those numbers come from traction, geometry, gearing and air, not from engine power. This post shows where each tenth comes from, what it costs in rupees, and why a stock Hayabusa cannot break 10 seconds however good the rider is.',
   },
   {
     type: 'h2',
-    text: 'What the 10.1100 means',
+    text: 'What the 10.1824 means',
   },
   {
     type: 'p',
-    text: 'The Hayabusa Gen1 reference configuration inside MotoQuant is a 1999-2007 spec: 1299 cc inline-four, 170 hp at the rear wheel, 220 kg dry, 1485 mm wheelbase, 530 mm centre of gravity height, 51 percent front weight, 25 degrees of rake, 190/50ZR17 OEM Bridgestone Battlax BT-014 rear. Run that configuration in MotoQuant\'s 15-sub-model RK4 physics engine at the reference conditions (sea level, 25 degrees Celsius, 50 percent humidity, dry asphalt, rear-tyre mu_peak 1.40, 75 kg rider) and the simulator returns 10.1100 seconds at 232.4 km/h trap, on the first run and on the thousandth.',
+    text: 'The Hayabusa Gen1 reference configuration inside MotoQuant is a 1999-2007 spec: 1299 cc inline-four, 170 hp at the rear wheel, 220 kg dry, 1485 mm wheelbase, 530 mm centre of gravity height, 51 percent front weight, 25 degrees of rake, 190/50ZR17 OEM Bridgestone Battlax BT-014 rear. Run that configuration in MotoQuant\'s 15-sub-model RK4 physics engine at the reference conditions (sea level, 25 degrees Celsius, 50 percent humidity, dry asphalt, rear-tyre mu_peak 1.40, 75 kg rider) and the simulator returns 10.1824 seconds at 232.4 km/h trap, on the first run and on the thousandth.',
   },
   {
     type: 'p',
-    text: 'That number is not allowed to move. The other two reference baselines pinned alongside it are the Suzuki GSX-R 1000 K5 at 10.0436 seconds and the Yamaha YZF-R1 4C8 at 10.1092 seconds. Every commit to the physics engine, whether it touches the torque curve generator, the clutch slip model or the tyre grip model, or adds a gear cassette to the Tier-1 lookup, has to leave all three numbers where they are: a delta of 0.0000 seconds. The published tests behind them are 9.97 s for the K5 (Cycle World), 10.30 s for the R1 (Sport Rider) and 10.40 s for the Hayabusa (Cycle World). The pins are not fitted to those three numbers; they come out of a fit across all 250 published tests, so the K5 runs 0.07 s slow against its magazine time, and the R1 and the Hayabusa run 0.19 s and 0.29 s quick against theirs.',
+    text: 'That number is not allowed to move. The other two reference baselines pinned alongside it are the Suzuki GSX-R 1000 K5 at 10.1687 seconds and the Yamaha YZF-R1 4C8 at 10.2077 seconds. Every commit to the physics engine, whether it touches the torque curve generator, the clutch slip model or the tyre grip model, or adds a gear cassette to the Tier-1 lookup, has to leave all three numbers where they are: a delta of 0.0000 seconds. The published tests behind them are 9.97 s for the K5 (Cycle World), 10.30 s for the R1 (Sport Rider) and 10.40 s for the Hayabusa (Cycle World). The pins are not fitted to those three numbers; they come out of a fit across all 250 published tests, so the K5 runs 0.07 s slow against its magazine time, and the R1 and the Hayabusa run 0.19 s and 0.29 s quick against theirs.',
   },
   {
     type: 'p',
-    text: 'So 10.1100 is the simulator\'s answer for a stock Hayabusa in near-ideal conditions. Why is it not 9.7, or 9.6, or the 10.05 that 2024 Hayabusa Gen3 magazine tests report on US strips? The four-to-six-tenths gap between the stock baseline and a drag-prepped strip bike comes from four physics constraints, and more engine power fixes none of them.',
+    text: 'So 10.1824 is the simulator\'s answer for a stock Hayabusa in near-ideal conditions. Why is it not 9.7, or 9.6, or the 10.05 that 2024 Hayabusa Gen3 magazine tests report on US strips? The four-to-six-tenths gap between the stock baseline and a drag-prepped strip bike comes from four physics constraints, and more engine power fixes none of them.',
   },
   {
     type: 'h2',
@@ -188,7 +188,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The simulator at motoquant.in has the Hayabusa Gen1, Gen2 and Gen3 as separate catalog entries with their own spec sheets, plus 531 other bikes to compare against. Pick your bike, venue and conditions, then sweep mods and read the ET change directly. The Gen1 number is locked at 10.1100 seconds as a reference and will not move. The Gen2 and Gen3 sit in the litre sport 195 hp-and-up class, which shows a weighted mean absolute error of 0.171 s against 29 published tests. If you have a Dragy timeslip from your own Hayabusa, send it through the "Submit a timeslip" form; once reviewed, the run joins the benchmark set.',
+    text: 'The simulator at motoquant.in has the Hayabusa Gen1, Gen2 and Gen3 as separate catalog entries with their own spec sheets, plus 531 other bikes to compare against. Pick your bike, venue and conditions, then sweep mods and read the ET change directly. The Gen1 number is locked at 10.1824 seconds as a reference and will not move. The Gen2 and Gen3 sit in the litre sport 195 hp-and-up class, which shows a weighted mean absolute error of 0.171 s against 29 published tests. If you have a Dragy timeslip from your own Hayabusa, send it through the "Submit a timeslip" form; once reviewed, the run joins the benchmark set.',
   },
   {
     type: 'p',
@@ -340,7 +340,7 @@ export default function PostPage() {
               <Link href="/blog/how-the-motoquant-physics-engine-works" className="text-brand-accent hover:text-brand-orange transition-colors">
                 How the MotoQuant physics engine works
               </Link>
-              : the 15-sub-model RK4 engine that holds the Hayabusa Gen1 baseline at 10.1100s across every commit.
+              : the 15-sub-model RK4 engine that holds the Hayabusa Gen1 baseline at 10.1824s across every commit.
             </li>
             <li>
               ·{' '}

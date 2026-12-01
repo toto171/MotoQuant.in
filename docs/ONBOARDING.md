@@ -32,7 +32,7 @@ The tagline is *"The physics of faster."*
 | Tests | full pytest suite green (runs ~25–35 min; focused subsets in `CONTRIBUTING.md` §4) |
 | Catalog | Bikes across 30+ manufacturers (India, SE Asia, US, EU, JP, CN), tires incl. drag radials/slicks, parts across 19 categories, 20 venues. Current counts: the README (kept in sync by `make audit`) |
 | Benchmarks | Published ET and top-speed rows, each with a source label and a weight; the weighted sweep result is the newest `reports/acc_final_*.json` |
-| Reference baselines | K5 10.0436 / R1 10.1092 / Hayabusa 10.1100, pinned **bit-identical**, CI-gated |
+| Reference baselines | K5 10.1687 / R1 10.2077 / Hayabusa 10.1824, pinned **bit-identical**, CI-gated |
 | Chat AI | multi-step tool-calling agent (`motoquant/llm/agent.py`, `docs/CHAT_AGENT.md`) |
 | Deployed | API: Render free tier (`api.motoquant.in`); web: Vercel (`motoquant.in`); both auto-deploy from `main`. Self-hosting: `docs/SELF_HOSTING.md` |
 | Engines | Python reference + Rust physics core, bit-identical to it; the server uses the Rust core when it is installed (`docs/RUST_CORE.md`) |
@@ -53,11 +53,11 @@ The main limits are data (instrumented Dragy timeslips and sourced gear ratios f
 
 ### Pending and known gaps
 - Small bikes are the weakest class. Part of the cause is data: the class needs real Dragy timeslips. Part is the catalog: many small bikes run a generic primary gear ratio. Manufacturer gearing for 53 of them is sourced and measured, but applying it needs a re-tune of the small-bike classes first (`reports/gearing_experiment_2026_11_10.md`).
-- Class bias remains on entry 200–300 cc, 300–500 cc singles and two-strokes. The spread of the three reference bikes is compressed, and two litre bikes carry millisecond-level dry-mass inversions. `reports/session_2026_11_05_handoff.md` documents all of these.
+- Class bias remains on adventure bikes, big-bore road bikes, 500–700 cc twins and two-strokes (`reports/physics_core_2026_12.md`). The spread of the three reference bikes is compressed (they simulate within 0.04 s of each other; their published times span 0.43 s), and two litre bikes carry millisecond-level dry-mass inversions. `reports/session_2026_11_05_handoff.md` has the background.
 - Top speed is weaker than ET.
 - Catalog bikes simulate at their stored default venue conditions, while the three reference presets run at sea level. Every result states its conditions, but the two defaults differ.
 - Exact full simulations in the browser: the Rust core is compiled to WebAssembly and parity-proven, but the simulator UI still runs full sims on the server.
-- Epoch-gated physics work: Pacejka slip force, 4-branch clutch dispatch, staging dead time. Do not wire these in casually; each one moves the pinned baselines.
+- Epoch-gated physics work: a tyre force solve past the peak of the slip curve (wheelspin; slip on the rising branch shipped in the 2026-12 physics core), 4-branch clutch dispatch, staging dead time. Do not wire these in casually; each one moves the pinned baselines.
 - Full backlog: `docs/ROADMAP.md`.
 
 ---
@@ -91,7 +91,7 @@ A PR that breaks any of these is rejected, even if the code works.
 2. SQLite stays until a real scaling trigger ([ADR-0004](adr/0004-sqlite-until-scale.md)). The WAL fallback in `motoquant/database/connection.py` is load-bearing.
 3. CLI tests call handlers directly, not subprocesses. See `tests/test_cli.py`.
 4. The scraper is stdlib-only. No BeautifulSoup or lxml.
-5. Physics baselines are pinned bit-identical: K5 10.0436 / R1 10.1092 / Hayabusa 10.1100. If you touch `physics.py`, `submodels/*`, `defaults.py`, or the importer, run the baseline check and `tests/test_regression_snapshot.py`, and put the deltas in your PR (the template has the table). The expectation is "±0.0000 at 4 decimals"; anything else needs a full weighted-sweep justification.
+5. Physics baselines are pinned bit-identical: K5 10.1687 / R1 10.2077 / Hayabusa 10.1824. If you touch `physics.py`, `submodels/*`, `defaults.py`, or the importer, run the baseline check and `tests/test_regression_snapshot.py`, and put the deltas in your PR (the template has the table). The expectation is "±0.0000 at 4 decimals"; anything else needs a full weighted-sweep justification.
 6. After any `spec_to_bike_config` change, reseed the DB (`make reseed`). Otherwise `/api/simulate?bike_id=N` silently diverges from the spec path. Then regenerate the surrogate (standing contract).
 7. After any catalog change, run `python scripts/audit_headline_stats.py --fix`. The site's stat tiles and OG cards must match the DB.
 8. Never `git add -A`. Stage explicit file lists, because the tree often carries unrelated WIP.
@@ -139,7 +139,7 @@ maintainers and are never committed. To run your own instance, see
 
 - [ ] Fork (or clone) the repo: <https://github.com/toto171/MotoQuant.in>.
 - [ ] Get the test suite green locally (`CONTRIBUTING.md` §2). Start with the focused subset; the full run takes ~30 min.
-- [ ] Run a sim: `python -m motoquant.run sim --bike-id 1 --venue-id 1` runs the K5 at Aamby Valley on the shipped `motoquant.db` (≈ 10.1 s; the 10.0436 s pin is the sea-level reference config, `make baselines`). A scratch `db init` + `db seed` database also has the K5 as id 1 but holds only the three reference bikes.
+- [ ] Run a sim: `python -m motoquant.run sim --bike-id 1 --venue-id 1` runs the K5 at Aamby Valley on the shipped `motoquant.db` (≈ 10.1 s; the 10.1687 s pin is the sea-level reference config, `make baselines`). A scratch `db init` + `db seed` database also has the K5 as id 1 but holds only the three reference bikes.
 - [ ] Boot the API (`make api`) and the web app (`make web-install && make web-dev`), and click through the simulator and the chat.
 - [ ] Read `AGENTS.md` and the top of `CHANGELOG.md`.
 - [ ] Pick one good first issue from §4, scope it as a GitHub Issue, then ship a PR, however small. Proving the workflow end to end on day one is worth more than a big first contribution.

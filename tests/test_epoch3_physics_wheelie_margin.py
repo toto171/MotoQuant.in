@@ -1,16 +1,24 @@
-"""2026-11 epoch round 3: the 1st-gear launch wheelie margin.
+"""The launch wheelie margin (2026-11 epoch round 3; 2026-12 physics core).
 
-``CategoryProfile.wheelie_margin`` is the share of the combined bike + rider
-wheelie ceiling the rider holds over the launch — from rest to the 60-ft line
-(motoquant/physics.py run loop; Rust core resolved-config schema 5). These tests drive the production
-engine (MotoQuantEngine, and the native core when it is built) and pin:
+Round 3 introduced ``CategoryProfile.wheelie_margin`` as the share of the
+combined bike + rider wheelie ceiling held from rest to the 60-ft line, fitted
+per class. The 2026-12 physics core (reports/physics_core_2026_12.md) replaced
+those fits with ONE constant, ``constants.LAUNCH_WHEELIE_CONTROL``, held while
+the launch clutch slips; the profile field survives as a multiplier on it and
+is 1.0 in every shipped profile (Rust core resolved-config schema 6). These
+tests drive the production engine (MotoQuantEngine, and the native core when
+it is built) and pin:
 
-* margin 1.0 is BIT-IDENTICAL to the round-2 tree (1c487f0) — golden ETs
-  captured from a worktree of that commit with its own profile knobs;
-* margin < 1 slows wheelie-limited (high-power) launches, roughly uniformly,
-  and leaves a power-limited bike untouched;
-* the capped ceiling binds only before the 60-ft line;
-* a heavier bike is still never quicker (dry mass +-10 kg) at margin 0.8;
+* the legacy knob sets of round 2 still run through the engine to pinned
+  values (goldens re-recorded on the 2026-12 physics; the round-2 tree they
+  were first captured from had no tyre slip, so bit-identity with it ended
+  with that change by design);
+* a smaller share slows wheelie-limited (high-power) launches, roughly
+  uniformly, and leaves a power-limited bike untouched;
+* the held share binds only while the launch clutch slips, in 1st gear, and
+  the full ceiling applies once it has locked;
+* a heavier bike is still never quicker (dry mass +-10 kg) at the shipped
+  share;
 * the native core reproduces the margin exactly.
 """
 
@@ -23,35 +31,38 @@ from unittest import mock
 import pytest
 
 from motoquant import category_profiles as cp
-from motoquant.constants import SIXTY_FOOT_M, G
+from motoquant.constants import LAUNCH_WHEELIE_CONTROL, G
 from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 from motoquant.physics import MotoQuantEngine
 from motoquant.scraper import importer
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 
-#: Golden (ET s, finish speed m/s, 60 ft s) from the round-2 tree with its own
-#: checked-in profiles (python3 -I golden.py /tmp/<worktree of 1c487f0>).
+#: Golden (ET s, finish speed m/s, 60 ft s) for the round-2 knob sets below at
+#: profile margin 1.0, recorded on the 2026-12 physics core. (First captured
+#: from a worktree of the round-2 commit 1c487f0; that engine had no tyre
+#: slip and no launch control, so its values are history: K5 9.8309, R1
+#: 10.1592, Hayabusa 10.4461 s.)
 R2_GOLDEN = {
-    "gsxr1000_k5": (9.830941722483225, 66.25423670038211, 1.723646556708523),
-    "yzfr1_4c8": (10.159185892348502, 64.12004381984471, 1.7942601201562085),
-    "hayabusa_gen1": (10.44612029310401, 64.08520501353743, 1.875334713093443),
-    "Yamaha|YZF-R6|2017": (10.826317100475737, 58.523657986553125, 1.7146348639981726),
+    "gsxr1000_k5": (10.062142697988143, 65.33419058276662, 1.7990560444283903),
+    "yzfr1_4c8": (10.245457301871005, 63.39414482380466, 1.7943217461049703),
+    "hayabusa_gen1": (10.525758870520406, 63.387614657513815, 1.8762415856221821),
+    "Yamaha|YZF-R6|2017": (11.09918549237396, 57.31153645812389, 1.8074401468999044),
     "Kawasaki|Ninja ZX-10R|2021": (
-        10.681521432089442,
-        66.95094693167077,
-        2.0300979145707907,
+        10.700388480098493,
+        66.20328125420642,
+        2.0300964300053814,
     ),
     "Ducati|1199 Panigale|2012": (
-        9.395338602957088,
-        71.64766294253337,
-        1.5914678578476211,
+        9.800327885819067,
+        69.97717950202873,
+        1.7783872632493278,
     ),
-    "KTM|Duke 390|2017": (13.610928454490141, 42.256661966216605, 1.864121360553876),
+    "KTM|Duke 390|2017": (13.822444211519374, 41.83881028969352, 1.9100712521540428),
     "Royal Enfield|Classic 350|2021": (
-        18.29334275406355,
-        31.116321953122018,
-        2.6421124512973995,
+        18.405087422866924,
+        30.925051342710244,
+        2.645136003871115,
     ),
 }
 
@@ -121,7 +132,7 @@ def _cfg(key: str, round2_data: bool = False):
             spec = dataclasses.replace(spec, **R2_SPEC_DATA[key])
         # Round 2 ran on the gearing the catalog carried then. Sourced
         # gearing (December 2026) overrides it for some of these bikes, so
-        # the bit-identity check builds them without it.
+        # the pinned runs build them without it.
         with mock.patch.object(importer, "sourced_gearing_for", lambda *a: None):
             return spec_to_bike_config(spec)
     return spec_to_bike_config(spec)
@@ -145,11 +156,11 @@ def _engine(cfg, cls=MotoQuantEngine, **knobs):
     return eng
 
 
-# ── margin 1.0 == round 2, bit for bit ─────────────────────────────────────
+# ── the round-2 knob sets at margin 1.0, pinned ───────────────────────────
 
 
 @pytest.mark.parametrize("key", sorted(R2_GOLDEN))
-def test_margin_one_is_bit_identical_to_round2(key):
+def test_round2_knob_sets_are_pinned(key):
     cfg = _cfg(key, round2_data=True)
     knobs = R2_PROFILE_KNOBS.get(MotoQuantEngine(cfg)._profile.name)
     assert knobs is not None, key
@@ -165,9 +176,18 @@ def test_default_margin_is_the_no_op():
 
 
 @pytest.mark.parametrize("tag", sorted(cp._PROFILES))
-def test_shipped_margins_inside_physical_range(tag):
-    m = cp._PROFILES[tag].wheelie_margin
-    assert 0.65 <= m <= 1.0, (tag, m)
+def test_shipped_margins_are_the_universal_launch_control(tag):
+    """No class carries its own launch share any more: every profile's
+    multiplier is the neutral 1.0 and the held share is the one constant."""
+    assert cp._PROFILES[tag].wheelie_margin == 1.0, tag
+
+
+def test_launch_control_constant_inside_physical_range():
+    assert 0.65 <= LAUNCH_WHEELIE_CONTROL <= 1.0
+    eng = MotoQuantEngine(gsxr1000_k5())
+    assert eng.launch_wheelie_margin == LAUNCH_WHEELIE_CONTROL
+    scaled = _engine(gsxr1000_k5(), wheelie_margin=0.9)
+    assert scaled.launch_wheelie_margin == LAUNCH_WHEELIE_CONTROL * 0.9
 
 
 # ── margin < 1: slows wheelie-limited launches, roughly uniformly ──────────
@@ -206,7 +226,8 @@ def test_margin_slows_wheelie_limited_launches_roughly_uniformly():
 
 
 def test_power_limited_bike_is_untouched():
-    """A 350 cc single never reaches 0.8 x its wheelie ceiling: identical."""
+    """A 350 cc single never reaches the held share of its wheelie ceiling,
+    at the shipped share or at 0.8 of it: identical."""
     cfg = _cfg("Royal Enfield|Classic 350|2021")
     a = _engine(cfg, **_neutral_knobs(wheelie_margin=1.0)).run()
     b = _engine(cfg, **_neutral_knobs(wheelie_margin=0.8)).run()
@@ -214,54 +235,71 @@ def test_power_limited_bike_is_untouched():
     assert float(a.speed_quarter) == float(b.speed_quarter)
 
 
-def test_capped_ceiling_binds_only_over_the_launch():
+def _ceiling_hits(eng, r):
+    """(steps on the held share, steps on the full ceiling), as boolean
+    arrays; traction-limited steps count as neither."""
+    import numpy as np
+
+    aw = np.array(
+        [
+            eng.max_accel_before_wheelie(
+                float(r.v[i]), float(r.t[i]), float(r.F_drag[i])
+            )
+            for i in range(len(r.t))
+        ]
+    )
+    free = r.traction_pct < 100.0 - 1e-9
+    a = r.a * G
+    held = free & (np.abs(a - eng.launch_wheelie_margin * aw) < 1e-3)
+    full = free & (np.abs(a - aw) < 1e-3)
+    return held, full
+
+
+def test_held_share_binds_only_while_the_launch_clutch_slips():
+    import numpy as np
+
     cfg = _cfg("Kawasaki|Ninja ZX-10R|2021")
     eng = _engine(cfg, **_neutral_knobs(wheelie_margin=0.8))
+    assert eng.launch_wheelie_margin == pytest.approx(LAUNCH_WHEELIE_CONTROL * 0.8)
     r = eng.run()
-    on_cap = {"launch": 0, "later": 0}
-    for i in range(len(r.t)):
-        if r.traction_pct[i] >= 100.0 - 1e-9:
-            continue
-        aw = eng.max_accel_before_wheelie(
-            float(r.v[i]), float(r.t[i]), float(r.F_drag[i])
-        )
-        if abs(r.a[i] * G - 0.8 * aw) < 1e-3:
-            on_cap["launch" if r.x[i] < SIXTY_FOOT_M else "later"] += 1
-    assert on_cap["launch"] > 100  # the launch rides the capped ceiling ...
-    assert on_cap["later"] == 0  # ... and nothing past the 60-ft line does
+    held, _ = _ceiling_hits(eng, r)
+    gear = np.asarray(r.gear)
+    # the launch rides the held share for well over a second, in 1st gear ...
+    assert int((held & (gear == 1)).sum()) > 1000
+    # ... and past 1st gear nothing is held there: the few matching steps are
+    # the falling acceleration curve crossing that value, not a plateau.
+    assert int((held & (gear > 1)).sum()) < 30
 
 
-def test_past_the_sixty_foot_line_the_full_ceiling_applies():
-    """With the margin the bike reaches the 60-ft line later and slower, and
-    from there it is ridden to its own (full) ceiling: some step past the
-    line sits on the uncapped ceiling."""
-    cfg = _cfg("gsxr1000_k5")
-    eng = _engine(cfg, **_neutral_knobs(wheelie_margin=0.8))
+def test_once_the_clutch_locks_the_full_ceiling_applies():
+    """The share is the rider's margin while feeding the clutch in. With the
+    clutch home the bike is ridden to its own (full) ceiling: steps sit on
+    the uncapped ceiling, all of them after the held block has ended."""
+    import numpy as np
+
+    eng = MotoQuantEngine(gsxr1000_k5())
     r = eng.run()
-    hits = 0
-    for i in range(len(r.t)):
-        if r.x[i] < SIXTY_FOOT_M or r.traction_pct[i] >= 100.0 - 1e-9:
-            continue
-        aw = eng.max_accel_before_wheelie(
-            float(r.v[i]), float(r.t[i]), float(r.F_drag[i])
-        )
-        hits += abs(r.a[i] * G - aw) < 1e-3
-    assert hits > 100
+    held, full = _ceiling_hits(eng, r)
+    gear = np.asarray(r.gear)
+    assert int(full.sum()) > 100
+    last_held_launch = int(np.flatnonzero(held & (gear == 1))[-1])
+    assert int(np.flatnonzero(full)[0]) > last_held_launch
 
 
-@pytest.mark.parametrize(
-    "key", [k for k in LITRE_SAMPLE if k != "Ducati|1199 Panigale|2012"]
-)
-def test_mass_monotone_at_margin(key):
-    """(The 1199 Panigale is excluded: it is dry-mass inverted at NEUTRAL
-    knobs already — traction-limited in 1st/2nd gear; the shipped
-    sport-twin profile is selected to clear it, tests/test_epoch3_tune_profiles.)"""
+@pytest.mark.parametrize("key", LITRE_SAMPLE)
+def test_mass_monotone_at_the_shipped_share(key):
+    """Dry mass -10 / 0 / +10 kg at neutral grip and the shipped launch
+    share. (Round 3 ran this at margin 0.8 and excluded the 1199 Panigale,
+    which was dry-mass inverted at neutral knobs; on the 2026-12 physics it
+    is monotone here. At a share far below the shipped one, 0.64, the 2021
+    ZX-10R inverts by 1 to 3 ms: the wheelie-ballast effect behind the
+    accepted catalog inversions, tests/test_epoch2_tune_profiles.py.)"""
     ets = []
     for dm in (-10.0, 0.0, 10.0):
         cfg = _cfg(key)
         cfg.chassis.dry_mass_kg += dm
         ets.append(
-            float(_engine(cfg, **_neutral_knobs(wheelie_margin=0.8)).run().time_quarter)
+            float(_engine(cfg, **_neutral_knobs(wheelie_margin=1.0)).run().time_quarter)
         )
     assert ets[0] < ets[1] < ets[2], (key, ets)
 
@@ -288,6 +326,7 @@ def test_resolved_config_carries_the_margin():
     native = pytest.importorskip("motoquant.native")
     eng = _engine(hayabusa_gen1(), wheelie_margin=0.77)
     d = native.resolve_engine(eng)
-    assert d["schema"] == native.SCHEMA_VERSION == 5
-    assert d["wheelie"]["margin"] == 0.77
-    assert d["wheelie"]["margin_window_m"] == SIXTY_FOOT_M
+    assert d["schema"] == native.SCHEMA_VERSION == 6
+    # the resolved value is the held share itself: constant x multiplier
+    assert d["wheelie"]["margin"] == LAUNCH_WHEELIE_CONTROL * 0.77
+    assert "margin_window_m" not in d["wheelie"]

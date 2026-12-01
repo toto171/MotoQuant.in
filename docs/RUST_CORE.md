@@ -1,8 +1,9 @@
 # Rust physics core: `rust/motoquant-core`
 
-> Written 2026-10-23; updated 2026-10-24 (schema 2, production wiring) and
+> Written 2026-10-23; updated 2026-10-24 (schema 2, production wiring),
 > 2026-11-05 (schema 5, the final physics and knobs of the 2026-10/11 accuracy
-> epoch).
+> epoch) and 2026-12-01 (schema 6, tyre slip and the universal launch
+> control of the 2026-12 physics core).
 > Status: bit-parity proven on the full catalog. When installed, it serves
 > every production simulation (selected by `motoquant/engine_select.py`;
 > decision record [ADR-0007](adr/0007-rust-physics-core.md)).
@@ -15,23 +16,25 @@
 | | Python reference | Rust native (PyO3) | Rust wasm32 (browser) |
 |---|---|---|---|
 | Quarter-mile, fixed dt | 430–650 ms/sim | **8.5 ms** (loop) / 13.6 ms end to end (busy host); 5.1 / 8.9 ms on a quiet one | ~5–16 ms/sim under node 22, host-dependent |
-| Parity vs Python | — | **bit-identical**: every channel, every step, all 541 catalog bikes (fixed + adaptive + top speed) + 327 stress variants, 1,959/1,959 cases (1,936 bit-identical on every channel; the other 23 raise the same exception on both engines) | ET / trap / every split / sample count / loop step count / final dt **identical** on all 59 fixture cases and all 1,082 every-bike catalog runs (2026-11-05, schema 5); position, velocity and rpm channels bit-identical; force-type channels (and, since the round-2 tyre heat balance, `T_tire` on 25 of 1,082 runs) carry 1-ULP noise (see below) |
-| Size | — | 0.96 MB abi3 `.so` | **284 KB raw / 99 KB gzip** (284,224 B / 99,286 B, schema 5) |
+| Parity vs Python | — | **bit-identical**: every channel, every step, all 537 catalog bikes (fixed + adaptive + top speed) + 327 stress variants, 1,947/1,947 cases (1,922 bit-identical on every channel; the other 25 raise the same exception on both engines; 2026-12-01, schema 6) | ET / trap / every split / sample count / loop step count / final dt **identical** on all 70 fixture cases; on the 1,074 every-bike catalog runs 1,073 times are identical and one differs by 3.6e-15 s (2026-12-01, schema 6); force-type channels, and since schema 6 `rpm` on 155 of the 1,074 runs, carry 1-ULP noise (see below) |
+| Size | — | 0.96 MB abi3 `.so` | **286 KB raw / 100 KB gzip** (285,515 B / 99,851 B, schema 6) |
 
 Numbers: `make native-parity` (full sweep, 2026-11-05:
 `reports/native_parity_2026-11-05.json`; host x86_64, Python 3.13.16, NumPy
 2.4.6, `exp_impl=svml_ha`, `exact=True`) and `node web/scripts/engine-parity.mjs`
 (`make wasm`). The other sweeps are kept as `reports/native_parity_2026-10-23.json`,
 `reports/native_parity_2026-11-10.json` and `reports/native_parity_2026-12-01.json`
-(the newest, after the move to PyO3 0.30: 1,938/1,938 cases, no failures, worst
-ΔET 0, the same 1,913 channel-bit-identical cases as 2026-11-10). Speed on that host (serial bench, 23 bikes): Python
-332 ms/sim fixed dt vs native 7.9 ms end to end / 4.6 ms in Rust (42× / 72×);
-adaptive 226 vs 5.6 / 3.0 ms.
+(the newest, schema 6 with tyre slip and the universal launch control:
+1,947/1,947 cases on the 537-bike catalog, no failures, worst ΔET 0, 1,922
+bit-identical on every channel and the other 25 raising the same exception
+on both engines; Python 3.13.18, NumPy 2.5.3). Speed on that host (serial
+bench, 23 bikes): Python 388 ms/sim fixed dt vs native 8.9 ms end to end /
+5.5 ms in Rust (44× / 70×); adaptive 259 vs 6.2 / 3.6 ms.
 
 ## Architecture: "Python resolves, Rust integrates"
 
 ```
-BikeConfig ──► MotoQuantEngine(cfg)  ──►  native.resolve_engine(eng)  ──► JSON (schema 5)
+BikeConfig ──► MotoQuantEngine(cfg)  ──►  native.resolve_engine(eng)  ──► JSON (schema 6)
  (Python)       _precompute()               every value run() reads,          │
                 _init_submodels()           AFTER category dispatch,          ▼
                 category profile            env corrections, tire mu    rust/motoquant-core
@@ -208,6 +211,14 @@ evaluates each once per step: same expression, same inputs, same doubles.
 
 ## Parity results (2026-11-05, schema 5)
 
+The sweep was repeated on 2026-12-01 for schema 6 (tyre slip, tyre
+relaxation, universal launch control) on the 537-bike catalog: 1,947 cases
+(9 references, 537 fixed dt, 537 adaptive, 537 top speed, 327 stress),
+worst |ΔET| 0 s, 1,922 bit-identical on every channel, and 25 stress cases
+that raise the same exception on both engines
+(`reports/native_parity_2026-12-01.json`). The record below is the
+2026-11-05 sweep.
+
 Target met: worst |ΔET| = 0 s (≤ 1e-9 required) across 1,959 cases. The
 2026-10-24 sweep on schema 2 had 1,894 cases.
 
@@ -267,7 +278,8 @@ residual to root-cause on this host.
 ### wasm32 (browser) parity
 
 `make wasm` → `node web/scripts/engine-parity.mjs` runs the real `engine.js`
-against the committed 59-case fixture (53 before the 2026-10 epoch).
+against the committed fixture (70 cases; 59 at the 2026-11-05 sweep, 53
+before the 2026-10 epoch).
 `scripts/gen_engine_web.py --full-catalog PATH` writes an every-bike fixture
 (fixed + adaptive, 1,082 runs) for the same harness. The harness **fails** on
 any of these:
@@ -285,8 +297,9 @@ Results:
   catalog runs (re-checked 2026-11-05 with the schema-5 wasm: 1,082/1,082 ok,
   worst |ΔET| 0, worst |Δtrap| 0, worst split 0, mean 6.9 ms/sim; schema 2 on
   2026-10-24: mean 15 ms/sim on a busier host).
-* The integrated state channels (t, x, v, rpm, gear, T_clutch, P_boost,
-  r_eff) are bit-identical everywhere. `T_tire` was too until schema 4; the
+* Through schema 5 the integrated state channels (t, x, v, rpm, gear,
+  T_clutch, P_boost, r_eff) were bit-identical everywhere (for schema 6 see
+  the note below). `T_tire` was too until schema 4; the
   round-2 tyre heat balance feeds force-type terms (rolling loss, slip
   power) into the thermal ODE, so on 25 of the 1,082 catalog runs the tyre
   temperature now carries the same 1-ULP noise (2026-11-05). The times are
@@ -304,6 +317,16 @@ Results:
   - The remaining risk: a discrete event (a gear-shift threshold, clutch lock)
     could in principle amplify a 1-ULP state difference. None occurred on the
     catalog, and the step-count / dt checks would catch one.
+* Schema 6 (2026-12-01, 70-case fixture and 1,074 every-bike runs): the
+  engine speed now depends on the tyre slip, a force-type quantity, so the
+  same 1-ULP noise reaches `rpm` (14 of the 70 fixture cases, 155 of the
+  1,074 catalog runs) and, through the torque curve, can reach the
+  trajectory. All 70 fixture cases still show zero time difference. On the
+  catalog, 1,073 of 1,074 times are identical; one run (Speed Triple 1200
+  RR, adaptive) differs in the last bit of `x` and `v` and by 3.6e-15 s in
+  ET, with a worst split difference of 1.7e-13 s. The harness tolerance is
+  1e-9 s. Sample counts, loop step counts and final `dt` match on every
+  run.
 * The SVML `exp` emulation is pure Rust (`f64::mul_add` → correctly rounded
   software FMA on wasm), so it is bit-exact in the browser too.
 
@@ -383,7 +406,7 @@ libm).
 - `--build-arg MOTOQUANT_NATIVE=0` produces a pure-Python image.
 - Verified 2026-10-24 by building and booting both variants. `/api/health`
   reports `engine: native` and `engine: python`
-  (`fallback_reason: unavailable`) respectively, and K5 = 10.0436 s from both.
+  (`fallback_reason: unavailable`) respectively, and K5 = 10.1687 s from both.
 
 The browser needs a *resolved* config. Today the fixtures carry them. The
 production path is a server route that returns
@@ -422,6 +445,13 @@ Schema history (the authoritative comments live next to `SCHEMA_VERSION` in
 - Schema 5, epoch round 3: `wheelie.margin` / `wheelie.margin_window_m`
   (`CategoryProfile.wheelie_margin`, held from rest to the 60-ft line; 1.0
   is a bit-identical no-op).
+- Schema 6, the 2026-12 physics core (`reports/physics_core_2026_12.md`):
+  `tire.slip_peak` / `slip_lin` / `slip_span` (the closed-form slip on the
+  Magic Formula rising branch) and `tire.relaxation_length_m`;
+  `wheelie.margin` is now `LAUNCH_WHEELIE_CONTROL` times the profile's
+  multiplier and is held while the launch clutch slips, so
+  `wheelie.margin_window_m` is gone. The engine speed is the road speed
+  times `1 + kappa`, and the launch clutch locks from above only.
 
 ## Limitations
 

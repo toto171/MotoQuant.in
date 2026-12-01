@@ -119,17 +119,22 @@ def test_new_models_simulate_to_plausible_times():
 
 
 def test_retuned_knobs_are_the_tuners_choice():
+    """The audit's retune still decides every knob it chose, except the two
+    launch fits the 2026-12 physics core retired (wheelie_margin, now the
+    neutral multiplier on one universal launch control, and
+    launch_rpm_factor; reports/physics_core_2026_12.md). The grip scales it
+    chose ship unchanged."""
     tune = json.loads(TUNE.read_text())
     not_shipped = set(tune["not_shipped"])
     assert not_shipped == {cp.CATEGORY_LITRE_SPORT_195P}
+    retired = {"wheelie_margin": 1.0, "launch_rpm_factor": None}
     for tag, rec in tune["clusters"].items():
         prof = cp.get_profile(tag)
         shipped = {k: getattr(prof, k) for k in KNOBS}
         if tag in not_shipped:
-            assert shipped != rec["theta"], tag
-            assert prof.wheelie_margin == 0.69 and prof.mu_peak_scale == 1.0
+            assert prof.wheelie_margin == 1.0 and prof.mu_peak_scale == 1.0
             continue
-        assert shipped == rec["theta"], tag
+        assert shipped == {**rec["theta"], **retired}, tag
 
 
 def test_published_accuracy_is_the_newest_and_improved():

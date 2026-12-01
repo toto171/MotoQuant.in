@@ -226,27 +226,27 @@ class TestReferenceBaselinesIntact(unittest.TestCase):
         r = motoquant.MotoQuantEngine(motoquant.gsxr1000_k5()).run()
         self.assertAlmostEqual(
             r.time_quarter,
-            10.04,
+            10.17,
             delta=0.05,
-            msg=f"K5 drifted: {r.time_quarter:.3f}s vs 10.04s target",
+            msg=f"K5 drifted: {r.time_quarter:.3f}s vs 10.17s target",
         )
 
     def test_r1_baseline(self):
         r = motoquant.MotoQuantEngine(motoquant.yzfr1_4c8()).run()
         self.assertAlmostEqual(
             r.time_quarter,
-            10.11,
+            10.21,
             delta=0.05,
-            msg=f"R1 drifted: {r.time_quarter:.3f}s vs 10.11s target",
+            msg=f"R1 drifted: {r.time_quarter:.3f}s vs 10.21s target",
         )
 
     def test_hayabusa_baseline(self):
         r = motoquant.MotoQuantEngine(motoquant.hayabusa_gen1()).run()
         self.assertAlmostEqual(
             r.time_quarter,
-            10.11,
+            10.18,
             delta=0.05,
-            msg=f"Hayabusa drifted: {r.time_quarter:.3f}s vs 10.11s target",
+            msg=f"Hayabusa drifted: {r.time_quarter:.3f}s vs 10.18s target",
         )
 
 

@@ -9,7 +9,7 @@ The three things that most often go wrong:
 1. **The pinned reference times must not move.** After any change to
    `motoquant/physics.py`, `motoquant/submodels/`, `defaults.py`,
    `category_profiles.py` or `scraper/importer.py`, run `make baselines`.
-   GSX-R 1000 K5 10.0436 s, YZF-R1 4C8 10.1092 s and Hayabusa Gen1 10.1100 s
+   GSX-R 1000 K5 10.1687 s, YZF-R1 4C8 10.2077 s and Hayabusa Gen1 10.1824 s
    are bit-identical or the change is a regression. Then run
    `make accuracy`: if simulated times moved, record the new accuracy with
    `make accuracy-update NOTE="..."` (CI fails otherwise).

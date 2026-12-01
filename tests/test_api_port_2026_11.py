@@ -229,11 +229,11 @@ class TestContractOnTheNewEngine(unittest.TestCase):
         _reset_limits()
 
     def test_preset_quick_sim_is_the_pinned_reference(self):
-        """Conditions plumbing must not move the pinned K5 (10.0436 s since the
+        """Conditions plumbing must not move the pinned K5 (10.1687 s since the
         rollout-timing epoch): no conditions sent means the preset's own."""
         r = client.post("/api/simulate/quick", json={"bike_preset": "gsxr1000_k5"})
         self.assertEqual(r.status_code, 200)
-        self.assertAlmostEqual(r.json()["et_quarter_s"], 10.0436, places=4)
+        self.assertAlmostEqual(r.json()["et_quarter_s"], 10.1687, places=4)
 
     def test_health_still_reports_the_engine(self):
         info = client.get("/api/health").json()
@@ -624,7 +624,7 @@ class TestPartsThatDoNotFitAreNotApplied(unittest.TestCase):
         )
         self.assertEqual(r.status_code, 200, r.text[:300])
         self._assert_skipped(r.json(), "preset")
-        self.assertAlmostEqual(r.json()["et_quarter_s"], 10.0436, places=4)
+        self.assertAlmostEqual(r.json()["et_quarter_s"], 10.1687, places=4)
 
     def test_parts_list_accepts_a_preset_and_agrees_with_the_sim_routes(self):
         """A preset stands for its catalog row on both sides: the parts list
@@ -669,7 +669,7 @@ class TestPartsThatDoNotFitAreNotApplied(unittest.TestCase):
         self.assertEqual(out["b"]["parts_skipped"], [])
         self.assertNotEqual(out["a"]["et_quarter_s"], out["b"]["et_quarter_s"])
         # 17/42 is the K5's stock gearing: fitting it changes nothing
-        self.assertAlmostEqual(out["a"]["et_quarter_s"], 10.0436, places=4)
+        self.assertAlmostEqual(out["a"]["et_quarter_s"], 10.1687, places=4)
 
     def test_compare_checks_each_build_against_its_own_bike(self):
         r = client.post(

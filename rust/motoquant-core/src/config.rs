@@ -31,8 +31,11 @@ use crate::error::SimError;
 /// from `rollout_m + distance` to `distance`); 5 = the epoch's round 3
 /// (`wheelie.margin` / `wheelie.margin_window_m`: the fraction of the wheelie
 /// ceiling the rider holds from rest to the 60-ft line —
-/// `CategoryProfile.wheelie_margin`, 1.0 = no-op).
-pub const SCHEMA_VERSION: u32 = 5;
+/// `CategoryProfile.wheelie_margin`, 1.0 = no-op); 6 = the 2026-12 physics
+/// core (`tire.slip_peak` / `slip_lin` / `slip_span`: the rear tyre's
+/// longitudinal slip curve, and `tire.relaxation_length_m`; `wheelie.margin` is the share of the ceiling held
+/// while the launch clutch slips and `wheelie.margin_window_m` is gone).
+pub const SCHEMA_VERSION: u32 = 6;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -199,6 +202,17 @@ pub struct Tire {
     pub heat_partition: f64,
     /// Convectively cooled tread-band area, m² (`TireModel.conv_area_m2`).
     pub conv_area_m2: f64,
+    /// Schema 6: slip ratio at the Magic Formula's peak force
+    /// (`TireModel.slip_peak`).
+    pub slip_peak: f64,
+    /// Schema 6: slip per unit of force utilisation at small slip, 1 / (B C)
+    /// (`TireModel.slip_lin`).
+    pub slip_lin: f64,
+    /// Schema 6: `slip_peak - slip_lin` (`TireModel.slip_span`).
+    pub slip_span: f64,
+    /// Schema 6: longitudinal relaxation length, m
+    /// (`constants.TYRE_RELAXATION_LENGTH_M`).
+    pub relaxation_length_m: f64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -252,11 +266,9 @@ pub struct Wheelie {
     pub counter_rotating: bool,
     pub wheelie_bar: bool,
     pub bar_length_mm: f64,
-    /// Schema 5: fraction of the ceiling held over the launch (1.0 = no-op)
+    /// Schema 6: share of the wheelie ceiling held while the launch clutch
+    /// slips (`MotoQuantEngine.launch_wheelie_margin`).
     pub margin: f64,
-    /// Schema 5: the launch window — the margin applies while x < this (m
-    /// from rest; the 60-ft line).
-    pub margin_window_m: f64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
