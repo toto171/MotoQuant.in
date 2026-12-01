@@ -146,10 +146,17 @@ def test_conflicting_label_and_wet_figure_is_rejected():
 # ── Kerb-only manufacturers: the 2026-12 audit's own defects ─────────────
 
 # (manufacturer, model, year_from, the old "dry" figure, published kerb)
-# from reports/data_audit_2026_12_01.md: 23 of its 25 mass fixes. The other
-# two are not kerb-as-dry and the reviewer does not claim them: the 2024
-# ZX-6R's 140 kg was an unsourced number below even the dry weight, and the
-# R3's 167 kg sits where a dry R3 would (the peer test cannot tell).
+# from reports/data_audit_2026_12_01.md: 20 of its 25 mass fixes. The other
+# five are not claimed: the 2024 ZX-6R's 140 kg was an unsourced number below
+# even the dry weight, and the R3's 167 kg sits where a dry R3 would (the
+# peer test cannot tell). The Vulcan S (226 kg), MT-03 (168 kg) and Z400
+# (167 kg) joined the R3 with kerb-weight batch 4: their peers' figures are
+# now sourced (Royal Enfield 650 cruisers at 240-243 kg; 350-450 cc Royal
+# Enfield, Yezdi and Hero roadsters at 178-191 kg), and each figure plus its
+# fluids lands within the peers' spread, so read as dry it fits as well as
+# read as kerb. Moving the line far enough to catch them (KERB_PRIOR_SHARE
+# 1.1) would also flag the 2017 Bonneville Bobber's 228 kg, a dry figure
+# from Triumph's press kit (reports/kerb_weights_2026_12.md, batch 4).
 AUDIT_KERB_AS_DRY = [
     ("Kawasaki", "Z 650", 2017, 187.0, 187.0),
     ("Kawasaki", "Ninja 1000 (Z1000SX)", 2011, 229.0, 228.0),
@@ -165,14 +172,11 @@ AUDIT_KERB_AS_DRY = [
     ("Honda", "CBR 250R", 2011, 160.0, 162.0),
     ("Yamaha", "YZF-R7", 2022, 188.0, 188.0),
     ("Yamaha", "XSR900", 2022, 193.0, 193.0),
-    ("Kawasaki", "Vulcan S", 2015, 226.0, 226.0),
     ("Suzuki", "SV650", 2016, 197.0, 197.0),
     ("Suzuki", "Katana", 2019, 215.0, 215.0),
-    ("Yamaha", "MT-03", 2020, 168.0, 168.0),
     ("Honda", "CB1100", 2013, 237.0, 245.0),
     ("Yamaha", "FJR1300", 2013, 289.0, 289.0),
     ("Kawasaki", "Versys 650", 2015, 216.0, 216.0),
-    ("Kawasaki", "Z400", 2019, 167.0, 165.0),
     ("Suzuki", "V-Strom 1050", 2020, 247.0, 247.0),
 ]
 

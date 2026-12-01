@@ -1,7 +1,7 @@
 {
  "about": "Intake-review findings on the curated catalog, pinned so a new one fails CI. Regenerate with `python scripts/check_intake_review.py --write-baseline`.",
  "counts": {
-  "dry-mass-from-kerb-only-oem": 45,
+  "dry-mass-from-kerb-only-oem": 17,
   "mass-off-peers": 4,
   "power-to-weight-high": 2
  },
@@ -12,34 +12,25 @@
   "Bajaj|Avenger Street 220|2015-2024": [
    "dry-mass-from-kerb-only-oem"
   ],
+  "Bajaj|Pulsar 125 Neon|2019-2024": [
+   "dry-mass-from-kerb-only-oem"
+  ],
   "Bajaj|Pulsar 150|2009-2023": [
+   "dry-mass-from-kerb-only-oem"
+  ],
+  "Bajaj|Pulsar 200|2007-2012": [
    "dry-mass-from-kerb-only-oem"
   ],
   "Bajaj|Pulsar NS250|2024-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
+  "Bajaj|Pulsar P125|2024-2026": [
+   "dry-mass-from-kerb-only-oem"
+  ],
   "Hero|Hunk 160R|2022-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
-  "Hero|Karizma XMR 210|2023-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
   "Hero|Karizma XMR 250|2024-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Hero|Mavrick 440|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Hero|Splendor Plus|2020-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Hero|XPulse 200T|2021-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Hero|Xpulse 200|2019-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Hero|Xpulse 210|2025-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
   "Hero|Xtreme 200S 4V|2023-2026": [
@@ -48,13 +39,10 @@
   "Honda|VFR800F Interceptor|2014-2021": [
    "mass-off-peers"
   ],
-  "Jawa|42 Bobber|2023-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
   "Jawa|Jawa 42|2018-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
-  "Jawa|Perak|2020-2026": [
+  "Kawasaki|Ninja 300|2013-2024": [
    "dry-mass-from-kerb-only-oem"
   ],
   "Kawasaki|Ninja H2 SX (2018-2023)|2018-2023": [
@@ -66,55 +54,7 @@
   "Kawasaki|Ninja ZX-25R (Indonesia)|2020-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
-  "Royal Enfield|Bear 650|2024-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Bullet 350|2023-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Bullet 500|2008-2020": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Classic 350 Halcyon|2024-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Classic 350|2021-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Classic 650|2025-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Continental GT 650|2018-2024": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Goan Classic 350|2024-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Guerrilla 450|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
   "Royal Enfield|Himalayan 411|2016-2023": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Himalayan 450|2024-2024": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Hunter 350|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Interceptor 650|2018-2024": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Meteor 350|2020-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Scram 411|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Shotgun 650|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Royal Enfield|Thunderbird 350|2012-2019": [
    "dry-mass-from-kerb-only-oem"
   ],
   "Suzuki|Hayabusa 25th Anniversary|2024-2024": [
@@ -126,37 +66,13 @@
   "Suzuki|Intruder 250|2018-2022": [
    "dry-mass-from-kerb-only-oem"
   ],
-  "Suzuki|V-Strom 800DE|2023-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
   "TVS|Apache RTR 165 RP|2024-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "TVS|Apache RTR 310|2024-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "TVS|NTorq 125 Race XP|2021-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "TVS|Ronin 225|2022-2025": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Triumph|Scrambler 400X|2023-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
   "Yamaha|MT-125|2020-2026": [
    "dry-mass-from-kerb-only-oem"
   ],
   "Yezdi|250 Classic|1978-1996": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Yezdi|Adventure|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Yezdi|Roadster|2022-2026": [
-   "dry-mass-from-kerb-only-oem"
-  ],
-  "Yezdi|Scrambler|2022-2026": [
    "dry-mass-from-kerb-only-oem"
   ]
  }

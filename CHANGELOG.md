@@ -9,6 +9,21 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — published kerb weights, batch 4 (2026-12-01)
+- 51 flagged bikes now carry the published kerb weight in `wet_mass_kg`,
+  quoted inline and re-read on the cited page by an independent checker (52
+  of 53 checked figures confirmed): 16 Royal Enfield, 2 Jawa, 3 Yezdi, 12
+  Hero, 8 TVS and 10 Suzuki, Honda, Triumph, Yamaha and Kawasaki bikes
+  (`reports/kerb_weights_2026_12.md`, batch 4).
+- Royal Enfield's "without fuel" kerb figures (Continental GT 650,
+  Interceptor 650, Meteor 350, Scram 411) get a full tank added at
+  0.74 kg/L. Largest corrections: Bear 650 252 → 214 kg, Splendor Plus
+  simulated 99 → 112 kg, Apache RTR 310 187 → 169 kg.
+- Weighted ET error 0.2426 → 0.2432 s, bias −0.048 s (single 300-500 and
+  entry 150-200 dips from lighter Royal Enfield 350s and Xpulse 200s that
+  were already simulated quick, accepted under the retune-after-real-data
+  decision). Surrogate v2.19.
+
 ### Changed — real gearing from manufacturer documents, batch 6 (2026-12-01)
 - Export-market audit of the 18 entries taken from Japanese spec sheets:
   nine match export manuals and now cite both documents; the CBR1000RR-R
