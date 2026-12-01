@@ -34,13 +34,6 @@
    "raw_mean_abs": 0.2081,
    "label": "Sport twins (600-1300cc)"
   },
-  "other": {
-   "n": 42,
-   "w_mean_abs": 0.3147,
-   "w_bias": -0.0537,
-   "raw_mean_abs": 0.3678,
-   "label": "Other"
-  },
   "litre-sport-195+": {
    "n": 28,
    "w_mean_abs": 0.1646,
@@ -55,6 +48,13 @@
    "raw_mean_abs": 1.3389,
    "label": "Singles (300-500cc)"
   },
+  "adventure": {
+   "n": 17,
+   "w_mean_abs": 0.5502,
+   "w_bias": -0.484,
+   "raw_mean_abs": 0.5221,
+   "label": "Adventure (700cc+)"
+  },
   "entry-200-300": {
    "n": 14,
    "w_mean_abs": 0.3118,
@@ -68,6 +68,20 @@
    "w_bias": -0.1702,
    "raw_mean_abs": 1.1537,
    "label": "Entry (150-200cc)"
+  },
+  "big-road-1100+": {
+   "n": 11,
+   "w_mean_abs": 0.2506,
+   "w_bias": 0.1956,
+   "raw_mean_abs": 0.2322,
+   "label": "Big-bore road (1100cc+)"
+  },
+  "cruiser-700-1300": {
+   "n": 9,
+   "w_mean_abs": 0.2679,
+   "w_bias": -0.0608,
+   "raw_mean_abs": 0.2874,
+   "label": "Cruiser (700-1300cc)"
   },
   "two-stroke": {
    "n": 9,
@@ -90,6 +104,13 @@
    "raw_mean_abs": 0.2912,
    "label": "Mid twins (500-700cc)"
   },
+  "touring": {
+   "n": 4,
+   "w_mean_abs": 0.1178,
+   "w_bias": -0.0112,
+   "raw_mean_abs": 0.124,
+   "label": "Touring"
+  },
   "cruiser-1300+": {
    "n": 4,
    "w_mean_abs": 0.183,
@@ -103,6 +124,13 @@
    "w_bias": -0.1945,
    "raw_mean_abs": 0.3352,
    "label": "Small-cc I4 screamers"
+  },
+  "commuter-sub150": {
+   "n": 1,
+   "w_mean_abs": 0.9339,
+   "w_bias": 0.9339,
+   "raw_mean_abs": 0.9339,
+   "label": "Commuter (under 150cc)"
   }
  },
  "bikes": [
@@ -270,8 +298,8 @@
    "abs_delta": 0.0072,
    "real_trap": 242,
    "sim_trap": 239.0,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "touring",
+   "cluster_label": "Touring",
    "source": "MCN 2006",
    "weight": 1.0,
    "quality": "instrumented"
@@ -389,8 +417,8 @@
    "abs_delta": 0.0144,
    "real_trap": 218.9,
    "sim_trap": 227.0,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Cycle World 1997",
    "weight": 0.7,
    "quality": "magazine"
@@ -440,8 +468,8 @@
    "abs_delta": 0.016,
    "real_trap": 207.2,
    "sim_trap": 204.1,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Cycle World 1985",
    "weight": 0.7,
    "quality": "magazine"
@@ -457,8 +485,8 @@
    "abs_delta": 0.0163,
    "real_trap": 184,
    "sim_trap": 187.0,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "FastestLaps/zeroto60 (11.56s @ 114.1mph, 0-60 3.61s)",
    "weight": 0.5,
    "quality": "aggregator"
@@ -508,8 +536,8 @@
    "abs_delta": 0.0197,
    "real_trap": 231.4,
    "sim_trap": 233.6,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Cycle World 2000",
    "weight": 0.7,
    "quality": "magazine"
@@ -610,8 +638,8 @@
    "abs_delta": 0.0249,
    "real_trap": 217,
    "sim_trap": 220.8,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Motorcycle Consumer News 2009 (stock instrumented)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -814,8 +842,8 @@
    "abs_delta": 0.041,
    "real_trap": 196.3,
    "sim_trap": 196.1,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "HDForums timeslip 2021",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
@@ -916,8 +944,8 @@
    "abs_delta": 0.049,
    "real_trap": 232,
    "sim_trap": 236.6,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "touring",
+   "cluster_label": "Touring",
    "source": "Cycle World 2018 (timing-strip, Best Open-Class Streetbike)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -950,8 +978,8 @@
    "abs_delta": 0.053,
    "real_trap": 0.0,
    "sim_trap": 183.5,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)",
    "weight": 0.7,
    "quality": "magazine"
@@ -1307,8 +1335,8 @@
    "abs_delta": 0.0819,
    "real_trap": 170,
    "sim_trap": 173.9,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "Dragy GPS 2021 (Sport mode, stock instrumented)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -1579,8 +1607,8 @@
    "abs_delta": 0.1072,
    "real_trap": 190,
    "sim_trap": 196.4,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "DERIVED (134hp boxer; ProfessCars-class, slightly slower than R1300GS)",
    "weight": 0.1,
    "quality": "derived"
@@ -1647,8 +1675,8 @@
    "abs_delta": 0.11,
    "real_trap": 195,
    "sim_trap": 210.9,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "DERIVED (ProfessCars est ~11.0s; 145hp boxer ADV, top ~120mph)",
    "weight": 0.1,
    "quality": "derived"
@@ -1732,8 +1760,8 @@
    "abs_delta": 0.1249,
    "real_trap": 225,
    "sim_trap": 219.2,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "MCN 2023 (Bruce Dunn instrumented, regular 10.3s standing quarters)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -1749,8 +1777,8 @@
    "abs_delta": 0.1259,
    "real_trap": 200,
    "sim_trap": 179.9,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "DERIVED (888 triple 94hp; MCN 0-60 ~3.5-3.7s; top 202 km/h)",
    "weight": 0.1,
    "quality": "derived"
@@ -1766,8 +1794,8 @@
    "abs_delta": 0.136,
    "real_trap": 177.6,
    "sim_trap": 179.1,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "Cycle World 2022",
    "weight": 0.7,
    "quality": "magazine"
@@ -2327,8 +2355,8 @@
    "abs_delta": 0.186,
    "real_trap": 248,
    "sim_trap": 237.4,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Sport Rider 2021",
    "weight": 0.7,
    "quality": "magazine"
@@ -2361,8 +2389,8 @@
    "abs_delta": 0.1898,
    "real_trap": 202,
    "sim_trap": 192.1,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
    "weight": 0.1,
    "quality": "derived"
@@ -2378,8 +2406,8 @@
    "abs_delta": 0.1909,
    "real_trap": 214.0,
    "sim_trap": 219.0,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "owner dragstrip video timeslip (The Cuban Rider)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
@@ -2497,8 +2525,8 @@
    "abs_delta": 0.2014,
    "real_trap": 0.0,
    "sim_trap": 200.3,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "touring",
+   "cluster_label": "Touring",
    "source": "Cycle World 2013 FJR1300A (magazine; no trap published)",
    "weight": 0.7,
    "quality": "magazine"
@@ -2514,8 +2542,8 @@
    "abs_delta": 0.2018,
    "real_trap": 223,
    "sim_trap": 224.8,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Motorcycle Consumer News 2008 (stock instrumented)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -2633,8 +2661,8 @@
    "abs_delta": 0.2086,
    "real_trap": 202.3,
    "sim_trap": 201.8,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Cycle World 2001",
    "weight": 0.7,
    "quality": "magazine"
@@ -2752,8 +2780,8 @@
    "abs_delta": 0.2335,
    "real_trap": 185,
    "sim_trap": 184.6,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "DERIVED (790 Duke 11.01 MotoStatz + ADV weight/aero ~+1s)",
    "weight": 0.1,
    "quality": "derived"
@@ -2820,8 +2848,8 @@
    "abs_delta": 0.2385,
    "real_trap": 190,
    "sim_trap": 203.3,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "touring",
+   "cluster_label": "Touring",
    "source": "MotoStatz 2026 (Dragy, stock instrumented)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -3228,8 +3256,8 @@
    "abs_delta": 0.3083,
    "real_trap": 193,
    "sim_trap": 205.6,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "MotoStatz (Dragy, stock instrumented FTR 1200 S)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -3245,8 +3273,8 @@
    "abs_delta": 0.3139,
    "real_trap": 230,
    "sim_trap": 241.4,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Cycle World 2022",
    "weight": 0.7,
    "quality": "magazine"
@@ -3313,8 +3341,8 @@
    "abs_delta": 0.3212,
    "real_trap": 248,
    "sim_trap": 232.8,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Sport Rider 2021",
    "weight": 0.7,
    "quality": "magazine"
@@ -3347,8 +3375,8 @@
    "abs_delta": 0.3293,
    "real_trap": 183.7,
    "sim_trap": 187.1,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "Rider Magazine 2/2009 (instrumented, Infineon dragstrip timed runs)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -3449,8 +3477,8 @@
    "abs_delta": 0.3628,
    "real_trap": 192.2,
    "sim_trap": 192.3,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "zeroto60times aggregator (BMW list)",
    "weight": 0.5,
    "quality": "unknown"
@@ -3483,8 +3511,8 @@
    "abs_delta": 0.3795,
    "real_trap": 173.9,
    "sim_trap": 180.3,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "FastestLaps",
    "weight": 0.5,
    "quality": "aggregator"
@@ -3687,8 +3715,8 @@
    "abs_delta": 0.432,
    "real_trap": 178,
    "sim_trap": 191.2,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "MotoStatz (Dragy, stock instrumented, 110.5 mph trap)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -3789,8 +3817,8 @@
    "abs_delta": 0.4601,
    "real_trap": 201,
    "sim_trap": 159.5,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "DERIVED (MotorBikeCatalog QM ~13.5s; 58hp 745 twin, top ~125mph)",
    "weight": 0.1,
    "quality": "derived"
@@ -3874,8 +3902,8 @@
    "abs_delta": 0.519,
    "real_trap": 185,
    "sim_trap": 182.5,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "Motorcycle Consumer-News stock QM test via Wikipedia VRSC (magazine)",
    "weight": 0.7,
    "quality": "magazine"
@@ -3908,8 +3936,8 @@
    "abs_delta": 0.5219,
    "real_trap": 211,
    "sim_trap": 219.7,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "MotoStatz (Dragy, stock instrumented, 131 mph trap)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -3959,8 +3987,8 @@
    "abs_delta": 0.564,
    "real_trap": 178,
    "sim_trap": 176.5,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -3976,8 +4004,8 @@
    "abs_delta": 0.5971,
    "real_trap": 211,
    "sim_trap": 221.6,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "MotoStatz (Dragy, Multistrada V4 1158 platform; RS lighter)",
    "weight": 0.5,
    "quality": "platform_substitution"
@@ -4061,8 +4089,8 @@
    "abs_delta": 0.6836,
    "real_trap": 193,
    "sim_trap": 181.9,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007 Bandit 1250S)",
    "weight": 1.0,
    "quality": "instrumented"
@@ -4146,8 +4174,8 @@
    "abs_delta": 0.9339,
    "real_trap": 90.1,
    "sim_trap": 99.9,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
    "source": "hondagrom.net owner drag-strip timeslip (stock)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
@@ -4214,8 +4242,8 @@
    "abs_delta": 0.9931,
    "real_trap": 0.0,
    "sim_trap": 188.4,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
    "source": "TopSpeed.com aggregator summary (no trap published)",
    "weight": 0.5,
    "quality": "unknown"
@@ -4231,8 +4259,8 @@
    "abs_delta": 1.0312,
    "real_trap": 166,
    "sim_trap": 182.8,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
@@ -4265,8 +4293,8 @@
    "abs_delta": 1.0634,
    "real_trap": 166,
    "sim_trap": 183.7,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
@@ -4401,8 +4429,8 @@
    "abs_delta": 1.515,
    "real_trap": 160,
    "sim_trap": 189.5,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "Versys 1000 platform (1043 I4, owner timeslip)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"
@@ -4418,8 +4446,8 @@
    "abs_delta": 1.5398,
    "real_trap": 160,
    "sim_trap": 190.0,
-   "cluster": "other",
-   "cluster_label": "Other",
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
    "source": "KawasakiVersysForum owner timeslip (12.96s @ 99.15 mph)",
    "weight": 0.3,
    "quality": "forum_or_timeslip"

@@ -41,6 +41,16 @@ CATEGORY_ENTRY_200_300 = "entry_200_300"
 CATEGORY_ENTRY_150_200 = "entry_150_200"
 CATEGORY_TWO_STROKE = "two_stroke"
 CATEGORY_CRUISER_1300P = "cruiser_1300p"
+# 2026-12 class split: "other" was a catch-all of four populations that
+# launch differently (its residuals ran from -1.5 s on ADV bikes to +0.7 s on
+# heavy road fours). Each now has its own tag; "other" keeps only what fits
+# none of them. Every new profile starts as an exact copy of "other"'s knobs,
+# so the split itself is bit-identical; the retune is a separate step.
+CATEGORY_ADVENTURE = "adventure"
+CATEGORY_TOURING = "touring"
+CATEGORY_CRUISER_700_1300 = "cruiser_700_1300"
+CATEGORY_BIG_ROAD_1100P = "big_road_1100p"
+CATEGORY_COMMUTER_SUB150 = "commuter_sub150"
 CATEGORY_OTHER = "other"
 CATEGORY_UNKNOWN = "unknown"  # fallback for pre-April-30 saved configs
 # Frozen reference profile (2026-10 physics epoch). The three hand-curated
@@ -66,6 +76,11 @@ ALL_CATEGORIES = (
     CATEGORY_ENTRY_150_200,
     CATEGORY_TWO_STROKE,
     CATEGORY_CRUISER_1300P,
+    CATEGORY_ADVENTURE,
+    CATEGORY_TOURING,
+    CATEGORY_CRUISER_700_1300,
+    CATEGORY_BIG_ROAD_1100P,
+    CATEGORY_COMMUTER_SUB150,
     CATEGORY_OTHER,
     CATEGORY_UNKNOWN,
     CATEGORY_REFERENCE_LITRE_195P,
@@ -747,6 +762,43 @@ _PROFILES: dict[str, CategoryProfile] = {
         parasitic_mult=1.0,
         notes="≥1300cc cruisers + muscle (VMAX 1700, Rocket 3).",
     ),
+    # ── 2026-12 split of "other" (see the tag constants) ───────────────
+    # Each starts as an exact copy of the "other" knobs below (grip 1.07,
+    # margin 0.73, the 2026-12 data-audit choice), so routing a bike here
+    # changes nothing until a class is retuned on its own rows.
+    CATEGORY_ADVENTURE: CategoryProfile(
+        name=CATEGORY_ADVENTURE,
+        mu_peak_scale=1.07,
+        wheelie_margin=0.73,
+        notes="Adventure bikes from 700 cc (Africa Twin, GS, Multistrada, V-Strom).",
+    ),
+    CATEGORY_TOURING: CategoryProfile(
+        name=CATEGORY_TOURING,
+        mu_peak_scale=1.07,
+        wheelie_margin=0.73,
+        notes="Touring and sport-touring under 1300 cc (FJR1300, ZZR1400, Tracer 9 GT).",
+    ),
+    CATEGORY_CRUISER_700_1300: CategoryProfile(
+        name=CATEGORY_CRUISER_700_1300,
+        mu_peak_scale=1.07,
+        wheelie_margin=0.73,
+        notes="Cruisers and muscle bikes 700-1300 cc (Scout, V-Rod, Rebel 1100, Diavel).",
+    ),
+    CATEGORY_BIG_ROAD_1100P: CategoryProfile(
+        name=CATEGORY_BIG_ROAD_1100P,
+        mu_peak_scale=1.07,
+        wheelie_margin=0.73,
+        notes=(
+            "Sport and naked bikes from 1100 cc under 195 hp, outside the "
+            "twin and cruiser classes (Hayabusa Gen3, B-King, ZX-12R, Bandit)."
+        ),
+    ),
+    CATEGORY_COMMUTER_SUB150: CategoryProfile(
+        name=CATEGORY_COMMUTER_SUB150,
+        mu_peak_scale=1.07,
+        wheelie_margin=0.73,
+        notes="Four-stroke commuters and small sport bikes under 150 cc.",
+    ),
     CATEGORY_OTHER: CategoryProfile(
         name=CATEGORY_OTHER,
         # July 13, 2026 epoch recalibration: the iterated weight-
@@ -806,7 +858,7 @@ _PROFILES: dict[str, CategoryProfile] = {
         max_engine_decel_rads2=0.0,
         launch_floor_factor=0.0,
         parasitic_mult=1.0,
-        notes="Catch-all: ADV, touring, scooter, unknown.",
+        notes="Catch-all for bikes that fit no class (since the 2026-12 split).",
     ),
     CATEGORY_REFERENCE_LITRE_195P: CategoryProfile(
         name=CATEGORY_REFERENCE_LITRE_195P,
@@ -964,6 +1016,23 @@ def derive_category_tag(
         if 150 <= cc < 200:
             return CATEGORY_ENTRY_150_200
 
+    # ── 2026-12 class split of the old "other" catch-all ──────────────
+    # Only bikes that reached this point (and so were "other") are routed
+    # below; every branch above is unchanged. Order matters only where a
+    # bike could match twice: sub-150 cc first (a 125 cc "adventure" or
+    # "cruiser" is a commuter engine), then by category, then the big road
+    # bikes that remain.
+    if cc and cc < 150:
+        return CATEGORY_COMMUTER_SUB150
+    if cat == "adventure":
+        return CATEGORY_ADVENTURE
+    if cat in ("touring", "sport_touring"):
+        return CATEGORY_TOURING
+    if cat in ("cruiser", "muscle"):
+        return CATEGORY_CRUISER_700_1300
+    if cat in ("sport", "naked") and cc and cc >= 1100:
+        return CATEGORY_BIG_ROAD_1100P
+
     return CATEGORY_OTHER
 
 
@@ -981,6 +1050,11 @@ __all__ = [
     "CATEGORY_ENTRY_150_200",
     "CATEGORY_TWO_STROKE",
     "CATEGORY_CRUISER_1300P",
+    "CATEGORY_ADVENTURE",
+    "CATEGORY_TOURING",
+    "CATEGORY_CRUISER_700_1300",
+    "CATEGORY_BIG_ROAD_1100P",
+    "CATEGORY_COMMUTER_SUB150",
     "CATEGORY_OTHER",
     "CATEGORY_UNKNOWN",
     "CATEGORY_REFERENCE_LITRE_195P",

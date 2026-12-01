@@ -678,7 +678,7 @@ export default function AccuracyExplorer({ data }) {
       <Section
         kicker="By segment"
         title={<>Litre classes are <span className="text-accent">tight</span>; small bikes are the weakest</>}
-        sub="Weighted mean absolute error for each of the 12 clusters, which group bikes by cylinder layout as well as size (twins, singles and small-cc I4s are kept apart from same-displacement I4s). The litre and 500–700cc mid-twin clusters (the ones with the most instrumented timeslips) sit under 0.20s, and sport twins sit just above it. The wide clusters are the small-cc and two-stroke bikes: their benchmarks are mostly DERIVED estimates, and small bikes are also where the model is weakest."
+        sub="Weighted mean absolute error for each of the 16 clusters, which group bikes by cylinder layout as well as size (twins, singles and small-cc I4s are kept apart from same-displacement I4s). The litre and 500–700cc mid-twin clusters (the ones with the most instrumented timeslips) sit under 0.20s, and sport twins sit just above it. The wide clusters are the small-cc and two-stroke bikes: their benchmarks are mostly DERIVED estimates, and small bikes are also where the model is weakest."
       >
         <ClusterBreakdown clusters={clusters} />
       </Section>
