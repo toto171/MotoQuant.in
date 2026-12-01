@@ -21,8 +21,9 @@
 Numbers: `make native-parity` (full sweep, 2026-11-05:
 `reports/native_parity_2026-11-05.json`; host x86_64, Python 3.13.16, NumPy
 2.4.6, `exp_impl=svml_ha`, `exact=True`) and `node web/scripts/engine-parity.mjs`
-(`make wasm`). Earlier sweeps are kept as `reports/native_parity_2026-10-23.json`
-… `_2026-11-03.json`. Speed on that host (serial bench, 23 bikes): Python
+(`make wasm`). The other sweeps are kept as `reports/native_parity_2026-10-23.json`
+and `reports/native_parity_2026-11-10.json` (the newest: 1,938/1,938 cases, no
+failures, worst ΔET 0). Speed on that host (serial bench, 23 bikes): Python
 332 ms/sim fixed dt vs native 7.9 ms end to end / 4.6 ms in Rust (42× / 72×);
 adaptive 226 vs 5.6 / 3.0 ms.
 
