@@ -9,6 +9,23 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical throughout; the December data audit moves catalog bikes'
 simulated times.
 
+### Changed — real gearing from manufacturer documents, batch 8 (2026-12-01)
+- 20 more bikes in `motoquant/scraper/sourced_gearing.py`, each figure
+  re-read on its cited page by an independent checker: BMW R nineT and
+  S1000XR (2020); Ducati 959 and 1299 Panigale; Honda CBR600RR (2007, with
+  American Honda's 42T rear for the US bike); Indian FTR 1200 S; Kawasaki
+  Vulcan S, Ninja 1000 (2011) and Ninja ZX-10R (2011); Suzuki GSX-R600
+  (2006) and GSX-R1000 (2003 and 2017); Triumph Street Triple 765 RS,
+  Speed Triple 1050 and Tiger 900 Rally; Yamaha YZF-R6 (2008); Aprilia RSV4
+  (2009 and 2021) and RS250; Hyosung GT650R. The 2017 GSX-R1000 takes its
+  gear set from the Japanese sheet, with primary and final confirmed on
+  Suzuki's export page.
+- The Xtreme 160R entry no longer cites "Hunk 160R manuals": that bike was
+  never found. Its figures come from the Xtreme 160R owner's manual alone.
+- Weighted ET error 0.2428 → 0.2434 s, bias −0.051 s (litre-sport-195+ dip
+  from the two RSV4s, now quicker on Aprilia's documented gearing, accepted
+  under the owner's apply-now decision). Surrogate v2.23.
+
 ### Removed — catalog entries with no real bike behind them (2026-12-01)
 - Six entries the kerb-weight work could not source, removed on the
   owner's decision: Suzuki Intruder 250 (2018-2022), TVS Apache RTR 200
