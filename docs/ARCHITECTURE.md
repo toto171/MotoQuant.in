@@ -118,7 +118,7 @@ flowchart TD
 | `motoquant/defaults.py` | The 3 pinned reference bikes + synthetic curves | `gsxr1000_k5()` |
 | `motoquant/category_profiles.py` | Per-cluster physics knobs + `derive_category_tag()` | `CategoryProfile` |
 | `motoquant/constants.py` | Physical constants, unit conversions | top of file |
-| `motoquant/scraper/` | Catalog data (`known_bikes*.py`), `importer.py`, `gear_ratios.py`, `dyno_curves.py`, `validator.py` | `importer.spec_to_bike_config()` |
+| `motoquant/scraper/` | Catalog data (`known_bikes*.py`), `importer.py`, `gear_ratios.py`, `dyno_curves.py`, `validator.py`, `intake_review.py` (automated data reviewer) | `importer.spec_to_bike_config()` |
 | `motoquant/database/` | Schema, seed, repos, `bridge.py`, `connection.py` | `connection.py`, then `bike_repo.py` |
 | `motoquant/database/seed_catalogs/` | Modular parts/tire/fitment seed data | `__init__` of the subpackage |
 | `motoquant/calibration/` | Import real run data (Dragy GPS, dyno CSV, ECU logs), overlay vs sim, auto-calibrate | `dragy.py`, then `overlay.py` |
@@ -149,7 +149,7 @@ flowchart TD
 
 | Goal | Files to touch | Don't forget |
 |---|---|---|
-| Add a bike | `scraper/known_bikes*.py`, then `scripts/reseed_configs_from_specs.py` | run `scripts/audit_headline_stats.py`; validator must pass |
+| Add a bike | `scraper/known_bikes*.py`, then `scripts/reseed_configs_from_specs.py` | run `scripts/audit_headline_stats.py`; validator must pass; `make intake-review` must show no new finding |
 | Tune physics accuracy | `category_profiles.py` (per-cluster knobs) or `submodels/` | **must not** move K5/R1/Hayabusa baselines; regenerate the surrogate |
 | Add an API route | `api.py` | add a test in `tests/test_api.py`; for slow work use `jobs.py` |
 | Add a part / tire | `database/seed_catalogs/`, then reseed | tighten fitment rules; `tests/test_catalog_integration.py` guards leaks |

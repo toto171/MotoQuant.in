@@ -244,3 +244,18 @@ isn't available right now" for any place that is not a known track
 a request carries altitude, temperature, humidity and pressure. Do not move the
 fetch back to the server, and keep the two lookups in step.
 `tests/test_browser_weather_2026_11_11.py` fails if those paths call out.
+
+### T28: A kerb weight filed as dry mass looks perfectly plausible
+Sources call the same number dry, wet, kerb, curb or "ready to ride", and
+Japanese (from about 2009), Triumph (from 2016) and Indian manufacturers
+publish only a kerb mass. Copied without its label into `dry_mass_kg`, it
+makes the simulator add fuel, oil and coolant a second time: 25 catalog bikes
+ran 10–25 kg heavy until the 2026-12 data audit, and a database patch kept
+writing a stale mass back after the specs were fixed. No bounds check can
+see it, because a kerb weight is a plausible dry weight. Put a kerb figure
+in `wet_mass_kg`; when a primary source really gives a dry figure for one
+of those makes, record its label as `raw_data={"dry_mass_label": "..."}`.
+`scripts/check_intake_review.py` (`make intake-review`, in CI) reviews every
+curated bike and fails on a new finding, and
+`tests/test_intake_review.py::test_shipped_database_carries_the_mass_its_spec_derives`
+fails when the shipped database's mass drifts from what the spec derives.
