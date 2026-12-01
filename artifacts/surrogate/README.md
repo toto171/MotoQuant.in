@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.8, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_8.npz` | v2.8 training dataset (9,035 rows × 26 features) | 650 KB |
+| `surrogate_numpy.npz` | **v2.9, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_9.npz` | v2.9 training dataset (9,152 rows × 26 features) | 647 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,28 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.9 (December 1, 2026)
+
+Regen trigger: the 2026-12 data audit (reports/data_audit_2026_12_01.md):
+25 kerb weights moved out of `dry_mass_kg`, the importer's wet-to-dry
+conversion, Hayabusa and Panigale V4 spec fixes, nine new 2025-2026 models
+(543 bikes) and the re-run round-3 tuner's sport-twin / other / cruiser
+knobs. Same recipe as v2.8: 543 bikes → 9,152 tasks, cluster-stratified
+(148 perturbation bases, 25 held-out evaluation bikes); 9,152/9,152 valid
+rows (518 stock, 25 stock evaluation, 25 modified evaluation, 8,584
+perturbations); hidden 128,64, 600 epochs, 3 restarts. Labels simulated
+with the Rust core, 18 s for all sims.
+
+| Metric (ET) | v2.8 | v2.9 |
+|---|---|---|
+| Holdout MAE | 76.6 ms (n=1,347) | 71.0 ms (n=1,365) |
+| Holdout RMSE | 117.1 ms | 109.7 ms |
+| Holdout R² | 0.9985 | 0.9987 |
+| Trap MAE | 0.96 km/h | 1.01 km/h |
+
+Reference sanity (surrogate − physics): K5 +0.025 / R1 −0.010 / Hayabusa
+−0.055 s.
 
 ## v2.8 (November 10, 2026)
 

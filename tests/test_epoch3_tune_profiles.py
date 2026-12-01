@@ -48,16 +48,20 @@ ROUND3_KNOBS = {
     # test_litre195_accepted_mass_inversions_stay_small).
     cp.CATEGORY_LITRE_SPORT_195P: {"wheelie_margin": 0.69},
     cp.CATEGORY_LITRE_SPORT_600_1000: {"wheelie_margin": 0.72},
-    # gate-constrained 'margin+lr'
+    # gate-constrained 'margin+lr' (2026-12 data audit retune; round 3 was
+    # clutch dump 0.50 / margin 0.75; reports/tune_2026_12_01.json)
     cp.CATEGORY_SPORT_TWIN_600_1300: {
-        "launch_rpm_factor": 0.50,
-        "wheelie_margin": 0.75,
+        "launch_rpm_factor": 0.475,
+        "wheelie_margin": 0.74,
     },
-    # gate-constrained (rider-mass probe) margin
-    cp.CATEGORY_OTHER: {"wheelie_margin": 0.66},
+    # gate-constrained grip + margin (2026-12 data audit retune; round 3 was
+    # margin 0.66 at rated rubber)
+    cp.CATEGORY_OTHER: {"mu_peak_scale": 1.07, "wheelie_margin": 0.73},
     cp.CATEGORY_TWO_STROKE: {"wheelie_margin": 0.66},
     cp.CATEGORY_REFERENCE_LITRE_195P: {"wheelie_margin": 0.72},
-    cp.CATEGORY_CRUISER_1300P: {},
+    # thin cluster: the donor 'other' knobs, taken in the 2026-12 data audit
+    # because they improve the cluster's own rows (0.220 -> 0.183 s)
+    cp.CATEGORY_CRUISER_1300P: {"mu_peak_scale": 1.07, "wheelie_margin": 0.73},
     cp.CATEGORY_MID_TWIN_500_700: {},
     cp.CATEGORY_SMALL_I4_SCREAMER: {},
     cp.CATEGORY_SINGLE_300_500: {},

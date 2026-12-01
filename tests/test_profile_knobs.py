@@ -100,22 +100,25 @@ def test_default_knob_values_are_bit_identical():
 # below.
 ACTIVE_MU_OVERRIDES: dict[str, float] = {}
 
-ACTIVE_MU_SCALES: dict[str, float] = {}
+# 2026-12 data audit retune (reports/tune_2026_12_01.json): 'other' takes
+# the gate-constrained grip + margin set, cruiser_1300p its donor's knobs.
+ACTIVE_MU_SCALES: dict[str, float] = {"other": 1.07, "cruiser_1300p": 1.07}
 
 # Round-3 launch knobs. litre_sport_195p 0.69 = the CV choice shipped by
 # OWNER DECISION 2026-11-05 ('alt_litre195_margin') over the gate escape.
 ACTIVE_WHEELIE_MARGINS = {
     "litre_sport_195p": 0.69,
     "litre_sport_600_1000": 0.72,
-    "sport_twin_600_1300": 0.75,
+    "sport_twin_600_1300": 0.74,  # 2026-12 data audit (round 3: 0.75)
     "two_stroke": 0.66,
-    "other": 0.66,
+    "other": 0.73,  # 2026-12 data audit (round 3: 0.66)
+    "cruiser_1300p": 0.73,  # 2026-12 data audit (donor 'other')
     "reference_litre_195p": 0.72,
 }
 
 ACTIVE_LAUNCH_RPM_FACTORS = {
     # gate-constrained 'margin+lr' choice (1199 Panigale mass inversion)
-    "sport_twin_600_1300": 0.50,
+    "sport_twin_600_1300": 0.475,  # 2026-12 data audit (round 3: 0.50)
 }
 
 # July 17, 2026: the LIVE CategoryProfile knob inventory, pinned as an exact

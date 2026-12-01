@@ -6,7 +6,7 @@
 import StructuredData, { SITE_URL, OG_IMAGE } from '../StructuredData';
 
 const TITLE =
-  'Quarter-mile calculator for 534 motorcycles';
+  'Quarter-mile calculator for 543 motorcycles';
 const DESCRIPTION =
   'Pick your bike, rider weight and drag strip to get the quarter-mile time, finish-line speed and 60 ft split. Free, in your browser, no sign-up.';
 
@@ -126,7 +126,7 @@ function webApplicationSchema() {
       priceCurrency: 'INR',
     },
     featureList: [
-      '534 motorcycles in the catalog',
+      '543 motorcycles in the catalog',
       '20 drag strip venues with seasonal weather',
       'ET, trap speed and splits in under 1 second',
       'Dragy GPS import for calibration',

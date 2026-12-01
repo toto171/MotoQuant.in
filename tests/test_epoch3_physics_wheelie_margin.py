@@ -91,7 +91,16 @@ def _spec(key: str):
     raise LookupError(key)
 
 
-def _cfg(key: str):
+#: Catalog data the round-2 goldens were recorded with, where a later
+#: sourced data fix changed it. The 2026-12 data audit moved the 2017 R6's
+#: 190 kg from dry_mass_kg (where it double-counted fluids) to wet_mass_kg;
+#: the golden is a physics code-path check, so it keeps the round-2 input.
+R2_SPEC_DATA = {
+    "Yamaha|YZF-R6|2017": {"dry_mass_kg": 190.0, "wet_mass_kg": None},
+}
+
+
+def _cfg(key: str, round2_data: bool = False):
     refs = {
         "gsxr1000_k5": gsxr1000_k5,
         "yzfr1_4c8": yzfr1_4c8,
@@ -99,7 +108,10 @@ def _cfg(key: str):
     }
     if key in refs:
         return refs[key]()
-    return spec_to_bike_config(_spec(key))
+    spec = _spec(key)
+    if round2_data and key in R2_SPEC_DATA:
+        spec = dataclasses.replace(spec, **R2_SPEC_DATA[key])
+    return spec_to_bike_config(spec)
 
 
 def _engine(cfg, cls=MotoQuantEngine, **knobs):
@@ -125,7 +137,7 @@ def _engine(cfg, cls=MotoQuantEngine, **knobs):
 
 @pytest.mark.parametrize("key", sorted(R2_GOLDEN))
 def test_margin_one_is_bit_identical_to_round2(key):
-    cfg = _cfg(key)
+    cfg = _cfg(key, round2_data=True)
     knobs = R2_PROFILE_KNOBS.get(MotoQuantEngine(cfg)._profile.name)
     assert knobs is not None, key
     r = _engine(cfg, **_COMMON_NEUTRAL, **knobs, wheelie_margin=1.0).run()

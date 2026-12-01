@@ -230,7 +230,10 @@ SUZUKI_HAYABUSA_GEN3 = spec_from_dict(
         "stroke_mm": 65.0,
         "compression_ratio": 12.5,
         "cylinders": 4,
-        "peak_power_hp": 190.0,
+        # 2026-12 data audit: Suzuki rates the Gen3 at 140 kW @ 9,700 rpm
+        # (globalsuzuki.com/globalnews/2021/0205a.html) = 187.7 hp; "190"
+        # is the PS figure.
+        "peak_power_hp": 187.7,
         "peak_power_rpm": 9700,
         "peak_torque_nm": 150.0,
         "peak_torque_rpm": 7000,
@@ -248,7 +251,10 @@ SUZUKI_HAYABUSA_GEN3 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 264.0,
+        # 2026-12 data audit: the 264.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Suzuki "Curb weight 264kg" (globalsuzuki.com/globalnews/2021/0205a.html).
+        "wet_mass_kg": 264.0,
         "wheelbase_mm": 1480.0,  # includes IMU/ABS
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -290,7 +296,10 @@ YAMAHA_R1_2015 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 199.0,
+        # 2026-12 data audit: the 199.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Yamaha 199 kg wet (motorcycle.com 2015 YZF-R1 specs: "Wet Weight 439 lb / 199.1 kg").
+        "wet_mass_kg": 199.0,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1206,7 +1215,10 @@ YAMAHA_R6_2017 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 190.0,
+        # 2026-12 data audit: the 190.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Yamaha 190 kg wet (moto-data.net yzf-600-r6-2017: "Wet Weight 190 kg").
+        "wet_mass_kg": 190.0,
         "wheelbase_mm": 1375.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -3608,7 +3620,10 @@ YAMAHA_R15_V4_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 48,
         "chain_pitch": "428",
-        "dry_mass_kg": 142.0,
+        # 2026-12 data audit: the 142.0 kg previously stored as dry mass is a
+        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # Yamaha India 141 kg kerb (autocarindia.com yzf-r15-v4 specifications: "Kerb Weight 141 kg").
+        "wet_mass_kg": 141.0,
         "wheelbase_mm": 1325.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "140/70R17",
@@ -3652,7 +3667,10 @@ YAMAHA_MT15_V2_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 52,
         "chain_pitch": "428",
-        "dry_mass_kg": 142.0,
+        # 2026-12 data audit: the 142.0 kg previously stored as dry mass is a
+        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # Yamaha India 141 kg kerb (autocarindia.com mt-15-v2 specifications: "Kerb Weight 141 kg").
+        "wet_mass_kg": 141.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "140/70R17",
@@ -3734,7 +3752,10 @@ HONDA_CBR250R_2011 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 160.0,
+        # 2026-12 data audit: the 160.0 kg previously stored as dry mass is a
+        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # Honda US 2013 CBR250R: "Curb Weight 357 pounds" (161.9 kg, full tank; totalmotorcycle.com spec block).
+        "wet_mass_kg": 162.0,
         "wheelbase_mm": 1335.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "140/60R17",
@@ -3952,7 +3973,10 @@ KAWASAKI_Z650_2017 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 187.0,
+        # 2026-12 data audit: the 187.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Kawasaki 187 kg wet (motorcycle.com 2017 Z650 ABS specs: "Wet Weight 412.3 lb / 187 kg").
+        "wet_mass_kg": 187.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -4182,7 +4206,10 @@ YAMAHA_R7_2022 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 188.0,
+        # 2026-12 data audit: the 188.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Yamaha 188 kg wet (motorcyclespecs.co.za yamaha_r7_22: "Wet Weight 188 kg").
+        "wet_mass_kg": 188.0,
         "wheelbase_mm": 1395.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -4217,7 +4244,10 @@ YAMAHA_XSR900_2022 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "525",
-        "dry_mass_kg": 193.0,
+        # 2026-12 data audit: the 193.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Yamaha 193 kg wet (moto-data.net xsr-900-2022: "Wet Weight 193 kg").
+        "wet_mass_kg": 193.0,
         "wheelbase_mm": 1495.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -4488,7 +4518,10 @@ KAWASAKI_VULCAN_S_2015 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 226.0,
+        # 2026-12 data audit: the 226.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Kawasaki US Vulcan S ABS spec sheet: "Curb Weight 498.3 lb" (226.0 kg, full tank).
+        "wet_mass_kg": 226.0,
         "wheelbase_mm": 1575.0,
         "front_tire_size": "120/70R18",
         "rear_tire_size": "160/60R17",
@@ -4525,7 +4558,10 @@ SUZUKI_SV650_2016 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 46,
         "chain_pitch": "525",
-        "dry_mass_kg": 197.0,
+        # 2026-12 data audit: the 197.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Suzuki 197 kg curb ABS / 195 kg non-ABS (suzukicycles.org SV650 2017-on spec).
+        "wet_mass_kg": 197.0,
         "wheelbase_mm": 1450.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -4602,7 +4638,10 @@ SUZUKI_KATANA_2019 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 44,
         "chain_pitch": "525",
-        "dry_mass_kg": 215.0,
+        # 2026-12 data audit: the 215.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Suzuki 215 kg curb (cyclechaos Suzuki Katana 2019+: "Curb (wet) weight 215 kg").
+        "wet_mass_kg": 215.0,
         "wheelbase_mm": 1460.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -5755,7 +5794,10 @@ YAMAHA_R3_2015 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 167.0,
+        # 2026-12 data audit: the 167.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Yamaha 167 kg wet (moto-data.net yzf-r3-2015: "Wet Weight 167 kg").
+        "wet_mass_kg": 167.0,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "140/70-17",
@@ -5790,7 +5832,10 @@ YAMAHA_MT03_2020 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 168.0,
+        # 2026-12 data audit: the 168.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Yamaha 168 kg kerb with ABS (1000ps.com model 2250 MT-03 2020: "Kerb Weight (with ABS) 168 kg").
+        "wet_mass_kg": 168.0,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "140/70-17",
@@ -7607,7 +7652,11 @@ HONDA_CB1100_2013 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 42,
         "chain_pitch": "530",
-        "dry_mass_kg": 237.0,  # 248 was Honda curb weight; dry ~237
+        # 2026-12 data audit: the 237.0 kg previously stored as dry mass was an
+        # estimate (Honda's kerb weight less 11 kg), which the importer's
+        # fluid model then put ~10 kg above kerb. Published kerb weight:
+        # Honda US 2013 CB1100 spec release: "Curb Weight 540 pounds" (244.9 kg, full tank).
+        "wet_mass_kg": 245.0,
         "wheelbase_mm": 1490.0,
         "front_tire_size": "110/80R18",
         "rear_tire_size": "140/70R18",
@@ -7791,7 +7840,10 @@ YAMAHA_FJR1300_2013 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "shaft",
         "final_drive": "shaft",
-        "dry_mass_kg": 289.0,
+        # 2026-12 data audit: the 289.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Yamaha EU FJR1300A factsheet: "Wet weight (including full oil and fuel tank) 289 kg".
+        "wet_mass_kg": 289.0,
         "wheelbase_mm": 1545.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -8016,7 +8068,10 @@ KAWASAKI_VERSYS_650_2015 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 216.0,
+        # 2026-12 data audit: the 216.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Kawasaki 216 kg wet (motorcycle.com 2015 Versys 650 ABS specs: "Wet Weight 476.3 lb / 216 kg").
+        "wet_mass_kg": 216.0,
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -8086,7 +8141,10 @@ KAWASAKI_NINJA_1000_2011 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "525",
-        "dry_mass_kg": 229.0,
+        # 2026-12 data audit: the 229.0 kg previously stored as dry mass is a
+        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # Kawasaki 228 kg wet, 231 kg ABS (moto-data.net ninja-1000-2011).
+        "wet_mass_kg": 228.0,
         "wheelbase_mm": 1440.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -8156,7 +8214,10 @@ KAWASAKI_Z400_2019 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 167.0,
+        # 2026-12 data audit: the 167.0 kg previously stored as dry mass is a
+        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # Kawasaki US Z400 ABS spec sheet: "Curb Weight 363.8 lb" (165.0 kg, full tank).
+        "wet_mass_kg": 165.0,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -8227,7 +8288,10 @@ SUZUKI_VSTROM_650_2012 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 47,
         "chain_pitch": "525",
-        "dry_mass_kg": 214.0,
+        # 2026-12 data audit: the 214.0 kg previously stored as dry mass is a
+        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # Suzuki 220 kg kerb with ABS (1000ps.com V-Strom 650 2012: "Kerb Weight (with ABS) 220 kg").
+        "wet_mass_kg": 220.0,
         "wheelbase_mm": 1555.0,
         "front_tire_size": "110/80R19",
         "rear_tire_size": "150/70R17",
@@ -8262,7 +8326,10 @@ SUZUKI_VSTROM_1050_2020 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 41,
         "chain_pitch": "525",
-        "dry_mass_kg": 247.0,
+        # 2026-12 data audit: the 247.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Suzuki "Curb Weight 247 kg" (suzukicycles.org V-Strom 1050XT 2020-2022).
+        "wet_mass_kg": 247.0,
         "wheelbase_mm": 1555.0,
         "front_tire_size": "110/80R19",
         "rear_tire_size": "150/70R17",
@@ -10964,7 +11031,7 @@ HONDA_CBR1000RR_R_FIREBLADE_SP_2024 = spec_from_dict(
         "chain_pitch": "530",
         # EPOCH 2026-11-10: 201 kg is Honda's published KERB figure; it was stored
         # as dry mass (double-counting fluids). Recorded as wet; the importer
-        # derives dry = wet - 25.
+        # derives dry = wet less its fluid payload.
         "wet_mass_kg": 201.0,
         "wheelbase_mm": 1455.0,  # Honda UK 2024 SP specification (was 1405)
         "front_tire_size": "120/70ZR17",
@@ -10975,12 +11042,25 @@ HONDA_CBR1000RR_R_FIREBLADE_SP_2024 = spec_from_dict(
     source_name="spec_sheet",
 )
 
+# ── Ducati Panigale V4 (2025-2026, sixth generation) ────────────────────────
+# 2026-12 data audit: every drivetrain and mass value below was re-checked
+# against the published spec; the previous entry carried unsourced gearing
+# (17/42, a cassette that is not Ducati's), a 198 kg "dry" mass, a 1408 mm
+# wheelbase and a 190/50 rear tyre, none of which match the 2025 bike.
+# Sources:
+#   - motorcyclespecs.co.za "Ducati Panigale V4 / V4S 2025": 1103 cc, 81 x
+#     53.5 mm, 14.0:1, 158.9 kW (216 hp) @ 13,500 rpm, 120.9 Nm @ 11,250 rpm;
+#     gearbox 36/15, 34/17, 33/19, 32/21, 30/22, 27/22; primary 1.80:1;
+#     520 chain F16 / R41; wheelbase 1485 mm; 120/70 ZR17 / 200/60 ZR17;
+#     "Curb weight without fuel" 191 kg (V4) / 187 kg (V4 S)
+#   - Cycle News "2025 Ducati Panigale V4 and V4 S First Look and Specs"
+#     (Jul 2024): same weights, 17-litre aluminium tank, 216 hp (209 hp US)
 DUCATI_PANIGALE_V4_2025 = spec_from_dict(
     {
         "manufacturer": "Ducati",
         "model_name": "Panigale V4",
         "year_from": 2025,
-        "year_to": 2025,
+        "year_to": 2026,
         "category": "sport",
         "displacement_cc": 1103,
         "bore_mm": 81.0,
@@ -10988,21 +11068,25 @@ DUCATI_PANIGALE_V4_2025 = spec_from_dict(
         "compression_ratio": 14.0,
         "cylinders": 4,
         "peak_power_hp": 216.0,
-        "peak_power_rpm": 13750,
-        "peak_torque_nm": 120.0,
+        "peak_power_rpm": 13500,
+        "peak_torque_nm": 120.9,
         "peak_torque_rpm": 11250,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        "gear_ratios": [2.388, 1.882, 1.500, 1.263, 1.105, 0.973],
-        "front_sprocket": 17,
-        "rear_sprocket": 42,
-        "chain_pitch": "525",
-        "dry_mass_kg": 198.0,
-        "wheelbase_mm": 1408.0,
+        # 36/15, 34/17, 33/19, 32/21, 30/22, 27/22
+        "gear_ratios": [2.4, 2.0, 1.737, 1.524, 1.364, 1.227],
+        "primary_ratio": 1.8,
+        "front_sprocket": 16,
+        "rear_sprocket": 41,
+        "chain_pitch": "520",
+        # Base V4: 191 kg without fuel + 17 L x 0.74 kg/L = 203.6 kg kerb.
+        "wet_mass_kg": 203.6,
+        "fuel_capacity_l": 17.0,
+        "wheelbase_mm": 1485.0,
         "front_tire_size": "120/70ZR17",
-        "rear_tire_size": "190/50ZR17",
+        "rear_tire_size": "200/60ZR17",
         "cd": 0.61,
         "frontal_area_m2": 0.46,
     },
@@ -11208,7 +11292,10 @@ KAWASAKI_ZX6R_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 140.0,
+        # 2026-12 data audit: the 140.0 kg previously stored as dry mass had
+        # no source. Published kerb (wet, full tank) weight:
+        # Kawasaki US 2024 Ninja ZX-6R spec sheet: "Curb Weight 432.2 lb (non-ABS)" (196.0 kg). The old 140 kg had no source and was below even the dry weight.
+        "wet_mass_kg": 196.0,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "120/65ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -11260,12 +11347,22 @@ SUZUKI_HAYABUSA_25TH_ANNIVERSARY_2024 = spec_from_dict(
         "year_to": 2024,
         "category": "sport",
         "displacement_cc": 1340,
-        "bore_mm": 83.0,
-        "stroke_mm": 77.0,
+        # 2026-12 data audit: bore/stroke, wheelbase and front tyre were not
+        # the Gen3's (83 x 77 mm is 1,666 cc on four cylinders, and Suzuki
+        # never fitted an 18-inch front). Set to the Gen3 spec the edition
+        # shares: 81.0 x 65.0 mm, 1,480 mm wheelbase, 120/70ZR17 front
+        # (suzukicycles.org GSX1300R Hayabusa 3; globalsuzuki.com 2021 launch).
+        "bore_mm": 81.0,
+        "stroke_mm": 65.0,
         "compression_ratio": 12.5,
         "cylinders": 4,
-        "peak_power_hp": 199.0,
-        "peak_power_rpm": 9500,
+        # 2026-12 data audit: the 25th Anniversary is a Gen3 livery/trim
+        # edition with the unchanged engine, 140 kW (187.7 hp) @ 9,700 rpm
+        # (suzukicycles.org GSX1300R Hayabusa 3). The old 199 hp had no
+        # source and put the bike in a different physics class from the
+        # identical base Gen3.
+        "peak_power_hp": 187.7,
+        "peak_power_rpm": 9700,
         "peak_torque_nm": 150.0,
         "peak_torque_rpm": 7000,
         "fuel_system": "fi",
@@ -11280,9 +11377,12 @@ SUZUKI_HAYABUSA_25TH_ANNIVERSARY_2024 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 221.0,
-        "wheelbase_mm": 1445.0,
-        "front_tire_size": "120/70ZR18",
+        # 2026-12 data audit: the 221.0 kg previously stored as dry mass had
+        # no source. Published kerb (wet, full tank) weight:
+        # Gen3 Hayabusa, "Curb Weight 264 kg" (suzukicycles.org GSX1300R Hayabusa 3, 2021-2024 listings).
+        "wet_mass_kg": 264.0,
+        "wheelbase_mm": 1480.0,
+        "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
         "cd": 0.60,
         "frontal_area_m2": 0.50,
@@ -12594,3 +12694,8 @@ ALL_KNOWN_BIKES.extend(WORLD_EXPANSION_BIKES)
 # July 2026 GAP-1: six China-brand additions (Kove 800X / Kove 450 Rally /
 # QJ SRK 921 / Zontes 703F / Benda Chinchilla 500 / CFMoto 800MT Sport).
 ALL_KNOWN_BIKES.extend(CHINA_EXPANSION_BIKES)
+
+# December 2026 current-year expansion (2025-2026 models; no ET rows yet).
+from .known_bikes_2026_dec import DEC2026_EXPANSION_BIKES  # noqa: E402
+
+ALL_KNOWN_BIKES.extend(DEC2026_EXPANSION_BIKES)

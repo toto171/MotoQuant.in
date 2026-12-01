@@ -31,7 +31,7 @@ export const metadata = {
 const CONTENT = [
   {
     type: 'lead',
-    text: 'MotoQuant 2.0 is out, and the whole thing is now free and open source under the Apache License 2.0: the physics engine, the catalog of 534 bikes, the website and the test suite. There are no accounts and no paid plans. Before you trust a number from it, you should know where it is wrong, so most of this post is about that.',
+    text: 'MotoQuant 2.0 is out, and the whole thing is now free and open source under the Apache License 2.0: the physics engine, the catalog of 543 bikes, the website and the test suite. There are no accounts and no paid plans. Before you trust a number from it, you should know where it is wrong, so most of this post is about that.',
   },
   { type: 'h2', text: 'Where it is good' },
   {

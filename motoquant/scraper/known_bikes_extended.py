@@ -6274,7 +6274,10 @@ SUZUKI_SV650X_2018 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,  # F15/R45 525-pitch — Suzuki EU spec
         "chain_pitch": "525",
-        "dry_mass_kg": 199.0,  # 199 kg dry — Suzuki EU homologation
+        # 2026-12 data audit: the 199.0 kg previously stored as dry mass is a
+        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # Suzuki "Curb mass 198 kg" (globalsuzuki.com 2022 SV650X).
+        "wet_mass_kg": 198.0,
         "wheelbase_mm": 1445.0,  # SV650X spec sheet 2018
         "front_tire_size": "120/70ZR17",  # Suzuki OEM Dunlop Roadsport 2
         "rear_tire_size": "160/60ZR17",
@@ -9519,7 +9522,7 @@ ROYAL_ENFIELD_SUPER_METEOR_650_2023 = spec_from_dict(
         # EPOCH 2026-11-10: was "dry_mass_kg": 230.0 (241 kg kerb minus ~11 kg).
         # The importer adds fluids AND fuel to a dry figure, so 230 double-
         # counted; the published 241 kg kerb weight is recorded as wet
-        # (importer: dry = wet - 25).
+        # (importer: dry = wet less its fluid payload).
         "wet_mass_kg": 241.0,
         "wheelbase_mm": 1500.0,  # 1500 mm — RE spec (long cruiser
         # wheelbase, INT650 is 1398 mm)
@@ -9882,7 +9885,10 @@ HONDA_CBR600RR_PC40B_2013 = spec_from_dict(
         "front_sprocket": 15,  # F15 / R42 — Honda OEM sprocket
         "rear_sprocket": 42,  # (520-pitch — confirmed service manual)
         "chain_pitch": "520",  # 520 pitch — CBR600RR standard
-        "dry_mass_kg": 186.0,  # 186 kg dry — Honda spec sheet 2013
+        # 2026-12 data audit: the 186.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Honda US 2013 CBR600RR spec release: "Curb Weight 410 pounds" (186.0 kg, full tank, non-ABS).
+        "wet_mass_kg": 186.0,
         # (kerb 193 kg; 2 kg heavier than
         # 2007-2012 model from ABS prep wiring)
         "wheelbase_mm": 1410.0,  # 1410 mm — Honda spec (same as

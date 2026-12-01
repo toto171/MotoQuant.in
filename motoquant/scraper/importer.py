@@ -892,11 +892,14 @@ def _build_chassis_from_spec(spec: BikeSpec) -> ChassisParams:
     base = gsxr1000_k5().chassis
 
     dry_mass = spec.dry_mass_kg or spec.wet_mass_kg or base.dry_mass_kg
-    # If only wet mass available, estimate dry as wet - 25 kg (fluids)
-    if spec.dry_mass_kg is None and spec.wet_mass_kg:
-        dry_mass = spec.wet_mass_kg - 25.0
-
     fluid_mass = _fluid_mass_from_spec(spec)
+    # If only the wet (kerb) mass is published, the dry mass is the kerb mass
+    # less the same fluid payload the chassis adds back below, so the sim
+    # carries exactly kerb + rider. (Was a flat wet - 25 kg, which on a 150 cc
+    # bike with ~9 kg of fluids under-weighted the bike by ~16 kg and on a
+    # litre bike by ~8 kg; 2026-12 data audit.)
+    if spec.dry_mass_kg is None and spec.wet_mass_kg:
+        dry_mass = spec.wet_mass_kg - fluid_mass
     # fuel_mass_kg is a decorative field (the live consumed mass during
     # the sim is tracked separately via fuel_consumption_gs); keep it in
     # rough sync with fluid_mass so UIs showing "fuel weight" don't lie.

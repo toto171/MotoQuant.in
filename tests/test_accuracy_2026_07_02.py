@@ -85,7 +85,6 @@ class TestKerbVsDryMassCorrections:
         [
             ("Multistrada V4", 2021, 218.0),
             ("Diavel V4", 2023, 211.0),
-            ("CB1100", 2013, 237.0),
         ],
     )
     def test_dry_mass_is_manufacturer_dry_figure(self, substr, year, expected_dry):
@@ -94,6 +93,15 @@ class TestKerbVsDryMassCorrections:
             f"{substr}: kerb-weight regression — the old value double-counted "
             "fluids on top of chassis.fluid_mass_kg"
         )
+
+    def test_cb1100_carries_hondas_kerb_weight(self):
+        # July 2026 entered an estimated "dry ~237" (Honda's kerb less 11 kg),
+        # which the importer's fluid model still put ~10 kg above kerb. The
+        # 2026-12 data audit stores Honda US's published 540 lb (245 kg) curb
+        # weight as wet; the importer then simulates exactly kerb + rider.
+        spec = _spec("CB1100", year_from=2013)
+        assert spec.dry_mass_kg is None
+        assert spec.wet_mass_kg == pytest.approx(245.0)
 
 
 class TestReferenceBaselinesUntouched:

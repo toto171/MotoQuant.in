@@ -153,7 +153,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Pick any bike from the 534-bike catalog in the simulator, pick a venue, and run it. The simulator applies the venue\'s altitude, surface and weather, plus wind if you set it, and runs the same physics as the reference bikes. Change only the venue and you see its effect directly.',
+    text: 'Pick any bike from the 543-bike catalog in the simulator, pick a venue, and run it. The simulator applies the venue\'s altitude, surface and weather, plus wind if you set it, and runs the same physics as the reference bikes. Change only the venue and you see its effect directly.',
   },
   {
     type: 'p',

@@ -28,7 +28,7 @@ export const metadata = {
   },
 };
 
-const ABSTRACT = `MotoQuant predicts motorcycle quarter-mile drag-racing elapsed times from first principles. The model couples 15 independent sub-models through a fixed-step fourth-order Runge–Kutta integrator running at one-millisecond resolution: engine torque (Willans friction), rear-tyre grip with load sensitivity and thermal evolution, gear-shift and clutch slip dynamics, weight transfer and rider centre-of-gravity shift, aerodynamic drag with per-bike Cd × A, environmental conditions (density altitude, surface μ, ambient temp), and parasitic loss budget. In the 10 November 2026 sweep the model is checked against 250 published quarter-mile tests, weighted by source quality (263 matches to catalog bikes), across a cylinder-aware 12-cluster taxonomy. Overall weighted bias is +0.023 s and the weighted mean absolute error is 0.25 s. Litre sport bikes, where most benchmarks come from instrumented magazine tests, are off by 0.15 to 0.17 s on average (weighted); across the ten cleanest validated runs the mean absolute error is ±0.006 s. CI holds three reference baselines (GSX-R 1000 K5, YZF-R1 4C8 and Suzuki Hayabusa Gen1) exactly to the fourth decimal place; they move only in a deliberate accuracy pass backed by a full sweep.`;
+const ABSTRACT = `MotoQuant predicts motorcycle quarter-mile drag-racing elapsed times from first principles. The model couples 15 independent sub-models through a fixed-step fourth-order Runge–Kutta integrator running at one-millisecond resolution: engine torque (Willans friction), rear-tyre grip with load sensitivity and thermal evolution, gear-shift and clutch slip dynamics, weight transfer and rider centre-of-gravity shift, aerodynamic drag with per-bike Cd × A, environmental conditions (density altitude, surface μ, ambient temp), and parasitic loss budget. In the 1 December 2026 sweep the model is checked against 250 published quarter-mile tests, weighted by source quality (263 matches to catalog bikes), across a cylinder-aware 12-cluster taxonomy. Overall weighted bias is −0.011 s and the weighted mean absolute error is 0.24 s. Litre sport bikes, where most benchmarks come from instrumented magazine tests, are off by 0.15 to 0.17 s on average (weighted); across the ten cleanest validated runs the mean absolute error is ±0.005 s. CI holds three reference baselines (GSX-R 1000 K5, YZF-R1 4C8 and Suzuki Hayabusa Gen1) exactly to the fourth decimal place; they move only in a deliberate accuracy pass backed by a full sweep.`;
 
 const SECTIONS = [
   {
@@ -82,7 +82,7 @@ const SECTIONS = [
     n: '4',
     title: 'Validation methodology',
     body: [
-      'The 10 November 2026 sweep benchmarks against 250 published quarter-mile elapsed times (263 matched to a catalog bike) where the bike, year range, and venue conditions are unambiguous. Each source is graded by quality and weighted by grade:',
+      'The 1 December 2026 sweep benchmarks against 250 published quarter-mile elapsed times (263 matched to a catalog bike) where the bike, year range, and venue conditions are unambiguous. Each source is graded by quality and weighted by grade:',
     ],
     list: {
       title: 'Source-quality weights',
@@ -106,23 +106,23 @@ const SECTIONS = [
     table: {
       head: ['Cluster', 'N', 'Weighted bias', 'Weighted |Δ|'],
       rows: [
-        ['Litre Sport ≥195 hp',          '29',  '−0.011 s', '0.171 s'],
-        ['Litre Sport 600–1000 (I4/I3)', '76',  '−0.016 s', '0.146 s'],
-        ['Sport Twin 600–1300',          '44',  '−0.001 s', '0.208 s'],
-        ['Mid-Twin 500–700',             '6',   '+0.135 s', '0.199 s'],
-        ['Mid-Twin 300–500',             '8',   '+0.189 s', '0.355 s'],
+        ['Litre Sport ≥195 hp',          '28',  '−0.024 s', '0.165 s'],
+        ['Litre Sport 600–1000 (I4/I3)', '76',  '−0.019 s', '0.145 s'],
+        ['Sport Twin 600–1300',          '44',  '+0.033 s', '0.199 s'],
+        ['Mid-Twin 500–700',             '6',   '+0.038 s', '0.169 s'],
+        ['Mid-Twin 300–500',             '8',   '+0.093 s', '0.260 s'],
         ['Single 300–500',               '17',  '−0.265 s', '0.620 s'],
-        ['Entry 200–300',                '14',  '+0.265 s', '0.325 s'],
-        ['Entry 150–200',                '13',  '−0.106 s', '0.651 s'],
+        ['Entry 200–300',                '14',  '+0.252 s', '0.312 s'],
+        ['Entry 150–200',                '13',  '−0.170 s', '0.650 s'],
         ['Small-cc I4 screamer',         '2',   '−0.195 s', '0.270 s'],
         ['Two-stroke',                   '9',   '+0.259 s', '0.339 s'],
-        ['Cruiser 1300+',                '4',   '+0.034 s', '0.220 s'],
-        ['Other',                        '41',  '+0.154 s', '0.367 s'],
-        ['All clusters · weighted',      '263', '+0.023 s', '0.25 s'],
+        ['Cruiser 1300+',                '4',   '−0.070 s', '0.183 s'],
+        ['Other',                        '42',  '−0.054 s', '0.315 s'],
+        ['All clusters · weighted',      '263', '−0.011 s', '0.24 s'],
       ],
     },
     body: [
-      'The most accurate clusters are the litre sport bikes: 600–1000 cc fours and triples (−0.016 s weighted bias, 0.146 s weighted MAE over 76 matches) and the 195 hp and up group (−0.011 s, 0.171 s over 29). Both sit within the ±0.20 s that instrumented Cycle World and Sport Rider tests show between runs of the same bike, and across the ten cleanest validated runs the mean absolute error is ±0.006 s. Overall weighted bias is +0.023 s, so the model is close to centred, and 130 of the 263 matched benchmarks fall within ±0.20 s (72 within ±0.10 s, 42 within ±0.05 s). The rest of the error has two sources. One is benchmark quality: the small-cc clusters include derived benchmarks with a declared ±0.7 s uncertainty. The other is the model: small bikes, singles and two-strokes carry biases of a quarter of a second in either direction, and many small bikes still run a generic primary gear ratio (reports/gearing_experiment_2026_11_10.md).',
+      'The most accurate clusters are the litre sport bikes: 600–1000 cc fours and triples (−0.019 s weighted bias, 0.145 s weighted MAE over 76 matches) and the 195 hp and up group (−0.024 s, 0.165 s over 28). Both sit within the ±0.20 s that instrumented Cycle World and Sport Rider tests show between runs of the same bike, and across the ten cleanest validated runs the mean absolute error is ±0.005 s. Overall weighted bias is −0.011 s, so the model is close to centred, and 139 of the 263 matched benchmarks fall within ±0.20 s (78 within ±0.10 s, 48 within ±0.05 s). The rest of the error has two sources. One is benchmark quality: the small-cc clusters include derived benchmarks with a declared ±0.7 s uncertainty. The other is the model: small bikes, singles and two-strokes carry biases of a quarter of a second in either direction, and many small bikes still run a generic primary gear ratio (reports/gearing_experiment_2026_11_10.md).',
     ],
   },
   {
@@ -149,13 +149,13 @@ const SECTIONS = [
     n: '7',
     title: 'Reproducibility',
     body: [
-      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 534-bike catalog, the 546-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
+      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 543-bike catalog, the 546-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
     ],
     list: {
       title: '',
       items: [
         'reports/ directory with full validation sweeps (JSON + Markdown summaries), one report per release',
-        'tests/: about 6,200 tests covering catalog integrity, physics, API, and silent-failure detection across all 534 bikes',
+        'tests/: about 6,200 tests covering catalog integrity, physics, API, and silent-failure detection across all 543 bikes',
         '/docs/validation: the complete benchmark table with per-bike sources',
         '/validation: the interactive real-vs-simulated accuracy explorer',
         'CLAUDE.md: the project diary, with every design decision and trade-off recorded chronologically',
@@ -318,15 +318,15 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                10 November 2026 sweep (reports/acc_final_2026_11_10.json): 250 benchmarks,
-                263 matches, weighted bias +0.023 s. Same corpus as /features and
+                1 December 2026 sweep (reports/acc_final_2026_12_01.json): 250 benchmarks,
+                263 matches, weighted bias −0.011 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { seg: '15', label: 'Sub-models' },
-                { seg: '534', label: 'Catalog bikes' },
+                { seg: '543', label: 'Catalog bikes' },
                 { seg: '250', label: 'Weighted benchmarks' },
-                { seg: '0.023', pre: '+', post: 's', label: 'Weighted bias' },
+                { seg: '−0.011', post: 's', label: 'Weighted bias' },
               ].map(t => (
                 <div key={t.label} className="card p-4">
                   <div className="flex items-end justify-center gap-1">

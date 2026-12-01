@@ -159,10 +159,15 @@ def compute_terminal_table(specs, keys, only=None, workers=3) -> dict:
     jobs = [(k, i) for i, k in enumerate(keys) if only is None or k in only]
     if not jobs:
         return {}
-    from multiprocessing import Pool
+    if workers <= 1:
+        # In-process: a worker pool pickles _terminal_job by module name, which
+        # fails when the module was loaded from its file path (the test does).
+        out = [_terminal_job(j) for j in jobs]
+    else:
+        from multiprocessing import Pool
 
-    with Pool(workers) as pool:
-        out = pool.map(_terminal_job, jobs, chunksize=4)
+        with Pool(workers) as pool:
+            out = pool.map(_terminal_job, jobs, chunksize=4)
     return {k: [round(t[0], 3), t[1]] for k, t in out}
 
 

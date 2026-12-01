@@ -182,7 +182,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'In the simulator at motoquant.in you can switch between MMRT and Aamby Valley with one dropdown and run the same bike at both venues side by side. Every venue setting in the database (twelve months of weather, surface type, prevailing wind) feeds the physics engine the same way, and the 534-bike catalog, the 254-tire fitment library and the 546-part ROI engine all respond to the venue you pick. If you are planning a December MMRT entry on a stock Hayabusa, a modded Duke 390 or a Pulsar NS400Z, you can build the run sheet here before you load the trailer.',
+    text: 'In the simulator at motoquant.in you can switch between MMRT and Aamby Valley with one dropdown and run the same bike at both venues side by side. Every venue setting in the database (twelve months of weather, surface type, prevailing wind) feeds the physics engine the same way, and the 543-bike catalog, the 254-tire fitment library and the 546-part ROI engine all respond to the venue you pick. If you are planning a December MMRT entry on a stock Hayabusa, a modded Duke 390 or a Pulsar NS400Z, you can build the run sheet here before you load the trailer.',
   },
 ];
 
@@ -371,7 +371,7 @@ export default function PostPage() {
               <Link href="/bikes" className="text-brand-accent hover:text-brand-orange transition-colors">
                 Browse the full bike catalog
               </Link>
-              : 534 bikes with full spec sheets, OEM tire fitments, and venue-aware quarter-mile predictions for every Indian drag strip in the database.
+              : 543 bikes with full spec sheets, OEM tire fitments, and venue-aware quarter-mile predictions for every Indian drag strip in the database.
             </li>
           </ul>
         </div>

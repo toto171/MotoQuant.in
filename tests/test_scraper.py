@@ -446,9 +446,15 @@ class TestSubBuilders:
         assert chassis.dry_mass_kg == pytest.approx(166.0)
 
     def test_chassis_mass_from_wet_only(self):
+        # Only a kerb (wet) mass published: dry = kerb less the same fluid
+        # payload the chassis adds back (999 cc -> 8 + 0.009 x 999 kg), so
+        # the simulated bike weighs exactly the kerb figure (2026-12 data
+        # audit; was a flat kerb - 25 kg).
         spec = _make_spec(dry_mass_kg=None, wet_mass_kg=192.0)
         chassis = _build_chassis_from_spec(spec)
-        assert chassis.dry_mass_kg == pytest.approx(167.0)
+        assert chassis.fluid_mass_kg == pytest.approx(8.0 + 0.009 * 999.0)
+        assert chassis.dry_mass_kg == pytest.approx(192.0 - (8.0 + 0.009 * 999.0))
+        assert chassis.dry_mass_kg + chassis.fluid_mass_kg == pytest.approx(192.0)
 
     def test_chassis_cog_height_by_category(self):
         for cat, expected in CATEGORY_COG_HEIGHT.items():

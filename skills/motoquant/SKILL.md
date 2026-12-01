@@ -10,7 +10,7 @@ MotoQuant simulates motorcycle quarter-mile drag runs from first
 principles. It integrates 15 physics sub-models (engine torque, clutch slip
 and heat, tire grip and temperature, aero, weight transfer, wheelie limit,
 drivetrain losses, atmospherics) with RK4. It is not a lookup table or a
-regression on published numbers. Catalog: 534 bikes, 546 parts, 254 tires,
+regression on published numbers. Catalog: 543 bikes, 546 parts, 254 tires,
 20 venues.
 
 **Run the tools. Do not answer performance questions from memory.** The
@@ -159,8 +159,8 @@ at the same venue and rider mass, which is what makes the comparison mean someth
 4. Pass `bike_id` to `search_parts`. Without it you will happily suggest a
    530-pitch sprocket for a 428-chain commuter. The fitment engine checks
    chain pitch, engine layout, displacement and stroke type, so use it.
-5. State the accuracy honestly. Weighted mean error is about **0.25 s
-   across 263 matched real-world benchmarks** (bias ≈ +0.02 s, so it is not
+5. State the accuracy honestly. Weighted mean error is about **0.24 s
+   across 263 matched real-world benchmarks** (bias ≈ −0.01 s, so it is not
    systematically optimistic). Some small classes (entry 200-300cc,
    two-strokes, 300-500cc singles) still carry ±0.2-0.27 s of class bias.
    That is good enough to rank builds and answer what-ifs, and *not* good

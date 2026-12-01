@@ -10,9 +10,9 @@ import StructuredData, { SITE_URL, OG_IMAGE, breadcrumbSchema } from '../Structu
 import { stockBikes } from '../../lib/stockCatalog';
 import BikesCatalogClient from './BikesCatalogClient';
 
-const TITLE = '534 motorcycles: specs and quarter-mile times';
+const TITLE = '543 motorcycles: specs and quarter-mile times';
 const DESCRIPTION =
-  'Specs and simulated quarter-mile times for 534 motorcycles, from the Pulsar NS200 and R15 V4 to the Hayabusa. Open any bike in the free simulator.';
+  'Specs and simulated quarter-mile times for 543 motorcycles, from the Pulsar NS200 and R15 V4 to the Hayabusa. Open any bike in the free simulator.';
 
 export const metadata = {
   title: TITLE,
@@ -101,7 +101,7 @@ function collectionSchema() {
       '@type': 'Thing',
       name: 'Motorcycle specifications and simulated quarter-mile times',
     },
-    numberOfItems: 534,
+    numberOfItems: 543,
     inLanguage: 'en-IN',
   };
 }

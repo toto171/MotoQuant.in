@@ -28,7 +28,11 @@ from pathlib import Path
 import pytest
 
 from motoquant.database import MotoQuantDB
-from motoquant.scraper.importer import import_batch, spec_to_bike_config
+from motoquant.scraper.importer import (
+    _fluid_mass_from_spec,
+    import_batch,
+    spec_to_bike_config,
+)
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -89,15 +93,28 @@ def test_collapsed_pair_year_range(manufacturer, model, year_from, year_to):
         ("Suzuki", "V-Strom SX 250", 2022, 155.0),
         ("Aprilia", "Tuono 457", 2025, 159.0),
         ("Honda", "CBR1000RR-R Fireblade SP", 2020, 183.0),
-        # published kerb weights recorded as WET: the importer derives wet - 25
-        ("Honda", "CBR1000RR-R Fireblade SP", 2024, 201.0 - 25.0),
-        ("Honda", "Hornet 2.0", 2020, 142.0 - 25.0),
-        ("Royal Enfield", "Super Meteor 650", 2023, 241.0 - 25.0),
     ],
 )
 def test_dry_mass_follows_the_dry_convention(manufacturer, model, year_from, dry_kg):
     cfg = spec_to_bike_config(_spec(manufacturer, model, year_from))
     assert cfg.chassis.dry_mass_kg == pytest.approx(dry_kg)
+
+
+@pytest.mark.parametrize(
+    "manufacturer,model,year_from,kerb_kg",
+    [
+        # published kerb weights recorded as WET
+        ("Honda", "CBR1000RR-R Fireblade SP", 2024, 201.0),
+        ("Honda", "Hornet 2.0", 2020, 142.0),
+        ("Royal Enfield", "Super Meteor 650", 2023, 241.0),
+    ],
+)
+def test_kerb_mass_is_what_the_sim_carries(manufacturer, model, year_from, kerb_kg):
+    """The importer derives dry = kerb less the fluid payload the chassis adds
+    back, so the simulated bike weighs exactly its kerb figure (2026-12 data
+    audit; the rule was a flat kerb - 25 kg when these rows were fixed)."""
+    cfg = spec_to_bike_config(_spec(manufacturer, model, year_from))
+    assert cfg.chassis.dry_mass_kg + cfg.chassis.fluid_mass_kg == pytest.approx(kerb_kg)
 
 
 @pytest.mark.parametrize(
@@ -282,7 +299,8 @@ def test_patch_sets_survivor_years_and_name_from_the_spec(duplicated_db, patch_m
         ).fetchone()
         assert (row["year_from"], row["year_to"]) == (spec.year_from, spec.year_to)
         assert row["model_name"] == f"{model} ({spec.year_from}-{spec.year_to})"
-        dry = spec.dry_mass_kg if spec.dry_mass_kg else spec.wet_mass_kg - 25.0
+        # the importer's kerb -> dry rule (2026-12 data audit)
+        dry = spec.dry_mass_kg or spec.wet_mass_kg - _fluid_mass_from_spec(spec)
         assert row["dry_mass_kg"] == pytest.approx(dry)
 
 
