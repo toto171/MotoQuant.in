@@ -3039,6 +3039,45 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "General-export manual (Italy, UK, USA, Japan versions). Ratios computed from the printed teeth; the manual truncates.",
     },
+    {
+        "bikes": [
+            ("Kawasaki", "Ninja ZX-9R", 2000),
+        ],
+        "primary": 1.7143,
+        "ratios": [2.5714, 1.9412, 1.5556, 1.3333, 1.2, 1.0952],
+        "front": 16,
+        "rear": 41,
+        "source": "Kawasaki Ninja ZX-9R workshop manual (German, ZX900-F1), technical data: primary 1.714 (84/49); gears 36/14, 33/17, 28/18, 28/21, 24/20, 23/21; final 2.563 (41/16); overall 4.811 in 6th",
+        "url": "https://www.manualslib.de/manual/222682/Kawasaki-Ninja-Zx-9R.html?page=14",
+        "evidence": "oem_document",
+        "note": "Export manual (US, CAL, AU, CA legend). The ZX900-F1 (2002) is a later year of the 2000-2003 generation; no ZX900-E (2000-01) document was found, but the 1998-99 ZX900-C manual prints the same primary and final.",
+    },
+    {
+        "bikes": [
+            ("Royal Enfield", "Super Meteor 650", 2023),
+        ],
+        "primary": 2.05,
+        "ratios": [2.615, 1.813, 1.429, 1.19, 1.04, 0.962],
+        "front": 15,
+        "rear": 40,
+        "source": "Royal Enfield Super Meteor 650 owner's manual (Latin American Spanish edition, RAM00619/A, June 2023), technical specifications: primary 2.05; gears 2.615, 1.813, 1.429, 1.190, 1.040, 0.962; secondary 2.667, 5/8-pitch chain",
+        "url": "https://royalenfieldco.com/wp-content/uploads/2024/02/Super-Meteor-650.pdf",
+        "evidence": "oem_document",
+        "note": "Export manual. Teeth not printed; 15/40 = 2.667 matches the printed secondary ratio.",
+    },
+    {
+        "bikes": [
+            ("Aprilia", "Tuono V4 1100", 2021),
+        ],
+        "primary": 1.6591,
+        "ratios": [2.6, 2.0625, 1.7, 1.4545, 1.3077, 1.2222],
+        "front": 15,
+        "rear": 40,
+        "source": "Aprilia Tuono V4 1100 2021 owner's manual, drive ratios: primary 44/73; gears 15/39, 16/33, 20/34, 22/32, 26/34, 27/33; final 15/40 (Tuono V4 1100) and 15/42 (Factory); 525 chain",
+        "url": "https://www.manualslib.com/manual/2557104/Aprilia-Tuono-V4-1100-2021.html?page=198",
+        "evidence": "oem_document",
+        "note": "Gears 4-6 and the finals on p.199. The standard model's 15/40 is used.",
+    },
 ]
 
 
