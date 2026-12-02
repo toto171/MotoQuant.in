@@ -9,6 +9,18 @@ Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them.
 
+### Changed — real gearing from manufacturer documents, batch 10 (2026-12-02)
+- 11 more bikes in `motoquant/scraper/sourced_gearing.py`, each figure
+  re-read on its cited page by an independent checker: BMW M 1000 XR (launch
+  press kit), R 1300 R and R 12 nineT (press kits, shaft drive); BSA Gold
+  Star 650 (export owner's manual); Bimota Tesi H2 (owner's manual, ratios
+  from the printed teeth); CFMoto 300NK, 300SR, 450NK, 450SR, 800NK and
+  800MT Sport (owner's manuals).
+- None of the 11 has a published quarter-mile benchmark, so the weighted ET
+  error is unchanged at 0.2353 s. Top-speed error 11.4 → 11.5 km/h: the
+  Tesi H2 now tops out at 289 km/h against a claimed 299 km/h on Bimota's
+  shorter 18/44 final drive. Surrogate v2.26.
+
 ### Changed — real gearing from manufacturer documents, batch 9 (2026-12-01)
 - 5 more bikes in `motoquant/scraper/sourced_gearing.py`, each figure
   re-read on its cited page by an independent checker: Harley-Davidson
