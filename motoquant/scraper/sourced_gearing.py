@@ -2932,6 +2932,35 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "two_sources",
         "note": "Both handbook editions misprint the final as '2.333:1 (18/43)'; 2.333 is 42/18, which the parts fitment confirms. Parts page: https://www.triumphpartstore.com/us/catalog/part/T2012495",
     },
+    # --- Batch 11, second pass over benchmarked bikes (2026-12-02,
+    # re-read by an independent checker) ---
+    {
+        "bikes": [
+            ("BMW", "K1600 GT", 2022),
+        ],
+        "primary": 1.617,
+        "ratios": [2.23, 1.641, 1.319, 1.101, 0.926, 0.788],
+        "front": 0,
+        "rear": 0,
+        "final_ratio": 2.75,
+        "source": "BMW Group PressClub USA, 'The new BMW K 1600 GT, K 1600 GTL, K 1600 B and K 1600 Grand America' (28 Oct 2021), specifications: primary 1.617; gears 2.230, 1.641, 1.319, 1.101, 0.926, 0.788; cardan secondary 2.75",
+        "url": "https://www.press.bmwgroup.com/usa/article/detail/T0353312EN_US/the-new-bmw-k-1600-gt-k-1600-gtl-k-1600-b-and-k-1600-grand-america",
+        "evidence": "oem_document",
+        "note": "Shaft drive. US release for the 2022 model-year update.",
+    },
+    {
+        "bikes": [
+            ("KTM", "790 Duke", 2018),
+        ],
+        "primary": 1.9231,
+        "ratios": [2.8462, 2.0, 1.55, 1.2727, 1.0833, 0.9565],
+        "front": 16,
+        "rear": 41,
+        "source": "KTM 790 Duke 2018 owner's manual, technical data: primary 39:75; gears 13:37, 17:34, 20:31, 22:28, 24:26, 23:22; secondary 16:41, 520 X-ring chain",
+        "url": "https://www.manualslib.com/manual/1422392/Ktm-790-Duke-2018.html?page=251",
+        "evidence": "oem_document",
+        "note": "Secondary ratio on p.259. The 2021 890 Duke manual prints the same primary and gears; its secondary page is not yet re-read.",
+    },
 ]
 
 
