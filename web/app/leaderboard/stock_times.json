@@ -130,8 +130,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 998.0,
-   "et_s": 9.923,
-   "trap_kmh": 243.9
+   "et_s": 9.925,
+   "trap_kmh": 242.2
   },
   {
    "id": 57,
@@ -262,8 +262,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 999.0,
-   "et_s": 10.027,
-   "trap_kmh": 228.7
+   "et_s": 10.047,
+   "trap_kmh": 228.3
   },
   {
    "id": 4584,
@@ -1428,8 +1428,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 1300.0,
-   "et_s": 10.881,
-   "trap_kmh": 201.3
+   "et_s": 10.88,
+   "trap_kmh": 202.0
   },
   {
    "id": 751,
@@ -2070,17 +2070,6 @@
    "trap_kmh": 193.3
   },
   {
-   "id": 750,
-   "manufacturer": "CFMoto",
-   "model": "800NK (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 799.0,
-   "et_s": 11.368,
-   "trap_kmh": 194.2
-  },
-  {
    "id": 250,
    "manufacturer": "KTM",
    "model": "790 Duke (2018-2022)",
@@ -2158,6 +2147,17 @@
    "trap_kmh": 195.3
   },
   {
+   "id": 750,
+   "manufacturer": "CFMoto",
+   "model": "800NK (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 799.0,
+   "et_s": 11.453,
+   "trap_kmh": 193.2
+  },
+  {
    "id": 239,
    "manufacturer": "Triumph",
    "model": "Sprint ST 955i (2003-2004)",
@@ -2167,17 +2167,6 @@
    "displacement_cc": 955.0,
    "et_s": 11.456,
    "trap_kmh": 195.6
-  },
-  {
-   "id": 1256,
-   "manufacturer": "BMW",
-   "model": "R 12 nineT (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 1170.0,
-   "et_s": 11.46,
-   "trap_kmh": 190.5
   },
   {
    "id": 4607,
@@ -2200,6 +2189,17 @@
    "displacement_cc": 659.0,
    "et_s": 11.479,
    "trap_kmh": 196.1
+  },
+  {
+   "id": 1256,
+   "manufacturer": "BMW",
+   "model": "R 12 nineT (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 1170.0,
+   "et_s": 11.492,
+   "trap_kmh": 191.6
   },
   {
    "id": 768,
@@ -2759,8 +2759,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 799.0,
-   "et_s": 12.065,
-   "trap_kmh": 178.0
+   "et_s": 12.08,
+   "trap_kmh": 182.6
   },
   {
    "id": 254,
@@ -3379,6 +3379,17 @@
    "trap_kmh": 174.2
   },
   {
+   "id": 775,
+   "manufacturer": "CFMoto",
+   "model": "450SR (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 449.0,
+   "et_s": 13.365,
+   "trap_kmh": 160.8
+  },
+  {
    "id": 4633,
    "manufacturer": "Kove",
    "model": "450 Rally (2023-2026)",
@@ -3487,17 +3498,6 @@
    "displacement_cc": 457.0,
    "et_s": 13.527,
    "trap_kmh": 158.3
-  },
-  {
-   "id": 775,
-   "manufacturer": "CFMoto",
-   "model": "450SR (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 449.0,
-   "et_s": 13.527,
-   "trap_kmh": 161.8
   },
   {
    "id": 118,
@@ -3775,6 +3775,17 @@
    "trap_kmh": 148.2
   },
   {
+   "id": 185,
+   "manufacturer": "CFMoto",
+   "model": "450NK (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 449.5,
+   "et_s": 14.06,
+   "trap_kmh": 149.0
+  },
+  {
    "id": 66,
    "manufacturer": "KTM",
    "model": "Duke 390 (2017-2023)",
@@ -3883,17 +3894,6 @@
    "displacement_cc": 648.0,
    "et_s": 14.351,
    "trap_kmh": 146.4
-  },
-  {
-   "id": 185,
-   "manufacturer": "CFMoto",
-   "model": "450NK (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 449.5,
-   "et_s": 14.363,
-   "trap_kmh": 148.6
   },
   {
    "id": 773,
@@ -4006,6 +4006,17 @@
    "trap_kmh": 144.6
   },
   {
+   "id": 1259,
+   "manufacturer": "BSA",
+   "model": "Gold Star 650 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 652.0,
+   "et_s": 14.749,
+   "trap_kmh": 144.0
+  },
+  {
    "id": 317,
    "manufacturer": "KTM",
    "model": "390 Adventure SW (2024-2025)",
@@ -4103,17 +4114,6 @@
    "displacement_cc": 452.0,
    "et_s": 14.92,
    "trap_kmh": 139.4
-  },
-  {
-   "id": 1259,
-   "manufacturer": "BSA",
-   "model": "Gold Star 650 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 652.0,
-   "et_s": 14.932,
-   "trap_kmh": 143.8
   },
   {
    "id": 274,
@@ -4292,6 +4292,17 @@
    "trap_kmh": 134.4
   },
   {
+   "id": 187,
+   "manufacturer": "CFMoto",
+   "model": "300SR (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 292.4,
+   "et_s": 15.485,
+   "trap_kmh": 135.4
+  },
+  {
    "id": 729,
    "manufacturer": "Honda",
    "model": "CBR300R (2014-2018)",
@@ -4301,6 +4312,17 @@
    "displacement_cc": 286.0,
    "et_s": 15.576,
    "trap_kmh": 134.8
+  },
+  {
+   "id": 184,
+   "manufacturer": "CFMoto",
+   "model": "300NK (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 292.4,
+   "et_s": 15.634,
+   "trap_kmh": 130.7
   },
   {
    "id": 75,
@@ -4380,17 +4402,6 @@
    "trap_kmh": 141.5
   },
   {
-   "id": 187,
-   "manufacturer": "CFMoto",
-   "model": "300SR (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 292.4,
-   "et_s": 15.889,
-   "trap_kmh": 135.8
-  },
-  {
    "id": 84,
    "manufacturer": "Honda",
    "model": "CBR 250R (2011-2019)",
@@ -4455,17 +4466,6 @@
    "displacement_cc": 349.0,
    "et_s": 16.048,
    "trap_kmh": 130.7
-  },
-  {
-   "id": 184,
-   "manufacturer": "CFMoto",
-   "model": "300NK (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 292.4,
-   "et_s": 16.06,
-   "trap_kmh": 131.2
   },
   {
    "id": 158,

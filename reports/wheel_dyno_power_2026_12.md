@@ -114,7 +114,7 @@ figures, and `motoquant.db` is reseeded for them.
 ## What it does to the accuracy figures
 
 Both columns are measured on the same catalog, the one that carries
-sourced gearing batch 9 and the benchmark source check.
+sourced gearing batch 10 and the benchmark source check.
 
 | | Before | Now |
 |---|---|---|
@@ -133,7 +133,7 @@ sourced gearing batch 9 and the benchmark source check.
 The other eleven classes do not move: none of their benchmarked bikes runs
 on a wheel curve or launches hard enough to heat the clutch.
 
-34 of the 534 catalog bikes change their simulated time. The largest moves
+35 of the 534 catalog bikes change their simulated time. The largest moves
 are the five 150 to 200 cc bikes on a wheel curve (Yamaha YZF-R15 V3 and V4,
 MT-15 V1 and V2, TVS Apache RTR 200 4V), each 0.26 s quicker.
 
@@ -158,7 +158,7 @@ re-scanned with all three faults fixed: 0.2249 s at 0.78, 0.2192 s at 0.80,
 
 Full precision is in `scripts/check_baselines.py`. The Rust core is
 bit-identical on all three (resolved-config schema 6, unchanged). The
-surrogate is retrained as v2.26 (holdout error 66 ms).
+surrogate is retrained as v2.27 (holdout error 67 ms).
 
 ## What stays open
 

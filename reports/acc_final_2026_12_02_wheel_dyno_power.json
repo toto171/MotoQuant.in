@@ -1,6 +1,6 @@
 {
- "_doc": "Accuracy sweep of 2 December 2026 after the wheel-dyno power change (reports/wheel_dyno_power_2026_12.md), on the catalog that carries sourced gearing batch 9 and the benchmark source check. Three faults are fixed. A dyno curve measured at the wheel now delivers its own power: it no longer takes the rated-power factor K_ref (0.961) that turns a manufacturer's crank figure into reference-day power, so the three reference bikes, the catalog bikes on a library curve and any imported dyno run gain 3.9 % power. The launch clutch is heated by the torque it passes, not by the engine's full torque, so a stronger engine no longer fades its clutch early and launches worse. A library wheel curve may not peak above the bike's rated crank power, which sends the BMW S1000R 2021, Ducati 1199 Panigale 2012 and KTM 1290 Super Duke R 2022 back to curves built from their rated figures. No class parameter and no launch constant is changed (LAUNCH_WHEELIE_CONTROL re-scanned, stays 0.80). References re-pinned: K5 10.1687 -> 10.0941, R1 10.2077 -> 10.1380, Hayabusa 10.1824 -> 10.1133 s. Weighted ET error 0.2263 -> 0.2192 s, bias +0.010 -> -0.002 s; trap error 4.88 -> 4.81 km/h. Produced by scripts/phys_weighted_sweep.py run/report (NativeEngine) over all 534 catalog specs, same shape and rules as reports/acc_final_2026_12_01_benchmark_sources.json. The figures before the change are in wheel_dyno_power.before: they were measured on the same merged catalog with the physics as it was, and no report file was written for that state. 'topspeed' summarises reports/sweep_topspeed_2026-12-02.json. Trap in km/h (sim - published).",
- "generated_at": "2026-12-02T00:58:15Z",
+ "_doc": "Accuracy sweep of 2 December 2026 after the wheel-dyno power change (reports/wheel_dyno_power_2026_12.md), on the catalog that carries sourced gearing batch 10 and the benchmark source check. Three faults are fixed. A dyno curve measured at the wheel now delivers its own power: it no longer takes the rated-power factor K_ref (0.961) that turns a manufacturer's crank figure into reference-day power, so the three reference bikes, the catalog bikes on a library curve and any imported dyno run gain 3.9 % power. The launch clutch is heated by the torque it passes, not by the engine's full torque, so a stronger engine no longer fades its clutch early and launches worse. A library wheel curve may not peak above the bike's rated crank power, which sends the BMW S1000R 2021, Ducati 1199 Panigale 2012 and KTM 1290 Super Duke R 2022 back to curves built from their rated figures. No class parameter and no launch constant is changed (LAUNCH_WHEELIE_CONTROL re-scanned, stays 0.80). References re-pinned: K5 10.1687 -> 10.0941, R1 10.2077 -> 10.1380, Hayabusa 10.1824 -> 10.1133 s. Weighted ET error 0.2263 -> 0.2192 s, bias +0.010 -> -0.002 s; trap error 4.88 -> 4.81 km/h. Produced by scripts/phys_weighted_sweep.py run/report (NativeEngine) over all 534 catalog specs, same shape and rules as reports/acc_final_2026_12_01_benchmark_sources.json. The figures before the change are in wheel_dyno_power.before: they were measured on the same merged catalog with the physics as it was, and no report file was written for that state. 'topspeed' summarises reports/sweep_topspeed_2026-12-02.json. Trap in km/h (sim - published).",
+ "generated_at": "2026-12-02T01:26:07Z",
  "references": {
   "K5": 10.0941,
   "R1": 10.138,
@@ -564,9 +564,9 @@
     "sport-twin-600-1300": {
      "n": 47,
      "w_sum": 39.5,
-     "w_mean_abs": 0.1869,
-     "w_bias": -0.0199,
-     "raw_mean_abs": 0.2
+     "w_mean_abs": 0.1875,
+     "w_bias": -0.0193,
+     "raw_mean_abs": 0.2006
     },
     "touring": {
      "n": 4,
@@ -586,9 +586,9 @@
    "overall": {
     "n": 274,
     "w_sum": 203.9,
-    "w_mean_abs": 0.237,
-    "w_bias": -0.0135,
-    "raw_mean_abs": 0.3519
+    "w_mean_abs": 0.2372,
+    "w_bias": -0.0134,
+    "raw_mean_abs": 0.352
    },
    "trap_clusters": {
     "adventure": {
@@ -671,9 +671,9 @@
     },
     "sport-twin-600-1300": {
      "n": 44,
-     "w_mean_abs_kmh": 5.33,
-     "w_bias_kmh": 1.05,
-     "raw_mean_abs_kmh": 5.88
+     "w_mean_abs_kmh": 5.35,
+     "w_bias_kmh": 1.08,
+     "raw_mean_abs_kmh": 5.9
     },
     "touring": {
      "n": 3,
@@ -690,7 +690,7 @@
    },
    "trap_overall": {
     "n": 259,
-    "w_mean_abs_kmh": 5.07,
+    "w_mean_abs_kmh": 5.08,
     "w_bias_kmh": 1.48,
     "raw_mean_abs_kmh": 5.74
    }
@@ -928,10 +928,10 @@
  },
  "topspeed": {
   "benchmarks_matched": 83,
-  "mean_abs_delta_kmh": 11.6,
+  "mean_abs_delta_kmh": 11.7,
   "median_abs_delta_kmh": 10.2,
-  "bias_kmh": 4.9,
-  "within_10_kmh": 41,
+  "bias_kmh": 4.7,
+  "within_10_kmh": 40,
   "within_20_kmh": 72,
   "within_30_kmh": 79,
   "plateau_count": 83
@@ -980,7 +980,7 @@
    "ducati|1199 panigale|2012",
    "ktm|1290 super duke r|2022"
   ],
-  "catalog_bikes_moved": 34,
+  "catalog_bikes_moved": 35,
   "reference_pins_before": {
    "K5": 10.1687,
    "R1": 10.2077,

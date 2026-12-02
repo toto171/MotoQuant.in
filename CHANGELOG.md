@@ -30,7 +30,7 @@ wheel-dyno power change re-pins them again.
   −0.20, −0.07 and −0.14 s to −0.04, +0.01 and +0.01 s, and the Panigale's
   finish-line speed from 18 km/h high to 9 km/h high.
 - **Reference times re-pinned**: K5 10.1687 → 10.0941 s, R1 10.2077 →
-  10.1380 s, Hayabusa 10.1824 → 10.1133 s. 34 catalog bikes move.
+  10.1380 s, Hayabusa 10.1824 → 10.1133 s. 35 catalog bikes move.
 - **The reference bikes' published times are corrected.** The site and the
   code said 9.97 s (Cycle World), 10.30 s (Sport Rider) and 10.40 s (Cycle
   World). The tests the magazines printed are 9.79 s @ 148.4 mph (Sport
@@ -38,14 +38,14 @@ wheel-dyno power change re-pins them again.
   (Cycle World 6/99), each read twice. The sim is 0.30, 0.28 and 0.25 s
   slower. `scripts/reference_bike_sources.json` holds what was read and
   `tests/test_benchmark_sources.py` checks the code against it.
-- **Accuracy**, on the catalog with gearing batch 9. Weighted ET error
+- **Accuracy**, on the catalog with gearing batch 10. Weighted ET error
   0.2263 → 0.2192 s, bias +0.010 → −0.002 s; finish-line speed error 4.88 →
   4.81 km/h; within 0.10 / 0.20 / 0.50 s: 71 / 127 / 211 → 78 / 131 / 212
   of 238. Litre sport 600-1000 0.1906 → 0.1780 s, big-bore road 0.2385 →
   0.2264 s. No class parameter changes, and `LAUNCH_WHEELIE_CONTROL` stays
   at 0.80 (0.2249 s at 0.78, 0.2192 s at 0.80, 0.2214 s at 0.82).
 - Rust core mirrors the clutch change (schema 6 unchanged, parity
-  bit-identical). Surrogate v2.26. Write-up:
+  bit-identical). Surrogate v2.27. Write-up:
   `reports/wheel_dyno_power_2026_12.md`; traps T32 and T33.
 
 ### Fixed — benchmark rows that did not match their source (2026-12-01)
@@ -98,6 +98,18 @@ wheel-dyno power change re-pins them again.
   CI and fails when the holds file differs from what the reviewer computes.
   Write-up: `reports/benchmark_review_2026_12.md`; trap T30 in
   `docs/KNOWN_TRAPS.md`.
+### Changed — real gearing from manufacturer documents, batch 10 (2026-12-02)
+- 11 more bikes in `motoquant/scraper/sourced_gearing.py`, each figure
+  re-read on its cited page by an independent checker: BMW M 1000 XR (launch
+  press kit), R 1300 R and R 12 nineT (press kits, shaft drive); BSA Gold
+  Star 650 (export owner's manual); Bimota Tesi H2 (owner's manual, ratios
+  from the printed teeth); CFMoto 300NK, 300SR, 450NK, 450SR, 800NK and
+  800MT Sport (owner's manuals).
+- None of the 11 has a published quarter-mile benchmark, so the weighted ET
+  error is unchanged at 0.2353 s. Top-speed error 11.4 → 11.5 km/h: the
+  Tesi H2 now tops out at 289 km/h against a claimed 299 km/h on Bimota's
+  shorter 18/44 final drive. Surrogate v2.26.
+
 ### Changed — real gearing from manufacturer documents, batch 9 (2026-12-01)
 - 5 more bikes in `motoquant/scraper/sourced_gearing.py`, each figure
   re-read on its cited page by an independent checker: Harley-Davidson
