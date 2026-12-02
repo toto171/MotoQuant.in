@@ -473,3 +473,37 @@ rose 0.0024 s.
 Retune and data leads: the NSR250R SP is still 0.67 s slow on Honda's own
 gearing, which points at the two-stroke power model rather than the data;
 the Classic 650 runs 0.38 s slow.
+
+### Batch 10: 11 more bikes (2 December 2026)
+
+Research round 5 moved on to catalog bikes without a published
+quarter-mile benchmark, so this batch improves the simulator's inputs
+without moving the measured ET accuracy. Every figure was re-read on its
+cited page by an independent checker.
+
+Applied: BMW M 1000 XR (BMW's 10/2023 launch press kit; rear 47 printed,
+front 17 inferred from the printed 2.765), R 1300 R (4/2025 press kit,
+shaft 2.909) and R 12 nineT (2024 US release, shaft 2.910; the same
+gearbox and bevel as the first-generation R nineT); BSA Gold Star 650
+(export owner's manual, 16/47 printed); Bimota Tesi H2 (owner's manual,
+every ratio from the printed teeth, which reproduce the printed overall
+top gear 5.110); CFMoto 300NK and 300SR (one entry, each manual read
+separately), 450NK, 450SR, 800NK and 800MT Sport (owner's manuals; teeth
+not printed, pairs reproduce the printed final ratios).
+
+Held: Benda LFC 700 and Chinchilla 500 (the English manuals are
+translations of the Chinese domestic manuals, citing GB standards and
+China IV codes, with no export statement; Benda Germany's own LFC 700
+manual is the next document to read); Buell XB12R Firebolt 2004-2010 (the
+2005 service manual prints 2.69/1.85/1.43/1.18/1.00 and the 2007 manual
+2.648/1.892/1.407/1.166/1.000 with the same primary and final, so the
+catalog row spans two gear sets and needs splitting first).
+
+Catalog note: the research chunk keys listed the R 12 nineT, R 18 and
+R 1250 RT as chain drive, but the importer already gives all three shaft
+drive; only the research worklist's labels were wrong.
+
+Weighted ET error unchanged at 0.2353 s (no benchmarked bike moved).
+Top-speed error 11.4 → 11.5 km/h: the Tesi H2 now reaches 289 km/h
+against a claimed 299 km/h on Bimota's documented 18/44 final drive,
+a lead for the top-end power and drag of supercharged bikes.
