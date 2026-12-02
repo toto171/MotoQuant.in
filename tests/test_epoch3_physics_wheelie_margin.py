@@ -42,21 +42,26 @@ from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 #: profile margin 1.0, recorded on the 2026-12 physics core. (First captured
 #: from a worktree of the round-2 commit 1c487f0; that engine had no tyre
 #: slip and no launch control, so its values are history: K5 9.8309, R1
-#: 10.1592, Hayabusa 10.4461 s.)
+#: 10.1592, Hayabusa 10.4461 s.) Re-recorded 2026-12-02 for the five bikes
+#: the wheel-dyno power change moves: the three references and the 2017 R6
+#: run on a wheel curve that now delivers its own power, and the 2012
+#: 1199 Panigale's library curve is rejected (it peaks above the rated crank
+#: power). Before that change: K5 10.0621, R1 10.2455, Hayabusa 10.5258,
+#: R6 11.0992, Panigale 9.8003 s.
 R2_GOLDEN = {
-    "gsxr1000_k5": (10.062142697988143, 65.33419058276662, 1.7990560444283903),
-    "yzfr1_4c8": (10.245457301871005, 63.39414482380466, 1.7943217461049703),
-    "hayabusa_gen1": (10.525758870520406, 63.387614657513815, 1.8762415856221821),
-    "Yamaha|YZF-R6|2017": (11.09918549237396, 57.31153645812389, 1.8074401468999044),
+    "gsxr1000_k5": (9.992055397458785, 66.19489906537136, 1.7990033897199078),
+    "yzfr1_4c8": (10.109835717219687, 64.30425896563698, 1.7624834663126854),
+    "hayabusa_gen1": (10.383145233840537, 64.26766180686778, 1.8390204614711931),
+    "Yamaha|YZF-R6|2017": (11.020701381327882, 58.08797852266628, 1.8073718723083902),
     "Kawasaki|Ninja ZX-10R|2021": (
         10.700388480098493,
         66.20328125420642,
         2.0300964300053814,
     ),
     "Ducati|1199 Panigale|2012": (
-        9.800327885819067,
-        69.97717950202873,
-        1.7783872632493278,
+        9.935575390315604,
+        68.14282332012559,
+        1.7789734675409883,
     ),
     "KTM|Duke 390|2017": (13.822444211519374, 41.83881028969352, 1.9100712521540428),
     "Royal Enfield|Classic 350|2021": (

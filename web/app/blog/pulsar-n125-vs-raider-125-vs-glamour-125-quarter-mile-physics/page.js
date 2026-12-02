@@ -60,7 +60,7 @@ const CONTENT = [
   },
   {
     type: "p",
-    text: "MotoQuant treats every bike in its catalog the same way. The 15-sub-model physics engine that simulates the reference Hayabusa at 10.18 seconds also simulates the Glamour 125, with the same chain-drive losses, tyre grip model and aerodynamic drag at trap. The numbers below come from the same code path as the K5, R1 and Hayabusa reference baselines that the engine is locked against.",
+    text: "MotoQuant treats every bike in its catalog the same way. The 15-sub-model physics engine that simulates the reference Hayabusa at 10.11 seconds also simulates the Glamour 125, with the same chain-drive losses, tyre grip model and aerodynamic drag at trap. The numbers below come from the same code path as the K5, R1 and Hayabusa reference baselines that the engine is locked against.",
   },
   {
     type: "h2",

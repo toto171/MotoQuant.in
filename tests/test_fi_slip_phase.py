@@ -46,6 +46,13 @@ class TestForcedInductionActsDuringSlip(unittest.TestCase):
         # removes that ceiling and leaves the launch torque/traction-limited,
         # which is the regime this mechanism test needs (measured 2026-11-05:
         # NA 1.4926 vs turbo 1.4326 s).
+        #
+        # Since 2026-12-02 the Hayabusa's wheel curve delivers its own power
+        # (3.9 % more), so the NA twin already uses 97 % of the tyre's limit
+        # to the 60-ft line and the turbo twin is clipped by the tyre on 98 %
+        # of its steps. The boost can only add what the tyre has left: NA
+        # 1.4628 vs turbo 1.4243 s, a gain of 0.039 s (was 0.060 s). The
+        # margin asked for is 0.02 s; a dead multiplier gives under 0.001 s.
         def _bar(cfg):
             cfg.wheelie.wheelie_bar = True
             return cfg
@@ -54,7 +61,7 @@ class TestForcedInductionActsDuringSlip(unittest.TestCase):
         boosted = MotoQuantEngine(_bar(_steady_turbo(hayabusa_gen1()))).run()
         self.assertLess(
             boosted.time_60ft,
-            na.time_60ft - 0.05,
+            na.time_60ft - 0.02,
             f"boost is dead during clutch slip: 60ft NA {na.time_60ft:.4f} "
             f"vs turbo {boosted.time_60ft:.4f}",
         )

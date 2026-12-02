@@ -147,11 +147,11 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Three reference baselines are locked: GSX-R 1000 K5 (10.1687 s), YZF-R1 4C8 (10.2077 s), and Hayabusa Gen1 (10.1824 s). Every code change must keep these to four decimals. They catch "improvements" that quietly broke the engine.',
+    text: 'Three reference baselines are locked: GSX-R 1000 K5 (10.0941 s), YZF-R1 4C8 (10.1380 s), and Hayabusa Gen1 (10.1133 s). Every code change must keep these to four decimals. They catch "improvements" that quietly broke the engine.',
   },
   {
     type: 'p',
-    text: 'Current state across 238 matched benchmarks (1 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.23 seconds, and the weighted bias is essentially zero (+0.011 s). Across the ten cleanest validated runs the mean absolute error is ±0.011 s, and 127 of the 238 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.191 s weighted |Δ| for 600–1000 cc fours and triples, 0.133 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
+    text: 'Current state across 238 matched benchmarks (2 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.22 seconds, and the weighted bias is essentially zero (−0.002 s). Across the ten cleanest validated runs the mean absolute error is ±0.010 s, and 131 of the 238 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.178 s weighted |Δ| for 600–1000 cc fours and triples, 0.131 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
   },
   {
     type: 'h2',
@@ -159,7 +159,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'A 0.26-second weighted mean error sounds large. It is comparable to magazine-test variance. Cycle World publishing a 10.20-second ET for a CBR1000RR is rounding from a real run that might have been 10.18 to 10.23 depending on staging, weight transfer technique, and rider weight. Our 0.15-second weighted mean on the litre-class is close to the published-test noise floor.',
+    text: 'A 0.22-second weighted mean error sounds large. It is comparable to the spread between magazine tests. Sport Rider timed the Honda CBR1000RR at 9.73 s in 2008 and at 10.20 s in 2012. Our weighted mean of 0.13 to 0.18 seconds on the litre classes sits inside that spread.',
   },
   {
     type: 'p',
@@ -281,9 +281,9 @@ export default function Page() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                ['GSX-R 1000 K5', '10.1687'],
-                ['YZF-R1 4C8', '10.2077'],
-                ['Hayabusa Gen1', '10.1824'],
+                ['GSX-R 1000 K5', '10.0941'],
+                ['YZF-R1 4C8', '10.1380'],
+                ['Hayabusa Gen1', '10.1133'],
               ].map(([bike, et]) => (
                 <div key={bike}>
                   <div className="flex items-end gap-1">
@@ -295,7 +295,7 @@ export default function Page() {
               ))}
             </div>
             <p className="text-white/60 text-xs mt-4">
-              The bias, mean absolute error and within-tolerance figures in this post come from the 1 December 2026 sweep against 248 published benchmarks (238 matched).
+              The bias, mean absolute error and within-tolerance figures in this post come from the 2 December 2026 sweep against 248 published benchmarks (238 matched).
             </p>
           </div>
         </footer>

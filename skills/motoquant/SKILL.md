@@ -135,7 +135,7 @@ deltas.
 ### "Is a Hayabusa faster than a K5 GSX-R?"
 
 `compare_bikes(a_bike_preset="gsxr1000_k5", b_bike_preset="hayabusa_gen1")`
-→ 10.169 s vs 10.182 s; the K5 wins by 0.01 s despite giving away
+→ 10.094 s vs 10.113 s; the K5 wins by 0.02 s despite giving away
 displacement, because it is about 50 kg lighter. Mention the conditions: both ran
 at the same venue and rider mass, which is what makes the comparison mean something.
 
@@ -159,7 +159,7 @@ at the same venue and rider mass, which is what makes the comparison mean someth
 4. Pass `bike_id` to `search_parts`. Without it you will happily suggest a
    530-pitch sprocket for a 428-chain commuter. The fitment engine checks
    chain pitch, engine layout, displacement and stroke type, so use it.
-5. State the accuracy honestly. Weighted mean error is about **0.23 s
+5. State the accuracy honestly. Weighted mean error is about **0.22 s
    across 238 matched real-world benchmarks** (bias ≈ +0.01 s, so it is not
    systematically optimistic). Some classes (adventure, big-bore road,
    500-700cc twins) still carry 0.2-0.4 s of class bias.

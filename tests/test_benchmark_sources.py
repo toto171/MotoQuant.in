@@ -21,10 +21,11 @@ from pathlib import Path
 
 import pytest
 
-from scripts.validation_sweep import BENCHMARKS
+from scripts.validation_sweep import BENCHMARKS, REFERENCE_BIKES
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE_PATH = ROOT / "scripts" / "sport_rider_archive.json"
+REFERENCE_PATH = ROOT / "scripts" / "reference_bike_sources.json"
 MPH_TO_KMH = 1.609344
 
 #: Rows that mention Sport Rider without taking their figures from it.
@@ -102,3 +103,43 @@ def test_archive_entries_are_all_used():
     used = {(r[0], r[1], r[2]) for r in _citing_rows()}
     unused = sorted(set(_archive()) - used)
     assert unused == [], f"archive entries no benchmark row cites: {unused}"
+
+
+# ── the three reference bikes ──────────────────────────────────────────────
+#
+# Until December 2026 the reference bikes were compared with 9.97 s
+# ("Cycle World 2005"), 10.30 s ("Sport Rider 2007") and 10.40 s ("Cycle
+# World 1999"). None was what the magazine printed: Sport Rider timed the
+# 2007 YZF-R1 at 9.86 s and Cycle World the 1999 Hayabusa at 9.86 s.
+
+
+def _reference_sources() -> dict:
+    data = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
+    return {(r["name"], r["year"]): r for r in data["rows"]}
+
+
+def test_every_reference_bike_has_a_read_source():
+    assert {(r[0], r[1]) for r in REFERENCE_BIKES} == set(_reference_sources())
+
+
+@pytest.mark.parametrize("row", REFERENCE_BIKES, ids=lambda r: r[0].replace(" ", "_"))
+def test_a_reference_bike_carries_what_its_source_printed(row):
+    name, year, _factory, et, trap, src = row
+    entry = _reference_sources()[(name, year)]
+    assert et == pytest.approx(entry["et_s"], abs=0.0005), (
+        f"{name}: row says {et} s, {entry['magazine']} {entry['issue']} "
+        f"printed {entry['et_s']} s"
+    )
+    assert trap == pytest.approx(entry["trap_mph"] * MPH_TO_KMH, abs=0.06), (
+        f"{name}: row says {trap} km/h, the source says {entry['trap_mph']} mph "
+        f"= {entry['trap_mph'] * MPH_TO_KMH:.1f} km/h"
+    )
+    first_issue = entry["issue"].split(",")[0].strip()
+    assert src.startswith(f"{entry['magazine']} {first_issue}"), src
+
+
+def test_reference_sport_rider_rows_agree_with_the_archive_page_url():
+    archive_url = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))["url"]
+    for entry in _reference_sources().values():
+        if entry["magazine"] == "Sport Rider":
+            assert entry["url"] == archive_url

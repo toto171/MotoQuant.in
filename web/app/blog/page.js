@@ -353,7 +353,7 @@ const POSTS = [
     ],
     title: "Hayabusa quarter-mile physics: What limits the 9.6",
     excerpt:
-      "MotoQuant pins the Hayabusa Gen1 at 10.1824 s, a reference time its automated tests hold to four decimals. A drag-prepped Hayabusa runs 9.5-9.7s. The four to six tenths in between come from traction, geometry, gearing and air, not engine power, with a stage-by-stage cost-per-tenth table priced in India.",
+      "MotoQuant pins the Hayabusa Gen1 at 10.1133 s, a reference time its automated tests hold to four decimals. A drag-prepped Hayabusa runs 9.5-9.7s. The four to six tenths in between come from traction, geometry, gearing and air, not engine power, with a stage-by-stage cost-per-tenth table priced in India.",
   },
   {
     slug: "aprilia-tuono-660-factory-quarter-mile-physics",

@@ -83,7 +83,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The Hayabusa Gen 1 is one of three reference bikes that every MotoQuant build holds to four decimal places: 10.1824 s at the reference conditions (sea level, 25 °C, 50 % humidity). The table changes only the venue and its November weather.',
+    text: 'The Hayabusa Gen 1 is one of three reference bikes that every MotoQuant build holds to four decimal places: 10.1133 s at the reference conditions (sea level, 25 °C, 50 % humidity). The table changes only the venue and its November weather.',
   },
   {
     type: 'table',
@@ -141,7 +141,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The three reference bikes (GSX-R 1000 K5 10.1687 s, YZF-R1 4C8 10.2077 s, Hayabusa Gen 1 10.1824 s, all at the sea-level reference conditions) are pinned: CI fails if any of them moves by a ten-thousandth of a second. The venue tables change only the environment, so the deltas between venues come from the environmental sub-model, not from fitted offsets.',
+    text: 'The three reference bikes (GSX-R 1000 K5 10.0941 s, YZF-R1 4C8 10.1380 s, Hayabusa Gen 1 10.1133 s, all at the sea-level reference conditions) are pinned: CI fails if any of them moves by a ten-thousandth of a second. The venue tables change only the environment, so the deltas between venues come from the environmental sub-model, not from fitted offsets.',
   },
   {
     type: 'p',

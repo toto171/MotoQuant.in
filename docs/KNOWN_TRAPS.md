@@ -151,7 +151,7 @@ running it twice.
 
 ### T18: A catalog bike and a reference preset do not run in the same air
 `/api/simulate` with `bike_id=1` and `python -m motoquant.run sim --bike-id 1`
-answer about 0.1 s slower than the pinned 10.1687 s for the same K5. Nothing
+answer about 0.1 s slower than the pinned 10.0941 s for the same K5. Nothing
 is broken. A config loaded from the DB gets the default environment (Aamby
 Valley, 679 m, 22 °C; see the `motoquant/database/bridge.py` docstring),
 while `motoquant.gsxr1000_k5()` and the other two presets run at sea level,
@@ -302,3 +302,28 @@ page twice. Do not replace a published test with a figure that fits the sim
 better, and do not pair one test's time with another's speed. The rows
 labelled "Cycle World" and a year have not been checked this way yet
 (`reports/benchmark_source_check_2026_12.md`).
+
+### T32: A curve measured at the wheel is not a rated figure
+A manufacturer's rated power is a crank figure, and the sim puts 0.961 of it
+(`reference_day_factor`) through the driveline on the reference day. A dyno
+curve marked `is_at_wheel` is what the wheel delivered, corrected to the
+dyno's standard day. Until December 2026 the wheel curve took the 0.961 as
+well, so the three reference bikes and every bike on a library or imported
+dyno curve ran 3.9 % short of the power on their own chart. The 23
+benchmarked bikes on a wheel curve were 0.14 s slow and 1.5 km/h low at the
+finish line while the rest of the catalog was unbiased. If you add a correction to the engine path, ask which
+kind of number it is correcting (`tests/test_wheel_dyno_power.py`). The same
+question applies to data: a "wheel" curve that peaks above the bike's rated
+crank power is not that bike's wheel curve, and the importer rejects it
+(`_LIBRARY_CURVE_MAX_IMPLIED_RATIO`).
+
+### T33: More power must never be slower
+With the 3.9 % restored, the K5 at Aamby Valley lost less time to thin air
+than it should, and scaling its curve up made its launch worse. The launch
+clutch was heated by the engine's full torque times the slip speed, although
+the wheelie cap let only part of that torque through. A stronger engine
+cooked the clutch sooner, the clutch faded, and the engine ran away from the
+gearbox. Clutch heat is the torque the clutch passes times the slip speed.
+`tests/test_launch_clutch_heat.py` scales a curve from 0.90 to 1.03 and
+requires every split to get no slower. Run that kind of check on any launch
+change: a fitted constant can hide a power term with the wrong sign.

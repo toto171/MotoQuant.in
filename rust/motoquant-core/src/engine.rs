@@ -735,6 +735,11 @@ impl<'a> Engine<'a> {
         // Schema 6: rear-tyre longitudinal slip, carried from one step to the
         // next. The driven wheel turns (1 + kappa) faster than the road speed.
         let mut kappa: f64 = 0.0;
+        // Share of the torque the clutch could pass that the rear wheel took
+        // on the previous step: 1.0 unless the wheelie or traction cap cut
+        // the drive force. The clutch heats by the torque it passes
+        // (physics.py, slip branch).
+        let mut clutch_pass: f64 = 1.0;
         let slip_peak = c.tire.slip_peak;
         let slip_lin = c.tire.slip_lin;
         let slip_span = c.tire.slip_span;
@@ -929,7 +934,7 @@ impl<'a> Engine<'a> {
                         }
                     }
                     omega_e = py_min(py_max(omega_e, idle_omega), redline_omega_clip);
-                    q_clutch = t_transmitted * slip_speed.abs();
+                    q_clutch = t_transmitted * clutch_pass * slip_speed.abs();
                 }
 
                 let d_t_clutch = q_clutch / py_max(1.0, c.clutch.thermal_mass_jk);
@@ -940,6 +945,7 @@ impl<'a> Engine<'a> {
             let mut t_w = t_e * overall[gear] * c.engine.eta_dt;
             t_w = self.chain_torque_modifier(t_w, v, t);
             f_drive = t_w / py_max(r_eff, 0.01);
+            let f_drive_offered = f_drive;
 
             // ── Time-varying Cd*A ──
             let mut cd_a_t = self.rider_cd_a(t);
@@ -1012,6 +1018,13 @@ impl<'a> Engine<'a> {
             // d(kappa)/dx = (kappa_ss - kappa) / sigma (physics.py).
             let relax = v * dt / c.tire.relaxation_length_m;
             kappa = (kappa + relax * kappa_ss) / (1.0 + relax);
+            // Share of the offered drive force the caps let through (feeds
+            // the clutch heat on the next step).
+            clutch_pass = if f_drive_offered > f_drive && f_drive_offered > 0.0 {
+                py_max(0.0, f_drive) / f_drive_offered
+            } else {
+                1.0
+            };
 
             // ── Net acceleration ──
             a_net = (f_drive - f_aero - f_rr - f_gradient) / m_eff;

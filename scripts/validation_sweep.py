@@ -3467,9 +3467,38 @@ from motoquant.scraper.known_bikes_2026_dec import (  # noqa: E402
 BENCHMARKS.extend(_DEC2026_ET)
 
 REFERENCE_BIKES: list[tuple[str, int, callable, float, float, str]] = [
-    ("Suzuki GSX-R 1000 K5", 2005, gsxr1000_k5, 9.97, 238, "Cycle World 2005"),
-    ("Yamaha YZF-R1 4C8", 2007, yzfr1_4c8, 10.30, 240, "Sport Rider 2007"),
-    ("Suzuki Hayabusa Gen1", 1999, hayabusa_gen1, 10.40, 235, "Cycle World 1999"),
+    # The test each magazine printed, read twice
+    # (scripts/reference_bike_sources.json; tests/test_benchmark_sources.py
+    # keeps the two in step). Until 2026-12 these rows said 9.97 s
+    # "Cycle World 2005", 10.30 s "Sport Rider 2007" and 10.40 s "Cycle World
+    # 1999". Sport Rider's archive has the 2007 YZF-R1 at 9.86 s, Cycle
+    # World's June 1999 comparison has the Hayabusa at 9.86 s, and no Cycle
+    # World figure for the 2005 GSX-R1000 could be read, so that row carries
+    # Sport Rider's test.
+    (
+        "Suzuki GSX-R 1000 K5",
+        2005,
+        gsxr1000_k5,
+        9.79,
+        238.8,
+        "Sport Rider 5/05 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
+    (
+        "Yamaha YZF-R1 4C8",
+        2007,
+        yzfr1_4c8,
+        9.86,
+        236.6,
+        "Sport Rider 3/07 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
+    (
+        "Suzuki Hayabusa Gen1",
+        1999,
+        hayabusa_gen1,
+        9.86,
+        234.6,
+        "Cycle World 6/99 comparison test (timing-strip)",
+    ),
 ]
 
 
