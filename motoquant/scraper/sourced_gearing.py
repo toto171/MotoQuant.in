@@ -2903,6 +2903,35 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "Indian-market manual for the Indian-market bike. 3rd gear text is garbled in the hosted copy; 30/22 = 1.364 matches the printed ratio.",
     },
+    # --- Batch 11, lead retries (2026-12-02, re-read by an independent
+    # checker) ---
+    {
+        "bikes": [
+            ("Moto Guzzi", "V100 Mandello S", 2022),
+        ],
+        "primary": 1.5484,
+        "ratios": [2.6429, 1.9412, 1.55, 1.2727, 1.0833, 0.96],
+        "front": 0,
+        "rear": 0,
+        "final_ratio": 3.1667,
+        "source": "Moto Guzzi V100 Mandello 2023 owner's manual (German, EU; also covers the Mandello S), technical data: primary 31/48; gears 14/37, 17/33, 20/31, 22/28, 24/26, 25/24; cardan 12/38. The Piaggio launch press kit prints the same primary (1.548) and cardan ratio (3.166)",
+        "url": "https://www.manualslib.de/manual/1236696/Moto-Guzzi-V100-Mandello-2023.html?page=188",
+        "evidence": "oem_document",
+        "note": "Shaft drive. Ratios computed from the printed teeth (the manual truncates). Press kit: https://www.piaggiogroup.com/sites/default/files/news/press_kit_moto_guzzi_v100_mandello_eng.pdf",
+    },
+    {
+        "bikes": [
+            ("Triumph", "Speed Triple 1050 (2011-2015)", 2011),
+        ],
+        "primary": 1.75,
+        "ratios": [2.7333, 1.9474, 1.5455, 1.2917, 1.1538, 1.0741],
+        "front": 18,
+        "rear": 42,
+        "source": "Triumph Speed Triple / Speed Triple R owner's handbook, specifications: primary 1.75 (60/105); gears 15/41, 19/37, 22/34, 24/31, 26/30, 27/29; final 2.333. Triumph's parts catalogue lists the 42T rear sprocket T2012495 for the 2011-2015 Speed Triple",
+        "url": "https://www.manualslib.com/manual/1037971/Triumph-Speed-Triple.html?page=129",
+        "evidence": "two_sources",
+        "note": "Both handbook editions misprint the final as '2.333:1 (18/43)'; 2.333 is 42/18, which the parts fitment confirms. Parts page: https://www.triumphpartstore.com/us/catalog/part/T2012495",
+    },
 ]
 
 
