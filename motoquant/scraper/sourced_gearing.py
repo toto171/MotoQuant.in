@@ -2083,6 +2083,74 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "Rally / Rally Pro figures only; not carried to the GT.",
     },
+    # --- Batch 9 (2026-12-01 research waves 3-4, every figure re-read on its
+    # cited page by an independent checker) ---
+    {
+        "bikes": [
+            ("Harley-Davidson", "Sportster S", 2021),
+        ],
+        "primary": 1.8163,
+        "ratios": [2.857, 2.111, 1.6365, 1.3199, 1.107, 0.9666],
+        "drive": "belt",
+        "front": 34,
+        "rear": 80,
+        "source": "Harley-Davidson MY2021 spec sheet 'RH1250S Sportster S', Drivetrain: primary drive gear 49/89 ratio; final drive belt 80/34 ratio; 6-speed; overall gear ratios 12.21 / 9.022 / 6.994 / 5.641 / 4.731 / 4.131. Second source: harley-davidson.com/eu Sportster S specs (same primary and overall ratios)",
+        "url": "https://www.h-dmediakit.com/assets/documents/my21-spec/oukN61bPkHcK/sportster-s.pdf",
+        "evidence": "two_sources",
+        "note": "Belt final drive. H-D prints overall ratios; internal ratios are overall / (89/49 x 80/34 = 4.2737). The EU page confirms primary and overall ratios but not the final drive, which rests on the 2021 sheet alone.",
+    },
+    {
+        "bikes": [
+            ("Honda", "NSR250R SP", 1990),
+        ],
+        "primary": 2.36,
+        "ratios": [2.846, 2.0, 1.578, 1.333, 1.19, 1.083],
+        "front": 15,
+        "rear": 40,
+        "source": "Honda Motor Co. news release 1990-02-20, NSR250R SP (MC21) spec table: 6-speed, 2.846 / 2.000 / 1.578 / 1.333 / 1.190 / 1.083; reduction (primary/secondary) 2.360 / 2.666. Standard NSR250R release 1990-01-19 prints the same",
+        "url": "https://global.honda/jp/news/1990/2900220n.html",
+        "evidence": "two_sources",
+        "note": "Japan-only model, so the Japanese release is the market document. Teeth not printed; 40/15 = 2.6667 reproduces the printed 2.666. Launch-year (1990) figures; 1991-1993 SP years not read.",
+    },
+    {
+        "bikes": [
+            ("Triumph", "Tiger 900 GT Pro (2024-2026)", 2024),
+        ],
+        "primary": 1.652,
+        "ratios": [2.615, 1.857, 1.5, 1.286, 1.107, 0.967],
+        "front": 16,
+        "rear": 50,
+        "source": "Triumph Tiger 900 GT / GT Pro / Rally Pro Owner's Handbook (2024), Specifications p.214, 'Tiger 900 GT and Tiger 900 GT Pro': primary 1.652:1 (76/46); gears 34/13, 39/21, 36/24, 27/21, 31/28, 29/30; final 3.125:1 (50/16)",
+        "url": "https://www.manualslib.com/manual/3472913/Triumph-Tiger-900-Gt-2024.html?page=214",
+        "evidence": "oem_document",
+        "note": "2024 handbook for the 2024-on generation; 2025-2026 assumed unchanged.",
+    },
+    {
+        "bikes": [
+            ("Triumph", "Daytona 660", 2024),
+        ],
+        "primary": 1.854,
+        "ratios": [2.3125, 1.857, 1.5, 1.286, 1.136, 1.043],
+        "front": 15,
+        "rear": 51,
+        "source": "Triumph owner's handbook (Daytona 660 section), Specifications p.225: primary 1.854:1 (76/41); gears 37/16, 39/21, 36/24, 27/21, 25/22, 24/23; final 3.40:1 (51/15)",
+        "url": "https://www.manualslib.com/manual/3936114/Triumph-Daytona-660-2023.html?page=225",
+        "evidence": "oem_document",
+        "note": "Ratios computed from the printed teeth (the page prints them to 2 decimals). ManualsLib's '2023' label is a listing title; the Daytona 660 launched for 2024.",
+    },
+    {
+        "bikes": [
+            ("Royal Enfield", "Classic 650", 2025),
+        ],
+        "primary": 2.051,
+        "ratios": [2.615, 1.813, 1.429, 1.19, 1.04, 0.962],
+        "front": 15,
+        "rear": 42,
+        "source": "Royal Enfield Classic 650 Twin Owner's Manual (UK English, Euro 5+), technical specifications: primary ratio 2.051:1; 6-speed 2.615 / 1.813 / 1.429 / 1.190 / 1.040 / 0.962; secondary ratio 2.800:1",
+        "url": "https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-classic-650-owners-manual-uk-english.pdf",
+        "evidence": "oem_document",
+        "note": "Teeth not printed; 15/42 reproduces the printed 2.800:1.",
+    },
 ]
 
 

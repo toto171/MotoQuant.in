@@ -8,23 +8,23 @@
  "n_matched": 262,
  "overall": {
   "n": 262,
-  "w_mean_abs": 0.2362,
-  "w_bias": -0.007,
-  "raw_mean_abs": 0.3609
+  "w_mean_abs": 0.2353,
+  "w_bias": -0.0078,
+  "raw_mean_abs": 0.3549
  },
  "distribution": {
   "within_0_05": 35,
-  "within_0_10": 76,
+  "within_0_10": 77,
   "within_0_20": 140,
   "within_0_50": 222,
-  "within_1_00": 245
+  "within_1_00": 246
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 76,
    "w_mean_abs": 0.1563,
    "w_bias": 0.0142,
-   "raw_mean_abs": 0.1598,
+   "raw_mean_abs": 0.1599,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
@@ -50,9 +50,9 @@
   },
   "adventure": {
    "n": 17,
-   "w_mean_abs": 0.4527,
-   "w_bias": -0.3613,
-   "raw_mean_abs": 0.4651,
+   "w_mean_abs": 0.4516,
+   "w_bias": -0.3601,
+   "raw_mean_abs": 0.4609,
    "label": "Adventure (700cc+)"
   },
   "entry-200-300": {
@@ -78,16 +78,16 @@
   },
   "cruiser-700-1300": {
    "n": 9,
-   "w_mean_abs": 0.3359,
-   "w_bias": -0.0193,
-   "raw_mean_abs": 0.3554,
+   "w_mean_abs": 0.3351,
+   "w_bias": -0.0201,
+   "raw_mean_abs": 0.3535,
    "label": "Cruiser (700-1300cc)"
   },
   "two-stroke": {
    "n": 9,
-   "w_mean_abs": 0.3619,
-   "w_bias": 0.1474,
-   "raw_mean_abs": 0.5614,
+   "w_mean_abs": 0.3276,
+   "w_bias": 0.1131,
+   "raw_mean_abs": 0.3897,
    "label": "Two-stroke"
   },
   "mid-twin-300-500": {
@@ -99,9 +99,9 @@
   },
   "mid-twin-500-700": {
    "n": 6,
-   "w_mean_abs": 0.2366,
-   "w_bias": 0.2097,
-   "raw_mean_abs": 0.3471,
+   "w_mean_abs": 0.239,
+   "w_bias": 0.2121,
+   "raw_mean_abs": 0.3571,
    "label": "Mid twins (500-700cc)"
   },
   "touring": {
@@ -218,6 +218,23 @@
    "source": "Cycle World 2017 middleweight-naked comparison (timing-strip)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "Harley-Davidson",
+   "model": "Sportster S",
+   "year": 2021,
+   "disp_cc": 1252,
+   "real_et": 11.1,
+   "sim_et": 11.1101,
+   "delta": 0.0101,
+   "abs_delta": 0.0101,
+   "real_trap": 196.3,
+   "sim_trap": 194.5,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "HDForums timeslip 2021",
+   "weight": 0.3,
+   "quality": "forum_or_timeslip"
   },
   {
    "make": "Honda",
@@ -524,23 +541,6 @@
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2000)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Harley-Davidson",
-   "model": "Sportster S",
-   "year": 2021,
-   "disp_cc": 1252,
-   "real_et": 11.1,
-   "sim_et": 11.1274,
-   "delta": 0.0274,
-   "abs_delta": 0.0274,
-   "real_trap": 196.3,
-   "sim_trap": 194.3,
-   "cluster": "cruiser-700-1300",
-   "cluster_label": "Cruiser (700-1300cc)",
-   "source": "HDForums timeslip 2021",
-   "weight": 0.3,
-   "quality": "forum_or_timeslip"
   },
   {
    "make": "Kawasaki",
@@ -1240,6 +1240,23 @@
    "quality": "unknown"
   },
   {
+   "make": "Triumph",
+   "model": "Tiger 900 GT Pro (2024-2026)",
+   "year": 2024,
+   "disp_cc": 888.0,
+   "real_et": 11.6,
+   "sim_et": 11.5105,
+   "delta": -0.0895,
+   "abs_delta": 0.0895,
+   "real_trap": 202,
+   "sim_trap": 189.6,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
+   "weight": 0.1,
+   "quality": "derived"
+  },
+  {
    "make": "TVS",
    "model": "Apache RR 310",
    "year": 2018,
@@ -1682,23 +1699,6 @@
    "quality": "aggregator"
   },
   {
-   "make": "Triumph",
-   "model": "Daytona 660",
-   "year": 2024,
-   "disp_cc": 659,
-   "real_et": 11.4,
-   "sim_et": 11.5177,
-   "delta": 0.1177,
-   "abs_delta": 0.1177,
-   "real_trap": 205,
-   "sim_trap": 191.5,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "DERIVED (660 triple 94hp faired; Trident 660 base 12.0s, MotoStatz)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Ducati",
    "model": "Monster 1200",
    "year": 2014,
@@ -1816,6 +1816,23 @@
    "source": "Cycle World 2018",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "Triumph",
+   "model": "Daytona 660",
+   "year": 2024,
+   "disp_cc": 659,
+   "real_et": 11.4,
+   "sim_et": 11.5221,
+   "delta": 0.1221,
+   "abs_delta": 0.1221,
+   "real_trap": 205,
+   "sim_trap": 191.8,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "DERIVED (660 triple 94hp faired; Trident 660 base 12.0s, MotoStatz)",
+   "weight": 0.1,
+   "quality": "derived"
   },
   {
    "make": "KTM",
@@ -2173,23 +2190,6 @@
    "source": "MotoStatz 2022 (Dragy, stock instrumented, SC-Project decat noted as neutral)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Triumph",
-   "model": "Tiger 900 GT Pro (2024-2026)",
-   "year": 2024,
-   "disp_cc": 888.0,
-   "real_et": 11.6,
-   "sim_et": 11.4389,
-   "delta": -0.1611,
-   "abs_delta": 0.1611,
-   "real_trap": 202,
-   "sim_trap": 190.2,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
-   "weight": 0.1,
-   "quality": "derived"
   },
   {
    "make": "Honda",
@@ -3331,23 +3331,6 @@
    "quality": "magazine"
   },
   {
-   "make": "Royal Enfield",
-   "model": "Classic 650",
-   "year": 2025,
-   "disp_cc": 648,
-   "real_et": 14.1,
-   "sim_et": 14.4183,
-   "delta": 0.3183,
-   "abs_delta": 0.3183,
-   "real_trap": 148,
-   "sim_trap": 144.2,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "DERIVED (648 twin, heavy classic cruiser body)",
-   "weight": 0.1,
-   "quality": "derived"
-  },
-  {
    "make": "Aprilia",
    "model": "RSV4 1000",
    "year": 2009,
@@ -3584,6 +3567,23 @@
    "source": "Cycle World 2012",
    "weight": 0.7,
    "quality": "magazine"
+  },
+  {
+   "make": "Royal Enfield",
+   "model": "Classic 650",
+   "year": 2025,
+   "disp_cc": 648,
+   "real_et": 14.1,
+   "sim_et": 14.4782,
+   "delta": 0.3782,
+   "abs_delta": 0.3782,
+   "real_trap": 148,
+   "sim_trap": 144.4,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "DERIVED (648 twin, heavy classic cruiser body)",
+   "weight": 0.1,
+   "quality": "derived"
   },
   {
    "make": "Kawasaki",
@@ -4079,6 +4079,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "Honda",
+   "model": "NSR250R SP",
+   "year": 1990,
+   "disp_cc": 249.0,
+   "real_et": 13.4,
+   "sim_et": 14.0666,
+   "delta": 0.6666,
+   "abs_delta": 0.6666,
+   "real_trap": 162,
+   "sim_trap": 161.1,
+   "cluster": "two-stroke",
+   "cluster_label": "Two-stroke",
+   "source": "MotorBikeCatalog (estimated 1991 MC21)",
+   "weight": 0.1,
+   "quality": "estimate"
+  },
+  {
    "make": "Royal Enfield",
    "model": "Shotgun 650",
    "year": 2024,
@@ -4485,23 +4502,6 @@
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
    "weight": 0.1,
    "quality": "derived"
-  },
-  {
-   "make": "Honda",
-   "model": "NSR250R SP",
-   "year": 1990,
-   "disp_cc": 249.0,
-   "real_et": 13.4,
-   "sim_et": 15.6116,
-   "delta": 2.2116,
-   "abs_delta": 2.2116,
-   "real_trap": 162,
-   "sim_trap": 134.7,
-   "cluster": "two-stroke",
-   "cluster_label": "Two-stroke",
-   "source": "MotorBikeCatalog (estimated 1991 MC21)",
-   "weight": 0.1,
-   "quality": "estimate"
   },
   {
    "make": "Hero",

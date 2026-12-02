@@ -111,12 +111,12 @@
     },
     "NSR250R SP (1990-1993)|1990": {
       "cluster": "two_stroke",
-      "eighth_s": 9.546676,
-      "et_s": 16.034522,
+      "eighth_s": 9.201447,
+      "et_s": 14.337097,
       "finished": true,
-      "sixty_ft_s": 2.171409,
-      "trap_kmh": 132.1089,
-      "trap_ms": 36.696903
+      "sixty_ft_s": 1.866011,
+      "trap_kmh": 157.3493,
+      "trap_ms": 43.708147
     },
     "Ninja 400 (2018-2024)|2018": {
       "cluster": "entry_300",
@@ -1359,12 +1359,12 @@
       "trap_ms": 32.445428
     },
     "Classic 650 (2025-2026)|2025": {
-      "eighth_s": 9.237937,
-      "et_s": 14.748011,
+      "eighth_s": 9.320965,
+      "et_s": 14.819989,
       "finished": true,
-      "sixty_ft_s": 2.021826,
-      "trap_kmh": 141.7734,
-      "trap_ms": 39.381491
+      "sixty_ft_s": 2.116008,
+      "trap_kmh": 142.0124,
+      "trap_ms": 39.447884
     },
     "Commando 961 SP (2023-2026)|2023": {
       "eighth_s": 9.013134,
@@ -1383,12 +1383,12 @@
       "trap_ms": 40.671607
     },
     "Daytona 660 (2024-2025)|2024": {
-      "eighth_s": 7.629483,
-      "et_s": 11.815063,
+      "eighth_s": 7.520308,
+      "et_s": 11.708985,
       "finished": true,
-      "sixty_ft_s": 1.880359,
-      "trap_kmh": 188.1791,
-      "trap_ms": 52.271984
+      "sixty_ft_s": 1.806604,
+      "trap_kmh": 188.2587,
+      "trap_ms": 52.294084
     },
     "Daytona 675 (2013-2017)|2013": {
       "eighth_s": 7.163426,
@@ -2487,12 +2487,12 @@
       "trap_ms": 46.650977
     },
     "NSR250R SP (1990-1993)|1990": {
-      "eighth_s": 9.546676,
-      "et_s": 16.034522,
+      "eighth_s": 9.201447,
+      "et_s": 14.337097,
       "finished": true,
-      "sixty_ft_s": 2.171409,
-      "trap_kmh": 132.1089,
-      "trap_ms": 36.696903
+      "sixty_ft_s": 1.866011,
+      "trap_kmh": 157.3493,
+      "trap_ms": 43.708147
     },
     "NT1100 (2022-2026)|2022": {
       "eighth_s": 7.510748,
@@ -3615,12 +3615,12 @@
       "trap_ms": 48.36688
     },
     "Sportster S (2021-2024)|2021": {
-      "eighth_s": 7.174825,
-      "et_s": 11.277794,
+      "eighth_s": 7.167651,
+      "et_s": 11.262574,
       "finished": true,
-      "sixty_ft_s": 1.700677,
-      "trap_kmh": 191.1942,
-      "trap_ms": 53.109506
+      "sixty_ft_s": 1.700692,
+      "trap_kmh": 191.3398,
+      "trap_ms": 53.149949
     },
     "Sprint ST 955i (2003-2004)|2003": {
       "eighth_s": 7.400818,
@@ -3847,12 +3847,12 @@
       "trap_ms": 54.598703
     },
     "Tiger 900 GT Pro (2024-2026)|2024": {
-      "eighth_s": 7.372585,
-      "et_s": 11.564443,
+      "eighth_s": 7.445377,
+      "et_s": 11.644489,
       "finished": true,
-      "sixty_ft_s": 1.749325,
-      "trap_kmh": 187.1128,
-      "trap_ms": 51.975778
+      "sixty_ft_s": 1.755028,
+      "trap_kmh": 186.5255,
+      "trap_ms": 51.812639
     },
     "Tiger 900 Rally (2020-2026)|2020": {
       "eighth_s": 7.54974,

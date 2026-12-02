@@ -436,3 +436,40 @@ Weighted ET error 0.2428 → 0.2434 s (bias −0.051 s). Litre-sport-195+ rose
 Retune and data leads: both RSV4 generations now run 0.3-0.4 s quick on
 Aprilia's documented gearing, the 959 Panigale 0.34 s quick, the Hyosung
 GT650R 0.48 s quick, and the R nineT and Ninja 1000 (2011) still 0.3 s slow.
+
+### Batch 9: 5 more bikes (1 December 2026)
+
+Research rounds 3 and 4 over the benchmarked bikes still without a
+document, re-checked by an independent reader. Regenerated on top of the
+physics-core change (reports/physics_core_2026_12.md), so the before and
+after figures below are both on the new core.
+
+Applied: Harley-Davidson Sportster S (MY2021 spec sheet: primary 49/89,
+belt 80/34, overall ratios converted to internal; the EU specs page prints
+the same primary and overall ratios); Honda NSR250R SP (1990 Japanese
+release; the SP was a Japan-only model, and the standard NSR250R release
+prints the same gearbox and reduction); Triumph Tiger 900 GT Pro (2024
+handbook block headed GT and GT Pro) and Daytona 660 (handbook, ratios from
+the printed teeth); Royal Enfield Classic 650 (UK owner's manual).
+
+Held: Honda CB350RS 2021 (only the Japanese GB350 documents print ratios;
+no Indian document found), BMW F 850 GS 2018 (the US press table prints the
+transmission values once under the F 750 GS column, so they cannot be
+attributed to the F 850 GS, and the rider's manual technical data could not
+be read). The catalog already lists the Sportster S as belt drive.
+
+Weighted ET error 0.2362 → 0.2353 s (bias −0.008 s). Two-stroke fell
+0.034 s, adventure 0.001 s and cruisers 700-1300 0.001 s; mid twins 500-700
+rose 0.0024 s.
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Honda NSR250R SP (1990) | 0.1 | +2.21 | +0.67 |
+| Triumph Tiger 900 GT Pro (2024) | 0.1 | −0.16 | −0.09 |
+| Royal Enfield Classic 650 (2025) | 0.1 | +0.32 | +0.38 |
+| Harley-Davidson Sportster S (2021) | 0.3 | +0.03 | +0.01 |
+| Triumph Daytona 660 (2024) | 0.1 | +0.12 | +0.12 |
+
+Retune and data leads: the NSR250R SP is still 0.67 s slow on Honda's own
+gearing, which points at the two-stroke power model rather than the data;
+the Classic 650 runs 0.38 s slow.
