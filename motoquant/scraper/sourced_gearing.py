@@ -3078,6 +3078,58 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "Gears 4-6 and the finals on p.199. The standard model's 15/40 is used.",
     },
+    {
+        "bikes": [
+            ("Kawasaki", "Ninja ZX-10RR", 2021),
+        ],
+        "primary": 1.6809,
+        "ratios": [2.6, 2.1579, 1.8824, 1.65, 1.4762, 1.3043],
+        "front": 17,
+        "rear": 41,
+        "source": "Kawasaki USA parts catalogue, 2021 Ninja ZX-10RR (ZX1002NMFNL): transmission gears 15/39, 19/41, 17/32, 20/33, 21/31, 23/30, output sprocket 17T, rear hub sprocket 41T, clutch housing 13095-0582. Kawasaki Australia's ZX-10R specifications print primary 1.681 (79/47) and the same gears and final 41/17",
+        "url": "https://www.kawasaki.com/en-us/owner-center/parts/256016/2021/ZX1002NMFNL",
+        "evidence": "two_sources",
+        "note": "No RR document prints the primary; 79/47 is the ZX-10R's, carried over because the RR uses the same clutch housing part (which carries the primary driven gear). Rear sprocket on diagram 256045. AU page: https://www.kawasaki.com.au/en-au/motorcycle/ninja/supersport/ninja-zx-10r/2024-ninja-zx-10r",
+    },
+    {
+        "bikes": [
+            ("BMW", "S1000R", 2021),
+        ],
+        "primary": 1.652,
+        "ratios": [2.647, 2.091, 1.727, 1.476, 1.304, 1.167],
+        "front": 17,
+        "rear": 45,
+        "source": "BMW Motorrad press kit 'The new BMW S 1000 R.' (11/2020), technical data: primary 1.652; gears 2.647, 2.091, 1.727, 1.476, 1.304, 1.167; chain 525, secondary 2.647",
+        "url": "https://www.invelt.com/UserFiles/File/1669563261The-new-BMW-S-1000-R.PDF",
+        "evidence": "oem_document",
+        "note": "Dealer-hosted copy of the BMW press kit (the PressClub attachment link now redirects). Teeth not printed; 45/17 = 2.647 matches the printed secondary ratio.",
+    },
+    {
+        "bikes": [
+            ("Triumph", "Daytona 675", 2013),
+        ],
+        "primary": 1.8478,
+        "ratios": [2.3125, 1.8571, 1.5652, 1.35, 1.2381, 1.1364],
+        "front": 15,
+        "rear": 47,
+        "source": "Triumph Daytona 675 / 675 R owner's handbook (German), specifications: primary 85/46; gears 16/37, 21/39, 23/36, 20/27, 21/26, 22/25; final 15/47. Triumph's parts catalogue for the 2013-2015 Daytona 675 lists the same gear teeth (input & 1st 16T, output 1st 37T) and the 15T output sprocket",
+        "url": "https://www.manualslib.de/manual/75333/Triumph-Daytona-675-R.html?page=169",
+        "evidence": "two_sources",
+        "note": "The handbook prints 1st as '2,615:1 (16/37)'; the teeth are right (37/16 = 2.3125) and 2.615 is the earlier 675's first gear. Parts page: https://www.bike-parts-triumph.com/triumph-motorcycle/Daytona/Daytona-675/daytona-675/TRANSMISSION/22/10006797537/0/22",
+    },
+    {
+        "bikes": [
+            ("Triumph", "Street Triple 675 (2007-2012)", 2007),
+        ],
+        "primary": 1.8478,
+        "ratios": [2.615, 1.8571, 1.5652, 1.35, 1.2381, 1.1364],
+        "front": 16,
+        "rear": 47,
+        "source": "Triumph Street Triple / Street Triple R owner's handbook, specifications: primary 85/46; 1st 2.615; gears 21/39, 23/36, 20/27, 21/26, 22/25; final 16/47. Triumph's parts catalogue (Street Triple 675 transmission from engine 330118, to VIN 560476) lists output 1st 34T, the same 2nd-6th teeth and the 16T output sprocket",
+        "url": "https://www.manualslib.com/manual/895406/Triumph-Street-Triple.html?page=126",
+        "evidence": "two_sources",
+        "note": "The handbook misprints 1st's teeth as (16/37); the parts catalogue's 34T output gear fits the printed 2.615 (34/13). Engines up to 330119 were not checked. Parts page: https://www.bike-parts-triumph.com/triumph-motorcycle/Street%20Triple/675/street-triple/TRANSMISSION-FROM-ENGINE-NO-330118-/56/10006764627/0/56",
+    },
 ]
 
 
