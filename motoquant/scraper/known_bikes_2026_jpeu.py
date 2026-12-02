@@ -955,9 +955,18 @@ ET_BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # the underlying primary source — Sport Rider's instrumented 1050 test,
     # 11.01 s @ 197.4 km/h — a genuinely different, higher-tier source than
     # the MotoStatz aggregate (10.89 @ 202.8) this row previously cited.
-    # Magazine tier 0.7 (was aggregator 0.5). Label deliberately omits the
-    # "MotoStatz" token — sweep_lib's classifier would demote it to 0.5.
-    ("Triumph", "Speed Triple 1050", 2005, 11.01, 197.4, "Sport Rider 2005"),
+    # Label deliberately omits the "MotoStatz" token — sweep_lib's classifier
+    # would demote it to 0.5. 2026-12-02: confirmed against the Sport Rider
+    # archive (12/05, 11.01 @ 122.7 mph) and labelled like the other
+    # archive rows.
+    (
+        "Triumph",
+        "Speed Triple 1050",
+        2005,
+        11.01,
+        197.5,
+        "Sport Rider 12/05 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     # MotoStatz aggregate (instrumented sources): 11.25 s @ 122 mph
     ("Triumph", "Street Triple 675", 2007, 11.25, 196.3, "MotoStatz aggregate"),
 ]

@@ -36,7 +36,11 @@ from motoquant.models import (
 from motoquant.physics import MAX_RUN_DISTANCE_M, MAX_RUN_TIME_S, MotoQuantEngine
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
-from motoquant.submodels.environmental import EnvironmentalModel, sae_power_correction
+from motoquant.submodels.environmental import (
+    EnvironmentalModel,
+    reference_day_factor,
+    sae_power_correction,
+)
 from motoquant.submodels.forced_induction import ForcedInductionModel
 
 
@@ -102,7 +106,9 @@ def test_boost_that_compensates_nothing_takes_the_sae_correction(bt):
     cfg.forced_induction.target_boost_bar = 0.0
     cfg.environment = _env(altitude_m=2500.0, ambient_temp_c=35.0)
     got = EnvironmentalModel(cfg).power_correction
-    assert got == sae_power_correction(cfg.environment)
+    # The K5 runs on a chassis-dyno curve, which does not carry the
+    # rated-power factor (tests/test_wheel_dyno_power.py).
+    assert got == sae_power_correction(cfg.environment) / reference_day_factor()
     assert got < 0.97
 
 
@@ -124,12 +130,18 @@ def test_humidity_lowers_power_through_dry_air_pressure():
 
 def test_reference_bikes_run_on_the_anchor_day():
     """The three pinned references sit exactly on the anchor day, which is why
-    the SAE form cannot move the pins."""
+    the SAE form cannot move the pins. Their curves are measured at the
+    wheel, so on that day they are uncorrected; relabelled as crank curves
+    they take the density ratio (tests/test_wheel_dyno_power.py)."""
     from motoquant.defaults import hayabusa_gen1, yzfr1_4c8
 
     for fn in (gsxr1000_k5, yzfr1_4c8, hayabusa_gen1):
-        env = fn().environment
-        assert EnvironmentalModel(fn()).power_correction == env.air_density() / 1.225
+        cfg = fn()
+        env = cfg.environment
+        assert sae_power_correction(env) == env.air_density() / 1.225
+        assert EnvironmentalModel(cfg).power_correction == 1.0
+        cfg.engine.dyno_curve.is_at_wheel = False
+        assert EnvironmentalModel(cfg).power_correction == env.air_density() / 1.225
 
 
 @pytest.mark.parametrize(
@@ -289,4 +301,4 @@ def test_run_accepts_the_ceilings_and_leaves_a_valid_run_unchanged():
     r = eng.run(distance=MAX_RUN_DISTANCE_M, max_time=0.5)
     assert len(r.t) > 100 and not r.finished_quarter
     # validation is argument-only: the pinned K5 reference is untouched
-    assert repr(float(eng.run().time_quarter)) == "10.168693003662122"
+    assert repr(float(eng.run().time_quarter)) == "10.094121589323242"

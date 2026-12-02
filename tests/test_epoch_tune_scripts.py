@@ -82,7 +82,9 @@ def test_phys_weighted_sweep_binds_like_sweep_lib(rules, bench_map):
             continue
         n += 1
         assert got == (*want, wfn(want[2])), spec.model_name
-    assert n > 250  # the corpus binds hundreds of catalog bikes
+    # the corpus binds hundreds of catalog bikes; the epoch rules skip the
+    # bindings the benchmark review holds (22 in 2026-12)
+    assert n > (230 if rules == "epoch" else 250)
 
 
 def test_rule_sets_are_the_canonical_classifiers():

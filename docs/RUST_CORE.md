@@ -2,8 +2,9 @@
 
 > Written 2026-10-23; updated 2026-10-24 (schema 2, production wiring),
 > 2026-11-05 (schema 5, the final physics and knobs of the 2026-10/11 accuracy
-> epoch) and 2026-12-01 (schema 6, tyre slip and the universal launch
-> control of the 2026-12 physics core).
+> epoch), 2026-12-01 (schema 6, tyre slip and the universal launch
+> control of the 2026-12 physics core) and 2026-12-02 (launch clutch heat
+> follows the torque the clutch passes; schema 6 unchanged).
 > Status: bit-parity proven on the full catalog. When installed, it serves
 > every production simulation (selected by `motoquant/engine_select.py`;
 > decision record [ADR-0007](adr/0007-rust-physics-core.md)).
@@ -23,8 +24,10 @@ Numbers: `make native-parity` (full sweep, 2026-11-05:
 `reports/native_parity_2026-11-05.json`; host x86_64, Python 3.13.16, NumPy
 2.4.6, `exp_impl=svml_ha`, `exact=True`) and `node web/scripts/engine-parity.mjs`
 (`make wasm`). The other sweeps are kept as `reports/native_parity_2026-10-23.json`,
-`reports/native_parity_2026-11-10.json` and `reports/native_parity_2026-12-01.json`
-(the newest, schema 6 with tyre slip and the universal launch control:
+`reports/native_parity_2026-11-10.json`, `reports/native_parity_2026-12-01.json`
+and `reports/native_parity_2026-12-02.json` (the newest two, schema 6 with
+tyre slip and the universal launch control, the second after the launch
+clutch heat change; both give the same counts:
 1,947/1,947 cases on the 537-bike catalog, no failures, worst ΔET 0, 1,922
 bit-identical on every channel and the other 25 raising the same exception
 on both engines; Python 3.13.18, NumPy 2.5.3). Speed on that host (serial
@@ -216,7 +219,9 @@ relaxation, universal launch control) on the 537-bike catalog: 1,947 cases
 (9 references, 537 fixed dt, 537 adaptive, 537 top speed, 327 stress),
 worst |ΔET| 0 s, 1,922 bit-identical on every channel, and 25 stress cases
 that raise the same exception on both engines
-(`reports/native_parity_2026-12-01.json`). The record below is the
+(`reports/native_parity_2026-12-01.json`). It was repeated again on
+2026-12-02 after the launch clutch heat change, with the same counts
+(`reports/native_parity_2026-12-02.json`). The record below is the
 2026-11-05 sweep.
 
 Target met: worst |ΔET| = 0 s (≤ 1e-9 required) across 1,959 cases. The
@@ -406,7 +411,7 @@ libm).
 - `--build-arg MOTOQUANT_NATIVE=0` produces a pure-Python image.
 - Verified 2026-10-24 by building and booting both variants. `/api/health`
   reports `engine: native` and `engine: python`
-  (`fallback_reason: unavailable`) respectively, and K5 = 10.1687 s from both.
+  (`fallback_reason: unavailable`) respectively, and K5 = 10.0941 s from both.
 
 The browser needs a *resolved* config. Today the fixtures carry them. The
 production path is a server route that returns

@@ -17,7 +17,7 @@ tiers, quotas or license keys, and none may come back
 Three reference bikes are pinned **bit-identical** and gated in CI:
 
 ```
-GSX-R 1000 K5 → 10.1687 s   YZF-R1 4C8 → 10.2077 s   Hayabusa Gen1 → 10.1824 s
+GSX-R 1000 K5 → 10.0941 s   YZF-R1 4C8 → 10.1380 s   Hayabusa Gen1 → 10.1133 s
 ```
 
 A change that moves any of them by even 1e-9 s is a regression, however
@@ -32,7 +32,16 @@ Accuracy against published runs is tracked the same way (I10): after any
 change to the physics, the specs or the benchmarks, run `make accuracy`. If
 it reports a change, record it with `make accuracy-update NOTE="what
 changed"` and commit `reports/accuracy/`; the `Accuracy` CI workflow fails on
-a regression or an unrecorded change.
+a regression or an unrecorded change. Benchmark rows are reviewed without a
+simulation by `make benchmark-review`: an estimate or owner run that
+contradicts the measured tests is held in `scripts/benchmark_holds.json` and
+not scored. A change to a benchmark row, or to a benchmarked bike's power or
+mass, can move a row across the cut; rewrite the file with
+`python scripts/check_benchmark_review.py --write` and record the accuracy.
+A row carries what its source printed, not a rounded version of it: a row
+that names Sport Rider must equal its entry in
+`scripts/sport_rider_archive.json`, and a new entry there is read from the
+archive page twice.
 
 ## 1. The loop
 

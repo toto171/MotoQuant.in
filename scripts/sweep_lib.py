@@ -29,7 +29,9 @@ Two intentionally distinct year policies coexist and are both preserved:
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 __all__ = [
     "SAME_PLATFORM_FALLBACKS",
@@ -141,9 +143,11 @@ SAME_PLATFORM_FALLBACKS: dict[tuple[str, str], frozenset] = {
     ("aprilia", "rs 660 extrema"): frozenset({("rs 660", 2021)}),
     # Z H2 SE = Z H2 with Showa Skyhook + Brembo Stylema (same 998 cc SC).
     ("kawasaki", "z h2 se"): frozenset({("z h2", 2020)}),
-    # The 25th Anniversary is a Gen3 (2021+) Hayabusa — borrow the 2021 Gen3
-    # row, NOT the 2008 Gen2 row the legacy first-entry fallback picked.
-    ("suzuki", "hayabusa 25th anniversary"): frozenset({("hayabusa", 2021)}),
+    # The 25th Anniversary is a Gen3 (2021+) Hayabusa. It borrowed the 2021
+    # Gen3 row until 2026-12-02, when that row was removed (it cited a
+    # "Sport Rider 2021" test that does not exist). Add the entry back when a
+    # measured Gen3 test is in the corpus; it must not fall to the 2008 Gen2
+    # row.
     # Halcyon is a Classic 350 trim; the Goan is the Classic-350-based bobber
     # (same J-series 349 cc + frame). The bound row is DERIVED (w 0.1).
     ("royal enfield", "classic 350 halcyon"): frozenset({("classic 350", 2021)}),
@@ -168,6 +172,34 @@ def _strip_year_suffix(model: str) -> str:
     return re.sub(r"\s*\(\d{4}(?:-\d{4})?\)\s*$", "", model or "").strip().lower()
 
 
+#: Bindings held by the automated benchmark review
+#: (scripts/benchmark_review.py): estimates and owner runs that contradict
+#: the measured corpus. The file is written by
+#: ``scripts/check_benchmark_review.py --write`` and checked in CI.
+HOLDS_PATH = Path(__file__).resolve().parent / "benchmark_holds.json"
+
+_HELD_BINDINGS: frozenset | None = None
+
+
+def held_bindings() -> frozenset:
+    """Keys (``manufacturer|model|year_from``, lower-case) of the catalog
+    bikes whose benchmark binding is held. Read once from ``HOLDS_PATH``;
+    an absent file means nothing is held."""
+    global _HELD_BINDINGS
+    if _HELD_BINDINGS is None:
+        try:
+            data = json.loads(HOLDS_PATH.read_text(encoding="utf-8"))
+            _HELD_BINDINGS = frozenset(data.get("held", {}))
+        except FileNotFoundError:
+            _HELD_BINDINGS = frozenset()
+    return _HELD_BINDINGS
+
+
+def binding_key(manufacturer, model, year_from) -> str:
+    """Identity of one catalog bike's binding in the holds file."""
+    return f"{(manufacturer or '').lower()}|{(model or '').lower()}|{year_from or 0}"
+
+
 def bind_benchmark_for_record(
     manufacturer,
     model,
@@ -178,6 +210,7 @@ def bind_benchmark_for_record(
     policy: str = "epoch",
     with_meta: bool = False,
     weight_fn=None,
+    apply_holds: bool = True,
 ):
     """Bind a catalog record to one benchmark (see the module docstring for
     the two ``policy`` rules).
@@ -187,9 +220,20 @@ def bind_benchmark_for_record(
     most-specific benchmark model pattern wins. Returns
     ``(tgt_et, tgt_trap, src)`` — or, with ``with_meta=True``,
     ``(tgt_et, tgt_trap, src, bench_year, in_range)`` — or ``None``.
+
+    Under the epoch policy a bike whose binding is held by the benchmark
+    review (``held_bindings``) returns ``None``; ``apply_holds=False`` is
+    for the review itself, which must see every row.
     """
     if policy not in ("epoch", "legacy"):
         raise ValueError(f"unknown binding policy {policy!r}")
+    # The legacy policy reproduces old reports, so it never holds a row.
+    if (
+        apply_holds
+        and policy == "epoch"
+        and binding_key(manufacturer, model, year_from) in held_bindings()
+    ):
+        return None
     wfn = weight_fn or source_weight
     m_lo = (manufacturer or "").lower()
     mod_lo = (model or "").lower()

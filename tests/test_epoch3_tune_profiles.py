@@ -176,12 +176,13 @@ def test_reference_margin_is_live():
 @pytest.mark.parametrize(
     "fn,lo,hi",
     [
-        # K5: 9.97 s published, +-0.25 s since the 2026-12 physics core (it
-        # sims 10.169 s; the +-0.10 s band was met by a reference-only launch
-        # margin that no longer exists, see tests/test_validation.py).
-        (gsxr1000_k5, 9.72, 10.22),
-        (yzfr1_4c8, 10.10, 10.50),
-        (hayabusa_gen1, 10.10, 10.70),
+        # The published tests are 9.79 s (K5, Sport Rider 5/05), 9.86 s (R1,
+        # Sport Rider 3/07) and 9.86 s (Hayabusa, Cycle World 6/99), each
+        # +-0.35 s as in tests/test_validation.py. The bands used to sit
+        # around 9.97, 10.30 and 10.40 s, figures no magazine printed.
+        (gsxr1000_k5, 9.44, 10.14),
+        (yzfr1_4c8, 9.51, 10.21),
+        (hayabusa_gen1, 9.51, 10.21),
     ],
 )
 def test_references_in_their_published_bands(fn, lo, hi):

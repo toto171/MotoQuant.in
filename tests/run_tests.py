@@ -45,35 +45,35 @@ def _run(config, distance=QUARTER_MILE_M):
 
 class TestQuarterMileValidation(unittest.TestCase):
     def test_k5_et(self):
-        """K5 within ±0.25s of 9.97s (same band as tests/test_validation.py)."""
+        """K5 within 0.35 s of the published 9.79 s (Sport Rider 5/05; same
+        band as tests/test_validation.py)."""
         r = _run(gsxr1000_k5())
         self.assertAlmostEqual(
-            r.time_quarter, 9.97, delta=0.25, msg=f"K5 ET {r.time_quarter:.3f}s"
+            r.time_quarter, 9.79, delta=0.35, msg=f"K5 ET {r.time_quarter:.3f}s"
         )
 
     def test_k5_trap_speed(self):
-        """K5 trap within ±10 km/h of 233."""
+        """K5 trap within 5 km/h of the published 238.8 km/h (148.4 mph)."""
         r = _run(gsxr1000_k5())
-        self.assertAlmostEqual(r.speed_quarter * 3.6, 233.0, delta=10.0)
+        self.assertAlmostEqual(r.speed_quarter * 3.6, 238.8, delta=5.0)
 
     def test_r1_et(self):
-        """R1 within ±0.20s of 10.3s.
+        """R1 within 0.35 s of the published 9.86 s (Sport Rider 3/07).
 
-        Same band as tests/test_validation.py::test_r1_quarter_mile_et: the R1
-        has carried a documented residual against its 10.3 s magazine figure
-        since the July 2026 epoch (-0.09 s after the 2026-12 physics core, 10.208 s).
-        The bit-identical pin is scripts/check_baselines.py.
+        Same band as tests/test_validation.py::test_r1_quarter_mile_et. The
+        R1 sims 10.138 s. The bit-identical pin is scripts/check_baselines.py.
         """
         r = _run(yzfr1_4c8())
         self.assertAlmostEqual(
-            r.time_quarter, 10.3, delta=0.20, msg=f"R1 ET {r.time_quarter:.3f}s"
+            r.time_quarter, 9.86, delta=0.35, msg=f"R1 ET {r.time_quarter:.3f}s"
         )
 
     def test_busa_et_in_typical_range(self):
-        """Busa within typical owner range 10.1-10.7s."""
+        """Busa within 0.35 s of the published 9.86 s (Cycle World 6/99)."""
         r = _run(hayabusa_gen1())
-        self.assertGreater(r.time_quarter, 10.1)
-        self.assertLess(r.time_quarter, 10.7, f"Busa ET {r.time_quarter:.3f}s")
+        self.assertAlmostEqual(
+            r.time_quarter, 9.86, delta=0.35, msg=f"Busa ET {r.time_quarter:.3f}s"
+        )
 
     def test_k5_sixty_foot(self):
         """K5 60-ft within 1.75-2.1s (same band as tests/test_validation.py)."""

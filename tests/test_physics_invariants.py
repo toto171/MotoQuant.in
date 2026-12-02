@@ -254,9 +254,9 @@ def test_larger_frontal_area_means_slower_et(bike_factory, fa_low, fa_high):
 @pytest.mark.parametrize(
     ("factory", "target"),
     [
-        (gsxr1000_k5, 10.1687),
-        (yzfr1_4c8, 10.2077),
-        (hayabusa_gen1, 10.1824),
+        (gsxr1000_k5, 10.0941),
+        (yzfr1_4c8, 10.1380),
+        (hayabusa_gen1, 10.1133),
     ],
 )
 def test_reference_baselines_pinned_after_property_runs(factory, target):

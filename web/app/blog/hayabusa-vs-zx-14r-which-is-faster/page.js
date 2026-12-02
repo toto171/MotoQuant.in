@@ -43,7 +43,7 @@ export const metadata = {
 const CONTENT = [
   {
     type: 'lead',
-    text: "Over a full quarter mile at Aamby Valley, MotoQuant puts a stock Kawasaki Ninja ZX-14R 0.35 seconds ahead of a stock Suzuki Hayabusa. Over the first 60 feet, the simulator has the Hayabusa 0.035 seconds quicker. So the answer to \"which is faster off the line\" depends on what you mean by \"off the line\". The two bikes have shared the title of \"fastest production motorcycle on a public road\" for over twenty years, and they trade wins on dyno charts, in magazine timing runs and in Sunday morning arguments outside Pune coffee shops. The Hayabusa Gen1 is one of the simulator's reference bikes, pinned at 10.1824 seconds, and the ZX-14R 2012 sits in the same hyper-sport class. (Updated 10 November 2026: the simulated times were re-run on the current engine.)",
+    text: "Over a full quarter mile at Aamby Valley, MotoQuant puts a stock Kawasaki Ninja ZX-14R 0.35 seconds ahead of a stock Suzuki Hayabusa. Over the first 60 feet, the simulator has the Hayabusa 0.035 seconds quicker. So the answer to \"which is faster off the line\" depends on what you mean by \"off the line\". The two bikes have shared the title of \"fastest production motorcycle on a public road\" for over twenty years, and they trade wins on dyno charts, in magazine timing runs and in Sunday morning arguments outside Pune coffee shops. The Hayabusa Gen1 is one of the simulator's reference bikes, pinned at 10.1133 seconds, and the ZX-14R 2012 sits in the same hyper-sport class. (Updated 10 November 2026: the simulated times were re-run on the current engine.)",
   },
   {
     type: 'h2',
@@ -55,7 +55,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: "The spec sheet MotoQuant simulates, in the table below, comes from the catalog entries seeded in the project (SUZUKI_HAYABUSA_GEN2 and KAWASAKI_ZX14R_2012). The Hayabusa Gen1 reference bike behind the validated 10.1824 s ET is a slightly older model (1999-2007, 170 hp at the wheel), defined separately in defaults.py.",
+    text: "The spec sheet MotoQuant simulates, in the table below, comes from the catalog entries seeded in the project (SUZUKI_HAYABUSA_GEN2 and KAWASAKI_ZX14R_2012). The Hayabusa Gen1 reference bike behind the validated 10.1133 s ET is a slightly older model (1999-2007, 170 hp at the wheel), defined separately in defaults.py.",
   },
   {
     type: 'table',
@@ -100,7 +100,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: "The Hayabusa Gen1 is one of three reference bikes pinned in the simulator: exactly 10.1824 seconds at the sea-level reference conditions, and 10.218 seconds at Aamby Valley in November. The ZX-14R is a regular catalog bike. Both sit in the litre sport 195 hp-and-up class, which shows a weighted mean absolute error of 0.171 seconds against published tests. The simulator puts the ZX-14R 0.35 seconds ahead on ET and 15.7 km/h ahead at the trap. That ET gap is about twice the class's typical error.",
+    text: "The Hayabusa Gen1 is one of three reference bikes pinned in the simulator: exactly 10.1133 seconds at the sea-level reference conditions, and 10.218 seconds at Aamby Valley in November. The ZX-14R is a regular catalog bike. Both sit in the litre sport 195 hp-and-up class, which shows a weighted mean absolute error of 0.171 seconds against published tests. The simulator puts the ZX-14R 0.35 seconds ahead on ET and 15.7 km/h ahead at the trap. That ET gap is about twice the class's typical error.",
   },
   {
     type: 'callout',
@@ -144,11 +144,11 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: "The 10.1824-second Hayabusa Gen1 ET (at the sea-level reference conditions) is one of three reference baselines that every physics change in MotoQuant has to preserve to four decimal places. The other two are the Suzuki GSX-R 1000 K5 at 10.1687 seconds and the Yamaha YZF-R1 4C8 at 10.2077 seconds. The three numbers work like a unit test. Any commit that touches engine torque curves, gear ratios, clutch dynamics, aero or tire physics has to leave them at exactly Δ +0.0000 s, unless it is a deliberate accuracy pass backed by a full benchmark sweep.",
+    text: "The 10.1133-second Hayabusa Gen1 ET (at the sea-level reference conditions) is one of three reference baselines that every physics change in MotoQuant has to preserve to four decimal places. The other two are the Suzuki GSX-R 1000 K5 at 10.0941 seconds and the Yamaha YZF-R1 4C8 at 10.1380 seconds. The three numbers work like a unit test. Any commit that touches engine torque curves, gear ratios, clutch dynamics, aero or tire physics has to leave them at exactly Δ +0.0000 s, unless it is a deliberate accuracy pass backed by a full benchmark sweep.",
   },
   {
     type: 'p',
-    text: "So the Hayabusa side of this comparison cannot drift between releases by accident. It is still a simulator output, not a magazine number: Cycle World's published test of a stock Gen1 is 10.40 s. The ZX-14R side carries the class error of about 0.17 seconds, so read \"ZX-14R is 0.35 seconds faster\" as \"the simulator says the ZX-14R is faster by about twice its typical error for this class\".",
+    text: "So the Hayabusa side of this comparison cannot drift between releases by accident. It is still a simulator output, not a magazine number: Cycle World's test of a stock Gen1 in June 1999 ran 9.86 s, a quarter of a second quicker than the simulator. The ZX-14R side carries the class error of about 0.17 seconds, so read \"ZX-14R is 0.35 seconds faster\" as \"the simulator says the ZX-14R is faster by about twice its typical error for this class\".",
   },
   {
     type: 'p',
@@ -204,7 +204,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: "If you own one of these bikes, or are choosing between a used 2018 ZX-14R and a 2024 Hayabusa Gen3 at the same Pune dealer, the simulator at motoquant.in lets you change rider weight, ambient temperature, density altitude, tire choice, gearing and parts-catalog mods to see where your tenths come from. The Hayabusa Gen1 stays locked at 10.1824 seconds as a reference; the catalog Hayabusa Gen2 and Gen3 and the ZX-14R 2012 all run through the same physics with their own spec-sheet inputs.",
+    text: "If you own one of these bikes, or are choosing between a used 2018 ZX-14R and a 2024 Hayabusa Gen3 at the same Pune dealer, the simulator at motoquant.in lets you change rider weight, ambient temperature, density altitude, tire choice, gearing and parts-catalog mods to see where your tenths come from. The Hayabusa Gen1 stays locked at 10.1133 seconds as a reference; the catalog Hayabusa Gen2 and Gen3 and the ZX-14R 2012 all run through the same physics with their own spec-sheet inputs.",
   },
   {
     type: 'p',
@@ -340,7 +340,7 @@ export default function PostPage() {
               <Link href="/blog/how-the-motoquant-physics-engine-works" className="text-brand-accent hover:text-brand-orange transition-colors">
                 How the MotoQuant physics engine works
               </Link>:{' '}
-              the 15-sub-model RK4 architecture that locks the Hayabusa Gen1 baseline at 10.1824s.
+              the 15-sub-model RK4 architecture that locks the Hayabusa Gen1 baseline at 10.1133s.
             </li>
             <li>
               ·{' '}

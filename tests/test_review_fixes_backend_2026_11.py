@@ -460,9 +460,9 @@ class TestEngineRunArgumentValidation(unittest.TestCase):
         from motoquant import MotoQuantEngine, gsxr1000_k5
 
         et = MotoQuantEngine(gsxr1000_k5()).run().time_quarter
-        # The pinned K5 reference (scripts/check_baselines.py): 10.1687 since the
+        # The pinned K5 reference (scripts/check_baselines.py): 10.0941 since the
         # 2026-10 rollout-timing epoch (was 9.9331 before it).
-        self.assertAlmostEqual(et, 10.1687, places=3)
+        self.assertAlmostEqual(et, 10.0941, places=3)
 
 
 # ── analysis-nlp F8: sub-noise parts are not recommended ─────────────────────

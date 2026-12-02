@@ -663,6 +663,11 @@ class MotoQuantEngine:
         # gearbox input — turns (1 + kappa) faster than the road speed alone
         # would have it.
         kappa = 0.0
+        # Share of the torque the clutch could pass that the rear wheel took
+        # on the previous step (1.0 unless the wheelie or traction cap cut
+        # the drive force). The clutch heats by the torque it passes; see
+        # the slip branch.
+        _clutch_pass = 1.0
         _slip_peak = self._tire.slip_peak
         _slip_lin = self._tire.slip_lin
         _slip_span = self._tire.slip_span
@@ -954,7 +959,20 @@ class MotoQuantEngine:
                     # so no float divergence) and skips the numpy scalar
                     # dispatch overhead on every slip step.
                     omega_e = min(max(omega_e, _idle_omega), _redline_omega_clip)
-                    Q_clutch = T_transmitted * abs(slip_speed)
+                    # The clutch heats by the torque it actually passes. When
+                    # the wheelie or traction cap holds the drive force below
+                    # what the engine offers, the rider is feeding less
+                    # through the clutch, and only that share turns to heat.
+                    # Until 2026-12 the heat was charged at full engine
+                    # torque through the whole launch: a stock litre bike's
+                    # clutch reached 500 C, faded to the 0.3 floor, and the
+                    # engine then out-pulled it and ran away from the gearbox
+                    # input, so the clutch locked later the MORE power the
+                    # bike had (the K5 was quicker to 330 ft at Aamby Valley
+                    # than at sea level). `_clutch_pass` is last step's
+                    # delivered / offered drive force; 1.0 leaves the product
+                    # bit-identical.
+                    Q_clutch = T_transmitted * _clutch_pass * abs(slip_speed)
 
                 dT_clutch = Q_clutch / max(1.0, cfg.clutch.thermal_mass_jk)
                 T_clutch += dT_clutch * dt
@@ -965,6 +983,7 @@ class MotoQuantEngine:
             T_w = self.wheel_torque(T_e, gear)
             T_w = self.chain_torque_modifier(T_w, v, t)
             F_drive = T_w / max(r_eff, 0.01)
+            F_drive_offered = F_drive
             # The wheel turns (1 + kappa) faster than the road passes under
             # it, so of the wheel power T_w * omega_wheel only 1 / (1 + kappa)
             # reaches the road as F_drive * v: the tyre's slip loss. It is
@@ -1076,6 +1095,12 @@ class MotoQuantEngine:
             # — stable for any step size, plain arithmetic for the Rust core.
             _relax = v * dt / _slip_relax_m
             kappa = (kappa + _relax * _kappa_ss) / (1.0 + _relax)
+            # Share of the offered drive force the caps let through (feeds
+            # the clutch heat on the next step).
+            if F_drive_offered > F_drive and F_drive_offered > 0.0:
+                _clutch_pass = max(0.0, F_drive) / F_drive_offered
+            else:
+                _clutch_pass = 1.0
 
             # ── Net acceleration (including track gradient) ──
             a_net = (F_drive - F_aero - F_rr - self.F_gradient) / m_eff

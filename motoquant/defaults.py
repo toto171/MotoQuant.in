@@ -422,7 +422,7 @@ def _synthetic_2stroke_torque_curve(
 def gsxr1000_k5() -> BikeConfig:
     """
     Suzuki GSX-R 1000 K5/K6 (2005-2006)
-    Published quarter-mile: ~10.0 s @ 230 km/h (stock, sea level)
+    Published quarter-mile: 9.79 s @ 148.4 mph (238.8 km/h), Sport Rider 5/05
     """
     # Realistic torque curve for the K5 (measured ~160 HP at wheel)
     dyno = _synthetic_torque_curve(
@@ -585,7 +585,7 @@ def gsxr1000_k5() -> BikeConfig:
 def yzfr1_4c8() -> BikeConfig:
     """
     Yamaha YZF-R1 4C8 (2007-2008) — Crossplane crank
-    Published quarter-mile: ~10.2 s @ 225 km/h (stock, sea level)
+    Published quarter-mile: 9.86 s @ 147.0 mph (236.6 km/h), Sport Rider 3/07
     """
     dyno = _synthetic_torque_curve(
         peak_torque_nm=110.0,
@@ -704,7 +704,7 @@ def yzfr1_4c8() -> BikeConfig:
 def hayabusa_gen1() -> BikeConfig:
     """
     Suzuki Hayabusa GSX1300R Gen1 (1999-2007)
-    Published quarter-mile: ~9.8-10.0 s @ 235 km/h (stock, sea level)
+    Published quarter-mile: 9.86 s @ 145.80 mph (234.6 km/h), Cycle World 6/99
     Heavier but more powerful, geared for top speed.
     """
     dyno = _synthetic_torque_curve(
