@@ -4607,12 +4607,13 @@ HERO_GLAMOUR_125_2020 = spec_from_dict(
         "fuel_system": "fi",
         "cooling": "air",
         "valve_config": "sohc",
-        "gears": 4,
-        # Hero Glamour 125 BS6 4-speed cassette per service manual
-        # HG125-PFI-2020. Shared with original Glamour FI 125 platform.
-        "gear_ratios": [2.916, 1.846, 1.333, 1.043],
+        "gears": 5,
+        # 2026-12 gearing audit: Hero's Glamour owner's manuals (March 2020
+        # and July 2024) print a 5-speed gearbox, 38/12, 33/18, 28/22, 26/25,
+        # 24/26, primary 67/20 and final 45/14; see sourced_gearing.py.
+        "gear_ratios": [3.1667, 1.8333, 1.2727, 1.04, 0.9231],
         "front_sprocket": 14,
-        "rear_sprocket": 41,
+        "rear_sprocket": 45,
         "chain_pitch": "428",
         # 2026-12 kerb-weight fix: replaces the 114 kg previously stored as dry mass,
         # which is not a figure the manufacturer publishes. Source: Hero MotoCorp India
