@@ -68,8 +68,10 @@ def test_entry_is_physically_sane_and_cited(entry):
     assert 1.0 <= entry["primary"] <= 4.5
     if entry["front"] == 0:
         # Shaft drive: no teeth, the document's final reduction instead.
+        # Moto Guzzi's single bevel stage after a near-direct primary
+        # reaches 4.125 (V85 TT 8/33).
         assert entry["rear"] == 0
-        assert 2.0 <= entry["final_ratio"] <= 4.0
+        assert 2.0 <= entry["final_ratio"] <= 4.5
     elif entry.get("drive") == "belt":
         # Toothed-belt pulleys carry far more teeth than chain sprockets
         # (Harley-Davidson 32/66, Buell 27/70).
