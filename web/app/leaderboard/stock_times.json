@@ -1938,6 +1938,17 @@
    "trap_kmh": 196.7
   },
   {
+   "id": 102,
+   "manufacturer": "Harley-Davidson",
+   "model": "Sportster S (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "muscle",
+   "displacement_cc": 1252.0,
+   "et_s": 11.263,
+   "trap_kmh": 191.3
+  },
+  {
    "id": 742,
    "manufacturer": "Ducati",
    "model": "Multistrada V2 S (2022-2026)",
@@ -1947,17 +1958,6 @@
    "displacement_cc": 937.0,
    "et_s": 11.264,
    "trap_kmh": 195.5
-  },
-  {
-   "id": 102,
-   "manufacturer": "Harley-Davidson",
-   "model": "Sportster S (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "muscle",
-   "displacement_cc": 1252.0,
-   "et_s": 11.278,
-   "trap_kmh": 191.2
   },
   {
    "id": 1720,
@@ -2257,17 +2257,6 @@
    "trap_kmh": 186.9
   },
   {
-   "id": 4590,
-   "manufacturer": "Triumph",
-   "model": "Tiger 900 GT Pro (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 888.0,
-   "et_s": 11.564,
-   "trap_kmh": 187.1
-  },
-  {
    "id": 212,
    "manufacturer": "Kawasaki",
    "model": "Z750 (2007-2012)",
@@ -2356,6 +2345,17 @@
    "trap_kmh": 190.2
   },
   {
+   "id": 4590,
+   "manufacturer": "Triumph",
+   "model": "Tiger 900 GT Pro (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 888.0,
+   "et_s": 11.644,
+   "trap_kmh": 186.5
+  },
+  {
    "id": 4595,
    "manufacturer": "Suzuki",
    "model": "GSX-S950 (2022-2026)",
@@ -2442,6 +2442,17 @@
    "displacement_cc": 659.0,
    "et_s": 11.709,
    "trap_kmh": 186.3
+  },
+  {
+   "id": 301,
+   "manufacturer": "Triumph",
+   "model": "Daytona 660 (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 659.0,
+   "et_s": 11.709,
+   "trap_kmh": 188.3
   },
   {
    "id": 4615,
@@ -2541,17 +2552,6 @@
    "displacement_cc": 937.0,
    "et_s": 11.81,
    "trap_kmh": 186.2
-  },
-  {
-   "id": 301,
-   "manufacturer": "Triumph",
-   "model": "Daytona 660 (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 659.0,
-   "et_s": 11.815,
-   "trap_kmh": 188.2
   },
   {
    "id": 241,
@@ -3863,6 +3863,17 @@
    "trap_kmh": 145.9
   },
   {
+   "id": 284,
+   "manufacturer": "Honda",
+   "model": "NSR250R SP (1990-1993)",
+   "year_from": 1990,
+   "year_to": 1993,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 14.337,
+   "trap_kmh": 157.3
+  },
+  {
    "id": 78,
    "manufacturer": "Royal Enfield",
    "model": "Continental GT 650 (2018-2024)",
@@ -3995,17 +4006,6 @@
    "trap_kmh": 144.6
   },
   {
-   "id": 726,
-   "manufacturer": "Royal Enfield",
-   "model": "Classic 650 (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 648.0,
-   "et_s": 14.748,
-   "trap_kmh": 141.8
-  },
-  {
    "id": 317,
    "manufacturer": "KTM",
    "model": "390 Adventure SW (2024-2025)",
@@ -4059,6 +4059,17 @@
    "displacement_cc": 648.0,
    "et_s": 14.817,
    "trap_kmh": 143.8
+  },
+  {
+   "id": 726,
+   "manufacturer": "Royal Enfield",
+   "model": "Classic 650 (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 648.0,
+   "et_s": 14.82,
+   "trap_kmh": 142.0
   },
   {
    "id": 194,
@@ -4433,17 +4444,6 @@
    "displacement_cc": 312.2,
    "et_s": 16.035,
    "trap_kmh": 136.3
-  },
-  {
-   "id": 284,
-   "manufacturer": "Honda",
-   "model": "NSR250R SP (1990-1993)",
-   "year_from": 1990,
-   "year_to": 1993,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 16.035,
-   "trap_kmh": 132.1
   },
   {
    "id": 696,

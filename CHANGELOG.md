@@ -59,6 +59,19 @@ simulated times; the physics-core change below re-pins them.
   CI and fails when the holds file differs from what the reviewer computes.
   Write-up: `reports/benchmark_review_2026_12.md`; trap T30 in
   `docs/KNOWN_TRAPS.md`.
+### Changed — real gearing from manufacturer documents, batch 9 (2026-12-01)
+- 5 more bikes in `motoquant/scraper/sourced_gearing.py`, each figure
+  re-read on its cited page by an independent checker: Harley-Davidson
+  Sportster S (belt, from H-D's MY2021 spec sheet; the EU specs page prints
+  the same primary and overall ratios); Honda NSR250R SP (1990, Honda's
+  Japanese release: the SP was sold only in Japan); Triumph Tiger 900 GT Pro
+  (2024 handbook) and Daytona 660; Royal Enfield Classic 650 (UK owner's
+  manual).
+- Weighted ET error 0.2362 → 0.2353 s on the new physics core, bias
+  −0.008 s. Two-stroke fell 0.034 s (the NSR250R SP was 2.2 s slow on its
+  old gearing, now 0.67 s); mid twins 500-700 rose 0.0024 s from the
+  Classic 650, accepted under the owner's apply-now decision. Surrogate
+  v2.25.
 
 ### Changed — physics core: tyre slip and one launch constant (2026-12-01)
 - **Tyre longitudinal slip.** The run loop reads the slip ratio off the
