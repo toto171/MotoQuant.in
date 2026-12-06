@@ -67,9 +67,12 @@ def test_entry_is_physically_sane_and_cited(entry):
     assert 0.6 <= ratios[-1] <= 1.6
     assert 1.0 <= entry["primary"] <= 4.5
     if entry["front"] == 0:
-        # Shaft drive: no teeth, the document's final reduction instead.
+        # Shaft drive, or a belt whose pulley teeth are not printed: no
+        # teeth, the document's final reduction instead.
+        # Moto Guzzi's single bevel stage after a near-direct primary
+        # reaches 4.125 (V85 TT 8/33).
         assert entry["rear"] == 0
-        assert 2.0 <= entry["final_ratio"] <= 4.0
+        assert 2.0 <= entry["final_ratio"] <= 4.5
     elif entry.get("drive") == "belt":
         # Toothed-belt pulleys carry far more teeth than chain sprockets
         # (Harley-Davidson 32/66, Buell 27/70).
@@ -114,7 +117,10 @@ def test_production_path_uses_sourced_gearing():
             assert dt.final_drive_ratio == pytest.approx(_final(entry), abs=1e-12)
             # The drive type the physics sees (efficiency, chain slack) must
             # agree with the document: a belt entry must not run as a chain.
-            expected = "shaft" if entry["front"] == 0 else entry.get("drive", "chain")
+            # 0/0 teeth means shaft unless the entry says belt (a belt whose
+            # pulley teeth the document does not print, Indian Challenger).
+            default = "shaft" if entry["front"] == 0 else "chain"
+            expected = entry.get("drive", default)
             assert dt.drive_type == expected, f"{key}: {dt.drive_type} != {expected}"
             n += 1
     assert n == sum(len(e["bikes"]) for e in SOURCED_GEARING)

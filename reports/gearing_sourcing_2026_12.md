@@ -507,3 +507,105 @@ Weighted ET error unchanged at 0.2353 s (no benchmarked bike moved).
 Top-speed error 11.4 → 11.5 km/h: the Tesi H2 now reaches 289 km/h
 against a claimed 299 km/h on Bimota's documented 18/44 final drive,
 a lead for the top-end power and drag of supercharged bikes.
+
+### Batch 11: 71 more bikes (6 December 2026)
+
+Nine research rounds (waves 6 to 9 over the remaining chunks, then a
+second pass over the chunks the first pass could not finish) and two
+retry rounds on the open leads. Every figure was re-read on its cited page
+by an independent checker; where a document was Japanese-market, a later
+model year or another market than the benchmark, the checker also searched
+for an export document of the same generation. Measured on the physics of
+the wheel-dyno power change (#193).
+
+Applied (63 entries): Ducati Hypermotard 950, Monster 821, Scrambler Icon
+800, Panigale V4 (2025), Hypermotard 698 Mono, Streetfighter V2,
+Multistrada V2 S and Panigale V2 (2025); EBR 1190RX; Harley-Davidson Iron
+883 and Forty-Eight (belt final); Hero Karizma R, Glamour 125 and Xtreme
+125R; Honda RC213V-S, XL750 Transalp, CB1000 Hornet and Hornet SP, CL500
+and Monkey 125; Husqvarna Svartpilen 125; Indian Chief Dark Horse, Sport
+Chief, Chief Bobber Dark Horse, Challenger and Pursuit Dark Horse; Jawa 42,
+Perak and 42 Bobber; KTM 250 SX, 300 EXC TPI, 890 Adventure R, 790 Duke
+(2018) and 890 Duke (2020); Kawasaki Eliminator 450, Ninja 500, Z500,
+Ninja ZX-4R, Z750 (2007), Z800, Versys-X 300, KLR 650 (2022), W230,
+KLX300, Ninja ZX-6R (2003), Ninja ZX-9R (2000) and Ninja ZX-10RR (2021);
+MV Agusta Dragster 800 RR; Moto Guzzi V85 TT (shaft 8/33) and V100
+Mandello S (shaft 3.167); Royal Enfield Bear 650, Scram 440, Thunderbird
+350 (2012) and Super Meteor 650; Suzuki GSX-8S and GSX-8R, V-Strom 650
+(2012) and GSX-R600 (K8); TVS Ronin 225; Triumph Speed Triple 1200 RS and
+RR, Bonneville Bobber, Speed Triple 1050 (2011), Daytona 675 (2013) and
+Street Triple 675 (2007); Yamaha YZF-R15 V1 and YZF-R6 (2017); BMW K1600
+GT (2022, shaft 2.75) and S1000R (2021); Aprilia RSV Mille (2001) and
+Tuono V4 1100 (2021).
+
+Corrections the checkers or a second document made before applying: the
+Panigale V4 2025 runs 16/41 (the MY27 sheet changes the final drive, so it
+needs its own row); the Daytona 675 and the 2007 Street Triple handbooks
+print "2.615 (16/37)" for first gear, which is inconsistent, and Triumph's
+parts catalogues settle it (Daytona 37/16 = 2.3125, Street Triple 2.615
+with a 34T output); the Speed Triple 1050 handbook prints "2.333 (18/43)"
+and the parts catalogue gives the 42T rear; the ZX-10RR primary comes from
+the ZX-10R sheet because the clutch housing (13095-0582) is shared.
+The Indian Challenger and Pursuit manuals print the belt final ratio
+(2.379) but not the pulley teeth, so their entry carries the ratio with no
+teeth, as a shaft entry does, and keeps `"drive": "belt"`.
+Catalog fix: the Glamour 125 is a five-speed, not a four-speed. The shaft
+`final_ratio` test bound rises from 4.0 to 4.5 for the V85 TT's 4.125.
+
+Held, with the next step for each:
+
+- Row spans two gear sets and needs splitting first: Royal Enfield Bullet
+  500 2008-2020 (pre-UCE and UCE), Suzuki GSX-S750 2015 (17/42 then 17/43
+  from 2017), Yamaha FJR1300 2013-2022 (five-speed 2013 against a
+  six-speed row), Honda CB125R 2018-2026 (OHC then DOHC), KTM 250 SX and
+  300 EXC TPI rows cross the 2023 and 2024 redesigns (applied to the
+  earlier generation, which the row's `year_from` names).
+- Japanese-market documents only: Yamaha Tenere 700 (export manuals print
+  the gears but not the primary or final), Honda RC30, CB400X, CRF250L,
+  Suzuki GSX-R750 1985.
+- Market or generation unproven: Yamaha R15 V4 (ASEAN service manual),
+  Y15ZR V2, Honda CBR250RR (Malaysian manual prints first gear 3.181,
+  Japanese 3.272), CBR600RR 2024 (the US bike is the carry-over), CB650F
+  2014, X-ADV 750, Bajaj Pulsar NS200 (Indian rear sprocket), TVS Apache
+  RR 310 (only the BS VI manual), KTM RC8 R 2009 (only the 2014 manual).
+- Figure not printed: Kawasaki ZX-6R 2009 (primary), Hero Xpulse 210
+  (final 3.28 with no realistic sprocket pair).
+
+Weighted ET error 0.2192 → 0.2185 s (bias −0.0015 → −0.0014 s), 80 runs
+within 0.10 s (was 78). Top-speed error unchanged at 11.7 km/h (bias +4.7
+→ +5.0 km/h). The plausibility gate clears 12 more bikes (115 → 103
+flagged). Mid twins 500-700 rise 0.2390 → 0.2634 s because the V-Strom 650
+runs its documented gearing; it is recorded as an allowed regression under
+the owner's apply-now decision (the class was already 0.21 s slow on
+average).
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| Suzuki V-Strom 650 (2012) | 0.7 | +0.21 | +0.31 |
+| BMW K1600 GT (2022) | 0.7 | +0.32 | +0.34 |
+| Kawasaki Ninja ZX-9R (2000) | 1.0 | +0.52 | +0.46 |
+| Royal Enfield Super Meteor 650 | 0.1 | +0.56 | +0.53 |
+| KTM 790 Duke (2018) | 1.0 | +0.21 | +0.20 |
+| Triumph Daytona 675 (2013) | 0.5 | +0.18 | +0.17 |
+| KTM 890 Duke (2020) | 1.0 | −0.14 | −0.09 |
+| Suzuki GSX-R600 (2008) | 1.0 | −0.10 | −0.06 |
+| Aprilia RSV Mille (2001) | 1.0 | −0.14 | −0.10 |
+| Yamaha YZF-R6 (2017) | 1.0 | −0.04 | −0.06 |
+| Kawasaki Ninja ZX-10RR (2021) | 1.0 | +0.005 | −0.016 |
+| BMW S1000R (2021) | 1.0 | −0.04 | −0.03 |
+| Aprilia Tuono V4 1100 (2021) | 1.0 | +0.03 | −0.02 |
+| Kawasaki Ninja ZX-6R (2003) | 1.0 | +0.04 | +0.02 |
+| Triumph Street Triple 675 (2007) | 0.5 | −0.10 | −0.10 |
+
+Retune leads: the V-Strom 650 and the K1600 GT get slower on their real
+gearing and were already slow, which points at their power, mass or drag
+figures rather than at gearing; the ZX-9R still runs 0.46 s slow and the
+Super Meteor 0.53 s slow (against a 0.1-weight benchmark).
+
+Reference-bike gearing, read for the retune report: the Hayabusa Gen1
+reference matches Suzuki's 2001 owner's manual exactly. The K5 reference's
+2nd-6th ratios (1.947 / 1.565 / 1.350 / 1.208 / 1.064) match neither the
+K5 service manual (2.052 / 1.714 / 1.500 / 1.360 / 1.269) nor the K1-K4
+manual; the R1 4C8 reference's 5th, 6th and final (1.348, 1.208, 43/17)
+differ from Yamaha's manual (1.364, 1.269, 45/17). The pins are not
+changed here; that waits for the owner's decision.

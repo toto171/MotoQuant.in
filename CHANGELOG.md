@@ -10,6 +10,29 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real gearing from manufacturer documents, batch 11 (2026-12-06)
+- 71 more bikes (63 entries) in `motoquant/scraper/sourced_gearing.py`, each
+  figure re-read on its cited page by an independent checker, with an
+  export-market or generation check where the document was Japanese, a later
+  model year or another market: Ducati (8 models), EBR 1190RX,
+  Harley-Davidson Iron 883 and Forty-Eight, Hero (3), Honda (6, from RC213V-S
+  to Monkey 125), Husqvarna Svartpilen 125, Indian Chief and Challenger
+  families (5), Jawa (3), KTM (5), Kawasaki (13), MV Agusta Dragster 800 RR,
+  Moto Guzzi V85 TT and V100 Mandello S, Royal Enfield (4), Suzuki (4), TVS
+  Ronin 225, Triumph (6), Yamaha YZF-R15 V1 and YZF-R6 (2017), BMW K1600 GT
+  and S1000R (2021), Aprilia RSV Mille and Tuono V4 1100. Where a handbook
+  was inconsistent (Daytona 675 and 2007 Street Triple first gear, Speed
+  Triple 1050 rear sprocket), Triumph's parts catalogue settled it.
+- The Hero Glamour 125 is a five-speed in the catalog (was four). The shaft
+  `final_ratio` test bound rises to 4.5 for the Moto Guzzi V85 TT's 8/33.
+- Weighted ET error 0.2192 → 0.2185 s (bias −0.0014 s); 15 of the 71 bikes
+  are benchmarked. Mid twins 500-700 rise 0.2390 → 0.2634 s because the
+  V-Strom 650 runs its documented gearing (+0.21 → +0.31 s), accepted under
+  the owner's apply-now decision. The gearing plausibility gate flags 103
+  bikes (was 115). Top-speed error unchanged at 11.7 km/h. Holds and their
+  next steps are listed in `reports/gearing_sourcing_2026_12.md`. Surrogate
+  v2.28.
+
 ### Fixed — wheel-dyno power, launch clutch heat, curve gate (2026-12-02)
 - **A dyno curve measured at the wheel delivers its own power.** The engine
   path multiplied every curve by the rated-power factor (0.961 on the

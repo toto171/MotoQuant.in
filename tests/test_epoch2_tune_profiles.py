@@ -215,11 +215,10 @@ def test_whole_catalog_mass_monotone():
     # combined centre of gravity lowers its ceiling. Three inversions became
     # two; their size is bounded in
     # tests/test_epoch3_tune_profiles.py::test_litre195_accepted_mass_inversions_stay_small.
-    assert inverted == {
-        "Kawasaki Ninja H2R",
-        "Kawasaki Ninja ZX-10RR",
-    }, inverted
-    assert summ["inversions"] == 2
+    # Sourced gearing batch 11 (2026-12-06) gives the ZX-10RR Kawasaki's own
+    # gearbox and it is monotone again; the Ninja H2R is the one left.
+    assert inverted == {"Kawasaki Ninja H2R"}, inverted
+    assert summ["inversions"] == 1
 
 
 @pytest.mark.parametrize(
