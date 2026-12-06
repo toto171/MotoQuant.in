@@ -143,7 +143,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'We maintain a list of 248 published drag-strip benchmarks (238 matched to a catalog bike), sourced from Cycle World, Sport Rider, MCN, Motorcycle Consumer News, MotorcycleDaily, MotoStatz, FastestLaps, and Indian Autos Mag where the magazine published the actual instrumented timeslip. For each benchmark, we run the simulator at the test-day environmental conditions and compare predicted ET against measured ET. Each source is weighted by quality (instrumented timeslip 1.0, magazine 0.7, aggregator 0.5, derived 0.1) and the delta gets bucketed by class on a cylinder-aware 16-cluster taxonomy (litre-sport-195+, litre-sport-600-1000, sport-twin-600-1300, singles-300-500, entry-150-200, two-stroke, etc.) so we can see where the physics holds and where it has systematic bias.',
+    text: 'We maintain a list of 248 published drag-strip benchmarks (237 matched to a catalog bike), sourced from Cycle World, Sport Rider, MCN, Motorcycle Consumer News, MotorcycleDaily, MotoStatz, FastestLaps, and Indian Autos Mag where the magazine published the actual instrumented timeslip. For each benchmark, we run the simulator at the test-day environmental conditions and compare predicted ET against measured ET. Each source is weighted by quality (instrumented timeslip 1.0, magazine 0.7, aggregator 0.5, derived 0.1) and the delta gets bucketed by class on a cylinder-aware 16-cluster taxonomy (litre-sport-195+, litre-sport-600-1000, sport-twin-600-1300, singles-300-500, entry-150-200, two-stroke, etc.) so we can see where the physics holds and where it has systematic bias.',
   },
   {
     type: 'p',
@@ -151,7 +151,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Current state across 238 matched benchmarks (6 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.22 seconds, and the weighted bias is essentially zero (−0.001 s). Across the ten cleanest validated runs the mean absolute error is ±0.012 s, and 131 of the 238 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.176 s weighted |Δ| for 600–1000 cc fours and triples, 0.133 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
+    text: 'Current state across 237 matched benchmarks (6 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.22 seconds, and the weighted bias is essentially zero (+0.000 s). Across the ten cleanest validated runs the mean absolute error is ±0.012 s, and 132 of the 237 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.176 s weighted |Δ| for 600–1000 cc fours and triples, 0.133 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
   },
   {
     type: 'h2',
@@ -295,7 +295,7 @@ export default function Page() {
               ))}
             </div>
             <p className="text-white/60 text-xs mt-4">
-              The bias, mean absolute error and within-tolerance figures in this post come from the 6 December 2026 sweep against 248 published benchmarks (238 matched).
+              The bias, mean absolute error and within-tolerance figures in this post come from the 6 December 2026 sweep against 248 published benchmarks (237 matched).
             </p>
           </div>
         </footer>

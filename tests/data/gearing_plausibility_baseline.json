@@ -106,8 +106,8 @@
    4
   ],
   "BMW|G310R|2017-2026": [
-   156.336,
-   2
+   156.496,
+   6
   ],
   "BMW|HP4 Race|2017-2018": [
    334.012,
@@ -122,8 +122,8 @@
    6
   ],
   "BMW|M 1000 RR|2025-2025": [
-   330.269,
-   4
+   308.033,
+   6
   ],
   "BMW|M 1000 R|2023-2026": [
    285.426,
@@ -990,7 +990,7 @@
    6
   ],
   "KTM|1190 RC8 R|2009-2013": [
-   271.392,
+   284.13,
    6
   ],
   "KTM|125 Duke|2017-2026": [
@@ -998,8 +998,8 @@
    6
   ],
   "KTM|1290 Super Adventure R|2021-2026": [
-   241.765,
-   5
+   244.699,
+   6
   ],
   "KTM|1290 Super Duke R|2022-2024": [
    271.823,
@@ -1046,11 +1046,11 @@
    6
   ],
   "KTM|690 SMC R|2019-2024": [
-   207.762,
+   207.38,
    6
   ],
   "KTM|790 Adventure|2019-2022": [
-   194.752,
+   195.487,
    6
   ],
   "KTM|790 Duke|2018-2022": [
@@ -1570,8 +1570,8 @@
    6
   ],
   "Suzuki|GSX-R125|2017-2026": [
-   151.322,
-   3
+   150.91,
+   6
   ],
   "Suzuki|GSX-R750 K5|2005-2006": [
    287.371,
@@ -1730,8 +1730,8 @@
    4
   ],
   "Triumph|Bonneville T120|2016-2026": [
-   200.383,
-   5
+   198.059,
+   4
   ],
   "Triumph|Daytona 660|2024-2025": [
    209.857,
@@ -2185,18 +2185,6 @@
    "criteria": "b",
    "bucket": "generic-primary"
   },
-  "BMW|G310R|2017-2026": {
-   "apk": 1.742,
-   "gear_gap": 4,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "BMW|M 1000 RR|2025-2025": {
-   "apk": 1.402,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
-  },
   "Bajaj|Avenger Cruise 220|2015-2024": {
    "apk": 1.448,
    "gear_gap": 2,
@@ -2521,12 +2509,6 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "KTM|1290 Super Adventure R|2021-2026": {
-   "apk": 1.299,
-   "gear_gap": 1,
-   "criteria": "a",
-   "bucket": "tall-by-design"
-  },
   "KTM|390 Adventure SW|2024-2025": {
    "apk": 1.681,
    "gear_gap": 3,
@@ -2566,12 +2548,6 @@
   "Royal Enfield|Scram 450|2024-2026": {
    "apk": 1.377,
    "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Suzuki|GSX-R125|2017-2026": {
-   "apk": 1.371,
-   "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
   },
@@ -2615,6 +2591,12 @@
    "apk": 1.854,
    "gear_gap": 3,
    "criteria": "ab",
+   "bucket": "generic-primary"
+  },
+  "Triumph|Bonneville T120|2016-2026": {
+   "apk": 1.248,
+   "gear_gap": 2,
+   "criteria": "b",
    "bucket": "generic-primary"
   },
   "Triumph|Daytona 955i|2002-2005": {

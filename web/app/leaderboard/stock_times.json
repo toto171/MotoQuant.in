@@ -200,17 +200,6 @@
    "trap_kmh": 233.3
   },
   {
-   "id": 295,
-   "manufacturer": "BMW",
-   "model": "M 1000 RR (2025)",
-   "year_from": 2025,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 9.997,
-   "trap_kmh": 239.8
-  },
-  {
    "id": 11,
    "manufacturer": "Suzuki",
    "model": "Hayabusa (2008-2012)",
@@ -253,6 +242,17 @@
    "displacement_cc": 999.0,
    "et_s": 10.018,
    "trap_kmh": 240.0
+  },
+  {
+   "id": 295,
+   "manufacturer": "BMW",
+   "model": "M 1000 RR (2025)",
+   "year_from": 2025,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.025,
+   "trap_kmh": 240.7
   },
   {
    "id": 778,
@@ -585,17 +585,6 @@
    "trap_kmh": 228.3
   },
   {
-   "id": 108,
-   "manufacturer": "KTM",
-   "model": "1190 RC8 R (2009-2013)",
-   "year_from": 2009,
-   "year_to": 2013,
-   "category": "sport",
-   "displacement_cc": 1148.0,
-   "et_s": 10.226,
-   "trap_kmh": 229.4
-  },
-  {
    "id": 18,
    "manufacturer": "Yamaha",
    "model": "YZF-R1 (2009-2014)",
@@ -627,6 +616,17 @@
    "displacement_cc": 998.0,
    "et_s": 10.237,
    "trap_kmh": 227.5
+  },
+  {
+   "id": 108,
+   "manufacturer": "KTM",
+   "model": "1190 RC8 R (2009-2013)",
+   "year_from": 2009,
+   "year_to": 2013,
+   "category": "sport",
+   "displacement_cc": 1195.0,
+   "et_s": 10.237,
+   "trap_kmh": 227.8
   },
   {
    "id": 17,
@@ -1575,17 +1575,6 @@
    "trap_kmh": 203.7
   },
   {
-   "id": 251,
-   "manufacturer": "KTM",
-   "model": "1290 Super Adventure R (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 1301.0,
-   "et_s": 10.981,
-   "trap_kmh": 202.9
-  },
-  {
    "id": 95,
    "manufacturer": "Triumph",
    "model": "Daytona 675 (2013-2017)",
@@ -1793,6 +1782,17 @@
    "displacement_cc": 890.0,
    "et_s": 11.132,
    "trap_kmh": 196.0
+  },
+  {
+   "id": 251,
+   "manufacturer": "KTM",
+   "model": "1290 Super Adventure R (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 1301.0,
+   "et_s": 11.147,
+   "trap_kmh": 204.1
   },
   {
    "id": 4642,
@@ -2620,17 +2620,6 @@
    "trap_kmh": 182.5
   },
   {
-   "id": 351,
-   "manufacturer": "KTM",
-   "model": "790 Adventure (2019-2022)",
-   "year_from": 2019,
-   "year_to": 2022,
-   "category": "adventure",
-   "displacement_cc": 799.0,
-   "et_s": 11.912,
-   "trap_kmh": 180.0
-  },
-  {
    "id": 127,
    "manufacturer": "Triumph",
    "model": "Tiger 900 Rally (2020-2026)",
@@ -2763,6 +2752,17 @@
    "trap_kmh": 178.2
   },
   {
+   "id": 351,
+   "manufacturer": "KTM",
+   "model": "790 Adventure (2019-2022)",
+   "year_from": 2019,
+   "year_to": 2022,
+   "category": "adventure",
+   "displacement_cc": 799.0,
+   "et_s": 12.012,
+   "trap_kmh": 179.8
+  },
+  {
    "id": 2184,
    "manufacturer": "KTM",
    "model": "690 SMC R (2019-2024)",
@@ -2770,8 +2770,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 693.0,
-   "et_s": 12.051,
-   "trap_kmh": 176.3
+   "et_s": 12.042,
+   "trap_kmh": 176.4
   },
   {
    "id": 4637,
@@ -3291,17 +3291,6 @@
    "trap_kmh": 168.3
   },
   {
-   "id": 240,
-   "manufacturer": "Triumph",
-   "model": "Bonneville T120 (2016-2026)",
-   "year_from": 2016,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 1200.0,
-   "et_s": 12.837,
-   "trap_kmh": 165.1
-  },
-  {
    "id": 689,
    "manufacturer": "Yamaha",
    "model": "Tenere 700 (2019-2026)",
@@ -3311,6 +3300,17 @@
    "displacement_cc": 689.0,
    "et_s": 12.89,
    "trap_kmh": 164.9
+  },
+  {
+   "id": 240,
+   "manufacturer": "Triumph",
+   "model": "Bonneville T120 (2016-2026)",
+   "year_from": 2016,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 1200.0,
+   "et_s": 12.914,
+   "trap_kmh": 164.7
   },
   {
    "id": 91,
@@ -4303,6 +4303,17 @@
    "trap_kmh": 135.4
   },
   {
+   "id": 188,
+   "manufacturer": "BMW",
+   "model": "G310R (2017-2026)",
+   "year_from": 2017,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 313.0,
+   "et_s": 15.502,
+   "trap_kmh": 133.6
+  },
+  {
    "id": 729,
    "manufacturer": "Honda",
    "model": "CBR300R (2014-2018)",
@@ -4730,17 +4741,6 @@
    "displacement_cc": 199.5,
    "et_s": 16.874,
    "trap_kmh": 126.5
-  },
-  {
-   "id": 188,
-   "manufacturer": "BMW",
-   "model": "G310R (2017-2026)",
-   "year_from": 2017,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 313.0,
-   "et_s": 16.887,
-   "trap_kmh": 132.9
   },
   {
    "id": 71,
@@ -5172,6 +5172,17 @@
    "trap_kmh": 117.7
   },
   {
+   "id": 800,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R125 (2017-2026)",
+   "year_from": 2017,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 124.0,
+   "et_s": 18.175,
+   "trap_kmh": 117.1
+  },
+  {
    "id": 4093,
    "manufacturer": "Yamaha",
    "model": "MT-15 V1 (2019-2020)",
@@ -5588,17 +5599,6 @@
    "displacement_cc": 160.3,
    "et_s": 19.344,
    "trap_kmh": 110.6
-  },
-  {
-   "id": 800,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R125 (2017-2026)",
-   "year_from": 2017,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 124.0,
-   "et_s": 19.351,
-   "trap_kmh": 117.3
   },
   {
    "id": 313,

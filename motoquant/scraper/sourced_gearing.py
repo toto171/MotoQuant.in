@@ -3425,6 +3425,112 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "Euro 3 generation (2014-2016), applied to the row's year_from 2016. The catalog row runs to 2023 and the MY2022 Dragster Rosso sheet prints a different gearbox, so the row needs splitting. Gears: https://www.manualslib.de/manual/729685/Mv-Agusta-2014-800-Dragster.html?page=141",
     },
+    # --- Batch 14 (2026-12-06, follow-up on open leads, every figure
+    # re-read on its cited page by an independent checker) ---
+    {
+        "bikes": [
+            ("KTM", "1190 RC8 R", 2009),
+        ],
+        "primary": 1.9,
+        "ratios": [2.5714, 1.875, 1.5, 1.2857, 1.1304, 1.04],
+        "front": 17,
+        "rear": 37,
+        "source": "KTM 1190 RC8 R EU/UK 2009 owner's manual (Spanish edition), technical data: primary drive 40:76; 6-speed claw-shifted gearbox 14:36, 16:30, 20:30, 21:27, 23:26, 25:26 (p.225-226); secondary drive 17:37, 5/8 x 5/16 X-ring chain (p.233)",
+        "url": "https://manualslib.mx/manual/69032/Ktm-1190-Rc8-R-Eu-Uk-2009.html?page=226",
+        "evidence": "oem_document",
+        "note": "Manual of the catalog's first model year. Gear pairs are labelled by printed order. Engine page: https://manualslib.mx/manual/69032/Ktm-1190-Rc8-R-Eu-Uk-2009.html?page=225; chassis page: https://manualslib.mx/manual/69032/Ktm-1190-Rc8-R-Eu-Uk-2009.html?page=233",
+    },
+    {
+        "bikes": [
+            ("Suzuki", "GSX-R125", 2017),
+        ],
+        "primary": 3.285,
+        "ratios": [2.923, 1.933, 1.476, 1.217, 1.045, 0.925],
+        "front": 14,
+        "rear": 45,
+        "source": "Suzuki GSX-R125 export documents (L8 2018 sheet, M0 product information, globalsuzuki.com 2025 page): primary 3.285 (69/21), final 3.214 (45/14), 6-speed constant mesh; gears from the Suzuki Digital Library sheet 084-2 (GSX-R125 2018-2020): 2.923 / 1.933 / 1.476 / 1.217 / 1.045 / 0.925",
+        "url": "https://www.globalsuzuki.com/motorcycle/smgs/products/2025gsx-r125",
+        "evidence": "two_sources",
+        "note": "Export documents print the same primary and final as the Japanese sheet of the same generation, whose gear ratios are used (batch-7 rule; same gearbox as the GSX-S125). Japanese sheet: https://www.suzuki.co.jp/suzuki_digital_library/pdf/2_moto/sports/084-2.pdf",
+    },
+    {
+        "bikes": [
+            ("KTM", "690 SMC R", 2019),
+        ],
+        "primary": 2.1944,
+        "ratios": [2.5, 1.75, 1.35, 1.0952, 0.9565, 0.8696],
+        "front": 16,
+        "rear": 42,
+        "source": "KTM 690 SMC R 2021 owner's manual (French), technical data: primary drive 36:79; 6-speed claw-shifted gearbox 14:35, 16:28, 20:27, 21:23, 23:22, 23:20 (engine page); secondary drive 16:42, X-ring 5/8 x 1/4 chain (chassis page)",
+        "url": "https://www.manualslib.fr/manual/958887/Ktm-690-Smc-R-2021.html?page=118",
+        "evidence": "oem_document",
+        "note": "2021 manual of the 2019-2024 generation; gear pairs labelled by printed order. Chassis page: https://www.manualslib.fr/manual/958887/Ktm-690-Smc-R-2021.html?page=122",
+    },
+    {
+        "bikes": [
+            ("BMW", "M 1000 RR", 2025),
+        ],
+        "primary": 1.652,
+        "ratios": [2.647, 2.091, 1.727, 1.5, 1.36, 1.261],
+        "front": 17,
+        "rear": 46,
+        "source": "BMW Group Newsroom (Americas), 'BMW Motorrad presents the new BMW M 1000 RR, BMW S 1000 RR, BMW M 1000 R and BMW S 1000 R' (30 October 2024), technical data, M 1000 RR: primary ratio 1.652; 6-speed gearbox 2.647 / 2.091 / 1.727 / 1.500 / 1.360 / 1.261; chain 17/46, secondary ratio 2.706",
+        "url": "https://newsroom.bmwgroup.com/americas/bmw-motorrad-presents-the-new-bmw-m-1000-rr-bmw-s-1000-rr-bmw-m-1000-r-and-bmw-s-1000-r",
+        "evidence": "oem_document",
+        "note": "MY2025 release. The US technical data page also prints chain 525 17/46: https://www.bmwmotorcycles.com/en/models/m/m1000rr/technicaldata.html",
+    },
+    {
+        "bikes": [
+            ("Triumph", "Bonneville T120", 2016),
+        ],
+        "primary": 1.2568,
+        "ratios": [3.5, 2.5, 1.85, 1.48, 1.2963, 1.1724],
+        "front": 17,
+        "rear": 37,
+        "source": "Triumph Bonneville T100 / T120 owner's handbook (2020, Dutch), specifications, Bonneville T120: 6-speed constant mesh; primary 93/74; 1st 49/14, 2nd 45/18, 3rd 37/20, 4th 37/25, 5th 35/27, 6th 34/29; final drive 37/17",
+        "url": "https://manualslib.nl/manual/67298/Triumph-Bonneville-T100-2020.html?page=172",
+        "evidence": "oem_document",
+        "note": "2020 handbook of the water-cooled 1200 generation introduced in 2016; 2016-2019 not shown separately. The T100 column on the same page is a different five-speed set.",
+    },
+    {
+        "bikes": [
+            ("KTM", "790 Adventure", 2019),
+        ],
+        "primary": 1.9231,
+        "ratios": [2.8462, 2.0, 1.55, 1.2727, 1.0833, 0.9565],
+        "front": 16,
+        "rear": 45,
+        "source": "KTM 790 Adventure 2021 owner's manual (English), technical data: primary transmission 39:75; 6-gear claw shifted 13:37, 17:34, 20:31, 22:28, 24:26, 23:22 (23.1 Engine); secondary drive ratio 16:45, 520 X-ring chain (23.4 Chassis)",
+        "url": "https://www.manua.ls/ktm/790-adventure-2021/manual?p=141",
+        "evidence": "oem_document",
+        "note": "2021 manual of the 2019-2022 generation; KTM's press sheet for the 2019 launch prints the same primary and secondary. Chassis page: https://www.manua.ls/ktm/790-adventure-2021/manual?p=145",
+    },
+    {
+        "bikes": [
+            ("KTM", "1290 Super Adventure R", 2021),
+        ],
+        "primary": 1.9,
+        "ratios": [2.9167, 2.1333, 1.6667, 1.35, 1.125, 0.9143],
+        "front": 17,
+        "rear": 42,
+        "source": "KTM 1290 Super Adventure R 2021 owner's manual (English), technical data: primary transmission 40:76; 6-speed claw shifted 12:35, 15:32, 18:30, 20:27, 24:27, 35:32 (23.1 Engine); secondary drive ratio 17:42, 525 X-ring chain (23.4 Chassis)",
+        "url": "https://www.manua.ls/ktm/1290-super-adventure-r-2021/manual?p=158",
+        "evidence": "oem_document",
+        "note": "First year of the 2021 generation; later years not checked. Sixth gear 35:32 is as printed. Chassis page: https://www.manua.ls/ktm/1290-super-adventure-r-2021/manual?p=162",
+    },
+    {
+        "bikes": [
+            ("BMW", "G310R", 2017),
+        ],
+        "primary": 3.083,
+        "ratios": [3.0, 2.063, 1.588, 1.286, 1.095, 0.955],
+        "front": 16,
+        "rear": 40,
+        "source": "BMW Motorrad rider's manual G 310 R (international edition, 10/2016), technical data: claw-shift 6-speed gearbox, primary transmission ratio 3.083; gears 3.000 / 2.063 / 1.588 / 1.286 / 1.095 / 0.955; final drive chain 16/40, secondary ratio 2.500",
+        "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/G_0G01_RM_1016_01.pdf",
+        "evidence": "oem_document",
+        "note": "Launch-year manual (MY2017); the 11/2015 global press kit prints the same primary and gears. The 2021 facelift is not covered.",
+    },
 ]
 
 

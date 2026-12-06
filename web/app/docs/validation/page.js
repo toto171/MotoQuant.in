@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '248 published tests (238 matched). Weighted bias −0.001s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
+  description: '248 published tests (237 matched). Weighted bias +0.000s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '248 published tests (238 matched). Weighted bias −0.001s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
+      '248 published tests (237 matched). Weighted bias +0.000s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -59,7 +59,7 @@ const CLUSTERS = [
   { name: '150–200cc entry', bias: '−0.279s', status: 'open', note: 'N=9 · weighted |Δ| 0.503s (unweighted 0.540s). Wide spread against the instrumented Racelogic rows: two tests of the same 155 cc engine differ by 2 s.' },
   { name: 'Small-cc I4 screamers', bias: '−0.029s', status: 'open', note: 'N=2 · weighted |Δ| 0.111s. Two matches are too few to call this cluster closed.' },
   { name: '2-stroke vintage', bias: '+0.120s', status: 'open', note: 'N=8 · weighted |Δ| 0.331s. Predicted slow on average.' },
-  { name: 'Adventure 700cc+', bias: '−0.195s', status: 'open', note: 'N=11 · weighted |Δ| 0.306s. Predicted quick. Three owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and three estimates, are held by the benchmark review; a fourth timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
+  { name: 'Adventure 700cc+', bias: '−0.148s', status: 'open', note: 'N=10 · weighted |Δ| 0.266s. Predicted quick. Three owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and three estimates, are held by the benchmark review; a fourth timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
   { name: 'Big-bore road 1100cc+', bias: '+0.225s', status: 'open', note: 'N=9 · weighted |Δ| 0.227s. Predicted slow (B-King, Bandit 1250, CB1100). Split out of “Other”.' },
   { name: 'Cruiser 700–1300cc', bias: '−0.020s', status: 'open', note: 'N=9 · weighted |Δ| 0.335s. Split out of “Other”.' },
   { name: 'Touring', bias: '+0.038s', status: 'open', note: 'N=4 · weighted |Δ| 0.186s. Only four matches, so treat it as indicative.' },
@@ -94,12 +94,12 @@ export default function ValidationPage() {
 
       {/* Headline stats */}
       <section className="mb-14">
-        <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (238 matched benchmarks)</h2>
+        <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (237 matched benchmarks)</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           {[
             { num: '0.22s', label: 'Weighted |Δ|' },
             { num: '0.172s', label: 'Median |Δ|' },
-            { num: '−0.001s', label: 'Weighted bias (sim − real)' },
+            { num: '+0.000s', label: 'Weighted bias (sim − real)' },
             { num: '±0.012s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -111,12 +111,12 @@ export default function ValidationPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { num: '80', label: 'Within ±0.10s' },
-            { num: '131', label: 'Within ±0.20s' },
+            { num: '132', label: 'Within ±0.20s' },
             { num: '213', label: 'Within ±0.50s' },
-            { num: '234', label: 'Within ±1.00s' },
+            { num: '233', label: 'Within ±1.00s' },
           ].map((s, i) => (
             <div key={i} className="card p-4 text-center">
-              <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/238</span></div>
+              <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/237</span></div>
               <div className="text-xs text-white/60 mt-1">{s.label}</div>
             </div>
           ))}

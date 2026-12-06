@@ -762,3 +762,65 @@ quarter the importer comment cited when it rejected 3.09; the 14.4 s that
 comment reported for 3.09 does not reproduce on today's physics. The small singles
 gain most (GSX-S125 −2.0 s, Hornet 160R −0.8 s) because their placeholder
 gearing was far too tall; none has a benchmark yet.
+
+### Batch 14: 8 bikes from open leads (6 December 2026)
+
+Three short rounds went back to the leads that earlier passes had left one
+page short, mostly KTM owner's manuals on the manualslib and manua.ls
+mirrors and BMW documents that had moved to BMW's newsroom. Every figure
+was re-read on its cited page by an independent checker.
+
+Applied: KTM 1190 RC8 R 2009 (the 2009 EU/UK owner's manual: primary
+40:76, gears 14:36 to 25:26, 17:37), 790 Adventure (2021 owner's manual of
+the 2019-2022 generation; KTM's 2019 press sheet prints the same primary
+and secondary), 690 SMC R (2021 owner's manual of the 2019-2024
+generation) and 1290 Super Adventure R (2021 owner's manual; sixth gear
+35:32 as printed); BMW M 1000 RR 2025 (BMW's US release of 30 October
+2024; the cited Dutch attachment from batch 13 now redirects) and G 310 R
+(BMW's international rider's manual of 10/2016: 16/40); Triumph
+Bonneville T120 (2020 owner's handbook of the 2016 water-cooled
+generation); Suzuki GSX-R125 (export sheets print primary 69/21 and final
+45/14; the Japanese sheet of the same generation gives the gears, as for
+the GSX-S125 in batch 13).
+
+Catalog fix found on the way: the RC8 R row carried the base RC8's engine
+(1148 cc, 103 x 68.6 mm); the RC8 R manual prints 1195 cc, 105 x 69 mm.
+
+Held, with the next step for each:
+
+- Ducati Multistrada V4 RS: the gear tooth pairs and the 1.8 primary are
+  printed only on a moto.it sheet with no issuer; Ducati's MY24 catalogue
+  confirms the 15/43 final, and ducati.com's technical tab did not serve
+  its transmission section to the fetcher.
+- Honda CB125R 2018: the Japanese release only; Honda's EU owner's manual
+  (CBF125NA) is the right document, but its specifications page was not
+  extracted.
+- Harley-Davidson X440: H-D India's pages print the primary 2.308 and
+  gears (with a sixth gear that differs from the X440T manual's), but no
+  final drive; only the X440T owner's manual prints the final 2.60.
+- KTM 390 Duke 2023 (2018 manual gives the gears 12:32 to 25:21 and
+  primary 30:80; the secondary page is next), 390 Adventure SW, Husqvarna
+  Norden 901 (primary 39:75 and final 16:45 only), Triumph Tiger Sport 660
+  (the 2025 handbook's per-page viewers refuse the fetcher).
+
+The 790 Adventure's new time shifted the adventure peer group enough for
+the automated benchmark review (`scripts/benchmark_review.py`) to hold one
+more row: the Honda CRF1100L Africa Twin Adventure Sports at 12.70 s and
+166 km/h, the same figures as the Africa Twin row it already held (its
+finish-line speed sits 3.5 robust spreads below measured bikes of its
+power-to-weight ratio). Scored runs 238 → 237, recorded with
+`ALLOW_REGRESSION` for the coverage drop. Weighted ET error 0.2187 →
+0.2176 s, bias −0.0011 → +0.0004 s, 132 within 0.20 s (was 131); the
+adventure class moves from 11 runs at 0.306 s to 10 at 0.266 s, mostly
+from the hold. Top-speed error unchanged at 11.2 km/h.
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| KTM 790 Adventure (2019) | 0.1 | −0.235 | −0.157 |
+| KTM 1190 RC8 R (2009) | 1.0 | +0.070 | +0.081 |
+
+Bikes without a benchmark, simulated ET before → after: BMW G 310 R 16.89
+→ 15.50 s, Suzuki GSX-R125 19.35 → 18.18 s, KTM 1290 Super Adventure R
+10.98 → 11.15 s, 790 Adventure 11.91 → 12.01 s, Triumph Bonneville T120
+12.84 → 12.91 s, BMW M 1000 RR 10.00 → 10.03 s, KTM 690 SMC R 12.05 →
+12.04 s.

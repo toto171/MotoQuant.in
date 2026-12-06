@@ -925,9 +925,13 @@ KTM_RC8R = spec_from_dict(
         "year_from": 2009,
         "year_to": 2013,
         "category": "sport",
-        "displacement_cc": 1148,
-        "bore_mm": 103.0,
-        "stroke_mm": 68.6,
+        # 2026-12 gearing batch 14: the RC8 R engine is 1195 cc, 105 x 69 mm
+        # (KTM 1190 RC8 R 2009 owner's manual, technical data - engine,
+        # https://manualslib.mx/manual/69032/Ktm-1190-Rc8-R-Eu-Uk-2009.html?page=225).
+        # The 1148 cc, 103 x 68.6 mm figures were the base RC8's.
+        "displacement_cc": 1195,
+        "bore_mm": 105.0,
+        "stroke_mm": 69.0,
         "compression_ratio": 13.5,
         "cylinders": 2,
         "peak_power_hp": 178.0,
