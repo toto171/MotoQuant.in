@@ -82,7 +82,7 @@
    5
   ],
   "BMW|F 900 XR|2020-2026": [
-   224.089,
+   225.668,
    6
   ],
   "BMW|F850GS|2018-2026": [
@@ -90,7 +90,7 @@
    4
   ],
   "BMW|F900R|2020-2026": [
-   227.986,
+   223.986,
    6
   ],
   "BMW|G 310 RR|2024-2025": [
@@ -158,8 +158,8 @@
    6
   ],
   "BMW|R 18|2020-2026": [
-   147.045,
-   6
+   193.711,
+   5
   ],
   "BMW|R nineT|2014-2023": [
    217.721,
@@ -402,7 +402,7 @@
    6
   ],
   "Ducati|996 Biposto (1999-2001)|1999-2001": [
-   207.994,
+   266.083,
    6
   ],
   "Ducati|999|2003-2006": [
@@ -414,8 +414,8 @@
    6
   ],
   "Ducati|Diavel 1260 S (2019-2022)|2019-2022": [
-   261.14,
-   5
+   260.231,
+   6
   ],
   "Ducati|Diavel V4|2023-2026": [
    255.364,
@@ -522,15 +522,15 @@
    6
   ],
   "Harley-Davidson|Low Rider ST|2022-2026": [
-   210.694,
-   3
+   210.541,
+   6
   ],
   "Harley-Davidson|Nightster|2022-2026": [
    180.974,
    6
   ],
   "Harley-Davidson|Pan America 1250|2021-2026": [
-   238.957,
+   238.99,
    6
   ],
   "Harley-Davidson|Road Glide|2023-2026": [
@@ -590,8 +590,8 @@
    5
   ],
   "Hero|Xpulse 210|2025-2026": [
-   139.214,
-   4
+   139.161,
+   6
   ],
   "Hero|Xtreme 125R|2024-2026": [
    115.06,
@@ -618,8 +618,8 @@
    6
   ],
   "Honda|CB Hornet 160R|2016-2022": [
-   127.727,
-   2
+   128.766,
+   5
   ],
   "Honda|CB1000 Hornet SP (2025-2026)|2025-2026": [
    261.051,
@@ -670,7 +670,7 @@
    6
   ],
   "Honda|CB650F|2014-2018": [
-   230.886,
+   246.926,
    6
   ],
   "Honda|CB650R|2021-2025": [
@@ -942,8 +942,8 @@
    6
   ],
   "Indian|101 Scout (2025-2026)|2025-2026": [
-   229.295,
-   5
+   228.062,
+   6
   ],
   "Indian|Challenger (2020-2026)|2020-2026": [
    231.232,
@@ -1074,7 +1074,7 @@
    6
   ],
   "KTM|990 Duke|2024-2026": [
-   245.468,
+   254.733,
    6
   ],
   "KTM|990 RC R|2025-2025": [
@@ -1362,8 +1362,8 @@
    6
   ],
   "MV Agusta|Brutale 800 Dragster|2016-2023": [
-   262.892,
-   5
+   249.22,
+   6
   ],
   "MV Agusta|Dragster 800 RR (2018-2026)|2018-2026": [
    252.42,
@@ -1430,8 +1430,8 @@
    4
   ],
   "Royal Enfield|Bullet 500|2008-2020": [
-   137.688,
-   4
+   137.689,
+   5
   ],
   "Royal Enfield|Classic 350 Halcyon|2024-2025": [
    141.388,
@@ -1590,8 +1590,8 @@
    6
   ],
   "Suzuki|GSX-S125|2017-2026": [
-   130.283,
-   2
+   130.396,
+   6
   ],
   "Suzuki|GSX-S750|2015-2021": [
    249.852,
@@ -1990,7 +1990,7 @@
    5
   ],
   "Yamaha|Tenere 700|2019-2026": [
-   190.552,
+   190.539,
    5
   ],
   "Yamaha|Tracer 7|2020-2026": [
@@ -2353,12 +2353,6 @@
    "criteria": "ab",
    "bucket": "tall-by-design"
   },
-  "Harley-Davidson|Low Rider ST|2022-2026": {
-   "apk": 1.764,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "tier1-unverified"
-  },
   "Harley-Davidson|Road Glide|2023-2026": {
    "apk": 1.775,
    "gear_gap": 3,
@@ -2377,12 +2371,6 @@
    "criteria": "ab",
    "bucket": "generic-primary"
   },
-  "Hero|Xpulse 210|2025-2026": {
-   "apk": 1.424,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
   "Hero|Xtreme 200R|2018-2024": {
    "apk": 1.582,
    "gear_gap": 2,
@@ -2397,12 +2385,6 @@
   },
   "Hero|Xtreme 250R|2024-2025": {
    "apk": 1.386,
-   "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Honda|CB Hornet 160R|2016-2022": {
-   "apk": 1.805,
    "gear_gap": 3,
    "criteria": "ab",
    "bucket": "generic-primary"
@@ -2590,12 +2572,6 @@
   "Suzuki|GSX-R125|2017-2026": {
    "apk": 1.371,
    "gear_gap": 3,
-   "criteria": "ab",
-   "bucket": "generic-primary"
-  },
-  "Suzuki|GSX-S125|2017-2026": {
-   "apk": 2.146,
-   "gear_gap": 4,
    "criteria": "ab",
    "bucket": "generic-primary"
   },
