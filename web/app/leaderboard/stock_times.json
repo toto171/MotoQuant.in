@@ -530,17 +530,6 @@
    "trap_kmh": 234.1
   },
   {
-   "id": 129,
-   "manufacturer": "BMW",
-   "model": "M 1000 R (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 999.0,
-   "et_s": 10.189,
-   "trap_kmh": 229.0
-  },
-  {
    "id": 98,
    "manufacturer": "MV Agusta",
    "model": "Brutale 1000 RR (2019-2024)",
@@ -550,6 +539,17 @@
    "displacement_cc": 998.0,
    "et_s": 10.198,
    "trap_kmh": 233.0
+  },
+  {
+   "id": 129,
+   "manufacturer": "BMW",
+   "model": "M 1000 R (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 999.0,
+   "et_s": 10.206,
+   "trap_kmh": 229.8
   },
   {
    "id": 40,
@@ -658,8 +658,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 1301.0,
-   "et_s": 10.247,
-   "trap_kmh": 224.5
+   "et_s": 10.255,
+   "trap_kmh": 226.3
   },
   {
    "id": 293,
@@ -900,8 +900,8 @@
    "year_to": 2026,
    "category": "sport_touring",
    "displacement_cc": 999.0,
-   "et_s": 10.457,
-   "trap_kmh": 219.6
+   "et_s": 10.447,
+   "trap_kmh": 219.3
   },
   {
    "id": 52,
@@ -944,8 +944,8 @@
    "year_to": 2003,
    "category": "sport",
    "displacement_cc": 998.0,
-   "et_s": 10.499,
-   "trap_kmh": 220.5
+   "et_s": 10.501,
+   "trap_kmh": 220.6
   },
   {
    "id": 708,
@@ -1395,8 +1395,8 @@
    "year_to": 2010,
    "category": "naked",
    "displacement_cc": 998.0,
-   "et_s": 10.873,
-   "trap_kmh": 206.5
+   "et_s": 10.866,
+   "trap_kmh": 207.4
   },
   {
    "id": 4621,
@@ -2829,6 +2829,17 @@
    "trap_kmh": 177.8
   },
   {
+   "id": 787,
+   "manufacturer": "Suzuki",
+   "model": "SV650X (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 645.0,
+   "et_s": 12.143,
+   "trap_kmh": 179.8
+  },
+  {
    "id": 4638,
    "manufacturer": "Suzuki",
    "model": "GSX-8T (2025-2026)",
@@ -2849,17 +2860,6 @@
    "displacement_cc": 1255.0,
    "et_s": 12.151,
    "trap_kmh": 176.9
-  },
-  {
-   "id": 787,
-   "manufacturer": "Suzuki",
-   "model": "SV650X (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 645.0,
-   "et_s": 12.201,
-   "trap_kmh": 180.1
   },
   {
    "id": 249,
@@ -3522,17 +3522,6 @@
    "trap_kmh": 159.1
   },
   {
-   "id": 3602,
-   "manufacturer": "KTM",
-   "model": "RC 390 Gen 3 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 373.2,
-   "et_s": 13.7,
-   "trap_kmh": 155.5
-  },
-  {
    "id": 1261,
    "manufacturer": "Norton",
    "model": "Commando 961 SP (2023-2026)",
@@ -3542,6 +3531,17 @@
    "displacement_cc": 961.0,
    "et_s": 13.732,
    "trap_kmh": 166.9
+  },
+  {
+   "id": 3602,
+   "manufacturer": "KTM",
+   "model": "RC 390 Gen 3 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 373.2,
+   "et_s": 13.732,
+   "trap_kmh": 155.2
   },
   {
    "id": 737,

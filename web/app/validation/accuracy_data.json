@@ -8,9 +8,9 @@
  "n_matched": 238,
  "overall": {
   "n": 238,
-  "w_mean_abs": 0.2185,
-  "w_bias": -0.0014,
-  "raw_mean_abs": 0.2357
+  "w_mean_abs": 0.2187,
+  "w_bias": -0.0011,
+  "raw_mean_abs": 0.2359
  },
  "distribution": {
   "within_0_05": 34,
@@ -22,30 +22,30 @@
  "clusters": {
   "litre-sport-600-1000": {
    "n": 75,
-   "w_mean_abs": 0.176,
-   "w_bias": 0.0255,
+   "w_mean_abs": 0.1761,
+   "w_bias": 0.0254,
    "raw_mean_abs": 0.1788,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 42,
-   "w_mean_abs": 0.1852,
-   "w_bias": -0.0375,
-   "raw_mean_abs": 0.1921,
+   "w_mean_abs": 0.1848,
+   "w_bias": -0.0372,
+   "raw_mean_abs": 0.1914,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
    "n": 28,
-   "w_mean_abs": 0.1319,
-   "w_bias": 0.0137,
-   "raw_mean_abs": 0.129,
+   "w_mean_abs": 0.1331,
+   "w_bias": 0.0149,
+   "raw_mean_abs": 0.1299,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
    "n": 12,
-   "w_mean_abs": 0.3058,
-   "w_bias": 0.0774,
-   "raw_mean_abs": 0.3183,
+   "w_mean_abs": 0.3099,
+   "w_bias": 0.0815,
+   "raw_mean_abs": 0.3226,
    "label": "Singles (300-500cc)"
   },
   "adventure": {
@@ -78,9 +78,9 @@
   },
   "big-road-1100+": {
    "n": 9,
-   "w_mean_abs": 0.2264,
-   "w_bias": 0.2264,
-   "raw_mean_abs": 0.2002,
+   "w_mean_abs": 0.2271,
+   "w_bias": 0.2248,
+   "raw_mean_abs": 0.201,
    "label": "Big-bore road (1100cc+)"
   },
   "mid-twin-300-500": {
@@ -134,23 +134,6 @@
   }
  },
  "bikes": [
-  {
-   "make": "KTM",
-   "model": "1290 Super Duke R",
-   "year": 2022,
-   "disp_cc": 1301,
-   "real_et": 10.15,
-   "sim_et": 10.1548,
-   "delta": 0.0048,
-   "abs_delta": 0.0048,
-   "real_trap": 230,
-   "sim_trap": 227.9,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Cycle World 2022",
-   "weight": 0.7,
-   "quality": "magazine"
-  },
   {
    "make": "Yamaha",
    "model": "FZ6 Fazer",
@@ -235,6 +218,23 @@
    "source": "Motorcycle Consumer News 2012",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "KTM",
+   "model": "1290 Super Duke R",
+   "year": 2022,
+   "disp_cc": 1301,
+   "real_et": 10.15,
+   "sim_et": 10.1379,
+   "delta": -0.0121,
+   "abs_delta": 0.0121,
+   "real_trap": 230,
+   "sim_trap": 230.0,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Cycle World 2022",
+   "weight": 0.7,
+   "quality": "magazine"
   },
   {
    "make": "Ducati",
@@ -2108,6 +2108,23 @@
   },
   {
    "make": "Suzuki",
+   "model": "SV650X",
+   "year": 2018,
+   "disp_cc": 645,
+   "real_et": 12.1,
+   "sim_et": 11.9347,
+   "delta": -0.1653,
+   "abs_delta": 0.1653,
+   "real_trap": 0.0,
+   "sim_trap": 182.1,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "motorcyclespecs.com aggregator figure (no trap published)",
+   "weight": 0.5,
+   "quality": "unknown"
+  },
+  {
+   "make": "Suzuki",
    "model": "GSX-R 1000",
    "year": 2003,
    "disp_cc": 999,
@@ -2326,23 +2343,6 @@
    "source": "Sport Rider 10/02 (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Suzuki",
-   "model": "SV650X",
-   "year": 2018,
-   "disp_cc": 645,
-   "real_et": 12.1,
-   "sim_et": 11.9029,
-   "delta": -0.1971,
-   "abs_delta": 0.1971,
-   "real_trap": 0.0,
-   "sim_trap": 182.6,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "motorcyclespecs.com aggregator figure (no trap published)",
-   "weight": 0.5,
-   "quality": "unknown"
   },
   {
    "make": "Aprilia",
@@ -2991,6 +2991,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2002,
+   "disp_cc": 998,
+   "real_et": 10.1,
+   "sim_et": 10.3945,
+   "delta": 0.2945,
+   "abs_delta": 0.2945,
+   "real_trap": 228,
+   "sim_trap": 224.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002 5PW)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "Kawasaki",
    "model": "Ninja ZX-10R",
    "year": 2004,
@@ -3004,23 +3021,6 @@
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R1",
-   "year": 2002,
-   "disp_cc": 998,
-   "real_et": 10.1,
-   "sim_et": 10.3956,
-   "delta": 0.2956,
-   "abs_delta": 0.2956,
-   "real_trap": 228,
-   "sim_trap": 224.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002 5PW)",
    "weight": 1.0,
    "quality": "instrumented"
   },
@@ -3042,23 +3042,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "KTM",
-   "model": "RC 390 Gen 3",
-   "year": 2024,
-   "disp_cc": 373.2,
-   "real_et": 13.16,
-   "sim_et": 13.459,
-   "delta": 0.299,
-   "abs_delta": 0.299,
-   "real_trap": 159,
-   "sim_trap": 158.4,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "MotoStatz (Dragy, RC 390 platform; Gen3 399cc engine)",
-   "weight": 0.5,
-   "quality": "platform_substitution"
-  },
-  {
    "make": "Aprilia",
    "model": "RSV4 1000",
    "year": 2009,
@@ -3074,23 +3057,6 @@
    "source": "Sport Rider 6/10 RSV4 R (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented"
-  },
-  {
-   "make": "Suzuki",
-   "model": "GSX-S1000GT",
-   "year": 2022,
-   "disp_cc": 999,
-   "real_et": 10.64,
-   "sim_et": 10.3397,
-   "delta": -0.3003,
-   "abs_delta": 0.3003,
-   "real_trap": 213.5,
-   "sim_trap": 223.9,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "GSX-S1000 platform 10.64s (Sport Rider 1/16); GT sport-tourer, 150hp I4",
-   "weight": 0.5,
-   "quality": "platform_substitution"
   },
   {
    "make": "Ducati",
@@ -3127,21 +3093,21 @@
    "quality": "magazine"
   },
   {
-   "make": "BMW",
-   "model": "M 1000 R",
-   "year": 2023,
+   "make": "Suzuki",
+   "model": "GSX-S1000GT",
+   "year": 2022,
    "disp_cc": 999,
-   "real_et": 9.8,
-   "sim_et": 10.1112,
-   "delta": 0.3112,
-   "abs_delta": 0.3112,
-   "real_trap": 0.0,
-   "sim_trap": 232.4,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "MCN dragstrip test (instrumented; no trap published)",
-   "weight": 1.0,
-   "quality": "instrumented"
+   "real_et": 10.64,
+   "sim_et": 10.3329,
+   "delta": -0.3071,
+   "abs_delta": 0.3071,
+   "real_trap": 213.5,
+   "sim_trap": 223.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "GSX-S1000 platform 10.64s (Sport Rider 1/16); GT sport-tourer, 150hp I4",
+   "weight": 0.5,
+   "quality": "platform_substitution"
   },
   {
    "make": "Royal Enfield",
@@ -3166,11 +3132,11 @@
    "year": 2006,
    "disp_cc": 998.0,
    "real_et": 11.048,
-   "sim_et": 10.7356,
-   "delta": -0.3124,
-   "abs_delta": 0.3124,
+   "sim_et": 10.7324,
+   "delta": -0.3156,
+   "abs_delta": 0.3156,
    "real_trap": 203,
-   "sim_trap": 210.2,
+   "sim_trap": 210.6,
    "cluster": "sport-twin-600-1300",
    "cluster_label": "Sport twins (600-1300cc)",
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
@@ -3263,6 +3229,23 @@
    "quality": "magazine"
   },
   {
+   "make": "BMW",
+   "model": "M 1000 R",
+   "year": 2023,
+   "disp_cc": 999,
+   "real_et": 9.8,
+   "sim_et": 10.1366,
+   "delta": 0.3366,
+   "abs_delta": 0.3366,
+   "real_trap": 0.0,
+   "sim_trap": 233.5,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "MCN dragstrip test (instrumented; no trap published)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
    "make": "Yamaha",
    "model": "YZF-R6 (5SL)",
    "year": 2003,
@@ -3329,6 +3312,23 @@
    "source": "Cycle World 2014 (timing-strip, retro comparison test)",
    "weight": 1.0,
    "quality": "instrumented"
+  },
+  {
+   "make": "KTM",
+   "model": "RC 390 Gen 3",
+   "year": 2024,
+   "disp_cc": 373.2,
+   "real_et": 13.16,
+   "sim_et": 13.5107,
+   "delta": 0.3507,
+   "abs_delta": 0.3507,
+   "real_trap": 159,
+   "sim_trap": 157.9,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "MotoStatz (Dragy, RC 390 platform; Gen3 399cc engine)",
+   "weight": 0.5,
+   "quality": "platform_substitution"
   },
   {
    "make": "Yamaha",

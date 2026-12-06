@@ -609,3 +609,67 @@ K5 service manual (2.052 / 1.714 / 1.500 / 1.360 / 1.269) nor the K1-K4
 manual; the R1 4C8 reference's 5th, 6th and final (1.348, 1.208, 43/17)
 differ from Yamaha's manual (1.364, 1.269, 45/17). The pins are not
 changed here; that waits for the owner's decision.
+
+### Batch 12: 7 more benchmarked bikes (6 December 2026)
+
+Round 12 went back over the 80 benchmarked bikes that still had no
+document, with every earlier attempt passed to the researcher so it would
+not repeat dead ends. Most of these bikes had already failed two passes;
+manualslib.com also began refusing the fetcher, while its Spanish, French,
+German and Mexican mirrors still serve the same manuals page by page.
+Every figure was re-read on its cited page by an independent checker.
+
+Applied: Yamaha YZF-R1 2002 (5PW service manual); Suzuki GSX-S1000GT
+(Suzuki Italia's technical sheet, with the US 2022 specification printing
+the same figures) and SV650X (export product information of 2017 and 2019
+for primary 71/34 and final 46/15, the Japanese sheet of the same
+generation for the gear set, as in batch 7); Aprilia Tuono 1000 R 2006
+(owner's manual); BMW M 1000 R (BMW's US 2023 release for primary and
+gears, the UK 2023 technical data for 17/47, and the MY2025 press kit,
+which prints the same figures); KTM 1290 Super Duke R 2022 (2020 owner's
+manual of the same generation) and RC 390 Gen 3 (2022 owner's manual of
+the same generation).
+
+Held, with the next step for each:
+
+- Yamaha FJR1300 2013: the 2013 US owner's manual prints a five-speed
+  (primary 1.563, gears 2.529 / 1.773 / 1.348 / 1.077 / 0.929, shaft
+  2.698), while the catalog row runs 2013-2022 with six gears. The row
+  needs splitting at the 2016 six-speed before either half can take a
+  document.
+- Japanese or other-market documents only: Suzuki V-Strom 800DE (the
+  Japanese sheet prints everything; the US and global pages print only
+  "6-speed"), Honda CBR250RR Indonesia (Japan's first gear changed from
+  3.272 to 3.181 in 2020; no Astra Honda document found), Bajaj Pulsar NS200
+  2012 (the Indonesian and Philippine service manual prints 14/39; Bajaj's
+  Indian parts catalogue confirms only the 14T front).
+- Later model year only: Kawasaki Z H2 SE (Kawasaki Europe's MY2026-27
+  page), Suzuki GSX-R1000 2009 (a German GSX-R1000A manual of the
+  2015-2016 end of the generation; the 2012 update is not shown to have
+  kept the gearing).
+- Provenance unproven: Ducati Multistrada V4 RS (a technical sheet hosted
+  by moto.it with no Ducati marking; Ducati Poland's MY24 catalogue is
+  the next document to read).
+- Partial: KTM 790 Adventure (KTM's press sheet prints primary 39:75 and
+  16:45 but no gears), KTM 1190 RC8 R 2009 (the 2009 manual on
+  manualslib.mx prints primary 40:76; gear and chassis pages next).
+
+Weighted ET error 0.2185 → 0.2187 s (bias −0.0014 → −0.0011 s). No class
+crossed the regression gate: 300-500 singles rose 0.004 s (RC 390 Gen 3
++0.30 → +0.35 s on its documented 15/44) and 195 hp sport 0.001 s (M 1000 R
++0.31 → +0.34 s). Top-speed error 11.7 → 11.8 km/h.
+
+| Bike | Weight | Before (s) | After (s) |
+|---|---|---|---|
+| KTM RC 390 Gen 3 | 0.5 | +0.30 | +0.35 |
+| BMW M 1000 R (2023) | 1.0 | +0.31 | +0.34 |
+| Suzuki SV650X (2018) | 0.5 | −0.20 | −0.17 |
+| KTM 1290 Super Duke R (2022) | 0.7 | +0.005 | −0.012 |
+| Suzuki GSX-S1000GT (2022) | 0.5 | −0.30 | −0.31 |
+| Aprilia Tuono 1000 R (2006) | 1.0 | −0.31 | −0.32 |
+| Yamaha YZF-R1 (2002) | 1.0 | +0.30 | +0.29 |
+
+Retune leads: on documented gearing the M 1000 R runs 0.34 s slow and the
+R1 2002 0.29 s slow, while the Tuono 1000 R and GSX-S1000GT run 0.3 s
+quick; none of the four moved by more than 0.03 s, so their errors sit in
+power, mass or the benchmark rather than in gearing.

@@ -57,27 +57,27 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 
 // ─── Accuracy: the clusters where published data is good ──────────────
 // Per the 6 December 2026 weighted sweep
-// (reports/acc_final_2026_12_06_gearing_b11.json).
+// (reports/acc_final_2026_12_06_gearing_b12.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: 0.0137, mae: 0.1319, n: 28 },
-  { name: 'Sport bikes, 600–1000 cc', bias: 0.0255, mae: 0.1760, n: 75 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0375, mae: 0.1852, n: 42 },
-  { name: 'All bikes, weighted overall', bias: -0.0014, mae: 0.2185, n: 238 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: 0.0149, mae: 0.1331, n: 28 },
+  { name: 'Sport bikes, 600–1000 cc', bias: 0.0254, mae: 0.1761, n: 75 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0372, mae: 0.1848, n: 42 },
+  { name: 'All bikes, weighted overall', bias: -0.0011, mae: 0.2187, n: 238 },
 ];
 
 // MUST equal the docs/validation TOP10 (6 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.011 s; DERIVED estimates
+// differences among non-derived benchmarks, mean ±0.012 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
-  { rank: 1,  name: 'KTM 1290 Super Duke R',     year: 2022, cc: '1301 cc', target: 10.15, sim: 10.1548, delta:  0.005, source: 'Cycle World 2022' },
-  { rank: 2,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5363, delta:  0.006, source: 'Cycle World 2004' },
-  { rank: 3,  name: 'Kawasaki Z900',             year: 2020, cc: '948 cc',  target: 10.95, sim: 10.9573, delta:  0.007, source: 'Cycle World 2017' },
-  { rank: 4,  name: 'Harley-Davidson Sportster S', year: 2021, cc: '1252 cc', target: 11.10, sim: 11.1101, delta:  0.010, source: 'HDForums (owner timeslip)' },
-  { rank: 5,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target: 9.91,  sim: 9.9221, delta:  0.012, source: 'Motorcycle Consumer News 2012' },
+  { rank: 1,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5363, delta:  0.006, source: 'Cycle World 2004' },
+  { rank: 2,  name: 'Kawasaki Z900',             year: 2020, cc: '948 cc',  target: 10.95, sim: 10.9573, delta:  0.007, source: 'Cycle World 2017' },
+  { rank: 3,  name: 'Harley-Davidson Sportster S', year: 2021, cc: '1252 cc', target: 11.10, sim: 11.1101, delta:  0.010, source: 'HDForums (owner timeslip)' },
+  { rank: 4,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target: 9.91,  sim: 9.9221, delta:  0.012, source: 'Motorcycle Consumer News 2012' },
+  { rank: 5,  name: 'KTM 1290 Super Duke R',     year: 2022, cc: '1301 cc', target: 10.15, sim: 10.1379, delta: -0.012, source: 'Cycle World 2022' },
   { rank: 6,  name: 'Ducati Streetfighter V4S',  year: 2024, cc: '1103 cc', target: 10.20, sim: 10.1867, delta: -0.013, source: 'MotoStatz (Dragy)' },
   { rank: 7,  name: 'Bajaj Pulsar NS200',        year: 2012, cc: '199 cc',  target: 17.30, sim: 17.2855, delta: -0.015, source: 'Otomotif (Racelogic)' },
   { rank: 8,  name: 'Honda CBR1100XX Blackbird', year: 1997, cc: '1137 cc', target: 10.27, sim: 10.2846, delta:  0.015, source: 'Cycle World 1997' },
@@ -99,7 +99,7 @@ const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
   { num: '80',      label: 'within 0.10 s' },
   { num: '131',     label: 'within 0.20 s' },
-  { num: '±0.011 s', label: 'average error, 10 best' },
+  { num: '±0.012 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [
