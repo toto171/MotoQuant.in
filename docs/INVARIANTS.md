@@ -6,15 +6,20 @@ invariant on purpose, change its enforcement and this doc in the same PR.
 
 ## I1: Reference baselines are bit-identical
 
-**What.** `GSX-R 1000 K5 = 10.1687 s`, `YZF-R1 4C8 = 10.2077 s`,
-`Hayabusa Gen1 = 10.1824 s` (full precision in `scripts/check_baselines.py`).
+**What.** `GSX-R 1000 K5 = 10.0941 s`, `YZF-R1 4C8 = 10.1380 s`,
+`Hayabusa Gen1 = 10.1133 s` (full precision in `scripts/check_baselines.py`).
 A refactor must produce Δ = 0.0000. The deliberate 2026-10/11 accuracy epoch
 re-pinned them on 2026-11-05 (previous pins 9.9331 / 10.1436 / 10.3633;
 evidence in `reports/acc_final_2026_11_05.json`). The 2026-12 physics core
 (tyre slip and one launch constant) re-pinned them on 2026-12-01 (previous
 pins 10.0436 / 10.1092 / 10.1100; evidence in
 `reports/acc_final_2026_12_01_physics_core.json` and
-`reports/physics_core_2026_12.md`). Since the 2026-10/11 epoch, ET is
+`reports/physics_core_2026_12.md`). The wheel-dyno power change (a curve
+measured at the wheel delivers its own power, and launch clutch heat follows
+the torque the clutch passes) re-pinned them on 2026-12-02 (previous pins
+10.1687 / 10.2077 / 10.1824; evidence in
+`reports/acc_final_2026_12_02_wheel_dyno_power.json` and
+`reports/wheel_dyno_power_2026_12.md`). Since the 2026-10/11 epoch, ET is
 timed from the 1-ft beam rollout: ET = t(402.336 m) − t(0.3048 m).
 
 **Why.** These three are the only hand-curated, human-validated configs, and

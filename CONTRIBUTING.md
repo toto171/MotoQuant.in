@@ -186,7 +186,7 @@ Rules:
 1. Every new public function needs at least one test that would fail if the function did nothing.
 2. Tests must use `:memory:` or `/tmp/` SQLite paths, never the production `motoquant.db`.
 3. CLI tests import command handlers directly via `redirect_stdout` + `unittest.mock.patch`. Do not spawn subprocesses, because WAL journal mode fails on the mounted dev filesystem.
-4. Physics regressions: the three reference baselines are pinned to 4 decimals (K5 **10.1687**, R1 **10.2077**, Hayabusa **10.1824**), and refactors must stay **bit-identical** (Δ +0.0000). If you touch `motoquant/physics.py`, any `submodels/*.py`, `defaults.py`, or `motoquant/scraper/importer.py`: run the baseline check, `tests/test_regression_snapshot.py`, and put the delta table in your PR. A deliberate accuracy change needs the full weighted sweep (`scripts/phys_weighted_sweep.py`) as justification.
+4. Physics regressions: the three reference baselines are pinned to 4 decimals (K5 **10.0941**, R1 **10.1380**, Hayabusa **10.1133**), and refactors must stay **bit-identical** (Δ +0.0000). If you touch `motoquant/physics.py`, any `submodels/*.py`, `defaults.py`, or `motoquant/scraper/importer.py`: run the baseline check, `tests/test_regression_snapshot.py`, and put the delta table in your PR. A deliberate accuracy change needs the full weighted sweep (`scripts/phys_weighted_sweep.py`) as justification.
 5. After changing `spec_to_bike_config` (importer physics, gear ratios, aero rules): run `make reseed`, then regenerate the caches in section 4a.
 6. After any catalog/count change: `python scripts/audit_headline_stats.py --fix` so the site's stat tiles stay truthful.
 

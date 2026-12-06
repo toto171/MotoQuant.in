@@ -38,15 +38,18 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 249 published quarter-mile tests (magazine
-road tests, instrumented GPS runs and timeslips), matched to 262 catalog
+The simulator is checked against 248 published quarter-mile tests (magazine
+road tests, instrumented GPS runs and timeslips), matched to 238 catalog
 bikes. Weighted by how trustworthy each source is, the simulated time is off
-by **0.24 s** on average, with a bias of **−0.01 s**; 140 matches land within
-0.20 s. The figures come from `reports/acc_final_2026_12_01_physics_core.json`, and every
+by **0.22 s** on average, with a bias of **0.00 s**; 131 matches land within
+0.20 s. An automated review holds 22 further matches, estimates and owner
+runs that contradict the measured tests, and does not score them
+([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md)).
+The figures come from `reports/acc_final_2026_12_02_wheel_dyno_power.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 
-Accuracy is uneven. Sport bikes do best (litre bikes average 0.13–0.16 s).
+Accuracy is uneven. Sport bikes do best (litre bikes average 0.13–0.18 s).
 Small bikes are the weakest class, because few instrumented tests exist for
 them and their catalog gearing is still inferred. Published gearing for 53 of
 them was measured, but it made the fit worse, so it is recorded and not
@@ -63,8 +66,8 @@ error from 6.19 to 5.28 km/h
 Top speed is less accurate than quarter-mile time.
 
 Three reference bikes are pinned bit-identical and gated in CI:
-GSX-R 1000 K5 **10.1687 s**, YZF-R1 4C8 **10.2077 s** and Hayabusa Gen1
-**10.1824 s** at sea level ([docs/INVARIANTS.md](docs/INVARIANTS.md)).
+GSX-R 1000 K5 **10.0941 s**, YZF-R1 4C8 **10.1380 s** and Hayabusa Gen1
+**10.1133 s** at sea level ([docs/INVARIANTS.md](docs/INVARIANTS.md)).
 
 ## Quick start
 
@@ -86,7 +89,7 @@ One simulation from Python:
 import motoquant
 
 engine = motoquant.MotoQuantEngine(motoquant.gsxr1000_k5())
-print(f"{engine.run().time_quarter:.4f} s")  # 10.1687
+print(f"{engine.run().time_quarter:.4f} s")  # 10.0941
 ```
 
 The command line works on any catalog bike at any venue:

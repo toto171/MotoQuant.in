@@ -47,7 +47,7 @@ def _summary(rows=None):
         _row("litre-sport-600-1000", 0.05, 1.0, 2.0),
         _row("litre-sport-600-1000", -0.15, 0.7),
     ]
-    return at.summarize(rows, 10, 0, {"K5": 10.1687}, "NativeEngine")
+    return at.summarize(rows, 10, 0, {"K5": 10.0941}, "NativeEngine")
 
 
 def test_summarize_weights_and_counts():
@@ -232,7 +232,7 @@ def test_measure_matches_published_sweep_on_a_slice():
     for cl, st in want["clusters"].items():
         assert got["clusters"][cl]["w_mean_abs"] == st["w_mean_abs"]
         assert got["clusters"][cl]["n"] == st["n"]
-    assert got["references"]["K5"] == 10.1687
+    assert got["references"]["K5"] == 10.0941
 
 
 def test_committed_baseline_is_consistent():

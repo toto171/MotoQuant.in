@@ -27,8 +27,18 @@ from motoquant.physics import QUARTER_MILE_M, G, MotoQuantEngine
 # ═══════════════════════════════════════════
 # QUARTER-MILE VALIDATION TARGETS
 # ═══════════════════════════════════════════
-# Published data ± acceptable tolerance
-# Sources: Cycle World, Sport Rider, Hayabusa Owners Group forums
+# The published test of each reference bike, read twice from the magazine
+# (scripts/reference_bike_sources.json): Sport Rider 5/05 for the K5
+# (9.79 s @ 148.4 mph), Sport Rider 3/07 for the R1 (9.86 s @ 147.0 mph) and
+# Cycle World 6/99 for the Hayabusa (9.86 s @ 145.80 mph).
+#
+# Until the 2026-12 wheel-dyno power fix these bands were centred on 9.97,
+# 10.30 and 10.40 s, figures that no magazine named had printed. The sim runs
+# 0.25 to 0.30 s slower than the real tests, with the finish-line speed 1 to
+# 5 km/h low: the gap is in the first half of the run. The bands below are
+# that documented residual, not a target, and each is tighter on the slow
+# side than the band it replaces. The bit-identical drift pin lives in
+# scripts/check_baselines.py.
 
 
 class TestQuarterMileValidation:
@@ -39,61 +49,61 @@ class TestQuarterMileValidation:
         return engine.run(distance=QUARTER_MILE_M, max_time=15.0)
 
     def test_k5_quarter_mile_et(self):
-        """K5 ET within ±0.25s of published 9.97s (Sport Rider)."""
+        """K5 ET within 0.35 s of the published 9.79 s (Sport Rider 5/05)."""
         r = self._run(gsxr1000_k5())
-        # 2026-12 physics core (reports/physics_core_2026_12.md): the K5 sims
-        # 10.169 s, 0.20 s slower than its magazine figure. Until then the
-        # band was ±0.10 s and the reference profile carried its own launch
-        # margin, fitted to these three bands. That fitted number is gone:
-        # the references now run on the same universal launch control and
-        # tyre slip as every catalog bike, and no setting of the reference
-        # profile puts all three inside the old bands (the K5 wants a harder
-        # launch, the R1 and Hayabusa a softer one). The band is the
-        # documented residual, not a target; the bit-identical drift pin
-        # lives in scripts/check_baselines.py.
-        assert abs(r.time_quarter - 9.97) < 0.25, (
-            f"K5 ET {r.time_quarter:.3f}s deviates >0.25s from 9.97s"
+        # The K5 sims 10.094 s, 0.30 s slower than Sport Rider's test. Until
+        # the 2026-12 physics core the reference profile carried its own
+        # launch margin, fitted to a 9.97 s figure nobody printed. That
+        # fitted number is gone: the references run on the same universal
+        # launch control and tyre slip as every catalog bike. The slow edge
+        # of this band is 10.14 s (it was 10.22 s).
+        assert abs(r.time_quarter - 9.79) < 0.35, (
+            f"K5 ET {r.time_quarter:.3f}s deviates >0.35s from 9.79s"
         )
 
     def test_k5_trap_speed(self):
-        """K5 trap speed within ±10 km/h of published 233 km/h."""
+        """K5 trap speed within 5 km/h of the published 238.8 km/h (148.4 mph)."""
         r = self._run(gsxr1000_k5())
         trap_kmh = r.speed_quarter * 3.6
-        assert abs(trap_kmh - 233.0) < 10.0, (
-            f"K5 trap {trap_kmh:.1f} km/h deviates >10 km/h from 233"
+        assert abs(trap_kmh - 238.8) < 5.0, (
+            f"K5 trap {trap_kmh:.1f} km/h deviates >5 km/h from 238.8"
         )
 
     def test_r1_quarter_mile_et(self):
-        """R1 ET within ±0.10s of published ~10.3s."""
+        """R1 ET within 0.35 s of the published 9.86 s (Sport Rider 3/07)."""
         r = self._run(yzfr1_4c8())
-        # July 13, 2026 epoch: the R1 carried a -0.16s residual against its
-        # 10.3s magazine figure; tolerance widened 0.10->0.20 for this one
-        # reference. 2026-11 epoch: the residual was -0.19s (10.109s).
-        # 2026-12 physics core: -0.09s (10.208s). The reference spread stays
-        # compressed: K5 +0.20s slow, R1 -0.09s and Hayabusa -0.22s quick
-        # vs published.
-        # The bit-identical drift pin lives in scripts/check_baselines.py.
-        assert abs(r.time_quarter - 10.3) < 0.20, (
-            f"R1 ET {r.time_quarter:.3f}s deviates >0.20s from 10.3s"
+        # The R1 sims 10.138 s, 0.28 s slower than Sport Rider's test. The
+        # band used to be 10.10 to 10.50 s around a 10.3 s figure the
+        # magazine did not print; its slow edge is now 10.21 s.
+        assert abs(r.time_quarter - 9.86) < 0.35, (
+            f"R1 ET {r.time_quarter:.3f}s deviates >0.35s from 9.86s"
+        )
+
+    def test_r1_trap_speed(self):
+        """R1 trap speed within 10 km/h of the published 236.6 km/h (147.0 mph)."""
+        r = self._run(yzfr1_4c8())
+        trap_kmh = r.speed_quarter * 3.6
+        # 231.5 km/h: 5 km/h low, the largest finish-line miss of the three.
+        assert abs(trap_kmh - 236.6) < 10.0, (
+            f"R1 trap {trap_kmh:.1f} km/h deviates >10 km/h from 236.6"
         )
 
     def test_busa_quarter_mile_et(self):
-        """Busa ET within typical owner range (10.2-10.5s; test band 10.1-10.7s)."""
+        """Busa ET within 0.35 s of the published 9.86 s (Cycle World 6/99)."""
         r = self._run(hayabusa_gen1())
-        # 2026-12 physics core: the Hayabusa sims 10.182s, inside the
-        # long-standing 10.1-10.7s test band and ~0.22s quicker than the
-        # ~10.4s owner figure (2026-11 epoch: 10.110s, ~0.29s quicker). A
-        # documented known residual, NOT hidden by widening the band.
-        assert 10.1 < r.time_quarter < 10.7, (
-            f"Busa ET {r.time_quarter:.3f}s outside typical stock range 10.1-10.7s"
+        # The Hayabusa sims 10.113 s, 0.25 s slower than Cycle World's test.
+        # The band used to be 10.1 to 10.7 s, an owner range around 10.4 s;
+        # its slow edge is now 10.21 s.
+        assert abs(r.time_quarter - 9.86) < 0.35, (
+            f"Busa ET {r.time_quarter:.3f}s deviates >0.35s from 9.86s"
         )
 
     def test_busa_trap_speed(self):
-        """Busa trap speed within ±10 km/h of typical 235 km/h."""
+        """Busa trap speed within 5 km/h of the published 234.6 km/h (145.80 mph)."""
         r = self._run(hayabusa_gen1())
         trap_kmh = r.speed_quarter * 3.6
-        assert abs(trap_kmh - 235.0) < 10.0, (
-            f"Busa trap {trap_kmh:.1f} km/h deviates >10 km/h from 235"
+        assert abs(trap_kmh - 234.6) < 5.0, (
+            f"Busa trap {trap_kmh:.1f} km/h deviates >5 km/h from 234.6"
         )
 
     def test_k5_sixty_foot(self):
@@ -136,10 +146,10 @@ class TestQuarterMileValidation:
 
         Until the 2026-12 physics core this also asserted R1 < Hayabusa. The
         two were 0.8 ms apart then (10.1092 vs 10.1100 s) and are 25 ms apart
-        the other way now (R1 10.208 s, Hayabusa 10.182 s), against about
-        0.1 s in the published figures: the model does not resolve their
-        order, which is the documented compressed reference spread. What it
-        must keep is the K5 ahead of both and the other two close together.
+        the other way now (R1 10.138 s, Hayabusa 10.113 s). Their published
+        tests are a tie (9.86 s each, with the K5 at 9.79 s): the model does
+        not resolve their order. What it must keep is the K5 ahead of both
+        and the other two close together.
         """
         r_k5 = self._run(gsxr1000_k5())
         r_r1 = self._run(yzfr1_4c8())

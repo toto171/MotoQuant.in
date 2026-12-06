@@ -51,7 +51,9 @@ def run_sweep(out_path: str | None):
     t0 = time.time()
 
     # References (always run, never quality-weighted)
-    ref_targets = {"K5": 9.97, "R1": 10.30, "Hayabusa": 10.40}
+    # scripts/reference_bike_sources.json: Sport Rider 5/05 and 3/07, Cycle
+    # World 6/99.
+    ref_targets = {"K5": 9.79, "R1": 9.86, "Hayabusa": 9.86}
     refs = {}
     for label, fn in [
         ("K5", gsxr1000_k5),

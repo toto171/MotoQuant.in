@@ -32,7 +32,11 @@ import pytest
 
 from motoquant import gsxr1000_k5
 from motoquant.engine_select import make_engine, run_quarter
-from motoquant.submodels.environmental import EnvironmentalModel, sae_power_correction
+from motoquant.submodels.environmental import (
+    EnvironmentalModel,
+    reference_day_factor,
+    sae_power_correction,
+)
 
 _RHO_STD = 1.2250
 
@@ -83,8 +87,12 @@ def test_non_compensating_fi_sims_exactly_like_na(make_cfg, fi):
 def test_non_compensating_fi_gets_plain_density_correction(fi):
     cfg = _with_fi(_hot_aamby(), **fi)
     env = EnvironmentalModel(cfg)
-    # the plain NA correction, exactly what the same bike gets with no FI
-    assert env.power_correction == sae_power_correction(cfg.environment)
+    # the plain NA correction, exactly what the same bike gets with no FI.
+    # The K5 runs on a wheel-dyno curve, which does not carry the
+    # rated-power factor (tests/test_wheel_dyno_power.py).
+    assert env.power_correction == (
+        sae_power_correction(cfg.environment) / reference_day_factor()
+    )
     assert env.power_correction == EnvironmentalModel(_hot_aamby()).power_correction
     assert env.power_correction < 0.97  # i.e. the floor would have bitten
     assert make_engine(cfg).power_correction == env.power_correction
@@ -107,7 +115,11 @@ def test_real_boost_keeps_the_floor(fi):
 
 
 def test_na_correction_is_bit_identical():
+    # A rated (crank) curve takes the density ratio; the K5's own curve is
+    # measured at the wheel and is uncorrected on the reference day.
     cfg = gsxr1000_k5()
+    assert EnvironmentalModel(cfg).power_correction == 1.0
+    cfg.engine.dyno_curve.is_at_wheel = False
     env = EnvironmentalModel(cfg)
     assert env.power_correction == cfg.environment.air_density() / _RHO_STD
 

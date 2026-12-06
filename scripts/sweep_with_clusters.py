@@ -286,7 +286,7 @@ def _summarize(results):
 def _print_summary(s):
     print("\n=== REFERENCES ===")
     for label, et in s.get("references", {}).items():
-        targets = {"K5": 10.1687, "R1": 10.2077, "Hayabusa": 10.1824}
+        targets = {"K5": 10.0941, "R1": 10.1380, "Hayabusa": 10.1133}
         t = targets.get(label, 0)
         print(f"  {label:10} ET={et:.4f}  target={t:.4f}  Δ={et - t:+.4f}")
     print(

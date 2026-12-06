@@ -153,7 +153,7 @@ over HTTP:
 import motoquant
 
 et = motoquant.MotoQuantEngine(motoquant.gsxr1000_k5()).run().time_quarter
-# → 10.1686930037, pinned bit-identical
+# → 10.0941215893, pinned bit-identical
 ```
 
 ```bash
@@ -177,8 +177,8 @@ MOTOQUANT_MCP_LOCAL=1 python -m motoquant.mcp_server
 ## Repo conventions
 
 - Read `AGENTS.md` first, then `docs/ARCHITECTURE.md`.
-- The three pinned baselines must stay bit-identical: K5 10.1687 / R1 10.2077 /
-  Hayabusa 10.1824. After touching `physics.py`,
+- The three pinned baselines must stay bit-identical: K5 10.0941 / R1 10.1380 /
+  Hayabusa 10.1133. After touching `physics.py`,
   `submodels/*`, `defaults.py`, `category_profiles.py` or
   `scraper/importer.py`, run `make baselines`.
 - `make check` (fast gate) → `make test` (full suite) before any PR.

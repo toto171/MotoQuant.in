@@ -258,8 +258,13 @@ def test_full_remeasure_reproduces_the_published_report():
         assert abs(got_o.pop("raw_mean_abs") - rec_o.pop("raw_mean_abs")) <= 1.5e-4
         assert got_o == rec_o, name
         trap = rec["trap_overall"]
-        for key in ("n", "w_mean_abs_kmh", "w_bias_kmh"):
-            assert got["trap_overall"][key] == trap[key], (name, key)
+        assert got["trap_overall"]["n"] == trap["n"], name
+        # as with the ET mean above, the two tools do not sum the rows in the
+        # same order, so a weighted trap figure that sits on a 2nd-decimal
+        # boundary (the 2026-12 benchmark-review bias is 1.025 km/h) can land
+        # either side of it
+        for key in ("w_mean_abs_kmh", "w_bias_kmh"):
+            assert abs(got["trap_overall"][key] - trap[key]) <= 0.011, (name, key)
         # the sweep and the tuner round the unweighted trap mean separately
         assert (
             abs(got["trap_overall"]["raw_mean_abs_kmh"] - trap["raw_mean_abs_kmh"])

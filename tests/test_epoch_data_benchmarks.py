@@ -220,11 +220,14 @@ def test_real_corpus_bindings():
             mfr, model, s.year_from, s.year_to, bm, policy=policy, with_meta=True
         )
 
-    # ZX-9R 2000-03: the instrumented 2003 row now beats the 0.7 2000 row
-    assert bind("Kawasaki", "Ninja ZX-9R")[0] == 10.62
-    assert bind("Kawasaki", "Ninja ZX-9R", "legacy")[0] == 10.50
-    # Hayabusa 25th (a Gen3): allowlisted onto the 2021 Gen3 row, not 2008 Gen2
-    assert bind("Suzuki", "Hayabusa 25th Anniversary")[3] == 2021
+    # ZX-9R 2000-03: two instrumented rows since 2026-12-02 (Sport Rider 4/00
+    # at its archive figure, and MotoStatz 2003). Equal weights keep the first.
+    assert bind("Kawasaki", "Ninja ZX-9R")[0] == 10.06
+    assert bind("Kawasaki", "Ninja ZX-9R", "legacy")[0] == 10.06
+    # Hayabusa 25th (a Gen3): unmatched since the 2021 Gen3 row was removed
+    # (it cited a test that does not exist). It must not take the 2008 Gen2
+    # row, which the legacy first-entry fallback still picks.
+    assert bind("Suzuki", "Hayabusa 25th Anniversary") is None
     assert bind("Suzuki", "Hayabusa 25th Anniversary", "legacy")[3] == 2008
     # different machines are now unmatched
     for mfr, model in [

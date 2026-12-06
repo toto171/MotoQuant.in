@@ -7,8 +7,97 @@ in `reports/`. Format loosely follows [Keep a Changelog](https://keepachangelog.
 
 Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical through the December data audit, which moves catalog bikes'
-simulated times; the physics-core change below re-pins them.
+simulated times; the physics-core change below re-pins them, and the
+wheel-dyno power change re-pins them again.
 
+### Fixed — wheel-dyno power, launch clutch heat, curve gate (2026-12-02)
+- **A dyno curve measured at the wheel delivers its own power.** The engine
+  path multiplied every curve by the rated-power factor (0.961 on the
+  reference day), which belongs to manufacturers' crank figures only. The
+  three reference bikes, the bikes on a library curve and every imported
+  dyno run were 3.9 % short. Against published tests the 23 benchmarked
+  bikes on a wheel curve were 0.14 s slow and 1.5 km/h low at the finish
+  line while the other 212 were unbiased; they are now 0.02 s slow and
+  1.0 km/h high.
+- **Launch clutch heat follows the torque the clutch passes.** It was
+  charged at the engine's full torque while the wheelie cap let only part of
+  it through, so more power faded the clutch sooner and launched worse. A
+  curve scaled from 0.90 to 1.03 now gets quicker at every split.
+- **A library wheel curve may not peak above the rated crank power.** The
+  gate was 10 % above it. BMW S1000R 2021 (168.5 hp at the wheel against
+  165 hp rated), Ducati 1199 Panigale 2012 and KTM 1290 Super Duke R 2022
+  go back to curves built from their rated figures; their errors go from
+  −0.20, −0.07 and −0.14 s to −0.04, +0.01 and +0.01 s, and the Panigale's
+  finish-line speed from 18 km/h high to 9 km/h high.
+- **Reference times re-pinned**: K5 10.1687 → 10.0941 s, R1 10.2077 →
+  10.1380 s, Hayabusa 10.1824 → 10.1133 s. 35 catalog bikes move.
+- **The reference bikes' published times are corrected.** The site and the
+  code said 9.97 s (Cycle World), 10.30 s (Sport Rider) and 10.40 s (Cycle
+  World). The tests the magazines printed are 9.79 s @ 148.4 mph (Sport
+  Rider 5/05), 9.86 s @ 147.0 mph (Sport Rider 3/07) and 9.86 s @ 145.80 mph
+  (Cycle World 6/99), each read twice. The sim is 0.30, 0.28 and 0.25 s
+  slower. `scripts/reference_bike_sources.json` holds what was read and
+  `tests/test_benchmark_sources.py` checks the code against it.
+- **Accuracy**, on the catalog with gearing batch 10. Weighted ET error
+  0.2263 → 0.2192 s, bias +0.010 → −0.002 s; finish-line speed error 4.88 →
+  4.81 km/h; within 0.10 / 0.20 / 0.50 s: 71 / 127 / 211 → 78 / 131 / 212
+  of 238. Litre sport 600-1000 0.1906 → 0.1780 s, big-bore road 0.2385 →
+  0.2264 s. No class parameter changes, and `LAUNCH_WHEELIE_CONTROL` stays
+  at 0.80 (0.2249 s at 0.78, 0.2192 s at 0.80, 0.2214 s at 0.82).
+- Rust core mirrors the clutch change (schema 6 unchanged, parity
+  bit-identical). Surrogate v2.27. Write-up:
+  `reports/wheel_dyno_power_2026_12.md`; traps T32 and T33.
+
+### Fixed — benchmark rows that did not match their source (2026-12-01)
+- **Every row that names Sport Rider now carries what Sport Rider printed.**
+  The 53 such rows were compared with the magazine's performance archive,
+  read twice. 14 rows carried rounded or mixed figures up to 0.47 s from the
+  test (GSX-R 1000 2007: 10.00 s, the test is 9.741 s; CBR1000RR 2008:
+  10.20 s, the test is 9.73 s) and now carry the archive's time and speed.
+- **Two rows cited tests that do not exist.** The "Sport Rider 2021"
+  Hayabusa row is removed (the magazine closed in 2017), and the "Sport Rider
+  2017" Fireblade SP row is replaced by a MotoStatz run at aggregator weight.
+- **TL1000R and Ninja 1000** carry the archive test in place of figures that
+  could not be traced. The Ninja 1000 row had a time from one source and a
+  finish-line speed from another.
+- **Accuracy.** No simulated time changes. Matched runs 240 → 238; weighted
+  ET error 0.2129 → 0.2272 s, bias +0.009 → +0.011 s; finish-line speed
+  error 5.09 → 4.90 km/h. Litre sport 600-1000 0.1563 → 0.1906 s. The
+  approximate rows sat closer to the sim than the real tests do. The
+  benchmark review's spreads moved with the corrected rows: two holds
+  released (Africa Twin Adventure Sports, Pulsar NS 200 2017), two added
+  (Tiger 900 GT Pro, Daytona 660).
+- **`LAUNCH_WHEELIE_CONTROL` stays at 0.80**: re-scanned against the
+  corrected rows (0.244 s at 0.76, 0.223 s at 0.80, 0.233 s at 0.84).
+- **Guard.** `scripts/sport_rider_archive.json` holds the 52 archive rows
+  the benchmarks cite; `tests/test_benchmark_sources.py` (fast tier) fails
+  on a row that differs from it or is labelled with a bare year. Write-up:
+  `reports/benchmark_source_check_2026_12.md`; trap T31.
+
+### Added — automated benchmark review (2026-12-01)
+- **`scripts/benchmark_review.py`** checks every bound benchmark row without
+  a simulation: its time, its finish-line speed and the ratio of that speed
+  to the mean speed of the run, each against a quadratic fit over the 177
+  rows measured by an instrument or a magazine. A row more than 3.5 robust
+  standard deviations out is flagged. An estimate or an owner's run that is
+  flagged is **held** (`scripts/benchmark_holds.json`) and
+  `sweep_lib.bind_benchmark_for_record` no longer scores it; a measured row
+  that is flagged is advisory and still scores.
+- **22 bindings held, 5 advisory.** The held rows are times made as
+  "0-100 km/h x 1.6" (Classic 350, XPulse 200, the Pulsar 200s and 250s),
+  top speeds in the finish-line speed column (NC750X, CB750 Hornet,
+  Tracer 7) and four owner timeslips far below the bike (Versys 1000,
+  Africa Twin).
+- **Accuracy.** No simulated time changes. Matched runs 262 → 240; weighted
+  ET error 0.2362 → 0.2129 s, bias −0.007 → +0.009 s; unweighted error
+  0.3609 → 0.2307 s. Adventure 0.4527 → 0.2657 s, singles 300-500
+  0.5435 → 0.3058 s, entry 150-200 0.6389 → 0.5347 s, entry 200-300
+  0.4422 → 0.3882 s. The figures with the held rows scored stay in
+  `reports/acc_final_2026_12_01_benchmark_review.json`.
+- **Gate.** `make benchmark-review` runs in `make check`, `make health` and
+  CI and fails when the holds file differs from what the reviewer computes.
+  Write-up: `reports/benchmark_review_2026_12.md`; trap T30 in
+  `docs/KNOWN_TRAPS.md`.
 ### Changed — real gearing from manufacturer documents, batch 10 (2026-12-02)
 - 11 more bikes in `motoquant/scraper/sourced_gearing.py`, each figure
   re-read on its cited page by an independent checker: BMW M 1000 XR (launch

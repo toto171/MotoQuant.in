@@ -212,7 +212,7 @@ network: handshake, `tools/list` schema validation, `tools/call` in local mode
 against a temp copy of `motoquant.db`, both `gearing_impact` paths (the HTTP
 one served by a loopback stub), and every malformed-input branch. The gearing
 test asserts that setup A at the K5's stock 17/42 reproduces the pinned
-`10.1687 s` baseline. That proves the sprocket override goes through the
+`10.0941 s` baseline. That proves the sprocket override goes through the
 production config builder, not a parallel implementation.
 
 ```bash
@@ -234,8 +234,8 @@ ground truth and will over-claim on your behalf.
 
 ## Limits
 
-* Accuracy is **weighted mean |error| ≈ 0.24 s over 262 matched benchmarks**
-  (`reports/acc_final_2026_12_01_physics_core.json`). That is good enough to rank builds
+* Accuracy is **weighted mean |error| ≈ 0.22 s over 238 matched benchmarks**
+  (`reports/acc_final_2026_12_01_benchmark_sources.json`). That is good enough to rank builds
   and answer what-if questions. It does not promise that a given bike will
   run an exact ET.
 * Top-speed predictions are weaker than ET: over 83 matched top-speed

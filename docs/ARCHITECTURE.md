@@ -150,6 +150,7 @@ flowchart TD
 | Goal | Files to touch | Don't forget |
 |---|---|---|
 | Add a bike | `scraper/known_bikes*.py`, then `scripts/reseed_configs_from_specs.py` | run `scripts/audit_headline_stats.py`; validator must pass; `make intake-review` must show no new finding |
+| Add or edit a benchmark row | `scripts/validation_sweep.py` (`BENCHMARKS`) | one source per row, and a row that names Sport Rider must match `scripts/sport_rider_archive.json` (`tests/test_benchmark_sources.py`); `make benchmark-review` must pass (an estimate or owner run that contradicts the measured corpus is held in `scripts/benchmark_holds.json`); then `make accuracy` and record the change |
 | Tune physics accuracy | `category_profiles.py` (per-cluster knobs) or `submodels/` | **must not** move K5/R1/Hayabusa baselines; regenerate the surrogate |
 | Add an API route | `api.py` | add a test in `tests/test_api.py`; for slow work use `jobs.py` |
 | Add a part / tire | `database/seed_catalogs/`, then reseed | tighten fitment rules; `tests/test_catalog_integration.py` guards leaks |
@@ -163,9 +164,9 @@ flowchart TD
 The three reference baselines are pinned bit-identical, and CI checks them:
 
 ```
-GSX-R 1000 K5 → 10.1687 s
-YZF-R1 4C8    → 10.2077 s
-Hayabusa Gen1 → 10.1824 s
+GSX-R 1000 K5 → 10.0941 s
+YZF-R1 4C8    → 10.1380 s
+Hayabusa Gen1 → 10.1133 s
 ```
 
 Any change that moves them is a regression, however correct it looks.

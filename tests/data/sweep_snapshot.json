@@ -12,12 +12,12 @@
     },
     "Apache RTR 200 4V (2016-2024)|2016": {
       "cluster": "entry_200",
-      "eighth_s": 11.767925,
-      "et_s": 18.915316,
+      "eighth_s": 11.594177,
+      "et_s": 18.641808,
       "finished": true,
-      "sixty_ft_s": 2.476396,
-      "trap_kmh": 108.6754,
-      "trap_ms": 30.187618
+      "sixty_ft_s": 2.436138,
+      "trap_kmh": 110.3037,
+      "trap_ms": 30.639929
     },
     "CBR 600RR (2007-2012)|2007": {
       "cluster": "sport_600_1000",
@@ -66,12 +66,12 @@
     },
     "GSX-R 600 (2006-2007)|2006": {
       "cluster": "sport_600_1000",
-      "eighth_s": 7.149869,
-      "et_s": 10.981788,
+      "eighth_s": 7.11715,
+      "et_s": 10.903554,
       "finished": true,
-      "sixty_ft_s": 1.812729,
-      "trap_kmh": 206.7735,
-      "trap_ms": 57.437074
+      "sixty_ft_s": 1.812681,
+      "trap_kmh": 209.5549,
+      "trap_ms": 58.209697
     },
     "GSX-R 750 (2008-2010)|2008": {
       "cluster": "sport_600_1000",
@@ -84,12 +84,12 @@
     },
     "Hayabusa (2008-2012)|2008": {
       "cluster": "litre_hyper",
-      "eighth_s": 6.650667,
-      "et_s": 10.072286,
+      "eighth_s": 6.622823,
+      "et_s": 10.004346,
       "finished": true,
-      "sixty_ft_s": 1.724343,
-      "trap_kmh": 232.756,
-      "trap_ms": 64.65445
+      "sixty_ft_s": 1.72431,
+      "trap_kmh": 235.7237,
+      "trap_ms": 65.478806
     },
     "MT-07 (2018-2024)|2018": {
       "cluster": "mid_twin",
@@ -129,12 +129,12 @@
     },
     "Ninja H2 (2015-2023)|2015": {
       "cluster": "litre_super",
-      "eighth_s": 6.691708,
-      "et_s": 10.100803,
+      "eighth_s": 6.692813,
+      "et_s": 10.102155,
       "finished": true,
       "sixty_ft_s": 1.739739,
-      "trap_kmh": 233.0241,
-      "trap_ms": 64.728928
+      "trap_kmh": 233.027,
+      "trap_ms": 64.729726
     },
     "Ninja ZX-10R (2004-2005)|2004": {
       "cluster": "litre_sport",
@@ -147,30 +147,30 @@
     },
     "Ninja ZX-14R (2012-2023)|2012": {
       "cluster": "litre_hyper",
-      "eighth_s": 6.593744,
-      "et_s": 9.929887,
+      "eighth_s": 6.570667,
+      "et_s": 9.871142,
       "finished": true,
-      "sixty_ft_s": 1.723856,
-      "trap_kmh": 237.6604,
-      "trap_ms": 66.016783
+      "sixty_ft_s": 1.723825,
+      "trap_kmh": 240.728,
+      "trap_ms": 66.868888
     },
     "Ninja ZX-6R (2003-2004)|2003": {
       "cluster": "sport_600_1000",
-      "eighth_s": 7.130317,
-      "et_s": 10.908427,
+      "eighth_s": 7.0931,
+      "et_s": 10.826236,
       "finished": true,
-      "sixty_ft_s": 1.812307,
-      "trap_kmh": 209.1618,
-      "trap_ms": 58.100494
+      "sixty_ft_s": 1.81227,
+      "trap_kmh": 212.049,
+      "trap_ms": 58.902492
     },
     "Panigale V4 (2018-2024)|2018": {
       "cluster": "litre_sport",
-      "eighth_s": 6.648175,
-      "et_s": 9.945325,
+      "eighth_s": 6.631755,
+      "et_s": 9.894513,
       "finished": true,
-      "sixty_ft_s": 1.753023,
-      "trap_kmh": 242.8989,
-      "trap_ms": 67.471907
+      "sixty_ft_s": 1.752992,
+      "trap_kmh": 245.9404,
+      "trap_ms": 68.31677
     },
     "Pulsar NS200 (2012-2016)|2012": {
       "cluster": "entry_200",
@@ -291,12 +291,12 @@
     },
     "YZF-R15 V4 (2021-2024)|2021": {
       "cluster": "entry_150",
-      "eighth_s": 11.578299,
-      "et_s": 18.428735,
+      "eighth_s": 11.403218,
+      "et_s": 18.157226,
       "finished": true,
-      "sixty_ft_s": 2.5123,
-      "trap_kmh": 114.2845,
-      "trap_ms": 31.745706
+      "sixty_ft_s": 2.466991,
+      "trap_kmh": 116.021,
+      "trap_ms": 32.228042
     },
     "YZF-R3 (2015-2022)|2015": {
       "cluster": "entry_300",
@@ -309,12 +309,12 @@
     },
     "YZF-R6 (2006-2007)|2006": {
       "cluster": "sport_600_1000",
-      "eighth_s": 7.165658,
-      "et_s": 10.966921,
+      "eighth_s": 7.133358,
+      "et_s": 10.890846,
       "finished": true,
-      "sixty_ft_s": 1.819561,
-      "trap_kmh": 207.7835,
-      "trap_ms": 57.717636
+      "sixty_ft_s": 1.819519,
+      "trap_kmh": 210.5877,
+      "trap_ms": 58.496577
     }
   },
   "catalog_full": {
@@ -359,12 +359,12 @@
       "trap_ms": 65.41046
     },
     "1199 Panigale (2012-2014)|2012": {
-      "eighth_s": 6.671081,
-      "et_s": 9.878983,
+      "eighth_s": 6.699835,
+      "et_s": 10.011374,
       "finished": true,
-      "sixty_ft_s": 1.77813,
-      "trap_kmh": 249.7312,
-      "trap_ms": 69.36979
+      "sixty_ft_s": 1.778254,
+      "trap_kmh": 240.1889,
+      "trap_ms": 66.719152
     },
     "125 Duke (2017-2026)|2017": {
       "eighth_s": 12.002375,
@@ -391,12 +391,12 @@
       "trap_ms": 56.362814
     },
     "1290 Super Duke R (2022-2024)|2022": {
-      "eighth_s": 6.651041,
-      "et_s": 10.018187,
+      "eighth_s": 6.74607,
+      "et_s": 10.246885,
       "finished": true,
-      "sixty_ft_s": 1.761879,
-      "trap_kmh": 233.689,
-      "trap_ms": 64.913614
+      "sixty_ft_s": 1.761981,
+      "trap_kmh": 224.488,
+      "trap_ms": 62.357787
     },
     "1299 Panigale (2015-2017)|2015": {
       "eighth_s": 6.674001,
@@ -815,12 +815,12 @@
       "trap_ms": 32.281527
     },
     "Apache RTR 200 4V (2016-2024)|2016": {
-      "eighth_s": 11.767925,
-      "et_s": 18.915316,
+      "eighth_s": 11.594177,
+      "et_s": 18.641808,
       "finished": true,
-      "sixty_ft_s": 2.476396,
-      "trap_kmh": 108.6754,
-      "trap_ms": 30.187618
+      "sixty_ft_s": 2.436138,
+      "trap_kmh": 110.3037,
+      "trap_ms": 30.639929
     },
     "Apache RTR 310 (2024-2025)|2024": {
       "eighth_s": 10.314479,
@@ -1119,12 +1119,12 @@
       "trap_ms": 57.789043
     },
     "CBR1000RR (2008-2012)|2008": {
-      "eighth_s": 6.72264,
-      "et_s": 10.074522,
+      "eighth_s": 6.703545,
+      "et_s": 10.017686,
       "finished": true,
-      "sixty_ft_s": 1.787007,
-      "trap_kmh": 237.0363,
-      "trap_ms": 65.84343
+      "sixty_ft_s": 1.786969,
+      "trap_kmh": 240.0278,
+      "trap_ms": 66.674375
     },
     "CBR1000RR-R Fireblade SP (2020-2023)|2020": {
       "eighth_s": 6.640542,
@@ -1759,20 +1759,20 @@
       "trap_ms": 63.304667
     },
     "GSX-R 1000 (2007-2008)|2007": {
-      "eighth_s": 6.789502,
-      "et_s": 10.156781,
+      "eighth_s": 6.766758,
+      "et_s": 10.094902,
       "finished": true,
-      "sixty_ft_s": 1.804892,
-      "trap_kmh": 236.9328,
-      "trap_ms": 65.814673
+      "sixty_ft_s": 1.804852,
+      "trap_kmh": 239.8828,
+      "trap_ms": 66.634099
     },
     "GSX-R 1000 (2009-2011)|2009": {
-      "eighth_s": 6.771872,
-      "et_s": 10.144488,
+      "eighth_s": 6.753087,
+      "et_s": 10.089965,
       "finished": true,
-      "sixty_ft_s": 1.798489,
-      "trap_kmh": 234.5282,
-      "trap_ms": 65.146731
+      "sixty_ft_s": 1.798452,
+      "trap_kmh": 237.6061,
+      "trap_ms": 66.001692
     },
     "GSX-R 1000 (2017-2023)|2017": {
       "eighth_s": 6.756537,
@@ -1783,20 +1783,20 @@
       "trap_ms": 66.997729
     },
     "GSX-R 1000 K5/K6|2005": {
-      "eighth_s": 6.813261,
-      "et_s": 10.247058,
+      "eighth_s": 6.786463,
+      "et_s": 10.179579,
       "finished": true,
-      "sixty_ft_s": 1.79847,
-      "trap_kmh": 231.0258,
-      "trap_ms": 64.173836
+      "sixty_ft_s": 1.798433,
+      "trap_kmh": 234.1228,
+      "trap_ms": 65.034122
     },
     "GSX-R 600 (2006-2007)|2006": {
-      "eighth_s": 7.149869,
-      "et_s": 10.981788,
+      "eighth_s": 7.11715,
+      "et_s": 10.903554,
       "finished": true,
-      "sixty_ft_s": 1.812729,
-      "trap_kmh": 206.7735,
-      "trap_ms": 57.437074
+      "sixty_ft_s": 1.812681,
+      "trap_kmh": 209.5549,
+      "trap_ms": 58.209697
     },
     "GSX-R 600 (2008-2010)|2008": {
       "eighth_s": 7.060719,
@@ -2031,20 +2031,20 @@
       "trap_ms": 70.381234
     },
     "Hayabusa (2008-2012)|2008": {
-      "eighth_s": 6.650667,
-      "et_s": 10.072286,
+      "eighth_s": 6.622823,
+      "et_s": 10.004346,
       "finished": true,
-      "sixty_ft_s": 1.724343,
-      "trap_kmh": 232.756,
-      "trap_ms": 64.65445
+      "sixty_ft_s": 1.72431,
+      "trap_kmh": 235.7237,
+      "trap_ms": 65.478806
     },
     "Hayabusa (2021-2024)|2021": {
-      "eighth_s": 6.612294,
-      "et_s": 10.068623,
+      "eighth_s": 6.579034,
+      "et_s": 9.993523,
       "finished": true,
-      "sixty_ft_s": 1.715091,
-      "trap_kmh": 230.2424,
-      "trap_ms": 63.956234
+      "sixty_ft_s": 1.715055,
+      "trap_kmh": 233.269,
+      "trap_ms": 64.796943
     },
     "Hayabusa 25th Anniversary (2024)|2024": {
       "eighth_s": 6.693944,
@@ -2055,12 +2055,12 @@
       "trap_ms": 62.685636
     },
     "Hayabusa GSX1300R Gen1|1999": {
-      "eighth_s": 6.750389,
-      "et_s": 10.292681,
+      "eighth_s": 6.716989,
+      "et_s": 10.215919,
       "finished": true,
-      "sixty_ft_s": 1.727486,
-      "trap_kmh": 225.1492,
-      "trap_ms": 62.541435
+      "sixty_ft_s": 1.727445,
+      "trap_kmh": 228.3155,
+      "trap_ms": 63.420983
     },
     "Himalayan 411 (2016-2023)|2016": {
       "eighth_s": 10.678217,
@@ -2343,12 +2343,12 @@
       "trap_ms": 54.96949
     },
     "MT-10 (2016-2021)|2016": {
-      "eighth_s": 6.945705,
-      "et_s": 10.578435,
+      "eighth_s": 6.916317,
+      "et_s": 10.507042,
       "finished": true,
-      "sixty_ft_s": 1.807506,
-      "trap_kmh": 217.6488,
-      "trap_ms": 60.458003
+      "sixty_ft_s": 1.807468,
+      "trap_kmh": 218.6547,
+      "trap_ms": 60.737418
     },
     "MT-10 SP (2022-2026)|2022": {
       "eighth_s": 6.94091,
@@ -2367,20 +2367,20 @@
       "trap_ms": 30.297041
     },
     "MT-15 V1 (2019-2020)|2019": {
-      "eighth_s": 11.527643,
-      "et_s": 18.530289,
+      "eighth_s": 11.355938,
+      "et_s": 18.258786,
       "finished": true,
-      "sixty_ft_s": 2.448602,
-      "trap_kmh": 111.2764,
-      "trap_ms": 30.910107
+      "sixty_ft_s": 2.407462,
+      "trap_kmh": 112.8493,
+      "trap_ms": 31.347021
     },
     "MT-15 V2 (2021-2024)|2021": {
-      "eighth_s": 11.595664,
-      "et_s": 18.622607,
+      "eighth_s": 11.422228,
+      "et_s": 18.349298,
       "finished": true,
-      "sixty_ft_s": 2.462099,
-      "trap_kmh": 110.9332,
-      "trap_ms": 30.814768
+      "sixty_ft_s": 2.421253,
+      "trap_kmh": 112.5285,
+      "trap_ms": 31.257923
     },
     "MT-25 (2014-2026)|2014": {
       "eighth_s": 9.534661,
@@ -2583,20 +2583,20 @@
       "trap_ms": 47.703805
     },
     "Ninja H2 (2015-2023)|2015": {
-      "eighth_s": 6.691708,
-      "et_s": 10.100803,
+      "eighth_s": 6.692813,
+      "et_s": 10.102155,
       "finished": true,
       "sixty_ft_s": 1.739739,
-      "trap_kmh": 233.0241,
-      "trap_ms": 64.728928
+      "trap_kmh": 233.027,
+      "trap_ms": 64.729726
     },
     "Ninja H2 SX (2018-2023)|2018": {
-      "eighth_s": 6.609952,
-      "et_s": 10.056865,
+      "eighth_s": 6.612213,
+      "et_s": 10.061163,
       "finished": true,
       "sixty_ft_s": 1.718396,
-      "trap_kmh": 229.9745,
-      "trap_ms": 63.881799
+      "trap_kmh": 229.8861,
+      "trap_ms": 63.857237
     },
     "Ninja H2 SX SE+ (2024-2026)|2024": {
       "eighth_s": 6.835793,
@@ -2631,28 +2631,28 @@
       "trap_ms": 63.916333
     },
     "Ninja ZX-10R (2006-2007)|2006": {
-      "eighth_s": 6.824257,
-      "et_s": 10.270177,
+      "eighth_s": 6.802639,
+      "et_s": 10.211134,
       "finished": true,
-      "sixty_ft_s": 1.797557,
-      "trap_kmh": 229.8465,
-      "trap_ms": 63.846254
+      "sixty_ft_s": 1.797516,
+      "trap_kmh": 232.873,
+      "trap_ms": 64.686941
     },
     "Ninja ZX-10R (2008-2010)|2008": {
-      "eighth_s": 6.7951,
-      "et_s": 10.232274,
+      "eighth_s": 6.772225,
+      "et_s": 10.171615,
       "finished": true,
-      "sixty_ft_s": 1.793191,
-      "trap_kmh": 230.5316,
-      "trap_ms": 64.036567
+      "sixty_ft_s": 1.793152,
+      "trap_kmh": 233.5842,
+      "trap_ms": 64.884505
     },
     "Ninja ZX-10R (2011-2015)|2011": {
-      "eighth_s": 6.800391,
-      "et_s": 10.258776,
+      "eighth_s": 6.784937,
+      "et_s": 10.207778,
       "finished": true,
-      "sixty_ft_s": 1.783719,
-      "trap_kmh": 229.3397,
-      "trap_ms": 63.705477
+      "sixty_ft_s": 1.783669,
+      "trap_kmh": 232.2314,
+      "trap_ms": 64.508719
     },
     "Ninja ZX-10R (2021-2024)|2021": {
       "eighth_s": 6.656397,
@@ -2679,12 +2679,12 @@
       "trap_ms": 62.876813
     },
     "Ninja ZX-14R (2012-2023)|2012": {
-      "eighth_s": 6.593744,
-      "et_s": 9.929887,
+      "eighth_s": 6.570667,
+      "et_s": 9.871142,
       "finished": true,
-      "sixty_ft_s": 1.723856,
-      "trap_kmh": 237.6604,
-      "trap_ms": 66.016783
+      "sixty_ft_s": 1.723825,
+      "trap_kmh": 240.728,
+      "trap_ms": 66.868888
     },
     "Ninja ZX-25R (Indonesia) (2020-2026)|2020": {
       "eighth_s": 8.952926,
@@ -2711,12 +2711,12 @@
       "trap_ms": 48.873568
     },
     "Ninja ZX-6R (2003-2004)|2003": {
-      "eighth_s": 7.130317,
-      "et_s": 10.908427,
+      "eighth_s": 7.0931,
+      "et_s": 10.826236,
       "finished": true,
-      "sixty_ft_s": 1.812307,
-      "trap_kmh": 209.1618,
-      "trap_ms": 58.100494
+      "sixty_ft_s": 1.81227,
+      "trap_kmh": 212.049,
+      "trap_ms": 58.902492
     },
     "Ninja ZX-6R (2009-2012)|2009": {
       "eighth_s": 7.143416,
@@ -2791,20 +2791,20 @@
       "trap_ms": 57.962142
     },
     "Panigale V4 (2018-2024)|2018": {
-      "eighth_s": 6.648175,
-      "et_s": 9.945325,
+      "eighth_s": 6.631755,
+      "et_s": 9.894513,
       "finished": true,
-      "sixty_ft_s": 1.753023,
-      "trap_kmh": 242.8989,
-      "trap_ms": 67.471907
+      "sixty_ft_s": 1.752992,
+      "trap_kmh": 245.9404,
+      "trap_ms": 68.31677
     },
     "Panigale V4 (2025)|2025": {
-      "eighth_s": 6.596973,
-      "et_s": 9.921891,
+      "eighth_s": 6.582703,
+      "et_s": 9.873553,
       "finished": true,
-      "sixty_ft_s": 1.73821,
-      "trap_kmh": 240.3171,
-      "trap_ms": 66.754761
+      "sixty_ft_s": 1.738169,
+      "trap_kmh": 243.3183,
+      "trap_ms": 67.588412
     },
     "Panigale V4R (2019-2025)|2019": {
       "eighth_s": 6.591384,
@@ -3327,12 +3327,12 @@
       "trap_ms": 66.577665
     },
     "S1000R (2021-2024)|2021": {
-      "eighth_s": 6.807121,
-      "et_s": 10.292231,
+      "eighth_s": 6.874111,
+      "et_s": 10.461004,
       "finished": true,
-      "sixty_ft_s": 1.787784,
-      "trap_kmh": 226.9888,
-      "trap_ms": 63.05245
+      "sixty_ft_s": 1.787836,
+      "trap_kmh": 220.6368,
+      "trap_ms": 61.288008
     },
     "S1000XR (2020-2026)|2020": {
       "eighth_s": 6.830397,
@@ -3671,12 +3671,12 @@
       "trap_ms": 61.122265
     },
     "Streetfighter V4 (2020-2024)|2020": {
-      "eighth_s": 6.758473,
-      "et_s": 10.169189,
+      "eighth_s": 6.744079,
+      "et_s": 10.119955,
       "finished": true,
-      "sixty_ft_s": 1.760505,
-      "trap_kmh": 231.8272,
-      "trap_ms": 64.396454
+      "sixty_ft_s": 1.760479,
+      "trap_kmh": 234.8273,
+      "trap_ms": 65.229816
     },
     "Streetfighter V4 SP (2022-2024)|2022": {
       "eighth_s": 6.727903,
@@ -3815,12 +3815,12 @@
       "trap_ms": 54.067151
     },
     "Tesi H2 (2021-2026)|2021": {
-      "eighth_s": 6.645182,
-      "et_s": 9.931196,
+      "eighth_s": 6.64133,
+      "et_s": 9.925399,
       "finished": true,
       "sixty_ft_s": 1.751754,
-      "trap_kmh": 242.2453,
-      "trap_ms": 67.290368
+      "trap_kmh": 242.1636,
+      "trap_ms": 67.267667
     },
     "Thruxton 1200 R (2016-2022)|2016": {
       "eighth_s": 7.515376,
@@ -4327,28 +4327,28 @@
       "trap_ms": 61.253733
     },
     "YZF-R1 (2004-2006)|2004": {
-      "eighth_s": 6.849369,
-      "et_s": 10.326958,
+      "eighth_s": 6.824808,
+      "et_s": 10.263727,
       "finished": true,
-      "sixty_ft_s": 1.801097,
-      "trap_kmh": 228.1941,
-      "trap_ms": 63.387241
+      "sixty_ft_s": 1.801056,
+      "trap_kmh": 231.2232,
+      "trap_ms": 64.228658
     },
     "YZF-R1 (2007-2008)|2007": {
-      "eighth_s": 6.81285,
-      "et_s": 10.305517,
+      "eighth_s": 6.788356,
+      "et_s": 10.240153,
       "finished": true,
-      "sixty_ft_s": 1.785781,
-      "trap_kmh": 226.7668,
-      "trap_ms": 62.990773
+      "sixty_ft_s": 1.78574,
+      "trap_kmh": 229.795,
+      "trap_ms": 63.831938
     },
     "YZF-R1 (2009-2014)|2009": {
-      "eighth_s": 6.810906,
-      "et_s": 10.291678,
+      "eighth_s": 6.78575,
+      "et_s": 10.2276,
       "finished": true,
-      "sixty_ft_s": 1.785519,
-      "trap_kmh": 228.3312,
-      "trap_ms": 63.425324
+      "sixty_ft_s": 1.785477,
+      "trap_kmh": 231.3518,
+      "trap_ms": 64.264393
     },
     "YZF-R1 (2015-2019)|2015": {
       "eighth_s": 6.754834,
@@ -4359,12 +4359,12 @@
       "trap_ms": 66.54289
     },
     "YZF-R1 4C8|2007": {
-      "eighth_s": 6.779048,
-      "et_s": 10.307948,
+      "eighth_s": 6.748266,
+      "et_s": 10.237455,
       "finished": true,
-      "sixty_ft_s": 1.761003,
-      "trap_kmh": 224.421,
-      "trap_ms": 62.339167
+      "sixty_ft_s": 1.760961,
+      "trap_kmh": 227.499,
+      "trap_ms": 63.19417
     },
     "YZF-R125 (2019-2024)|2019": {
       "eighth_s": 11.718366,
@@ -4391,20 +4391,20 @@
       "trap_ms": 33.055891
     },
     "YZF-R15 V3 (2018-2021)|2018": {
-      "eighth_s": 11.536547,
-      "et_s": 18.378307,
+      "eighth_s": 11.362199,
+      "et_s": 18.107823,
       "finished": true,
-      "sixty_ft_s": 2.508493,
-      "trap_kmh": 114.349,
-      "trap_ms": 31.76362
+      "sixty_ft_s": 2.463014,
+      "trap_kmh": 116.0863,
+      "trap_ms": 32.246181
     },
     "YZF-R15 V4 (2021-2024)|2021": {
-      "eighth_s": 11.578299,
-      "et_s": 18.428735,
+      "eighth_s": 11.403218,
+      "et_s": 18.157226,
       "finished": true,
-      "sixty_ft_s": 2.5123,
-      "trap_kmh": 114.2845,
-      "trap_ms": 31.745706
+      "sixty_ft_s": 2.466991,
+      "trap_kmh": 116.021,
+      "trap_ms": 32.228042
     },
     "YZF-R15M (2021-2024)|2021": {
       "eighth_s": 10.898052,
@@ -4447,20 +4447,20 @@
       "trap_ms": 58.808496
     },
     "YZF-R6 (2006-2007)|2006": {
-      "eighth_s": 7.165658,
-      "et_s": 10.966921,
+      "eighth_s": 7.133358,
+      "et_s": 10.890846,
       "finished": true,
-      "sixty_ft_s": 1.819561,
-      "trap_kmh": 207.7835,
-      "trap_ms": 57.717636
+      "sixty_ft_s": 1.819519,
+      "trap_kmh": 210.5877,
+      "trap_ms": 58.496577
     },
     "YZF-R6 (2017-2022)|2017": {
-      "eighth_s": 7.204313,
-      "et_s": 11.046009,
+      "eighth_s": 7.169437,
+      "et_s": 10.965529,
       "finished": true,
-      "sixty_ft_s": 1.812954,
-      "trap_kmh": 207.0494,
-      "trap_ms": 57.513713
+      "sixty_ft_s": 1.812913,
+      "trap_kmh": 208.2791,
+      "trap_ms": 57.855312
     },
     "YZF-R6 (5SL) (2003-2005)|2003": {
       "eighth_s": 7.225498,
@@ -4617,28 +4617,28 @@
   },
   "reference": {
     "GSX-R 1000 K5": {
-      "eighth_s": 6.78672,
-      "et_s": 10.168693,
+      "eighth_s": 6.753742,
+      "et_s": 10.094122,
       "finished": true,
-      "sixty_ft_s": 1.798684,
-      "trap_kmh": 234.7257,
-      "trap_ms": 65.201586
+      "sixty_ft_s": 1.798652,
+      "trap_kmh": 237.9334,
+      "trap_ms": 66.092621
     },
     "Hayabusa Gen1": {
-      "eighth_s": 6.700989,
-      "et_s": 10.182364,
+      "eighth_s": 6.673373,
+      "et_s": 10.11331,
       "finished": true,
-      "sixty_ft_s": 1.727631,
-      "trap_kmh": 229.337,
-      "trap_ms": 63.704731
+      "sixty_ft_s": 1.727594,
+      "trap_kmh": 232.3747,
+      "trap_ms": 64.54854
     },
     "YZF-R1 4C8": {
-      "eighth_s": 6.732755,
-      "et_s": 10.207736,
+      "eighth_s": 6.703723,
+      "et_s": 10.137956,
       "finished": true,
-      "sixty_ft_s": 1.761197,
-      "trap_kmh": 228.3004,
-      "trap_ms": 63.416787
+      "sixty_ft_s": 1.761159,
+      "trap_kmh": 231.467,
+      "trap_ms": 64.296394
     }
   },
   "sim_args": {
