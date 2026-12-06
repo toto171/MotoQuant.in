@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real gearing from manufacturer documents, batch 12 (2026-12-06)
+- 7 more benchmarked bikes in `motoquant/scraper/sourced_gearing.py`, each
+  figure re-read on its cited page by an independent checker: Yamaha YZF-R1
+  2002 (5PW service manual), Suzuki GSX-S1000GT (Suzuki Italia sheet and the
+  US 2022 specification) and SV650X (export product information for primary
+  and final, the Japanese sheet of the same generation for the gears),
+  Aprilia Tuono 1000 R 2006 (owner's manual), BMW M 1000 R (US 2023 release,
+  UK technical data, MY2025 press kit), KTM 1290 Super Duke R 2022 and RC 390
+  Gen 3 (owner's manuals of the same generation).
+- Weighted ET error 0.2185 → 0.2187 s (bias −0.0011 s); no class crosses the
+  regression gate. The FJR1300 2013 row needs splitting (the 2013 manual is a
+  five-speed, the row says six); it and the other holds are listed in
+  `reports/gearing_sourcing_2026_12.md`. Surrogate v2.29.
+
 ### Changed — real gearing from manufacturer documents, batch 11 (2026-12-06)
 - 71 more bikes (63 entries) in `motoquant/scraper/sourced_gearing.py`, each
   figure re-read on its cited page by an independent checker, with an
