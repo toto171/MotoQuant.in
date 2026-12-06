@@ -27,9 +27,9 @@
   "cruiser-1300+": {
    "label": "Cruiser (1300cc+)",
    "n": 4,
-   "trap_w_mean_abs_kmh": 3.68,
-   "w_bias": 0.0109,
-   "w_mean_abs": 0.2405,
+   "trap_w_mean_abs_kmh": 3.78,
+   "w_bias": 0.016,
+   "w_mean_abs": 0.2456,
    "w_sum": 2.8
   },
   "cruiser-700-1300": {
@@ -59,17 +59,17 @@
   "litre-sport-195+": {
    "label": "Litre hyper-sport (195 hp+)",
    "n": 28,
-   "trap_w_mean_abs_kmh": 5.37,
-   "w_bias": 0.0147,
-   "w_mean_abs": 0.1314,
+   "trap_w_mean_abs_kmh": 5.48,
+   "w_bias": 0.0137,
+   "w_mean_abs": 0.1319,
    "w_sum": 21.0
   },
   "litre-sport-600-1000": {
    "label": "600-1000 sport (I4/triple)",
    "n": 75,
    "trap_w_mean_abs_kmh": 4.47,
-   "w_bias": 0.0269,
-   "w_mean_abs": 0.178,
+   "w_bias": 0.0255,
+   "w_mean_abs": 0.176,
    "w_sum": 67.6
   },
   "mid-twin-300-500": {
@@ -83,9 +83,9 @@
   "mid-twin-500-700": {
    "label": "Mid twins (500-700cc)",
    "n": 6,
-   "trap_w_mean_abs_kmh": 5.79,
-   "w_bias": 0.2121,
-   "w_mean_abs": 0.239,
+   "trap_w_mean_abs_kmh": 5.9,
+   "w_bias": 0.2365,
+   "w_mean_abs": 0.2634,
    "w_sum": 2.5
   },
   "single-300-500": {
@@ -107,9 +107,9 @@
   "sport-twin-600-1300": {
    "label": "Sport twins (600-1300cc)",
    "n": 42,
-   "trap_w_mean_abs_kmh": 5.14,
-   "w_bias": -0.0395,
-   "w_mean_abs": 0.1878,
+   "trap_w_mean_abs_kmh": 5.08,
+   "w_bias": -0.0375,
+   "w_mean_abs": 0.1852,
    "w_sum": 34.8
   },
   "touring": {
@@ -137,11 +137,11 @@
  "overall": {
   "n": 238,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 4.81,
-  "w_bias": -0.0015,
-  "w_mean_abs": 0.2192,
+  "trap_w_mean_abs_kmh": 4.82,
+  "w_bias": -0.0014,
+  "w_mean_abs": 0.2185,
   "w_sum": 182.5,
-  "within_0_10": 78,
+  "within_0_10": 80,
   "within_0_20": 131
  },
  "references": {

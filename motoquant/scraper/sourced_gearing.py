@@ -2577,12 +2577,13 @@ SOURCED_GEARING: list[dict] = [
         "primary": 1.564,
         "ratios": [2.733, 1.8633, 1.3844, 1.1033, 0.9428, 0.8109],
         "drive": "belt",
-        "front": 29,
-        "rear": 69,
+        "front": 0,
+        "rear": 0,
+        "final_ratio": 2.379,
         "source": "Indian 2022 Challenger owner's manual (P/N 9940633) and 2024 Challenger and Pursuit owner's manual: primary 1.564:1, 6-speed, belt 152T, final 2.379:1; indianmotorcycle.com 2025 Challenger and Pursuit Dark Horse specs: overall ratios 10.169 / 6.933 / 5.151 / 4.105 / 3.508 / 3.017",
         "url": "https://publications.polaris.com/owner/owners-manuals/0000780395.xml/$/0000729364",
         "evidence": "two_sources",
-        "note": "Belt final drive. Internal ratios are overall / (1.564 x 2.379 = 3.7208); pulley teeth not printed, 69/29 = 2.3793 reproduces 2.379. Pursuit manual: https://publications.polaris.com/owner/owners-manuals/0000886954.xml/$/0000894063 Challenger specs: https://www.indianmotorcycle.com/en-us/challenger/specs/",
+        "note": "Belt final drive. Internal ratios are overall / (1.564 x 2.379 = 3.7208); pulley teeth not printed, so the entry carries the printed 2.379 final ratio with no teeth. Pursuit manual: https://publications.polaris.com/owner/owners-manuals/0000886954.xml/$/0000894063 Challenger specs: https://www.indianmotorcycle.com/en-us/challenger/specs/",
     },
     {
         "bikes": [

@@ -71,9 +71,10 @@ ACCEPTED_INVERSIONS = {"Ducati Panigale V4R", "BMW HP4 Race"}
 #: The 2026-12 physics core made the Panigale V4R and the Streetfighter V4
 #: monotone and added the Ninja ZX-10RR (-10 kg 0.7 ms slower); the Ninja H2R
 #: stays (10.3 ms). Sizes are bounded in tests/test_epoch3_tune_profiles.py.
+#: Sourced gearing batch 11 (2026-12-06) put the ZX-10RR on Kawasaki's own
+#: gearbox and it is monotone again.
 CURRENT_INVERSIONS = {
     "Kawasaki Ninja H2R",
-    "Kawasaki Ninja ZX-10RR",
 }
 
 

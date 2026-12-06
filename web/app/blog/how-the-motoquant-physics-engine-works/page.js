@@ -151,7 +151,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Current state across 238 matched benchmarks (2 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.22 seconds, and the weighted bias is essentially zero (−0.002 s). Across the ten cleanest validated runs the mean absolute error is ±0.010 s, and 131 of the 238 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.178 s weighted |Δ| for 600–1000 cc fours and triples, 0.131 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
+    text: 'Current state across 238 matched benchmarks (6 December 2026 sweep): the overall source-quality-weighted mean absolute error is 0.22 seconds, and the weighted bias is essentially zero (−0.001 s). Across the ten cleanest validated runs the mean absolute error is ±0.011 s, and 131 of the 238 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.176 s weighted |Δ| for 600–1000 cc fours and triples, 0.132 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
   },
   {
     type: 'h2',
@@ -295,7 +295,7 @@ export default function Page() {
               ))}
             </div>
             <p className="text-white/60 text-xs mt-4">
-              The bias, mean absolute error and within-tolerance figures in this post come from the 2 December 2026 sweep against 248 published benchmarks (238 matched).
+              The bias, mean absolute error and within-tolerance figures in this post come from the 6 December 2026 sweep against 248 published benchmarks (238 matched).
             </p>
           </div>
         </footer>
