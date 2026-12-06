@@ -10,6 +10,23 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real gearing from manufacturer documents, batch 14 (2026-12-06)
+- 8 more bikes in `motoquant/scraper/sourced_gearing.py` from follow-up on
+  open leads, each figure re-read on its cited page by an independent
+  checker: KTM 1190 RC8 R 2009, 790 Adventure, 690 SMC R and 1290 Super
+  Adventure R (owner's manuals), BMW M 1000 RR 2025 (BMW's US release) and
+  G 310 R (BMW rider's manual), Triumph Bonneville T120 (owner's handbook),
+  Suzuki GSX-R125 (export sheets for primary and final, the Japanese sheet of
+  the same generation for the gears).
+- Catalog fix: the 1190 RC8 R row carried the base RC8's 1148 cc engine; the
+  2009 RC8 R manual prints 1195 cc, 105 x 69 mm.
+- The 790 Adventure moves from −0.23 to −0.16 s and the RC8 R from +0.07 to
+  +0.08 s. With the 790's new time the automated benchmark review also holds
+  the Africa Twin Adventure Sports row (12.70 s at 166 km/h, the figures of
+  the already-held Africa Twin row), so 237 runs are scored: weighted ET
+  error 0.2187 → 0.2176 s, bias −0.0011 → +0.0004 s, 132 within 0.20 s.
+  Surrogate v2.31.
+
 ### Changed — real gearing from manufacturer documents, batch 13 (2026-12-06)
 - 16 catalog bikes without a drag-strip benchmark (15 entries) in
   `motoquant/scraper/sourced_gearing.py`, each figure re-read on its cited

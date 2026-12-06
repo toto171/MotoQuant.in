@@ -2,11 +2,11 @@
  "clusters": {
   "adventure": {
    "label": "Adventure (700cc+)",
-   "n": 11,
-   "trap_w_mean_abs_kmh": 6.0,
-   "w_bias": -0.195,
-   "w_mean_abs": 0.306,
-   "w_sum": 4.9
+   "n": 10,
+   "trap_w_mean_abs_kmh": 5.38,
+   "w_bias": -0.1481,
+   "w_mean_abs": 0.2663,
+   "w_sum": 4.6
   },
   "big-road-1100+": {
    "label": "Big-bore road (1100cc+)",
@@ -107,9 +107,9 @@
   "sport-twin-600-1300": {
    "label": "Sport twins (600-1300cc)",
    "n": 42,
-   "trap_w_mean_abs_kmh": 5.09,
-   "w_bias": -0.0372,
-   "w_mean_abs": 0.1848,
+   "trap_w_mean_abs_kmh": 5.04,
+   "w_bias": -0.0368,
+   "w_mean_abs": 0.1851,
    "w_sum": 34.8
   },
   "touring": {
@@ -135,14 +135,14 @@
  "n_bikes_swept": 534,
  "n_sim_failures": 0,
  "overall": {
-  "n": 238,
+  "n": 237,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 4.81,
-  "w_bias": -0.0011,
-  "w_mean_abs": 0.2187,
-  "w_sum": 182.5,
+  "trap_w_mean_abs_kmh": 4.79,
+  "w_bias": 0.0004,
+  "w_mean_abs": 0.2176,
+  "w_sum": 182.2,
   "within_0_10": 80,
-  "within_0_20": 131
+  "within_0_20": 132
  },
  "references": {
   "Hayabusa": 10.1133,

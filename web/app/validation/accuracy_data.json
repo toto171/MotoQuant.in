@@ -5,19 +5,19 @@
   "R1": 10.138,
   "Hayabusa": 10.1133
  },
- "n_matched": 238,
+ "n_matched": 237,
  "overall": {
-  "n": 238,
-  "w_mean_abs": 0.2187,
-  "w_bias": -0.0011,
-  "raw_mean_abs": 0.2359
+  "n": 237,
+  "w_mean_abs": 0.2176,
+  "w_bias": 0.0004,
+  "raw_mean_abs": 0.2329
  },
  "distribution": {
   "within_0_05": 34,
   "within_0_10": 80,
-  "within_0_20": 131,
+  "within_0_20": 132,
   "within_0_50": 213,
-  "within_1_00": 234
+  "within_1_00": 233
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -29,9 +29,9 @@
   },
   "sport-twin-600-1300": {
    "n": 42,
-   "w_mean_abs": 0.1848,
-   "w_bias": -0.0372,
-   "raw_mean_abs": 0.1914,
+   "w_mean_abs": 0.1851,
+   "w_bias": -0.0368,
+   "raw_mean_abs": 0.1917,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -48,19 +48,19 @@
    "raw_mean_abs": 0.3226,
    "label": "Singles (300-500cc)"
   },
-  "adventure": {
-   "n": 11,
-   "w_mean_abs": 0.306,
-   "w_bias": -0.195,
-   "raw_mean_abs": 0.3006,
-   "label": "Adventure (700cc+)"
-  },
   "entry-200-300": {
    "n": 10,
    "w_mean_abs": 0.3882,
    "w_bias": -0.1869,
    "raw_mean_abs": 0.3684,
    "label": "Entry (200-300cc)"
+  },
+  "adventure": {
+   "n": 10,
+   "w_mean_abs": 0.2663,
+   "w_bias": -0.1481,
+   "raw_mean_abs": 0.2339,
+   "label": "Adventure (700cc+)"
   },
   "entry-150-200": {
    "n": 9,
@@ -1036,23 +1036,6 @@
    "quality": "instrumented"
   },
   {
-   "make": "KTM",
-   "model": "1190 RC8 R",
-   "year": 2009,
-   "disp_cc": 1148,
-   "real_et": 10.06,
-   "sim_et": 10.1299,
-   "delta": 0.0699,
-   "abs_delta": 0.0699,
-   "real_trap": 231,
-   "sim_trap": 233.4,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Yamaha",
    "model": "YZF-R6",
    "year": 2006,
@@ -1221,6 +1204,23 @@
    "source": "DERIVED (134hp boxer; ProfessCars-class, slightly slower than R1300GS)",
    "weight": 0.1,
    "quality": "derived"
+  },
+  {
+   "make": "KTM",
+   "model": "1190 RC8 R",
+   "year": 2009,
+   "disp_cc": 1195,
+   "real_et": 10.06,
+   "sim_et": 10.1414,
+   "delta": 0.0814,
+   "abs_delta": 0.0814,
+   "real_trap": 231,
+   "sim_trap": 231.5,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)",
+   "weight": 1.0,
+   "quality": "instrumented"
   },
   {
    "make": "Aprilia",
@@ -2022,6 +2022,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "KTM",
+   "model": "790 Adventure",
+   "year": 2019,
+   "disp_cc": 799,
+   "real_et": 12.0,
+   "sim_et": 11.8433,
+   "delta": -0.1567,
+   "abs_delta": 0.1567,
+   "real_trap": 185,
+   "sim_trap": 182.8,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "DERIVED (790 Duke 11.01 MotoStatz + ADV weight/aero ~+1s)",
+   "weight": 0.1,
+   "quality": "derived"
+  },
+  {
    "make": "Yamaha",
    "model": "XSR900",
    "year": 2022,
@@ -2615,23 +2632,6 @@
    "source": "Cycle World 2001",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "KTM",
-   "model": "790 Adventure",
-   "year": 2019,
-   "disp_cc": 799,
-   "real_et": 12.0,
-   "sim_et": 11.7652,
-   "delta": -0.2348,
-   "abs_delta": 0.2348,
-   "real_trap": 185,
-   "sim_trap": 182.8,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "DERIVED (790 Duke 11.01 MotoStatz + ADV weight/aero ~+1s)",
-   "weight": 0.1,
-   "quality": "derived"
   },
   {
    "make": "Kawasaki",
@@ -4060,23 +4060,6 @@
    "source": "FastestLaps period road-test figure (no trap published)",
    "weight": 0.5,
    "quality": "aggregator"
-  },
-  {
-   "make": "Honda",
-   "model": "CRF1100L Africa Twin Adventure Sports",
-   "year": 2020,
-   "disp_cc": 1084,
-   "real_et": 12.7,
-   "sim_et": 11.8107,
-   "delta": -0.8893,
-   "abs_delta": 0.8893,
-   "real_trap": 166,
-   "sim_trap": 181.5,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
-   "weight": 0.3,
-   "quality": "forum_or_timeslip"
   },
   {
    "make": "Bajaj",
