@@ -151,7 +151,7 @@ running it twice.
 
 ### T18: A catalog bike and a reference preset do not run in the same air
 `/api/simulate` with `bike_id=1` and `python -m motoquant.run sim --bike-id 1`
-answer about 0.1 s slower than the pinned 10.1687 s for the same K5. Nothing
+answer about 0.1 s slower than the pinned 10.0941 s for the same K5. Nothing
 is broken. A config loaded from the DB gets the default environment (Aamby
 Valley, 679 m, 22 °C; see the `motoquant/database/bridge.py` docstring),
 while `motoquant.gsxr1000_k5()` and the other two presets run at sea level,
@@ -271,3 +271,59 @@ prepped or a slick is fitted. With a wheelie bar on, more grip gave a slower
 (`reports/physics_core_2026_12.md`).
 `tests/test_review_fixes_nlp_2026_11.py` and `tests/test_nlp_fixes_2026_11.py`
 hold track prep and slicks to a gain, never a loss.
+
+### T30: An estimate in the benchmark table looks like a measurement
+A benchmark row is a tuple of numbers and a source string, and a time made
+by multiplying a 0-100 km/h time by 1.6, a top speed typed into the
+finish-line speed column, or an owner's casual pass all fit the tuple. At
+weight 0.1 to 0.3 a few of them still set whole class figures: in December
+2026, 22 such rows carried 1.6 % of the weight and 11 % of the weighted
+error, and four owner timeslips made the adventure class look 0.36 s quick.
+`scripts/benchmark_review.py` checks each row's time, finish-line speed and
+their ratio against the rows measured by an instrument or a magazine, and
+`make benchmark-review` (in `make check` and CI) fails until an estimate or
+owner run that contradicts them is held in `scripts/benchmark_holds.json`.
+A held bike has no benchmark; it is not a bike the sim gets right. Never
+hold a measured row, and never edit the holds file by hand: rewrite it with
+`python scripts/check_benchmark_review.py --write`, then run `make accuracy`
+(`reports/benchmark_review_2026_12.md`).
+
+### T31: A benchmark row that names a magazine is not always that magazine's test
+Fourteen rows labelled "Sport Rider" and a year were rounded approximations
+(GSX-R 1000 2007 at 10.00 s; the test is 9.741 s), two cited tests that do
+not exist (a "Sport Rider 2021" Hayabusa, four years after the magazine
+closed), and one had its time swapped for a quicker figure from elsewhere
+while keeping the old finish-line speed. The approximations sat closer to
+the sim than the real tests: correcting them moved the litre-sport error
+from 0.156 to 0.191 s. A label is not evidence. A row from Sport Rider must
+equal its entry in `scripts/sport_rider_archive.json`
+(`tests/test_benchmark_sources.py`), and a new entry is read from the archive
+page twice. Do not replace a published test with a figure that fits the sim
+better, and do not pair one test's time with another's speed. The rows
+labelled "Cycle World" and a year have not been checked this way yet
+(`reports/benchmark_source_check_2026_12.md`).
+
+### T32: A curve measured at the wheel is not a rated figure
+A manufacturer's rated power is a crank figure, and the sim puts 0.961 of it
+(`reference_day_factor`) through the driveline on the reference day. A dyno
+curve marked `is_at_wheel` is what the wheel delivered, corrected to the
+dyno's standard day. Until December 2026 the wheel curve took the 0.961 as
+well, so the three reference bikes and every bike on a library or imported
+dyno curve ran 3.9 % short of the power on their own chart. The 23
+benchmarked bikes on a wheel curve were 0.14 s slow and 1.5 km/h low at the
+finish line while the rest of the catalog was unbiased. If you add a correction to the engine path, ask which
+kind of number it is correcting (`tests/test_wheel_dyno_power.py`). The same
+question applies to data: a "wheel" curve that peaks above the bike's rated
+crank power is not that bike's wheel curve, and the importer rejects it
+(`_LIBRARY_CURVE_MAX_IMPLIED_RATIO`).
+
+### T33: More power must never be slower
+With the 3.9 % restored, the K5 at Aamby Valley lost less time to thin air
+than it should, and scaling its curve up made its launch worse. The launch
+clutch was heated by the engine's full torque times the slip speed, although
+the wheelie cap let only part of that torque through. A stronger engine
+cooked the clutch sooner, the clutch faded, and the engine ran away from the
+gearbox. Clutch heat is the torque the clutch passes times the slip speed.
+`tests/test_launch_clutch_heat.py` scales a curve from 0.90 to 1.03 and
+requires every split to get no slower. Run that kind of check on any launch
+change: a fitted constant can hide a power term with the wrong sign.

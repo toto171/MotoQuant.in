@@ -122,6 +122,24 @@ def sae_power_correction(env: EnvironmentParams) -> float:
     return k_ref * (env.dry_air_pressure_pa() / pd_ref) * t_ratio**0.5
 
 
+def reference_day_factor() -> float:
+    """K_ref: the share of its rated crank power an engine makes on the
+    reference day (0 m, 25 °C, 50 % RH, 1013.25 hPa), about 0.961.
+
+    Rated power is a manufacturer's crank figure. With the driveline
+    efficiency (0.946 for a clean chain) it puts about 0.91 of the rated
+    figure at the wheel, which is what chassis dynos read for the bikes the
+    catalog can check.
+
+    A chassis-dyno curve is not a rated figure. It is the power the wheel
+    delivered, corrected by the dyno to its standard day (SAE J1349: 25 °C),
+    and that day is the reference day. So a curve marked ``is_at_wheel``
+    does not carry K_ref: on the reference day the wheel gets the curve, and
+    only a departure from that day scales it (see ``EnvironmentalModel``).
+    """
+    return _reference_constants()[0]
+
+
 # ── Density floor for boost that compensates thin air ─────────────────────────
 # A turbo or supercharger making real boost recovers most of the charge
 # density a high-DA venue takes away, so its base-engine correction is floored.
@@ -147,7 +165,9 @@ class EnvironmentalModel:
     ─────────────────────────────────────────
     rho             : float — air density (kg/m³)
     density_alt_ft  : float — density altitude (ft)
-    power_correction: float — multiplicative engine-power correction [0–1]
+    power_correction: float — multiplicative engine-power correction (1.0 = the
+                      input curve as given; a chassis-dyno curve on the
+                      reference day)
     v_headwind      : float — headwind component (m/s), positive = opposing
     grip_multiplier : float — track surface grip factor
     rr_multiplier   : float — rolling-resistance surface factor
@@ -173,12 +193,21 @@ class EnvironmentalModel:
         # The floor used to key on is_boosted alone, so a zero-shot N2O kit or
         # a 0-bar turbo gained up to ~0.09 s at Aamby from nothing.
         na_correction = sae_power_correction(env)
+        # A chassis-dyno curve already is what the wheel delivered on the
+        # reference day, so it does not take the rated-power factor K_ref
+        # (see reference_day_factor). Until 2026-12 it did, and every bike
+        # on a wheel curve ran with 3.9 % less power than its curve shows.
+        # On the reference day the quotient is exactly 1.0.
+        dyno = cfg.engine.dyno_curve
+        if dyno is not None and dyno.is_at_wheel:
+            na_correction = na_correction / reference_day_factor()
         if not boost_compensates_density(cfg.forced_induction):
             self.power_correction: float = na_correction
         else:
             self.power_correction = max(_BOOSTED_DA_FLOOR, na_correction)
 
-        # Informational: % power lost relative to sea level standard
+        # Informational: % power lost. For a rated crank figure this is the
+        # loss against the rating; for a chassis-dyno curve, against the curve.
         self.da_power_loss_pct: float = max(0.0, (1.0 - self.power_correction) * 100.0)
 
         # ── Wind ─────────────────────────────────────────────────────────────

@@ -161,11 +161,12 @@ def test_report_reference_fit_is_inside_round2_bounds(report):
 #: test reproduced the report's own round-2 ETs bit for bit (9.8309 / 10.1592
 #: / 10.4461 s); the engine that produced them no longer exists, so the same
 #: knob path is pinned to what it gives now. Same values as R2_GOLDEN in
-#: tests/test_epoch3_physics_wheelie_margin.py.
+#: tests/test_epoch3_physics_wheelie_margin.py. Re-recorded 2026-12-02 for
+#: the wheel-dyno power change (before: 10.0621 / 10.2455 / 10.5258 s).
 ROUND2_KNOBS_TODAY = {
-    "K5": 10.062142697988143,
-    "R1": 10.245457301871005,
-    "Hayabusa": 10.525758870520406,
+    "K5": 9.992055397458785,
+    "R1": 10.109835717219687,
+    "Hayabusa": 10.383145233840537,
 }
 
 

@@ -646,8 +646,20 @@ def _infer_chain_pitch(spec: "BikeSpec") -> str | None:
 # favour of the synthetic path. At 2026-10 it rejects: Ninja ZX-10R 2004
 # (Gen1 table 189 whp vs 175 hp claim → 1.14), GSX-R 1000 2003 (K5 table via
 # the ±3-year fallback → 1.10), GSX-S1000 2021 (158 whp vs 152 hp → 1.10).
-_LIBRARY_CURVE_MAX_IMPLIED_RATIO = 1.10
+#
+# 2026-12: the limit is 1 / 0.946 = 1.057, which says one thing: a wheel
+# curve may not peak above the bike's rated crank power. The 2026-10 value
+# was 1.10, and it meant the same while every wheel curve was also scaled by
+# the reference-day factor (1.10 x 0.946 x 0.961 = 1.00 of rated power at
+# the wheel). Since a wheel curve now delivers its own power
+# (submodels/environmental.py, reference_day_factor), 1.10 would let a
+# "wheel" curve put 4 % more than the rated crank power on the road. Three
+# more curves fail: BMW S1000R 2021 (168.5 whp vs 165 hp), Ducati 1199
+# Panigale 2012 (199.1 vs 195) and KTM 1290 Super Duke R 2022 (187.3 vs
+# 180). They are crank figures labelled as wheel curves, and those bikes
+# take the synthetic path.
 _CLEAN_CHAIN_ETA = 0.99 * 0.985 * 0.97
+_LIBRARY_CURVE_MAX_IMPLIED_RATIO = 1.0 / _CLEAN_CHAIN_ETA
 
 
 def _library_curve_plausible(curve, spec: "BikeSpec") -> bool:

@@ -80,7 +80,9 @@ def test_bind_record_is_the_sweep_binding(rules):
         got = gav.bind_record(rec, bm, rules)
         assert got == pws.bind(rec, bm, rules), spec.model_name
         n += got is not None
-    assert n > 250
+    # 262 bikes bind; the epoch rules skip the bindings the benchmark review
+    # holds (scripts/benchmark_holds.json), 22 of them in 2026-12
+    assert n > (230 if rules == "epoch" else 250)
 
 
 def test_headline_rules_are_the_default():

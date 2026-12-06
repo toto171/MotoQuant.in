@@ -15,9 +15,9 @@ from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 
 # Additional benchmarks via defaults.py reference bikes
 DEFAULT_BENCHMARKS = [
-    ("Suzuki GSX-R 1000 K5", 2005, gsxr1000_k5, 9.97, 238, "Cycle World 2005"),
-    ("Yamaha YZF-R1 4C8", 2007, yzfr1_4c8, 10.30, 240, "Sport Rider 2007"),
-    ("Suzuki Hayabusa Gen1", 1999, hayabusa_gen1, 10.40, 235, "Cycle World 1999"),
+    ("Suzuki GSX-R 1000 K5", 2005, gsxr1000_k5, 9.79, 238.8, "Sport Rider 5/05"),
+    ("Yamaha YZF-R1 4C8", 2007, yzfr1_4c8, 9.86, 236.6, "Sport Rider 3/07"),
+    ("Suzuki Hayabusa Gen1", 1999, hayabusa_gen1, 9.86, 234.6, "Cycle World 6/99"),
 ]
 
 # ── Published real-world quarter-mile ETs ───────────────────────────────────

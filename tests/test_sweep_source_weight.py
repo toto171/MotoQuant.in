@@ -141,7 +141,10 @@ EPOCH_REWEIGHTED = {
         1.0,
         0.5,
     ),
-    "GSX-S1000 platform 10.6s (Sport Rider); GT sport-tourer, 150hp I4": (0.7, 0.5),
+    "GSX-S1000 platform 10.64s (Sport Rider 1/16); GT sport-tourer, 150hp I4": (
+        0.7,
+        0.5,
+    ),
     "MotoStatz (Dragy, 890 LC8c platform; SMT heavier supermoto-tourer)": (1.0, 0.5),
     "MotoStatz (Dragy, Multistrada V4 1158 platform; RS lighter)": (1.0, 0.5),
     "MotoStatz (Dragy, RC 390 platform; Gen3 399cc engine)": (1.0, 0.5),

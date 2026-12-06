@@ -1,0 +1,475 @@
+{
+ "about": "The rows of the Sport Rider performance archive that a benchmark row cites. Each entry was read from the page and compared with a second independent read on 1 December 2026. tests/test_benchmark_sources.py fails when a benchmark row that cites Sport Rider is missing here or carries a different time or finish-line speed. 'printed' is the motorcycle cell as the page prints it; 'issue' is the Sport Rider issue cell (month/year).",
+ "url": "https://www.cycleworld.com/sport-rider/tech/sportbike-performance-numbers/",
+ "read": "2026-12-01",
+ "rows": [
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2007,
+   "printed": "GSX-R1000 ('07)",
+   "issue": "7/07",
+   "et_s": 9.741,
+   "trap_mph": 149.31
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2009,
+   "printed": "GSX-R1000 ('09)",
+   "issue": "8/09",
+   "et_s": 9.77,
+   "trap_mph": 148.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2003,
+   "printed": "GSX-R1000 ('03)",
+   "issue": "8/03, 12/03",
+   "et_s": 10.09,
+   "trap_mph": 141.45
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2001,
+   "printed": "GSX-R1000 ('01)",
+   "issue": "6/01, 12/01",
+   "et_s": 10.1,
+   "trap_mph": 141.7
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2004,
+   "printed": "ZX-10R ('04)",
+   "issue": "6/04, 10/04",
+   "et_s": 9.92,
+   "trap_mph": 147.4
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2011,
+   "printed": "ZX-10R ('11)",
+   "issue": "7/11",
+   "et_s": 10.08,
+   "trap_mph": 146.1
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year": 2009,
+   "printed": "ZX-6R ('09)",
+   "issue": "6/09",
+   "et_s": 10.57,
+   "trap_mph": 131.9
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1000RR",
+   "year": 2008,
+   "printed": "CBR1000RR ('08)",
+   "issue": "6/08",
+   "et_s": 9.73,
+   "trap_mph": 147.8
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2004,
+   "printed": "CBR1000RR ('04)",
+   "issue": "6/04",
+   "et_s": 10.16,
+   "trap_mph": 142.1
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "1299 Panigale",
+   "year": 2015,
+   "printed": "1299 Panigale S ('15)",
+   "issue": "9/15",
+   "et_s": 10.36,
+   "trap_mph": 148.83
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2004,
+   "printed": "YZF-R1 ('04)",
+   "issue": "6/04",
+   "et_s": 9.93,
+   "trap_mph": 147.4
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2009,
+   "printed": "YZF-R1 ('09)",
+   "issue": "7/09",
+   "et_s": 9.82,
+   "trap_mph": 144.2
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-9R",
+   "year": 2000,
+   "printed": "ZX-9R ('00)",
+   "issue": "4/00, 8/00",
+   "et_s": 10.06,
+   "trap_mph": 138.96
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "TL1000R",
+   "year": 1998,
+   "printed": "TL1000R ('98)",
+   "issue": "12/98, 6/00, 10/00",
+   "et_s": 10.75,
+   "trap_mph": 130.21
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV4 1000",
+   "year": 2009,
+   "printed": "RSV4 R ('10)",
+   "issue": "6/10",
+   "et_s": 10.38,
+   "trap_mph": 140.1
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-S1000",
+   "year": 2022,
+   "printed": "GSX-S1000F ('16)",
+   "issue": "1/16",
+   "et_s": 10.64,
+   "trap_mph": 132.68
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-S1000GT",
+   "year": 2022,
+   "printed": "GSX-S1000F ('16)",
+   "issue": "1/16",
+   "et_s": 10.64,
+   "trap_mph": 132.68
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2006,
+   "printed": "GSX-R600 ('06)",
+   "issue": "7/06",
+   "et_s": 10.641,
+   "trap_mph": 132.71
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 600RR",
+   "year": 2007,
+   "printed": "CBR600RR ('07)",
+   "issue": "5/07",
+   "et_s": 10.844,
+   "trap_mph": 127.68
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2007,
+   "printed": "YZF-R6 ('07)",
+   "issue": "5/07",
+   "et_s": 10.854,
+   "trap_mph": 127.44
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "Tuono V4 1100",
+   "year": 2021,
+   "printed": "Tuono V4 1100 Factory ('16)",
+   "issue": "7/16",
+   "et_s": 10.3,
+   "trap_mph": 139.2
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S)",
+   "year": 2011,
+   "printed": "YZF-R6 ('11)",
+   "issue": "8/11",
+   "et_s": 10.87,
+   "trap_mph": 128.5
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "848 EVO",
+   "year": 2011,
+   "printed": "848 EVO ('11)",
+   "issue": "1/11",
+   "et_s": 10.75,
+   "trap_mph": 130.77
+  },
+  {
+   "manufacturer": "MV Agusta",
+   "model": "F4 1000 R",
+   "year": 2010,
+   "printed": "F4 ('10)",
+   "issue": "9/10",
+   "et_s": 10.21,
+   "trap_mph": 149.38
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2002,
+   "printed": "YZF-R1 ('02)",
+   "issue": "8/02",
+   "et_s": 10.1,
+   "trap_mph": 141.75
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR929RR Fireblade",
+   "year": 2000,
+   "printed": "CBR929RR ('00)",
+   "issue": "6/00, 8/00, 12/01",
+   "et_s": 10.31,
+   "trap_mph": 134.5
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR900RR",
+   "year": 1998,
+   "printed": "CBR900RR ('98)",
+   "issue": "6/98",
+   "et_s": 10.54,
+   "trap_mph": 131.95
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2006,
+   "printed": "ZX-10R ('06)",
+   "issue": "6/06",
+   "et_s": 9.764,
+   "trap_mph": 149.08
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ1 Fazer",
+   "year": 2007,
+   "printed": "FZ1 ('07)",
+   "issue": "9/07",
+   "et_s": 10.957,
+   "trap_mph": 127.99
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year": 2008,
+   "printed": "GSX-R750 ('08)",
+   "issue": "7/08",
+   "et_s": 10.26,
+   "trap_mph": 137.53
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV Mille",
+   "year": 2002,
+   "printed": "RSV Mille ('02)",
+   "issue": "10/02",
+   "et_s": 10.71,
+   "trap_mph": 129.1
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "Tuono 1000 R",
+   "year": 2007,
+   "printed": "Tuono R ('07)",
+   "issue": "9/07",
+   "et_s": 11.048,
+   "trap_mph": 125.94
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VTR1000 SP2",
+   "year": 2005,
+   "printed": "RC51 ('05)",
+   "issue": "7/05",
+   "et_s": 10.44,
+   "trap_mph": 133.5
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "999",
+   "year": 2003,
+   "printed": "999 ('03)",
+   "issue": "4/03, 10/03",
+   "et_s": 10.29,
+   "trap_mph": 133.65
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year": 2003,
+   "printed": "ZX-6R ('03)",
+   "issue": "6/03",
+   "et_s": 10.67,
+   "trap_mph": 131.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2008,
+   "printed": "GSX-R600 ('08)",
+   "issue": "7/08",
+   "et_s": 10.74,
+   "trap_mph": 131.36
+  },
+  {
+   "manufacturer": "Buell",
+   "model": "1125R",
+   "year": 2008,
+   "printed": "1125R ('08)",
+   "issue": "9/08",
+   "et_s": 10.45,
+   "trap_mph": 133.9
+  },
+  {
+   "manufacturer": "MV Agusta",
+   "model": "F3 800",
+   "year": 2014,
+   "printed": "F3 800 ('14)",
+   "issue": "5/14",
+   "et_s": 10.62,
+   "trap_mph": 134.5
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "1190 RC8 R",
+   "year": 2010,
+   "printed": "RC8R ('10)",
+   "issue": "5/10",
+   "et_s": 10.06,
+   "trap_mph": 143.36
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ6",
+   "year": 2004,
+   "printed": "FZ6 ('04)",
+   "issue": "12/04",
+   "et_s": 11.53,
+   "trap_mph": 117.4
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "959 Panigale",
+   "year": 2016,
+   "printed": "959 Panigale ('16)",
+   "issue": "3/17",
+   "et_s": 10.66,
+   "trap_mph": 136.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSF1250 Bandit",
+   "year": 2007,
+   "printed": "Bandit 1250S ('07)",
+   "issue": "7/07",
+   "et_s": 11.186,
+   "trap_mph": 119.84
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2005,
+   "printed": "YZF-R6 ('05)",
+   "issue": "4/05",
+   "et_s": 10.54,
+   "trap_mph": 132.9
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2008,
+   "printed": "YZF-R1 ('08)",
+   "issue": "6/08",
+   "et_s": 9.8,
+   "trap_mph": 147.6
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-S750",
+   "year": 2015,
+   "printed": "GSX-S750 ('15)",
+   "issue": "11/15",
+   "et_s": 11.52,
+   "trap_mph": 119.83
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Daytona 955i",
+   "year": 2002,
+   "printed": "Daytona ('02)",
+   "issue": "2/02",
+   "et_s": 10.61,
+   "trap_mph": 130.33
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-7R",
+   "year": 2000,
+   "printed": "ZX-7R ('00)",
+   "issue": "6/00",
+   "et_s": 10.92,
+   "trap_mph": 127.4
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2008,
+   "printed": "ZX-10R ('08)",
+   "issue": "6/08",
+   "et_s": 9.93,
+   "trap_mph": 146.9
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VTR1000 SP2 (RC51)",
+   "year": 2002,
+   "printed": "RC51 ('02)",
+   "issue": "10/02",
+   "et_s": 10.49,
+   "trap_mph": 132.7
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR300R",
+   "year": 2015,
+   "printed": "CBR300R ('15)",
+   "issue": "9/15",
+   "et_s": 15.79,
+   "trap_mph": 82.93
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 1000",
+   "year": 2011,
+   "printed": "Ninja 1000 ('11)",
+   "issue": "4/11, 8/11",
+   "et_s": 11.3,
+   "trap_mph": 123.46
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Speed Triple 1050",
+   "year": 2005,
+   "printed": "Speed Triple ('05)",
+   "issue": "12/05",
+   "et_s": 11.01,
+   "trap_mph": 122.7
+  }
+ ]
+}

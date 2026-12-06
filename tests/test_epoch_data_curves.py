@@ -71,7 +71,12 @@ def test_h2_engine_curve_within_published_bounds():
     assert wheel <= 1.30 * H2_CW_WHEEL_HP  # was 294.9 whp = 1.55x
 
 
-def test_no_accepted_library_curve_implies_more_than_110pct_of_rating():
+def test_no_accepted_library_curve_peaks_above_the_rated_crank_power():
+    """Wheel power cannot exceed crank power: a library curve that peaks
+    above the bike's rating is a crank figure labelled as a wheel curve."""
+    assert importer._LIBRARY_CURVE_MAX_IMPLIED_RATIO == pytest.approx(
+        1.0 / importer._CLEAN_CHAIN_ETA
+    )
     for s in ALL_KNOWN_BIKES:
         lib = get_dyno_curve(s.manufacturer, s.model_name, s.year_from, s.model_code)
         if lib is None:
@@ -97,7 +102,15 @@ def test_no_accepted_library_curve_implies_more_than_110pct_of_rating():
 
 @pytest.mark.parametrize(
     "model,year",
-    [("Ninja ZX-10R", 2004), ("GSX-S1000", 2021), ("GSX-R 1000", 2003)],
+    [
+        ("Ninja ZX-10R", 2004),
+        ("GSX-S1000", 2021),
+        ("GSX-R 1000", 2003),
+        # 2026-12: wheel curves that peak above the rated crank power.
+        ("S1000R", 2021),
+        ("1199 Panigale", 2012),
+        ("1290 Super Duke R", 2022),
+    ],
 )
 def test_gate_rejects_documented_over_rated_curves(model, year):
     hits = [s for s in ALL_KNOWN_BIKES if s.model_name == model and s.year_from == year]

@@ -1,0 +1,37 @@
+{
+ "about": "The published quarter-mile test each of the three reference bikes is compared with. Each figure was read from the page named and compared with a second independent read on 2 December 2026. tests/test_benchmark_sources.py fails when REFERENCE_BIKES in scripts/validation_sweep.py carries a different time or finish-line speed. Until that date the site quoted 9.97 s, 10.30 s and 10.40 s for these three bikes; none of the three was what the magazine named had printed (reports/wheel_dyno_power_2026_12.md).",
+ "read": "2026-12-02",
+ "rows": [
+  {
+   "name": "Suzuki GSX-R 1000 K5",
+   "year": 2005,
+   "magazine": "Sport Rider",
+   "issue": "5/05, 12/05, 8/05",
+   "printed": "GSX-R1000 ('05)",
+   "url": "https://www.cycleworld.com/sport-rider/tech/sportbike-performance-numbers/",
+   "et_s": 9.79,
+   "trap_mph": 148.4
+  },
+  {
+   "name": "Yamaha YZF-R1 4C8",
+   "year": 2007,
+   "magazine": "Sport Rider",
+   "issue": "3/07, 7/07",
+   "printed": "YZF-R1 ('07)",
+   "url": "https://www.cycleworld.com/sport-rider/tech/sportbike-performance-numbers/",
+   "et_s": 9.86,
+   "trap_mph": 147.0
+  },
+  {
+   "name": "Suzuki Hayabusa Gen1",
+   "year": 1999,
+   "magazine": "Cycle World",
+   "issue": "6/99",
+   "printed": "Suzuki GSX1300R Hayabusa, 1/4-mile 9.86 sec. @ 145.80 mph (comparison test 'Birds of Pray')",
+   "url": "https://issues.cycleworld.com/article/1999/6/1/birds-of-pray",
+   "et_s": 9.86,
+   "trap_mph": 145.8,
+   "also_printed": "Horsepower 160.5 bhp @ 9250 rpm at the rear wheel, torque 99.9 ft.-lb. @ 7550 rpm, dry weight 521 lb., 0-60 mph 2.6 sec., top speed 194 mph"
+  }
+ ]
+}

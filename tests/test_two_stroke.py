@@ -371,10 +371,10 @@ class TestReferenceBaselinesPreserved:
 
         e = motoquant.MotoQuantEngine(motoquant.gsxr1000_k5())
         r = e.run()
-        # Allow ±0.010s drift from the canonical 10.169s baseline
-        # (re-pinned 2026-12 physics core; was 10.044)
-        assert 10.159 <= r.time_quarter <= 10.179, (
-            f"K5 regressed: {r.time_quarter:.3f}s (expected ~10.169)"
+        # Allow ±0.010s drift from the canonical 10.094s baseline
+        # (re-pinned 2026-12 wheel-dyno power; was 10.169)
+        assert 10.084 <= r.time_quarter <= 10.104, (
+            f"K5 regressed: {r.time_quarter:.3f}s (expected ~10.094)"
         )
 
     def test_hayabusa_baseline(self):
@@ -382,7 +382,7 @@ class TestReferenceBaselinesPreserved:
 
         e = motoquant.MotoQuantEngine(motoquant.hayabusa_gen1())
         r = e.run()
-        # re-pinned 2026-12 physics core (was 10.110)
-        assert 10.167 <= r.time_quarter <= 10.197, (
-            f"Hayabusa regressed: {r.time_quarter:.3f}s (expected ~10.182)"
+        # re-pinned 2026-12 wheel-dyno power (was 10.182)
+        assert 10.098 <= r.time_quarter <= 10.128, (
+            f"Hayabusa regressed: {r.time_quarter:.3f}s (expected ~10.113)"
         )

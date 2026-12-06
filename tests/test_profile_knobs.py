@@ -32,9 +32,9 @@ from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 _SYNTH_TAG = "test_synth_profile_knobs"
 
 _BASELINES = {
-    "K5": (gsxr1000_k5, 10.1687),
-    "R1": (yzfr1_4c8, 10.2077),
-    "Hayabusa": (hayabusa_gen1, 10.1824),
+    "K5": (gsxr1000_k5, 10.0941),
+    "R1": (yzfr1_4c8, 10.1380),
+    "Hayabusa": (hayabusa_gen1, 10.1133),
 }
 
 

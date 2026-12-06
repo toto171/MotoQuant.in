@@ -134,9 +134,9 @@ class TestLegacyAnchors:
 
     def test_reference_baselines_exact(self):
         for fn, tgt in (
-            (gsxr1000_k5, 10.1687),
-            (yzfr1_4c8, 10.2077),
-            (hayabusa_gen1, 10.1824),
+            (gsxr1000_k5, 10.0941),
+            (yzfr1_4c8, 10.1380),
+            (hayabusa_gen1, 10.1133),
         ):
             r = MotoQuantEngine(fn()).run()
             assert abs(float(r.time_quarter) - tgt) < 5e-5

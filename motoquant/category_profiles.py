@@ -60,7 +60,8 @@ CATEGORY_UNKNOWN = "unknown"  # fallback for pre-April-30 saved configs
 # dedicated tag, cloned from litre_sport_195p's knob values as of the epoch
 # start; catalog tuning of litre_sport_195p is therefore pin-safe, and this
 # profile is tuned ONLY against the references' own published figures
-# (K5 9.97 s Sport Rider; R1 4C8 / Hayabusa Gen1 per tests/test_validation.py).
+# (then taken as K5 9.97 s, R1 4C8 10.30 s, Hayabusa Gen1 10.40 s; the tests the
+# magazines printed are 9.79, 9.86 and 9.86 s, see the 2026-12 notes below).
 # derive_category_tag() never returns it — it is assigned explicitly.
 CATEGORY_REFERENCE_LITRE_195P = "reference_litre_195p"
 
@@ -925,6 +926,19 @@ _PROFILES: dict[str, CategoryProfile] = {
         # a harder launch, the other two a softer one), so the K5 band in
         # tests/test_validation.py is +/-0.25 s, a documented residual. K5
         # 60 ft 1.799 s from the beam. Mass-monotone -20..+20 kg.
+        # 2026-12 WHEEL-DYNO POWER (reports/wheel_dyno_power_2026_12.md): the
+        # references run on chassis-dyno curves, and a chassis-dyno curve now
+        # delivers its own power at the wheel (it lost 3.9 % to the
+        # rated-power factor). The launch clutch also heats by the torque it
+        # passes, which stops the K5's engine out-pulling a faded clutch. K5
+        # 10.0941 s, R1 10.1380 s, Hayabusa 10.1133 s.
+        # The "published" figures every fit above aimed at were not what the
+        # magazines printed. Sport Rider timed the 2005 GSX-R1000 at 9.79 s
+        # and the 2007 YZF-R1 at 9.86 s, and Cycle World the 1999 Hayabusa at
+        # 9.86 s. Against those the three run +0.30, +0.28 and +0.25 s, with
+        # finish-line speeds 1 to 5 km/h low. The bands in
+        # tests/test_validation.py are that residual. Nothing in this profile
+        # is fitted to it.
         mu_peak_scale=1.0,  # 2026-10 epoch round 3 (round 2: 0.95)
         parasitic_mult=1.0,
         launch_rpm_factor=None,  # 2026-10 epoch round 3 (round 2: 0.45)

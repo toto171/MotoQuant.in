@@ -12,7 +12,7 @@ were done long before they were removed from here.
 ## Where the project stands
 
 MotoQuant is free and open source under Apache-2.0. The engine is checked
-against 249 published tests (262 matches to catalog bikes), the site is live
+against 248 published tests (238 matches to catalog bikes), the site is live
 at motoquant.in, and the test suite is large. Code is no longer the main
 limit. In order, the limits are:
 
@@ -53,8 +53,8 @@ limit. In order, the limits are:
   growing.
 - The next levers from the accuracy epoch (rollout timing, combined centre
   of mass in the wheelie limit, aero pitch moment, tyre heat balance; pins
-  10.0436 / 10.1092 / 10.1100 at the time; 10.1687 / 10.2077 / 10.1824 since
-  the 2026-12 physics core). In the order of
+  10.0436 / 10.1092 / 10.1100 at the time; 10.0941 / 10.1380 / 10.1133 since
+  the 2026-12 physics core and wheel-dyno power fix). In the order of
   [reports/session_2026_11_05_handoff.md](../reports/session_2026_11_05_handoff.md):
   a launch model fitted to measured 60-ft times, per-source rollout
   evidence, the two-stroke power-curve ladder, and measured centre-of-mass

@@ -152,7 +152,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The post on how the MotoQuant physics engine works covers the method in full: the 15-sub-model RK4 architecture, the tyre grip model, the clutch slip dynamics, and the validation gates that lock the Suzuki GSX-R 1000 K5 baseline at 10.1687 seconds across every commit.',
+    text: 'The post on how the MotoQuant physics engine works covers the method in full: the 15-sub-model RK4 architecture, the tyre grip model, the clutch slip dynamics, and the validation gates that lock the Suzuki GSX-R 1000 K5 baseline at 10.0941 seconds across every commit.',
   },
   {
     type: 'h2',
