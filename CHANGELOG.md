@@ -10,6 +10,22 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real gearing from manufacturer documents, batch 13 (2026-12-06)
+- 16 catalog bikes without a drag-strip benchmark (15 entries) in
+  `motoquant/scraper/sourced_gearing.py`, each figure re-read on its cited
+  page by an independent checker: Honda CB650F 2014 and CB Hornet 160R,
+  Yamaha Tenere 700 (export service manual), Suzuki GSX-S125, BMW F 900 R and
+  F 900 XR, BMW R 18 (shaft 3.091, replacing an estimated 2.75 bevel), KTM 990
+  Duke, Harley-Davidson Pan America 1250 and Low Rider ST (belt), Hero Xpulse
+  210 (printed final reduction, no teeth), Royal Enfield Bullet 500 (export
+  EFI), Indian 101 Scout (belt), Ducati Diavel 1260 S and 996 Biposto, MV
+  Agusta Brutale 800 Dragster.
+- No benchmarked bike moves, so the weighted ET error stays 0.2187 s. Top-speed
+  error 11.8 → 11.2 km/h: the 996 Biposto's simulated top speed goes from
+  208 to 266 km/h against a published 259. A chain entry may now carry a
+  printed final reduction with no teeth, as shaft and belt entries do.
+  Surrogate v2.30.
+
 ### Changed — real gearing from manufacturer documents, batch 12 (2026-12-06)
 - 7 more benchmarked bikes in `motoquant/scraper/sourced_gearing.py`, each
   figure re-read on its cited page by an independent checker: Yamaha YZF-R1

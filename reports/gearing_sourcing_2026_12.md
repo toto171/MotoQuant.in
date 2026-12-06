@@ -673,3 +673,92 @@ Retune leads: on documented gearing the M 1000 R runs 0.34 s slow and the
 R1 2002 0.29 s slow, while the Tuono 1000 R and GSX-S1000GT run 0.3 s
 quick; none of the four moved by more than 0.03 s, so their errors sit in
 power, mass or the benchmark rather than in gearing.
+
+### Batch 13: 16 bikes without a benchmark (6 December 2026)
+
+Round 13 turned to the 179 catalog bikes that have neither a document nor
+a drag-strip benchmark, five to a researcher, in four waves spaced for the
+fetch budget. Every figure was re-read on its cited page by an independent
+checker, with an export-market search wherever the document was Japanese
+or of another market.
+
+Applied: Honda CB650F 2014 (North American owner's manual, 2018 model
+year of the same generation) and CB Hornet 160R (Honda India owner's
+manual); Yamaha Tenere 700 (the 2020 export service manual BW3-F8197-E0,
+which replaces the Japan-only primary and final held since batch 9);
+Suzuki GSX-S125 (export sheets of 2018, 2019 and 2021 for primary 69/21
+and final 45/14, the Japanese sheet of the same DL32B generation for the
+gears, as in batch 7); BMW F 900 R and F 900 XR (BMW's US launch press
+kit, one set of figures for both) and R 18 (BMW's launch kit: primary
+1.16, universal shaft 3.091; the importer's estimated 2.75 bevel had been
+chosen over an aggregator's 3.09, which the document now shows was
+right); KTM 990 Duke (2024 owner's manual); Harley-Davidson Pan America
+1250 (2021 specification sheet) and Low Rider ST (2025 sheet, belt 32/66;
+the catalog row carried a 34-tooth front pulley); Hero Xpulse 210 (owner's
+manual: primary 3.13, final 3.28 with no teeth printed and no realistic
+sprocket pair that gives 3.28, so the entry carries the printed reduction
+with no teeth, as the Indian Challenger's belt does); Royal Enfield Bullet
+500 (the US and Euro IV owner's manuals of the export unit-construction
+EFI engine, exported from 2008, final 2.235; Indian bikes ran 18/38);
+Indian 101 Scout (2025 owner's manual, belt 29/66); Ducati Diavel 1260 S
+(ducati.com technical data) and 996 Biposto (748/996 owner's manual, 996
+column); MV Agusta Brutale 800 Dragster (2014 owner's manual of the Euro 3
+generation, applied to the row's 2016 start).
+
+Held, with the next step for each:
+
+- Row spans two gear sets: MV Agusta Brutale 800 Dragster 2016-2023
+  (applied to 2016; the MY2022 Dragster Rosso sheet prints a different
+  gearbox, so the row needs splitting), Buell XB12R Firebolt 2004-2010
+  (the 2005 owner's manual prints 2.69 / 1.85 / 1.43 / 1.18 / 1.00 and
+  the 2006 and 2007 manuals 2.648 / 1.892 / 1.407 / 1.166 / 1.000, with
+  the same 57/38 primary and 27/65 belt; no 2004 document).
+- Japanese-market documents only: Honda H'ness CB350 and CB350RS (the
+  Japanese GB350 sheets), CB125R, X-ADV, CB400X, CRF250L 2021; Suzuki
+  GSX-8T (Suzuki USA confirms only the 525 chain); Suzuki GSX-R1000R 2026
+  (Suzuki USA's 2027 brochure prints the 45/17 final but not the primary).
+- Market or generation unproven: Honda Winner X (an English FS150F K
+  manual, market not shown), CBR600RR 2024 (the US 2024 owner's manual
+  prints first gear 2.750 against Japan's 2.615 for the new generation,
+  with the same 2.111 primary and 16/42; the catalog row must say which
+  generation it is).
+- Document moved: BMW M 1000 RR 2025 (the press attachment now redirects
+  to a newsroom article whose English PDF holds the table).
+- No document prints the ratios: Bajaj owner's manuals (Avenger, Pulsar N,
+  NS and P series, Freedom 125) give only "5 speed constant mesh"; Triumph
+  handbook PDFs are cut off before the specifications when fetched; most
+  Chinese brands (QJ, Kove, CFMoto, Benda, Zontes) publish no ratios.
+- Catalog questions found on the way: the "Scram 450" 2024 row (452 cc,
+  six speeds) matches no Royal Enfield model (Scram 440 or Guerrilla
+  450?), and the TVS NTorq 125 is a CVT scooter while its row says five
+  gears.
+
+No benchmarked bike moves, so the weighted ET error stays 0.2187 s over
+238 runs. Top-speed error 11.8 → 11.2 km/h: the Ducati 996 Biposto, which
+stalled in its placeholder gearing at 208 km/h, now reaches 266 km/h
+against a published 259; the CB Hornet 160R moves from +8.8 to +10.0 km/h.
+
+| Bike | Simulated ET before (s) | After (s) | Trap after (km/h) |
+|---|---|---|---|
+| Suzuki GSX-S125 | 20.73 | 18.69 | 111.1 |
+| Honda CB Hornet 160R | 19.32 | 18.55 | 110.4 |
+| Hero Xpulse 210 | 17.04 | 16.62 | 122.1 |
+| BMW R 18 | 13.99 | 13.41 | 158.8 |
+| Harley-Davidson Low Rider ST | 12.76 | 12.50 | 171.4 |
+| Royal Enfield Bullet 500 | 16.70 | 16.57 | 122.1 |
+| Indian 101 Scout | 11.84 | 11.76 | 185.1 |
+| BMW F 900 XR | 11.68 | 11.63 | 186.0 |
+| Ducati Diavel 1260 S | 10.80 | 10.85 | 209.0 |
+| KTM 990 Duke | 10.82 | 10.87 | 210.1 |
+| Yamaha Tenere 700 | 12.83 | 12.89 | 164.9 |
+| Ducati 996 Biposto | 11.25 | 11.29 | 198.0 |
+| Honda CB650F (2014) | 11.94 | 11.97 | 186.2 |
+| MV Agusta Brutale 800 Dragster | 10.78 | 10.79 | 212.0 |
+| BMW F 900 R | 11.63 | 11.63 | 185.8 |
+| Harley-Davidson Pan America 1250 | unchanged (the catalog already carried the sheet's figures) | | |
+
+Retune leads: the R 18 now runs 13.41 s, inside the 13.5-13.7 s real
+quarter the importer comment cited when it rejected 3.09; the 14.4 s that
+comment reported for 3.09 does not reproduce on today's physics. The small singles
+gain most (GSX-S125 −2.0 s, Hornet 160R −0.8 s) because their placeholder
+gearing was far too tall; none has a benchmark yet.

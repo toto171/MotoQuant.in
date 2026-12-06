@@ -67,8 +67,9 @@ def test_entry_is_physically_sane_and_cited(entry):
     assert 0.6 <= ratios[-1] <= 1.6
     assert 1.0 <= entry["primary"] <= 4.5
     if entry["front"] == 0:
-        # Shaft drive, or a belt whose pulley teeth are not printed: no
-        # teeth, the document's final reduction instead.
+        # Shaft drive, or a belt or chain whose teeth are not printed (Indian
+        # Challenger, Hero Xpulse 210): no teeth, the document's final
+        # reduction instead.
         # Moto Guzzi's single bevel stage after a near-direct primary
         # reaches 4.125 (V85 TT 8/33).
         assert entry["rear"] == 0

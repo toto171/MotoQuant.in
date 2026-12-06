@@ -434,12 +434,11 @@ _SHAFT_BELT_FINAL_DRIVE: list[tuple[str, float]] = [
     ("k1600", 2.75),  # VERIFIED: K1600 (K48) bevel 33/12 = 2.75
     #   (k1600forum K48 final-drive spec; MY2022's "taller gearing" is the
     #   gearbox internals, not the bevel).
-    ("r 18", 2.75),  # ESTIMATED: BMW does not publish the R 18 bevel on its own
-    #   spec sheet. A motorcycle.com aggregate listed 3.09, but that was
-    #   REJECTED here — it degraded the R 18 ET vs its ~13.5-13.7s real quarter
-    #   (2.75 matches; 3.09 gave ~14.4s) and is implausibly short for a 158 Nm
-    #   low-revving big boxer, which should sit taller than the R nineT's 2.91.
-    #   2.75 (boxer-cruiser typical) kept pending a service-manual tooth count.
+    ("r 18", 2.75),  # ESTIMATED fallback only. The catalog R 18 (2020) now
+    #   takes BMW's own figure from sourced_gearing.py: the 04/2020 R 18 press
+    #   kit prints "Rear wheel drive: universal shaft, transmission ratio
+    #   3.091" (with primary 1.16), so the motorcycle.com 3.09 rejected here
+    #   earlier was right. Kept for any R 18 variant without a sourced entry.
     # Yamaha shaft
     ("fjr1300", 2.698),  # VERIFIED: Gen II/III secondary reduction
     #   35/37 × 21/27 × 33/9 = 2.698 (Yamaha owner's manual / fjrowners.com).
