@@ -68,8 +68,8 @@
    "label": "600-1000 sport (I4/triple)",
    "n": 75,
    "trap_w_mean_abs_kmh": 4.47,
-   "w_bias": 0.0254,
-   "w_mean_abs": 0.1761,
+   "w_bias": 0.0255,
+   "w_mean_abs": 0.1762,
    "w_sum": 67.6
   },
   "mid-twin-300-500": {
@@ -137,9 +137,9 @@
  "overall": {
   "n": 237,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 4.79,
-  "w_bias": 0.0004,
-  "w_mean_abs": 0.2176,
+  "trap_w_mean_abs_kmh": 4.78,
+  "w_bias": 0.0005,
+  "w_mean_abs": 0.2177,
   "w_sum": 182.2,
   "within_0_10": 80,
   "within_0_20": 132

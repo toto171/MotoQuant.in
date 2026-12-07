@@ -824,3 +824,83 @@ Bikes without a benchmark, simulated ET before → after: BMW G 310 R 16.89
 10.98 → 11.15 s, 790 Adventure 11.91 → 12.01 s, Triumph Bonneville T120
 12.84 → 12.91 s, BMW M 1000 RR 10.00 → 10.03 s, KTM 690 SMC R 12.05 →
 12.04 s.
+
+### Batch 15: 13 bikes from a second full pass (7 December 2026)
+
+A second full research pass went over all 227 catalog bikes (scooters
+aside) that still had no manufacturer document, each with the notes of
+every earlier attempt, then followed up the partial finds. Every figure was
+re-read on its cited page by an independent checker. New routes that paid
+off: OEM parts catalogues that print tooth counts (Suzuki "NT", KTM and
+Husqvarna sprocket sets, Kawasaki USA owner-center diagrams), BMW rider's
+manuals read from the end of the PDF, and H-D service information pages.
+
+Applied: Suzuki GSX-R1000 2007 (K7 export service manual 99500-39310-01E:
+73/47; 41/16, 39/19, 36/21, 36/24, 34/25, 33/26; 43/17), Honda CBR600RR
+2024 (US owner's manual and American Honda's spec release: the US bike keeps
+the 2.750 first gear, while the Japanese 2023-12 release prints 2.615, so the
+held Japanese set was wrong for this row), KTM 390 Duke 2023 (2018 owner's
+manual of the 373 cc generation: 30:80, 12:32 to 25:21, 15:45), Husqvarna
+Vitpilen 401 2020 (same gearbox in its own 2022 manual; 15/45 from the OEM
+parts catalogue), Yamaha Super Tenere XT1200Z 2014 (the 2012 XT1200Z and
+2017 XT1200ZE manuals print the same figures either side of the facelift),
+Kawasaki Versys 1000 SE 2022 (2019 model information for the C and D codes;
+Kawasaki USA's 2022 SE parts catalogue shows the same 15T and 43T
+sprockets), Aprilia Tuareg 660 and Shiver 900 (EU owner's manuals), BMW G
+310 GS (US rider's manual 12/2017), Triumph Bonneville T100 (2016/2017
+Modern Classics handbook, 5-speed), Buell XB12R Firebolt 2004 (2005 owner's
+manual and the 2004 specifications; belt), Harley-Davidson Breakout 117
+(MY2025 spec sheet of the same generation, overall ratios converted as for
+the Low Rider ST; belt) and Indian Chieftain Dark Horse (2023 rider's
+manual, all models; Indian's spec page prints the same overall ratios;
+belt).
+
+Only the GSX-R1000 2007 carries a benchmark: +0.285 → +0.294 s at weight
+1.0, so the weighted ET error moves 0.2176 → 0.2177 s (bias +0.0005 s) over
+the same 237 runs. Its simulated top speed drops from 306.9 to 289.6 km/h
+against a published 293, and the top-speed error falls from 11.2 to 11.1
+km/h.
+
+Bikes without a benchmark, simulated ET before → after: BMW G 310 GS 17.43
+→ 15.80 s, KTM 390 Duke 13.97 → 13.84 s, Aprilia Tuareg 660 12.46 → 12.56
+s, Indian Chieftain Dark Horse 13.40 → 13.33 s, Yamaha Super Tenere 11.97 →
+12.02 s, Triumph Bonneville T100 13.52 → 13.48 s, Aprilia Shiver 900 11.64
+→ 11.60 s, Husqvarna Vitpilen 401 13.85 → 13.88 s, Kawasaki Versys 1000 SE
+11.63 → 11.61 s, Honda CBR600RR 2024 11.05 → 11.04 s. The Buell and the
+Breakout already carried these figures.
+
+Held, with the next step for each:
+
+- Aprilia Tuono 660 2021: the 2021 service manual prints primary, gears and
+  17/43 in a table shared with the RS 660, but Aprilia's press release says
+  the Tuono's final drive is shorter than the RS 660's; needs the Tuono's
+  own owner's manual or parts catalogue rear sprocket. Tuono 660 Factory:
+  Piaggio prints a 16T pinion ("one less than Tuono 660"), the rear is not
+  printed.
+- Kawasaki Ninja ZX-25R (Indonesia) 2020: Kawasaki Thailand (2024) and
+  Japan (2026) print 50/14, a magazine prints 48/14 for the 2020 Japanese
+  bike; no 2020-2022 Indonesian document read.
+- Kawasaki Z H2 SE 2024: only the MY2027 EU page prints the set; the 2024
+  US parts catalogue confirms the 18T front only.
+- Suzuki GSX-S750 2015: the 2011 GSR750 technical information and the US
+  2016 parts catalogue agree on every gear; the US rear sprocket is unread
+  (the 2017 update went to 17/43).
+- Bajaj Pulsar NS200 2012: Kawasaki's Indonesia/Philippines service manual
+  only; no Indian document prints the rear sprocket.
+- Yamaha Tracer 9 GT 2021: Japanese primary and final only; export owner's
+  manuals print the gears but not the reductions.
+- Benda LFC 700 and Chinchilla 500: Chinese-market manuals only; Benda's EU
+  manuals print no ratios.
+- Partial, one document short: KTM 1390 Super Duke R EVO (secondary), 890
+  SMT (gears), Husqvarna Svartpilen 401 and 250, Yamaha XSR900 GP and MT-10
+  SP (recent Yamaha owner's manuals omit primary and secondary), Ducati
+  Panigale V4 R 2019 (only MY2023 documents), Aprilia RS 660 Factory and
+  Extrema.
+
+Catalog questions found on the way (not changed here): the KTM 990 RC R row
+says 889 cc where KTM prints 947 cc; no Yamaha document names an "MT-07 SP"
+(2021); the FZR1000 EXUP is a 5-speed in period documents, the row says 6;
+the Royal Enfield "Scram 450" (2024, 452 cc) is not a released model; the
+XB12R Firebolt row (2004-2010) spans a gear change in 2006; the catalog
+lists the Buell, Breakout 117 and Chieftain Dark Horse as chain drive while
+their documents print a belt (the sourced entries run them as belts).

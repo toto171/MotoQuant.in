@@ -56,20 +56,20 @@ const SUGGEST_URL = `${REPO_URL}/issues/new?template=suggest-bike.yml`;
 const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 
 // ─── Accuracy: the clusters where published data is good ──────────────
-// Per the 6 December 2026 weighted sweep
-// (reports/acc_final_2026_12_06_gearing_b14.json).
+// Per the 7 December 2026 weighted sweep
+// (reports/acc_final_2026_12_07_gearing_b15.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: 0.0149, mae: 0.1331, n: 28 },
-  { name: 'Sport bikes, 600–1000 cc', bias: 0.0254, mae: 0.1761, n: 75 },
+  { name: 'Sport bikes, 600–1000 cc', bias: 0.0255, mae: 0.1762, n: 75 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0368, mae: 0.1851, n: 42 },
-  { name: 'All bikes, weighted overall', bias: 0.0004, mae: 0.2176, n: 237 },
+  { name: 'All bikes, weighted overall', bias: 0.0005, mae: 0.2177, n: 237 },
 ];
 
-// MUST equal the docs/validation TOP10 (6 December 2026 sweep — the 10 smallest
+// MUST equal the docs/validation TOP10 (7 December 2026 sweep — the 10 smallest
 // differences among non-derived benchmarks, mean ±0.012 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
@@ -94,7 +94,7 @@ const STATS = [
 ];
 const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 'venues' };
 
-// Aggregate accuracy tiles (6 December 2026 sweep).
+// Aggregate accuracy tiles (7 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
   { num: '80',      label: 'within 0.10 s' },

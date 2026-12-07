@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '248 published tests (237 matched). Weighted bias +0.000s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
+  description: '248 published tests (237 matched). Weighted bias +0.001s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '248 published tests (237 matched). Weighted bias +0.000s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
+      '248 published tests (237 matched). Weighted bias +0.001s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -27,7 +27,7 @@ export const metadata = {
   ],
 };
 
-// Top-10 cleanest validated runs, 6 December 2026 sweep
+// Top-10 cleanest validated runs, 7 December 2026 sweep
 // (web/app/validation/accuracy_data.json: the 10 smallest |Δ| among
 // non-derived benchmarks, mean ±0.012s; the same rows as the landing page).
 const TOP10 = [
@@ -43,7 +43,7 @@ const TOP10 = [
   { rank: 10, name: 'Yamaha XSR700',            year: 2018, cc: '689 cc',  target: 12.22, sim: 12.2041, delta: -0.016, source: 'MotoStatz 2022 (Dragy)' },
 ];
 
-// Per-cluster weighted bias and weighted |Δ|, 6 December 2026 sweep
+// Per-cluster weighted bias and weighted |Δ|, 7 December 2026 sweep
 // (reports/accuracy/baseline.json, clusters; classes as split on 1 December
 // 2026). N is the number of matches.
 // Badge rule: "Closed" = weighted |bias| ≤ 0.05s AND weighted |Δ| ≤ 0.30s.
@@ -73,7 +73,7 @@ export default function ValidationPage() {
         <p className="eyebrow mb-2">Accuracy</p>
         <h1 className="font-display font-bold text-3xl md:text-4xl text-white mb-4 tracking-tight">Benchmark results, December 2026</h1>
         <p className="text-white/70 text-base leading-relaxed mb-5">
-          Results of the 6 December 2026 sweep against 248 published tests, weighted by source quality
+          Results of the 7 December 2026 sweep against 248 published tests, weighted by source quality
           (238 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
           comparison is made.
         </p>
@@ -99,7 +99,7 @@ export default function ValidationPage() {
           {[
             { num: '0.22s', label: 'Weighted |Δ|' },
             { num: '0.172s', label: 'Median |Δ|' },
-            { num: '+0.000s', label: 'Weighted bias (sim − real)' },
+            { num: '+0.001s', label: 'Weighted bias (sim − real)' },
             { num: '±0.012s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
