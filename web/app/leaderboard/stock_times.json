@@ -497,17 +497,6 @@
    "trap_kmh": 231.3
   },
   {
-   "id": 341,
-   "manufacturer": "KTM",
-   "model": "1390 Super Duke R EVO (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 1350.0,
-   "et_s": 10.176,
-   "trap_kmh": 225.8
-  },
-  {
    "id": 1,
    "manufacturer": "Suzuki",
    "model": "GSX-R 1000 K5/K6",
@@ -561,6 +550,17 @@
    "displacement_cc": 998.0,
    "et_s": 10.208,
    "trap_kmh": 232.2
+  },
+  {
+   "id": 341,
+   "manufacturer": "KTM",
+   "model": "1390 Super Duke R EVO (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 1350.0,
+   "et_s": 10.208,
+   "trap_kmh": 225.5
   },
   {
    "id": 38,

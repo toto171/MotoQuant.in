@@ -322,7 +322,7 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                7 December 2026 sweep (reports/acc_final_2026_12_07_gearing_b16.json): 248 benchmarks,
+                7 December 2026 sweep (reports/acc_final_2026_12_07_gearing_b17.json): 248 benchmarks,
                 237 matches, weighted bias +0.001 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
