@@ -86,8 +86,8 @@
    6
   ],
   "BMW|F850GS|2018-2026": [
-   208.252,
-   4
+   209.763,
+   6
   ],
   "BMW|F900R|2020-2026": [
    223.986,
@@ -446,8 +446,8 @@
    6
   ],
   "Ducati|Multistrada V4 RS|2024-2026": [
-   264.212,
-   4
+   250.808,
+   6
   ],
   "Ducati|Multistrada V4|2021-2026": [
    248.885,
@@ -918,7 +918,7 @@
    5
   ],
   "Husqvarna|Svartpilen 401|2020-2024": [
-   173.737,
+   172.689,
    6
   ],
   "Husqvarna|Vitpilen 401|2020-2024": [
@@ -2161,12 +2161,6 @@
    "criteria": "a",
    "bucket": "tall-by-design"
   },
-  "BMW|F850GS|2018-2026": {
-   "apk": 1.38,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "tall-by-design"
-  },
   "BMW|G 310 RR|2024-2025": {
    "apk": 1.495,
    "gear_gap": 3,
@@ -2328,12 +2322,6 @@
    "gear_gap": 2,
    "criteria": "ab",
    "bucket": "generic-primary"
-  },
-  "Ducati|Multistrada V4 RS|2024-2026": {
-   "apk": 1.426,
-   "gear_gap": 2,
-   "criteria": "ab",
-   "bucket": "tall-by-design"
   },
   "Harley-Davidson|Road Glide|2023-2026": {
    "apk": 1.775,

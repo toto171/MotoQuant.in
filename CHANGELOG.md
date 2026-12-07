@@ -10,6 +10,17 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real gearing from manufacturer documents, batch 16 (2026-12-07)
+- 3 more bikes in `motoquant/scraper/sourced_gearing.py` from a third,
+  targeted pass over bikes whose documents were partial or held, each figure
+  re-read on its cited page by an independent checker: Ducati Multistrada V4
+  RS 2024 (Ducati's V4 RS catalogue), BMW F 850 GS 2018 (German rider's
+  manual, with BMW's US press release printing the same ratios) and Husqvarna
+  Svartpilen 401 2020 (2020 owner's manual).
+- Only the Multistrada V4 RS carries a benchmark: −0.527 → −0.375 s, so the
+  weighted ET error moves 0.2177 → 0.2173 s (bias +0.0009 s) over 237 runs
+  and the adventure class 0.266 → 0.250 s. Surrogate v2.33.
+
 ### Changed — real gearing from manufacturer documents, batch 15 (2026-12-07)
 - 13 more bikes in `motoquant/scraper/sourced_gearing.py` from a second full
   research pass over every catalog bike still without a document, each figure
