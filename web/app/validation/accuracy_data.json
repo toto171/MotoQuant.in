@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "references": {
   "K5": 10.0941,
   "R1": 10.138,
@@ -8,8 +8,8 @@
  "n_matched": 237,
  "overall": {
   "n": 237,
-  "w_mean_abs": 0.2176,
-  "w_bias": 0.0004,
+  "w_mean_abs": 0.2177,
+  "w_bias": 0.0005,
   "raw_mean_abs": 0.2329
  },
  "distribution": {
@@ -22,9 +22,9 @@
  "clusters": {
   "litre-sport-600-1000": {
    "n": 75,
-   "w_mean_abs": 0.1761,
-   "w_bias": 0.0254,
-   "raw_mean_abs": 0.1788,
+   "w_mean_abs": 0.1762,
+   "w_bias": 0.0255,
+   "raw_mean_abs": 0.179,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
@@ -2889,23 +2889,6 @@
    "quality": "aggregator"
   },
   {
-   "make": "Suzuki",
-   "model": "GSX-R 1000",
-   "year": 2007,
-   "disp_cc": 999,
-   "real_et": 9.741,
-   "sim_et": 10.0262,
-   "delta": 0.2852,
-   "abs_delta": 0.2852,
-   "real_trap": 240.3,
-   "sim_trap": 241.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 7/07 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented"
-  },
-  {
    "make": "Ducati",
    "model": "Panigale V4R",
    "year": 2019,
@@ -2970,6 +2953,23 @@
    "cluster": "sport-twin-600-1300",
    "cluster_label": "Sport twins (600-1300cc)",
    "source": "Sport Rider 1/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented"
+  },
+  {
+   "make": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2007,
+   "disp_cc": 999,
+   "real_et": 9.741,
+   "sim_et": 10.0349,
+   "delta": 0.2939,
+   "abs_delta": 0.2939,
+   "real_trap": 240.3,
+   "sim_trap": 241.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 7/07 (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented"
   },

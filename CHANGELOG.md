@@ -10,6 +10,21 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real gearing from manufacturer documents, batch 15 (2026-12-07)
+- 13 more bikes in `motoquant/scraper/sourced_gearing.py` from a second full
+  research pass over every catalog bike still without a document, each figure
+  re-read on its cited page by an independent checker: Suzuki GSX-R1000 2007
+  (K7 export service manual), Honda CBR600RR 2024 (US owner's manual, which
+  keeps the 2.750 first gear the Japanese release changed), KTM 390 Duke 2023,
+  Husqvarna Vitpilen 401 2020, Yamaha Super Tenere XT1200Z 2014, Kawasaki
+  Versys 1000 SE 2022, Aprilia Tuareg 660 and Shiver 900, BMW G 310 GS,
+  Triumph Bonneville T100, Buell XB12R Firebolt 2004 (belt), Harley-Davidson
+  Breakout 117 (belt) and Indian Chieftain Dark Horse (belt).
+- Only the GSX-R1000 2007 carries a benchmark: +0.285 → +0.294 s, so the
+  weighted ET error moves 0.2176 → 0.2177 s (bias +0.0005 s) over 237 runs.
+  Its top speed moves from 306.9 to 289.6 km/h against a published 293, and
+  the top-speed error falls from 11.2 to 11.1 km/h. Surrogate v2.32.
+
 ### Changed — real gearing from manufacturer documents, batch 14 (2026-12-06)
 - 8 more bikes in `motoquant/scraper/sourced_gearing.py` from follow-up on
   open leads, each figure re-read on its cited page by an independent
