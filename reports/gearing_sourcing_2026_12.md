@@ -960,3 +960,18 @@ RS row says 1158 cc where Ducati prints 1103 cc (the Desmosedici Stradale);
 the R 1250 GS row says chain where BMW prints a cardan shaft; the
 Svartpilen 401 row (2020-2024) spans the 2024 change to the 399 cc
 generation.
+
+### Batch 17: KTM 1390 Super Duke R EVO (7 December 2026)
+
+KTM's 2024 owner's manual for the 1390 Super Duke R EVO (English) prints
+primary 40:76; gears 12:35, 15:32, 18:30, 20:27, 23:27, 26:27; secondary
+17:38. The non-EVO 2024 manual prints the same primary and gears. The bike
+has no benchmark, so scored accuracy is unchanged (0.2173 s).
+
+The BMW output-stage question from batch 16 is now partly settled: the
+R 1300 GS rider's manual prints only the bevel, 2.909 (32/11), so the
+press kits' 2.910 is the bevel alone. Whether the press-kit gear ratios
+already include the R 1250 family's 35:33 output stage could not be read
+from a GS document. Adding it moves the R 1200 GS and R 1300 GS by only
+0.02-0.04 s, so the entries stay as printed and the question is carried
+in `reports/gearing_final_report_2026_12.md`.

@@ -3749,6 +3749,22 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "373 cc generation (2020-2023). The 2024 model is the new 399 cc bike, so these figures cover year_from 2020 only. Gear page: https://www.manua.ls/husqvarna/svartpilen-401-2020/manual?p=258 ; chassis page: https://www.manua.ls/husqvarna/svartpilen-401-2020/manual?p=265",
     },
+    # --- Batch 17 (2026-12-07, third-pass follow-up, re-read on the cited
+    # pages by an independent checker) ---
+    # verified r42, 2026-12-07 10:00 UTC
+    {
+        "bikes": [
+            ("KTM", "1390 Super Duke R EVO", 2024),
+        ],
+        "primary": 1.9,
+        "ratios": [2.9167, 2.1333, 1.6667, 1.35, 1.1739, 1.0385],
+        "front": 17,
+        "rear": 38,
+        "source": "KTM owner's manual 2024 1390 SUPER DUKE R EVO (English), 23 Technical specifications: primary transmission 40:76; gears 12:35, 15:32, 18:30, 20:27, 23:27, 26:27; secondary drive ratio 17:38; 525 X-ring chain",
+        "url": "https://www.manua.ls/ktm/1390-super-duke-r-evo-2024/manual?p=156",
+        "evidence": "oem_document",
+        "note": "EVO-specific 2024 manual; 2025-2026 not read separately. The non-EVO 2024 manual prints the same primary and gears. Chassis page: https://www.manua.ls/ktm/1390-super-duke-r-evo-2024/manual?p=160",
+    },
 ]
 
 

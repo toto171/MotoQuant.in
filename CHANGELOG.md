@@ -10,6 +10,16 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real gearing batch 17 and the closing gearing report (2026-12-07)
+- KTM 1390 Super Duke R EVO 2024 in `motoquant/scraper/sourced_gearing.py`
+  from its own 2024 owner's manual (no benchmark, so scored accuracy is
+  unchanged). Surrogate v2.34.
+- `reports/gearing_final_report_2026_12.md` closes the gearing-sourcing
+  work: 322 of 534 bikes on manufacturer documents, what real gearing did
+  to each class on the same physics and corpus, where the simulation still
+  misses and what the physics-core work should look at next, plus the
+  held bikes, pin findings and catalog questions.
+
 ### Changed — real gearing from manufacturer documents, batch 16 (2026-12-07)
 - 3 more bikes in `motoquant/scraper/sourced_gearing.py` from a third,
   targeted pass over bikes whose documents were partial or held, each figure

@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.33, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_33.npz` | v2.33 training dataset (9,057 rows × 26 features) | 641 KB |
+| `surrogate_numpy.npz` | **v2.34, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_34.npz` | v2.34 training dataset (9,057 rows × 26 features) | 641 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,23 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.34 (December 7, 2026)
+
+Regen trigger: sourced gearing batch 17 (reports/gearing_sourcing_2026_12.md):
+manufacturer-document gearing for the KTM 1390 Super Duke R EVO. The pinned
+references do not move. Same recipe as v2.33: 537 bikes → 9,058 tasks, 9,057
+valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.33 | v2.34 |
+|---|---|---|
+| Holdout MAE | 65.3 ms (n=1,351) | 64.7 ms (n=1,351) |
+| Holdout RMSE | 112.7 ms | 107.3 ms |
+| Holdout R² | 0.9986 | 0.9987 |
+| Trap MAE | 0.92 km/h | 0.94 km/h |
+
+Reference sanity (surrogate − physics): K5 +0.079 / R1 +0.009 / Hayabusa
+−0.076 s, inside the range earlier versions showed (v2.27: R1 +0.058).
 
 ## v2.33 (December 7, 2026)
 

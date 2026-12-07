@@ -57,7 +57,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 
 // ─── Accuracy: the clusters where published data is good ──────────────
 // Per the 7 December 2026 weighted sweep
-// (reports/acc_final_2026_12_07_gearing_b16.json).
+// (reports/acc_final_2026_12_07_gearing_b17.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
