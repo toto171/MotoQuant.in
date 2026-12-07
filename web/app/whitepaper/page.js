@@ -117,7 +117,7 @@ const SECTIONS = [
         ['Small-cc I4 screamer',         '2',   '−0.029 s', '0.111 s'],
         ['Two-stroke',                   '8',   '+0.120 s', '0.331 s'],
         ['Cruiser 1300+',                '4',   '+0.016 s', '0.246 s'],
-        ['Adventure 700+',               '10',  '−0.148 s', '0.266 s'],
+        ['Adventure 700+',               '10',  '−0.132 s', '0.250 s'],
         ['Big-bore road 1100+',          '9',   '+0.225 s', '0.227 s'],
         ['Cruiser 700–1300',             '9',   '−0.020 s', '0.335 s'],
         ['Touring',                      '4',   '+0.038 s', '0.186 s'],
@@ -126,7 +126,7 @@ const SECTIONS = [
       ],
     },
     body: [
-      'The most accurate clusters are the litre sport bikes: 600–1000 cc fours and triples (+0.025 s weighted bias, 0.176 s weighted MAE over 75 matches) and the 195 hp and up group (+0.015 s, 0.133 s over 28). Both sit within the spread that one magazine shows between its own tests of the same model: in Sport Rider the Honda CBR1000RR ran 9.73 s in 2008, 10.20 s in 2012 and 10.33 s in 2014. Across the ten cleanest validated runs the mean absolute error is ±0.012 s. Overall weighted bias is +0.001 s, so the model is neither quick nor slow on average, and 132 of the 237 matched benchmarks fall within ±0.20 s (80 within ±0.10 s, 34 within ±0.05 s). The rest of the error has two sources. One is benchmark quality: the small-cc clusters include derived benchmarks with a declared ±0.7 s uncertainty, and two instrumented tests of the same 155 cc engine differ by 2 s. The other is the model and its catalog data: big-bore road bikes and 500–700 cc twins run about 0.2 s slow, adventure and small entry bikes 0.15 to 0.3 s quick, and many small bikes still run a generic primary gear ratio (reports/gearing_experiment_2026_11_10.md).',
+      'The most accurate clusters are the litre sport bikes: 600–1000 cc fours and triples (+0.025 s weighted bias, 0.176 s weighted MAE over 75 matches) and the 195 hp and up group (+0.015 s, 0.133 s over 28). Both sit within the spread that one magazine shows between its own tests of the same model: in Sport Rider the Honda CBR1000RR ran 9.73 s in 2008, 10.20 s in 2012 and 10.33 s in 2014. Across the ten cleanest validated runs the mean absolute error is ±0.012 s. Overall weighted bias is +0.001 s, so the model is neither quick nor slow on average, and 132 of the 237 matched benchmarks fall within ±0.20 s (80 within ±0.10 s, 34 within ±0.05 s). The rest of the error has two sources. One is benchmark quality: the small-cc clusters include derived benchmarks with a declared ±0.7 s uncertainty, and two instrumented tests of the same 155 cc engine differ by 2 s. The other is the model and its catalog data: big-bore road bikes and 500–700 cc twins run about 0.2 s slow, adventure and small entry bikes 0.13 to 0.3 s quick, and many small bikes still run a generic primary gear ratio (reports/gearing_experiment_2026_11_10.md).',
     ],
   },
   {
@@ -322,7 +322,7 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                7 December 2026 sweep (reports/acc_final_2026_12_07_gearing_b15.json): 248 benchmarks,
+                7 December 2026 sweep (reports/acc_final_2026_12_07_gearing_b16.json): 248 benchmarks,
                 237 matches, weighted bias +0.001 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">

@@ -3,9 +3,9 @@
   "adventure": {
    "label": "Adventure (700cc+)",
    "n": 10,
-   "trap_w_mean_abs_kmh": 5.38,
-   "w_bias": -0.1481,
-   "w_mean_abs": 0.2663,
+   "trap_w_mean_abs_kmh": 5.28,
+   "w_bias": -0.1316,
+   "w_mean_abs": 0.2499,
    "w_sum": 4.6
   },
   "big-road-1100+": {
@@ -138,8 +138,8 @@
   "n": 237,
   "n_timing_fallback": 0,
   "trap_w_mean_abs_kmh": 4.78,
-  "w_bias": 0.0005,
-  "w_mean_abs": 0.2177,
+  "w_bias": 0.0009,
+  "w_mean_abs": 0.2173,
   "w_sum": 182.2,
   "within_0_10": 80,
   "within_0_20": 132

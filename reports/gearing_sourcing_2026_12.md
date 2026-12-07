@@ -904,3 +904,59 @@ the Royal Enfield "Scram 450" (2024, 452 cc) is not a released model; the
 XB12R Firebolt row (2004-2010) spans a gear change in 2006; the catalog
 lists the Buell, Breakout 117 and Chieftain Dark Horse as chain drive while
 their documents print a belt (the sourced entries run them as belts).
+
+### Batch 16: 3 bikes from a third, targeted pass (7 December 2026)
+
+A third pass went back to the 31 bikes whose documents were partial or
+held, one targeted lead per bike, and re-checked every find on its cited
+page with an independent checker.
+
+Applied: Ducati Multistrada V4 RS 2024 (Ducati's own V4 RS catalogue,
+Polish edition hosted by Ducati Polska: primary 1.8; 40/13, 36/16, 34/19,
+31/21, 29/23, 27/25; 15/43, with the English MY24 catalogue confirming the
+6-speed box and Z15/Z43; this replaces the held, unattributed moto.it
+sheet), BMW F 850 GS 2018 (German rider's manual: primary 1.821; 2.833 to
+0.968; secondary 2.588, 17/44; BMW Group's US press release of October 2018
+prints the same primary, gears and secondary) and Husqvarna Svartpilen 401
+2020 (2020 owner's manual: 30:80; 12:32 to 25:21; 15:45, the 373 cc
+generation only).
+
+Only the Multistrada V4 RS carries a benchmark: −0.527 → −0.375 s at weight
+0.5, so the weighted ET error moves 0.2177 → 0.2173 s (bias +0.0009 s) over
+the same 237 runs and the adventure class 0.266 → 0.250 s (bias −0.148 →
+−0.132 s). Top-speed accuracy is unchanged at 11.1 km/h. Bikes without a
+benchmark, simulated ET before → after: BMW F 850 GS 12.30 → 12.22 s,
+Husqvarna Svartpilen 401 14.06 → 14.10 s.
+
+Held after this pass, with what was learned:
+
+- Suzuki GSX-S750 2015: an undated EU owner's manual prints the full set
+  (78/42; 39/14, 39/19, 37/22, 29/20, 30/23, 31/27; 43/17), but the US 2016
+  parts catalogue prints a different sixth gear (26/22) and the later parts
+  carry new numbers, so the manual is a 2017-on document. The catalog row
+  (2015-2021) needs a split at 2017.
+- BMW R 1250 GS 2019: BMW's launch press kit prints primary 1.650, the six
+  gears and a cardan ratio of 2.910, but the R 1250 RS rider's manual (same
+  primary and gears) also prints a separate gearbox output stage of 1.061
+  (35:33) next to its bevel. If the press kit's 2.910 is the bevel alone
+  (32/11), the overall reduction is about 6 % shorter than the press kit
+  suggests. This is being checked against the R 1250 GS and R 1300 GS
+  rider's manuals before the R 1250 GS lands; the R 1300 GS and R 1300 R
+  entries, which come from press kits, wait on the same answer.
+- Honda CB125R 2018: only the Japanese release prints ratios; the EU owner's
+  manual truncates before its specifications.
+- KTM 1390 Super Duke R EVO: the non-EVO 2024 owner's manual prints 40:76
+  and the gears; the secondary and a document covering the EVO are missing.
+- Still no document: Aprilia Tuono 660 base and Factory final drives, RS 660
+  Factory and Extrema gearboxes (Aprilia's Extrema sheet prints 17/43 only),
+  RS 457 and Tuono 457, Kawasaki Z H2 SE (2024 US, Canadian and Latin
+  American sheets print no ratios) and Ninja ZX-25R 2020, Suzuki Hayabusa
+  gen 3, GSX-R600 and GSX-R750 2011-2024, Yamaha Tracer 9 GT, MT-15, MT-10
+  SP and XSR900 GP, KTM 990 RC R and 890 SMT, Husqvarna Vitpilen 701 and
+  Svartpilen 250, BMW G 310 RR, Bajaj Pulsar NS200 2012.
+
+Catalog questions found on the way (not changed here): the Multistrada V4
+RS row says 1158 cc where Ducati prints 1103 cc (the Desmosedici Stradale);
+the R 1250 GS row says chain where BMW prints a cardan shaft; the
+Svartpilen 401 row (2020-2024) spans the 2024 change to the 399 cc
+generation.

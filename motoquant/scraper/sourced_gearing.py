@@ -3706,6 +3706,49 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "two_sources",
         "note": "2019 document of the 2019-2024 KLZ1000D generation. Kawasaki USA's 2022 Versys 1000 SE LT+ parts catalogue (KLZ1000DNFNL) shows the same 15T output sprocket and 43T rear: https://www.kawasaki.com/en-us/owner-center/parts/310082/2022/KLZ1000DNFNL",
     },
+    # --- Batch 16 (2026-12-07, third pass: targeted follow-up on partial and
+    # held bikes, every figure re-read on its cited page by an independent checker) ---
+    # verified r39, 2026-12-07 08:10 UTC
+    {
+        "bikes": [
+            ("Ducati", "Multistrada V4 RS", 2024),
+        ],
+        "primary": 1.8,
+        "ratios": [3.0769, 2.25, 1.7895, 1.4762, 1.2609, 1.08],
+        "front": 15,
+        "rear": 43,
+        "source": "Ducati Multistrada V4 RS product catalogue (Polish edition, Ducati Motor Holding S.p.A., hosted by importer Ducati Polska), technical data: primary 1.8:1; 1=40/13 2=36/16 3=34/19 4=31/21 5=29/23 6=27/25; chain, front sprocket 15, rear 43",
+        "url": "https://ducatipolska.pl/plik/9d850558b969313717b973e51c470eaf.pdf",
+        "evidence": "oem_document",
+        "note": "2024/MY25 edition of the first-generation V4 RS (1103 cc Desmosedici Stradale engine; the catalog row says 1158 cc). Ducati's English MY24 V4 RS catalogue (October 2023) confirms the 6-speed gearbox and Z15/Z43: https://ducatipolska.pl/plik/cbabb1cbd1979071dace4ddd6cc451fa.pdf",
+    },
+    {
+        "bikes": [
+            ("BMW", "F850GS", 2018),
+        ],
+        "primary": 1.821,
+        "ratios": [2.833, 2.067, 1.6, 1.308, 1.103, 0.968],
+        "front": 17,
+        "rear": 44,
+        "source": "BMW Motorrad F 850 GS rider's manual (German edition), Technische Daten: primary 1.821; gears 2.833, 2.067, 1.600, 1.308, 1.103, 0.968; secondary 2.588, sprocket teeth 17/44",
+        "url": "https://www.manualslib.de/manual/758882/Bmw-Motorrad-F-850-Gs.html?page=260",
+        "evidence": "two_sources",
+        "note": "The manual's cover names the authority (Sonderfahrzeug) edition. BMW Group's US press release for the F 750 GS and F 850 GS (October 2018) prints the same primary, gears and secondary 2.588 for the shared 853 cc engine: https://www.press.bmwgroup.com/usa/article/detail/T0276934EN_US/the-new-bmw-f-750-gs-and-f-850-gs . Second manual page (teeth): https://www.manualslib.de/manual/758882/Bmw-Motorrad-F-850-Gs.html?page=261",
+    },
+    # verified r40, 2026-12-07 09:05 UTC
+    {
+        "bikes": [
+            ("Husqvarna", "Svartpilen 401", 2020),
+        ],
+        "primary": 2.6667,
+        "ratios": [2.6667, 1.8571, 1.4211, 1.1429, 0.9565, 0.84],
+        "front": 15,
+        "rear": 45,
+        "source": "Husqvarna Svartpilen 401 (2020) owner's manual (English), 22 Technical data: primary transmission 30:80; gears 12:32, 14:26, 19:27, 21:24, 23:22, 25:21; secondary ratio 15:45; 520 X-ring chain",
+        "url": "https://www.manua.ls/husqvarna/svartpilen-401-2020/manual?p=257",
+        "evidence": "oem_document",
+        "note": "373 cc generation (2020-2023). The 2024 model is the new 399 cc bike, so these figures cover year_from 2020 only. Gear page: https://www.manua.ls/husqvarna/svartpilen-401-2020/manual?p=258 ; chassis page: https://www.manua.ls/husqvarna/svartpilen-401-2020/manual?p=265",
+    },
 ]
 
 

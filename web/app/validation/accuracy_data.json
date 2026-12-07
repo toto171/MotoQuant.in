@@ -8,15 +8,15 @@
  "n_matched": 237,
  "overall": {
   "n": 237,
-  "w_mean_abs": 0.2177,
-  "w_bias": 0.0005,
-  "raw_mean_abs": 0.2329
+  "w_mean_abs": 0.2173,
+  "w_bias": 0.0009,
+  "raw_mean_abs": 0.2323
  },
  "distribution": {
   "within_0_05": 34,
   "within_0_10": 80,
   "within_0_20": 132,
-  "within_0_50": 213,
+  "within_0_50": 214,
   "within_1_00": 233
  },
  "clusters": {
@@ -57,9 +57,9 @@
   },
   "adventure": {
    "n": 10,
-   "w_mean_abs": 0.2663,
-   "w_bias": -0.1481,
-   "raw_mean_abs": 0.2339,
+   "w_mean_abs": 0.2499,
+   "w_bias": -0.1316,
+   "raw_mean_abs": 0.2188,
    "label": "Adventure (700cc+)"
   },
   "entry-150-200": {
@@ -3416,6 +3416,23 @@
    "quality": "instrumented"
   },
   {
+   "make": "Ducati",
+   "model": "Multistrada V4 RS",
+   "year": 2024,
+   "disp_cc": 1158.0,
+   "real_et": 10.82,
+   "sim_et": 10.4445,
+   "delta": -0.3755,
+   "abs_delta": 0.3755,
+   "real_trap": 211,
+   "sim_trap": 218.2,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "MotoStatz (Dragy, Multistrada V4 1158 platform; RS lighter)",
+   "weight": 0.5,
+   "quality": "platform_substitution"
+  },
+  {
    "make": "Royal Enfield",
    "model": "Classic 650",
    "year": 2025,
@@ -3771,23 +3788,6 @@
    "source": "Cycle World 1979 (RD400F Daytona)",
    "weight": 0.7,
    "quality": "magazine"
-  },
-  {
-   "make": "Ducati",
-   "model": "Multistrada V4 RS",
-   "year": 2024,
-   "disp_cc": 1158.0,
-   "real_et": 10.82,
-   "sim_et": 10.2932,
-   "delta": -0.5268,
-   "abs_delta": 0.5268,
-   "real_trap": 211,
-   "sim_trap": 219.0,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "MotoStatz (Dragy, Multistrada V4 1158 platform; RS lighter)",
-   "weight": 0.5,
-   "quality": "platform_substitution"
   },
   {
    "make": "Royal Enfield",
