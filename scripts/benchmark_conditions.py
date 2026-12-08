@@ -15,7 +15,10 @@ were run, that is a mismatch the sim can remove.
   2008-2011: a 2,600 ft site, corrected to sea level);
 * ``rows`` — the benchmark rows (manufacturer, model, year, as in
   ``scripts/validation_sweep.BENCHMARKS``) each profile applies to, plus
-  anything the individual test states (a tester's weight, the venue).
+  anything the individual test states (a tester's weight, the venue) and
+  anything the tester measured on the bike it ran: its weight on a scale
+  and its power on a dyno (``measured_bike`` names the row of
+  ``scripts/sport_rider_tables.json`` the two figures come from).
 
 Every entry carries the passage it rests on (``evidence``: URL and short
 quotes) and was read twice, independently, before it landed.
@@ -23,7 +26,9 @@ quotes) and was read twice, independently, before it landed.
 Two things happen to a row with conditions:
 
 1. the bike is simulated under them (``apply_to_config``): altitude,
-   weather, wind, rider mass and fuel load replace the generic values;
+   weather, wind, rider mass and fuel load replace the generic values, and
+   a test bike that was weighed and run on a dyno is simulated at that
+   weight and that power instead of the catalog's;
 2. the result gets the correction the publisher applied to its own run
    (``publish``): Sport Rider multiplied a 2,000 ft pass by 0.9770 (time)
    and 1.0241 (speed) and printed that, so the sim's 2,000 ft pass is
@@ -42,6 +47,7 @@ from pathlib import Path
 __all__ = [
     "CONDITIONS_PATH",
     "ENVIRONMENT_FIELDS",
+    "BIKE_FIELDS",
     "RIDING_GEAR_KG",
     "Conditions",
     "row_key",
@@ -50,6 +56,8 @@ __all__ = [
     "apply_to_config",
     "publish",
     "nhra_altitude_factors",
+    "sim_wheel_power_hp",
+    "scale_to_wheel_power",
 ]
 
 CONDITIONS_PATH = Path(__file__).resolve().parent / "benchmark_conditions.json"
@@ -72,6 +80,13 @@ ENVIRONMENT_FIELDS = (
 #: * ``rider_body_mass_kg`` — a stated body weight; the gear is added;
 #: * ``fuel_fraction`` — share of a full tank on board (1.0 = full).
 LOAD_FIELDS = ("rider_mass_kg", "rider_body_mass_kg", "fuel_fraction")
+
+#: ``set`` keys that describe the bike that was tested, as the tester measured
+#: it (both replace catalog figures for that one row):
+#:
+#: * ``bike_wet_mass_kg`` — on a scale with every fluid and a full tank;
+#: * ``wheel_power_hp`` — peak power at the rear wheel on the tester's dyno.
+BIKE_FIELDS = ("bike_wet_mass_kg", "wheel_power_hp")
 
 #: Helmet, jacket or suit, gloves and boots, added to a stated body weight.
 #: Same figure as ``motoquant.models.RiderParams.gear_mass_kg`` (pinned by
@@ -127,7 +142,9 @@ _CACHE: dict | None = None
 
 
 def _validate_settings(settings: dict, where: str) -> None:
-    unknown = set(settings) - set(ENVIRONMENT_FIELDS) - set(LOAD_FIELDS)
+    unknown = (
+        set(settings) - set(ENVIRONMENT_FIELDS) - set(LOAD_FIELDS) - set(BIKE_FIELDS)
+    )
     if unknown:
         raise ValueError(f"{where}: unknown condition(s) {sorted(unknown)}")
     if "rider_mass_kg" in settings and "rider_body_mass_kg" in settings:
@@ -183,17 +200,28 @@ def apply_to_config(cfg, cond: Conditions):
     ``EnvironmentParams`` object (the importer hands every bike the
     reference bike's)."""
     s = cond.settings
+    # Power first: a dyno figure is matched on the sim's reference day, so
+    # the curve is scaled before the test day replaces the environment.
+    if "wheel_power_hp" in s:
+        scale_to_wheel_power(cfg, float(s["wheel_power_hp"]))
     env = {k: s[k] for k in ENVIRONMENT_FIELDS if k in s}
     if env:
         cfg.environment = dataclasses.replace(cfg.environment, **env)
     chassis = None
+    if "bike_wet_mass_kg" in s:
+        # The sim carries dry mass + fluids + rider; the scale read the first
+        # two together.
+        chassis = dataclasses.replace(
+            cfg.chassis,
+            dry_mass_kg=float(s["bike_wet_mass_kg"]) - cfg.chassis.fluid_mass_kg,
+        )
     if "rider_mass_kg" in s:
         chassis = dataclasses.replace(
-            cfg.chassis, rider_mass_kg=float(s["rider_mass_kg"])
+            chassis or cfg.chassis, rider_mass_kg=float(s["rider_mass_kg"])
         )
     elif "rider_body_mass_kg" in s:
         chassis = dataclasses.replace(
-            cfg.chassis,
+            chassis or cfg.chassis,
             rider_mass_kg=float(s["rider_body_mass_kg"]) + RIDING_GEAR_KG,
         )
     if "fuel_fraction" in s:
@@ -207,6 +235,53 @@ def apply_to_config(cfg, cond: Conditions):
         )
     if chassis is not None:
         cfg.chassis = chassis
+    return cfg
+
+
+def sim_wheel_power_hp(cfg) -> float:
+    """Peak power the simulated bike puts through its rear wheel, in hp
+    (745.7 W), under ``cfg``'s environment: engine torque less the modelled
+    parasitic losses (a wheel-dyno curve already excludes them), times the
+    driveline efficiency. This is the quantity a test bike's dyno figure is
+    matched to."""
+    import numpy as np
+
+    from motoquant.physics import MotoQuantEngine
+
+    eng = MotoQuantEngine(cfg)
+    curve = cfg.engine.dyno_curve
+    at_wheel = curve is not None and curve.is_at_wheel
+    best = 0.0
+    for rpm in np.arange(
+        cfg.engine.idle_rpm + 500.0, cfg.engine.redline_rpm + 1.0, 100.0
+    ):
+        omega = rpm * 2.0 * np.pi / 60.0
+        torque = eng.engine_torque(float(rpm), 5.0)
+        if not at_wheel:
+            torque -= eng.parasitic_power_loss(float(rpm)) / omega
+        best = max(best, torque * omega * eng.eta_dt / 745.7)
+    return float(best)
+
+
+def scale_to_wheel_power(cfg, wheel_power_hp: float):
+    """Scale ``cfg``'s torque curve (in place; returns ``cfg``) until the
+    simulated peak wheel power equals ``wheel_power_hp``. The shape of the
+    curve, the rev range and the gearing stay the catalog's. Three passes:
+    the parasitic losses do not scale with the curve, so one is not exact."""
+    import numpy as np
+
+    curve = cfg.engine.dyno_curve
+    if curve is None:
+        raise ValueError("a measured wheel power needs a torque curve to scale")
+    for _ in range(3):
+        factor = wheel_power_hp / sim_wheel_power_hp(cfg)
+        curve = cfg.engine.dyno_curve
+        cfg.engine = dataclasses.replace(
+            cfg.engine,
+            dyno_curve=dataclasses.replace(
+                curve, torque_nm=np.asarray(curve.torque_nm) * factor
+            ),
+        )
     return cfg
 
 

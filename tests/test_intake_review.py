@@ -225,10 +225,11 @@ def test_primary_dry_label_attests_a_dry_figure():
 
 
 def test_a_genuine_dry_figure_from_a_kerb_only_oem_is_left_alone():
-    # 2009 GSX-R1000: 166 kg reads as dry (166 + fluids ~ 183 kg against
+    # 2009 GSX-R1000 as the catalog held it until it took a measured kerb
+    # weight (2026-12): 166 kg reads as dry (166 + fluids ~ 183 kg against
     # ~200 kg kerb peers); reading it as kerb would be far too light.
-    spec = _spec("Suzuki", "GSX-R 1000", 2009)
-    assert spec.dry_mass_kg == 166.0
+    spec = copy.deepcopy(_spec("Suzuki", "GSX-R 1000", 2009))
+    spec.dry_mass_kg, spec.wet_mass_kg = 166.0, None
     assert "dry-mass-from-kerb-only-oem" not in IR.review_spec(spec).codes
 
 

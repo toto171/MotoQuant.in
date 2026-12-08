@@ -10,6 +10,30 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — measured kerb weights, the test bike as measured, and a retune that moved nothing (2026-12-08)
+- 54 catalog bikes take the full-tank weight Sport Rider read off its scale
+  as their kerb weight (`scripts/measured_kerb_weights.json`). They stored a
+  maker's claimed dry weight, to which the importer added fluids, and were
+  13.6 kg too light on average (GSX-R1000 2007 and Monster 1200: 30.7 kg).
+  Their simulated times change; surrogate v2.35, the regression snapshot,
+  the stock leaderboard and the catalog database are regenerated.
+- The 52 Sport Rider benchmark rows are simulated with the test bike's own
+  scale weight and rear-wheel dyno power (`bike_wet_mass_kg`,
+  `wheel_power_hp` in `scripts/benchmark_conditions.json`, each naming the
+  row of `scripts/sport_rider_tables.json` it comes from). The sweep reports
+  a third scoring level, `test_day`: the stated day with the catalog's bike.
+- Headline 0.2092 s → **0.2049 s** over 237 matched runs, bias −0.026 →
+  +0.006 s; finish speed 4.67 → 4.35 km/h, bias +1.41 → +0.04 km/h. Sport
+  twins 0.185 → 0.150 s, big-bore road bikes 0.222 → 0.195 s, 600 to 1000 cc
+  sport 0.152 → 0.160 s. Recorded with `make accuracy-update`.
+- `scripts/tune_known_conditions_2026_12.py`: a cross-validated class retune
+  on the new scoring, weighted toward rows with stated conditions. No class
+  moves. The two candidates that passed cross-validation each fitted one
+  group of tests at another's expense, and the script now refuses that. The
+  launch constant was re-scanned and stays at 0.80.
+- No physics, class parameter or pin changes. Write-up:
+  `reports/measured_bike_2026_12.md`.
+
 ### Changed — benchmarks are simulated under their stated test conditions (2026-12-08)
 - Until now every benchmark was simulated on one generic day (sea level,
   25 °C, a 75 kg rider, a full tank) whatever its source said about its own

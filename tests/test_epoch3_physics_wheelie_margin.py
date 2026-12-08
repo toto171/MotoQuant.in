@@ -120,6 +120,9 @@ R2_SPEC_DATA = {
     "Yamaha|YZF-R6|2017": {"dry_mass_kg": 190.0, "wet_mass_kg": None},
     "Kawasaki|Ninja ZX-10R|2021": {"dry_mass_kg": 201.0, "wet_mass_kg": None},
     "Royal Enfield|Classic 350|2021": {"dry_mass_kg": 195.0, "wet_mass_kg": None},
+    # 2026-12 measured kerb weights: the 1199 Panigale took Sport Rider's
+    # 191.9 kg scale figure in place of 164 kg stored as dry.
+    "Ducati|1199 Panigale|2012": {"dry_mass_kg": 164.0, "wet_mass_kg": None},
 }
 
 

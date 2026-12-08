@@ -9,9 +9,6 @@
   "BMW|HP4 Race|2017-2018": [
    "power-to-weight-high"
   ],
-  "Honda|VFR800F Interceptor|2014-2021": [
-   "mass-off-peers"
-  ],
   "Kawasaki|Ninja H2 SX (2018-2023)|2018-2023": [
    "mass-off-peers"
   ],
@@ -25,6 +22,9 @@
    "dry-mass-from-kerb-only-oem"
   ],
   "Suzuki|Hayabusa 25th Anniversary|2024-2024": [
+   "mass-off-peers"
+  ],
+  "Suzuki|Hayabusa|2008-2012": [
    "mass-off-peers"
   ],
   "Suzuki|Hayabusa|2021-2024": [

@@ -9928,7 +9928,10 @@ SUZUKI_GSX_R600_K8_2008 = spec_from_dict(
         "front_sprocket": 15,  # F15 / R42 — Suzuki OEM sprocket
         "rear_sprocket": 42,  # (same as GSX-R600 K6; 520-pitch)
         "chain_pitch": "520",  # 520 pitch — Suzuki GSX-R600 standard
-        "dry_mass_kg": 162.0,  # 162 kg dry — Suzuki spec sheet 2008
+        # Measured kerb weight: Sport Rider put its GSX-R600 '08 test bike
+        # (issue 7/08) on a scale with a full tank, 441 lb. Replaces the 162 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 200.0,
         # (+2 kg vs K6 from new frame + ABS prep)
         "wheelbase_mm": 1390.0,  # 1390 mm — Suzuki spec (same as K6)
         "front_tire_size": "120/70ZR17",
