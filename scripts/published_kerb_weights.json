@@ -111,6 +111,12 @@
    "why": "Figure is for another model year: KTM India's current (BS6) page; the 2017 bike was an earlier update."
   },
   {
+   "manufacturer": "KTM",
+   "model": "RC 125",
+   "year_from": 2017,
+   "why": "The only figure (147 kg without fuel) is for the 2022 redesign; the entry starts in 2017."
+  },
+  {
    "manufacturer": "MV Agusta",
    "model": "Dragster 800 RR (2018-2026)",
    "year_from": 2018,
@@ -163,6 +169,12 @@
    "model": "Street Triple 765 RS",
    "year_from": 2020,
    "why": "Figure is for another model year: Triumph's 2023 update, not the 2020 bike."
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Thruxton 1200 R",
+   "year_from": 2016,
+   "why": "Cycle World's 2016 Riding Impression prints \"DRY WEIGHT: 469 lb\" without saying it weighed the bike or giving the tank state; held."
   },
   {
    "manufacturer": "Yamaha",
@@ -779,6 +791,29 @@
     "figure": "213 kg"
    },
    "reads": 2
+  },
+  {
+   "manufacturer": "Benelli",
+   "model": "302R",
+   "year_from": 2017,
+   "figure": "198 kg",
+   "label": "Kerb weight",
+   "fuel_state": "unspecified_wet",
+   "tank_l": 14.0,
+   "added_fuel_kg": null,
+   "kerb_kg": 198.0,
+   "replaced_dry_kg": 193.0,
+   "source": "Autocar India, '2017 Benelli 302R vs Kawasaki Ninja 300: Specifications comparison' (26 Jul 2017)",
+   "url": "https://www.autocarindia.com/bike-news/benelli-302r-vs-kawasaki-ninja-300-405517",
+   "quote": "Kerb weight | 198kg",
+   "second_read": {
+    "url": "https://www.autocarindia.com/bike-news/benelli-302r-vs-kawasaki-ninja-300-405517",
+    "quote": "Kerb weight | 198kg | 172kg",
+    "footnote": null,
+    "figure": "198 kg"
+   },
+   "reads": 2,
+   "note": "Autocar India, 2017: the pre-2021 302R; the 2021 Tornado update is lighter."
   },
   {
    "manufacturer": "Benelli",
@@ -1738,6 +1773,51 @@
   },
   {
    "manufacturer": "Husqvarna",
+   "model": "Svartpilen 125",
+   "year_from": 2024,
+   "figure": "151 kg",
+   "label": "Weight (without fuel)",
+   "fuel_state": "no_fuel",
+   "tank_l": 13.0,
+   "added_fuel_kg": 9.6,
+   "kerb_kg": 160.6,
+   "replaced_dry_kg": 137.0,
+   "source": "Husqvarna Motorcycles, Svartpilen 125 2024 model page (technical specifications)",
+   "url": "https://husqvarna-motorcycles.com/models/naked/svartpilen/svartpilen-125-2024",
+   "quote": "Weight (without fuel) 151 kg",
+   "second_read": {
+    "url": "https://husqvarna-motorcycles.com/models/naked/svartpilen/svartpilen-125-2024",
+    "quote": "Weight (without fuel) 151 kg",
+    "footnote": null,
+    "figure": "151 kg"
+   },
+   "reads": 2
+  },
+  {
+   "manufacturer": "Husqvarna",
+   "model": "Svartpilen 250",
+   "year_from": 2024,
+   "figure": "154 kg",
+   "label": "Weight (without fuel)",
+   "fuel_state": "no_fuel",
+   "tank_l": 13.0,
+   "added_fuel_kg": 9.6,
+   "kerb_kg": 163.6,
+   "replaced_dry_kg": 144.0,
+   "source": "Husqvarna Motorcycles, 'SVARTPILEN 250 | 2025' model page (technical specifications)",
+   "url": "https://www.husqvarna-motorcycles.com/en-gr/models/naked/svartpilen/svartpilen-250-2025.html",
+   "quote": "Weight (without fuel) 154 kg",
+   "second_read": {
+    "url": "https://www.husqvarna-motorcycles.com/en-gr/models/naked/svartpilen/svartpilen-250-2025.html",
+    "quote": "Weight (without fuel) 154 kg",
+    "footnote": null,
+    "figure": "154 kg"
+   },
+   "reads": 2,
+   "note": "Husqvarna's MY2025 page; same generation as the 2024 entry."
+  },
+  {
+   "manufacturer": "Husqvarna",
    "model": "Svartpilen 401",
    "year_from": 2020,
    "figure": "343 lb",
@@ -2431,6 +2511,29 @@
    "reads": 2
   },
   {
+   "manufacturer": "KTM",
+   "model": "RC 390 Gen 3",
+   "year_from": 2024,
+   "figure": "158 kg",
+   "label": "Weight (without fuel)",
+   "fuel_state": "no_fuel",
+   "tank_l": 13.7,
+   "added_fuel_kg": 10.1,
+   "kerb_kg": 168.1,
+   "replaced_dry_kg": 158.0,
+   "source": "KTM, 2024 KTM RC 390 technical specifications",
+   "url": "https://www.ktm.com/en-be/models/supersport/2024-ktm-rc-390/technical-specifications.html",
+   "quote": "Weight (without fuel) 158 kg",
+   "second_read": {
+    "url": "https://www.ktm.com/en-be/models/supersport/2024-ktm-rc-390/technical-specifications.html",
+    "quote": "Weight (without fuel) 158 kg",
+    "footnote": null,
+    "figure": "158 kg"
+   },
+   "reads": 2,
+   "note": "KTM's 2024 RC 390 page (the entry is labelled Gen 3)."
+  },
+  {
    "manufacturer": "Kawasaki",
    "model": "KLR 650 (2022-2024)",
    "year_from": 2022,
@@ -2650,6 +2753,29 @@
     "figure": "192.5 kg"
    },
    "reads": 2
+  },
+  {
+   "manufacturer": "MV Agusta",
+   "model": "Superveloce 1000 Serie Oro",
+   "year_from": 2025,
+   "figure": "209 kg",
+   "label": "Massa in ordine di marcia (senza carburante) [mass in running order, without fuel]",
+   "fuel_state": "no_fuel",
+   "tank_l": 16.0,
+   "added_fuel_kg": 11.8,
+   "kerb_kg": 220.8,
+   "replaced_dry_kg": 207.0,
+   "source": "MV Agusta technical sheet 'SUPERVELOCE 1000 SERIE ORO MY 2024' (Italian), hosted by Moto.it price list",
+   "url": "https://asset.moto.it/pricelist/moto/4734be4166309f17f7696de76550d9e0/scheda-tecnica.pdf",
+   "quote": "Massa in ordine di marcia (senza carburante) 209 kg",
+   "second_read": {
+    "url": "https://asset.moto.it/pricelist/moto/4734be4166309f17f7696de76550d9e0/scheda-tecnica.pdf",
+    "quote": "(senza carburante) 209 kg",
+    "footnote": null,
+    "figure": "209 kg"
+   },
+   "reads": 2,
+   "note": "MV Agusta's sheet is headed MY 2024; the US sells the same bike as a 2025 model."
   },
   {
    "manufacturer": "Moto Guzzi",

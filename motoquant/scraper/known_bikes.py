@@ -7429,7 +7429,11 @@ BENELLI_302R_2017 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 44,
         "chain_pitch": "520",
-        "dry_mass_kg": 193.0,
+        # Kerb weight: Autocar India, '2017 Benelli 302R vs Kawasaki Ninja 300:
+        # Specifications comparison' (26 Jul 2017) prints "Kerb weight |
+        # 198kg". Replaces the 193 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 198.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "120/70-17",
         "rear_tire_size": "160/60-17",
@@ -12313,7 +12317,12 @@ MV_AGUSTA_SUPERVELOCE_1000_SERIE_ORO_2025 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 207.0,
+        # Kerb weight: MV Agusta technical sheet 'SUPERVELOCE 1000 SERIE ORO MY
+        # 2024' (Italian), hosted by Moto.it price list prints "Massa in ordine
+        # di marcia (senza carburante) 209 kg" plus 11.8 kg of fuel to fill the
+        # 16 L tank. Replaces the 207 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 220.8,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",

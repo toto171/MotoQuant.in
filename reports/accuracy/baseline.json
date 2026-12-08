@@ -75,9 +75,9 @@
   "mid-twin-300-500": {
    "label": "Mid twins (300-500cc)",
    "n": 8,
-   "trap_w_mean_abs_kmh": 5.79,
-   "w_bias": 0.0624,
-   "w_mean_abs": 0.234,
+   "trap_w_mean_abs_kmh": 5.86,
+   "w_bias": 0.051,
+   "w_mean_abs": 0.2455,
    "w_sum": 4.7
   },
   "mid-twin-500-700": {
@@ -91,9 +91,9 @@
   "single-300-500": {
    "label": "Singles (300-500cc)",
    "n": 12,
-   "trap_w_mean_abs_kmh": 2.58,
-   "w_bias": 0.1083,
-   "w_mean_abs": 0.3376,
+   "trap_w_mean_abs_kmh": 2.56,
+   "w_bias": 0.1074,
+   "w_mean_abs": 0.3367,
    "w_sum": 6.3
   },
   "small-i4-screamer": {
@@ -133,8 +133,8 @@
  "generic_day": {
   "n": 236,
   "trap_w_mean_abs_kmh": 4.63,
-  "w_bias": 0.0166,
-  "w_mean_abs": 0.2189,
+  "w_bias": 0.0163,
+  "w_mean_abs": 0.2191,
   "w_sum": 182.1
  },
  "metric": "weighted mean |sim ET - published ET| (s) over every catalog bike bound to a published standing quarter-mile, epoch binding and source weights (scripts/phys_weighted_sweep.py), each row timed under its own convention and simulated under the test conditions its source states, with the test bike's own measured weight and power where the tester printed them (scripts/benchmark_conditions.json; the generic day and the catalog's bike otherwise)",
@@ -146,8 +146,8 @@
   "n_stated_conditions": 58,
   "n_timing_fallback": 0,
   "trap_w_mean_abs_kmh": 4.3,
-  "w_bias": 0.0075,
-  "w_mean_abs": 0.2043,
+  "w_bias": 0.0072,
+  "w_mean_abs": 0.2045,
   "w_sum": 182.1,
   "within_0_10": 84,
   "within_0_20": 140

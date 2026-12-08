@@ -49,7 +49,7 @@ scale weight and dyno power), the bike is simulated that way
 [`reports/measured_bike_2026_12.md`](reports/measured_bike_2026_12.md)). An automated review holds 24 further matches, estimates and owner
 runs that contradict the measured tests, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md)).
-The figures come from `reports/acc_final_2026_12_08_kerb_weights.json`, and every
+The figures come from `reports/acc_final_2026_12_08_kerb_weights_b2.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 

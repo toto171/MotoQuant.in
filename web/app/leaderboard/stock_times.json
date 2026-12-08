@@ -383,8 +383,8 @@
    "year_to": 2025,
    "category": "sport",
    "displacement_cc": 998.0,
-   "et_s": 10.125,
-   "trap_kmh": 237.4
+   "et_s": 10.118,
+   "trap_kmh": 238.0
   },
   {
    "id": 60,
@@ -3562,7 +3562,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 373.2,
-   "et_s": 13.732,
+   "et_s": 13.72,
    "trap_kmh": 155.2
   },
   {
@@ -4347,6 +4347,17 @@
    "trap_kmh": 130.7
   },
   {
+   "id": 180,
+   "manufacturer": "Benelli",
+   "model": "302R (2017-2022)",
+   "year_from": 2017,
+   "year_to": 2022,
+   "category": "sport",
+   "displacement_cc": 300.0,
+   "et_s": 15.716,
+   "trap_kmh": 142.1
+  },
+  {
    "id": 769,
    "manufacturer": "Jawa",
    "model": "42 Bobber (2023-2026)",
@@ -4391,17 +4402,6 @@
    "trap_kmh": 129.5
   },
   {
-   "id": 180,
-   "manufacturer": "Benelli",
-   "model": "302R (2017-2022)",
-   "year_from": 2017,
-   "year_to": 2022,
-   "category": "sport",
-   "displacement_cc": 300.0,
-   "et_s": 15.829,
-   "trap_kmh": 141.4
-  },
-  {
    "id": 4628,
    "manufacturer": "Zontes",
    "model": "GK350 (2022-2026)",
@@ -4411,17 +4411,6 @@
    "displacement_cc": 348.0,
    "et_s": 15.841,
    "trap_kmh": 138.0
-  },
-  {
-   "id": 723,
-   "manufacturer": "Husqvarna",
-   "model": "Svartpilen 250 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 248.76,
-   "et_s": 15.847,
-   "trap_kmh": 136.5
   },
   {
    "id": 308,
@@ -4510,6 +4499,17 @@
    "displacement_cc": 349.0,
    "et_s": 16.048,
    "trap_kmh": 130.7
+  },
+  {
+   "id": 723,
+   "manufacturer": "Husqvarna",
+   "model": "Svartpilen 250 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 248.76,
+   "et_s": 16.049,
+   "trap_kmh": 135.2
   },
   {
    "id": 158,
@@ -5293,17 +5293,6 @@
    "trap_kmh": 111.6
   },
   {
-   "id": 803,
-   "manufacturer": "Husqvarna",
-   "model": "Svartpilen 125 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 124.0,
-   "et_s": 18.541,
-   "trap_kmh": 112.4
-  },
-  {
    "id": 347,
    "manufacturer": "Honda",
    "model": "CB Hornet 160R (2016-2022)",
@@ -5423,6 +5412,17 @@
    "displacement_cc": 219.9,
    "et_s": 18.874,
    "trap_kmh": 111.5
+  },
+  {
+   "id": 803,
+   "manufacturer": "Husqvarna",
+   "model": "Svartpilen 125 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 124.0,
+   "et_s": 18.875,
+   "trap_kmh": 111.1
   },
   {
    "id": 263,

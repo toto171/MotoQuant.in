@@ -92,3 +92,18 @@ Adventure 0.250 → 0.246, cruiser 700 to 1300 0.335 → 0.308, litre 195 hp+
   whose period weights are printed only in magazine panels.
 - Cycle World panels (scale weights and dyno figures for its benchmark rows)
   need a second read in the browser.
+
+## Addendum: second batch (same day)
+
+5 more bikes the first pass never reached take a published kerb weight, read
+twice: Husqvarna Svartpilen 125 and 250, KTM RC 390 ("Gen 3" entry), Benelli
+302R and MV Agusta Superveloce 1000 Serie Oro (135 rows). Held: Thruxton
+1200 R (Cycle World's riding impression prints "dry weight 469 lb" without
+saying it weighed the bike), F4 1000 R (Sport Rider weighed the base F4),
+RC 125 2017 (the only figure is for the 2022 redesign). Headline 0.2043 →
+0.2045 s; mid twins 300 to 500 cc 0.234 → 0.245 s because the 302R is 5.7 kg
+lighter and its only benchmark, an aggregator row, was already 0.4 s slower
+than the sim. Report `reports/acc_final_2026_12_08_kerb_weights_b2.json`,
+surrogate v2.37. Catalog suspects found on the way: the Royal Enfield
+"Scram 450" (2024-2026) is an upcoming 2027 model, and the RC 390 "Gen 3"
+entry is the 2022 bike carried over (duplicate).

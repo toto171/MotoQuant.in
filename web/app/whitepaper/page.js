@@ -110,8 +110,8 @@ const SECTIONS = [
         ['Litre Sport 600–1000 (I4/I3)', '75',  '+0.028 s', '0.161 s'],
         ['Sport Twin 600–1300',          '42',  '−0.001 s', '0.147 s'],
         ['Mid-Twin 500–700',             '6',   '+0.236 s', '0.263 s'],
-        ['Mid-Twin 300–500',             '8',   '+0.062 s', '0.234 s'],
-        ['Single 300–500',               '12',  '+0.108 s', '0.338 s'],
+        ['Mid-Twin 300–500',             '8',   '+0.051 s', '0.245 s'],
+        ['Single 300–500',               '12',  '+0.107 s', '0.337 s'],
         ['Entry 200–300',                '10',  '−0.207 s', '0.379 s'],
         ['Entry 150–200',                '9',   '−0.279 s', '0.503 s'],
         ['Small-cc I4 screamer',         '2',   '−0.167 s', '0.249 s'],
@@ -322,7 +322,7 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                8 December 2026 sweep (reports/acc_final_2026_12_08_kerb_weights.json): 248 benchmarks,
+                8 December 2026 sweep (reports/acc_final_2026_12_08_kerb_weights_b2.json): 248 benchmarks,
                 236 matches, weighted bias +0.007 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">

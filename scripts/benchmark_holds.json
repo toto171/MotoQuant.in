@@ -30,7 +30,7 @@
  },
  "advisory": {
   "bajaj|pulsar ns200|2012": "17.30 s at 130 km/h: the finish-line speed is too high for the time (+4.1 spreads)",
-  "benelli|302r|2017": "15.80 s at 120 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-4.0 spreads); the finish-line speed is too low for the time (-5.0 spreads)",
+  "benelli|302r|2017": "15.80 s at 120 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-4.3 spreads); the finish-line speed is too low for the time (-5.0 spreads)",
   "yamaha|sr400|2014": "16.70 s: the time is quicker than measured bikes of this power-to-weight ratio show (-4.4 spreads)"
  }
 }

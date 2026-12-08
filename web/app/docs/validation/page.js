@@ -54,8 +54,8 @@ const CLUSTERS = [
   { name: 'Cruiser 1300+', bias: '−0.024s', status: 'open', note: 'N=4 · weighted |Δ| 0.285s. Only four matches, so treat it as indicative.' },
   { name: '500–700cc twin', bias: '+0.236s', status: 'open', note: 'N=6 · weighted |Δ| 0.263s. Predicted slow. Only six matches, three of them derived estimates. The V-Strom 650 got 0.09 s slower on its manufacturer\'s gearing (December 2026), which points at its power, mass or drag figures.' },
   { name: '200–300cc entry', bias: '−0.207s', status: 'open', note: 'N=10 · weighted |Δ| 0.379s. Predicted quick on average since these bikes moved to their manufacturers\' real gearing (December 2026); the class retune waits for the rest of the sourced gearing.' },
-  { name: 'Singles 300–500cc', bias: '+0.108s', status: 'open', note: 'N=12 · weighted |Δ| 0.338s (unweighted 0.339s). Five derived estimates that contradict the measured tests are held by the benchmark review.' },
-  { name: '300–500cc twin', bias: '+0.062s', status: 'open', note: 'N=8 · weighted |Δ| 0.234s' },
+  { name: 'Singles 300–500cc', bias: '+0.107s', status: 'open', note: 'N=12 · weighted |Δ| 0.337s (unweighted 0.338s). Five derived estimates that contradict the measured tests are held by the benchmark review.' },
+  { name: '300–500cc twin', bias: '+0.051s', status: 'open', note: 'N=8 · weighted |Δ| 0.245s' },
   { name: '150–200cc entry', bias: '−0.279s', status: 'open', note: 'N=9 · weighted |Δ| 0.503s (unweighted 0.540s). Wide spread against the instrumented Racelogic rows: two tests of the same 155 cc engine differ by 2 s.' },
   { name: 'Small-cc I4 screamers', bias: '−0.167s', status: 'open', note: 'N=2 · weighted |Δ| 0.249s. Two matches. The ZX-25R test states a 60 kg rider; simulated with that rider the bike is 0.5 s quicker than the test.' },
   { name: '2-stroke vintage', bias: '+0.105s', status: 'open', note: 'N=7 · weighted |Δ| 0.320s. Predicted slow on average.' },
@@ -112,7 +112,7 @@ export default function ValidationPage() {
           {[
             { num: '84', label: 'Within ±0.10s' },
             { num: '140', label: 'Within ±0.20s' },
-            { num: '216', label: 'Within ±0.50s' },
+            { num: '215', label: 'Within ±0.50s' },
             { num: '232', label: 'Within ±1.00s' },
           ].map((s, i) => (
             <div key={i} className="card p-4 text-center">

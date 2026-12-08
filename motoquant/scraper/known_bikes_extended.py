@@ -2653,7 +2653,11 @@ HUSQVARNA_SVARTPILEN_250_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 144.0,  # 154 kg kerb - ~10 kg fuel (9.5 L tank)
+        # Kerb weight: Husqvarna Motorcycles, 'SVARTPILEN 250 | 2025' model
+        # page (technical specifications) prints "Weight (without fuel) 154 kg"
+        # plus 9.6 kg of fuel to fill the 13 L tank. Replaces the 144 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 163.6,
         "wheelbase_mm": 1378.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -7713,9 +7717,11 @@ HUSQVARNA_SVARTPILEN_125_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,  # F14/R45 428-pitch shared with KTM 125
         "chain_pitch": "428",
-        "dry_mass_kg": 137.0,  # 152 kg wet kerb − ~15 kg fluids (10L
-        # fuel + 1L oil + coolant) per MCN
-        # weighbridge
+        # Kerb weight: Husqvarna Motorcycles, Svartpilen 125 2024 model page
+        # (technical specifications) prints "Weight (without fuel) 151 kg" plus
+        # 9.6 kg of fuel to fill the 13 L tank. Replaces the 137 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 160.6,
         "wheelbase_mm": 1357.0,  # Husqvarna EU spec sheet — KTM Duke
         # chassis shared, slightly shorter than
         # Vitpilen 125's 1366 mm
@@ -9264,9 +9270,11 @@ KTM_RC_390_GEN3_2024 = spec_from_dict(
         "front_sprocket": 16,  # F16/R45 — same as Gen 2; unchanged
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 158.0,  # 158 kg dry (kerb 172 kg minus ~14 kg
-        # fluids); heavier than Gen 2 (149 kg)
-        # due to new frame + Stylema calipers
+        # Kerb weight: KTM, 2024 KTM RC 390 technical specifications prints
+        # "Weight (without fuel) 158 kg" plus 10.1 kg of fuel to fill the 13.7
+        # L tank. Replaces the 158 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 168.1,
         "wheelbase_mm": 1340.0,  # 1340 mm — KTM Gen 3 spec (shorter
         # than Gen 2's 1365 mm; new frame)
         "front_tire_size": "110/70R17",  # 17" front — unchanged from Gen 2
