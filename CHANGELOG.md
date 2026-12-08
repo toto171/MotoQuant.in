@@ -39,8 +39,9 @@ wheel-dyno power change re-pins them again.
   pin changed; no reference-day simulated time moved.
 - `scripts/sport_rider_tables.json`: Sport Rider's two archive tables as
   printed (376 timed runs; 400 dyno and scale-weight rows), each transcribed
-  twice. Its rear-wheel dyno figures are a median 0.865 of the catalog's
-  rated power against the simulation's 0.909.
+  twice. Against its scale, the 57 catalog bikes built from a maker's claimed
+  dry weight are 13 kg light on average; the 12 that carry a published kerb
+  weight agree within about 1 kg.
 - `scripts/accuracy_tracker.py`, `scripts/gen_accuracy_viz_data.py` and
   `scripts/tune_cluster_knobs.py` score the same way. Write-up:
   `reports/test_conditions_2026_12.md`.

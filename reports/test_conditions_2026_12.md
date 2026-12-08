@@ -27,12 +27,13 @@ Conditions matter, and they were hiding two errors behind each other.
   was mostly Sport Rider's altitude correction, which takes more off a pass
   than thin air puts on a litre bike in this simulation.
 * With the correction applied the same runs trap 2.5 km/h fast. Sport
-  Rider's own dyno says why: its rear-wheel figures are a median 0.87 of the
-  makers' rated power, and the simulation delivers 0.91.
-* On 118 Sport Rider runs simulated with the stated venue, the measured
-  weight and the measured power, trap speed is unbiased (−0.1 %) and its
-  scatter falls from 2.5 % to 1.9 %. The time is then 0.08 s slow with the
-  speed right, which points at the launch.
+  Rider's own scale says why: the catalog bikes built from a maker's claimed
+  dry weight are 13 kg lighter than the bike the magazine weighed.
+* On 135 Sport Rider runs simulated with the stated venue and the measured
+  weight, the simulation is unbiased in time (+0.02 s) and in finish speed
+  (+0.2 %). Adding the magazine's own dyno figure cuts the scatter by a
+  fifth and shows that the bikes Sport Rider tested from 2011 made much
+  less power than their makers' rated figures.
 
 ## What the simulation assumed, and what sources state
 
@@ -166,19 +167,39 @@ generic day these seven replacements move the headline from 0.2173 s to
 Sport Rider's archive is two tables: 376 timed runs and 400 dyno and scale
 rows, 1996 to 2017. Both were transcribed twice, independently, and agree in
 every numeric cell; they are now in `scripts/sport_rider_tables.json` as
-printed. 127 rows pair a run with a dyno figure for a bike in the catalog.
+printed. 147 of the runs are of a bike in the catalog (or of a pinned
+reference bike), and 135 of those have both a scale weight and a dyno
+figure.
 
-* **Rear-wheel power over rated power: median 0.865**, standard deviation
-  0.043. The simulation delivers 0.909 of rated power to the wheel on its
-  reference day. The catalog bikes Sport Rider tested are therefore about
-  5 % strong at the wheel. The page does not state the dyno's correction
-  standard, so the last percent or two of that is uncertain.
-* By maker: Aprilia 0.80 (5 bikes), Honda 0.85, Yamaha 0.86, Suzuki 0.86,
-  Ducati 0.86, Kawasaki 0.89, BMW and Triumph 0.90. Single models stand
-  out: the US-market ZX-10R of 2011 and 2012 at 0.77, the 2009 to 2016
-  YZF-R1 at 0.80 to 0.82.
-* Sport Rider's full-tank weight is 1 to 2 kg above the catalog's kerb
-  weight on average. Weight is not the problem.
+**Weight.** Sport Rider weighed every bike with all fluids and a full tank,
+which is the simulation's definition of the bike's mass.
+
+| Catalog bike's mass comes from | Bikes | Sport Rider's scale minus the simulated bike |
+|---|---|---|
+| a published kerb weight | 12 | +1.1 kg (spread 1.5 kg) |
+| a maker's claimed dry weight plus the importer's fluids | 57 | +13.1 kg (spread 7.7 kg, up to +30 kg) |
+
+A claimed dry weight of that era leaves out the oil, the coolant and the
+battery as well as the fuel, and the importer adds back little more than the
+fuel. The two pinned reference bikes Sport Rider weighed are light in the
+same way: the K5 configuration by 18 kg, the Hayabusa by 12 kg. 276 of the
+534 catalog bikes are built from a dry figure.
+
+**Power.** Sport Rider's dyno figure is a median 0.865 of the maker's rated
+power (127 bikes). The simulation puts 0.909 of rated power through the
+driveline on its reference day and about 0.895 to the wheel after its
+parasitic losses, so the measured figure is a median 0.966 of the
+simulation's. That gap is not by itself an error: a chassis dyno reads what
+reaches its drum, after the tyre's own rolling loss, and the simulation
+charges that loss separately on the road. The differences between bikes are
+the finding:
+
+* By maker: Aprilia 0.80 of rated power (5 bikes), Honda 0.85, Yamaha,
+  Suzuki and Ducati 0.86, Kawasaki 0.89, BMW and Triumph 0.90.
+* Single models: the US-market ZX-10R of 2011 and 2012 at 0.77, the 2009 to
+  2016 YZF-R1 at 0.80 to 0.82.
+* By era: measured power is 0.98 of the simulation's wheel power for bikes
+  tested to 2010 and 0.96 for bikes tested from 2011.
 
 **Does this explain the "Italian rated power is 6 % high" finding?** In
 part. It is an Aprilia finding, not an Italian one: Aprilia's measured
@@ -188,29 +209,39 @@ the dyno figures, which do not depend on the strip.
 
 ### The known-conditions set
 
-118 Sport Rider runs have a catalog bike, a measured wet weight and a
-measured wheel power. Simulated four ways (unweighted):
+The 135 runs, simulated four ways (unweighted; finish speed read as a
+strip's 66 ft average throughout):
 
 | Simulated with | Time error | Time bias | Time scatter | Trap bias | Trap scatter |
 |---|---|---|---|---|---|
-| Generic day, catalog data | 0.222 s | +0.046 s | 0.266 s | +1.48 % | 2.53 % |
-| + stated venue and correction | 0.187 s | −0.036 s | | | |
-| + measured wet weight | 0.186 s | +0.006 s | | | |
-| + measured wheel power | 0.180 s | +0.079 s | 0.195 s | −0.10 % | 1.87 % |
+| Generic day, catalog data | 0.225 s | +0.056 s | 0.266 s | +0.72 % | 2.54 % |
+| + stated venue and correction | 0.187 s | −0.026 s | 0.230 s | +1.10 % | 2.41 % |
+| + measured wet weight | 0.189 s | +0.016 s | 0.233 s | +0.22 % | 2.39 % |
+| + measured wheel power | 0.180 s | +0.083 s | 0.194 s | −0.85 % | 1.80 % |
 
-With everything known, finish speed is unbiased. The power-to-speed physics
-(drag, driveline, mass) is right on average. What is left in the time is
-+0.08 s, and it sits in the 2,000 ft rows (+0.12 s over 84 runs; the later
-rows are −0.02 s over 34). A time bias with no speed bias points at the
-launch: the first 60 ft, where altitude barely matters and the correction
-factor still takes its 2.3 %. A test rider lighter than the assumed 75 kg
-would also close it (10 kg is worth 0.095 s), but would push the finish
-speed 0.7 % high, so the two can be told apart once more runs are bound.
+Reading down the table:
 
-So the order for the retune is: wheel power first (the catalog's rated
-figures are about 5 % strong against measured ones), then the launch
-constant, each fitted on runs whose conditions are known, and only then the
-class parameters.
+1. The stated venue takes out most of the time error and leaves the bikes
+   1.1 % fast at the finish.
+2. The measured weight takes out that speed error. With venue and weight
+   known, and the catalog's own power, the simulation is unbiased in both
+   time and speed. What remains is scatter from bike to bike.
+3. The measured power cuts that scatter by a fifth. It also leaves the
+   simulation 0.08 s slow and 0.85 % low at the finish. By era: +0.12 s and
+   −1.1 % for the 97 runs made at 2,000 ft, −0.01 s and −0.2 % for the 38
+   later ones.
+
+The last residual has three candidate causes that this data cannot
+separate. A test rider 10 kg lighter than the assumed 75 kg is worth
+0.095 s and 0.7 %, which is all of it. The tyre loss inside a dyno figure
+is worth part of the speed. A launch that is slightly too slow would show
+in time and not in speed. It is not evidence for changing the launch
+constant on its own.
+
+So the order for the retune is: measured weights into the catalog first
+(57 bikes directly, and the dry-weight rule behind 276), then each test
+bike's measured power as a condition of its row, and only then the class
+parameters, fitted on runs whose conditions are known.
 
 ## What is still open
 
