@@ -22,7 +22,10 @@ The measurement is exactly the published sweep: every catalog bike in
 rollout and first-motion runs), bound and weighted by
 ``phys_weighted_sweep.scored_deltas`` (epoch binding, source weights
 instrumented 1.0 / magazine 0.7 / aggregator 0.5 / forum 0.3 / derived 0.1),
-grouped by ``sweep_with_clusters.cluster_for``. It reads the specs, not
+grouped by ``sweep_with_clusters.cluster_for``. A row whose source states its
+test conditions (``scripts/benchmark_conditions.json``) is scored on the run
+made under them; ``generic_day`` in the baseline holds the same rows scored
+on the generic day, so the cost of ignoring stated conditions stays visible. It reads the specs, not
 ``motoquant.db``. With the Rust core built (``make native``) a full
 measurement takes ~10 s; the Python reference gives identical numbers in
 ~5 min.
@@ -61,11 +64,15 @@ HISTORY_PATH = _REPO_ROOT / "reports" / "accuracy" / "history.jsonl"
 #: Bump when the measurement itself changes (binding rules, source weights,
 #: timing convention, statistics). A version change makes ``check`` ask for
 #: an update instead of comparing numbers that do not mean the same thing.
-METRIC_VERSION = 1
+#: 2 (2026-12): rows whose source states its test conditions are simulated
+#: under them, and a strip-timed row's trap is the sim's last-66-ft average.
+METRIC_VERSION = 2
 METRIC = (
     "weighted mean |sim ET - published ET| (s) over every catalog bike bound "
     "to a published standing quarter-mile, epoch binding and source weights "
-    "(scripts/phys_weighted_sweep.py), each row timed under its own convention"
+    "(scripts/phys_weighted_sweep.py), each row timed under its own convention "
+    "and simulated under the test conditions its source states "
+    "(scripts/benchmark_conditions.json; the generic day otherwise)"
 )
 
 # ── Regression tolerances ──────────────────────────────────────────────────
@@ -99,9 +106,12 @@ def _wstats(items):
     }
 
 
-def summarize(scored, n_swept, n_failed, references, engine):
+def summarize(scored, n_swept, n_failed, references, engine, scored_generic=None):
     """Turn ``phys_weighted_sweep.scored_deltas`` rows into the tracked
-    summary (pure function; the unit tests drive it with synthetic rows)."""
+    summary (pure function; the unit tests drive it with synthetic rows).
+    ``scored_generic`` is the same sweep scored on the generic day; when
+    given, its overall figures are kept under ``generic_day`` for
+    comparison (they are reported, not gated)."""
     from scripts.gen_accuracy_viz_data import CLUSTER_LABELS
 
     by_cluster: dict = {}
@@ -125,10 +135,11 @@ def summarize(scored, n_swept, n_failed, references, engine):
     overall["within_0_10"] = sum(1 for s in scored if abs(s["delta_s"]) <= 0.10)
     overall["within_0_20"] = sum(1 for s in scored if abs(s["delta_s"]) <= 0.20)
     overall["n_timing_fallback"] = sum(1 for s in scored if s.get("fell_back"))
+    overall["n_stated_conditions"] = sum(1 for s in scored if s.get("conditions"))
     clusters = {}
     for cl in sorted(by_cluster):
         clusters[cl] = {"label": CLUSTER_LABELS.get(cl, cl), **block(by_cluster[cl])}
-    return {
+    out = {
         "metric": METRIC,
         "metric_version": METRIC_VERSION,
         "engine": engine,
@@ -138,6 +149,9 @@ def summarize(scored, n_swept, n_failed, references, engine):
         "overall": overall,
         "clusters": clusters,
     }
+    if scored_generic is not None:
+        out["generic_day"] = block(scored_generic)
+    return out
 
 
 def measure(specs=None, require_native=False):
@@ -145,7 +159,12 @@ def measure(specs=None, require_native=False):
     from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
     from motoquant.engine_select import engine_class, make_engine
     from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
-    from scripts.phys_weighted_sweep import HEADLINE_RULES, scored_deltas, sweep_bike
+    from scripts.phys_weighted_sweep import (
+        CONDITIONS_GENERIC,
+        HEADLINE_RULES,
+        scored_deltas,
+        sweep_bike,
+    )
 
     engine = engine_class().__name__
     if require_native and engine != "NativeEngine":
@@ -165,7 +184,8 @@ def measure(specs=None, require_native=False):
         r = make_engine(fn()).run(use_adaptive_dt=False, max_time=26.0)
         refs[label] = round(float(r.time_quarter), 4)
     scored = scored_deltas(rows, HEADLINE_RULES)
-    return summarize(scored, len(rows), n_failed, refs, engine)
+    generic = scored_deltas(rows, HEADLINE_RULES, conditions=CONDITIONS_GENERIC)
+    return summarize(scored, len(rows), n_failed, refs, engine, generic)
 
 
 # ── Comparison ─────────────────────────────────────────────────────────────
@@ -215,7 +235,12 @@ def compare(base, cur):
     for key in ("w_mean_abs", "w_bias", "n", "w_sum", "trap_w_mean_abs_kmh"):
         if _differs(bo.get(key), co.get(key)):
             changes.append(f"overall {key}: {bo.get(key)} -> {co.get(key)}")
-    for key in ("within_0_10", "within_0_20", "n_timing_fallback"):
+    for key in (
+        "within_0_10",
+        "within_0_20",
+        "n_timing_fallback",
+        "n_stated_conditions",
+    ):
         if bo.get(key) != co.get(key):
             changes.append(f"overall {key}: {bo.get(key)} -> {co.get(key)}")
     for key in ("n_bikes_swept", "n_sim_failures"):

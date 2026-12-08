@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '248 published tests (237 matched). Weighted bias +0.001s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
+  description: '248 published tests (237 matched). Weighted bias −0.026s, weighted mean absolute error 0.21s, top-10 mean error ±0.011s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '248 published tests (237 matched). Weighted bias +0.001s, weighted mean absolute error 0.22s, top-10 mean error ±0.012s, and where small bikes still miss.',
+      '248 published tests (237 matched). Weighted bias −0.026s, weighted mean absolute error 0.21s, top-10 mean error ±0.011s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -27,40 +27,40 @@ export const metadata = {
   ],
 };
 
-// Top-10 cleanest validated runs, 7 December 2026 sweep
+// Top-10 cleanest validated runs, 8 December 2026 sweep
 // (web/app/validation/accuracy_data.json: the 10 smallest |Δ| among
-// non-derived benchmarks, mean ±0.012s; the same rows as the landing page).
+// non-derived benchmarks, mean ±0.011s; the same rows as the landing page).
 const TOP10 = [
-  { rank: 1,  name: 'Yamaha FZ6 Fazer',          year: 2004, cc: '600 cc',  target: 11.53, sim: 11.5363, delta:  0.006, source: 'Cycle World 2004' },
-  { rank: 2,  name: 'Kawasaki Z900',             year: 2020, cc: '948 cc',  target: 10.95, sim: 10.9573, delta:  0.007, source: 'Cycle World 2017' },
-  { rank: 3,  name: 'Harley-Davidson Sportster S', year: 2021, cc: '1252 cc', target: 11.10, sim: 11.1101, delta:  0.010, source: 'HDForums (owner timeslip)' },
-  { rank: 4,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target: 9.91,  sim: 9.9221, delta:  0.012, source: 'Motorcycle Consumer News 2012' },
-  { rank: 5,  name: 'KTM 1290 Super Duke R',     year: 2022, cc: '1301 cc', target: 10.15, sim: 10.1379, delta: -0.012, source: 'Cycle World 2022' },
-  { rank: 6,  name: 'Ducati Streetfighter V4S',  year: 2024, cc: '1103 cc', target: 10.20, sim: 10.1867, delta: -0.013, source: 'MotoStatz (Dragy)' },
-  { rank: 7,  name: 'Bajaj Pulsar NS200',        year: 2012, cc: '199 cc',  target: 17.30, sim: 17.2855, delta: -0.015, source: 'Otomotif (Racelogic)' },
-  { rank: 8,  name: 'Honda CBR1100XX Blackbird', year: 1997, cc: '1137 cc', target: 10.27, sim: 10.2846, delta:  0.015, source: 'Cycle World 1997' },
-  { rank: 9,  name: 'Kawasaki ZX-9R Ninja',      year: 1994, cc: '899 cc',  target: 10.65, sim: 10.6345, delta: -0.015, source: 'Cycle World, May 1994' },
-  { rank: 10, name: 'Yamaha XSR700',            year: 2018, cc: '689 cc',  target: 12.22, sim: 12.2041, delta: -0.016, source: 'MotoStatz 2022 (Dragy)' },
+  { rank: 1,  name: 'Kawasaki Z900',             year: 2020, cc: '948 cc',  target: 10.95, sim: 10.9573, delta:  0.007, source: 'Cycle World 2017' },
+  { rank: 2,  name: 'Suzuki GSX-R750',           year: 2005, cc: '749 cc',  target: 10.39, sim: 10.3827, delta: -0.007, source: 'Cycle World, July 2004' },
+  { rank: 3,  name: 'Kawasaki Ninja ZX-10R',     year: 2008, cc: '998 cc',  target: 9.93,  sim: 9.9393, delta:  0.009, source: 'Sport Rider 2008' },
+  { rank: 4,  name: 'Harley-Davidson Sportster S', year: 2021, cc: '1252 cc', target: 11.10, sim: 11.1101, delta:  0.010, source: 'HDForums (owner timeslip)' },
+  { rank: 5,  name: 'Aprilia Tuono V4 1100',     year: 2021, cc: '1077 cc', target: 10.30, sim: 10.3110, delta:  0.011, source: 'Sport Rider 2016' },
+  { rank: 6,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target: 9.91,  sim: 9.9221, delta:  0.012, source: 'Motorcycle Consumer News 2012' },
+  { rank: 7,  name: 'KTM 1290 Super Duke R',     year: 2022, cc: '1301 cc', target: 10.15, sim: 10.1379, delta: -0.012, source: 'Cycle World 2022' },
+  { rank: 8,  name: 'Ducati Streetfighter V4S',  year: 2024, cc: '1103 cc', target: 10.20, sim: 10.1867, delta: -0.013, source: 'MotoStatz (Dragy)' },
+  { rank: 9,  name: 'Suzuki GSX-R 600',          year: 2006, cc: '599 cc',  target: 10.64, sim: 10.6554, delta:  0.014, source: 'Sport Rider 2006' },
+  { rank: 10, name: 'Bajaj Pulsar NS200',        year: 2012, cc: '199 cc',  target: 17.30, sim: 17.2855, delta: -0.015, source: 'Otomotif (Racelogic)' },
 ];
 
-// Per-cluster weighted bias and weighted |Δ|, 7 December 2026 sweep
+// Per-cluster weighted bias and weighted |Δ|, 8 December 2026 sweep
 // (reports/accuracy/baseline.json, clusters; classes as split on 1 December
 // 2026). N is the number of matches.
 // Badge rule: "Closed" = weighted |bias| ≤ 0.05s AND weighted |Δ| ≤ 0.30s.
 const CLUSTERS = [
-  { name: '600–1000cc sport (I4/triple)', bias: '+0.025s', status: 'closed', note: 'N=75 · weighted |Δ| 0.176s. The largest cluster. Sport Rider\'s 2004 to 2009 litre-bike runs are about 0.25 s quicker than the simulation; its 2012 runs of the same models are 0.35 to 0.7 s slower than its own earlier ones.' },
-  { name: 'Sport twins 600–1300cc', bias: '−0.037s', status: 'closed', note: 'N=42 · weighted |Δ| 0.185s' },
-  { name: 'Litre sport ≥195 hp', bias: '+0.015s', status: 'closed', note: 'N=28 · weighted |Δ| 0.133s. The tightest of the large clusters.' },
-  { name: 'Cruiser 1300+', bias: '+0.016s', status: 'open', note: 'N=4 · weighted |Δ| 0.246s. Only four matches, so treat it as indicative.' },
+  { name: '600–1000cc sport (I4/triple)', bias: '−0.029s', status: 'closed', note: 'N=75 · weighted |Δ| 0.152s. The largest cluster, and the one where test conditions matter most: Sport Rider ran its tests 2,000 ft up and corrected them to sea level until 2010, then moved to lower tracks and stopped correcting. Simulated the same way, its 39 earlier rows miss by 0.17 s instead of 0.20 s and are no longer slow on average.' },
+  { name: 'Sport twins 600–1300cc', bias: '−0.057s', status: 'open', note: 'N=42 · weighted |Δ| 0.185s. Predicted slightly quick once the Sport Rider rows are simulated under their stated conditions.' },
+  { name: 'Litre sport ≥195 hp', bias: '+0.013s', status: 'closed', note: 'N=28 · weighted |Δ| 0.133s. The tightest of the large clusters.' },
+  { name: 'Cruiser 1300+', bias: '−0.013s', status: 'open', note: 'N=4 · weighted |Δ| 0.274s. Only four matches, so treat it as indicative.' },
   { name: '500–700cc twin', bias: '+0.237s', status: 'open', note: 'N=6 · weighted |Δ| 0.263s. Predicted slow. Only six matches, three of them derived estimates. The V-Strom 650 got 0.09 s slower on its manufacturer\'s gearing (December 2026), which points at its power, mass or drag figures.' },
-  { name: '200–300cc entry', bias: '−0.187s', status: 'open', note: 'N=10 · weighted |Δ| 0.388s. Predicted quick on average since these bikes moved to their manufacturers\' real gearing (December 2026); the class retune waits for the rest of the sourced gearing.' },
+  { name: '200–300cc entry', bias: '−0.217s', status: 'open', note: 'N=10 · weighted |Δ| 0.389s. Predicted quick on average since these bikes moved to their manufacturers\' real gearing (December 2026); the class retune waits for the rest of the sourced gearing.' },
   { name: 'Singles 300–500cc', bias: '+0.082s', status: 'open', note: 'N=12 · weighted |Δ| 0.310s (unweighted 0.318s). Five derived estimates that contradict the measured tests are held by the benchmark review.' },
   { name: '300–500cc twin', bias: '+0.058s', status: 'open', note: 'N=8 · weighted |Δ| 0.241s' },
   { name: '150–200cc entry', bias: '−0.279s', status: 'open', note: 'N=9 · weighted |Δ| 0.503s (unweighted 0.540s). Wide spread against the instrumented Racelogic rows: two tests of the same 155 cc engine differ by 2 s.' },
-  { name: 'Small-cc I4 screamers', bias: '−0.029s', status: 'open', note: 'N=2 · weighted |Δ| 0.111s. Two matches are too few to call this cluster closed.' },
+  { name: 'Small-cc I4 screamers', bias: '−0.152s', status: 'open', note: 'N=2 · weighted |Δ| 0.234s. Two matches. The ZX-25R test states a 60 kg rider; simulated with that rider the bike is 0.5 s quicker than the test.' },
   { name: '2-stroke vintage', bias: '+0.120s', status: 'open', note: 'N=8 · weighted |Δ| 0.331s. Predicted slow on average.' },
   { name: 'Adventure 700cc+', bias: '−0.132s', status: 'open', note: 'N=10 · weighted |Δ| 0.250s. Predicted quick. Three owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and three estimates, are held by the benchmark review; a fourth timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
-  { name: 'Big-bore road 1100cc+', bias: '+0.225s', status: 'open', note: 'N=9 · weighted |Δ| 0.227s. Predicted slow (B-King, Bandit 1250, CB1100). Split out of “Other”.' },
+  { name: 'Big-bore road 1100cc+', bias: '+0.220s', status: 'open', note: 'N=9 · weighted |Δ| 0.222s. Predicted slow (B-King, Bandit 1250, CB1100). Split out of “Other”.' },
   { name: 'Cruiser 700–1300cc', bias: '−0.020s', status: 'open', note: 'N=9 · weighted |Δ| 0.335s. Split out of “Other”.' },
   { name: 'Touring', bias: '+0.038s', status: 'open', note: 'N=4 · weighted |Δ| 0.186s. Only four matches, so treat it as indicative.' },
   { name: 'Commuter under 150cc', bias: '−1.055s', status: 'open', note: 'N=1 · one owner timeslip (Grom), so not a measurement of the class.' },
@@ -73,8 +73,8 @@ export default function ValidationPage() {
         <p className="eyebrow mb-2">Accuracy</p>
         <h1 className="font-display font-bold text-3xl md:text-4xl text-white mb-4 tracking-tight">Benchmark results, December 2026</h1>
         <p className="text-white/70 text-base leading-relaxed mb-5">
-          Results of the 7 December 2026 sweep against 248 published tests, weighted by source quality
-          (238 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
+          Results of the 8 December 2026 sweep against 248 published tests, weighted by source quality
+          (237 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
           comparison is made.
         </p>
         <p className="rounded-xl border border-accent/25 bg-accent/5 px-4 py-3 text-base leading-relaxed text-white/85">
@@ -97,10 +97,10 @@ export default function ValidationPage() {
         <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (237 matched benchmarks)</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           {[
-            { num: '0.22s', label: 'Weighted |Δ|' },
-            { num: '0.172s', label: 'Median |Δ|' },
-            { num: '+0.001s', label: 'Weighted bias (sim − real)' },
-            { num: '±0.012s', label: 'Top-10 mean error' },
+            { num: '0.21s', label: 'Weighted |Δ|' },
+            { num: '0.163s', label: 'Median |Δ|' },
+            { num: '−0.026s', label: 'Weighted bias (sim − real)' },
+            { num: '±0.011s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
               <div className="font-display font-bold text-xl text-brand-orange tabular-nums">{s.num}</div>
@@ -110,8 +110,8 @@ export default function ValidationPage() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { num: '80', label: 'Within ±0.10s' },
-            { num: '132', label: 'Within ±0.20s' },
+            { num: '81', label: 'Within ±0.10s' },
+            { num: '138', label: 'Within ±0.20s' },
             { num: '214', label: 'Within ±0.50s' },
             { num: '233', label: 'Within ±1.00s' },
           ].map((s, i) => (
@@ -164,7 +164,7 @@ export default function ValidationPage() {
       <section className="mb-14">
         <h2 className="font-display font-bold text-2xl text-white mb-4">Top 10 most accurate bikes</h2>
         <p className="text-white/60 text-sm mb-6">
-          The 10 smallest errors among published (non-derived) benchmarks: top-10 mean absolute error ±0.012s.
+          The 10 smallest errors among published (non-derived) benchmarks: top-10 mean absolute error ±0.011s.
           Sources: Cycle World, Sport Rider, MotoStatz and motorcyclespecs.com. Conditions: race fuel,
           professional rider, ideal strip.
         </p>
@@ -217,7 +217,7 @@ export default function ValidationPage() {
           16-cluster taxonomy that splits twins, singles and small four-cylinder bikes out of plain
           displacement buckets. A cluster is marked <span className="text-brand-accent">Closed</span> only when its
           weighted bias is inside ±0.05s <em>and</em> its weighted |Δ| is inside 0.30s, so a centred cluster that
-          still scatters widely stays <span className="text-brand-amber">Open</span>. Four clusters are closed. The
+          still scatters widely stays <span className="text-brand-amber">Open</span>. Two clusters are closed. The
           small-bike, single and two-stroke clusters are open, with biases of up to a quarter of a second in
           either direction; the known causes are listed under Known limitations below. The old “Other” bucket was
           split by bike type in December 2026: its adventure bikes run about half a second quick and its heavy road
@@ -259,10 +259,17 @@ export default function ValidationPage() {
             an ideal strip unless noted otherwise.
           </p>
           <p>
-            <strong className="text-white">Simulation conditions:</strong> Every benchmark is simulated at sea level
-            (1013.25 hPa), 25 °C and 50 % relative humidity, the conditions the three reference bikes are pinned at.
-            Most magazine tests correct to standard conditions or do not state them. Bikes use their stock
-            configuration from the seeded database, with no per-bike tuning of Cd or μ.
+            <strong className="text-white">Simulation conditions:</strong> Where a source says how its test was run,
+            the benchmark is simulated that way. That covers 58 of the 237 matches so far. Sport Rider tested at a
+            2,000 ft track until 2010 and printed its passes corrected to sea level with the NHRA altitude factors,
+            so those bikes are simulated at 2,000 ft and the result is multiplied by the same factors; from 2011 it
+            ran at lower tracks and printed the pass as run. Cycle World did the same from a 2,600 ft site between
+            2008 and 2011. Three Indonesian tests state the tester&apos;s weight. A speed printed by a drag strip is
+            the average over the last 66 ft, and the simulation is read the same way. Every other benchmark is
+            simulated on one generic day: sea level (1013.25 hPa), 25 °C, 50 % humidity, no wind, a 75 kg rider and a
+            full tank, the conditions the three reference bikes are pinned at. Scored on that generic day throughout,
+            the same 237 matches miss by 0.216 s instead of 0.209 s. Bikes use their stock configuration from the
+            seeded database, with no per-bike tuning of Cd or μ.
           </p>
           <p>
             <strong className="text-white">Matching:</strong> Benchmarks are matched to bikes with a word-boundary

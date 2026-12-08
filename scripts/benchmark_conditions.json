@@ -1,0 +1,593 @@
+{
+ "about": "Test conditions that a benchmark's source states, by row of scripts/validation_sweep.BENCHMARKS. 'profiles' are conditions a publication states for its tests of a period; 'rows' name the profile a row falls under and anything its own test states. scripts/benchmark_conditions.py applies them: the bike is simulated under 'set', and the result is multiplied by 'published_correction' (the factors the publisher applied to its own run) before it is compared with the printed figure. Each entry rests on the quoted passages; 'reads' counts independent reads of the passage (2 before a value lands, except where 'role' says the passage only dates a period). A row that is not listed keeps the generic day: sea level, 25 C, 50 % humidity, no wind, a 75 kg rider in gear and a full tank. tests/test_benchmark_conditions.py checks the file.",
+ "read": "2026-12-08",
+ "set_keys": "altitude_m, ambient_temp_c, relative_humidity_pct, barometric_pressure_hpa, track_temp_c, track_surface, wind_speed_ms, wind_direction_deg, rider_mass_kg (in gear), rider_body_mass_kg (gear is added), fuel_fraction (share of a full tank)",
+ "profiles": {
+  "sport-rider-hpcc": {
+   "title": "Sport Rider at the Honda Proving Center of California (issues to 2010)",
+   "states": "Test bikes were run at a 2,000 ft track and the pass was converted to sea level with the NHRA altitude factors: time x 0.9770, speed x 1.0241. No weather correction is mentioned.",
+   "set": {
+    "altitude_m": 609.6
+   },
+   "published_correction": {
+    "et_factor": 0.977,
+    "speed_factor": 1.0241
+   },
+   "period": "Sport Rider issues up to and including 2010. The column gives no dates; the track closed in 2010, and Sport Rider's own results change at that point (litre bikes ran 9.6-9.9 s to the June 2010 issue and 10.1-10.5 s from July 2011 with the same measured horsepower).",
+   "evidence": [
+    {
+     "source": "Sport Rider, Ask the Geek, 'Dragstrip Time and Fuel Tanks' (Andrew Trevitt)",
+     "url": "https://www.cycleworld.com/sport-rider/dragstrip-time-and-fuel-tanks-ask-geek/",
+     "quotes": [
+      "the Honda Proving Center of California, where we used to run our test bikes, is at an altitude of 2000 feet",
+      "We have always used NHRA correction factors when running bikes at altitude;",
+      "these convert quarter-mile time and speed to reflect what the pass would have been at sea level",
+      "The NHRA correction factors were (at the time) .9770 for ET and 1.0241 for speed",
+      "HPCC is now closed"
+     ],
+     "reads": 2
+    },
+    {
+     "source": "Wikipedia, Honda Proving Center of California",
+     "url": "https://en.wikipedia.org/wiki/Honda_Proving_Center_of_California",
+     "quotes": [
+      "closed the HPCC in 2010"
+     ],
+     "reads": 1,
+     "role": "dates the end of the period only"
+    }
+   ]
+  },
+  "sport-rider-fontana-buttonwillow": {
+   "title": "Sport Rider at Fontana or Buttonwillow (issues from 2011)",
+   "states": "Tests were run at Auto Club Speedway in Fontana (1,200 ft) or at Buttonwillow Raceway (almost at sea level). NHRA does not correct below 1,300 ft, so the printed figures are as run.",
+   "set": {
+    "altitude_m": 182.9
+   },
+   "altitude_note": "The source does not say which of the two venues a test used. 182.9 m is the midpoint of 1,200 ft (365.8 m) and sea level; the choice moves a litre bike's time by about 0.03 s either way.",
+   "period": "Sport Rider issues from 2011.",
+   "evidence": [
+    {
+     "source": "Sport Rider, Ask the Geek, 'Dragstrip Time and Fuel Tanks' (Andrew Trevitt)",
+     "url": "https://www.cycleworld.com/sport-rider/dragstrip-time-and-fuel-tanks-ask-geek/",
+     "quotes": [
+      "Lately we’ve been testing at either Auto Club Speedway in Fontana or at Buttonwillow Raceway",
+      "Fontana is at 1200 feet of elevation",
+      "Buttonwillow is almost at sea level (even though it’s in the middle of the desert)",
+      "the NHRA does not correct for tracks below 1300 feet"
+     ],
+     "reads": 2
+    }
+   ]
+  },
+  "cycle-world-high-desert": {
+   "title": "Cycle World at its 2,600 ft test site (2008-2011)",
+   "states": "Cycle World's own quarter-mile runs were made at a high-desert site 2,600 ft up, on an untreated surface, and printed corrected to sea level. The one conversion it prints (a 1,300 ft pass, 9.40 s / 154.22 mph to 9.269 s / 156.42 mph) is the NHRA altitude table, which gives 0.9692 and 1.0325 at 2,600 ft.",
+   "set": {
+    "altitude_m": 792.5
+   },
+   "published_correction": {
+    "et_factor": 0.9692,
+    "speed_factor": 1.0325
+   },
+   "period": "Cycle World's own strip tests from March 2008 to May 2011, the span the statements cover. Passes at a press launch or by a hired drag racer on a prepared strip are not covered.",
+   "evidence": [
+    {
+     "source": "Cycle World, March 2008, 'Kawasaki ZX-14 vs. Suzuki Hayabusa'",
+     "url": "https://issues.cycleworld.com/article/2008/3/1/kawasaki-zx-14-vs-suzuki-hayabusa",
+     "quotes": [
+      "we put the power to the pavement at our high-desert test site.",
+      "nailing down a (corrected-to-sea-level) 9.79-second E.T."
+     ],
+     "reads": 2
+    },
+    {
+     "source": "Cycle World, December 2008, 'Max Muscle'",
+     "url": "https://issues.cycleworld.com/article/2008/12/1/max-muscle",
+     "quotes": [
+      "a corrected-for-altitude 10.26-second run-on our usual untreated test surface"
+     ],
+     "reads": 2
+    },
+    {
+     "source": "Cycle World, May 2011, 'Kryptonite Express'",
+     "url": "https://issues.cycleworld.com/article/2011/5/1/kryptonite-express",
+     "quotes": [
+      "we at CW do use one, however, because of the 2600-foot elevation at our test site.",
+      "Gadson squeezed off his quickest pass of the day, a 9.40sec./154.22-mph run.",
+      "Corrected for SRP's 1300-foot altitude, that run equates to 9.269 sec. at 156.42 mph."
+     ],
+     "reads": 2
+    }
+   ]
+  },
+  "cycle-world-california-speedway": {
+   "title": "Cycle World at the California Speedway dragstrip, Fontana (2002)",
+   "states": "The comparison's dragstrip runs were made at the California Speedway strip in Fontana, about 1,121 ft up. That is below the 1,200 ft where the NHRA altitude table starts, so no factor applies whichever policy Cycle World followed that year. The article also reports severe gusting wind; it gives no speed or direction, so wind is not set.",
+   "set": {
+    "altitude_m": 341.7
+   },
+   "period": "The Cycle World tests that name this strip.",
+   "evidence": [
+    {
+     "source": "Cycle World, June 2002, 'Show of Force' (Honda CBR954RR, Suzuki GSX-R1000, Yamaha YZF-R1; Don Canet)",
+     "url": "https://issues.cycleworld.com/article/2002/6/1/show-of-force",
+     "quotes": [
+      "dragstrip testing at California Speedway",
+      "Severe gusting wind",
+      "identical 10.32-second ETs"
+     ],
+     "reads": 2
+    },
+    {
+     "source": "Sport Rider, Ask the Geek, 'Dragstrip Time and Fuel Tanks' (Andrew Trevitt)",
+     "url": "https://www.cycleworld.com/sport-rider/dragstrip-time-and-fuel-tanks-ask-geek/",
+     "quotes": [
+      "Fontana is at 1200 feet of elevation"
+     ],
+     "reads": 2
+    },
+    {
+     "source": "Cycle World, March 2002, 'Power to the Pavement'",
+     "url": "https://issues.cycleworld.com/article/2002/3/1/power-to-the-pavement",
+     "quotes": [
+      "California Motor Speedway in Fontana is mammoth, covering 529 acres and residing 1121 feet above sea level."
+     ],
+     "reads": 1,
+     "role": "gives the surveyed figure; the venue's altitude is confirmed to within 80 ft by the Sport Rider passage"
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2007,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/07"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2009,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/09"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2003,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/03, 12/03"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2001,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/01, 12/01"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2004,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/04, 10/04"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2011,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 7/11"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year": 2009,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/09"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1000RR",
+   "year": 2008,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/08"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2004,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/04"
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "1299 Panigale",
+   "year": 2015,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/15"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2004,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/04"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2009,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/09"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-9R",
+   "year": 2000,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 4/00, 8/00"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "TL1000R",
+   "year": 1998,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 12/98, 6/00, 10/00"
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV4 1000",
+   "year": 2009,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/10"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-S1000",
+   "year": 2022,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 1/16"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-S1000GT",
+   "year": 2022,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 1/16"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2006,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/06"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 600RR",
+   "year": 2007,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 5/07"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2007,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 5/07"
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "Tuono V4 1100",
+   "year": 2021,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 7/16"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S)",
+   "year": 2011,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/11"
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "848 EVO",
+   "year": 2011,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 1/11"
+  },
+  {
+   "manufacturer": "MV Agusta",
+   "model": "F4 1000 R",
+   "year": 2010,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 9/10"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2002,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/02"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR929RR Fireblade",
+   "year": 2000,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/00, 8/00, 12/01"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR900RR",
+   "year": 1998,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/98"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2006,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/06"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ1 Fazer",
+   "year": 2007,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 9/07"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year": 2008,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/08"
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV Mille",
+   "year": 2002,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 10/02"
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "Tuono 1000 R",
+   "year": 2007,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 9/07"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VTR1000 SP2",
+   "year": 2005,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/05"
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "999",
+   "year": 2003,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 4/03, 10/03"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year": 2003,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/03"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2008,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/08"
+  },
+  {
+   "manufacturer": "Buell",
+   "model": "1125R",
+   "year": 2008,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 9/08"
+  },
+  {
+   "manufacturer": "MV Agusta",
+   "model": "F3 800",
+   "year": 2014,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 5/14"
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "1190 RC8 R",
+   "year": 2010,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 5/10"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ6",
+   "year": 2004,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 12/04"
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "959 Panigale",
+   "year": 2016,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 3/17"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSF1250 Bandit",
+   "year": 2007,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/07"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2005,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 4/05"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2008,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/08"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-S750",
+   "year": 2015,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 11/15"
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Daytona 955i",
+   "year": 2002,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 2/02"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-7R",
+   "year": 2000,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/00"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2008,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/08"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VTR1000 SP2 (RC51)",
+   "year": 2002,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 10/02"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR300R",
+   "year": 2015,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/15"
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 1000",
+   "year": 2011,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 4/11, 8/11"
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Speed Triple 1050",
+   "year": 2005,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 12/05"
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Hayabusa",
+   "year": 2008,
+   "profile": "cycle-world-high-desert",
+   "test": "Cycle World 3/08"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "VMAX 1700",
+   "year": 2009,
+   "profile": "cycle-world-high-desert",
+   "test": "Cycle World 12/08"
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR954RR Fireblade",
+   "year": 2002,
+   "profile": "cycle-world-california-speedway",
+   "test": "Cycle World 6/02"
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R25",
+   "year": 2015,
+   "profile": null,
+   "test": "Otomotifnet, 2014 test ride",
+   "set": {
+    "rider_body_mass_kg": 65.0
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Test Ride Yamaha R25, Ini Hasil Lengkap Pengetesannya'",
+     "url": "https://otomotifnet.gridoto.com/read/231043249/test-ride-yamaha-r25-ini-hasil-lengkap-pengetesannya",
+     "quotes": [
+      "Dites oleh tester berpostur 173 cm 65 kg pakai Racelogic"
+     ],
+     "reads": 2,
+     "note": "The article does not say whether the 65 kg includes riding gear; it is taken as body weight."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "MT-25",
+   "year": 2015,
+   "profile": null,
+   "test": "Otomotifnet, 2015 test ride",
+   "set": {
+    "rider_body_mass_kg": 63.0
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Test Ride Yamaha MT-25, Impresi dan Data Lengkap Pengetesannya'",
+     "url": "https://otomotifnet.gridoto.com/read/231043139/test-ride-yamaha-mt-25-impresi-dan-data-lengkap-pengetesannya",
+     "quotes": [
+      "Tester OTOMOTIF yang punya tinggi 173 cm dan berat 63 km"
+     ],
+     "reads": 2,
+     "note": "'63 km' is the article's misprint for 63 kg. Gear is not mentioned; taken as body weight."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-25R",
+   "year": 2020,
+   "profile": null,
+   "test": "Otomotifnet, 2020 test ride",
+   "set": {
+    "rider_body_mass_kg": 60.0
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Test Ride Lengkap Kawasaki Ninja ZX-25R'",
+     "url": "https://otomotifnet.gridoto.com/read/232302520/test-ride-lengkap-kawasaki-ninja-zx-25r-sensasi-mengendarai-51-ps?page=all",
+     "quotes": [
+      "pengendara 60 kg",
+      "berpostur 170 cm"
+     ],
+     "reads": 2,
+     "note": "Gear is not mentioned; taken as body weight."
+    }
+   ]
+  }
+ ]
+}

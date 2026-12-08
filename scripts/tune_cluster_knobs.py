@@ -14,7 +14,10 @@ selects the rule set. Simulations use motoquant.engine_select.make_engine
 (the Rust core when built and current — bit-identical, ~50x faster). Each
 row is simmed under its benchmark's timing convention
 (``sweep_lib.rollout_m_for_source``: 1-ft rollout, or 0.0 for rows timed
-from first motion).
+from first motion) and, under the headline rules, under the test conditions
+its source states (``scripts/benchmark_conditions.json``), with a strip-timed
+row's finish speed taken as the 66 ft trap average: the objective a knob is
+tuned on is the published sweep's.
 
 For the joint ET + trap retune with cross-validation see
 scripts/tune_epoch_2026_10_24.py; this script stays the quick per-cluster
@@ -49,10 +52,19 @@ from motoquant import category_profiles as cp  # noqa: E402
 from motoquant.engine_select import make_engine  # noqa: E402
 from motoquant.scraper.importer import spec_to_bike_config  # noqa: E402
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES  # noqa: E402
-from scripts.phys_weighted_sweep import RULES, _bench_map  # noqa: E402
+from scripts.benchmark_conditions import (  # noqa: E402
+    apply_to_config,
+    load_conditions,
+    publish,
+    row_key,
+)
+from scripts.phys_weighted_sweep import HEADLINE_RULES, RULES, _bench_map  # noqa: E402
 from scripts.sweep_lib import (  # noqa: E402
+    TRAP_STRIP_66FT,
     bind_benchmark_for_record,
     rollout_m_for_source,
+    trap_66ft_kmh,
+    trap_convention,
 )
 from scripts.sweep_with_clusters import cluster_for  # noqa: E402
 
@@ -100,10 +112,15 @@ def build_matches(rules=None):
             bm,
             policy=policy,
             weight_fn=wfn,
+            with_row=True,
         )
         if hit is None:
             continue
-        te, tt, src = hit
+        te, tt, src, byear, _in_range, bmfr, bmodel = hit
+        # the conditions the row's source states (headline rules only, like
+        # the published sweep); None = the generic day
+        key = row_key(bmfr, bmodel, byear)
+        stated = rules == HEADLINE_RULES and key in load_conditions()
         cl = cluster_for(
             spec.manufacturer,
             spec.model_name,
@@ -124,6 +141,8 @@ def build_matches(rules=None):
                 "weight": wfn(src),
                 "source": src,
                 "rollout_m": rollout_m_for_source(src),
+                "conditions_row": key if stated else None,
+                "strip_trap": trap_convention(src) == TRAP_STRIP_66FT,
             }
         )
     return matches
@@ -139,26 +158,53 @@ def _apply_overrides(overrides_by_tag):
 
 
 def _sim_one(args):
-    i, rollout_m, overrides_by_tag = args
+    """``(i, (et, trap) | None)``. ``args`` is ``(i, rollout_m, overrides)``
+    plus, optionally, the benchmark row whose stated conditions the run
+    takes (``benchmark_conditions.row_key``; None = the generic day) and
+    whether the finish speed is a strip's 66 ft trap average."""
+    i, rollout_m, overrides_by_tag = args[:3]
+    cond_key = args[3] if len(args) > 3 else None
+    strip_trap = args[4] if len(args) > 4 else False
     _apply_overrides(overrides_by_tag)
     spec = ALL_KNOWN_BIKES[i]
     try:
         cfg = spec_to_bike_config(spec)
+        cond = load_conditions().get(cond_key) if cond_key else None
+        if cond is not None:
+            cfg = apply_to_config(cfg, cond)
         kw = {} if rollout_m is None else {"rollout_m": rollout_m}
         r = make_engine(cfg).run(use_adaptive_dt=False, max_time=26.0, **kw)
         if not r.finished_quarter:
             return (i, None)
-        return (i, (float(r.time_quarter), float(r.speed_quarter * 3.6)))
+        et = float(r.time_quarter)
+        trap = float(r.speed_quarter * 3.6)
+        if strip_trap:
+            trap = trap_66ft_kmh(r) or trap
+        if cond is not None:
+            et, trap = publish(et, trap, cond)
+        return (i, (et, trap))
     except Exception:
         return (i, None)
 
 
-def sim_batch(indices, overrides_by_tag=None, procs=4, rollouts=None):
+def sim_batch(indices, overrides_by_tag=None, procs=4, rollouts=None, matches=None):
     """{i: (et, trap) | None}; ``rollouts`` maps i -> rollout_m (the row's
-    timing convention; default = the engine's 1-ft rollout)."""
+    timing convention; default = the engine's 1-ft rollout). ``matches``
+    (rows of :func:`build_matches`) adds each row's stated test conditions
+    and its speed-trap convention, as the published sweep scores them."""
     overrides_by_tag = overrides_by_tag or {}
     rollouts = rollouts or {}
-    args = [(i, rollouts.get(i), overrides_by_tag) for i in indices]
+    by_i = {m["i"]: m for m in matches or []}
+    args = [
+        (
+            i,
+            rollouts.get(i),
+            overrides_by_tag,
+            by_i.get(i, {}).get("conditions_row"),
+            by_i.get(i, {}).get("strip_trap", False),
+        )
+        for i in indices
+    ]
     with mp.Pool(procs) as pool:
         return dict(pool.map(_sim_one, args))
 
@@ -203,7 +249,9 @@ def _scored(m, res):
 def cmd_baseline(out_json):
     matches = build_matches()
     ets = sim_batch(
-        [m["i"] for m in matches], rollouts={m["i"]: m["rollout_m"] for m in matches}
+        [m["i"] for m in matches],
+        rollouts={m["i"]: m["rollout_m"] for m in matches},
+        matches=matches,
     )
     rows = []
     for m in matches:
@@ -241,6 +289,7 @@ def cmd_grid(cluster, grid_json, out_json=None):
             [m["i"] for m in matches],
             {tag: cand},
             rollouts={m["i"]: m["rollout_m"] for m in matches},
+            matches=matches,
         )
         rows = []
         for m in matches:

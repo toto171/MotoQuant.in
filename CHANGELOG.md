@@ -10,6 +10,42 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — benchmarks are simulated under their stated test conditions (2026-12-08)
+- Until now every benchmark was simulated on one generic day (sea level,
+  25 °C, a 75 kg rider, a full tank) whatever its source said about its own
+  test. `scripts/benchmark_conditions.json` records what sources state, with
+  the quoted passage and two reads for each entry, and
+  `scripts/benchmark_conditions.py` applies it: the bike is simulated under
+  the stated conditions and the result takes the correction the publisher
+  applied to its own pass. 58 rows so far: Sport Rider at its 2,000 ft track
+  with NHRA altitude factors (issues to 2010) and at Fontana or Buttonwillow
+  uncorrected (from 2011), Cycle World at its 2,600 ft site (2008 to 2011)
+  and at California Speedway, and three Otomotifnet tests that state the
+  tester's weight.
+- A strip-timed row's finish speed is compared with the simulation's average
+  over the last 66 ft, which is what a strip's speed trap prints
+  (`sweep_lib.trap_66ft_kmh`).
+- Seven legacy benchmark values replaced by the figures their sources print,
+  each read twice: Hayabusa 2008 (9.75 s @ 147.02 mph, Cycle World 3/08),
+  GSX-R750 2005 (10.39 s @ 136.28 mph, Cycle World 7/04), VMAX 2009
+  (10.26 s), CBR954RR 2002 (10.32 s), CBR250RR 2017 (14.7 s), and the
+  estimated trap speeds of the YZF-R25 and MT-25 removed.
+- Weighted ET error 0.2173 → 0.2092 s over 237 runs, bias +0.0009 →
+  −0.0260 s; trap error 4.78 → 4.67 km/h. Scored on the generic day the same
+  rows give 0.2159 s, kept in the sweep report (`conditions_generic`,
+  `conditions_delta`) and in the accuracy baseline (`generic_day`). The
+  Sport Rider 2,000 ft rows go from 0.201 to 0.170 s and from +0.114 to
+  −0.015 s bias. Accuracy metric version 2. No physics, class parameter or
+  pin changed; no reference-day simulated time moved.
+- `scripts/sport_rider_tables.json`: Sport Rider's two archive tables as
+  printed (376 timed runs; 400 dyno and scale-weight rows), each transcribed
+  twice. Against its scale, the 57 catalog bikes built from a maker's claimed
+  dry weight are 13 kg light on average; the 12 that carry a published kerb
+  weight agree within about 1 kg.
+- `scripts/accuracy_tracker.py`, `scripts/gen_accuracy_viz_data.py` and
+  `scripts/tune_cluster_knobs.py` score the same way. Write-up:
+  `reports/test_conditions_2026_12.md`.
+
 ### Changed — real gearing batch 17 and the closing gearing report (2026-12-07)
 - KTM 1390 Super Duke R EVO 2024 in `motoquant/scraper/sourced_gearing.py`
   from its own 2024 owner's manual (no benchmark, so scored accuracy is

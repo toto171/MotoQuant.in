@@ -50,6 +50,10 @@ BIKE_KEYS = {
     "source",
     "weight",
     "quality",
+    # 2026-12: the stated-conditions profile the row was scored under (None
+    # = the generic day) and, for such a row, its generic-day time
+    "conditions",
+    "sim_et_generic",
 }
 
 
@@ -130,6 +134,7 @@ def test_main_reproduces_the_sweep_score(tmp_path, monkeypatch):
         "generated",
         "references",
         "n_matched",
+        "n_stated_conditions",
         "overall",
         "distribution",
         "clusters",

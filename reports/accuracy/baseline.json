@@ -3,7 +3,7 @@
   "adventure": {
    "label": "Adventure (700cc+)",
    "n": 10,
-   "trap_w_mean_abs_kmh": 5.28,
+   "trap_w_mean_abs_kmh": 5.35,
    "w_bias": -0.1316,
    "w_mean_abs": 0.2499,
    "w_sum": 4.6
@@ -11,15 +11,15 @@
   "big-road-1100+": {
    "label": "Big-bore road (1100cc+)",
    "n": 9,
-   "trap_w_mean_abs_kmh": 4.19,
-   "w_bias": 0.2248,
-   "w_mean_abs": 0.2271,
+   "trap_w_mean_abs_kmh": 4.33,
+   "w_bias": 0.2196,
+   "w_mean_abs": 0.2219,
    "w_sum": 7.5
   },
   "commuter-sub150": {
    "label": "Commuter (under 150cc)",
    "n": 1,
-   "trap_w_mean_abs_kmh": 11.41,
+   "trap_w_mean_abs_kmh": 10.93,
    "w_bias": -1.0546,
    "w_mean_abs": 1.0546,
    "w_sum": 0.3
@@ -27,15 +27,15 @@
   "cruiser-1300+": {
    "label": "Cruiser (1300cc+)",
    "n": 4,
-   "trap_w_mean_abs_kmh": 3.78,
-   "w_bias": 0.016,
-   "w_mean_abs": 0.2456,
+   "trap_w_mean_abs_kmh": 3.58,
+   "w_bias": -0.0126,
+   "w_mean_abs": 0.2742,
    "w_sum": 2.8
   },
   "cruiser-700-1300": {
    "label": "Cruiser (700-1300cc)",
    "n": 9,
-   "trap_w_mean_abs_kmh": 5.25,
+   "trap_w_mean_abs_kmh": 5.11,
    "w_bias": -0.0201,
    "w_mean_abs": 0.3351,
    "w_sum": 6.9
@@ -51,25 +51,25 @@
   "entry-200-300": {
    "label": "Entry (200-300cc)",
    "n": 10,
-   "trap_w_mean_abs_kmh": 4.11,
-   "w_bias": -0.1869,
-   "w_mean_abs": 0.3882,
+   "trap_w_mean_abs_kmh": 4.59,
+   "w_bias": -0.2169,
+   "w_mean_abs": 0.3888,
    "w_sum": 6.8
   },
   "litre-sport-195+": {
    "label": "Litre hyper-sport (195 hp+)",
    "n": 28,
-   "trap_w_mean_abs_kmh": 5.48,
-   "w_bias": 0.0149,
-   "w_mean_abs": 0.1331,
+   "trap_w_mean_abs_kmh": 5.23,
+   "w_bias": 0.0131,
+   "w_mean_abs": 0.1327,
    "w_sum": 21.0
   },
   "litre-sport-600-1000": {
    "label": "600-1000 sport (I4/triple)",
    "n": 75,
-   "trap_w_mean_abs_kmh": 4.47,
-   "w_bias": 0.0255,
-   "w_mean_abs": 0.1762,
+   "trap_w_mean_abs_kmh": 4.21,
+   "w_bias": -0.0293,
+   "w_mean_abs": 0.1519,
    "w_sum": 67.6
   },
   "mid-twin-300-500": {
@@ -99,23 +99,23 @@
   "small-i4-screamer": {
    "label": "Small-cc I4 screamers",
    "n": 2,
-   "trap_w_mean_abs_kmh": 5.31,
-   "w_bias": -0.029,
-   "w_mean_abs": 0.1109,
+   "trap_w_mean_abs_kmh": 6.58,
+   "w_bias": -0.1523,
+   "w_mean_abs": 0.2343,
    "w_sum": 1.1
   },
   "sport-twin-600-1300": {
    "label": "Sport twins (600-1300cc)",
    "n": 42,
-   "trap_w_mean_abs_kmh": 5.04,
-   "w_bias": -0.0368,
-   "w_mean_abs": 0.1851,
+   "trap_w_mean_abs_kmh": 4.88,
+   "w_bias": -0.0568,
+   "w_mean_abs": 0.1853,
    "w_sum": 34.8
   },
   "touring": {
    "label": "Touring",
    "n": 4,
-   "trap_w_mean_abs_kmh": 6.19,
+   "trap_w_mean_abs_kmh": 6.8,
    "w_bias": 0.0379,
    "w_mean_abs": 0.1859,
    "w_sum": 3.7
@@ -130,19 +130,27 @@
   }
  },
  "engine": "NativeEngine",
- "metric": "weighted mean |sim ET - published ET| (s) over every catalog bike bound to a published standing quarter-mile, epoch binding and source weights (scripts/phys_weighted_sweep.py), each row timed under its own convention",
- "metric_version": 1,
+ "generic_day": {
+  "n": 237,
+  "trap_w_mean_abs_kmh": 4.76,
+  "w_bias": 0.002,
+  "w_mean_abs": 0.2159,
+  "w_sum": 182.2
+ },
+ "metric": "weighted mean |sim ET - published ET| (s) over every catalog bike bound to a published standing quarter-mile, epoch binding and source weights (scripts/phys_weighted_sweep.py), each row timed under its own convention and simulated under the test conditions its source states (scripts/benchmark_conditions.json; the generic day otherwise)",
+ "metric_version": 2,
  "n_bikes_swept": 534,
  "n_sim_failures": 0,
  "overall": {
   "n": 237,
+  "n_stated_conditions": 58,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 4.78,
-  "w_bias": 0.0009,
-  "w_mean_abs": 0.2173,
+  "trap_w_mean_abs_kmh": 4.67,
+  "w_bias": -0.026,
+  "w_mean_abs": 0.2092,
   "w_sum": 182.2,
-  "within_0_10": 80,
-  "within_0_20": 132
+  "within_0_10": 81,
+  "within_0_20": 138
  },
  "references": {
   "Hayabusa": 10.1133,

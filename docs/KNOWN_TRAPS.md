@@ -327,3 +327,21 @@ gearbox. Clutch heat is the torque the clutch passes times the slip speed.
 `tests/test_launch_clutch_heat.py` scales a curve from 0.90 to 1.03 and
 requires every split to get no slower. Run that kind of check on any launch
 change: a fitted constant can hide a power term with the wrong sign.
+
+### T34: A published time is a place, a day and sometimes a correction
+Until December 2026 every benchmark was simulated on one generic day (sea
+level, 25 °C, a 75 kg rider, a full tank). Sport Rider ran its tests 2,000 ft
+up and printed them multiplied by the NHRA altitude factors (0.9770 on the
+time) until 2010, then moved to lower tracks and printed the pass as run.
+The generic day made the first group look 0.11 s slow and the second 0.28 s
+quick; the two cancelled, and the slow half was read as a launch that needed
+loosening. Where a source states how its test was run, the row is listed in
+`scripts/benchmark_conditions.json` with the quoted passage, and the sweep
+simulates it that way and applies the publisher's own correction
+(`scripts/benchmark_conditions.py`, `tests/test_benchmark_conditions.py`).
+Before reading a class bias as a physics error, check what the rows' sources
+say about altitude, correction, rider and fuel. Record only what a source
+states: a condition fitted to make a row agree is a tuned parameter with
+another name. A strip's printed speed is the average over its last 66 ft,
+about 0.7 % below the speed at the line, and the sweep reads strip-timed
+rows that way (`reports/test_conditions_2026_12.md`).
