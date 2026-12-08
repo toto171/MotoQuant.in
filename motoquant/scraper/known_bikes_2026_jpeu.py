@@ -411,7 +411,10 @@ SUZUKI_GSX1400_2001 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 41,
         "chain_pitch": "530",
-        "dry_mass_kg": 228.0,
+        # Kerb weight: BikeBros (bikebros.co.jp) catalog, Suzuki GSX1400 2001
+        # (March 2001 release) prints "車両重量 (kg) 255". Replaces the 228 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 255.0,
         "wheelbase_mm": 1520.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -716,7 +719,10 @@ DUCATI_DIAVEL_1260S_2019 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 218.0,
+        # Kerb weight: Motorcycle.com spec database, 2019 Ducati Diavel 1260 S
+        # prints "Wet Weight (lbs/kg) 538 / 244". Replaces the 218 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 244.0,
         "wheelbase_mm": 1600.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "240/45ZR17",  # signature 240 rear
@@ -779,7 +785,11 @@ DUCATI_PANIGALE_V2_890_2025 = spec_from_dict(
         "gear_ratios": [2.467, 1.778, 1.444, 1.222, 1.062, 0.951],
         "primary_ratio": 1.84,
         # gear_ratios / sprockets omitted — see CAUTION note above.
-        "dry_mass_kg": 179.0,
+        # Kerb weight: Ducati global site, Panigale V2 insights page (model
+        # listing) prints "Panigale V2 179 kg (395 lb) Wet weight no fuel" plus
+        # 11.1 kg of fuel to fill the 15 L tank. Replaces the 179 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 190.1,
         "wheelbase_mm": 1436.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",

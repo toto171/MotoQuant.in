@@ -146,8 +146,8 @@ def test_conflicting_label_and_wet_figure_is_rejected():
 # ── Kerb-only manufacturers: the 2026-12 audit's own defects ─────────────
 
 # (manufacturer, model, year_from, the old "dry" figure, published kerb)
-# from reports/data_audit_2026_12_01.md: 20 of its 25 mass fixes. The other
-# five are not claimed: the 2024 ZX-6R's 140 kg was an unsourced number below
+# from reports/data_audit_2026_12_01.md: 19 of its 25 mass fixes. The other
+# six are not claimed: the 2024 ZX-6R's 140 kg was an unsourced number below
 # even the dry weight, and the R3's 167 kg sits where a dry R3 would (the
 # peer test cannot tell). The Vulcan S (226 kg), MT-03 (168 kg) and Z400
 # (167 kg) joined the R3 with kerb-weight batch 4: their peers' figures are
@@ -156,7 +156,10 @@ def test_conflicting_label_and_wet_figure_is_rejected():
 # fluids lands within the peers' spread, so read as dry it fits as well as
 # read as kerb. Moving the line far enough to catch them (KERB_PRIOR_SHARE
 # 1.1) would also flag the 2017 Bonneville Bobber's 228 kg, a dry figure
-# from Triumph's press kit (reports/kerb_weights_2026_12.md, batch 4).
+# from Triumph's press kit (reports/kerb_weights_2026_12.md, batch 4). The
+# XSR900 (193 kg) left the list with the published kerb-weight pass of
+# 8 Dec 2026: 130 more peers now carry kerb weights (heavier than their old
+# dry-plus-fluids figures), and 193 kg read as dry lands inside their spread.
 AUDIT_KERB_AS_DRY = [
     ("Kawasaki", "Z 650", 2017, 187.0, 187.0),
     ("Kawasaki", "Ninja 1000 (Z1000SX)", 2011, 229.0, 228.0),
@@ -171,7 +174,6 @@ AUDIT_KERB_AS_DRY = [
     ("Yamaha", "MT-15 V2", 2021, 142.0, 141.0),
     ("Honda", "CBR 250R", 2011, 160.0, 162.0),
     ("Yamaha", "YZF-R7", 2022, 188.0, 188.0),
-    ("Yamaha", "XSR900", 2022, 193.0, 193.0),
     ("Suzuki", "SV650", 2016, 197.0, 197.0),
     ("Suzuki", "Katana", 2019, 215.0, 215.0),
     ("Honda", "CB1100", 2013, 237.0, 245.0),

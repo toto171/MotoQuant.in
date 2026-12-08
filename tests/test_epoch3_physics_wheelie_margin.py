@@ -123,6 +123,9 @@ R2_SPEC_DATA = {
     # 2026-12 measured kerb weights: the 1199 Panigale took Sport Rider's
     # 191.9 kg scale figure in place of 164 kg stored as dry.
     "Ducati|1199 Panigale|2012": {"dry_mass_kg": 164.0, "wet_mass_kg": None},
+    # 2026-12 published kerb weights: the Duke 390 took KTM's kerb figure in
+    # place of 149 kg stored as dry (scripts/published_kerb_weights.json).
+    "KTM|Duke 390|2017": {"dry_mass_kg": 149.0, "wet_mass_kg": None},
 }
 
 

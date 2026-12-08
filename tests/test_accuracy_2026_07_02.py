@@ -81,18 +81,22 @@ class TestHighPowerCruiserAdvGripGate:
 
 class TestKerbVsDryMassCorrections:
     @pytest.mark.parametrize(
-        "substr, year, expected_dry",
+        "substr, year, kerb",
         [
-            ("Multistrada V4", 2021, 218.0),
-            ("Diavel V4", 2023, 211.0),
+            # July 2026 stored Ducati's dry figures (218 / 211 kg); the 2026-12
+            # pass stores the published kerb weight instead
+            # (scripts/published_kerb_weights.json).
+            ("Multistrada V4", 2021, 240.0),
+            ("Diavel V4", 2023, 236.0),
         ],
     )
-    def test_dry_mass_is_manufacturer_dry_figure(self, substr, year, expected_dry):
+    def test_carries_the_published_kerb_weight(self, substr, year, kerb):
         spec = _spec(substr, year_from=year)
-        assert spec.dry_mass_kg == pytest.approx(expected_dry), (
-            f"{substr}: kerb-weight regression — the old value double-counted "
-            "fluids on top of chassis.fluid_mass_kg"
+        assert spec.dry_mass_kg is None, (
+            f"{substr}: kerb-weight regression — a dry figure would make the "
+            "importer add its own fluid allowance again"
         )
+        assert spec.wet_mass_kg == pytest.approx(kerb)
 
     def test_cb1100_carries_hondas_kerb_weight(self):
         # July 2026 entered an estimated "dry ~237" (Honda's kerb less 11 kg),

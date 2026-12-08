@@ -85,9 +85,9 @@ KOVE_450RR_2023 = spec_from_dict(
         # tooth counts published for the 450RR as of Jul 2026 (the 13/49 pair
         # floating around is the single-cylinder 450 RALLY, a different bike).
         # Importer Tier-2 sport defaults apply; revisit when an EN manual ships.
-        "dry_mass_kg": 154.0,  # 165 kg curb (Kove spec, all fluids
-        # + 14 L fuel) − 10.4 kg fuel − ~0.6 kg
-        # misc ≈ 154 kg dry
+        # The kerb weight below is the sourced figure; the 154 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 165.0,
         "wheelbase_mm": 1385.0,  # Kove spec sheet
         "fuel_capacity_l": 14.0,
@@ -162,9 +162,9 @@ BENDA_LFC_700_2022 = spec_from_dict(
         # Visordown notes "the gearing is too short" but gives no numbers.
         # O-ring chain final drive confirmed (MCN 2025). Tier-2 cruiser
         # defaults apply.
-        "dry_mass_kg": 275.0,  # 287 kg kerb (Visordown/autoevolution)
-        # − ~11 kg fuel (≈15 L, tank size not
-        # published) − ~1 kg misc ≈ 275 kg dry
+        # The kerb weight below is the sourced figure; the 275 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 287.0,
         "wheelbase_mm": 1720.0,  # 67.7 in — autoevolution; longest in
         # class ("this side of the R18" — MCN)
@@ -230,9 +230,9 @@ QJMOTOR_SRK_800_RC_2023 = spec_from_dict(
         "gear_ratios": [2.75, 2.0, 1.667, 1.444, 1.304, 1.208],
         "primary_ratio": 1.9,
         # gear_ratios + sprockets OMITTED — unpublished; Tier-2 sport defaults.
-        "dry_mass_kg": 189.0,  # 202 kg curb (autoevolution) − ~12 kg
-        # fuel (tank size unpublished, ~16 L
-        # class-typical) − ~1 kg ≈ 189 kg dry
+        # The kerb weight below is the sourced figure; the 189 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 202.0,
         "wheelbase_mm": 1410.0,  # 55.5 in — autoevolution
         "front_tire_size": "120/70ZR17",
@@ -298,8 +298,9 @@ CFMOTO_1250TR_G_2021 = spec_from_dict(
         # gear_ratios + sprockets OMITTED — unpublished for the TR-G's
         # CFMoto-built box (do NOT assume KTM 1290 GT internals; only the
         # engine architecture is shared). Tier-2 touring defaults apply.
-        "dry_mass_kg": 282.0,  # 300 kg curb (autoevolution) − 16.8 kg
-        # fuel (22.7 L x 0.74) − ~1 kg ≈ 282 dry
+        # The kerb weight below is the sourced figure; the 282 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 300.0,
         "wheelbase_mm": 1482.0,  # autoevolution + motoplanete agree
         "seat_height_mm": 820.0,
@@ -363,8 +364,9 @@ ZONTES_GK350_2022 = spec_from_dict(
         "gear_ratios": [2.6, 1.882, 1.562, 1.333, 1.192, 1.095],
         "primary_ratio": 1.85,
         # gear_ratios + sprockets OMITTED — unpublished; Tier-2 naked defaults.
-        "dry_mass_kg": 174.0,  # 188 kg kerb − 12.6 kg fuel (17 L x
-        # 0.74) − ~1 kg ≈ 174 kg dry
+        # The kerb weight below is the sourced figure; the 174 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 188.0,
         "wheelbase_mm": 1380.0,
         "fuel_capacity_l": 17.0,
@@ -440,9 +442,9 @@ KAWASAKI_NINJA_1100SX_2025 = spec_from_dict(
         "rear_sprocket": 42,  # one tooth up on the 1000SX's F15/R41
         # per RevZilla/Kawasaki press
         "chain_pitch": "520",  # carried over from Ninja 1000SX
-        "dry_mass_kg": 221.0,  # 235 kg curb − 14.1 kg fuel (19 L x
-        # 0.74) ≈ 221 kg dry (same math as the
-        # catalog's Ninja 1000SX entry)
+        # The kerb weight below is the sourced figure; the 221 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 235.0,
         "wheelbase_mm": 1440.0,  # unchanged from 1000SX
         "seat_height_mm": 835.0,
@@ -507,8 +509,9 @@ HONDA_CBR600RR_2024 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,  # F16/R43 — 2020+ JDM/EU final drive
         "chain_pitch": "525",
-        "dry_mass_kg": 179.0,  # 193 kg kerb (MCN/Honda EU, incl. 18 L
-        # fuel) − 13.3 kg fuel − ~0.7 kg ≈ 179
+        # The kerb weight below is the sourced figure; the 179 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 193.0,
         "wheelbase_mm": 1370.0,  # shortened 5 mm vs prior gen — MCN
         "seat_height_mm": 820.0,
@@ -577,8 +580,9 @@ SUZUKI_RAIDER_R150_FI_2017 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 43,  # F14/R43 — Suzuki PH parts catalog
         "chain_pitch": "428",  # SE-Asia underbone standard
-        "dry_mass_kg": 105.0,  # 109 kg curb − 3.0 kg fuel (4 L x
-        # 0.74) − ~1 kg ≈ 105 kg dry
+        # The kerb weight below is the sourced figure; the 105 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 109.0,
         "wheelbase_mm": 1280.0,
         "seat_height_mm": 765.0,

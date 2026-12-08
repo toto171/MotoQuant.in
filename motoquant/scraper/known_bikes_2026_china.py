@@ -81,8 +81,9 @@ KOVE_800X_2023 = spec_from_dict(
         "primary_ratio": 1.9,
         # sprocket teeth OMITTED — not verified; Tier-2 adventure final drive.
         "final_drive": "chain",
-        "dry_mass_kg": 174.0,  # ~185 kg wet (Kove kerb) − ~10.4 kg fuel
-        # (~14 L x 0.74) − ~0.6 kg misc ≈ 174 kg dry
+        # The kerb weight below is the sourced figure; the 174 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 185.0,  # manufacturer kerb (verified this pass)
         "front_tire_size": "90/90-21",
         "rear_tire_size": "140/80-18",
@@ -130,8 +131,9 @@ KOVE_450_RALLY_2023 = spec_from_dict(
         "rear_sprocket": 51,
         "chain_pitch": "520",
         "final_drive": "chain",
-        "dry_mass_kg": 146.0,  # 155 kg kerb − ~8.5 kg fuel (rally tank
-        # residual) − ~0.5 kg misc ≈ 146 kg dry
+        # The kerb weight below is the sourced figure; the 146 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 155.0,  # manufacturer kerb (verified this pass)
         "front_tire_size": "90/90-21",
         "rear_tire_size": "140/80-18",
@@ -224,8 +226,9 @@ ZONTES_703F_2024 = spec_from_dict(
         "primary_ratio": 1.8,
         "chain_pitch": "525",  # verified 525 pitch (teeth not published)
         "final_drive": "chain",
-        "dry_mass_kg": 214.0,  # 228 kg wet − ~13.3 kg fuel (~18 L x 0.74)
-        # − ~0.7 kg misc ≈ 214 kg dry
+        # The kerb weight below is the sourced figure; the 214 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 228.0,  # manufacturer wet figure (verified this pass)
         "front_tire_size": "90/90-21",
         "rear_tire_size": "150/70-18",
@@ -285,8 +288,9 @@ BENDA_CHINCHILLA_500_2024 = spec_from_dict(
         "front_sprocket": 0,
         "rear_sprocket": 0,
         "final_drive": "belt",
-        "dry_mass_kg": 203.0,  # 215 kg kerb − ~11.5 kg fuel (~15.5 L x
-        # 0.74) − ~0.5 kg misc ≈ 203 kg dry
+        # The kerb weight below is the sourced figure; the 203 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 215.0,  # manufacturer kerb (verified this pass)
         "front_tire_size": "150/80-16",
         "rear_tire_size": "180/65-16",
@@ -340,8 +344,9 @@ CFMOTO_800MT_SPORT_2022 = spec_from_dict(
         "rear_sprocket": 45,
         "chain_pitch": "520",
         "final_drive": "chain",
-        "dry_mass_kg": 217.0,  # 231 kg kerb − ~13.3 kg fuel (~18 L x 0.74)
-        # − ~0.7 kg misc ≈ 217 kg dry
+        # The kerb weight below is the sourced figure; the 217 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 231.0,  # manufacturer kerb (verified this pass)
         "front_tire_size": "110/80 R19",
         "rear_tire_size": "150/70 R17",
