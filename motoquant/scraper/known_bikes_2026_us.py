@@ -80,9 +80,9 @@ HD_BREAKOUT_117_2023 = spec_from_dict(
         # chain_pitch omitted (belt; importer infers None for H-D).
         "front_sprocket": 32,  # transmission belt pulley
         "rear_sprocket": 66,  # rear wheel belt pulley
-        "dry_mass_kg": 291.0,  # curb 683 lb (309.8 kg) minus
-        # 18.9 L fuel (~14.2 kg) + oil
-        # (~4.5 kg) — H-D quotes curb only
+        # The kerb weight below is the sourced figure; the 291 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 310.0,  # 683 lb in running order
         "wheelbase_mm": 1695.0,  # 66.7 in — H-D spec
         "front_tire_size": "130/60B21",  # 21" front — Michelin Scorcher 11
@@ -140,9 +140,9 @@ HD_FAT_BOB_114_2018 = spec_from_dict(
         "primary_ratio": 1.353,  # chain primary 34/46
         "front_sprocket": 32,  # belt pulleys 32/66 — H-D spec
         "rear_sprocket": 66,
-        "dry_mass_kg": 292.0,  # running order 676 lb (306.6 kg)
-        # minus 13.6 L fuel (~10.2 kg) +
-        # oil (~4.5 kg)
+        # The kerb weight below is the sourced figure; the 292 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 307.0,  # 676 lb in running order
         "wheelbase_mm": 1615.0,  # 63.6 in — H-D spec
         "front_tire_size": "150/80B16",  # fat 16" front — Dunlop D429F
@@ -195,8 +195,9 @@ HD_STREET_BOB_114_2021 = spec_from_dict(
         "primary_ratio": 1.353,
         "front_sprocket": 32,  # belt pulleys 32/66
         "rear_sprocket": 66,
-        "dry_mass_kg": 283.0,  # 655 lb (297 kg) running order
-        # minus 13.2 L fuel + oil
+        # The kerb weight below is the sourced figure; the 283 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 297.0,  # 655 lb in running order
         "wheelbase_mm": 1630.0,  # 64.2 in — H-D spec
         "front_tire_size": "100/90B19",  # 19" laced front — H-D spec
@@ -254,8 +255,9 @@ HD_LOW_RIDER_S_117_2022 = spec_from_dict(
         "primary_ratio": 1.353,
         "front_sprocket": 32,  # belt pulleys 32/66
         "rear_sprocket": 66,
-        "dry_mass_kg": 289.0,  # 679 lb (308 kg) running order
-        # minus 18.9 L fuel + oil
+        # The kerb weight below is the sourced figure; the 289 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 308.0,  # 679 lb in running order
         "wheelbase_mm": 1615.0,  # 63.6 in — H-D 2022 spec
         "front_tire_size": "110/90B19",  # H-D spec (Michelin Scorcher 31)
@@ -315,7 +317,9 @@ HD_IRON_883_2016 = spec_from_dict(
         # the 1200 runs 38/57)
         "front_sprocket": 29,  # belt pulleys 29/68 — H-D my21 spec
         "rear_sprocket": 68,
-        "dry_mass_kg": 247.0,  # H-D "as shipped" 545 lb
+        # The kerb weight below is the sourced figure; the 247 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 255.0,  # 562 lb in running order
         "wheelbase_mm": 1514.0,  # 59.6 in — H-D spec
         "front_tire_size": "100/90B19",
@@ -373,9 +377,9 @@ HD_FORTY_EIGHT_2016 = spec_from_dict(
         "primary_ratio": 1.500,  # chain primary 38/57 (1200 Evo)
         "front_sprocket": 29,  # belt pulleys 29/68
         "rear_sprocket": 68,
-        "dry_mass_kg": 244.0,  # 551 lb (250 kg) running order
-        # minus the tiny 7.9 L peanut tank
-        # (~6 kg fuel) — H-D quotes curb
+        # The kerb weight below is the sourced figure; the 244 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 250.0,  # 551 lb in running order
         "wheelbase_mm": 1506.0,  # 59.3 in — H-D spec
         "front_tire_size": "130/90B16",  # fat 16" front — signature look
@@ -445,10 +449,9 @@ INDIAN_CHALLENGER_2020 = spec_from_dict(
         # Polychain — belt, chain_pitch
         # omitted per template convention)
         "rear_sprocket": 72,
-        "dry_mass_kg": 356.0,  # Indian "empty tank" 796 lb
-        # (361 kg) minus residual fluids
-        # margin (~5 kg oil/coolant stay in
-        # the sim's fluid budget)
+        # The kerb weight below is the sourced figure; the 356 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 377.0,  # 831 lb full of fuel — Indian spec
         "wheelbase_mm": 1668.0,  # 65.7 in — Indian spec
         "front_tire_size": "130/60B19",  # Metzeler Cruisetec — Indian OEM
@@ -515,7 +518,9 @@ INDIAN_101_SCOUT_2025 = spec_from_dict(
         "primary_ratio": 1.92,
         # gear_ratios + belt pulleys omitted — not published (see header);
         # Tier-2 cruiser defaults apply
-        "dry_mass_kg": 240.0,  # 529 lb dry — Indian spec
+        # The kerb weight below is the sourced figure; the 240 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 249.0,  # 549 lb curb — Indian spec
         "wheelbase_mm": 1562.0,  # 61.5 in — Indian spec
         "front_tire_size": "130/60B19",  # 19" cast front — Indian spec
@@ -581,8 +586,9 @@ INDIAN_CHIEF_BOBBER_DH_2022 = spec_from_dict(
         "front_sprocket": 30,  # belt pulleys F30/R72 (belt —
         # chain_pitch omitted)
         "rear_sprocket": 72,
-        "dry_mass_kg": 288.0,  # wet 670 lb (304 kg) minus 15.1 L
-        # fuel (~11.3 kg) + oil (~4.5 kg)
+        # The kerb weight below is the sourced figure; the 288 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 304.0,  # 670 lb wet — Indian claim
         "wheelbase_mm": 1626.0,  # 64 in — Indian spec (Chief
         # platform, same as Sport Chief)
@@ -722,8 +728,9 @@ EBR_1190RX_2014 = spec_from_dict(
         "chain_pitch": "520",  # documentation only — importer
         # re-infers (525 for 1190 cc; see
         # header note)
-        "dry_mass_kg": 190.0,  # EBR "wet, no fuel" 419 lb —
-        # closest published figure to dry
+        # The kerb weight below is the sourced figure; the 190 kg dry
+        # figure this entry derived from it is dropped so the importer builds
+        # the bike from the kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 203.0,  # + 17 L fuel
         "wheelbase_mm": 1410.0,  # 55.5 in — EBR spec
         "front_tire_size": "120/70ZR17",

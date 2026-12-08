@@ -716,7 +716,10 @@ DUCATI_DIAVEL_1260S_2019 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 218.0,
+        # Kerb weight: Motorcycle.com spec database, 2019 Ducati Diavel 1260 S
+        # prints "Wet Weight (lbs/kg) 538 / 244". Replaces the 218 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 244.0,
         "wheelbase_mm": 1600.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "240/45ZR17",  # signature 240 rear

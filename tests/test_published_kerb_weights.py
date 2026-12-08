@@ -61,7 +61,7 @@ def _number_in(text: str, number: str) -> bool:
 
 
 def test_the_list_is_the_size_it_was_reviewed_at():
-    assert len(ROWS) == 73
+    assert len(ROWS) == 117
     assert len({_key(r) for r in ROWS}) == len(ROWS)
 
 
@@ -120,3 +120,16 @@ def test_rows_left_out_say_why_and_keep_their_old_entry():
     for row in DOC["not_used"]:
         assert row["why"]
         assert _key(row) not in keys
+
+
+DROPPED = json.loads((ROOT / "scripts" / "dropped_derived_dry.json").read_text())[
+    "rows"
+]
+
+
+@pytest.mark.parametrize("row", DROPPED, ids=lambda r: f"{r['model']}-{r['year_from']}")
+def test_derived_dry_figure_stays_dropped(row):
+    spec = CATALOG[_key(row)]
+    assert spec.dry_mass_kg is None
+    assert spec.wet_mass_kg == pytest.approx(row["kerb_kg"])
+    assert row["kerb_kg"] > row["dropped_dry_kg"]

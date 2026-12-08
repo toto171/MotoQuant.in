@@ -7602,7 +7602,10 @@ CFMOTO_450NK_2024 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 172.0,
+        # Kerb weight: CFMOTO Australia, 450NK ABS model page prints "Wet
+        # Weight:173kg". Replaces the 172 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 173.0,
         "wheelbase_mm": 1365.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -7778,7 +7781,11 @@ BMW_G310RR_2021 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 169.0,
+        # Kerb weight: BMW Motorrad India, G 310 RR technical data prints
+        # "Unladen weight, road ready, fully fuelled 174 kg 1)" plus 0.8 kg of
+        # fuel to fill the 11 L tank. Replaces the 169 kg this entry stored as
+        # dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 174.8,
         "wheelbase_mm": 1354.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -7978,7 +7985,10 @@ KTM_390_ADVENTURE_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 172.0,
+        # Kerb weight: Rider Magazine, 2020 KTM 390 Adventure road test spec
+        # box prints "Wet Weight: 387 lbs. (as tested)". Replaces the 172 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 175.5,
         "wheelbase_mm": 1430.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "130/80-17",
@@ -9245,7 +9255,10 @@ BMW_F850GS_2018 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 229.0,
+        # Kerb weight: Motorcycle.com spec database, 2021 BMW F 850 GS prints
+        # "Wet Weight (lbs/kg) 504 / 229". Replaces the 229 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 229.0,
         "wheelbase_mm": 1593.0,
         "front_tire_size": "90/90-21",
         "rear_tire_size": "150/70R17",
@@ -9394,7 +9407,12 @@ DUCATI_HYPERMOTARD_950_2019 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 178.0,
+        # Kerb weight: Total Motorcycle 2019 Ducati Hypermotard 950 guide
+        # (reprints Ducati spec sheet) prints "Kerb weight 200 kg (440 lb) 198
+        # kg (436 lb)" plus 1.1 kg of fuel to fill the 14.5 L tank. Replaces
+        # the 178 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 201.1,
         "wheelbase_mm": 1493.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -9467,7 +9485,10 @@ DUCATI_MONSTER_821_2017 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 46,
         "chain_pitch": "525",
-        "dry_mass_kg": 180.0,
+        # Kerb weight: Motorcycle.com spec database, 2017 Ducati Monster 821
+        # prints "Wet Weight (lbs/kg) 453 / 205.5". Replaces the 180 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 205.5,
         "wheelbase_mm": 1480.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -9541,7 +9562,11 @@ DUCATI_SCRAMBLER_800_2015 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 46,
         "chain_pitch": "525",
-        "dry_mass_kg": 186.0,
+        # Kerb weight: Motorcycle.com spec database, 2016 Ducati Scrambler Icon
+        # (introduced 2015) prints "Wet Weight (lbs/kg) 410 / 186". Replaces
+        # the 186 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 186.0,
         "wheelbase_mm": 1445.0,
         "front_tire_size": "110/80R18",
         "rear_tire_size": "180/55ZR17",
@@ -10009,7 +10034,10 @@ INDIAN_CHIEF_2022 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "belt",
         "final_drive": "belt",
-        "dry_mass_kg": 304.0,
+        # Kerb weight: Motorcycle.com spec database, 2022 Indian Chief Dark
+        # Horse prints "Wet Weight (lbs/kg) 670 / 304". Replaces the 304 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 304.0,
         "wheelbase_mm": 1626.0,
         "front_tire_size": "130/90B16",
         "rear_tire_size": "150/80B16",
@@ -10207,7 +10235,10 @@ HUSQVARNA_NORDEN_901_2022 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 204.0,
+        # Kerb weight: Rider Magazine, 2022 Husqvarna Norden 901 first ride
+        # review prints "Wet Weight: 481 lbs. (claimed)". Replaces the 204 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 218.2,
         "wheelbase_mm": 1510.0,
         "front_tire_size": "110/80R19",
         "rear_tire_size": "150/70R17",
@@ -11612,7 +11643,12 @@ APRILIA_RS125_2006 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 118.0,
+        # Kerb weight: MOTORRAD (motorradonline.de) test 'Test Aprilia RS 125 -
+        # Gross in Form', 12.04.2006, technical data block prints "Gewicht
+        # vollgetankt* 141 kg, Zuladung* 176 kg, Tankinhalt/Reserve 14,0/3,5
+        # Liter.". Replaces the 118 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 141.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -11943,7 +11979,10 @@ YAMAHA_YZF_R9_2025 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 184.0,
+        # Kerb weight: Yamaha Motor USA, 2025 YZF-R9 specifications page prints
+        # "Wet Weight*** 430 lb". Replaces the 184 kg this entry stored as dry
+        # mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 195.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -12016,7 +12055,10 @@ APRILIA_RS660_FACTORY_2025 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 190.0,
+        # Kerb weight: Motorcycle.com spec database, 2025 Aprilia RS 660
+        # Factory prints "Wet Weight (lbs/kg) 403.4 / 183". Replaces the 190 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 183.0,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -12293,7 +12335,10 @@ INDIAN_PURSUIT_DARK_HORSE_2024 = spec_from_dict(
         "front_sprocket": 0,
         "rear_sprocket": 0,
         "chain_pitch": "belt",
-        "dry_mass_kg": 290.0,
+        # Kerb weight: Motorcycle.com spec database, 2024 Indian Pursuit Dark
+        # Horse prints "Wet Weight (lbs/kg) 917 / 416". Replaces the 290 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 416.0,
         "wheelbase_mm": 1660.0,
         "front_tire_size": "130/90B16",
         "rear_tire_size": "150/90B16",
@@ -12729,7 +12774,11 @@ BMW_G310RR_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 168.0,
+        # Kerb weight: BMW Motorrad India, G 310 RR technical data prints
+        # "Unladen weight, road ready, fully fuelled 174 kg 1)" plus 0.8 kg of
+        # fuel to fill the 11 L tank. Replaces the 168 kg this entry stored as
+        # dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 174.8,
         "wheelbase_mm": 1330.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "140/70R17",

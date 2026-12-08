@@ -1,0 +1,180 @@
+{
+ "about": "Catalog entries that carried both a cited kerb/wet weight and a dry figure derived from it by subtracting estimated fluids. The importer builds a bike from dry mass first, so these were built from the estimate. The derived dry figure is dropped; the bike is built from the cited kerb weight. Read 2026-12-08.",
+ "rows": [
+  {
+   "manufacturer": "Kove",
+   "model": "800X (2023-2026)",
+   "year_from": 2023,
+   "kerb_kg": 185.0,
+   "dropped_dry_kg": 174.0
+  },
+  {
+   "manufacturer": "Kove",
+   "model": "450 Rally (2023-2026)",
+   "year_from": 2023,
+   "kerb_kg": 155.0,
+   "dropped_dry_kg": 146.0
+  },
+  {
+   "manufacturer": "Zontes",
+   "model": "703F (2024-2026)",
+   "year_from": 2024,
+   "kerb_kg": 228.0,
+   "dropped_dry_kg": 214.0
+  },
+  {
+   "manufacturer": "Benda",
+   "model": "Chinchilla 500 (2024-2026)",
+   "year_from": 2024,
+   "kerb_kg": 215.0,
+   "dropped_dry_kg": 203.0
+  },
+  {
+   "manufacturer": "CFMoto",
+   "model": "800MT Sport (2022-2026)",
+   "year_from": 2022,
+   "kerb_kg": 231.0,
+   "dropped_dry_kg": 217.0
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Breakout 117 (2023-2026)",
+   "year_from": 2023,
+   "kerb_kg": 310.0,
+   "dropped_dry_kg": 291.0
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Fat Bob 114 (2018-2026)",
+   "year_from": 2018,
+   "kerb_kg": 307.0,
+   "dropped_dry_kg": 292.0
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Street Bob 114 (2021-2026)",
+   "year_from": 2021,
+   "kerb_kg": 297.0,
+   "dropped_dry_kg": 283.0
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Low Rider S 117 (2022-2026)",
+   "year_from": 2022,
+   "kerb_kg": 308.0,
+   "dropped_dry_kg": 289.0
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Iron 883 (2016-2022)",
+   "year_from": 2016,
+   "kerb_kg": 255.0,
+   "dropped_dry_kg": 247.0
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Forty-Eight (2016-2022)",
+   "year_from": 2016,
+   "kerb_kg": 250.0,
+   "dropped_dry_kg": 244.0
+  },
+  {
+   "manufacturer": "Indian",
+   "model": "Challenger (2020-2026)",
+   "year_from": 2020,
+   "kerb_kg": 377.0,
+   "dropped_dry_kg": 356.0
+  },
+  {
+   "manufacturer": "Indian",
+   "model": "101 Scout (2025-2026)",
+   "year_from": 2025,
+   "kerb_kg": 249.0,
+   "dropped_dry_kg": 240.0
+  },
+  {
+   "manufacturer": "Indian",
+   "model": "Chief Bobber Dark Horse (2022-2026)",
+   "year_from": 2022,
+   "kerb_kg": 304.0,
+   "dropped_dry_kg": 288.0
+  },
+  {
+   "manufacturer": "EBR",
+   "model": "1190RX (2014-2016)",
+   "year_from": 2014,
+   "kerb_kg": 203.0,
+   "dropped_dry_kg": 190.0
+  },
+  {
+   "manufacturer": "Kove",
+   "model": "450RR (2023-2026)",
+   "year_from": 2023,
+   "kerb_kg": 165.0,
+   "dropped_dry_kg": 154.0
+  },
+  {
+   "manufacturer": "Benda",
+   "model": "LFC 700 (2022-2026)",
+   "year_from": 2022,
+   "kerb_kg": 287.0,
+   "dropped_dry_kg": 275.0
+  },
+  {
+   "manufacturer": "QJ Motor",
+   "model": "SRK 800 RC (2023-2026)",
+   "year_from": 2023,
+   "kerb_kg": 202.0,
+   "dropped_dry_kg": 189.0
+  },
+  {
+   "manufacturer": "CFMoto",
+   "model": "1250TR-G (2021-2026)",
+   "year_from": 2021,
+   "kerb_kg": 300.0,
+   "dropped_dry_kg": 282.0
+  },
+  {
+   "manufacturer": "Zontes",
+   "model": "GK350 (2022-2026)",
+   "year_from": 2022,
+   "kerb_kg": 188.0,
+   "dropped_dry_kg": 174.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 1100SX (2025-2026)",
+   "year_from": 2025,
+   "kerb_kg": 235.0,
+   "dropped_dry_kg": 221.0
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR600RR (2024-2026)",
+   "year_from": 2024,
+   "kerb_kg": 193.0,
+   "dropped_dry_kg": 179.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Raider R150 Fi (2017-2026)",
+   "year_from": 2017,
+   "kerb_kg": 109.0,
+   "dropped_dry_kg": 105.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Versys-X 300",
+   "year_from": 2017,
+   "kerb_kg": 175.0,
+   "dropped_dry_kg": 163.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "W230",
+   "year_from": 2024,
+   "kerb_kg": 143.0,
+   "dropped_dry_kg": 132.0
+  }
+ ]
+}
