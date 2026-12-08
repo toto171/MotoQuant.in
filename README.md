@@ -41,11 +41,13 @@ bike at any strip. Everything here is free under the
 The simulator is checked against 248 published quarter-mile tests (magazine
 road tests, instrumented GPS runs and timeslips), matched to 237 catalog
 bikes. Weighted by how trustworthy each source is, the simulated time is off
-by **0.22 s** on average, with a bias of **0.00 s**; 132 matches land within
-0.20 s. An automated review holds 23 further matches, estimates and owner
+by **0.21 s** on average, with a bias of **−0.03 s**; 138 matches land within
+0.20 s. Where a source states how its test was run (track altitude, the
+magazine's altitude correction, the tester's weight), the bike is simulated
+that way ([`reports/test_conditions_2026_12.md`](reports/test_conditions_2026_12.md)). An automated review holds 23 further matches, estimates and owner
 runs that contradict the measured tests, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md)).
-The figures come from `reports/acc_final_2026_12_07_gearing_b17.json`, and every
+The figures come from `reports/acc_final_2026_12_08_test_conditions.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 

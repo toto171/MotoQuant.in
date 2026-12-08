@@ -52,6 +52,14 @@ __all__ = [
     "timing_convention_meta",
     "rollout_m_for_source",
     "sim_et_for_convention",
+    "QUARTER_MILE_M",
+    "TRAP_66FT_M",
+    "TRAP_AT_LINE",
+    "TRAP_STRIP_66FT",
+    "SIM_TRAP_KEY",
+    "trap_convention",
+    "trap_66ft_kmh",
+    "sim_trap_for_convention",
 ]
 
 _SPLIT_RE = re.compile(r"[\s\-\.]+")
@@ -209,6 +217,7 @@ def bind_benchmark_for_record(
     *,
     policy: str = "epoch",
     with_meta: bool = False,
+    with_row: bool = False,
     weight_fn=None,
     apply_holds: bool = True,
 ):
@@ -219,7 +228,11 @@ def bind_benchmark_for_record(
     in-range binding always beats an out-of-range fallback, then the
     most-specific benchmark model pattern wins. Returns
     ``(tgt_et, tgt_trap, src)`` — or, with ``with_meta=True``,
-    ``(tgt_et, tgt_trap, src, bench_year, in_range)`` — or ``None``.
+    ``(tgt_et, tgt_trap, src, bench_year, in_range)`` — or ``None``. With
+    ``with_row=True`` the benchmark row's own manufacturer and model (as
+    written in ``BENCHMARKS``, lower-case) follow: ``(tgt_et, tgt_trap, src,
+    bench_year, in_range, bench_manufacturer, bench_model)``, which with the
+    year identifies the row (``scripts/benchmark_conditions.row_key``).
 
     Under the epoch policy a bike whose binding is held by the benchmark
     review (``held_bindings``) returns ``None``; ``apply_holds=False`` is
@@ -266,7 +279,7 @@ def bind_benchmark_for_record(
             pick = max(fb, key=lambda e: wfn(e[3]))
             entry_in_range = False
         byear, tgt_et, tgt_trap, src = pick
-        chosen_entry = (tgt_et, tgt_trap, src, byear, entry_in_range)
+        chosen_entry = (tgt_et, tgt_trap, src, byear, entry_in_range, bm, bmod)
         score = model_specificity_score(bmod)
 
         if entry_in_range and not best_in_range:
@@ -278,7 +291,9 @@ def bind_benchmark_for_record(
             best_score = score
     if best_match is None:
         return None
-    return best_match if with_meta else best_match[:3]
+    if with_row:
+        return best_match
+    return best_match[:5] if with_meta else best_match[:3]
 
 
 def find_spec_for_benchmark(mfr: str, model: str, year: int, specs):
@@ -614,3 +629,63 @@ def sim_et_for_convention(rec: dict, src: str):
     that only ran the default rollout). Never silently substitutes the
     other convention's ET."""
     return rec.get(SIM_ET_KEY[timing_convention(src)])
+
+
+# ── Per-source finish-speed convention (2026-12) ───────────────────────────
+# A drag strip does not read the speed at the finish line. Its speed trap is
+# a second beam 66 ft before the line, and the printed "mph" is 66 ft divided
+# by the time between the two beams: the average over the last 66 ft. A GPS
+# meter (Dragy, Racelogic) reports the speed at the distance itself. The bike
+# is still accelerating, so the strip figure is lower: about 0.7 % on a
+# litre bike. Until 2026-12 every row was compared with the sim's speed at
+# the line, which made strip-timed rows read about 0.7 % fast
+# (reports/gearing_final_report_2026_12.md, section 3.2).
+#
+# The 66 ft average is used only where the row is known to be strip-timed
+# (the ``strip_beam`` basis of ``timing_convention_meta``: a timing-strip,
+# timeslip or named-strip label). A bare magazine label stays at the line:
+# Cycle World, for one, timed its 2015 tests by GPS.
+
+#: The quarter mile in metres (exact).
+QUARTER_MILE_M = 402.336
+#: Length of a drag strip's speed trap: the last 66 ft before the line.
+TRAP_66FT_M = 66 * 0.3048
+
+TRAP_AT_LINE = "at_line"
+TRAP_STRIP_66FT = "strip_66ft"
+
+#: convention -> the swept-record key that holds the sim's finish speed
+#: measured that way.
+SIM_TRAP_KEY = {
+    TRAP_AT_LINE: "sim_trap_kmh",
+    TRAP_STRIP_66FT: "sim_trap66_kmh",
+}
+
+
+def trap_convention(src: str) -> str:
+    """``strip_66ft`` for a strip-timed benchmark row, else ``at_line``."""
+    if timing_convention_meta(src)[1] == "strip_beam":
+        return TRAP_STRIP_66FT
+    return TRAP_AT_LINE
+
+
+def trap_66ft_kmh(result, distance_m: float = QUARTER_MILE_M):
+    """What a strip's speed trap would print for a simulated run: 66 ft
+    divided by the time taken to cover the last 66 ft before
+    ``distance_m``, in km/h. ``None`` when the run has no channels or did
+    not reach the line."""
+    at = getattr(result, "time_speed_at", None)
+    if at is None:
+        return None
+    a, b = at(distance_m - TRAP_66FT_M), at(distance_m)
+    if a is None or b is None or b[0] <= a[0]:
+        return None
+    return float(TRAP_66FT_M / (b[0] - a[0]) * 3.6)
+
+
+def sim_trap_for_convention(rec: dict, src: str):
+    """The swept record's finish speed measured the way ``src`` measured
+    it. A record without the 66 ft figure (a sweep older than 2026-12)
+    gives its speed at the line."""
+    trap = rec.get(SIM_TRAP_KEY[trap_convention(src)])
+    return rec.get("sim_trap_kmh") if trap is None else trap

@@ -41,7 +41,11 @@ mass, can move a row across the cut; rewrite the file with
 A row carries what its source printed, not a rounded version of it: a row
 that names Sport Rider must equal its entry in
 `scripts/sport_rider_archive.json`, and a new entry there is read from the
-archive page twice.
+archive page twice. A benchmark is simulated the way its test was run
+where the source says how: stated conditions (track altitude, the
+publisher's correction, rider weight) live in
+`scripts/benchmark_conditions.json` with the passage they rest on, and only
+what a source states goes there.
 
 ## 1. The loop
 

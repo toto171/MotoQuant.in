@@ -7,7 +7,8 @@ are thrown away. This script re-runs the SAME matching against the sweep's
 chunk output and emits one row per matched (bike, benchmark) pair:
 
     { make, model, year, real_et, sim_et, delta, abs_delta, real_trap,
-      sim_trap, cluster, source, weight, quality }
+      sim_trap, cluster, source, weight, quality, conditions,
+      sim_et_generic }
 
 plus the cluster + overall aggregates (identical numbers to acc_final) and the
 three reference baselines, so the frontend can render a real-vs-sim scatter,
@@ -18,7 +19,11 @@ Binding + source weights come from ``phys_weighted_sweep.bind`` (->
 ``sweep_lib.bind_benchmark_for_record``), under the headline rule set by
 default (``--rules legacy`` reproduces a pre-epoch dataset). Each row is
 scored under its benchmark's timing convention
-(``sweep_lib.timing_convention``) when the sweep stored the matching run.
+(``sweep_lib.timing_convention``) when the sweep stored the matching run,
+and under the test conditions its source states
+(``scripts/benchmark_conditions.json``): ``conditions`` names the profile
+(null = the generic day) and ``sim_et_generic`` keeps the generic-day time
+of a row scored under stated conditions.
 
 Usage:
     # 1) run the weighted sweep so chunk_*.json exist (default /tmp/mq_sweep):
@@ -48,10 +53,12 @@ from scripts.phys_weighted_sweep import (  # noqa: E402
     RULES,
     _bench_map,
     bind,
+    conditions_sim,
 )
 from scripts.sweep_lib import (  # noqa: E402
     bind_benchmark_for_record,
     sim_et_for_convention,
+    sim_trap_for_convention,
     source_quality,
     source_quality_legacy,
     timing_convention,
@@ -168,11 +175,19 @@ def main() -> int:
     for rec in rows:
         if rec.get("error") or rec.get("sim_et") is None:
             continue
-        hit = bind_record(rec, bm, args.rules)
+        hit = bind(rec, bm, args.rules, with_key=True)
         if hit is None:
             continue
-        real_et, real_trap, src, w = hit
+        real_et, real_trap, src, w, key = hit
         et, fb = scored_sim_et(rec, src)
+        generic_et = round(float(et), 4)
+        sim_trap = sim_trap_for_convention(rec, src)
+        # the run made under the conditions the row's source states
+        stated = conditions_sim(rec, key, args.rules)
+        tag = None
+        if stated is not None:
+            et, sim_trap, tag = stated
+            fb = False
         fell_back += fb
         sim_et = round(float(et), 4)
         delta = round(sim_et - real_et, 4)
@@ -197,12 +212,14 @@ def main() -> int:
                 "delta": delta,
                 "abs_delta": round(abs(delta), 4),
                 "real_trap": real_trap,
-                "sim_trap": round(float(rec.get("sim_trap_kmh") or 0), 1),
+                "sim_trap": round(float(sim_trap or 0), 1),
                 "cluster": cl,
                 "cluster_label": CLUSTER_LABELS.get(cl, cl),
                 "source": src,
                 "weight": w,
                 "quality": qual,
+                "conditions": tag,
+                "sim_et_generic": generic_et if tag else None,
             }
         )
         by_cluster.setdefault(cl, []).append((delta, w))
@@ -238,6 +255,7 @@ def main() -> int:
         "generated": args.stamp,
         "references": refs,
         "n_matched": n,
+        "n_stated_conditions": sum(1 for b in bikes if b["conditions"]),
         "overall": wstats(allitems),
         "distribution": {
             "within_0_05": within(0.05),

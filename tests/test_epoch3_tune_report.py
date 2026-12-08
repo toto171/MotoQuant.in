@@ -246,8 +246,12 @@ def test_full_remeasure_reproduces_the_published_report():
         topspeed=True,
         gate=True,
     )
+    # This tuner simulates every row on the generic day and reads the speed
+    # at the line. Since 2026-12 the headline scores a row under the
+    # conditions its source states; the report keeps the generic-day score
+    # of the same sweep, and that is what a re-measure here reproduces.
     published = {
-        "a_epoch_current_row": final,
+        "a_epoch_current_row": final.get("conditions_generic", final),
         "a_epoch_current_1ft": final["timing_uniform_1ft"],
         "b_legacy_current_row": final["by_rules"]["legacy"],
     }

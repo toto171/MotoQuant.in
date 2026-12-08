@@ -85,7 +85,18 @@ warnings.filterwarnings("ignore")
 # ─────────────────────────────────────────────────────────────────────────────
 BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # Hayabusa family
-    ("Suzuki", "Hayabusa", 2008, 9.85, 250, "Cycle World 2008"),
+    # Hayabusa 2008: Cycle World 3/08 road test, "9.75 seconds at 147.02 mph"
+    # at "our high-desert test site", printed corrected to sea level (read
+    # twice, 2026-12-08). The earlier 9.85 @ 250 was not a printed figure.
+    # Its test conditions are in scripts/benchmark_conditions.json.
+    (
+        "Suzuki",
+        "Hayabusa",
+        2008,
+        9.75,
+        236.6,
+        "Cycle World 3/08 (road test, high-desert site, corrected to sea level)",
+    ),
     # 2026-12-02: the third-generation Hayabusa row ("Sport Rider 2021",
     # 9.75 @ 248) was removed. Sport Rider stopped publishing in 2017 and no
     # test with these figures could be found. The 2021 bike has no benchmark
@@ -156,8 +167,17 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         228.0,
         "Sport Rider 6/01 (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
-    # GSX-R 750 K5/K6 — Cycle World 2005 Open Sportbike Shootout, timing-strip
-    ("Suzuki", "GSX-R750 K5", 2005, 10.43, 216, "Cycle World 2005 (timing-strip)"),
+    # GSX-R750: Cycle World 7/04 prints a "10.39-second/136.28-mph pass" for
+    # the 2004 model, the same generation as the 2005 catalog bike (read
+    # twice, 2026-12-08). No Cycle World 2005 test printing 10.43 was found.
+    (
+        "Suzuki",
+        "GSX-R750 K5",
+        2005,
+        10.39,
+        219.3,
+        "Cycle World 7/04 (2004 model, timing-strip)",
+    ),
     # BMW
     ("BMW", "S 1000 RR", 2015, 9.90, 240, "Cycle World 2015"),
     ("BMW", "S 1000 RR", 2019, 9.85, 243, "Cycle World 2019"),
@@ -268,7 +288,18 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     ),
     ("Yamaha", "YZF-R1", 2015, 10.10, 242, "Cycle World 2015"),
     ("Yamaha", "YZF-R1M", 2015, 10.05, 243, "Cycle World 2015"),
-    ("Yamaha", "VMAX 1700", 2009, 10.30, 217, "Cycle World 2009"),
+    # VMAX 1700: Cycle World 12/08 "Max Muscle" prints "a corrected-for-
+    # altitude 10.26-second run on our usual untreated test surface" (read
+    # twice, 2026-12-08). The text prints no trap speed. Conditions in
+    # scripts/benchmark_conditions.json.
+    (
+        "Yamaha",
+        "VMAX 1700",
+        2009,
+        10.26,
+        0.0,
+        "Cycle World 12/08 (road test, corrected for altitude; no trap published)",
+    ),
     ("Yamaha", "MT-10", 2016, 10.35, 228, "Cycle World 2016"),
     # MT-09 third-gen (890cc CP3) — Cycle World 2021 road test, timing-strip
     ("Yamaha", "MT-09", 2021, 10.95, 204, "Cycle World 2021 (timing-strip)"),
@@ -1236,27 +1267,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # No duplicates with prior 2026-05-24 / 2026-05-25 / morning 2026-05-26
     # passes.
     #
-    # Honda CBR954RR Fireblade (954 cc I4 sport, 2002-2003 SC50 chassis) —
-    # Cycle World comparison test "Honda CBR954RR vs Suzuki GSX-R1000 vs
-    # Yamaha YZF-R1" (timing-strip): 10.49s @ 139 mph (224 km/h). Same
-    # Cycle World source and methodology as the existing YZF-R1 2004 entry
-    # (10.30s @ 238 km/h) from the same era's comparison-test format and as
-    # the ZX-10R 2004 entry (10.30s @ 240 km/h). The 0.19s gap vs the R1 is
-    # cluster-consistent (CBR954 makes ~154 hp claimed vs R1's ~172 hp). The
-    # Cycle World test noted the CBR954 "runs out of rpm in third right up
-    # to the quarter-mile line so requires a gear change which hurts its
-    # time" — explains why a lighter 168 kg dry bike runs 10.49 not 10.30.
+    # Honda CBR954RR Fireblade (954 cc I4 sport, 2002-2003 SC50 chassis):
+    # Cycle World 6/02 "Show of Force", with the GSX-R1000 and YZF-R1. The text
+    # prints "identical 10.32-second ETs" from "dragstrip testing at
+    # California Speedway" in "severe gusting wind", and no trap speed (read
+    # twice, 2026-12-08). The earlier 10.49 @ 224 was not in the article.
     # Catalog entry HONDA_CBR954RR_2002 (model_name "CBR954RR Fireblade")
-    # covers 2002-2003 SC50; year_hint=2002 matches cleanly via
-    # _best_benchmark_match (unique 4-token model pattern, no collision).
-    # URL: https://www.cycleworld.com/honda-cbr954rr-vs-suzuki-gsx-r1000-vs-yamaha-yzf-r1-comparison-test-review/
+    # covers 2002-2003; year_hint=2002 matches it alone.
     (
         "Honda",
         "CBR954RR Fireblade",
         2002,
-        10.49,
-        224,
-        "Cycle World 2002 (timing-strip, vs GSX-R1000 vs YZF-R1 comparison)",
+        10.32,
+        0.0,
+        "Cycle World 6/02 (timing-strip, California Speedway; no trap published)",
     ),
     # Ducati Monster 1200 (1198 cc 90° L-twin Testastretta naked, 2014-2021
     # M9 chassis) — MotoStatz Dragy instrumented test (article published at
@@ -2931,42 +2955,42 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         243,
         "MotoStatz (Dragy, ZX-10R 9.98s @151mph; RR lighter race-spec)",
     ),
-    # Honda CBR250RR (Indonesia, 249.7cc parallel-twin sport, 2017-2026) —
-    # Indonesian VBox instrumented test: 14.55-14.7s @ 89-92 mph (144 km/h).
-    # 38.7hp twin revving to 12,500 rpm; the fastest stock 250 in SE Asia.
-    # Instrumented tier (VBox). 0-100 km/h 6.2s corroborates.
-    # URL: https://en.wikipedia.org/wiki/Honda_CBR250RR_(2017)
+    # Honda CBR250RR (Indonesia, 249.7cc parallel-twin sport, 2017-2026):
+    # Otomotifnet's Racelogic test of December 2016 prints "0-402 m: 14,7
+    # detik (@144 km/j)" (read twice, 2026-12-08). The earlier 14.60 was the
+    # middle of a range quoted second-hand.
     (
         "Honda",
         "CBR250RR",
         2017,
-        14.60,
+        14.70,
         144,
-        "Indonesian VBox test 2017 (instrumented, 14.55-14.7s @ 89-92mph)",
+        "Otomotifnet Racelogic test 12/2016 (instrumented, Indonesia)",
     ),
-    # Yamaha YZF-R25 (Indonesia, 249cc parallel-twin sport, 2014-2018) —
-    # Otomotifnet VBox/Racelogic instrumented: 0-402m 15.5s, Racelogic top
-    # 158.4 km/h (trap ~145). Same instrumented VBox tier; head-to-head with
-    # the MT-25 in the same test session.
+    # Yamaha YZF-R25 (Indonesia, 249cc parallel-twin sport, 2014-2018):
+    # Otomotifnet Racelogic test, 0-402 m in 15.5 s. The article prints a
+    # top speed (158.4 km/h) and no speed at 402 m; the 145 km/h carried
+    # before was an estimate, so no trap is scored. The tester's stated
+    # weight is in scripts/benchmark_conditions.json.
     # URL: https://otomotifnet.gridoto.com/read/231043140/ (MT-25 vs R25)
     (
         "Yamaha",
         "YZF-R25",
         2015,
         15.50,
-        145,
-        "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.5s, top 158 km/h)",
+        0.0,
+        "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.5s; no trap published)",
     ),
-    # Yamaha MT-25 (249cc parallel-twin naked, 2014-2026) — same Otomotifnet
-    # VBox/Racelogic test: 0-402m 15.6s, Racelogic top 147 km/h. The naked
-    # R25, 0.1s slower on aero.
+    # Yamaha MT-25 (249cc parallel-twin naked, 2014-2026): same Otomotifnet
+    # Racelogic test, 0-402 m in 15.6 s, top speed 147 km/h, no speed at
+    # 402 m printed.
     (
         "Yamaha",
         "MT-25",
         2015,
         15.60,
-        140,
-        "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.6s, top 147 km/h)",
+        0.0,
+        "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.6s; no trap published)",
     ),
     # Harley-Davidson VRSCA V-Rod (1130cc Revolution V-twin, 2002-2006) —
     # UPGRADED 2026-07-17 forum (0.3) -> magazine (0.7): the 2026-07-10 scrape
