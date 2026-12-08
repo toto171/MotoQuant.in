@@ -88,9 +88,21 @@
   },
   {
    "manufacturer": "KTM",
+   "model": "125 Duke",
+   "year_from": 2017,
+   "why": "KTM India's brochure prints one table for four Dukes; the 125 Duke's 159 kg cannot be paired with its column unambiguously (the 200 Duke block reads the same)."
+  },
+  {
+   "manufacturer": "KTM",
    "model": "1390 Super Duke R EVO",
    "year_from": 2024,
    "why": "Rider's 'claimed wet' 441 lb is exactly 200 kg, KTM's without-fuel figure; the label is unreliable."
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "990 RC R",
+   "year_from": 2025,
+   "why": "The catalog entry is wrong (an 889 cc naked; the real 990 RC R is a 947 cc supersport); held until the entry is fixed."
   },
   {
    "manufacturer": "KTM",
@@ -151,6 +163,12 @@
    "model": "Street Triple 765 RS",
    "year_from": 2020,
    "why": "Figure is for another model year: Triumph's 2023 update, not the 2020 bike."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "MT-01",
+   "year_from": 2005,
+   "why": "The figure is for the 2009 MT-01 SP, from an unattributed PDF; no maker page for the base bike."
   },
   {
    "manufacturer": "Yamaha",
@@ -851,6 +869,74 @@
    "reads": 2
   },
   {
+   "manufacturer": "CFMoto",
+   "model": "450SR",
+   "year_from": 2022,
+   "figure": "175 kg",
+   "label": "Curb Weight",
+   "fuel_state": "unspecified_wet",
+   "tank_l": 14.0,
+   "added_fuel_kg": null,
+   "kerb_kg": 175.0,
+   "replaced_dry_kg": 159.0,
+   "source": "CFMOTO Canada, 2024 450SS spec sheet PDF (450SR sold as 450SS in Canada)",
+   "url": "https://medias.cfmoto.ca/download/770/2024/10249/2024_450ss-en.pdf?lang=en",
+   "quote": "Curb Weight: 175 kg",
+   "second_read": {
+    "url": "https://medias.cfmoto.ca/download/770/2024/10249/2024_450ss-en.pdf?lang=en",
+    "quote": "Curb Weight: 175 kg",
+    "footnote": null,
+    "figure": "175 kg"
+   },
+   "reads": 2,
+   "note": "CFMOTO Canada sells this bike as the 450SS (CF400-6US); it is the 450SR sold elsewhere."
+  },
+  {
+   "manufacturer": "CFMoto",
+   "model": "675SR-R (2024-2026)",
+   "year_from": 2024,
+   "figure": "195 kg",
+   "label": "kerb (fluids and full tank)",
+   "fuel_state": "full",
+   "tank_l": 15.0,
+   "added_fuel_kg": null,
+   "kerb_kg": 195.0,
+   "replaced_dry_kg": 186.0,
+   "source": "Bennetts BikeSocial, CFMoto 675SR-R (2025) review spec table (maker's claim)",
+   "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/cfmoto/675sr-r-2025-review",
+   "quote": "Complete with fluids and a full tank of fuel the weight rises to 195kg",
+   "second_read": {
+    "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/cfmoto/675sr-r-2025-review",
+    "quote": "Weight 195kg (kerb), 175kg dry (spec table)",
+    "footnote": "Complete with fluids and a full tank of fuel the weight rises to 195kg",
+    "figure": "195 kg"
+   },
+   "reads": 2,
+   "note": "First sold as a 2025 model; the figure is from a 2025 review quoting the maker's kerb weight with a full tank."
+  },
+  {
+   "manufacturer": "CFMoto",
+   "model": "800NK",
+   "year_from": 2023,
+   "figure": "186 kg",
+   "label": "Curb Weight",
+   "fuel_state": "unspecified_wet",
+   "tank_l": 15.0,
+   "added_fuel_kg": null,
+   "kerb_kg": 186.0,
+   "replaced_dry_kg": 174.0,
+   "source": "CFMOTO Canada, 2024 800NK (CF800-7US) spec sheet PDF",
+   "url": "https://medias.cfmoto.ca/download/770/2024/10258/2024_ibex-800nk-en.pdf?lang=en",
+   "quote": "Curb Weight: 186 kg",
+   "second_read": {
+    "url": "https://medias.cfmoto.ca/download/770/2024/10258/2024_ibex-800nk-en.pdf?lang=en",
+    "quote": "Curb Weight: 186 kg",
+    "footnote": null,
+    "figure": "186 kg"
+   },
+   "reads": 2
+  },
+  {
    "manufacturer": "Ducati",
    "model": "1299 Panigale",
    "year_from": 2015,
@@ -1473,6 +1559,29 @@
   },
   {
    "manufacturer": "Honda",
+   "model": "CB400X (2023-2026)",
+   "year_from": 2023,
+   "figure": "199 kg",
+   "label": "車両重量 (vehicle/kerb weight, full tank)",
+   "fuel_state": "full",
+   "tank_l": 17.0,
+   "added_fuel_kg": null,
+   "kerb_kg": 199.0,
+   "replaced_dry_kg": 170.0,
+   "source": "Honda Japan, 400X specifications page",
+   "url": "https://www.honda.co.jp/400X/spec/",
+   "quote": "車両重量（kg） | 199",
+   "second_read": {
+    "url": "https://www.honda.co.jp/400X/spec/",
+    "quote": "車両重量（kg） 199 (main spec table)",
+    "footnote": null,
+    "figure": "199 kg"
+   },
+   "reads": 2,
+   "note": "Japanese-market 400X (NC56); 車両重量 is the kerb weight with a full tank."
+  },
+  {
+   "manufacturer": "Honda",
    "model": "CBR1000RR-R Fireblade SP",
    "year_from": 2020,
    "figure": "443 lb",
@@ -1603,6 +1712,29 @@
    },
    "reads": 2,
    "note": "Husqvarna's claimed curb weight as Rider prints it."
+  },
+  {
+   "manufacturer": "Husqvarna",
+   "model": "Norden 901 Expedition",
+   "year_from": 2025,
+   "figure": "473 lb",
+   "label": "without fuel, claimed (article calls it 'wet weight ... not including fuel')",
+   "fuel_state": "no_fuel",
+   "tank_l": 19.0,
+   "added_fuel_kg": 14.1,
+   "kerb_kg": 228.6,
+   "replaced_dry_kg": 210.0,
+   "source": "Motorcycle.com, 2025 Husqvarna Norden 901 Expedition new-model preview (Husqvarna claim)",
+   "url": "https://motorcycle.com/bikes/new-model-preview/2025-husqvarna-norden-901-expedition-receives-small-updates-44609497",
+   "quote": "Husqvarna claims a wet weight of 473 pounds, not including fuel in the 5.0-gallon tank.",
+   "second_read": {
+    "url": "https://motorcycle.com/bikes/new-model-preview/2025-husqvarna-norden-901-expedition-receives-small-updates-44609497",
+    "quote": "Weight 472.9 pounds (without fuel, claimed)",
+    "footnote": "without fuel, claimed / not including fuel in the 5.0-gallon tank",
+    "figure": "472.9 lb"
+   },
+   "reads": 2,
+   "note": "Husqvarna's claim without fuel, reported by Motorcycle.com; fuel added for the full tank."
   },
   {
    "manufacturer": "Husqvarna",
@@ -1852,6 +1984,29 @@
   },
   {
    "manufacturer": "KTM",
+   "model": "1290 Super Adventure R",
+   "year_from": 2021,
+   "figure": "228 kg",
+   "label": "Weight (without fuel)",
+   "fuel_state": "no_fuel",
+   "tank_l": 23.0,
+   "added_fuel_kg": 17.0,
+   "kerb_kg": 245.0,
+   "replaced_dry_kg": 221.0,
+   "source": "KTM UK, 2023 KTM 1290 Super Adventure R technical specifications",
+   "url": "https://www.ktm.com/en-gb/models/adventure/2023-ktm-1290-superadventurer/technical-specifications.html",
+   "quote": "Weight (without fuel) 228 kg",
+   "second_read": {
+    "url": "https://www.ktm.com/en-gb/models/adventure/2023-ktm-1290-superadventurer/technical-specifications.html",
+    "quote": "Weight (without fuel) 228 kg",
+    "footnote": null,
+    "figure": "228 kg"
+   },
+   "reads": 2,
+   "note": "Model-year 2023 page; same generation as the 2021 entry."
+  },
+  {
+   "manufacturer": "KTM",
    "model": "1290 Super Duke R",
    "year_from": 2022,
    "figure": "466 lb",
@@ -1875,6 +2030,28 @@
   },
   {
    "manufacturer": "KTM",
+   "model": "250 Adventure",
+   "year_from": 2020,
+   "figure": "177 kg",
+   "label": "Kerb Weight",
+   "fuel_state": "unspecified_wet",
+   "tank_l": 14.5,
+   "added_fuel_kg": null,
+   "kerb_kg": 177.0,
+   "replaced_dry_kg": 166.0,
+   "source": "BikeWale, KTM 250 Adventure [2021] specifications",
+   "url": "https://bikewale.com/ktm-bikes/250-adventure-2021",
+   "quote": "Kerb Weight 177 kg",
+   "second_read": {
+    "url": "https://bikewale.com/ktm-bikes/250-adventure-2021",
+    "quote": "Kerb Weight 177 kg",
+    "footnote": null,
+    "figure": "177 kg"
+   },
+   "reads": 2
+  },
+  {
+   "manufacturer": "KTM",
    "model": "390 Adventure",
    "year_from": 2020,
    "figure": "387 lb",
@@ -1892,6 +2069,28 @@
     "quote": "Wet Weight: 387 lbs. (as tested)",
     "footnote": "Body text: '387 pounds fully fueled'",
     "figure": "387 lb"
+   },
+   "reads": 2
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "390 Adventure SW",
+   "year_from": 2024,
+   "figure": "159 kg",
+   "label": "Weight (without fuel)",
+   "fuel_state": "no_fuel",
+   "tank_l": 14.5,
+   "added_fuel_kg": 10.7,
+   "kerb_kg": 169.7,
+   "replaced_dry_kg": 180.0,
+   "source": "KTM UK, 2024 KTM 390 ADVENTURE SW technical specifications",
+   "url": "https://www.ktm.com/en-gb/models/adventure/2024-ktm-390-adventuresw/technical-specifications.html",
+   "quote": "Weight (without fuel) 159 kg",
+   "second_read": {
+    "url": "https://www.ktm.com/en-gb/models/adventure/2024-ktm-390-adventuresw/technical-specifications.html",
+    "quote": "Weight (without fuel) 159 kg",
+    "footnote": null,
+    "figure": "159 kg"
    },
    "reads": 2
   },
@@ -1939,6 +2138,29 @@
     "figure": "165 kg"
    },
    "reads": 2
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "690 SMC R",
+   "year_from": 2019,
+   "figure": "150 kg",
+   "label": "Weight (without fuel)",
+   "fuel_state": "no_fuel",
+   "tank_l": 13.5,
+   "added_fuel_kg": 10.0,
+   "kerb_kg": 160.0,
+   "replaced_dry_kg": 147.0,
+   "source": "KTM, KTM 690 SMC R 2023 technical specifications",
+   "url": "https://www.ktm.com/en-be/models/supermoto/ktm-690-smc-r-2023/technical-specifications.html",
+   "quote": "Weight (without fuel) 150 kg",
+   "second_read": {
+    "url": "https://www.ktm.com/en-be/models/supermoto/ktm-690-smc-r-2023/technical-specifications.html",
+    "quote": "Weight (without fuel) 150 kg",
+    "footnote": null,
+    "figure": "150 kg"
+   },
+   "reads": 2,
+   "note": "Model-year 2023 page; same generation as the 2019 entry."
   },
   {
    "manufacturer": "KTM",
@@ -2008,6 +2230,28 @@
   },
   {
    "manufacturer": "KTM",
+   "model": "890 Duke",
+   "year_from": 2020,
+   "figure": "174 kg",
+   "label": "Weight (without fuel)",
+   "fuel_state": "no_fuel",
+   "tank_l": 14.0,
+   "added_fuel_kg": 10.4,
+   "kerb_kg": 184.4,
+   "replaced_dry_kg": 166.0,
+   "source": "KTM, KTM 890 DUKE 2022 technical specifications",
+   "url": "https://www.ktm.com/en-cy/models/naked-bike/ktm-890-duke-2022/technical-specifications.html",
+   "quote": "Weight (without fuel) 174 kg",
+   "second_read": {
+    "url": "https://www.ktm.com/en-cy/models/naked-bike/ktm-890-duke-2022/technical-specifications.html",
+    "quote": "Weight (without fuel) 174 kg",
+    "footnote": null,
+    "figure": "174 kg"
+   },
+   "reads": 2
+  },
+  {
+   "manufacturer": "KTM",
    "model": "890 Duke R",
    "year_from": 2020,
    "figure": "406 lb",
@@ -2028,6 +2272,28 @@
    },
    "reads": 2,
    "note": "Cycle World's tested wet weight (its buyer's guide 'Cycle World Tested Specifications'); the 366 lb 'claimed wet' on the same page equals KTM's without-fuel figure."
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "890 SMT",
+   "year_from": 2023,
+   "figure": "194 kg",
+   "label": "Weight (without fuel)",
+   "fuel_state": "no_fuel",
+   "tank_l": 15.8,
+   "added_fuel_kg": 11.7,
+   "kerb_kg": 205.7,
+   "replaced_dry_kg": 194.0,
+   "source": "KTM UK, 2023 KTM 890 SMT technical specifications",
+   "url": "https://www.ktm.com/en-gb/models/sports-tourer/2023-ktm-890-smt/technical-specifications.html",
+   "quote": "Weight (without fuel) 194 kg",
+   "second_read": {
+    "url": "https://www.ktm.com/en-gb/models/sports-tourer/2023-ktm-890-smt/technical-specifications.html",
+    "quote": "Weight (without fuel) 194 kg",
+    "footnote": null,
+    "figure": "194 kg"
+   },
+   "reads": 2
   },
   {
    "manufacturer": "KTM",
@@ -2254,6 +2520,29 @@
   },
   {
    "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-25R (Indonesia)",
+   "year_from": 2020,
+   "figure": "180 kg",
+   "label": "車両重量 (vehicle/kerb weight)",
+   "fuel_state": "unspecified_wet",
+   "tank_l": 15.0,
+   "added_fuel_kg": null,
+   "kerb_kg": 180.0,
+   "replaced_dry_kg": 170.9,
+   "source": "Motor-Fan (motor-fan.jp), 'Kawasaki Ninja ZX-25R (Indonesia-spec)' spec table, re-edited 21 Dec 2021 from 18 Nov 2020 original",
+   "url": "https://motor-fan.jp/bikes/article/12152/",
+   "quote": "車両重量：180kg",
+   "second_read": {
+    "url": "https://motor-fan.jp/bikes/article/12152/",
+    "quote": "車両重量：180kg (vehicle weight: 180 kg)",
+    "footnote": null,
+    "figure": "180 kg"
+   },
+   "reads": 2,
+   "note": "Indonesian-market ZX-25R, reproduced by motor-fan.jp; 車両重量 is the kerb weight."
+  },
+  {
+   "manufacturer": "Kawasaki",
    "model": "Z500",
    "year_from": 2024,
    "figure": "366 lb",
@@ -2449,6 +2738,29 @@
     "figure": "201 kg"
    },
    "reads": 2
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX1400 (2001-2008)",
+   "year_from": 2001,
+   "figure": "255 kg",
+   "label": "車両重量 (vehicle/kerb weight)",
+   "fuel_state": "unspecified_wet",
+   "tank_l": 22.0,
+   "added_fuel_kg": null,
+   "kerb_kg": 255.0,
+   "replaced_dry_kg": 228.0,
+   "source": "BikeBros (bikebros.co.jp) catalog, Suzuki GSX1400 2001 (March 2001 release)",
+   "url": "https://bikebros.co.jp/catalog/3/29_9/6622/",
+   "quote": "車両重量 (kg) 255",
+   "second_read": {
+    "url": "https://bikebros.co.jp/catalog/3/29_9/6622/",
+    "quote": "車両重量 (kg) 255",
+    "footnote": null,
+    "figure": "255 kg"
+   },
+   "reads": 2,
+   "note": "Japanese-market 2001 GSX1400 (GY71A); 車両重量 is the kerb weight with a full tank."
   },
   {
    "manufacturer": "Triumph",

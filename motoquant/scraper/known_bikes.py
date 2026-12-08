@@ -1164,7 +1164,10 @@ KAWASAKI_Z900_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "525",
-        "dry_mass_kg": 182.0,
+        # Kerb weight: Kawasaki, 2020 Z900 ABS product spec sheet (PDF) prints
+        # "Curb Weight 467.5 lb*". The 182 kg dry figure this entry derived
+        # from it is dropped so the importer builds the bike from the kerb
+        # weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 212.0,
         "wheelbase_mm": 1450.0,
         "front_tire_size": "120/70ZR17",
@@ -3509,7 +3512,10 @@ BAJAJ_DOMINAR_400_2019 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 168.0,
+        # Kerb weight: ZigWheels, Bajaj Dominar 400 (2019-2024) specifications
+        # page prints "Kerb Weight | 193 Kg". The 168 kg dry figure this entry
+        # derived from it is dropped so the importer builds the bike from the
+        # kerb weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 193.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "110/70R17",
@@ -3545,7 +3551,10 @@ BAJAJ_DOMINAR_250_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 48,
         "chain_pitch": "520",
-        "dry_mass_kg": 155.0,
+        # Kerb weight: Bajaj Auto, Dominar 250 specifications page prints "Kerb
+        # Weight 180 kg". The 155 kg dry figure this entry derived from it is
+        # dropped so the importer builds the bike from the kerb weight
+        # (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 180.0,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "110/70R17",
@@ -10157,7 +10166,11 @@ KTM_1290_SUPER_ADV_R_2021 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 221.0,
+        # Kerb weight: KTM UK, 2023 KTM 1290 Super Adventure R technical
+        # specifications prints "Weight (without fuel) 228 kg" plus 17 kg of
+        # fuel to fill the 23 L tank. Replaces the 221 kg this entry stored as
+        # dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 245.0,
         "wheelbase_mm": 1580.0,
         "front_tire_size": "90/90-21",
         "rear_tire_size": "150/70R18",
@@ -10905,7 +10918,11 @@ KAWASAKI_ZX25R_2020 = spec_from_dict(
         # mass and the importer then added its own 10.2 kg fluid payload on
         # top. Dry ~= curb 182 - full 15 L tank x 0.74 kg/L (11.1) = 170.9 kg
         # (oil + coolant ignored, as for the other round-2 curb conversions).
-        "dry_mass_kg": 170.9,
+        # Kerb weight: Motor-Fan (motor-fan.jp), 'Kawasaki Ninja ZX-25R
+        # (Indonesia-spec)' spec table, re-edited 21 Dec 2021 from 18 Nov 2020
+        # original prints "車両重量：180kg". Replaces the 170.9 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 180.0,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -12372,7 +12389,12 @@ HUSQVARNA_NORDEN_901_EXPEDITION_2025 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 210.0,
+        # Kerb weight: Motorcycle.com, 2025 Husqvarna Norden 901 Expedition
+        # new-model preview (Husqvarna claim) prints "Husqvarna claims a wet
+        # weight of 473 pounds, not including fuel in the 5.0-gallon tank."
+        # plus 14.1 kg of fuel to fill the 19 L tank. Replaces the 210 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 228.6,
         "wheelbase_mm": 1520.0,
         "front_tire_size": "110/80R19",
         "rear_tire_size": "150/70R17",
@@ -12740,7 +12762,11 @@ KTM_390_ADVENTURE_SW_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 180.0,
+        # Kerb weight: KTM UK, 2024 KTM 390 ADVENTURE SW technical
+        # specifications prints "Weight (without fuel) 159 kg" plus 10.7 kg of
+        # fuel to fill the 14.5 L tank. Replaces the 180 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 169.7,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "110/80R19",
         "rear_tire_size": "150/70R17",

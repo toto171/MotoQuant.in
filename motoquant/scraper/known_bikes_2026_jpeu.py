@@ -411,7 +411,10 @@ SUZUKI_GSX1400_2001 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 41,
         "chain_pitch": "530",
-        "dry_mass_kg": 228.0,
+        # Kerb weight: BikeBros (bikebros.co.jp) catalog, Suzuki GSX1400 2001
+        # (March 2001 release) prints "車両重量 (kg) 255". Replaces the 228 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 255.0,
         "wheelbase_mm": 1520.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",

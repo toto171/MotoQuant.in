@@ -2080,7 +2080,10 @@ KTM_250_ADVENTURE_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,  # taller than Duke 250 F14/R42 for ADV
         "chain_pitch": "520",
-        "dry_mass_kg": 166.0,  # 177 kg kerb - ~10.5 kg fuel (14.5 L)
+        # Kerb weight: BikeWale, KTM 250 Adventure [2021] specifications prints
+        # "Kerb Weight 177 kg". Replaces the 166 kg this entry stored as dry
+        # mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 177.0,
         "wheelbase_mm": 1430.0,
         "front_tire_size": "100/90R19",
         "rear_tire_size": "130/80R17",
@@ -4369,7 +4372,10 @@ CFMOTO_800NK_2023 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 41,
         "chain_pitch": "525",
-        "dry_mass_kg": 174.0,  # 186 kg kerb - ~12 kg fuel (16 L tank)
+        # Kerb weight: CFMOTO Canada, 2024 800NK (CF800-7US) spec sheet PDF
+        # prints "Curb Weight: 186 kg". Replaces the 174 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 186.0,
         "wheelbase_mm": 1485.0,  # CFMoto India spec
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -4885,7 +4891,11 @@ KTM_890_DUKE_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "520",  # KTM 890 Duke uses 520-pitch chain
-        "dry_mass_kg": 166.0,  # KTM EU spec sheet — lighter than 890 R (169 kg)
+        # Kerb weight: KTM, KTM 890 DUKE 2022 technical specifications prints
+        # "Weight (without fuel) 174 kg" plus 10.4 kg of fuel to fill the 14 L
+        # tank. Replaces the 166 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 184.4,
         "wheelbase_mm": 1481.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -5099,7 +5109,11 @@ KTM_890_SMT_2023 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "520",  # 520-pitch per KTM spec sheet
-        "dry_mass_kg": 194.0,  # 194 kg dry (428 lb) — KTM press release/autoevolution (was likely copied from the lighter 890 Duke naked)
+        # Kerb weight: KTM UK, 2023 KTM 890 SMT technical specifications prints
+        # "Weight (without fuel) 194 kg" plus 11.7 kg of fuel to fill the 15.8
+        # L tank. Replaces the 194 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 205.7,
         "wheelbase_mm": 1478.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "150/70R18",
@@ -5154,7 +5168,10 @@ HONDA_CRF1100L_AS_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "525",  # 525-pitch — Honda spec sheet SD09
-        "dry_mass_kg": 213.0,  # 213 kg dry (with oil+coolant) — Honda EU spec sheet 2020
+        # Kerb weight: Honda UK, Africa Twin 2020 brochure (PDF) prints "Kerb
+        # Weight 238 Kg (DCT 248 Kg)". The 213 kg dry figure this entry derived
+        # from it is dropped so the importer builds the bike from the kerb
+        # weight (scripts/dropped_derived_dry.json).
         "wet_mass_kg": 238.0,
         "wheelbase_mm": 1575.0,
         "front_tire_size": "90/90-21",
@@ -5704,7 +5721,10 @@ CFMOTO_450SR_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 44,
         "chain_pitch": "520",  # 520-pitch O-ring — CFMoto EU spec PDF
-        "dry_mass_kg": 159.0,  # 159 kg dry — CFMoto Europe official spec PDF 2023
+        # Kerb weight: CFMOTO Canada, 2024 450SS spec sheet PDF (450SR sold as
+        # 450SS in Canada) prints "Curb Weight: 175 kg". Replaces the 159 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 175.0,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -8437,8 +8457,11 @@ KTM_690_SMC_R_2019 = spec_from_dict(
         # Powerparts 2019 spec
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 147.0,  # KTM dry-spec; 158 kg wet
-        # without fuel
+        # Kerb weight: KTM, KTM 690 SMC R 2023 technical specifications prints
+        # "Weight (without fuel) 150 kg" plus 10 kg of fuel to fill the 13.5 L
+        # tank. Replaces the 147 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 160.0,
         "wheelbase_mm": 1474.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -10112,9 +10135,10 @@ HONDA_CB400X_2023 = spec_from_dict(
         "front_sprocket": 15,  # F15 / R41 — Honda OEM sprocket
         "rear_sprocket": 41,  # (520-pitch — confirmed service manual)
         "chain_pitch": "520",  # 520 pitch — Honda CB400X standard
-        "dry_mass_kg": 170.0,  # 170 kg dry — Honda spec sheet 2023
-        # (kerb 193 kg incl. 14.1 L fuel +
-        # coolant + oil)
+        # Kerb weight: Honda Japan, 400X specifications page prints "車両重量（kg） |
+        # 199". Replaces the 170 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 199.0,
         "wheelbase_mm": 1410.0,  # 1410 mm — Honda Japan spec
         "front_tire_size": "120/70ZR17",  # Honda OEM — same as CB500X
         "rear_tire_size": "160/60ZR17",  # 160-section (narrower than CB500X's
@@ -10934,11 +10958,11 @@ CFMOTO_675SR_R_2024 = spec_from_dict(
         # manual CF800-3US confirmed)
         "rear_sprocket": 45,
         "chain_pitch": "520",  # 520 pitch — CFMoto sport standard
-        "dry_mass_kg": 186.0,  # 186 kg dry — CFMoto spec 2024
-        # (kerb 198 kg incl. 14.5 L fuel +
-        # oils; heavier than Daytona 660
-        # at 201 kg kerb but lighter than
-        # Trident 660 by 2 kg)
+        # Kerb weight: Bennetts BikeSocial, CFMoto 675SR-R (2025) review spec
+        # table (maker's claim) prints "Complete with fluids and a full tank of
+        # fuel the weight rises to 195kg". Replaces the 186 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 195.0,
         "wheelbase_mm": 1395.0,  # 1395 mm — CFMoto spec
         # (short for class — close to
         # Daytona 660 at 1425 mm)
