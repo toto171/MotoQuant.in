@@ -61,7 +61,7 @@ def _number_in(text: str, number: str) -> bool:
 
 
 def test_the_list_is_the_size_it_was_reviewed_at():
-    assert len(ROWS) == 130
+    assert len(ROWS) == 135
     assert len({_key(r) for r in ROWS}) == len(ROWS)
 
 
