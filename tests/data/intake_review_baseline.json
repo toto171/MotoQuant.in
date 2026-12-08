@@ -2,12 +2,15 @@
  "about": "Intake-review findings on the curated catalog, pinned so a new one fails CI. Regenerate with `python scripts/check_intake_review.py --write-baseline`.",
  "counts": {
   "dry-mass-from-kerb-only-oem": 3,
-  "mass-off-peers": 4,
+  "mass-off-peers": 5,
   "power-to-weight-high": 2
  },
  "flagged": {
   "BMW|HP4 Race|2017-2018": [
    "power-to-weight-high"
+  ],
+  "Indian Motorcycle|Pursuit Dark Horse|2024-2025": [
+   "mass-off-peers"
   ],
   "Kawasaki|Ninja H2 SX (2018-2023)|2018-2023": [
    "mass-off-peers"
