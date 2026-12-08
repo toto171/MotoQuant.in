@@ -1,0 +1,571 @@
+{
+ "about": "Kerb weights measured by Sport Rider (test bike on a scale, full tank), used as the catalog kerb weight of the bikes listed. Each replaces a figure the entry stored as dry mass, to which the importer added a fluid allowance: for these bikes that sum was 13 kg lighter than the scale on average. The scale figures are the rows of scripts/sport_rider_tables.json named by 'printed' and 'issue' (read twice). Where Sport Rider weighed a model more than once inside an entry's year band, the earliest model year is used. Checked by tests/test_measured_kerb_weights.py.",
+ "not_used": [
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-14R",
+   "year_from": 2012,
+   "printed": "ZX-14R ('12)",
+   "issue": "6/12",
+   "why": "The table prints 562 lb with a full tank and 547 lb with the tank empty: 15 lb for a 5.8 gal tank. One of the two is a misprint, so neither is used."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year_from": 2007,
+   "printed": "YZF-R1 ('07)",
+   "issue": "3/07",
+   "why": "Catalog twin of the pinned YZF-R1 reference bike; it changes with the pin, not before (the scale says 462 lb, 15.6 kg more than the entry carries)."
+  }
+ ],
+ "rows": [
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV Mille",
+   "year_from": 2001,
+   "printed": "RSV Mille ('02)",
+   "issue": "10/02",
+   "wet_lb": 482.0,
+   "kerb_kg": 218.6,
+   "replaced_dry_kg": 189.0
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV4 1000",
+   "year_from": 2009,
+   "printed": "RSV4 R ('10)",
+   "issue": "6/10",
+   "wet_lb": 473.0,
+   "kerb_kg": 214.5,
+   "replaced_dry_kg": 184.0,
+   "note": "The RSV4 R, the base model."
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "Tuono 1000 R",
+   "year_from": 2006,
+   "printed": "Tuono R ('07)",
+   "issue": "09/07",
+   "wet_lb": 472.0,
+   "kerb_kg": 214.1,
+   "replaced_dry_kg": 186.0
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "K1300S",
+   "year_from": 2008,
+   "printed": "K1300S ('09)",
+   "issue": "9/09",
+   "wet_lb": 569.0,
+   "kerb_kg": 258.1,
+   "replaced_dry_kg": 228.0
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "S 1000 RR",
+   "year_from": 2015,
+   "printed": "S 1000 RR ('15)",
+   "issue": "9/15",
+   "wet_lb": 451.0,
+   "kerb_kg": 204.6,
+   "replaced_dry_kg": 193.0
+  },
+  {
+   "manufacturer": "Buell",
+   "model": "1125R",
+   "year_from": 2008,
+   "printed": "1125R ('08)",
+   "issue": "9/08",
+   "wet_lb": 474.0,
+   "kerb_kg": 215.0,
+   "replaced_dry_kg": 170.0
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "1098",
+   "year_from": 2007,
+   "printed": "1098 ('07)",
+   "issue": "7/07",
+   "wet_lb": 443.0,
+   "kerb_kg": 200.9,
+   "replaced_dry_kg": 173.0
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "1199 Panigale",
+   "year_from": 2012,
+   "printed": "1199 Panigale ('12)",
+   "issue": "9/12",
+   "wet_lb": 423.0,
+   "kerb_kg": 191.9,
+   "replaced_dry_kg": 164.0
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "848 EVO",
+   "year_from": 2008,
+   "printed": "848 ('08)",
+   "issue": "7/08",
+   "wet_lb": 435.0,
+   "kerb_kg": 197.3,
+   "replaced_dry_kg": 168.0,
+   "note": "The bike weighed is the 2008 848 that opens this entry's year band."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "959 Panigale",
+   "year_from": 2016,
+   "printed": "959 Panigale ('16)",
+   "issue": "3/17",
+   "wet_lb": 434.0,
+   "kerb_kg": 196.9,
+   "replaced_dry_kg": 176.0
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "996 Biposto (1999-2001)",
+   "year_from": 1999,
+   "printed": "996 ('99)",
+   "issue": "4/99",
+   "wet_lb": 478.0,
+   "kerb_kg": 216.8,
+   "replaced_dry_kg": 198.0
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "999",
+   "year_from": 2003,
+   "printed": "999 ('03)",
+   "issue": "4/03, 10/03",
+   "wet_lb": 468.0,
+   "kerb_kg": 212.3,
+   "replaced_dry_kg": 186.0
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "Monster 1200",
+   "year_from": 2014,
+   "printed": "Monster 1200 S ('14)",
+   "issue": "7/14",
+   "wet_lb": 475.0,
+   "kerb_kg": 215.5,
+   "replaced_dry_kg": 166.0,
+   "note": "Sport Rider weighed the S version; it printed no figure for the base model."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year_from": 2004,
+   "printed": "CBR1000RR ('04)",
+   "issue": "6/04",
+   "wet_lb": 466.0,
+   "kerb_kg": 211.4,
+   "replaced_dry_kg": 179.0
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 600RR",
+   "year_from": 2007,
+   "printed": "CBR600RR ('07)",
+   "issue": "4/07",
+   "wet_lb": 412.0,
+   "kerb_kg": 186.9,
+   "replaced_dry_kg": 162.0
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1000RR",
+   "year_from": 2008,
+   "printed": "CBR1000RR ('08)",
+   "issue": "6/08",
+   "wet_lb": 440.0,
+   "kerb_kg": 199.6,
+   "replaced_dry_kg": 178.0
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR900RR",
+   "year_from": 1998,
+   "printed": "CBR900RR ('98)",
+   "issue": "6/98",
+   "wet_lb": 448.0,
+   "kerb_kg": 203.2,
+   "replaced_dry_kg": 189.0
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR929RR Fireblade",
+   "year_from": 2000,
+   "printed": "CBR929RR ('00)",
+   "issue": "6/00, 8/00, 12/01",
+   "wet_lb": 434.0,
+   "kerb_kg": 196.9,
+   "replaced_dry_kg": 170.0
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR954RR Fireblade",
+   "year_from": 2002,
+   "printed": "CBR954RR ('02)",
+   "issue": "6/02",
+   "wet_lb": 429.0,
+   "kerb_kg": 194.6,
+   "replaced_dry_kg": 168.0
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VTR1000 SP2 (RC51)",
+   "year_from": 2002,
+   "printed": "RC51 ('02)",
+   "issue": "10/02",
+   "wet_lb": 483.0,
+   "kerb_kg": 219.1,
+   "replaced_dry_kg": 194.0,
+   "note": "Sold in the US as the RC51."
+  },
+  {
+   "manufacturer": "Hyosung",
+   "model": "GT250R",
+   "year_from": 2008,
+   "printed": "GT250R ('11)",
+   "issue": "5/11",
+   "wet_lb": 414.0,
+   "kerb_kg": 187.8,
+   "replaced_dry_kg": 168.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year_from": 2004,
+   "printed": "ZX-10R ('04)",
+   "issue": "6/04, 10/04",
+   "wet_lb": 436.0,
+   "kerb_kg": 197.8,
+   "replaced_dry_kg": 175.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year_from": 2006,
+   "printed": "ZX-10R ('06)",
+   "issue": "6/06",
+   "wet_lb": 451.0,
+   "kerb_kg": 204.6,
+   "replaced_dry_kg": 173.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year_from": 2008,
+   "printed": "ZX-10R ('08)",
+   "issue": "6/08",
+   "wet_lb": 463.0,
+   "kerb_kg": 210.0,
+   "replaced_dry_kg": 175.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-12R (2000-2006)",
+   "year_from": 2000,
+   "printed": "ZX-12R ('01)",
+   "issue": "10/02",
+   "wet_lb": 551.0,
+   "kerb_kg": 249.9,
+   "replaced_dry_kg": 210.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year_from": 2003,
+   "printed": "ZX-6R ('03)",
+   "issue": "6/03",
+   "wet_lb": 418.0,
+   "kerb_kg": 189.6,
+   "replaced_dry_kg": 162.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year_from": 2009,
+   "printed": "ZX-6R ('09)",
+   "issue": "6/09",
+   "wet_lb": 421.0,
+   "kerb_kg": 191.0,
+   "replaced_dry_kg": 162.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-7R",
+   "year_from": 2000,
+   "printed": "ZX-7R ('00)",
+   "issue": "6/00",
+   "wet_lb": 527.0,
+   "kerb_kg": 239.0,
+   "replaced_dry_kg": 203.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-9R",
+   "year_from": 2000,
+   "printed": "ZX-9R ('00)",
+   "issue": "4/00",
+   "wet_lb": 466.0,
+   "kerb_kg": 211.4,
+   "replaced_dry_kg": 183.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZRX1200R (2001-2008)",
+   "year_from": 2001,
+   "printed": "ZRX1200 ('01)",
+   "issue": "8/02",
+   "wet_lb": 544.0,
+   "kerb_kg": 246.8,
+   "replaced_dry_kg": 223.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZX-9R Ninja",
+   "year_from": 1994,
+   "printed": "ZX-9R ('97)",
+   "issue": "10/97",
+   "wet_lb": 533.0,
+   "kerb_kg": 241.8,
+   "replaced_dry_kg": 213.0
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZZR1400",
+   "year_from": 2006,
+   "printed": "ZX-14R ('06)",
+   "issue": "8/06",
+   "wet_lb": 563.0,
+   "kerb_kg": 255.4,
+   "replaced_dry_kg": 215.0,
+   "note": "Sold in the US as the ZX-14."
+  },
+  {
+   "manufacturer": "MV Agusta",
+   "model": "F3 800",
+   "year_from": 2014,
+   "printed": "F3 800 ('14)",
+   "issue": "5/14",
+   "wet_lb": 431.0,
+   "kerb_kg": 195.5,
+   "replaced_dry_kg": 173.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "B-King",
+   "year_from": 2008,
+   "printed": "B-King ('08)",
+   "issue": "3/08",
+   "wet_lb": 578.0,
+   "kerb_kg": 262.2,
+   "replaced_dry_kg": 235.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSF1250 Bandit",
+   "year_from": 2007,
+   "printed": "Bandit 1250S ('07)",
+   "issue": "7/07",
+   "wet_lb": 565.0,
+   "kerb_kg": 256.3,
+   "replaced_dry_kg": 229.0,
+   "note": "Sport Rider weighed the half-faired 1250S, the version sold in the US."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year_from": 2001,
+   "printed": "GSX-R1000 ('01)",
+   "issue": "6/01, 12/01",
+   "wet_lb": 437.0,
+   "kerb_kg": 198.2,
+   "replaced_dry_kg": 170.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year_from": 2003,
+   "printed": "GSX-R1000 ('03)",
+   "issue": "8/03, 12/03",
+   "wet_lb": 442.0,
+   "kerb_kg": 200.5,
+   "replaced_dry_kg": 166.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year_from": 2007,
+   "printed": "GSX-R1000('07)",
+   "issue": "7/07",
+   "wet_lb": 471.0,
+   "kerb_kg": 213.6,
+   "replaced_dry_kg": 166.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year_from": 2009,
+   "printed": "GSX-R1000 ('09)",
+   "issue": "8/09",
+   "wet_lb": 460.0,
+   "kerb_kg": 208.7,
+   "replaced_dry_kg": 166.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year_from": 2006,
+   "printed": "GSX-R600 ('06)",
+   "issue": "7/06",
+   "wet_lb": 438.0,
+   "kerb_kg": 198.7,
+   "replaced_dry_kg": 162.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600 (2008-2010)",
+   "year_from": 2008,
+   "printed": "GSX-R600 ('08)",
+   "issue": "7/08",
+   "wet_lb": 441.0,
+   "kerb_kg": 200.0,
+   "replaced_dry_kg": 162.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year_from": 2008,
+   "printed": "GSX-R750 ('08)",
+   "issue": "7/08",
+   "wet_lb": 447.0,
+   "kerb_kg": 202.8,
+   "replaced_dry_kg": 163.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Hayabusa",
+   "year_from": 2008,
+   "printed": "Hayabusa ('08)",
+   "issue": "4/08",
+   "wet_lb": 583.0,
+   "kerb_kg": 264.4,
+   "replaced_dry_kg": 220.0
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "TL1000R",
+   "year_from": 1998,
+   "printed": "TL1000R ('98)",
+   "issue": "10/98",
+   "wet_lb": 505.0,
+   "kerb_kg": 229.1,
+   "replaced_dry_kg": 198.0
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Speed Triple 1050 (2005-2010)",
+   "year_from": 2005,
+   "printed": "Speed Triple ('05)",
+   "issue": "12/05",
+   "wet_lb": 490.0,
+   "kerb_kg": 222.3,
+   "replaced_dry_kg": 189.0
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Street Triple 675 (2007-2012)",
+   "year_from": 2007,
+   "printed": "Street Triple ('08)",
+   "issue": "5/08",
+   "wet_lb": 423.0,
+   "kerb_kg": 191.9,
+   "replaced_dry_kg": 167.0
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ1 Fazer",
+   "year_from": 2006,
+   "printed": "FZ1 ('07)",
+   "issue": "9/07",
+   "wet_lb": 496.0,
+   "kerb_kg": 225.0,
+   "replaced_dry_kg": 199.0,
+   "note": "Sold in the US as the FZ1."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ6 Fazer",
+   "year_from": 2004,
+   "printed": "FZ6 ('04)",
+   "issue": "12/04",
+   "wet_lb": 461.0,
+   "kerb_kg": 209.1,
+   "replaced_dry_kg": 186.0,
+   "note": "Sold in the US as the FZ6."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year_from": 2002,
+   "printed": "YZF-R1 ('02)",
+   "issue": "8/02",
+   "wet_lb": 438.0,
+   "kerb_kg": 198.7,
+   "replaced_dry_kg": 172.0
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year_from": 2004,
+   "printed": "YZF-R1 ('04)",
+   "issue": "6/04",
+   "wet_lb": 450.0,
+   "kerb_kg": 204.1,
+   "replaced_dry_kg": 172.0
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year_from": 2009,
+   "printed": "YZF-R1 ('09)",
+   "issue": "7/09, 8/09",
+   "wet_lb": 477.0,
+   "kerb_kg": 216.4,
+   "replaced_dry_kg": 177.0
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year_from": 2006,
+   "printed": "YZF-R6 ('06)",
+   "issue": "7/06",
+   "wet_lb": 423.0,
+   "kerb_kg": 191.9,
+   "replaced_dry_kg": 161.0
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S)",
+   "year_from": 2008,
+   "printed": "YZF-R6 ('08)",
+   "issue": "7/08",
+   "wet_lb": 427.0,
+   "kerb_kg": 193.7,
+   "replaced_dry_kg": 166.0
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (5SL)",
+   "year_from": 2003,
+   "printed": "YZF-R6 ('03)",
+   "issue": "6/03, 12/03",
+   "wet_lb": 415.0,
+   "kerb_kg": 188.2,
+   "replaced_dry_kg": 162.0
+  }
+ ]
+}

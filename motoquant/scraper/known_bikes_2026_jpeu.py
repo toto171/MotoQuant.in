@@ -80,7 +80,10 @@ KAWASAKI_ZX12R_2000 = spec_from_dict(
         "front_sprocket": 18,  # 18T/46T = 2.556 final, matches the
         "rear_sprocket": 46,  # published 2.56 final-drive ratio
         "chain_pitch": "530",
-        "dry_mass_kg": 210.0,  # Cycle World 2000: 463 lb dry
+        # Measured kerb weight: Sport Rider put its ZX-12R '01 test bike
+        # (issue 10/02) on a scale with a full tank, 551 lb. Replaces the 210 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 249.9,
         "wheelbase_mm": 1440.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/50ZR17",
@@ -343,7 +346,10 @@ KAWASAKI_ZRX1200R_2001 = spec_from_dict(
         # Kawasaki published a dry weight in this era: "Dry weight: 492
         # lbs." (Total Motorcycle 2005 ZRX1200R, reprinting Kawasaki's spec,
         # https://www.totalmotorcycle.com/photos/2005models/2005models-Kawasaki-ZRX1200R.htm).
-        "dry_mass_kg": 223.0,
+        # Measured kerb weight: Sport Rider put its ZRX1200 '01 test bike
+        # (issue 8/02) on a scale with a full tank, 544 lb. Replaces the 223 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 246.8,
         "wheelbase_mm": 1465.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -462,7 +468,10 @@ TRIUMPH_SPEED_TRIPLE_1050_2005 = spec_from_dict(
         "gear_ratios": [2.684, 1.947, 1.619, 1.395, 1.25, 1.143],
         "primary_ratio": 1.952,
         # gear_ratios / sprockets omitted — Tier-1 lookup, see note above.
-        "dry_mass_kg": 189.0,
+        # Measured kerb weight: Sport Rider put its Speed Triple '05 test bike
+        # (issue 12/05) on a scale with a full tank, 490 lb. Replaces the 189 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 222.3,
         "wheelbase_mm": 1429.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -575,7 +584,10 @@ TRIUMPH_STREET_TRIPLE_675_2007 = spec_from_dict(
         "gear_ratios": [2.75, 2.0, 1.667, 1.444, 1.304, 1.208],
         "primary_ratio": 1.952,
         # gear_ratios / sprockets omitted — Tier-1 lookup, see note above.
-        "dry_mass_kg": 167.0,
+        # Measured kerb weight: Sport Rider put its Street Triple '08 test bike
+        # (issue 5/08) on a scale with a full tank, 423 lb. Replaces the 167 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 191.9,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -638,7 +650,10 @@ DUCATI_996_BIPOSTO_1999 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 36,
         "chain_pitch": "525",
-        "dry_mass_kg": 198.0,
+        # Measured kerb weight: Sport Rider put its 996 '99 test bike
+        # (issue 4/99) on a scale with a full tank, 478 lb. Replaces the 198 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 216.8,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",

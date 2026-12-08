@@ -68,7 +68,10 @@ def _evidence_blocks():
     for name, prof in DATA["profiles"].items():
         yield f"profile {name}", prof
     for row in DATA["rows"]:
-        if "set" in row or "published_correction" in row:
+        # a figure the tester measured on the bike rests on the table row
+        # it is read from (test_measured_bike_figures_are_the_table_row)
+        stated = set(row.get("set", {})) - set(bc.BIKE_FIELDS)
+        if stated or "published_correction" in row:
             yield f"row {row['manufacturer']} {row['model']} {row['year']}", row
 
 
@@ -196,6 +199,74 @@ def test_publish_applies_the_publishers_factors():
     assert bc.publish(10.0, None, cond) == (pytest.approx(9.770), None)
 
 
+# ── the test bike as measured ──────────────────────────────────────────────
+
+_LB_TO_KG = 0.45359237
+
+
+def _scale_rows():
+    from pathlib import Path
+
+    path = Path(bc.CONDITIONS_PATH).with_name("sport_rider_tables.json")
+    rows = json.loads(path.read_text(encoding="utf-8"))["dyno_and_weight"]
+    return {(r["manufacturer"], r["printed"], r["issue"]): r for r in rows}
+
+
+def test_measured_bike_figures_are_the_table_row():
+    table = _scale_rows()
+    measured = [r for r in DATA["rows"] if "measured_bike" in r]
+    assert len(measured) == 52
+    for row in measured:
+        assert row["profile"].startswith("sport-rider"), row
+        ref = row["measured_bike"]
+        src = table[(row["manufacturer"], ref["printed"], ref["issue"])]
+        # the dyno row is the issue the quarter mile was printed in
+        issues = {i.strip().lstrip("0") for i in ref["issue"].split(",")}
+        tested = row["test"].removeprefix("Sport Rider ")
+        assert issues & {i.strip().lstrip("0") for i in tested.split(",")}, row
+        got = row.get("set", {})
+        if "wheel_power_hp" in got:
+            assert got["wheel_power_hp"] == src["hp"]
+            assert "note" not in src  # swapped hp / torque cells are not used
+        if "bike_wet_mass_kg" in got:
+            assert got["bike_wet_mass_kg"] == round(src["wet_lb"] * _LB_TO_KG, 1)
+            if src["tank_empty_lb"] is not None:
+                fuel = (src["wet_lb"] - src["tank_empty_lb"]) * _LB_TO_KG
+                assert 8.0 <= fuel <= 18.0, row
+        if set(got) != set(bc.BIKE_FIELDS):
+            assert ref.get("note"), f"{row}: a figure is left out without a reason"
+
+
+def test_a_measured_weight_is_what_the_sim_carries():
+    spec = _spec("Suzuki", "GSX-R 1000", 2009)
+    cfg = spec_to_bike_config(spec)
+    rider = cfg.chassis.rider_mass_kg
+    cond = bc.Conditions("k", None, {"bike_wet_mass_kg": 222.2})
+    bc.apply_to_config(cfg, cond)
+    assert cfg.chassis.dry_mass_kg + cfg.chassis.fluid_mass_kg == pytest.approx(222.2)
+    assert cfg.chassis.rider_mass_kg == rider
+
+
+def test_a_measured_power_is_what_the_sim_puts_through_the_wheel():
+    spec = _spec("Suzuki", "GSX-R 1000", 2009)
+    cfg = spec_to_bike_config(spec)
+    before = bc.sim_wheel_power_hp(cfg)
+    env = cfg.environment
+    bc.apply_to_config(cfg, bc.Conditions("k", None, {"wheel_power_hp": 150.0}))
+    assert bc.sim_wheel_power_hp(cfg) == pytest.approx(150.0, abs=0.05)
+    assert before != pytest.approx(150.0, abs=1.0)
+    assert cfg.environment is env
+    # matched on the reference day, then run on the test day: thinner air
+    # takes its share of the measured power too
+    cfg2 = spec_to_bike_config(spec)
+    bc.apply_to_config(
+        cfg2, bc.Conditions("k", None, {"wheel_power_hp": 150.0, "altitude_m": 609.6})
+    )
+    assert bc.sim_wheel_power_hp(cfg2) < 147.0
+    # another bike built afterwards still has the catalog's curve
+    assert bc.sim_wheel_power_hp(spec_to_bike_config(spec)) == pytest.approx(before)
+
+
 # ── the sweep ──────────────────────────────────────────────────────────────
 
 
@@ -229,9 +300,26 @@ def test_a_stated_altitude_row_is_run_at_altitude_and_corrected(swept):
     assert rec["conditions"] == "sport-rider-hpcc"
     # thinner air slows the pass; the publisher's factor then takes off more
     # than the air cost a litre bike, so the printed-style figure is quicker
-    raw = rec["sim_et_conditions"] / 0.9770
+    # (the test day with the catalog's bike: the row also carries the test
+    # bike's own weight and power, which move the pass for other reasons)
+    raw = rec["sim_et_test_day"] / 0.9770
     assert raw > rec["sim_et"] + 0.05
-    assert rec["sim_et_conditions"] < rec["sim_et"]
+    assert rec["sim_et_test_day"] < rec["sim_et"]
+
+
+def test_a_measured_test_bike_replaces_the_catalogs(swept):
+    rec = swept[0]
+    cond = bc.conditions_for("Suzuki", "GSX-R 1000", 2007)
+    assert cond.settings["bike_wet_mass_kg"] == 213.6
+    assert cond.settings["wheel_power_hp"] == 158.2
+    # the scored run is the measured bike; the test-day run is the catalog's
+    assert rec["sim_et_conditions"] != rec["sim_et_test_day"]
+    day = pws.scored_deltas(swept, conditions=pws.CONDITIONS_TEST_DAY)[0]
+    full = pws.scored_deltas(swept)[0]
+    assert day["delta_s"] == pytest.approx(rec["sim_et_test_day"] - 9.741)
+    assert full["delta_s"] == pytest.approx(rec["sim_et_conditions"] - 9.741)
+    # a row that only states its rider has no second stated run
+    assert "sim_et_test_day" not in swept[1]
 
 
 def test_a_lighter_stated_rider_is_quicker(swept):

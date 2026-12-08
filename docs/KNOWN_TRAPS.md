@@ -345,3 +345,20 @@ states: a condition fitted to make a row agree is a tuned parameter with
 another name. A strip's printed speed is the average over its last 66 ft,
 about 0.7 % below the speed at the line, and the sweep reads strip-timed
 rows that way (`reports/test_conditions_2026_12.md`).
+
+### T35: A gain that survives cross-validation can still be one tester's offset
+The December 2026 retune found a sharper launch for 600 to 1000 cc sport
+bikes that gained 0.016 s on held-out rows, forty repeats in a row. It
+helped the 31 Sport Rider rows from the magazine's 2,000 ft era and hurt its
+later rows and every row from other sources: it was fitting the gap between
+two sets of test days, not the class. Cross-validation cannot see that,
+because every fold holds the same mix of testers. Before a class parameter
+moves, split its rows by where and how they were run and check that no group
+gets worse (`scripts/tune_known_conditions_2026_12.py` does;
+`reports/measured_bike_2026_12.md`). The same report has the related trap
+for catalog data: a maker's "dry" weight plus a fluid allowance was 13.6 kg
+lighter than a magazine's scale on 54 bikes, which reads as a top-end error
+(finish speeds 1 to 2 km/h high) until the weight is fixed. And a mechanical
+one: the benchmark review's holds move when catalog weights do, so rewrite
+`scripts/benchmark_holds.json` before the sweep report and the validation
+data, or the two will disagree.

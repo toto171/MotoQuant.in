@@ -48,6 +48,7 @@ Usage:
   python scripts/phys_weighted_sweep.py report STATE_DIR OUT_JSON       # summarise (all chunks done)
 """
 
+import dataclasses
 import json
 import logging
 import statistics
@@ -64,6 +65,7 @@ from motoquant.engine_select import engine_class, make_engine
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 from scripts.benchmark_conditions import (
+    BIKE_FIELDS,
     apply_to_config,
     load_conditions,
     publish,
@@ -165,22 +167,43 @@ def conditions_run(spec):
     cond = load_conditions().get(key)
     if cond is None:
         return {}
-    cfg = apply_to_config(spec_to_bike_config(spec), cond)
-    r = make_engine(cfg).run(
-        use_adaptive_dt=False, max_time=26.0, rollout_m=rollout_m_for_source(src)
-    )
-    if not r.finished_quarter:
+
+    def run(c):
+        cfg = apply_to_config(spec_to_bike_config(spec), c)
+        r = make_engine(cfg).run(
+            use_adaptive_dt=False, max_time=26.0, rollout_m=rollout_m_for_source(src)
+        )
+        if not r.finished_quarter:
+            return None
+        trap = float(r.speed_quarter * 3.6)
+        if trap_convention(src) == TRAP_STRIP_66FT:
+            trap = trap_66ft_kmh(r) or trap
+        return publish(float(r.time_quarter), trap, c)
+
+    full = run(cond)
+    if full is None:
         return {}
-    trap = float(r.speed_quarter * 3.6)
-    if trap_convention(src) == TRAP_STRIP_66FT:
-        trap = trap_66ft_kmh(r) or trap
-    et, trap = publish(float(r.time_quarter), trap, cond)
-    return {
+    out = {
         "conditions_row": key,
         "conditions": cond.tag,
-        "sim_et_conditions": et,
-        "sim_trap_kmh_conditions": trap,
+        "sim_et_conditions": full[0],
+        "sim_trap_kmh_conditions": full[1],
     }
+    # Where the tester also measured the bike, keep the run with the
+    # catalog's weight and power under the same test day: the difference
+    # between the two is what the measured bike is worth.
+    if any(k in cond.settings for k in BIKE_FIELDS):
+        day = run(
+            dataclasses.replace(
+                cond,
+                settings={
+                    k: v for k, v in cond.settings.items() if k not in BIKE_FIELDS
+                },
+            )
+        )
+        if day is not None:
+            out["sim_et_test_day"], out["sim_trap_kmh_test_day"] = day
+    return out
 
 
 def sweep_bike(i, spec):
@@ -296,6 +319,10 @@ def scored_sim_et(rec, src, timing="row"):
 #: conditions its source states, or every row on the generic day.
 CONDITIONS_ROW = "row"
 CONDITIONS_GENERIC = "generic"
+#: The stated test day (venue, weather, rider, the publisher's correction)
+#: with the catalog's bike: a row's measured weight and power are left out.
+CONDITIONS_TEST_DAY = "test_day"
+_STATED = (CONDITIONS_ROW, CONDITIONS_TEST_DAY)
 
 
 def conditions_sim(rec, key, rules=HEADLINE_RULES, timing="row", conditions="row"):
@@ -305,10 +332,16 @@ def conditions_sim(rec, key, rules=HEADLINE_RULES, timing="row", conditions="row
     run was made for another row (the binding changed since the sweep), or
     the question is the legacy rules or the uniform 1-ft timing, which
     reproduce older reports."""
-    if conditions != CONDITIONS_ROW or rules != HEADLINE_RULES or timing != "row":
+    if conditions not in _STATED or rules != HEADLINE_RULES or timing != "row":
         return None
     if rec.get("sim_et_conditions") is None or rec.get("conditions_row") != key:
         return None
+    if conditions == CONDITIONS_TEST_DAY and rec.get("sim_et_test_day") is not None:
+        return (
+            rec["sim_et_test_day"],
+            rec.get("sim_trap_kmh_test_day"),
+            rec.get("conditions"),
+        )
     return (
         rec["sim_et_conditions"],
         rec.get("sim_trap_kmh_conditions"),
@@ -337,7 +370,7 @@ def scored_deltas(rows, rules=HEADLINE_RULES, timing="row", conditions="row"):
         # The headline reads a strip-timed row's speed the way the strip
         # did. Generic scoring, the legacy rules and the uniform 1-ft timing
         # are the pre-2026-12 comparison: speed at the line.
-        if (conditions, rules, timing) == (CONDITIONS_ROW, HEADLINE_RULES, "row"):
+        if conditions in _STATED and (rules, timing) == (HEADLINE_RULES, "row"):
             sim_trap = sim_trap_for_convention(rec, src)
         else:
             sim_trap = rec.get("sim_trap_kmh")
@@ -411,15 +444,18 @@ def conditions_delta(rows):
     """The data-accurate vs generalised check: every row whose source states
     its conditions, scored both ways and grouped by profile. Per profile:
     ``stated`` and ``generic`` weighted ET stats and trap stats over the
-    same rows."""
+    same rows, and ``test_day``: the stated day with the catalog's bike
+    (differs from ``stated`` on rows whose tester weighed and dyno-tested
+    the bike)."""
     stated = scored_deltas(rows, HEADLINE_RULES)
     generic = scored_deltas(rows, HEADLINE_RULES, conditions=CONDITIONS_GENERIC)
+    day = scored_deltas(rows, HEADLINE_RULES, conditions=CONDITIONS_TEST_DAY)
     groups: dict = {}
-    for s, g in zip(stated, generic):
+    for s, g, d in zip(stated, generic, day):
         if not s["conditions"]:
             continue
-        groups.setdefault(s["conditions"], []).append((s, g))
-        groups.setdefault("all rows with stated conditions", []).append((s, g))
+        groups.setdefault(s["conditions"], []).append((s, g, d))
+        groups.setdefault("all rows with stated conditions", []).append((s, g, d))
 
     def both(pairs, idx):
         picked = [p[idx] for p in pairs]
@@ -435,7 +471,11 @@ def conditions_delta(rows):
         }
 
     return {
-        name: {"stated": both(pairs, 0), "generic": both(pairs, 1)}
+        name: {
+            "stated": both(pairs, 0),
+            "test_day": both(pairs, 2),
+            "generic": both(pairs, 1),
+        }
         for name, pairs in sorted(groups.items())
     }
 

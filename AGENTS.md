@@ -43,9 +43,9 @@ that names Sport Rider must equal its entry in
 `scripts/sport_rider_archive.json`, and a new entry there is read from the
 archive page twice. A benchmark is simulated the way its test was run
 where the source says how: stated conditions (track altitude, the
-publisher's correction, rider weight) live in
-`scripts/benchmark_conditions.json` with the passage they rest on, and only
-what a source states goes there.
+publisher's correction, rider weight, the test bike's own scale weight and
+dyno power) live in `scripts/benchmark_conditions.json` with the passage or
+table row they rest on, and only what a source states goes there.
 
 ## 1. The loop
 

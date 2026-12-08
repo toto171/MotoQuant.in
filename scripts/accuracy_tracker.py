@@ -24,8 +24,10 @@ rollout and first-motion runs), bound and weighted by
 instrumented 1.0 / magazine 0.7 / aggregator 0.5 / forum 0.3 / derived 0.1),
 grouped by ``sweep_with_clusters.cluster_for``. A row whose source states its
 test conditions (``scripts/benchmark_conditions.json``) is scored on the run
-made under them; ``generic_day`` in the baseline holds the same rows scored
-on the generic day, so the cost of ignoring stated conditions stays visible. It reads the specs, not
+made under them, with the test bike's measured weight and power where the
+tester printed them; ``generic_day`` in the baseline holds the same rows
+scored on the generic day with the catalog's bike, so the cost of ignoring
+stated conditions stays visible. It reads the specs, not
 ``motoquant.db``. With the Rust core built (``make native``) a full
 measurement takes ~10 s; the Python reference gives identical numbers in
 ~5 min.
@@ -66,13 +68,17 @@ HISTORY_PATH = _REPO_ROOT / "reports" / "accuracy" / "history.jsonl"
 #: an update instead of comparing numbers that do not mean the same thing.
 #: 2 (2026-12): rows whose source states its test conditions are simulated
 #: under them, and a strip-timed row's trap is the sim's last-66-ft average.
-METRIC_VERSION = 2
+#: 3 (2026-12): a row whose tester weighed and dyno-tested its bike is
+#: simulated at that weight and rear-wheel power (the 52 Sport Rider rows).
+METRIC_VERSION = 3
 METRIC = (
     "weighted mean |sim ET - published ET| (s) over every catalog bike bound "
     "to a published standing quarter-mile, epoch binding and source weights "
     "(scripts/phys_weighted_sweep.py), each row timed under its own convention "
-    "and simulated under the test conditions its source states "
-    "(scripts/benchmark_conditions.json; the generic day otherwise)"
+    "and simulated under the test conditions its source states, with the "
+    "test bike's own measured weight and power where the tester printed them "
+    "(scripts/benchmark_conditions.json; the generic day and the catalog's "
+    "bike otherwise)"
 )
 
 # ── Regression tolerances ──────────────────────────────────────────────────

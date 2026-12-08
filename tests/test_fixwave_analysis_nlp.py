@@ -81,7 +81,9 @@ class TestPartsAreReallyApplied:
         bare = runner.run_query("my hayabusa gen2 at aamby valley")
         prepped = runner.run_query("my hayabusa gen2 at aamby valley on vht prep")
         assert "Gen2" in bare["bike_name"]
-        assert prepped["et_s"] < bare["et_s"] - 0.1
+        # (0.095 s on the 264 kg the bike weighs on a scale; it was 0.11 s
+        # on the lighter figure the catalog carried until 2026-12)
+        assert prepped["et_s"] < bare["et_s"] - 0.05
 
 
 class TestParser:

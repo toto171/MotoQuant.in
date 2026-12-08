@@ -15,7 +15,8 @@ FAST_TESTS := tests/test_validation.py tests/test_scraper.py \
               tests/test_docs_truth_2026_11.py tests/test_intake_review.py \
               tests/test_benchmark_review.py tests/test_benchmark_sources.py \
               tests/test_wheel_dyno_power.py tests/test_launch_clutch_heat.py \
-              tests/test_benchmark_conditions.py tests/test_sport_rider_tables.py
+              tests/test_benchmark_conditions.py tests/test_sport_rider_tables.py \
+              tests/test_measured_kerb_weights.py
 
 .DEFAULT_GOAL := help
 

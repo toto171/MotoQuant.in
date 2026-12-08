@@ -55,7 +55,10 @@ SUZUKI_GSXR600_K6 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,  # OEM F17/R42 for K6 (was R44)
         "chain_pitch": "520",
-        "dry_mass_kg": 162.0,
+        # Measured kerb weight: Sport Rider put its GSX-R600 '06 test bike
+        # (issue 7/06) on a scale with a full tank, 438 lb. Replaces the 162 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 198.7,
         "wheelbase_mm": 1390.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -90,7 +93,10 @@ SUZUKI_GSXR750_K8 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 163.0,
+        # Measured kerb weight: Sport Rider put its GSX-R750 '08 test bike
+        # (issue 7/08) on a scale with a full tank, 447 lb. Replaces the 163 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 202.8,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -125,7 +131,10 @@ SUZUKI_GSXR1000_K9 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 166.0,
+        # Measured kerb weight: Sport Rider put its GSX-R1000 '09 test bike
+        # (issue 8/09) on a scale with a full tank, 460 lb. Replaces the 166 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 208.7,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -204,7 +213,10 @@ SUZUKI_HAYABUSA_GEN2 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 220.0,
+        # Measured kerb weight: Sport Rider put its Hayabusa '08 test bike
+        # (issue 4/08) on a scale with a full tank, 583 lb. Replaces the 220 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 264.4,
         "wheelbase_mm": 1480.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -334,7 +346,10 @@ YAMAHA_R6_2006 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 161.0,
+        # Measured kerb weight: Sport Rider put its YZF-R6 '06 test bike
+        # (issue 7/06) on a scale with a full tank, 423 lb. Replaces the 161 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 191.9,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -408,7 +423,10 @@ HONDA_CBR1000RR_2004 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 179.0,
+        # Measured kerb weight: Sport Rider put its CBR1000RR '04 test bike
+        # (issue 6/04) on a scale with a full tank, 466 lb. Replaces the 179 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 211.4,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -482,7 +500,10 @@ HONDA_CBR600RR_2007 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 162.0,
+        # Measured kerb weight: Sport Rider put its CBR600RR '07 test bike
+        # (issue 4/07) on a scale with a full tank, 412 lb. Replaces the 162 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 186.9,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -707,7 +728,10 @@ KAWASAKI_ZX6R_2009 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 162.0,
+        # Measured kerb weight: Sport Rider put its ZX-6R '09 test bike
+        # (issue 6/09) on a scale with a full tank, 421 lb. Replaces the 162 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 191.0,
         "wheelbase_mm": 1390.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -746,7 +770,10 @@ BMW_S1000RR_2015 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 193.0,
+        # Measured kerb weight: Sport Rider put its S 1000 RR '15 test bike
+        # (issue 9/15) on a scale with a full tank, 451 lb. Replaces the 193 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 204.6,
         "wheelbase_mm": 1432.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -826,7 +853,10 @@ DUCATI_1098 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "525",
-        "dry_mass_kg": 173.0,
+        # Measured kerb weight: Sport Rider put its 1098 '07 test bike
+        # (issue 7/07) on a scale with a full tank, 443 lb. Replaces the 173 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 200.9,
         "wheelbase_mm": 1430.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1575,7 +1605,10 @@ DUCATI_MONSTER_1200 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "525",
-        "dry_mass_kg": 166.0,
+        # Measured kerb weight: Sport Rider put its Monster 1200 S '14 test bike
+        # (issue 7/14) on a scale with a full tank, 475 lb. Replaces the 166 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 215.5,
         "wheelbase_mm": 1468.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -2088,7 +2121,10 @@ SUZUKI_GSXR1000_K1 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 44,
         "chain_pitch": "530",
-        "dry_mass_kg": 170.0,
+        # Measured kerb weight: Sport Rider put its GSX-R1000 '01 test bike
+        # (issue 6/01, 12/01) on a scale with a full tank, 437 lb. Replaces the 170 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 198.2,
         "wheelbase_mm": 1390.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -2124,7 +2160,10 @@ SUZUKI_GSXR1000_K3 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 166.0,
+        # Measured kerb weight: Sport Rider put its GSX-R1000 '03 test bike
+        # (issue 8/03, 12/03) on a scale with a full tank, 442 lb. Replaces the 166 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 200.5,
         "wheelbase_mm": 1395.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -2160,7 +2199,10 @@ SUZUKI_GSXR1000_K7 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,
         "chain_pitch": "530",
-        "dry_mass_kg": 166.0,
+        # Measured kerb weight: Sport Rider put its GSX-R1000'07 test bike
+        # (issue 7/07) on a scale with a full tank, 471 lb. Replaces the 166 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 213.6,
         "wheelbase_mm": 1395.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -2196,7 +2238,10 @@ SUZUKI_TL1000R = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 40,
         "chain_pitch": "530",
-        "dry_mass_kg": 198.0,
+        # Measured kerb weight: Sport Rider put its TL1000R '98 test bike
+        # (issue 10/98) on a scale with a full tank, 505 lb. Replaces the 198 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 229.1,
         "wheelbase_mm": 1420.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -2232,7 +2277,10 @@ YAMAHA_R1_2002 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "530",
-        "dry_mass_kg": 172.0,
+        # Measured kerb weight: Sport Rider put its YZF-R1 '02 test bike
+        # (issue 8/02) on a scale with a full tank, 438 lb. Replaces the 172 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 198.7,
         "wheelbase_mm": 1395.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -2268,7 +2316,10 @@ YAMAHA_R1_2004 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "530",
-        "dry_mass_kg": 172.0,
+        # Measured kerb weight: Sport Rider put its YZF-R1 '04 test bike
+        # (issue 6/04) on a scale with a full tank, 450 lb. Replaces the 172 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 204.1,
         "wheelbase_mm": 1395.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -2340,7 +2391,10 @@ YAMAHA_R1_2009 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "530",
-        "dry_mass_kg": 177.0,
+        # Measured kerb weight: Sport Rider put its YZF-R1 '09 test bike
+        # (issue 7/09, 8/09) on a scale with a full tank, 477 lb. Replaces the 177 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 216.4,
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -2376,7 +2430,10 @@ HONDA_CBR1000RR_2008 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 178.0,
+        # Measured kerb weight: Sport Rider put its CBR1000RR '08 test bike
+        # (issue 6/08) on a scale with a full tank, 440 lb. Replaces the 178 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 199.6,
         "wheelbase_mm": 1412.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -2412,7 +2469,10 @@ KAWASAKI_ZX10R_2004 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 175.0,
+        # Measured kerb weight: Sport Rider put its ZX-10R '04 test bike
+        # (issue 6/04, 10/04) on a scale with a full tank, 436 lb. Replaces the 175 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 197.8,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -2451,7 +2511,10 @@ KAWASAKI_ZX10R_2006 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 173.0,
+        # Measured kerb weight: Sport Rider put its ZX-10R '06 test bike
+        # (issue 6/06) on a scale with a full tank, 451 lb. Replaces the 173 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 204.6,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -2490,7 +2553,10 @@ KAWASAKI_ZX10R_2008 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 175.0,
+        # Measured kerb weight: Sport Rider put its ZX-10R '08 test bike
+        # (issue 6/08) on a scale with a full tank, 463 lb. Replaces the 175 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 210.0,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -2529,7 +2595,10 @@ KAWASAKI_ZX9R = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 183.0,
+        # Measured kerb weight: Sport Rider put its ZX-9R '00 test bike
+        # (issue 4/00) on a scale with a full tank, 466 lb. Replaces the 183 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 211.4,
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -2569,7 +2638,10 @@ KAWASAKI_ZZR1400_2006 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 41,
         "chain_pitch": "530",
-        "dry_mass_kg": 215.0,
+        # Measured kerb weight: Sport Rider put its ZX-14R '06 test bike
+        # (issue 8/06) on a scale with a full tank, 563 lb. Replaces the 215 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 255.4,
         "wheelbase_mm": 1460.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/50ZR17",
@@ -2608,7 +2680,10 @@ KAWASAKI_ZX6R_636_2003 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 162.0,
+        # Measured kerb weight: Sport Rider put its ZX-6R '03 test bike
+        # (issue 6/03) on a scale with a full tank, 418 lb. Replaces the 162 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 189.6,
         "wheelbase_mm": 1390.0,
         "front_tire_size": "120/65ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -2699,7 +2774,10 @@ DUCATI_848 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 39,
         "chain_pitch": "520",
-        "dry_mass_kg": 168.0,
+        # Measured kerb weight: Sport Rider put its 848 '08 test bike
+        # (issue 7/08) on a scale with a full tank, 435 lb. Replaces the 168 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 197.3,
         "wheelbase_mm": 1420.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -2735,7 +2813,10 @@ DUCATI_959_PANIGALE = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 39,
         "chain_pitch": "520",
-        "dry_mass_kg": 176.0,
+        # Measured kerb weight: Sport Rider put its 959 Panigale '16 test bike
+        # (issue 3/17) on a scale with a full tank, 434 lb. Replaces the 176 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 196.9,
         "wheelbase_mm": 1431.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/60ZR17",
@@ -2771,7 +2852,10 @@ DUCATI_1199_PANIGALE = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "520",
-        "dry_mass_kg": 164.0,
+        # Measured kerb weight: Sport Rider put its 1199 Panigale '12 test bike
+        # (issue 9/12) on a scale with a full tank, 423 lb. Replaces the 164 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 191.9,
         "wheelbase_mm": 1437.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -3006,7 +3090,10 @@ APRILIA_RSV4_2009 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 184.0,
+        # Measured kerb weight: Sport Rider put its RSV4 R '10 test bike
+        # (issue 6/10) on a scale with a full tank, 473 lb. Replaces the 184 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 214.5,
         "wheelbase_mm": 1422.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -5250,7 +5337,10 @@ MV_AGUSTA_F3_800_2014 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 173.0,
+        # Measured kerb weight: Sport Rider put its F3 800 '14 test bike
+        # (issue 5/14) on a scale with a full tank, 431 lb. Replaces the 173 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 195.5,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -6321,7 +6411,10 @@ HYOSUNG_GT250R_2008 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 168.0,
+        # Measured kerb weight: Sport Rider put its GT250R '11 test bike
+        # (issue 5/11) on a scale with a full tank, 414 lb. Replaces the 168 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 187.8,
         "wheelbase_mm": 1435.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/70-17",
@@ -7728,7 +7821,10 @@ HONDA_CBR929RR_2000 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "530",
-        "dry_mass_kg": 170.0,
+        # Measured kerb weight: Sport Rider put its CBR929RR '00 test bike
+        # (issue 6/00, 8/00, 12/01) on a scale with a full tank, 434 lb. Replaces the 170 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 196.9,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -7763,7 +7859,10 @@ HONDA_CBR954RR_2002 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 40,
         "chain_pitch": "530",
-        "dry_mass_kg": 168.0,
+        # Measured kerb weight: Sport Rider put its CBR954RR '02 test bike
+        # (issue 6/02) on a scale with a full tank, 429 lb. Replaces the 168 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 194.6,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -7798,7 +7897,10 @@ HONDA_VTR1000_SP2_2002 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 41,
         "chain_pitch": "530",
-        "dry_mass_kg": 194.0,
+        # Measured kerb weight: Sport Rider put its RC51 '02 test bike
+        # (issue 10/02) on a scale with a full tank, 483 lb. Replaces the 194 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 219.1,
         "wheelbase_mm": 1420.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -8009,7 +8111,10 @@ YAMAHA_R6_2003 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "525",
-        "dry_mass_kg": 162.0,
+        # Measured kerb weight: Sport Rider put its YZF-R6 '03 test bike
+        # (issue 6/03, 12/03) on a scale with a full tank, 415 lb. Replaces the 162 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 188.2,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "120/60ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -8044,7 +8149,10 @@ YAMAHA_R6_2008 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "525",
-        "dry_mass_kg": 166.0,
+        # Measured kerb weight: Sport Rider put its YZF-R6 '08 test bike
+        # (issue 7/08) on a scale with a full tank, 427 lb. Replaces the 166 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 193.7,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -8079,7 +8187,10 @@ YAMAHA_FZ1_2006 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "530",
-        "dry_mass_kg": 199.0,
+        # Measured kerb weight: Sport Rider put its FZ1 '07 test bike
+        # (issue 9/07) on a scale with a full tank, 496 lb. Replaces the 199 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 225.0,
         "wheelbase_mm": 1460.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -8114,7 +8225,10 @@ YAMAHA_FZ6_2004 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 46,
         "chain_pitch": "530",
-        "dry_mass_kg": 186.0,
+        # Measured kerb weight: Sport Rider put its FZ6 '04 test bike
+        # (issue 12/04) on a scale with a full tank, 461 lb. Replaces the 186 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 209.1,
         "wheelbase_mm": 1440.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -8264,7 +8378,10 @@ KAWASAKI_ZX7R_2003 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 203.0,
+        # Measured kerb weight: Sport Rider put its ZX-7R '00 test bike
+        # (issue 6/00) on a scale with a full tank, 527 lb. Replaces the 203 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 239.0,
         "wheelbase_mm": 1435.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -8583,7 +8700,10 @@ SUZUKI_BANDIT_1250_2007 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,
         "chain_pitch": "530",
-        "dry_mass_kg": 229.0,
+        # Measured kerb weight: Sport Rider put its Bandit 1250S '07 test bike
+        # (issue 7/07) on a scale with a full tank, 565 lb. Replaces the 229 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 256.3,
         "wheelbase_mm": 1480.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -8694,7 +8814,10 @@ SUZUKI_BKING_2008 = spec_from_dict(
         "front_sprocket": 18,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 235.0,
+        # Measured kerb weight: Sport Rider put its B-King '08 test bike
+        # (issue 3/08) on a scale with a full tank, 578 lb. Replaces the 235 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 262.2,
         "wheelbase_mm": 1525.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/50ZR17",
@@ -8766,7 +8889,10 @@ BMW_K1300S_2008 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "shaft",
         "final_drive": "shaft",
-        "dry_mass_kg": 228.0,
+        # Measured kerb weight: Sport Rider put its K1300S '09 test bike
+        # (issue 9/09) on a scale with a full tank, 569 lb. Replaces the 228 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 258.1,
         "wheelbase_mm": 1585.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -8984,7 +9110,10 @@ DUCATI_999_2003 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "525",
-        "dry_mass_kg": 186.0,
+        # Measured kerb weight: Sport Rider put its 999 '03 test bike
+        # (issue 4/03, 10/03) on a scale with a full tank, 468 lb. Replaces the 186 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 212.3,
         "wheelbase_mm": 1420.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -9230,7 +9359,10 @@ APRILIA_RSV_MILLE_2001 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 40,
         "chain_pitch": "525",
-        "dry_mass_kg": 189.0,
+        # Measured kerb weight: Sport Rider put its RSV Mille '02 test bike
+        # (issue 10/02) on a scale with a full tank, 482 lb. Replaces the 189 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 218.6,
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -9265,7 +9397,10 @@ APRILIA_TUONO_1000_V2_2006 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 186.0,
+        # Measured kerb weight: Sport Rider put its Tuono R '07 test bike
+        # (issue 09/07) on a scale with a full tank, 472 lb. Replaces the 186 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 214.1,
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -9928,7 +10063,10 @@ BUELL_1125R_2008 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "belt",
         "final_drive": "belt",
-        "dry_mass_kg": 170.0,
+        # Measured kerb weight: Sport Rider put its 1125R '08 test bike
+        # (issue 9/08) on a scale with a full tank, 474 lb. Replaces the 170 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 215.0,
         "wheelbase_mm": 1384.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -12425,7 +12563,10 @@ HONDA_CBR900RR_1998 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 189.0,
+        # Measured kerb weight: Sport Rider put its CBR900RR '98 test bike
+        # (issue 6/98) on a scale with a full tank, 448 lb. Replaces the 189 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 203.2,
         "wheelbase_mm": 1390.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -12528,7 +12669,10 @@ KAWASAKI_ZX9R_NINJA_1994 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 213.0,
+        # Measured kerb weight: Sport Rider put its ZX-9R '97 test bike
+        # (issue 10/97) on a scale with a full tank, 533 lb. Replaces the 213 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 241.8,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70R17",
         "rear_tire_size": "160/60R17",
