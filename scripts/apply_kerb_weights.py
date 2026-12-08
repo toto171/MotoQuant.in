@@ -47,7 +47,8 @@ def find_entry(key: tuple[str, str, int]) -> tuple[Path, int, int]:
             fields = {
                 _const(k): _const(v)
                 for k, v in zip(node.keys, node.values)
-                if k is not None and _const(k) in ("manufacturer", "model_name", "year_from")
+                if k is not None
+                and _const(k) in ("manufacturer", "model_name", "year_from")
             }
             if (
                 fields.get("manufacturer"),
@@ -112,7 +113,7 @@ def published_comment(row: dict) -> str:
             f"{row['tank_l']:g} L tank"
         )
     return (
-        f"Kerb weight: {row['source']} prints \"{row['quote']}\"{fill}. "
+        f'Kerb weight: {row["source"]} prints "{row["quote"]}"{fill}. '
         f"Replaces the {row['replaced_dry_kg']:g} kg this entry stored as dry "
         "mass. scripts/published_kerb_weights.json."
     )
