@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.35, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_35.npz` | v2.35 training dataset (9,057 rows × 26 features) | 641 KB |
+| `surrogate_numpy.npz` | **v2.36, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_36.npz` | v2.36 training dataset (9,057 rows × 26 features) | 641 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,26 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.36 (December 8, 2026)
+
+Regen trigger: published kerb weights (reports/kerb_weights_published_2026_12.md):
+130 more catalog bikes take a kerb weight their maker or a magazine printed
+(read twice, normalised to a full tank) instead of a claimed dry weight plus
+a fluid allowance, and 29 bikes that stored a cited kerb weight next to a dry
+figure derived from it are built from the kerb weight. The pinned references
+do not move. Same recipe as v2.35: 537 bikes → 9,058 tasks, 9,057 valid rows;
+hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.35 | v2.36 |
+|---|---|---|
+| Holdout MAE | 63.1 ms (n=1,351) | 62.9 ms (n=1,351) |
+| Holdout RMSE | 103.1 ms | 107.4 ms |
+| Holdout R² | 0.9988 | 0.9987 |
+| Trap MAE | 0.94 km/h | 0.93 km/h |
+
+Reference sanity (surrogate − physics): K5 −0.022 / R1 −0.008 / Hayabusa
+−0.057 s.
 
 ## v2.35 (December 8, 2026)
 

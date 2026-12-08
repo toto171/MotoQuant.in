@@ -10,6 +10,25 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — published kerb weights for dry-built bikes (2026-12-08)
+- 130 more catalog bikes take a kerb weight their maker or a magazine
+  printed, each read twice (a first read with the verbatim line and a blind
+  second read of the same page) and normalised to a full tank
+  (`scripts/published_kerb_weights.json`, applied by
+  `scripts/apply_kerb_weights.py`). 8 more take Sport Rider's scale weight.
+  29 bikes that stored a cited kerb weight next to a dry figure derived from
+  it are built from the kerb weight (`scripts/dropped_derived_dry.json`).
+  Dry-built bikes 222 → 87.
+- Many stored "dry" figures were kerb figures already, so those bikes were
+  too heavy; others were true dry figures well short of the running bike.
+  The 130 moved by 0 kg on average, from 29 kg lighter to 104 kg heavier.
+- Headline 0.2049 s → **0.2043 s** over 236 matched runs; singles 300 to
+  500 cc, cruisers 1300+ and small-cc fours got worse on the sourced weights
+  (recorded with `ALLOW_REGRESSION`). Surrogate v2.36, the regression
+  snapshot, the stock leaderboard, the benchmark holds and the catalog
+  database are regenerated. No physics, class parameter or pin changes.
+  Write-up: `reports/kerb_weights_published_2026_12.md`.
+
 ### Changed — measured kerb weights, the test bike as measured, and a retune that moved nothing (2026-12-08)
 - 54 catalog bikes take the full-tank weight Sport Rider read off its scale
   as their kerb weight (`scripts/measured_kerb_weights.json`). They stored a

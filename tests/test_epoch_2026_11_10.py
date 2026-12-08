@@ -85,19 +85,6 @@ def test_collapsed_pair_year_range(manufacturer, model, year_from, year_to):
 
 
 @pytest.mark.parametrize(
-    "manufacturer,model,year_from,dry_kg",
-    [
-        # dry-convention figures (the removed rows' 202 kg was a kerb weight)
-        ("Aprilia", "Tuono 457", 2025, 159.0),
-        ("Honda", "CBR1000RR-R Fireblade SP", 2020, 183.0),
-    ],
-)
-def test_dry_mass_follows_the_dry_convention(manufacturer, model, year_from, dry_kg):
-    cfg = spec_to_bike_config(_spec(manufacturer, model, year_from))
-    assert cfg.chassis.dry_mass_kg == pytest.approx(dry_kg)
-
-
-@pytest.mark.parametrize(
     "manufacturer,model,year_from,kerb_kg",
     [
         # published kerb weights recorded as WET
@@ -111,6 +98,10 @@ def test_dry_mass_follows_the_dry_convention(manufacturer, model, year_from, dry
         # full tank at 0.74 kg/L replace the 182/181 kg dry-convention figures
         ("Royal Enfield", "Continental GT 650", 2018, 207.2),
         ("Royal Enfield", "Interceptor 650", 2018, 212.1),
+        # 2026-12 published kerb weights (scripts/published_kerb_weights.json)
+        # replace the dry-convention figures these rows kept (159 / 183 kg)
+        ("Aprilia", "Tuono 457", 2025, 175.0),
+        ("Honda", "CBR1000RR-R Fireblade SP", 2020, 200.9),
     ],
 )
 def test_kerb_mass_is_what_the_sim_carries(manufacturer, model, year_from, kerb_kg):

@@ -110,7 +110,8 @@ OIL_COOLANT_ALLOWANCE_KG = 4.0
     "model,curb_kg,fuel_l",
     [
         # published curb / wet mass (full fluids) and tank capacity
-        ("Ninja ZX-25R (Indonesia)", 182.0, 15.0),
+        # 180 kg: Kawasaki Indonesia's standard bike (the ABS SE is 182 kg)
+        ("Ninja ZX-25R (Indonesia)", 180.0, 15.0),
         ("Ninja 400", 166.0, 14.0),
         ("CB500F", 189.0, 17.1),
         ("YZF-R25 (Indonesia)", 166.0, 14.3),

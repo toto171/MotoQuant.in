@@ -1,7 +1,7 @@
 {
  "about": "Intake-review findings on the curated catalog, pinned so a new one fails CI. Regenerate with `python scripts/check_intake_review.py --write-baseline`.",
  "counts": {
-  "dry-mass-from-kerb-only-oem": 3,
+  "dry-mass-from-kerb-only-oem": 2,
   "mass-off-peers": 5,
   "power-to-weight-high": 2
  },
@@ -17,9 +17,6 @@
   ],
   "Kawasaki|Ninja H2R|2015-2026": [
    "power-to-weight-high"
-  ],
-  "Kawasaki|Ninja ZX-25R (Indonesia)|2020-2026": [
-   "dry-mass-from-kerb-only-oem"
   ],
   "Mahindra|Mojo XT300|2015-2020": [
    "dry-mass-from-kerb-only-oem"
