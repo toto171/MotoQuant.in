@@ -169,7 +169,11 @@ SUZUKI_GSXR1000_L7 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 165.0,
+        # Kerb weight: webBikeWorld 2020 GSX-R1000 model overview, spec table
+        # marked 'From Suzuki' prints "Curb weight 201 kg (443.0 lb.)".
+        # Replaces the 165 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 201.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -384,7 +388,11 @@ YAMAHA_MT10_2016 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 193.0,
+        # Kerb weight: Yamaha Motor Europe 2017 MT-10 factsheet (PDF) prints
+        # "Wet weight (including full oil and fuel tank) 210 kg". Replaces the
+        # 193 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 210.0,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -811,7 +819,12 @@ BMW_S1000RR_2023 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 197.0,
+        # Kerb weight: BMW Group PressClub, 'The new BMW S 1000 RR' (2019
+        # launch press release) prints "Weight reduction of 11 – 14.5 kg to 197
+        # kg when fully fuelled (DIN unladen) and 193.5 kg with M Package.".
+        # Replaces the 197 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 197.0,
         "wheelbase_mm": 1441.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -891,7 +904,11 @@ DUCATI_PANIGALE_V4 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "525",
-        "dry_mass_kg": 175.0,
+        # Kerb weight: Ducati Panigale V4 2018 spec sheet (PDF hosted by J&P
+        # Cycles) prints "Kerb weight 198 kg (436 lb) 195 kg (430 lb) 195 kg
+        # (430 lb)". Replaces the 175 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 198.0,
         "wheelbase_mm": 1469.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/60ZR17",
@@ -933,7 +950,10 @@ APRILIA_RSV4_2022 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 175.0,
+        # Kerb weight: Motorcycle.com spec database, 2021 Aprilia RSV4 Factory
+        # 1100 prints "Wet Weight (lbs/kg) 445.3 / 202". Replaces the 175 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 202.0,
         "wheelbase_mm": 1439.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -976,7 +996,10 @@ KTM_RC8R = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 180.0,
+        # Measured kerb weight: Sport Rider put its RC8 R ('10) test bike
+        # (issue 5/10) on a scale with a full tank, 439 lb. Replaces the 180 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 199.1,
         "wheelbase_mm": 1433.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1099,7 +1122,11 @@ KAWASAKI_ZX10RR_2021 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 173.0,
+        # Kerb weight: webBikeWorld 2021 Kawasaki Ninja ZX-10RR model overview,
+        # spec table 'From Kawasaki' prints "Curb Weight 456.4 lb". Replaces
+        # the 173 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 207.0,
         "wheelbase_mm": 1440.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1218,7 +1245,11 @@ YAMAHA_MT09_2021 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 175.0,
+        # Kerb weight: Total Motorcycle 2021 MT-09 page quoting Yamaha
+        # EU/US/Canada specs prints "Wet weight (including full oil and fuel
+        # tank) 189 kg". Replaces the 175 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 189.0,
         "wheelbase_mm": 1430.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -1253,7 +1284,11 @@ YAMAHA_MT07_2018 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 47,
         "chain_pitch": "520",
-        "dry_mass_kg": 168.0,
+        # Kerb weight: Total Motorcycle 2018 MT-07 review page quoting Yamaha
+        # EU/US/Canada specs prints "Wet weight (including full oil and fuel
+        # tank) 182 kg". Replaces the 168 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 182.0,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -1330,7 +1365,12 @@ HONDA_CBR1000RR_R_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 183.0,
+        # Kerb weight: American Honda press site (hondanews.com), 2021
+        # CBR1000RR-R Fireblade SP Specifications prints "Curb Weight* 443 lbs.
+        # *Includes all standard equipment, required fluids and full tank of
+        # fuel—ready to ride". Replaces the 183 kg this entry stored as dry
+        # mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 200.9,
         "wheelbase_mm": 1455.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1461,7 +1501,12 @@ BMW_M1000RR_2021 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 175.0,
+        # Kerb weight: BMW Motorrad UK, M 1000 RR (2023) technical data prints
+        # "Unladen weight, road ready, fully fuelled 193 kg (M Competition
+        # Package 191.8 kg) 1)" plus 1.2 kg of fuel to fill the 16.5 L tank.
+        # Replaces the 175 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 194.2,
         "wheelbase_mm": 1441.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1535,7 +1580,10 @@ DUCATI_PANIGALE_V2 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "525",
-        "dry_mass_kg": 176.0,
+        # Kerb weight: Motorcycle.com spec database, 2020 Ducati Panigale V2
+        # prints "Wet Weight (lbs/kg) 441 / 200". Replaces the 176 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 200.0,
         "wheelbase_mm": 1431.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/60ZR17",
@@ -1570,7 +1618,11 @@ DUCATI_STREETFIGHTER_V4 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "525",
-        "dry_mass_kg": 178.0,
+        # Kerb weight: Total Motorcycle 2020 Ducati Streetfighter V4 guide
+        # (reprints Ducati spec sheet) prints "Kerb weight* 201 kg (443 lb)"
+        # plus 1.2 kg of fuel to fill the 16 L tank. Replaces the 178 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 202.2,
         "wheelbase_mm": 1488.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/60ZR17",
@@ -1647,7 +1699,10 @@ KTM_1290_SUPERDUKE_R = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 41,
         "chain_pitch": "525",
-        "dry_mass_kg": 175.0,
+        # Kerb weight: Rider Magazine, 2022 KTM 1290 Super Duke R Evo road test
+        # spec box prints "Wet Weight: 466 lbs.". Replaces the 175 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 211.4,
         "wheelbase_mm": 1487.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -1682,7 +1737,10 @@ KTM_890_DUKE_R = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 169.0,
+        # Kerb weight: Cycle World, 2020 KTM 890 Duke R buyer's guide (tested
+        # specifications) prints "Wet Weight: 406 lb.". Replaces the 169 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 184.2,
         "wheelbase_mm": 1447.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -1717,7 +1775,10 @@ KTM_DUKE_390_2023 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 149.0,
+        # Kerb weight: Rider Magazine, 2018 KTM 390 Duke road test spec box
+        # prints "Wet Weight: 359 lbs.". Replaces the 149 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 162.8,
         "wheelbase_mm": 1447.0,
         "front_tire_size": "110/70ZR17",
         "rear_tire_size": "150/60ZR17",
@@ -1756,7 +1817,11 @@ TRIUMPH_SPEED_TRIPLE_1200_RS = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 183.0,
+        # Kerb weight: Bennetts BikeSocial, new Triumph Speed Triple 1200 RS
+        # 2021 (launch news with maker spec table) prints "Wet weight 198kg
+        # (437 lb)". Replaces the 183 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 198.0,
         "wheelbase_mm": 1443.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -1826,7 +1891,12 @@ TRIUMPH_DAYTONA_675 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 175.0,
+        # Measured kerb weight: Sport Rider put its Daytona 675R ('13) test
+        # bike (issue 8/13) on a scale with a full tank, 420 lb. The Daytona
+        # 675R, the only 2013-2017 Daytona 675 the magazine weighed; the R
+        # differs in suspension and brakes. Replaces the 175 kg this entry
+        # stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 190.5,
         "wheelbase_mm": 1372.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -1865,7 +1935,11 @@ MV_AGUSTA_BRUTALE_1000_RR = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 186.0,
+        # Kerb weight: MV Agusta, Brutale 1000 RR MY24 technical sheet (PDF)
+        # prints "Mass in running order (without fuel) 203 kg (447.54 lbs.)"
+        # plus 11.8 kg of fuel to fill the 16 L tank. Replaces the 186 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 214.8,
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -1904,7 +1978,10 @@ APRILIA_TUONO_V4_1100 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 184.0,
+        # Kerb weight: Motorcycle.com spec database, 2021 Aprilia Tuono V4 1100
+        # (base) prints "Wet Weight (lbs/kg) 461 / 209". Replaces the 184 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 209.0,
         "wheelbase_mm": 1445.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -2081,7 +2158,11 @@ KAWASAKI_NINJA_650 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 178.0,
+        # Kerb weight: webBikeWorld 2020 Kawasaki Ninja 650 (USA) model
+        # overview, spec table prints "Curb Weight | 423 lbs (192 kg)".
+        # Replaces the 178 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 192.0,
         "wheelbase_mm": 1410.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -2891,7 +2972,10 @@ DUCATI_1299_PANIGALE = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 38,
         "chain_pitch": "520",
-        "dry_mass_kg": 166.0,
+        # Kerb weight: Motorcycle.com spec database, 2015 Ducati Panigale 1299
+        # S prints "Wet Weight (lbs/kg) 420 / 190.5". Replaces the 166 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 190.5,
         "wheelbase_mm": 1437.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -2982,7 +3066,10 @@ HARLEY_SPORTSTER_S = spec_from_dict(
         "front_sprocket": 24,
         "rear_sprocket": 68,
         "chain_pitch": "belt",
-        "dry_mass_kg": 228.0,
+        # Kerb weight: Harley-Davidson Europe, Sportster S specs page prints
+        # "Weight, In Running Order 228 kg". Replaces the 228 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 228.0,
         "wheelbase_mm": 1520.0,
         "front_tire_size": "130/70R18",
         "rear_tire_size": "150/80R16",
@@ -3018,7 +3105,10 @@ INDIAN_FTR1200 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 200.0,
+        # Kerb weight: Motorcycle.com spec database, 2019 Indian FTR 1200 S
+        # prints "Wet Weight (lbs/kg) 518 / 235". Replaces the 200 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 235.0,
         "wheelbase_mm": 1524.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "150/60R17",
@@ -3054,7 +3144,11 @@ INDIAN_SCOUT = spec_from_dict(
         "front_sprocket": 20,
         "rear_sprocket": 52,
         "chain_pitch": "belt",
-        "dry_mass_kg": 228.0,
+        # Kerb weight: Polaris/Indian, 2022 Indian Scout / Scout Sixty Owner's
+        # Manual (specifications) prints "Wet Weight (with fuel/fluids) | 564
+        # lb (256 kg)". Replaces the 228 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 256.0,
         "wheelbase_mm": 1562.0,
         "front_tire_size": "130/60B19",
         "rear_tire_size": "150/80B16",
@@ -3171,7 +3265,10 @@ KTM_DUKE_390_2017 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 149.0,
+        # Kerb weight: Rider Magazine, 2018 KTM 390 Duke road test spec box
+        # prints "Wet Weight: 359 lbs.". Replaces the 149 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 162.8,
         "wheelbase_mm": 1365.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -3206,7 +3303,11 @@ KTM_RC_390_2022 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 149.0,
+        # Kerb weight: ZigWheels, '2022 KTM RC 390: Lighter Or Heavier Than
+        # Before?' prints "While the current bike's 172kg kerb weight isn't
+        # under question". Replaces the 149 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 172.0,
         "wheelbase_mm": 1365.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -3246,7 +3347,10 @@ KTM_DUKE_250_2017 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 47,
         "chain_pitch": "520",
-        "dry_mass_kg": 148.0,
+        # Kerb weight: MotorBeam, 2017 KTM Duke 250 review (spec page) prints
+        # "Kerb Weight: 161 kgs". Replaces the 148 kg this entry stored as dry
+        # mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 161.0,
         "wheelbase_mm": 1355.0,
         "front_tire_size": "100/80R17",
         "rear_tire_size": "140/70R17",
@@ -3284,7 +3388,10 @@ KTM_RC_200_2022 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 49,
         "chain_pitch": "520",
-        "dry_mass_kg": 148.0,
+        # Kerb weight: evo India, 2022 KTM RC 200 first ride review prints "it
+        # is identical to the identical model at 160kg". Replaces the 148 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 160.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "100/80R17",
         "rear_tire_size": "130/70R17",
@@ -4156,7 +4263,11 @@ KAWASAKI_NINJA_400_2018 = spec_from_dict(
         # Was 168 kg "dry" (above the 166 kg curb). Dry ~= curb 166 - full
         # 14 L tank x 0.74 kg/L (10.4) = 155.6 kg; oil + coolant ignored
         # (not published; the importer adds its own fluid payload).
-        "dry_mass_kg": 155.6,
+        # Kerb weight: Ultimate Motorcycling, 2018 Kawasaki Ninja 400 First
+        # Look (Dec 2017), spec list prints "Curb Weight: 366 pounds (368.2 CA
+        # model)". Replaces the 155.6 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 166.0,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",  # corrected from 140/70R17
@@ -4278,7 +4389,11 @@ TRIUMPH_SPEED_TWIN_900_2019 = spec_from_dict(
         # (https://www.motorcycle.com/specs/triumph/standard/2019/street-twin/base/detail.html).
         # The 2019 bike was sold as the Street Twin. Triumph quotes 216 kg wet for the
         # 2023 Speed Twin 900.
-        "dry_mass_kg": 198.0,
+        # Kerb weight: Triumph, Speed Twin 900 2023 (previous model year)
+        # specification prints "Wet Weight | 476 lb (216 kg)". Replaces the 198
+        # kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 216.0,
         "raw_data": {"dry_mass_label": "Dry Weight"},
         "wheelbase_mm": 1425.0,
         "front_tire_size": "110/70R17",
@@ -4318,7 +4433,11 @@ HUSQVARNA_SVARTPILEN_401_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 148.0,
+        # Kerb weight: Motorcycle.com, 2018 Husqvarna Vitpilen & Svartpilen 401
+        # first ride review prints "increasing the Svartpilen's weight to 343
+        # lbs on our official scales.". Replaces the 148 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 155.6,
         "wheelbase_mm": 1365.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -4353,7 +4472,11 @@ HUSQVARNA_VITPILEN_401_2020 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 148.0,
+        # Kerb weight: Motorcycle.com, 2018 Husqvarna Vitpilen & Svartpilen 401
+        # first ride review prints "At 339 lbs soaking wet, the Vitpilen 401 is
+        # an incredibly flickable motorcycle.". Replaces the 148 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 153.8,
         "wheelbase_mm": 1365.0,
         "front_tire_size": "110/70R17",
         "rear_tire_size": "150/60R17",
@@ -4659,7 +4782,12 @@ HONDA_REBEL_1100_2021 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 209.0,
+        # Kerb weight: American Honda press site (hondanews.com), 2022 Honda
+        # Rebel 1100 Specifications prints "Curb Weight* 509 lbs. 487 lbs.
+        # *Includes all standard equipment, required fluids and full tank of
+        # fuel—ready to ride". Replaces the 209 kg this entry stored as dry
+        # mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 220.9,
         "wheelbase_mm": 1520.0,
         "front_tire_size": "130/70R18",
         "rear_tire_size": "180/65R16",
@@ -4940,7 +5068,11 @@ DUCATI_PANIGALE_V4R_2019 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 39,
         "chain_pitch": "520",
-        "dry_mass_kg": 172.0,
+        # Kerb weight: Total Motorcycle 2019 Ducati Panigale V4 R guide
+        # (reprints Ducati spec sheet) prints "Kerb weight 193 kg (425 lb)".
+        # Replaces the 172 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 193.0,
         "wheelbase_mm": 1471.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -4975,7 +5107,11 @@ DUCATI_DIAVEL_V4_2023 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 44,
         "chain_pitch": "525",
-        "dry_mass_kg": 211.0,  # Ducati official dry (kerb 236)
+        # Kerb weight: Total Motorcycle 2023 Ducati Diavel V4 guide (reprints
+        # Ducati spec sheet and press text) prints "KERB WEIGHT 236 kg (520
+        # lb)". Replaces the 211 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 236.0,
         "wheelbase_mm": 1590.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "240/45ZR17",
@@ -5010,7 +5146,10 @@ DUCATI_SCRAMBLER_1100_2018 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,
         "chain_pitch": "525",
-        "dry_mass_kg": 206.0,
+        # Kerb weight: Motorcycle.com spec database, 2018 Ducati Scrambler 1100
+        # prints "Wet Weight (lbs/kg) 454.1 / 206". Replaces the 206 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 206.0,
         "wheelbase_mm": 1514.0,
         "front_tire_size": "120/70R18",
         "rear_tire_size": "180/55ZR17",
@@ -5228,7 +5367,11 @@ BMW_M1000R_2023 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "525",
-        "dry_mass_kg": 199.0,
+        # Kerb weight: BMW Motorrad UK, M 1000 R (2023) technical data prints
+        # "Unladen weight, road ready, fully fuelled 199 kg 1)" plus 1.2 kg of
+        # fuel to fill the 16.5 L tank. Replaces the 199 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 200.2,
         "wheelbase_mm": 1450.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -5265,7 +5408,11 @@ APRILIA_RS660_2021 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 183.0,
+        # Kerb weight: Aprilia India, RS 660 technical specification PDF prints
+        # "Wet weight* 183 Kg" plus 1.1 kg of fuel to fill the 15 L tank.
+        # Replaces the 183 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 184.1,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -5300,7 +5447,10 @@ APRILIA_TUONO_660_2021 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 183.0,
+        # Kerb weight: Piaggio Group press release, 'Aprilia Tuono 660' prints
+        # "its kerb weight of just 183 kg". Replaces the 183 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 183.0,
         "wheelbase_mm": 1370.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -5377,7 +5527,11 @@ HARLEY_LOW_RIDER_ST_2022 = spec_from_dict(
         "front_sprocket": 34,
         "rear_sprocket": 66,
         "chain_pitch": "belt",
-        "dry_mass_kg": 308.0,
+        # Kerb weight: Total Motorcycle 2022 Low Rider ST guide (reproduces H-D
+        # spec table) prints "Weight, In Running Order | 721 lb. (327 kg)".
+        # Replaces the 308 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 327.0,
         "wheelbase_mm": 1625.0,
         "front_tire_size": "130/80R17",
         "rear_tire_size": "180/65R16",
@@ -5412,7 +5566,12 @@ HARLEY_ROAD_GLIDE_2023 = spec_from_dict(
         "front_sprocket": 34,
         "rear_sprocket": 66,
         "chain_pitch": "belt",
-        "dry_mass_kg": 379.0,
+        # Kerb weight: Total Motorcycle 2023 Road Glide ST guide (H-D spec
+        # table) - the 2023 Road Glide variant with the 1923 cc 117 engine
+        # prints "Weight, in running order: 842 lb. / 382 kg". Replaces the 379
+        # kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 382.0,
         "wheelbase_mm": 1625.0,
         "front_tire_size": "130/80R17",
         "rear_tire_size": "180/65R16",
@@ -5521,7 +5680,10 @@ BENELLI_LEONCINO_500_2018 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 44,
         "chain_pitch": "520",
-        "dry_mass_kg": 207.0,
+        # Kerb weight: Autocar India, Benelli Leoncino 500 specifications
+        # prints "Kerb Weight | 207 kg". Replaces the 207 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 207.0,
         "wheelbase_mm": 1480.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -5558,7 +5720,10 @@ QJ_MOTOR_SRK_400_2022 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 192.0,
+        # Kerb weight: Autocar India, QJ Motor SRK 400 specifications prints
+        # "Kerb Weight 186 kg". Replaces the 192 kg this entry stored as dry
+        # mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 186.0,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -5928,7 +6093,11 @@ YAMAHA_FZ25_2017 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 148.0,
+        # Kerb weight: MotorBeam, Yamaha FZ25 review/test ride (July 2017),
+        # page 2 prints "The Yamaha FZ25 feels a little heavy at 148 kgs of
+        # kerb weight.". Replaces the 148 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 148.0,
         "wheelbase_mm": 1360.0,
         "front_tire_size": "100/80-17",
         "rear_tire_size": "140/70-17",
@@ -5967,7 +6136,10 @@ YAMAHA_R15_V1_2008 = spec_from_dict(
         # The importer now honours this field instead of the displacement
         # heuristic, so the wrong code would have reached parts fitment.
         "chain_pitch": "428",
-        "dry_mass_kg": 131.0,
+        # Kerb weight: bikesales.com.au, 'Launch: 2011 Yamaha YZF-R15' (Feb
+        # 2011) prints "Claimed wet weight: 131kg". Replaces the 131 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 131.0,
         "wheelbase_mm": 1345.0,
         "front_tire_size": "90/80-17",
         "rear_tire_size": "130/70-17",
@@ -6253,7 +6425,11 @@ HONDA_CB300F_2022 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 41,
         "chain_pitch": "520",
-        "dry_mass_kg": 153.0,
+        # Kerb weight: Autocar India, Honda CB300F review (14 Aug 2022) prints
+        # "a lithe 153kg kerb weight and a very accessible 789mm seat height".
+        # Replaces the 153 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 153.0,
         "wheelbase_mm": 1347.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "140/70-17",
@@ -6449,7 +6625,11 @@ HYOSUNG_GT650R_2010 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 46,
         "chain_pitch": "520",
-        "dry_mass_kg": 198.0,
+        # Kerb weight: Total Motorcycle, 2017 Hyosung GT650R (USA spec table,
+        # reproduces maker specs) prints "Curb Weight 474lbs". Replaces the 198
+        # kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 215.0,
         "wheelbase_mm": 1435.0,
         "front_tire_size": "120/70-17",
         "rear_tire_size": "160/60-17",
@@ -7310,7 +7490,10 @@ BENELLI_IMPERIALE_400_2019 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 205.0,
+        # Kerb weight: Motorcycle.com specs, 2024 Benelli Imperiale 400 prints
+        # "Wet Weight (lbs/kg) 452 / 205". Replaces the 205 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 205.0,
         "wheelbase_mm": 1440.0,
         "front_tire_size": "110/90-19",
         "rear_tire_size": "140/70-18",
@@ -7345,7 +7528,10 @@ BENELLI_502C_2020 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 217.0,
+        # Kerb weight: Autocar India, Benelli 502C specifications prints "Kerb
+        # Weight on the Benelli 502C Standard: 216 kg.". Replaces the 217 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 216.0,
         "wheelbase_mm": 1600.0,
         "front_tire_size": "120/70-17",
         "rear_tire_size": "160/60-17",
@@ -7628,7 +7814,11 @@ HARLEY_X440_2023 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 44,
         "chain_pitch": "520",
-        "dry_mass_kg": 190.5,
+        # Kerb weight: 91Wheels, Harley-Davidson X440 specifications prints
+        # "The seat height of Harley-Davidson X440 is 805 mm and the kerb
+        # weight is 190.5 kg.". Replaces the 190.5 kg this entry stored as dry
+        # mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 190.5,
         "wheelbase_mm": 1418.0,
         "front_tire_size": "100/90-18",
         "rear_tire_size": "140/70-17",
@@ -7664,7 +7854,10 @@ APRILIA_RS457_2024 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 159.0,
+        # Kerb weight: Motorcycle.com spec database, 2024 Aprilia RS 457 prints
+        # "Wet Weight (lbs/kg) 385 / 174.6". Replaces the 159 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 174.6,
         "wheelbase_mm": 1365.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -7746,7 +7939,11 @@ KTM_DUKE_390_2013 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,
         "chain_pitch": "520",
-        "dry_mass_kg": 139.0,
+        # Kerb weight: Rider Magazine, 2018 KTM 390 Duke road test (text)
+        # prints "raised the curb weight by 19 pounds, from 340 to 359".
+        # Replaces the 139 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 154.2,
         "wheelbase_mm": 1367.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -8852,7 +9049,13 @@ SUZUKI_GSXR750_K5 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 163.0,
+        # Measured kerb weight: Sport Rider put its GSX-R750 ('04) test bike
+        # (issue 8/04, 10/04) on a scale with a full tank, 434 lb. The 2004
+        # model, first year of the K4-K5 generation this entry is (the entry's
+        # own benchmark is Cycle World's test of the 2004 bike); the 2006 bike
+        # in the table is the next generation. Replaces the 163 kg this entry
+        # stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 196.9,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -8928,7 +9131,10 @@ BMW_R1200GS_2013 = spec_from_dict(
         "rear_sprocket": 0,
         "chain_pitch": "shaft",
         "final_drive": "shaft",
-        "dry_mass_kg": 238.0,
+        # Measured kerb weight: Sport Rider put its R 1200 GS ('14) test bike
+        # (issue 10/14) on a scale with a full tank, 582 lb. Replaces the 238
+        # kg this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 264.0,
         "wheelbase_mm": 1507.0,
         "front_tire_size": "120/70R19",
         "rear_tire_size": "170/60R17",
@@ -9148,7 +9354,12 @@ DUCATI_848_EVO_2011 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 39,
         "chain_pitch": "525",
-        "dry_mass_kg": 168.0,
+        # Measured kerb weight: Sport Rider put its 848 EVO Corse SE ('12) test
+        # bike (issue 7/12) on a scale with a full tank, 437 lb. The 848 EVO
+        # Corse SE: the 2011 848 EVO's printed pair (457 lb full, 412 lb empty)
+        # is 20 kg of fuel for a 15.5 L tank, a misprint. Replaces the 168 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 198.2,
         "wheelbase_mm": 1430.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -9218,7 +9429,10 @@ DUCATI_MULTISTRADA_V4_2021 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 218.0,  # Ducati official dry (kerb 240-243 was here, double-counting fluids)
+        # Kerb weight: Motorcycle.com spec database, 2021 Ducati Multistrada V4
+        # (base) prints "Wet Weight (lbs/kg) 529 / 240". Replaces the 218 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 240.0,
         "wheelbase_mm": 1567.0,
         "front_tire_size": "120/70ZR19",
         "rear_tire_size": "170/60ZR17",
@@ -9288,7 +9502,11 @@ DUCATI_MONSTER_937_2021 = spec_from_dict(
         "front_sprocket": 15,
         "rear_sprocket": 45,
         "chain_pitch": "525",
-        "dry_mass_kg": 166.0,
+        # Kerb weight: Motorcycle.com spec database, 2021 Ducati Monster 937
+        # (page display name 'Monster 937+') prints "Wet Weight (lbs/kg) 414 /
+        # 188". Replaces the 166 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 188.0,
         "wheelbase_mm": 1474.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -9873,7 +10091,10 @@ KTM_790_DUKE_2018 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 43,
         "chain_pitch": "520",
-        "dry_mass_kg": 169.0,
+        # Kerb weight: Rider Magazine, 2019 KTM 790 Duke first ride review spec
+        # box prints "Wet Weight: 411 lbs.". Replaces the 169 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 186.4,
         "wheelbase_mm": 1475.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -10026,7 +10247,11 @@ HUSQVARNA_VITPILEN_701_2018 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 40,
         "chain_pitch": "520",
-        "dry_mass_kg": 157.0,
+        # Kerb weight: Motorcycle.com, 2018 Husqvarna Vitpilen 701 first ride
+        # review spec box prints "Wet Weight 362 lb (as measured)". Replaces
+        # the 157 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 164.2,
         "wheelbase_mm": 1440.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -11343,7 +11568,11 @@ APRILIA_RS250_1998 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "520",
-        "dry_mass_kg": 140.0,
+        # Kerb weight: MOTORRAD (motorradonline.de) road test 'Test Aprilia RS
+        # 250 - Apriliafrische', 25.02.1998 prints "die vollgetankt 162
+        # Kilogramm leichte RS 250". Replaces the 140 kg this entry stored as
+        # dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 162.0,
         "wheelbase_mm": 1360.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -11672,7 +11901,10 @@ DUCATI_STREETFIGHTER_V4S_2024 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 42,
         "chain_pitch": "525",
-        "dry_mass_kg": 198.0,
+        # Kerb weight: Motorcycle.com spec database, 2024 Ducati Streetfighter
+        # V4 S prints "Wet Weight (lbs/kg) 434 / 197.5". Replaces the 198 kg
+        # this entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 197.5,
         "wheelbase_mm": 1418.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -11745,7 +11977,12 @@ BMW_M1000RR_2025 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "530",
-        "dry_mass_kg": 207.0,
+        # Kerb weight: BMW Motorrad UK, M 1000 RR data and equipment (current
+        # 2025 model, 218 hp, Winglets 3.0) prints "Unladen weight, road ready,
+        # fully fuelled 194 kg 1)" plus 1.2 kg of fuel to fill the 16.5 L tank.
+        # Replaces the 207 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 195.2,
         "wheelbase_mm": 1420.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -12748,7 +12985,10 @@ TRIUMPH_DAYTONA_955I_2002 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "525",
-        "dry_mass_kg": 199.0,
+        # Measured kerb weight: Sport Rider put its Daytona ('02) test bike
+        # (issue 2/02) on a scale with a full tank, 486 lb. Replaces the 199 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 220.4,
         "wheelbase_mm": 1405.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",

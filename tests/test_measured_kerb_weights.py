@@ -48,7 +48,7 @@ def _key(row):
 
 
 def test_the_list_is_the_size_it_was_reviewed_at():
-    assert len(ROWS) == 54
+    assert len(ROWS) == 62
     assert len({_key(r) for r in ROWS}) == len(ROWS)
 
 
@@ -87,6 +87,12 @@ def test_the_weighed_bike_is_inside_the_entrys_year_band():
         spec = CATALOG[_key(row)]
         yy = int(row["printed"].split("('")[1][:2])
         model_year = 1900 + yy if yy > 50 else 2000 + yy
+        if row.get("same_generation_year") is not None:
+            # An earlier year of the same generation, used only where the
+            # table weighed no bike inside the band (the note says why).
+            assert model_year == row["same_generation_year"] < spec.year_from, row
+            assert "generation" in row["note"], row
+            continue
         assert spec.year_from <= model_year <= (spec.year_to or spec.year_from + 3), row
 
 

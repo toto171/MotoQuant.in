@@ -796,7 +796,10 @@ HONDA_CBR1100XX_1997 = spec_from_dict(
         # 2026-12 kerb-weight fix: the 246 kg wet mass that sat beside it was
         # an estimate (dry + 22 L fuel + fluids), not a published figure, so it
         # is gone and the importer adds its own fluid payload to the dry mass.
-        "dry_mass_kg": 223.0,
+        # Measured kerb weight: Sport Rider put its CBR1100XX ('97) test bike
+        # (issue 2/97) on a scale with a full tank, 557 lb. Replaces the 223 kg
+        # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 252.7,
         "wheelbase_mm": 1490.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",

@@ -779,7 +779,11 @@ DUCATI_PANIGALE_V2_890_2025 = spec_from_dict(
         "gear_ratios": [2.467, 1.778, 1.444, 1.222, 1.062, 0.951],
         "primary_ratio": 1.84,
         # gear_ratios / sprockets omitted — see CAUTION note above.
-        "dry_mass_kg": 179.0,
+        # Kerb weight: Ducati global site, Panigale V2 insights page (model
+        # listing) prints "Panigale V2 179 kg (395 lb) Wet weight no fuel" plus
+        # 11.1 kg of fuel to fill the 15 L tank. Replaces the 179 kg this entry
+        # stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 190.1,
         "wheelbase_mm": 1436.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",

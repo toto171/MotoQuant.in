@@ -62,6 +62,16 @@
   },
   {
    "manufacturer": "BMW",
+   "model": "R1200GS",
+   "year_from": 2013,
+   "printed": "R 1200 GS ('14)",
+   "issue": "10/14",
+   "wet_lb": 582.0,
+   "kerb_kg": 264.0,
+   "replaced_dry_kg": 238.0
+  },
+  {
+   "manufacturer": "BMW",
    "model": "S 1000 RR",
    "year_from": 2015,
    "printed": "S 1000 RR ('15)",
@@ -110,6 +120,17 @@
    "kerb_kg": 197.3,
    "replaced_dry_kg": 168.0,
    "note": "The bike weighed is the 2008 848 that opens this entry's year band."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "848 EVO",
+   "year_from": 2011,
+   "printed": "848 EVO Corse SE ('12)",
+   "issue": "7/12",
+   "wet_lb": 437.0,
+   "kerb_kg": 198.2,
+   "replaced_dry_kg": 168.0,
+   "note": "The 848 EVO Corse SE: the 2011 848 EVO's printed pair (457 lb full, 412 lb empty) is 20 kg of fuel for a 15.5 L tank, a misprint."
   },
   {
    "manufacturer": "Ducati",
@@ -184,6 +205,26 @@
   },
   {
    "manufacturer": "Honda",
+   "model": "CBR1100XX Super Blackbird (1997-1998)",
+   "year_from": 1997,
+   "printed": "CBR1100XX ('97)",
+   "issue": "2/97",
+   "wet_lb": 557.0,
+   "kerb_kg": 252.7,
+   "replaced_dry_kg": 223.0
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR300R",
+   "year_from": 2014,
+   "printed": "CBR300R ('15)",
+   "issue": "9/15",
+   "wet_lb": 359.0,
+   "kerb_kg": 162.8,
+   "replaced_dry_kg": 153.0
+  },
+  {
+   "manufacturer": "Honda",
    "model": "CBR900RR",
    "year_from": 1998,
    "printed": "CBR900RR ('98)",
@@ -232,6 +273,16 @@
    "wet_lb": 414.0,
    "kerb_kg": 187.8,
    "replaced_dry_kg": 168.0
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "1190 RC8 R",
+   "year_from": 2009,
+   "printed": "RC8 R ('10)",
+   "issue": "5/10",
+   "wet_lb": 439.0,
+   "kerb_kg": 199.1,
+   "replaced_dry_kg": 180.0
   },
   {
    "manufacturer": "Kawasaki",
@@ -447,6 +498,18 @@
   },
   {
    "manufacturer": "Suzuki",
+   "model": "GSX-R750 K5",
+   "year_from": 2005,
+   "printed": "GSX-R750 ('04)",
+   "issue": "8/04, 10/04",
+   "wet_lb": 434.0,
+   "kerb_kg": 196.9,
+   "replaced_dry_kg": 163.0,
+   "note": "The 2004 model, first year of the K4-K5 generation this entry is (the entry's own benchmark is Cycle World's test of the 2004 bike); the 2006 bike in the table is the next generation.",
+   "same_generation_year": 2004
+  },
+  {
+   "manufacturer": "Suzuki",
    "model": "Hayabusa",
    "year_from": 2008,
    "printed": "Hayabusa ('08)",
@@ -464,6 +527,27 @@
    "wet_lb": 505.0,
    "kerb_kg": 229.1,
    "replaced_dry_kg": 198.0
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Daytona 675",
+   "year_from": 2013,
+   "printed": "Daytona 675R ('13)",
+   "issue": "8/13",
+   "wet_lb": 420.0,
+   "kerb_kg": 190.5,
+   "replaced_dry_kg": 175.0,
+   "note": "The Daytona 675R, the only 2013-2017 Daytona 675 the magazine weighed; the R differs in suspension and brakes."
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Daytona 955i",
+   "year_from": 2002,
+   "printed": "Daytona ('02)",
+   "issue": "2/02",
+   "wet_lb": 486.0,
+   "kerb_kg": 220.4,
+   "replaced_dry_kg": 199.0
   },
   {
    "manufacturer": "Triumph",
