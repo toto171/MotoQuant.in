@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.36, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_36.npz` | v2.36 training dataset (9,057 rows × 26 features) | 641 KB |
+| `surrogate_numpy.npz` | **v2.37, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_37.npz` | v2.37 training dataset (9,057 rows × 26 features) | 641 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,24 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.37 (December 8, 2026)
+
+Regen trigger: 5 more published kerb weights (Svartpilen 125/250, RC 390,
+Benelli 302R, Superveloce 1000 Serie Oro;
+reports/kerb_weights_published_2026_12.md). The pinned references do not
+move. Same recipe as v2.36: 537 bikes → 9,058 tasks, 9,057 valid rows; hidden
+128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.36 | v2.37 |
+|---|---|---|
+| Holdout MAE | 62.9 ms (n=1,351) | 63.9 ms (n=1,351) |
+| Holdout RMSE | 107.4 ms | 105.1 ms |
+| Holdout R² | 0.9987 | 0.9988 |
+| Trap MAE | 0.93 km/h | 0.93 km/h |
+
+Reference sanity (surrogate − physics): K5 −0.007 / R1 −0.007 / Hayabusa
+−0.049 s.
 
 ## v2.36 (December 8, 2026)
 

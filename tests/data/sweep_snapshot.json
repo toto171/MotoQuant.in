@@ -471,12 +471,12 @@
       "trap_ms": 37.612085
     },
     "302R (2017-2022)|2017": {
-      "eighth_s": 10.256114,
-      "et_s": 15.828573,
+      "eighth_s": 10.173242,
+      "et_s": 15.715906,
       "finished": true,
-      "sixty_ft_s": 2.616388,
-      "trap_kmh": 141.3706,
-      "trap_ms": 39.269613
+      "sixty_ft_s": 2.589798,
+      "trap_kmh": 142.0514,
+      "trap_ms": 39.458723
     },
     "390 Adventure (2020-2026)|2020": {
       "eighth_s": 8.968925,
@@ -3063,12 +3063,12 @@
       "trap_ms": 42.184214
     },
     "RC 390 Gen 3 (2024-2026)|2024": {
-      "eighth_s": 8.674896,
-      "et_s": 13.732245,
+      "eighth_s": 8.668109,
+      "et_s": 13.71962,
       "finished": true,
-      "sixty_ft_s": 1.904038,
-      "trap_kmh": 155.1883,
-      "trap_ms": 43.107851
+      "sixty_ft_s": 1.904616,
+      "trap_kmh": 155.1957,
+      "trap_ms": 43.109919
     },
     "RC213V-S (2015-2016)|2015": {
       "eighth_s": 6.77406,
@@ -3711,12 +3711,12 @@
       "trap_ms": 49.520205
     },
     "Superveloce 1000 Serie Oro (2025)|2025": {
-      "eighth_s": 6.749384,
-      "et_s": 10.125217,
+      "eighth_s": 6.749041,
+      "et_s": 10.117572,
       "finished": true,
-      "sixty_ft_s": 1.779258,
-      "trap_kmh": 237.419,
-      "trap_ms": 65.949729
+      "sixty_ft_s": 1.78075,
+      "trap_kmh": 237.9947,
+      "trap_ms": 66.109645
     },
     "Supra GTR 150 (Indonesia) (2018-2024)|2018": {
       "eighth_s": 12.167055,
@@ -3727,20 +3727,20 @@
       "trap_ms": 32.066145
     },
     "Svartpilen 125 (2024-2026)|2024": {
-      "eighth_s": 11.597804,
-      "et_s": 18.541172,
+      "eighth_s": 11.825348,
+      "et_s": 18.875419,
       "finished": true,
-      "sixty_ft_s": 2.458431,
-      "trap_kmh": 112.4468,
-      "trap_ms": 31.235221
+      "sixty_ft_s": 2.520607,
+      "trap_kmh": 111.0914,
+      "trap_ms": 30.858719
     },
     "Svartpilen 250 (2024-2026)|2024": {
-      "eighth_s": 10.092025,
-      "et_s": 15.846584,
+      "eighth_s": 10.235425,
+      "et_s": 16.049062,
       "finished": true,
-      "sixty_ft_s": 2.410707,
-      "trap_kmh": 136.489,
-      "trap_ms": 37.913606
+      "sixty_ft_s": 2.458064,
+      "trap_kmh": 135.2455,
+      "trap_ms": 37.568195
     },
     "Svartpilen 401 (2020-2024)|2020": {
       "eighth_s": 8.815248,

@@ -28,6 +28,10 @@ wheel-dyno power change re-pins them again.
   snapshot, the stock leaderboard, the benchmark holds and the catalog
   database are regenerated. No physics, class parameter or pin changes.
   Write-up: `reports/kerb_weights_published_2026_12.md`.
+- Second batch the same day: 5 more bikes (Svartpilen 125/250, RC 390,
+  Benelli 302R, Superveloce 1000 Serie Oro), headline 0.2043 → 0.2045 s
+  (mid twins 300 to 500 cc worse on the 302R's lighter sourced weight);
+  surrogate v2.37.
 
 ### Changed — measured kerb weights, the test bike as measured, and a retune that moved nothing (2026-12-08)
 - 54 catalog bikes take the full-tank weight Sport Rider read off its scale

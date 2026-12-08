@@ -9,15 +9,15 @@
  "n_stated_conditions": 58,
  "overall": {
   "n": 236,
-  "w_mean_abs": 0.2043,
-  "w_bias": 0.0075,
-  "raw_mean_abs": 0.2197
+  "w_mean_abs": 0.2045,
+  "w_bias": 0.0072,
+  "raw_mean_abs": 0.2201
  },
  "distribution": {
   "within_0_05": 36,
   "within_0_10": 84,
   "within_0_20": 140,
-  "within_0_50": 216,
+  "within_0_50": 215,
   "within_1_00": 232
  },
  "clusters": {
@@ -44,9 +44,9 @@
   },
   "single-300-500": {
    "n": 12,
-   "w_mean_abs": 0.3376,
-   "w_bias": 0.1083,
-   "raw_mean_abs": 0.3393,
+   "w_mean_abs": 0.3367,
+   "w_bias": 0.1074,
+   "raw_mean_abs": 0.3383,
    "label": "Singles (300-500cc)"
   },
   "entry-200-300": {
@@ -86,9 +86,9 @@
   },
   "mid-twin-300-500": {
    "n": 8,
-   "w_mean_abs": 0.234,
-   "w_bias": 0.0624,
-   "raw_mean_abs": 0.1818,
+   "w_mean_abs": 0.2455,
+   "w_bias": 0.051,
+   "raw_mean_abs": 0.1953,
    "label": "Mid twins (300-500cc)"
   },
   "two-stroke": {
@@ -3689,6 +3689,25 @@
    "sim_et_generic": null
   },
   {
+   "make": "KTM",
+   "model": "RC 390 Gen 3",
+   "year": 2024,
+   "disp_cc": 373.2,
+   "real_et": 13.16,
+   "sim_et": 13.4988,
+   "delta": 0.3388,
+   "abs_delta": 0.3388,
+   "real_trap": 159,
+   "sim_trap": 158.1,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "MotoStatz (Dragy, RC 390 platform; Gen3 399cc engine)",
+   "weight": 0.5,
+   "quality": "platform_substitution",
+   "conditions": null,
+   "sim_et_generic": null
+  },
+  {
    "make": "Suzuki",
    "model": "SV650",
    "year": 2016,
@@ -3782,25 +3801,6 @@
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
    "sim_et_generic": 11.98
-  },
-  {
-   "make": "KTM",
-   "model": "RC 390 Gen 3",
-   "year": 2024,
-   "disp_cc": 373.2,
-   "real_et": 13.16,
-   "sim_et": 13.5107,
-   "delta": 0.3507,
-   "abs_delta": 0.3507,
-   "real_trap": 159,
-   "sim_trap": 157.9,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "MotoStatz (Dragy, RC 390 platform; Gen3 399cc engine)",
-   "weight": 0.5,
-   "quality": "platform_substitution",
-   "conditions": null,
-   "sim_et_generic": null
   },
   {
    "make": "Kawasaki",
@@ -3989,25 +3989,6 @@
    "source": "Cycle World 2014 (timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null
-  },
-  {
-   "make": "Benelli",
-   "model": "302R",
-   "year": 2017,
-   "disp_cc": 300.0,
-   "real_et": 15.8,
-   "sim_et": 15.4047,
-   "delta": -0.3953,
-   "abs_delta": 0.3953,
-   "real_trap": 120,
-   "sim_trap": 144.1,
-   "cluster": "mid-twin-300-500",
-   "cluster_label": "Mid twins (300-500cc)",
-   "source": "MotorbikeCatalog 2017",
-   "weight": 0.5,
-   "quality": "aggregator",
    "conditions": null,
    "sim_et_generic": null
   },
@@ -4236,6 +4217,25 @@
    "source": "Otomotif Racelogic instrumented 402m comparo vs Pulsar 200NS (Indonesia, carb)",
    "weight": 1.0,
    "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null
+  },
+  {
+   "make": "Benelli",
+   "model": "302R",
+   "year": 2017,
+   "disp_cc": 300.0,
+   "real_et": 15.8,
+   "sim_et": 15.2972,
+   "delta": -0.5028,
+   "abs_delta": 0.5028,
+   "real_trap": 120,
+   "sim_trap": 144.8,
+   "cluster": "mid-twin-300-500",
+   "cluster_label": "Mid twins (300-500cc)",
+   "source": "MotorbikeCatalog 2017",
+   "weight": 0.5,
+   "quality": "aggregator",
    "conditions": null,
    "sim_et_generic": null
   },
