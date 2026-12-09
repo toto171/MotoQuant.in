@@ -207,6 +207,9 @@ def test_phys_weighted_sweep_counts_timing_fallbacks():
         )
     old = pws.score_rows(rows, "epoch")
     assert old["timing"] == "row" and old["n_timing_fallback"] > 0
+    # each bike's bound row alone (a bike with several measured tests is
+    # averaged under the row timing only)
+    old_bound = pws.score_rows(rows, "epoch", average=False)
     for r in rows:
         r["sim_et_first_motion"] = 12.3
     new = pws.score_rows(rows, "epoch")
@@ -214,7 +217,7 @@ def test_phys_weighted_sweep_counts_timing_fallbacks():
     # the first-motion rows now score 0.3 s slower; nothing else moves
     assert new["overall"]["w_bias"] > old["overall"]["w_bias"]
     uni = pws.score_rows(rows, "epoch", timing="1ft")
-    assert uni["overall"] == old["overall"]
+    assert uni["overall"] == old_bound["overall"]
 
 
 def test_tune_cluster_knobs_matches_carry_the_row_rollout():

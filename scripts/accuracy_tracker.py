@@ -70,7 +70,10 @@ HISTORY_PATH = _REPO_ROOT / "reports" / "accuracy" / "history.jsonl"
 #: under them, and a strip-timed row's trap is the sim's last-66-ft average.
 #: 3 (2026-12): a row whose tester weighed and dyno-tested its bike is
 #: simulated at that weight and rear-wheel power (the 52 Sport Rider rows).
-METRIC_VERSION = 3
+#: 4 (2026-12-09): a bike with several separately timed measured tests is
+#: scored against their weighted mean (owner decision), each test under its
+#: own convention and conditions; Motorcyclist's tests are second tests.
+METRIC_VERSION = 4
 METRIC = (
     "weighted mean |sim ET - published ET| (s) over every catalog bike bound "
     "to a published standing quarter-mile, epoch binding and source weights "
@@ -78,7 +81,8 @@ METRIC = (
     "and simulated under the test conditions its source states, with the "
     "test bike's own measured weight and power where the tester printed them "
     "(scripts/benchmark_conditions.json; the generic day and the catalog's "
-    "bike otherwise)"
+    "bike otherwise); a bike with several separately timed measured tests is "
+    "scored against their source-weighted mean (phys_weighted_sweep.tests_for)"
 )
 
 # ── Regression tolerances ──────────────────────────────────────────────────
@@ -141,7 +145,10 @@ def summarize(scored, n_swept, n_failed, references, engine, scored_generic=None
     overall["within_0_10"] = sum(1 for s in scored if abs(s["delta_s"]) <= 0.10)
     overall["within_0_20"] = sum(1 for s in scored if abs(s["delta_s"]) <= 0.20)
     overall["n_timing_fallback"] = sum(1 for s in scored if s.get("fell_back"))
-    overall["n_stated_conditions"] = sum(1 for s in scored if s.get("conditions"))
+    # tests (a bike can have several) simulated under their stated conditions
+    overall["n_stated_conditions"] = sum(
+        1 for s in scored for t in s.get("tests", [s]) if t.get("conditions")
+    )
     clusters = {}
     for cl in sorted(by_cluster):
         clusters[cl] = {"label": CLUSTER_LABELS.get(cl, cl), **block(by_cluster[cl])}

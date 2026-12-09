@@ -24,10 +24,12 @@ from motoquant.models import EnvironmentParams, RiderParams
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 from scripts import benchmark_conditions as bc, phys_weighted_sweep as pws, sweep_lib
-from scripts.validation_sweep import BENCHMARKS
+from scripts.validation_sweep import BENCHMARKS, SECOND_TESTS
 
 DATA = json.loads(bc.CONDITIONS_PATH.read_text(encoding="utf-8"))
-ROW_KEYS = {bc.row_key(b[0], b[1], b[2]) for b in BENCHMARKS}
+ROW_KEYS = {bc.row_key(b[0], b[1], b[2]) for b in BENCHMARKS} | {
+    bc.row_key(t[0], t[1], t[2], t[6]) for t in SECOND_TESTS
+}
 
 
 def _spec(manufacturer, model, year):
@@ -46,7 +48,8 @@ def _spec(manufacturer, model, year):
 
 def test_every_listed_row_is_a_benchmark_row():
     listed = [
-        bc.row_key(r["manufacturer"], r["model"], r["year"]) for r in DATA["rows"]
+        bc.row_key(r["manufacturer"], r["model"], r["year"], r.get("test_id"))
+        for r in DATA["rows"]
     ]
     assert len(listed) == len(set(listed)), "a row is listed twice"
     missing = sorted(set(listed) - ROW_KEYS)
@@ -61,6 +64,7 @@ def test_the_file_loads_and_covers_the_magazine_eras():
         "sport-rider-hpcc",
         "sport-rider-fontana-buttonwillow",
         "cycle-world-high-desert",
+        "motorcyclist-lacr",
     } <= tags
 
 
@@ -214,7 +218,11 @@ def _scale_rows():
 
 def test_measured_bike_figures_are_the_table_row():
     table = _scale_rows()
-    measured = [r for r in DATA["rows"] if "measured_bike" in r]
+    measured = [
+        r
+        for r in DATA["rows"]
+        if "measured_bike" in r and r["profile"] != "motorcyclist-lacr"
+    ]
     assert len(measured) == 52
     for row in measured:
         assert row["profile"].startswith("sport-rider"), row
@@ -235,6 +243,26 @@ def test_measured_bike_figures_are_the_table_row():
                 assert 8.0 <= fuel <= 18.0, row
         if set(got) != set(bc.BIKE_FIELDS):
             assert ref.get("note"), f"{row}: a figure is left out without a reason"
+
+
+def test_motorcyclist_measured_weights_are_the_table_row():
+    path = bc.CONDITIONS_PATH.with_name("motorcyclist_tables.json")
+    table = {
+        r["printed"]: r for r in json.loads(path.read_text(encoding="utf-8"))["rows"]
+    }
+    rows = [r for r in DATA["rows"] if r["profile"] == "motorcyclist-lacr"]
+    assert len(rows) == len(SECOND_TESTS) == 16
+    for row in rows:
+        # a Motorcyclist test is a second test of its bike, never the
+        # bound row (the pass in BENCHMARKS is another magazine's)
+        assert row["test_id"] == "motorcyclist", row
+        ref = row["measured_bike"]
+        src = table[ref["printed"]]
+        assert ref["last_tested"] == src["last_tested"]
+        assert row["set"] == {"bike_wet_mass_kg": round(src["wet_lb"] * _LB_TO_KG, 1)}
+        # the dyno column is not used: which dyno a row was measured on is
+        # printed in colour only
+        assert ref.get("note"), row
 
 
 def test_a_measured_weight_is_what_the_sim_carries():
@@ -355,8 +383,23 @@ def test_legacy_rules_and_uniform_timing_keep_the_generic_day(swept):
 def test_a_stale_conditions_run_is_not_used(swept):
     # the sweep stored the run for one row; if the bike binds to another row
     # later, the stored run must not be scored against it
-    rec = {**swept[0], "conditions_row": "someone|else|1999"}
-    assert pws.scored_deltas([rec])[0]["conditions"] is None
+    rec = swept[0]
+    run = rec["conditions_by_row"][rec["conditions_row"]]
+    stale = {
+        **rec,
+        "conditions_row": "someone|else|1999",
+        "conditions_by_row": {"someone|else|1999": run},
+    }
+    assert pws.scored_deltas([stale])[0]["conditions"] is None
+
+
+def test_a_sweep_from_before_per_test_runs_still_scores(swept):
+    # chunks written before 2026-12-09 hold the bound row's run only, under
+    # the flat field names
+    rec = {k: v for k, v in swept[0].items() if k != "conditions_by_row"}
+    assert pws.scored_deltas([rec])[0]["delta_s"] == pytest.approx(
+        pws.scored_deltas([swept[0]])[0]["delta_s"]
+    )
 
 
 # ── the strip's speed trap ─────────────────────────────────────────────────

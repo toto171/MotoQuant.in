@@ -1,6 +1,6 @@
 {
  "about": "Test conditions that a benchmark's source states, by row of scripts/validation_sweep.BENCHMARKS. 'profiles' are conditions a publication states for its tests of a period; 'rows' name the profile a row falls under and anything its own test states. scripts/benchmark_conditions.py applies them: the bike is simulated under 'set', and the result is multiplied by 'published_correction' (the factors the publisher applied to its own run) before it is compared with the printed figure. Each entry rests on the quoted passages; 'reads' counts independent reads of the passage (2 before a value lands, except where 'role' says the passage only dates a period). A row that is not listed keeps the generic day: sea level, 25 C, 50 % humidity, no wind, a 75 kg rider in gear and a full tank. tests/test_benchmark_conditions.py checks the file.",
- "read": "2026-12-08",
+ "read": "2026-12-09",
  "set_keys": "altitude_m, ambient_temp_c, relative_humidity_pct, barometric_pressure_hpa, track_temp_c, track_surface, wind_speed_ms, wind_direction_deg, rider_mass_kg (in gear), rider_body_mass_kg (gear is added), fuel_fraction (share of a full tank), bike_wet_mass_kg (the test bike on a scale, full tank), wheel_power_hp (the test bike on the tester's dyno)",
  "profiles": {
   "sport-rider-hpcc": {
@@ -135,6 +135,57 @@
      ],
      "reads": 1,
      "role": "gives the surveyed figure; the venue's altitude is confirmed to within 80 ft by the Sport Rider passage"
+    }
+   ]
+  },
+  "motorcyclist-lacr": {
+   "title": "Motorcyclist 'Hard Numbers' at Los Angeles County Raceway (tests 1999-2007)",
+   "states": "Motorcyclist timed its test bikes on Los Angeles County Raceway's quarter-mile strip (Chrondek timing) and printed the pass with the test-session weather corrected to sea-level standard conditions, 59 F and 29.92 inHg. The track sat about 2,710 ft up.",
+   "set": {
+    "altitude_m": 826.0
+   },
+   "published_correction": {
+    "et_factor": 0.9678,
+    "speed_factor": 1.034
+   },
+   "correction_note": "Motorcyclist does not print its correction formula. The run is made at the track's altitude and multiplied by the NHRA altitude table at 2,710 ft, the way Sport Rider and Cycle World say they corrected their own passes at altitude. The track's altitude is printed as 2,640 ft on one list of tracks and 2,700-2,710 ft by racers who ran there; 70 ft moves a corrected time by under 0.005 s.",
+   "period": "The bikes in the Hard Numbers table, tested from 1999 until the track closed in July 2007.",
+   "evidence": [
+    {
+     "source": "Motorcyclist, 'Hard Numbers' (performance and ergonomic data)",
+     "url": "https://www.motorcyclistonline.com/performance-and-ergonomic-data-hard-numbers/",
+     "quotes": [
+      "Los Angeles County Raceway's quarter-mile strip utilizing a Chrondek timing system",
+      "*Performance with test-session weather conditions corrected to sea-level standard conditions",
+      "(59 degrees F, 29.92 in. of mercury)."
+     ],
+     "reads": 2
+    },
+    {
+     "source": "Corvette Forum, 'LACR progress pics' (BrianCunningham, 13 March 2005)",
+     "url": "https://www.corvetteforum.com/forums/c4-tech-performance/1036993-lacr-progress-pics.html",
+     "quotes": [
+      "LACR is 2,710 ft. above sea level."
+     ],
+     "reads": 2
+    },
+    {
+     "source": "CamaroZ28.com forum, 'LACraceway questions' (MRZ28HO, 17 December 2002)",
+     "url": "https://www.camaroz28.com/forums/mountain-37/lacraceway-questions-55322/",
+     "quotes": [
+      "(based on Elevation: 2710, air temp., dew point, and baro.)"
+     ],
+     "reads": 1,
+     "role": "a second, independent racer's figure for the altitude"
+    },
+    {
+     "source": "Wikipedia, Los Angeles County Raceway",
+     "url": "https://en.wikipedia.org/wiki/Los_Angeles_County_Raceway",
+     "quotes": [
+      "LACR ceased operations on July 29, 2007."
+     ],
+     "reads": 1,
+     "role": "dates the end of the period only"
     }
    ]
   }
@@ -1004,7 +1055,263 @@
      "note": "Gear is not mentioned; taken as body weight."
     }
    ]
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV Mille",
+   "year": 2001,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 9/01",
+   "measured_bike": {
+    "printed": "Aprilia RSV Mille ('01)",
+    "last_tested": "9/01",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 218.6
+   }
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "VRSCA V-Rod",
+   "year": 2002,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 4/02",
+   "measured_bike": {
+    "printed": "H-D V-Rod ('02)",
+    "last_tested": "4/02",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 281.2
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2006,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 10/06",
+   "measured_bike": {
+    "printed": "Honda CBR1000RR ('06)",
+    "last_tested": "10/06",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 204.6
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZRX1200R",
+   "year": 2001,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 7/01",
+   "measured_bike": {
+    "printed": "Kawasaki ZRX1200R ('01)",
+    "last_tested": "7/01",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 246.8
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-9R",
+   "year": 2002,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 6/02",
+   "measured_bike": {
+    "printed": "Kawasaki ZX-9R Ninja ('02)",
+    "last_tested": "6/02",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 214.1
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-12R",
+   "year": 2003,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 9/02",
+   "measured_bike": {
+    "printed": "Kawasaki ZX-12R Ninja ('03)",
+    "last_tested": "9/02",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 248.1
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZZR1400",
+   "year": 2006,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 7/06",
+   "measured_bike": {
+    "printed": "Kawasaki ZX-14 ('06)",
+    "last_tested": "7/06",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 255.4
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2006,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 6/06",
+   "measured_bike": {
+    "printed": "Suzuki GSX-R600 ('06)",
+    "last_tested": "6/06",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 198.7
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R750 K5",
+   "year": 2006,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 6/06",
+   "measured_bike": {
+    "printed": "Suzuki GSX-R750 ('06)",
+    "last_tested": "6/06",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 200.5
+   }
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Daytona 955i",
+   "year": 2004,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 5/04",
+   "measured_bike": {
+    "printed": "Triumph Daytona 955i ('04)",
+    "last_tested": "5/04",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 223.2
+   }
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Speed Triple 1050",
+   "year": 2005,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 9/05",
+   "measured_bike": {
+    "printed": "Triumph Speed Triple ('05)",
+    "last_tested": "9/05",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 222.3
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ1 Fazer",
+   "year": 2006,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 7/06",
+   "measured_bike": {
+    "printed": "Yamaha FZ1 ('06)",
+    "last_tested": "7/06",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 224.5
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ6",
+   "year": 2004,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 4/04",
+   "measured_bike": {
+    "printed": "Yamaha FZ6 ('04)",
+    "last_tested": "4/04",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 209.1
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2006,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 10/06",
+   "measured_bike": {
+    "printed": "Yamaha YZF-R1 ('06)",
+    "last_tested": "10/06",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 204.6
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2006,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 6/06",
+   "measured_bike": {
+    "printed": "Yamaha YZF-R6 ('06)",
+    "last_tested": "6/06",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 191.9
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "VMAX 1200",
+   "year": 2003,
+   "test_id": "motorcyclist",
+   "profile": "motorcyclist-lacr",
+   "test": "Motorcyclist, last tested 1/03",
+   "measured_bike": {
+    "printed": "Yamaha V-Max ('03)",
+    "last_tested": "1/03",
+    "note": "Scale weight only: the table marks which dyno (Dynojet or SuperFlow) measured each bike in red, which a text read cannot see, so its horsepower is not used."
+   },
+   "set": {
+    "bike_wet_mass_kg": 286.2
+   }
   }
  ],
- "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py."
+ "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes)."
 }

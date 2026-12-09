@@ -56,32 +56,33 @@ const SUGGEST_URL = `${REPO_URL}/issues/new?template=suggest-bike.yml`;
 const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 
 // ─── Accuracy: the clusters where published data is good ──────────────
-// Per the 8 December 2026 weighted sweep, each benchmark simulated under the
-// test conditions its source states
-// (reports/acc_final_2026_12_08_kerb_weights_b2.json).
+// Per the 9 December 2026 weighted sweep, each benchmark simulated under the
+// test conditions its source states, a bike with several measured tests
+// scored against their weighted mean
+// (reports/acc_final_2026_12_09_multi_test.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: 0.0178, mae: 0.1328, n: 28 },
-  { name: 'Sport bikes, 600–1000 cc', bias: 0.0276, mae: 0.1611, n: 75 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0012, mae: 0.1475, n: 42 },
-  { name: 'All bikes, weighted overall', bias: 0.0072, mae: 0.2045, n: 236 },
+  { name: 'Sport bikes, 600–1000 cc', bias: 0.0254, mae: 0.1588, n: 75 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0057, mae: 0.1442, n: 42 },
+  { name: 'All bikes, weighted overall', bias: 0.0042, mae: 0.2038, n: 236 },
 ];
 
-// MUST equal the docs/validation TOP10 (8 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.012 s; DERIVED estimates
+// MUST equal the docs/validation TOP10 (9 December 2026 sweep — the 10 smallest
+// differences among non-derived benchmarks, mean ±0.011 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
   { rank: 1,  name: 'Suzuki GSX-R 600',           year: 2008, cc: '599 cc',  target: 10.74, sim: 10.7343, delta: -0.006, source: 'Sport Rider 2008' },
   { rank: 2,  name: 'Kawasaki Ninja ZX-10RR',     year: 2021, cc: '998 cc',  target:  9.95, sim:  9.9434, delta: -0.007, source: 'MotoStatz (Dragy)' },
   { rank: 3,  name: 'MV Agusta Brutale 1000 RR',  year: 2019, cc: '998 cc',  target: 10.15, sim: 10.1434, delta: -0.007, source: 'Cycle World 2019' },
-  { rank: 4,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
-  { rank: 5,  name: 'KTM Duke 250',               year: 2017, cc: '248 cc',  target: 15.50, sim: 15.4871, delta: -0.013, source: 'Otomotifnet (Racelogic)' },
-  { rank: 6,  name: 'Ducati 848 EVO',             year: 2008, cc: '849 cc',  target: 10.75, sim: 10.7370, delta: -0.013, source: 'Sport Rider, January 2011' },
-  { rank: 7,  name: 'Bajaj Pulsar NS200',         year: 2012, cc: '199 cc',  target: 17.30, sim: 17.2855, delta: -0.015, source: 'Otomotif (Racelogic)' },
-  { rank: 8,  name: 'Yamaha VMAX 1200',           year: 1985, cc: '1198 cc', target: 10.89, sim: 10.9072, delta:  0.017, source: 'Cycle World 1985' },
+  { rank: 4,  name: 'Triumph Daytona 955i',       year: 2002, cc: '955 cc',  target: 10.51, sim: 10.5177, delta:  0.008, source: 'Sport Rider 2002 and Motorcyclist 2004 (mean)' },
+  { rank: 5,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
+  { rank: 6,  name: 'KTM Duke 250',               year: 2017, cc: '248 cc',  target: 15.50, sim: 15.4871, delta: -0.013, source: 'Otomotifnet (Racelogic)' },
+  { rank: 7,  name: 'Ducati 848 EVO',             year: 2008, cc: '849 cc',  target: 10.75, sim: 10.7370, delta: -0.013, source: 'Sport Rider, January 2011' },
+  { rank: 8,  name: 'Bajaj Pulsar NS200',         year: 2012, cc: '199 cc',  target: 17.30, sim: 17.2855, delta: -0.015, source: 'Otomotif (Racelogic)' },
   { rank: 9,  name: 'Kawasaki Ninja 650',         year: 2020, cc: '649 cc',  target: 12.30, sim: 12.2820, delta: -0.018, source: 'MotoStatz (Dragy)' },
   { rank: 10, name: 'Suzuki GSX-R 1000',          year: 2003, cc: '999 cc',  target: 10.09, sim: 10.1096, delta:  0.020, source: 'Sport Rider, August 2003' },
 ];
@@ -95,12 +96,12 @@ const STATS = [
 ];
 const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 'venues' };
 
-// Aggregate accuracy tiles (8 December 2026 sweep).
+// Aggregate accuracy tiles (9 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '84',      label: 'within 0.10 s' },
+  { num: '82',      label: 'within 0.10 s' },
   { num: '140',     label: 'within 0.20 s' },
-  { num: '±0.012 s', label: 'average error, 10 best' },
+  { num: '±0.011 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [

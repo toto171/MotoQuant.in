@@ -85,7 +85,7 @@ from scripts.sweep_lib import (
     trap_convention,
 )
 from scripts.sweep_with_clusters import cluster_for
-from scripts.validation_sweep import BENCHMARKS
+from scripts.validation_sweep import BENCHMARKS, SECOND_TESTS
 
 # NOTE (roadmap A4-27): source_weight was previously defined locally here and
 # diverged from scripts.sweep_lib.source_quality. The two are unified onto
@@ -138,6 +138,82 @@ def bind(rec, bm, rules=HEADLINE_RULES, with_key=False):
     return (te, tt, src, wfn(src))
 
 
+#: A bike whose bound row weighs at least this much is scored against every
+#: separately timed test of it that weighs as much (owner decision
+#: 2026-12-09): measured rows are averaged with measured rows only, so an
+#: estimate never dilutes a test and a bike with only estimates keeps its one
+#: row.
+AVERAGE_MIN_WEIGHT = 0.7
+
+#: Two rows whose times agree within this (s) and whose speeds agree within
+#: ``SAME_PASS_TRAP_KMH`` (or both print none) are one pass printed twice
+#: (two magazines sharing a session, or a figure reprinted): it counts once.
+SAME_PASS_ET_S = 0.006
+SAME_PASS_TRAP_KMH = 0.6
+
+
+def _same_pass(a, b) -> bool:
+    """``a``/``b`` are ``(et, trap_kmh)``."""
+    if abs(a[0] - b[0]) > SAME_PASS_ET_S:
+        return False
+    if a[1] is None or b[1] is None:
+        return a[1] is None and b[1] is None
+    return abs(a[1] - b[1]) <= SAME_PASS_TRAP_KMH
+
+
+def tests_for(rec, bm, rules=HEADLINE_RULES, average=True):
+    """Every test a swept record is scored against, as ``(tgt_et, tgt_trap,
+    src, weight, key)``; ``[]`` when it binds nothing.
+
+    Under the headline rules a bike bound in range is scored against every
+    measured test of it (weight >= ``AVERAGE_MIN_WEIGHT``) taken in its
+    model years: the in-range rows of the bound row's (manufacturer, model)
+    group and the ``SECOND_TESTS`` written to that group, one per separately
+    timed pass, the bound row first when it is one of them. A bike with no
+    such test keeps its bound row alone, and so do out-of-range fallbacks,
+    the legacy rules and ``average=False``, which reproduce older reports."""
+    policy, wfn = RULES[rules]
+    hit = bind_benchmark_for_record(
+        rec["manufacturer"],
+        rec["model"],
+        rec.get("year_from"),
+        rec.get("year_to"),
+        bm,
+        policy=policy,
+        weight_fn=wfn,
+        with_row=True,
+    )
+    if hit is None:
+        return []
+    te, tt, src, byear, in_range, bmfr, bmodel = hit
+    bound = (te, tt, src, wfn(src), row_key(bmfr, bmodel, byear))
+    if not average or rules != HEADLINE_RULES or not in_range:
+        return [bound]
+    yf = rec.get("year_from") or 0
+    yt = rec.get("year_to") or yf
+    candidates = (
+        [bound]
+        + [
+            (et, trap, s, wfn(s), row_key(bmfr, bmodel, y))
+            for y, et, trap, s in bm.get((bmfr, bmodel), [])
+            if yf <= y <= yt
+        ]
+        + [
+            (et, trap, s, wfn(s), row_key(m, mo, y, tid))
+            for m, mo, y, et, trap, s, tid in SECOND_TESTS
+            if (m.lower(), mo.lower()) == (bmfr, bmodel) and yf <= y <= yt
+        ]
+    )
+    tests = []
+    for t in candidates:
+        if t[3] < AVERAGE_MIN_WEIGHT:
+            continue
+        if any(_same_pass((t[0], t[1]), (u[0], u[1])) for u in tests):
+            continue
+        tests.append(t)
+    return tests or [bound]
+
+
 _BENCH_MAP = None
 
 
@@ -160,13 +236,29 @@ def conditions_run(spec):
         "year_from": spec.year_from,
         "year_to": spec.year_to,
     }
-    hit = bind(rec, _BENCH_MAP, HEADLINE_RULES, with_key=True)
-    if hit is None:
+    conds = load_conditions()
+    by_row = {}
+    for _te, _tt, src, _w, key in tests_for(rec, _BENCH_MAP, HEADLINE_RULES):
+        cond = conds.get(key)
+        if cond is None:
+            continue
+        got = _conditions_runs(spec, src, cond)
+        if got:
+            by_row[key] = got
+    if not by_row:
         return {}
-    _te, _tt, src, _w, key = hit
-    cond = load_conditions().get(key)
-    if cond is None:
-        return {}
+    out = {"conditions_by_row": by_row}
+    # The bound row's run also under the pre-2026-12-09 field names.
+    first = next(iter(by_row))
+    out.update({"conditions_row": first, **by_row[first]})
+    return out
+
+
+def _conditions_runs(spec, src, cond):
+    """The fields of one test's runs under its stated conditions (``{}``
+    when the run does not finish): the published-convention time and speed,
+    and with the catalog's bike on the same day where the tester measured
+    the bike."""
 
     def run(c):
         cfg = apply_to_config(spec_to_bike_config(spec), c)
@@ -184,7 +276,6 @@ def conditions_run(spec):
     if full is None:
         return {}
     out = {
-        "conditions_row": key,
         "conditions": cond.tag,
         "sim_et_conditions": full[0],
         "sim_trap_kmh_conditions": full[1],
@@ -326,59 +417,112 @@ _STATED = (CONDITIONS_ROW, CONDITIONS_TEST_DAY)
 
 
 def conditions_sim(rec, key, rules=HEADLINE_RULES, timing="row", conditions="row"):
-    """``(sim_et, sim_trap_kmh, tag)`` of the record's run under its
-    benchmark's stated conditions, or ``None`` when that run does not
-    apply: generic scoring was asked for, the sweep stored no such run, the
-    run was made for another row (the binding changed since the sweep), or
-    the question is the legacy rules or the uniform 1-ft timing, which
+    """``(sim_et, sim_trap_kmh, tag)`` of the record's run under the stated
+    conditions of benchmark row ``key``, or ``None`` when that run does not
+    apply: generic scoring was asked for, the sweep stored no run for that
+    row (it states no conditions, or the binding changed since the sweep),
+    or the question is the legacy rules or the uniform 1-ft timing, which
     reproduce older reports."""
     if conditions not in _STATED or rules != HEADLINE_RULES or timing != "row":
         return None
-    if rec.get("sim_et_conditions") is None or rec.get("conditions_row") != key:
+    run = (rec.get("conditions_by_row") or {}).get(key)
+    if run is None and rec.get("conditions_row") == key:
+        run = rec  # a sweep from before 2026-12-09 stored the bound row only
+    if run is None or run.get("sim_et_conditions") is None:
         return None
-    if conditions == CONDITIONS_TEST_DAY and rec.get("sim_et_test_day") is not None:
+    if conditions == CONDITIONS_TEST_DAY and run.get("sim_et_test_day") is not None:
         return (
-            rec["sim_et_test_day"],
-            rec.get("sim_trap_kmh_test_day"),
-            rec.get("conditions"),
+            run["sim_et_test_day"],
+            run.get("sim_trap_kmh_test_day"),
+            run.get("conditions"),
         )
     return (
-        rec["sim_et_conditions"],
-        rec.get("sim_trap_kmh_conditions"),
-        rec.get("conditions"),
+        run["sim_et_conditions"],
+        run.get("sim_trap_kmh_conditions"),
+        run.get("conditions"),
     )
 
 
-def scored_deltas(rows, rules=HEADLINE_RULES, timing="row", conditions="row"):
-    """Bind + score swept rows under one rule set, one dict per matched row:
+def _test_delta(rec, test, rules, timing, conditions):
+    """One test's ``(sim_et, sim_trap_kmh, fell_back, tag)`` as scored."""
+    te, tt, src, _w, key = test
+    sim_et, fell_back = scored_sim_et(rec, src, timing)
+    # The headline reads a strip-timed row's speed the way the strip did.
+    # Generic scoring, the legacy rules and the uniform 1-ft timing are the
+    # pre-2026-12 comparison: speed at the line.
+    if conditions in _STATED and (rules, timing) == (HEADLINE_RULES, "row"):
+        sim_trap = sim_trap_for_convention(rec, src)
+    else:
+        sim_trap = rec.get("sim_trap_kmh")
+    tag = None
+    stated = conditions_sim(rec, key, rules, timing, conditions)
+    if stated is not None:
+        sim_et, sim_trap, tag = stated
+        fell_back = False
+    return sim_et, sim_trap, fell_back, tag
+
+
+def scored_deltas(
+    rows, rules=HEADLINE_RULES, timing="row", conditions="row", average=None
+):
+    """Bind + score swept rows under one rule set, one dict per matched bike:
     ``cluster``, ``delta_s`` (sim - published ET), ``weight``, ``src``,
     ``delta_trap_kmh`` (None without a published trap), ``fell_back``
     (``timing``: "row" = each benchmark row's own convention, "1ft" =
     everything at the 1-ft rollout) and ``conditions`` (the stated-conditions
-    profile the row was scored under, or None for the generic day;
-    ``conditions="generic"`` scores every row on the generic day)."""
+    profile the first test was scored under, or None for the generic day;
+    ``conditions="generic"`` scores every row on the generic day).
+
+    A bike with several measured tests (``tests_for``) is scored against
+    their source-weighted mean: each test is simulated under its own timing
+    convention and stated conditions, ``delta_s`` is the weighted mean of
+    the tests' errors, ``delta_trap_kmh`` that of the tests that print a
+    speed, ``weight`` and ``src`` the heaviest test's (the first). ``tests``
+    lists each test's own ``key``, ``src``, ``weight``, ``tgt_et``,
+    ``tgt_trap_kmh``, ``sim_et``, ``sim_trap_kmh``, ``delta_s``,
+    ``delta_trap_kmh``, ``fell_back`` and ``conditions``; ``n_tests``
+    counts them.
+
+    Averaging is the headline's (metric version 4): ``average=None`` averages
+    under the headline rules, each row's own timing and stated conditions,
+    and scores the bound row alone for the generic day, the legacy rules and
+    the uniform 1-ft timing, the pre-2026-12-09 comparisons that the epoch
+    tuner reproduces. ``average=True`` or ``False`` forces either."""
+    if average is None:
+        average = conditions in _STATED and (rules, timing) == (HEADLINE_RULES, "row")
     bm = _bench_map()
     out = []
     for rec in rows:
         if rec.get("error") or rec.get("sim_et") is None:
             continue
-        hit = bind(rec, bm, rules, with_key=True)
-        if hit is None:
+        tests = tests_for(rec, bm, rules, average)
+        if not tests:
             continue
-        te, tt, src, w, key = hit
-        sim_et, fell_back = scored_sim_et(rec, src, timing)
-        # The headline reads a strip-timed row's speed the way the strip
-        # did. Generic scoring, the legacy rules and the uniform 1-ft timing
-        # are the pre-2026-12 comparison: speed at the line.
-        if conditions in _STATED and (rules, timing) == (HEADLINE_RULES, "row"):
-            sim_trap = sim_trap_for_convention(rec, src)
-        else:
-            sim_trap = rec.get("sim_trap_kmh")
-        tag = None
-        stated = conditions_sim(rec, key, rules, timing, conditions)
-        if stated is not None:
-            sim_et, sim_trap, tag = stated
-            fell_back = False
+        per = []
+        for te, tt, src, w, key in tests:
+            sim_et, sim_trap, fb, tag = _test_delta(
+                rec, (te, tt, src, w, key), rules, timing, conditions
+            )
+            per.append(
+                {
+                    "key": key,
+                    "src": src,
+                    "weight": w,
+                    "tgt_et": te,
+                    "tgt_trap_kmh": tt,
+                    "sim_et": sim_et,
+                    "sim_trap_kmh": sim_trap,
+                    "delta_s": sim_et - te,
+                    "delta_trap_kmh": (
+                        sim_trap - tt if tt and sim_trap is not None else None
+                    ),
+                    "fell_back": fb,
+                    "conditions": tag,
+                }
+            )
+        w_et = sum(p["weight"] for p in per)
+        trap = [p for p in per if p["delta_trap_kmh"] is not None]
+        w_trap = sum(p["weight"] for p in trap)
         cl = cluster_for(
             rec["manufacturer"],
             rec["model"],
@@ -388,36 +532,42 @@ def scored_deltas(rows, rules=HEADLINE_RULES, timing="row", conditions="row"):
             rec["category"],
             cylinders=rec.get("cylinders"),
         )
-        dt = None
-        if tt and sim_trap is not None:
-            dt = sim_trap - tt
         out.append(
             {
                 "manufacturer": rec["manufacturer"],
                 "model": rec["model"],
                 "year_from": rec.get("year_from"),
                 "cluster": cl,
-                "delta_s": sim_et - te,
-                "weight": w,
-                "src": src,
-                "delta_trap_kmh": dt,
-                "fell_back": fell_back,
-                "conditions": tag,
+                "delta_s": sum(p["delta_s"] * p["weight"] for p in per) / w_et,
+                "weight": per[0]["weight"],
+                "src": per[0]["src"],
+                "delta_trap_kmh": (
+                    sum(p["delta_trap_kmh"] * p["weight"] for p in trap) / w_trap
+                    if trap
+                    else None
+                ),
+                "fell_back": any(p["fell_back"] for p in per),
+                "conditions": per[0]["conditions"],
+                "n_tests": len(per),
+                "tests": per,
             }
         )
     return out
 
 
-def score_rows(rows, rules=HEADLINE_RULES, timing="row", conditions="row"):
+def score_rows(
+    rows, rules=HEADLINE_RULES, timing="row", conditions="row", average=None
+):
     """Bind + score swept rows under one rule set (``timing``: "row" = each
     benchmark row's own convention, "1ft" = everything at the 1-ft
     rollout; ``conditions``: "row" = each row under the conditions its
-    source states, "generic" = every row on the generic day)."""
+    source states, "generic" = every row on the generic day; ``average``:
+    see ``scored_deltas``)."""
     by_cluster: dict = {}
     trap_by_cluster: dict = {}
     overall = []
     trap_overall = []
-    scored = scored_deltas(rows, rules, timing, conditions)
+    scored = scored_deltas(rows, rules, timing, conditions, average)
     for s in scored:
         cl, d, w = s["cluster"], s["delta_s"], s["weight"]
         by_cluster.setdefault(cl, []).append((d, w, s["src"]))
@@ -429,7 +579,10 @@ def score_rows(rows, rules=HEADLINE_RULES, timing="row", conditions="row"):
         "binding_policy": RULES[rules][0],
         "timing": timing,
         "conditions": conditions,
-        "n_stated_conditions": sum(1 for s in scored if s["conditions"]),
+        # tests (a bike can have several) run under their stated conditions
+        "n_stated_conditions": sum(
+            1 for s in scored for t in s["tests"] if t["conditions"]
+        ),
         "n_timing_fallback": sum(s["fell_back"] for s in scored),
         "clusters": {cl: wstats(items) for cl, items in sorted(by_cluster.items())},
         "overall": wstats(overall),
@@ -448,14 +601,19 @@ def conditions_delta(rows):
     (differs from ``stated`` on rows whose tester weighed and dyno-tested
     the bike)."""
     stated = scored_deltas(rows, HEADLINE_RULES)
-    generic = scored_deltas(rows, HEADLINE_RULES, conditions=CONDITIONS_GENERIC)
+    # the same tests on the generic day, test by test
+    generic = scored_deltas(
+        rows, HEADLINE_RULES, conditions=CONDITIONS_GENERIC, average=True
+    )
     day = scored_deltas(rows, HEADLINE_RULES, conditions=CONDITIONS_TEST_DAY)
     groups: dict = {}
-    for s, g, d in zip(stated, generic, day):
-        if not s["conditions"]:
-            continue
-        groups.setdefault(s["conditions"], []).append((s, g, d))
-        groups.setdefault("all rows with stated conditions", []).append((s, g, d))
+    for bs, bg, bd in zip(stated, generic, day):
+        # per test: a bike's tests can come from sources with other profiles
+        for s, g, d in zip(bs["tests"], bg["tests"], bd["tests"]):
+            if not s["conditions"]:
+                continue
+            groups.setdefault(s["conditions"], []).append((s, g, d))
+            groups.setdefault("all rows with stated conditions", []).append((s, g, d))
 
     def both(pairs, idx):
         picked = [p[idx] for p in pairs]

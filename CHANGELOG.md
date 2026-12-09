@@ -10,6 +10,24 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — a bike tested twice is scored against the mean of its tests (2026-12-09)
+- One magazine pass carries about 0.15 s of noise of its own
+  (`reports/noise_floor_2026_12.md`). A bike timed separately by two or more
+  measured sources (weight 0.7 and up, in its model years) is now scored
+  against the source-weighted mean of their tests, each simulated under its
+  own timing convention and stated conditions; the same pass printed twice
+  counts once (`phys_weighted_sweep.tests_for`). Owner decision; accuracy
+  metric version 4.
+- 16 of Motorcyclist's "Hard Numbers" passes are second tests
+  (`scripts/validation_sweep.SECOND_TESTS`), simulated at Los Angeles County
+  Raceway (2,710 ft), corrected to sea level with the NHRA altitude table,
+  at the magazine's scale weight (`motorcyclist-lacr` in
+  `scripts/benchmark_conditions.json`). Its dyno figures are not used.
+- Headline 0.2045 s → **0.2038 s** over 236 matched runs; 600-1000 cc sport
+  0.161 → 0.159 s, sport twins 0.148 → 0.144 s, big-bore road 0.203 →
+  0.231 s (Motorcyclist's VMAX 1200 pass is 0.51 s slower than Cycle
+  World's). No physics, catalog or pin changes.
+
 ### Changed — published kerb weights for dry-built bikes (2026-12-08)
 - 130 more catalog bikes take a kerb weight their maker or a magazine
   printed, each read twice (a first read with the verbatim line and a blind
