@@ -132,10 +132,13 @@ class Conditions:
         return self.profile or "row"
 
 
-def row_key(manufacturer, model, year) -> str:
+def row_key(manufacturer, model, year, test_id=None) -> str:
     """Identity of a benchmark row: ``manufacturer|model|year``, lower-case,
-    as the row is written in ``BENCHMARKS``."""
-    return f"{(manufacturer or '').lower()}|{(model or '').lower()}|{int(year or 0)}"
+    as the row is written in ``BENCHMARKS``. A second, separately timed test
+    of the same bike (``scripts/validation_sweep.SECOND_TESTS``) carries its
+    ``test_id`` as a fourth part, so two tests of one model year stay apart."""
+    key = f"{(manufacturer or '').lower()}|{(model or '').lower()}|{int(year or 0)}"
+    return f"{key}|{test_id}" if test_id else key
 
 
 _CACHE: dict | None = None
@@ -161,7 +164,9 @@ def load_conditions(path: Path | None = None) -> dict[str, Conditions]:
     profiles = data.get("profiles", {})
     out: dict[str, Conditions] = {}
     for row in data.get("rows", []):
-        key = row_key(row["manufacturer"], row["model"], row["year"])
+        key = row_key(
+            row["manufacturer"], row["model"], row["year"], row.get("test_id")
+        )
         if key in out:
             raise ValueError(f"{key}: listed twice in the conditions file")
         name = row.get("profile")

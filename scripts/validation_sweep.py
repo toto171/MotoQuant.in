@@ -3490,6 +3490,173 @@ from motoquant.scraper.known_bikes_2026_dec import (  # noqa: E402
 
 BENCHMARKS.extend(_DEC2026_ET)
 
+
+# ── Second tests (2026-12-09) ──────────────────────────────────────────────
+# A bike timed by another source in a separate session is scored against the
+# weighted mean of its tests, not one of them (owner decision 2026-12-09; one
+# magazine pass carries about 0.15 s of session noise: reports/
+# noise_floor_2026_12.md). These rows are NOT in BENCHMARKS, so the binding
+# (and everything keyed on it: holds, the benchmark review) is unchanged;
+# ``phys_weighted_sweep.tests_for`` adds them to the bike whose bound row is
+# in the same (manufacturer, model) group and whose year band holds the
+# row's year. The model is written as that group's benchmark model. The
+# seventh field tells a second test of a model year apart from the BENCHMARKS
+# row of the same year (``benchmark_conditions.row_key``).
+#
+# Motorcyclist's "Hard Numbers" table (scripts/motorcyclist_tables.json, read
+# twice): every catalog bike whose year band holds a tested model year, the
+# same model and generation. Left out: the ZX-10R ('06), whose pass is
+# Sport Rider's (9.76 vs 9.764 s @ 149.08 mph), and bikes the catalog does
+# not carry. The CBR1000RR and YZF-R1 ('06) passes are Sport Rider's 6/06
+# runs, which BENCHMARKS does not hold (it has their 6/04 runs), so they are
+# separate sessions from the bound rows.
+SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
+    (
+        "Aprilia",
+        "RSV Mille",
+        2001,
+        10.68,
+        212.8,
+        "Motorcyclist Hard Numbers, Aprilia RSV Mille ('01), last tested 9/01 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Harley-Davidson",
+        "VRSCA V-Rod",
+        2002,
+        11.31,
+        185.1,
+        "Motorcyclist Hard Numbers, H-D V-Rod ('02), last tested 4/02 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Honda",
+        "CBR 1000RR Fireblade",
+        2006,
+        9.898,
+        235.7,
+        "Motorcyclist Hard Numbers, Honda CBR1000RR ('06), last tested 10/06 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Kawasaki",
+        "ZRX1200R",
+        2001,
+        10.7,
+        202.5,
+        "Motorcyclist Hard Numbers, Kawasaki ZRX1200R ('01), last tested 7/01 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Kawasaki",
+        "Ninja ZX-9R",
+        2002,
+        10.16,
+        222.6,
+        "Motorcyclist Hard Numbers, Kawasaki ZX-9R Ninja ('02), last tested 6/02 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Kawasaki",
+        "Ninja ZX-12R",
+        2003,
+        9.92,
+        231.3,
+        "Motorcyclist Hard Numbers, Kawasaki ZX-12R Ninja ('03), last tested 9/02 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Kawasaki",
+        "ZZR1400",
+        2006,
+        9.76,
+        233.0,
+        "Motorcyclist Hard Numbers, Kawasaki ZX-14 ('06), last tested 7/06 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Suzuki",
+        "GSX-R 600",
+        2006,
+        10.85,
+        208.4,
+        "Motorcyclist Hard Numbers, Suzuki GSX-R600 ('06), last tested 6/06 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Suzuki",
+        "GSX-R750 K5",
+        2006,
+        10.47,
+        217.6,
+        "Motorcyclist Hard Numbers, Suzuki GSX-R750 ('06), last tested 6/06 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Triumph",
+        "Daytona 955i",
+        2004,
+        10.41,
+        212.8,
+        "Motorcyclist Hard Numbers, Triumph Daytona 955i ('04), last tested 5/04 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Triumph",
+        "Speed Triple 1050",
+        2005,
+        11.11,
+        195.6,
+        "Motorcyclist Hard Numbers, Triumph Speed Triple ('05), last tested 9/05 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Yamaha",
+        "FZ1 Fazer",
+        2006,
+        10.58,
+        210.6,
+        "Motorcyclist Hard Numbers, Yamaha FZ1 ('06), last tested 7/06 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Yamaha",
+        "FZ6",
+        2004,
+        11.3,
+        192.2,
+        "Motorcyclist Hard Numbers, Yamaha FZ6 ('04), last tested 4/04 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Yamaha",
+        "YZF-R1",
+        2006,
+        9.772,
+        237.8,
+        "Motorcyclist Hard Numbers, Yamaha YZF-R1 ('06), last tested 10/06 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Yamaha",
+        "YZF-R6",
+        2006,
+        11.02,
+        205.2,
+        "Motorcyclist Hard Numbers, Yamaha YZF-R6 ('06), last tested 6/06 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+    (
+        "Yamaha",
+        "VMAX 1200",
+        2003,
+        11.3,
+        192.9,
+        "Motorcyclist Hard Numbers, Yamaha V-Max ('03), last tested 1/03 (timing-strip, LACR, corrected to sea level)",
+        "motorcyclist",
+    ),
+]
+
 REFERENCE_BIKES: list[tuple[str, int, callable, float, float, str]] = [
     # The test each magazine printed, read twice
     # (scripts/reference_bike_sources.json; tests/test_benchmark_sources.py

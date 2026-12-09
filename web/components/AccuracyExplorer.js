@@ -57,6 +57,13 @@ function shortSource(src) {
   return cut.length > 30 ? cut.slice(0, 29) + '…' : cut;
 }
 
+// A bike timed by several measured sources is scored against the weighted
+// mean of their tests (real_et is that mean): say so beside the source.
+function benchSource(b) {
+  const label = shortSource(b.source);
+  return b.n_tests > 1 ? `${label} + ${b.n_tests - 1} more, mean` : label;
+}
+
 // Cluster status chip — colour never the only signal (word is always present).
 function StatusChip({ mae }) {
   const status = mae < 0.2 ? 'tight' : mae < 0.5 ? 'fair' : 'wide';
@@ -279,7 +286,7 @@ function Scatter({ bikes }) {
               </text>
               <text x={tip.x + 12} y={tip.y + 70} fontSize="11" fontFamily="monospace">
                 <tspan fill={hb.delta < 0 ? GO : FOUL}>{`Δ ${signed(hb.delta)}s`}</tspan>
-                <tspan fill={cssVar('--fg', 0.7)}>{`  ${shortSource(hb.source)}`}</tspan>
+                <tspan fill={cssVar('--fg', 0.7)}>{`  ${benchSource(hb)}`}</tspan>
               </text>
             </g>
           )}
@@ -339,7 +346,7 @@ function Scatter({ bikes }) {
                     <td className="px-3 py-1.5 text-right font-mono text-white/70 tabular-nums">{b.real_et}s</td>
                     <td className="px-3 py-1.5 text-right font-mono text-white/70 tabular-nums">{b.sim_et}s</td>
                     <td className={`px-3 py-1.5 text-right ${b.delta > 0 ? 'delta-up' : 'delta-down'}`}>{signed(b.delta)}s</td>
-                    <td className="px-3 py-1.5 text-white/65 text-xs">{shortSource(b.source)}</td>
+                    <td className="px-3 py-1.5 text-white/65 text-xs">{benchSource(b)}</td>
                   </tr>
                 ))}
             </tbody>
@@ -586,7 +593,7 @@ function BestPredictions({ bikes }) {
                 <td className="px-4 py-3 text-right font-mono text-white/70 tabular-nums text-sm">{b.real_et.toFixed(2)}s</td>
                 <td className="px-4 py-3 text-right font-mono text-white tabular-nums text-sm font-semibold">{b.sim_et.toFixed(2)}s</td>
                 <td className={`px-4 py-3 text-right text-sm font-semibold ${b.delta > 0 ? 'delta-up' : 'delta-down'}`}>{signed(b.delta)}s</td>
-                <td className="px-4 py-3 font-mono text-xs text-white/65">{shortSource(b.source)}</td>
+                <td className="px-4 py-3 font-mono text-xs text-white/65">{benchSource(b)}</td>
               </tr>
             ))}
           </tbody>

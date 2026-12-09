@@ -54,6 +54,10 @@ BIKE_KEYS = {
     # = the generic day) and, for such a row, its generic-day time
     "conditions",
     "sim_et_generic",
+    # 2026-12-09: a bike with several measured tests is scored against their
+    # weighted mean; ``tests`` lists them (None for a bike with one)
+    "n_tests",
+    "tests",
 }
 
 

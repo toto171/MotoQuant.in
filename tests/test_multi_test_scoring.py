@@ -1,0 +1,219 @@
+"""A bike is scored against the weighted mean of its separately timed tests.
+
+One magazine pass carries about 0.15 s of noise (two tests of the same bike,
+weighed and dyno-tested alike, differ by that much; see
+``reports/noise_floor_2026_12.md``). On 2026-12-09 the owner chose to score
+a bike with more than one measured test against their weighted mean, each
+test simulated under its own timing convention and stated conditions
+(accuracy metric version 4). These tests keep that true on the production
+path (``phys_weighted_sweep.tests_for`` / ``scored_deltas``):
+
+* only measured tests (weight >= ``AVERAGE_MIN_WEIGHT``) in the bike's model
+  years are averaged, and one pass printed twice counts once;
+* the legacy rules, out-of-range fallbacks and bikes with one test score
+  exactly as before;
+* ``SECOND_TESTS`` are the Motorcyclist table's printed figures.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+from scripts import benchmark_conditions as bc, phys_weighted_sweep as pws
+from scripts.accuracy_tracker import METRIC_VERSION
+from scripts.validation_sweep import BENCHMARKS, SECOND_TESTS
+
+_MPH_TO_KMH = 1.609344
+TABLE = json.loads(
+    (Path(bc.CONDITIONS_PATH).with_name("motorcyclist_tables.json")).read_text(
+        encoding="utf-8"
+    )
+)
+
+
+def _rec(manufacturer, model, year_from, year_to=None):
+    return {
+        "manufacturer": manufacturer,
+        "model": model,
+        "year_from": year_from,
+        "year_to": year_to or year_from,
+    }
+
+
+def _spec_rec(manufacturer, model):
+    for spec in ALL_KNOWN_BIKES:
+        if spec.manufacturer == manufacturer and spec.model_name == model:
+            return spec, _rec(manufacturer, model, spec.year_from, spec.year_to)
+    raise LookupError((manufacturer, model))
+
+
+# ── the second tests ───────────────────────────────────────────────────────
+
+
+def test_second_tests_are_the_printed_figures():
+    rows = {r["printed"]: r for r in TABLE["rows"]}
+    for mfr, model, year, et, trap, src, test_id in SECOND_TESTS:
+        m = re.match(
+            r"Motorcyclist Hard Numbers, (.+), last tested (\S+) "
+            r"\(timing-strip, LACR, corrected to sea level\)$",
+            src,
+        )
+        assert m, src
+        row = rows[m.group(1)]
+        assert row["last_tested"] == m.group(2)
+        assert et == row["et_s"]
+        assert trap == round(row["trap_mph"] * _MPH_TO_KMH, 1)
+        assert test_id == "motorcyclist"
+        # the model year printed with the bike, e.g. ('06)
+        printed_year = int(re.search(r"\('(\d\d)\)", m.group(1)).group(1))
+        assert year == 2000 + printed_year, src
+
+
+def test_second_tests_join_an_existing_group_and_are_not_a_bound_row():
+    groups = {(b[0].lower(), b[1].lower()) for b in BENCHMARKS}
+    keys = {bc.row_key(b[0], b[1], b[2]) for b in BENCHMARKS}
+    for mfr, model, year, *_rest, test_id in SECOND_TESTS:
+        assert (mfr.lower(), model.lower()) in groups, (mfr, model)
+        assert bc.row_key(mfr, model, year, test_id) not in keys
+
+
+def test_no_second_test_repeats_a_pass_already_listed():
+    # Motorcyclist and Sport Rider printed some of the same sessions; those
+    # passes are left out of SECOND_TESTS rather than counted twice
+    for mfr, model, _y, et, trap, *_ in SECOND_TESTS:
+        for b in BENCHMARKS:
+            if (b[0], b[1]) == (mfr, model):
+                assert not pws._same_pass((et, trap), (b[3], b[4])), (mfr, model)
+
+
+# ── which tests a bike is scored against ───────────────────────────────────
+
+
+def test_a_bike_with_two_measured_tests_takes_both():
+    _spec, rec = _spec_rec("Kawasaki", "ZRX1200R (2001-2008)")
+    tests = pws.tests_for(rec, pws._bench_map())
+    assert [t[4] for t in tests] == [
+        "kawasaki|zrx1200r|2001",
+        "kawasaki|zrx1200r|2001|motorcyclist",
+    ]
+    assert all(t[3] >= pws.AVERAGE_MIN_WEIGHT for t in tests)
+
+
+def test_a_test_outside_the_bikes_years_is_not_taken():
+    # the 2001 catalog year only: a test of 2002 or later is another bike
+    bm = pws._bench_map()
+    tests = pws.tests_for(_rec("Kawasaki", "Ninja ZX-12R", 2000, 2001), bm)
+    assert all("2003" not in t[4] and "2002" not in t[4] for t in tests)
+
+
+def test_legacy_rules_keep_one_row():
+    _spec, rec = _spec_rec("Kawasaki", "ZRX1200R (2001-2008)")
+    assert len(pws.tests_for(rec, pws._bench_map(), "legacy")) == 1
+
+
+def test_a_bike_with_no_measured_test_keeps_its_bound_row():
+    bm = pws._bench_map()
+    seen = 0
+    for spec in ALL_KNOWN_BIKES:
+        rec = _rec(spec.manufacturer, spec.model_name, spec.year_from, spec.year_to)
+        hit = pws.bind(rec, bm, with_key=True)
+        if hit is None or hit[3] >= pws.AVERAGE_MIN_WEIGHT:
+            continue
+        tests = pws.tests_for(rec, bm)
+        if any(t[3] >= pws.AVERAGE_MIN_WEIGHT for t in tests):
+            continue  # a measured second test outweighs an estimate
+        assert tests == [hit]
+        seen += 1
+    assert seen > 20
+
+
+def test_one_pass_printed_twice_counts_once():
+    assert pws._same_pass((9.94, 238.0), (9.944, 238.4))
+    assert not pws._same_pass((9.94, 238.0), (9.96, 238.0))
+    assert not pws._same_pass((9.94, 238.0), (9.94, 239.0))
+    assert pws._same_pass((11.0, None), (11.0, None))
+    assert not pws._same_pass((11.0, None), (11.0, 190.0))
+
+
+def test_a_duplicate_row_in_a_group_is_dropped():
+    _spec, rec = _spec_rec("Kawasaki", "ZRX1200R (2001-2008)")
+    bm = {k: list(v) for k, v in pws._bench_map().items()}
+    first = bm[("kawasaki", "zrx1200r")][0]
+    # the same pass under another magazine's name and year
+    bm[("kawasaki", "zrx1200r")].append(
+        (first[0] + 1, first[1], first[2], "Motorcyclist 2002 (timing-strip)")
+    )
+    tests = pws.tests_for(rec, bm)
+    # the heavier copy binds; the other is the same pass and is dropped
+    same = [t for t in tests if (t[0], t[1]) == (first[1], first[2])]
+    assert [t[4] for t in same] == ["kawasaki|zrx1200r|2002"]
+    assert len(tests) == 2
+
+
+# ── the score ──────────────────────────────────────────────────────────────
+
+
+@pytest.fixture(scope="module")
+def zrx():
+    spec, _rec_ = _spec_rec("Kawasaki", "ZRX1200R (2001-2008)")
+    return pws.sweep_bike(0, spec)
+
+
+def test_every_test_is_run_under_its_own_conditions(zrx):
+    by_row = zrx["conditions_by_row"]
+    assert set(by_row) == {"kawasaki|zrx1200r|2001|motorcyclist"}
+    run = by_row["kawasaki|zrx1200r|2001|motorcyclist"]
+    assert run["conditions"] == "motorcyclist-lacr"
+    # the tester weighed the bike, so the catalog's bike is also run on the
+    # test day (here the catalog already carries the same scale weight)
+    assert run["sim_et_test_day"] == pytest.approx(run["sim_et_conditions"])
+
+
+def test_the_score_is_the_weighted_mean_of_the_tests(zrx):
+    s = pws.scored_deltas([zrx])[0]
+    assert s["n_tests"] == 2
+    t1, t2 = s["tests"]
+    # Cycle World 2001 states no conditions: the generic run; Motorcyclist's
+    # run is made at LACR and corrected the way the magazine printed it
+    assert t1["conditions"] is None and t2["conditions"] == "motorcyclist-lacr"
+    run = zrx["conditions_by_row"][t2["key"]]
+    assert t2["sim_et"] == run["sim_et_conditions"]
+    w = t1["weight"] + t2["weight"]
+    assert s["delta_s"] == pytest.approx(
+        (t1["delta_s"] * t1["weight"] + t2["delta_s"] * t2["weight"]) / w
+    )
+    assert s["weight"] == t1["weight"] and s["src"] == t1["src"]
+    traps = [t for t in s["tests"] if t["delta_trap_kmh"] is not None]
+    assert s["delta_trap_kmh"] == pytest.approx(
+        sum(t["delta_trap_kmh"] * t["weight"] for t in traps)
+        / sum(t["weight"] for t in traps)
+    )
+
+
+def test_the_older_comparisons_score_the_bound_row_alone(zrx):
+    # the legacy rules, the uniform 1-ft timing and the generic day are the
+    # pre-2026-12-09 comparisons the epoch tuner reproduces
+    for kwargs in (
+        {"rules": "legacy"},
+        {"timing": "1ft"},
+        {"conditions": pws.CONDITIONS_GENERIC},
+    ):
+        assert pws.scored_deltas([zrx], **kwargs)[0]["n_tests"] == 1, kwargs
+    # the test day is the headline's day with the catalog's bike: averaged
+    day = pws.scored_deltas([zrx], conditions=pws.CONDITIONS_TEST_DAY)[0]
+    assert day["n_tests"] == 2
+
+
+def test_the_conditions_check_compares_test_by_test(zrx):
+    groups = pws.conditions_delta([zrx])
+    lacr = groups["motorcyclist-lacr"]
+    assert lacr["stated"]["n"] == lacr["generic"]["n"] == lacr["test_day"]["n"] == 1
+
+
+def test_the_metric_version_records_the_change():
+    assert METRIC_VERSION >= 4

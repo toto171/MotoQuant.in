@@ -8,7 +8,7 @@ chunk output and emits one row per matched (bike, benchmark) pair:
 
     { make, model, year, real_et, sim_et, delta, abs_delta, real_trap,
       sim_trap, cluster, source, weight, quality, conditions,
-      sim_et_generic }
+      sim_et_generic, n_tests, tests }
 
 plus the cluster + overall aggregates (identical numbers to acc_final) and the
 three reference baselines, so the frontend can render a real-vs-sim scatter,
@@ -23,7 +23,10 @@ scored under its benchmark's timing convention
 and under the test conditions its source states
 (``scripts/benchmark_conditions.json``): ``conditions`` names the profile
 (null = the generic day) and ``sim_et_generic`` keeps the generic-day time
-of a row scored under stated conditions.
+of a row scored under stated conditions. The rows are
+``phys_weighted_sweep.scored_deltas``'s: a bike with several separately timed
+measured tests is scored against their weighted mean (``real_et`` is the
+weighted mean of the published times, ``tests`` lists each test).
 
 Usage:
     # 1) run the weighted sweep so chunk_*.json exist (default /tmp/mq_sweep):
@@ -51,19 +54,17 @@ from motoquant.engine_select import make_engine  # noqa: E402
 from scripts.phys_weighted_sweep import (  # noqa: E402
     HEADLINE_RULES,
     RULES,
-    _bench_map,
+    _bench_map,  # noqa: F401  (tests bind through it)
     bind,
-    conditions_sim,
+    scored_deltas,
 )
 from scripts.sweep_lib import (  # noqa: E402
     bind_benchmark_for_record,
     sim_et_for_convention,
-    sim_trap_for_convention,
     source_quality,
     source_quality_legacy,
     timing_convention,
 )
-from scripts.sweep_with_clusters import cluster_for  # noqa: E402
 
 # Human labels for the cluster keys the sweep emits (cluster_for() returns
 # hyphenated keys).
@@ -168,39 +169,30 @@ def main() -> int:
     for cf in chunks:
         rows.extend(json.loads(cf.read_text()))
 
-    bm = _bench_map()
     bikes = []
     by_cluster: dict[str, list] = {}
     fell_back = 0
-    for rec in rows:
-        if rec.get("error") or rec.get("sim_et") is None:
-            continue
-        hit = bind(rec, bm, args.rules, with_key=True)
-        if hit is None:
-            continue
-        real_et, real_trap, src, w, key = hit
-        et, fb = scored_sim_et(rec, src)
-        generic_et = round(float(et), 4)
-        sim_trap = sim_trap_for_convention(rec, src)
-        # the run made under the conditions the row's source states
-        stated = conditions_sim(rec, key, args.rules)
-        tag = None
-        if stated is not None:
-            et, sim_trap, tag = stated
-            fb = False
-        fell_back += fb
-        sim_et = round(float(et), 4)
-        delta = round(sim_et - real_et, 4)
-        qual = quality_label(src, args.rules)
-        cl = cluster_for(
-            rec["manufacturer"],
-            rec["model"],
-            rec["disp_cc"],
-            rec["power_hp"],
-            rec["stroke_type"],
-            rec["category"],
-            cylinders=rec.get("cylinders"),
-        )
+    by_index = {
+        (r["manufacturer"], r["model"], r.get("year_from")): r
+        for r in rows
+        if not r.get("error")
+    }
+    # The published scoring itself (phys_weighted_sweep.scored_deltas): a
+    # bike with several measured tests is scored against their weighted
+    # mean, each test run under its own conditions.
+    for s in scored_deltas(rows, args.rules):
+        rec = by_index[(s["manufacturer"], s["model"], s["year_from"])]
+        tests = s["tests"]
+        W = sum(t["weight"] for t in tests)
+        # the weighted mean of the published times, and the sim's figure the
+        # same mean puts beside it (their difference is the scored error)
+        real_et = sum(t["tgt_et"] * t["weight"] for t in tests) / W
+        delta = round(s["delta_s"], 4)
+        first = tests[0]
+        tag = s["conditions"]
+        fell_back += s["fell_back"]
+        w = s["weight"]
+        cl = s["cluster"]
         bikes.append(
             {
                 "make": rec["manufacturer"],
@@ -208,21 +200,43 @@ def main() -> int:
                 "year": rec.get("year_from"),
                 "disp_cc": rec["disp_cc"],
                 "real_et": round(float(real_et), 3),
-                "sim_et": sim_et,
+                "sim_et": round(float(real_et + s["delta_s"]), 4),
                 "delta": delta,
                 "abs_delta": round(abs(delta), 4),
-                "real_trap": real_trap,
-                "sim_trap": round(float(sim_trap or 0), 1),
+                "real_trap": first["tgt_trap_kmh"],
+                "sim_trap": round(float(first["sim_trap_kmh"] or 0), 1),
                 "cluster": cl,
                 "cluster_label": CLUSTER_LABELS.get(cl, cl),
-                "source": src,
+                "source": s["src"],
                 "weight": w,
-                "quality": qual,
+                "quality": quality_label(s["src"], args.rules),
                 "conditions": tag,
-                "sim_et_generic": generic_et if tag else None,
+                "sim_et_generic": (
+                    round(float(scored_sim_et(rec, first["src"])[0]), 4)
+                    if tag
+                    else None
+                ),
+                "n_tests": s["n_tests"],
+                # every test of a bike scored against several
+                "tests": (
+                    [
+                        {
+                            "source": t["src"],
+                            "weight": t["weight"],
+                            "real_et": round(float(t["tgt_et"]), 3),
+                            "sim_et": round(float(t["sim_et"]), 4),
+                            "delta": round(t["delta_s"], 4),
+                            "conditions": t["conditions"],
+                        }
+                        for t in tests
+                    ]
+                    if s["n_tests"] > 1
+                    else None
+                ),
             }
         )
-        by_cluster.setdefault(cl, []).append((delta, w))
+        # aggregates from the unrounded error, as the sweep report does
+        by_cluster.setdefault(cl, []).append((s["delta_s"], w))
 
     def wstats(items):
         if not items:
@@ -244,7 +258,7 @@ def main() -> int:
         r = make_engine(fn()).run(use_adaptive_dt=False, max_time=26.0)
         refs[label] = round(float(r.time_quarter), 4)
 
-    allitems = [(b["delta"], b["weight"]) for b in bikes]
+    allitems = [item for items in by_cluster.values() for item in items]
 
     def within(t):
         return sum(1 for b in bikes if b["abs_delta"] <= t)
@@ -255,7 +269,13 @@ def main() -> int:
         "generated": args.stamp,
         "references": refs,
         "n_matched": n,
-        "n_stated_conditions": sum(1 for b in bikes if b["conditions"]),
+        # tests (a bike can have several) run under their stated conditions
+        "n_stated_conditions": sum(
+            sum(1 for t in b["tests"] if t["conditions"])
+            if b["tests"]
+            else bool(b["conditions"])
+            for b in bikes
+        ),
         "overall": wstats(allitems),
         "distribution": {
             "within_0_05": within(0.05),

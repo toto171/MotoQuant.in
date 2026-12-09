@@ -120,3 +120,30 @@ Three leads were checked and closed:
 
 Any hp/kg, wheelbase, twin or model-year launch term would be fitting noise.
 So would any era offset that has no stated venue or weather behind it.
+
+## 6. Result: scoring against the mean of independent tests (9 December)
+
+The owner chose lever 1. A bike timed separately by two or more measured
+sources is scored against their source-weighted mean, each test simulated
+under its own conditions (`phys_weighted_sweep.tests_for`, metric
+version 4). Sixteen of Motorcyclist's passes became second tests of catalog bikes
+that already bind a row in the same model group; a pass that repeats a
+listed row (the ZX-10R '06) is left out. Motorcyclist tested at Los
+Angeles County Raceway: 2,710 ft by two racers who ran there (2,640 ft on
+one list of tracks), corrected to 59 F and 29.92 inHg. The formula is not
+printed, so the run is made at altitude and multiplied by the NHRA table,
+as for Sport Rider and Cycle World.
+
+| | before | after |
+|---|---|---|
+| headline (236 bikes) | 0.2045 s | 0.2038 s |
+| 600-1000 cc sport (75) | 0.161 s | 0.159 s |
+| sport twins (42) | 0.148 s | 0.144 s |
+| big-bore road (9) | 0.203 s | 0.231 s |
+| cruisers 700-1300 (9) | 0.309 s | 0.301 s |
+
+Per bike, the two magazines disagree by as much as they did in section 2:
+the R6 '06 is 0.08 s quick against Sport Rider and 0.37 s quick against
+Motorcyclist, the FZ6 0.28 s quick and 0.16 s slow, the VMAX 1200 matches
+Cycle World 1985 and is 0.49 s quick against Motorcyclist '03. The mean
+removes part of that noise from the score; it does not change the sim.
