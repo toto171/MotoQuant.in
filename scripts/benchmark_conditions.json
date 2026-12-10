@@ -1427,6 +1427,61 @@
      "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test bike. The same article prints the 17.9 s @ 114.5 km/h pass that GridOto repeated in 2024, so the dyno figure belongs to the timed bike. No tester weight is given."
     }
    ]
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CB150R StreetFire",
+   "year": 2021,
+   "profile": null,
+   "test": "Otomotifnet, May 2021 test ride of the 2021 All New CB150R StreetFire",
+   "set": {
+    "wheel_power_hp": 15.01
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Test Ride All New Honda CB150R StreetFire, Kupas Handling, Top Speed Hingga Konsumsi Bensin' (27 May 2021)",
+     "url": "https://otomotifnet.gridoto.com/read/232713003/test-ride-all-new-honda-cb150r-streetfire-kupas-handling-top-speed-hingga-konsumsi-bensin?page=all",
+     "quotes": [
+      "CB150R model 2021 tenaga maksimal di roda 15,01 dk di 8.860 rpm dan torsi maksimal 13,35 Nm di 7.080 rpm.",
+      "saat dites dyno pakai Dynojet 250i milik Sportisi Motorsport",
+      "0-402 m: 18,5 detik (@107,2 km/jam)"
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the 2021 test bike, printed in the same article as the timed pass. No tester weight is given."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R15 V2",
+   "year": 2014,
+   "profile": null,
+   "test": "Otomotifnet, May 2014 test ride of the Indonesian YZF-R15",
+   "set": {
+    "rider_body_mass_kg": 65.0,
+    "wheel_power_hp": 14.29
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Hasil Lengkap Test Ride Yamaha R15 Versi OTOMOTIF' (6 May 2014)",
+     "url": "https://otomotifnet.gridoto.com/read/231043267/hasil-lengkap-test-ride-yamaha-r15-versi-otomotif",
+     "quotes": [
+      "tester berpostur 173 cm 65 kg"
+     ],
+     "reads": 2,
+     "note": "The tester's height and weight are given with the test data; whether gear is included is not stated. Taken as the tester's body weight."
+    },
+    {
+     "source": "Otomotifnet, 'Hasil Lengkap Test Ride Yamaha R15 Versi OTOMOTIF' (6 May 2014)",
+     "url": "https://otomotifnet.gridoto.com/read/231043267/hasil-lengkap-test-ride-yamaha-r15-versi-otomotif",
+     "quotes": [
+      "Power on wheel motor 150 cc 4 klep SOHC ini terukur 14,29 dk/8.700 rpm dan torsi 12,83 Nm/7.300 rpm.",
+      "Pengukuran pakai dynamometer Dynojet 250i milik Sportisi Motorsport."
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test bike."
+    }
+   ]
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes)."

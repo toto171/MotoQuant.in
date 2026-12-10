@@ -38,10 +38,10 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 251 published quarter-mile tests (magazine
-road tests, instrumented GPS runs and timeslips), matched to 242 catalog
+The simulator is checked against 254 published quarter-mile tests (magazine
+road tests, instrumented GPS runs and timeslips), matched to 245 catalog
 bikes. Weighted by how trustworthy each source is, the simulated time is off
-by **0.20 s** on average, with a bias of **+0.011 s**; 144 matches land within
+by **0.20 s** on average, with a bias of **+0.009 s**; 146 matches land within
 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own
 scale weight and dyno power), the bike is simulated that way
@@ -52,7 +52,7 @@ carries about 0.15 s of noise of its own
 ([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 21 further matches, estimates and owner
 runs that contradict the measured tests, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md)).
-The figures come from `reports/acc_final_2026_12_10_indonesian_dyno.json`, and every
+The figures come from `reports/acc_final_2026_12_10_entry_rows.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 

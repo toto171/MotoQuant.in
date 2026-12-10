@@ -13,7 +13,7 @@ const DOC_PAGES = [
 
 export const metadata = {
   title:    { template: '%s | MotoQuant docs', default: 'MotoQuant docs' },
-  description: 'How to use the MotoQuant quarter-mile simulator, the physics behind it, and how its times compare with 251 published benchmarks.',
+  description: 'How to use the MotoQuant quarter-mile simulator, the physics behind it, and how its times compare with 254 published benchmarks.',
   keywords: [
     'motoquant docs',
     'motorcycle drag racing documentation',

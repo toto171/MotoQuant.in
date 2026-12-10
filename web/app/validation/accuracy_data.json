@@ -5,20 +5,20 @@
   "R1": 10.138,
   "Hayabusa": 10.1133
  },
- "n_matched": 242,
- "n_stated_conditions": 77,
+ "n_matched": 245,
+ "n_stated_conditions": 79,
  "overall": {
-  "n": 242,
-  "w_mean_abs": 0.2013,
-  "w_bias": 0.0107,
-  "raw_mean_abs": 0.2259
+  "n": 245,
+  "w_mean_abs": 0.2003,
+  "w_bias": 0.0086,
+  "raw_mean_abs": 0.2249
  },
  "distribution": {
-  "within_0_05": 36,
-  "within_0_10": 83,
-  "within_0_20": 144,
-  "within_0_50": 221,
-  "within_1_00": 235
+  "within_0_05": 37,
+  "within_0_10": 84,
+  "within_0_20": 146,
+  "within_0_50": 224,
+  "within_1_00": 238
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -49,19 +49,19 @@
    "raw_mean_abs": 0.3296,
    "label": "Entry (200-300cc)"
   },
+  "entry-150-200": {
+   "n": 12,
+   "w_mean_abs": 0.5124,
+   "w_bias": -0.3024,
+   "raw_mean_abs": 0.6356,
+   "label": "Entry (150-200cc)"
+  },
   "single-300-500": {
    "n": 12,
    "w_mean_abs": 0.3695,
    "w_bias": 0.1262,
    "raw_mean_abs": 0.3578,
    "label": "Singles (300-500cc)"
-  },
-  "entry-150-200": {
-   "n": 11,
-   "w_mean_abs": 0.5597,
-   "w_bias": -0.3243,
-   "raw_mean_abs": 0.6825,
-   "label": "Entry (150-200cc)"
   },
   "adventure": {
    "n": 10,
@@ -119,19 +119,19 @@
    "raw_mean_abs": 0.2852,
    "label": "Cruiser (1300cc+)"
   },
+  "commuter-sub150": {
+   "n": 4,
+   "w_mean_abs": 0.1747,
+   "w_bias": -0.0804,
+   "raw_mean_abs": 0.2279,
+   "label": "Commuter (under 150cc)"
+  },
   "small-i4-screamer": {
    "n": 2,
    "w_mean_abs": 0.2897,
    "w_bias": 0.2897,
    "raw_mean_abs": 0.3621,
    "label": "Small-cc I4 screamers"
-  },
-  "commuter-sub150": {
-   "n": 2,
-   "w_mean_abs": 0.212,
-   "w_bias": -0.0091,
-   "raw_mean_abs": 0.3054,
-   "label": "Commuter (under 150cc)"
   }
  },
  "bikes": [
@@ -439,6 +439,27 @@
    "quality": "magazine",
    "conditions": null,
    "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CB150R StreetFire (Indonesia)",
+   "year": 2017,
+   "disp_cc": 149.16,
+   "real_et": 18.5,
+   "sim_et": 18.5236,
+   "delta": 0.0236,
+   "abs_delta": 0.0236,
+   "real_trap": 107.2,
+   "sim_trap": 112.6,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2021)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 18.7975,
    "n_tests": 1,
    "tests": null
   },
@@ -2418,6 +2439,27 @@
    "tests": null
   },
   {
+   "make": "Yamaha",
+   "model": "XSR155",
+   "year": 2019,
+   "disp_cc": 155.0,
+   "real_et": 17.7,
+   "sim_et": 17.58,
+   "delta": -0.12,
+   "abs_delta": 0.12,
+   "real_trap": 111.5,
+   "sim_trap": 120.5,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 3/2020)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "KTM",
    "model": "890 SMT",
    "year": 2023,
@@ -3994,6 +4036,27 @@
    "quality": "magazine",
    "conditions": null,
    "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R15 V2",
+   "year": 2011,
+   "disp_cc": 149.8,
+   "real_et": 18.5,
+   "sim_et": 18.2228,
+   "delta": -0.2772,
+   "abs_delta": 0.2772,
+   "real_trap": 0.0,
+   "sim_trap": 115.5,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2014)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 17.8699,
    "n_tests": 1,
    "tests": null
   },

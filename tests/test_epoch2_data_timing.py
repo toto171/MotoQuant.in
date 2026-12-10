@@ -104,6 +104,10 @@ FIRST_MOTION_ROWS = {
     ("Kawasaki", "Ninja RR Mono 250", 2014),
     ("Honda", "CBR150R", 2022),
     ("Yamaha", "YZF-R15M", 2022),
+    # 2026-12-10 round 3: three more Otomotif/GridOto tests.
+    ("Yamaha", "XSR155", 2020),
+    ("Honda", "CB150R StreetFire", 2021),
+    ("Yamaha", "YZF-R15 V2", 2014),
 }
 
 #: rows whose timing convention could NOT be established (aggregators,

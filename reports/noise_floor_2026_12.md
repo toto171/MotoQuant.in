@@ -318,3 +318,40 @@ What it suggests: with power and rider matched, the small bikes that now run
 slow on time but right on trap speed (ZX-25R, R15M) point at the launch on a
 first-motion Racelogic run. The MT-15 article and the Apache remain the
 largest entry-150-200 misses.
+
+## 10. Launch check and three more Indonesian tests (10 December, third pass)
+
+**The launch lead does not hold.** Section 9 read the ZX-25R and R15M, slow
+on time with the trap speed matched, as a sign that the simulated launch on
+a first-motion Racelogic run is too slow. Across all 17 first-motion tests the
+simulation is 0.18 s quick on average, not slow, and the bikes split both
+ways at every power level: the Apache 0.61 s and the Pulsar NS200 0.37 s
+quick, the R15M 0.30 s and the ZX-25R 0.27 s slow. MotoStatz's Dragy runs of
+the R15 V3 and V4 and the Duke 200, the same small engines timed with a
+1 ft rollout, agree within 0.16 s on time and 0.8 km/h on trap. No launch
+change is justified.
+
+The Indonesian speeds at 402 m do sit 5-9 km/h below the simulation on bikes
+whose times agree (XSR155 +9.0, CBR150R +5.9, MT-25 GridOto +5.9, CB150R
++5.4 km/h), while the Dragy traps of the same engines agree. That is a source
+difference (riders, weather, how the meter reads the speed), not a model
+term. The top speeds Otomotif prints were reached on a 1 km track, so they
+are not terminal speeds and are not used.
+
+**Rows added, each read twice** (catalog bikes that had no benchmark):
+
+| Row | Test | Conditions |
+|---|---|---|
+| Yamaha XSR155 | GridOto, 30 March 2020: 17.7 s @ 111.5 km/h | none stated |
+| Honda CB150R StreetFire | Otomotif, 27 May 2021, 2021 model: 18.5 s @ 107.2 km/h | 15.01 hp at the wheel (Dynojet 250i, Sportisi) |
+| Yamaha YZF-R15 V2 | Otomotif, 6 May 2014: 18.5 s | 65 kg tester, 14.29 hp at the wheel (same dyno) |
+
+Not added: Otomotif's 2016 Supra GTR 150 test (catalog years start 2018),
+its 2014 CBR150R (older model than the catalog's 2021 entry) and the Sonic
+150R entry of its quickest-bike lists, whose own test article was not
+found (the list alone gives no year of the test).
+
+**Result.** 0.2013 -> 0.2003 s over 245 runs. Entry 150-200 0.560 -> 0.512 s
+(the XSR155 is 0.12 s quick; the MT-15 article is still most of the class
+error), commuter under 150 0.212 -> 0.175 s (CB150R 0.02 s slow, R15 V2
+0.28 s quick).

@@ -5,9 +5,9 @@
 import StructuredData, { SITE_URL, OG_IMAGE } from '../StructuredData';
 
 const TITLE =
-  'Accuracy: simulated vs 251 published times';
+  'Accuracy: simulated vs 254 published times';
 const DESCRIPTION =
-  'Every simulated quarter-mile time against its published timeslip: 251 published tests, 242 matched, weighted mean absolute error 0.20s, 144/242 within 0.20 s.';
+  'Every simulated quarter-mile time against its published timeslip: 254 published tests, 245 matched, weighted mean absolute error 0.20s, 146/245 within 0.20 s.';
 
 export const metadata = {
   title: TITLE,
