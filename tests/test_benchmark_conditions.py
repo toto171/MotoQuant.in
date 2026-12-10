@@ -221,7 +221,9 @@ def test_measured_bike_figures_are_the_table_row():
     measured = [
         r
         for r in DATA["rows"]
-        if "measured_bike" in r and r["profile"] != "motorcyclist-lacr"
+        if "measured_bike" in r
+        and r["profile"] != "motorcyclist-lacr"
+        and r["measured_bike"].get("source") != "cycle_world_tests.json"
     ]
     assert len(measured) == 52
     for row in measured:
@@ -263,6 +265,56 @@ def test_motorcyclist_measured_weights_are_the_table_row():
         # the dyno column is not used: which dyno a row was measured on is
         # printed in colour only
         assert ref.get("note"), row
+
+
+def test_cycle_world_measured_bikes_are_the_printed_test():
+    # scripts/cycle_world_tests.json holds both reads of each printed test
+    # and what the row carries; the conditions file must say the same.
+    path = bc.CONDITIONS_PATH.with_name("cycle_world_tests.json")
+    tests = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    by_key = {(t["manufacturer"], t["model"], t["year"]): t for t in tests}
+    rows = [
+        r
+        for r in DATA["rows"]
+        if r.get("measured_bike", {}).get("source") == "cycle_world_tests.json"
+    ]
+    assert len(rows) == sum("set" in t for t in tests) == 20
+    for row in rows:
+        t = by_key[(row["manufacturer"], row["model"], row["year"])]
+        assert t["action"] == "keep" and t["reads"] == 2, row
+        assert row["measured_bike"]["issue"] == t["issue"], row
+        assert row["set"] == t["set"], row
+        # the bike's weight is a full tank, or the test's stated fill
+        wet = row["set"].get("bike_wet_mass_kg")
+        if wet is not None:
+            assert 120.0 <= wet <= 330.0, row
+        if set(row["set"]) & set(bc.BIKE_FIELDS) != set(bc.BIKE_FIELDS):
+            assert row["measured_bike"].get("note"), f"{row}: a figure left out"
+    # every corrected row in BENCHMARKS is the printed figure
+    bench = {(b[0], b[1], b[2]): b for b in BENCHMARKS}
+    for t in tests:
+        key = (t["manufacturer"], t["model"], t["year"])
+        if t["action"] == "remove":
+            before = t["row_before"]
+            assert (
+                t["manufacturer"],
+                t["model"],
+                before["year"],
+                before["et"],
+                before["trap_kmh"],
+                before["source"],
+            ) not in set(BENCHMARKS), t
+            continue
+        after = t["row_after"]
+        assert bench[key][3:] == (after["et"], after["trap_kmh"], after["source"]), t
+        # a corrected label keeps the source quality and timing basis
+        old = t["row_before"]["source"]
+        for fn in (
+            sweep_lib.source_quality,
+            sweep_lib.timing_convention_meta,
+            sweep_lib.trap_convention,
+        ):
+            assert fn(after["source"]) == fn(old), (t["model"], fn.__name__)
 
 
 def test_a_measured_weight_is_what_the_sim_carries():

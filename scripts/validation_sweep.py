@@ -103,7 +103,16 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # until a measured test is read (Cycle World, 8 June 2021, "2022 Suzuki
     # Hayabusa First Track and Performance Test", is the one to read).
     # Kawasaki ZX / H2
-    ("Kawasaki", "Ninja ZX-14R", 2012, 9.47, 246, "Cycle World 2012"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
+    (
+        "Kawasaki",
+        "Ninja ZX-14R",
+        2012,
+        9.47,
+        246.0,
+        "Cycle World 3/12 (road test)",
+    ),
     ("Kawasaki", "ZZR1400", 2006, 9.90, 242, "MCN 2006"),
     ("Kawasaki", "Ninja H2", 2015, 9.62, 247, "MCN 2015"),
     # Kawasaki Ninja H2 SX (998 cc supercharged I4 sport-tourer, 2018-2023) —
@@ -150,7 +159,18 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         238.2,
         "Sport Rider 8/09 (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
-    ("Suzuki", "GSX-R 1000", 2017, 9.95, 240, "Cycle World 2017"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). The test bike was the GSX-R1000R
+    # (quickshifter, launch control, same engine); the row said 9.95 s @ 240
+    # km/h, which is not this test.
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2017,
+        10.44,
+        232.0,
+        "Cycle World 11/17 (GSX-R1000R road test)",
+    ),
     (
         "Suzuki",
         "GSX-R 1000",
@@ -179,9 +199,32 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "Cycle World 7/04 (2004 model, timing-strip)",
     ),
     # BMW
-    ("BMW", "S 1000 RR", 2015, 9.90, 240, "Cycle World 2015"),
-    ("BMW", "S 1000 RR", 2019, 9.85, 243, "Cycle World 2019"),
-    ("BMW", "M1000RR", 2021, 9.80, 245, "Cycle World 2021"),
+    # Removed 2026-12-10: S 1000 RR 2015 ('Cycle World 2015', 9.9 s @ 240
+    # km/h). GPS (VBox) runs on the NAS Lemoore runway with a race-kit ECU and
+    # an Akrapovic exhaust: a modified bike. (scripts/cycle_world_tests.json)
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). 'Dry Weight' is the bike 'on an empty
+    # tank' (prose).
+    (
+        "BMW",
+        "S 1000 RR",
+        2019,
+        10.35,
+        240.9,
+        "Cycle World 9/19 (2020 S 1000 RR road test)",
+    ),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Dyno power not used: Cycle World's 161.3
+    # hp here disagrees with its own 179.2 hp for the same model weeks later
+    # (Issue 4 2022 comparison, 10.54 s @ 150.10 mph).
+    (
+        "BMW",
+        "M1000RR",
+        2021,
+        10.43,
+        236.8,
+        "Cycle World Issue 2 2022 (M 1000 RR first ride review)",
+    ),
     # ZX-10R
     # ACCURACY 2026-06-11: ZX-10R rows re-verified against the canonical
     # Sport Rider archive (cycleworld.com/sport-rider/tech/
@@ -267,7 +310,9 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         239.5,
         "Sport Rider 9/15 1299 Panigale S (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
-    ("Ducati", "1098", 2007, 10.40, 230, "Cycle World 2007"),
+    # Removed 2026-12-10: 1098 2007 ('Cycle World 2007', 10.4 s @ 230 km/h).
+    # The test bike was a 1098S with Ducati Corse's Termignoni exhaust, air
+    # filter and ECU kit: a modified bike. (scripts/cycle_world_tests.json)
     ("Ducati", "Streetfighter V4", 2020, 10.10, 235, "Cycle World 2020"),
     # Yamaha R1 family
     (
@@ -286,21 +331,44 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         232.1,
         "Sport Rider 7/09 (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
-    ("Yamaha", "YZF-R1", 2015, 10.10, 242, "Cycle World 2015"),
-    ("Yamaha", "YZF-R1M", 2015, 10.05, 243, "Cycle World 2015"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
+    (
+        "Yamaha",
+        "YZF-R1",
+        2015,
+        9.83,
+        241.3,
+        "Cycle World 7/15 (2015 YZF-R1 road test)",
+    ),
+    # Removed 2026-12-10: YZF-R1M 2015 ('Cycle World 2015', 10.05 s @ 243
+    # km/h). GPS (VBox) runs on the NAS Lemoore runway with a track-only ECU,
+    # no mirrors or plate: a modified bike. (scripts/cycle_world_tests.json)
     # VMAX 1700: Cycle World 12/08 "Max Muscle" prints "a corrected-for-
     # altitude 10.26-second run on our usual untreated test surface" (read
-    # twice, 2026-12-08). The text prints no trap speed. Conditions in
-    # scripts/benchmark_conditions.json.
+    # twice, 2026-12-08). The article text prints no trap speed; the data
+    # panel does. Conditions in scripts/benchmark_conditions.json.
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Trap printed in the panel (the row had
+    # none).
     (
         "Yamaha",
         "VMAX 1700",
         2009,
         10.26,
-        0.0,
-        "Cycle World 12/08 (road test, corrected for altitude; no trap published)",
+        218.5,
+        "Cycle World 12/08 (road test, high-desert site, corrected for altitude)",
     ),
-    ("Yamaha", "MT-10", 2016, 10.35, 228, "Cycle World 2016"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
+    (
+        "Yamaha",
+        "MT-10",
+        2016,
+        10.77,
+        209.7,
+        "Cycle World 1/17 (FZ-10 road test)",
+    ),
     # MT-09 third-gen (890cc CP3) — Cycle World 2021 road test, timing-strip
     ("Yamaha", "MT-09", 2021, 10.95, 204, "Cycle World 2021 (timing-strip)"),
     # Various
@@ -323,7 +391,16 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         209.6,
         "Sport Rider 12/98 (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
-    ("Aprilia", "RSV4 Factory", 2021, 10.05, 238, "Cycle World 2021"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
+    (
+        "Aprilia",
+        "RSV4 Factory",
+        2021,
+        10.43,
+        241.2,
+        "Cycle World Issue 2 2022 (RSV4 Factory)",
+    ),
     # RSV4: the archive has no 2009 test. The old row (10.40 @ 230) paired
     # the RSV4 R's time with the RSV4 Factory's speed. This is the RSV4 R
     # test of 6/10, 10.38 @ 140.1 mph (the Factory of 4/10 ran 10.01 @ 143.22).
@@ -344,33 +421,50 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # 2020 R3R airfield test corroborates 11.07s @ 126.06 mph (single-pass
     # journalist). Both publications agree on the 126 mph trap; old 226 km/h
     # value was an imperial→metric transcription error.
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Matches print (prose: Rickey Gadson,
+    # best of 17 passes on a prepared strip). Panel weight unlabelled ('WEIGHT
+    # 677 lb.'): not used.
     (
         "Triumph",
         "Rocket 3 R",
         2020,
         10.56,
-        203,
+        203.4,
         "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)",
     ),
     ("MV Agusta", "Brutale 1000 RR", 2019, 10.15, 240, "Cycle World 2019"),
     # 2-stroke benchmarks (Cycle World / historical drag tests / magazine)
     # 2026-10 epoch round 2: the old row (14.00 @ 146, "Cycle World 1973")
-    # could not be located — neither Cycle World RD350 road test in the
-    # archive (Feb 1973, Jan 1974) carries a quarter-mile figure in its text.
-    # The figure Cycle World itself published is 14.3 s @ 89.8 mph (144.5
-    # km/h), "RD Days", Cycle World July 1993 (period RD350 test data;
-    # https://magazine.cycleworld.com/article/1993/7/1/rd-days). Other period
+    # could not be located. The Feb 1973 road test prints 14.30 s @ 89.82 mph
+    # on its spec page (not in its text), the figure "RD Days" (Cycle World
+    # July 1993) repeats as 14.3 s @ 89.8 mph. Other period
     # figures bracket it: Cycle 14.12 @ 93.2 mph, Motorcyclist 1973 14.48 @
     # 89.8 mph ("admittedly rough-running" bike; motorcyclespecs RD350 '73).
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Spec page: 'Curb weight (w/half-tank
+    # fuel), lb. 344', 'Test weight (fuel and rider), lb. 475'; test conditions
+    # altitude 50 ft, 66 F, 29.70 in. Hg.
     (
         "Yamaha",
         "RD350",
         1973,
-        14.30,
-        144.5,
-        "Cycle World 1993 'RD Days' (period RD350 test, 14.3s @ 89.8 mph)",
+        14.3,
+        144.6,
+        "Cycle World 2/73 (RD350 road test)",
     ),
-    ("Yamaha", "RD400", 1976, 14.18, 147, "Cycle World 1979 (RD400F Daytona)"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Matches print (14.18 s @ 91.37 mph).
+    # 'Test weight (w/half-tank fuel) 372 lb' is for the 1979 F model: not
+    # used.
+    (
+        "Yamaha",
+        "RD400",
+        1979,
+        14.18,
+        147.0,
+        "Cycle World 7/79 (RD400F Daytona road test)",
+    ),
     # RG500 AUDIT 2026-07-06: the old row (11.60 @ 180, "Cycle World 1985")
     # could not be corroborated anywhere — no published 1985-86 test shows
     # 11.60 or a 180 km/h (111.8 mph) trap. The period-instrumented figure is
@@ -595,20 +689,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # (calculated from 0-100 ×1.6 multiplier) per CLAUDE.md instrumented bar.
     # Kawasaki Z900 (2017-onward 948cc I4, naked) — Cycle World 2017
     # middleweight-naked comparison (Z900 vs Triumph Street Triple R vs
-    # Yamaha FZ-09); timing-strip ET 10.95s. Trap not in CW snippet —
-    # estimated 198 km/h (~123 mph) consistent with the "low 11s @ ~125 mph"
-    # cluster reported on the same press kit by zeroto60times. Catalog
-    # entry KAWASAKI_Z900_2020 covers 2020-2024 same-engine model run; the
-    # CW test bike is the same 948 cc I4 chassis (no architectural change
-    # 2017-2024) — year_hint=2020 chosen to fall inside the catalog range
-    # so the year-match path lands without the fallback.
+    # Yamaha FZ-09); timing-strip ET 10.95s. The row carried the 2017 test
+    # under year 2020 so it would bind to KAWASAKI_Z900_2020; it now carries
+    # the tested year and binds through SAME_PLATFORM_FALLBACKS.
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). The test bike is a 2017 Z900; the row's
+    # 198 km/h was the FZ-09's trap from the same table.
     (
         "Kawasaki",
         "Z900",
-        2020,
+        2017,
         10.95,
-        198,
-        "Cycle World 2017 middleweight-naked comparison (timing-strip)",
+        201.3,
+        "Cycle World 7/17 (2017 Z900, middleweight naked comparison, timing-strip)",
     ),
     # Yamaha MT-07 (689cc CP2 parallel-twin, naked) — Motorcycle Consumer
     # News stock instrumented test, 12.13s @ 173.33 km/h (107.70 mph). MCN
@@ -682,13 +775,17 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # entry KAWASAKI_Z1000 covers 2014-2021 (year_hint=2014 hits the year
     # range cleanly).
     # URL: https://www.cycleworld.com/tags/z1000/ (2014 road test)
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). The panel prints 129.88 mph; the prose's
+    # '127.5 mph' is the panel's horsepower figure. 'Dry weight' with no fuel
+    # capacity printed: weight not used.
     (
         "Kawasaki",
         "Z1000",
         2014,
         10.38,
-        205,
-        "Cycle World 2014 (timing-strip)",
+        209.0,
+        "Cycle World 8/14 (Z1000 road test, timing-strip)",
     ),
     # Aprilia RS 660 (659 cc parallel-twin sport, 2021-2026) — MotoStatz
     # Dragy instrumented: 11.24s @ 124 mph (~200 km/h). Cross-checked
@@ -773,13 +870,16 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # Panigale V4, etc. Catalog entry BMW_RNINET_2014 covers 2014-2020;
     # year_hint=2014 matches cleanly.
     # URL: https://www.cycleworld.com/2014/12/01/retro-motorcycles-comparison-test-review-with-photos-and-specifications/
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Matches print. 'Dry weight' with no fuel
+    # capacity printed: weight not used.
     (
         "BMW",
         "R nineT",
         2014,
         11.05,
-        193,
-        "Cycle World 2014 (timing-strip, retro comparison test)",
+        193.6,
+        "Cycle World 12/14 (timing-strip, retro comparison)",
     ),
     # ── 2026-05-25 benchmark-import agent (second pass) ───────────────────────
     # Four high-confidence instrumented adds, all sourced from the Cycle World /
@@ -1282,17 +1382,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # Honda CBR954RR Fireblade (954 cc I4 sport, 2002-2003 SC50 chassis):
     # Cycle World 6/02 "Show of Force", with the GSX-R1000 and YZF-R1. The text
     # prints "identical 10.32-second ETs" from "dragstrip testing at
-    # California Speedway" in "severe gusting wind", and no trap speed (read
-    # twice, 2026-12-08). The earlier 10.49 @ 224 was not in the article.
+    # California Speedway" in "severe gusting wind" (read twice, 2026-12-08);
+    # the trap is in the data panel, not the text. The earlier 10.49 @ 224 was not in the article.
     # Catalog entry HONDA_CBR954RR_2002 (model_name "CBR954RR Fireblade")
     # covers 2002-2003; year_hint=2002 matches it alone.
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Trap printed in the panel (the row had
+    # none). 'Dry weight' with no fuel capacity printed: weight not used.
     (
         "Honda",
         "CBR954RR Fireblade",
         2002,
         10.32,
-        0.0,
-        "Cycle World 6/02 (timing-strip, California Speedway; no trap published)",
+        222.3,
+        "Cycle World 6/02 (timing-strip, California Speedway)",
     ),
     # Ducati Monster 1200 (1198 cc 90° L-twin Testastretta naked, 2014-2021
     # M9 chassis) — MotoStatz Dragy instrumented test (article published at
@@ -1771,7 +1874,17 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # -- 2026-05-31 daily data-accuracy pass (2nd run): instrumented adds --
     # Vetted via 3 research subagents (Cycle World / Sport Rider strip tests).
     # Each bound to a unique ALL_KNOWN_BIKES spec via find_spec; uncovered; nbind=1.
-    ("Suzuki", "Katana", 2020, 10.86, 215, "Cycle World 2020 (instrumented)"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Prose: '475 pounds fully fueled' (panel
+    # 'Dry Weight 456 LB.', 3.2 gal.).
+    (
+        "Suzuki",
+        "Katana",
+        2020,
+        10.86,
+        214.5,
+        "Cycle World Issue 2 2020 (Katana road test, instrumented)",
+    ),
     # ── 2026-05-31 benchmark-import agent pass 3 ──────────────────────────────
     # Five new instrumented adds, all from the Cycle World / Sport Rider
     # sportbike-performance-numbers archive (same canonical timing-strip
@@ -1975,12 +2088,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # (8.6s) figures from the same CW test are also documented but not
     # directly used here.
     # URL: https://www.cycleworld.com/2013/07/02/2013-honda-cb1100-road-test-review-photos-specs/
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
     (
         "Honda",
         "CB1100",
         2013,
         11.79,
-        178,
+        178.4,
         "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)",
     ),
     # Ducati 959 Panigale (955 cc 90° L-twin Superquadro sport, 2016-2019
@@ -2319,12 +2434,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # chassis and softer initial cam timing on a European-spec unit explain
     # the spread.
     # URL: https://magazine.cycleworld.com/article/1989/2/1/fzr1000
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Matches print (prose; pre-production
+    # European-spec bike, no data panel).
     (
         "Yamaha",
         "FZR1000 EXUP",
         1989,
         10.39,
-        217,
+        216.5,
         "Cycle World Feb 1989 (timing-strip, pre-production Euro-spec)",
     ),
     # Kawasaki ZX-9R Ninja B-model (899 cc 147 hp I4 sport, 1994-1997 first-
@@ -2350,12 +2468,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # (different displacement and chassis generation entirely).
     # URL: https://magazine.cycleworld.com/article/1994/5/1/rocet-rides
     # (also referenced via the May 1994 CW B1 49-State Review article)
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
     (
         "Kawasaki",
         "ZX-9R Ninja",
         1994,
         10.65,
-        211,
+        211.4,
         "Cycle World May 1994 (timing-strip, B1 49-state model)",
     ),
     # ── end 2026-05-31 pass 8 ──
@@ -2388,12 +2508,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # litre-sport cluster band (mean|Δ| 0.225s per CLAUDE.md April-27
     # PM metrics) — high-confidence add.
     # URL: https://magazine.cycleworld.com/article/1985/6/1/suzuki-gsx-r750-vs-yamaha-fz750
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). No dyno figure.
     (
         "Suzuki",
         "GSX-R 750",
         1985,
         11.48,
-        190,
+        190.3,
         "Cycle World June 1985 (Carlsbad Raceway timing-strip, GSX-R750 vs FZ750 cover comparison, Canadian-spec 105 bhp)",
     ),
     # Honda CBR900RR Fireblade (893 cc I4 sport, 1992-1995 SC28 first-gen
@@ -2423,12 +2545,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # |Δ| for litre-sport-600-1000 is 0.225s per CLAUDE.md April-27 PM
     # metrics, so this entry lands well inside band.
     # URL: https://magazine.cycleworld.com/article/1994/9/1/1995-honda-cbr900rr
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
     (
         "Honda",
         "CBR900RR Fireblade",
         1995,
         10.67,
-        212,
+        211.7,
         "Cycle World Sept 1994 (Carlsbad Raceway timing-strip, 1995 CBR900RR road test cover, stock BT50 tyres)",
     ),
     # ── end 2026-05-31 pass 9 ──
@@ -3153,13 +3277,16 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # the same figure the site's own Nightster physics post quotes. Magazine
     # tier (0.7): no explicit timing-device attribution located per the
     # project's instrumented bar.
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). 'Cycle World Measured Wet Weight', which
+    # the prose calls 'ready to ride'.
     (
         "Harley-Davidson",
         "Nightster",
         2022,
-        11.99,
-        177.6,
-        "Cycle World 2022",
+        12.52,
+        175.9,
+        "Cycle World Issue 3 2022 (Nightster comparison)",
     ),
     # Hero Xpulse 200 (199.6cc single ADV, 2019-2025) — DERIVED (0.1). Autocar
     # India 0-100 km/h 13.5s (4V) ×1.6 ~= 21.6s; 19hp ADV single, top ~123 km/h.
@@ -3331,14 +3458,28 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         0.0,
         "Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)",
     ),
-    ("Hyosung", "GT650R", 2012, 12.84, 164.5, "Cycle World test (via Digest Africa)"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). The test bike is a 2006 GT650R; the
+    # catalog entry starts in 2010.
+    (
+        "Hyosung",
+        "GT650R",
+        2006,
+        12.84,
+        164.5,
+        "Cycle World 8/06 (2006 GT650R comparison)",
+    ),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Trap printed in the panel (the row said
+    # none was published). 'Curb weight' is with the 6.6-gal tank 'topped up'
+    # (prose). No dyno figure.
     (
         "Yamaha",
         "FJR1300",
         2013,
         10.98,
-        0.0,
-        "Cycle World 2013 FJR1300A (magazine; no trap published)",
+        196.8,
+        "Cycle World 2/13 (FJR1300A riding impression)",
     ),
     (
         "Suzuki",
@@ -3386,13 +3527,16 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         164.2,
         "period magazine road test (via motorcyclespecs.co.za archive)",
     ),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). The test bike is a 2013 K1600 GT; the
+    # catalog entry starts in 2022.
     (
         "BMW",
         "K1600 GT",
-        2022,
+        2013,
         10.86,
         197.7,
-        "Cycle World figure (cited via RoarOnTheShore)",
+        "Cycle World 7/13 (2013 K1600 GT comparison)",
     ),
     (
         "Harley-Davidson",

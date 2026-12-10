@@ -7,7 +7,7 @@ import PostBikeLinks from '../../../components/PostBikeLinks';
 const SLUG = 'harley-nightster-rh975-quarter-mile-physics';
 const TITLE = 'Harley Nightster RH975: Revolution Max quarter-mile physics';
 const DESCRIPTION =
-  'MotoQuant simulates the Harley Nightster RH975 at 12.38s; Cycle World clocked 11.99s at 110.4 mph. Where the gap comes from, and what it means in India.';
+  'MotoQuant simulates the Harley Nightster RH975 at 12.38s; Cycle World\'s printed test is 12.52s at 109.31 mph (corrected December 2026). The physics, and what it means in India.';
 
 export const metadata = {
   title: 'Harley Nightster RH975 quarter-mile physics',
@@ -39,6 +39,10 @@ const CONTENT = [
   {
     type: 'lead',
     text: 'Cycle World\'s 2022 instrumented test put the Harley-Davidson Nightster RH975 through the quarter mile in 11.99 seconds at 110.4 mph. That makes a stock Nightster quicker than a Triumph Street Triple 765 R on the drag strip, and within tenths of a Kawasaki Ninja 650. The Revolution Max 975T V-twin is not the slow cruiser engine most people take it for. MotoQuant simulates the Nightster at 12.38 seconds, 0.39 seconds off the Cycle World figure and inside the cruiser cluster\'s documented bias band. Here is why a 90 hp belt-drive Harley runs an 11.x.',
+  },
+  {
+    type: 'callout',
+    text: 'Correction, 10 December 2026: Cycle World\'s printed test (Issue 3, 2022, the Nightster comparison) gives 12.52 seconds at 109.31 mph, not the 11.99 seconds at 110.4 mph this post was written around, with a measured 481 lb wet weight and 78.5 hp at the rear wheel. MotoQuant\'s 12.38 seconds is therefore 0.14 s quicker than the magazine, not slower, and the sections below that explain a slow prediction no longer apply. Simulated with the test bike\'s own weight and dyno power, the Nightster runs 12.09 s (scripts/cycle_world_tests.json).',
   },
   {
     type: 'h2',

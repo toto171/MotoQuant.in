@@ -968,14 +968,42 @@ JPEU_EXPANSION_BIKES = [
 # Dragster 800 RR / Tesi H2 never strip-tested) are deliberately ABSENT.
 ET_BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # Cycle World June 2000 road test: 10.04 s @ 143.78 mph
-    ("Kawasaki", "Ninja ZX-12R", 2000, 10.04, 231.4, "Cycle World 2000"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
+    (
+        "Kawasaki",
+        "Ninja ZX-12R",
+        2000,
+        10.04,
+        231.4,
+        "Cycle World 6/00 (ZX-12R road test)",
+    ),
     # Motorcyclist 2002 ZX-12R road test (B1): 9.87 s @ 146.29 mph
     ("Kawasaki", "Ninja ZX-12R", 2002, 9.87, 235.4, "Motorcyclist 2002"),
     # Cycle World May 1985 V-Max test: best standard run 10.89 s @ 128.75 mph
     # (pro drag-racer best of 10.64 s @ 128.57 noted in the same article)
-    ("Yamaha", "VMAX 1200", 1985, 10.89, 207.2, "Cycle World 1985"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). No dyno figure.
+    (
+        "Yamaha",
+        "VMAX 1200",
+        1985,
+        10.89,
+        207.2,
+        "Cycle World 5/85 (V-Max road test)",
+    ),
     # Cycle World 2001 ZRX1200R instrumented test: 10.85 s @ 125.7 mph
-    ("Kawasaki", "ZRX1200R", 2001, 10.85, 202.3, "Cycle World 2001"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json). Matches print. 'Dry weight' with no fuel
+    # capacity printed: weight not used.
+    (
+        "Kawasaki",
+        "ZRX1200R",
+        2001,
+        10.85,
+        202.3,
+        "Cycle World 6/01 (ZRX1200R road test)",
+    ),
     # UPGRADED 2026-07-17 (scrape-consumption honesty batch): the scrape holds
     # the underlying primary source — Sport Rider's instrumented 1050 test,
     # 11.01 s @ 197.4 km/h — a genuinely different, higher-tier source than
