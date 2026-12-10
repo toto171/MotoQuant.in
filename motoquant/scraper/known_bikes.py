@@ -12095,15 +12095,23 @@ KTM_990_RC_R_2025 = spec_from_dict(
         "model_name": "990 RC R",
         "year_from": 2025,
         "year_to": 2025,
-        "category": "naked",
-        "displacement_cc": 889,
-        "bore_mm": 88.0,
-        "stroke_mm": 91.3,
+        # 2026-12-10: the row carried 889 cc / 121 hp / 99 Nm figures and a
+        # naked category; the 990 RC R is KTM's 947 cc supersport. KTM's own
+        # 990 RC R technical-specifications page prints "947 cm³",
+        # "127.84 PS" (126.1 hp) and "103 Nm"
+        # (https://www.ktm.com/en-us/models/supersport/2026-ktm-990-rc-r/technical-specifications.html).
+        # Bore x stroke 92.5 x 70.4 mm and 126 bhp @ 10,300 rpm from the
+        # Bennetts BikeSocial 2025 technical review spec table; KTM prints no
+        # torque rpm, so the row's 7100 is kept.
+        "category": "sport",
+        "displacement_cc": 947,
+        "bore_mm": 92.5,
+        "stroke_mm": 70.4,
         "compression_ratio": 10.5,
         "cylinders": 2,
-        "peak_power_hp": 121.0,
-        "peak_power_rpm": 9000,
-        "peak_torque_nm": 99.0,
+        "peak_power_hp": 126.1,
+        "peak_power_rpm": 10300,
+        "peak_torque_nm": 103.0,
         "peak_torque_rpm": 7100,
         "fuel_system": "fi",
         "cooling": "liquid",

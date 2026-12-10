@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.37, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_37.npz` | v2.37 training dataset (9,057 rows × 26 features) | 641 KB |
+| `surrogate_numpy.npz` | **v2.38, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_38.npz` | v2.38 training dataset (9,058 rows × 26 features) | 642 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,26 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.38 (December 10, 2026)
+
+Regen trigger: real gearing batch 18 (B-King, Katana, GSX-S1000 2021, ZX-6R
+2009, ZX-10R 2004, YZF-R15 V3; reports/gearing_sourcing_2026_12.md), two
+engine corrections (Multistrada V4 RS 1103 cc, KTM 990 RC R 947 cc) and the
+band-median primaries regenerated from the larger sourced set, on top of the
+entry-class changes. The pinned references do not move. Same recipe as
+v2.37: 537 bikes → 9,058 tasks, 9,058 valid rows; hidden 128,64, 600 epochs,
+3 restarts.
+
+| Metric (ET) | v2.37 | v2.38 |
+|---|---|---|
+| Holdout MAE | 63.9 ms (n=1,351) | 52.0 ms (n=1,351) |
+| Holdout RMSE | 105.1 ms | 81.1 ms |
+| Holdout R² | 0.9988 | 0.9993 |
+| Trap MAE | 0.93 km/h | 0.82 km/h |
+
+Reference sanity (surrogate − physics): K5 −0.020 / R1 +0.017 / Hayabusa
+−0.022 s.
 
 ## v2.37 (December 8, 2026)
 

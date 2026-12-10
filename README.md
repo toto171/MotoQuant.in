@@ -53,7 +53,7 @@ carries about 0.15 s of noise of its own
 ([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 21 further matches, estimates and owner
 runs that contradict the measured tests, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md)).
-The figures come from `reports/acc_final_2026_12_10_cycle_world.json`, and every
+The figures come from `reports/acc_final_2026_12_10_gearing_b18.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 

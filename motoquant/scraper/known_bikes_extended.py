@@ -7287,15 +7287,21 @@ DUCATI_MULTISTRADA_V4_RS_2024 = spec_from_dict(
         "year_from": 2024,
         "year_to": 2026,
         "category": "adventure",
-        "displacement_cc": 1158.0,
-        "bore_mm": 83.0,
+        # 2026-12-10: the row carried the 1158 cc V4 Granturismo figures. The
+        # RS has the 1103 cc Desmosedici Stradale. Ducati "Multistrada V4 RS
+        # Technical data" catalogue (October 2023, hosted by Ducati Polska):
+        # "1,103 cc", "81 x 53.5 mm", "132 kW (180 hp) @ 12,250 rpm",
+        # "118 Nm (12.0 kgm) @ 9,500 rpm".
+        # https://ducatipolska.pl/plik/cbabb1cbd1979071dace4ddd6cc451fa.pdf
+        "displacement_cc": 1103.0,
+        "bore_mm": 81.0,
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 185.0,  # 136 kW @ 10,750 rpm — Ducati official spec sheet
-        "peak_power_rpm": 10750,
-        "peak_torque_nm": 125.0,  # 125 Nm @ 8,750 rpm — Ducati official spec sheet
-        "peak_torque_rpm": 8750,
+        "peak_power_hp": 180.0,
+        "peak_power_rpm": 12250,
+        "peak_torque_nm": 118.0,
+        "peak_torque_rpm": 9500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "desmodromic",  # Desmo 4-valve per cyl, titanium Pankl rods

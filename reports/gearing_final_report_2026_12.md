@@ -9,6 +9,13 @@ with every source and hold, is `reports/gearing_sourcing_2026_12.md`.
 
 ## 1. Where the data stands
 
+> **Update, 10 December 2026.** A fourth pass through the manualslib mirror
+> sites (batch 18 in `reports/gearing_sourcing_2026_12.md`) added six bikes
+> and corrected the Multistrada V4 RS and KTM 990 RC R engine data. Sourced
+> bikes are now 328 of 534. 169 of the 241 scored runs are on sourced
+> gearing, and 72 are not, 52 of them at weight 0.7 or more. The lists in
+> section 5 are as of 7 December.
+
 - **322 of 534 catalog bikes** now run on primary, gearbox and final-drive
   ratios read from a manufacturer document. Each entry in
   `motoquant/scraper/sourced_gearing.py` cites its document and URL. An

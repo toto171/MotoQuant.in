@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '251 published tests (241 matched). Weighted bias +0.001s, weighted mean absolute error 0.21s, top-10 mean error ±0.014s, and where small bikes still miss.',
+  description: '251 published tests (241 matched). Weighted bias +0.0002s, weighted mean absolute error 0.21s, top-10 mean error ±0.014s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '251 published tests (241 matched). Weighted bias +0.001s, weighted mean absolute error 0.21s, top-10 mean error ±0.014s, and where small bikes still miss.',
+      '251 published tests (241 matched). Weighted bias +0.0002s, weighted mean absolute error 0.21s, top-10 mean error ±0.014s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -48,8 +48,8 @@ const TOP10 = [
 // 2026). N is the number of matches.
 // Badge rule: "Closed" = weighted |bias| ≤ 0.05s AND weighted |Δ| ≤ 0.30s.
 const CLUSTERS = [
-  { name: '600–1000cc sport (I4/triple)', bias: '+0.023s', status: 'closed', note: 'N=75 · weighted |Δ| 0.159s. The largest cluster, and the one where test conditions matter most: Sport Rider ran its tests 2,000 ft up and corrected them to sea level until 2010, then moved to lower tracks and stopped correcting, and it weighed and dyno-tested the bikes it ran. Simulated the same way, with the test bike\'s own weight and power, its 39 earlier rows miss by 0.16 s instead of 0.22 s.' },
-  { name: 'Sport twins 600–1300cc', bias: '+0.009s', status: 'closed', note: 'N=40 · weighted |Δ| 0.136s. Closed in December 2026, when the Sport Rider rows took the test bike\'s measured weight and dyno power: several of these twins weigh more and make less than their catalog figures.' },
+  { name: '600–1000cc sport (I4/triple)', bias: '+0.021s', status: 'closed', note: 'N=75 · weighted |Δ| 0.159s. The largest cluster, and the one where test conditions matter most: Sport Rider ran its tests 2,000 ft up and corrected them to sea level until 2010, then moved to lower tracks and stopped correcting, and it weighed and dyno-tested the bikes it ran. Simulated the same way, with the test bike\'s own weight and power, its 39 earlier rows miss by 0.16 s instead of 0.22 s.' },
+  { name: 'Sport twins 600–1300cc', bias: '+0.006s', status: 'closed', note: 'N=40 · weighted |Δ| 0.139s. Closed in December 2026, when the Sport Rider rows took the test bike\'s measured weight and dyno power: several of these twins weigh more and make less than their catalog figures.' },
   { name: 'Litre sport ≥195 hp', bias: '−0.039s', status: 'closed', note: 'N=26 · weighted |Δ| 0.204s. Wider since December 2026, when its Cycle World rows became the printed tests: the old rows were rounded figures that sat close to the simulation. The 2019–2022 Cycle World tests (S 1000 RR, M 1000 RR, RSV4 Factory) run 0.4 to 0.57 s slower than the simulation with the trap speed close, and nothing printed says how they were timed.' },
   { name: 'Cruiser 1300+', bias: '−0.155s', status: 'open', note: 'N=3 · weighted |Δ| 0.275s. Only three matches, so treat it as indicative.' },
   { name: '500–700cc twin', bias: '+0.236s', status: 'open', note: 'N=6 · weighted |Δ| 0.263s. Predicted slow. Only six matches, three of them derived estimates. The V-Strom 650 got 0.09 s slower on its manufacturer\'s gearing (December 2026), which points at its power, mass or drag figures.' },
@@ -59,11 +59,11 @@ const CLUSTERS = [
   { name: '150–200cc entry', bias: '−0.302s', status: 'open', note: 'N=12 · weighted |Δ| 0.512s (unweighted 0.636s). Wide spread against the instrumented Racelogic rows: two tests of the same 155 cc engine differ by 2 s, and the one article behind both MT-15 rows (1.3–1.4 s slower than the simulation) is contradicted by two other measured tests of that engine. With their testers\' dyno power and rider weight the Apache runs 0.61 s quick and the R15M 0.30 s slow, though the R15M\'s trap speed is within 2.4 km/h. GridOto\'s XSR155, the same engine, is within 0.12 s.' },
   { name: 'Small-cc I4 screamers', bias: '+0.290s', status: 'open', note: 'N=2 · weighted |Δ| 0.290s. Two matches. Simulated with its tester\'s 60 kg and the 41.62 hp its test bike made on Otomotif\'s dyno, the ZX-25R lands within 1.2 km/h of the printed trap speed but 0.27 s slow on time.' },
   { name: '2-stroke vintage', bias: '−0.036s', status: 'open', note: 'N=7 · weighted |Δ| 0.294s. No longer slow on average since the bikes with no gearing document stopped using a litre-class primary reduction (December 2026; the RD400 moved from 0.51 s slow to 0.15 s quick). The RD350 row is Cycle World\'s February 1973 test, simulated with its printed weather, half tank and 131 lb rider; it runs 0.34 s quick with a trap 11 km/h high.' },
-  { name: 'Adventure 700cc+', bias: '−0.110s', status: 'open', note: 'N=10 · weighted |Δ| 0.239s. Predicted quick. Three owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and three estimates, are held by the benchmark review; a fourth timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
-  { name: 'Big-bore road 1100cc+', bias: '+0.175s', status: 'open', note: 'N=9 · weighted |Δ| 0.228s. Predicted slow (B-King, Bandit 1250, CB1100). The VMAX 1200 is scored against two magazine tests that are 0.51 s apart, so the model cannot match both. Split out of “Other”.' },
+  { name: 'Adventure 700cc+', bias: '−0.111s', status: 'open', note: 'N=10 · weighted |Δ| 0.240s. Predicted quick. Three owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and three estimates, are held by the benchmark review; a fourth timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
+  { name: 'Big-bore road 1100cc+', bias: '+0.176s', status: 'open', note: 'N=9 · weighted |Δ| 0.228s. Predicted slow (B-King, Bandit 1250, CB1100). The VMAX 1200 is scored against two magazine tests that are 0.51 s apart, so the model cannot match both. Split out of “Other”.' },
   { name: 'Cruiser 700–1300cc', bias: '−0.067s', status: 'open', note: 'N=9 · weighted |Δ| 0.333s. The Nightster row is Cycle World\'s 2022 test (12.52 s, not 11.99 s), which the simulation, given the test bike\'s weight and dyno power, runs 0.43 s quick. Split out of “Other”.' },
-  { name: 'Touring', bias: '+0.053s', status: 'open', note: 'N=4 · weighted |Δ| 0.216s. Only four matches, so treat it as indicative.' },
-  { name: 'Commuter under 150cc', bias: '−0.080s', status: 'open', note: 'N=4 · an owner timeslip (Grom) and three Indonesian Racelogic tests: the CBR150R within 0.13 s, the 2021 CB150R StreetFire within 0.02 s and the 2014 R15 within 0.28 s (quick), the last two with Otomotif\'s dyno power. Four rows are not yet a measurement of the class.' },
+  { name: 'Touring', bias: '+0.052s', status: 'open', note: 'N=4 · weighted |Δ| 0.217s. Only four matches, so treat it as indicative.' },
+  { name: 'Commuter under 150cc', bias: '−0.078s', status: 'open', note: 'N=4 · an owner timeslip (Grom) and three Indonesian Racelogic tests: the CBR150R within 0.14 s, the 2021 CB150R StreetFire within 0.03 s and the 2014 R15 within 0.28 s (quick), the last two with Otomotif\'s dyno power. Four rows are not yet a measurement of the class.' },
 ];
 
 export default function ValidationPage() {
@@ -99,7 +99,7 @@ export default function ValidationPage() {
           {[
             { num: '0.21s', label: 'Weighted |Δ|' },
             { num: '0.158s', label: 'Median |Δ|' },
-            { num: '+0.001s', label: 'Weighted bias (sim − real)' },
+            { num: '+0.000s', label: 'Weighted bias (sim − real)' },
             { num: '±0.014s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -111,7 +111,7 @@ export default function ValidationPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { num: '77', label: 'Within ±0.10s' },
-            { num: '133', label: 'Within ±0.20s' },
+            { num: '132', label: 'Within ±0.20s' },
             { num: '217', label: 'Within ±0.50s' },
             { num: '233', label: 'Within ±1.00s' },
           ].map((s, i) => (

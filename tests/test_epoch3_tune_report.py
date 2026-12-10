@@ -261,6 +261,12 @@ def test_full_remeasure_reproduces_the_published_report():
         # it can land either side of a 4th-decimal rounding boundary
         got_o, rec_o = dict(got["overall"]), dict(rec["overall"])
         assert abs(got_o.pop("raw_mean_abs") - rec_o.pop("raw_mean_abs")) <= 1.5e-4
+        # the tuner also rounds each row's delta to 4 decimals before the
+        # weighted sums, so a weighted figure that sits on a 4th-decimal
+        # boundary can land either side of it too (2026-12-10: the 1-ft bias
+        # is -0.0260506 from the sweep and -0.0260498 from rounded rows)
+        for key in ("w_mean_abs", "w_bias"):
+            assert abs(got_o.pop(key) - rec_o.pop(key)) <= 1.1e-4, (name, key)
         assert got_o == rec_o, name
         trap = rec["trap_overall"]
         assert got["trap_overall"]["n"] == trap["n"], name

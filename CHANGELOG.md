@@ -10,6 +10,26 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real gearing batch 18 and two engine corrections (2026-12-10)
+- A fourth sourcing pass through the manualslib mirror sites added
+  manufacturer gearing for six benchmarked bikes: Suzuki B-King 2008,
+  Katana 2019 and GSX-S1000 2021, Kawasaki Ninja ZX-6R 2009 and ZX-10R
+  2004, and Yamaha YZF-R15 V3 2018 (a citation for figures the row already
+  carried). An independent checker re-read every page blind. 328 of 534
+  bikes are now sourced.
+- Ducati Multistrada V4 RS: 1103 cc, 81 x 53.5 mm, 180 hp at 12,250 rpm and
+  118 Nm at 9,500 rpm from Ducati's technical data (the row carried the
+  1158 cc engine). KTM 990 RC R: 947 cc, 126.1 hp, 103 Nm and the sport
+  category from KTM's specification page (the row carried 889 cc figures).
+- The band-median primaries for bikes with no gearing document are
+  regenerated from the larger sourced set (`tests/test_band_primary.py`):
+  singles under 200 cc 3.2614 → 3.25, three- and four-cylinder bikes
+  under 800 cc 1.8975 → 1.9 and above 1.637 → 1.634.
+- Accuracy 0.2103 → 0.2108 s (bias +0.0011 → +0.0002 s), recorded under the
+  owner's apply-now policy. Most of the dip is the 990 RC R's single
+  road-test row. Surrogate v2.38. Details: `reports/gearing_sourcing_2026_12.md`,
+  batch 18.
+
 ### Changed — Cycle World rows are the printed tests (2026-12-10)
 - 34 Cycle World road tests read twice from the magazine archive, the second
   read blind (`scripts/cycle_world_tests.json`). The bare "Cycle World YYYY"
