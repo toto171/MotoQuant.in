@@ -860,7 +860,16 @@ ET_BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # ("cleanest instrumented test in the archive" — validation_sweep.py
     # pass-9 rejection notes, held back only because the model was not yet
     # in the catalog).
-    ("Honda", "CBR1100XX", 1997, 10.27, 218.9, "Cycle World 1997"),
+    # Checked against the printed test 2026-12-10 (two reads,
+    # scripts/cycle_world_tests.json).
+    (
+        "Honda",
+        "CBR1100XX",
+        1997,
+        10.27,
+        219.6,
+        "Cycle World 1/97 (CBR1100XX road test)",
+    ),
 ]
 
 

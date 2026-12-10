@@ -244,6 +244,10 @@ def test_real_corpus_bindings():
     # allowlisted same-platform variants keep their fallback
     assert bind("Aprilia", "RS 660 Extrema")[0] == 11.24
     assert bind("Kawasaki", "Ninja H2 SX SE+")[3] == 2018
+    # A year_from key scopes a fallback to one entry: the 2020 Z900 borrows
+    # Cycle World's 2017 test, the 2025 update does not.
+    assert bind("Kawasaki", "Z900", year=2020)[3] == 2017
+    assert bind("Kawasaki", "Z900 (2025-2026)") is None
 
 
 def test_allowlist_entries_resolve():
@@ -253,14 +257,20 @@ def test_allowlist_entries_resolve():
     bench = {(b[0].lower(), b[1].lower(), b[2]) for b in BENCHMARKS}
     import re
 
-    names = {
+    entries = {
         (
             s.manufacturer.lower(),
             re.sub(r"\s*\(\d{4}(?:-\d{4})?\)\s*$", "", s.model_name).lower(),
+            s.year_from,
         )
         for s in ALL_KNOWN_BIKES
     }
-    for (mfr, model), allowed in SAME_PLATFORM_FALLBACKS.items():
-        assert (mfr, model) in names, (mfr, model)
+    names = {e[:2] for e in entries}
+    for key, allowed in SAME_PLATFORM_FALLBACKS.items():
+        # (manufacturer, model) or (manufacturer, model, year_from)
+        assert (key if len(key) == 3 else key[:2]) in (
+            entries if len(key) == 3 else names
+        ), key
+        mfr = key[0]
         for bmodel, byear in allowed:
             assert (mfr, bmodel, byear) in bench, (mfr, bmodel, byear)

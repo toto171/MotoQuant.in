@@ -1,0 +1,1601 @@
+{
+ "about": "Cycle World benchmark rows checked against the printed magazine (magazine.cycleworld.com page images, December 2026). Each test was read twice, the second time blind by a separate reader given only the bike and the issue; 'printed' holds what each read transcribed. 'row_before' is the BENCHMARKS row as it was, 'row_after' what it is now (the trap is the printed mph x 1.609344); 'remove' drops a row whose test bike was modified. 'set' is what scripts/benchmark_conditions.json carries for the row (tests/test_benchmark_conditions.py checks they agree).",
+ "weights": "Cycle World's weight lines: 'Weight: Tank full' and 'Cycle World Measured Wet Weight' (2021-22, 'ready to ride') are full-tank and used as printed. 'Dry weight' in the 2000s-2020 panels is the bike with its fuel drained and other fluids in (2019: 'on an empty tank'; 2020 Katana: dry 456 lb, '475 pounds fully fueled'), so the printed fuel capacity is added at 0.74 kg/L. A 'dry weight' with no fuel capacity printed is not used. 1 lb = 0.45359237 kg, 1 US gal = 3.785411784 L.",
+ "rows": [
+  {
+   "manufacturer": "Suzuki",
+   "model": "Hayabusa",
+   "year": 2008,
+   "row_before": {
+    "year": 2008,
+    "et": 9.75,
+    "trap_kmh": 236.6,
+    "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)"
+   },
+   "issue": "20080301",
+   "issue_label": "March 2008",
+   "article": "Kawasaki ZX-14 vs. Suzuki Hayabusa (Special Section: 2x2 Comparisons, Don Canet)",
+   "url": "https://magazine.cycleworld.com/article/2008/3/1/kawasaki-zx-14-vs-suzuki-hayabusa",
+   "spread": 22,
+   "printed": {
+    "first_read": {
+     "Dry weight": "552 lb.",
+     "1/4-mile": "9.75 sec. @ 147.02 mph",
+     "Horsepower": "173.4 hp @ 9600 rpm",
+     "Torque": "103.9 ft.-lb. @ 7450 rpm"
+    },
+    "second_read": {
+     "Dry weight": "552 lb.",
+     "1/4-mile": "9.75 sec. @ 147.02 mph",
+     "Horsepower": "173.4 hp @ 9600 rpm",
+     "Torque": "103.9 ft.-lb. @ 7450 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "9.75 sec. @ 147.02 mph",
+   "row_after": {
+    "year": 2008,
+    "et": 9.75,
+    "trap_kmh": 236.6,
+    "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)"
+   },
+   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-14R",
+   "year": 2012,
+   "row_before": {
+    "year": 2012,
+    "et": 9.47,
+    "trap_kmh": 246,
+    "source": "Cycle World 2012"
+   },
+   "issue": "20120301",
+   "issue_label": "March 2012",
+   "article": "Kawasaki ZX-14R: Everything else is officially slow (Cycle World Test, Nick Ienatsch)",
+   "url": "https://magazine.cycleworld.com/article/20120301033",
+   "spread": 20,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "545 lb.",
+     "Weight: Tank full": "582 lb.",
+     "Fuel capacity": "5.8 gal.",
+     "Load capacity (tank full)": "388 lb.",
+     "1/4 mile": "9.47 sec. @ 152.83 mph",
+     "Dyno chart (corrected rear-wheel horsepower)": "191.7 @ 10,000 RPM; 113.2 @ 7600 RPM"
+    },
+    "second_read": {
+     "CHASSIS / Weight: Tank empty": "545 lb.",
+     "Weight: Tank full": "582 lb.",
+     "Fuel capacity": "5.8 gal.",
+     "Load capacity (tank full)": "388 lb.",
+     "PERFORMANCE / 1/4 mile": "9.47 sec. @ 152.83 mph",
+     "Dyno chart (CORRECTED REAR-WHEEL HORSEPOWER) peak": "191.7 @ 10,000 RPM",
+     "Dyno chart (TORQUE IN FOOT-POUNDS) peak": "113.2 @ 7600 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "9.47 sec. @ 152.83 mph",
+   "row_after": {
+    "year": 2012,
+    "et": 9.47,
+    "trap_kmh": 246.0,
+    "source": "Cycle World 3/12 (road test)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 264.0,
+    "wheel_power_hp": 191.7
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2017,
+   "row_before": {
+    "year": 2017,
+    "et": 9.95,
+    "trap_kmh": 240,
+    "source": "Cycle World 2017"
+   },
+   "issue": "20171101",
+   "issue_label": "November 2017",
+   "article": "Answering The R Question (CW Comparison: Suzuki GSX-R1000R vs Yamaha YZF-R1)",
+   "url": "https://magazine.cycleworld.com/article/20171101028",
+   "spread": 26,
+   "printed": {
+    "first_read": {
+     "Dry weight": "426 lb.",
+     "Fuel capacity": "4.2 gal.",
+     "1/4 mile": "10.44 sec. @ 144.13 mph",
+     "Horsepower": "157.2 @ 10,880 rpm",
+     "Torque": "76.3 lb.-ft. @ 10,610 rpm"
+    },
+    "second_read": {
+     "Dry weight": "426 lb.",
+     "Fuel capacity": "4.2 gal.",
+     "1/4 mile": "10.44 sec. @ 144.13 mph",
+     "Horsepower": "157.2 @ 10,880 rpm",
+     "Torque": "76.3 lb.-ft. @ 10,610 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.44 sec. @ 144.13 mph",
+   "row_after": {
+    "year": 2017,
+    "et": 10.44,
+    "trap_kmh": 232.0,
+    "source": "Cycle World 11/17 (GSX-R1000R road test)"
+   },
+   "weight_basis": "dry_plus_tank",
+   "set": {
+    "bike_wet_mass_kg": 205.0,
+    "wheel_power_hp": 157.2
+   },
+   "note": "The test bike was the GSX-R1000R (quickshifter, launch control, same engine); the row said 9.95 s @ 240 km/h, which is not this test."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R750 K5",
+   "year": 2005,
+   "row_before": {
+    "year": 2005,
+    "et": 10.39,
+    "trap_kmh": 219.3,
+    "source": "Cycle World 7/04 (2004 model, timing-strip)"
+   },
+   "issue": "20040701",
+   "issue_label": "July 2004",
+   "article": "Suzuki GSX-R750 (2004) feature/first ride",
+   "url": "https://magazine.cycleworld.com/article/20040701044",
+   "spread": 30,
+   "printed": {
+    "first_read": {
+     "prose": "10.39 sec. @ 136.28 mph (prose)"
+    },
+    "second_read": {
+     "source": "prose, spread 30 left page (printed p. 56?), read in zoomed image",
+     "weight": "our scales say the '04 weighs 405 pound dry, compared with the 398 lbs. of the older model",
+     "quarter_mile": "10.39-second/136.28-mph pass",
+     "0-60": "Zero to 60 came in 2.8 seconds",
+     "claimed_power": "125.6 bhp at 12,750 rpm (Suzuki claim)",
+     "price": "$9599"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.39 sec. @ 136.28 mph (prose)",
+   "row_after": {
+    "year": 2005,
+    "et": 10.39,
+    "trap_kmh": 219.3,
+    "source": "Cycle World 7/04 (2004 model, timing-strip)"
+   },
+   "note": "Matches print (prose; 2004 model, no data panel). CW's '405 pound dry' is not defined in the article: not used."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "S 1000 RR",
+   "year": 2015,
+   "row_before": {
+    "year": 2015,
+    "et": 9.9,
+    "trap_kmh": 240,
+    "source": "Cycle World 2015"
+   },
+   "issue": "20150901",
+   "issue_label": "September 2015",
+   "article": "Turn & Burn II (CW Feature) - 0-180 mph at NAS Lemoore",
+   "url": "https://magazine.cycleworld.com/article/20150901026",
+   "spread": 19,
+   "printed": {
+    "first_read": {
+     "Weight": "416 lb.",
+     "Horsepower": "181.7 hp @ 13,600 rpm",
+     "Chart 1/4 mile": "10.06 sec. @ 151.60 mph"
+    },
+    "second_read": {
+     "Weight": "416 lb.",
+     "Horsepower": "181.7 hp @ 13,600 rpm",
+     "BMW 1/4 mile (from Acceleration Analysis chart, spread 18)": "10.06 sec. @ 151.60 mph"
+    }
+   },
+   "reads": 2,
+   "action": "remove",
+   "printed_quarter_mile": "10.06 sec. @ 151.60 mph",
+   "note": "GPS (VBox) runs on the NAS Lemoore runway with a race-kit ECU and an Akrapovic exhaust: a modified bike."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "S 1000 RR",
+   "year": 2019,
+   "row_before": {
+    "year": 2019,
+    "et": 9.85,
+    "trap_kmh": 243,
+    "source": "Cycle World 2019"
+   },
+   "issue": "20190901",
+   "issue_label": "Issue 4 2019 (September 2019)",
+   "article": "Superbike Stimulation (CW Superbike Shootout: Aprilia RSV4 1100 Factory vs BMW S 1000 RR vs Ducati Panigale V4 S, Michael Gilbert)",
+   "url": "https://magazine.cycleworld.com/article/20190901023",
+   "spread": 26,
+   "printed": {
+    "first_read": {
+     "Fuel Capacity": "4.4 GAL.",
+     "Dry Weight": "412 LB.",
+     "Horsepower": "182.7 HP @ 13,600 RPM",
+     "Torque": "77.1 LB.-FT. @ 11,000 RPM",
+     "Quarter-Mile": "10.35 SEC. @ 149.7 MPH"
+    },
+    "second_read": {
+     "Fuel Capacity": "4.4 GAL.",
+     "Dry Weight": "412 LB.",
+     "CW MEASURED PERFORMANCE / Horsepower": "182.7 HP @ 13,600 RPM",
+     "Torque": "77.1 LB.-FT. @ 11,000 RPM",
+     "Quarter-Mile": "10.35 SEC. @ 149.7 MPH"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.35 sec. @ 149.7 mph",
+   "row_after": {
+    "year": 2019,
+    "et": 10.35,
+    "trap_kmh": 240.9,
+    "source": "Cycle World 9/19 (2020 S 1000 RR road test)"
+   },
+   "weight_basis": "dry_plus_tank",
+   "set": {
+    "bike_wet_mass_kg": 199.2,
+    "wheel_power_hp": 182.7
+   },
+   "note": "'Dry Weight' is the bike 'on an empty tank' (prose)."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "M1000RR",
+   "year": 2021,
+   "row_before": {
+    "year": 2021,
+    "et": 9.8,
+    "trap_kmh": 245,
+    "source": "Cycle World 2021"
+   },
+   "issue": "20220301",
+   "issue_label": "Issue 2 2022 (March 2022)",
+   "article": "M Is For Magic (2021 BMW M 1000 RR test, Michael Gilbert)",
+   "url": "https://magazine.cycleworld.com/article/20220301013",
+   "spread": 35,
+   "printed": {
+    "first_read": {
+     "Fuel Capacity": "4.4 GAL.",
+     "Cycle World Measured Wet Weight": "434 LB.",
+     "Horsepower": "161.30 HP @ 11,230 RPM",
+     "Torque": "77.07 LB.-FT. @ 9,250 RPM",
+     "Quarter Mile": "10.43 SEC @ 147.12 MPH"
+    },
+    "second_read": {
+     "Fuel Capacity": "4.4 GAL.",
+     "Cycle World Measured Wet Weight": "434 LB.",
+     "CW MEASURED PERFORMANCE / Horsepower": "161.30 HP @ 11,230 RPM",
+     "Torque": "77.07 LB.-FT. @ 9,250 RPM",
+     "Quarter Mile": "10.43 SEC @ 147.12 MPH"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.43 sec. @ 147.12 mph",
+   "row_after": {
+    "year": 2021,
+    "et": 10.43,
+    "trap_kmh": 236.8,
+    "source": "Cycle World Issue 2 2022 (M 1000 RR first ride review)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 196.9
+   },
+   "note": "Dyno power not used: Cycle World's 161.3 hp here disagrees with its own 179.2 hp for the same model weeks later (Issue 4 2022 comparison, 10.54 s @ 150.10 mph)."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "1098",
+   "year": 2007,
+   "row_before": {
+    "year": 2007,
+    "et": 10.4,
+    "trap_kmh": 230,
+    "source": "Cycle World 2007"
+   },
+   "issue": "20070601",
+   "issue_label": "June 2007",
+   "article": "2007 Ducati 1098S (Cycle World Test)",
+   "url": "https://magazine.cycleworld.com/article/20070601067",
+   "spread": 49,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "410 lb.",
+     "Weight: Tank full": "434 lb.",
+     "Fuel capacity": "4.1 gal.",
+     "Load capacity (tank full)": "424 lb.",
+     "Horsepower/Torque chart (corrected rear-wheel horsepower)": "149.97 @ 9800 RPM; 83.06 @ 8400 RPM",
+     "1/4 mi.": "9.84 sec. @ 145.64 mph"
+    },
+    "second_read": {
+     "CHASSIS / Weight: Tank empty": "410 lb.",
+     "Weight: Tank full": "434 lb.",
+     "Fuel capacity": "4.1 gal.",
+     "Load capacity (tank full)": "424 lb.",
+     "PERFORMANCE / 1/4 mi.": "9.84 sec. @ 145.64 mph",
+     "HORSEPOWER/TORQUE chart (CORRECTED REAR-WHEEL HORSEPOWER) peak": "149.97 @ 9800 RPM",
+     "HORSEPOWER/TORQUE chart (TORQUE IN FOOT-POUNDS) peak": "83.06 @ 8400 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "remove",
+   "printed_quarter_mile": "9.84 sec. @ 145.64 mph",
+   "note": "The test bike was a 1098S with Ducati Corse's Termignoni exhaust, air filter and ECU kit: a modified bike."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2015,
+   "row_before": {
+    "year": 2015,
+    "et": 10.1,
+    "trap_kmh": 242,
+    "source": "Cycle World 2015"
+   },
+   "issue": "20150701",
+   "issue_label": "July 2015",
+   "article": "YZF-R1 By the Numbers (CW Test, Don Canet)",
+   "url": "https://magazine.cycleworld.com/article/20150701042",
+   "spread": 26,
+   "printed": {
+    "first_read": {
+     "1/4 MILE": "2015 YAMAHA YZF-R1 9.83 sec. @ 149.91 mph",
+     "HORSEPOWER": "2015 YAMAHA YZF-R1 167.4 hp @ 12,270 rpm",
+     "TORQUE": "2015 YAMAHA YZF-R1 77.0 lb.-ft. @ 8810 rpm",
+     "DRY WEIGHT": "2015 YAMAHA YZF-R1 414 lb."
+    },
+    "second_read": {
+     "1/4 MILE": "2015 YAMAHA YZF-R1 9.83 sec. @ 149.91 mph",
+     "HORSEPOWER": "2015 YAMAHA YZF-R1 167.4 hp @ 12,270 rpm",
+     "TORQUE": "2015 YAMAHA YZF-R1 77.0 lb.-ft. @ 8810 rpm",
+     "DRY WEIGHT (bubble chart)": "2015 YAMAHA YZF-R1 414 lb.",
+     "CHASSIS / WEIGHT: TANK EMPTY": "414 lb.",
+     "WEIGHT: TANK FULL": "442 lb.",
+     "FUEL CAPACITY": "4.5 gal.",
+     "LOAD CAPACITY (TANK FULL)": "411 lb.",
+     "PERFORMANCE 1/4 MILE": "9.83 sec. @ 149.91 mph",
+     "Dynojet chart (CORRECTED REAR-WHEEL HORSEPOWER)": "167.4 hp @ 12,270 rpm",
+     "Dynojet chart torque": "77.0 lb.-ft. @ 8810 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "9.83 sec. @ 149.91 mph",
+   "row_after": {
+    "year": 2015,
+    "et": 9.83,
+    "trap_kmh": 241.3,
+    "source": "Cycle World 7/15 (2015 YZF-R1 road test)"
+   },
+   "weight_basis": "dry_plus_tank",
+   "set": {
+    "bike_wet_mass_kg": 200.4,
+    "wheel_power_hp": 167.4
+   },
+   "note": "414 lb is the comparison chart's 'DRY WEIGHT' and the spec page's 'WEIGHT: TANK EMPTY' (both reads); the 4.5 gal. tank (the catalog's 17 L) is added. The spec page's 'TANK FULL 442 lb.' (second read only) agrees."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1M",
+   "year": 2015,
+   "row_before": {
+    "year": 2015,
+    "et": 10.05,
+    "trap_kmh": 243,
+    "source": "Cycle World 2015"
+   },
+   "issue": "20150901",
+   "issue_label": "September 2015",
+   "article": "Turn & Burn II (CW Feature, Andrew Bornhop, Kevin Cameron, Mark Hoyer) - 0-180 mph at NAS Lemoore",
+   "url": "https://magazine.cycleworld.com/article/20150901026",
+   "spread": 18,
+   "printed": {
+    "first_read": {
+     "Weight": "419 lb.",
+     "Horsepower": "173.3 hp @ 13,610 rpm",
+     "Chart 1/4 mile": "10.13 sec. @ 151.22 mph"
+    },
+    "second_read": {
+     "Weight": "419 lb.",
+     "Horsepower": "173.3 hp @ 13,610 rpm",
+     "YAMAHA 1/4 mile (from Acceleration Analysis chart, spread 18)": "10.13 sec. @ 151.22 mph"
+    }
+   },
+   "reads": 2,
+   "action": "remove",
+   "printed_quarter_mile": "10.13 sec. @ 151.22 mph",
+   "note": "GPS (VBox) runs on the NAS Lemoore runway with a track-only ECU, no mirrors or plate: a modified bike."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "VMAX 1700",
+   "year": 2009,
+   "row_before": {
+    "year": 2009,
+    "et": 10.26,
+    "trap_kmh": 0.0,
+    "source": "Cycle World 12/08 (road test, corrected for altitude; no trap published)"
+   },
+   "issue": "20081201",
+   "issue_label": "December 2008",
+   "article": "Max Muscle (Cycle World Test, Jay Gleason) - 2009 Star VMax",
+   "url": "https://magazine.cycleworld.com/article/20081201035",
+   "spread": 22,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "676 lb.",
+     "Weight: Tank full": "701 lb.",
+     "Fuel capacity": "4.0 gal.",
+     "Load capacity (tank full)": "401 lb.",
+     "Horsepower/torque chart (CORRECTED REAR-WHEEL HORSEPOWER)": "174.3 @ 9000 RPM; torque 113.0 @ 6600 RPM",
+     "1/4 mi.": "10.26 sec. @ 135.80 mph"
+    },
+    "second_read": {
+     "CHASSIS / Weight: Tank empty": "676 lb.",
+     "Weight: Tank full": "701 lb.",
+     "Fuel capacity": "4.0 gal.",
+     "Load capacity (tank full)": "401 lb.",
+     "PERFORMANCE / 1/4 mi.": "10.26 sec. @ 135.80 mph",
+     "HORSEPOWER/TORQUE chart (CORRECTED REAR-WHEEL HORSEPOWER) peak": "174.3 @ 9000 RPM",
+     "HORSEPOWER/TORQUE chart (TORQUE IN FOOT-POUNDS) peak": "113.0 @ 6600 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.26 sec. @ 135.80 mph",
+   "row_after": {
+    "year": 2009,
+    "et": 10.26,
+    "trap_kmh": 218.5,
+    "source": "Cycle World 12/08 (road test, high-desert site, corrected for altitude)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 318.0,
+    "wheel_power_hp": 174.3
+   },
+   "note": "Trap printed in the panel (the row had none)."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "MT-10",
+   "year": 2016,
+   "row_before": {
+    "year": 2016,
+    "et": 10.35,
+    "trap_kmh": 228,
+    "source": "Cycle World 2016"
+   },
+   "issue": "20170101",
+   "issue_label": "January 2017",
+   "article": "The Fifth Voice (CW Test: 2017 Yamaha FZ-10, US name of the MT-10)",
+   "url": "https://magazine.cycleworld.com/article/20170101022",
+   "spread": 18,
+   "printed": {
+    "first_read": {
+     "WEIGHT TANK EMPTY": "441 lb.",
+     "WEIGHT TANK FULL": "468 lb.",
+     "FUEL CAPACITY": "4.5 gal.",
+     "LOAD CAPACITY (TANK FULL)": "370 lb.",
+     "1/4 MILE": "10.77 sec. @ 130.30 mph"
+    },
+    "second_read": {
+     "CHASSIS / WEIGHT: TANK EMPTY": "441 lb.",
+     "WEIGHT: TANK FULL": "468 lb.",
+     "FUEL CAPACITY": "4.5 gal.",
+     "LOAD CAPACITY (TANK FULL)": "370 lb.",
+     "PERFORMANCE 1/4 MILE": "10.77 sec. @ 130.30 mph",
+     "Dynojet chart (CORRECTED REAR-WHEEL HORSEPOWER)": "130.1 HP @ 9550 RPM",
+     "Dynojet chart torque": "72.9 LB.-FT. @ 9280 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.77 sec. @ 130.30 mph",
+   "row_after": {
+    "year": 2016,
+    "et": 10.77,
+    "trap_kmh": 209.7,
+    "source": "Cycle World 1/17 (FZ-10 road test)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 212.3,
+    "wheel_power_hp": 130.1
+   }
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV4 Factory",
+   "year": 2021,
+   "row_before": {
+    "year": 2021,
+    "et": 10.05,
+    "trap_kmh": 238,
+    "source": "Cycle World 2021"
+   },
+   "issue": "20220404",
+   "issue_label": "Issue 2 2022 (April 2022 track special)",
+   "article": "Racing Into A New Realm (Aprilia RSV4 Factory vs BMW M 1000 RR vs Ducati Panigale V4 SP2, Michael Gilbert, Don Canet)",
+   "url": "https://magazine.cycleworld.com/article/20220404012",
+   "spread": 35,
+   "printed": {
+    "first_read": {
+     "Fuel Capacity": "4.7 GAL.",
+     "Cycle World Measured Horsepower": "189.7 HP @ 12,930 RPM",
+     "Cycle World Measured Torque": "84.9 LB.-FT. @ 10,380 RPM",
+     "Quarter-Mile": "10.43 SEC. @ 149.85 MPH",
+     "Cycle World Measured Wet Weight": "465 LB."
+    },
+    "second_read": {
+     "Fuel Capacity": "4.7 GAL.",
+     "CW MEASURED PERFORMANCE / Cycle World Measured Horsepower": "189.7 HP @ 12,930 RPM",
+     "Cycle World Measured Torque": "84.9 LB.-FT. @ 10,380 RPM",
+     "Quarter-Mile": "10.43 SEC. @ 149.85 MPH",
+     "Cycle World Measured Wet Weight": "465 LB."
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.43 sec. @ 149.85 mph",
+   "row_after": {
+    "year": 2021,
+    "et": 10.43,
+    "trap_kmh": 241.2,
+    "source": "Cycle World Issue 2 2022 (RSV4 Factory)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 210.9,
+    "wheel_power_hp": 189.7
+   }
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Rocket 3 R",
+   "year": 2020,
+   "row_before": {
+    "year": 2020,
+    "et": 10.56,
+    "trap_kmh": 203,
+    "source": "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)"
+   },
+   "issue": "20200101",
+   "issue_label": "Issue 1 2020 (January 2020)",
+   "article": "10.56 - Drag racing champion Rickey Gadson shows us how to get the quickest quarter on the 2020 Rocket 3 R (Justin Dawes)",
+   "url": "https://magazine.cycleworld.com/article/20200101028",
+   "spread": 42,
+   "printed": {
+    "first_read": {
+     "HORSEPOWER": "134.7 hp @ 5,600 rpm",
+     "TORQUE": "142.5 lb.-ft. @ 3,900 rpm",
+     "WEIGHT": "677 lb."
+    },
+    "second_read": {
+     "HORSEPOWER": "134.7 hp @ 5,600 rpm",
+     "TORQUE": "142.5 lb.-ft. @ 3,900 rpm",
+     "WEIGHT": "677 lb."
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.562 sec. @ 126.41 mph (prose, best of 17 passes)",
+   "row_after": {
+    "year": 2020,
+    "et": 10.56,
+    "trap_kmh": 203.4,
+    "source": "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)"
+   },
+   "note": "Matches print (prose: Rickey Gadson, best of 17 passes on a prepared strip). Panel weight unlabelled ('WEIGHT 677 lb.'): not used."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "RD350",
+   "year": 1973,
+   "row_before": {
+    "year": 1973,
+    "et": 14.3,
+    "trap_kmh": 144.5,
+    "source": "Cycle World 1993 'RD Days' (period RD350 test, 14.3s @ 89.8 mph)"
+   },
+   "issue": "19730201",
+   "issue_label": "February 1973",
+   "article": "Cycle World Road Test: Yamaha RD350",
+   "url": "https://magazine.cycleworld.com/article/19730201046",
+   "spread": 27,
+   "printed": {
+    "first_read": {
+     "[Claimed] bhp @ rpm": "39 @ 7500",
+     "[Claimed] torque @ rpm, lb.-ft.": "28.0 @ 7000",
+     "Fuel capacity, U.S. gal.": "3.2",
+     "Curb weight (w/half-tank fuel), lb.": "344",
+     "Weight bias, front/rear, percent": "45/55",
+     "Test weight (fuel and rider), lb.": "475",
+     "Standing one-eighth mile, sec.": "9.07",
+     "terminal speed, mph (1/8)": "78.05",
+     "Standing one-quarter mile, sec.": "14.30",
+     "terminal speed, mph": "89.82",
+     "TEST CONDITIONS Air temperature, degrees F": "66",
+     "Humidity, percent": "71",
+     "Barometric pressure, in. hg.": "29.70",
+     "Altitude above mean sea level, ft.": "50",
+     "Wind velocity, mph": "4-6"
+    },
+    "second_read": {
+     "Claimed bhp @ rpm": "39 @ 7500",
+     "Claimed torque @ rpm, lb.-ft.,": "28.0 @ 7000",
+     "Fuel capacity, U.S. gal.": "3.2",
+     "Curb weight (w/half-tank fuel), lb.": "344",
+     "Weight bias, front/rear, percent": "45/55",
+     "Test weight (fuel and rider), lb.": "475",
+     "Air temperature, degrees F": "66",
+     "Humidity, percent": "71",
+     "Barometric pressure, in. hg.": "29.70",
+     "Altitude above mean sea level, ft.": "50",
+     "Wind velocity, mph": "4-6",
+     "Standing one-eighth mile, sec.": "9.07",
+     "terminal speed, mph (1/8)": "78.05",
+     "Standing one-quarter mile, sec.": "14.30",
+     "terminal speed, mph (1/4)": "89.82"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "14.30 sec. @ 89.82 mph",
+   "row_after": {
+    "year": 1973,
+    "et": 14.3,
+    "trap_kmh": 144.6,
+    "source": "Cycle World 2/73 (RD350 road test)"
+   },
+   "weight_basis": "half_tank",
+   "set": {
+    "bike_wet_mass_kg": 160.5,
+    "rider_mass_kg": 59.4,
+    "fuel_fraction": 0.5,
+    "altitude_m": 15.2,
+    "ambient_temp_c": 18.9,
+    "barometric_pressure_hpa": 1005.8
+   },
+   "note": "Spec page: 'Curb weight (w/half-tank fuel), lb. 344', 'Test weight (fuel and rider), lb. 475'; test conditions altitude 50 ft, 66 F, 29.70 in. Hg."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "RD400",
+   "year": 1979,
+   "row_before": {
+    "year": 1976,
+    "et": 14.18,
+    "trap_kmh": 147,
+    "source": "Cycle World 1979 (RD400F Daytona)"
+   },
+   "issue": "19790701",
+   "issue_label": "July 1979",
+   "article": "Cycle World Test: Yamaha RD400F",
+   "url": "https://magazine.cycleworld.com/article/19790701044",
+   "spread": 30,
+   "printed": {
+    "first_read": {
+     "prose": "14.18 sec. @ 91.37 mph (prose)"
+    },
+    "second_read": {
+     "Claimed torque": "29.7 ft. lb. @ 6000 rpm",
+     "Fuel capacity": "4.4 gal.",
+     "Test weight (w/half-tank fuel)": "372 lb.",
+     "Weight bias, front/rear, percent": "44.1/55.9",
+     "Gross vehicle weight rating": "723 lb.",
+     "Power/weight ratio (160-lb. rider)": "na",
+     "Standing start 1/4-mile": "14.18 sec. @ 91.37 mph"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "14.18 sec. @ 91.37 mph (prose)",
+   "row_after": {
+    "year": 1979,
+    "et": 14.18,
+    "trap_kmh": 147.0,
+    "source": "Cycle World 7/79 (RD400F Daytona road test)"
+   },
+   "note": "Matches print (14.18 s @ 91.37 mph). 'Test weight (w/half-tank fuel) 372 lb' is for the 1979 F model: not used."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Z900",
+   "year": 2017,
+   "row_before": {
+    "year": 2020,
+    "et": 10.95,
+    "trap_kmh": 198,
+    "source": "Cycle World 2017 middleweight-naked comparison (timing-strip)"
+   },
+   "issue": "20170701",
+   "issue_label": "July 2017",
+   "article": "Super Middleweight Matchup (CW Comparison, Don Canet): Kawasaki Z900 vs. Triumph Street Triple R vs. Yamaha FZ-09",
+   "url": "https://magazine.cycleworld.com/article/20170701036",
+   "spread": 28,
+   "printed": {
+    "first_read": {
+     "Dry weight": "439 lb.",
+     "Fuel capacity": "4.5 gal.",
+     "1/4 mile": "10.95 sec. @ 125.06 mph",
+     "Horsepower": "111.8 @ 9670 rpm",
+     "Torque": "66.3 lb.-ft. @ 7870 rpm"
+    },
+    "second_read": {
+     "Dry weight": "439 lb.",
+     "Fuel capacity": "4.5 gal.",
+     "1/4 mile": "10.95 sec. @ 125.06 mph",
+     "Horsepower": "111.8 @ 9670 rpm",
+     "Torque": "66.3 lb.-ft. @ 7870 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.95 sec. @ 125.06 mph",
+   "row_after": {
+    "year": 2017,
+    "et": 10.95,
+    "trap_kmh": 201.3,
+    "source": "Cycle World 7/17 (2017 Z900, middleweight naked comparison)"
+   },
+   "weight_basis": "dry_plus_tank",
+   "set": {
+    "bike_wet_mass_kg": 211.7,
+    "wheel_power_hp": 111.8
+   },
+   "note": "The test bike is a 2017 Z900; the row's 198 km/h was the FZ-09's trap from the same table."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Z1000",
+   "year": 2014,
+   "row_before": {
+    "year": 2014,
+    "et": 10.38,
+    "trap_kmh": 205,
+    "source": "Cycle World 2014 (timing-strip)"
+   },
+   "issue": "20140801",
+   "issue_label": "August 2014",
+   "article": "Year of the Naked: Kawasaki Z1000 ABS, 'Rich performance for the poor' (Don Canet)",
+   "url": "https://magazine.cycleworld.com/article/20140801042",
+   "spread": 28,
+   "printed": {
+    "first_read": {
+     "Dry weight": "462 lb.",
+     "1/4 mile": "10.38 sec. @ 129.88 mph",
+     "Horsepower": "127.5 hp @ 10,380 rpm",
+     "Torque": "75.8 lb.-ft. @ 7510 rpm"
+    },
+    "second_read": {
+     "Dry weight": "462 lb.",
+     "1/4 mile": "10.38 sec. @ 129.88 mph",
+     "Horsepower": "127.5 hp @ 10,380 rpm",
+     "Torque": "75.8 lb.-ft. @ 7510 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.38 sec. @ 129.88 mph",
+   "row_after": {
+    "year": 2014,
+    "et": 10.38,
+    "trap_kmh": 209.0,
+    "source": "Cycle World 8/14 (Z1000 road test)"
+   },
+   "note": "The panel prints 129.88 mph; the prose's '127.5 mph' is the panel's horsepower figure. 'Dry weight' with no fuel capacity printed: weight not used."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "R nineT",
+   "year": 2014,
+   "row_before": {
+    "year": 2014,
+    "et": 11.05,
+    "trap_kmh": 193,
+    "source": "Cycle World 2014 (timing-strip, retro comparison test)"
+   },
+   "issue": "20141201",
+   "issue_label": "December 2014",
+   "article": "Heart-Strings Attached (CW Comparison, Blake Conner): BMW R nineT, Honda CB1100 Deluxe, Indian Scout, Moto Guzzi Griso 8V SE",
+   "url": "https://magazine.cycleworld.com/article/20141201044",
+   "spread": 29,
+   "printed": {
+    "first_read": {
+     "Dry weight": "461 lb.",
+     "1/4 mile": "11.05 sec. @ 120.32 mph",
+     "Horsepower": "96.5 hp @ 7740 rpm",
+     "Torque": "75.9 lb.-ft. @ 6220 rpm"
+    },
+    "second_read": {
+     "Dry weight": "461 lb.",
+     "1/4 mile": "11.05 sec. @ 120.32 mph",
+     "Horsepower": "96.5 hp @ 7740 rpm",
+     "Torque": "75.9 lb.-ft. @ 6220 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "11.05 sec. @ 120.32 mph",
+   "row_after": {
+    "year": 2014,
+    "et": 11.05,
+    "trap_kmh": 193.6,
+    "source": "Cycle World 12/14 (retro comparison)"
+   },
+   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR954RR Fireblade",
+   "year": 2002,
+   "row_before": {
+    "year": 2002,
+    "et": 10.32,
+    "trap_kmh": 0.0,
+    "source": "Cycle World 6/02 (timing-strip, California Speedway; no trap published)"
+   },
+   "issue": "20020601",
+   "issue_label": "June 2002",
+   "article": "Show of Force (Special Section: 3x3 Comparisons, Don Canet) - Honda CBR954RR vs Yamaha YZF-R1 vs Suzuki GSX-R1000",
+   "url": "https://magazine.cycleworld.com/article/20020601042",
+   "spread": 25,
+   "printed": {
+    "first_read": {
+     "Dry weight": "406 lbs.",
+     "1/4-mile": "10.32 sec. @ 138.12 mph",
+     "Horsepower": "135.8 bhp @ 10,950 rpm",
+     "Torque": "70.9 ft.-lbs. @ 7950 rpm"
+    },
+    "second_read": {
+     "Dry weight": "406 lbs.",
+     "1/4-mile": "10.32 sec. @ 138.12 mph",
+     "Horsepower": "135.8 bhp @ 10,950 rpm",
+     "Torque": "70.9 ft.-lbs. @ 7950 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.32 sec. @ 138.12 mph",
+   "row_after": {
+    "year": 2002,
+    "et": 10.32,
+    "trap_kmh": 222.3,
+    "source": "Cycle World 6/02 (road test, California Speedway)"
+   },
+   "note": "Trap printed in the panel (the row had none). 'Dry weight' with no fuel capacity printed: weight not used."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Katana",
+   "year": 2020,
+   "row_before": {
+    "year": 2020,
+    "et": 10.86,
+    "trap_kmh": 215,
+    "source": "Cycle World 2020 (instrumented)"
+   },
+   "issue": "20200301",
+   "issue_label": "Issue 2 2020 (March 2020)",
+   "article": "Radical Rerun: Going under the sword with the 2020 Suzuki Katana (Reviews, Seth Richards)",
+   "url": "https://magazine.cycleworld.com/article/20200301022",
+   "spread": 25,
+   "printed": {
+    "first_read": {
+     "Fuel Capacity": "3.2 GAL.",
+     "Dry Weight": "456 LB.",
+     "CW MEASURED PERFORMANCE Horsepower": "139.6 HP @ 10,100 RPM",
+     "Torque": "76.3 LB.-FT. @ 9,200 RPM",
+     "Quarter-Mile": "10.86 SEC. @ 133.3 MPH"
+    },
+    "second_read": {
+     "Fuel Capacity": "3.2 GAL.",
+     "Dry Weight": "456 LB.",
+     "Horsepower": "139.6 HP @ 10,100 RPM",
+     "Torque": "76.3 LB.-FT. @ 9,200 RPM",
+     "Quarter-Mile": "10.86 SEC. @ 133.3 MPH"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.86 sec. @ 133.3 mph",
+   "row_after": {
+    "year": 2020,
+    "et": 10.86,
+    "trap_kmh": 214.5,
+    "source": "Cycle World Issue 2 2020 (Katana road test)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 215.5,
+    "wheel_power_hp": 139.6
+   },
+   "note": "Prose: '475 pounds fully fueled' (panel 'Dry Weight 456 LB.', 3.2 gal.)."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CB1100",
+   "year": 2013,
+   "row_before": {
+    "year": 2013,
+    "et": 11.79,
+    "trap_kmh": 178,
+    "source": "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)"
+   },
+   "issue": "20130701",
+   "issue_label": "July 2013",
+   "article": "Honda Plucks the Heartstring (CW Test, John Burns) - Honda CB1100",
+   "url": "https://magazine.cycleworld.com/article/20130701064",
+   "spread": 47,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "517 lb.",
+     "Weight: Tank full": "542 lb.",
+     "Fuel capacity": "3.9 gal.",
+     "Load capacity (tank full)": "349 lb.",
+     "1/4 mile": "11.79 sec. @ 110.87 mph",
+     "Dynojet chart (Corrected rear-wheel horsepower)": "82.5 hp @ 7200 RPM; 64.7 ft.-lb. @ 5000 RPM"
+    },
+    "second_read": {
+     "CHASSIS / WEIGHT: TANK EMPTY": "517 lb.",
+     "WEIGHT: TANK FULL": "542 lb.",
+     "FUEL CAPACITY": "3.9 gal.",
+     "LOAD CAPACITY (TANK FULL)": "349 lb.",
+     "PERFORMANCE 1/4 MILE": "11.79 sec. @ 110.87 mph",
+     "Dynojet chart (CORRECTED REAR-WHEEL HORSEPOWER)": "82.5 hp @ 7200 RPM",
+     "Dynojet chart torque": "64.7 ft.-lb. @ 5000 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "11.79 sec. @ 110.87 mph",
+   "row_after": {
+    "year": 2013,
+    "et": 11.79,
+    "trap_kmh": 178.4,
+    "source": "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 245.8,
+    "wheel_power_hp": 82.5
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZR1000 EXUP",
+   "year": 1989,
+   "row_before": {
+    "year": 1989,
+    "et": 10.39,
+    "trap_kmh": 217,
+    "source": "Cycle World Feb 1989 (timing-strip, pre-production Euro-spec)"
+   },
+   "issue": "19890201",
+   "issue_label": "February 1989",
+   "article": "CW Riding Impression: FZR1000",
+   "url": "https://magazine.cycleworld.com/article/19890201031",
+   "spread": 15,
+   "printed": {
+    "first_read": {
+     "prose": "10.39 sec. @ 134.52 mph (prose)"
+    },
+    "second_read": {
+     "source": "prose, right page of spread 15 (printed p. 29), read in zoomed image",
+     "quarter_mile": "10.39-second quarter-mile ET, at 134.52 mph",
+     "weight": "none stated",
+     "claimed_power": "'in excess' of 130 horsepower (Yamaha claim)",
+     "redline": "11,500 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.39 sec. @ 134.52 mph (prose)",
+   "row_after": {
+    "year": 1989,
+    "et": 10.39,
+    "trap_kmh": 216.5,
+    "source": "Cycle World Feb 1989 (timing-strip, pre-production Euro-spec)"
+   },
+   "note": "Matches print (prose; pre-production European-spec bike, no data panel)."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZX-9R Ninja",
+   "year": 1994,
+   "row_before": {
+    "year": 1994,
+    "et": 10.65,
+    "trap_kmh": 211,
+    "source": "Cycle World May 1994 (timing-strip, B1 49-state model)"
+   },
+   "issue": "19940501",
+   "issue_label": "May 1994",
+   "article": "Rocket Rides (Honda CBR900RR vs Kawasaki ZX-9R vs Suzuki RF900R comparison)",
+   "url": "https://magazine.cycleworld.com/article/19940501039",
+   "spread": 22,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "501 lb.",
+     "Weight: Tank full": "533 lb.",
+     "Fuel capacity": "5.3 gal.",
+     "1/4 mi.": "10.65 sec. @ 131.38 mph",
+     "Horsepower/Torque chart (corrected rear-wheel horsepower)": "124.9 @ 10,500 RPM; 67.6 @ 9000 RPM"
+    },
+    "second_read": {
+     "CHASSIS / Weight: Tank empty": "501 lb.",
+     "Weight: Tank full": "533 lb.",
+     "Fuel capacity": "5.3 gal.",
+     "PERFORMANCE / 1/4 mi.": "10.65 sec. @ 131.38 mph",
+     "HORSEPOWER/TORQUE chart (CORRECTED REAR-WHEEL HORSEPOWER) peak": "124.9 @ 10,500 RPM",
+     "HORSEPOWER/TORQUE chart (TORQUE IN POUNDS-FEET) peak": "67.6 @ 9000 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.65 sec. @ 131.38 mph",
+   "row_after": {
+    "year": 1994,
+    "et": 10.65,
+    "trap_kmh": 211.4,
+    "source": "Cycle World May 1994 (timing-strip, B1 49-state model)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 241.8,
+    "wheel_power_hp": 124.9
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year": 1985,
+   "row_before": {
+    "year": 1985,
+    "et": 11.48,
+    "trap_kmh": 190,
+    "source": "Cycle World June 1985 (Carlsbad Raceway timing-strip, GSX-R750 vs FZ750 cover comparison, Canadian-spec 105 bhp)"
+   },
+   "issue": "19850601",
+   "issue_label": "June 1985",
+   "article": "Suzuki GSX-R750 vs. Yamaha FZ750: The War of the 100-hp 750s (Cycle World Comparison)",
+   "url": "https://magazine.cycleworld.com/article/19850601029",
+   "spread": 21,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "423 lb.",
+     "Weight: Tank full": "454 lb.",
+     "Weight distribution, front/rear, percent: Tank empty": "49.9/50.1",
+     "Weight distribution, front/rear, percent: Tank full": "50.0/50.0",
+     "Fuel capacity": "5.1 gal.",
+     "Load capacity (tank full)": "na",
+     "Claimed torque": "52.1 lb.-ft. @ 9,000 rpm",
+     "1/4 mi.": "11.48 sec. @ 118.26 mph"
+    },
+    "second_read": {
+     "CHASSIS / Weight: Tank empty": "423 lb.",
+     "Weight: Tank full": "454 lb.",
+     "Weight distribution, front/rear, percent: Tank empty": "49.9/50.1",
+     "Weight distribution, front/rear, percent: Tank full": "50.0/50.0",
+     "Fuel capacity": "5.1 gal.",
+     "Load capacity (tank full)": "na",
+     "Claimed torque": "52.1 lb.-ft. @ 9,000 rpm",
+     "PERFORMANCE / ACCELERATION / Time to distance 1/4 mi.": "11.48 sec. @ 118.26 mph"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "11.48 sec. @ 118.26 mph",
+   "row_after": {
+    "year": 1985,
+    "et": 11.48,
+    "trap_kmh": 190.3,
+    "source": "Cycle World June 1985 (Carlsbad Raceway timing-strip, GSX-R750 vs FZ750 cover comparison, Canadian-spec 105 bhp)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 205.9
+   },
+   "note": "No dyno figure."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR900RR Fireblade",
+   "year": 1995,
+   "row_before": {
+    "year": 1995,
+    "et": 10.67,
+    "trap_kmh": 212,
+    "source": "Cycle World Sept 1994 (Carlsbad Raceway timing-strip, 1995 CBR900RR road test cover, stock BT50 tyres)"
+   },
+   "issue": "19940901",
+   "issue_label": "September 1994",
+   "article": "1995 Honda CBR900RR: The Double-R rockets into its fourth year (CW Tests)",
+   "url": "https://magazine.cycleworld.com/article/19940901032",
+   "spread": 15,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "432 lb.",
+     "Weight: Tank full": "461 lb.",
+     "Fuel capacity": "4.9 gal.",
+     "Load capacity (tank full)": "346 lb.",
+     "Horsepower/Torque chart (corrected rear-wheel horsepower)": "114.1 @ 10,500 RPM; 63.7 @ 8500 RPM",
+     "1/4 mi.": "10.67 sec. @ 131.57 mph"
+    },
+    "second_read": {
+     "CHASSIS / Weight: Tank empty": "432 lb.",
+     "Weight: Tank full": "461 lb.",
+     "Fuel capacity": "4.9 gal.",
+     "Load capacity (tank full)": "346 lb.",
+     "PERFORMANCE / 1/4 mi.": "10.67 sec. @ 131.57 mph",
+     "HORSEPOWER/TORQUE chart (CORRECTED REAR-WHEEL HORSEPOWER) peak": "114.1 @ 10,500 RPM",
+     "HORSEPOWER/TORQUE chart (TORQUE IN POUNDS-FEET) peak": "63.7 @ 8500 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.67 sec. @ 131.57 mph",
+   "row_after": {
+    "year": 1995,
+    "et": 10.67,
+    "trap_kmh": 211.7,
+    "source": "Cycle World Sept 1994 (Carlsbad Raceway timing-strip, 1995 CBR900RR road test cover, stock BT50 tyres)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 209.1,
+    "wheel_power_hp": 114.1
+   }
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Nightster",
+   "year": 2022,
+   "row_before": {
+    "year": 2022,
+    "et": 11.99,
+    "trap_kmh": 177.6,
+    "source": "Cycle World 2022"
+   },
+   "issue": "20220303",
+   "issue_label": "Issue 3 2022 (October 2022)",
+   "article": "The New School Cruiser: 2022 Harley-Davidson Nightster vs. Honda Rebel 1100 DCT vs. Indian Scout Rogue (Morgan Gales)",
+   "url": "https://magazine.cycleworld.com/article/20220303009",
+   "spread": 19,
+   "printed": {
+    "first_read": {
+     "Fuel Capacity": "3.1 GAL.",
+     "Cycle World Measured Wet Weight": "481 LB.",
+     "Quarter-Mile": "12.52 SEC. @ 109.31 MPH",
+     "Cycle World Measured Horsepower": "78.5 HP @ 7,600 RPM",
+     "Cycle World Measured Torque": "62.4 LB.-FT. @ 5,200 RPM"
+    },
+    "second_read": {
+     "Fuel Capacity": "3.1 GAL",
+     "Cycle World Measured Wet Weight": "481 LB.",
+     "Quarter-Mile": "12.52 SEC. @ 109.31 MPH",
+     "Cycle World Measured Horsepower:": "78.5 HP @ 7,600 RPM",
+     "Cycle World Measured Torque:": "62.4 LB.-FT. @ 5,200 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "12.52 sec. @ 109.31 mph",
+   "row_after": {
+    "year": 2022,
+    "et": 12.52,
+    "trap_kmh": 175.9,
+    "source": "Cycle World Issue 3 2022 (Nightster comparison)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 218.2,
+    "wheel_power_hp": 78.5
+   },
+   "note": "'Cycle World Measured Wet Weight', which the prose calls 'ready to ride'."
+  },
+  {
+   "manufacturer": "Hyosung",
+   "model": "GT650R",
+   "year": 2006,
+   "row_before": {
+    "year": 2012,
+    "et": 12.84,
+    "trap_kmh": 164.5,
+    "source": "Cycle World test (via Digest Africa)"
+   },
+   "issue": "20060801",
+   "issue_label": "August 2006",
+   "article": "Six And The City (CW Comparison, Matthew Miles): Ducati Monster 695, Honda 599, Hyosung GT650R, Kawasaki Ninja 650R, Suzuki SV650, Yamaha FZ6",
+   "url": "https://magazine.cycleworld.com/article/20060801047",
+   "spread": 34,
+   "printed": {
+    "first_read": {
+     "Dry weight": "463 lb.",
+     "1/4-mile": "12.84 sec. @ 102.22 mph",
+     "Horsepower": "65.2 bhp @ 8800 rpm",
+     "Torque": "42.9 ft.-lbs. @ 7300 rpm"
+    },
+    "second_read": {
+     "Dry weight": "463 lb.",
+     "1/4-mile": "12.84 sec. @ 102.22 mph",
+     "Horsepower": "65.2 bhp @ 8800 rpm",
+     "Torque": "42.9 ft.-lbs. @ 7300 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "12.84 sec. @ 102.22 mph",
+   "row_after": {
+    "year": 2006,
+    "et": 12.84,
+    "trap_kmh": 164.5,
+    "source": "Cycle World 8/06 (2006 GT650R comparison)"
+   },
+   "note": "The test bike is a 2006 GT650R; the catalog entry starts in 2010."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FJR1300",
+   "year": 2013,
+   "row_before": {
+    "year": 2013,
+    "et": 10.98,
+    "trap_kmh": 0.0,
+    "source": "Cycle World 2013 FJR1300A (magazine; no trap published)"
+   },
+   "issue": "20130201",
+   "issue_label": "February 2013",
+   "article": "2013 Yamaha FJR1300A (CW Riding Impression, Paul Dean)",
+   "url": "https://magazine.cycleworld.com/article/20130201031",
+   "spread": 18,
+   "printed": {
+    "first_read": {
+     "Fuel capacity": "6.6 gal.",
+     "Curb weight": "673 lb.",
+     "1/4-mile": "10.98 sec. @ 122.29 mph"
+    },
+    "second_read": {
+     "Fuel capacity": "6.6 gal.",
+     "Curb weight": "673 lb.",
+     "1/4-mile": "10.98 sec. @ 122.29 mph"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.98 sec. @ 122.29 mph",
+   "row_after": {
+    "year": 2013,
+    "et": 10.98,
+    "trap_kmh": 196.8,
+    "source": "Cycle World 2/13 (FJR1300A riding impression)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 305.3
+   },
+   "note": "Trap printed in the panel (the row said none was published). 'Curb weight' is with the 6.6-gal tank 'topped up' (prose). No dyno figure."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "K1600 GT",
+   "year": 2013,
+   "row_before": {
+    "year": 2022,
+    "et": 10.86,
+    "trap_kmh": 197.7,
+    "source": "Cycle World figure (cited via RoarOnTheShore)"
+   },
+   "issue": "20130701",
+   "issue_label": "July 2013",
+   "article": "Speed Merchants (CW Comparison, Paul Dean): BMW K1600GT vs. Triumph Trophy SE vs. Yamaha FJR1300A",
+   "url": "https://magazine.cycleworld.com/article/20130701056",
+   "spread": 36,
+   "printed": {
+    "first_read": {
+     "Dry weight": "718 lb.",
+     "1/4 mile": "10.86 sec. @ 122.86 mph",
+     "Horsepower": "137.8 @ 7980 rpm",
+     "Torque": "115.5 ft.-lb. @ 5165 rpm"
+    },
+    "second_read": {
+     "Dry weight": "718 lb.",
+     "1/4 mile:": "10.86 sec. @ 122.86 mph",
+     "Horsepower:": "137.8 @ 7980 rpm",
+     "Torque:": "115.5 ft.-lb. @ 5165 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.86 sec. @ 122.86 mph",
+   "row_after": {
+    "year": 2013,
+    "et": 10.86,
+    "trap_kmh": 197.7,
+    "source": "Cycle World 7/13 (2013 K1600 GT comparison)"
+   },
+   "note": "The test bike is a 2013 K1600 GT; the catalog entry starts in 2022."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1100XX",
+   "year": 1997,
+   "row_before": {
+    "year": 1997,
+    "et": 10.27,
+    "trap_kmh": 218.9,
+    "source": "Cycle World 1997"
+   },
+   "issue": "19970101",
+   "issue_label": "January 1997",
+   "article": "Super Blackbird (Cycle World Test: Honda CBR1100XX, Don Canet)",
+   "url": "https://magazine.cycleworld.com/article/19970101035",
+   "spread": 22,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "526 lb.",
+     "Weight: Tank full": "561 lb.",
+     "Fuel capacity": "5.8 gal.",
+     "Load capacity (tank full)": "384 lb.",
+     "Horsepower/Torque chart (corrected rear-wheel horsepower)": "134.8 @ 9500 RPM; 79.1 @ 7500 RPM",
+     "1/4 mi.": "10.27 sec. @ 136.45 mph"
+    },
+    "second_read": {
+     "CHASSIS / Weight: Tank empty": "526 lb.",
+     "Weight: Tank full": "561 lb.",
+     "Fuel capacity": "5.8 gal.",
+     "Load capacity (tank full)": "384 lb.",
+     "PERFORMANCE / 1/4 mi.": "10.27 sec. @ 136.45 mph",
+     "HORSEPOWER/TORQUE chart (CORRECTED REAR-WHEEL HORSEPOWER) peak": "134.8 @ 9500 RPM",
+     "HORSEPOWER/TORQUE chart (TORQUE IN POUNDS-FEET) peak": "79.1 @ 7500 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.27 sec. @ 136.45 mph",
+   "row_after": {
+    "year": 1997,
+    "et": 10.27,
+    "trap_kmh": 219.6,
+    "source": "Cycle World 1/97 (CBR1100XX road test)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 254.5,
+    "wheel_power_hp": 134.8
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-12R",
+   "year": 2000,
+   "row_before": {
+    "year": 2000,
+    "et": 10.04,
+    "trap_kmh": 231.4,
+    "source": "Cycle World 2000"
+   },
+   "issue": "20000601",
+   "issue_label": "June 2000",
+   "article": "ZX-12R (Cycle World Test, Mark Hoyer): Kawasaki's Ultimate Weapon makes a politically correct debut",
+   "url": "https://magazine.cycleworld.com/article/20000601037",
+   "spread": 22,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "513 lb.",
+     "Weight: Tank full": "545 lb.",
+     "Fuel capacity": "5.3 gal.",
+     "Load capacity (tank full)": "392 lb.",
+     "Horsepower/Torque chart (corrected rear-wheel horsepower)": "156.6 @ 9500 RPM; 90.3 @ 7500 RPM",
+     "1/4 mi.": "10.04 sec. @ 143.78 mph"
+    },
+    "second_read": {
+     "CHASSIS / Weight: Tank empty": "513 lb.",
+     "Weight: Tank full": "545 lb.",
+     "Fuel capacity": "5.3 gal.",
+     "Load capacity (tank full)": "392 lb.",
+     "PERFORMANCE / 1/4 mi.": "10.04 sec. @ 143.78 mph",
+     "HORSEPOWER/TORQUE chart (CORRECTED REAR-WHEEL HORSEPOWER) peak": "156.6 @ 9500 RPM",
+     "HORSEPOWER/TORQUE chart (TORQUE IN POUNDS-FEET) peak": "90.3 @ 7500 RPM"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.04 sec. @ 143.78 mph",
+   "row_after": {
+    "year": 2000,
+    "et": 10.04,
+    "trap_kmh": 231.4,
+    "source": "Cycle World 6/00 (ZX-12R road test)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 247.2,
+    "wheel_power_hp": 156.6
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "VMAX 1200",
+   "year": 1985,
+   "row_before": {
+    "year": 1985,
+    "et": 10.89,
+    "trap_kmh": 207.2,
+    "source": "Cycle World 1985"
+   },
+   "issue": "19850501",
+   "issue_label": "May 1985",
+   "article": "Yamaha V-Max (Cycle World Test)",
+   "url": "https://magazine.cycleworld.com/article/19850501037",
+   "spread": 25,
+   "printed": {
+    "first_read": {
+     "Weight: Tank empty": "599.0 lb.",
+     "Weight: Tank full": "624.0 lb.",
+     "Weight distribution front/rear, percent: Tank empty": "45.7/54.3",
+     "Weight distribution front/rear, percent: Tank full": "44.7/55.3",
+     "Fuel capacity": "4.2 gal.",
+     "Load capacity (tank full)": "476 lb.",
+     "Claimed torque": "86.8 ft./lb. @ 7500 rpm",
+     "1/4 mi.": "10.89 sec. @ 128.75 mph"
+    },
+    "second_read": {
+     "Weight: Tank empty": "599.0 lb.",
+     "Weight: Tank full": "624.0 lb.",
+     "Weight distribution, front/rear, percent: Tank empty": "45.7/54.3",
+     "Weight distribution, front/rear, percent: Tank full": "44.7/55.3",
+     "Fuel capacity": "4.2 gal.",
+     "Load capacity (tank full)": "476 lb.",
+     "Claimed torque": "86.8 ft./lb. @ 7500 rpm",
+     "Time to distance: 1/4 mi.": "10.89 sec. @ 128.75 mph"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.89 sec. @ 128.75 mph",
+   "row_after": {
+    "year": 1985,
+    "et": 10.89,
+    "trap_kmh": 207.2,
+    "source": "Cycle World 5/85 (V-Max road test)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 283.0
+   },
+   "note": "No dyno figure."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZRX1200R",
+   "year": 2001,
+   "row_before": {
+    "year": 2001,
+    "et": 10.85,
+    "trap_kmh": 202.3,
+    "source": "Cycle World 2001"
+   },
+   "issue": "20010601",
+   "issue_label": "June 2001",
+   "article": "Live Nude Bikes (Special Section: 4x4 Comparisons, Steve Anderson) - Ducati Monster S4, Kawasaki ZRX1200R, Suzuki Bandit 1200S, Yamaha FZ1",
+   "url": "https://magazine.cycleworld.com/article/20010601040",
+   "spread": 21,
+   "printed": {
+    "first_read": {
+     "Dry weight": "514 lb.",
+     "1/4 mile": "10.85 sec. @ 125.72 mph",
+     "Horsepower": "113.4 bhp @ 8230 rpm",
+     "Torque": "81.4 ft.-lbs. @ 6750 rpm"
+    },
+    "second_read": {
+     "Dry weight": "514 lb.",
+     "1/4 mile": "10.85 sec. @ 125.72 mph",
+     "Horsepower": "113.4 bhp @ 8230 rpm",
+     "Torque": "81.4 ft.-lbs. @ 6750 rpm"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.85 sec. @ 125.72 mph",
+   "row_after": {
+    "year": 2001,
+    "et": 10.85,
+    "trap_kmh": 202.3,
+    "source": "Cycle World 6/01 (ZRX1200R road test)"
+   },
+   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used."
+  }
+ ],
+ "not_found": {
+  "about": "Rows naming Cycle World whose test was not found in the print archive (likely web-only tests); left as they were.",
+  "rows": [
+   {
+    "manufacturer": "Kawasaki",
+    "model": "Ninja H2 SX",
+    "year": 2018,
+    "source": "Cycle World 2018 (timing-strip, Best Open-Class Streetbike)"
+   },
+   {
+    "manufacturer": "Kawasaki",
+    "model": "Z H2",
+    "year": 2020,
+    "source": "Cycle World 2020"
+   },
+   {
+    "manufacturer": "Kawasaki",
+    "model": "Ninja ZX-10R",
+    "year": 2021,
+    "source": "Cycle World 2021"
+   },
+   {
+    "manufacturer": "Honda",
+    "model": "CBR1000RR-R",
+    "year": 2020,
+    "source": "Cycle World 2020"
+   },
+   {
+    "manufacturer": "Ducati",
+    "model": "Panigale V4",
+    "year": 2018,
+    "source": "Cycle World 2018"
+   },
+   {
+    "manufacturer": "Ducati",
+    "model": "Panigale V4R",
+    "year": 2019,
+    "source": "Cycle World 2019"
+   },
+   {
+    "manufacturer": "Ducati",
+    "model": "Streetfighter V4",
+    "year": 2020,
+    "source": "Cycle World 2020"
+   },
+   {
+    "manufacturer": "Yamaha",
+    "model": "MT-09",
+    "year": 2021,
+    "source": "Cycle World 2021 (timing-strip)"
+   },
+   {
+    "manufacturer": "KTM",
+    "model": "1290 Super Duke R",
+    "year": 2022,
+    "source": "Cycle World 2022"
+   },
+   {
+    "manufacturer": "MV Agusta",
+    "model": "Brutale 1000 RR",
+    "year": 2019,
+    "source": "Cycle World 2019"
+   },
+   {
+    "manufacturer": "MV Agusta",
+    "model": "F3 RR",
+    "year": 2024,
+    "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)"
+   }
+  ]
+ }
+}

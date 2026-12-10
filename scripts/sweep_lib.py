@@ -139,7 +139,10 @@ def build_bench_map(benchmarks) -> dict:
 # 2025 (1250 engine vs the 2015 1133), Rocket 3 Storm R 2024 (182 PS vs the
 # 167 PS 2020 R), GSX-R 600 / GSX-R 750 L1 2011+ (new generation vs the K6 /
 # K8 tests), Speed Triple 1050 2011-15 (new frame vs the 2005 test).
-SAME_PLATFORM_FALLBACKS: dict[tuple[str, str], frozenset] = {
+#: Keys are ``(manufacturer, model)`` (model lower-case, year suffix
+#: stripped) or, where a model name covers several updates, ``(manufacturer,
+#: model, year_from)`` naming one catalog entry; the three-part key wins.
+SAME_PLATFORM_FALLBACKS: dict[tuple, frozenset] = {
     # Same R155 VVA engine + Deltabox frame as the 2019 Indonesian MT-15.
     ("yamaha", "mt-15 v2"): frozenset({("mt-15", 2019)}),
     # 2019 launch bike == the 2020-24 entry (BS4 -> BS6 retune, 47 hp both).
@@ -172,6 +175,11 @@ SAME_PLATFORM_FALLBACKS: dict[tuple[str, str], frozenset] = {
     ("honda", "cbr650r e-clutch"): frozenset({("cbr650r", 2019)}),
     # Assen = Brutale 1000 RR special edition (same 998 cc I4, same frame).
     ("mv agusta", "brutale 1000 rr assen"): frozenset({("brutale 1000 rr", 2019)}),
+    # Cycle World tested a 2017 Z900 (7/17). The 2020 entry is the same
+    # 948 cc engine and frame with a TFT dash and electronics (125 hp both
+    # years); the 2025 update (ride-by-wire, revised engine tune) does not
+    # borrow it, hence the year_from key.
+    ("kawasaki", "z900", 2020): frozenset({("z900", 2017)}),
 }
 
 
@@ -252,9 +260,10 @@ def bind_benchmark_for_record(
     mod_lo = (model or "").lower()
     yf = year_from or 0
     yt = year_to or yf
+    _stripped = _strip_year_suffix(model)
     allowed = SAME_PLATFORM_FALLBACKS.get(
-        (m_lo, _strip_year_suffix(model)), frozenset()
-    )
+        (m_lo, _stripped, yf)
+    ) or SAME_PLATFORM_FALLBACKS.get((m_lo, _stripped), frozenset())
 
     best_match = None
     best_score = -1

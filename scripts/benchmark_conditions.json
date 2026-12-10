@@ -983,7 +983,17 @@
    "model": "VMAX 1700",
    "year": 2009,
    "profile": "cycle-world-high-desert",
-   "test": "Cycle World 12/08"
+   "test": "Cycle World 12/08",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20081201",
+    "weight": "full",
+    "note": "Trap printed in the panel (the row had none)."
+   },
+   "set": {
+    "bike_wet_mass_kg": 318.0,
+    "wheel_power_hp": 174.3
+   }
   },
   {
    "manufacturer": "Honda",
@@ -1310,6 +1320,336 @@
    },
    "set": {
     "bike_wet_mass_kg": 286.2
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-14R",
+   "year": 2012,
+   "profile": null,
+   "test": "Cycle World 3/12",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20120301",
+    "weight": "full"
+   },
+   "set": {
+    "bike_wet_mass_kg": 264.0,
+    "wheel_power_hp": 191.7
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2017,
+   "profile": null,
+   "test": "Cycle World 11/17",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20171101",
+    "weight": "dry_plus_tank",
+    "note": "The test bike was the GSX-R1000R (quickshifter, launch control, same engine); the row said 9.95 s @ 240 km/h, which is not this test."
+   },
+   "set": {
+    "bike_wet_mass_kg": 205.0,
+    "wheel_power_hp": 157.2
+   }
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "S 1000 RR",
+   "year": 2019,
+   "profile": null,
+   "test": "Cycle World 9/19",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20190901",
+    "weight": "dry_plus_tank",
+    "note": "'Dry Weight' is the bike 'on an empty tank' (prose)."
+   },
+   "set": {
+    "bike_wet_mass_kg": 199.2,
+    "wheel_power_hp": 182.7
+   }
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "M1000RR",
+   "year": 2021,
+   "profile": null,
+   "test": "Cycle World 3/22",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20220301",
+    "weight": "full",
+    "note": "Dyno power not used: Cycle World's 161.3 hp here disagrees with its own 179.2 hp for the same model weeks later (Issue 4 2022 comparison, 10.54 s @ 150.10 mph)."
+   },
+   "set": {
+    "bike_wet_mass_kg": 196.9
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2015,
+   "profile": null,
+   "test": "Cycle World 7/15",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20150701",
+    "weight": "dry_plus_tank",
+    "note": "414 lb is the comparison chart's 'DRY WEIGHT' and the spec page's 'WEIGHT: TANK EMPTY' (both reads); the 4.5 gal. tank (the catalog's 17 L) is added. The spec page's 'TANK FULL 442 lb.' (second read only) agrees."
+   },
+   "set": {
+    "bike_wet_mass_kg": 200.4,
+    "wheel_power_hp": 167.4
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "MT-10",
+   "year": 2016,
+   "profile": null,
+   "test": "Cycle World 1/17",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20170101",
+    "weight": "full"
+   },
+   "set": {
+    "bike_wet_mass_kg": 212.3,
+    "wheel_power_hp": 130.1
+   }
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RSV4 Factory",
+   "year": 2021,
+   "profile": null,
+   "test": "Cycle World 4/22",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20220404",
+    "weight": "full"
+   },
+   "set": {
+    "bike_wet_mass_kg": 210.9,
+    "wheel_power_hp": 189.7
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "RD350",
+   "year": 1973,
+   "profile": null,
+   "test": "Cycle World 2/73",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "19730201",
+    "weight": "half_tank",
+    "note": "Spec page: 'Curb weight (w/half-tank fuel), lb. 344', 'Test weight (fuel and rider), lb. 475'; test conditions altitude 50 ft, 66 F, 29.70 in. Hg."
+   },
+   "set": {
+    "bike_wet_mass_kg": 160.5,
+    "rider_mass_kg": 59.4,
+    "fuel_fraction": 0.5,
+    "altitude_m": 15.2,
+    "ambient_temp_c": 18.9,
+    "barometric_pressure_hpa": 1005.8
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, February 1973, 'Cycle World Road Test: Yamaha RD350' (specifications page)",
+     "url": "https://magazine.cycleworld.com/article/19730201046",
+     "quotes": [
+      "Curb weight (w/half-tank fuel), lb. 344",
+      "Test weight (fuel and rider), lb. 475",
+      "Air temperature, degrees F 66",
+      "Barometric pressure, in. hg. 29.70",
+      "Altitude above mean sea level, ft. 50"
+     ],
+     "reads": 2
+    }
+   ],
+   "note": "Rider in gear = test weight minus curb weight (475 - 344 lb); the bike carries half a tank. Humidity (71 %) and wind (4-6 mph, direction drawn only) are printed but not set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Z900",
+   "year": 2017,
+   "profile": null,
+   "test": "Cycle World 7/17",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20170701",
+    "weight": "dry_plus_tank",
+    "note": "The test bike is a 2017 Z900; the row's 198 km/h was the FZ-09's trap from the same table."
+   },
+   "set": {
+    "bike_wet_mass_kg": 211.7,
+    "wheel_power_hp": 111.8
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Katana",
+   "year": 2020,
+   "profile": null,
+   "test": "Cycle World 3/20",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20200301",
+    "weight": "full",
+    "note": "Prose: '475 pounds fully fueled' (panel 'Dry Weight 456 LB.', 3.2 gal.)."
+   },
+   "set": {
+    "bike_wet_mass_kg": 215.5,
+    "wheel_power_hp": 139.6
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CB1100",
+   "year": 2013,
+   "profile": null,
+   "test": "Cycle World 7/13",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20130701",
+    "weight": "full"
+   },
+   "set": {
+    "bike_wet_mass_kg": 245.8,
+    "wheel_power_hp": 82.5
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZX-9R Ninja",
+   "year": 1994,
+   "profile": null,
+   "test": "Cycle World 5/94",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "19940501",
+    "weight": "full"
+   },
+   "set": {
+    "bike_wet_mass_kg": 241.8,
+    "wheel_power_hp": 124.9
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year": 1985,
+   "profile": null,
+   "test": "Cycle World 6/85",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "19850601",
+    "weight": "full",
+    "note": "No dyno figure."
+   },
+   "set": {
+    "bike_wet_mass_kg": 205.9
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR900RR Fireblade",
+   "year": 1995,
+   "profile": null,
+   "test": "Cycle World 9/94",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "19940901",
+    "weight": "full"
+   },
+   "set": {
+    "bike_wet_mass_kg": 209.1,
+    "wheel_power_hp": 114.1
+   }
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Nightster",
+   "year": 2022,
+   "profile": null,
+   "test": "Cycle World 3/22",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20220303",
+    "weight": "full",
+    "note": "'Cycle World Measured Wet Weight', which the prose calls 'ready to ride'."
+   },
+   "set": {
+    "bike_wet_mass_kg": 218.2,
+    "wheel_power_hp": 78.5
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FJR1300",
+   "year": 2013,
+   "profile": null,
+   "test": "Cycle World 2/13",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20130201",
+    "weight": "full",
+    "note": "Trap printed in the panel (the row said none was published). 'Curb weight' is with the 6.6-gal tank 'topped up' (prose). No dyno figure."
+   },
+   "set": {
+    "bike_wet_mass_kg": 305.3
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1100XX",
+   "year": 1997,
+   "profile": null,
+   "test": "Cycle World 1/97",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "19970101",
+    "weight": "full"
+   },
+   "set": {
+    "bike_wet_mass_kg": 254.5,
+    "wheel_power_hp": 134.8
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-12R",
+   "year": 2000,
+   "profile": null,
+   "test": "Cycle World 6/00",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20000601",
+    "weight": "full"
+   },
+   "set": {
+    "bike_wet_mass_kg": 247.2,
+    "wheel_power_hp": 156.6
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "VMAX 1200",
+   "year": 1985,
+   "profile": null,
+   "test": "Cycle World 5/85",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "19850501",
+    "weight": "full",
+    "note": "No dyno figure."
+   },
+   "set": {
+    "bike_wet_mass_kg": 283.0
    }
   }
  ],
