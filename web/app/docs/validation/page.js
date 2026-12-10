@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '251 published tests (242 matched). Weighted bias +0.006s, weighted mean absolute error 0.20s, top-10 mean error ±0.012s, and where small bikes still miss.',
+  description: '251 published tests (242 matched). Weighted bias +0.011s, weighted mean absolute error 0.20s, top-10 mean error ±0.012s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '251 published tests (242 matched). Weighted bias +0.006s, weighted mean absolute error 0.20s, top-10 mean error ±0.012s, and where small bikes still miss.',
+      '251 published tests (242 matched). Weighted bias +0.011s, weighted mean absolute error 0.20s, top-10 mean error ±0.012s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -53,11 +53,11 @@ const CLUSTERS = [
   { name: 'Litre sport ≥195 hp', bias: '+0.018s', status: 'closed', note: 'N=28 · weighted |Δ| 0.133s. The tightest of the large clusters.' },
   { name: 'Cruiser 1300+', bias: '−0.024s', status: 'open', note: 'N=4 · weighted |Δ| 0.285s. Only four matches, so treat it as indicative.' },
   { name: '500–700cc twin', bias: '+0.236s', status: 'open', note: 'N=6 · weighted |Δ| 0.263s. Predicted slow. Only six matches, three of them derived estimates. The V-Strom 650 got 0.09 s slower on its manufacturer\'s gearing (December 2026), which points at its power, mass or drag figures.' },
-  { name: '200–300cc entry', bias: '−0.083s', status: 'open', note: 'N=13 · weighted |Δ| 0.333s. Three Indonesian Racelogic tests and a second CBR250R and MT-25 test were added in December 2026, and the bikes with no gearing document now take the median primary reduction of documented gearboxes of their size instead of a litre-class one.' },
+  { name: '200–300cc entry', bias: '+0.024s', status: 'open', note: 'N=13 · weighted |Δ| 0.226s, 0.08 s above its noise floor. The R25, MT-25 and ZX-25R tests are simulated with the test bike\'s own dyno power (about 0.83 of the claimed figure) since December 2026. Three Indonesian Racelogic tests and a second CBR250R and MT-25 test were added in December 2026, and the bikes with no gearing document now take the median primary reduction of documented gearboxes of their size instead of a litre-class one.' },
   { name: 'Singles 300–500cc', bias: '+0.126s', status: 'open', note: 'N=12 · weighted |Δ| 0.369s (unweighted 0.358s). Five derived estimates that contradict the measured tests are held by the benchmark review.' },
   { name: '300–500cc twin', bias: '+0.030s', status: 'open', note: 'N=8 · weighted |Δ| 0.267s. Three of the eight are aggregator rows; the Benelli 302R row gives a 120 km/h trap speed, far below what a bike of its power reaches.' },
-  { name: '150–200cc entry', bias: '−0.262s', status: 'open', note: 'N=11 · weighted |Δ| 0.540s (unweighted 0.668s). Wide spread against the instrumented Racelogic rows: two tests of the same 155 cc engine differ by 2 s, and the one article behind both MT-15 rows (1.3–1.4 s slower than the simulation) is contradicted by two other measured tests of that engine. The R15M and CBR150R, timed in one Indonesian session, now sit within 0.14 s.' },
-  { name: 'Small-cc I4 screamers', bias: '−0.167s', status: 'open', note: 'N=2 · weighted |Δ| 0.249s. Two matches. The ZX-25R test states a 60 kg rider; simulated with that rider the bike is 0.5 s quicker than the test.' },
+  { name: '150–200cc entry', bias: '−0.324s', status: 'open', note: 'N=11 · weighted |Δ| 0.560s (unweighted 0.682s). Wide spread against the instrumented Racelogic rows: two tests of the same 155 cc engine differ by 2 s, and the one article behind both MT-15 rows (1.3–1.4 s slower than the simulation) is contradicted by two other measured tests of that engine. With their testers\' dyno power and rider weight the Apache runs 0.61 s quick and the R15M 0.30 s slow, though the R15M\'s trap speed is within 2.4 km/h.' },
+  { name: 'Small-cc I4 screamers', bias: '+0.290s', status: 'open', note: 'N=2 · weighted |Δ| 0.290s. Two matches. Simulated with its tester\'s 60 kg and the 41.62 hp its test bike made on Otomotif\'s dyno, the ZX-25R lands within 1.2 km/h of the printed trap speed but 0.27 s slow on time.' },
   { name: '2-stroke vintage', bias: '+0.003s', status: 'open', note: 'N=7 · weighted |Δ| 0.255s. No longer slow on average since the bikes with no gearing document stopped using a litre-class primary reduction (December 2026; the RD400 moved from 0.51 s slow to 0.15 s quick).' },
   { name: 'Adventure 700cc+', bias: '−0.110s', status: 'open', note: 'N=10 · weighted |Δ| 0.239s. Predicted quick. Three owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and three estimates, are held by the benchmark review; a fourth timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
   { name: 'Big-bore road 1100cc+', bias: '+0.179s', status: 'open', note: 'N=9 · weighted |Δ| 0.232s. Predicted slow (B-King, Bandit 1250, CB1100). The VMAX 1200 is scored against two magazine tests that are 0.51 s apart, so the model cannot match both. Split out of “Other”.' },
@@ -99,7 +99,7 @@ export default function ValidationPage() {
           {[
             { num: '0.20s', label: 'Weighted |Δ|' },
             { num: '0.158s', label: 'Median |Δ|' },
-            { num: '+0.006s', label: 'Weighted bias (sim − real)' },
+            { num: '+0.011s', label: 'Weighted bias (sim − real)' },
             { num: '±0.012s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -110,9 +110,9 @@ export default function ValidationPage() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { num: '81', label: 'Within ±0.10s' },
-            { num: '143', label: 'Within ±0.20s' },
-            { num: '220', label: 'Within ±0.50s' },
+            { num: '83', label: 'Within ±0.10s' },
+            { num: '144', label: 'Within ±0.20s' },
+            { num: '221', label: 'Within ±0.50s' },
             { num: '235', label: 'Within ±1.00s' },
           ].map((s, i) => (
             <div key={i} className="card p-4 text-center">
@@ -260,7 +260,7 @@ export default function ValidationPage() {
           </p>
           <p>
             <strong className="text-white">Simulation conditions:</strong> Where a source says how its test was run,
-            the benchmark is simulated that way. That covers 74 tests so far. Sport Rider tested at a
+            the benchmark is simulated that way. That covers 77 tests so far. Sport Rider tested at a
             2,000 ft track until 2010 and printed its passes corrected to sea level with the NHRA altitude factors,
             so those bikes are simulated at 2,000 ft and the result is multiplied by the same factors; from 2011 it
             ran at lower tracks and printed the pass as run. Cycle World did the same from a 2,600 ft site between
@@ -268,11 +268,11 @@ export default function ValidationPage() {
             matches are simulated at that weight and that rear-wheel power instead of the catalog&apos;s. Motorcyclist
             timed its test bikes at Los Angeles County Raceway, about 2,700 ft up, and printed them corrected to
             sea-level standard conditions; its 16 tests are simulated at that altitude, corrected the same way, at the
-            magazine&apos;s scale weight. Three Indonesian tests state the tester&apos;s weight. A speed printed by a drag strip is
+            magazine&apos;s scale weight. Five Indonesian tests state the tester&apos;s weight, and six give the test bike&apos;s rear-wheel power on Otomotif&apos;s Dynojet, which is used the same way as Sport Rider&apos;s. A speed printed by a drag strip is
             the average over the last 66 ft, and the simulation is read the same way. Every other benchmark is
             simulated on one generic day: sea level (1013.25 hPa), 25 °C, 50 % humidity, no wind, a 75 kg rider and a
             full tank, the conditions the three reference bikes are pinned at. Scored on that generic day throughout,
-            the same 242 matches miss by 0.222 s instead of 0.205 s. Bikes use their stock configuration from the
+            the same 242 matches miss by 0.222 s instead of 0.201 s. Bikes use their stock configuration from the
             seeded database, with no per-bike tuning of Cd or μ.
           </p>
           <p>
