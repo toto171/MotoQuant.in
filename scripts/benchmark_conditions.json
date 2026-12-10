@@ -1,6 +1,6 @@
 {
  "about": "Test conditions that a benchmark's source states, by row of scripts/validation_sweep.BENCHMARKS. 'profiles' are conditions a publication states for its tests of a period; 'rows' name the profile a row falls under and anything its own test states. scripts/benchmark_conditions.py applies them: the bike is simulated under 'set', and the result is multiplied by 'published_correction' (the factors the publisher applied to its own run) before it is compared with the printed figure. Each entry rests on the quoted passages; 'reads' counts independent reads of the passage (2 before a value lands, except where 'role' says the passage only dates a period). A row that is not listed keeps the generic day: sea level, 25 C, 50 % humidity, no wind, a 75 kg rider in gear and a full tank. tests/test_benchmark_conditions.py checks the file.",
- "read": "2026-12-09",
+ "read": "2026-12-10",
  "set_keys": "altitude_m, ambient_temp_c, relative_humidity_pct, barometric_pressure_hpa, track_temp_c, track_surface, wind_speed_ms, wind_direction_deg, rider_mass_kg (in gear), rider_body_mass_kg (gear is added), fuel_fraction (share of a full tank), bike_wet_mass_kg (the test bike on a scale, full tank), wheel_power_hp (the test bike on the tester's dyno)",
  "profiles": {
   "sport-rider-hpcc": {
@@ -1009,7 +1009,8 @@
    "profile": null,
    "test": "Otomotifnet, 2014 test ride",
    "set": {
-    "rider_body_mass_kg": 65.0
+    "rider_body_mass_kg": 65.0,
+    "wheel_power_hp": 29.43
    },
    "evidence": [
     {
@@ -1020,6 +1021,15 @@
      ],
      "reads": 2,
      "note": "The article does not say whether the 65 kg includes riding gear; it is taken as body weight."
+    },
+    {
+     "source": "Otomotifnet, 'Test Ride Yamaha R25, Ini Hasil Lengkap Pengetesannya'",
+     "url": "https://otomotifnet.gridoto.com/read/231043249/test-ride-yamaha-r25-ini-hasil-lengkap-pengetesannya",
+     "quotes": [
+      "Setelah 18 kali run, didapat angka terbaik 29,43 dk/12.100 rpm dan torsi 19,2 Nm/10.200 rpm."
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test bike."
     }
    ]
   },
@@ -1030,7 +1040,8 @@
    "profile": null,
    "test": "Otomotifnet, 2015 test ride",
    "set": {
-    "rider_body_mass_kg": 63.0
+    "rider_body_mass_kg": 63.0,
+    "wheel_power_hp": 28.95
    },
    "evidence": [
     {
@@ -1041,6 +1052,16 @@
      ],
      "reads": 2,
      "note": "'63 km' is the article's misprint for 63 kg. Gear is not mentioned; taken as body weight."
+    },
+    {
+     "source": "Otomotifnet, 'Test Ride Yamaha MT-25, Impresi dan Data Lengkap Pengetesannya'",
+     "url": "https://otomotifnet.gridoto.com/read/231043139/test-ride-yamaha-mt-25-impresi-dan-data-lengkap-pengetesannya",
+     "quotes": [
+      "didapat angka terbaik 28,95 dk pada putaran mesin 12.200 rpm",
+      "pakai dynamometer Dynojet 250i, milik Sportisi Motorsports di Rawamangun, Jaktim"
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test bike."
     }
    ]
   },
@@ -1051,7 +1072,8 @@
    "profile": null,
    "test": "Otomotifnet, 2020 test ride",
    "set": {
-    "rider_body_mass_kg": 60.0
+    "rider_body_mass_kg": 60.0,
+    "wheel_power_hp": 41.62
    },
    "evidence": [
     {
@@ -1063,6 +1085,15 @@
      ],
      "reads": 2,
      "note": "Gear is not mentioned; taken as body weight."
+    },
+    {
+     "source": "Otomotifnet, 'Test Ride Lengkap Kawasaki Ninja ZX-25R'",
+     "url": "https://otomotifnet.gridoto.com/read/232302520/test-ride-lengkap-kawasaki-ninja-zx-25r-sensasi-mengendarai-51-ps?page=all",
+     "quotes": [
+      "Hasilnya tenaga maksimal pada mode Full 41,62 dk di 15.840 dk dengan torsi 19,24 Nm pada 14.970 rpm."
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test bike. The dyno was run in both power modes; Full is taken, since the article gives no mode for the Racelogic runs and Low cuts power to 65 %. '15.840 dk' is the article's misprint for rpm."
     }
    ]
   },
@@ -1321,6 +1352,91 @@
    "set": {
     "bike_wet_mass_kg": 286.2
    }
+  },
+  {
+   "manufacturer": "TVS",
+   "model": "Apache RTR 200 4V",
+   "year": 2016,
+   "profile": null,
+   "test": "Otomotifnet, 2016 comparison with the Pulsar 200NS",
+   "set": {
+    "rider_body_mass_kg": 57.0,
+    "wheel_power_hp": 17.55
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Komparasi TVS Apache RTR 200 4V vs Kawasaki Bajaj Pulsar 200NS: Duel Duo India' (17 March 2016)",
+     "url": "https://otomotifnet.gridoto.com/read/231124191/komparasi-tvs-apache-rtr-200-4v-kawasaki-bajaj-pulsar-200ns-duel-duo-india",
+     "quotes": [
+      "monosok berlabel KYB terlalu keras untuk rider dengan bobot 57 kg"
+     ],
+     "reads": 2,
+     "note": "The rider's weight is given in the riding impressions of both bikes; the article does not say that the same rider made the Racelogic runs, nor whether gear is included. Taken as the tester's body weight."
+    },
+    {
+     "source": "Otomotifnet, 'Komparasi TVS Apache RTR 200 4V vs Kawasaki Bajaj Pulsar 200NS: Duel Duo India' (17 March 2016)",
+     "url": "https://otomotifnet.gridoto.com/read/231124191/komparasi-tvs-apache-rtr-200-4v-kawasaki-bajaj-pulsar-200ns-duel-duo-india",
+     "quotes": [
+      "Apache 200 tenaga maksimalnya tercatat 17,55 dk @8.700 rpm dan torsi 15,58 Nm @7.000 rpm.",
+      "diukur pakai Dynojet 250i milik Sportisi Motorsport di Rawamangun, Jaktim."
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test bike."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Bajaj",
+   "model": "Pulsar NS200",
+   "year": 2012,
+   "profile": null,
+   "test": "Otomotifnet, 2016 comparison with the Apache RTR 200 4V",
+   "set": {
+    "rider_body_mass_kg": 57.0,
+    "wheel_power_hp": 19.99
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Komparasi TVS Apache RTR 200 4V vs Kawasaki Bajaj Pulsar 200NS: Duel Duo India' (17 March 2016)",
+     "url": "https://otomotifnet.gridoto.com/read/231124191/komparasi-tvs-apache-rtr-200-4v-kawasaki-bajaj-pulsar-200ns-duel-duo-india",
+     "quotes": [
+      "lebih bersahabat dengan rider berbobot 57 kg"
+     ],
+     "reads": 2,
+     "note": "The rider's weight is given in the riding impressions of both bikes; the article does not say that the same rider made the Racelogic runs, nor whether gear is included. Taken as the tester's body weight."
+    },
+    {
+     "source": "Otomotifnet, 'Komparasi TVS Apache RTR 200 4V vs Kawasaki Bajaj Pulsar 200NS: Duel Duo India' (17 March 2016)",
+     "url": "https://otomotifnet.gridoto.com/read/231124191/komparasi-tvs-apache-rtr-200-4v-kawasaki-bajaj-pulsar-200ns-duel-duo-india",
+     "quotes": [
+      "Sementara Pulsar mencapai 19,99 dk @10.000 rpm dan 15,53 Nm @8.700 rpm."
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test bike."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R15M",
+   "year": 2022,
+   "profile": null,
+   "test": "Otomotifnet, 2022 test of the R15M against the 2017 R15 (the GridOto row reprints its 402 m result)",
+   "set": {
+    "wheel_power_hp": 15.67
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Bongkar Fakta Yamaha R15M, Lebih Canggih dari R15 tapi Performa Mesin Bikin Heran' (21 May 2022)",
+     "url": "https://otomotifnet.gridoto.com/read/233290307/bongkar-fakta-yamaha-r15m-lebih-canggih-dari-r15-tapi-performa-mesin-bikin-heran?page=all",
+     "quotes": [
+      "Dari 6 kali run, didapat tenaga dan torsi maksimal di run ke-5, sebesar 15,67 dk di 10.010 rpm dan 12,32 Nm di 7.220 rpm.",
+      "0-402 m: 17,9 detik (@114,5 km/jam)"
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test bike. The same article prints the 17.9 s @ 114.5 km/h pass that GridOto repeated in 2024, so the dyno figure belongs to the timed bike. No tester weight is given."
+    }
+   ]
   },
   {
    "manufacturer": "Kawasaki",

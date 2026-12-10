@@ -10,6 +10,18 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — Indonesian tests simulated as they were run (2026-12-10)
+- Otomotif put its test bikes on a Dynojet 250i before the Racelogic runs.
+  The rear-wheel power of six of them (R25, MT-25, ZX-25R, Apache RTR 200
+  4V, Pulsar NS200, R15M) and the 57 kg tester of the Apache/NS200
+  comparison are now row conditions (`scripts/benchmark_conditions.json`,
+  each read twice). 77 tests carry stated conditions.
+- Accuracy 0.2050 -> 0.2013 s; entry 200-300 0.333 -> 0.226 s (0.08 s from
+  its floor). The printed trap speeds agree (ZX-25R 154.8 against 153.6 km/h).
+  Entry 150-200 0.540 -> 0.560 s and the small fours 0.249 -> 0.290 s are
+  recorded as allowed regressions. Write-up:
+  `reports/noise_floor_2026_12.md`, section 9.
+
 ### Changed — entry classes: new measured rows, band primaries, smaller power uplift (2026-12-10)
 - Data, each figure read twice: four trap speeds that no source printed are
   removed (Pulsar NS200 2012, Apache RTR 200 4V, MT-15, Diavel V4); three
