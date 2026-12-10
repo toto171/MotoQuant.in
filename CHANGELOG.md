@@ -22,13 +22,15 @@ wheel-dyno power change re-pins them again.
   (S 1000 RR 2015 and R1M 2015 GPS runway runs on race ECUs, 1098 2007 with
   the Termignoni kit). Z900, K1600 GT and GT650R carry the tested year; the
   2020 Z900 borrows the 2017 test through `SAME_PLATFORM_FALLBACKS`, which now
-  also takes a `(make, model, year_from)` key. 248 benchmarks, 237 matched.
+  also takes a `(make, model, year_from)` key. 251 benchmarks, 241 matched;
+  the benchmark review releases the FZ25 (2017) row as its reference set
+  changes.
 - 20 rows carry the test bike's weight (full tank, or "dry" plus the printed
   tank) and rear-wheel dyno power as conditions; the RD350 also its printed
-  weather, half tank and rider. 98 tests carry stated conditions.
-- Accuracy 0.2013 -> 0.2109 s, recorded as an allowed regression: the old
+  weather, half tank and rider. 100 tests carry stated conditions.
+- Accuracy 0.2003 -> 0.2103 s, recorded as an allowed regression: the old
   rows were rounded figures that sat closer to the sim than the tests. Trap
-  error 4.16 -> 4.06 km/h. Litre sport 195 hp+ 0.133 -> 0.204 s. The
+  error 4.20 -> 4.10 km/h. Litre sport 195 hp+ 0.133 -> 0.204 s. The
   2019-2022 tests run 0.3-0.57 s slower than the sim with the trap close.
   The Nightster post carries a correction. Write-up:
   `reports/cycle_world_tests_2026_12.md`.

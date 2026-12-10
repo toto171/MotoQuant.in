@@ -75,8 +75,10 @@ conditions: 50 ft, 66 F, 29.70 inHg, a half tank, and the rider (test weight
 
 ## Result
 
-Headline 0.2013 → 0.2109 s over 237 matches (was 242), bias +0.0107 →
-+0.0025 s. Trap error 4.16 → 4.06 km/h. Recorded as an allowed regression: the
+Headline 0.2003 → 0.2103 s over 241 matches (was 245), bias +0.0086 →
++0.0011 s. Trap error 4.20 → 4.10 km/h. The automated benchmark review
+releases one held row (FZ25 2017, which sat just past the cut) because its
+reference set changes; entry 200-300 goes 0.226 → 0.237 s over 14 rows. Recorded as an allowed regression: the
 old rows were rounded figures that sat closer to the sim than the tests did.
 
 | Class | Before | After |
@@ -87,6 +89,8 @@ old rows were rounded figures that sat closer to the sim than the tests did.
 | Two-stroke | 0.255 | 0.294 |
 | Sport 600-1000 | 0.159 (75) | 0.159 (75) |
 | Cruiser 1300+ | 0.285 (4) | 0.275 (3) |
+| Big-bore road 1100+ | 0.232 | 0.228 |
+| Touring | 0.203 | 0.216 |
 
 Residuals of the corrected rows (sim minus print, stated conditions):
 

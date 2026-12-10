@@ -20,7 +20,7 @@ export const metadata = {
   alternates: { canonical: 'https://motoquant.in/blog/how-the-motoquant-physics-engine-works' },
   openGraph: {
     title: 'How the MotoQuant physics engine works',
-    description: '15 sub-models and RK4 integration at 1ms, validated against 254 published drag-strip benchmarks (November 2026 sweep), with reference baselines held to 4 decimals.',
+    description: '15 sub-models and RK4 integration at 1ms, validated against 251 published drag-strip benchmarks (November 2026 sweep), with reference baselines held to 4 decimals.',
     url: 'https://motoquant.in/blog/how-the-motoquant-physics-engine-works',
     type: 'article',
     publishedTime: '2026-04-27T00:00:00Z',
@@ -143,7 +143,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'We maintain a list of 254 published drag-strip benchmarks (245 matched to a catalog bike), sourced from Cycle World, Sport Rider, MCN, Motorcycle Consumer News, MotorcycleDaily, MotoStatz, FastestLaps, and Indian Autos Mag where the magazine published the actual instrumented timeslip. For each benchmark, we run the simulator at the test-day environmental conditions and compare predicted ET against measured ET. Each source is weighted by quality (instrumented timeslip 1.0, magazine 0.7, aggregator 0.5, derived 0.1) and the delta gets bucketed by class on a cylinder-aware 16-cluster taxonomy (litre-sport-195+, litre-sport-600-1000, sport-twin-600-1300, singles-300-500, entry-150-200, two-stroke, etc.) so we can see where the physics holds and where it has systematic bias.',
+    text: 'We maintain a list of 251 published drag-strip benchmarks (241 matched to a catalog bike), sourced from Cycle World, Sport Rider, MCN, Motorcycle Consumer News, MotorcycleDaily, MotoStatz, FastestLaps, and Indian Autos Mag where the magazine published the actual instrumented timeslip. For each benchmark, we run the simulator at the test-day environmental conditions and compare predicted ET against measured ET. Each source is weighted by quality (instrumented timeslip 1.0, magazine 0.7, aggregator 0.5, derived 0.1) and the delta gets bucketed by class on a cylinder-aware 16-cluster taxonomy (litre-sport-195+, litre-sport-600-1000, sport-twin-600-1300, singles-300-500, entry-150-200, two-stroke, etc.) so we can see where the physics holds and where it has systematic bias.',
   },
   {
     type: 'p',
@@ -151,7 +151,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Current state across 245 matched benchmarks (10 December 2026 sweep, each benchmark simulated under the test conditions its source states, and a bike timed by two magazines scored against the mean of their tests): the overall source-quality-weighted mean absolute error is 0.20 seconds, and the weighted bias is small (+0.009 s). Across the ten cleanest validated runs the mean absolute error is ±0.012 s, and 146 of the 245 benchmarks fall within ±0.20 s. The litre sport classes are the tightest: 0.159 s weighted |Δ| for 600–1000 cc fours and triples, 0.135 s for 195 hp and up. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
+    text: 'Current state across 241 matched benchmarks (10 December 2026 sweep, each benchmark simulated under the test conditions its source states, and a bike timed by two magazines scored against the mean of their tests): the overall source-quality-weighted mean absolute error is 0.21 seconds, and the weighted bias is small (+0.001 s). Across the ten cleanest validated runs the mean absolute error is ±0.014 s, and 133 of the 241 benchmarks fall within ±0.20 s. The sport classes are the tightest: 0.136 s weighted |Δ| for sport twins, 0.159 s for 600–1000 cc fours and triples. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
   },
   {
     type: 'h2',
@@ -295,7 +295,7 @@ export default function Page() {
               ))}
             </div>
             <p className="text-white/60 text-xs mt-4">
-              The bias, mean absolute error and within-tolerance figures in this post come from the 10 December 2026 sweep against 254 published benchmarks (245 matched).
+              The bias, mean absolute error and within-tolerance figures in this post come from the 10 December 2026 sweep against 251 published benchmarks (241 matched).
             </p>
           </div>
         </footer>
