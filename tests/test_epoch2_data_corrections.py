@@ -169,8 +169,10 @@ def test_corrected_specs_validate_clean():
 
 def test_rd350_row_is_cycle_worlds_published_figure():
     _, _, _, et, trap, src = _row("Yamaha", "RD350", 1973)
-    assert (et, trap) == (14.30, 144.5)
-    assert "RD Days" in src
+    # the February 1973 road test's spec page (read twice, 2026-12-10;
+    # scripts/cycle_world_tests.json), the figure "RD Days" (7/93) repeats
+    assert (et, trap) == (14.30, 144.6)
+    assert "2/73" in src
     assert SL.source_quality(src) == (0.7, "magazine")
     assert SL.timing_convention_meta(src) == (SL.TIMING_ROLLOUT_1FT, "na_magazine")
 

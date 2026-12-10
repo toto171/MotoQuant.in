@@ -7,7 +7,7 @@ import StructuredData, { SITE_URL, OG_IMAGE } from '../StructuredData';
 const TITLE =
   'Whitepaper: the physics behind MotoQuant';
 const DESCRIPTION =
-  'How the MotoQuant quarter-mile simulator works: 15 sub-models, RK4 integration at 1 ms, and validation against 251 published tests weighted by source quality.';
+  'How the MotoQuant quarter-mile simulator works: 15 sub-models, RK4 integration at 1 ms, and validation against 248 published tests weighted by source quality.';
 
 export const metadata = {
   title: { absolute: TITLE }, // already names MotoQuant: no suffix

@@ -701,7 +701,7 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         2017,
         10.95,
         201.3,
-        "Cycle World 7/17 (2017 Z900, middleweight naked comparison)",
+        "Cycle World 7/17 (2017 Z900, middleweight naked comparison, timing-strip)",
     ),
     # Yamaha MT-07 (689cc CP2 parallel-twin, naked) — Motorcycle Consumer
     # News stock instrumented test, 12.13s @ 173.33 km/h (107.70 mph). MCN
@@ -785,7 +785,7 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         2014,
         10.38,
         209.0,
-        "Cycle World 8/14 (Z1000 road test)",
+        "Cycle World 8/14 (Z1000 road test, timing-strip)",
     ),
     # Aprilia RS 660 (659 cc parallel-twin sport, 2021-2026) — MotoStatz
     # Dragy instrumented: 11.24s @ 124 mph (~200 km/h). Cross-checked
@@ -879,7 +879,7 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         2014,
         11.05,
         193.6,
-        "Cycle World 12/14 (retro comparison)",
+        "Cycle World 12/14 (timing-strip, retro comparison)",
     ),
     # ── 2026-05-25 benchmark-import agent (second pass) ───────────────────────
     # Four high-confidence instrumented adds, all sourced from the Cycle World /
@@ -1395,7 +1395,7 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         2002,
         10.32,
         222.3,
-        "Cycle World 6/02 (road test, California Speedway)",
+        "Cycle World 6/02 (timing-strip, California Speedway)",
     ),
     # Ducati Monster 1200 (1198 cc 90° L-twin Testastretta naked, 2014-2021
     # M9 chassis) — MotoStatz Dragy instrumented test (article published at
@@ -1883,7 +1883,7 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         2020,
         10.86,
         214.5,
-        "Cycle World Issue 2 2020 (Katana road test)",
+        "Cycle World Issue 2 2020 (Katana road test, instrumented)",
     ),
     # ── 2026-05-31 benchmark-import agent pass 3 ──────────────────────────────
     # Five new instrumented adds, all from the Cycle World / Sport Rider

@@ -756,7 +756,7 @@
     "year": 2017,
     "et": 10.95,
     "trap_kmh": 201.3,
-    "source": "Cycle World 7/17 (2017 Z900, middleweight naked comparison)"
+    "source": "Cycle World 7/17 (2017 Z900, middleweight naked comparison, timing-strip)"
    },
    "weight_basis": "dry_plus_tank",
    "set": {
@@ -801,7 +801,7 @@
     "year": 2014,
     "et": 10.38,
     "trap_kmh": 209.0,
-    "source": "Cycle World 8/14 (Z1000 road test)"
+    "source": "Cycle World 8/14 (Z1000 road test, timing-strip)"
    },
    "note": "The panel prints 129.88 mph; the prose's '127.5 mph' is the panel's horsepower figure. 'Dry weight' with no fuel capacity printed: weight not used."
   },
@@ -841,7 +841,7 @@
     "year": 2014,
     "et": 11.05,
     "trap_kmh": 193.6,
-    "source": "Cycle World 12/14 (retro comparison)"
+    "source": "Cycle World 12/14 (timing-strip, retro comparison)"
    },
    "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used."
   },
@@ -881,7 +881,7 @@
     "year": 2002,
     "et": 10.32,
     "trap_kmh": 222.3,
-    "source": "Cycle World 6/02 (road test, California Speedway)"
+    "source": "Cycle World 6/02 (timing-strip, California Speedway)"
    },
    "note": "Trap printed in the panel (the row had none). 'Dry weight' with no fuel capacity printed: weight not used."
   },
@@ -923,7 +923,7 @@
     "year": 2020,
     "et": 10.86,
     "trap_kmh": 214.5,
-    "source": "Cycle World Issue 2 2020 (Katana road test)"
+    "source": "Cycle World Issue 2 2020 (Katana road test, instrumented)"
    },
    "weight_basis": "full",
    "set": {

@@ -307,6 +307,14 @@ def test_cycle_world_measured_bikes_are_the_printed_test():
             continue
         after = t["row_after"]
         assert bench[key][3:] == (after["et"], after["trap_kmh"], after["source"]), t
+        # a corrected label keeps the source quality and timing basis
+        old = t["row_before"]["source"]
+        for fn in (
+            sweep_lib.source_quality,
+            sweep_lib.timing_convention_meta,
+            sweep_lib.trap_convention,
+        ):
+            assert fn(after["source"]) == fn(old), (t["model"], fn.__name__)
 
 
 def test_a_measured_weight_is_what_the_sim_carries():

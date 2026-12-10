@@ -10,6 +10,29 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — Cycle World rows are the printed tests (2026-12-10)
+- 34 Cycle World road tests read twice from the magazine archive, the second
+  read blind (`scripts/cycle_world_tests.json`). The bare "Cycle World YYYY"
+  rows from 2015-2022 were not the printed tests: GSX-R1000 2017 9.95 -> 10.44 s
+  (the test bike was the 1000R), S 1000 RR 2019 9.85 -> 10.35, M 1000 RR
+  9.80 -> 10.43, RSV4 Factory 10.05 -> 10.43, MT-10 10.35 -> 10.77, R1 2015
+  10.10 -> 9.83, Nightster 11.99 -> 12.52 s. Three missing traps added (VMAX
+  1700, CBR954RR, FJR1300) and five traps corrected (Z900 was the FZ-09's,
+  Z1000's came from the horsepower line). Three rows of modified bikes removed
+  (S 1000 RR 2015 and R1M 2015 GPS runway runs on race ECUs, 1098 2007 with
+  the Termignoni kit). Z900, K1600 GT and GT650R carry the tested year; the
+  2020 Z900 borrows the 2017 test through `SAME_PLATFORM_FALLBACKS`, which now
+  also takes a `(make, model, year_from)` key. 248 benchmarks, 237 matched.
+- 20 rows carry the test bike's weight (full tank, or "dry" plus the printed
+  tank) and rear-wheel dyno power as conditions; the RD350 also its printed
+  weather, half tank and rider. 98 tests carry stated conditions.
+- Accuracy 0.2013 -> 0.2109 s, recorded as an allowed regression: the old
+  rows were rounded figures that sat closer to the sim than the tests. Trap
+  error 4.16 -> 4.06 km/h. Litre sport 195 hp+ 0.133 -> 0.204 s. The
+  2019-2022 tests run 0.3-0.57 s slower than the sim with the trap close.
+  The Nightster post carries a correction. Write-up:
+  `reports/cycle_world_tests_2026_12.md`.
+
 ### Changed — Indonesian tests simulated as they were run (2026-12-10)
 - Otomotif put its test bikes on a Dynojet 250i before the Racelogic runs.
   The rear-wheel power of six of them (R25, MT-25, ZX-25R, Apache RTR 200
