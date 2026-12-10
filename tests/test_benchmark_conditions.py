@@ -304,7 +304,8 @@ def swept():
     conditions, and a row whose source states nothing."""
     picks = [
         ("Suzuki", "GSX-R 1000", 2007),  # Sport Rider 7/07: 2,000 ft, corrected
-        ("Kawasaki", "Ninja ZX-25R (Indonesia)", 2020),  # Otomotifnet: 60 kg tester
+        # Otomotifnet: 60 kg tester, 41.62 hp on the tester's dyno
+        ("Kawasaki", "Ninja ZX-25R (Indonesia)", 2020),
     ]
     rows = [pws.sweep_bike(i, _spec(*p)) for i, p in enumerate(picks)]
     # one bike whose row states nothing: the first bound bike without a tag
@@ -346,14 +347,27 @@ def test_a_measured_test_bike_replaces_the_catalogs(swept):
     full = pws.scored_deltas(swept)[0]
     assert day["delta_s"] == pytest.approx(rec["sim_et_test_day"] - 9.741)
     assert full["delta_s"] == pytest.approx(rec["sim_et_conditions"] - 9.741)
-    # a row that only states its rider has no second stated run
-    assert "sim_et_test_day" not in swept[1]
+    # the Indonesian row states its test bike's dyno power too (2026-12-10),
+    # so it also gets the stated day with the catalog's bike
+    assert "sim_et_test_day" in swept[1]
+    assert swept[1]["sim_et_conditions"] != swept[1]["sim_et_test_day"]
 
 
 def test_a_lighter_stated_rider_is_quicker(swept):
     rec = swept[1]
     assert rec["conditions"] == "row"
-    assert rec["sim_et_conditions"] < rec["sim_et_first_motion"] - 0.03
+    # the stated day with the catalog's bike carries only the 60 kg tester
+    assert rec["sim_et_test_day"] < rec["sim_et_first_motion"] - 0.03
+
+
+def test_a_tester_dyno_below_the_catalog_slows_the_run(swept):
+    """Otomotif's Dynojet read the ZX-25R at 41.62 hp, below the sim's own
+    wheel power for the catalog bike, so the measured bike is slower than the
+    catalog bike on the same day."""
+    rec = swept[1]
+    cond = bc.conditions_for("Kawasaki", "Ninja ZX-25R", 2020)
+    assert cond.settings["wheel_power_hp"] == 41.62
+    assert rec["sim_et_conditions"] > rec["sim_et_test_day"] + 0.1
 
 
 def test_a_row_without_stated_conditions_gets_no_second_run(swept):

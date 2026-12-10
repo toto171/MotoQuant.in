@@ -273,3 +273,48 @@ the review, because its reference fit moved; at weight 0.1 they cost about 0.002
 entry 150-200. A third measured MT-15 or R15 test would settle it. After
 that, the Bajaj cassettes and the Racelogic testers' weights matter most:
 Otomotif states 60-65 kg testers on some tests, against the 75 kg default.
+
+## 9. The Indonesian tests as they were run (10 December, second pass)
+
+Otomotif ran its Racelogic tests on bikes it had also put on a Dynojet 250i
+at Sportisi Motorsport (Rawamangun, East Jakarta), and several articles state
+the tester's weight. Read twice and added to `scripts/benchmark_conditions.json`
+as row conditions, used the same way as Sport Rider's measured bikes:
+
+| Row | Tester | Rear-wheel power on the test bike | Claimed power |
+|---|---|---|---|
+| Yamaha R25 (2014 test) | 65 kg (already) | 29.43 hp @ 12,100 | 35.5 |
+| Yamaha MT-25 (2015 test) | 63 kg (already) | 28.95 hp @ 12,200 | 35.6 |
+| Kawasaki ZX-25R (2020 test) | 60 kg (already) | 41.62 hp @ 15,840, Full mode | 49.5 |
+| TVS Apache RTR 200 4V (2016 comparison) | 57 kg | 17.55 hp @ 8,700 | 20.2 |
+| Bajaj Pulsar NS200 (2016 comparison) | 57 kg | 19.99 hp @ 10,000 | 23.5 |
+| Yamaha R15M (2022 test, reprinted by GridOto) | not stated | 15.67 hp @ 10,010 | 18.4 |
+
+The 57 kg is given in both bikes' riding impressions. The article does not
+say that the same rider made the timed runs. The ZX-25R was put on the dyno
+in both power modes. Full mode is taken, because Low cuts power to 65 % and
+the article names no mode for the runs. Left out: the Duke 250 test has no
+dyno run. The CBR250RR was put on the dyno in three riding modes, and its
+quarter-mile article names none. The All New CBR250R prints 23.33 hp without
+naming a dyno.
+
+The Sportisi readings sit at 0.82-0.87 of the claimed figure, close to
+Sport Rider's median of 0.865. The sim's own wheel power on a synthetic curve
+is about 0.91 of the claim, so five of these bikes now run with 6-11 % less
+power. The Apache runs with 13 % more, because its catalog wheel curve, from
+another dyno, read 15.5 hp.
+
+**Result.** 0.2050 -> 0.2013 s. Entry 200-300 goes from 0.333 to 0.226 s,
+0.08 s above its floor: the R25 moves from 0.62 to 0.04 s quick and the
+MT-25 from 0.40 to 0.07 s quick. The two printed trap speeds now agree:
+ZX-25R 160.7 -> 154.8 km/h against 153.6, and R15M 119.6 -> 116.9 against
+114.5. On time, though, those two bikes now run 0.27 and 0.30 s slow, and
+the Apache swings from 0.48 s slow to 0.61 s quick. Entry 150-200 goes 0.540 ->
+0.560 s and the two small fours 0.249 -> 0.290 s. Both are recorded as
+allowed regressions, because these are stated conditions, not a model
+change.
+
+What it suggests: with power and rider matched, the small bikes that now run
+slow on time but right on trap speed (ZX-25R, R15M) point at the launch on a
+first-motion Racelogic run. The MT-15 article and the Apache remain the
+largest entry-150-200 misses.

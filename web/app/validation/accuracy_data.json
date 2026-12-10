@@ -6,18 +6,18 @@
   "Hayabusa": 10.1133
  },
  "n_matched": 242,
- "n_stated_conditions": 74,
+ "n_stated_conditions": 77,
  "overall": {
   "n": 242,
-  "w_mean_abs": 0.205,
-  "w_bias": 0.0059,
-  "raw_mean_abs": 0.2288
+  "w_mean_abs": 0.2013,
+  "w_bias": 0.0107,
+  "raw_mean_abs": 0.2259
  },
  "distribution": {
-  "within_0_05": 35,
-  "within_0_10": 81,
-  "within_0_20": 143,
-  "within_0_50": 220,
+  "within_0_05": 36,
+  "within_0_10": 83,
+  "within_0_20": 144,
+  "within_0_50": 221,
   "within_1_00": 235
  },
  "clusters": {
@@ -44,9 +44,9 @@
   },
   "entry-200-300": {
    "n": 13,
-   "w_mean_abs": 0.3327,
-   "w_bias": -0.0833,
-   "raw_mean_abs": 0.3996,
+   "w_mean_abs": 0.2256,
+   "w_bias": 0.0238,
+   "raw_mean_abs": 0.3296,
    "label": "Entry (200-300cc)"
   },
   "single-300-500": {
@@ -58,9 +58,9 @@
   },
   "entry-150-200": {
    "n": 11,
-   "w_mean_abs": 0.5399,
-   "w_bias": -0.2623,
-   "raw_mean_abs": 0.6676,
+   "w_mean_abs": 0.5597,
+   "w_bias": -0.3243,
+   "raw_mean_abs": 0.6825,
    "label": "Entry (150-200cc)"
   },
   "adventure": {
@@ -121,9 +121,9 @@
   },
   "small-i4-screamer": {
    "n": 2,
-   "w_mean_abs": 0.2489,
-   "w_bias": -0.1669,
-   "raw_mean_abs": 0.3396,
+   "w_mean_abs": 0.2897,
+   "w_bias": 0.2897,
+   "raw_mean_abs": 0.3621,
    "label": "Small-cc I4 screamers"
   },
   "commuter-sub150": {
@@ -801,6 +801,27 @@
   },
   {
    "make": "Yamaha",
+   "model": "YZF-R25 (Indonesia)",
+   "year": 2014,
+   "disp_cc": 249.0,
+   "real_et": 15.5,
+   "sim_et": 15.4554,
+   "delta": -0.0446,
+   "abs_delta": 0.0446,
+   "real_trap": 0.0,
+   "sim_trap": 141.8,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.5s; no trap published)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 14.9697,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Yamaha",
    "model": "MT-09",
    "year": 2021,
    "disp_cc": 889,
@@ -1336,6 +1357,44 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "MT-25",
+   "year": 2014,
+   "disp_cc": 249,
+   "real_et": 15.4,
+   "sim_et": 15.3338,
+   "delta": -0.0662,
+   "abs_delta": 0.0662,
+   "real_trap": 0.0,
+   "sim_trap": 138.7,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.6s; no trap published)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 15.0585,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.6s; no trap published)",
+     "weight": 1.0,
+     "real_et": 15.6,
+     "sim_et": 15.609,
+     "delta": 0.009,
+     "conditions": "row"
+    },
+    {
+     "source": "GridOto Racelogic instrumented 402m test, New MT-25 (Indonesia, 11/2019)",
+     "weight": 1.0,
+     "real_et": 15.2,
+     "sim_et": 15.0585,
+     "delta": -0.1415,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Kawasaki",
@@ -2126,27 +2185,6 @@
    "source": "Cycle World 2020",
    "weight": 0.7,
    "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R15M",
-   "year": 2021,
-   "disp_cc": 155,
-   "real_et": 17.9,
-   "sim_et": 17.7921,
-   "delta": -0.1079,
-   "abs_delta": 0.1079,
-   "real_trap": 114.5,
-   "sim_trap": 119.6,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "GridOto Racelogic instrumented 402m comparo vs CBR150R (Indonesia, tested 2022)",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -3670,27 +3708,6 @@
    ]
   },
   {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-25R (Indonesia)",
-   "year": 2020,
-   "disp_cc": 249.8,
-   "real_et": 14.1,
-   "sim_et": 13.8713,
-   "delta": -0.2287,
-   "abs_delta": 0.2287,
-   "real_trap": 153.6,
-   "sim_trap": 160.7,
-   "cluster": "small-i4-screamer",
-   "cluster_label": "Small-cc I4 screamers",
-   "source": "Otomotifnet Racelogic instrumented 402m test ride (Indonesia; GridOto comparo repeats 14.1s)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 14.0067,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Ducati",
    "model": "Monster 937",
    "year": 2021,
@@ -3935,6 +3952,27 @@
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
    "sim_et_generic": 10.9335,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-25R (Indonesia)",
+   "year": 2020,
+   "disp_cc": 249.8,
+   "real_et": 14.1,
+   "sim_et": 14.3736,
+   "delta": 0.2736,
+   "abs_delta": 0.2736,
+   "real_trap": 153.6,
+   "sim_trap": 154.8,
+   "cluster": "small-i4-screamer",
+   "cluster_label": "Small-cc I4 screamers",
+   "source": "Otomotifnet Racelogic instrumented 402m test ride (Indonesia; GridOto comparo repeats 14.1s)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 14.0067,
    "n_tests": 1,
    "tests": null
   },
@@ -4204,6 +4242,27 @@
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R15M",
+   "year": 2021,
+   "disp_cc": 155,
+   "real_et": 17.9,
+   "sim_et": 18.2024,
+   "delta": 0.3024,
+   "abs_delta": 0.3024,
+   "real_trap": 114.5,
+   "sim_trap": 116.9,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "GridOto Racelogic instrumented 402m comparo vs CBR150R (Indonesia, tested 2022)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 17.7921,
    "n_tests": 1,
    "tests": null
   },
@@ -4586,6 +4645,27 @@
    "tests": null
   },
   {
+   "make": "Bajaj",
+   "model": "Pulsar NS200",
+   "year": 2012,
+   "disp_cc": 199.5,
+   "real_et": 17.3,
+   "sim_et": 16.9303,
+   "delta": -0.3697,
+   "abs_delta": 0.3697,
+   "real_trap": 0.0,
+   "sim_trap": 120.6,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "Otomotif Racelogic instrumented 402m comparo (Indonesia, Kawasaki Bajaj Pulsar 200NS)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 16.7715,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Ducati",
    "model": "Multistrada V4 RS",
    "year": 2024,
@@ -4710,44 +4790,6 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "MT-25",
-   "year": 2014,
-   "disp_cc": 249,
-   "real_et": 15.4,
-   "sim_et": 14.9971,
-   "delta": -0.4029,
-   "abs_delta": 0.4029,
-   "real_trap": 0.0,
-   "sim_trap": 144.5,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.6s; no trap published)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 15.0585,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.6s; no trap published)",
-     "weight": 1.0,
-     "real_et": 15.6,
-     "sim_et": 14.9356,
-     "delta": -0.6644,
-     "conditions": "row"
-    },
-    {
-     "source": "GridOto Racelogic instrumented 402m test, New MT-25 (Indonesia, 11/2019)",
-     "weight": 1.0,
-     "real_et": 15.2,
-     "sim_et": 15.0585,
-     "delta": -0.1415,
-     "conditions": null
-    }
-   ]
   },
   {
    "make": "Honda",
@@ -5002,27 +5044,6 @@
    "tests": null
   },
   {
-   "make": "TVS",
-   "model": "Apache RTR 200 4V",
-   "year": 2016,
-   "disp_cc": 197,
-   "real_et": 18.1,
-   "sim_et": 18.5778,
-   "delta": 0.4778,
-   "abs_delta": 0.4778,
-   "real_trap": 0.0,
-   "sim_trap": 112.2,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "Otomotif Racelogic instrumented 402m comparo vs Pulsar 200NS (Indonesia, carb)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Honda",
    "model": "Grom MSX125",
    "year": 2022,
@@ -5080,27 +5101,6 @@
    "source": "DERIVED (648 twin cruiser, 0-100 ~6s x1.6; Bennetts/BikeDekho)",
    "weight": 0.1,
    "quality": "derived",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Bajaj",
-   "model": "Pulsar NS200",
-   "year": 2012,
-   "disp_cc": 199.5,
-   "real_et": 17.3,
-   "sim_et": 16.7715,
-   "delta": -0.5285,
-   "abs_delta": 0.5285,
-   "real_trap": 0.0,
-   "sim_trap": 122.4,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "Otomotif Racelogic instrumented 402m comparo (Indonesia, Kawasaki Bajaj Pulsar 200NS)",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -5191,6 +5191,27 @@
    "tests": null
   },
   {
+   "make": "TVS",
+   "model": "Apache RTR 200 4V",
+   "year": 2016,
+   "disp_cc": 197,
+   "real_et": 18.1,
+   "sim_et": 17.4937,
+   "delta": -0.6063,
+   "abs_delta": 0.6063,
+   "real_trap": 0.0,
+   "sim_trap": 118.6,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "Otomotif Racelogic instrumented 402m comparo vs Pulsar 200NS (Indonesia, carb)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 18.5778,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Harley-Davidson",
    "model": "VRSCA V-Rod",
    "year": 2002,
@@ -5227,27 +5248,6 @@
      "conditions": "motorcyclist-lacr"
     }
    ]
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R25 (Indonesia)",
-   "year": 2014,
-   "disp_cc": 249.0,
-   "real_et": 15.5,
-   "sim_et": 14.8818,
-   "delta": -0.6182,
-   "abs_delta": 0.6182,
-   "real_trap": 0.0,
-   "sim_trap": 146.2,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "Otomotifnet VBox/Racelogic (instrumented 0-402m 15.5s; no trap published)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 14.9697,
-   "n_tests": 1,
-   "tests": null
   },
   {
    "make": "Honda",
