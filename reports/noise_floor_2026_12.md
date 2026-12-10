@@ -147,3 +147,60 @@ the R6 '06 is 0.08 s quick against Sport Rider and 0.37 s quick against
 Motorcyclist, the FZ6 0.28 s quick and 0.16 s slow, the VMAX 1200 matches
 Cycle World 1985 and is 0.49 s quick against Motorcyclist '03. The mean
 removes part of that noise from the score; it does not change the sim.
+
+## 7. Each class against its own floor (10 December)
+
+The owner chose to aim each class at its own noise floor instead of a flat
+0.1 s. `make accuracy` now prints each class's floor and its gap, and
+`reports/accuracy/baseline.json` records them (`accuracy_tracker.noise_floor`).
+They are reported, not gated.
+
+How the floor is worked out:
+
+- **Noise of one pass.** The 16 bikes with two or more measured tests give
+  20 pairs. The sim's own error is the same in every test of one bike, so
+  the spread between a bike's test errors is the tests' noise. That gives
+  0.171 s per pass. Differences in stated conditions that the sim models
+  imperfectly also land in this figure, so it is an upper bound. It is
+  measured again on every run.
+- **Floor of a bike.** A perfect simulator would miss a bike by about 0.8
+  times the noise of its score: 0.137 s with one measured test, 0.097 s
+  with two.
+- **Floor of a class.** The weighted mean of its bikes' floors over its
+  measured rows (weight 0.7 and up). A class has a floor only when measured
+  rows carry 75 % of its weight and number at least four. The gap is the
+  measured rows' error minus the floor.
+
+| class | n | error (s) | measured rows | floor (s) | gap (s) |
+|---|---|---|---|---|---|
+| 600-1000 sport (I4/triple) | 75 | 0.159 | 63 (92%) | 0.130 | +0.023 |
+| Sport twins (600-1300cc) | 42 | 0.144 | 31 (86%) | 0.135 | +0.008 |
+| Litre hyper-sport (195 hp+) | 28 | 0.133 | 26 (95%) | 0.137 | -0.003 |
+| Singles (300-500cc) | 12 | 0.337 | 3 (48%) | — | needs measured rows |
+| Adventure (700cc+) | 10 | 0.246 | 2 (44%) | — | needs measured rows |
+| Entry (200-300cc) | 10 | 0.379 | 6 (88%) | 0.137 | +0.250 |
+| Big-bore road (1100cc+) | 9 | 0.231 | 9 (100%) | 0.124 | +0.107 |
+| Cruiser (700-1300cc) | 9 | 0.301 | 7 (88%) | 0.132 | +0.115 |
+| Entry (150-200cc) | 9 | 0.503 | 7 (97%) | 0.137 | +0.361 |
+| Mid twins (300-500cc) | 8 | 0.245 | 3 (64%) | — | needs measured rows |
+| Two-stroke | 7 | 0.320 | 6 (98%) | 0.137 | +0.175 |
+| Mid twins (500-700cc) | 6 | 0.263 | 2 (68%) | — | needs measured rows |
+| Cruiser (1300cc+) | 4 | 0.285 | 4 (100%) | 0.137 | +0.148 |
+| Touring | 4 | 0.198 | 4 (100%) | 0.126 | +0.072 |
+| Small-cc I4 screamers | 2 | 0.249 | 1 (91%) | — | needs measured rows |
+| Commuter (under 150cc) | 1 | 1.055 | 0 (0%) | — | needs measured rows |
+
+What this says:
+
+- The litre classes are done. 195 hp and up sits at its floor; sport twins
+  are 0.008 s above and 600-1000 cc 0.023 s above. Pushing them further
+  would fit noise.
+- The model's gaps are in entry 150-300 cc (0.25 to 0.36 s), two-strokes
+  (0.18 s), cruisers (0.12 to 0.15 s) and big-bore road (0.11 s). These
+  have measured rows, so the gap is the model or the catalog data, not the
+  benchmarks. One caveat: the entry classes' measured rows are Indonesian
+  Racelogic tests, where two tests of the same 155 cc engine differ by
+  2 s. Their real floor is likely above the magazine figure used here.
+- Singles 300-500, adventure, both mid-twin classes and the small fours
+  have no floor yet. Most of their weight is estimates, aggregators and
+  owner runs, so the next step there is measured rows, not tuning.

@@ -10,6 +10,17 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — each class is aimed at its own noise floor (2026-12-10)
+- Owner decision: a class's target is the error a perfect simulator would
+  still score against its rows, not a flat 0.1 s. `make accuracy` prints
+  each class's floor and gap, and the baseline records them (reported, not
+  gated). One measured pass carries about 0.171 s of noise, taken from 20
+  pairs of tests of the same bike.
+- 195 hp+ is at its floor, sport twins +0.008 s, 600-1000 cc +0.023 s.
+  The large gaps are entry 150-300 cc, two-strokes, cruisers and big-bore
+  road. Singles, adventure and mid twins need measured rows before they
+  can be judged. Write-up: `reports/noise_floor_2026_12.md`, section 7.
+
 ### Changed — a bike tested twice is scored against the mean of its tests (2026-12-09)
 - One magazine pass carries about 0.15 s of noise of its own
   (`reports/noise_floor_2026_12.md`). A bike timed separately by two or more

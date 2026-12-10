@@ -259,3 +259,67 @@ def test_committed_baseline_is_consistent():
     }
     dates = [h["date"] for h in hist]
     assert dates == sorted(dates)
+
+
+# ── the noise floor each class is aimed at (owner decision 2026-12-10) ─────
+
+
+def _bike(cluster, deltas, weights=None):
+    """A scored bike with one test per delta (weights default 1.0)."""
+    weights = weights or [1.0] * len(deltas)
+    tests = [{"delta_s": d, "weight": w} for d, w in zip(deltas, weights)]
+    W = sum(weights)
+    return {
+        **_row(cluster, sum(d * w for d, w in zip(deltas, weights)) / W, weights[0]),
+        "tests": tests,
+    }
+
+
+def test_pass_noise_is_the_spread_between_one_bikes_tests():
+    # the sim's own error (+0.5) is common to both tests and cancels
+    scored = [_bike("c", [0.5 + 0.1, 0.5 - 0.1]), _bike("c", [0.2, 0.2])]
+    sd, n = at.pass_noise(scored)
+    assert n == 2
+    # pair differences 0.2 and 0.0: sqrt((0.04 + 0) / 2 / 2)
+    assert sd == pytest.approx(0.1)
+    assert at.pass_noise([_bike("c", [0.3])]) == (None, 0)
+    # a test that is not measured says nothing about measured passes
+    assert at.pass_noise([_bike("c", [0.3, -0.3], [1.0, 0.5])]) == (None, 0)
+
+
+def test_two_tests_lower_a_bikes_floor_by_root_two():
+    one = at.bike_floor(_bike("c", [0.1]), 0.15)
+    two = at.bike_floor(_bike("c", [0.1, 0.0]), 0.15)
+    assert one == pytest.approx(0.15 * (2 / 3.141592653589793) ** 0.5)
+    assert two == pytest.approx(one / 2**0.5)
+    # a bike scored against an estimate has no floor
+    assert at.bike_floor(_bike("c", [0.1], [0.5]), 0.15) is None
+
+
+def test_a_class_needs_measured_rows_for_a_floor():
+    measured = [_bike("c", [d]) for d in (0.2, -0.1, 0.3, -0.2)]
+    got = at.class_floor(measured, 0.15)
+    assert got["measured_n"] == 4 and got["measured_share"] == 1.0
+    assert got["floor_s"] == round(0.15 * (2 / 3.141592653589793) ** 0.5, 4)
+    assert got["gap_s"] == round(got["measured_w_mean_abs"] - got["floor_s"], 4)
+    # mostly estimates: the error is the rows' own noise, so no floor
+    thin = measured[:3] + [_bike("c", [0.4], [0.5]) for _ in range(3)]
+    assert at.class_floor(thin, 0.15)["floor_s"] is None
+    assert at.class_floor(measured[:3], 0.15)["floor_s"] is None
+    assert at.class_floor(measured, None)["floor_s"] is None
+
+
+def test_the_summary_reports_each_class_against_its_floor():
+    rows = [_bike("c", [0.3, 0.1])] + [_bike("c", [d]) for d in (0.2, -0.1, 0.25)]
+    s = at.summarize(rows, 10, 0, {"K5": 10.0941}, "NativeEngine")
+    # one pair, 0.2 apart: sqrt(0.2 ** 2 / 2)
+    assert s["noise_floor"]["pass_noise_sd_s"] == pytest.approx(0.1414, abs=1e-4)
+    assert s["clusters"]["c"]["floor_s"] is not None
+    table = at.table_md(s, s)
+    assert "Noise floor (s)" in table and "Gap (s)" in table
+
+
+def test_the_committed_baseline_carries_the_floors():
+    base = at.load_baseline()
+    assert base["noise_floor"]["n_pairs"] > 0
+    assert base["clusters"]["litre-sport-600-1000"]["floor_s"] is not None
