@@ -935,6 +935,68 @@ def _build_chassis_from_spec(spec: BikeSpec) -> ChassisParams:
     )
 
 
+# Primary reduction for a bike that prints its own gearbox ratios but no
+# primary, has no manufacturer document (sourced_gearing.py) and no Tier-1
+# entry in gear_ratios.py (2026-12-10). The Tier-2 tables are keyed on
+# category alone, so every small "sport" single took the 600-class primary
+# (1.9) and every small naked the mid-weight one (1.85). The primaries read
+# from manufacturer documents sit in tight bands by stroke, cylinder count and
+# displacement: singles under 200 cc 2.82-3.72 (median 3.26, 22 gearboxes),
+# so a 150 cc bike on 1.9 ran gear 1 to ~90 km/h and the whole quarter mile
+# two or three gears below where it belongs (the gearing plausibility gate,
+# scripts/check_gearing_plausibility.py, flagged 76 such bikes as
+# "generic-primary"; 9 remain, and 93 flagged bikes in all fell to 25).
+# Each value below is the median
+# primary of the sourced gearboxes in that band (one vote per gearbox entry);
+# a band with fewer than three falls back to the stroke's displacement band
+# over all cylinder counts, then to the stroke's median. The table is
+# regenerated from SOURCED_GEARING by tests/test_band_primary.py, which fails
+# when the two drift apart. Keys: (stroke, cylinder group 1/2/3+, displacement
+# upper edge in cc, 9999 = no edge).
+_SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
+    (4, 1, 200): 3.2614,
+    (4, 1, 300): 2.808,
+    (4, 1, 500): 2.6061,
+    (4, 1, 800): 2.1944,
+    (4, 2, 300): 3.087,
+    (4, 2, 500): 2.0587,
+    (4, 2, 800): 2.05,
+    (4, 2, 9999): 1.77,
+    (4, 3, 800): 1.8975,
+    (4, 3, 9999): 1.637,
+}
+_SOURCED_PRIMARY_BY_STROKE_CC: dict[tuple[int, int], float] = {
+    (2, 300): 2.6864,
+    (4, 200): 3.2614,
+    (4, 300): 2.8445,
+    (4, 500): 2.312,
+    (4, 800): 1.955,
+    (4, 9999): 1.6591,
+}
+_SOURCED_PRIMARY_BY_STROKE: dict[int, float] = {2: 2.565, 4: 1.85}
+_PRIMARY_BAND_EDGES_CC = (200, 300, 500, 800)
+
+
+def primary_band_key(spec: BikeSpec) -> tuple[int, int, int]:
+    """(stroke, cylinder group, displacement band edge) of a spec."""
+    stroke = 2 if spec.stroke_type == 2 else 4
+    cyl = spec.cylinders or 0
+    group = 1 if cyl == 1 else 2 if cyl == 2 else 3
+    cc = spec.displacement_cc or 0
+    edge = next((e for e in _PRIMARY_BAND_EDGES_CC if cc < e), 9999)
+    return stroke, group, edge
+
+
+def band_primary(spec: BikeSpec) -> float:
+    """Median sourced primary for the spec's band (see _SOURCED_PRIMARY_BANDS)."""
+    stroke, group, edge = primary_band_key(spec)
+    if (stroke, group, edge) in _SOURCED_PRIMARY_BANDS:
+        return _SOURCED_PRIMARY_BANDS[(stroke, group, edge)]
+    if (stroke, edge) in _SOURCED_PRIMARY_BY_STROKE_CC:
+        return _SOURCED_PRIMARY_BY_STROKE_CC[(stroke, edge)]
+    return _SOURCED_PRIMARY_BY_STROKE[stroke]
+
+
 def _build_drivetrain_from_spec(
     spec: BikeSpec, engine: EngineParams
 ) -> DrivetrainParams:
@@ -971,6 +1033,12 @@ def _build_drivetrain_from_spec(
     )
     if not ratios:
         ratios = lu_ratios
+    elif not primary and _conf < 0.5:
+        # Own gearbox ratios, no primary, and only a Tier-2 category default
+        # to fall back on: take the sourced band median instead (see
+        # _SOURCED_PRIMARY_BANDS). Tier-2 ratios keep the Tier-2 primary they
+        # were tabulated with.
+        primary = band_primary(spec)
     primary = primary or lu_primary
     primary = primary or base.primary_ratio
 

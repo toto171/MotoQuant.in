@@ -10,6 +10,31 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — entry classes: new measured rows, band primaries, smaller power uplift (2026-12-10)
+- Data, each figure read twice: four trap speeds that no source printed are
+  removed (Pulsar NS200 2012, Apache RTR 200 4V, MT-15, Diavel V4); three
+  Indonesian Racelogic tests of unbenchmarked bikes are added (Ninja RR Mono
+  250, CBR150R, R15M) and second tests of the MT-25 and CBR250R. 251
+  benchmarks, 242 matched.
+- A bike that prints its own gearbox ratios but no primary reduction, with
+  no gearing document and no Tier-1 entry, took the Tier-2 category primary
+  (1.85-1.9, a 600-class value) even on 150 cc singles whose documented
+  siblings run 2.8-3.7. It now takes the median primary of the documented
+  gearboxes in its band (stroke, cylinders, displacement:
+  `importer._SOURCED_PRIMARY_BANDS`, checked against `sourced_gearing.py` by
+  `tests/test_band_primary.py`). The gearing plausibility gate flags 25
+  bikes instead of 93.
+- With realistic gearing the small-engine claim uplift on synthetic curves
+  was too strong: `_CLAIM_LADDER_LT22` 1.13 -> 1.05 and `_LT30` 1.10 -> 1.05
+  (flat optimum 1.03-1.06 on measured rows, on both time and trap speed).
+- Accuracy 0.2038 -> 0.2050 s over 242 runs (like for like on the 236 old
+  rows 0.2039 -> 0.2046), recorded with an allowed regression: two-strokes
+  0.320 -> 0.255 s, entry 200-300 0.379 -> 0.333 s, commuter 1.05 -> 0.21 s;
+  entry 150-200 0.503 -> 0.540 s, singles 0.337 -> 0.369 s and 300-500
+  twins 0.245 -> 0.267 s, where the litre primary had hidden a fast bias
+  (Pulsar NS200 2012, SR400, Duke 200/250). Pins unchanged. Write-up:
+  `reports/noise_floor_2026_12.md`, section 8.
+
 ### Added — each class is aimed at its own noise floor (2026-12-10)
 - Owner decision: a class's target is the error a perfect simulator would
   still score against its rows, not a flat 0.1 s. `make accuracy` prints

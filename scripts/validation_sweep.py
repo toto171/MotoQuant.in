@@ -417,12 +417,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # the prior row's 130 estimate retained. Same article as the Apache
     # RTR 200 4V comparo row above.
     # URL: https://otomotifnet.gridoto.com/read/231124191/komparasi-tvs-apache-rtr-200-4v-kawasaki-bajaj-pulsar-200ns-duel-duo-india
+    # 2026-12-10: the speed was never published, so the row carries none
+    # (an estimated speed was scored as if measured, and fed the review's
+    # speed checks).
     (
         "Bajaj",
         "Pulsar NS200",
         2012,
         17.30,
-        130,
+        0.0,
         "Otomotif Racelogic instrumented 402m comparo (Indonesia, Kawasaki Bajaj Pulsar 200NS)",
     ),
     (
@@ -483,12 +486,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # egress allows). Trap not published: ~115 est. from the
     # Racelogic-verified ~125 km/h top speed.
     # URL: https://otomotifnet.gridoto.com/read/231124191/komparasi-tvs-apache-rtr-200-4v-kawasaki-bajaj-pulsar-200ns-duel-duo-india
+    # 2026-12-10: the speed was never published, so the row carries none
+    # (an estimated speed was scored as if measured, and fed the review's
+    # speed checks).
     (
         "TVS",
         "Apache RTR 200 4V",
         2016,
         18.10,
-        115,
+        0.0,
         "Otomotif Racelogic instrumented 402m comparo vs Pulsar 200NS (Indonesia, carb)",
     ),
     ("Yamaha", "R15 V4", 2021, 17.62, 118, "MotoStatz 2021 (instrumented)"),
@@ -505,12 +511,18 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # 17.62 s row (same R155 engine) is NOT explained by timing convention
     # alone (~0.35 s of the ~2 s gap) and stays open.
     # URL: https://otorider.com/berita/2020/data-akselerasi-yamaha-xsr-155-lebih-kencang-daripada-mt-15-datbiecht15
+    # 2026-12-10, read again in full: "0-402 meter, membutuhkan waktu hingga
+    # 19,6 detik" on a dry road ("jalanan dalam kondisi kering"). The same
+    # article's 0-100 km/h is 15.8 s; BikeDekho timed the MT-15 at 12.08 s.
+    # 2026-12-10: the speed was never published, so the row carries none
+    # (an estimated speed was scored as if measured, and fed the review's
+    # speed checks).
     (
         "Yamaha",
         "MT-15",
         2019,
         19.60,
-        108,
+        0.0,
         "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia)",
     ),
     # R3 source upgrade 2026-07-17 (scrape-consumption honesty batch):
@@ -2641,12 +2653,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # the older 1198 V-twin Diavel ran 10.46 @ 133 on MotoStatz, the V4 is
     # quicker). 0-62 in 2.52s on the RS variant corroborates the launch grunt.
     # URL: youtube MCN 2023 Ducati Diavel V4 acceleration test (Bruce Dunn)
+    # 2026-12-10: the speed was never published, so the row carries none
+    # (an estimated speed was scored as if measured, and fed the review's
+    # speed checks).
     (
         "Ducati",
         "Diavel V4",
         2023,
         10.30,
-        225,
+        0.0,
         "MCN 2023 (Bruce Dunn instrumented, regular 10.3s standing quarters)",
     ),
     # Yamaha XSR900 GP (890cc CP3 triple faired-sport, 2024-2026) — MotoStatz
@@ -3491,6 +3506,52 @@ from motoquant.scraper.known_bikes_2026_dec import (  # noqa: E402
 BENCHMARKS.extend(_DEC2026_ET)
 
 
+# ── Indonesian Racelogic tests of unbenchmarked catalog bikes (2026-12-10) ──
+# Each read twice. Otomotif and GridOto time with a Racelogic Performance
+# Box (from first motion; sweep_lib.timing_convention) and print the speed
+# at 402 m where they give one.
+BENCHMARKS.extend(
+    [
+        # Otomotif, "Ini Dia 25 Motor Terkencang Di Bawah 250cc Versi
+        # OTOMOTIF!" (28 June 2016; the 2014 list of the 15 quickest prints
+        # the same 15.8 s): "0-402 m: 15,8 detik", 0-100 km/h 7.5 s, no speed
+        # at 402 m. Best of at least five runs on a 1 km track.
+        # URL: https://otomotifnet.gridoto.com/read/231127203/ini-dia-25-motor-terkencang-di-bawah-250cc-versi-otomotif
+        (
+            "Kawasaki",
+            "Ninja RR Mono 250",
+            2014,
+            15.80,
+            0.0,
+            "Otomotif Racelogic instrumented 402m test (Indonesia)",
+        ),
+        # GridOto, "Lebih Kencang Mana CBR150R atau R15? Ini Hasil Tes
+        # Akselerasinya" (18 May 2024; the runs were made "pada tahun 2022",
+        # so the rows carry 2022), Racelogic; the article states no rider
+        # weight, venue, fuel or weather:
+        # "0-402 m: 18,0 detik (@112,3 km/jam)" and
+        # "0-402 m: 17,9 detik (@114,5 km/jam)".
+        # URL: https://www.gridoto.com/read/224090029/lebih-kencang-mana-cbr150r-atau-r15-ini-hasil-tes-akselerasinya?page=all
+        (
+            "Honda",
+            "CBR150R",
+            2022,
+            18.00,
+            112.3,
+            "GridOto Racelogic instrumented 402m comparo vs R15M (Indonesia, tested 2022)",
+        ),
+        (
+            "Yamaha",
+            "YZF-R15M",
+            2022,
+            17.90,
+            114.5,
+            "GridOto Racelogic instrumented 402m comparo vs CBR150R (Indonesia, tested 2022)",
+        ),
+    ]
+)
+
+
 # ── Second tests (2026-12-09) ──────────────────────────────────────────────
 # A bike timed by another source in a separate session is scored against the
 # weighted mean of its tests, not one of them (owner decision 2026-12-09; one
@@ -3654,6 +3715,37 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         192.9,
         "Motorcyclist Hard Numbers, Yamaha V-Max ('03), last tested 1/03 (timing-strip, LACR, corrected to sea level)",
         "motorcyclist",
+    ),
+    # Separate Indonesian sessions of bikes already scored against one
+    # (2026-12-10, each read twice):
+    # GridOto, "Penasaran Gak Sih Seberapa Cepat Akselerasi New Yamaha MT-25?
+    # Ini Data Lengkapnya" (13 November 2019, the 2020 model), Racelogic:
+    # "0-402 meter 15,2 detik (@137,8 km/jam)". The bound row is
+    # Otomotifnet's 2015 test (15.6 s).
+    # URL: https://www.gridoto.com/read/221909687/penasaran-gak-sih-seberapa-cepat-akselerasi-new-yamaha-mt-25-ini-data-lengkapnya
+    (
+        "Yamaha",
+        "MT-25",
+        2020,
+        15.2,
+        137.8,
+        "GridOto Racelogic instrumented 402m test, New MT-25 (Indonesia, 11/2019)",
+        "gridoto",
+    ),
+    # Otomotif's 25 quickest under 250 cc (28 June 2016; the 2014 list of
+    # the 15 quickest prints the same figure for the "Honda New CBR250R"):
+    # "0-402 m: 16,2 detik", no speed at 402 m. The bound row is
+    # MotorBikeCatalog's (an aggregator), so this measured test is the one
+    # the bike is scored against.
+    # URL: https://otomotifnet.gridoto.com/read/231127203/ini-dia-25-motor-terkencang-di-bawah-250cc-versi-otomotif
+    (
+        "Honda",
+        "CBR 250R",
+        2014,
+        16.2,
+        0.0,
+        "Otomotif Racelogic instrumented 402m test, New CBR250R (Indonesia)",
+        "otomotif",
     ),
 ]
 

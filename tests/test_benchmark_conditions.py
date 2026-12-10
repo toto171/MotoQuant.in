@@ -251,7 +251,7 @@ def test_motorcyclist_measured_weights_are_the_table_row():
         r["printed"]: r for r in json.loads(path.read_text(encoding="utf-8"))["rows"]
     }
     rows = [r for r in DATA["rows"] if r["profile"] == "motorcyclist-lacr"]
-    assert len(rows) == len(SECOND_TESTS) == 16
+    assert len(rows) == sum(t[6] == "motorcyclist" for t in SECOND_TESTS) == 16
     for row in rows:
         # a Motorcyclist test is a second test of its bike, never the
         # bound row (the pass in BENCHMARKS is another magazine's)

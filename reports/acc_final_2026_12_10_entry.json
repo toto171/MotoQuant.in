@@ -1,0 +1,1451 @@
+{
+ "generated_at": "2026-12-10T06:57:10Z",
+ "references": {
+  "K5": 10.0941,
+  "R1": 10.138,
+  "Hayabusa": 10.1133
+ },
+ "engine": "NativeEngine",
+ "n_bikes_swept": 534,
+ "rules": "epoch",
+ "clusters": {
+  "adventure": {
+   "n": 10,
+   "w_sum": 4.6,
+   "w_mean_abs": 0.2389,
+   "w_bias": -0.1102,
+   "raw_mean_abs": 0.2094
+  },
+  "big-road-1100+": {
+   "n": 9,
+   "w_sum": 7.5,
+   "w_mean_abs": 0.2315,
+   "w_bias": 0.1786,
+   "raw_mean_abs": 0.2214
+  },
+  "commuter-sub150": {
+   "n": 2,
+   "w_sum": 1.3,
+   "w_mean_abs": 0.212,
+   "w_bias": -0.0091,
+   "raw_mean_abs": 0.3054
+  },
+  "cruiser-1300+": {
+   "n": 4,
+   "w_sum": 2.8,
+   "w_mean_abs": 0.2852,
+   "w_bias": -0.0236,
+   "raw_mean_abs": 0.2852
+  },
+  "cruiser-700-1300": {
+   "n": 9,
+   "w_sum": 6.9,
+   "w_mean_abs": 0.2937,
+   "w_bias": -0.0193,
+   "raw_mean_abs": 0.3154
+  },
+  "entry-150-200": {
+   "n": 11,
+   "w_sum": 8.3,
+   "w_mean_abs": 0.5399,
+   "w_bias": -0.2623,
+   "raw_mean_abs": 0.6676
+  },
+  "entry-200-300": {
+   "n": 13,
+   "w_sum": 8.5,
+   "w_mean_abs": 0.3327,
+   "w_bias": -0.0833,
+   "raw_mean_abs": 0.3996
+  },
+  "litre-sport-195+": {
+   "n": 28,
+   "w_sum": 21.0,
+   "w_mean_abs": 0.1328,
+   "w_bias": 0.0178,
+   "raw_mean_abs": 0.1293
+  },
+  "litre-sport-600-1000": {
+   "n": 75,
+   "w_sum": 67.6,
+   "w_mean_abs": 0.1585,
+   "w_bias": 0.0246,
+   "raw_mean_abs": 0.1624
+  },
+  "mid-twin-300-500": {
+   "n": 8,
+   "w_sum": 4.7,
+   "w_mean_abs": 0.2668,
+   "w_bias": 0.0296,
+   "raw_mean_abs": 0.2203
+  },
+  "mid-twin-500-700": {
+   "n": 6,
+   "w_sum": 2.5,
+   "w_mean_abs": 0.2634,
+   "w_bias": 0.2365,
+   "raw_mean_abs": 0.3666
+  },
+  "single-300-500": {
+   "n": 12,
+   "w_sum": 6.3,
+   "w_mean_abs": 0.3695,
+   "w_bias": 0.1262,
+   "raw_mean_abs": 0.3578
+  },
+  "small-i4-screamer": {
+   "n": 2,
+   "w_sum": 1.1,
+   "w_mean_abs": 0.2489,
+   "w_bias": -0.1669,
+   "raw_mean_abs": 0.3396
+  },
+  "sport-twin-600-1300": {
+   "n": 42,
+   "w_sum": 34.8,
+   "w_mean_abs": 0.144,
+   "w_bias": -0.0051,
+   "raw_mean_abs": 0.1543
+  },
+  "touring": {
+   "n": 4,
+   "w_sum": 3.7,
+   "w_mean_abs": 0.2025,
+   "w_bias": 0.0391,
+   "raw_mean_abs": 0.2014
+  },
+  "two-stroke": {
+   "n": 7,
+   "w_sum": 4.3,
+   "w_mean_abs": 0.2551,
+   "w_bias": 0.0032,
+   "raw_mean_abs": 0.3055
+  }
+ },
+ "overall": {
+  "n": 242,
+  "w_sum": 185.9,
+  "w_mean_abs": 0.205,
+  "w_bias": 0.0059,
+  "raw_mean_abs": 0.2288
+ },
+ "trap_clusters": {
+  "adventure": {
+   "n": 10,
+   "w_mean_abs_kmh": 5.21,
+   "w_bias_kmh": 3.75,
+   "raw_mean_abs_kmh": 5.29
+  },
+  "big-road-1100+": {
+   "n": 9,
+   "w_mean_abs_kmh": 3.99,
+   "w_bias_kmh": -2.35,
+   "raw_mean_abs_kmh": 3.94
+  },
+  "commuter-sub150": {
+   "n": 2,
+   "w_mean_abs_kmh": 6.44,
+   "w_bias_kmh": 6.44,
+   "raw_mean_abs_kmh": 7.05
+  },
+  "cruiser-1300+": {
+   "n": 2,
+   "w_mean_abs_kmh": 3.58,
+   "w_bias_kmh": 3.58,
+   "raw_mean_abs_kmh": 3.58
+  },
+  "cruiser-700-1300": {
+   "n": 6,
+   "w_mean_abs_kmh": 3.7,
+   "w_bias_kmh": 2.49,
+   "raw_mean_abs_kmh": 3.28
+  },
+  "entry-150-200": {
+   "n": 7,
+   "w_mean_abs_kmh": 1.7,
+   "w_bias_kmh": 1.28,
+   "raw_mean_abs_kmh": 2.21
+  },
+  "entry-200-300": {
+   "n": 10,
+   "w_mean_abs_kmh": 4.54,
+   "w_bias_kmh": 3.35,
+   "raw_mean_abs_kmh": 5.94
+  },
+  "litre-sport-195+": {
+   "n": 27,
+   "w_mean_abs_kmh": 5.06,
+   "w_bias_kmh": 1.63,
+   "raw_mean_abs_kmh": 4.98
+  },
+  "litre-sport-600-1000": {
+   "n": 73,
+   "w_mean_abs_kmh": 3.94,
+   "w_bias_kmh": -1.22,
+   "raw_mean_abs_kmh": 3.98
+  },
+  "mid-twin-300-500": {
+   "n": 8,
+   "w_mean_abs_kmh": 5.87,
+   "w_bias_kmh": 0.53,
+   "raw_mean_abs_kmh": 5.5
+  },
+  "mid-twin-500-700": {
+   "n": 6,
+   "w_mean_abs_kmh": 5.9,
+   "w_bias_kmh": -2.71,
+   "raw_mean_abs_kmh": 5.14
+  },
+  "single-300-500": {
+   "n": 8,
+   "w_mean_abs_kmh": 2.58,
+   "w_bias_kmh": -0.26,
+   "raw_mean_abs_kmh": 4.74
+  },
+  "small-i4-screamer": {
+   "n": 2,
+   "w_mean_abs_kmh": 6.72,
+   "w_bias_kmh": 6.72,
+   "raw_mean_abs_kmh": 4.98
+  },
+  "sport-twin-600-1300": {
+   "n": 39,
+   "w_mean_abs_kmh": 3.58,
+   "w_bias_kmh": -0.45,
+   "raw_mean_abs_kmh": 3.89
+  },
+  "touring": {
+   "n": 3,
+   "w_mean_abs_kmh": 5.78,
+   "w_bias_kmh": 1.62,
+   "raw_mean_abs_kmh": 5.78
+  },
+  "two-stroke": {
+   "n": 6,
+   "w_mean_abs_kmh": 8.76,
+   "w_bias_kmh": 6.28,
+   "raw_mean_abs_kmh": 7.64
+  }
+ },
+ "trap_overall": {
+  "n": 218,
+  "w_mean_abs_kmh": 4.22,
+  "w_bias_kmh": 0.09,
+  "raw_mean_abs_kmh": 4.43
+ },
+ "by_rules": {
+  "epoch": {
+   "binding_policy": "epoch",
+   "timing": "row",
+   "conditions": "row",
+   "n_stated_conditions": 74,
+   "n_timing_fallback": 0,
+   "clusters": {
+    "adventure": {
+     "n": 10,
+     "w_sum": 4.6,
+     "w_mean_abs": 0.2389,
+     "w_bias": -0.1102,
+     "raw_mean_abs": 0.2094
+    },
+    "big-road-1100+": {
+     "n": 9,
+     "w_sum": 7.5,
+     "w_mean_abs": 0.2315,
+     "w_bias": 0.1786,
+     "raw_mean_abs": 0.2214
+    },
+    "commuter-sub150": {
+     "n": 2,
+     "w_sum": 1.3,
+     "w_mean_abs": 0.212,
+     "w_bias": -0.0091,
+     "raw_mean_abs": 0.3054
+    },
+    "cruiser-1300+": {
+     "n": 4,
+     "w_sum": 2.8,
+     "w_mean_abs": 0.2852,
+     "w_bias": -0.0236,
+     "raw_mean_abs": 0.2852
+    },
+    "cruiser-700-1300": {
+     "n": 9,
+     "w_sum": 6.9,
+     "w_mean_abs": 0.2937,
+     "w_bias": -0.0193,
+     "raw_mean_abs": 0.3154
+    },
+    "entry-150-200": {
+     "n": 11,
+     "w_sum": 8.3,
+     "w_mean_abs": 0.5399,
+     "w_bias": -0.2623,
+     "raw_mean_abs": 0.6676
+    },
+    "entry-200-300": {
+     "n": 13,
+     "w_sum": 8.5,
+     "w_mean_abs": 0.3327,
+     "w_bias": -0.0833,
+     "raw_mean_abs": 0.3996
+    },
+    "litre-sport-195+": {
+     "n": 28,
+     "w_sum": 21.0,
+     "w_mean_abs": 0.1328,
+     "w_bias": 0.0178,
+     "raw_mean_abs": 0.1293
+    },
+    "litre-sport-600-1000": {
+     "n": 75,
+     "w_sum": 67.6,
+     "w_mean_abs": 0.1585,
+     "w_bias": 0.0246,
+     "raw_mean_abs": 0.1624
+    },
+    "mid-twin-300-500": {
+     "n": 8,
+     "w_sum": 4.7,
+     "w_mean_abs": 0.2668,
+     "w_bias": 0.0296,
+     "raw_mean_abs": 0.2203
+    },
+    "mid-twin-500-700": {
+     "n": 6,
+     "w_sum": 2.5,
+     "w_mean_abs": 0.2634,
+     "w_bias": 0.2365,
+     "raw_mean_abs": 0.3666
+    },
+    "single-300-500": {
+     "n": 12,
+     "w_sum": 6.3,
+     "w_mean_abs": 0.3695,
+     "w_bias": 0.1262,
+     "raw_mean_abs": 0.3578
+    },
+    "small-i4-screamer": {
+     "n": 2,
+     "w_sum": 1.1,
+     "w_mean_abs": 0.2489,
+     "w_bias": -0.1669,
+     "raw_mean_abs": 0.3396
+    },
+    "sport-twin-600-1300": {
+     "n": 42,
+     "w_sum": 34.8,
+     "w_mean_abs": 0.144,
+     "w_bias": -0.0051,
+     "raw_mean_abs": 0.1543
+    },
+    "touring": {
+     "n": 4,
+     "w_sum": 3.7,
+     "w_mean_abs": 0.2025,
+     "w_bias": 0.0391,
+     "raw_mean_abs": 0.2014
+    },
+    "two-stroke": {
+     "n": 7,
+     "w_sum": 4.3,
+     "w_mean_abs": 0.2551,
+     "w_bias": 0.0032,
+     "raw_mean_abs": 0.3055
+    }
+   },
+   "overall": {
+    "n": 242,
+    "w_sum": 185.9,
+    "w_mean_abs": 0.205,
+    "w_bias": 0.0059,
+    "raw_mean_abs": 0.2288
+   },
+   "trap_clusters": {
+    "adventure": {
+     "n": 10,
+     "w_mean_abs_kmh": 5.21,
+     "w_bias_kmh": 3.75,
+     "raw_mean_abs_kmh": 5.29
+    },
+    "big-road-1100+": {
+     "n": 9,
+     "w_mean_abs_kmh": 3.99,
+     "w_bias_kmh": -2.35,
+     "raw_mean_abs_kmh": 3.94
+    },
+    "commuter-sub150": {
+     "n": 2,
+     "w_mean_abs_kmh": 6.44,
+     "w_bias_kmh": 6.44,
+     "raw_mean_abs_kmh": 7.05
+    },
+    "cruiser-1300+": {
+     "n": 2,
+     "w_mean_abs_kmh": 3.58,
+     "w_bias_kmh": 3.58,
+     "raw_mean_abs_kmh": 3.58
+    },
+    "cruiser-700-1300": {
+     "n": 6,
+     "w_mean_abs_kmh": 3.7,
+     "w_bias_kmh": 2.49,
+     "raw_mean_abs_kmh": 3.28
+    },
+    "entry-150-200": {
+     "n": 7,
+     "w_mean_abs_kmh": 1.7,
+     "w_bias_kmh": 1.28,
+     "raw_mean_abs_kmh": 2.21
+    },
+    "entry-200-300": {
+     "n": 10,
+     "w_mean_abs_kmh": 4.54,
+     "w_bias_kmh": 3.35,
+     "raw_mean_abs_kmh": 5.94
+    },
+    "litre-sport-195+": {
+     "n": 27,
+     "w_mean_abs_kmh": 5.06,
+     "w_bias_kmh": 1.63,
+     "raw_mean_abs_kmh": 4.98
+    },
+    "litre-sport-600-1000": {
+     "n": 73,
+     "w_mean_abs_kmh": 3.94,
+     "w_bias_kmh": -1.22,
+     "raw_mean_abs_kmh": 3.98
+    },
+    "mid-twin-300-500": {
+     "n": 8,
+     "w_mean_abs_kmh": 5.87,
+     "w_bias_kmh": 0.53,
+     "raw_mean_abs_kmh": 5.5
+    },
+    "mid-twin-500-700": {
+     "n": 6,
+     "w_mean_abs_kmh": 5.9,
+     "w_bias_kmh": -2.71,
+     "raw_mean_abs_kmh": 5.14
+    },
+    "single-300-500": {
+     "n": 8,
+     "w_mean_abs_kmh": 2.58,
+     "w_bias_kmh": -0.26,
+     "raw_mean_abs_kmh": 4.74
+    },
+    "small-i4-screamer": {
+     "n": 2,
+     "w_mean_abs_kmh": 6.72,
+     "w_bias_kmh": 6.72,
+     "raw_mean_abs_kmh": 4.98
+    },
+    "sport-twin-600-1300": {
+     "n": 39,
+     "w_mean_abs_kmh": 3.58,
+     "w_bias_kmh": -0.45,
+     "raw_mean_abs_kmh": 3.89
+    },
+    "touring": {
+     "n": 3,
+     "w_mean_abs_kmh": 5.78,
+     "w_bias_kmh": 1.62,
+     "raw_mean_abs_kmh": 5.78
+    },
+    "two-stroke": {
+     "n": 6,
+     "w_mean_abs_kmh": 8.76,
+     "w_bias_kmh": 6.28,
+     "raw_mean_abs_kmh": 7.64
+    }
+   },
+   "trap_overall": {
+    "n": 218,
+    "w_mean_abs_kmh": 4.22,
+    "w_bias_kmh": 0.09,
+    "raw_mean_abs_kmh": 4.43
+   }
+  },
+  "legacy": {
+   "binding_policy": "legacy",
+   "timing": "row",
+   "conditions": "row",
+   "n_stated_conditions": 0,
+   "n_timing_fallback": 0,
+   "clusters": {
+    "adventure": {
+     "n": 17,
+     "w_sum": 6.6,
+     "w_mean_abs": 0.4186,
+     "w_bias": -0.3267,
+     "raw_mean_abs": 0.4307
+    },
+    "big-road-1100+": {
+     "n": 11,
+     "w_sum": 8.9,
+     "w_mean_abs": 0.259,
+     "w_bias": 0.259,
+     "raw_mean_abs": 0.2378
+    },
+    "commuter-sub150": {
+     "n": 2,
+     "w_sum": 1.3,
+     "w_mean_abs": 0.212,
+     "w_bias": -0.0091,
+     "raw_mean_abs": 0.3054
+    },
+    "cruiser-1300+": {
+     "n": 5,
+     "w_sum": 3.5,
+     "w_mean_abs": 0.2302,
+     "w_bias": 0.045,
+     "raw_mean_abs": 0.2302
+    },
+    "cruiser-700-1300": {
+     "n": 10,
+     "w_sum": 7.6,
+     "w_mean_abs": 0.3144,
+     "w_bias": -0.0517,
+     "raw_mean_abs": 0.3356
+    },
+    "entry-150-200": {
+     "n": 13,
+     "w_sum": 8.5,
+     "w_mean_abs": 0.6121,
+     "w_bias": -0.341,
+     "raw_mean_abs": 1.12
+    },
+    "entry-200-300": {
+     "n": 15,
+     "w_sum": 8.2,
+     "w_mean_abs": 0.3933,
+     "w_bias": -0.0696,
+     "raw_mean_abs": 0.5349
+    },
+    "litre-sport-195+": {
+     "n": 29,
+     "w_sum": 22.7,
+     "w_mean_abs": 0.1361,
+     "w_bias": 0.0092,
+     "raw_mean_abs": 0.1354
+    },
+    "litre-sport-600-1000": {
+     "n": 80,
+     "w_sum": 73.1,
+     "w_mean_abs": 0.1794,
+     "w_bias": 0.0455,
+     "raw_mean_abs": 0.1799
+    },
+    "mid-twin-300-500": {
+     "n": 8,
+     "w_sum": 4.7,
+     "w_mean_abs": 0.2668,
+     "w_bias": 0.0296,
+     "raw_mean_abs": 0.2203
+    },
+    "mid-twin-500-700": {
+     "n": 6,
+     "w_sum": 2.5,
+     "w_mean_abs": 0.2634,
+     "w_bias": 0.2365,
+     "raw_mean_abs": 0.3666
+    },
+    "single-300-500": {
+     "n": 19,
+     "w_sum": 9.3,
+     "w_mean_abs": 0.4916,
+     "w_bias": -0.0418,
+     "raw_mean_abs": 1.1222
+    },
+    "small-i4-screamer": {
+     "n": 2,
+     "w_sum": 1.5,
+     "w_mean_abs": 0.2124,
+     "w_bias": 0.088,
+     "raw_mean_abs": 0.2719
+    },
+    "sport-twin-600-1300": {
+     "n": 47,
+     "w_sum": 39.5,
+     "w_mean_abs": 0.1789,
+     "w_bias": -0.0051,
+     "raw_mean_abs": 0.1895
+    },
+    "touring": {
+     "n": 4,
+     "w_sum": 3.7,
+     "w_mean_abs": 0.2059,
+     "w_bias": 0.0424,
+     "raw_mean_abs": 0.2045
+    },
+    "two-stroke": {
+     "n": 9,
+     "w_sum": 5.3,
+     "w_mean_abs": 0.2696,
+     "w_bias": 0.0544,
+     "raw_mean_abs": 0.2845
+    }
+   },
+   "overall": {
+    "n": 277,
+    "w_sum": 206.9,
+    "w_mean_abs": 0.2379,
+    "w_bias": 0.0033,
+    "raw_mean_abs": 0.3396
+   },
+   "trap_clusters": {
+    "adventure": {
+     "n": 17,
+     "w_mean_abs_kmh": 9.43,
+     "w_bias_kmh": 6.25,
+     "raw_mean_abs_kmh": 12.86
+    },
+    "big-road-1100+": {
+     "n": 11,
+     "w_mean_abs_kmh": 4.71,
+     "w_bias_kmh": -3.79,
+     "raw_mean_abs_kmh": 4.54
+    },
+    "commuter-sub150": {
+     "n": 2,
+     "w_mean_abs_kmh": 6.54,
+     "w_bias_kmh": 6.54,
+     "raw_mean_abs_kmh": 7.28
+    },
+    "cruiser-1300+": {
+     "n": 3,
+     "w_mean_abs_kmh": 4.64,
+     "w_bias_kmh": 4.64,
+     "raw_mean_abs_kmh": 4.64
+    },
+    "cruiser-700-1300": {
+     "n": 6,
+     "w_mean_abs_kmh": 4.06,
+     "w_bias_kmh": 2.68,
+     "raw_mean_abs_kmh": 3.58
+    },
+    "entry-150-200": {
+     "n": 9,
+     "w_mean_abs_kmh": 2.09,
+     "w_bias_kmh": 0.77,
+     "raw_mean_abs_kmh": 4.01
+    },
+    "entry-200-300": {
+     "n": 12,
+     "w_mean_abs_kmh": 4.55,
+     "w_bias_kmh": 2.7,
+     "raw_mean_abs_kmh": 6.07
+    },
+    "litre-sport-195+": {
+     "n": 28,
+     "w_mean_abs_kmh": 4.81,
+     "w_bias_kmh": 1.95,
+     "raw_mean_abs_kmh": 4.96
+    },
+    "litre-sport-600-1000": {
+     "n": 78,
+     "w_mean_abs_kmh": 4.21,
+     "w_bias_kmh": 0.61,
+     "raw_mean_abs_kmh": 4.31
+    },
+    "mid-twin-300-500": {
+     "n": 8,
+     "w_mean_abs_kmh": 5.87,
+     "w_bias_kmh": 0.53,
+     "raw_mean_abs_kmh": 5.5
+    },
+    "mid-twin-500-700": {
+     "n": 6,
+     "w_mean_abs_kmh": 5.9,
+     "w_bias_kmh": -2.71,
+     "raw_mean_abs_kmh": 5.14
+    },
+    "single-300-500": {
+     "n": 15,
+     "w_mean_abs_kmh": 2.75,
+     "w_bias_kmh": -0.36,
+     "raw_mean_abs_kmh": 5.11
+    },
+    "small-i4-screamer": {
+     "n": 2,
+     "w_mean_abs_kmh": 4.76,
+     "w_bias_kmh": 4.76,
+     "raw_mean_abs_kmh": 4.28
+    },
+    "sport-twin-600-1300": {
+     "n": 44,
+     "w_mean_abs_kmh": 5.03,
+     "w_bias_kmh": 0.6,
+     "raw_mean_abs_kmh": 5.6
+    },
+    "touring": {
+     "n": 3,
+     "w_mean_abs_kmh": 7.07,
+     "w_bias_kmh": 0.33,
+     "raw_mean_abs_kmh": 7.07
+    },
+    "two-stroke": {
+     "n": 8,
+     "w_mean_abs_kmh": 8.99,
+     "w_bias_kmh": 6.89,
+     "raw_mean_abs_kmh": 9.6
+    }
+   },
+   "trap_overall": {
+    "n": 252,
+    "w_mean_abs_kmh": 4.8,
+    "w_bias_kmh": 1.05,
+    "raw_mean_abs_kmh": 5.58
+   }
+  }
+ },
+ "timing_uniform_1ft": {
+  "binding_policy": "epoch",
+  "timing": "1ft",
+  "conditions": "row",
+  "n_stated_conditions": 0,
+  "n_timing_fallback": 0,
+  "clusters": {
+   "adventure": {
+    "n": 10,
+    "w_sum": 4.6,
+    "w_mean_abs": 0.2389,
+    "w_bias": -0.1102,
+    "raw_mean_abs": 0.2094
+   },
+   "big-road-1100+": {
+    "n": 9,
+    "w_sum": 7.5,
+    "w_mean_abs": 0.2623,
+    "w_bias": 0.2623,
+    "raw_mean_abs": 0.237
+   },
+   "commuter-sub150": {
+    "n": 2,
+    "w_sum": 1.3,
+    "w_mean_abs": 0.2999,
+    "w_bias": -0.2999,
+    "raw_mean_abs": 0.3626
+   },
+   "cruiser-1300+": {
+    "n": 4,
+    "w_sum": 2.8,
+    "w_mean_abs": 0.2466,
+    "w_bias": 0.015,
+    "raw_mean_abs": 0.2466
+   },
+   "cruiser-700-1300": {
+    "n": 9,
+    "w_sum": 6.9,
+    "w_mean_abs": 0.3011,
+    "w_bias": -0.0119,
+    "raw_mean_abs": 0.3235
+   },
+   "entry-150-200": {
+    "n": 11,
+    "w_sum": 8.3,
+    "w_mean_abs": 0.6631,
+    "w_bias": -0.4677,
+    "raw_mean_abs": 0.7605
+   },
+   "entry-200-300": {
+    "n": 13,
+    "w_sum": 8.0,
+    "w_mean_abs": 0.42,
+    "w_bias": -0.3168,
+    "raw_mean_abs": 0.4428
+   },
+   "litre-sport-195+": {
+    "n": 28,
+    "w_sum": 21.0,
+    "w_mean_abs": 0.136,
+    "w_bias": 0.021,
+    "raw_mean_abs": 0.1336
+   },
+   "litre-sport-600-1000": {
+    "n": 75,
+    "w_sum": 67.6,
+    "w_mean_abs": 0.1814,
+    "w_bias": 0.0515,
+    "raw_mean_abs": 0.183
+   },
+   "mid-twin-300-500": {
+    "n": 8,
+    "w_sum": 4.7,
+    "w_mean_abs": 0.2668,
+    "w_bias": 0.0296,
+    "raw_mean_abs": 0.2203
+   },
+   "mid-twin-500-700": {
+    "n": 6,
+    "w_sum": 2.5,
+    "w_mean_abs": 0.2634,
+    "w_bias": 0.2365,
+    "raw_mean_abs": 0.3666
+   },
+   "single-300-500": {
+    "n": 12,
+    "w_sum": 6.3,
+    "w_mean_abs": 0.3695,
+    "w_bias": 0.1262,
+    "raw_mean_abs": 0.3578
+   },
+   "small-i4-screamer": {
+    "n": 2,
+    "w_sum": 1.1,
+    "w_mean_abs": 0.4019,
+    "w_bias": -0.32,
+    "raw_mean_abs": 0.4238
+   },
+   "sport-twin-600-1300": {
+    "n": 42,
+    "w_sum": 34.8,
+    "w_mean_abs": 0.1777,
+    "w_bias": -0.024,
+    "raw_mean_abs": 0.1823
+   },
+   "touring": {
+    "n": 4,
+    "w_sum": 3.7,
+    "w_mean_abs": 0.2059,
+    "w_bias": 0.0424,
+    "raw_mean_abs": 0.2045
+   },
+   "two-stroke": {
+    "n": 7,
+    "w_sum": 4.3,
+    "w_mean_abs": 0.2551,
+    "w_bias": 0.0032,
+    "raw_mean_abs": 0.3055
+   }
+  },
+  "overall": {
+   "n": 242,
+   "w_sum": 185.4,
+   "w_mean_abs": 0.2316,
+   "w_bias": -0.0051,
+   "raw_mean_abs": 0.2486
+  },
+  "trap_clusters": {
+   "adventure": {
+    "n": 10,
+    "w_mean_abs_kmh": 5.15,
+    "w_bias_kmh": 3.85,
+    "raw_mean_abs_kmh": 5.19
+   },
+   "big-road-1100+": {
+    "n": 9,
+    "w_mean_abs_kmh": 4.95,
+    "w_bias_kmh": -3.85,
+    "raw_mean_abs_kmh": 4.78
+   },
+   "commuter-sub150": {
+    "n": 2,
+    "w_mean_abs_kmh": 6.54,
+    "w_bias_kmh": 6.54,
+    "raw_mean_abs_kmh": 7.28
+   },
+   "cruiser-1300+": {
+    "n": 2,
+    "w_mean_abs_kmh": 4.17,
+    "w_bias_kmh": 4.17,
+    "raw_mean_abs_kmh": 4.17
+   },
+   "cruiser-700-1300": {
+    "n": 6,
+    "w_mean_abs_kmh": 4.06,
+    "w_bias_kmh": 2.68,
+    "raw_mean_abs_kmh": 3.58
+   },
+   "entry-150-200": {
+    "n": 7,
+    "w_mean_abs_kmh": 1.7,
+    "w_bias_kmh": 1.28,
+    "raw_mean_abs_kmh": 2.21
+   },
+   "entry-200-300": {
+    "n": 10,
+    "w_mean_abs_kmh": 4.43,
+    "w_bias_kmh": 3.11,
+    "raw_mean_abs_kmh": 5.77
+   },
+   "litre-sport-195+": {
+    "n": 27,
+    "w_mean_abs_kmh": 4.94,
+    "w_bias_kmh": 1.89,
+    "raw_mean_abs_kmh": 4.88
+   },
+   "litre-sport-600-1000": {
+    "n": 73,
+    "w_mean_abs_kmh": 4.14,
+    "w_bias_kmh": 0.3,
+    "raw_mean_abs_kmh": 4.14
+   },
+   "mid-twin-300-500": {
+    "n": 8,
+    "w_mean_abs_kmh": 5.87,
+    "w_bias_kmh": 0.53,
+    "raw_mean_abs_kmh": 5.5
+   },
+   "mid-twin-500-700": {
+    "n": 6,
+    "w_mean_abs_kmh": 5.9,
+    "w_bias_kmh": -2.71,
+    "raw_mean_abs_kmh": 5.14
+   },
+   "single-300-500": {
+    "n": 8,
+    "w_mean_abs_kmh": 2.58,
+    "w_bias_kmh": -0.26,
+    "raw_mean_abs_kmh": 4.74
+   },
+   "small-i4-screamer": {
+    "n": 2,
+    "w_mean_abs_kmh": 5.46,
+    "w_bias_kmh": 5.46,
+    "raw_mean_abs_kmh": 4.28
+   },
+   "sport-twin-600-1300": {
+    "n": 39,
+    "w_mean_abs_kmh": 4.78,
+    "w_bias_kmh": 1.31,
+    "raw_mean_abs_kmh": 4.91
+   },
+   "touring": {
+    "n": 3,
+    "w_mean_abs_kmh": 7.07,
+    "w_bias_kmh": 0.33,
+    "raw_mean_abs_kmh": 7.07
+   },
+   "two-stroke": {
+    "n": 6,
+    "w_mean_abs_kmh": 8.76,
+    "w_bias_kmh": 6.28,
+    "raw_mean_abs_kmh": 7.64
+   }
+  },
+  "trap_overall": {
+   "n": 218,
+   "w_mean_abs_kmh": 4.58,
+   "w_bias_kmh": 0.97,
+   "raw_mean_abs_kmh": 4.71
+  }
+ },
+ "conditions_generic": {
+  "binding_policy": "epoch",
+  "timing": "row",
+  "conditions": "generic",
+  "n_stated_conditions": 0,
+  "n_timing_fallback": 0,
+  "clusters": {
+   "adventure": {
+    "n": 10,
+    "w_sum": 4.6,
+    "w_mean_abs": 0.2389,
+    "w_bias": -0.1102,
+    "raw_mean_abs": 0.2094
+   },
+   "big-road-1100+": {
+    "n": 9,
+    "w_sum": 7.5,
+    "w_mean_abs": 0.2623,
+    "w_bias": 0.2623,
+    "raw_mean_abs": 0.237
+   },
+   "commuter-sub150": {
+    "n": 2,
+    "w_sum": 1.3,
+    "w_mean_abs": 0.212,
+    "w_bias": -0.0091,
+    "raw_mean_abs": 0.3054
+   },
+   "cruiser-1300+": {
+    "n": 4,
+    "w_sum": 2.8,
+    "w_mean_abs": 0.2466,
+    "w_bias": 0.015,
+    "raw_mean_abs": 0.2466
+   },
+   "cruiser-700-1300": {
+    "n": 9,
+    "w_sum": 6.9,
+    "w_mean_abs": 0.3011,
+    "w_bias": -0.0119,
+    "raw_mean_abs": 0.3235
+   },
+   "entry-150-200": {
+    "n": 11,
+    "w_sum": 8.3,
+    "w_mean_abs": 0.5399,
+    "w_bias": -0.2623,
+    "raw_mean_abs": 0.6676
+   },
+   "entry-200-300": {
+    "n": 13,
+    "w_sum": 8.0,
+    "w_mean_abs": 0.3697,
+    "w_bias": -0.1047,
+    "raw_mean_abs": 0.4118
+   },
+   "litre-sport-195+": {
+    "n": 28,
+    "w_sum": 21.0,
+    "w_mean_abs": 0.136,
+    "w_bias": 0.021,
+    "raw_mean_abs": 0.1336
+   },
+   "litre-sport-600-1000": {
+    "n": 75,
+    "w_sum": 67.6,
+    "w_mean_abs": 0.1814,
+    "w_bias": 0.0515,
+    "raw_mean_abs": 0.183
+   },
+   "mid-twin-300-500": {
+    "n": 8,
+    "w_sum": 4.7,
+    "w_mean_abs": 0.2668,
+    "w_bias": 0.0296,
+    "raw_mean_abs": 0.2203
+   },
+   "mid-twin-500-700": {
+    "n": 6,
+    "w_sum": 2.5,
+    "w_mean_abs": 0.2634,
+    "w_bias": 0.2365,
+    "raw_mean_abs": 0.3666
+   },
+   "single-300-500": {
+    "n": 12,
+    "w_sum": 6.3,
+    "w_mean_abs": 0.3695,
+    "w_bias": 0.1262,
+    "raw_mean_abs": 0.3578
+   },
+   "small-i4-screamer": {
+    "n": 2,
+    "w_sum": 1.1,
+    "w_mean_abs": 0.1258,
+    "w_bias": -0.0439,
+    "raw_mean_abs": 0.2719
+   },
+   "sport-twin-600-1300": {
+    "n": 42,
+    "w_sum": 34.8,
+    "w_mean_abs": 0.1777,
+    "w_bias": -0.024,
+    "raw_mean_abs": 0.1823
+   },
+   "touring": {
+    "n": 4,
+    "w_sum": 3.7,
+    "w_mean_abs": 0.2059,
+    "w_bias": 0.0424,
+    "raw_mean_abs": 0.2045
+   },
+   "two-stroke": {
+    "n": 7,
+    "w_sum": 4.3,
+    "w_mean_abs": 0.2551,
+    "w_bias": 0.0032,
+    "raw_mean_abs": 0.3055
+   }
+  },
+  "overall": {
+   "n": 242,
+   "w_sum": 185.4,
+   "w_mean_abs": 0.2216,
+   "w_bias": 0.0169,
+   "raw_mean_abs": 0.241
+  },
+  "trap_clusters": {
+   "adventure": {
+    "n": 10,
+    "w_mean_abs_kmh": 5.15,
+    "w_bias_kmh": 3.85,
+    "raw_mean_abs_kmh": 5.19
+   },
+   "big-road-1100+": {
+    "n": 9,
+    "w_mean_abs_kmh": 4.95,
+    "w_bias_kmh": -3.85,
+    "raw_mean_abs_kmh": 4.78
+   },
+   "commuter-sub150": {
+    "n": 2,
+    "w_mean_abs_kmh": 6.54,
+    "w_bias_kmh": 6.54,
+    "raw_mean_abs_kmh": 7.28
+   },
+   "cruiser-1300+": {
+    "n": 2,
+    "w_mean_abs_kmh": 4.17,
+    "w_bias_kmh": 4.17,
+    "raw_mean_abs_kmh": 4.17
+   },
+   "cruiser-700-1300": {
+    "n": 6,
+    "w_mean_abs_kmh": 4.06,
+    "w_bias_kmh": 2.68,
+    "raw_mean_abs_kmh": 3.58
+   },
+   "entry-150-200": {
+    "n": 7,
+    "w_mean_abs_kmh": 1.7,
+    "w_bias_kmh": 1.28,
+    "raw_mean_abs_kmh": 2.21
+   },
+   "entry-200-300": {
+    "n": 10,
+    "w_mean_abs_kmh": 4.43,
+    "w_bias_kmh": 3.11,
+    "raw_mean_abs_kmh": 5.77
+   },
+   "litre-sport-195+": {
+    "n": 27,
+    "w_mean_abs_kmh": 4.94,
+    "w_bias_kmh": 1.89,
+    "raw_mean_abs_kmh": 4.88
+   },
+   "litre-sport-600-1000": {
+    "n": 73,
+    "w_mean_abs_kmh": 4.14,
+    "w_bias_kmh": 0.3,
+    "raw_mean_abs_kmh": 4.14
+   },
+   "mid-twin-300-500": {
+    "n": 8,
+    "w_mean_abs_kmh": 5.87,
+    "w_bias_kmh": 0.53,
+    "raw_mean_abs_kmh": 5.5
+   },
+   "mid-twin-500-700": {
+    "n": 6,
+    "w_mean_abs_kmh": 5.9,
+    "w_bias_kmh": -2.71,
+    "raw_mean_abs_kmh": 5.14
+   },
+   "single-300-500": {
+    "n": 8,
+    "w_mean_abs_kmh": 2.58,
+    "w_bias_kmh": -0.26,
+    "raw_mean_abs_kmh": 4.74
+   },
+   "small-i4-screamer": {
+    "n": 2,
+    "w_mean_abs_kmh": 5.46,
+    "w_bias_kmh": 5.46,
+    "raw_mean_abs_kmh": 4.28
+   },
+   "sport-twin-600-1300": {
+    "n": 39,
+    "w_mean_abs_kmh": 4.78,
+    "w_bias_kmh": 1.31,
+    "raw_mean_abs_kmh": 4.91
+   },
+   "touring": {
+    "n": 3,
+    "w_mean_abs_kmh": 7.07,
+    "w_bias_kmh": 0.33,
+    "raw_mean_abs_kmh": 7.07
+   },
+   "two-stroke": {
+    "n": 6,
+    "w_mean_abs_kmh": 8.76,
+    "w_bias_kmh": 6.28,
+    "raw_mean_abs_kmh": 7.64
+   }
+  },
+  "trap_overall": {
+   "n": 218,
+   "w_mean_abs_kmh": 4.58,
+   "w_bias_kmh": 0.97,
+   "raw_mean_abs_kmh": 4.71
+  }
+ },
+ "conditions_delta": {
+  "all rows with stated conditions": {
+   "stated": {
+    "n": 74,
+    "w_sum": 72.9,
+    "w_mean_abs": 0.1977,
+    "w_bias": 0.0026,
+    "raw_mean_abs": 0.1979,
+    "trap": {
+     "n": 70,
+     "w_mean_abs_kmh": 3.94,
+     "w_bias_kmh": -0.48,
+     "raw_mean_abs_kmh": 3.98
+    }
+   },
+   "test_day": {
+    "n": 74,
+    "w_sum": 72.9,
+    "w_mean_abs": 0.2086,
+    "w_bias": -0.0391,
+    "raw_mean_abs": 0.2084,
+    "trap": {
+     "n": 70,
+     "w_mean_abs_kmh": 4.44,
+     "w_bias_kmh": 1.27,
+     "raw_mean_abs_kmh": 4.46
+    }
+   },
+   "generic": {
+    "n": 74,
+    "w_sum": 72.9,
+    "w_mean_abs": 0.2404,
+    "w_bias": 0.0609,
+    "raw_mean_abs": 0.24,
+    "trap": {
+     "n": 70,
+     "w_mean_abs_kmh": 4.65,
+     "w_bias_kmh": 1.41,
+     "raw_mean_abs_kmh": 4.67
+    }
+   }
+  },
+  "cycle-world-california-speedway": {
+   "stated": {
+    "n": 1,
+    "w_sum": 1.0,
+    "w_mean_abs": 0.1004,
+    "w_bias": 0.1004,
+    "raw_mean_abs": 0.1004,
+    "trap": {}
+   },
+   "test_day": {
+    "n": 1,
+    "w_sum": 1.0,
+    "w_mean_abs": 0.1004,
+    "w_bias": 0.1004,
+    "raw_mean_abs": 0.1004,
+    "trap": {}
+   },
+   "generic": {
+    "n": 1,
+    "w_sum": 1.0,
+    "w_mean_abs": 0.0369,
+    "w_bias": 0.0369,
+    "raw_mean_abs": 0.0369,
+    "trap": {}
+   }
+  },
+  "cycle-world-high-desert": {
+   "stated": {
+    "n": 2,
+    "w_sum": 1.4,
+    "w_mean_abs": 0.1197,
+    "w_bias": -0.0703,
+    "raw_mean_abs": 0.1197,
+    "trap": {
+     "n": 1,
+     "w_mean_abs_kmh": 1.55,
+     "w_bias_kmh": 1.55,
+     "raw_mean_abs_kmh": 1.55
+    }
+   },
+   "test_day": {
+    "n": 2,
+    "w_sum": 1.4,
+    "w_mean_abs": 0.1197,
+    "w_bias": -0.0703,
+    "raw_mean_abs": 0.1197,
+    "trap": {
+     "n": 1,
+     "w_mean_abs_kmh": 1.55,
+     "w_bias_kmh": 1.55,
+     "raw_mean_abs_kmh": 1.55
+    }
+   },
+   "generic": {
+    "n": 2,
+    "w_sum": 1.4,
+    "w_mean_abs": 0.1313,
+    "w_bias": 0.0957,
+    "raw_mean_abs": 0.1313,
+    "trap": {
+     "n": 1,
+     "w_mean_abs_kmh": 0.76,
+     "w_bias_kmh": -0.76,
+     "raw_mean_abs_kmh": 0.76
+    }
+   }
+  },
+  "motorcyclist-lacr": {
+   "stated": {
+    "n": 16,
+    "w_sum": 16.0,
+    "w_mean_abs": 0.2339,
+    "w_bias": 0.0061,
+    "raw_mean_abs": 0.2339,
+    "trap": {
+     "n": 16,
+     "w_mean_abs_kmh": 4.84,
+     "w_bias_kmh": 0.8,
+     "raw_mean_abs_kmh": 4.84
+    }
+   },
+   "test_day": {
+    "n": 16,
+    "w_sum": 16.0,
+    "w_mean_abs": 0.2395,
+    "w_bias": 0.0067,
+    "raw_mean_abs": 0.2395,
+    "trap": {
+     "n": 16,
+     "w_mean_abs_kmh": 5.06,
+     "w_bias_kmh": 0.8,
+     "raw_mean_abs_kmh": 5.06
+    }
+   },
+   "generic": {
+    "n": 16,
+    "w_sum": 16.0,
+    "w_mean_abs": 0.2637,
+    "w_bias": 0.1664,
+    "raw_mean_abs": 0.2637,
+    "trap": {
+     "n": 16,
+     "w_mean_abs_kmh": 4.55,
+     "w_bias_kmh": -0.04,
+     "raw_mean_abs_kmh": 4.55
+    }
+   }
+  },
+  "row": {
+   "stated": {
+    "n": 3,
+    "w_sum": 3.0,
+    "w_mean_abs": 0.5037,
+    "w_bias": -0.5037,
+    "raw_mean_abs": 0.5037,
+    "trap": {
+     "n": 1,
+     "w_mean_abs_kmh": 7.11,
+     "w_bias_kmh": 7.11,
+     "raw_mean_abs_kmh": 7.11
+    }
+   },
+   "test_day": {
+    "n": 3,
+    "w_sum": 3.0,
+    "w_mean_abs": 0.5037,
+    "w_bias": -0.5037,
+    "raw_mean_abs": 0.5037,
+    "trap": {
+     "n": 1,
+     "w_mean_abs_kmh": 7.11,
+     "w_bias_kmh": 7.11,
+     "raw_mean_abs_kmh": 7.11
+    }
+   },
+   "generic": {
+    "n": 3,
+    "w_sum": 3.0,
+    "w_mean_abs": 0.3884,
+    "w_bias": -0.3884,
+    "raw_mean_abs": 0.3884,
+    "trap": {
+     "n": 1,
+     "w_mean_abs_kmh": 5.72,
+     "w_bias_kmh": 5.72,
+     "raw_mean_abs_kmh": 5.72
+    }
+   }
+  },
+  "sport-rider-fontana-buttonwillow": {
+   "stated": {
+    "n": 13,
+    "w_sum": 12.5,
+    "w_mean_abs": 0.1971,
+    "w_bias": -0.1553,
+    "raw_mean_abs": 0.2019,
+    "trap": {
+     "n": 13,
+     "w_mean_abs_kmh": 2.83,
+     "w_bias_kmh": 1.81,
+     "raw_mean_abs_kmh": 3.14
+    }
+   },
+   "test_day": {
+    "n": 13,
+    "w_sum": 12.5,
+    "w_mean_abs": 0.2453,
+    "w_bias": -0.2274,
+    "raw_mean_abs": 0.2463,
+    "trap": {
+     "n": 13,
+     "w_mean_abs_kmh": 4.91,
+     "w_bias_kmh": 4.52,
+     "raw_mean_abs_kmh": 5.06
+    }
+   },
+   "generic": {
+    "n": 13,
+    "w_sum": 12.5,
+    "w_mean_abs": 0.2765,
+    "w_bias": -0.2663,
+    "raw_mean_abs": 0.2777,
+    "trap": {
+     "n": 13,
+     "w_mean_abs_kmh": 6.99,
+     "w_bias_kmh": 6.99,
+     "raw_mean_abs_kmh": 7.1
+    }
+   }
+  },
+  "sport-rider-hpcc": {
+   "stated": {
+    "n": 39,
+    "w_sum": 39.0,
+    "w_mean_abs": 0.1649,
+    "w_bias": 0.0908,
+    "raw_mean_abs": 0.1649,
+    "trap": {
+     "n": 39,
+     "w_mean_abs_kmh": 3.89,
+     "w_bias_kmh": -1.97,
+     "raw_mean_abs_kmh": 3.89
+    }
+   },
+   "test_day": {
+    "n": 39,
+    "w_sum": 39.0,
+    "w_mean_abs": 0.1675,
+    "w_bias": 0.0357,
+    "raw_mean_abs": 0.1675,
+    "trap": {
+     "n": 39,
+     "w_mean_abs_kmh": 4.01,
+     "w_bias_kmh": 0.26,
+     "raw_mean_abs_kmh": 4.01
+    }
+   },
+   "generic": {
+    "n": 39,
+    "w_sum": 39.0,
+    "w_mean_abs": 0.2171,
+    "w_bias": 0.1563,
+    "raw_mean_abs": 0.2171,
+    "trap": {
+     "n": 39,
+     "w_mean_abs_kmh": 3.98,
+     "w_bias_kmh": 0.14,
+     "raw_mean_abs_kmh": 3.98
+    }
+   }
+  }
+ },
+ "topspeed": {
+  "benchmarks_matched": 83,
+  "mean_abs_delta_kmh": 10.4,
+  "median_abs_delta_kmh": 9.2,
+  "bias_kmh": 4.6,
+  "within_10_kmh": 47,
+  "within_20_kmh": 77,
+  "within_30_kmh": 81,
+  "plateau_count": 534
+ },
+ "_doc": "2026-12-10 entry classes: 4 made-up trap speeds removed, 3 Indonesian Racelogic rows and 2 second tests added; bikes with no gearing document and only a Tier-2 primary take the sourced band-median primary (importer._SOURCED_PRIMARY_BANDS); small-cc claim ladder LT22 1.13 -> 1.05 and LT30 1.10 -> 1.05. Top-speed block re-measured with the epoch-3 tuner (tests/test_epoch3_tune_report.py). Write-up: reports/noise_floor_2026_12.md section 8."
+}
