@@ -40,6 +40,12 @@ Usage::
 
 ``make accuracy`` runs ``check``; ``make accuracy-update NOTE="..."`` runs
 ``update``.
+
+Each class is aimed at its own noise floor, not a flat 0.1 s (owner
+decision 2026-12-10): the error a perfect simulator would still score
+against the same published rows, because one magazine pass carries noise of
+its own (``noise_floor``; reports/noise_floor_2026_12.md). The floor is
+reported beside each class, not gated.
 """
 
 from __future__ import annotations
@@ -47,6 +53,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
 import subprocess
 import sys
 import warnings
@@ -96,6 +103,78 @@ TRAP_TOL_KMH = 0.10
 #: Two measured values closer than this are the same number (the stored
 #: figures are rounded to 4 decimals).
 SAME_EPS = 5e-5
+
+
+# ── Noise floor ────────────────────────────────────────────────────────────
+#: A test counts as measured from this source weight up (instrumented 1.0,
+#: magazine 0.7): the rows whose session noise the floor can estimate.
+MEASURED_WEIGHT = 0.7
+#: A class has a floor only when measured rows carry at least this share of
+#: its weight and number at least ``FLOOR_MIN_MEASURED``; below that its
+#: error is mostly the noise of rows nobody has measured, and the lever is
+#: better rows, not the model.
+FLOOR_MIN_SHARE = 0.75
+FLOOR_MIN_MEASURED = 4
+#: E|x| of a zero-mean normal is this times its standard deviation.
+_MEAN_ABS_PER_SD = math.sqrt(2.0 / math.pi)
+
+
+def pass_noise(scored):
+    """``(sd_s, n_pairs)``: the session noise of one measured pass, from the
+    bikes scored against several measured tests. The simulator's own error
+    is the same in every test of one bike, so the spread between a bike's
+    test errors is the tests' noise: for two passes with noise sd ``s``,
+    ``E[(d_i - d_j)^2] = 2 s^2``. Differences in the stated conditions the
+    sim models imperfectly also land in it, so it is an upper bound.
+    ``(None, 0)`` when no bike has two measured tests."""
+    sq = []
+    for s in scored:
+        tests = [t for t in s.get("tests", []) if t["weight"] >= MEASURED_WEIGHT]
+        for i in range(len(tests)):
+            for j in range(i + 1, len(tests)):
+                sq.append((tests[i]["delta_s"] - tests[j]["delta_s"]) ** 2)
+    if not sq:
+        return None, 0
+    return math.sqrt(sum(sq) / len(sq) / 2.0), len(sq)
+
+
+def bike_floor(s, sd):
+    """Expected |error| of a perfect simulator against this bike's score:
+    the weighted mean of its tests' noise (sd ``sd`` each), or ``None`` for
+    a bike scored against a row that is not measured."""
+    tests = s.get("tests") or [s]
+    if any(t["weight"] < MEASURED_WEIGHT for t in tests):
+        return None
+    W = sum(t["weight"] for t in tests)
+    return _MEAN_ABS_PER_SD * sd * math.sqrt(sum(t["weight"] ** 2 for t in tests)) / W
+
+
+def class_floor(rows, sd):
+    """The noise-floor fields of one class: ``floor_s`` (None when the class
+    has too few measured rows to judge), ``gap_s`` (the measured rows' error
+    above the floor), ``measured_n``, ``measured_share`` and
+    ``measured_w_mean_abs`` (the error over the measured rows alone)."""
+    W = sum(r["weight"] for r in rows) or 1e-9
+    meas = [(r, bike_floor(r, sd)) for r in rows] if sd is not None else []
+    meas = [(r, f) for r, f in meas if f is not None]
+    Wm = sum(r["weight"] for r, _ in meas)
+    share = Wm / W
+    out = {
+        "measured_n": len(meas),
+        "measured_share": round(share, 3),
+        "measured_w_mean_abs": (
+            round(sum(abs(r["delta_s"]) * r["weight"] for r, _ in meas) / Wm, 4)
+            if meas
+            else None
+        ),
+        "floor_s": None,
+        "gap_s": None,
+    }
+    if len(meas) >= FLOOR_MIN_MEASURED and share >= FLOOR_MIN_SHARE:
+        floor = sum(f * r["weight"] for r, f in meas) / Wm
+        out["floor_s"] = round(floor, 4)
+        out["gap_s"] = round(out["measured_w_mean_abs"] - floor, 4)
+    return out
 
 
 # ── Measurement ────────────────────────────────────────────────────────────
@@ -149,9 +228,14 @@ def summarize(scored, n_swept, n_failed, references, engine, scored_generic=None
     overall["n_stated_conditions"] = sum(
         1 for s in scored for t in s.get("tests", [s]) if t.get("conditions")
     )
+    sd, n_pairs = pass_noise(scored)
     clusters = {}
     for cl in sorted(by_cluster):
-        clusters[cl] = {"label": CLUSTER_LABELS.get(cl, cl), **block(by_cluster[cl])}
+        clusters[cl] = {
+            "label": CLUSTER_LABELS.get(cl, cl),
+            **block(by_cluster[cl]),
+            **class_floor(by_cluster[cl], sd),
+        }
     out = {
         "metric": METRIC,
         "metric_version": METRIC_VERSION,
@@ -161,6 +245,14 @@ def summarize(scored, n_swept, n_failed, references, engine, scored_generic=None
         "references": references,
         "overall": overall,
         "clusters": clusters,
+        # the target each class is aimed at (reported, not gated)
+        "noise_floor": {
+            "pass_noise_sd_s": None if sd is None else round(sd, 4),
+            "n_pairs": n_pairs,
+            "measured_weight": MEASURED_WEIGHT,
+            "min_share": FLOOR_MIN_SHARE,
+            "min_measured": FLOOR_MIN_MEASURED,
+        },
     }
     if scored_generic is not None:
         out["generic_day"] = block(scored_generic)
@@ -289,8 +381,9 @@ def _fmt(x, nd=4):
 def table_md(base, cur):
     """Markdown table: overall + every class, baseline vs now."""
     lines = [
-        "| Class | Runs | Baseline error (s) | Now (s) | Change (s) | Bias now (s) |",
-        "|---|---|---|---|---|---|",
+        "| Class | Runs | Baseline error (s) | Now (s) | Change (s) | Bias now (s) "
+        "| Noise floor (s) | Gap (s) |",
+        "|---|---|---|---|---|---|---|---|",
     ]
 
     def row(name, b, c):
@@ -299,9 +392,12 @@ def table_md(base, cur):
         ch = "—" if bn is None or cn is None else f"{cn - bn:+.4f}"
         n = c["n"] if c else 0
         bias = c.get("w_bias") if c else None
+        floor = c.get("floor_s") if c else None
+        gap = c.get("gap_s") if c else None
         return (
             f"| {name} | {n} | {_fmt(bn)} | {_fmt(cn)} | {ch} | "
-            f"{'—' if bias is None else f'{bias:+.4f}'} |"
+            f"{'—' if bias is None else f'{bias:+.4f}'} | {_fmt(floor)} | "
+            f"{'—' if gap is None else f'{gap:+.4f}'} |"
         )
 
     lines.append(row("**All matched runs**", base["overall"], cur["overall"]))
@@ -350,7 +446,11 @@ def history_entry(summary, note, allowed=None, measured_on=None):
         "n_bikes_swept": summary["n_bikes_swept"],
         "overall": summary["overall"],
         "clusters": {
-            cl: {k: v[k] for k in ("n", "w_mean_abs", "w_bias")}
+            cl: {
+                k: v.get(k)
+                for k in ("n", "w_mean_abs", "w_bias", "floor_s", "gap_s")
+                if k in v
+            }
             for cl, v in summary["clusters"].items()
         },
     }
@@ -425,7 +525,7 @@ def cmd_update(args):
     if base is not None:
         regressions, changes = compare(base, cur)
         print(table_md(base, cur))
-        if not changes and not regressions:
+        if not changes and not regressions and cur == base:
             print("Accuracy unchanged; nothing to record.")
             return 0
         if regressions and not args.allow_regression:
