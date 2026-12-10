@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "251 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "254 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -59,7 +59,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 10 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_10_indonesian_dyno.json).
+// (reports/acc_final_2026_12_10_entry_rows.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -68,7 +68,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: 0.0178, mae: 0.1328, n: 28 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0246, mae: 0.1585, n: 75 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0051, mae: 0.1440, n: 42 },
-  { name: 'All bikes, weighted overall', bias: 0.0107, mae: 0.2013, n: 242 },
+  { name: 'All bikes, weighted overall', bias: 0.0086, mae: 0.2003, n: 245 },
 ];
 
 // MUST equal the docs/validation TOP10 (10 December 2026 sweep — the 10 smallest
@@ -99,8 +99,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (10 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '83',      label: 'within 0.10 s' },
-  { num: '144',     label: 'within 0.20 s' },
+  { num: '84',      label: 'within 0.10 s' },
+  { num: '146',     label: 'within 0.20 s' },
   { num: '±0.012 s', label: 'average error, 10 best' },
 ];
 
@@ -204,7 +204,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 251 published quarter-mile tests.
+                Checked against 254 published quarter-mile tests.
               </p>
             </div>
 
@@ -261,7 +261,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 242 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.21 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 245 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.20 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

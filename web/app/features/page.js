@@ -135,7 +135,7 @@ export default function FeaturesPage() {
             <div className="card card-pad">
               <h2 className="mb-2 font-display text-lg font-semibold text-white">Can I trust the numbers?</h2>
               <p className="mb-4 text-base leading-relaxed text-white/75">
-                We check the simulator against 251 published timeslips and show every result, including where it is
+                We check the simulator against 254 published timeslips and show every result, including where it is
                 weakest.
               </p>
               <Link href="/validation" className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-bright">
