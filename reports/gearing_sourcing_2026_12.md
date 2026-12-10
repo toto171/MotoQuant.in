@@ -975,3 +975,79 @@ already include the R 1250 family's 35:33 output stage could not be read
 from a GS document. Adding it moves the R 1200 GS and R 1300 GS by only
 0.02-0.04 s, so the entries stay as printed and the question is carried
 in `reports/gearing_final_report_2026_12.md`.
+
+### Batch 18: fourth pass through the manualslib mirrors (10 December 2026)
+
+A fourth pass over 25 benchmarked bikes still without a document, through
+the manualslib mirror sites (manualslib.de, .es, .fr), manua.ls,
+manualmachine and the OEM sites. manualslib.com itself blocks automated
+reads from the cloud workspace, and that block was not worked around. Every
+page below was re-read blind by an independent checker and matched digit
+for digit.
+
+- Suzuki B-King 2008: Spanish service manual (E-03, 28, 33), primary 83/52,
+  the first-generation Hayabusa gear set, final 43/18.
+- Suzuki Katana 2019: 2020 GSX-S1000S US owner's manual, primary 73/47,
+  gears 41/16 to 33/26, final 44/17.
+- Suzuki GSX-S1000 2021: German owner's manual (no year printed; its
+  dimensions and 214 kg match the 2021 generation), the same drive train as
+  the Katana.
+- Kawasaki Ninja ZX-6R 2009: French workshop manual, ZX600R9F, primary
+  76/40, gears 38/14 to 26/20, secondary 43/16, one drive train for every
+  market.
+- Kawasaki Ninja ZX-10R 2004: French workshop manual, ZX1000-C1, primary
+  87/54, gears 38/15 to 30/23, secondary 39/17.
+- Yamaha YZF-R15 V3 2018: Colombian owner's manual, primary 73/24, gears
+  34/12 to 21/25, secondary 48/14. The catalog row already carried these
+  figures, so this adds a citation only.
+
+Catalog corrections from manufacturer specification pages:
+
+- Ducati Multistrada V4 RS 2024: the row carried the 1158 cc V4 Granturismo
+  engine. Ducati's V4 RS technical data (October 2023) prints 1103 cc,
+  81 x 53.5 mm, 180 hp at 12,250 rpm and 118 Nm at 9,500 rpm.
+- KTM 990 RC R 2025: the row carried 889 cc, 121 hp, 99 Nm and a naked
+  category. KTM's specification page prints 947 cc, 127.84 PS and 103 Nm;
+  bore and stroke (92.5 x 70.4 mm) and the 10,300 rpm power peak come from
+  the Bennetts BikeSocial technical review. Its drag coefficient and
+  frontal area are still naked-bike estimates.
+- The belt and shaft questions from earlier batches (Buell XB12R, Breakout
+  117, Chieftain Dark Horse, R 1250 GS) need no change: the importer
+  already simulates those rows as belt or shaft drive.
+
+Held after this pass:
+
+- Market or year not proven: Suzuki GSX-R1000 2001 (only the K3 manual on
+  the mirrors), Yamaha YZF-R15 V2 2011 (an August 2010 Indian owner's
+  manual, which may be the V1's), Aprilia RS 660 Factory 2025 (the 2021 RS
+  660 service manual, with a garbled table), Kawasaki ZX-6R 2019 (a
+  magazine table only; Kawasaki's ZX636G/H owner's manual sits in a viewer
+  that cannot be fetched).
+- Partial documents: Honda CBR250RR (the Indonesian 2016 parts catalog
+  prints gear teeth and the 14T drive sprocket, but not the primary driven
+  gear or rear sprocket), Kawasaki ZX-9R 1997 (US parts fiche: gear teeth
+  and three front sprockets), Harley-Davidson VRSCA 2005 and VRSCF 2010
+  owner's manuals (overall ratios with the international and domestic
+  columns scrambled in the text layer).
+- Not a manufacturer document: Kawasaki ZX-25R (a Japanese magazine spec
+  table), Yamaha FZR1000 EXUP 1989 (an enthusiast transcription that prints
+  a five-speed box, supporting the row's gear-count question).
+- No document found: GSX-R750 K5, TL1000R, ZX-7R, CBR900RR 1992 and 1998,
+  Daytona 955i, YZF-R15 V4, MT-15 V2, Pulsar NS200 2012, Tuono 660.
+
+The six new gearboxes also move the band medians that bikes without a
+document take as their primary (`importer._SOURCED_PRIMARY_BANDS`, rebuilt
+by `tests/test_band_primary.py`): singles under 200 cc 3.2614 → 3.25 (23
+gearboxes), three- and four-cylinder bikes under 800 cc 1.8975 → 1.9 and
+above 1.637 → 1.634. That moves a handful of undocumented bikes by a few
+milliseconds; the Indonesian CBR150R and CB150R rows get 0.005 s slower.
+
+Weighted ET error 0.2103 → 0.2108 s (bias +0.0011 → +0.0002 s, 241 runs,
+measured on top of the Cycle World pass merged the same day). The ZX-6R
+2009 improves by 0.048 s and the ZX-10R 2004 by 0.007 s. The Katana and
+GSX-S1000 get 0.02 s and 0.01 s quicker against tests they already beat.
+Most of the dip is the 990 RC R. With its corrected engine it runs 0.14 s
+quicker than before against an 11.20 s road-test row (weight 0.7, no
+trap), with its naked-bike drag still in place. Sourced bikes: 328 of 534
+catalog bikes. 169 of the 241 scored runs are on sourced gearing; 72 are
+not, 52 of them at weight 0.7 or more.

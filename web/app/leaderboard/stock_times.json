@@ -673,6 +673,17 @@
    "trap_kmh": 228.6
   },
   {
+   "id": 37,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R (2004-2005)",
+   "year_from": 2004,
+   "year_to": 2005,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.305,
+   "trap_kmh": 228.4
+  },
+  {
    "id": 117,
    "manufacturer": "Kawasaki",
    "model": "Z H2 (2020-2025)",
@@ -682,17 +693,6 @@
    "displacement_cc": 998.0,
    "et_s": 10.308,
    "trap_kmh": 223.8
-  },
-  {
-   "id": 37,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-10R (2004-2005)",
-   "year_from": 2004,
-   "year_to": 2005,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.319,
-   "trap_kmh": 229.2
   },
   {
    "id": 109,
@@ -783,17 +783,6 @@
    "trap_kmh": 222.7
   },
   {
-   "id": 222,
-   "manufacturer": "Suzuki",
-   "model": "B-King (2008-2012)",
-   "year_from": 2008,
-   "year_to": 2012,
-   "category": "naked",
-   "displacement_cc": 1340.0,
-   "et_s": 10.398,
-   "trap_kmh": 217.2
-  },
-  {
    "id": 26,
    "manufacturer": "Honda",
    "model": "CBR 1000RR Fireblade (2004-2007)",
@@ -825,6 +814,17 @@
    "displacement_cc": 1099.0,
    "et_s": 10.401,
    "trap_kmh": 222.7
+  },
+  {
+   "id": 222,
+   "manufacturer": "Suzuki",
+   "model": "B-King (2008-2012)",
+   "year_from": 2008,
+   "year_to": 2012,
+   "category": "naked",
+   "displacement_cc": 1340.0,
+   "et_s": 10.407,
+   "trap_kmh": 216.2
   },
   {
    "id": 55,
@@ -943,9 +943,9 @@
    "year_from": 2024,
    "year_to": 2026,
    "category": "adventure",
-   "displacement_cc": 1158.0,
-   "et_s": 10.534,
-   "trap_kmh": 215.0
+   "displacement_cc": 1103.0,
+   "et_s": 10.536,
+   "trap_kmh": 214.8
   },
   {
    "id": 15,
@@ -1003,6 +1003,17 @@
    "trap_kmh": 220.9
   },
   {
+   "id": 14,
+   "manufacturer": "Suzuki",
+   "model": "GSX-S1000 (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 999.0,
+   "et_s": 10.588,
+   "trap_kmh": 213.5
+  },
+  {
    "id": 795,
    "manufacturer": "Yamaha",
    "model": "MT-10 SP (2022-2026)",
@@ -1023,17 +1034,6 @@
    "displacement_cc": 798.0,
    "et_s": 10.589,
    "trap_kmh": 219.8
-  },
-  {
-   "id": 14,
-   "manufacturer": "Suzuki",
-   "model": "GSX-S1000 (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 999.0,
-   "et_s": 10.6,
-   "trap_kmh": 213.8
   },
   {
    "id": 5,
@@ -1154,7 +1154,7 @@
    "category": "sport",
    "displacement_cc": 955.0,
    "et_s": 10.714,
-   "trap_kmh": 212.8
+   "trap_kmh": 213.1
   },
   {
    "id": 123,
@@ -1179,6 +1179,17 @@
    "trap_kmh": 210.0
   },
   {
+   "id": 121,
+   "manufacturer": "Suzuki",
+   "model": "Katana (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 999.0,
+   "et_s": 10.73,
+   "trap_kmh": 209.4
+  },
+  {
    "id": 320,
    "manufacturer": "Honda",
    "model": "CBR900RR (1998-1999)",
@@ -1198,7 +1209,7 @@
    "category": "sport",
    "displacement_cc": 1002.0,
    "et_s": 10.752,
-   "trap_kmh": 210.4
+   "trap_kmh": 210.3
   },
   {
    "id": 701,
@@ -1212,17 +1223,6 @@
    "trap_kmh": 212.4
   },
   {
-   "id": 121,
-   "manufacturer": "Suzuki",
-   "model": "Katana (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 999.0,
-   "et_s": 10.757,
-   "trap_kmh": 207.8
-  },
-  {
    "id": 323,
    "manufacturer": "Kawasaki",
    "model": "ZX-9R Ninja (1994-1997)",
@@ -1231,7 +1231,7 @@
    "category": "sport",
    "displacement_cc": 899.0,
    "et_s": 10.774,
-   "trap_kmh": 209.3
+   "trap_kmh": 209.4
   },
   {
    "id": 4622,
@@ -1520,6 +1520,17 @@
    "trap_kmh": 208.0
   },
   {
+   "id": 34,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R (2009-2012)",
+   "year_from": 2009,
+   "year_to": 2012,
+   "category": "sport",
+   "displacement_cc": 599.0,
+   "et_s": 10.948,
+   "trap_kmh": 206.2
+  },
+  {
    "id": 205,
    "manufacturer": "Yamaha",
    "model": "YZF-R6 (13S) (2008-2016)",
@@ -1608,17 +1619,6 @@
    "trap_kmh": 205.9
   },
   {
-   "id": 34,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-6R (2009-2012)",
-   "year_from": 2009,
-   "year_to": 2012,
-   "category": "sport",
-   "displacement_cc": 599.0,
-   "et_s": 10.997,
-   "trap_kmh": 205.4
-  },
-  {
    "id": 30,
    "manufacturer": "Honda",
    "model": "CBR 600RR (2007-2012)",
@@ -1650,6 +1650,17 @@
    "displacement_cc": 599.0,
    "et_s": 11.046,
    "trap_kmh": 206.8
+  },
+  {
+   "id": 297,
+   "manufacturer": "KTM",
+   "model": "990 RC R (2025)",
+   "year_from": 2025,
+   "year_to": 2025,
+   "category": "naked",
+   "displacement_cc": 947.0,
+   "et_s": 11.049,
+   "trap_kmh": 201.1
   },
   {
    "id": 96,
@@ -1715,7 +1726,7 @@
    "category": "sport",
    "displacement_cc": 748.0,
    "et_s": 11.126,
-   "trap_kmh": 201.5
+   "trap_kmh": 201.6
   },
   {
    "id": 111,
@@ -1736,7 +1747,7 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 1160.0,
-   "et_s": 11.135,
+   "et_s": 11.134,
    "trap_kmh": 196.7
   },
   {
@@ -1839,17 +1850,6 @@
    "trap_kmh": 197.9
   },
   {
-   "id": 297,
-   "manufacturer": "KTM",
-   "model": "990 RC R (2025)",
-   "year_from": 2025,
-   "year_to": 2025,
-   "category": "naked",
-   "displacement_cc": 889.0,
-   "et_s": 11.202,
-   "trap_kmh": 199.3
-  },
-  {
    "id": 3608,
    "manufacturer": "Aprilia",
    "model": "RS 660 Extrema (2024-2025)",
@@ -1868,8 +1868,8 @@
    "year_to": 2003,
    "category": "sport",
    "displacement_cc": 748.0,
-   "et_s": 11.225,
-   "trap_kmh": 199.6
+   "et_s": 11.223,
+   "trap_kmh": 199.7
   },
   {
    "id": 280,
@@ -1912,7 +1912,7 @@
    "year_to": 2021,
    "category": "naked",
    "displacement_cc": 749.0,
-   "et_s": 11.263,
+   "et_s": 11.264,
    "trap_kmh": 196.9
   },
   {
@@ -1956,8 +1956,8 @@
    "year_to": 2022,
    "category": "touring",
    "displacement_cc": 1298.0,
-   "et_s": 11.3,
-   "trap_kmh": 194.3
+   "et_s": 11.299,
+   "trap_kmh": 194.2
   },
   {
    "id": 4619,
@@ -2000,7 +2000,7 @@
    "year_to": 2026,
    "category": "touring",
    "displacement_cc": 889.0,
-   "et_s": 11.32,
+   "et_s": 11.318,
    "trap_kmh": 197.6
   },
   {
@@ -2022,7 +2022,7 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 798.0,
-   "et_s": 11.335,
+   "et_s": 11.336,
    "trap_kmh": 199.0
   },
   {
@@ -2154,8 +2154,8 @@
    "year_to": 2004,
    "category": "sport",
    "displacement_cc": 955.0,
-   "et_s": 11.409,
-   "trap_kmh": 195.6
+   "et_s": 11.412,
+   "trap_kmh": 195.7
   },
   {
    "id": 750,
@@ -2232,7 +2232,7 @@
    "category": "sport",
    "displacement_cc": 675.0,
    "et_s": 11.491,
-   "trap_kmh": 195.7
+   "trap_kmh": 195.8
   },
   {
    "id": 768,
@@ -2363,7 +2363,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 999.0,
-   "et_s": 11.638,
+   "et_s": 11.637,
    "trap_kmh": 186.0
   },
   {
@@ -3034,7 +3034,7 @@
    "year_to": 2026,
    "category": "touring",
    "displacement_cc": 660.0,
-   "et_s": 12.423,
+   "et_s": 12.422,
    "trap_kmh": 176.0
   },
   {
@@ -4729,7 +4729,7 @@
    "category": "naked",
    "displacement_cc": 199.5,
    "et_s": 16.811,
-   "trap_kmh": 120.6
+   "trap_kmh": 120.5
   },
   {
    "id": 144,
@@ -4893,7 +4893,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 155.0,
-   "et_s": 17.577,
+   "et_s": 17.579,
    "trap_kmh": 117.4
   },
   {
@@ -4971,7 +4971,7 @@
    "category": "naked",
    "displacement_cc": 199.6,
    "et_s": 17.933,
-   "trap_kmh": 114.6
+   "trap_kmh": 114.5
   },
   {
    "id": 150,
@@ -5003,7 +5003,7 @@
    "year_to": 2022,
    "category": "naked",
    "displacement_cc": 164.9,
-   "et_s": 17.989,
+   "et_s": 17.992,
    "trap_kmh": 115.6
   },
   {
@@ -5091,7 +5091,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.197,
+   "et_s": 18.202,
    "trap_kmh": 116.0
   },
   {
@@ -5102,7 +5102,7 @@
    "year_to": 2022,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.199,
+   "et_s": 18.204,
    "trap_kmh": 114.5
   },
   {
@@ -5157,19 +5157,8 @@
    "year_to": 2026,
    "category": "scooter",
    "displacement_cc": 155.0,
-   "et_s": 18.296,
+   "et_s": 18.297,
    "trap_kmh": 111.9
-  },
-  {
-   "id": 258,
-   "manufacturer": "Honda",
-   "model": "Supra GTR 150 (Indonesia) (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.332,
-   "trap_kmh": 112.8
   },
   {
    "id": 256,
@@ -5179,8 +5168,19 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.333,
-   "trap_kmh": 112.6
+   "et_s": 18.335,
+   "trap_kmh": 113.1
+  },
+  {
+   "id": 258,
+   "manufacturer": "Honda",
+   "model": "Supra GTR 150 (Indonesia) (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.335,
+   "trap_kmh": 112.8
   },
   {
    "id": 82,
@@ -5201,7 +5201,7 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 184.0,
-   "et_s": 18.352,
+   "et_s": 18.355,
    "trap_kmh": 113.3
   },
   {
@@ -5223,7 +5223,7 @@
    "year_to": 2012,
    "category": "naked",
    "displacement_cc": 199.0,
-   "et_s": 18.379,
+   "et_s": 18.381,
    "trap_kmh": 109.8
   },
   {
@@ -5267,7 +5267,7 @@
    "year_to": 2020,
    "category": "sport",
    "displacement_cc": 149.7,
-   "et_s": 18.481,
+   "et_s": 18.483,
    "trap_kmh": 111.5
   },
   {
@@ -5289,8 +5289,8 @@
    "year_to": 2020,
    "category": "sport",
    "displacement_cc": 149.7,
-   "et_s": 18.517,
-   "trap_kmh": 111.3
+   "et_s": 18.519,
+   "trap_kmh": 111.2
   },
   {
    "id": 264,
@@ -5300,7 +5300,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.7,
-   "et_s": 18.557,
+   "et_s": 18.559,
    "trap_kmh": 111.2
   },
   {
@@ -5344,7 +5344,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 164.82,
-   "et_s": 18.646,
+   "et_s": 18.648,
    "trap_kmh": 112.6
   },
   {
@@ -5388,7 +5388,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.9,
-   "et_s": 18.759,
+   "et_s": 18.761,
    "trap_kmh": 111.4
   },
   {
@@ -5410,7 +5410,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.838,
+   "et_s": 18.842,
    "trap_kmh": 110.2
   },
   {
@@ -5421,7 +5421,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 149.16,
-   "et_s": 18.856,
+   "et_s": 18.859,
    "trap_kmh": 109.2
   },
   {
@@ -5520,7 +5520,7 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 160.0,
-   "et_s": 19.031,
+   "et_s": 19.033,
    "trap_kmh": 110.0
   },
   {
@@ -5531,7 +5531,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 160.3,
-   "et_s": 19.049,
+   "et_s": 19.051,
    "trap_kmh": 107.9
   },
   {
@@ -5586,7 +5586,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 149.0,
-   "et_s": 19.234,
+   "et_s": 19.235,
    "trap_kmh": 108.1
   },
   {
@@ -5597,7 +5597,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 125.0,
-   "et_s": 19.374,
+   "et_s": 19.376,
    "trap_kmh": 106.3
   },
   {
@@ -5630,8 +5630,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 149.68,
-   "et_s": 19.6,
-   "trap_kmh": 104.9
+   "et_s": 19.603,
+   "trap_kmh": 105.0
   },
   {
    "id": 350,
@@ -5641,7 +5641,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.654,
+   "et_s": 19.656,
    "trap_kmh": 103.8
   },
   {
@@ -5663,7 +5663,7 @@
    "year_to": 2020,
    "category": "cruiser",
    "displacement_cc": 160.03,
-   "et_s": 19.7,
+   "et_s": 19.701,
    "trap_kmh": 103.8
   },
   {
@@ -5696,7 +5696,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 163.7,
-   "et_s": 19.741,
+   "et_s": 19.742,
    "trap_kmh": 103.5
   },
   {
@@ -5707,7 +5707,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.743,
+   "et_s": 19.744,
    "trap_kmh": 103.5
   },
   {
@@ -5729,7 +5729,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 149.0,
-   "et_s": 20.272,
+   "et_s": 20.274,
    "trap_kmh": 100.6
   },
   {
@@ -5740,7 +5740,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.513,
+   "et_s": 20.516,
    "trap_kmh": 100.0
   },
   {
@@ -5773,7 +5773,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.816,
+   "et_s": 20.818,
    "trap_kmh": 99.0
   },
   {
@@ -5784,7 +5784,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 123.94,
-   "et_s": 20.823,
+   "et_s": 20.826,
    "trap_kmh": 97.7
   },
   {
@@ -5795,7 +5795,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.94,
-   "et_s": 20.825,
+   "et_s": 20.829,
    "trap_kmh": 98.3
   },
   {
@@ -5817,7 +5817,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.975,
+   "et_s": 20.981,
    "trap_kmh": 98.8
   },
   {
@@ -5883,7 +5883,7 @@
    "year_to": 2026,
    "category": "scooter",
    "displacement_cc": 124.8,
-   "et_s": 21.418,
+   "et_s": 21.421,
    "trap_kmh": 95.1
   },
   {
@@ -5894,7 +5894,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 110.0,
-   "et_s": 22.677,
+   "et_s": 22.681,
    "trap_kmh": 87.6
   },
   {
@@ -5905,7 +5905,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 125.0,
-   "et_s": 22.908,
+   "et_s": 22.912,
    "trap_kmh": 89.4
   },
   {

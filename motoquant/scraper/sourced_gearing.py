@@ -3765,6 +3765,86 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "EVO-specific 2024 manual; 2025-2026 not read separately. The non-EVO 2024 manual prints the same primary and gears. Chassis page: https://www.manua.ls/ktm/1390-super-duke-r-evo-2024/manual?p=160",
     },
+    # --- Batch 18 (2026-12-10, fourth pass through the manualslib mirror
+    # sites; every page re-read blind by an independent checker) ---
+    {
+        "bikes": [
+            ("Suzuki", "B-King", 2008),
+        ],
+        "primary": 1.5962,
+        "ratios": [2.6154, 1.9375, 1.5263, 1.2857, 1.1364, 1.0435],
+        "front": 18,
+        "rear": 43,
+        "source": "Suzuki B-King GSX1300BK service manual (Spanish edition), Especificaciones - Transmisión: primary 1,596 (83/52); gears 34/13, 31/16, 29/19, 27/21, 25/22, 24/23; final 2,388 (43/18); RK GB50GSV Z4 chain, 118 links",
+        "url": "https://www.manualslib.es/manual/115109/Suzuki-B-King-Gsx1300Bk.html?page=22",
+        "evidence": "oem_document",
+        "note": "Export manual (observations column prints E-03, 28, 33). No model year printed; the B-King was built 2008-2012 only. The gearbox is the first-generation Hayabusa set.",
+    },
+    {
+        "bikes": [
+            ("Suzuki", "Katana", 2019),
+        ],
+        "primary": 1.5532,
+        "ratios": [2.5625, 2.0526, 1.7143, 1.5, 1.36, 1.2692],
+        "front": 17,
+        "rear": 44,
+        "source": "Suzuki GSX-S1000S (Katana) 2020 owner's manual (English, US edition), Specifications - Drive train: primary 1.553 (73/47); Low 41/16, 2nd 39/19, 3rd 36/21, 4th 36/24, 5th 34/25, Top 33/26; final 2.588 (44/17); RK 525GSH chain, 116 links",
+        "url": "https://www.manua.ls/suzuki/gsx-s1000s-2020/manual?p=171",
+        "evidence": "oem_document",
+        "note": "MY2020 manual for the 2019-2024 row; the German GSX-S1000 owner's manual prints the same drive train for the shared engine.",
+    },
+    {
+        "bikes": [
+            ("Suzuki", "GSX-S1000", 2021),
+        ],
+        "primary": 1.5532,
+        "ratios": [2.5625, 2.0526, 1.7143, 1.5, 1.36, 1.2692],
+        "front": 17,
+        "rear": 44,
+        "source": "Suzuki GSX-S1000 owner's manual (German edition), Technische Daten: Übersetzung primär 1,553 (73/47); gears 41/16, 39/19, 36/21, 36/24, 34/25, 33/26; Übersetzung sekundär 2,588 (44/17); RK 525GSH chain, 116 links",
+        "url": "https://www.manualslib.de/manual/817007/Suzuki-Gsx-S1000.html?page=296",
+        "evidence": "oem_document",
+        "note": "No model year printed. The same manual's dimensions page (2115 x 810 x 1080 mm, wheelbase 1460 mm, 214 kg) matches the 2021 generation: https://www.manualslib.de/manual/817007/Suzuki-Gsx-S1000.html?page=295 . The 2020 Katana US manual prints the identical drive train.",
+    },
+    {
+        "bikes": [
+            ("Kawasaki", "Ninja ZX-6R", 2009),
+        ],
+        "primary": 1.9,
+        "ratios": [2.7143, 2.2, 1.85, 1.6, 1.4211, 1.3],
+        "front": 16,
+        "rear": 43,
+        "source": "Kawasaki Ninja ZX-6R workshop manual (French edition), Spécifications générales, ZX600R9F: primary 1,900 (76/40); gears 38/14, 33/15, 37/20, 32/20, 27/19, 26/20; secondary 2,688 (43/16); overall 6,638 in 6th",
+        "url": "https://www.manualslib.fr/manual/459244/Kawasaki-Ninja-Zx-6R.html?page=22",
+        "evidence": "oem_document",
+        "note": "2009 R9F model code for the row's year_from; the page prints one drive train for every market (WVTA, SEA, TH, CA, CAL, US). 2010-2012 not read separately. Market page: https://www.manualslib.fr/manual/459244/Kawasaki-Ninja-Zx-6R.html?page=21",
+    },
+    {
+        "bikes": [
+            ("Kawasaki", "Ninja ZX-10R", 2004),
+        ],
+        "primary": 1.6111,
+        "ratios": [2.5333, 2.0526, 1.7368, 1.5238, 1.381, 1.3043],
+        "front": 17,
+        "rear": 39,
+        "source": "Kawasaki Ninja ZX-10R workshop manual (French edition), Spécifications générales, ZX1000-C1: primary 1.611 (87/54); gears 38/15, 39/19, 33/19, 32/21, 29/21, 30/23; secondary 2.294 (39/17); overall 4,821 in 6th",
+        "url": "https://www.manualslib.fr/manual/459179/Kawasaki-Ninja-Zx-10R.html?page=20",
+        "evidence": "oem_document",
+        "note": "C1 (2004) figures for the row's year_from; the 2005 C2 was not read separately.",
+    },
+    {
+        "bikes": [
+            ("Yamaha", "YZF-R15 V3", 2018),
+        ],
+        "primary": 3.042,
+        "ratios": [2.833, 1.875, 1.364, 1.143, 0.957, 0.84],
+        "front": 14,
+        "rear": 48,
+        "source": "Yamaha R15 V3 YZF155 owner's manual (Colombian edition, B1L-F8199-S0, 2018), Especificaciones: primary 3,042 (73/24); gears 34/12, 30/16, 30/22, 24/21, 22/23, 21/25; secondary 3,429 (48/14); chain",
+        "url": "https://www.manualslib.es/manual/726759/Yamaha-R15-V3-Yzf155-2018.html?page=98",
+        "evidence": "oem_document",
+        "note": "Latin American edition, not the Indian one. The catalog row already carried these figures (from the service manual and Indian OEM sprocket kits), so this entry adds a citation and changes no simulated time. Ratios are stored as printed (3 decimals) so the row stays identical to the V4, which shares the gearbox.",
+    },
 ]
 
 

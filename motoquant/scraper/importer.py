@@ -941,7 +941,7 @@ def _build_chassis_from_spec(spec: BikeSpec) -> ChassisParams:
 # category alone, so every small "sport" single took the 600-class primary
 # (1.9) and every small naked the mid-weight one (1.85). The primaries read
 # from manufacturer documents sit in tight bands by stroke, cylinder count and
-# displacement: singles under 200 cc 2.82-3.72 (median 3.26, 22 gearboxes),
+# displacement: singles under 200 cc 2.82-3.72 (median 3.25, 23 gearboxes),
 # so a 150 cc bike on 1.9 ran gear 1 to ~90 km/h and the whole quarter mile
 # two or three gears below where it belongs (the gearing plausibility gate,
 # scripts/check_gearing_plausibility.py, flagged 76 such bikes as
@@ -954,7 +954,7 @@ def _build_chassis_from_spec(spec: BikeSpec) -> ChassisParams:
 # when the two drift apart. Keys: (stroke, cylinder group 1/2/3+, displacement
 # upper edge in cc, 9999 = no edge).
 _SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
-    (4, 1, 200): 3.2614,
+    (4, 1, 200): 3.25,
     (4, 1, 300): 2.808,
     (4, 1, 500): 2.6061,
     (4, 1, 800): 2.1944,
@@ -962,16 +962,16 @@ _SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
     (4, 2, 500): 2.0587,
     (4, 2, 800): 2.05,
     (4, 2, 9999): 1.77,
-    (4, 3, 800): 1.8975,
-    (4, 3, 9999): 1.637,
+    (4, 3, 800): 1.9,
+    (4, 3, 9999): 1.634,
 }
 _SOURCED_PRIMARY_BY_STROKE_CC: dict[tuple[int, int], float] = {
     (2, 300): 2.6864,
-    (4, 200): 3.2614,
+    (4, 200): 3.25,
     (4, 300): 2.8445,
     (4, 500): 2.312,
     (4, 800): 1.955,
-    (4, 9999): 1.6591,
+    (4, 9999): 1.6555,
 }
 _SOURCED_PRIMARY_BY_STROKE: dict[int, float] = {2: 2.565, 4: 1.85}
 _PRIMARY_BAND_EDGES_CC = (200, 300, 500, 800)

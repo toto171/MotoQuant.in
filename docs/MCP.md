@@ -235,7 +235,7 @@ ground truth and will over-claim on your behalf.
 ## Limits
 
 * Accuracy is **weighted mean |error| ≈ 0.21 s over 241 matched benchmarks**
-  (`reports/acc_final_2026_12_10_cycle_world.json`). That is good enough to rank builds
+  (`reports/acc_final_2026_12_10_gearing_b18.json`). That is good enough to rank builds
   and answer what-if questions. It does not promise that a given bike will
   run an exact ET.
 * Top-speed predictions are weaker than ET: over 83 matched top-speed
