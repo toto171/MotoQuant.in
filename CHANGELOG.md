@@ -33,6 +33,16 @@ wheel-dyno power change re-pins them again.
   The Nightster post carries a correction. Write-up:
   `reports/cycle_world_tests_2026_12.md`.
 
+### Added — three more Indonesian Racelogic tests (2026-12-10)
+- GridOto's XSR155 (17.7 s @ 111.5 km/h), Otomotif's 2021 CB150R
+  StreetFire (18.5 s @ 107.2 km/h, 15.01 hp at the wheel) and Otomotif's
+  2014 YZF-R15 V2 (18.5 s, 65 kg tester, 14.29 hp at the wheel), each read
+  twice, for catalog bikes that had no benchmark. Accuracy 0.2013 -> 0.2003 s
+  over 245 runs; entry 150-200 0.560 -> 0.512 s, commuter under 150
+  0.212 -> 0.175 s. The small-bike launch lead of the previous pass does not
+  hold across the 17 first-motion tests; physics unchanged.
+  `reports/noise_floor_2026_12.md` section 10.
+
 ### Changed — Indonesian tests simulated as they were run (2026-12-10)
 - Otomotif put its test bikes on a Dynojet 250i before the Racelogic runs.
   The rear-wheel power of six of them (R25, MT-25, ZX-25R, Apache RTR 200

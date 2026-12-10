@@ -144,7 +144,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'How accurate is the quarter-mile prediction?',
-    a: 'Across 237 matches with published magazine tests and Dragy runs, the simulated time is off by 0.21 s on average (weighted by how trustworthy each source is), and 131 land within 0.20 s of the published time. Where a magazine states its test track and altitude correction, or weighed and dyno-tested the bike it ran, the bike is simulated the same way. Sport bikes do best; small bikes are less well covered by published tests and carry a wider margin. The three reference bikes, simulated at sea level: Suzuki GSX-R1000 K5 10.09 s against 9.79 s in Sport Rider (May 2005); Yamaha YZF-R1 10.14 s against 9.86 s in Sport Rider (March 2007); Suzuki Hayabusa 10.11 s against 9.86 s in Cycle World (June 1999).',
+    a: 'Across 245 matches with published magazine tests and Dragy runs, the simulated time is off by 0.20 s on average (weighted by how trustworthy each source is), and 146 land within 0.20 s of the published time. Where a magazine states its test track and altitude correction, or weighed and dyno-tested the bike it ran, the bike is simulated the same way. Sport bikes do best; small bikes are less well covered by published tests and carry a wider margin. The three reference bikes, simulated at sea level: Suzuki GSX-R1000 K5 10.09 s against 9.79 s in Sport Rider (May 2005); Yamaha YZF-R1 10.14 s against 9.86 s in Sport Rider (March 2007); Suzuki Hayabusa 10.11 s against 9.86 s in Cycle World (June 1999).',
   },
   {
     q: 'Which bikes are included?',

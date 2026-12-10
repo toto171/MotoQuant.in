@@ -3692,6 +3692,47 @@ BENCHMARKS.extend(
             114.5,
             "GridOto Racelogic instrumented 402m comparo vs CBR150R (Indonesia, tested 2022)",
         ),
+        # GridOto, "Test Ride Lengkap Yamaha XSR 155, Buat Yang Suka Motor
+        # Retro Dengan Teknologi Modern" (30 March 2020): "0-402 m : 17,7
+        # detik (@111,5 km/jam)". GridOto names Racelogic for the top speed
+        # (131 km/h) and times its tests with it; no rider weight or dyno.
+        # The XSR155 shares the MT-15 V2 / R15 V3 155 cc VVA engine.
+        # URL: https://www.gridoto.com/read/222076771/test-ride-lengkap-yamaha-xsr-155-buat-yang-suka-motor-retro-dengan-teknologi-modern?page=all
+        (
+            "Yamaha",
+            "XSR155",
+            2020,
+            17.70,
+            111.5,
+            "GridOto Racelogic instrumented 402m test (Indonesia, 3/2020)",
+        ),
+        # Otomotif, "Test Ride All New Honda CB150R StreetFire, Kupas
+        # Handling, Top Speed Hingga Konsumsi Bensin" (27 May 2021, the 2021
+        # model): "0-402 m: 18,5 detik (@107,2 km/jam)"; Racelogic top speed
+        # 122.9 km/h. Dyno power is a row condition
+        # (scripts/benchmark_conditions.json).
+        # URL: https://otomotifnet.gridoto.com/read/232713003/test-ride-all-new-honda-cb150r-streetfire-kupas-handling-top-speed-hingga-konsumsi-bensin?page=all
+        (
+            "Honda",
+            "CB150R StreetFire",
+            2021,
+            18.50,
+            107.2,
+            "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2021)",
+        ),
+        # Otomotif, "Hasil Lengkap Test Ride Yamaha R15 Versi OTOMOTIF"
+        # (6 May 2014, the Indonesian launch model = R15 V2): "0-402 m: 18,5
+        # detik", no speed at 402 m (both of Otomotif's quickest-bike lists
+        # repeat 18.5 s). Tester weight and dyno power are row conditions.
+        # URL: https://otomotifnet.gridoto.com/read/231043267/hasil-lengkap-test-ride-yamaha-r15-versi-otomotif
+        (
+            "Yamaha",
+            "YZF-R15 V2",
+            2014,
+            18.50,
+            0.0,
+            "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2014)",
+        ),
     ]
 )
 
