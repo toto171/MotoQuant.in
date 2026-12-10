@@ -24,7 +24,7 @@ from pathlib import Path
 import pytest
 
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
-from scripts import benchmark_conditions as bc, phys_weighted_sweep as pws
+from scripts import benchmark_conditions as bc, phys_weighted_sweep as pws, sweep_lib
 from scripts.accuracy_tracker import METRIC_VERSION
 from scripts.validation_sweep import BENCHMARKS, SECOND_TESTS
 
@@ -57,7 +57,9 @@ def _spec_rec(manufacturer, model):
 
 def test_second_tests_are_the_printed_figures():
     rows = {r["printed"]: r for r in TABLE["rows"]}
-    for mfr, model, year, et, trap, src, test_id in SECOND_TESTS:
+    motorcyclist = [t for t in SECOND_TESTS if t[6] == "motorcyclist"]
+    assert len(motorcyclist) == 16
+    for mfr, model, year, et, trap, src, test_id in motorcyclist:
         m = re.match(
             r"Motorcyclist Hard Numbers, (.+), last tested (\S+) "
             r"\(timing-strip, LACR, corrected to sea level\)$",
@@ -68,10 +70,18 @@ def test_second_tests_are_the_printed_figures():
         assert row["last_tested"] == m.group(2)
         assert et == row["et_s"]
         assert trap == round(row["trap_mph"] * _MPH_TO_KMH, 1)
-        assert test_id == "motorcyclist"
         # the model year printed with the bike, e.g. ('06)
         printed_year = int(re.search(r"\('(\d\d)\)", m.group(1)).group(1))
         assert year == 2000 + printed_year, src
+
+
+def test_other_second_tests_are_measured_and_name_their_session():
+    for mfr, model, year, et, trap, src, test_id in SECOND_TESTS:
+        if test_id == "motorcyclist":
+            continue
+        # a second test is a measurement with its own session label
+        assert sweep_lib.source_weight(src) >= pws.AVERAGE_MIN_WEIGHT, src
+        assert test_id and test_id.lower() in src.lower(), (src, test_id)
 
 
 def test_second_tests_join_an_existing_group_and_are_not_a_bound_row():

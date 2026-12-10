@@ -56,7 +56,7 @@ export default function AboutPage() {
             <p>
               We did not fit a curve to old results. MotoQuant simulates the physics of the run: engine power, gearing, tyre
               grip, drag and weight transfer. When it is wrong we can find out why and fix the cause, and when you add a part
-              its effect flows through the whole bike. We check it against 248 published timeslips, and the{' '}
+              its effect flows through the whole bike. We check it against 251 published timeslips, and the{' '}
               <Link href="/validation" className="text-accent underline-offset-2 hover:underline">accuracy page</Link> shows every
               result, including where it is weakest.
             </p>

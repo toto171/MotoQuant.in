@@ -56,8 +56,17 @@ _CRANK_MODE_RECAL_2T = 1.08
 # The small-cc claim-to-truth ladder rungs (see the Apr-27-2026 comment block
 # inside _synthetic_torque_curve). Promoted to module constants 2026-08-08 so
 # tuning passes sweep them like _CRANK_MODE_RECAL instead of editing literals.
-_CLAIM_LADDER_LT22 = 1.13  # <22 hp — retuned against the July-17 honest rows
-_CLAIM_LADDER_LT30 = 1.10  # 22-30 hp
+#
+# 2026-12-10: LT22 1.13 -> 1.05 and LT30 1.10 -> 1.05, the same uplift as the
+# 30-60 hp multis. The higher rungs were set while bikes with no gearing
+# document ran a litre-bike primary (importer._SOURCED_PRIMARY_BANDS), which
+# made small bikes slow and hid the extra power. With band primaries, the
+# measured rows of synthetic-curve bikes under 30 hp (Indonesian Racelogic
+# tests and MotoStatz) put the optimum at 1.03-1.06 on both time and trap
+# speed (1.13/1.10 ran these bikes 0.35-0.49 s fast and 2.5-7.8 % high on
+# trap). Bikes with a measured wheel curve (R15 V3/V4, MT-15) never used it.
+_CLAIM_LADDER_LT22 = 1.05  # <22 hp
+_CLAIM_LADDER_LT30 = 1.05  # 22-30 hp
 _CLAIM_LADDER_LT60_MULTI = 1.05  # 30-60 hp twins/multis (singles stay 1.00)
 
 

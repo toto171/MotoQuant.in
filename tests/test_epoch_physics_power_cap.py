@@ -110,7 +110,7 @@ def test_two_stroke_crank_curve_keeps_its_own_recal():
             "cylinders": 4,
             "idle_rpm": 1200,
         },
-        # small-cc single (0.75 falloff, ladder 1.13)
+        # small-cc single (0.75 falloff, ladder rung LT22)
         {
             "peak_torque_nm": 14.2,
             "peak_rpm": 7500,

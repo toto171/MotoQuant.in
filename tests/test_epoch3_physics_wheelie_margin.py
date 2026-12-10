@@ -143,8 +143,17 @@ def _cfg(key: str, round2_data: bool = False):
             spec = dataclasses.replace(spec, **R2_SPEC_DATA[key])
         # Round 2 ran on the gearing the catalog carried then. Sourced
         # gearing (December 2026) overrides it for some of these bikes, so
-        # the pinned runs build them without it.
-        with mock.patch.object(importer, "sourced_gearing_for", lambda *a: None):
+        # the pinned runs build them without it, and without the band-median
+        # primary and the 1.05 small-cc claim rungs that replaced the Tier-2
+        # primary and the 1.13 / 1.10 rungs (2026-12-10).
+        import motoquant.defaults as _defaults
+
+        with (
+            mock.patch.object(importer, "sourced_gearing_for", lambda *a: None),
+            mock.patch.object(importer, "band_primary", lambda spec: None),
+            mock.patch.object(_defaults, "_CLAIM_LADDER_LT22", 1.13),
+            mock.patch.object(_defaults, "_CLAIM_LADDER_LT30", 1.10),
+        ):
             return spec_to_bike_config(spec)
     return spec_to_bike_config(spec)
 

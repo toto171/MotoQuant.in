@@ -204,3 +204,72 @@ What this says:
 - Singles 300-500, adventure, both mid-twin classes and the small fours
   have no floor yet. Most of their weight is estimates, aggregators and
   owner runs, so the next step there is measured rows, not tuning.
+
+## 8. Entry classes: rows, gearing and the power uplift (10 December)
+
+The entry classes had the largest gaps, so their rows were read again.
+
+**Rows.** Four trap speeds had no source: the Pulsar NS200 2012, Apache RTR
+200 4V, MT-15 and Diavel V4 rows carried estimated speeds where the tests
+printed none. They are now 0.0 (no trap). Both MT-15 rows come from one
+OtoRider article (Race Logic Performance Box, 92 RON, dry road; 19.6 s for
+the 402 m, 0-100 km/h in 15.8 s). Two other measured quarter-mile tests of
+the same 155 cc engine run 17.5-17.6 s, and BikeDekho times the MT-15 to
+100 km/h in 12.08 s. The rows stay, because a measured row is never
+overridden, but they make up about 60 % of the class error (0.28 s without them). Added, each
+read twice: Otomotif Racelogic tests of the Ninja RR Mono 250 (15.8 s) and,
+as a second test, the CBR250R (16.2 s); GridOto Racelogic tests of the
+CBR150R (18.0 s at 112.3 km/h) and R15M (17.9 s at 114.5 km/h), run in one
+2022 session, and a second MT-25 test (15.2 s at 137.8 km/h). With the
+MT-25 and CBR250R pairs, the pass noise from same-bike pairs is 0.186 s
+over 21 pairs (it was 0.171 s over 20), so the floors below rose.
+
+**Gearing.** The new rows put the CBR150R 1.08 s slow and the R15M 0.60 s
+fast, on near-identical bikes timed together. The CBR150R prints its
+gearbox ratios but no primary reduction, so it took the Tier-2 "sport"
+primary, 1.9, a 600-class value. The 22 documented gearboxes of singles
+under 200 cc run 2.82-3.72 (median 3.26). On 1.9 its first gear ran to
+about 90 km/h and the run finished in third gear. 76 catalog bikes were in the same
+position ("generic-primary" in `scripts/check_gearing_plausibility.py`).
+Such a bike now takes the median primary of the documented gearboxes in its
+band of stroke, cylinder count and displacement
+(`importer._SOURCED_PRIMARY_BANDS`). Bikes with a document, a Tier-1 entry
+or their own primary are unchanged, and so are the pins. The plausibility
+gate now flags 25 bikes instead of 93. Of the 9 "generic-primary" bikes
+left, the cassette or sprockets themselves do not fit.
+
+**Power uplift.** With the slow gearing gone, the small bikes simulated fast.
+Synthetic curves under 22 hp carried a 1.13 "OEMs understate power"
+uplift, and those of 22-30 hp a 1.10 uplift. Both were set while the litre
+primary held these bikes back. Bikes with a measured wheel curve (R15 V3/V4,
+MT-15) never used them, and they match MotoStatz within 0.12 s. A 24-point
+grid over the three rungs, scored on measured rows, has a flat optimum at
+1.03-1.06 for both rungs. Time and trap speed agree: at 1.13/1.10 these
+bikes ran 0.35-0.49 s fast and 2.5-7.8 % high on trap. Both rungs are now
+1.05, the same as the 30-60 hp multis.
+
+**Result.** 0.2050 s over 242 runs. On the 236 rows scored before, it moved
+from 0.2039 to 0.2046 s, and on the measured rows among them from 0.1962 to
+0.1970 s.
+
+| Class | Before (s) | After (s) | Floor gap after (s) |
+|---|---|---|---|
+| Two-stroke | 0.320 | 0.255 | +0.097 |
+| Entry 200-300 | 0.379 (10 rows) | 0.333 (13) | +0.178 |
+| Commuter | 1.055 (1) | 0.212 (2) | — |
+| Entry 150-200 | 0.503 (9) | 0.540 (11) | +0.372 |
+| Singles 300-500 | 0.337 | 0.369 | — |
+| Mid twins 300-500 | 0.245 | 0.267 | — |
+
+The losses are bikes whose litre primary had hidden a fast bias. The Pulsar
+NS200 2012 went from 0.02 s to 0.53 s quick against its Otomotif test. Its
+cassette and sprockets have no document, since Bajaj prints none. The SR400
+aggregator row went from 0.09 s to 0.55 s slow. On the KTM Duke 200 and 250
+the lower uplift moved them from about 0.1 s and 0.01 s quick to 0.16 s and
+0.26 s slow. Three derived Pulsar and CB300F estimates are no longer held by
+the review, because its reference fit moved; at weight 0.1 they cost about 0.002 s.
+
+**Next for the entry classes.** The MT-15 article accounts for most of
+entry 150-200. A third measured MT-15 or R15 test would settle it. After
+that, the Bajaj cassettes and the Racelogic testers' weights matter most:
+Otomotif states 60-65 kg testers on some tests, against the 75 kg default.

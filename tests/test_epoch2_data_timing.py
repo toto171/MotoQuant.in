@@ -100,6 +100,10 @@ FIRST_MOTION_ROWS = {
     ("Yamaha", "YZF-R25", 2015),
     ("Yamaha", "MT-25", 2015),
     ("Kawasaki", "Ninja ZX-25R", 2020),
+    # 2026-12-10: Indonesian Racelogic tests of unbenchmarked catalog bikes
+    ("Kawasaki", "Ninja RR Mono 250", 2014),
+    ("Honda", "CBR150R", 2022),
+    ("Yamaha", "YZF-R15M", 2022),
 }
 
 #: rows whose timing convention could NOT be established (aggregators,

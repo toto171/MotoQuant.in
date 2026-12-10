@@ -26,8 +26,11 @@ table, every bike); the analytic part is recomputed on the fly.
 
 The baseline also records which bikes are CURRENTLY flagged, with a cause bucket:
 
-  generic-primary    no spec primary and no Tier-1 entry: the Tier-2 default
-                     primary (a litre inline-4 value) is used
+  generic-primary    no spec primary and no Tier-1 entry: the sourced band
+                     median primary is used (importer._SOURCED_PRIMARY_BANDS;
+                     before 2026-12-10 the Tier-2 litre-class default, which
+                     flagged 76 bikes here; 9 remain, whose own cassette or
+                     sprockets do not fit the band primary)
   tier1-unverified   a Tier-1 entry supplies the primary (its own value is unsourced
                      for several Indian models) or a substring match hit a sibling
   explicit-spec      the spec carries its own primary_ratio
