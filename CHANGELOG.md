@@ -10,6 +10,23 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Removed — the Yamaha MT-07 SP and Royal Enfield Scram 450 (2026-12-15)
+- Neither entry has a real bike behind it. Yamaha sold no MT-07 SP (its SP
+  models are the MT-09 SP and MT-10 SP); the entry carried the RS 660
+  Extrema entry's gear set and a copy of Motorcycle Consumer News' MT-07
+  test. The Scram 450 is reported for an early-2027 launch; the Scram on
+  sale is the 440, which the catalog has. Removed on the owner's rule of
+  2026-12-01, with tombstone comments in `known_bikes_extended.py` and
+  `scripts/patch_2026_12_15_remove_phantoms.py` for the shipped database
+  (`reports/platform_errors_2026_12.md` section 12).
+- The site's bike count goes from 539 to 537. With one reference row
+  fewer, the benchmark reviewer now holds the derived Tiger 900 GT Pro row
+  (11.60 s at 202 km/h, +3.6 spreads against a 3.5 cut). All matches
+  0.2283 s -> 0.2289 s over 286 (was 288): the copied MT-07 row simulated
+  closer than the sport-twin average (0.1806 -> 0.1823 s over 50),
+  adventure 0.2505 -> 0.2522 s over 15. Reference times unchanged.
+  Surrogate v2.49.
+
 ### Fixed — air filter rows typed as what their makers sell (2026-12-15)
 - BMC's RACE filters are panel elements for the stock airbox, so the BMC race
   filter row (152 sport bikes) and the Hayabusa row (BMC FM529/04RACE) join
