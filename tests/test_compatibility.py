@@ -294,6 +294,56 @@ class TestIsCompatible:
         compatible, reason = is_compatible(part, bike)
         assert compatible is False
 
+    def test_family_models_hit_is_case_insensitive(self):
+        part = {
+            "id": 1,
+            "fitment_rules": json.dumps(
+                {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["BMW"],
+                        "models": ["M1000RR (2021-2024)", "M 1000 RR (2025)"],
+                    },
+                }
+            ),
+            "compatible_bikes": None,
+            "fitment_universal": 0,
+        }
+        bike = {"id": 1, "manufacturer": "BMW", "model_name": "m 1000 rr (2025)"}
+        compatible, reason = is_compatible(part, bike)
+        assert compatible is True
+
+    def test_family_models_miss(self):
+        part = {
+            "id": 1,
+            "fitment_rules": json.dumps(
+                {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["BMW"],
+                        "models": ["M1000RR (2021-2024)"],
+                    },
+                }
+            ),
+            "compatible_bikes": None,
+            "fitment_universal": 0,
+        }
+        bike = {"id": 1, "manufacturer": "BMW", "model_name": "S 1000 RR (2019-2024)"}
+        compatible, reason = is_compatible(part, bike)
+        assert compatible is False
+        assert "model" in reason
+
+    def test_models_round_trip_and_count_as_a_constraint(self):
+        match = FitmentMatch.from_dict({"models": ["Challenger (2020-2026)"]})
+        assert match.models == ["Challenger (2020-2026)"]
+        assert match.to_dict() == {"models": ["Challenger (2020-2026)"]}
+        part = {
+            "id": 1,
+            "fitment_rules": json.dumps({"tier": "family", "match": match.to_dict()}),
+        }
+        compatible, reason = is_compatible(part, {"id": 1, "model_name": "Other"})
+        assert compatible is False
+
     def test_family_year_min_boundary(self):
         part = {
             "id": 1,

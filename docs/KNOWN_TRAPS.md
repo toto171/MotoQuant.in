@@ -410,3 +410,7 @@ does not allow is withdrawn, not kept with a label: no part writes a chain
 efficiency (x1.03 on 0.97 was a lossless chain). The old value stays in
 `specifications["withdrawn"]` and `withdrawn_values.restore_withdrawn` puts
 it back; `tests/test_withdrawn_values.py` fails on a part that writes it.
+A part sold for named models fits by name (`models` in a family rule), not by
+a maker / engine / displacement window that also reaches the maker's other
+models: the M 1000 RR battery reached the S 1000 RR, whose stock battery is
+2 kg heavier.

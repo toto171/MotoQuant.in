@@ -1770,7 +1770,7 @@
     "figures": "'weighs just 1,288 grams'; 'a full 2,000 grams lighter than the standard battery'",
     "read_1": "as quoted",
     "read_2": "1288 g; 2,000 grams lighter than the standard battery",
-    "use": "Antigravity RE-START M1000RR (-2.2 kg) cannot save 2.2 kg on an M 1000 RR (its battery weighs 1.288 kg); within bounds on an S 1000 RR with the standard battery; flagged, not withdrawn"
+    "use": "the M 1000 RR's own battery weighs 1.288 kg, so the Antigravity row's 2.2 kg saving is impossible on it; the row now fits only the two M 1000 RR entries and the saving is withdrawn (battery_rows.py)"
    },
    {
     "source": "https://cdn.shopify.com/s/files/1/0656/3128/9563/files/Yuasa-HPMF-YTZ10S-Datasheet.pdf",
@@ -1778,7 +1778,7 @@
     "figures": "separator AGM; 8.6 Ah (10 h); 'Mean Weight with Acid' 3.2kg",
     "read_1": "as quoted",
     "read_2": "as quoted",
-    "use": "Yuasa's YTZ10S is AGM, 3.2 kg"
+    "use": "the YTZ10S row is named and typed AGM, weight 3.2 kg; its 1.85 kg saving is withdrawn"
    },
    {
     "source": "https://www.yuasabatteries.com/wp-content/uploads/2021/03/2021-Application-Guide.pdf",
@@ -1786,7 +1786,7 @@
     "figures": "GSX-R1000 '01-'04 YTX12-BS; '05-'16 YT12A-BS; '17-'18 and '20 YTZ10S. Weight with acid: YTZ10S 7.0 lb, YTX12-BS 9.2 lb, YT12A-BS 7.7 lb",
     "read_1": "as quoted",
     "read_2": "as quoted (both reads covered characters 0-100000 of 120000)",
-    "use": "Yuasa's YTZ10S saves 1.0, 0.3 and 0 kg on the three GSX-R1000 generations; the row's -1.85 kg fits only a lithium battery of that size, which its name says and its brand and code do not; flagged, not withdrawn"
+    "use": "Yuasa's YTZ10S saves 1.0, 0.3 and 0 kg on the three GSX-R1000 generations, so the row's 1.85 kg is withdrawn"
    },
    {
     "source": "https://www.xpertmotogear.com.au/products/mbtx20uhd",
@@ -1794,7 +1794,31 @@
     "figures": "AGM; C10 22.5Ah, C20 23.5Ah; weight 6.50kg / 14.33lbs",
     "read_1": "as quoted",
     "read_2": "as quoted",
-    "use": "a 20 Ah-size AGM battery saves about nothing on a bike that carries one and does not fit a 300-600 cc bike; the -2.0 kg on every bike from 300 cc is a fitment fault; flagged"
+    "use": "the Motobatt weighs about what the 20 Ah batteries it replaces weigh; its 2.0 kg saving is withdrawn"
+   },
+   {
+    "source": "https://www.bmw-motorrad.co.uk/en/models/m/m1000rr-2023/technicaldata.html",
+    "what": "BMW M 1000 RR (2023) technical data",
+    "figures": "Battery 'M Lightweight Battery, 12 V / 5 Ah, Lithium-ion'",
+    "read_1": "as quoted (current-model page: standard equipment)",
+    "read_2": "as quoted (2023 page; standard/optional not stated)",
+    "use": "the 2021-2024 M 1000 RR carries the same lithium-ion battery"
+   },
+   {
+    "source": "https://www.yuasabatteries.com/wp-content/uploads/2022/12/2023-Application-Guide-.x26360.pdf",
+    "what": "Yuasa 2023 application guide",
+    "figures": "Harley-Davidson 'FX,FL (Softail) '91-'22 GYZ20HL YTX20HL-BS YTX20L-BS'; 'VRSC V-Rod '07-'17 GYZ20HL YTX20HL FA YTX20L FA'; 'VRSC V-Rod '02-'06 GYZ16H YTX14H FA'; Sportster XL 2004-2022 GYZ16HL / YTX14L-BS; Indian 'Chief Dark Horse,Springfield '16-'22 GYZ20HL YTX20HL-BS'; 'Challenger, Dark Horse, Limited '20-'22 GYZ20HL YTX20HL-BS'; Scout 2015-2022 YTX14AH; FTR 1200 2019-2022 YTX14H-BS. Weight with acid: GYZ20HL 15.7 lb, YTX20HL-BS 15.1 lb, YTX20L-BS 13.9 lb; YTZ10S 7.0, YTX12-BS 9.2, YT12A-BS 7.7. GSX-R1000 rows as in the 2021 guide",
+    "read_1": "as quoted",
+    "read_2": "as quoted (read 2 also covered characters 100000-120000: no further Harley-Davidson, Indian or GSX-R1000 rows)",
+    "use": "Motobatt fitment: Fat Bob 114, Street Bob 114, Low Rider S 117, Low Rider ST (Softail to 2022), V-Rod Muscle (2009-17), Indian Chief Dark Horse (2022), Challenger; not the 2002-06 V-Rod, Sportsters, Scout, FTR or post-2022 models"
+   },
+   {
+    "source": "https://www.techbatterysolutions.com/motobatt-mbtx20u-battery",
+    "what": "Motobatt MBTX20U (dealer page)",
+    "figures": "cross-references YTX20BS, YTX20HBS, YTX20LBS, YTX20HLBS, YTX20HLBSPW, YB16 family, GYZ20L, GYZ20HL and others; applications H-D Sportster, Softail, Dyna, FX (1971-2012), Honda Gold Wing, VTX, CBX, V65, Kawasaki KZ1000, ZG1000 Concours, Yamaha Road Star, Royal Star, V Star, TX750; '14.33 lbs (with acid)'",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "the batteries the Motobatt replaces; the dealer's model list has no catalog bike in its years, so the fitment follows Yuasa's listing of those batteries"
    }
   ],
   "not_found": "kit or installed weights for nitrous kits; what the inch figure of a wheelie bar measures; OEM battery type or weight per catalog bike"
