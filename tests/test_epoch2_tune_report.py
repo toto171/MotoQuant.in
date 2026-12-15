@@ -162,11 +162,13 @@ def test_report_reference_fit_is_inside_round2_bounds(report):
 #: / 10.4461 s); the engine that produced them no longer exists, so the same
 #: knob path is pinned to what it gives now. Same values as R2_GOLDEN in
 #: tests/test_epoch3_physics_wheelie_margin.py. Re-recorded 2026-12-02 for
-#: the wheel-dyno power change (before: 10.0621 / 10.2455 / 10.5258 s).
+#: the wheel-dyno power change (before: 10.0621 / 10.2455 / 10.5258 s) and
+#: 2026-12-15 for the clutch-basket referral (before: 9.9921 / 10.1098 /
+#: 10.3831 s).
 ROUND2_KNOBS_TODAY = {
-    "K5": 9.992055397458785,
-    "R1": 10.109835717219687,
-    "Hayabusa": 10.383145233840537,
+    "K5": 9.946882861306886,
+    "R1": 10.06206179922121,
+    "Hayabusa": 10.32171034558754,
 }
 
 

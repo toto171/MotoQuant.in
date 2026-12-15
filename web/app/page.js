@@ -59,32 +59,32 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_mt15_indonesia.json).
+// (reports/acc_final_2026_12_15_clutch_basket.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0835, mae: 0.2109, n: 24 },
-  { name: 'Sport bikes, 600–1000 cc', bias: 0.0308, mae: 0.1784, n: 81 },
-  { name: 'Sport twins, 600–1300 cc', bias: 0.0060, mae: 0.1750, n: 50 },
-  { name: 'All bikes, weighted overall', bias: 0.0049, mae: 0.2196, n: 288 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: -0.113, mae: 0.2276, n: 24 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.0028, mae: 0.1757, n: 81 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0355, mae: 0.1772, n: 50 },
+  { name: 'All bikes, weighted overall', bias: -0.041, mae: 0.2217, n: 286 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.008 s; DERIVED estimates
+// differences among non-derived benchmarks, mean ±0.003 s; DERIVED estimates
 // and unverified citations are excluded). Sync both together.
 const TOP10 = [
-  { rank: 1,  name: 'Kawasaki Ninja ZX-4RR',      year: 2023, cc: '399 cc',  target: 12.70, sim: 12.7030, delta:  0.003, source: 'inSella 0-400 m test, 2026' },
-  { rank: 2,  name: 'Yamaha YZF-R25',             year: 2014, cc: '249 cc',  target: 15.50, sim: 15.4940, delta: -0.006, source: 'Otomotif R25 vs MT-25 test (Racelogic, Indonesia)' },
-  { rank: 3,  name: 'Yamaha MT-25',               year: 2014, cc: '249 cc',  target: 15.40, sim: 15.3935, delta: -0.007, source: 'Otomotif and GridOto 2019 (mean of two Racelogic tests)' },
-  { rank: 4,  name: 'Kawasaki Ninja ZX-10RR',     year: 2021, cc: '998 cc',  target:  9.95, sim:  9.9434, delta: -0.007, source: 'MotoStatz (Dragy)' },
-  { rank: 5,  name: 'Harley-Davidson Nightster',  year: 2022, cc: '975 cc',  target: 12.155, sim: 12.1637, delta:  0.008, source: 'Cycle World 2022 and inSella 2023 (mean of two tests 0.6 s apart)' },
-  { rank: 6,  name: 'Honda Supra GTR 150',        year: 2018, cc: '149 cc',  target: 18.20, sim: 18.2086, delta:  0.009, source: 'Otomotif, June 2016 (Racelogic, Indonesia)' },
-  { rank: 7,  name: 'Triumph Speed Twin 1200',    year: 2019, cc: '1200 cc', target: 11.85, sim: 11.8408, delta: -0.009, source: 'inSella 2020 and 2023 (mean of two 0-400 m tests)' },
-  { rank: 8,  name: 'CFMoto 450MT',               year: 2024, cc: '449 cc',  target: 14.10, sim: 14.1095, delta:  0.010, source: 'inSella 0-400 m test, 2024' },
-  { rank: 9,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
-  { rank: 10, name: 'Kawasaki Ninja ZX-10R',      year: 2011, cc: '998 cc',  target: 10.205, sim: 10.1935, delta: -0.012, source: 'Sport Rider 2011 and 2012 (mean)' },
+  { rank: 1,  name: 'Yamaha YZF-R15 V3',         year: 2018, cc: '155 cc',  target:  17.62, sim: 17.6203, delta:  0.000, source: 'MotoStatz 2020 (instrumented)' },
+  { rank: 2,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target:  10.45, sim: 10.4506, delta:  0.001, source: 'Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)' },
+  { rank: 3,  name: 'Honda CBR250RR (Indonesia)', year: 2017, cc: '249.7 cc', target: 14.625, sim: 14.6242, delta: -0.001, source: 'Otomotifnet Racelogic test 12/2016 (instrumented, Indonesia)' },
+  { rank: 4,  name: 'Kawasaki ZX-6R',            year: 2024, cc: '636 cc',  target:  10.74, sim: 10.7388, delta: -0.001, source: 'MotoStatz (Dragy, stock 636 test with 2021 photos, not the 2024 model; platform: same engine)' },
+  { rank: 5,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target:  14.30, sim: 14.2973, delta: -0.003, source: 'Cycle World 2/73 (RD350 road test)' },
+  { rank: 6,  name: 'KTM 1190 RC8 R',            year: 2009, cc: '1195 cc', target:  10.06, sim: 10.0631, delta:  0.003, source: 'Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)' },
+  { rank: 7,  name: 'Kawasaki Ninja 650',        year: 2020, cc: '649 cc',  target:  12.30, sim: 12.3051, delta:  0.005, source: 'MotoStatz 2020' },
+  { rank: 8,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target:   9.91, sim:  9.9042, delta: -0.006, source: 'Motorcycle Consumer News 2012' },
+  { rank: 9,  name: 'Honda XL750 Transalp',      year: 2023, cc: '755 cc',  target:  11.90, sim: 11.8941, delta: -0.006, source: 'inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 model)' },
+  { rank: 10, name: 'Aprilia Tuono 660 Factory', year: 2022, cc: '659 cc',  target:  11.33, sim: 11.3239, delta: -0.006, source: 'MotoStatz (Dragy, Tuono 660 platform, 120 mph trap)' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -99,9 +99,9 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '91',      label: 'within 0.10 s' },
-  { num: '157',     label: 'within 0.20 s' },
-  { num: '±0.006 s', label: 'average error, 10 best' },
+  { num: '94',      label: 'within 0.10 s' },
+  { num: '156',     label: 'within 0.20 s' },
+  { num: '±0.003 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [

@@ -7,8 +7,35 @@ in `reports/`. Format loosely follows [Keep a Changelog](https://keepachangelog.
 
 Changes merged after 2.0.0. The K5, R1 and Hayabusa baselines are
 bit-identical through the December data audit, which moves catalog bikes'
-simulated times; the physics-core change below re-pins them, and the
-wheel-dyno power change re-pins them again.
+simulated times; the physics-core change below re-pins them, the
+wheel-dyno power change re-pins them again, and the clutch-basket referral
+re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
+
+### Fixed — the clutch basket counts through the primary ratio (2026-12-15)
+- The clutch basket turns at crank speed divided by the primary ratio, but
+  the sim added its inertia at crank speed: in the locked effective mass, in
+  the engine body that spins while the launch clutch slips, and in the value
+  handed to the Rust core. It now counts as I_b / primary²
+  (`BikeConfig.basket_inertia_at_crank`). On an MT-15 that is 14 kg less
+  equivalent mass in first gear (75.6 to 61.2 kg).
+- Clutches bolted to the crankshaft keep I_b (`clutch.basket_on_crankshaft`).
+  These are the single-disc dry clutches of the BMW air/oil boxers (R nineT,
+  R 12 nineT, R 18) and the Moto Guzzi V85 TT; sources are in
+  `importer._clutch_on_crankshaft`. The DB is reseeded for the new field.
+- 530 of 535 bikes run quicker: median 0.048 s, at most 0.10 s, largest
+  below 500 cc. Headline 0.2196 to 0.2217 s, bias +0.005 to −0.041 s over 286
+  runs. Without the road-logger sources (inSella, Otomotif, GridOto,
+  OtoRider), which run slower than the sim past 100 m, the error is 0.1954 to
+  0.1936 s and the bias +0.041 to +0.001 s. Recorded as an allowed
+  regression.
+- `LAUNCH_WHEELIE_CONTROL` was re-scanned on two held-out folds, with and
+  without the logger sources, and stays 0.80. The old crank-speed basket had
+  put its minimum at 0.81.
+- Reference bikes re-pinned: K5 10.0941 to 10.0798 s, R1 10.1380 to 10.1155 s,
+  Hayabusa 10.1133 to 10.0834 s. Rust is unchanged; the parity fixtures were
+  regenerated. Surrogate v2.59.
+- Write-up: `reports/clutch_basket_inertia_2026_12.md`, which also covers the
+  inertia defaults against the few published values and the leads.
 
 ### Added — the Indonesian/Malaysian MT-15 as its own catalog bike (2026-12-15)
 - Both measured MT-15 tests (Otomotif 2021, 17.30 s @ 114.3 km/h; OtoRider

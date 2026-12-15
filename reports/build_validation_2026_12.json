@@ -15,14 +15,14 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 10.1853,
-    "trap_mph": 143.97,
+    "et_s": 10.1733,
+    "trap_mph": 144.26,
     "sixty_ft_s": 1.7837,
     "wheel_hp": 156.08
    },
    "sim_build": {
-    "et_s": 10.0172,
-    "trap_mph": 147.14,
+    "et_s": 10.001,
+    "trap_mph": 147.44,
     "sixty_ft_s": 1.7688,
     "wheel_hp": 163.14
    },
@@ -31,30 +31,30 @@
     "conditions": "sport-rider-fontana-buttonwillow",
     "et_s": 10.08,
     "trap_mph": 146.08,
-    "err_et_s": 0.1183,
-    "err_trap_mph": -2.7
+    "err_et_s": 0.1063,
+    "err_trap_mph": -2.41
    },
    "sim_wheel_gain_pct": 4.52,
    "stock": {
     "et_s": 9.93,
     "trap_mph": 144.14,
-    "err_et_s": 0.2553,
-    "err_trap_mph": -0.17
+    "err_et_s": 0.2433,
+    "err_trap_mph": 0.12
    },
    "build": {
     "et_s": 9.4,
     "trap_mph": 154.22,
-    "err_et_s": 0.6172,
-    "err_trap_mph": -7.08,
+    "err_et_s": 0.601,
+    "err_trap_mph": -6.78,
     "sixty_ft_s": 1.62
    },
    "change": {
-    "sim_et_s": -0.1681,
+    "sim_et_s": -0.1723,
     "measured_et_s": -0.53,
-    "sim_trap_mph": 3.17,
+    "sim_trap_mph": 3.18,
     "measured_trap_mph": 10.08,
-    "err_et_s": 0.3619,
-    "err_trap_mph": -6.91
+    "err_et_s": 0.3577,
+    "err_trap_mph": -6.9
    }
   },
   {
@@ -73,14 +73,14 @@
     }
    ],
    "sim_stock": {
-    "et_s": 10.2887,
-    "trap_mph": 140.86,
+    "et_s": 10.2493,
+    "trap_mph": 141.26,
     "sixty_ft_s": 1.7727,
     "wheel_hp": 143.53
    },
    "sim_build": {
-    "et_s": 10.175,
-    "trap_mph": 143.88,
+    "et_s": 10.136,
+    "trap_mph": 144.28,
     "sixty_ft_s": 1.7726,
     "wheel_hp": 152.48
    },
@@ -89,8 +89,8 @@
     "conditions": "sport-rider-hpcc",
     "et_s": 10.178,
     "trap_mph": 139.93,
-    "err_et_s": 0.0619,
-    "err_trap_mph": -1.18
+    "err_et_s": 0.0221,
+    "err_trap_mph": -0.77
    },
    "sim_wheel_gain_pct": 6.24,
    "passes": [
@@ -106,20 +106,20 @@
    "build": {
     "et_s": 9.815,
     "trap_mph": 146.38,
-    "err_et_s": 0.36,
-    "err_trap_mph": -2.5
+    "err_et_s": 0.321,
+    "err_trap_mph": -2.1
    },
    "sim_measured_bike": {
-    "et_s": 10.1916,
-    "trap_mph": 143.51,
+    "et_s": 10.1521,
+    "trap_mph": 143.92,
     "sixty_ft_s": 1.7748,
     "wheel_hp": 149.97
    },
    "measured_bike": {
     "et_s": 9.815,
     "trap_mph": 146.38,
-    "err_et_s": 0.3766,
-    "err_trap_mph": -2.87
+    "err_et_s": 0.3371,
+    "err_trap_mph": -2.46
    },
    "build_wheel_hp": {
     "sim_stock": 143.53,
@@ -144,14 +144,14 @@
     }
    ],
    "sim_stock": {
-    "et_s": 10.0554,
-    "trap_mph": 147.31,
+    "et_s": 10.0335,
+    "trap_mph": 147.66,
     "sixty_ft_s": 1.7842,
     "wheel_hp": 171.19
    },
    "sim_build": {
-    "et_s": 10.0044,
-    "trap_mph": 149.41,
+    "et_s": 9.9817,
+    "trap_mph": 149.76,
     "sixty_ft_s": 1.7867,
     "wheel_hp": 177.01
    },
@@ -160,8 +160,8 @@
     "conditions": "sport-rider-hpcc",
     "et_s": 9.77,
     "trap_mph": 148.01,
-    "err_et_s": 0.2803,
-    "err_trap_mph": -3.82
+    "err_et_s": 0.2612,
+    "err_trap_mph": -3.48
    },
    "sim_wheel_gain_pct": 3.4,
    "dyno": {
@@ -171,7 +171,7 @@
     "sim_gain_pct": 3.4,
     "err_pp": -1.03
    },
-   "sim_et_change_s": -0.051
+   "sim_et_change_s": -0.0518
   },
   {
    "id": "cw-2007-07-zx10r-quick-fix",
@@ -183,14 +183,14 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 10.1566,
-    "trap_mph": 145.54,
+    "et_s": 10.1402,
+    "trap_mph": 145.85,
     "sixty_ft_s": 1.7896,
     "wheel_hp": 162.2
    },
    "sim_build": {
-    "et_s": 10.1255,
-    "trap_mph": 146.61,
+    "et_s": 10.1085,
+    "trap_mph": 146.92,
     "sixty_ft_s": 1.7897,
     "wheel_hp": 165.78
    },
@@ -199,8 +199,8 @@
     "conditions": "sport-rider-hpcc",
     "et_s": 9.764,
     "trap_mph": 149.13,
-    "err_et_s": 0.205,
-    "err_trap_mph": -2.52
+    "err_et_s": 0.1892,
+    "err_trap_mph": -2.21
    },
    "sim_wheel_gain_pct": 2.21,
    "dyno": {
@@ -210,7 +210,7 @@
     "sim_gain_pct": 2.21,
     "err_pp": 0.86
    },
-   "sim_et_change_s": -0.0311
+   "sim_et_change_s": -0.0317
   },
   {
    "id": "cw-1978-03-rd350-dg-chambers",
@@ -221,15 +221,15 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 14.6194,
-    "trap_mph": 92.54,
-    "sixty_ft_s": 1.9258,
+    "et_s": 14.5497,
+    "trap_mph": 92.77,
+    "sixty_ft_s": 1.923,
     "wheel_hp": 37.24
    },
    "sim_build": {
-    "et_s": 13.8389,
-    "trap_mph": 98.09,
-    "sixty_ft_s": 1.9224,
+    "et_s": 13.7753,
+    "trap_mph": 98.19,
+    "sixty_ft_s": 1.9193,
     "wheel_hp": 45.6
    },
    "headline_stock": null,
@@ -237,23 +237,23 @@
    "stock": {
     "et_s": 14.82,
     "trap_mph": 86.35,
-    "err_et_s": -0.2006,
-    "err_trap_mph": 6.19
+    "err_et_s": -0.2703,
+    "err_trap_mph": 6.42
    },
    "build": {
     "et_s": 13.91,
     "trap_mph": 92.3,
-    "err_et_s": -0.0711,
-    "err_trap_mph": 5.79,
+    "err_et_s": -0.1347,
+    "err_trap_mph": 5.89,
     "sixty_ft_s": null
    },
    "change": {
-    "sim_et_s": -0.7805,
+    "sim_et_s": -0.7744,
     "measured_et_s": -0.91,
-    "sim_trap_mph": 5.55,
+    "sim_trap_mph": 5.42,
     "measured_trap_mph": 5.95,
-    "err_et_s": 0.1295,
-    "err_trap_mph": -0.4
+    "err_et_s": 0.1356,
+    "err_trap_mph": -0.53
    }
   },
   {
@@ -265,15 +265,15 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 14.0821,
+    "et_s": 14.0558,
     "trap_mph": 78.09,
-    "sixty_ft_s": 1.8544,
+    "sixty_ft_s": 1.8536,
     "wheel_hp": 46.51
    },
    "sim_build": {
-    "et_s": 13.9963,
+    "et_s": 13.9708,
     "trap_mph": 78.21,
-    "sixty_ft_s": 1.856,
+    "sixty_ft_s": 1.8553,
     "wheel_hp": 49.49
    },
    "headline_stock": null,
@@ -285,7 +285,7 @@
     "sim_gain_pct": 6.41,
     "err_pp": 3.99
    },
-   "sim_et_change_s": -0.0858
+   "sim_et_change_s": -0.085
   }
  ]
 }
