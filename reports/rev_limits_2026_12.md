@@ -162,8 +162,9 @@ Effect (each bike's own tests, sim minus test):
 | Tracer 9 GT 2021 | MotoStatz Dragy | -0.106 s | -0.088 s |
 | XSR900 GP 2024 | MotoStatz XSR900 platform row (weight 0.5) | -0.421 s | -0.397 s |
 
-Traps fall 0.2-0.5 km/h. Headline 0.2277 -> 0.2276 s over 286 (bias
--0.0188 -> -0.0186 s, within 0.10 s 90 -> 91); touring 0.1733 -> 0.1694 s,
+Traps fall 0.2-0.5 km/h. Measured on top of the small-bike rev limits (PR
+274), the headline goes 0.2244 -> 0.2243 s over 286 (bias +0.0064 ->
++0.0066 s, within 0.10 s 89 -> 90); touring 0.1733 -> 0.1694 s,
 600-1000 cc sport 0.1784 -> 0.1781 s. The top-speed summary is unchanged:
 the triple reaches its top speed in sixth at about 10,100 rpm, below the red
 zone. The synthetic power curve now ends at the red zone, so it falls off a
