@@ -34,6 +34,15 @@ are kept in ``replaced_from["kept_cap"]``. The row's catalog id stays; its
 part number, maker, name, fitment, price and retailer change, and what it was
 written as is kept in ``specifications["replaced_from"]``.
 
+Section 37 read the last two chamber rows. The Arrow row named one set of
+chambers for three 250 twins (RS250, RGV250 VJ22, NSR250 MC21); Arrow sells
+only silencers for them. Tyga's own shop sells a GP-style chamber set for
+each, so the Arrow row is now Tyga's RS250 set and two rows are added for the
+VJ22 and MC21 sets (``SPLIT_CHAMBERS``), each with the Arrow row's figures,
+unsourced, and fitting its one bike. The Tyga NS400R row is removed: Tyga
+sells only silencers for that bike and no maker's chamber was found, so the
+NS400R joins the bikes with no exhaust row.
+
 Prices are the page's printed price converted at the exchange-rates.org rates
 of 15 December 2026 and passed through the landed-cost helper as imports
 (``pricing_refresh.estimate_landing_cost_inr``).
@@ -50,8 +59,10 @@ FX_TO_INR: dict[str, float] = {"USD": 91.984, "EUR": 98.881, "MYR": 22.013}
 PRICE_CHECKED = "2026-12-15"
 AVAILABILITY = "import_only"
 REPLACED_KEY = "replaced_from"
+SPLIT_KEY = "split_from"
 BOUND_KEY = "bounded"  # chamber_bound.BOUND_KEY
 SECTION = "mod audit section 34"
+SECTION_37 = "mod audit section 37"
 
 # old part number -> the product the row is now
 CHAMBER_MAKERS: dict[str, dict] = {
@@ -214,6 +225,36 @@ CHAMBER_MAKERS: dict[str, dict] = {
             "water-cooled triple, 1974-77 (L, M, A, B)"
         ),
     },
+    "ARR-GP250-PIPE": {
+        "section": SECTION_37,
+        "was": {
+            "brand": "Arrow",
+            "model_name": "Arrow Expansion Chambers RS250 / RGV250 / NSR250",
+            "reason": (
+                "Arrow sells silencers, no chambers, for the RS250, RGV250 and NSR250"
+            ),
+        },
+        "part_number": "TYGA-EXCS-0008",
+        "brand": "Tyga Performance",
+        "model_name": "Set Exhausts GP Style Stainless Steel, Aprilia RS250",
+        "fits_text": "Set exhausts GP style stainless steel, Aprilia RS250",
+        "models": ["RS250 (1995-2002)"],
+        "price": (723.57, "EUR", "ex VAT"),
+        "retailer": "Tyga Performance web shop",
+        "retailer_url": (
+            "https://tygaeurope.com/product/"
+            "set-exhausts-gp-style-stainless-steel-aprilia-rs250/"
+        ),
+        "specs": {
+            "material": "stainless_steel",
+            "product_code": "EXCS-0008",
+            "silencers": "not included: two sold separately",
+        },
+        "description": (
+            "Tyga GP-style stainless chamber set (EXCS-0008) for the Aprilia "
+            "RS250 two-stroke V-twin; silencers sold separately"
+        ),
+    },
 }
 
 # Catalog bikes no maker's or dealer's page lists a chamber for (manufacturer
@@ -224,8 +265,61 @@ NO_CHAMBER_BIKES: frozenset[str] = frozenset(
         "Yamaha RX100 (1985-1996)",
         "Yamaha RX135 (5-speed India) (1997-2005)",
         "Yezdi 250 Classic (1978-1996)",
+        "Honda NS400R (1985-1987)",
     }
 )
+
+# Section 37: chambers added where the Arrow row's other bikes each have a
+# real set. new part number -> the product, with the row whose figures it
+# takes (``SPLIT_KEY``). Each fits the one bike its page names.
+SPLIT_CHAMBERS: dict[str, dict] = {
+    "TYGA-EXCS-0010": {
+        "from": "ARR-GP250-PIPE",
+        "part_number": "TYGA-EXCS-0010",
+        "brand": "Tyga Performance",
+        "model_name": "Set Exhausts GP Style Stainless Steel, Suzuki RGV 250 VJ22",
+        "fits_text": "Set exhausts GP style stainless steel, Suzuki RGV 250 VJ22",
+        "models": ["RGV250 Gamma (1991-1996)"],
+        "price": (723.57, "EUR", "ex VAT"),
+        "retailer": "Tyga Performance web shop",
+        "retailer_url": (
+            "https://tygaeurope.com/product/"
+            "set-exhausts-gp-style-stainless-steel-suzuki-rgv-250-vj22/"
+        ),
+        "specs": {
+            "material": "stainless_steel",
+            "product_code": "EXCS-0010",
+            "silencers": "not included: two sold separately",
+        },
+        "description": (
+            "Tyga GP-style stainless chamber set (EXCS-0010) for the Suzuki "
+            "RGV250 VJ22 two-stroke V-twin; silencers sold separately"
+        ),
+    },
+    "TYGA-EXCS-0006A": {
+        "from": "ARR-GP250-PIPE",
+        "part_number": "TYGA-EXCS-0006A",
+        "brand": "Tyga Performance",
+        "model_name": "Set Exhaust GP Style Stainless Steel, Honda NSR250 MC21",
+        "fits_text": "Set exhaust Gp style stainless steel, Honda NSR250 MC21",
+        "models": ["NSR250R SP (1990-1993)"],
+        "price": (793.04, "EUR", "ex VAT"),
+        "retailer": "Tyga Performance web shop",
+        "retailer_url": (
+            "https://tygaeurope.com/product/"
+            "set-exhaust-gp-style-stainless-steel-honda-nsr250-mc21/"
+        ),
+        "specs": {
+            "material": "stainless_steel",
+            "product_code": "EXCS-0006A",
+            "silencers": "not included: two sold separately",
+        },
+        "description": (
+            "Tyga GP-style stainless chamber set (EXCS-0006A) for the Honda "
+            "NSR250 MC21 two-stroke V-twin; silencers sold separately"
+        ),
+    },
+}
 
 # new part number -> the part number the row was written with
 NEW_PART_NUMBERS: dict[str, str] = {
@@ -255,7 +349,7 @@ def replaced_from(old_pn: str) -> dict:
         "brand": e["was"]["brand"],
         "model_name": e["was"]["model_name"],
         "reason": e["was"]["reason"],
-        "audit": SECTION,
+        "audit": e.get("section", SECTION),
     }
     if e.get("kept_cap"):
         # the figures the row was written with, and the bike it was capped on
@@ -280,9 +374,24 @@ def fitment_rules(old_rules: dict, entry: dict) -> dict:
     return rules
 
 
-def specifications(old_specs: dict, old_pn: str) -> dict:
-    e = CHAMBER_MAKERS[old_pn]
-    specs = dict(old_specs or {})
+def split_from(new_pn: str) -> dict:
+    """What a chamber added in section 37 takes its figures from."""
+    e = SPLIT_CHAMBERS[new_pn]
+    src = CHAMBER_MAKERS[e["from"]]
+    return {
+        "part_number": e["from"],
+        "brand": src["was"]["brand"],
+        "model_name": src["was"]["model_name"],
+        "reason": (
+            "the row named one chamber set for three bikes; each bike's real "
+            "set is its own row"
+        ),
+        "renamed_to": src["part_number"],
+        "audit": SECTION_37,
+    }
+
+
+def _product_specs(specs: dict, e: dict) -> dict:
     # a kept cap is recorded in replaced_from, not held as a cap to redo
     specs.pop(BOUND_KEY, None)
     # a printed weight is not given for every product, and the pages that
@@ -297,7 +406,21 @@ def specifications(old_specs: dict, old_pn: str) -> dict:
     specs["price_printed"] = "{} {:.2f} ({})".format(
         e["price"][1], e["price"][0], e["price"][2]
     )
+    return specs
+
+
+def specifications(old_specs: dict, old_pn: str) -> dict:
+    specs = _product_specs(dict(old_specs or {}), CHAMBER_MAKERS[old_pn])
     specs[REPLACED_KEY] = replaced_from(old_pn)
+    return specs
+
+
+def split_specifications(source_specs: dict, new_pn: str) -> dict:
+    """The added row's specs: the source row's, as its own product."""
+    specs = dict(source_specs or {})
+    specs.pop(REPLACED_KEY, None)
+    specs = _product_specs(specs, SPLIT_CHAMBERS[new_pn])
+    specs[SPLIT_KEY] = split_from(new_pn)
     return specs
 
 
@@ -322,6 +445,28 @@ def seed_entry(part: dict) -> dict:
     return out
 
 
+def split_entry(part: dict, new_pn: str) -> dict:
+    """The seed's dict for a chamber added in section 37: the product its
+    page names, with the figures of ``part``, the row it was split from."""
+    e = SPLIT_CHAMBERS[new_pn]
+    if part["part_number"] != e["from"]:
+        raise ValueError(f"{new_pn} is split from {e['from']}")
+    out = dict(part)
+    out.update(
+        part_number=e["part_number"],
+        brand=e["brand"],
+        model_name=e["model_name"],
+        specs=split_specifications(part.get("specs"), new_pn),
+        param_deltas=param_deltas(part.get("param_deltas"), e["from"]),
+        fitment_rules=fitment_rules(part.get("fitment_rules"), e),
+        price_inr=price_inr(e),
+        mrp_inr=price_inr(e),
+        availability=AVAILABILITY,
+        retailer=e["retailer"],
+    )
+    return out
+
+
 def _loads(v):
     if not v:
         return {}
@@ -331,9 +476,12 @@ def _loads(v):
 def apply_chamber_makers(conn, *, dry_run: bool = False) -> dict:
     """Turn each row in ``CHAMBER_MAKERS`` into the product its maker sells.
 
-    Matches by the old part number, so a second run changes nothing. Returns ``{"changed", "unchanged", "missing"}``.
+    Matches by the old part number, so a second run changes nothing. Then
+    adds each row of ``SPLIT_CHAMBERS`` that is not there yet, as a copy of
+    the row it was split from. Returns ``{"changed", "added", "unchanged",
+    "missing"}``.
     """
-    changed, unchanged, missing = [], [], []
+    changed, added, unchanged, missing = [], [], [], []
     for old_pn, e in CHAMBER_MAKERS.items():
         rows = conn.execute(
             "SELECT id, fitment_rules, specifications, param_deltas FROM parts "
@@ -377,6 +525,66 @@ def apply_chamber_makers(conn, *, dry_run: bool = False) -> dict:
                     row_id,
                 ),
             )
+    for new_pn, e in SPLIT_CHAMBERS.items():
+        if conn.execute(
+            "SELECT 1 FROM parts WHERE part_number = ?", (new_pn,)
+        ).fetchone():
+            unchanged.append(new_pn)
+            continue
+        src = None
+        for pn in (CHAMBER_MAKERS[e["from"]]["part_number"], e["from"]):
+            src = conn.execute(
+                "SELECT category_id, fitment_rules, fitment_universal, "
+                "specifications, param_overrides, param_deltas, "
+                "param_multipliers, estimated_delivery_days "
+                "FROM parts WHERE part_number = ?",
+                (pn,),
+            ).fetchone()
+            if src:
+                break
+        if src is None:
+            missing.append(new_pn)
+            continue
+        added.append(new_pn)
+        if dry_run:
+            continue
+        (cat, rules_json, universal, specs_json, overrides, deltas_json,
+         multipliers, days) = src  # fmt: skip
+        inr = price_inr(e)
+        conn.execute(
+            "INSERT INTO parts (category_id, brand, model_name, part_number, "
+            "fitment_rules, compatible_bikes, fitment_universal, fitment_notes, "
+            "specifications, param_overrides, param_deltas, param_multipliers, "
+            "price_inr, price_usd, mrp_inr, retailer, retailer_url, "
+            "availability, estimated_delivery_days, last_price_check) "
+            "VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                cat,
+                e["brand"],
+                e["model_name"],
+                new_pn,
+                json.dumps(fitment_rules(_loads(rules_json), e)),
+                universal,
+                e["description"],
+                json.dumps(split_specifications(_loads(specs_json), new_pn)),
+                overrides,
+                json.dumps(param_deltas(_loads(deltas_json), e["from"])),
+                multipliers,
+                inr,
+                price_usd(e),
+                inr,
+                e["retailer"],
+                e["retailer_url"],
+                AVAILABILITY,
+                days,
+                PRICE_CHECKED,
+            ),
+        )
     if not dry_run:
         conn.commit()
-    return {"changed": changed, "unchanged": unchanged, "missing": missing}
+    return {
+        "changed": changed,
+        "added": added,
+        "unchanged": unchanged,
+        "missing": missing,
+    }
