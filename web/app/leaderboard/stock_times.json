@@ -2631,17 +2631,6 @@
    "trap_kmh": 179.8
   },
   {
-   "id": 283,
-   "manufacturer": "Kawasaki",
-   "model": "750 H2 Mach IV (1972-1975)",
-   "year_from": 1972,
-   "year_to": 1975,
-   "category": "sport",
-   "displacement_cc": 748.0,
-   "et_s": 11.918,
-   "trap_kmh": 180.8
-  },
-  {
    "id": 304,
    "manufacturer": "Husqvarna",
    "model": "Norden 901 Expedition (2025)",
@@ -2783,6 +2772,17 @@
    "displacement_cc": 799.0,
    "et_s": 12.073,
    "trap_kmh": 182.8
+  },
+  {
+   "id": 283,
+   "manufacturer": "Kawasaki",
+   "model": "750 H2 Mach IV (1972-1975)",
+   "year_from": 1972,
+   "year_to": 1975,
+   "category": "sport",
+   "displacement_cc": 748.0,
+   "et_s": 12.113,
+   "trap_kmh": 177.0
   },
   {
    "id": 228,
@@ -3027,17 +3027,6 @@
    "trap_kmh": 171.8
   },
   {
-   "id": 281,
-   "manufacturer": "Suzuki",
-   "model": "GT750 'Water Buffalo' (1971-1977)",
-   "year_from": 1971,
-   "year_to": 1977,
-   "category": "sport",
-   "displacement_cc": 738.0,
-   "et_s": 12.412,
-   "trap_kmh": 171.3
-  },
-  {
    "id": 771,
    "manufacturer": "Yamaha",
    "model": "MT-07 SP (2021-2026)",
@@ -3223,6 +3212,17 @@
    "displacement_cc": 649.0,
    "et_s": 12.627,
    "trap_kmh": 167.2
+  },
+  {
+   "id": 281,
+   "manufacturer": "Suzuki",
+   "model": "GT750 'Water Buffalo' (1971-1977)",
+   "year_from": 1971,
+   "year_to": 1977,
+   "category": "sport",
+   "displacement_cc": 738.0,
+   "et_s": 12.634,
+   "trap_kmh": 168.8
   },
   {
    "id": 704,
@@ -3423,17 +3423,6 @@
    "trap_kmh": 157.4
   },
   {
-   "id": 279,
-   "manufacturer": "Suzuki",
-   "model": "RGV250 Gamma (1991-1996)",
-   "year_from": 1991,
-   "year_to": 1996,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 13.402,
-   "trap_kmh": 170.2
-  },
-  {
    "id": 88,
    "manufacturer": "Kawasaki",
    "model": "Ninja 400 (2018-2024)",
@@ -3476,17 +3465,6 @@
    "displacement_cc": 900.0,
    "et_s": 13.478,
    "trap_kmh": 161.5
-  },
-  {
-   "id": 345,
-   "manufacturer": "Honda",
-   "model": "NS400R (1985-1987)",
-   "year_from": 1985,
-   "year_to": 1987,
-   "category": "sport",
-   "displacement_cc": 387.0,
-   "et_s": 13.487,
-   "trap_kmh": 167.9
   },
   {
    "id": 192,
@@ -3533,17 +3511,6 @@
    "trap_kmh": 161.0
   },
   {
-   "id": 286,
-   "manufacturer": "Aprilia",
-   "model": "RS250 (1995-2002)",
-   "year_from": 1995,
-   "year_to": 2002,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 13.602,
-   "trap_kmh": 170.6
-  },
-  {
    "id": 4592,
    "manufacturer": "Aprilia",
    "model": "Tuono 457 (2025-2026)",
@@ -3566,15 +3533,15 @@
    "trap_kmh": 155.0
   },
   {
-   "id": 282,
-   "manufacturer": "Kawasaki",
-   "model": "KR-1S (1990-1992)",
-   "year_from": 1990,
-   "year_to": 1992,
+   "id": 279,
+   "manufacturer": "Suzuki",
+   "model": "RGV250 Gamma (1991-1996)",
+   "year_from": 1991,
+   "year_to": 1996,
    "category": "sport",
    "displacement_cc": 249.0,
-   "et_s": 13.692,
-   "trap_kmh": 166.8
+   "et_s": 13.679,
+   "trap_kmh": 164.1
   },
   {
    "id": 3602,
@@ -3608,6 +3575,17 @@
    "displacement_cc": 1202.0,
    "et_s": 13.742,
    "trap_kmh": 155.7
+  },
+  {
+   "id": 345,
+   "manufacturer": "Honda",
+   "model": "NS400R (1985-1987)",
+   "year_from": 1985,
+   "year_to": 1987,
+   "category": "sport",
+   "displacement_cc": 387.0,
+   "et_s": 13.764,
+   "trap_kmh": 160.8
   },
   {
    "id": 776,
@@ -3654,17 +3632,6 @@
    "trap_kmh": 150.0
   },
   {
-   "id": 288,
-   "manufacturer": "KTM",
-   "model": "300 EXC TPI (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 293.0,
-   "et_s": 13.864,
-   "trap_kmh": 141.8
-  },
-  {
    "id": 106,
    "manufacturer": "KTM",
    "model": "390 Duke (2023-2024)",
@@ -3685,6 +3652,17 @@
    "displacement_cc": 449.5,
    "et_s": 13.895,
    "trap_kmh": 150.3
+  },
+  {
+   "id": 286,
+   "manufacturer": "Aprilia",
+   "model": "RS250 (1995-2002)",
+   "year_from": 1995,
+   "year_to": 2002,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 13.9,
+   "trap_kmh": 164.7
   },
   {
    "id": 703,
@@ -3709,6 +3687,17 @@
    "trap_kmh": 150.0
   },
   {
+   "id": 282,
+   "manufacturer": "Kawasaki",
+   "model": "KR-1S (1990-1992)",
+   "year_from": 1990,
+   "year_to": 1992,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 13.984,
+   "trap_kmh": 161.5
+  },
+  {
    "id": 695,
    "manufacturer": "KTM",
    "model": "390 Duke Gen 3 (2024-2026)",
@@ -3718,17 +3707,6 @@
    "displacement_cc": 399.0,
    "et_s": 14.006,
    "trap_kmh": 152.3
-  },
-  {
-   "id": 289,
-   "manufacturer": "KTM",
-   "model": "250 SX (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 249.0,
-   "et_s": 14.009,
-   "trap_kmh": 126.2
   },
   {
    "id": 269,
@@ -3830,6 +3808,28 @@
    "trap_kmh": 145.9
   },
   {
+   "id": 289,
+   "manufacturer": "KTM",
+   "model": "250 SX (2020-2024)",
+   "year_from": 2020,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 249.0,
+   "et_s": 14.158,
+   "trap_kmh": 125.7
+  },
+  {
+   "id": 288,
+   "manufacturer": "KTM",
+   "model": "300 EXC TPI (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 293.0,
+   "et_s": 14.162,
+   "trap_kmh": 141.1
+  },
+  {
    "id": 4648,
    "manufacturer": "Honda",
    "model": "CBR250RR SP (Indonesia) (2023-2026)",
@@ -3896,17 +3896,6 @@
    "trap_kmh": 145.0
   },
   {
-   "id": 284,
-   "manufacturer": "Honda",
-   "model": "NSR250R SP (1990-1993)",
-   "year_from": 1990,
-   "year_to": 1993,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 14.337,
-   "trap_kmh": 157.3
-  },
-  {
    "id": 78,
    "manufacturer": "Royal Enfield",
    "model": "Continental GT 650 (2018-2024)",
@@ -3918,17 +3907,6 @@
    "trap_kmh": 146.4
   },
   {
-   "id": 272,
-   "manufacturer": "Yamaha",
-   "model": "RD400 Daytona (1976-1979)",
-   "year_from": 1976,
-   "year_to": 1979,
-   "category": "sport",
-   "displacement_cc": 398.0,
-   "et_s": 14.352,
-   "trap_kmh": 151.8
-  },
-  {
    "id": 138,
    "manufacturer": "QJ Motor",
    "model": "SRK 400 (2022-2026)",
@@ -3938,28 +3916,6 @@
    "displacement_cc": 400.0,
    "et_s": 14.37,
    "trap_kmh": 146.3
-  },
-  {
-   "id": 278,
-   "manufacturer": "Yamaha",
-   "model": "TZR250 Reverse-Cylinder (1989-1991)",
-   "year_from": 1989,
-   "year_to": 1991,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 14.371,
-   "trap_kmh": 156.9
-  },
-  {
-   "id": 285,
-   "manufacturer": "Honda",
-   "model": "CR500R (1989-2001)",
-   "year_from": 1989,
-   "year_to": 2001,
-   "category": "adventure",
-   "displacement_cc": 491.0,
-   "et_s": 14.379,
-   "trap_kmh": 120.3
   },
   {
    "id": 4583,
@@ -4006,26 +3962,15 @@
    "trap_kmh": 145.3
   },
   {
-   "id": 271,
-   "manufacturer": "Yamaha",
-   "model": "RD350 (1973-1975)",
-   "year_from": 1973,
-   "year_to": 1975,
-   "category": "sport",
-   "displacement_cc": 347.0,
-   "et_s": 14.461,
-   "trap_kmh": 152.5
-  },
-  {
-   "id": 274,
-   "manufacturer": "Yamaha",
-   "model": "RZV500R (Japan) (1984-1986)",
-   "year_from": 1984,
-   "year_to": 1986,
-   "category": "sport",
-   "displacement_cc": 499.0,
-   "et_s": 14.492,
-   "trap_kmh": 149.6
+   "id": 285,
+   "manufacturer": "Honda",
+   "model": "CR500R (1989-2001)",
+   "year_from": 1989,
+   "year_to": 2001,
+   "category": "adventure",
+   "displacement_cc": 491.0,
+   "et_s": 14.464,
+   "trap_kmh": 119.8
   },
   {
    "id": 217,
@@ -4149,6 +4094,17 @@
    "trap_kmh": 145.1
   },
   {
+   "id": 278,
+   "manufacturer": "Yamaha",
+   "model": "TZR250 Reverse-Cylinder (1989-1991)",
+   "year_from": 1989,
+   "year_to": 1991,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 14.849,
+   "trap_kmh": 151.9
+  },
+  {
    "id": 194,
    "manufacturer": "Triumph",
    "model": "Scrambler 400X (2023-2026)",
@@ -4171,6 +4127,28 @@
    "trap_kmh": 139.6
   },
   {
+   "id": 271,
+   "manufacturer": "Yamaha",
+   "model": "RD350 (1973-1975)",
+   "year_from": 1973,
+   "year_to": 1975,
+   "category": "sport",
+   "displacement_cc": 347.0,
+   "et_s": 14.899,
+   "trap_kmh": 146.9
+  },
+  {
+   "id": 272,
+   "manufacturer": "Yamaha",
+   "model": "RD400 Daytona (1976-1979)",
+   "year_from": 1976,
+   "year_to": 1979,
+   "category": "sport",
+   "displacement_cc": 398.0,
+   "et_s": 14.906,
+   "trap_kmh": 148.0
+  },
+  {
    "id": 173,
    "manufacturer": "Royal Enfield",
    "model": "Shotgun 650 (2024-2026)",
@@ -4182,6 +4160,17 @@
    "trap_kmh": 140.4
   },
   {
+   "id": 284,
+   "manufacturer": "Honda",
+   "model": "NSR250R SP (1990-1993)",
+   "year_from": 1990,
+   "year_to": 1993,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 14.91,
+   "trap_kmh": 150.4
+  },
+  {
    "id": 174,
    "manufacturer": "Royal Enfield",
    "model": "Guerrilla 450 (2024-2026)",
@@ -4191,6 +4180,17 @@
    "displacement_cc": 452.0,
    "et_s": 14.92,
    "trap_kmh": 139.4
+  },
+  {
+   "id": 274,
+   "manufacturer": "Yamaha",
+   "model": "RZV500R (Japan) (1984-1986)",
+   "year_from": 1984,
+   "year_to": 1986,
+   "category": "sport",
+   "displacement_cc": 499.0,
+   "et_s": 14.933,
+   "trap_kmh": 143.3
   },
   {
    "id": 2654,
@@ -4842,17 +4842,6 @@
    "trap_kmh": 124.3
   },
   {
-   "id": 287,
-   "manufacturer": "Aprilia",
-   "model": "RS125 (1995-2012)",
-   "year_from": 1995,
-   "year_to": 2012,
-   "category": "sport",
-   "displacement_cc": 124.0,
-   "et_s": 17.264,
-   "trap_kmh": 122.0
-  },
-  {
    "id": 315,
    "manufacturer": "Yamaha",
    "model": "FZS 25 (2023-2024)",
@@ -5104,6 +5093,17 @@
    "displacement_cc": 348.36,
    "et_s": 18.138,
    "trap_kmh": 111.2
+  },
+  {
+   "id": 287,
+   "manufacturer": "Aprilia",
+   "model": "RS125 (1995-2012)",
+   "year_from": 1995,
+   "year_to": 2012,
+   "category": "sport",
+   "displacement_cc": 124.0,
+   "et_s": 18.147,
+   "trap_kmh": 114.2
   },
   {
    "id": 81,
@@ -5381,17 +5381,6 @@
    "trap_kmh": 108.5
   },
   {
-   "id": 277,
-   "manufacturer": "Yamaha",
-   "model": "RXZ135 (Malaysia) (1985-2000)",
-   "year_from": 1985,
-   "year_to": 2000,
-   "category": "naked",
-   "displacement_cc": 133.0,
-   "et_s": 18.707,
-   "trap_kmh": 107.7
-  },
-  {
    "id": 724,
    "manufacturer": "Honda",
    "model": "CB125R (2018-2026)",
@@ -5535,17 +5524,6 @@
    "trap_kmh": 110.0
   },
   {
-   "id": 276,
-   "manufacturer": "Yamaha",
-   "model": "RX135 (5-speed India) (1997-2005)",
-   "year_from": 1997,
-   "year_to": 2005,
-   "category": "naked",
-   "displacement_cc": 132.0,
-   "et_s": 19.047,
-   "trap_kmh": 109.2
-  },
-  {
    "id": 346,
    "manufacturer": "Bajaj",
    "model": "Pulsar NS160 (2017-2024)",
@@ -5610,6 +5588,17 @@
    "displacement_cc": 125.0,
    "et_s": 19.307,
    "trap_kmh": 108.4
+  },
+  {
+   "id": 277,
+   "manufacturer": "Yamaha",
+   "model": "RXZ135 (Malaysia) (1985-2000)",
+   "year_from": 1985,
+   "year_to": 2000,
+   "category": "naked",
+   "displacement_cc": 133.0,
+   "et_s": 19.376,
+   "trap_kmh": 103.8
   },
   {
    "id": 749,
@@ -5744,6 +5733,17 @@
    "trap_kmh": 104.1
   },
   {
+   "id": 276,
+   "manufacturer": "Yamaha",
+   "model": "RX135 (5-speed India) (1997-2005)",
+   "year_from": 1997,
+   "year_to": 2005,
+   "category": "naked",
+   "displacement_cc": 132.0,
+   "et_s": 19.794,
+   "trap_kmh": 104.0
+  },
+  {
    "id": 733,
    "manufacturer": "Yamaha",
    "model": "FZ-S FI V3 (2019-2026)",
@@ -5775,17 +5775,6 @@
    "displacement_cc": 124.8,
    "et_s": 20.551,
    "trap_kmh": 99.4
-  },
-  {
-   "id": 275,
-   "manufacturer": "Yamaha",
-   "model": "RX100 (1985-1996)",
-   "year_from": 1985,
-   "year_to": 1996,
-   "category": "naked",
-   "displacement_cc": 98.0,
-   "et_s": 20.694,
-   "trap_kmh": 100.8
   },
   {
    "id": 718,
@@ -5898,15 +5887,15 @@
    "trap_kmh": 94.8
   },
   {
-   "id": 290,
-   "manufacturer": "Yezdi",
-   "model": "250 Classic (1978-1996)",
-   "year_from": 1978,
+   "id": 275,
+   "manufacturer": "Yamaha",
+   "model": "RX100 (1985-1996)",
+   "year_from": 1985,
    "year_to": 1996,
    "category": "naked",
-   "displacement_cc": 246.0,
-   "et_s": 22.548,
-   "trap_kmh": 81.0
+   "displacement_cc": 98.0,
+   "et_s": 21.539,
+   "trap_kmh": 98.0
   },
   {
    "id": 1260,
@@ -5929,6 +5918,17 @@
    "displacement_cc": 125.0,
    "et_s": 23.002,
    "trap_kmh": 89.0
+  },
+  {
+   "id": 290,
+   "manufacturer": "Yezdi",
+   "model": "250 Classic (1978-1996)",
+   "year_from": 1978,
+   "year_to": 1996,
+   "category": "naked",
+   "displacement_cc": 246.0,
+   "et_s": 23.15,
+   "trap_kmh": 80.7
   },
   {
    "id": 716,
