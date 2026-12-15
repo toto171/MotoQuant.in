@@ -47,7 +47,7 @@ const EXCLUSIVE_CATEGORIES = new Set([
   'boost_kit', 'nitrous', 'wheelie_bar', 'swingarm_ext', 'lowering_kit', 'air_shifter',
   'lockup_clutch',
 ]);
-const EXCLUSIVE_ALIASES = { lockup_clutch: 'clutch_kit', air_shifter: 'quickshifter' };
+const EXCLUSIVE_ALIASES = { lockup_clutch: 'clutch_kit', air_shifter: 'quickshifter', nitrous: 'boost_kit' };
 
 const SPROCKET_POS_RE = /\b(front|rear)\s+sprocket\b/i;
 const BRAKE_SUBTYPE = {
@@ -79,6 +79,9 @@ function specsOf(part) {
  * Two selected parts with the same non-null slot cannot both be in a build.
  */
 export function partSlot(part, categoryName) {
+  // GET /api/parts sends each part's slot (roi.exclusive_slot, the rule the
+  // simulator applies). The table below is the fallback for a row without it.
+  if (part && Object.prototype.hasOwnProperty.call(part, 'slot')) return part.slot ?? null;
   const cat = (categoryName || '').toLowerCase();
   const name = String(part?.model_name || '');
   const specs = specsOf(part);

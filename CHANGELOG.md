@@ -26,6 +26,25 @@ wheel-dyno power change re-pins them again.
   0.3327 → 0.3261 s. Reference times unchanged. Surrogate v2.39. Details:
   `reports/rev_limits_2026_12.md`.
 
+### Fixed — parts act only through their mechanism; one part per slot everywhere (2026-12-15)
+- The sim routes, the chat agent and the CLI now build a bike the way the
+  optimizer does (`motoquant/parts/build.py`): one part per physical slot,
+  the first requested wins and a later one is reported as `slot_taken`, and
+  one canonical apply order. `GET /api/parts` sends each part's `slot`; the
+  web picker uses it. Fuel controllers share the engine-map slot with ECU
+  flashes; race heads, CDIs, power-valve controllers and steering dampers no
+  longer block an ECU tune.
+- A rear-tyre swap scales grip by the ratio of the new tyre to the bike's OEM
+  rear tyre. Fitting the bike's own tyre used to change its time on 470
+  bikes (up to 0.37 s quicker, 0.67 s slower).
+- 44 parts lose an effect with no physical path (`scripts/patch_2026_12_15_mod_physics.py`,
+  folded into the seed): steering dampers that set the launch rpm, shocks
+  that changed grip or ride height, lowering parts at 4-6x their stated drop,
+  eleven nitrous kits off the nitrous model (and a dual-stage kit at twice
+  its shot), quickshifter deltas, fuel pumps/injectors/rails adding power.
+  Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`.
+
 ### Changed — real gearing batch 18 and two engine corrections (2026-12-10)
 - A fourth sourcing pass through the manualslib mirror sites added
   manufacturer gearing for six benchmarked bikes: Suzuki B-King 2008,

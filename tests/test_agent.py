@@ -677,13 +677,17 @@ class TestAgentRefusesPartsThatDoNotFit(unittest.TestCase):
             cfg = db.bikes.to_config(row["id"])
             api_skipped: list = []
             api_detail: list = []
-            api._apply_parts_to_config(
+            _, api_applied, _ = api._apply_parts_to_config(
                 cfg, ids, skipped=api_skipped, skipped_detail=api_detail, bike_id=bike
             )
             fitting, detail = _fit_parts(db, bike, ids)
             self.assertEqual([d["id"] for d in detail], api_skipped, bike)
             self.assertEqual(detail, api_detail, bike)
-            self.assertEqual(fitting, [i for i in ids if i not in set(api_skipped)])
+            self.assertEqual(
+                sorted(fitting), sorted(i for i in ids if i not in set(api_skipped))
+            )
+            # ...and applied in the same (canonical) order as the routes.
+            self.assertEqual(fitting, [p["id"] for p in api_applied], bike)
             self.assertTrue(api_skipped and fitting, bike)  # both outcomes exercised
 
 

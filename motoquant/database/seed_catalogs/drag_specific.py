@@ -44,10 +44,12 @@ def seed_drag_specific(db) -> int:
                     "bottle_size_kg": 1.0,
                     "fuel_type": "pump_gas",
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 20,
-                    "chassis.dry_mass_kg": 3.5,  # bottle weight
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 20.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 3.5},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -81,10 +83,12 @@ def seed_drag_specific(db) -> int:
                     "bottle_size_kg": 1.5,
                     "fuel_type": "pump_gas",
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 40,
-                    "chassis.dry_mass_kg": 4.2,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 40.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 4.2},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -117,10 +121,12 @@ def seed_drag_specific(db) -> int:
                     "bottle_size_kg": 2.0,
                     "fuel_type": "pump_gas",
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 60,
-                    "chassis.dry_mass_kg": 5.0,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 60.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 5.0},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -153,10 +159,12 @@ def seed_drag_specific(db) -> int:
                     "bottle_size_kg": 1.2,
                     "fuel_type": "pump_gas",
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 30,
-                    "chassis.dry_mass_kg": 3.8,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 30.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 3.8},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -189,10 +197,12 @@ def seed_drag_specific(db) -> int:
                     "bottle_size_kg": 2.5,
                     "fuel_type": "pump_gas",
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 75,
-                    "chassis.dry_mass_kg": 5.8,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 75.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 5.8},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -220,10 +230,12 @@ def seed_drag_specific(db) -> int:
                     "bottle_size_kg": 1.8,
                     "fuel_type": "pump_gas",
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 50,
-                    "chassis.dry_mass_kg": 4.5,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 50.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 4.5},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -258,10 +270,12 @@ def seed_drag_specific(db) -> int:
                     "bottle_size_kg": 1.6,
                     "fuel_type": "pump_gas",
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 50,
-                    "chassis.dry_mass_kg": 4.3,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 50.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 4.3},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -752,7 +766,6 @@ def seed_drag_specific(db) -> int:
                     "fuel_type": "pump_gas",
                     "mount": "top_feed",
                 },
-                "param_multipliers": {"engine.peak_power_hp": 1.03},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -779,7 +792,6 @@ def seed_drag_specific(db) -> int:
                     "fuel_type": "pump_gas|e85",
                     "mount": "top_feed",
                 },
-                "param_multipliers": {"engine.peak_power_hp": 1.04},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {

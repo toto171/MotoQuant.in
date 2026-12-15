@@ -363,7 +363,9 @@ class TestCmdSim:
             _, out_stock = capture_output(cmd_sim, args_stock)
         stock_et = json.loads(out_stock)["splits"]["quarter_mile_s"]
 
-        # Modified run (parts 4,5 = sprocket changes)
+        # Modified run. Parts 4 and 5 are both front sprockets (17T, 16T): a
+        # bike carries one, so the first named is fitted (parts.build). 17T
+        # is the K5's stock front, so name the 16T first.
         args_mod = make_args(
             bike_id=1,
             bike_legacy=None,
@@ -374,7 +376,7 @@ class TestCmdSim:
             weather_live=False,
             api_key=None,
             track_temp=None,
-            apply_parts="4,5",
+            apply_parts="5,4",
             compare_stock=False,
             save_run=False,
             quiet=False,

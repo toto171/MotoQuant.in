@@ -21,6 +21,62 @@ def tire_position_fits_slot(tire_position: str | None, slot: str) -> bool:
     return tire_position in (None, "", "both", slot)
 
 
+# ── Rear-tyre swaps (December 2026 mod audit) ──────────────────────────────
+#
+# A bike's stock ``tires.mu_peak`` is the grip the simulator runs it on, fitted
+# with everything else against measured tests. The tyre table's ``mu_peak`` is
+# a per-compound estimate on its own scale: for about 200 catalog bikes the
+# tyre the bike leaves the factory on is listed 0.1-0.2 higher than the bike's
+# stock grip (KTM Duke 390: stock 1.15, its OEM rear 1.32). Every swap path
+# used to write the new tyre's table value straight into the config, so
+# "fitting" the tyre a bike already wears made it quicker, and a drag tyre's
+# gain depended on which scale the bike's stock figure happened to be on. A
+# swap now changes grip by the ratio of the two tyres' table values: the OEM
+# tyre is a no-op, and a tyre listed 10 % grippier than the OEM one gives 10 %
+# more grip. A bike with no OEM rear tyre on file keeps the old reading (the
+# new tyre's table value), which is the same rule with the OEM tyre taken to
+# be what the bike runs on.
+
+
+def oem_rear_tyre_mu(conn, bike_model_id: int | None) -> float | None:
+    """Table grip of the rear tyre a catalog bike leaves the factory on.
+
+    None when the bike has no OEM rear fitment on file (or no id / a lookup
+    fault): callers then treat the bike's own grip as the OEM tyre's.
+    """
+    if bike_model_id is None:
+        return None
+    try:
+        row = conn.execute(
+            """SELECT COALESCE(tm.mu_peak, tm.pacejka_D)
+                 FROM bike_tire_fitments btf
+                 JOIN tire_models tm ON tm.id = btf.tire_model_id
+                WHERE btf.bike_model_id = ? AND btf.position = 'rear'
+                  AND btf.fitment_type = 'oem'
+                ORDER BY btf.is_default DESC, btf.id
+                LIMIT 1""",
+            (bike_model_id,),
+        ).fetchone()
+    except sqlite3.Error:
+        return None
+    if row is None or row[0] is None:
+        return None
+    mu = float(row[0])
+    return mu if mu > 0 else None
+
+
+def swapped_rear_mu(current_mu: float, tyre_mu: float, oem_mu: float | None) -> float:
+    """Grip after fitting a rear tyre listed at ``tyre_mu``.
+
+    ``current_mu`` is the bike's grip on its OEM rear tyre (stock, or as parts
+    already changed it); the swap scales it by ``tyre_mu / oem_mu``. With no
+    OEM tyre on file the new tyre's table value stands.
+    """
+    if oem_mu is None or oem_mu <= 0:
+        return float(tyre_mu)
+    return float(current_mu) * float(tyre_mu) / float(oem_mu)
+
+
 class TireRepository:
     """Repository for tire models and their simulation parameters."""
 
@@ -570,6 +626,10 @@ class TireRepository:
             kwargs["tire_construction"] = row["construction"]
 
         return TireParams(**kwargs)
+
+    def oem_rear_mu(self, bike_model_id: int | None) -> float | None:
+        """:func:`oem_rear_tyre_mu` on this repository's connection."""
+        return oem_rear_tyre_mu(self._conn, bike_model_id)
 
     def get_bike_fitments(
         self, bike_model_id: int, position: str = None, fitment_type: str = None

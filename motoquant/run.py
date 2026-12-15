@@ -759,13 +759,28 @@ def cmd_sim(args):
         parts_ids = []
         if args.apply_parts:
             from .database.bridge import apply_part_to_config
+            from .parts.build import SKIP_UNKNOWN, plan_build
 
-            parts_ids = [int(p.strip()) for p in args.apply_parts.split(",")]
+            requested = [int(p.strip()) for p in args.apply_parts.split(",")]
+            # The simulator's build rule (motoquant/parts/build.py): one part
+            # per slot, the first named wins, applied in the optimizer's
+            # canonical order. Fitment is not judged here, so a developer can
+            # still force a part onto a bike.
+            plan = plan_build(db.conn, requested, None)
+            for d in plan.skipped:  # stderr: --json output stays parseable
+                if d["reason"] == SKIP_UNKNOWN:
+                    print(
+                        f"  Warning: part ID {d['id']} not found, skipping",
+                        file=sys.stderr,
+                    )
+                else:
+                    print(
+                        f"  Warning: part ID {d['id']} skipped. {d['detail']}",
+                        file=sys.stderr,
+                    )
+            parts_ids = [p["id"] for p in plan.parts]
             for pid in parts_ids:
                 part = db.parts.get(pid)
-                if part is None:
-                    print(f"  Warning: part ID {pid} not found, skipping")
-                    continue
                 config = apply_part_to_config(config, part)
                 if verbose:
                     print(
@@ -784,13 +799,24 @@ def cmd_sim(args):
             if rear_tire_params is None:
                 print(f"  Warning: rear tire ID {rear_tire_id} not found, skipping")
             else:
-                # Apply rear tire parameters to config
-                config.tires.mu_peak = rear_tire_params.mu_peak
-                config.tires.mu_slide = rear_tire_params.mu_slide
+                # Apply rear tire parameters to config. Grip moves by the ratio
+                # of this tyre to the bike's OEM rear tyre, the rule of every
+                # swap path (tire_repo.swapped_rear_mu); the slide and Pacejka
+                # peak values keep their proportion to the peak.
+                from .database.tire_repo import swapped_rear_mu
+
+                cfg_row = db.bikes.get_config(config_id) or {}
+                oem_mu = db.tires.oem_rear_mu(cfg_row.get("bike_model_id"))
+                new_mu = swapped_rear_mu(
+                    config.tires.mu_peak, rear_tire_params.mu_peak, oem_mu
+                )
+                grip_scale = new_mu / rear_tire_params.mu_peak
+                config.tires.mu_peak = new_mu
+                config.tires.mu_slide = rear_tire_params.mu_slide * grip_scale
                 config.tires.load_sensitivity_k = rear_tire_params.load_sensitivity_k
                 config.tires.pacejka_B = rear_tire_params.pacejka_B
                 config.tires.pacejka_C = rear_tire_params.pacejka_C
-                config.tires.pacejka_D = rear_tire_params.pacejka_D
+                config.tires.pacejka_D = rear_tire_params.pacejka_D * grip_scale
                 config.tires.pacejka_E = rear_tire_params.pacejka_E
                 config.tires.rear_rolling_radius_m = (
                     rear_tire_params.rear_rolling_radius_m

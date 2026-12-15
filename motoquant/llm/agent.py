@@ -312,11 +312,14 @@ def _bike_display_name(db, bike_id: int) -> str:
     return f"bike #{bike_id}"
 
 
-# Why a requested part was not applied — the same three codes the simulation
-# routes return in ``parts_skipped_detail[].reason`` (api.SKIP_*).
-SKIP_UNKNOWN = "unknown_part"
-SKIP_DOES_NOT_FIT = "does_not_fit"
-SKIP_NOT_APPLIED = "not_applied"
+# Why a requested part was not applied — the codes the simulation routes
+# return in ``parts_skipped_detail[].reason`` (motoquant/parts/build.py).
+from ..parts import build as _parts_build  # noqa: E402
+
+SKIP_UNKNOWN = _parts_build.SKIP_UNKNOWN
+SKIP_DOES_NOT_FIT = _parts_build.SKIP_DOES_NOT_FIT
+SKIP_SLOT_TAKEN = _parts_build.SKIP_SLOT_TAKEN
+SKIP_NOT_APPLIED = _parts_build.SKIP_NOT_APPLIED
 
 
 class _BuildNotes(list):
@@ -333,20 +336,23 @@ class _BuildNotes(list):
 def _fit_parts(
     db, bike_id: int, ids: list[int]
 ) -> tuple[list[int], list[dict[str, Any]]]:
-    """Split requested part ids into (ids that fit ``bike_id``, skipped detail).
+    """Split requested part ids into (ids to apply, in order; skipped detail).
 
-    The rule is the simulation routes' (``api._apply_parts_to_config``): the
-    bike's catalog row, enriched by ``enrich_bike_row_for_fitment``, and each
-    part row go through ``parts.compatibility.is_compatible`` — the engine
+    The rule is the simulation routes' (``api._apply_parts_to_config``), one
+    function for both (``parts.build.plan_build``): the bike's catalog row,
+    enriched by ``enrich_bike_row_for_fitment``, and each part row go through
+    ``parts.compatibility.is_compatible`` — the engine
     ``GET /api/parts?bike_id=`` lists by — so the chat can never fit a part
-    the simulator refuses. An id the catalog does not have is skipped too.
-    When the bike has no catalog row there is nothing to judge against and
-    every known part is kept. Each skipped entry is ``{id, reason, detail}``
-    with the routes' reason codes and wording
-    (tests/test_agent.py pins both against the route helper).
+    the simulator refuses; one part per physical slot (the first asked for
+    wins); an id the catalog does not have is skipped too. The ids to apply
+    come back in the optimizer's canonical order, so the chat's time for a
+    build is the simulator's whatever order the parts were named in. When
+    the bike has no catalog row there is nothing to judge fitment against.
+    Each skipped entry is ``{id, reason, detail}`` with the routes' reason
+    codes and wording (tests/test_agent.py pins both against the route
+    helper).
     """
     from ..database.parts_repo import enrich_bike_row_for_fitment
-    from ..parts.compatibility import is_compatible
 
     conn = db.conn
     fit_row = None
@@ -361,37 +367,8 @@ def _fit_parts(
         logger.warning("fitment lookup failed for bike_id=%s: %s", bike_id, exc)
         fit_row = None
 
-    fitting: list[int] = []
-    skipped: list[dict[str, Any]] = []
-    for pid in ids:
-        row = conn.execute("SELECT * FROM parts WHERE id = ?", (pid,)).fetchone()
-        if not row:
-            skipped.append(
-                {
-                    "id": pid,
-                    "reason": SKIP_UNKNOWN,
-                    "detail": "No part with this id is in the catalog.",
-                }
-            )
-            continue
-        part = dict(row)
-        if fit_row is not None:
-            fits, fit_reason = is_compatible(part, fit_row)
-            if not fits:
-                label = " ".join(
-                    x for x in (part.get("brand"), part.get("model_name")) if x
-                )
-                skipped.append(
-                    {
-                        "id": pid,
-                        "reason": SKIP_DOES_NOT_FIT,
-                        "detail": f"{label or 'This part'} does not fit this bike"
-                        + (f" ({fit_reason})." if fit_reason else "."),
-                    }
-                )
-                continue
-        fitting.append(pid)
-    return fitting, skipped
+    plan = _parts_build.plan_build(conn, ids, fit_row)
+    return [p["id"] for p in plan.parts], list(plan.skipped)
 
 
 def _report_parts(out: dict[str, Any], notes: Any) -> dict[str, Any]:
@@ -512,8 +489,16 @@ def _build_config_for(ctx: AgentContext, args: dict[str, Any]):
             r = dict(row)
             mu = r.get("mu_peak") or r.get("pacejka_D")
             if mu and float(mu) > 0:
-                config.tires.mu_peak = float(mu)
-                notes.append(f"rear tire swap (mu {float(mu):.2f})")
+                # The simulator's rule (tire_repo.swapped_rear_mu): grip moves
+                # by the ratio of this tyre to the bike's OEM rear tyre.
+                from ..database.tire_repo import oem_rear_tyre_mu, swapped_rear_mu
+
+                config.tires.mu_peak = swapped_rear_mu(
+                    config.tires.mu_peak,
+                    float(mu),
+                    oem_rear_tyre_mu(db.conn, bike_id),
+                )
+                notes.append(f"rear tire swap (mu {config.tires.mu_peak:.2f})")
 
     return config, notes
 
