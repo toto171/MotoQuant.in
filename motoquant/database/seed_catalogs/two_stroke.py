@@ -28,7 +28,7 @@ Price range: ₹4k (jet kit) – ₹75k (full expansion chamber + silencer).
 """
 
 from motoquant.database.seed_catalogs import _create_parts_batch
-from motoquant.database.seed_catalogs.chamber_makers import seed_entry
+from motoquant.database.seed_catalogs.chamber_makers import seed_entry, split_entry
 from motoquant.database.seed_catalogs.two_stroke_renames import renamed_entry
 
 
@@ -38,6 +38,46 @@ def seed_two_stroke(db) -> int:
     Returns count of parts created.
     """
     parts = []
+
+    # Written as one Arrow chamber set for three 250 twins; seeded below as the
+    # chamber set Tyga sells for each (mod audit section 37).
+    arrow_gp250 = {
+        "category": "exhaust",
+        "brand": "Arrow",
+        "model_name": "Arrow Expansion Chambers RS250 / RGV250 / NSR250",
+        "part_number": "ARR-GP250-PIPE",
+        "specs": {
+            "type": "expansion_chamber",
+            "material": "stainless_steel",
+            "config": "twin_pipe",
+            "stroke_type": 2,
+            "weight_kg": 5.5,
+        },
+        "param_deltas": {
+            "engine.peak_power_hp": 8,
+            "engine.peak_torque_nm": 4,
+            "chassis.dry_mass_kg": -2.8,
+        },
+        "param_overrides": {
+            "engine.expansion_chamber": True,
+            "engine.tuned_rpm": 11200,
+        },
+        "fitment_rules": {
+            "tier": "family",
+            "match": {
+                "manufacturers": ["Aprilia", "Honda", "Suzuki"],
+                "engine_configs": ["I2", "V2"],
+                "displacement_min_cc": 245,
+                "displacement_max_cc": 260,
+                "stroke_type": 2,
+            },
+            "description": "Arrow GP-spec pipes for 250 V-twin 2T (RS250 / RGV250 / NSR250); 11.2k tuned peak",
+        },
+        "price_inr": 55000,
+        "availability": "import_only",
+        "retailer": "Arrow Europe",
+        "delivery_days": 25,
+    }
 
     # ══════════════════════════════════════════════════════════════
     # EXPANSION CHAMBERS (10 parts)
@@ -173,44 +213,14 @@ def seed_two_stroke(db) -> int:
                     "delivery_days": 5,
                 }
             ),
-            # --- Aprilia / Honda / Kawasaki / Suzuki 250 GP replica twins ---
-            {
-                "category": "exhaust",
-                "brand": "Arrow",
-                "model_name": "Arrow Expansion Chambers RS250 / RGV250 / NSR250",
-                "part_number": "ARR-GP250-PIPE",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "stainless_steel",
-                    "config": "twin_pipe",
-                    "stroke_type": 2,
-                    "weight_kg": 5.5,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 8,
-                    "engine.peak_torque_nm": 4,
-                    "chassis.dry_mass_kg": -2.8,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 11200,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Aprilia", "Honda", "Suzuki"],
-                        "engine_configs": ["I2", "V2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "Arrow GP-spec pipes for 250 V-twin 2T (RS250 / RGV250 / NSR250); 11.2k tuned peak",
-                },
-                "price_inr": 55000,
-                "availability": "import_only",
-                "retailer": "Arrow Europe",
-                "delivery_days": 25,
-            },
+            # --- Aprilia / Honda / Suzuki 250 GP replica twins ---
+            # ARR-GP250-PIPE: Arrow sells silencers, no chambers, for these bikes. The
+            # row is Tyga's RS250 chamber set, and Tyga's RGV250 VJ22 and NSR250 MC21
+            # sets are rows of their own with the same figures (mod audit section 37,
+            # seed_catalogs/chamber_makers.py); the figures are the ones written above.
+            seed_entry(arrow_gp250),
+            split_entry(arrow_gp250, "TYGA-EXCS-0010"),
+            split_entry(arrow_gp250, "TYGA-EXCS-0006A"),
             # DEP-S7-RS125: the maker named here sells no such chamber. The row is
             # the chamber its maker sells for the bike (mod audit section 34,
             # seed_catalogs/chamber_makers.py); the figures below are the ones
@@ -540,44 +550,10 @@ def seed_two_stroke(db) -> int:
                 "retailer": "FMF Racing USA",
                 "delivery_days": 14,
             },
-            # --- Honda NS400R V3 2T (1985-1987 GP-derived street triple) ---
-            {
-                "category": "exhaust",
-                "brand": "Tyga Performance",
-                "model_name": "Tyga Expansion Chambers Honda NS400R",
-                "part_number": "TYGA-NS400R-EX",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "mild_steel",
-                    "config": "triple_pipe",
-                    "stroke_type": 2,
-                    "weight_kg": 9.0,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 8,
-                    "engine.peak_torque_nm": 4,
-                    "chassis.dry_mass_kg": -3.5,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 9800,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Honda"],
-                        "engine_configs": ["I3"],
-                        "displacement_min_cc": 380,
-                        "displacement_max_cc": 400,
-                        "stroke_type": 2,
-                    },
-                    "description": "Tyga triple-pipe set for Honda NS400R 90° V3 2T; race-spec, 9.8k peak",
-                },
-                "price_inr": 78000,
-                "availability": "import_only",
-                "retailer": "Tyga Performance Thailand",
-                "delivery_days": 30,
-            },
+            # TYGA-NS400R-EX removed 2026-12-15 (mod audit section 37):
+            # Tyga sells only silencers for the NS400R (EXPS-0169), and no chamber for
+            # the bike was found from any maker
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 

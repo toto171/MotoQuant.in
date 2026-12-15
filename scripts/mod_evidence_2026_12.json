@@ -3835,7 +3835,35 @@
     "note": "section 34: fits only RXZ135 (Malaysia) (1985-2000); keeps the figures capped here on the bike it no longer fits"
    },
    {
-    "part_number": "ARR-GP250-PIPE",
+    "part_number": "TYGA-EXCS-0008",
+    "capped": false,
+    "power_delta_hp": [
+     8,
+     8
+    ],
+    "torque_delta_nm": [
+     4,
+     4
+    ],
+    "bikes": [
+     {
+      "bike": "RS250 (1995-2002)",
+      "catalog_hp": 70.0,
+      "power_ratio": [
+       1.1143,
+       1.1143
+      ],
+      "quarter_mile_gain_s": [
+       0.427,
+       0.427
+      ]
+     }
+    ],
+    "was_part_number": "ARR-GP250-PIPE",
+    "note": "section 37: fits only RS250 (1995-2002); figures as shipped"
+   },
+   {
+    "part_number": "TYGA-EXCS-0010",
     "capped": false,
     "power_delta_hp": [
      8,
@@ -3857,7 +3885,23 @@
        0.469,
        0.469
       ]
-     },
+     }
+    ],
+    "split_from": "ARR-GP250-PIPE",
+    "note": "section 37: added for RGV250 Gamma (1991-1996) with the Arrow row's figures"
+   },
+   {
+    "part_number": "TYGA-EXCS-0006A",
+    "capped": false,
+    "power_delta_hp": [
+     8,
+     8
+    ],
+    "torque_delta_nm": [
+     4,
+     4
+    ],
+    "bikes": [
      {
       "bike": "NSR250R SP (1990-1993)",
       "catalog_hp": 45.0,
@@ -3869,20 +3913,10 @@
        0.709,
        0.709
       ]
-     },
-     {
-      "bike": "RS250 (1995-2002)",
-      "catalog_hp": 70.0,
-      "power_ratio": [
-       1.1143,
-       1.1143
-      ],
-      "quarter_mile_gain_s": [
-       0.427,
-       0.427
-      ]
      }
-    ]
+    ],
+    "split_from": "ARR-GP250-PIPE",
+    "note": "section 37: added for NSR250R SP (1990-1993) with the Arrow row's figures"
    },
    {
     "part_number": "GIA-PACK00938",
@@ -4104,32 +4138,6 @@
       "quarter_mile_gain_s": [
        0.097,
        0.097
-      ]
-     }
-    ]
-   },
-   {
-    "part_number": "TYGA-NS400R-EX",
-    "capped": false,
-    "power_delta_hp": [
-     8,
-     8
-    ],
-    "torque_delta_nm": [
-     4,
-     4
-    ],
-    "bikes": [
-     {
-      "bike": "NS400R (1985-1987)",
-      "catalog_hp": 71.0,
-      "power_ratio": [
-       1.1127,
-       1.1127
-      ],
-      "quarter_mile_gain_s": [
-       0.408,
-       0.408
       ]
      }
     ]
@@ -4793,6 +4801,19 @@
       "after": null
      }
     ]
+   },
+   "TYGA-NS400R-EX": {
+    "claimed": "Tyga Performance 'Tyga Expansion Chambers Honda NS400R' (two_stroke.py; {\"engine.peak_power_hp\": 8, \"engine.peak_torque_nm\": 4, \"chassis.dry_mass_kg\": -3.5})",
+    "search_1": "section 33 (15 Dec), fresh readers A and B given only maker, product and bike: Tyga has an NS400R category with an Exhausts subcategory, which neither could list. Section 37, the audit: Tyga's own shops' product records (WooCommerce Store API) list for the NS400R only silencers: tygaeurope.com 'Silencer stainless set, Bolt on replacement, Honda NS400R' (hon-11730, EXPS-0169, EUR 805.79 ex VAT, 3.6 kg); tyga-performance.com EXPS-0169 (THB 22,117) and single silencers EXSL-0138L/R/TR.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bike (15 Dec 2026) found no NS400R chamber from Tyga, JL Exhausts / Jollymoto or any other maker; the 2026-07-13 scrape also found only Tyga's silencer set.",
+    "nearest_real": "Tyga's NS400R silencer set EXPS-0169: a silencer, not a chamber, so no rename",
+    "quarter_mile_gain_s": [
+     {
+      "bike": "NS400R (1985-1987)",
+      "before": 0.415,
+      "after": null
+     }
+    ]
    }
   },
   "renamed_later": {
@@ -5137,15 +5158,15 @@
    "KEI-PWK-38-KTM": "removed in section 36: see phantom_parts"
   },
   "unsettled": {
-   "ARR-GP250-PIPE": "Arrow sells silencers for the RS250 / RGV250 (rrd-preparation.com), no chambers found (both readers)",
-   "TYGA-NS400R-EX": "Tyga has an NS400R category with an Exhausts subcategory; neither reader could list it",
+   "ARR-GP250-PIPE": "renamed in section 37 to Tyga's RS250 set, with Tyga's RGV250 VJ22 and NSR250 MC21 sets added: see chamber_makers",
+   "TYGA-NS400R-EX": "removed in section 37 (Tyga sells only silencers): see phantom_parts",
    "MIK-TMX-38-CR500": "kept as a universal carb in section 36: see two_stroke_renames",
    "KEI-PWK-28-RS125": "kept as a universal carb in section 36: see two_stroke_renames",
    "MIK-VM-34-RD500": "removed in section 36: see phantom_parts"
   }
  },
  "chamber_makers": {
-  "_about": "Section 34 (15 Dec 2026). The eight chamber rows of two_stroke.py that section 33's two readers could not find. The coordinator's rule: remove a phantom chamber but put in a real chamber where a maker's or dealer's page names the exact bike; its figures stay unsourced and inside the x1.2213 chamber bound; check small makers' own sites before removing. Both section 33 readers missed two small makers that do exist: Higgspeed (Blackpool, UK) and JollyMoto (JL Exhausts, Czech Republic).",
+  "_about": "Section 34 (15 Dec 2026). The eight chamber rows of two_stroke.py that section 33's two readers could not find. The coordinator's rule: remove a phantom chamber but put in a real chamber where a maker's or dealer's page names the exact bike; its figures stay unsourced and inside the x1.2213 chamber bound; check small makers' own sites before removing. Both section 33 readers missed two small makers that do exist: Higgspeed (Blackpool, UK) and JollyMoto (JL Exhausts, Czech Republic). Section 37 (15 Dec 2026): the last two chamber rows. The Arrow row named one chamber set for three 250 twins; Arrow sells only silencers for them, and Tyga's own shop sells a GP-style chamber set for each. The row is now Tyga's RS250 set, and the RGV250 VJ22 and NSR250 MC21 sets are rows of their own ('split') with the Arrow row's figures, unsourced and inside the bound. The Tyga NS400R row is removed: Tyga sells only silencers for the NS400R.",
   "real_as_named": {
    "HIG-KAW-H2-750": "Higgspeed (HIGGSPEED LIMITED, Blackpool, UK) lists 'KAWASAKI – H2 -1972-1975' expansion chambers from GBP 650.00 ex VAT, and an H2 3-into-1, on higgspeed.com/product-category/expansion-chambers/kawasaki/ (read by the audit and again by a fresh reader). The row stays as it is."
   },
@@ -5324,12 +5345,57 @@
      }
     ],
     "note": "Delkevic lists the 1974-77 GT750 L, M, A and B; the catalog bike spans 1971-77. Higgspeed (UK) also sells GT750 chambers (J+K 1972-73; L, M, A+B 1974-78)."
+   },
+   "ARR-GP250-PIPE": {
+    "claimed": "Arrow 'Arrow Expansion Chambers RS250 / RGV250 / NSR250' (two_stroke.py; {\"engine.peak_power_hp\": 8, \"engine.peak_torque_nm\": 4, \"chassis.dry_mass_kg\": -2.8}, fits RGV250 Gamma, NSR250R SP, RS250)",
+    "search_1": "section 33 (15 Dec), fresh readers A and B given only maker, product and bike: Arrow sells street silencers for the RS250 and RGV250 (rrd-preparation.com, e.g. 51067SU RS250, 18129 RGV250); no Arrow chamber found. Section 37: a third fresh reader found none either. The 2026-07-13 scrape note's 'Arrow part 51019SU (expansion chamber for the RGV250)' turns up nowhere when searched; Arrow's 51xxxSU codes found are silencers.",
+    "maker_site": "Tyga's own shop (tygaeurope.com) lists GP-style and side-by-side chamber sets for the RS250, RGV250 VJ22 and NSR250 MC21",
+    "now": {
+     "part_number": "TYGA-EXCS-0008",
+     "maker": "Tyga Performance",
+     "product": "Set Exhausts GP Style Stainless Steel, Aprilia RS250",
+     "product_code": "EXCS-0008",
+     "sku": "apr-10024",
+     "fits_text": "Set exhausts GP style stainless steel, Aprilia RS250",
+     "fits_catalog_bikes": [
+      "RS250 (1995-2002)"
+     ],
+     "includes": "two chambers (both exit right), two manifolds, mounting flanges, springs, silencer double clamp; silencers not included (two needed)",
+     "weight_printed": "4.87 kg in the shop's product record (the fresh reader's page fetch read 1 kg; not used)",
+     "price_printed": "EUR 723.57 (ex VAT)",
+     "price_inr": 110078.6,
+     "url": "https://tygaeurope.com/product/set-exhausts-gp-style-stainless-steel-aprilia-rs250/",
+     "read_1": "audit, 15 Dec 2026, page and the shop's WooCommerce Store API record",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same product, code, SKU, price ex VAT and 'Not included are the silencers'",
+     "note": "Tyga also sells a side-by-side set for the RS250 (EXCS-0007). The page names no years; the catalog has one RS250 (1995-2002)."
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RGV250 Gamma (1991-1996)",
+      "before": 0.475,
+      "after": null,
+      "now_on": "TYGA-EXCS-0010"
+     },
+     {
+      "bike": "NSR250R SP (1990-1993)",
+      "before": 0.874,
+      "after": null,
+      "now_on": "TYGA-EXCS-0006A"
+     },
+     {
+      "bike": "RS250 (1995-2002)",
+      "before": 0.432,
+      "after": 0.432
+     }
+    ]
    }
   },
   "removed": {
-   "JM-YEZDI-250": "see phantom_parts.rows"
+   "JM-YEZDI-250": "see phantom_parts.rows",
+   "TYGA-NS400R-EX": "see phantom_parts.rows"
   },
   "no_chamber_bikes": [
+   "Honda NS400R (1985-1987)",
    "Yamaha RX100 (1985-1996)",
    "Yamaha RX135 (5-speed India) (1997-2005)",
    "Yamaha RZV500R (Japan) (1984-1986)",
@@ -5343,7 +5409,69 @@
    },
    "source": "exchange-rates.org converter pages, 15 Dec 2026 (USD 08:30, EUR 03:10, MYR 20:30 UTC)"
   },
-  "kept_caps": "JL-CY180GP and TYGA-EXCS-0050 keep the figures section 23 capped them to on the RZV500R and RX100 (14.16 / 6.44 and 2.43 / 1.22), x1.163 and x1.162 on the bikes they now fit; capping again on those bikes would raise them to the bound with nothing measured behind it."
+  "kept_caps": "JL-CY180GP and TYGA-EXCS-0050 keep the figures section 23 capped them to on the RZV500R and RX100 (14.16 / 6.44 and 2.43 / 1.22), x1.163 and x1.162 on the bikes they now fit; capping again on those bikes would raise them to the bound with nothing measured behind it.",
+  "split": {
+   "TYGA-EXCS-0010": {
+    "split_from": "ARR-GP250-PIPE",
+    "why": "the Arrow row fit three bikes with one product; each bike's real chamber set is its own row, with the Arrow row's figures (coordinator's chamber rule: put in a real chamber where a maker's page names the exact bike)",
+    "now": {
+     "part_number": "TYGA-EXCS-0010",
+     "maker": "Tyga Performance",
+     "product": "Set Exhausts GP Style Stainless Steel, Suzuki RGV 250 VJ22",
+     "product_code": "EXCS-0010",
+     "sku": "suz-10024",
+     "fits_text": "Set exhausts GP style stainless steel, Suzuki RGV 250 VJ22",
+     "fits_catalog_bikes": [
+      "RGV250 Gamma (1991-1996)"
+     ],
+     "includes": "two chambers (both exit right), two manifolds, mounting flanges, springs, silencer double clamp; silencers not included (two needed)",
+     "weight_printed": "4.87 kg",
+     "price_printed": "EUR 723.57 (ex VAT)",
+     "price_inr": 110078.6,
+     "url": "https://tygaeurope.com/product/set-exhausts-gp-style-stainless-steel-suzuki-rgv-250-vj22/",
+     "read_1": "audit, 15 Dec 2026, page and the shop's WooCommerce Store API record",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same product, code, SKU, price ex VAT and 'Not included are the silencers'",
+     "note": "'TYGA no EXCS-0010', both chambers exit right; side-by-side is EXCS-0009. VJ22 is the 1991-1996 RGV250, the catalog's RGV250 Gamma (1991-1996)."
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RGV250 Gamma (1991-1996)",
+      "before": 0.475,
+      "after": 0.475
+     }
+    ]
+   },
+   "TYGA-EXCS-0006A": {
+    "split_from": "ARR-GP250-PIPE",
+    "why": "the Arrow row fit three bikes with one product; each bike's real chamber set is its own row, with the Arrow row's figures (coordinator's chamber rule: put in a real chamber where a maker's page names the exact bike)",
+    "now": {
+     "part_number": "TYGA-EXCS-0006A",
+     "maker": "Tyga Performance",
+     "product": "Set Exhaust GP Style Stainless Steel, Honda NSR250 MC21",
+     "product_code": "EXCS-0006A",
+     "sku": "hon-10606",
+     "fits_text": "Set exhaust Gp style stainless steel, Honda NSR250 MC21",
+     "fits_catalog_bikes": [
+      "NSR250R SP (1990-1993)"
+     ],
+     "includes": "two chambers (both exit right), two manifolds, mounting flanges, springs, silencer double clamp; silencers not included (two needed)",
+     "weight_printed": "5.02 kg",
+     "price_printed": "EUR 793.04 (ex VAT)",
+     "price_inr": 120616.05,
+     "url": "https://tygaeurope.com/product/set-exhaust-gp-style-stainless-steel-honda-nsr250-mc21/",
+     "read_1": "audit, 15 Dec 2026, page and the shop's WooCommerce Store API record",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same product, code, SKU, price ex VAT and 'Not included are the silencers'",
+     "note": "'This product, EXCS-0006A, has both the chambers exiting on the right'; the page says it fits the MC21 only (MC28: EXCS-0006B). MC21 is the 1990-1993 NSR250R, the catalog's NSR250R SP (1990-1993). The fresh reader saw 'Set exhausts side by side' in the description text; the name, code and the right-exit sentence say GP style."
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "NSR250R SP (1990-1993)",
+      "before": 0.874,
+      "after": 0.874
+     }
+    ]
+   }
+  }
  },
  "two_stroke_renames": {
   "_about": "Mod audit sections 35 and 36. Section 35: five two-stroke rows named a product their maker does not sell under that name, while the maker sells a product of the same kind for the bike. Each row is renamed in place to that product (seed_catalogs/two_stroke_renames.py), fits only the catalog bikes its page names and keeps its shipped factors, marked unsourced. read_1 is the audit's read; read_2 a fresh reader given only the maker and the bikes. Prices are the regular printed price. quarter_mile_gain_s is the stock quarter-mile minus the time with the row fitted (before: as written; after: renamed; null: no longer fits). Section 36: two carburettor rows named a kit for one bike, but the maker sells only a universal carb; under the coordinator's universal-part rule they are renamed as the universal part, marked 'universal, adapted fit', fitting that bike only. Two other carb rows are removed (phantom_parts).",

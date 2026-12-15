@@ -37,6 +37,20 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Write-up: `reports/clutch_basket_inertia_2026_12.md`, which also covers the
   inertia defaults against the few published values and the leads.
 
+### Fixed — the last two-stroke chamber rows: Tyga's 250 sets, no NS400R chamber (2026-12-15)
+- The Arrow row named one chamber set for the RS250, RGV250 and NSR250.
+  Arrow sells only silencers for them. Tyga's own shop sells a GP-style
+  chamber set for each bike, so:
+  - the row is now Tyga's RS250 set (EXCS-0008);
+  - the RGV250 VJ22 (EXCS-0010) and NSR250 MC21 (EXCS-0006A) sets are rows
+    of their own;
+  - all three keep the Arrow row's unsourced figures, inside the measured
+    chamber bound.
+- The Tyga NS400R chamber row is removed. Tyga sells only silencers for that
+  bike, and no maker's chamber was found.
+- The parts count on the site and in the docs now says 510.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 37).
+
 ### Fixed — two-stroke carburettor rows: universal carbs named as such (2026-12-15)
 - Four rows named a carburettor "for" one bike that its maker sells only as
   a universal carb.

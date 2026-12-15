@@ -68,7 +68,9 @@ NESTED_CONSTRAINT_KEYS = {
 # 527 -> 512 the same day: fifteen two-stroke rows (section 33).
 # 512 -> 511 the same day: the Yezdi 250 chamber row (section 34).
 # 511 -> 509 the same day: two two-stroke carburettor rows (section 36).
-MIN_CATALOG_PARTS = 509
+# 509 -> 510 the same day: the Arrow 250 chamber row split into Tyga's three
+# sets, the Tyga NS400R row removed (section 37).
+MIN_CATALOG_PARTS = 510
 
 
 @pytest.fixture(scope="module")

@@ -5,6 +5,10 @@ Mod audit section 34 (``reports/mod_audit_2026_12.md``,
 named a maker that sells no chamber for their bikes; each is now the chamber
 a maker's or dealer's page lists, read twice (``scripts/mod_evidence_2026_12.json``,
 "chamber_makers"), and fits only the catalog bikes that page names.
+
+Section 37: the Arrow row that named one chamber set for three 250 twins is
+Tyga's RS250 set, Tyga's RGV250 VJ22 and NSR250 MC21 sets are rows of their
+own with its figures (``SPLIT_CHAMBERS``), and the Tyga NS400R row is removed.
 """
 
 from __future__ import annotations
@@ -26,8 +30,11 @@ from motoquant.database.seed_catalogs.chamber_makers import (
     CHAMBER_MAKERS,
     NO_CHAMBER_BIKES,
     REPLACED_KEY,
+    SPLIT_CHAMBERS,
+    SPLIT_KEY,
     price_inr,
     replaced_from,
+    split_from,
 )
 from motoquant.parts import is_compatible
 
@@ -38,6 +45,7 @@ _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 _MAKEFILE = _REPO / "Makefile"
 _HP = "engine.peak_power_hp"
 _NEW = {e["part_number"]: old for old, e in CHAMBER_MAKERS.items()}
+_REMOVED = ["JM-YEZDI-250", "TYGA-NS400R-EX"]
 
 
 def _j(v) -> dict:
@@ -93,6 +101,27 @@ def shipped(db_path):
     return rows, fits, bikes, exhausts
 
 
+@pytest.fixture(scope="module")
+def split(db_path, shipped):
+    """The rows added in section 37, and what each bike fits now."""
+    _, _, bikes, exhausts = shipped
+    c = sqlite3.connect(db_path)
+    c.row_factory = sqlite3.Row
+    try:
+        rows = {
+            r["part_number"]: dict(r)
+            for r in c.execute(
+                "SELECT * FROM parts WHERE part_number IN "
+                f"({','.join('?' * len(SPLIT_CHAMBERS))})",
+                list(SPLIT_CHAMBERS),
+            )
+        }
+    finally:
+        c.close()
+    fits = {pn: [b for b in bikes if is_compatible(r, b)[0]] for pn, r in rows.items()}
+    return rows, fits, bikes, exhausts
+
+
 class TestEvidence:
     def test_every_row_was_read_twice_and_matches_the_module(self):
         ev = json.loads(_EVIDENCE.read_text())["chamber_makers"]
@@ -107,14 +136,30 @@ class TestEvidence:
             assert now["price_printed"] == f"{currency} {amount:.2f} ({vat})", old
             assert now["read_1"] and now["read_2"].startswith("fresh reader"), old
         assert sorted(ev["no_chamber_bikes"]) == sorted(NO_CHAMBER_BIKES)
-        assert set(ev["removed"]) == {"JM-YEZDI-250"}
+        assert set(ev["removed"]) == set(_REMOVED)
+
+    def test_every_added_row_was_read_twice(self):
+        ev = json.loads(_EVIDENCE.read_text())["chamber_makers"]
+        assert set(ev["split"]) == set(SPLIT_CHAMBERS)
+        for pn, e in SPLIT_CHAMBERS.items():
+            row = ev["split"][pn]
+            assert row["split_from"] == e["from"], pn
+            now = row["now"]
+            assert now["part_number"] == pn
+            assert now["product_code"] == e["specs"]["product_code"], pn
+            assert now["fits_text"] == e["fits_text"], pn
+            assert now["fits_catalog_bikes"] == e["models"], pn
+            assert now["url"] == e["retailer_url"], pn
+            amount, currency, vat = e["price"]
+            assert now["price_printed"] == f"{currency} {amount:.2f} ({vat})", pn
+            assert now["read_1"] and now["read_2"].startswith("fresh reader"), pn
 
 
 class TestShippedRows:
     def test_old_part_numbers_are_gone(self, db_path):
         c = sqlite3.connect(db_path)
         try:
-            for old in list(CHAMBER_MAKERS) + ["JM-YEZDI-250"]:
+            for old in list(CHAMBER_MAKERS) + _REMOVED:
                 n = c.execute(
                     "SELECT COUNT(*) FROM parts WHERE part_number = ?", (old,)
                 ).fetchone()[0]
@@ -176,6 +221,50 @@ class TestShippedRows:
             assert not any(is_compatible(p, bike)[0] for p in exhausts), name
 
 
+class TestAddedRows:
+    def test_each_bike_of_the_arrow_row_has_its_own_tyga_set(self, shipped, split):
+        rows, fits, bikes, exhausts = split
+        assert set(rows) == set(SPLIT_CHAMBERS)
+        renamed = CHAMBER_MAKERS["ARR-GP250-PIPE"]
+        _, shipped_fits, _, _ = shipped
+        covered = [b["model_name"] for b in shipped_fits[renamed["part_number"]]]
+        for pn in rows:
+            covered += [b["model_name"] for b in fits[pn]]
+        assert sorted(covered) == sorted(
+            ["RS250 (1995-2002)", "RGV250 Gamma (1991-1996)", "NSR250R SP (1990-1993)"]
+        )
+        # each of the three bikes has exactly one chamber row
+        for name in covered:
+            bike = next(b for b in bikes if b["model_name"] == name)
+            chambers = [
+                p["part_number"]
+                for p in exhausts
+                if is_compatible(p, bike)[0]
+                and _j(p["specifications"]).get("type") == "expansion_chamber"
+            ]
+            assert len(chambers) == 1, (name, chambers)
+
+    def test_rows_name_the_product_and_keep_the_source_figures(self, shipped, split):
+        rows, fits, _, _ = split
+        src = shipped[0][CHAMBER_MAKERS["ARR-GP250-PIPE"]["part_number"]]
+        for pn, row in rows.items():
+            e = SPLIT_CHAMBERS[pn]
+            assert (row["brand"], row["model_name"]) == (e["brand"], e["model_name"])
+            assert [b["model_name"] for b in fits[pn]] == e["models"], pn
+            assert row["retailer_url"] == e["retailer_url"]
+            assert row["price_inr"] == pytest.approx(price_inr(e))
+            for col in ("param_deltas", "param_overrides", "param_multipliers"):
+                assert _j(row[col]) == _j(src[col]), (pn, col)
+            specs = _j(row["specifications"])
+            assert specs[SPLIT_KEY] == split_from(pn)
+            assert REPLACED_KEY not in specs, pn
+            assert specs["product_code"] == e["specs"]["product_code"]
+            assert _HP in specs["unsourced"], pn
+            hp = _j(row["param_deltas"])[_HP]
+            for b in fits[pn]:
+                assert 1 + hp / b["peak_power_hp"] <= CHAMBER_GAIN_BOUND, pn
+
+
 class TestPatchAndSeed:
     def test_patch_is_in_the_reseed_chain_after_the_cap_and_removals(self):
         text = _MAKEFILE.read_text()
@@ -194,6 +283,7 @@ class TestPatchAndSeed:
         patch = _load_patch()
         assert patch.apply(db_path) == {
             "renamed": [],
+            "added": [],
             "missing": [],
             "removed": [],
             "capped": [],
@@ -237,6 +327,35 @@ class TestPatchAndSeed:
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_patch_adds_a_missing_split_row_as_shipped(self, db_path):
+        patch = _load_patch()
+        tmp = tempfile.mkdtemp(prefix="mq_chamber_split_")
+        try:
+            old_db = os.path.join(tmp, "old.db")
+            shutil.copyfile(db_path, old_db)
+            c = sqlite3.connect(old_db)
+            c.row_factory = sqlite3.Row
+            pn = "TYGA-EXCS-0006A"
+            before = dict(
+                c.execute("SELECT * FROM parts WHERE part_number = ?", (pn,)).fetchone()
+            )
+            c.execute("DELETE FROM parts WHERE part_number = ?", (pn,))
+            c.commit()
+            c.close()
+            assert patch.apply(old_db)["added"] == [pn]
+            c = sqlite3.connect(old_db)
+            c.row_factory = sqlite3.Row
+            after = dict(
+                c.execute("SELECT * FROM parts WHERE part_number = ?", (pn,)).fetchone()
+            )
+            c.close()
+            skip = {"id", "created_at", "updated_at"}
+            assert {k: v for k, v in after.items() if k not in skip} == {
+                k: v for k, v in before.items() if k not in skip
+            }
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_fresh_seed_carries_the_same_rows(self, shipped):
         """Seed-source fold rule: the patch is never the only carrier."""
         from motoquant.database.connection import MotoQuantDB
@@ -256,8 +375,24 @@ class TestPatchAndSeed:
         finally:
             logging.disable(logging.NOTSET)
         rows, _, _, _ = shipped
-        for old in list(CHAMBER_MAKERS) + ["JM-YEZDI-250"]:
+        for old in list(CHAMBER_MAKERS) + _REMOVED:
             assert old not in seeded, old
+        c = sqlite3.connect(_SHIPPED_DB)
+        c.row_factory = sqlite3.Row
+        try:
+            rows = {
+                **rows,
+                **{
+                    r["part_number"]: dict(r)
+                    for r in c.execute(
+                        "SELECT * FROM parts WHERE part_number IN "
+                        f"({','.join('?' * len(SPLIT_CHAMBERS))})",
+                        list(SPLIT_CHAMBERS),
+                    )
+                },
+            }
+        finally:
+            c.close()
         for pn, row in rows.items():
             s = seeded[pn]
             assert s["model_name"].endswith(row["model_name"]), pn
@@ -265,7 +400,6 @@ class TestPatchAndSeed:
             assert s["price_inr"] == pytest.approx(row["price_inr"]), pn
             assert _j(s["param_deltas"]) == _j(row["param_deltas"]), pn
             assert _j(s["fitment_rules"]) == _j(row["fitment_rules"]), pn
-            assert (
-                _j(s["specifications"])[REPLACED_KEY]
-                == _j(row["specifications"])[REPLACED_KEY]
-            ), pn
+            key = SPLIT_KEY if pn in SPLIT_CHAMBERS else REPLACED_KEY
+            assert _j(s["specifications"])[key] == _j(row["specifications"])[key], pn
+            assert _j(s["specifications"]) == _j(row["specifications"]), pn
