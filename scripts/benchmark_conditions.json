@@ -1462,6 +1462,29 @@
    ]
   },
   {
+   "manufacturer": "Honda",
+   "model": "Supra GTR 150",
+   "year": 2016,
+   "profile": null,
+   "test": "Otomotifnet, June 2016 test ride of the Indonesian Supra GTR 150",
+   "set": {
+    "wheel_power_hp": 14.41
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Hasil Test Ride Lengkap Honda Supra GTR 150, Beberkan Data Akselerasi, Power dan Konsumsi BBM' (19 June 2016)",
+     "url": "https://otomotifnet.gridoto.com/read/231126964/hasil-test-ride-lengkap-honda-supra-gtr-150-beberkan-data-akselerasi-power-dan-konsumsi-bbm",
+     "quotes": [
+      "Tenaga maksimalnya juga cukup besar, 14,41 dk di 8.600 rpm, dengan limiter di 10.300 rpm.",
+      "Oh ya pengukuran pakai dynamometer Dynojet 250i milik Sportisi Motorsport di Rawamangun, Jaktim.",
+      "0-402 m: 18,2 detik (111,5 km/j)"
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta), the dyno of the CB150R and R15 rows: peak power of the test bike, printed in the same article as the timed pass. The article does not say 'at the wheel'; a Dynojet 250i measures at the rear wheel. No tester weight is given."
+    }
+   ]
+  },
+  {
    "manufacturer": "Yamaha",
    "model": "YZF-R15 V2",
    "year": 2014,

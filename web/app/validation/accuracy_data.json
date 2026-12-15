@@ -5,20 +5,20 @@
   "R1": 10.138,
   "Hayabusa": 10.1133
  },
- "n_matched": 267,
- "n_stated_conditions": 174,
+ "n_matched": 271,
+ "n_stated_conditions": 175,
  "overall": {
-  "n": 267,
-  "w_mean_abs": 0.2293,
-  "w_bias": -0.0293,
-  "raw_mean_abs": 0.2477
+  "n": 271,
+  "w_mean_abs": 0.2303,
+  "w_bias": -0.0187,
+  "raw_mean_abs": 0.2483
  },
  "distribution": {
-  "within_0_05": 44,
-  "within_0_10": 82,
-  "within_0_20": 145,
-  "within_0_50": 239,
-  "within_1_00": 257
+  "within_0_05": 45,
+  "within_0_10": 83,
+  "within_0_20": 146,
+  "within_0_50": 241,
+  "within_1_00": 262
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -65,9 +65,9 @@
   },
   "entry-150-200": {
    "n": 12,
-   "w_mean_abs": 0.5123,
-   "w_bias": -0.3023,
-   "raw_mean_abs": 0.6356,
+   "w_mean_abs": 0.4791,
+   "w_bias": -0.055,
+   "raw_mean_abs": 0.6098,
    "label": "Entry (150-200cc)"
   },
   "mid-twin-300-500": {
@@ -98,6 +98,13 @@
    "raw_mean_abs": 0.1844,
    "label": "Big-bore road (1100cc+)"
   },
+  "commuter-sub150": {
+   "n": 8,
+   "w_mean_abs": 0.2797,
+   "w_bias": -0.0461,
+   "raw_mean_abs": 0.2972,
+   "label": "Commuter (under 150cc)"
+  },
   "two-stroke": {
    "n": 7,
    "w_mean_abs": 0.2939,
@@ -118,13 +125,6 @@
    "w_bias": -0.2207,
    "raw_mean_abs": 0.2212,
    "label": "Cruiser (1300cc+)"
-  },
-  "commuter-sub150": {
-   "n": 4,
-   "w_mean_abs": 0.1773,
-   "w_bias": -0.0778,
-   "raw_mean_abs": 0.2301,
-   "label": "Commuter (under 150cc)"
   },
   "small-i4-screamer": {
    "n": 2,
@@ -235,6 +235,27 @@
      "conditions": null
     }
    ]
+  },
+  {
+   "make": "Honda",
+   "model": "Supra GTR 150 (Indonesia)",
+   "year": 2018,
+   "disp_cc": 149.16,
+   "real_et": 18.2,
+   "sim_et": 18.191,
+   "delta": -0.009,
+   "abs_delta": 0.009,
+   "real_trap": 111.5,
+   "sim_trap": 115.1,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2016)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 18.269,
+   "n_tests": 1,
+   "tests": null
   },
   {
    "make": "Ducati",
@@ -4738,6 +4759,27 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "Sonic 150R (Indonesia)",
+   "year": 2015,
+   "disp_cc": 149.16,
+   "real_et": 18.4,
+   "sim_et": 18.1441,
+   "delta": -0.2559,
+   "abs_delta": 0.2559,
+   "real_trap": 0.0,
+   "sim_trap": 116.5,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m best-run list, New Sonic 150R (Indonesia, 6/2016)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "KTM",
    "model": "Duke 250",
    "year": 2017,
@@ -6356,6 +6398,44 @@
    "tests": null
   },
   {
+   "make": "Yamaha",
+   "model": "Y15ZR (Malaysia)",
+   "year": 2015,
+   "disp_cc": 149.7,
+   "real_et": 18.95,
+   "sim_et": 18.4467,
+   "delta": -0.5033,
+   "abs_delta": 0.5033,
+   "real_trap": 0.0,
+   "sim_trap": 113.2,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m test of the Jupiter MX King 150 (Indonesia, 4/2015)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Otomotif Racelogic instrumented 402m test of the Jupiter MX King 150 (Indonesia, 4/2015)",
+     "weight": 1.0,
+     "real_et": 19.3,
+     "sim_et": 18.4467,
+     "delta": -0.8533,
+     "conditions": null
+    },
+    {
+     "source": "Otomotif Racelogic instrumented 402m best-run list, MX King 150 (Indonesia, 6/2016)",
+     "weight": 1.0,
+     "real_et": 18.6,
+     "sim_et": 18.4467,
+     "delta": -0.1533,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "Honda",
    "model": "CBR250RR (Indonesia)",
    "year": 2017,
@@ -6646,6 +6726,27 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "Raider R150 Fi (2017-2026)",
+   "year": 2017,
+   "disp_cc": 147.3,
+   "real_et": 17.5,
+   "sim_et": 18.1885,
+   "delta": 0.6885,
+   "abs_delta": 0.6885,
+   "real_trap": 0.0,
+   "sim_trap": 122.7,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m best-run list, All New Satria F150 FI (Indonesia, 6/2016)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Benelli",
    "model": "502C",
    "year": 2020,
@@ -6743,6 +6844,27 @@
    "cluster": "mid-twin-300-500",
    "cluster_label": "Mid twins (300-500cc)",
    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "MT-15 V2",
+   "year": 2021,
+   "disp_cc": 155,
+   "real_et": 17.3,
+   "sim_et": 18.2956,
+   "delta": 0.9956,
+   "abs_delta": 0.9956,
+   "real_trap": 114.3,
+   "sim_trap": 113.7,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "Otomotif Racelogic instrumented 402m comparo vs CB150R (Indonesia, 5/2021)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
@@ -6913,27 +7035,6 @@
    "source": "DERIVED (0-100 ~9.7-10s x1.6, ZigWheels/TopSpeedIndia)",
    "weight": 0.1,
    "quality": "derived",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "MT-15 V2",
-   "year": 2021,
-   "disp_cc": 155,
-   "real_et": 19.6,
-   "sim_et": 18.2956,
-   "delta": -1.3044,
-   "abs_delta": 1.3044,
-   "real_trap": 0.0,
-   "sim_trap": 113.7,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia)",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
