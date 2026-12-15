@@ -301,8 +301,10 @@ class TestShippedRows:
         # 33 after the CB350 row went too (section 28); 35 since the KTM 1290
         # Super Adventure and Norden 901 slip-ons carry their printed weight
         # change (section 32)
-        # 36 with FMF's small-band universal slip-on (section 39)
-        assert len(with_mass) == 36
+        # 36 with FMF's small-band universal slip-on (section 39); 37 since
+        # the Africa Twin's Rally Raid slip-on carries its printed weight
+        # change (section 40)
+        assert len(with_mass) == 37
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 

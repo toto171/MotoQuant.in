@@ -2969,6 +2969,79 @@
       "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
      }
     ]
+   },
+   {
+    "part_number": "SCP-SC1R-MV-B3",
+    "fits": "SC-Project SC1-R carbon M08B-91C: MV Agusta F3 800 (2017-2024), and the F3 RR the range covers (SC-Project sells the Dragster 800 the CR-T M08D-LT36T)",
+    "rule_adds": {
+     "models": [
+      "F3 800 (2014-2025)",
+      "F3 RR (2024-2026)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "F3 800 (2014-2025)",
+     "Brutale 800 Dragster (2016-2023)",
+     "F3 RR (2024-2026)",
+     "Dragster 800 RR (2018-2026)"
+    ],
+    "catalog_bikes_after": [
+     "F3 800 (2014-2025)",
+     "F3 RR (2024-2026)"
+    ],
+    "dropped": [
+     "Brutale 800 Dragster (2016-2023)",
+     "Dragster 800 RR (2018-2026)"
+    ],
+    "sources": [
+     {
+      "url": "https://shop.sc-project.com/en/brands/mv-agusta/f3-800-2017-2023-eas-abs-rc/m08b-91c-sc1-r-carbon-exhaust",
+      "read_1": "M08B-91C 'SC1-R carbon exhaust', slip-on, 'EURO 4 APPROVED', 1,420.00 EUR; listed under 'F3 800 (2017 - 2024) - EAS ABS - RC'; '-3,1 Kg (Stock 7,1 Kg / SC 4 Kg)'; no power figures.",
+      "read_2": "M08B-91C page title 'F3 800 (2017 - 2024) - EAS ABS - RC', no other model listed; 'Yes - Street legal - Euro 4'; 1,420.00 EUR; '-3,1 Kg', 'Stock 7,1 Kg', 'SC 4 Kg'.",
+      "read_2_by": "fresh agent (sonnet) given only maker, product and bike"
+     },
+     {
+      "url": "https://shop.sc-project.com/en/brands/mv-agusta",
+      "read_1": "MV Agusta model menu: F3 800 (2017-2024) EAS ABS RC; F3 675 (2017-2022); F3 800 (2013-2016); F3 675 (2011-2016); BRUTALE (2016-2024) 675-800-RR; BRUTALE 800 (2012-2015); DRAGSTER 800; BRUTALE 675 (2011-2015); RIVALE. No F3 RR entry. The Brutale (2016-2024) page lists only CR-T M08C-LT36T; the Dragster 800 page only CR-T M08D-LT36T; no SC1-R on either.",
+      "read_2": "Same nine menu entries; no separate F3 RR entry; Brutale (2016-2024) lists one product, M08C-LT36T; Dragster 800 lists one, M08D-LT36T; Brutale 800 (2012-2015) lists M02A-LT36T and M02A-34T; the F3 800 (2017-2024) page is the only MV page read that lists SC1-R items.",
+      "read_2_by": "fresh agent (sonnet) given only maker, product and bike"
+     }
+    ],
+    "section_40": "Renamed to the SC1-R carbon M08B-91C (exhaust_identity.py). The family rule (MV Agusta triples 670-805 cc) also reached both Dragsters, which SC-Project sells the CR-T M08D-LT36T. The F3 RR stays: SC-Project's F3 800 entry runs to 2024 and it has no F3 RR entry, but the page does not name it, so fit_checks.py marks it unverified. A US retailer (motovationusa) lists an SC1-R M08-91C for the Brutale 800 2013-2022; SC-Project's own Brutale pages list no SC1-R, and the catalog has no plain Brutale 800."
+   },
+   {
+    "part_number": "SCP-M02-38C",
+    "fits": "SC-Project CR-T titanium M08D-LT36T: MV Agusta Dragster 800 (no model years printed; the Brutale 800 has its own M08C-LT36T)",
+    "rule_adds": {
+     "models": [
+      "Brutale 800 Dragster (2016-2023)",
+      "Dragster 800 RR (2018-2026)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Brutale 800 Dragster (2016-2023)",
+     "Dragster 800 RR (2018-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Brutale 800 Dragster (2016-2023)",
+     "Dragster 800 RR (2018-2026)"
+    ],
+    "dropped": [],
+    "sources": [
+     {
+      "url": "https://shop.sc-project.com/en/brands/mv-agusta/dragster-800/m08d-lt36t-cr-t-titanium-exhaust-with-welded-sector-link-pipe",
+      "read_1": "M08D-LT36T 'CR-T titanium exhaust, with welded sector link pipe', 1,530.00 EUR, 'FOR RACING USE ONLY'; filed under 'DRAGSTER 800' with no model years; no weights.",
+      "read_2": "Page title 'CR-T exhaust with welded sector link pipe - MV AGUSTA DRAGSTER 800'; menu entry 'DRAGSTER 800' with no years; 1,530.00 EUR; 'FOR RACING USE ONLY'; 'Dragster 800 RR' appears on no page read.",
+      "read_2_by": "fresh agent (sonnet) given only maker, product and bike"
+     },
+     {
+      "url": "https://shop.sc-project.com/en/brands/mv-agusta/brutale-2016-2023-2024-675-800-rr",
+      "read_1": "BRUTALE (2016 - 2024) - 675 - 800 - RR lists only M08C-LT36T, CR-T titanium, 1,530 EUR, racing only.",
+      "read_2": "One product, M08C-LT36T (CR-T titanium, 1,530.00 EUR). No SC1-R.",
+      "read_2_by": "fresh agent (sonnet) given only maker, product and bike"
+     }
+    ],
+    "section_40": "No bike changes: the rule now names the two Dragsters the row already fitted, so a Brutale 800 added to the catalog would not take the Dragster's part (SC-Project sells the Brutale M08C-LT36T). The Dragster 800 RR is kept, marked unverified (fit_checks.py)."
    }
   ],
   "leads": {
@@ -5167,10 +5240,62 @@
     ],
     "mass_was": null,
     "note": "power table on the same page (56.24 -> 62.48 hp) stays unused: tune unstated"
+   },
+   "SCP-SC1R-MV-B3": {
+    "code": "M08B-91C",
+    "product": "SC1-R carbon fibre exhaust (slip-on, Euro 4 street legal)",
+    "bike_line": "F3 800 (2017 - 2024) - EAS ABS - RC",
+    "url": "https://shop.sc-project.com/en/brands/mv-agusta/f3-800-2017-2023-eas-abs-rc/m08b-91c-sc1-r-carbon-exhaust",
+    "printed": "-3,1 Kg (Stock 7,1 Kg / SC 4 Kg)",
+    "read_1": {
+     "stock": 7.1,
+     "product": 4.0,
+     "change": -3.1,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 7.1,
+     "product": 4.0,
+     "change": -3.1,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "F3 800 (2014-2025)",
+     "F3 RR (2024-2026)"
+    ],
+    "covered": {
+     "F3 RR (2024-2026)": "SC-Project has no F3 RR entry; its F3 800 entry runs to 2024, when MV Agusta sold the F3 800 as the F3 RR (fit marked unverified)"
+    },
+    "mass_was": -2.5,
+    "note": "section 40: the fit was narrowed to the F3 800 (and the F3 RR its range covers); section 32 had held the change back because the row also fitted both Dragsters"
+   },
+   "SCP-AFTATWIN-SLIP": {
+    "code": "H36A-101T",
+    "product": "Rally Raid titanium exhaust (slip-on, racing only)",
+    "bike_line": "CRF1100L AFRICA TWIN (2020 - 2023) - ADVENTURE",
+    "url": "https://shop.sc-project.com/en/brands/honda/crf1100l-africa-twin-2020-2023-adventure/h36a-101t-rally-raid-titanium-exhaust",
+    "printed": "-2,7 Kg (Stock 5,5 Kg / SC 2,8 Kg)",
+    "read_1": {
+     "stock": 5.5,
+     "product": 2.8,
+     "change": -2.7,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 5.5,
+     "product": 2.8,
+     "change": -2.7,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "CRF1100L Africa Twin (2020-2026)",
+     "CRF1100L Africa Twin Adventure Sports (2020-2026)"
+    ],
+    "mass_was": null,
+    "note": "section 40: the same product for the 2024-2026 bike, H49A-101T, prints '-2,8 kg (SC 2,3 kg / OEM 5,1 kg)' (both reads, https://shop.sc-project.com/en/brands/honda/honda-crf1100l-africa-twin-2024-2025-2026/h49a-101t-rally-raid-titanium-exhaust); the row takes the 2020-2023 code's change, 0.1 kg less"
    }
   },
   "not_applied": {
-   "SCP-SC1R-MV-B3": "M08B-91C SC1-R carbon, 'F3 800 (2017 - 2024) - EAS ABS - RC', '-3,1 Kg (Stock 7,1 Kg / SC 4 Kg)' (both reads). The row also fits the Brutale 800 Dragster, the Dragster 800 RR and the F3 RR, which the page does not name (SC-Project sells other codes for the Dragster), so the row keeps its -2.5 kg, marked unsourced. Lead: narrow the fit (named_fitment).",
    "M08D-LT41TR": "S1 titanium for the Dragster 800, 'stock 7.1 kg, SC 1.35 kg' (second reader only); no catalog row is this product."
   }
  },
@@ -5780,5 +5905,91 @@
    "Generic class rows that already carry a measured class factor (AU-250-RACE, FMF-300-FULL, DAY-TPS-150, the I4 and litre system rows, ECU piggybacks, AF-* filters) were not checked against rule (1): whether each maker sells a universal product of that kind.",
    "SuperTrapp on twins with two silencers (Bonneville T100, Iron 883, Forty-Eight) takes two cans; the row prices one."
   ]
+ },
+ "sc_project_fitment": {
+  "_about": "Section 40 (15 Dec 2026). Leads left by sections 31 and 32 on three SC-Project rows, read on SC-Project's own shop (shop.sc-project.com; dealer.sc-project.com mirrors it) and again by a fresh reader (sonnet) given only the maker, the product and the bike. Each rename keeps its two reads here; fitment sources are in 'named_fitment', printed weights in 'printed_weights'.",
+  "renamed": {
+   "SCP-SC1R-MV-B3": {
+    "type": "slip_on",
+    "url": "https://shop.sc-project.com/en/brands/mv-agusta/f3-800-2017-2023-eas-abs-rc/m08b-91c-sc1-r-carbon-exhaust",
+    "read_1": "The row's 'SC1-R Carbon' is SC-Project's SC1-R carbon slip-on M08B-91C, Euro 4 approved, 1,420 EUR, listed for the F3 800 (2017 - 2024) - EAS ABS - RC. The same model page also lists racing-only high-mount SC1-R cans M08B-HT91C (carbon) and M08B-HT91T (titanium), 880 EUR, and the CR-T M08B-LT36T. No SC1-R on the Brutale (2016-2024) or Dragster 800 pages.",
+    "read_2_blind": "M08B-91C, 'SC1-R carbon exhaust', 'EURO 4 APPROVED', 'Yes - Street legal - Euro 4', 1,420.00 EUR, page title 'F3 800 (2017 - 2024) - EAS ABS - RC'; the only MV Agusta page read that lists SC1-R items.",
+    "was": "SC1-R Carbon — F3 800 / Brutale 800 (the row's Euro 4 homologation and carbon material match M08B-91C, not the racing-only high-mount cans)"
+   },
+   "SCP-AFTATWIN-SLIP": {
+    "type": "slip_on_race",
+    "url": "https://shop.sc-project.com/en/brands/honda/crf1100l-africa-twin-2020-2023-adventure/h36a-101t-rally-raid-titanium-exhaust",
+    "url_2": "https://shop.sc-project.com/en/brands/honda/honda-crf1100l-africa-twin-2024-2025-2026/h49a-101t-rally-raid-titanium-exhaust",
+    "read_1": "SC-Project's Honda menu has 'CRF1100L AFRICA TWIN (2020 - 2023) - ADVENTURE' and '(2024 - 2026) - ADVENTURE'. Titanium slip-ons: H36A-85T Adventure (Euro 5, sold through Honda dealers, 5.5 -> 3.9 kg), H36A-122T X-Plorer II (870 EUR, 5.5 -> 3.5 kg), H36A-101T Rally Raid (670 EUR, racing only, 5.5 -> 2.8 kg); for 2024 on H49A-155T Adventure R and H49A-101T Rally Raid (670 EUR, racing only, 5.1 -> 2.3 kg).",
+    "read_2_blind": "Menu entries 'CRF1100L AFRICA TWIN (2024 - 2026) - ADVENTURE' and '(2020 - 2023) - ADVENTURE', no separate Adventure Sports entry. H36A-101T: 670.00 EUR, 'FOR RACING USE ONLY', '-2,7 Kg (Stock 5,5 Kg / SC 2,8 Kg)'. H49A-101T: 670.00 EUR, 'FOR RACING USE ONLY', '-2,8 kg (SC 2,3 kg / OEM 5,1 kg )'.",
+    "why_this_product": "The generic row (titanium, 2.5 kg) fits both CRF1100L generations; the Rally Raid is the only SC-Project titanium slip-on sold under one name for both (H36A-101T, H49A-101T), and the nearest to the row's 2.5 kg (2.8 / 2.3 kg)."
+   }
+  },
+  "fit_checks": {
+   "SCP-SC1R-MV-B3": {
+    "checked": [
+     "F3 800 (2014-2025)"
+    ],
+    "unverified": [
+     "F3 RR (2024-2026)"
+    ]
+   },
+   "SCP-M02-38C": {
+    "checked": [
+     "Brutale 800 Dragster (2016-2023)"
+    ],
+    "unverified": [
+     "Dragster 800 RR (2018-2026)"
+    ]
+   },
+   "SCP-AFTATWIN-SLIP": {
+    "checked": [
+     "CRF1100L Africa Twin (2020-2026)",
+     "CRF1100L Africa Twin Adventure Sports (2020-2026)"
+    ],
+    "unverified": []
+   }
+  },
+  "power_not_used": "H49A-101T prints '+2,5 hp at 4200 rpm', H36A-85T '+2.7 hp at 5000 rpm', H36A-122T '+1,5 hp @3250 rpm': mid-curve figures, not the gain at peak power (7,500 rpm), so the rows keep the big slip-on class x1.007 (exhaust_class.py, rule of section 20).",
+  "quarter_mile_gain_s": {
+   "SCP-SC1R-MV-B3": {
+    "before": {
+     "F3 800 (2014-2025)": 0.023,
+     "Brutale 800 Dragster (2016-2023)": 0.024,
+     "F3 RR (2024-2026)": 0.024,
+     "Dragster 800 RR (2018-2026)": 0.025
+    },
+    "after": {
+     "F3 800 (2014-2025)": 0.026,
+     "F3 RR (2024-2026)": 0.027
+    }
+   },
+   "SCP-AFTATWIN-SLIP": {
+    "before": {
+     "CRF1100L Africa Twin (2020-2026)": 0.019,
+     "CRF1100L Africa Twin Adventure Sports (2020-2026)": 0.019
+    },
+    "after": {
+     "CRF1100L Africa Twin (2020-2026)": 0.038,
+     "CRF1100L Africa Twin Adventure Sports (2020-2026)": 0.038
+    }
+   },
+   "SCP-M02-38C": {
+    "before": {
+     "Brutale 800 Dragster (2016-2023)": 0.026,
+     "Dragster 800 RR (2018-2026)": 0.027
+    },
+    "after": {
+     "Brutale 800 Dragster (2016-2023)": 0.026,
+     "Dragster 800 RR (2018-2026)": 0.027
+    }
+   }
+  },
+  "leads": {
+   "prices": "Both rows keep their catalogued prices (SC1-R 137,000 INR, estimated; Africa Twin 125,000 INR). SC-Project's shop prints 1,420 EUR (M08B-91C) and 670 EUR (H36A-101T / H49A-101T).",
+   "F3 RR": "Fit kept and marked unverified; a page naming the F3 RR (MV Agusta accessories or an SC-Project dealer) would settle it.",
+   "Dragster 800 RR": "M08D-LT36T page prints no years; fit kept and marked unverified.",
+   "M08D-LT41TR": "S1 titanium for the Dragster 800 (stock 7.1 kg / SC 1.35 kg, second reader of section 32 only); no catalog row."
+  }
  }
 }

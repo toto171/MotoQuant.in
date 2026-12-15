@@ -1,7 +1,8 @@
 """
 tests/test_named_fitment.py
 ===========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, sections 19 and 22): rows
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 19, 22, 26, 31
+and 40): rows
 named for one bike fit the bikes they are named for and the bikes the maker's
 list for that product names, not every model of the same maker and engine
 size.
@@ -92,6 +93,13 @@ DROPPED = {
         "Super Meteor 650 (2023-2026)",
     },
     "MWR-PRO-KTM390": set(),
+    # section 40: SC-Project sells the Dragster 800 its CR-T, no SC1-R
+    "SCP-SC1R-MV-B3": {
+        "Brutale 800 Dragster (2016-2023)",
+        "Dragster 800 RR (2018-2026)",
+    },
+    # section 40: the rule names the two Dragsters it already fitted
+    "SCP-M02-38C": set(),
 }
 # Bikes a row gained: the MWR filter's 375 cc floor left out every 373 cc
 # KTM 390 and both Husqvarna 401s (section 26). Each is a KTM 390 MWR lists
