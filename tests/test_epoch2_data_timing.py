@@ -132,6 +132,22 @@ ONBOARD_LOGGER_ROWS = {
     ("Aprilia", "Tuareg 660", 2022),
     ("Yamaha", "Tenere 700", 2022),
     ("Yamaha", "Tenere 700", 2023),
+    # 2026-12-15 second batch: cruisers, mid twins, singles, touring, ZX-4RR.
+    ("Royal Enfield", "Super Meteor 650", 2023),
+    ("Royal Enfield", "Interceptor 650", 2019),
+    ("Indian", "Challenger", 2021),
+    ("Royal Enfield", "Scram 411", 2022),
+    ("Honda", "CMX500 Rebel", 2017),
+    ("Honda", "CL500", 2023),
+    ("Ducati", "Diavel 1260 S", 2020),
+    ("Benelli", "Leoncino 500", 2018),
+    ("Benelli", "502C", 2020),
+    ("Honda", "X-ADV 750", 2025),
+    ("Honda", "CB350RS", 2025),
+    ("BMW", "F850GS", 2020),
+    ("BMW", "R 1250 RT", 2022),
+    ("CFMoto", "450MT", 2024),
+    ("Kawasaki", "Ninja ZX-4RR", 2026),
 }
 
 #: rows whose timing convention could NOT be established (aggregators,

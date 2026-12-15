@@ -383,7 +383,8 @@ maker lists: a family rule on maker, engine and displacement alone also
 reaches other generations (`year_min` / `year_max`;
 `seed_catalogs/maker_dyno.MAKER_FITMENT`). A power part for many bikes is a
 factor, not a fixed hp figure: +10 hp from a fuel controller was +5 % on a
-superbike and +41 % on a small single. Engine-map devices carry the measured
-median of isolated device tests (`seed_catalogs/map_devices.MAP_DEVICE_GAIN`);
-a new one gets it from the seed, and `tests/test_map_devices.py` fails on a
-device row with an hp delta.
+superbike and +41 % on a small single. Engine-map devices and drop-in air
+filters carry the measured median of isolated tests of their class
+(`seed_catalogs/map_devices.py`, `drop_in_filters.py`); a new one gets it from
+the seed, and `tests/test_map_devices.py` / `test_drop_in_filters.py` fail on
+a row of the class with an hp delta.

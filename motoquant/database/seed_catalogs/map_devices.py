@@ -26,19 +26,19 @@ CBR1000RR-R, Tiger 1200: +9 to +20 % in four further tests). The catalog's
 bikes carry their unrestricted claimed power, so that gain is not theirs.
 
 Other values a device row carries (a rev limit, launch control) are kept.
+The rewrite itself is shared with the other measured classes
+(``class_gain.py``).
 """
 
 from __future__ import annotations
 
-import json
 import statistics
 
-_HP = "engine.peak_power_hp"
-_TQ = "engine.peak_torque_nm"
-_PARAMS = ("param_overrides", "param_deltas", "param_multipliers")
+from .class_gain import apply_class_gain, sourced_params as _class_params
 
 # Back-to-back dyno tests that isolate a map device: (label, before, after)
 # peak power in the unit the page prints (scripts/mod_evidence_2026_12.json).
+# Every test is a different bike.
 MAP_DEVICE_TESTS: tuple[tuple[str, float, float], ...] = (
     ("Yamaha YZF-R25, Daytona Pro ECU", 29.6, 31.2),
     ("Honda CBR250R 2011, Vortex ECU", 23.94, 24.47),
@@ -63,12 +63,6 @@ def is_map_device(part: dict) -> bool:
     return exclusive_slot(part) == "ecu"
 
 
-def _loads(v):
-    if not v:
-        return None
-    return json.loads(v) if isinstance(v, str) else v
-
-
 def sourced_params(params: dict[str, dict | None]) -> dict[str, dict | None]:
     """The three param dicts of a map device (None for an empty one).
 
@@ -76,22 +70,11 @@ def sourced_params(params: dict[str, dict | None]) -> dict[str, dict | None]:
     display-only torque factor become ``MAP_DEVICE_GAIN``. Every other path
     (a rev limit, launch control) is kept.
     """
-    out: dict[str, dict | None] = {}
-    for key in _PARAMS:
-        d = dict(params.get(key) or {})
-        d.pop(_HP, None)
-        d.pop(_TQ, None)
-        if key == "param_multipliers":
-            d[_HP] = MAP_DEVICE_GAIN
-            d[_TQ] = MAP_DEVICE_GAIN
-        out[key] = d or None
-    return out
+    return _class_params(params, MAP_DEVICE_GAIN)
 
 
 def sourced_specs(specs: dict | None) -> dict:
-    out = dict(specs or {})
-    out["power_source"] = POWER_SOURCE
-    return out
+    return {**(specs or {}), "power_source": POWER_SOURCE}
 
 
 def apply_map_device_gain(conn, *, min_id: int = 0, dry_run: bool = False) -> dict:
@@ -101,35 +84,11 @@ def apply_map_device_gain(conn, *, min_id: int = 0, dry_run: bool = False) -> di
     passes its protected-id ceiling). Idempotent. Returns ``{"changed",
     "unchanged"}`` (part ids).
     """
-    cur = conn.execute(
-        "SELECT p.*, pc.name AS category_name FROM parts p "
-        "JOIN parts_categories pc ON pc.id = p.category_id ORDER BY p.id"
+    return apply_class_gain(
+        conn,
+        is_member=is_map_device,
+        gain=MAP_DEVICE_GAIN,
+        power_source=POWER_SOURCE,
+        min_id=min_id,
+        dry_run=dry_run,
     )
-    cols = [c[0] for c in cur.description]
-    changed, unchanged = [], []
-    for values in cur.fetchall():
-        row = dict(zip(cols, values))
-        if row["id"] <= min_id or not is_map_device(row):
-            continue
-        before = {k: _loads(row[k]) for k in _PARAMS}
-        after = sourced_params(before)
-        specs_before = _loads(row["specifications"]) or {}
-        specs_after = sourced_specs(specs_before)
-        if after == before and specs_after == specs_before:
-            unchanged.append(row["id"])
-            continue
-        changed.append(row["id"])
-        if not dry_run:
-            conn.execute(
-                "UPDATE parts SET specifications=?, param_overrides=?, "
-                "param_deltas=?, param_multipliers=?, "
-                "updated_at=CURRENT_TIMESTAMP WHERE id=?",
-                (
-                    json.dumps(specs_after),
-                    *(json.dumps(after[k]) if after[k] else None for k in _PARAMS),
-                    row["id"],
-                ),
-            )
-    if not dry_run:
-        conn.commit()
-    return {"changed": changed, "unchanged": unchanged}

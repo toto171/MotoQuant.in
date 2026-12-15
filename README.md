@@ -38,17 +38,18 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 271 published tests (magazine road tests,
+The simulator is checked against 286 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
-standing 400 m, scored over 400 m), matched to 255 catalog bikes. Weighted by
-how trustworthy each source is, the simulated time is off by **0.22 s** on
-average, with a bias of **-0.001 s**; 138 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
+standing 400 m, scored over 400 m), matched to 267 catalog bikes. Weighted by
+how trustworthy each source is, the simulated time is off by **0.23 s** on
+average, with a bias of **-0.030 s**; 144 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own
 scale weight and dyno power), the bike is simulated that way
 ([`reports/test_conditions_2026_12.md`](reports/test_conditions_2026_12.md),
 [`reports/measured_bike_2026_12.md`](reports/measured_bike_2026_12.md),
 [`reports/cycle_world_tests_2026_12.md`](reports/cycle_world_tests_2026_12.md),
 [`reports/insella_tests_2026_12.md`](reports/insella_tests_2026_12.md),
+[`reports/insella_tests_batch2_2026_12.md`](reports/insella_tests_batch2_2026_12.md),
 [`reports/sport_rider_second_tests_2026_12.md`](reports/sport_rider_second_tests_2026_12.md),
 [`reports/sport_rider_sport_bikes_2026_12.md`](reports/sport_rider_sport_bikes_2026_12.md),
 [`reports/sport_rider_repeat_tests_2026_12.md`](reports/sport_rider_repeat_tests_2026_12.md)). A bike timed in
@@ -59,7 +60,7 @@ runs and unverified citations that contradict the measured tests or repeat one
 source's figure for a different bike, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md),
 [`reports/unverified_citations_2026_12.md`](reports/unverified_citations_2026_12.md)).
-The figures come from `reports/acc_final_2026_12_15_unverified_citations.json`, and every
+The figures come from `reports/acc_final_2026_12_15_insella_batch2.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 

@@ -1,5 +1,5 @@
 {
- "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited. 'fitment' (added the same day): the model years each maker code fits, for the six rows whose family fitment rule reached other generations; two dealer pages per code, each read twice (read_2_blind by a reader given only the urls). 'map_devices': back-to-back dyno tests of engine-map devices (flashes, replacement ECUs, piggybacks) behind seed_catalogs/map_devices.py.",
+ "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited. 'fitment' (added the same day): the model years each maker code fits, for the six rows whose family fitment rule reached other generations; two dealer pages per code, each read twice (read_2_blind by a reader given only the urls). 'map_devices': back-to-back dyno tests of engine-map devices (flashes, replacement ECUs, piggybacks) behind seed_catalogs/map_devices.py. 'drop_in_filters': back-to-back dyno tests of replacement air filter elements behind seed_catalogs/drop_in_filters.py.",
  "rule": "power multiplier = system max power / stock max power (printed maxima, whole-curve factor); mass delta = printed weight change; the max-gain column is recorded, not used.",
  "sourced": [
   {
@@ -931,6 +931,182 @@
     "before": 69.0,
     "after": 73.0,
     "reason": "exhaust on the test bike not stated; O2 eliminators fitted with the device (single read)"
+   }
+  ]
+ },
+ "drop_in_filters": {
+  "rule": "Every replacement filter element in the stock airbox (exclusive_slot 'air_filter', specification type drop_in or reusable_cotton) carries the median over bikes of the used tests' peak-power ratios as its peak-power factor (seed_catalogs/drop_in_filters.DROP_IN_FILTER_GAIN; tests of one bike count once, as their mean). A test is used when the same bike on the same dyno is run with the stock element and the aftermarket one, nothing else changes (exhaust, map, fuel, jetting, intake parts), and both peaks are printed, or one peak and the peak difference.",
+  "readers": "read_1: a research reader that searched for the tests; read_2_blind: a fresh reader given only the urls.",
+  "median_by_bike": 1.015,
+  "used": [
+   {
+    "label": "Suzuki GSX-R600 2014, K&N Hi-Flow",
+    "bike": "Suzuki GSX-R600 2014",
+    "url": "https://www.rideapart.com/reviews/247456/dyno-tuning-the-suzuki-gsx-r-project-bike/",
+    "source": "RideApart (undated)",
+    "filter": "K&N Hi-Flow (4-ply cotton) replacing the OEM paper element",
+    "hardware": "stock bike in both runs",
+    "before": 102.45,
+    "after": 105.3,
+    "unit": "HP",
+    "dyno": "K&N's DynoJet (filter maker's facility)",
+    "read_1": "RideApart, K&N's DynoJet at Riverside CA; run 1 stock 102.45 HP @ 13,300 RPM, 43.77 ft-lb @ 11,500; run 2 K&N Hi-Flow 105.3 HP @ 13,900, 44.95 ft-lb; run 3 K&N Race-Spec 105.45 HP @ 13,200, 45.18 ft-lb; runs 4-6 Akrapovic + Bazzaz with OEM / Hi-Flow / Race-Spec 109.88 / 111.36 / 110.96 HP",
+    "read_2_blind": "no date printed; K&N's DynoJet, Riverside CA; 1 stock 102.45 HP @ 13,300, 43.77 ft-lb; 2 K&N Hi-Flow 105.3 HP @ 13,900, 44.95 ft-lb (+2.85 HP); 3 K&N Race-Spec 105.45 HP @ 13,200, 45.18 ft-lb (+3 HP); 4 Akrapovic + Bazzaz OEM filter 109.88 HP; 5 + Hi-Flow 111.36 HP; 6 + Race-Spec 110.96 HP; Bazzaz auto-tune recalibrates itself",
+    "ratio": 1.0278
+   },
+   {
+    "label": "Suzuki GSX-R600 2014, K&N Race-Spec",
+    "bike": "Suzuki GSX-R600 2014",
+    "url": "https://www.rideapart.com/reviews/247456/dyno-tuning-the-suzuki-gsx-r-project-bike/",
+    "source": "RideApart (undated)",
+    "filter": "K&N Race-Spec (2-ply cotton) replacing the OEM paper element",
+    "hardware": "stock bike in both runs",
+    "before": 102.45,
+    "after": 105.45,
+    "unit": "HP",
+    "dyno": "K&N's DynoJet (filter maker's facility)",
+    "read_1": "RideApart, K&N's DynoJet at Riverside CA; run 1 stock 102.45 HP @ 13,300 RPM, 43.77 ft-lb @ 11,500; run 2 K&N Hi-Flow 105.3 HP @ 13,900, 44.95 ft-lb; run 3 K&N Race-Spec 105.45 HP @ 13,200, 45.18 ft-lb; runs 4-6 Akrapovic + Bazzaz with OEM / Hi-Flow / Race-Spec 109.88 / 111.36 / 110.96 HP",
+    "read_2_blind": "no date printed; K&N's DynoJet, Riverside CA; 1 stock 102.45 HP @ 13,300, 43.77 ft-lb; 2 K&N Hi-Flow 105.3 HP @ 13,900, 44.95 ft-lb (+2.85 HP); 3 K&N Race-Spec 105.45 HP @ 13,200, 45.18 ft-lb (+3 HP); 4 Akrapovic + Bazzaz OEM filter 109.88 HP; 5 + Hi-Flow 111.36 HP; 6 + Race-Spec 110.96 HP; Bazzaz auto-tune recalibrates itself",
+    "ratio": 1.0293
+   },
+   {
+    "label": "Yamaha R15 (Pro Speed exhaust), Ferrox",
+    "bike": "Yamaha All New R15",
+    "url": "https://otomotifnet.gridoto.com/read/231258078/tes-part-performa-all-new-yamaha-r15-naik-tipis-tipis?page=all",
+    "source": "OTOMOTIF, 24 Nov 2018",
+    "filter": "Ferrox stainless steel filter (type not stated)",
+    "hardware": "Pro Speed Black Series exhaust without DB killer in both runs; no ECU change",
+    "before": 16.83,
+    "after": 16.76,
+    "unit": "dk (PS)",
+    "dyno": "Dynojet 250i, Sportisi Motorsport",
+    "read_1": "stock 16,30 dk @ 10.200; exhaust 16,83 dk @ 10.000, 12,70 Nm; exhaust + Ferrox 16,76 dk/10.000 rpm, 12,81 Nm/6.400; + coil 16,96 dk",
+    "read_2_blind": "stock 16,30 dk @ 10.200, 12,49 Nm; exhaust 16,83 dk @ 10.000, 12,70 Nm; + Ferrox 16,76 dk/10.000, 12,81 Nm/6.400; + coil 16,96 dk/10.200; Dynojet 250i Sportisi",
+    "ratio": 0.9958
+   },
+   {
+    "label": "TVS Ronin, Ferrox",
+    "bike": "TVS Ronin",
+    "url": "https://www.autofun.co.id/berita-motor/tes-filter-ferrox-buat-tvs-ronin-tenaga-dan-torsi-kompak-naik-73759",
+    "source": "Autofun Indonesia, 24 Sep 2023",
+    "filter": "Ferrox stainless replacing the original filter",
+    "hardware": "otherwise stock bike, snorkel fitted in both runs",
+    "before": 19.99,
+    "after": 20.93,
+    "unit": "hp",
+    "dyno": "BRT-labelled dyno, Motori Rumahnya Bikers",
+    "read_1": "stock 19,99 hp (20,26 ps) @ 7.674, 20,49 Nm @ 6.272; Ferrox 20,93 hp (21,22 ps) @ 8.205, 21,44 Nm @ 6.120; a third run also removes the snorkel",
+    "read_2_blind": "stock 19,99 hp atau 20,26 ps @ 7.674, 20,49 Nm; Ferrox (snorkel on) 20,93 hp atau 21,22 ps @ 8.205, 21,44 Nm; Ferrox snorkel off 20,69 hp, 22,12 Nm",
+    "ratio": 1.047
+   },
+   {
+    "label": "Honda Stylo 160, Ferrox",
+    "bike": "Honda Stylo 160",
+    "url": "https://www.autofun.co.id/berita-motor/honda-stylo-160-makin-bertenaga-modal-filter-udara-sama-knalpot-ini-77465",
+    "source": "Autofun Indonesia, 13 Feb 2024",
+    "filter": "Ferrox stainless, plug and play (type not stated)",
+    "hardware": "stock bike in both runs",
+    "before": 12.31,
+    "after": 12.54,
+    "unit": "hp (on wheel)",
+    "dyno": "Dynojet 250i, Sportisi Moto",
+    "read_1": "stock 12,31 hp (12,48 ps) @ 8.430, 11,90 Nm @ 6.450; Ferrox 12,54 hp @ 8.300, 11,97 Nm @ 6.600; + WRX exhaust 12,89 hp",
+    "read_2_blind": "standard 12,31 hp atau 12,48 ps @ 8.430, 11,90 Nm; Ferrox 12,54 hp @ 8.300, 11,97 Nm (+0,23 hp); + WRX full system 12,89 hp @ 8.540",
+    "ratio": 1.0187
+   },
+   {
+    "label": "Yamaha YZF-R6 (velocity stacks), Sprint Filter",
+    "bike": "Yamaha YZF-R6",
+    "url": "https://www.motorcycle.com/products/mo-tested-sprint-air-filter",
+    "source": "Motorcycle.com, 16 Jan 2016",
+    "filter": "Sprint Filter drop-in replacement element",
+    "hardware": "Factory Pro velocity stacks in both runs; stock fuelling and exhaust",
+    "before": 102.6,
+    "after": 102.68,
+    "unit": "hp",
+    "dyno": "MotoGP Werks",
+    "derived": "the page prints the Sprint peak (102.68 hp) and that it is higher than stock by 0.08 hp; before = 102.68 - 0.08",
+    "read_1": "Sprint peak 102.68 hp and 43.64 lb-ft, higher than stock only by 0.08 hp and 0.87 lb-ft; stock peak not printed",
+    "read_2_blind": "The peak numbers of 102.68 hp and 43.64 lb-ft were both slightly higher than the stock numbers, but only by 0.08 hp and 0.87 lb-ft; stock absolute not printed",
+    "ratio": 1.0008
+   },
+   {
+    "label": "Suzuki GSX-S750, K&N",
+    "bike": "Suzuki GSX-S750",
+    "url": "https://www.fastbikesmag.com/?p=50653",
+    "source": "Fast Bikes (undated)",
+    "filter": "K&N replacement element",
+    "hardware": "stock bike in both runs",
+    "before": 104.3,
+    "after": 105.5,
+    "unit": "bhp",
+    "dyno": "Dynotech Ecosse",
+    "derived": "the page prints the stock peak (104.3) and the K&N gain (1.2 bhp); after = 104.3 + 1.2",
+    "read_1": "stock 104.3 bhp; K&N an extra 1.2 bhp; MWR with trumpets cut 107.3 bhp",
+    "read_2_blind": "stock 104.3 horsies; K&N an extra 1.2 bhp became visible; MWR + airbox changes 107.3bhp",
+    "ratio": 1.0115
+   }
+  ],
+  "not_used": [
+   {
+    "label": "Suzuki GSX-R600 2014 (Akrapovic, Bazzaz), K&N Hi-Flow / Race-Spec",
+    "url": "https://www.rideapart.com/reviews/247456/dyno-tuning-the-suzuki-gsx-r-project-bike/",
+    "reason": "a self-learning Bazzaz auto-tune module was fitted in these runs, so the fuelling may have changed with the filter (read twice); 109.88 -> 111.36 / 110.96 HP"
+   },
+   {
+    "label": "Yamaha YZ450F, Twin Air Power Flow kit",
+    "url": "https://motocrossactionmag.com/mxas-crazy-trick-to-get-our-2021-yamaha-yz450f-over-60-horsepower",
+    "reason": "a filter, cage and mounting-plate kit, not an element; the stock peak is a general figure and the page's two gain figures disagree (+1.35 hp at peak vs 58.56 -> 59.72) (read twice)"
+   },
+   {
+    "label": "Yamaha V-Ixion, Ferrox",
+    "url": "https://otomotifnet.gridoto.com/read/231043464/tes-filter-udara-ferrox-menambah-tenaga",
+    "reason": "fuel raised three steps with the filter (single read)"
+   },
+   {
+    "label": "Suzuki Satria F150, custom filter",
+    "url": "https://otomotifnet.gridoto.com/read/231115181/tes-filter-udara-custom-suzuki-satria-f150-mirip-kendi-maksimalkan-suplai-udara",
+    "reason": "carburettor, jetting, coil and compression changed too (single read)"
+   },
+   {
+    "label": "Bajaj Pulsar 200 2009, Protec filter",
+    "url": "https://otomotifnet.gridoto.com/read/231043469/tes-upgrade-performa-bajaj-pulsar-dengan-5-part-plug-and-ride?page=all",
+    "reason": "main jet changed with the filter (single read)"
+   },
+   {
+    "label": "Suzuki GSX-S750, MWR filter",
+    "url": "https://www.fastbikesmag.com/?p=50653",
+    "reason": "intake trumpets cut down with the filter (read twice)"
+   },
+   {
+    "label": "Yamaha MT-07 Tracer, DNA filter and lid",
+    "url": "https://bikereview.com.au/dna-airfilter-added-lt-mt-07-tracer-dynod/",
+    "reason": "airbox lid changed too; only gains printed (single read)"
+   },
+   {
+    "label": "Ducati Hypermotard 698, DNA filter",
+    "url": "https://www.1000ps.com/en-gb/amp/articledetail/3012028",
+    "reason": "peak figures in charts only (single read)"
+   },
+   {
+    "label": "Harley-Davidson Street 750, Screamin' Eagle air cleaner",
+    "url": "https://www.motorcycle.com/products/mo-tested-screamin-eagle-nightstick-muffler-performance-air-cleaner-kit-h-d-street-750",
+    "reason": "tested as a package with a muffler and an ECM recalibration (single read)"
+   },
+   {
+    "label": "Harley-Davidson Milwaukee-Eight, DK Outlaw air cleaners",
+    "url": "https://www.dkcustomproducts.com/acl/milwaukee-eight-dyno-charts-other-interesting-info.htm",
+    "reason": "tune changed with the air cleaner; figures in charts only (single read)"
+   },
+   {
+    "label": "Harley-Davidson Street Glide, K&N Street Metal intake",
+    "url": "https://www.knfilters.com/blog/2008-2015-harley-twin-cam-gets-more-power-with-a-kn-street-metal-intake/",
+    "reason": "maker blog, gain only, no baseline run described (single read)"
+   },
+   {
+    "label": "Kawasaki Ninja 400, MWR filters",
+    "url": "https://roadracingworld.com/?p=11641",
+    "reason": "similar machines with mapping changes, no figures (single read)"
    }
   ]
  }

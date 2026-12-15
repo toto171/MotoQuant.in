@@ -6,7 +6,8 @@ shift time, grip, geometry), and do the values have a source? Part 1 covers the
 map of how mods are modelled, a run of every part on every bike it fits, and
 the fixes that needed no new number (sections 1-3). Part 2 (section 4) sets
 thirteen Akrapovič exhausts from Akrapovič's own dyno tables. Part 3
-(section 5) gives every engine-map device the measured gain of a map; shift,
+(sections 5 and 6) gives every engine-map device and every drop-in air filter
+the measured gain of its class; shift,
 launch and traction evidence follows in a later change.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
@@ -33,7 +34,7 @@ committed baseline.
   aspirated parts first, then boost; cheapest first; then id).
 * `recommendations.SYNERGIES` (for example "exhaust + ECU x1.10") is shown to
   users as a combined-effect label but never applied to a time. It has no
-  source (see section 6).
+  source (see section 7).
 
 ## 2. Every part on every bike
 
@@ -210,7 +211,7 @@ rules.
 * AKR-SO-AEROX (Aerox 155), AKR-RE650-SLP (Royal Enfield 650 twins),
   AKR-CB350-FULL (CB350 H'ness): no Akrapovič product found for these bikes;
   searches return other brands and unbranded copies sold as "Akrapovic". The
-  CB350 row is the one giving +18 % in section 6.
+  CB350 row is the one giving +18 % in section 7.
 * AK-TIGER1200-FS-TI: a Racing full system for the 2022-on Tiger 1200, which
   Akrapovič does not list; its only product for that bike is a slip-on
   (S-T12SO6-HJA, +0.3 %, -1.4 kg, read twice).
@@ -312,16 +313,89 @@ fixes an unpatched copy, a fresh seed carries the same values). Data:
 `scripts/patch_2026_12_15_map_devices.py`; the seed applies the same values
 from `motoquant/database/seed_catalogs/map_devices.py`.
 
-## 6. Not changed: values with no source (part 3 and later)
+## 6. Part 3: drop-in air filters from back-to-back dyno tests
 
-* **Power figures of every exhaust, air filter, jet kit and two-stroke
-  part.** Fixed-hp universal parts give implausible percentage gains on small
-  bikes: universal air filters up to +16 %; Daytona full system for SE Asia
-  150s +11-28 %; Akrapovič CB350 +18 %; two-stroke chambers +11-36 %.
-  Litre-bike exhausts sit at 3-7 %. Part 2 (section 4) sourced the thirteen
-  bike-specific Akrapovič exhausts that have a published table, and section 5
-  the engine-map devices as a class; every other exhaust, intake and
-  two-stroke power figure is still unsourced. The rev limits the Woolich
+The 19 replacement filter elements (the ones that go in the stock airbox,
+specification type `drop_in` or `reusable_cotton`: K&N, BMC, DNA, Sprint,
+Green, Pipercross, Malossi) carried a fixed +0.5 to +3.8 hp. Run on every
+bike they fit (1,889 part-bike pairs):
+
+| Bike peak power | Pairs | Gain before, median (max) | ET gain before, median (max) | ET gain now, median (max) |
+|---|---|---|---|---|
+| under 30 hp | 498 | +6.1 % (+15.8 %) | 0.40 s (1.30 s) | 0.10 s (0.14 s) |
+| 30-60 hp | 371 | +2.8 % (+5.0 %) | 0.13 s (0.30 s) | 0.08 s (0.10 s) |
+| 60-120 hp | 476 | +1.1 % (+2.5 %) | 0.04 s (0.15 s) | 0.05 s (0.10 s) |
+| 120-170 hp | 304 | +0.7 % (+2.4 %) | 0.02 s (0.05 s) | 0.03 s (0.07 s) |
+| over 170 hp | 240 | +0.5 % (+2.1 %) | 0.01 s (0.03 s) | 0.02 s (0.03 s) |
+
+**Evidence.** Published tests that run the same bike on the same dyno with the
+stock element and then the aftermarket one, nothing else changed (exhaust,
+map, fuel, jetting, intake parts), with both peaks printed, or one peak and
+the peak difference:
+
+| Test | Filter | Before | After | Ratio |
+|---|---|---|---|---|
+| Suzuki GSX-R600 2014 (RideApart, K&N's dyno) | K&N Hi-Flow | 102.45 hp | 105.3 hp | 1.028 |
+| the same bike, same day | K&N Race-Spec | 102.45 hp | 105.45 hp | 1.029 |
+| Yamaha R15, Pro Speed exhaust in both runs (OTOMOTIF 2018) | Ferrox | 16.83 PS | 16.76 PS | 0.996 |
+| TVS Ronin (Autofun 2023) | Ferrox | 19.99 hp | 20.93 hp | 1.047 |
+| Honda Stylo 160 (Autofun 2024) | Ferrox | 12.31 hp | 12.54 hp | 1.019 |
+| Yamaha YZF-R6, velocity stacks in both runs (Motorcycle.com 2016) | Sprint Filter | 102.68 - 0.08 hp | 102.68 hp | 1.001 |
+| Suzuki GSX-S750 (Fast Bikes) | K&N | 104.3 bhp | 104.3 + 1.2 bhp | 1.012 |
+
+The two GSX-R600 runs are one bike on one day on the filter maker's dyno, so
+they count once (mean 1.029). Over the six bikes the median is **1.015**,
+range 0.996 to 1.047. Every test but the GSX-R600's is a magazine's on a
+tuning shop's dyno; without the filter maker's dyno the median is 1.012. Each test was read twice, the second time by a reader that
+had only the url; both reads agree on every figure
+(`scripts/mod_evidence_2026_12.json`, "drop_in_filters").
+
+Left out, with the reason in the evidence file: the same GSX-R600 with an
+Akrapovič and a self-learning Bazzaz auto-tune (the fuelling may have changed
+with the filter); a YZ450F filter-and-cage kit whose page gives two
+different gains; four tests where fuel, jetting, trumpets or the carburettor
+changed with the filter; and six pages that print only charts or gains, test
+a package, or test other bikes.
+
+**Change.** Every drop-in element now carries 1.015 as its peak-power factor
+(and the same factor on the display-only torque). The 0.15 to 0.35 kg that
+ten rows take off is kept, unsourced. Pods, cones, the BMC "race kit", full
+intakes and the two-stroke reed valves that share the slot keep their values:
+no isolated test of one was found. Through the simulator every pair now gains
+exactly +1.5 %; a drop-in takes at most 0.14 s off a quarter mile (1.30 s
+before). Bikes over 60 hp gain a little more than before, small bikes much
+less.
+
+**Limits.** Six bikes and a spread from -0.4 % to +4.7 %, so the factor is
+good to about a per cent. The median is a class figure: a product tested on
+one bike (K&N elements, Sprint's P08) gets the same factor on every bike it
+fits.
+
+Guard: `tests/test_drop_in_filters.py` (the tests in the module are the
+evidence file's and both reads print their figures; the factor is their
+median over bikes, not over tests; every drop-in row carries it and no fixed
+hp figure, keeps its mass change, and pods, cones, intakes and reeds are
+untouched; through the simulator the factor holds on bikes from under 20 hp
+to over 150 hp; the patch is idempotent and fixes an unpatched copy; a fresh
+seed carries the same values). Data:
+`scripts/patch_2026_12_15_drop_in_filters.py`; the seed applies the same
+values from `motoquant/database/seed_catalogs/drop_in_filters.py`, and both
+classes share `class_gain.py`.
+
+## 7. Not changed: values with no source (part 3 and later)
+
+* **Power figures of every exhaust, pod or cone filter, full intake, jet kit
+  and two-stroke part.** Fixed-hp universal parts give implausible percentage
+  gains on small bikes: Daytona full system for SE Asia 150s +11-28 %;
+  Akrapovič CB350 +18 %; two-stroke chambers +11-36 %. Litre-bike exhausts
+  sit at 3-7 %. Part 2 (section 4) sourced the thirteen bike-specific
+  Akrapovič exhausts that have a published table, sections 5 and 6 the
+  engine-map devices and drop-in filters as classes; every other exhaust,
+  intake and two-stroke power figure is still unsourced. That includes the
+  BMC Race Air Filter (a "race kit" the row does not describe), the K&N,
+  BMC, DNA, Sprint and KOSO pods and cones, the ProRam Hayabusa intake, the
+  S&S Stealth air cleaner and the two-stroke reed valves, and the 0.15 to
+  0.45 kg the filter rows take off. The rev limits the Woolich
   flashes set are unsourced too. Seven of Akrapovič's eight
   slip-on tables came in far below the catalog's +4-7 %, which suggests
   other slip-on rows are high too, but no other maker's table was read.
@@ -340,7 +414,7 @@ from `motoquant/database/seed_catalogs/map_devices.py`.
   "Wet System 20-Shot Commuter Kit", Schnitz "NX 50-Shot Indian Market Kit",
   the steering dampers' "launch_assist" feature list.
 
-## 7. Stock-side leads seen on the way (other lanes)
+## 8. Stock-side leads seen on the way (other lanes)
 
 * Benda LFC 700: stock 15.03 s, 13.21 s with any front sprocket fitted (the
   stock gearing looks wrong).
