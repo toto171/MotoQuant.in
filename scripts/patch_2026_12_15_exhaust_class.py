@@ -7,8 +7,10 @@ fixed +1.2 to +13 hp. Two classes now carry the median of published
 back-to-back exhaust dyno tests on bikes of their size, as a whole-curve
 factor:
 
-* the 23 exhausts (any type) whose fitting bikes are all at or under 50.4 hp:
-  +5.3 % (8 bikes, +1.2 to +11.4 %);
+* the exhausts (any type) whose fitting bikes are all at or under 50.4 hp:
+  +5.3 % (8 bikes, +1.2 to +11.4 %); 23 rows, and a 24th once
+  patch_2026_12_15_stroke_fitment.py stops four-stroke parts fitting
+  two-strokes;
 * the 30 slip-ons whose fitting bikes are all at or over 80 hp: +0.7 %
   (7 bikes, -2.0 to +2.6 %).
 

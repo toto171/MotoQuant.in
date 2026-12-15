@@ -264,7 +264,7 @@ class TestShippedRows:
     @pytest.mark.parametrize(
         ("part_numbers", "gain", "phrase", "n"),
         [
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 23),
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 24),
             (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 30),
         ],
     )

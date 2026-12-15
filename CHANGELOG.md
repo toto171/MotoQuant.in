@@ -10,6 +10,21 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Four-stroke parts no longer fit two-stroke bikes (2026-12-15)
+- Twelve parts built for four-stroke engines (eight exhausts, an ECU flash
+  kit, an injector piggyback, a turbo kit and a supercharger kit) had no
+  stroke rule in their family fitment, so they reached two-strokes in the
+  same displacement window (45 part-bike pairs, such as a 150-250 cc commuter
+  slip-on on an NSR250R or a turbo kit on a Kawasaki H2 Mach IV). Each now
+  carries `stroke_type: 4`; only two-strokes drop out
+  (`seed_catalogs/stroke_fitment.py`,
+  `scripts/patch_2026_12_15_stroke_fitment.py`, also applied by the seed).
+  A guard test keeps every exhaust, engine-map and turbo / supercharger row
+  off two-strokes unless it is a two-stroke part. Austin's "Racing 250cc
+  Slip-On" then fits only bikes up to 50 hp and takes the small-bike exhaust
+  factor. Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 8.
+
 ### Added — The accuracy output reports the headline by source (2026-12-15)
 - `scripts/accuracy_tracker.py` reports each publisher family's tests
   (`sweep_lib.source_family`) with their error and bias, and the headline

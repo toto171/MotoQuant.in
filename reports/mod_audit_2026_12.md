@@ -8,7 +8,8 @@ the fixes that needed no new number (sections 1-3). Part 2 (section 4) sets
 thirteen Akrapovič exhausts from Akrapovič's own dyno tables. Part 3
 (sections 5 to 7) gives every engine-map device, every drop-in air filter,
 every exhaust for bikes up to 50 hp and every slip-on for bikes from 80 hp the
-measured gain of its class; shift,
+measured gain of its class, and section 8 stops four-stroke parts fitting
+two-stroke bikes; shift,
 launch and traction evidence follows in a later change.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
@@ -35,7 +36,7 @@ committed baseline.
   aspirated parts first, then boost; cheapest first; then id).
 * `recommendations.SYNERGIES` (for example "exhaust + ECU x1.10") is shown to
   users as a combined-effect label but never applied to a time. It has no
-  source (see section 8).
+  source (see section 9).
 
 ## 2. Every part on every bike
 
@@ -468,7 +469,9 @@ fit a 51 hp KTM 450 Rally or a 70 hp bike) and keep their values. So do the 37 f
 of a full system on a big bike were found (Akrapovič's 2025 Hayabusa table,
 +4.3 %, and the ZX-4RR above), too few for a class. Four of the small rows,
 and four of the untested ones, also fit two-stroke bikes, which a four-stroke
-exhaust cannot; that is a fitment fault, taken up separately.
+exhaust cannot; section 8 removes those fits, after which one of the
+untested rows (Austin's "Racing 250cc Slip-On") fits only bikes up to 50 hp
+and joins the small class (24 rows; 15 left in the gap).
 
 **Limits.** The small class spans 1.2 % to 11.4 % over eight bikes, so its
 factor is good to a few per cent; the slip-on class rests on one maker's
@@ -489,7 +492,62 @@ unpatched copy; a fresh seed carries the same values). Data:
 `scripts/patch_2026_12_15_exhaust_class.py`; the seed applies the same values
 from `motoquant/database/seed_catalogs/exhaust_class.py`.
 
-## 8. Not changed: values with no source (part 3 and later)
+## 8. Fitment: four-stroke parts on two-stroke bikes
+
+Family fitment rules match on maker, engine layout, displacement and
+category. Twelve parts made for four-stroke engines had no stroke rule, so
+they also reached the catalog's two-strokes in the same window (45
+part-bike pairs): Red Baron's "Shorty Slip-On Indian 150-250" on an NSR250R
+and a TZR250, Daytona's full system for SE Asian 150s on the Yamaha RX100,
+RX135 and RXZ, the Race Dynamics ECU flash kit on an RD350 and an NS400R,
+EJK's injector piggyback on seven carburetted two-strokes, and the HKS turbo
+and Kraftwerks supercharger kits on the GT750 and the H2 Mach IV. None of
+these can be fitted:
+
+* a two-stroke's exhaust is an expansion chamber tuned to its port timing.
+  The catalog sells chambers and their silencers as their own rows, with a
+  two-stroke rule; the eight exhausts here are headers, link pipes or
+  silencers made for four-stroke bikes (FMF's Powercore IV is its
+  four-stroke line, SuperTrapp's universal slip-on is a four-stroke road
+  silencer);
+* a flash or an injector piggyback needs an injection ECU, and every
+  two-stroke these two reached is carburetted;
+* the two forced-induction kits are made for four-stroke sport bikes.
+
+**Change.** Each of the twelve rows (`seed_catalogs/stroke_fitment.py`)
+carries `stroke_type: 4` in its family match. Every four-stroke bike it
+fitted still fits; only two-strokes drop out (`parts/compatibility.py` reads
+a bike with no stroke field as a four-stroke). Nitrous kits keep reaching
+two-strokes: nitrous is run on them. After the change no exhaust, engine-map
+or turbo / supercharger row fits a two-stroke without a two-stroke rule, and
+the guard test keeps it that way for new rows. One exhaust, Austin's "Racing
+250cc Slip-On", lost eight two-strokes of up to 70 hp and now fits only bikes
+up to 50 hp, so it takes the small-bike exhaust factor of section 7 (+5.3 %, in
+place of +2.0 hp).
+
+**Flagged, not changed.** Other fits look wrong but need each product's
+fitment list as a source, which this change does not have:
+
+* bike-named rows from the Indian retailer catalog fit every bike of the
+  same maker and displacement: the SC-Project R1 system fits the FZ1 Fazer,
+  the Remus R1250GS slip-on fits the R 1250 RT, the HP Corse M1000RR slip-on
+  fits the 2015-2018 S 1000 RR, the HP4 Race and the M 1000 XR, the
+  Interceptor 650 slip-on fits the Shotgun 650 and Bear 650, and the NS200
+  full system fits the 2007 Pulsar 200;
+* the other way, Soupy's ZX-14 / ZZR1400 lowering links do not fit the
+  catalog's ZZR1400;
+* the catalog has no carburettor / injection field (every
+  `engine_params.induction_type` is empty), so engine-map devices still fit
+  carburetted four-strokes.
+
+Guard: `tests/test_stroke_fitment.py` (every listed row carries the rule,
+fits no two-stroke and lost only two-strokes; no exhaust, engine-map or
+turbo / supercharger row reaches a two-stroke without a two-stroke rule; the
+Austin slip-on carries the small-bike factor; the patch is idempotent and
+fixes an unpatched copy; a fresh seed carries the same rule). Data:
+`scripts/patch_2026_12_15_stroke_fitment.py`.
+
+## 9. Not changed: values with no source (part 3 and later)
 
 * **Power figures of full systems for big bikes, of exhausts that fit bikes
   between 50 and 80 hp, and of every pod or cone filter, full intake, jet
@@ -497,7 +555,7 @@ from `motoquant/database/seed_catalogs/exhaust_class.py`.
   full systems sit at 3-7 %. Part 2 (section 4) sourced the thirteen
   bike-specific Akrapovič exhausts that have a published table, sections 5
   to 7 the engine-map devices, drop-in filters, small-bike exhausts and
-  big-bike slip-ons as classes; the 37 big-bike full systems, the 16
+  big-bike slip-ons as classes; the 37 big-bike full systems, the 15
   exhausts that fit a bike between 50.4 and 80 hp, and every intake and
   two-stroke power figure are still unsourced. That includes the
   BMC Race Air Filter (a "race kit" the row does not describe), the K&N,
@@ -522,7 +580,7 @@ from `motoquant/database/seed_catalogs/exhaust_class.py`.
   "Wet System 20-Shot Commuter Kit", Schnitz "NX 50-Shot Indian Market Kit",
   the steering dampers' "launch_assist" feature list.
 
-## 9. Stock-side leads seen on the way (other lanes)
+## 10. Stock-side leads seen on the way (other lanes)
 
 * Benda LFC 700: stock 15.03 s, 13.21 s with any front sprocket fitted (the
   stock gearing looks wrong).
