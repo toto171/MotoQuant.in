@@ -270,8 +270,9 @@ class TestShippedRows:
             # section 29 removed FMF's Benelli 502C slip-on
             (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 21),
             # 28 since section 29 removed the Toce Rocket 3 and Cobra Scout
-            # slip-ons
-            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 28),
+            # slip-ons; 33 since five rows catalogued as full systems are
+            # their makers' slip-ons (section 30)
+            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 33),
         ],
     )
     def test_every_class_row_carries_its_gain(
@@ -305,8 +306,9 @@ class TestShippedRows:
             and r["part_number"] not in SMALL_EXHAUSTS | LARGE_SLIP_ONS
             and r["part_number"] not in MAKER_DYNO
         ]
-        # 44 since section 29 removed seven full systems from this group
-        assert len(others) >= 40
+        # 44 since section 29 removed seven full systems from this group; 39
+        # since five joined the big slip-on class as slip-ons (section 30)
+        assert len(others) >= 35
         for r in others:
             specs = json.loads(r["specifications"] or "{}")
             assert "exhaust dyno tests" not in specs.get("power_source", ""), r["id"]
@@ -328,8 +330,10 @@ class TestShippedRows:
         # to Akrapovic's slip-on and carries its table (section 28); 13 since
         # section 29 removed the V-Strom 650, Versys 1000, F 850 GS and
         # Rocket 3 systems, and 11 fixed since it removed the two VMAX
-        # systems and V&H's FTR 1200 2-into-1
-        assert len(fixed) >= 11 and len(by_layout) == 13
+        # systems and V&H's FTR 1200 2-into-1; 11 and 7 since section 30
+        # found six of them to be slip-ons (Norden 901, Rebel 1100; KTM 1290
+        # Super Adventure, R 1200 GS, V85 TT, Chief)
+        assert len(fixed) >= 7 and len(by_layout) == 11
         assert len(fixed) + len(by_layout) == len(fulls)
 
 

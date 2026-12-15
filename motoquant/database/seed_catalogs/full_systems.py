@@ -31,9 +31,9 @@ A full system whose fitting bikes are all inline fours from 94 hp carries the
 four-cylinder median (``FULL_I4_SYSTEMS``); one whose bikes are all parallel
 twins or inline triples from 68 hp carries the twin / triple median
 (``TWIN_TRIPLE_FULL_SYSTEMS``). V-twins, V-fours and boxers were not tested
-and keep their values, as do rows for the Yamaha VMAX and the BMW boxers,
-which the catalog codes as inline (``LAYOUT_CODED_WRONG``). Each table was
-read twice, the second time by a reader that had only the url
+and keep their values, as would a row for a bike the catalog codes with the
+wrong layout (``LAYOUT_CODED_WRONG``, empty since sections 29 and 30). Each
+table was read twice, the second time by a reader that had only the url
 (``scripts/mod_evidence_2026_12.json``, "full_systems"). A mass change a row
 carries is kept.
 
@@ -457,13 +457,11 @@ def is_litre_superbike(bike: dict) -> bool:
     )
 
 
-# Rows whose bikes the catalog codes with the wrong layout: the BMW R-series GS
-# is a boxer twin. None of those layouts was tested. (The two VMAX 1700 rows,
-# a V4 coded I4, and the V-Strom 650 row, a V-twin coded I2, were removed in
-# section 29: no such products.)
-LAYOUT_CODED_WRONG: dict[str, str] = {
-    "REM-R1200GS-FS": "BMW R 1200 GS: a boxer twin (catalog: I2)",
-}
+# Full systems whose bikes the catalog codes with the wrong layout. None is
+# left: the two VMAX 1700 rows (a V4 coded I4) and the V-Strom 650 row (a
+# V-twin coded I2) were removed in section 29 (no such products), and the
+# R 1200 GS row (a boxer coded I2) is Remus's slip-on since section 30.
+LAYOUT_CODED_WRONG: dict[str, str] = {}
 
 # Full systems (exclusive slot 'exhaust', no maker table) whose fitting bikes
 # are all inline fours of at least FULL_I4_MIN_HP, and not all litre
@@ -505,10 +503,9 @@ LITRE_SUPERBIKE_FULL_SYSTEMS: frozenset[str] = frozenset(
 
 # ... and those whose fitting bikes are all parallel twins or inline triples
 # of at least TWIN_TRIPLE_FULL_MIN_HP.
+# (The Norden 901 and Rebel 1100 rows are slip-ons since section 30.)
 TWIN_TRIPLE_FULL_SYSTEMS: frozenset[str] = frozenset(
     {
-        "SCP-CRM-NORDEN-FS",
-        "VH-REBEL1100-HO",
         "ARROW-71001VAN",
         "LV-VER650-FS",
     }

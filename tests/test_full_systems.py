@@ -286,8 +286,10 @@ class TestShippedRows:
             (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 9),
             # 6 since the Tiger 1200 row became Akrapovic's slip-on, which
             # carries its own table (seed_catalogs/exhaust_identity.py); 4
-            # since the F 850 GS and Rocket 3 rows were removed (section 29)
-            (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 4),
+            # since the F 850 GS and Rocket 3 rows were removed (section 29);
+            # 2 since the Norden 901 and Rebel 1100 rows are slip-ons
+            # (section 30)
+            (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 2),
             (
                 LITRE_SUPERBIKE_FULL_SYSTEMS,
                 LITRE_SUPERBIKE_FULL_GAIN,
