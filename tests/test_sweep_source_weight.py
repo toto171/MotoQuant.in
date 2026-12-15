@@ -155,6 +155,19 @@ EPOCH_REWEIGHTED = {
     "MotoStatz 2022 (Dragy, Z650 platform, 105 mph trap)": (1.0, 0.5),
     "MotorBikeCatalog (estimated 1991 MC21)": (0.5, 0.1),
     "MotorBikeCatalog 1998 (estimated)": (0.5, 0.1),
+    # 2026-12-15: Cycle World citations found neither in print nor in a
+    # readable web copy are 'unverified' (0.5), and the 2024 ZX-6R copy of a
+    # 2019 MotoStatz test is a platform substitution
+    # (reports/unverified_citations_2026_12.md).
+    **{
+        f"Cycle World {y}; unverified: not in Cycle World's print archive "
+        "and no readable web copy": (0.7, 0.5)
+        for y in (2018, 2019, 2020, 2021, 2022)
+    },
+    "Cycle World 2021 (timing-strip); unverified: not in Cycle World's print "
+    "archive and no readable web copy": (1.0, 0.5),
+    "MotoStatz (Dragy, stock 636 test with 2021 photos, not a 2024 bike; "
+    "platform: same engine)": (1.0, 0.5),
 }
 
 
