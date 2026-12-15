@@ -2724,3 +2724,58 @@ Re-pinned:
 - value_sources: 477 rows writing a value, 286 marked, 42 for power.
 
 This closes the two-stroke chamber rows of section 33. No stock time moves.
+
+## 38. Removed: the KOSO "SE Asia 150" cone filter
+
+KOSO-CONE-SEA was the last pod or cone filter in the catalog. Its row read
+"Cone Intake Filter SE Asia 150", +0.8 hp, unsourced. Its fit rule was
+"428 chain, up to 165 cc", which takes in 58 catalog bikes:
+- Indian commuters from the 97 cc Hero Splendor Plus up;
+- the 125 cc Europeans;
+- the Yamaha R15 and MT-15 family;
+- the Southeast Asian 150s;
+- the RX100 and RX135 two-strokes.
+
+Most of these bikes are fuel-injected. On its stored config, each gained
+0.26 to 0.87 s over the quarter mile, median 0.39 s. That is the largest
+unsourced gain left on the small bikes: Splendor Plus 0.87 s, Pulsar 150
+0.43 s, Y15ZR 0.35 s, R15 V4 0.29 s.
+
+What KOSO sells:
+- I found two kinds of KOSO filter, and neither is a cone for these bikes:
+  - KOSO Europe's "Racing Air-System 35 mm" (KO-E003G2335B), a 90° pod that
+    maxiscoot lists for Dell'Orto 12-21 mm, Gurtner 12-16 mm, TK 12-16 mm and
+    Mikuni VM20 carbs on "most scooter models";
+  - KOSO North America's racing air filters and covers for the Honda Grom
+    and Monkey.
+- The July 2026 scrape found KOSO racing filters only for scooters of the
+  Cygnus, BWS and NMAX class, and called the part number synthetic.
+- A fresh reader, given only the maker, the product type and the bikes,
+  found no KOSO page or dealer page naming any 125-165 cc motorcycle for a
+  KOSO pod or cone. KOSO's Taiwan site did not load for either of us.
+
+The coordinator's universal-part rule (section 36) decides this row. A
+universal part stays only where the bike's induction can take it at a
+sensible size. KOSO's universal pod is sized for small scooter carbs, and
+none of the 58 bikes runs one; most have a throttle body and an airbox
+carrying the intake sensors. KOSO's Grom filter fits the catalog's Grom
+MSX125, which this row never fit (it runs a 420 chain), so it is no rename.
+The row is removed as a phantom (`phantom_parts.py`, tombstoned in
+`seed.py`). The evidence is in `scripts/mod_evidence_2026_12.json` under
+"phantom_parts".
+
+What the removal means:
+- No pod or cone filter row is left. The intake options on these bikes are
+  now the drop-in filters, whose class gain of ×1.015 is measured (section 7).
+- Three bikes now match 18 parts rather than 19: the Splendor Plus, GSX-S125
+  and Svartpilen 125. `test_minimum_parts_per_bike` drops its floor to 18.
+  The same thing happened in July, when phantom fitments were removed from
+  the small commuters.
+
+Re-pinned:
+- parts 509 (`MIN_CATALOG_PARTS`, the fresh-seed floor, the site and docs);
+- air-filter rows outside the drop-in class at least 6;
+- value_sources: 476 rows writing a value, 285 marked, 41 for power.
+
+The July scrape never priced the row, so its reprice lists do not change.
+No stock time moves.

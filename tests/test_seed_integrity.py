@@ -70,7 +70,8 @@ NESTED_CONSTRAINT_KEYS = {
 # 511 -> 509 the same day: two two-stroke carburettor rows (section 36).
 # 509 -> 510 the same day: the Arrow 250 chamber row split into Tyga's three
 # sets, the Tyga NS400R row removed (section 37).
-MIN_CATALOG_PARTS = 510
+# 510 -> 509 the same day: the KOSO cone filter row (section 38).
+MIN_CATALOG_PARTS = 509
 
 
 @pytest.fixture(scope="module")

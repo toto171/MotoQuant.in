@@ -86,6 +86,16 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Write-up: `reports/clutch_basket_inertia_2026_12.md`, which also covers the
   inertia defaults against the few published values and the leads.
 
+### Fixed — the KOSO "SE Asia 150" cone filter row is removed (2026-12-15)
+- The row named a KOSO cone filter that KOSO does not sell. Its +0.8 hp was
+  unsourced, and it fit 58 bikes up to 165 cc, most of them injected, giving
+  each 0.26 to 0.87 s.
+- KOSO's one universal pod is a 35 mm scooter pod for 12-21 mm carbs. Under
+  the universal-part rule that is no fit for these bikes, so the row is
+  removed.
+- The parts count on the site and in the docs now says 509.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 38).
+
 ### Fixed — the last two-stroke chamber rows: Tyga's 250 sets, no NS400R chamber (2026-12-15)
 - The Arrow row named one chamber set for the RS250, RGV250 and NSR250.
   Arrow sells only silencers for them. Tyga's own shop sells a GP-style

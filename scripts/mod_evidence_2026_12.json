@@ -4814,6 +4814,19 @@
       "after": null
      }
     ]
+   },
+   "KOSO-CONE-SEA": {
+    "claimed": "KOSO 'Cone Intake Filter SE Asia 150' (seed.py; {\"engine.peak_power_hp\": 0.8}, type cone; fit rule chain_pitch 428 and up to 165 cc: 58 catalog bikes, most of them fuel-injected, from the Hero Splendor Plus to the Yamaha R15 and the RX135 two-stroke)",
+    "search_1": "the audit, 15 Dec 2026: KOSO's universal pod is the 'Racing Air-System 35mm PHVA/PHBN' (KOSO Europe, KO-E003G2335B, 35 mm, 90 degree), which maxiscoot.com lists for Dell'Orto PHBG 15-21 mm, PHVA/PHVB/PHBN 12-17.5 mm, Gurtner 12-16 mm, Mikuni VM20 and TK 12-16 mm carbs, 'most scooter models'. KOSO's other filters found are Grom / Monkey racing air filters and covers (KOSO North America; motosport.com lists three products with no bike). The 2026-07-13 scrape found KOSO racing filters only for Cygnus / BWS / NMAX-class scooters and called the part number synthetic. No KOSO cone or pod named for any 125-165 cc motorcycle.",
+    "search_2": "not found: a fresh reader given only the maker, the product type and the bikes (Y15ZR / Exciter, MT-15 / R15, RS150 / Winner, Raider / Satria, Pulsar 150, SP 160, Splendor), 15 Dec 2026, found no KOSO page or dealer page naming any of them for a KOSO pod, cone or racing filter; the only KOSO filters it found were the 35 mm scooter pod and the Grom filters. koso.com.tw did not load for it.",
+    "nearest_real": "KOSO Racing Air-System 35 mm (KO-E003G2335B), a universal scooter pod for 12-21 mm carbs. Under the coordinator's universal-part rule it stays only where a bike's induction can take it at a sensible size: most fitted bikes are injected, and none is a small-carb scooter. KOSO's Grom filter fits the catalog's Grom MSX125 (2022-2026), which the row does not fit (420 chain), so it is no rename.",
+    "quarter_mile_gain_s": {
+     "bikes": 58,
+     "min": 0.264,
+     "median": 0.387,
+     "max": 0.868,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {
