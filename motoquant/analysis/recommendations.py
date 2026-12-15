@@ -11,7 +11,8 @@ How it differs from ``roi.py``
                    DP to find the cheapest combination that maximises ET gain.
   ``this module`` — wraps the ROI engine with domain knowledge:
     1. **Compatibility rules**: detects conflicts (two exhausts) and
-       synergies (exhaust + ECU flash unlock more together than apart).
+       synergies (pairs meant to go together, such as a boost kit and a
+       fuel system).
     2. **Build profiles**: predefined filters for "street-legal", "drag-prep",
        "full-race" that restrict which categories are eligible.
     3. **Tiered builds**: auto-generates budget / mid-range / full builds
@@ -161,22 +162,14 @@ def _build_exclusive_groups() -> list[set[str]]:
 
 EXCLUSIVE_GROUPS: list[set[str]] = _build_exclusive_groups()
 
-# Synergy pairs: categories that gain more when combined.
-# The multiplier is applied to the *combined* delta_et prediction
-# in the tiered build output (informational, not used in DP).
+# Synergy pairs: categories meant to go together. Shown to the user as a
+# note with its multiplier ("Parts that work well together"); never applied
+# to a time. None of the multipliers below has a source (mod audit section
+# 10). No breathing pair is listed: published dyno packages of an exhaust,
+# a filter and an ECU map gain the product of what each part gains alone,
+# not more (reports/mod_audit_2026_12.md section 18;
+# tests/test_package_combination.py), and the app already multiplies them.
 SYNERGIES: list[tuple[str, str, float, str]] = [
-    (
-        "exhaust",
-        "ecu",
-        1.10,
-        "Full exhaust + ECU flash unlocks ~10% more power than either alone",
-    ),
-    (
-        "exhaust",
-        "air_filter",
-        1.05,
-        "Better breathing: exhaust + high-flow filter complement each other",
-    ),
     (
         "boost_kit",
         "fuel_system",

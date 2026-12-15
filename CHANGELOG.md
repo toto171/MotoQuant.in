@@ -10,6 +10,14 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Removed — Breathing "synergy" labels in the build recommender (2026-12-15)
+- The recommender no longer shows "Full exhaust + ECU flash unlocks ~10%
+  more power than either alone" (x1.10) or the exhaust + filter note
+  (x1.05). Neither had a source, and published dyno packages gain the
+  product of each part's own gain, not more. The labels never changed a
+  time (`reports/mod_audit_2026_12.md` section 18, guard
+  `tests/test_package_combination.py`).
+
 ### Changed — Litre-superbike full systems carry their measured gain with the map (2026-12-15)
 - Nine published packages of exhausts, filters and map devices (each read
   twice) gain the product of the catalog's class factors: median residual
