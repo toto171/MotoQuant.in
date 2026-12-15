@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.55, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_55.npz` | v2.55 training dataset (9,058 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.56, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_56.npz` | v2.56 training dataset (9,058 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -26,21 +26,37 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
 
-## v2.55 (December 15, 2026)
+## v2.56 (December 15, 2026)
 
 Regen trigger: the XSR155 takes the gearbox and the 11,000 rpm red zone of
 Yamaha's 2019 owner's manual (B1V-F8199-E0) in place of an unsourced box and
 a 10,500 rpm limiter remark (reports/entry_150_200_diagnosis_2026_12.md).
-One stock config moves; the pinned references do not. Same recipe as v2.54:
+One stock config moves; the pinned references do not. Same recipe as v2.55:
 537 bikes → 9,058 tasks, 9,058 valid rows; hidden 128,64, 600 epochs, 3
 restarts.
 
+| Metric (ET) | v2.55 | v2.56 |
+|---|---|---|
+| Holdout MAE | 50.8 ms (n=1,351) | 52.2 ms (n=1,351) |
+| Holdout RMSE | 81.4 ms | 82.4 ms |
+| Holdout R² | 0.9993 | 0.9993 |
+| Trap MAE | 0.82 km/h | 0.86 km/h |
+
+## v2.55 (December 15, 2026)
+
+Regen trigger: rev limits from 700 cc (reports/rev_limits_big_bikes_2026_12.md).
+Twenty bikes gain a printed red zone or measured limiter, three take a
+same-engine sibling's printed limit, and cruisers, tourers and muscle bikes
+from 1,200 cc without one derive x1.16 peak-power rpm (was x1.22 / x1.30).
+The pinned references do not move. Same recipe as v2.54: 537 bikes → 9,058
+tasks, 9,058 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
 | Metric (ET) | v2.54 | v2.55 |
 |---|---|---|
-| Holdout MAE | 49.0 ms (n=1,351) | 51.3 ms (n=1,351) |
-| Holdout RMSE | 77.6 ms | 83.7 ms |
+| Holdout MAE | 49.0 ms (n=1,351) | 50.8 ms (n=1,351) |
+| Holdout RMSE | 77.6 ms | 81.4 ms |
 | Holdout R² | 0.9994 | 0.9993 |
-| Trap MAE | 0.86 km/h | 0.88 km/h |
+| Trap MAE | 0.86 km/h | 0.82 km/h |
 
 ## v2.54 (December 15, 2026)
 

@@ -97,7 +97,7 @@ row conditions), sim minus test:
 
 | | Before | After |
 |---|---|---|
-| Headline | 0.2238 s, bias +0.0072 | **0.2235 s**, bias +0.0069 |
+| Headline (on top of the rev limits from 700 cc, PR 280) | 0.2232 s, bias +0.0084 | **0.2229 s**, bias +0.0081 |
 | Entry 150-200 | 0.390 s, bias +0.184 | **0.381 s**, bias +0.176 |
 | Within 0.10 s | 90 | 91 |
 

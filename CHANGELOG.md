@@ -18,13 +18,38 @@ wheel-dyno power change re-pins them again.
   red zone cannot both be right, so the maker's figure is used and GridOto's
   is kept in the entry's note. The 14/42 sprockets are still unverified.
 - XSR155 +0.136 s to +0.068 s; entry 150-200 0.390 to 0.381 s; headline
-  0.2238 to 0.2235 s (286 runs).
+  0.2232 to 0.2229 s (286 runs, on top of the rev limits from 700 cc).
 - `reports/entry_150_200_diagnosis_2026_12.md` sets out what the class's
   residual points at: power is not overstated (the XSR155 sims above its
   sibling's dyno), the gap sits in the first 100 m at matched speed on the
   high-revving 150s but not on the bigger bikes from the same sources (so
   not a timing offset), and the MT-15 V2's +1.0 s is an Indian row scored
   on an Indonesian test.
+
+### Fixed — rev limits from 700 cc, and the big-cruiser factor (2026-12-15)
+- Twenty bikes from 700 cc gain a printed red zone or a measured limiter in
+  `sourced_rev_limits.py`: Yamaha owner's manuals (MT-10, R1 2009 and 2015
+  with the R1M, FZ1, FJR1300, MT-01, Super Ténéré), Suzuki's GSX-S1000GT TFT
+  manual, and magazine figures for the ZX-10R 2011, S 1000 RR 2015, Panigale
+  V4 2018 (two sources), Streetfighter V4, Speed Triple 1050, Buell 1125R,
+  Indian Challenger, BMW R 18, Low Rider S 117 and the 2025 Scout Bobber and
+  101 Scout. The MT-09 SP, YZF-R9 and MT-09 Y-AMT take their same-engine
+  sibling's printed limit as a labelled same-platform entry, checked by a
+  new guard test.
+- Road and sport bikes from 700 cc sit at a median x1.09 of their rated
+  peak-power rpm against the importer's x1.10, so that factor stays.
+  Cruisers, tourers and muscle bikes from 1,200 cc sit at x1.16 where the
+  importer used x1.22 (1,200-1,400 cc) and x1.30 (from 1,400 cc); they now
+  use `BIG_CRUISER_REDLINE_FACTOR` 1.16, checked on 125 held-out bikes. The
+  median check in `tests/test_sourced_rev_limits.py` now covers both.
+- Headline 0.2238 s -> 0.2232 s over 286 runs (bias +0.0072 -> +0.0084 s);
+  cruisers from 1,300 cc 0.221 -> 0.183 s; touring 0.169 -> 0.177 s
+  (ALLOW_REGRESSION: the FJR1300's printed 9,000 rpm red zone slows a sim
+  that was already slow). Top-speed mean error 9.7 -> 9.6 km/h. Reference
+  times unchanged. Surrogate v2.55. See
+  `reports/rev_limits_big_bikes_2026_12.md`, which also records that 16
+  scored bikes' measured dyno curves end below their redline and hold torque
+  flat past it.
 
 ### Removed — fifteen two-stroke parts rows that name a product no maker sells (2026-12-15)
 - Every row of the two-stroke catalog was searched twice for a real product.

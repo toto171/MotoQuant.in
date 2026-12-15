@@ -1,0 +1,199 @@
+# Rev limits of bikes from 700 cc (December 2026)
+
+**Question (coordinator, 15 Dec 2026).** Under 700 cc the derived rev-limit
+rule ran 13-28 % high and was refitted per class on sourced limits (PR 274,
+`reports/rev_limits_small_bikes_2026_12.md`). The 890 cc triples at a blanket
+11,000 rpm (PR 275) suggested the same bias above 700 cc. Collect printed red
+zones and measured limiters for bikes from 700 cc by engine layout, compare
+them with what the importer derives, and recalibrate per layout only if the
+rule is biased and a held-out check supports it. Sourced values always win.
+The MT-09 SP and YZF-R9 may inherit their same-engine sibling's printed limit
+as a labelled fallback.
+
+**Answer.** For road and sport bikes from 700 cc the rule is not biased: the
+23 sourced bikes sit at a median of x1.091 peak-power rpm against the rule's
+x1.10, and no layout differs enough to justify a split. For cruisers and
+tourers from 1,200 cc it was: the rule used x1.22 (1,200-1,400 cc) and x1.30
+(from 1,400 cc), while the seven sourced bikes sit at x1.158. That factor is
+now 1.16. Twenty bikes gained a sourced limit and three a same-platform
+fallback. Over the same 286 runs the headline moves 0.2238 s -> 0.2232 s
+(bias +0.0072 -> +0.0084 s); cruisers from 1,300 cc go 0.221 -> 0.183 s and
+touring gets worse, 0.169 -> 0.177 s, because the FJR1300's printed red zone
+slows a simulation that was already slow. The three pinned reference times do
+not move.
+
+## 1. What the rule does
+
+`importer._build_engine_from_spec` sets `redline = peak_power_rpm x factor`
+unless `sourced_rev_limits.py` has an entry for the exact catalog bike. Before
+this change the four-stroke factors from 700 cc were:
+
+| Bikes | Factor before | Factor after |
+|---|---|---|
+| Road and sport, any layout | 1.10 | 1.10 (`LARGE_4T_REDLINE_FACTOR`) |
+| Cruiser, touring, muscle under 1,200 cc | 1.10 | 1.10 |
+| Cruiser, touring, muscle 1,200-1,400 cc | 1.22 | 1.16 (`BIG_CRUISER_REDLINE_FACTOR`) |
+| Cruiser, touring, muscle from 1,400 cc | 1.30 | 1.16 |
+
+The redline ends the synthetic torque curve, caps the simulated shift point
+and starts the soft limiter. A measured (wheel) dyno curve from the library is
+kept as measured whatever the redline (section 6).
+
+## 2. The sourced figures
+
+New entries (each with its URL and the quoted sentence in
+`sourced_rev_limits.py`). `oem_document` = the maker's owner's manual or TFT
+manual, `magazine` = a road test that states the figure, `two_sources` = two
+independent magazines agree. Each figure was read twice from its source, the
+second time with a question that did not name the figure.
+
+| Bike | Limit (rpm) | Kind | Source | x peak rpm |
+|---|---|---|---|---|
+| Yamaha MT-10 2016 | 11,800 | red zone | owner's manual B67-28199-E0 (E2 2017 the same) | 1.026 |
+| Yamaha YZF-R1 / R1M 2015 | 14,000 | red zone | owner's manual 2CR-28199-E0 | 1.037 |
+| Yamaha YZF-R1 2009 | 13,750 | red zone | owner's manual 14B-28199-20 | 1.100 |
+| Yamaha FZ1 Fazer 2006 | 12,000 | red zone | owner's manual 3C3-28199-E2 (FZ1-SX -22 the same) | 1.091 |
+| Yamaha FJR1300 2013 | 9,000 | red zone | owner's manual 2PD-28199-EH (2004 manual the same) | 1.125 |
+| Yamaha MT-01 2005 | 5,500 | red zone | owner's manual 5YU-28199-20 | 1.158 |
+| Yamaha Super Tenere XT1200Z 2014 | 7,750 | red zone | owner's manual 2BS-28199-E0 (2010 23P manual the same) | 1.069 |
+| Suzuki GSX-S1000GT 2022 | 11,750 | red zone | TFT manual 99011-48K00-01A | 1.068 |
+| Kawasaki Ninja ZX-10R 2011 | 13,500 | limiter | Cycle World 5/2011 | 1.038 |
+| BMW S 1000 RR 2015 | 14,200 | limiter | Ultimate Motorcycling 3/2015 | 1.052 |
+| Ducati Panigale V4 2018 | 14,500 | redline | Cycle News 2/2018 and motorcycle.com | 1.115 |
+| Ducati Streetfighter V4 2020 | 14,500 | redline (indicated) | motorcycle.com 2020 | 1.137 |
+| Triumph Speed Triple 1050 2005 | 10,000 | limiter | Cycle World 6/2005 | 1.099 |
+| Buell 1125R 2008 | 10,500 | redline | Cycle World 6/2008 | 1.071 |
+| Indian Challenger 2020 | 6,500 | redline | Rider 10/2019 (2022 Pursuit the same) | 1.182 |
+| BMW R 18 2020 | 5,500 | maximum engine speed | Cycle World 9/2020 | 1.158 |
+| Harley-Davidson Low Rider S 117 2022 | 5,500 | redline | Rider (Low Rider S vs Sport Chief) | 1.158 |
+| Indian Scout Bobber / 101 Scout 2025 | 8,500 | limiter | Rider 2025 first ride | 1.172 |
+
+Already sourced before this PR and counted in the medians: CP3 890 MT-09,
+XSR900, XSR900 GP, Tracer 9 GT (PR 275), VMAX 1700, Rocket 3 R, CB1100,
+ZX-12R, K1300S, ZRX1200R, GSF1250 Bandit, V-Rod, V-Rod Muscle, Scout 2015,
+Nightster, Sportster S.
+
+Held (in `HELD`, not applied):
+
+| Bike | Figure | Why held |
+|---|---|---|
+| Aprilia RSV4 1000 2009 | 12,900 limiter, 13,400 in 5th-6th (CW 12/2009) | gear-dependent, no single limit |
+| Aprilia RSV Mille 2001 | 10,500 (CW 4/2000) | 2000 bike, catalog is 2001 |
+| KTM 1190 RC8 R 2009 | 10,500 (CW 7/2012) | engine re-rated in 2011 |
+| Triumph Rocket 3 Storm R 2024 | 8,000 (Common Tread, "raised by 500 rpm") | contradicts Triumph's 2020 red line of 7,000 |
+| Indian Pursuit Dark Horse 2024 | 6,500 | figure is the 2022 Pursuit Limited's |
+
+Not used: the 1199 Panigale "would allow a redline of 11,500" (a design
+preview), the 890 Duke R "raised by 1,000 rpm" (relative only), BMW press kits
+(no maximum engine speed), other Suzuki TFT manuals (the RPM-set range is not
+tied to the red zone).
+
+## 3. Is the rule biased?
+
+One value per entry, same-platform fallbacks excluded.
+
+| Group | n | Median | Range | Rule |
+|---|---|---|---|---|
+| Road and sport from 700 cc | 23 | **1.091** | 1.026-1.267 | 1.10 |
+| inline fours | 13 | 1.091 | 1.026-1.267 | |
+| triples | 5 | 1.060 (by engine family 1.099) | 1.050-1.167 | |
+| V4 (Panigale, Streetfighter, VMAX) | 3 | 1.115 | 1.056-1.137 | |
+| twins | 3 | 1.071 | 1.069-1.158 | |
+| sport category | 10 | 1.070 | | |
+| other categories | 13 | 1.099 | | |
+| Cruiser, touring, muscle from 1,200 cc | 7 | **1.158** | 1.091-1.267 | 1.22 / 1.30 |
+| Cruiser, touring, muscle under 1,200 cc | 4 | 1.101 | 1.060-1.133 | 1.10 |
+
+The road median matches the rule. Three of the five triples are one CP3
+engine, all of them now sourced, so they say nothing about unsourced triples.
+The V4 and twin groups have three bikes each. None of these splits is large
+enough, or backed by enough bikes, to justify its own factor. The big-cruiser
+rule was 5-12 % high, the same direction as under 700 cc.
+
+## 4. Held-out check
+
+`/tmp` harness: every unsourced scored four-stroke from 700 cc (125 bikes)
+simulated under each variant, scored on its measured tests; top speeds
+against `T.BENCHMARKS`.
+
+| Variant | wMAE (s) | Note |
+|---|---|---|
+| Rule as it was | 0.2056 | top speed bias -2.8 km/h |
+| Cruiser/tourer from 1,200 cc x1.16 | **0.2049** | cruisers from 1,200 cc 0.192 -> 0.184; Fat Bob -0.427 -> -0.363 |
+| ... x1.12 | 0.2047 | |
+| ... x1.20 | 0.2052 | |
+| Road x1.07 | 0.2036 | top speed bias -5.7 km/h |
+| Road x1.13 | 0.2076 | top speed bias -0.4 km/h |
+
+The cruiser factor is flat between 1.12 and 1.16 on held-out bikes and the
+sourced median sits at 1.158, so 1.16 is set. The road factor has little ET
+leverage, and a lower one would buy a few ms by making top speeds worse; the
+sourced median says 1.10, so it stays.
+
+## 5. Same-platform fallbacks
+
+New `evidence: "same_platform"` with `platform_of` naming the donor entry.
+A guard test checks the donor has its own sourced entry at the same rpm and
+the same maker, cylinders, bore and stroke, with power within 2 %.
+
+| Bike | Limit | Donor |
+|---|---|---|
+| Yamaha MT-09 SP 2021 | 10,600 | MT-09 2021 (PB7N28199E0E) |
+| Yamaha YZF-R9 2025 | 10,500 | XSR900 GP 2024 (PBMG28199E0E) |
+| Yamaha MT-09 Y-AMT 2024 | 10,500 | XSR900 GP 2024 (also BME-28199-20, the 2024 MTN890R manual) |
+
+## 6. Effect
+
+Full sweep, 286 matched runs, against main's latest record
+(`acc_final_2026_12_15_small_limits_b2.json`):
+
+| | Before | After |
+|---|---|---|
+| Headline weighted MAE | 0.2238 s | **0.2232 s** |
+| Headline bias | +0.0072 s | +0.0084 s |
+| Cruiser 1300+ (4) | 0.2207 (bias -0.221) | 0.1828 (-0.183) |
+| Cruiser 700-1300 (10) | 0.2928 (+0.047) | 0.2890 (+0.054) |
+| Litre sport 195 hp+ (24) | 0.2109 | 0.2095 |
+| Litre sport 600-1000 (81) | 0.1781 | 0.1779 |
+| Sport twin 600-1300 (50) | 0.1750 | 0.1753 |
+| Touring (5) | 0.1694 (+0.126) | 0.1771 (+0.138) |
+| Top speed, 82 matched: mean / median abs | 9.7 / 8.5 km/h | 9.6 / 8.0 km/h |
+| Top speed bias, within 10 km/h | +2.8 km/h, 48 | +2.5 km/h, 49 |
+
+Per bike (scored delta, s): Fat Bob 114 -0.427 -> -0.363, Challenger -0.216
+-> -0.143, FTR 1200 S -0.165 -> -0.136, Scout Bobber -1.091 -> -1.062, R1M
+-0.324 -> -0.316, R1 2015 -0.033 -> -0.024, S 1000 RR -0.181 -> -0.174,
+GSX-S1000GT -0.322 -> -0.314, R 1250 RT -0.014 -> -0.006, Diavel 1260 +0.397
+-> +0.410, MT-09 SP +0.052 -> +0.070, MT-09 Y-AMT -0.139 -> -0.118, 1125R
++0.024 -> +0.035, FJR1300 +0.261 -> +0.325. MT-10, ZX-10R 2011, R1 2009 and
+Speed Triple 1050 do not move: their shift points sit below the limit or the
+value was already the same.
+
+Touring is recorded with ALLOW_REGRESSION: the FJR1300 now revs to its
+manual's 9,000 rpm (it had 9,760) and the sim, already 0.26 s slow of Cycle
+World's figures, is 0.32 s slow. The limit is the maker's; the miss is
+elsewhere.
+
+## 7. Finding: torque held flat past the end of a measured curve
+
+`DynoCurve.interpolate` uses `np.interp`, which holds the last point's torque
+for any rpm past the curve's end. Library wheel curves are kept whatever the
+redline, so where the redline is above the last measured point the sim gets
+power nobody measured. 16 scored bikes have a redline more than 2 % above
+their curve's end: R6 2006 and 2017, ZX-6R 2003, R1 2004, 2007 and 2009,
+ZX-10R 2006, 2008 and 2011, GSX-R600 2006, CBR1000RR 2008, Panigale V4 2018
+and 2025, Streetfighter V4 2020, R15 V3 and V4, MT-15. Not changed here (it is
+physics, and the right taper needs evidence); `test_the_importer_uses_the_sourced_rev_limit`
+now checks only that a measured curve does not run past the sourced limit.
+
+## 8. Leads
+
+- 689 cc CP2 red zones (handed over by the measured-tests lane): Tracer 700
+  manual reads 10,000 once; MT-07 10,000 and Ténéré 700 9,400 are per model.
+  XSR700, YZF-R7 and Tracer 7 each need their own document, and a fifth
+  500-700 cc entry moves that class's median out of the 0.03 band unless
+  siblings are bound into one entry or `MID_TWIN_REDLINE_FACTOR` is refitted.
+- Rocket 3 Storm R: 7,000 vs 8,000 rpm needs Triumph's own 2024 figure.
+- K1600: no printed red zone found.
+- FJR1300 runs 0.32 s slow with its printed limit: look at gearing and launch.
+- Section 7 taper.
