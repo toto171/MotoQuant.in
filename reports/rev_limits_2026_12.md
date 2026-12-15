@@ -164,6 +164,8 @@ Effect (each bike's own tests, sim minus test):
 
 Traps fall 0.2-0.5 km/h. Headline 0.2277 -> 0.2276 s over 286 (bias
 -0.0188 -> -0.0186 s, within 0.10 s 90 -> 91); touring 0.1733 -> 0.1694 s,
-600-1000 cc sport 0.1784 -> 0.1781 s. Top speeds unchanged (the triple's top
-speeds are drag-limited below the red zone). The benchmark review holds the
+600-1000 cc sport 0.1784 -> 0.1781 s. The top-speed summary is unchanged:
+the triple reaches its top speed in sixth at about 10,100 rpm, below the red
+zone. The synthetic power curve now ends at the red zone, so it falls off a
+little sooner past the 10,000 rpm peak (MT-09 238.2 -> 237.1 km/h). The benchmark review holds the
 same rows. Report `reports/acc_final_2026_12_15_cp3_rev_limits.json`.
