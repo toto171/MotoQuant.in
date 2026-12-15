@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.49, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_49.npz` | v2.49 training dataset (9,058 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.50, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_50.npz` | v2.50 training dataset (9,058 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,22 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.50 (December 15, 2026)
+
+Regen trigger: measured rev limiters for four 150 cc singles in
+`motoquant/scraper/sourced_rev_limits.py` (Sonic 150R and Supra GTR 150 at
+10,300 rpm, CBR150R 2021 at 10,600, YZF-R15 V2 at 10,000;
+reports/commuter_bias_2026_12.md). No other bike moves; the pinned
+references do not move. Same recipe as v2.49: 537 bikes → 9,058 tasks, 9,058
+valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.49 | v2.50 |
+|---|---|---|
+| Holdout MAE | 52.9 ms (n=1,351) | 54.0 ms (n=1,351) |
+| Holdout RMSE | 83.7 ms | 85.0 ms |
+| Holdout R² | 0.9992 | 0.9992 |
+| Trap MAE | 0.87 km/h | 0.84 km/h |
 
 ## v2.49 (December 15, 2026)
 

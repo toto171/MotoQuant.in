@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '315 published tests (286 matched). Weighted bias -0.0204s, weighted mean absolute error 0.23s, top-10 mean error ±0.011s, and where small bikes still miss.',
+  description: '315 published tests (286 matched). Weighted bias -0.0188s, weighted mean absolute error 0.23s, top-10 mean error ±0.010s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '315 published tests (286 matched). Weighted bias -0.0204s, weighted mean absolute error 0.23s, top-10 mean error ±0.011s, and where small bikes still miss.',
+      '315 published tests (286 matched). Weighted bias -0.0188s, weighted mean absolute error 0.23s, top-10 mean error ±0.010s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -29,19 +29,19 @@ export const metadata = {
 
 // Top-10 cleanest validated runs, 15 December 2026 sweep
 // (web/app/validation/accuracy_data.json: the 10 smallest |Δ| among
-// non-derived benchmarks that are not unverified citations, mean ±0.011s;
+// non-derived benchmarks that are not unverified citations, mean ±0.010s;
 // the same rows as the landing page).
 const TOP10 = [
   { rank: 1,  name: 'Kawasaki Ninja ZX-4RR',      year: 2023, cc: '399 cc',  target: 12.70, sim: 12.7030, delta:  0.003, source: 'inSella 0-400 m test, 2026' },
   { rank: 2,  name: 'Kawasaki Ninja ZX-10RR',     year: 2021, cc: '998 cc',  target:  9.95, sim:  9.9434, delta: -0.007, source: 'MotoStatz (Dragy)' },
   { rank: 3,  name: 'Harley-Davidson Nightster',  year: 2022, cc: '975 cc',  target: 12.155, sim: 12.1637, delta:  0.008, source: 'Cycle World 2022 and inSella 2023 (mean of two tests 0.6 s apart)' },
-  { rank: 4,  name: 'Triumph Speed Twin 1200',    year: 2019, cc: '1200 cc', target: 11.85, sim: 11.8408, delta: -0.009, source: 'inSella 2020 and 2023 (mean of two 0-400 m tests)' },
-  { rank: 5,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
-  { rank: 6,  name: 'Kawasaki Ninja ZX-10R',      year: 2011, cc: '998 cc',  target: 10.205, sim: 10.1935, delta: -0.012, source: 'Sport Rider 2011 and 2012 (mean)' },
-  { rank: 7,  name: 'BMW R 1250 RT',              year: 2021, cc: '1254 cc', target: 11.40, sim: 11.3859, delta: -0.014, source: 'inSella 0-400 m test, 2022' },
-  { rank: 8,  name: 'Suzuki TL1000R',             year: 1998, cc: '996 cc',  target: 10.755, sim: 10.7408, delta: -0.014, source: 'Sport Rider, October and December 1998 (mean)' },
-  { rank: 9,  name: 'Triumph Street Triple 675',  year: 2007, cc: '675 cc',  target: 11.11, sim: 11.1255, delta:  0.016, source: 'Sport Rider, May 2008' },
-  { rank: 10, name: 'Yamaha YZF-R6',              year: 2008, cc: '599 cc',  target: 10.892, sim: 10.9099, delta:  0.018, source: 'Sport Rider, 2008 to 2013 (mean of five tests)' },
+  { rank: 4,  name: 'Honda Supra GTR 150',        year: 2018, cc: '149 cc',  target: 18.20, sim: 18.2086, delta:  0.009, source: 'Otomotif, June 2016 (Racelogic, Indonesia)' },
+  { rank: 5,  name: 'Triumph Speed Twin 1200',    year: 2019, cc: '1200 cc', target: 11.85, sim: 11.8408, delta: -0.009, source: 'inSella 2020 and 2023 (mean of two 0-400 m tests)' },
+  { rank: 6,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
+  { rank: 7,  name: 'Kawasaki Ninja ZX-10R',      year: 2011, cc: '998 cc',  target: 10.205, sim: 10.1935, delta: -0.012, source: 'Sport Rider 2011 and 2012 (mean)' },
+  { rank: 8,  name: 'BMW R 1250 RT',              year: 2021, cc: '1254 cc', target: 11.40, sim: 11.3859, delta: -0.014, source: 'inSella 0-400 m test, 2022' },
+  { rank: 9,  name: 'Suzuki TL1000R',             year: 1998, cc: '996 cc',  target: 10.755, sim: 10.7408, delta: -0.014, source: 'Sport Rider, October and December 1998 (mean)' },
+  { rank: 10, name: 'Triumph Street Triple 675',  year: 2007, cc: '675 cc',  target: 11.11, sim: 11.1255, delta:  0.016, source: 'Sport Rider, May 2008' },
 ];
 
 // Per-cluster weighted bias and weighted |Δ|, 15 December 2026 sweep
@@ -64,7 +64,7 @@ const CLUSTERS = [
   { name: 'Big-bore road 1100cc+', bias: '+0.106s', status: 'open', note: 'N=9 · weighted |Δ| 0.198s, 0.10 s above its noise floor. Predicted slow (B-King, Bandit 1250, CB1100). Since December 2026 the Bandit, CB1100, K1300S, ZX-12R and ZRX1200R rev to the limit their owner\'s manual, press kit or road test prints instead of a class estimate (the Bandit revs to 9,500 rpm, not 8,250), which took 0.03 s off the class; the Bandit and ZX-12R still trap 5 km/h low. The VMAX 1200 is scored against two magazine tests that are 0.51 s apart, so the model cannot match both. Sport Rider\'s tests of the B-King, ZX-12R (two), CBR1100XX and K1300S were added in December 2026 as second tests, each at the test bike\'s scale weight and dyno power: the CBR1100XX lands within 0.05 s of Sport Rider\'s test, the B-King stays 0.35 s slow with its trap 7 km/h low, and the K1300S is 0.29 s quick of Sport Rider\'s test and within 0.01 s of MCN\'s. Split out of “Other”.' },
   { name: 'Cruiser 700–1300cc', bias: '+0.047s', status: 'open', note: 'N=10 · weighted |Δ| 0.293s, 0.11 s above its noise floor. The 2002 V-Rod runs 0.62 s slow on two magazine tests that agree, with its trap speed within 3 km/h: the miss is in the launch, not the top end. The Nightster is scored on the mean of Cycle World\'s 2022 test (12.52 s, not 11.99 s), which the simulation, given the test bike\'s weight and dyno power, runs 0.44 s quick, and inSella\'s 2023 test (11.90 s), which it runs 0.32 s slow: two measured tests 0.62 s apart. inSella\'s tests added the Diavel 1260 S (0.40 s slow) and a second test of the FTR 1200 S (0.20 s quick, MotoStatz\'s 0.13 s, since the FTR carries its 2019 tyres and a drag area fitted to MotoStatz\'s trap). Split out of “Other”.' },
   { name: 'Touring', bias: '+0.122s', status: 'open', note: 'N=5 · weighted |Δ| 0.173s, 0.05 s above its noise floor. Five matches, so treat it as indicative. The BMW R 1250 RT, on inSella\'s 0-400 m test and BMW\'s 100 kW (its 136 was metric hp), lands within 0.02 s. The ZZR1400 (ZX-14) is scored on four tests since December 2026, two of them Sport Rider\'s, which the simulation runs 0.24 and 0.28 s slow. The 2024 Ninja H2 SX SE+ is scored on Cycle World\'s 2018 H2 SX SE test, at that bike\'s 269 kg and 166 hp dyno power, and runs 0.33 s slow with its trap 6 km/h low. The Tracer 9 GT runs on Yamaha\'s own gearbox since December 2026 (it had carried the 847 cc MT-09\'s). Its drag area was 0.312 m², below the naked MT-09\'s; it now has the touring default, 0.507 m², chosen without its test, and lands 0.11 s quick of MotoStatz\'s test at the test\'s 190 km/h trap.' },
-  { name: 'Commuter under 150cc', bias: '−0.274s', status: 'open', note: 'N=8 · weighted |Δ| 0.281s, 0.14 s above its noise floor. An owner timeslip (Grom) and seven Indonesian Racelogic tests: the 2021 CB150R StreetFire within 0.02 s and the CBR150R within 0.04 s, the Supra GTR 150 0.09 s quick (the CB150R and the Supra with Otomotif\'s dyno power), the 2014 R15 0.28 s quick, the Satria F150 FI (the catalog\'s Raider R150 Fi) 0.38 s quick, the Sonic 150R 0.41 s quick, and the MX King 150 (the catalog\'s Y15ZR) 0.70 s quick on the mean of two Otomotif tests 0.7 s apart. Five of the tests were added in December 2026. Since December 2026 five of these bikes run on maker documents: the Raider and the Y15ZR on their owner\'s manuals, the CBR150R on Honda Philippines\' manual for the same engine, and the Supra and the Sonic on Astra Honda\'s parts catalogues. The Raider had carried a 600-class supersport cassette and ran 0.69 s slow; the Y15ZR manual gives 115 kg as curb weight, which had been stored as dry. All five now run quick, so the class bias is not gearing: the Indonesian tests lose their time past 100 m, which points at drag or power at speed.' },
+  { name: 'Commuter under 150cc', bias: '−0.222s', status: 'open', note: 'N=8 · weighted |Δ| 0.243s, 0.10 s above its noise floor. An owner timeslip (Grom) and seven Indonesian Racelogic tests: the Supra GTR 150 within 0.01 s, the 2021 CB150R StreetFire within 0.02 s and the CBR150R within 0.05 s (the CB150R and the Supra with Otomotif\'s dyno power), the 2014 R15 0.22 s quick, the Sonic 150R 0.26 s quick, the Satria F150 FI (the catalog\'s Raider R150 Fi) 0.38 s quick, and the MX King 150 (the catalog\'s Y15ZR) 0.70 s quick on the mean of two Otomotif tests 0.7 s apart. Five of the tests were added in December 2026. Since December 2026 five of these bikes run on maker documents: the Raider and the Y15ZR on their owner\'s manuals, the CBR150R on Honda Philippines\' manual for the same engine, and the Supra and the Sonic on Astra Honda\'s parts catalogues. The Raider had carried a 600-class supersport cassette and ran 0.69 s slow; the Y15ZR manual gives 115 kg as curb weight, which had been stored as dry. All five then ran quick, so the class bias is not gearing. A split-by-split check found the launch right: the simulation reaches 60 km/h and 100 m within 0.1 s of the printed times and gains its time above 60 km/h. Part of that was the rev limit: Otomotif\'s dyno tests print the Sonic\'s and Supra\'s limiter at 10,300 rpm and the 2021 CBR150R\'s at about 10,600, and Autocar India the R15\'s at 10,000, where the catalog had let them rev to 11,050-11,700. On the measured limiters the class went from 0.281 s to 0.243 s, and the CBR150R\'s top speed matches Honda\'s 135 km/h. The rest of the bias matches what these road tests show on bigger bikes, while the Dragy runs of the same engines (R15 V3, R15 V4) run slightly slow, so no drag or power change is made (reports/commuter_bias_2026_12.md).' },
 ];
 
 export default function ValidationPage() {
@@ -100,8 +100,8 @@ export default function ValidationPage() {
           {[
             { num: '0.23s', label: 'Weighted |Δ|' },
             { num: '0.178s', label: 'Median |Δ|' },
-            { num: '-0.0204s', label: 'Weighted bias (sim − real)' },
-            { num: '±0.011s', label: 'Top-10 mean error' },
+            { num: '-0.0188s', label: 'Weighted bias (sim − real)' },
+            { num: '±0.010s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
               <div className="font-display font-bold text-xl text-brand-orange tabular-nums">{s.num}</div>
@@ -275,7 +275,7 @@ export default function ValidationPage() {
             the average over the last 66 ft, and the simulation is read the same way. Every other benchmark is
             simulated on one generic day: sea level (1013.25 hPa), 25 °C, 50 % humidity, no wind, a 75 kg rider and a
             full tank, the conditions the three reference bikes are pinned at. Scored on that generic day throughout,
-            the same 288 matches miss by 0.252 s instead of 0.228 s. Bikes use their stock configuration from the
+            the same 288 matches miss by 0.253 s instead of 0.228 s. Bikes use their stock configuration from the
             seeded database, with no per-bike tuning of Cd or μ.
           </p>
           <p>
