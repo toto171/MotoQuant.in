@@ -40,6 +40,8 @@ the group spread instead.
 
 ``scripts/check_benchmark_review.py`` keeps the file equal to what this
 module computes (row ids only: the residuals move with every catalog edit).
+It runs this review only on the Rust core unless asked, and CI runs it in
+the accuracy workflow, which builds the core.
 """
 
 from __future__ import annotations

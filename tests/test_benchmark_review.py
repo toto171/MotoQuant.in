@@ -277,6 +277,38 @@ def test_gate_script_fails_when_a_hold_is_missing(tmp_path, monkeypatch):
     assert CBR.main([]) == 1
 
 
+def test_gate_skips_the_outlier_review_without_the_rust_core(monkeypatch, capsys):
+    import motoquant.engine_select as ES
+    from scripts import check_benchmark_review as CBR
+
+    monkeypatch.setattr(ES, "native_active", lambda: False)
+    called = []
+    monkeypatch.setattr(CBR, "review_outliers", lambda: called.append(1))
+    assert CBR.main([]) == 0
+    assert not called
+    assert "outlier review skipped" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        CBR.main(["--require-native"])
+
+
+def test_gate_fails_when_an_outlier_hold_is_missing(tmp_path, monkeypatch):
+    from scripts import check_benchmark_review as CBR
+
+    data = json.loads(SL.HOLDS_PATH.read_text(encoding="utf-8"))
+    dropped = sorted(data["outliers"])[0]
+    del data["outliers"][dropped]
+    path = tmp_path / "holds.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(CBR, "HOLDS_PATH", path)
+    shipped = {
+        "spread_s": 0.2,
+        "deviations": [],
+        "held": json.loads(SL.HOLDS_PATH.read_text(encoding="utf-8"))["outliers"],
+    }
+    monkeypatch.setattr(CBR, "review_outliers", lambda: shipped)
+    assert CBR.main(["--outliers"]) == 1
+
+
 def test_worklist_report_lists_held_and_advisory_rows(tmp_path, shipped):
     from scripts import check_benchmark_review as CBR
 

@@ -31,6 +31,9 @@ on:
       - "scripts/sweep_with_clusters.py"
       - "scripts/validation_sweep.py"
       - "scripts/gen_accuracy_viz_data.py"
+      - "scripts/outlier_review.py"
+      - "scripts/check_benchmark_review.py"
+      - "scripts/benchmark_holds.json"
       - "reports/accuracy/**"
       - "requirements-api.lock"
       - ".github/workflows/accuracy.yml"
@@ -46,6 +49,9 @@ on:
       - "scripts/sweep_with_clusters.py"
       - "scripts/validation_sweep.py"
       - "scripts/gen_accuracy_viz_data.py"
+      - "scripts/outlier_review.py"
+      - "scripts/check_benchmark_review.py"
+      - "scripts/benchmark_holds.json"
       - "reports/accuracy/**"
       - "requirements-api.lock"
       - ".github/workflows/accuracy.yml"
@@ -103,6 +109,11 @@ jobs:
           rm -rf target/wheels
           python -m maturin build --release --locked -m motoquant-core/Cargo.toml -o target/wheels
           pip install --force-reinstall --no-deps target/wheels/motoquant_core-*.whl
+
+      # The engine-family outlier review simulates, so the fast gate in
+      # ci.yml skips it without the Rust core; it is checked here.
+      - name: Engine-family outliers match scripts/benchmark_holds.json
+        run: python scripts/check_benchmark_review.py --require-native
 
       - name: Measure accuracy and compare with the committed baseline
         run: >

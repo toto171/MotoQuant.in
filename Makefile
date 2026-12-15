@@ -93,7 +93,7 @@ intake-review: ## Automated intake review of the curated catalog vs its baseline
 	$(PY) scripts/check_intake_review.py
 
 .PHONY: benchmark-review
-benchmark-review: ## Automated review of the benchmark rows vs scripts/benchmark_holds.json (no sims, ~1 s)
+benchmark-review: ## Automated review of the benchmark rows vs scripts/benchmark_holds.json (~1 s; the engine-family outliers add ~5 s and need `make native`)
 	$(PY) scripts/check_benchmark_review.py
 
 .PHONY: audit

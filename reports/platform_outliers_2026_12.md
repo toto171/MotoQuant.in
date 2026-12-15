@@ -33,7 +33,9 @@ the same engine in different bikes, it does.
 - `scripts/check_benchmark_review.py` (in `make check`) recomputes the rule
   and fails if the file differs (row ids only: residuals move with every
   catalog edit). The 95 bikes of the 30 groups simulate in about 4 s on the
-  Rust core.
+  Rust core and take minutes without it, so without the core the gate skips
+  this part; CI checks it in the accuracy workflow, which builds the core
+  (`--require-native`).
 
 ## Choosing the cut, on the whole corpus first
 
