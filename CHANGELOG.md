@@ -29,6 +29,16 @@ wheel-dyno power change re-pins them again.
   weather, so nothing is applied. Held-out family factors and the headline
   both ways are in the write-up.
 
+### Changed — Full systems on 62 hp parallel twins join the twin and triple class (2026-12-15)
+- Akrapovič's no-remap full-system tables for the Kawasaki Versys 650
+  (45.7 to 48.3 kW) and Ninja 650 / Z650 (45.7 to 48.2 kW), each read twice,
+  join the twin and triple class: its factor is now 1.033, the median over
+  nine bikes (was 1.018 over seven), and it starts at 68 hp (was 72.4). The
+  LeoVince Versys 650 system (+5.2 hp, unsourced) joins; the V-Strom 650
+  system stays out because the catalog codes that V-twin as a parallel twin.
+  Seven rows change; no stock time moves (`reports/mod_audit_2026_12.md`
+  section 16, guard `tests/test_full_systems.py`).
+
 ### Added — Indonesian test rides, batch 2 (2026-12-15)
 - New rows, each figure read twice and the second read blind:
   - Otomotif's Z650 (13.1 s), which replaces an aggregator row as the
