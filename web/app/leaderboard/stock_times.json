@@ -1751,17 +1751,6 @@
    "trap_kmh": 196.7
   },
   {
-   "id": 105,
-   "manufacturer": "Indian",
-   "model": "FTR 1200 S (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
-   "category": "muscle",
-   "displacement_cc": 1203.0,
-   "et_s": 11.139,
-   "trap_kmh": 197.7
-  },
-  {
    "id": 4616,
    "manufacturer": "Triumph",
    "model": "Speed Triple 1050 (2005-2010)",
@@ -1870,6 +1859,17 @@
    "displacement_cc": 659.0,
    "et_s": 11.21,
    "trap_kmh": 201.4
+  },
+  {
+   "id": 105,
+   "manufacturer": "Indian",
+   "model": "FTR 1200 S (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "muscle",
+   "displacement_cc": 1203.0,
+   "et_s": 11.22,
+   "trap_kmh": 190.0
   },
   {
    "id": 211,
