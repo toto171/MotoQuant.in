@@ -1894,28 +1894,6 @@
    "trap_kmh": 196.3
   },
   {
-   "id": 296,
-   "manufacturer": "Aprilia",
-   "model": "RS 660 Factory (2025)",
-   "year_from": 2025,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 659.0,
-   "et_s": 11.242,
-   "trap_kmh": 199.8
-  },
-  {
-   "id": 3608,
-   "manufacturer": "Aprilia",
-   "model": "RS 660 Extrema (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 659.0,
-   "et_s": 11.244,
-   "trap_kmh": 200.4
-  },
-  {
    "id": 763,
    "manufacturer": "Suzuki",
    "model": "GSX-S750 (2015-2021)",
@@ -1957,17 +1935,6 @@
    "category": "sport",
    "displacement_cc": 996.0,
    "et_s": 11.302,
-   "trap_kmh": 197.7
-  },
-  {
-   "id": 130,
-   "manufacturer": "Aprilia",
-   "model": "RS 660 (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 659.0,
-   "et_s": 11.304,
    "trap_kmh": 197.7
   },
   {
@@ -2059,6 +2026,17 @@
    "trap_kmh": 192.7
   },
   {
+   "id": 3608,
+   "manufacturer": "Aprilia",
+   "model": "RS 660 Extrema (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 659.0,
+   "et_s": 11.379,
+   "trap_kmh": 198.8
+  },
+  {
    "id": 4627,
    "manufacturer": "CFMoto",
    "model": "1250TR-G (2021-2026)",
@@ -2079,17 +2057,6 @@
    "displacement_cc": 851.0,
    "et_s": 11.391,
    "trap_kmh": 194.3
-  },
-  {
-   "id": 743,
-   "manufacturer": "Aprilia",
-   "model": "Tuono 660 Factory (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 659.0,
-   "et_s": 11.392,
-   "trap_kmh": 195.1
   },
   {
    "id": 247,
@@ -2125,6 +2092,17 @@
    "trap_kmh": 195.7
   },
   {
+   "id": 130,
+   "manufacturer": "Aprilia",
+   "model": "RS 660 (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 659.0,
+   "et_s": 11.417,
+   "trap_kmh": 196.6
+  },
+  {
    "id": 750,
    "manufacturer": "CFMoto",
    "model": "800NK (2023-2026)",
@@ -2145,6 +2123,17 @@
    "displacement_cc": 750.0,
    "et_s": 11.443,
    "trap_kmh": 195.3
+  },
+  {
+   "id": 296,
+   "manufacturer": "Aprilia",
+   "model": "RS 660 Factory (2025)",
+   "year_from": 2025,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 659.0,
+   "et_s": 11.446,
+   "trap_kmh": 192.8
   },
   {
    "id": 765,
@@ -2213,6 +2202,17 @@
    "trap_kmh": 189.9
   },
   {
+   "id": 743,
+   "manufacturer": "Aprilia",
+   "model": "Tuono 660 Factory (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 659.0,
+   "et_s": 11.514,
+   "trap_kmh": 193.8
+  },
+  {
    "id": 226,
    "manufacturer": "BMW",
    "model": "R nineT (2014-2023)",
@@ -2277,17 +2277,6 @@
    "displacement_cc": 798.0,
    "et_s": 11.615,
    "trap_kmh": 186.4
-  },
-  {
-   "id": 131,
-   "manufacturer": "Aprilia",
-   "model": "Tuono 660 (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 659.0,
-   "et_s": 11.619,
-   "trap_kmh": 188.2
   },
   {
    "id": 3127,
@@ -2409,6 +2398,17 @@
    "displacement_cc": 895.0,
    "et_s": 11.698,
    "trap_kmh": 184.7
+  },
+  {
+   "id": 131,
+   "manufacturer": "Aprilia",
+   "model": "Tuono 660 (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 659.0,
+   "et_s": 11.703,
+   "trap_kmh": 187.6
   },
   {
    "id": 699,
@@ -2686,28 +2686,6 @@
    "trap_kmh": 186.2
   },
   {
-   "id": 2185,
-   "manufacturer": "Husqvarna",
-   "model": "701 Supermoto (2016-2023)",
-   "year_from": 2016,
-   "year_to": 2023,
-   "category": "naked",
-   "displacement_cc": 692.7,
-   "et_s": 11.991,
-   "trap_kmh": 176.5
-  },
-  {
-   "id": 693,
-   "manufacturer": "Ducati",
-   "model": "Hypermotard 698 Mono (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 659.0,
-   "et_s": 12.006,
-   "trap_kmh": 178.2
-  },
-  {
    "id": 766,
    "manufacturer": "Honda",
    "model": "CRF1100L Africa Twin Adventure Sports (2020-2026)",
@@ -2730,26 +2708,26 @@
    "trap_kmh": 178.3
   },
   {
-   "id": 2184,
-   "manufacturer": "KTM",
-   "model": "690 SMC R (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
+   "id": 693,
+   "manufacturer": "Ducati",
+   "model": "Hypermotard 698 Mono (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 693.0,
-   "et_s": 12.032,
-   "trap_kmh": 176.5
+   "displacement_cc": 659.0,
+   "et_s": 12.053,
+   "trap_kmh": 177.3
   },
   {
-   "id": 254,
+   "id": 2185,
    "manufacturer": "Husqvarna",
-   "model": "Vitpilen 701 (2018-2022)",
-   "year_from": 2018,
-   "year_to": 2022,
+   "model": "701 Supermoto (2016-2023)",
+   "year_from": 2016,
+   "year_to": 2023,
    "category": "naked",
-   "displacement_cc": 693.0,
-   "et_s": 12.053,
-   "trap_kmh": 177.5
+   "displacement_cc": 692.7,
+   "et_s": 12.065,
+   "trap_kmh": 176.5
   },
   {
    "id": 351,
@@ -2818,6 +2796,28 @@
    "trap_kmh": 176.1
   },
   {
+   "id": 254,
+   "manufacturer": "Husqvarna",
+   "model": "Vitpilen 701 (2018-2022)",
+   "year_from": 2018,
+   "year_to": 2022,
+   "category": "naked",
+   "displacement_cc": 693.0,
+   "et_s": 12.137,
+   "trap_kmh": 175.7
+  },
+  {
+   "id": 2184,
+   "manufacturer": "KTM",
+   "model": "690 SMC R (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 693.0,
+   "et_s": 12.139,
+   "trap_kmh": 174.8
+  },
+  {
    "id": 787,
    "manufacturer": "Suzuki",
    "model": "SV650X (2018-2024)",
@@ -2825,8 +2825,8 @@
    "year_to": 2024,
    "category": "sport",
    "displacement_cc": 645.0,
-   "et_s": 12.143,
-   "trap_kmh": 179.8
+   "et_s": 12.16,
+   "trap_kmh": 179.9
   },
   {
    "id": 722,
@@ -2860,28 +2860,6 @@
    "displacement_cc": 1079.0,
    "et_s": 12.205,
    "trap_kmh": 174.0
-  },
-  {
-   "id": 249,
-   "manufacturer": "KTM",
-   "model": "690 Duke R (2012-2017)",
-   "year_from": 2012,
-   "year_to": 2017,
-   "category": "naked",
-   "displacement_cc": 690.0,
-   "et_s": 12.22,
-   "trap_kmh": 172.3
-  },
-  {
-   "id": 110,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R7 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 689.0,
-   "et_s": 12.232,
-   "trap_kmh": 177.8
   },
   {
    "id": 246,
@@ -2928,6 +2906,17 @@
    "trap_kmh": 174.2
   },
   {
+   "id": 110,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R7 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 689.0,
+   "et_s": 12.3,
+   "trap_kmh": 176.3
+  },
+  {
    "id": 713,
    "manufacturer": "Suzuki",
    "model": "V-Strom 800DE (2023-2026)",
@@ -2961,6 +2950,17 @@
    "trap_kmh": 172.1
   },
   {
+   "id": 249,
+   "manufacturer": "KTM",
+   "model": "690 Duke R (2012-2017)",
+   "year_from": 2012,
+   "year_to": 2017,
+   "category": "naked",
+   "displacement_cc": 690.0,
+   "et_s": 12.338,
+   "trap_kmh": 172.0
+  },
+  {
    "id": 25,
    "manufacturer": "Yamaha",
    "model": "MT-07 (2018-2024)",
@@ -2968,8 +2968,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 689.0,
-   "et_s": 12.358,
-   "trap_kmh": 172.2
+   "et_s": 12.384,
+   "trap_kmh": 171.2
   },
   {
    "id": 119,
@@ -2979,30 +2979,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 645.0,
-   "et_s": 12.372,
-   "trap_kmh": 170.5
-  },
-  {
-   "id": 694,
-   "manufacturer": "Yamaha",
-   "model": "XSR700 (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 689.0,
-   "et_s": 12.381,
-   "trap_kmh": 171.9
-  },
-  {
-   "id": 780,
-   "manufacturer": "Yamaha",
-   "model": "Tracer 7 (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 689.0,
-   "et_s": 12.392,
-   "trap_kmh": 171.9
+   "et_s": 12.391,
+   "trap_kmh": 170.6
   },
   {
    "id": 4598,
@@ -3027,6 +3005,17 @@
    "trap_kmh": 171.8
   },
   {
+   "id": 694,
+   "manufacturer": "Yamaha",
+   "model": "XSR700 (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 689.0,
+   "et_s": 12.447,
+   "trap_kmh": 170.3
+  },
+  {
    "id": 303,
    "manufacturer": "Indian",
    "model": "Pursuit Dark Horse (2024-2025)",
@@ -3038,6 +3027,17 @@
    "trap_kmh": 174.1
   },
   {
+   "id": 780,
+   "manufacturer": "Yamaha",
+   "model": "Tracer 7 (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 689.0,
+   "et_s": 12.458,
+   "trap_kmh": 172.0
+  },
+  {
    "id": 133,
    "manufacturer": "Harley-Davidson",
    "model": "Low Rider ST (2022-2026)",
@@ -3047,28 +3047,6 @@
    "displacement_cc": 1923.0,
    "et_s": 12.486,
    "trap_kmh": 171.6
-  },
-  {
-   "id": 4641,
-   "manufacturer": "Yamaha",
-   "model": "MT-07 (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 689.0,
-   "et_s": 12.486,
-   "trap_kmh": 170.0
-  },
-  {
-   "id": 48,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja 650 (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 649.0,
-   "et_s": 12.488,
-   "trap_kmh": 171.7
   },
   {
    "id": 115,
@@ -3091,6 +3069,17 @@
    "displacement_cc": 803.0,
    "et_s": 12.489,
    "trap_kmh": 169.6
+  },
+  {
+   "id": 4641,
+   "manufacturer": "Yamaha",
+   "model": "MT-07 (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 689.0,
+   "et_s": 12.516,
+   "trap_kmh": 170.1
   },
   {
    "id": 203,
@@ -3126,15 +3115,15 @@
    "trap_kmh": 177.6
   },
   {
-   "id": 343,
-   "manufacturer": "Aprilia",
-   "model": "Tuareg 660 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 659.0,
-   "et_s": 12.573,
-   "trap_kmh": 169.2
+   "id": 48,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 650 (2020-2024)",
+   "year_from": 2020,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 649.0,
+   "et_s": 12.56,
+   "trap_kmh": 171.7
   },
   {
    "id": 4600,
@@ -3159,28 +3148,6 @@
    "trap_kmh": 169.1
   },
   {
-   "id": 162,
-   "manufacturer": "Hyosung",
-   "model": "GT650R (2010-2017)",
-   "year_from": 2010,
-   "year_to": 2017,
-   "category": "sport",
-   "displacement_cc": 647.0,
-   "et_s": 12.597,
-   "trap_kmh": 172.2
-  },
-  {
-   "id": 770,
-   "manufacturer": "Kawasaki",
-   "model": "Z650RS (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 649.0,
-   "et_s": 12.604,
-   "trap_kmh": 168.6
-  },
-  {
    "id": 136,
    "manufacturer": "Benelli",
    "model": "TNT 600i (2014-2024)",
@@ -3190,17 +3157,6 @@
    "displacement_cc": 600.0,
    "et_s": 12.609,
    "trap_kmh": 171.2
-  },
-  {
-   "id": 89,
-   "manufacturer": "Kawasaki",
-   "model": "Z 650 (2017-2024)",
-   "year_from": 2017,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 649.0,
-   "et_s": 12.627,
-   "trap_kmh": 167.2
   },
   {
    "id": 281,
@@ -3225,15 +3181,37 @@
    "trap_kmh": 168.3
   },
   {
-   "id": 135,
-   "manufacturer": "CFMoto",
-   "model": "700CL-X Sport (2022-2026)",
+   "id": 343,
+   "manufacturer": "Aprilia",
+   "model": "Tuareg 660 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 659.0,
+   "et_s": 12.67,
+   "trap_kmh": 168.5
+  },
+  {
+   "id": 770,
+   "manufacturer": "Kawasaki",
+   "model": "Z650RS (2022-2026)",
    "year_from": 2022,
    "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 693.0,
-   "et_s": 12.692,
-   "trap_kmh": 167.4
+   "displacement_cc": 649.0,
+   "et_s": 12.68,
+   "trap_kmh": 167.5
+  },
+  {
+   "id": 89,
+   "manufacturer": "Kawasaki",
+   "model": "Z 650 (2017-2024)",
+   "year_from": 2017,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 649.0,
+   "et_s": 12.729,
+   "trap_kmh": 166.9
   },
   {
    "id": 116,
@@ -3258,6 +3236,28 @@
    "trap_kmh": 176.0
   },
   {
+   "id": 162,
+   "manufacturer": "Hyosung",
+   "model": "GT650R (2010-2017)",
+   "year_from": 2010,
+   "year_to": 2017,
+   "category": "sport",
+   "displacement_cc": 647.0,
+   "et_s": 12.748,
+   "trap_kmh": 170.2
+  },
+  {
+   "id": 135,
+   "manufacturer": "CFMoto",
+   "model": "700CL-X Sport (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 693.0,
+   "et_s": 12.783,
+   "trap_kmh": 167.2
+  },
+  {
    "id": 3125,
    "manufacturer": "Triumph",
    "model": "Bonneville Bobber (2017-2024)",
@@ -3278,17 +3278,6 @@
    "displacement_cc": 1200.0,
    "et_s": 12.914,
    "trap_kmh": 164.7
-  },
-  {
-   "id": 689,
-   "manufacturer": "Yamaha",
-   "model": "Tenere 700 (2019-2026)",
-   "year_from": 2019,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 689.0,
-   "et_s": 12.915,
-   "trap_kmh": 164.5
   },
   {
    "id": 91,
@@ -3313,6 +3302,17 @@
    "trap_kmh": 163.9
   },
   {
+   "id": 689,
+   "manufacturer": "Yamaha",
+   "model": "Tenere 700 (2019-2026)",
+   "year_from": 2019,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 689.0,
+   "et_s": 12.989,
+   "trap_kmh": 163.1
+  },
+  {
    "id": 214,
    "manufacturer": "Kawasaki",
    "model": "Versys 650 (2015-2024)",
@@ -3320,19 +3320,8 @@
    "year_to": 2024,
    "category": "adventure",
    "displacement_cc": 649.0,
-   "et_s": 13.006,
-   "trap_kmh": 160.3
-  },
-  {
-   "id": 220,
-   "manufacturer": "Suzuki",
-   "model": "V-Strom 650 (DL650) (2012-2023)",
-   "year_from": 2012,
-   "year_to": 2023,
-   "category": "adventure",
-   "displacement_cc": 645.0,
-   "et_s": 13.022,
-   "trap_kmh": 163.2
+   "et_s": 13.059,
+   "trap_kmh": 160.6
   },
   {
    "id": 4596,
@@ -3342,8 +3331,19 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 689.0,
-   "et_s": 13.077,
-   "trap_kmh": 162.7
+   "et_s": 13.105,
+   "trap_kmh": 163.1
+  },
+  {
+   "id": 220,
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 650 (DL650) (2012-2023)",
+   "year_from": 2012,
+   "year_to": 2023,
+   "category": "adventure",
+   "displacement_cc": 645.0,
+   "et_s": 13.125,
+   "trap_kmh": 161.6
   },
   {
    "id": 4624,
@@ -3401,39 +3401,6 @@
    "trap_kmh": 159.5
   },
   {
-   "id": 4633,
-   "manufacturer": "Kove",
-   "model": "450 Rally (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 449.0,
-   "et_s": 13.351,
-   "trap_kmh": 157.4
-  },
-  {
-   "id": 88,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja 400 (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 399.0,
-   "et_s": 13.403,
-   "trap_kmh": 159.6
-  },
-  {
-   "id": 775,
-   "manufacturer": "CFMoto",
-   "model": "450SR (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 449.0,
-   "et_s": 13.426,
-   "trap_kmh": 160.2
-  },
-  {
    "id": 774,
    "manufacturer": "Honda",
    "model": "NC750X (2021-2026)",
@@ -3443,6 +3410,17 @@
    "displacement_cc": 745.0,
    "et_s": 13.442,
    "trap_kmh": 155.3
+  },
+  {
+   "id": 88,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 400 (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 399.0,
+   "et_s": 13.452,
+   "trap_kmh": 159.6
   },
   {
    "id": 715,
@@ -3456,6 +3434,17 @@
    "trap_kmh": 161.5
   },
   {
+   "id": 775,
+   "manufacturer": "CFMoto",
+   "model": "450SR (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 449.0,
+   "et_s": 13.499,
+   "trap_kmh": 160.0
+  },
+  {
    "id": 192,
    "manufacturer": "Aprilia",
    "model": "RS 457 (2024-2026)",
@@ -3463,19 +3452,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 457.0,
-   "et_s": 13.532,
+   "et_s": 13.567,
    "trap_kmh": 158.2
-  },
-  {
-   "id": 118,
-   "manufacturer": "Kawasaki",
-   "model": "Vulcan S (2015-2026)",
-   "year_from": 2015,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 649.0,
-   "et_s": 13.535,
-   "trap_kmh": 154.1
   },
   {
    "id": 1721,
@@ -3500,6 +3478,17 @@
    "trap_kmh": 161.0
   },
   {
+   "id": 118,
+   "manufacturer": "Kawasaki",
+   "model": "Vulcan S (2015-2026)",
+   "year_from": 2015,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 649.0,
+   "et_s": 13.594,
+   "trap_kmh": 153.3
+  },
+  {
    "id": 4592,
    "manufacturer": "Aprilia",
    "model": "Tuono 457 (2025-2026)",
@@ -3507,19 +3496,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 457.3,
-   "et_s": 13.607,
-   "trap_kmh": 157.2
-  },
-  {
-   "id": 186,
-   "manufacturer": "CFMoto",
-   "model": "650NK (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 649.3,
-   "et_s": 13.639,
-   "trap_kmh": 155.0
+   "et_s": 13.64,
+   "trap_kmh": 157.5
   },
   {
    "id": 279,
@@ -3533,26 +3511,26 @@
    "trap_kmh": 164.1
   },
   {
-   "id": 3602,
-   "manufacturer": "KTM",
-   "model": "RC 390 Gen 3 (2024-2026)",
-   "year_from": 2024,
+   "id": 4633,
+   "manufacturer": "Kove",
+   "model": "450 Rally (2023-2026)",
+   "year_from": 2023,
    "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 373.2,
-   "et_s": 13.72,
-   "trap_kmh": 155.2
+   "category": "adventure",
+   "displacement_cc": 449.0,
+   "et_s": 13.69,
+   "trap_kmh": 141.0
   },
   {
-   "id": 737,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja 500 (2024-2026)",
-   "year_from": 2024,
+   "id": 186,
+   "manufacturer": "CFMoto",
+   "model": "650NK (2023-2026)",
+   "year_from": 2023,
    "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 451.0,
-   "et_s": 13.733,
-   "trap_kmh": 155.7
+   "category": "naked",
+   "displacement_cc": 649.3,
+   "et_s": 13.736,
+   "trap_kmh": 153.8
   },
   {
    "id": 4603,
@@ -3577,6 +3555,28 @@
    "trap_kmh": 160.8
   },
   {
+   "id": 737,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 500 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 451.0,
+   "et_s": 13.772,
+   "trap_kmh": 155.0
+  },
+  {
+   "id": 3602,
+   "manufacturer": "KTM",
+   "model": "RC 390 Gen 3 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 373.2,
+   "et_s": 13.812,
+   "trap_kmh": 154.9
+  },
+  {
    "id": 776,
    "manufacturer": "Kawasaki",
    "model": "Z500 (2024-2026)",
@@ -3584,30 +3584,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 451.0,
-   "et_s": 13.808,
-   "trap_kmh": 153.3
-  },
-  {
-   "id": 93,
-   "manufacturer": "Husqvarna",
-   "model": "Vitpilen 401 (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 373.0,
-   "et_s": 13.821,
-   "trap_kmh": 154.5
-  },
-  {
-   "id": 114,
-   "manufacturer": "Honda",
-   "model": "CBR500R (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 471.0,
-   "et_s": 13.823,
-   "trap_kmh": 155.0
+   "et_s": 13.846,
+   "trap_kmh": 152.5
   },
   {
    "id": 218,
@@ -3617,30 +3595,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 399.0,
-   "et_s": 13.857,
-   "trap_kmh": 150.0
-  },
-  {
-   "id": 106,
-   "manufacturer": "KTM",
-   "model": "390 Duke (2023-2024)",
-   "year_from": 2023,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 373.0,
-   "et_s": 13.868,
-   "trap_kmh": 151.7
-  },
-  {
-   "id": 185,
-   "manufacturer": "CFMoto",
-   "model": "450NK (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 449.5,
-   "et_s": 13.895,
-   "trap_kmh": 150.3
+   "et_s": 13.862,
+   "trap_kmh": 149.9
   },
   {
    "id": 286,
@@ -3654,6 +3610,39 @@
    "trap_kmh": 164.7
   },
   {
+   "id": 114,
+   "manufacturer": "Honda",
+   "model": "CBR500R (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 471.0,
+   "et_s": 13.919,
+   "trap_kmh": 153.9
+  },
+  {
+   "id": 185,
+   "manufacturer": "CFMoto",
+   "model": "450NK (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 449.5,
+   "et_s": 13.94,
+   "trap_kmh": 149.3
+  },
+  {
+   "id": 93,
+   "manufacturer": "Husqvarna",
+   "model": "Vitpilen 401 (2020-2024)",
+   "year_from": 2020,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 373.0,
+   "et_s": 13.951,
+   "trap_kmh": 152.8
+  },
+  {
    "id": 703,
    "manufacturer": "Kawasaki",
    "model": "Eliminator 450 (2024-2026)",
@@ -3661,19 +3650,8 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 451.0,
-   "et_s": 13.917,
-   "trap_kmh": 151.8
-  },
-  {
-   "id": 201,
-   "manufacturer": "Honda",
-   "model": "CB500F (2019-2026)",
-   "year_from": 2019,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 471.0,
-   "et_s": 13.982,
-   "trap_kmh": 150.0
+   "et_s": 13.957,
+   "trap_kmh": 152.1
   },
   {
    "id": 282,
@@ -3687,15 +3665,15 @@
    "trap_kmh": 161.5
   },
   {
-   "id": 695,
+   "id": 106,
    "manufacturer": "KTM",
-   "model": "390 Duke Gen 3 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
+   "model": "390 Duke (2023-2024)",
+   "year_from": 2023,
+   "year_to": 2024,
    "category": "naked",
-   "displacement_cc": 399.0,
-   "et_s": 14.006,
-   "trap_kmh": 152.3
+   "displacement_cc": 373.0,
+   "et_s": 13.989,
+   "trap_kmh": 150.3
   },
   {
    "id": 269,
@@ -3709,59 +3687,26 @@
    "trap_kmh": 156.1
   },
   {
-   "id": 762,
+   "id": 201,
    "manufacturer": "Honda",
-   "model": "CB500X (2019-2024)",
+   "model": "CB500F (2019-2026)",
    "year_from": 2019,
-   "year_to": 2024,
-   "category": "adventure",
+   "year_to": 2026,
+   "category": "naked",
    "displacement_cc": 471.0,
-   "et_s": 14.041,
+   "et_s": 14.08,
    "trap_kmh": 148.7
   },
   {
-   "id": 67,
+   "id": 695,
    "manufacturer": "KTM",
-   "model": "RC 390 (2022-2024)",
-   "year_from": 2022,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 373.0,
-   "et_s": 14.043,
-   "trap_kmh": 151.9
-  },
-  {
-   "id": 709,
-   "manufacturer": "Honda",
-   "model": "NX500 (2024-2026)",
+   "model": "390 Duke Gen 3 (2024-2026)",
    "year_from": 2024,
    "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 471.0,
-   "et_s": 14.046,
-   "trap_kmh": 148.5
-  },
-  {
-   "id": 799,
-   "manufacturer": "Honda",
-   "model": "CL500 (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 471.0,
-   "et_s": 14.049,
-   "trap_kmh": 149.2
-  },
-  {
-   "id": 92,
-   "manufacturer": "Husqvarna",
-   "model": "Svartpilen 401 (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 373.0,
-   "et_s": 14.065,
-   "trap_kmh": 148.5
+   "displacement_cc": 399.0,
+   "et_s": 14.104,
+   "trap_kmh": 152.0
   },
   {
    "id": 66,
@@ -3775,26 +3720,37 @@
    "trap_kmh": 147.8
   },
   {
-   "id": 152,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R3 (2015-2022)",
-   "year_from": 2015,
-   "year_to": 2022,
-   "category": "sport",
-   "displacement_cc": 321.0,
-   "et_s": 14.133,
-   "trap_kmh": 150.4
+   "id": 762,
+   "manufacturer": "Honda",
+   "model": "CB500X (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 471.0,
+   "et_s": 14.137,
+   "trap_kmh": 147.5
   },
   {
-   "id": 195,
-   "manufacturer": "KTM",
-   "model": "Duke 390 (2013-2016)",
-   "year_from": 2013,
-   "year_to": 2016,
+   "id": 709,
+   "manufacturer": "Honda",
+   "model": "NX500 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 471.0,
+   "et_s": 14.145,
+   "trap_kmh": 147.3
+  },
+  {
+   "id": 799,
+   "manufacturer": "Honda",
+   "model": "CL500 (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 373.2,
-   "et_s": 14.158,
-   "trap_kmh": 145.9
+   "displacement_cc": 471.0,
+   "et_s": 14.151,
+   "trap_kmh": 148.9
   },
   {
    "id": 289,
@@ -3819,17 +3775,6 @@
    "trap_kmh": 141.1
   },
   {
-   "id": 4648,
-   "manufacturer": "Honda",
-   "model": "CBR250RR SP (Indonesia) (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 249.7,
-   "et_s": 14.201,
-   "trap_kmh": 150.6
-  },
-  {
    "id": 791,
    "manufacturer": "CFMoto",
    "model": "450MT (2024-2026)",
@@ -3837,30 +3782,63 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 449.0,
-   "et_s": 14.202,
-   "trap_kmh": 147.9
+   "et_s": 14.184,
+   "trap_kmh": 148.1
   },
   {
-   "id": 137,
-   "manufacturer": "Benelli",
-   "model": "Leoncino 500 (2018-2026)",
-   "year_from": 2018,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 500.0,
-   "et_s": 14.264,
-   "trap_kmh": 146.9
+   "id": 67,
+   "manufacturer": "KTM",
+   "model": "RC 390 (2022-2024)",
+   "year_from": 2022,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 373.0,
+   "et_s": 14.189,
+   "trap_kmh": 151.0
   },
   {
-   "id": 153,
-   "manufacturer": "Yamaha",
-   "model": "MT-03 (2020-2025)",
+   "id": 92,
+   "manufacturer": "Husqvarna",
+   "model": "Svartpilen 401 (2020-2024)",
    "year_from": 2020,
-   "year_to": 2025,
+   "year_to": 2024,
    "category": "naked",
+   "displacement_cc": 373.0,
+   "et_s": 14.198,
+   "trap_kmh": 147.6
+  },
+  {
+   "id": 152,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R3 (2015-2022)",
+   "year_from": 2015,
+   "year_to": 2022,
+   "category": "sport",
    "displacement_cc": 321.0,
-   "et_s": 14.31,
-   "trap_kmh": 145.9
+   "et_s": 14.202,
+   "trap_kmh": 150.3
+  },
+  {
+   "id": 4648,
+   "manufacturer": "Honda",
+   "model": "CBR250RR SP (Indonesia) (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 249.7,
+   "et_s": 14.227,
+   "trap_kmh": 151.0
+  },
+  {
+   "id": 195,
+   "manufacturer": "KTM",
+   "model": "Duke 390 (2013-2016)",
+   "year_from": 2013,
+   "year_to": 2016,
+   "category": "naked",
+   "displacement_cc": 373.2,
+   "et_s": 14.246,
+   "trap_kmh": 145.6
   },
   {
    "id": 4647,
@@ -3870,8 +3848,8 @@
    "year_to": 2022,
    "category": "sport",
    "displacement_cc": 249.7,
-   "et_s": 14.312,
-   "trap_kmh": 150.1
+   "et_s": 14.32,
+   "trap_kmh": 150.0
   },
   {
    "id": 311,
@@ -3881,19 +3859,30 @@
    "year_to": 2025,
    "category": "adventure",
    "displacement_cc": 648.0,
-   "et_s": 14.328,
-   "trap_kmh": 145.0
+   "et_s": 14.365,
+   "trap_kmh": 144.5
   },
   {
-   "id": 78,
-   "manufacturer": "Royal Enfield",
-   "model": "Continental GT 650 (2018-2024)",
+   "id": 137,
+   "manufacturer": "Benelli",
+   "model": "Leoncino 500 (2018-2026)",
    "year_from": 2018,
-   "year_to": 2024,
+   "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 648.0,
-   "et_s": 14.351,
-   "trap_kmh": 146.4
+   "displacement_cc": 500.0,
+   "et_s": 14.386,
+   "trap_kmh": 145.6
+  },
+  {
+   "id": 153,
+   "manufacturer": "Yamaha",
+   "model": "MT-03 (2020-2025)",
+   "year_from": 2020,
+   "year_to": 2025,
+   "category": "naked",
+   "displacement_cc": 321.0,
+   "et_s": 14.387,
+   "trap_kmh": 145.7
   },
   {
    "id": 138,
@@ -3903,51 +3892,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 400.0,
-   "et_s": 14.37,
-   "trap_kmh": 146.3
-  },
-  {
-   "id": 4583,
-   "manufacturer": "Honda",
-   "model": "CB400X (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 399.0,
-   "et_s": 14.379,
-   "trap_kmh": 151.0
-  },
-  {
-   "id": 773,
-   "manufacturer": "Honda",
-   "model": "CMX500 Rebel (2017-2026)",
-   "year_from": 2017,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 471.0,
-   "et_s": 14.397,
-   "trap_kmh": 144.9
-  },
-  {
-   "id": 196,
-   "manufacturer": "KTM",
-   "model": "390 Adventure (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 373.2,
-   "et_s": 14.412,
-   "trap_kmh": 141.9
-  },
-  {
-   "id": 79,
-   "manufacturer": "Royal Enfield",
-   "model": "Interceptor 650 (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 648.0,
-   "et_s": 14.446,
+   "et_s": 14.421,
    "trap_kmh": 145.3
   },
   {
@@ -3962,6 +3907,17 @@
    "trap_kmh": 119.8
   },
   {
+   "id": 4583,
+   "manufacturer": "Honda",
+   "model": "CB400X (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 399.0,
+   "et_s": 14.498,
+   "trap_kmh": 149.2
+  },
+  {
    "id": 217,
    "manufacturer": "Kawasaki",
    "model": "W800 (2019-2026)",
@@ -3973,6 +3929,28 @@
    "trap_kmh": 144.9
   },
   {
+   "id": 196,
+   "manufacturer": "KTM",
+   "model": "390 Adventure (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 373.2,
+   "et_s": 14.513,
+   "trap_kmh": 141.7
+  },
+  {
+   "id": 773,
+   "manufacturer": "Honda",
+   "model": "CMX500 Rebel (2017-2026)",
+   "year_from": 2017,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 471.0,
+   "et_s": 14.531,
+   "trap_kmh": 144.2
+  },
+  {
    "id": 87,
    "manufacturer": "Kawasaki",
    "model": "Ninja 300 (2013-2024)",
@@ -3980,8 +3958,19 @@
    "year_to": 2024,
    "category": "sport",
    "displacement_cc": 296.0,
-   "et_s": 14.5,
-   "trap_kmh": 146.9
+   "et_s": 14.534,
+   "trap_kmh": 146.5
+  },
+  {
+   "id": 78,
+   "manufacturer": "Royal Enfield",
+   "model": "Continental GT 650 (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 648.0,
+   "et_s": 14.543,
+   "trap_kmh": 144.3
   },
   {
    "id": 317,
@@ -3991,19 +3980,8 @@
    "year_to": 2025,
    "category": "adventure",
    "displacement_cc": 373.0,
-   "et_s": 14.512,
-   "trap_kmh": 142.2
-  },
-  {
-   "id": 183,
-   "manufacturer": "Benelli",
-   "model": "502C (2020-2025)",
-   "year_from": 2020,
-   "year_to": 2025,
-   "category": "cruiser",
-   "displacement_cc": 500.0,
-   "et_s": 14.533,
-   "trap_kmh": 142.4
+   "et_s": 14.595,
+   "trap_kmh": 141.3
   },
   {
    "id": 730,
@@ -4013,30 +3991,30 @@
    "year_to": 2024,
    "category": "adventure",
    "displacement_cc": 296.0,
-   "et_s": 14.555,
-   "trap_kmh": 145.7
+   "et_s": 14.61,
+   "trap_kmh": 145.5
   },
   {
-   "id": 1259,
-   "manufacturer": "BSA",
-   "model": "Gold Star 650 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 652.0,
-   "et_s": 14.616,
-   "trap_kmh": 144.7
-  },
-  {
-   "id": 90,
-   "manufacturer": "Triumph",
-   "model": "Speed 400 (2023-2024)",
-   "year_from": 2023,
+   "id": 79,
+   "manufacturer": "Royal Enfield",
+   "model": "Interceptor 650 (2018-2024)",
+   "year_from": 2018,
    "year_to": 2024,
    "category": "naked",
-   "displacement_cc": 398.0,
-   "et_s": 14.676,
-   "trap_kmh": 141.5
+   "displacement_cc": 648.0,
+   "et_s": 14.64,
+   "trap_kmh": 143.2
+  },
+  {
+   "id": 183,
+   "manufacturer": "Benelli",
+   "model": "502C (2020-2025)",
+   "year_from": 2020,
+   "year_to": 2025,
+   "category": "cruiser",
+   "displacement_cc": 500.0,
+   "et_s": 14.678,
+   "trap_kmh": 142.1
   },
   {
    "id": 4602,
@@ -4050,37 +4028,26 @@
    "trap_kmh": 146.1
   },
   {
-   "id": 726,
-   "manufacturer": "Royal Enfield",
-   "model": "Classic 650 (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 648.0,
-   "et_s": 14.82,
-   "trap_kmh": 142.0
-  },
-  {
-   "id": 4092,
-   "manufacturer": "Royal Enfield",
-   "model": "Super Meteor 650 (2023-2026)",
+   "id": 90,
+   "manufacturer": "Triumph",
+   "model": "Speed 400 (2023-2024)",
    "year_from": 2023,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 648.0,
-   "et_s": 14.821,
-   "trap_kmh": 142.8
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 398.0,
+   "et_s": 14.76,
+   "trap_kmh": 141.3
   },
   {
-   "id": 262,
-   "manufacturer": "Honda",
-   "model": "CBR250RR (Indonesia) (2017-2019)",
-   "year_from": 2017,
-   "year_to": 2019,
-   "category": "sport",
-   "displacement_cc": 249.7,
-   "et_s": 14.83,
-   "trap_kmh": 145.1
+   "id": 1259,
+   "manufacturer": "BSA",
+   "model": "Gold Star 650 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 652.0,
+   "et_s": 14.807,
+   "trap_kmh": 142.7
   },
   {
    "id": 278,
@@ -4094,26 +4061,15 @@
    "trap_kmh": 151.9
   },
   {
-   "id": 194,
-   "manufacturer": "Triumph",
-   "model": "Scrambler 400X (2023-2026)",
+   "id": 4092,
+   "manufacturer": "Royal Enfield",
+   "model": "Super Meteor 650 (2023-2026)",
    "year_from": 2023,
    "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 398.15,
-   "et_s": 14.872,
-   "trap_kmh": 137.0
-  },
-  {
-   "id": 145,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar NS400Z (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 373.3,
-   "et_s": 14.878,
-   "trap_kmh": 139.6
+   "category": "cruiser",
+   "displacement_cc": 648.0,
+   "et_s": 14.888,
+   "trap_kmh": 141.9
   },
   {
    "id": 271,
@@ -4127,6 +4083,28 @@
    "trap_kmh": 146.9
   },
   {
+   "id": 726,
+   "manufacturer": "Royal Enfield",
+   "model": "Classic 650 (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 648.0,
+   "et_s": 14.9,
+   "trap_kmh": 141.0
+  },
+  {
+   "id": 262,
+   "manufacturer": "Honda",
+   "model": "CBR250RR (Indonesia) (2017-2019)",
+   "year_from": 2017,
+   "year_to": 2019,
+   "category": "sport",
+   "displacement_cc": 249.7,
+   "et_s": 14.901,
+   "trap_kmh": 144.3
+  },
+  {
    "id": 272,
    "manufacturer": "Yamaha",
    "model": "RD400 Daytona (1976-1979)",
@@ -4136,17 +4114,6 @@
    "displacement_cc": 398.0,
    "et_s": 14.906,
    "trap_kmh": 148.0
-  },
-  {
-   "id": 173,
-   "manufacturer": "Royal Enfield",
-   "model": "Shotgun 650 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 648.0,
-   "et_s": 14.909,
-   "trap_kmh": 140.4
   },
   {
    "id": 284,
@@ -4160,17 +4127,6 @@
    "trap_kmh": 150.4
   },
   {
-   "id": 174,
-   "manufacturer": "Royal Enfield",
-   "model": "Guerrilla 450 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 452.0,
-   "et_s": 14.92,
-   "trap_kmh": 139.4
-  },
-  {
    "id": 274,
    "manufacturer": "Yamaha",
    "model": "RZV500R (Japan) (1984-1986)",
@@ -4182,37 +4138,37 @@
    "trap_kmh": 143.3
   },
   {
-   "id": 2654,
-   "manufacturer": "Benelli",
-   "model": "TRK 502 (2017-2024)",
-   "year_from": 2017,
-   "year_to": 2024,
+   "id": 194,
+   "manufacturer": "Triumph",
+   "model": "Scrambler 400X (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
    "category": "adventure",
-   "displacement_cc": 499.6,
-   "et_s": 14.947,
-   "trap_kmh": 138.8
+   "displacement_cc": 398.15,
+   "et_s": 14.966,
+   "trap_kmh": 136.9
   },
   {
-   "id": 268,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R25 (Indonesia) (2014-2018)",
-   "year_from": 2014,
-   "year_to": 2018,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 15.005,
-   "trap_kmh": 143.6
-  },
-  {
-   "id": 72,
+   "id": 145,
    "manufacturer": "Bajaj",
-   "model": "Dominar 400 (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
+   "model": "Pulsar NS400Z (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 373.0,
-   "et_s": 15.025,
-   "trap_kmh": 140.1
+   "displacement_cc": 373.3,
+   "et_s": 14.976,
+   "trap_kmh": 139.4
+  },
+  {
+   "id": 173,
+   "manufacturer": "Royal Enfield",
+   "model": "Shotgun 650 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 648.0,
+   "et_s": 14.976,
+   "trap_kmh": 140.3
   },
   {
    "id": 4625,
@@ -4226,6 +4182,39 @@
    "trap_kmh": 159.3
   },
   {
+   "id": 174,
+   "manufacturer": "Royal Enfield",
+   "model": "Guerrilla 450 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 452.0,
+   "et_s": 15.034,
+   "trap_kmh": 138.2
+  },
+  {
+   "id": 268,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R25 (Indonesia) (2014-2018)",
+   "year_from": 2014,
+   "year_to": 2018,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 15.056,
+   "trap_kmh": 142.8
+  },
+  {
+   "id": 2654,
+   "manufacturer": "Benelli",
+   "model": "TRK 502 (2017-2024)",
+   "year_from": 2017,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 499.6,
+   "et_s": 15.064,
+   "trap_kmh": 137.1
+  },
+  {
    "id": 738,
    "manufacturer": "Yamaha",
    "model": "MT-25 (2014-2026)",
@@ -4233,19 +4222,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 249.0,
-   "et_s": 15.091,
-   "trap_kmh": 141.2
-  },
-  {
-   "id": 80,
-   "manufacturer": "Royal Enfield",
-   "model": "Himalayan 450 (2024)",
-   "year_from": 2024,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 452.0,
-   "et_s": 15.118,
-   "trap_kmh": 136.4
+   "et_s": 15.157,
+   "trap_kmh": 140.2
   },
   {
    "id": 4636,
@@ -4255,8 +4233,30 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 475.6,
-   "et_s": 15.132,
-   "trap_kmh": 147.3
+   "et_s": 15.196,
+   "trap_kmh": 145.4
+  },
+  {
+   "id": 80,
+   "manufacturer": "Royal Enfield",
+   "model": "Himalayan 450 (2024)",
+   "year_from": 2024,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 452.0,
+   "et_s": 15.227,
+   "trap_kmh": 135.3
+  },
+  {
+   "id": 72,
+   "manufacturer": "Bajaj",
+   "model": "Dominar 400 (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 373.0,
+   "et_s": 15.251,
+   "trap_kmh": 138.8
   },
   {
    "id": 308,
@@ -4266,8 +4266,8 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 313.0,
-   "et_s": 15.233,
-   "trap_kmh": 142.3
+   "et_s": 15.403,
+   "trap_kmh": 140.9
   },
   {
    "id": 1258,
@@ -4277,7 +4277,7 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 292.0,
-   "et_s": 15.384,
+   "et_s": 15.408,
    "trap_kmh": 131.7
   },
   {
@@ -4288,8 +4288,8 @@
    "year_to": 2025,
    "category": "sport",
    "displacement_cc": 313.0,
-   "et_s": 15.388,
-   "trap_kmh": 140.3
+   "et_s": 15.532,
+   "trap_kmh": 139.4
   },
   {
    "id": 85,
@@ -4299,8 +4299,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 286.0,
-   "et_s": 15.445,
-   "trap_kmh": 133.1
+   "et_s": 15.554,
+   "trap_kmh": 132.9
   },
   {
    "id": 190,
@@ -4310,19 +4310,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 312.2,
-   "et_s": 15.482,
-   "trap_kmh": 136.8
-  },
-  {
-   "id": 188,
-   "manufacturer": "BMW",
-   "model": "G310R (2017-2026)",
-   "year_from": 2017,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 313.0,
-   "et_s": 15.502,
-   "trap_kmh": 133.6
+   "et_s": 15.557,
+   "trap_kmh": 136.6
   },
   {
    "id": 180,
@@ -4332,8 +4321,19 @@
    "year_to": 2022,
    "category": "sport",
    "displacement_cc": 300.0,
-   "et_s": 15.518,
-   "trap_kmh": 141.7
+   "et_s": 15.567,
+   "trap_kmh": 141.9
+  },
+  {
+   "id": 188,
+   "manufacturer": "BMW",
+   "model": "G310R (2017-2026)",
+   "year_from": 2017,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 313.0,
+   "et_s": 15.595,
+   "trap_kmh": 133.4
   },
   {
    "id": 729,
@@ -4343,19 +4343,8 @@
    "year_to": 2018,
    "category": "sport",
    "displacement_cc": 286.0,
-   "et_s": 15.563,
-   "trap_kmh": 134.9
-  },
-  {
-   "id": 4589,
-   "manufacturer": "Kawasaki",
-   "model": "KLR 650 (2022-2024)",
-   "year_from": 2022,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 651.0,
-   "et_s": 15.631,
-   "trap_kmh": 134.8
+   "et_s": 15.671,
+   "trap_kmh": 134.6
   },
   {
    "id": 723,
@@ -4365,8 +4354,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 248.76,
-   "et_s": 15.659,
-   "trap_kmh": 134.9
+   "et_s": 15.753,
+   "trap_kmh": 134.2
   },
   {
    "id": 270,
@@ -4376,19 +4365,8 @@
    "year_to": 2017,
    "category": "sport",
    "displacement_cc": 249.0,
-   "et_s": 15.662,
-   "trap_kmh": 134.8
-  },
-  {
-   "id": 348,
-   "manufacturer": "Hero",
-   "model": "Xtreme 250R (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "naked",
-   "displacement_cc": 249.1,
-   "et_s": 15.723,
-   "trap_kmh": 131.9
+   "et_s": 15.781,
+   "trap_kmh": 134.6
   },
   {
    "id": 187,
@@ -4398,19 +4376,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 292.4,
-   "et_s": 15.735,
-   "trap_kmh": 133.1
-  },
-  {
-   "id": 75,
-   "manufacturer": "TVS",
-   "model": "Apache RR 310 (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 312.0,
-   "et_s": 15.779,
-   "trap_kmh": 139.2
+   "et_s": 15.822,
+   "trap_kmh": 132.9
   },
   {
    "id": 741,
@@ -4420,30 +4387,19 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 286.0,
-   "et_s": 15.779,
-   "trap_kmh": 128.9
+   "et_s": 15.848,
+   "trap_kmh": 129.0
   },
   {
-   "id": 68,
-   "manufacturer": "KTM",
-   "model": "Duke 250 (2017-2023)",
-   "year_from": 2017,
-   "year_to": 2023,
+   "id": 348,
+   "manufacturer": "Hero",
+   "model": "Xtreme 250R (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
    "category": "naked",
-   "displacement_cc": 248.0,
-   "et_s": 15.787,
-   "trap_kmh": 132.5
-  },
-  {
-   "id": 189,
-   "manufacturer": "BMW",
-   "model": "G310GS (2017-2026)",
-   "year_from": 2017,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 313.0,
-   "et_s": 15.802,
-   "trap_kmh": 129.5
+   "displacement_cc": 249.1,
+   "et_s": 15.859,
+   "trap_kmh": 131.6
   },
   {
    "id": 4628,
@@ -4453,19 +4409,41 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 348.0,
-   "et_s": 15.841,
+   "et_s": 15.905,
    "trap_kmh": 138.0
   },
   {
-   "id": 184,
-   "manufacturer": "CFMoto",
-   "model": "300NK (2024-2026)",
-   "year_from": 2024,
+   "id": 189,
+   "manufacturer": "BMW",
+   "model": "G310GS (2017-2026)",
+   "year_from": 2017,
    "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 313.0,
+   "et_s": 15.915,
+   "trap_kmh": 128.3
+  },
+  {
+   "id": 75,
+   "manufacturer": "TVS",
+   "model": "Apache RR 310 (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 312.0,
+   "et_s": 15.931,
+   "trap_kmh": 137.5
+  },
+  {
+   "id": 68,
+   "manufacturer": "KTM",
+   "model": "Duke 250 (2017-2023)",
+   "year_from": 2017,
+   "year_to": 2023,
    "category": "naked",
-   "displacement_cc": 292.4,
-   "et_s": 15.876,
-   "trap_kmh": 128.5
+   "displacement_cc": 248.0,
+   "et_s": 15.934,
+   "trap_kmh": 130.9
   },
   {
    "id": 181,
@@ -4475,8 +4453,30 @@
    "year_to": 2022,
    "category": "naked",
    "displacement_cc": 300.0,
-   "et_s": 15.883,
-   "trap_kmh": 135.9
+   "et_s": 15.943,
+   "trap_kmh": 136.1
+  },
+  {
+   "id": 184,
+   "manufacturer": "CFMoto",
+   "model": "300NK (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 292.4,
+   "et_s": 15.97,
+   "trap_kmh": 128.4
+  },
+  {
+   "id": 4589,
+   "manufacturer": "Kawasaki",
+   "model": "KLR 650 (2022-2024)",
+   "year_from": 2022,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 651.0,
+   "et_s": 15.994,
+   "trap_kmh": 131.9
   },
   {
    "id": 696,
@@ -4486,19 +4486,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 398.15,
-   "et_s": 15.962,
-   "trap_kmh": 129.0
-  },
-  {
-   "id": 84,
-   "manufacturer": "Honda",
-   "model": "CBR 250R (2011-2019)",
-   "year_from": 2011,
-   "year_to": 2019,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 16.172,
-   "trap_kmh": 130.0
+   "et_s": 16.06,
+   "trap_kmh": 128.6
   },
   {
    "id": 157,
@@ -4508,8 +4497,19 @@
    "year_to": 2025,
    "category": "sport",
    "displacement_cc": 249.0,
-   "et_s": 16.18,
-   "trap_kmh": 130.2
+   "et_s": 16.267,
+   "trap_kmh": 129.2
+  },
+  {
+   "id": 84,
+   "manufacturer": "Honda",
+   "model": "CBR 250R (2011-2019)",
+   "year_from": 2011,
+   "year_to": 2019,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 16.352,
+   "trap_kmh": 129.4
   },
   {
    "id": 4591,
@@ -4519,19 +4519,8 @@
    "year_to": 2024,
    "category": "adventure",
    "displacement_cc": 249.0,
-   "et_s": 16.249,
-   "trap_kmh": 124.8
-  },
-  {
-   "id": 177,
-   "manufacturer": "Yezdi",
-   "model": "Roadster (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 334.0,
-   "et_s": 16.366,
-   "trap_kmh": 125.9
+   "et_s": 16.368,
+   "trap_kmh": 124.6
   },
   {
    "id": 176,
@@ -4541,7 +4530,7 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 334.0,
-   "et_s": 16.37,
+   "et_s": 16.43,
    "trap_kmh": 123.6
   },
   {
@@ -4552,8 +4541,8 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 249.0,
-   "et_s": 16.373,
-   "trap_kmh": 125.2
+   "et_s": 16.455,
+   "trap_kmh": 124.2
   },
   {
    "id": 3607,
@@ -4563,30 +4552,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 249.0,
-   "et_s": 16.381,
-   "trap_kmh": 128.5
-  },
-  {
-   "id": 714,
-   "manufacturer": "KTM",
-   "model": "250 Adventure (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 248.8,
-   "et_s": 16.39,
-   "trap_kmh": 126.5
-  },
-  {
-   "id": 69,
-   "manufacturer": "KTM",
-   "model": "RC 200 (2022-2024)",
-   "year_from": 2022,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 199.0,
-   "et_s": 16.434,
-   "trap_kmh": 128.5
+   "et_s": 16.478,
+   "trap_kmh": 127.6
   },
   {
    "id": 160,
@@ -4596,8 +4563,30 @@
    "year_to": 2020,
    "category": "sport",
    "displacement_cc": 294.72,
-   "et_s": 16.469,
-   "trap_kmh": 123.2
+   "et_s": 16.51,
+   "trap_kmh": 123.3
+  },
+  {
+   "id": 69,
+   "manufacturer": "KTM",
+   "model": "RC 200 (2022-2024)",
+   "year_from": 2022,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 199.0,
+   "et_s": 16.511,
+   "trap_kmh": 128.3
+  },
+  {
+   "id": 177,
+   "manufacturer": "Yezdi",
+   "model": "Roadster (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 334.0,
+   "et_s": 16.518,
+   "trap_kmh": 125.4
   },
   {
    "id": 178,
@@ -4607,30 +4596,19 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 334.0,
-   "et_s": 16.473,
-   "trap_kmh": 124.7
+   "et_s": 16.57,
+   "trap_kmh": 124.3
   },
   {
-   "id": 175,
-   "manufacturer": "Jawa",
-   "model": "Jawa 42 (2018-2026)",
-   "year_from": 2018,
+   "id": 714,
+   "manufacturer": "KTM",
+   "model": "250 Adventure (2020-2026)",
+   "year_from": 2020,
    "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 293.9,
-   "et_s": 16.496,
-   "trap_kmh": 122.9
-  },
-  {
-   "id": 164,
-   "manufacturer": "Hero",
-   "model": "Karizma XMR 210 (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 210.0,
-   "et_s": 16.512,
-   "trap_kmh": 128.9
+   "category": "adventure",
+   "displacement_cc": 248.8,
+   "et_s": 16.57,
+   "trap_kmh": 125.4
   },
   {
    "id": 755,
@@ -4640,19 +4618,19 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 334.0,
-   "et_s": 16.521,
-   "trap_kmh": 123.6
+   "et_s": 16.615,
+   "trap_kmh": 122.6
   },
   {
-   "id": 688,
+   "id": 164,
    "manufacturer": "Hero",
-   "model": "Mavrick 440 (2024-2026)",
-   "year_from": 2024,
+   "model": "Karizma XMR 210 (2023-2026)",
+   "year_from": 2023,
    "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 440.0,
-   "et_s": 16.577,
-   "trap_kmh": 124.6
+   "category": "sport",
+   "displacement_cc": 210.0,
+   "et_s": 16.648,
+   "trap_kmh": 128.3
   },
   {
    "id": 769,
@@ -4662,8 +4640,19 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 334.0,
-   "et_s": 16.581,
-   "trap_kmh": 121.3
+   "et_s": 16.675,
+   "trap_kmh": 121.1
+  },
+  {
+   "id": 175,
+   "manufacturer": "Jawa",
+   "model": "Jawa 42 (2018-2026)",
+   "year_from": 2018,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 293.9,
+   "et_s": 16.681,
+   "trap_kmh": 122.4
   },
   {
    "id": 2186,
@@ -4673,8 +4662,19 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 249.0,
-   "et_s": 16.604,
-   "trap_kmh": 123.1
+   "et_s": 16.69,
+   "trap_kmh": 123.0
+  },
+  {
+   "id": 688,
+   "manufacturer": "Hero",
+   "model": "Mavrick 440 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 440.0,
+   "et_s": 16.692,
+   "trap_kmh": 122.8
   },
   {
    "id": 65,
@@ -4684,8 +4684,8 @@
    "year_to": 2023,
    "category": "naked",
    "displacement_cc": 199.0,
-   "et_s": 16.635,
-   "trap_kmh": 124.5
+   "et_s": 16.712,
+   "trap_kmh": 123.6
   },
   {
    "id": 161,
@@ -4695,8 +4695,8 @@
    "year_to": 2016,
    "category": "sport",
    "displacement_cc": 249.0,
-   "et_s": 16.658,
-   "trap_kmh": 127.8
+   "et_s": 16.738,
+   "trap_kmh": 126.8
   },
   {
    "id": 156,
@@ -4706,41 +4706,8 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 293.52,
-   "et_s": 16.661,
-   "trap_kmh": 122.0
-  },
-  {
-   "id": 73,
-   "manufacturer": "Bajaj",
-   "model": "Dominar 250 (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 248.0,
-   "et_s": 16.702,
-   "trap_kmh": 126.0
-  },
-  {
-   "id": 140,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar NS200 (2012-2016)",
-   "year_from": 2012,
-   "year_to": 2016,
-   "category": "naked",
-   "displacement_cc": 199.5,
-   "et_s": 16.811,
-   "trap_kmh": 120.6
-  },
-  {
-   "id": 144,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar F250 (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 249.07,
-   "et_s": 16.846,
-   "trap_kmh": 122.9
+   "et_s": 16.759,
+   "trap_kmh": 121.9
   },
   {
    "id": 191,
@@ -4750,8 +4717,30 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 440.0,
-   "et_s": 16.862,
-   "trap_kmh": 119.2
+   "et_s": 16.927,
+   "trap_kmh": 118.9
+  },
+  {
+   "id": 144,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar F250 (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 249.07,
+   "et_s": 16.959,
+   "trap_kmh": 122.4
+  },
+  {
+   "id": 140,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar NS200 (2012-2016)",
+   "year_from": 2012,
+   "year_to": 2016,
+   "category": "naked",
+   "displacement_cc": 199.5,
+   "et_s": 16.961,
+   "trap_kmh": 120.1
   },
   {
    "id": 170,
@@ -4761,8 +4750,19 @@
    "year_to": 2020,
    "category": "cruiser",
    "displacement_cc": 499.0,
-   "et_s": 16.864,
-   "trap_kmh": 120.1
+   "et_s": 16.995,
+   "trap_kmh": 118.7
+  },
+  {
+   "id": 73,
+   "manufacturer": "Bajaj",
+   "model": "Dominar 250 (2020-2024)",
+   "year_from": 2020,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 248.0,
+   "et_s": 17.002,
+   "trap_kmh": 123.9
   },
   {
    "id": 3603,
@@ -4772,8 +4772,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 210.04,
-   "et_s": 16.902,
-   "trap_kmh": 120.0
+   "et_s": 17.007,
+   "trap_kmh": 119.8
   },
   {
    "id": 143,
@@ -4783,19 +4783,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 249.07,
-   "et_s": 16.908,
-   "trap_kmh": 121.3
-  },
-  {
-   "id": 4646,
-   "manufacturer": "Royal Enfield",
-   "model": "Scram 440 (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 443.0,
-   "et_s": 17.15,
-   "trap_kmh": 119.2
+   "et_s": 17.022,
+   "trap_kmh": 121.0
   },
   {
    "id": 4631,
@@ -4805,19 +4794,19 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 147.3,
-   "et_s": 17.175,
-   "trap_kmh": 120.7
+   "et_s": 17.282,
+   "trap_kmh": 120.5
   },
   {
-   "id": 2652,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar NS200 BS6 (2020-2026)",
-   "year_from": 2020,
+   "id": 4646,
+   "manufacturer": "Royal Enfield",
+   "model": "Scram 440 (2025-2026)",
+   "year_from": 2025,
    "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 199.5,
-   "et_s": 17.193,
-   "trap_kmh": 124.3
+   "category": "adventure",
+   "displacement_cc": 443.0,
+   "et_s": 17.282,
+   "trap_kmh": 118.3
   },
   {
    "id": 315,
@@ -4827,29 +4816,18 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 249.0,
-   "et_s": 17.298,
-   "trap_kmh": 120.7
+   "et_s": 17.354,
+   "trap_kmh": 120.8
   },
   {
-   "id": 71,
+   "id": 2652,
    "manufacturer": "Bajaj",
-   "model": "Pulsar RS 200 (2015-2024)",
-   "year_from": 2015,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 199.0,
-   "et_s": 17.33,
-   "trap_kmh": 126.4
-  },
-  {
-   "id": 70,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar NS 200 (2017-2024)",
-   "year_from": 2017,
-   "year_to": 2024,
+   "model": "Pulsar NS200 BS6 (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 199.0,
-   "et_s": 17.37,
+   "displacement_cc": 199.5,
+   "et_s": 17.356,
    "trap_kmh": 123.5
   },
   {
@@ -4860,30 +4838,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 233.0,
-   "et_s": 17.5,
-   "trap_kmh": 114.5
-  },
-  {
-   "id": 172,
-   "manufacturer": "Royal Enfield",
-   "model": "Scram 411 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 411.0,
-   "et_s": 17.507,
-   "trap_kmh": 117.0
-  },
-  {
-   "id": 171,
-   "manufacturer": "Royal Enfield",
-   "model": "Himalayan 411 (2016-2023)",
-   "year_from": 2016,
-   "year_to": 2023,
-   "category": "adventure",
-   "displacement_cc": 411.0,
-   "et_s": 17.528,
-   "trap_kmh": 115.6
+   "et_s": 17.588,
+   "trap_kmh": 114.4
   },
   {
    "id": 266,
@@ -4893,30 +4849,30 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 155.0,
-   "et_s": 17.577,
-   "trap_kmh": 117.4
+   "et_s": 17.608,
+   "trap_kmh": 117.3
   },
   {
-   "id": 148,
-   "manufacturer": "Yamaha",
-   "model": "FZ25 (2017-2023)",
-   "year_from": 2017,
-   "year_to": 2023,
-   "category": "naked",
-   "displacement_cc": 249.0,
-   "et_s": 17.59,
-   "trap_kmh": 115.7
+   "id": 71,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar RS 200 (2015-2024)",
+   "year_from": 2015,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 199.0,
+   "et_s": 17.611,
+   "trap_kmh": 124.6
   },
   {
-   "id": 788,
-   "manufacturer": "Yamaha",
-   "model": "XSR155 (2019-2026)",
-   "year_from": 2019,
+   "id": 172,
+   "manufacturer": "Royal Enfield",
+   "model": "Scram 411 (2022-2026)",
+   "year_from": 2022,
    "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 155.0,
-   "et_s": 17.629,
-   "trap_kmh": 118.4
+   "category": "adventure",
+   "displacement_cc": 411.0,
+   "et_s": 17.645,
+   "trap_kmh": 116.7
   },
   {
    "id": 326,
@@ -4926,8 +4882,52 @@
    "year_to": 2020,
    "category": "cruiser",
    "displacement_cc": 399.0,
-   "et_s": 17.654,
-   "trap_kmh": 117.1
+   "et_s": 17.65,
+   "trap_kmh": 117.4
+  },
+  {
+   "id": 70,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar NS 200 (2017-2024)",
+   "year_from": 2017,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 199.0,
+   "et_s": 17.659,
+   "trap_kmh": 122.0
+  },
+  {
+   "id": 171,
+   "manufacturer": "Royal Enfield",
+   "model": "Himalayan 411 (2016-2023)",
+   "year_from": 2016,
+   "year_to": 2023,
+   "category": "adventure",
+   "displacement_cc": 411.0,
+   "et_s": 17.671,
+   "trap_kmh": 115.3
+  },
+  {
+   "id": 148,
+   "manufacturer": "Yamaha",
+   "model": "FZ25 (2017-2023)",
+   "year_from": 2017,
+   "year_to": 2023,
+   "category": "naked",
+   "displacement_cc": 249.0,
+   "et_s": 17.737,
+   "trap_kmh": 114.7
+  },
+  {
+   "id": 788,
+   "manufacturer": "Yamaha",
+   "model": "XSR155 (2019-2026)",
+   "year_from": 2019,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 155.0,
+   "et_s": 17.738,
+   "trap_kmh": 118.1
   },
   {
    "id": 697,
@@ -4937,74 +4937,8 @@
    "year_to": 2024,
    "category": "sport",
    "displacement_cc": 155.0,
-   "et_s": 17.859,
-   "trap_kmh": 117.4
-  },
-  {
-   "id": 74,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar 220F (2007-2024)",
-   "year_from": 2007,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 220.0,
-   "et_s": 17.868,
-   "trap_kmh": 116.8
-  },
-  {
-   "id": 149,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R15 V1 (2008-2011)",
-   "year_from": 2008,
-   "year_to": 2011,
-   "category": "sport",
-   "displacement_cc": 149.8,
-   "et_s": 17.899,
-   "trap_kmh": 116.5
-  },
-  {
-   "id": 342,
-   "manufacturer": "Hero",
-   "model": "Xtreme 200S 4V (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 199.6,
-   "et_s": 17.933,
-   "trap_kmh": 114.6
-  },
-  {
-   "id": 4645,
-   "manufacturer": "KTM",
-   "model": "160 Duke (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 164.2,
-   "et_s": 17.945,
-   "trap_kmh": 114.4
-  },
-  {
-   "id": 739,
-   "manufacturer": "TVS",
-   "model": "Apache RTR 165 RP (2021-2022)",
-   "year_from": 2021,
-   "year_to": 2022,
-   "category": "naked",
-   "displacement_cc": 164.9,
-   "et_s": 17.989,
-   "trap_kmh": 115.6
-  },
-  {
-   "id": 155,
-   "manufacturer": "Honda",
-   "model": "CB350RS (2021-2025)",
-   "year_from": 2021,
-   "year_to": 2025,
-   "category": "naked",
-   "displacement_cc": 348.36,
-   "et_s": 18.017,
-   "trap_kmh": 112.5
+   "et_s": 18.006,
+   "trap_kmh": 116.9
   },
   {
    "id": 150,
@@ -5018,26 +4952,26 @@
    "trap_kmh": 115.7
   },
   {
-   "id": 147,
-   "manufacturer": "TVS",
-   "model": "Ronin 225 (2022-2025)",
-   "year_from": 2022,
-   "year_to": 2025,
+   "id": 4645,
+   "manufacturer": "KTM",
+   "model": "160 Duke (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 225.9,
-   "et_s": 18.032,
-   "trap_kmh": 112.7
+   "displacement_cc": 164.2,
+   "et_s": 18.029,
+   "trap_kmh": 114.3
   },
   {
-   "id": 349,
-   "manufacturer": "Hero",
-   "model": "Xtreme 200R (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 199.6,
-   "et_s": 18.09,
-   "trap_kmh": 112.8
+   "id": 149,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R15 V1 (2008-2011)",
+   "year_from": 2008,
+   "year_to": 2011,
+   "category": "sport",
+   "displacement_cc": 149.8,
+   "et_s": 18.054,
+   "trap_kmh": 116.1
   },
   {
    "id": 151,
@@ -5051,6 +4985,17 @@
    "trap_kmh": 116.1
   },
   {
+   "id": 342,
+   "manufacturer": "Hero",
+   "model": "Xtreme 200S 4V (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 199.6,
+   "et_s": 18.116,
+   "trap_kmh": 114.1
+  },
+  {
    "id": 261,
    "manufacturer": "Honda",
    "model": "CBR150R (Indonesia) (2021-2026)",
@@ -5062,15 +5007,15 @@
    "trap_kmh": 115.4
   },
   {
-   "id": 154,
-   "manufacturer": "Honda",
-   "model": "H'ness CB350 (2020-2025)",
-   "year_from": 2020,
-   "year_to": 2025,
-   "category": "cruiser",
-   "displacement_cc": 348.36,
-   "et_s": 18.138,
-   "trap_kmh": 111.2
+   "id": 739,
+   "manufacturer": "TVS",
+   "model": "Apache RTR 165 RP (2021-2022)",
+   "year_from": 2021,
+   "year_to": 2022,
+   "category": "naked",
+   "displacement_cc": 164.9,
+   "et_s": 18.146,
+   "trap_kmh": 114.9
   },
   {
    "id": 287,
@@ -5095,15 +5040,15 @@
    "trap_kmh": 116.0
   },
   {
-   "id": 344,
-   "manufacturer": "TVS",
-   "model": "Apache RTR 180 (2009-2024)",
-   "year_from": 2009,
-   "year_to": 2024,
+   "id": 155,
+   "manufacturer": "Honda",
+   "model": "CB350RS (2021-2025)",
+   "year_from": 2021,
+   "year_to": 2025,
    "category": "naked",
-   "displacement_cc": 177.4,
-   "et_s": 18.163,
-   "trap_kmh": 113.1
+   "displacement_cc": 348.36,
+   "et_s": 18.199,
+   "trap_kmh": 110.8
   },
   {
    "id": 259,
@@ -5117,15 +5062,26 @@
    "trap_kmh": 113.5
   },
   {
-   "id": 4090,
-   "manufacturer": "Kawasaki",
-   "model": "W230 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
+   "id": 147,
+   "manufacturer": "TVS",
+   "model": "Ronin 225 (2022-2025)",
+   "year_from": 2022,
+   "year_to": 2025,
    "category": "naked",
-   "displacement_cc": 233.0,
-   "et_s": 18.244,
-   "trap_kmh": 112.8
+   "displacement_cc": 225.9,
+   "et_s": 18.245,
+   "trap_kmh": 112.1
+  },
+  {
+   "id": 74,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar 220F (2007-2024)",
+   "year_from": 2007,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 220.0,
+   "et_s": 18.256,
+   "trap_kmh": 115.0
   },
   {
    "id": 4093,
@@ -5139,48 +5095,37 @@
    "trap_kmh": 112.8
   },
   {
-   "id": 735,
+   "id": 349,
    "manufacturer": "Hero",
-   "model": "XPulse 200T (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "adventure",
+   "model": "Xtreme 200R (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "naked",
    "displacement_cc": 199.6,
-   "et_s": 18.271,
-   "trap_kmh": 111.1
+   "et_s": 18.264,
+   "trap_kmh": 111.2
   },
   {
-   "id": 267,
-   "manufacturer": "Yamaha",
-   "model": "Aerox 155 (SE Asia) (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "scooter",
-   "displacement_cc": 155.0,
-   "et_s": 18.296,
-   "trap_kmh": 111.9
-  },
-  {
-   "id": 263,
-   "manufacturer": "Yamaha",
-   "model": "Y15ZR (Malaysia) (2015-2020)",
-   "year_from": 2015,
-   "year_to": 2020,
-   "category": "sport",
-   "displacement_cc": 149.7,
-   "et_s": 18.318,
-   "trap_kmh": 112.1
-  },
-  {
-   "id": 256,
+   "id": 154,
    "manufacturer": "Honda",
-   "model": "RS150R (Malaysia) (2017-2026)",
-   "year_from": 2017,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.319,
-   "trap_kmh": 112.7
+   "model": "H'ness CB350 (2020-2025)",
+   "year_from": 2020,
+   "year_to": 2025,
+   "category": "cruiser",
+   "displacement_cc": 348.36,
+   "et_s": 18.307,
+   "trap_kmh": 109.7
+  },
+  {
+   "id": 344,
+   "manufacturer": "TVS",
+   "model": "Apache RTR 180 (2009-2024)",
+   "year_from": 2009,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 177.4,
+   "et_s": 18.343,
+   "trap_kmh": 112.6
   },
   {
    "id": 82,
@@ -5194,37 +5139,15 @@
    "trap_kmh": 112.5
   },
   {
-   "id": 757,
-   "manufacturer": "Royal Enfield",
-   "model": "Hunter 350 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 349.34,
-   "et_s": 18.355,
-   "trap_kmh": 111.8
-  },
-  {
-   "id": 139,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar 200 (2007-2012)",
-   "year_from": 2007,
-   "year_to": 2012,
-   "category": "naked",
-   "displacement_cc": 199.0,
-   "et_s": 18.379,
-   "trap_kmh": 109.8
-  },
-  {
-   "id": 163,
+   "id": 735,
    "manufacturer": "Hero",
-   "model": "Karizma R (2003-2014)",
-   "year_from": 2003,
-   "year_to": 2014,
-   "category": "sport",
-   "displacement_cc": 223.0,
-   "et_s": 18.384,
-   "trap_kmh": 110.7
+   "model": "XPulse 200T (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 199.6,
+   "et_s": 18.362,
+   "trap_kmh": 111.1
   },
   {
    "id": 258,
@@ -5238,6 +5161,61 @@
    "trap_kmh": 111.7
   },
   {
+   "id": 4090,
+   "manufacturer": "Kawasaki",
+   "model": "W230 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 233.0,
+   "et_s": 18.405,
+   "trap_kmh": 111.9
+  },
+  {
+   "id": 263,
+   "manufacturer": "Yamaha",
+   "model": "Y15ZR (Malaysia) (2015-2020)",
+   "year_from": 2015,
+   "year_to": 2020,
+   "category": "sport",
+   "displacement_cc": 149.7,
+   "et_s": 18.415,
+   "trap_kmh": 111.9
+  },
+  {
+   "id": 256,
+   "manufacturer": "Honda",
+   "model": "RS150R (Malaysia) (2017-2026)",
+   "year_from": 2017,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.43,
+   "trap_kmh": 112.5
+  },
+  {
+   "id": 139,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar 200 (2007-2012)",
+   "year_from": 2007,
+   "year_to": 2012,
+   "category": "naked",
+   "displacement_cc": 199.0,
+   "et_s": 18.46,
+   "trap_kmh": 109.4
+  },
+  {
+   "id": 757,
+   "manufacturer": "Royal Enfield",
+   "model": "Hunter 350 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 349.34,
+   "et_s": 18.525,
+   "trap_kmh": 111.3
+  },
+  {
    "id": 310,
    "manufacturer": "Royal Enfield",
    "model": "Classic 350 Halcyon (2024-2025)",
@@ -5245,8 +5223,19 @@
    "year_to": 2025,
    "category": "cruiser",
    "displacement_cc": 349.0,
-   "et_s": 18.419,
-   "trap_kmh": 113.6
+   "et_s": 18.549,
+   "trap_kmh": 113.3
+  },
+  {
+   "id": 267,
+   "manufacturer": "Yamaha",
+   "model": "Aerox 155 (SE Asia) (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "scooter",
+   "displacement_cc": 155.0,
+   "et_s": 18.583,
+   "trap_kmh": 109.9
   },
   {
    "id": 312,
@@ -5256,8 +5245,8 @@
    "year_to": 2025,
    "category": "cruiser",
    "displacement_cc": 349.0,
-   "et_s": 18.46,
-   "trap_kmh": 113.4
+   "et_s": 18.591,
+   "trap_kmh": 113.1
   },
   {
    "id": 265,
@@ -5267,8 +5256,19 @@
    "year_to": 2020,
    "category": "sport",
    "displacement_cc": 149.7,
-   "et_s": 18.471,
-   "trap_kmh": 111.5
+   "et_s": 18.594,
+   "trap_kmh": 110.4
+  },
+  {
+   "id": 163,
+   "manufacturer": "Hero",
+   "model": "Karizma R (2003-2014)",
+   "year_from": 2003,
+   "year_to": 2014,
+   "category": "sport",
+   "displacement_cc": 223.0,
+   "et_s": 18.613,
+   "trap_kmh": 110.0
   },
   {
    "id": 165,
@@ -5278,52 +5278,8 @@
    "year_to": 2025,
    "category": "adventure",
    "displacement_cc": 199.6,
-   "et_s": 18.506,
-   "trap_kmh": 107.9
-  },
-  {
-   "id": 264,
-   "manufacturer": "Yamaha",
-   "model": "Y15ZR V2 (Malaysia) (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 149.7,
-   "et_s": 18.546,
-   "trap_kmh": 111.2
-  },
-  {
-   "id": 700,
-   "manufacturer": "Honda",
-   "model": "CB200X (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 184.0,
-   "et_s": 18.566,
-   "trap_kmh": 110.2
-  },
-  {
-   "id": 77,
-   "manufacturer": "TVS",
-   "model": "Apache RTR 160 4V (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 159.0,
-   "et_s": 18.593,
-   "trap_kmh": 110.8
-  },
-  {
-   "id": 182,
-   "manufacturer": "Benelli",
-   "model": "Imperiale 400 (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
-   "category": "cruiser",
-   "displacement_cc": 374.0,
-   "et_s": 18.602,
-   "trap_kmh": 108.7
+   "et_s": 18.638,
+   "trap_kmh": 107.1
   },
   {
    "id": 76,
@@ -5337,15 +5293,26 @@
    "trap_kmh": 110.3
   },
   {
-   "id": 305,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar N160 (2023-2024)",
-   "year_from": 2023,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 164.82,
-   "et_s": 18.646,
-   "trap_kmh": 112.6
+   "id": 264,
+   "manufacturer": "Yamaha",
+   "model": "Y15ZR V2 (Malaysia) (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 149.7,
+   "et_s": 18.669,
+   "trap_kmh": 110.1
+  },
+  {
+   "id": 700,
+   "manufacturer": "Honda",
+   "model": "CB200X (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 184.0,
+   "et_s": 18.716,
+   "trap_kmh": 109.8
   },
   {
    "id": 142,
@@ -5355,8 +5322,41 @@
    "year_to": 2024,
    "category": "cruiser",
    "displacement_cc": 219.9,
-   "et_s": 18.657,
-   "trap_kmh": 108.5
+   "et_s": 18.768,
+   "trap_kmh": 108.3
+  },
+  {
+   "id": 77,
+   "manufacturer": "TVS",
+   "model": "Apache RTR 160 4V (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 159.0,
+   "et_s": 18.79,
+   "trap_kmh": 109.9
+  },
+  {
+   "id": 182,
+   "manufacturer": "Benelli",
+   "model": "Imperiale 400 (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "cruiser",
+   "displacement_cc": 374.0,
+   "et_s": 18.797,
+   "trap_kmh": 107.4
+  },
+  {
+   "id": 305,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar N160 (2023-2024)",
+   "year_from": 2023,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 164.82,
+   "et_s": 18.837,
+   "trap_kmh": 111.6
   },
   {
    "id": 724,
@@ -5366,8 +5366,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.9,
-   "et_s": 18.759,
-   "trap_kmh": 111.4
+   "et_s": 18.845,
+   "trap_kmh": 111.3
   },
   {
    "id": 800,
@@ -5377,8 +5377,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 124.0,
-   "et_s": 18.786,
-   "trap_kmh": 113.7
+   "et_s": 18.889,
+   "trap_kmh": 113.0
   },
   {
    "id": 141,
@@ -5388,8 +5388,8 @@
    "year_to": 2024,
    "category": "cruiser",
    "displacement_cc": 219.9,
-   "et_s": 18.797,
-   "trap_kmh": 107.2
+   "et_s": 18.913,
+   "trap_kmh": 107.1
   },
   {
    "id": 257,
@@ -5399,8 +5399,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.838,
-   "trap_kmh": 110.2
+   "et_s": 18.994,
+   "trap_kmh": 109.1
   },
   {
    "id": 260,
@@ -5410,41 +5410,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 149.16,
-   "et_s": 18.856,
-   "trap_kmh": 109.2
-  },
-  {
-   "id": 166,
-   "manufacturer": "Royal Enfield",
-   "model": "Classic 350 (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 349.34,
-   "et_s": 18.929,
-   "trap_kmh": 107.6
-  },
-  {
-   "id": 744,
-   "manufacturer": "Royal Enfield",
-   "model": "Bullet 350 (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 349.34,
-   "et_s": 18.929,
-   "trap_kmh": 107.6
-  },
-  {
-   "id": 731,
-   "manufacturer": "TVS",
-   "model": "Apache RTR 160 2V (2018-2026)",
-   "year_from": 2018,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 159.7,
-   "et_s": 18.931,
-   "trap_kmh": 107.9
+   "et_s": 19.008,
+   "trap_kmh": 108.8
   },
   {
    "id": 759,
@@ -5454,41 +5421,41 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 124.7,
-   "et_s": 18.966,
+   "et_s": 19.036,
    "trap_kmh": 111.0
   },
   {
-   "id": 169,
-   "manufacturer": "Royal Enfield",
-   "model": "Thunderbird 350 (2012-2019)",
-   "year_from": 2012,
-   "year_to": 2019,
-   "category": "cruiser",
-   "displacement_cc": 346.0,
-   "et_s": 18.999,
+   "id": 731,
+   "manufacturer": "TVS",
+   "model": "Apache RTR 160 2V (2018-2026)",
+   "year_from": 2018,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 159.7,
+   "et_s": 19.089,
    "trap_kmh": 107.6
   },
   {
-   "id": 167,
+   "id": 166,
    "manufacturer": "Royal Enfield",
-   "model": "Meteor 350 (2020-2026)",
-   "year_from": 2020,
+   "model": "Classic 350 (2021-2026)",
+   "year_from": 2021,
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 349.34,
-   "et_s": 19.002,
-   "trap_kmh": 106.9
+   "et_s": 19.118,
+   "trap_kmh": 106.3
   },
   {
-   "id": 86,
-   "manufacturer": "Honda",
-   "model": "Hornet 2.0 (2020-2026)",
-   "year_from": 2020,
+   "id": 744,
+   "manufacturer": "Royal Enfield",
+   "model": "Bullet 350 (2023-2026)",
+   "year_from": 2023,
    "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 184.4,
-   "et_s": 19.01,
-   "trap_kmh": 111.3
+   "category": "cruiser",
+   "displacement_cc": 349.34,
+   "et_s": 19.118,
+   "trap_kmh": 106.3
   },
   {
    "id": 313,
@@ -5498,8 +5465,30 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.039,
-   "trap_kmh": 110.0
+   "et_s": 19.148,
+   "trap_kmh": 109.3
+  },
+  {
+   "id": 167,
+   "manufacturer": "Royal Enfield",
+   "model": "Meteor 350 (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 349.34,
+   "et_s": 19.188,
+   "trap_kmh": 106.5
+  },
+  {
+   "id": 169,
+   "manufacturer": "Royal Enfield",
+   "model": "Thunderbird 350 (2012-2019)",
+   "year_from": 2012,
+   "year_to": 2019,
+   "category": "cruiser",
+   "displacement_cc": 346.0,
+   "et_s": 19.239,
+   "trap_kmh": 106.8
   },
   {
    "id": 346,
@@ -5509,8 +5498,19 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 160.3,
-   "et_s": 19.125,
-   "trap_kmh": 107.4
+   "et_s": 19.244,
+   "trap_kmh": 106.4
+  },
+  {
+   "id": 86,
+   "manufacturer": "Honda",
+   "model": "Hornet 2.0 (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 184.4,
+   "et_s": 19.261,
+   "trap_kmh": 107.7
   },
   {
    "id": 347,
@@ -5520,7 +5520,29 @@
    "year_to": 2022,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.154,
+   "et_s": 19.302,
+   "trap_kmh": 106.4
+  },
+  {
+   "id": 306,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar P150 (2023-2024)",
+   "year_from": 2023,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 149.0,
+   "et_s": 19.329,
+   "trap_kmh": 108.0
+  },
+  {
+   "id": 772,
+   "manufacturer": "Suzuki",
+   "model": "GSX-S125 (2017-2026)",
+   "year_from": 2017,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 124.0,
+   "et_s": 19.345,
    "trap_kmh": 107.3
   },
   {
@@ -5531,41 +5553,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 163.0,
-   "et_s": 19.156,
-   "trap_kmh": 107.2
-  },
-  {
-   "id": 772,
-   "manufacturer": "Suzuki",
-   "model": "GSX-S125 (2017-2026)",
-   "year_from": 2017,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 124.0,
-   "et_s": 19.232,
-   "trap_kmh": 108.2
-  },
-  {
-   "id": 306,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar P150 (2023-2024)",
-   "year_from": 2023,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 149.0,
-   "et_s": 19.235,
-   "trap_kmh": 108.1
-  },
-  {
-   "id": 728,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R125 (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 125.0,
-   "et_s": 19.307,
-   "trap_kmh": 108.4
+   "et_s": 19.355,
+   "trap_kmh": 106.5
   },
   {
    "id": 277,
@@ -5579,6 +5568,17 @@
    "trap_kmh": 103.8
   },
   {
+   "id": 728,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R125 (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 125.0,
+   "et_s": 19.428,
+   "trap_kmh": 108.1
+  },
+  {
    "id": 749,
    "manufacturer": "Yamaha",
    "model": "MT-125 (2020-2026)",
@@ -5586,19 +5586,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 125.0,
-   "et_s": 19.469,
-   "trap_kmh": 105.6
-  },
-  {
-   "id": 748,
-   "manufacturer": "Yamaha",
-   "model": "XSR125 (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 125.0,
-   "et_s": 19.503,
-   "trap_kmh": 105.7
+   "et_s": 19.566,
+   "trap_kmh": 105.4
   },
   {
    "id": 803,
@@ -5608,19 +5597,19 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.0,
-   "et_s": 19.506,
-   "trap_kmh": 107.5
+   "et_s": 19.628,
+   "trap_kmh": 107.3
   },
   {
-   "id": 734,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar N150 (2022-2026)",
-   "year_from": 2022,
+   "id": 748,
+   "manufacturer": "Yamaha",
+   "model": "XSR125 (2021-2026)",
+   "year_from": 2021,
    "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 149.68,
-   "et_s": 19.601,
-   "trap_kmh": 105.0
+   "displacement_cc": 125.0,
+   "et_s": 19.629,
+   "trap_kmh": 104.9
   },
   {
    "id": 350,
@@ -5630,41 +5619,19 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.654,
-   "trap_kmh": 103.8
+   "et_s": 19.636,
+   "trap_kmh": 103.9
   },
   {
-   "id": 736,
+   "id": 734,
    "manufacturer": "Bajaj",
-   "model": "Avenger Street 160 (2016-2020)",
-   "year_from": 2016,
-   "year_to": 2020,
-   "category": "cruiser",
-   "displacement_cc": 160.03,
-   "et_s": 19.7,
-   "trap_kmh": 103.8
-  },
-  {
-   "id": 712,
-   "manufacturer": "Suzuki",
-   "model": "Gixxer 155 (2014-2024)",
-   "year_from": 2014,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 154.9,
-   "et_s": 19.706,
-   "trap_kmh": 104.0
-  },
-  {
-   "id": 721,
-   "manufacturer": "KTM",
-   "model": "125 Duke (2017-2026)",
-   "year_from": 2017,
+   "model": "Pulsar N150 (2022-2026)",
+   "year_from": 2022,
    "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 124.7,
-   "et_s": 19.709,
-   "trap_kmh": 106.5
+   "displacement_cc": 149.68,
+   "et_s": 19.76,
+   "trap_kmh": 104.2
   },
   {
    "id": 2653,
@@ -5674,41 +5641,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 163.7,
-   "et_s": 19.741,
-   "trap_kmh": 103.5
-  },
-  {
-   "id": 732,
-   "manufacturer": "Honda",
-   "model": "Unicorn (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 162.71,
-   "et_s": 19.743,
-   "trap_kmh": 103.5
-  },
-  {
-   "id": 746,
-   "manufacturer": "Suzuki",
-   "model": "Gixxer SF 150 (2019-2026)",
-   "year_from": 2019,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 154.9,
-   "et_s": 19.744,
-   "trap_kmh": 105.5
-  },
-  {
-   "id": 710,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar 150 (2009-2023)",
-   "year_from": 2009,
-   "year_to": 2023,
-   "category": "naked",
-   "displacement_cc": 149.5,
-   "et_s": 19.763,
-   "trap_kmh": 104.1
+   "et_s": 19.786,
+   "trap_kmh": 103.2
   },
   {
    "id": 276,
@@ -5722,6 +5656,72 @@
    "trap_kmh": 104.0
   },
   {
+   "id": 721,
+   "manufacturer": "KTM",
+   "model": "125 Duke (2017-2026)",
+   "year_from": 2017,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 124.7,
+   "et_s": 19.804,
+   "trap_kmh": 105.8
+  },
+  {
+   "id": 736,
+   "manufacturer": "Bajaj",
+   "model": "Avenger Street 160 (2016-2020)",
+   "year_from": 2016,
+   "year_to": 2020,
+   "category": "cruiser",
+   "displacement_cc": 160.03,
+   "et_s": 19.824,
+   "trap_kmh": 102.7
+  },
+  {
+   "id": 712,
+   "manufacturer": "Suzuki",
+   "model": "Gixxer 155 (2014-2024)",
+   "year_from": 2014,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 154.9,
+   "et_s": 19.826,
+   "trap_kmh": 103.2
+  },
+  {
+   "id": 746,
+   "manufacturer": "Suzuki",
+   "model": "Gixxer SF 150 (2019-2026)",
+   "year_from": 2019,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 154.9,
+   "et_s": 19.88,
+   "trap_kmh": 104.7
+  },
+  {
+   "id": 732,
+   "manufacturer": "Honda",
+   "model": "Unicorn (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 162.71,
+   "et_s": 19.916,
+   "trap_kmh": 102.4
+  },
+  {
+   "id": 710,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar 150 (2009-2023)",
+   "year_from": 2009,
+   "year_to": 2023,
+   "category": "naked",
+   "displacement_cc": 149.5,
+   "et_s": 19.921,
+   "trap_kmh": 103.7
+  },
+  {
    "id": 733,
    "manufacturer": "Yamaha",
    "model": "FZ-S FI V3 (2019-2026)",
@@ -5729,8 +5729,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 149.0,
-   "et_s": 20.272,
-   "trap_kmh": 100.6
+   "et_s": 20.417,
+   "trap_kmh": 100.0
   },
   {
    "id": 753,
@@ -5740,8 +5740,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.513,
-   "trap_kmh": 100.0
+   "et_s": 20.695,
+   "trap_kmh": 99.5
   },
   {
    "id": 758,
@@ -5751,8 +5751,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.8,
-   "et_s": 20.551,
-   "trap_kmh": 99.4
+   "et_s": 20.757,
+   "trap_kmh": 98.8
   },
   {
    "id": 718,
@@ -5762,8 +5762,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.816,
-   "trap_kmh": 99.0
+   "et_s": 20.956,
+   "trap_kmh": 98.0
   },
   {
    "id": 711,
@@ -5773,8 +5773,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 123.94,
-   "et_s": 20.839,
-   "trap_kmh": 97.7
+   "et_s": 21.126,
+   "trap_kmh": 95.9
   },
   {
    "id": 717,
@@ -5784,8 +5784,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.94,
-   "et_s": 20.844,
-   "trap_kmh": 98.3
+   "et_s": 21.165,
+   "trap_kmh": 96.3
   },
   {
    "id": 756,
@@ -5795,30 +5795,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.7,
-   "et_s": 20.972,
-   "trap_kmh": 97.1
-  },
-  {
-   "id": 4094,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar 125 Neon (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 124.4,
-   "et_s": 20.975,
-   "trap_kmh": 98.8
-  },
-  {
-   "id": 83,
-   "manufacturer": "Yamaha",
-   "model": "FZ-X (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 149.0,
-   "et_s": 20.997,
-   "trap_kmh": 97.8
+   "et_s": 21.193,
+   "trap_kmh": 96.3
   },
   {
    "id": 782,
@@ -5828,8 +5806,19 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 124.0,
-   "et_s": 21.039,
-   "trap_kmh": 97.0
+   "et_s": 21.211,
+   "trap_kmh": 96.1
+  },
+  {
+   "id": 4094,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar 125 Neon (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 124.4,
+   "et_s": 21.239,
+   "trap_kmh": 97.1
   },
   {
    "id": 4091,
@@ -5839,19 +5828,19 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.7,
-   "et_s": 21.057,
-   "trap_kmh": 97.1
+   "et_s": 21.289,
+   "trap_kmh": 96.1
   },
   {
-   "id": 789,
-   "manufacturer": "Honda",
-   "model": "Monkey 125 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
+   "id": 83,
+   "manufacturer": "Yamaha",
+   "model": "FZ-X (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
    "category": "naked",
-   "displacement_cc": 124.0,
-   "et_s": 21.379,
-   "trap_kmh": 94.2
+   "displacement_cc": 149.0,
+   "et_s": 21.407,
+   "trap_kmh": 95.3
   },
   {
    "id": 2651,
@@ -5861,8 +5850,8 @@
    "year_to": 2026,
    "category": "scooter",
    "displacement_cc": 124.8,
-   "et_s": 21.398,
-   "trap_kmh": 94.8
+   "et_s": 21.418,
+   "trap_kmh": 93.8
   },
   {
    "id": 275,
@@ -5876,6 +5865,17 @@
    "trap_kmh": 98.0
   },
   {
+   "id": 789,
+   "manufacturer": "Honda",
+   "model": "Monkey 125 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 124.0,
+   "et_s": 21.557,
+   "trap_kmh": 93.4
+  },
+  {
    "id": 1260,
    "manufacturer": "Hero",
    "model": "Passion XPro 110 (2024-2026)",
@@ -5883,19 +5883,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 110.0,
-   "et_s": 22.695,
-   "trap_kmh": 87.6
-  },
-  {
-   "id": 777,
-   "manufacturer": "Bajaj",
-   "model": "Freedom 125 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 125.0,
-   "et_s": 23.001,
-   "trap_kmh": 89.0
+   "et_s": 22.967,
+   "trap_kmh": 86.0
   },
   {
    "id": 290,
@@ -5909,6 +5898,17 @@
    "trap_kmh": 80.7
   },
   {
+   "id": 777,
+   "manufacturer": "Bajaj",
+   "model": "Freedom 125 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 125.0,
+   "et_s": 23.25,
+   "trap_kmh": 87.5
+  },
+  {
    "id": 716,
    "manufacturer": "Hero",
    "model": "Splendor Plus (2020-2026)",
@@ -5916,8 +5916,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 97.2,
-   "et_s": 23.154,
-   "trap_kmh": 87.6
+   "et_s": 23.337,
+   "trap_kmh": 87.1
   }
  ],
  "did_not_finish": []

@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.51, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_51.npz` | v2.51 training dataset (9,058 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.52, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_52.npz` | v2.52 training dataset (9,058 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,22 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.52 (December 15, 2026)
+
+Regen trigger: four-stroke singles and twins under 700 cc without a sourced
+rev limit take x1.15 (under 500 cc) and x1.08 (500-700 cc) of their rated
+peak-power rpm instead of x1.30 / x1.32, and 15 catalog bikes get a sourced
+limit (reports/rev_limits_small_bikes_2026_12.md). 225 stock configs move;
+the pinned references do not. Same recipe as v2.51: 537 bikes → 9,058
+tasks, 9,058 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.51 | v2.52 |
+|---|---|---|
+| Holdout MAE | 51.9 ms (n=1,351) | 49.6 ms (n=1,351) |
+| Holdout RMSE | 82.6 ms | 76.4 ms |
+| Holdout R² | 0.9992 | 0.9994 |
+| Trap MAE | 0.85 km/h | 0.85 km/h |
 
 ## v2.51 (December 15, 2026)
 

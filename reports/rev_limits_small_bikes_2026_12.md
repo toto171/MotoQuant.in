@@ -10,7 +10,7 @@ of that set, and make sure a sourced limit always wins.
 x1.30 its rated peak-power rpm (x1.32 from 500 cc). The engines with a
 printed or measured limit sit at a median of x1.15 under 500 cc and x1.08
 from 500 cc. Moving the two factors to those medians, and adding 12
-sourced rows, takes the headline from 0.2277 s to 0.2245 s over the same
+sourced rows, takes the headline from 0.2277 s to 0.2244 s over the same
 286 runs (bias -0.019 s to +0.006 s). Simulated top speeds of these bikes
 drop from 9.7 km/h fast to 5.1 km/h fast. The three pinned reference times
 do not move.
@@ -107,9 +107,9 @@ other bike) move the error from 0.273 s to 0.253 s and the bias from
 
 ## 4. Full sweep (all 286 headline runs)
 
-| | Before (PR 269, `acc_final_2026_12_15_commuter_limits.json`) | After |
+| | Before (PR 271, `acc_final_2026_12_15_cbr1000rr.json`) | After (`acc_final_2026_12_15_small_rev_limits.json`) |
 |---|---|---|
-| Headline wMAE | 0.2277 s | **0.2245 s** |
+| Headline wMAE | 0.2277 s | **0.2244 s** |
 | Headline bias | -0.0188 s | +0.0064 s |
 | Unweighted MAE | 0.2475 s | 0.2478 s |
 | Commuter under 150 cc (8) | 0.243 (-0.222) | 0.226 (-0.172) |
