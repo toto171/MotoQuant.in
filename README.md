@@ -24,7 +24,7 @@ bike at any strip. Everything here is free under the
   integrated every millisecond (RK4, 15 sub-models, Python and NumPy). An
   optional [Rust core](docs/RUST_CORE.md) gives bit-identical results about
   40 times faster, natively or in the browser through WebAssembly.
-- It knows the bikes: 538 bikes, 509 parts, 254 tyres and 20 venues ship
+- It knows the bikes: 540 bikes, 509 parts, 254 tyres and 20 venues ship
   in a seeded SQLite file (`motoquant.db`). A compatibility engine shows a
   part only for the bikes it fits.
 - It gives advice: cost per tenth for every part, a budget-constrained

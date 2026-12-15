@@ -96,6 +96,10 @@ intake-review: ## Automated intake review of the curated catalog vs its baseline
 benchmark-review: ## Automated review of the benchmark rows vs scripts/benchmark_holds.json (~1 s; the engine-family outliers add ~5 s and need `make native`)
 	$(PY) scripts/check_benchmark_review.py
 
+.PHONY: benchmark-market
+benchmark-market: ## Market / model-year gate: each measured test against the catalog row it is scored on, vs its baseline (~1 s)
+	$(PY) scripts/check_benchmark_market.py
+
 .PHONY: audit
 audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
 	$(PY) scripts/audit_headline_stats.py
@@ -106,7 +110,7 @@ audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
 # idempotent scripts. RESEED_DB defaults to the tracked file; point it at a
 # copy to try a change first (make reseed RESEED_DB=/tmp/mq.db).
 RESEED_DB ?= motoquant.db
-RESEED_CHAIN := reseed_configs_from_specs \
+RESEED_CHAIN := patch_2026_12_15_market_splits reseed_configs_from_specs \
   patch_2026_07_06_reference_configs patch_2026_07_06_catalog_integrity \
   patch_2026_07_06_tire_dedup patch_2026_07_13_scrape_data \
   patch_2026_08_08_fitment_integrity patch_2026_08_08_quickshifter_overrides \

@@ -9,30 +9,30 @@
  "n_stated_conditions": 178,
  "overall": {
   "n": 286,
-  "w_mean_abs": 0.2217,
-  "w_bias": -0.041,
-  "raw_mean_abs": 0.2455
+  "w_mean_abs": 0.2197,
+  "w_bias": -0.039,
+  "raw_mean_abs": 0.2438
  },
  "distribution": {
   "within_0_05": 51,
   "within_0_10": 94,
   "within_0_20": 156,
   "within_0_50": 258,
-  "within_1_00": 276
+  "within_1_00": 277
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 81,
-   "w_mean_abs": 0.1757,
-   "w_bias": -0.0028,
-   "raw_mean_abs": 0.178,
+   "w_mean_abs": 0.1742,
+   "w_bias": -0.0013,
+   "raw_mean_abs": 0.1766,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 50,
-   "w_mean_abs": 0.1772,
-   "w_bias": -0.0355,
-   "raw_mean_abs": 0.1779,
+   "w_mean_abs": 0.1689,
+   "w_bias": -0.0272,
+   "raw_mean_abs": 0.1704,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -6861,6 +6861,27 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "CB650F",
+   "year": 2014,
+   "disp_cc": 649,
+   "real_et": 12.5,
+   "sim_et": 11.9545,
+   "delta": -0.5455,
+   "abs_delta": 0.5455,
+   "real_trap": 177.5,
+   "sim_trap": 188.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Otomotif instrumented 402m test, Racelogic method (Indonesia, 11/2015)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 12.0208,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Aprilia",
    "model": "RSV4 Factory",
    "year": 2021,
@@ -7021,6 +7042,27 @@
    "tests": null
   },
   {
+   "make": "Triumph",
+   "model": "Bonneville T100",
+   "year": 2017,
+   "disp_cc": 900,
+   "real_et": 14.4,
+   "sim_et": 13.7502,
+   "delta": -0.6498,
+   "abs_delta": 0.6498,
+   "real_trap": 0.0,
+   "sim_trap": 157.5,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "inSella instrumented 0-400 m test of the Bonneville T100 Black, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Benelli",
    "model": "502C",
    "year": 2020,
@@ -7038,27 +7080,6 @@
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Honda",
-   "model": "CB650F",
-   "year": 2014,
-   "disp_cc": 649,
-   "real_et": 12.5,
-   "sim_et": 11.8425,
-   "delta": -0.6575,
-   "abs_delta": 0.6575,
-   "real_trap": 177.5,
-   "sim_trap": 191.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Otomotif instrumented 402m test, Racelogic method (Indonesia, 11/2015)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 11.9089,
    "n_tests": 1,
    "tests": null
   },
@@ -7282,27 +7303,6 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Triumph",
-   "model": "Bonneville T100",
-   "year": 2017,
-   "disp_cc": 900,
-   "real_et": 14.4,
-   "sim_et": 13.3753,
-   "delta": -1.0247,
-   "abs_delta": 1.0247,
-   "real_trap": 0.0,
-   "sim_trap": 163.1,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "inSella instrumented 0-400 m test of the Bonneville T100 Black, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,

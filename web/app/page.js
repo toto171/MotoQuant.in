@@ -10,7 +10,7 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "538 bikes" / "509 parts" / "254 tires" /
+ * (`num: N, label: 'BIKES'`), the "540 bikes" / "509 parts" / "254 tires" /
  * "20 venues" / "315 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
@@ -28,7 +28,7 @@ import StructuredData, { FAQ_ITEMS, faqSchema, SITE_URL, OG_IMAGE } from './Stru
 
 const HOME_TITLE = 'Motorcycle quarter-mile and drag race simulator | MotoQuant';
 const HOME_DESCRIPTION =
-  "Free quarter-mile simulator for 538 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
+  "Free quarter-mile simulator for 540 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
 
 export const metadata = {
   title: { absolute: HOME_TITLE },
@@ -59,16 +59,16 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_clutch_basket.json).
+// (reports/acc_final_2026_12_15_market_splits.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.113, mae: 0.2276, n: 24 },
-  { name: 'Sport bikes, 600–1000 cc', bias: -0.0028, mae: 0.1757, n: 81 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0355, mae: 0.1772, n: 50 },
-  { name: 'All bikes, weighted overall', bias: -0.041, mae: 0.2217, n: 286 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.0013, mae: 0.1742, n: 81 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0272, mae: 0.1689, n: 50 },
+  { name: 'All bikes, weighted overall', bias: -0.039, mae: 0.2197, n: 286 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -89,7 +89,7 @@ const TOP10 = [
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
-  { num: 538, label: 'BIKES' },
+  { num: 540, label: 'BIKES' },
   { num: 509, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
@@ -134,7 +134,7 @@ const TASKS = [
 const STEPS = [
   {
     title: 'Pick your bike',
-    body: 'Choose from 538 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
+    body: 'Choose from 540 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
   },
   {
     title: 'Say where you are racing',
@@ -199,7 +199,7 @@ export default function HomePage() {
                   Open the simulator
                 </Link>
                 <Link href="/bikes" className="btn-ghost">
-                  Browse 538 bikes
+                  Browse 540 bikes
                 </Link>
               </div>
 

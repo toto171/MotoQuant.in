@@ -1,0 +1,25 @@
+{
+ "about": "Findings of scripts/check_benchmark_market.py that were looked at and kept: each says why the test stays scored on that catalog row. The gate fails on a finding not listed here and on a listed one that no longer fires.",
+ "accepted": [
+  {
+   "id": "engine: harley-davidson|nightster|2023|insella @ 11.90 on Harley-Davidson|Nightster|2022-2026",
+   "message": "inSella Dynojet 74.3 CV @ 6100: peak -19% from the rated 7500 rpm and 0.81 of the rated 90.0 hp",
+   "why": "The catalog has one rating for the 975 cc Nightster (90 hp at 7,500 rpm), and Cycle World's 2022 test scores the same row; no other tune or model year of this engine is documented here. inSella's Dynojet run peaks early and low, which the shape of its curve explains as well as a different tune would."
+  },
+  {
+   "id": "market: yamaha|y15zr|2015 @ 19.30 on Yamaha|Y15ZR (Malaysia)|2015-2020",
+   "message": "test from ID, catalog row named for MY",
+   "why": "Otomotif timed the Jupiter MX King 150, Yamaha Indonesia's name for the Y15ZR: the same 149.7 cc engine (15.4 PS claim) and frame (the row's note in scripts/validation_sweep.py). The catalog row's gearing and kerb weight come from Yamaha Malaysia's T150 manual."
+  },
+  {
+   "id": "market: yamaha|y15zr|2016 @ 18.60 on Yamaha|Y15ZR (Malaysia)|2015-2020",
+   "message": "test from ID, catalog row named for MY",
+   "why": "Otomotif's 2016 best-run list timed the Jupiter MX King 150, Yamaha Indonesia's name for the Y15ZR: the same 149.7 cc engine (15.4 PS claim) and frame. The catalog row's gearing and kerb weight come from Yamaha Malaysia's T150 manual."
+  },
+  {
+   "id": "market: yamaha|yzf-r15m|2022 @ 17.90 on Yamaha|YZF-R15M|2021-2024",
+   "message": "test from ID, catalog row named for IN",
+   "why": "The test bike's own dyno run (Sportisi, 15.67 hp at the wheel) is a row condition in scripts/benchmark_conditions.json, so the Indonesian and Indian ratings do not enter. The Indonesian R15M's gearing and kerb weight are not documented yet (lead in reports/market_mismatch_2026_12.md)."
+  }
+ ]
+}
