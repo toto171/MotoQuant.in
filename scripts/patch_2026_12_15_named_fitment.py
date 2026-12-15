@@ -7,10 +7,12 @@ engine size through their family rule (cruiser systems on the Diavel 1260 S
 and the V100 Mandello, the R1 system on the FZ1 Fazer, the R 1250 GS
 slip-on on the R 1250 RT, the M 1000 RR filter and the S 1000 RR system on
 other BMW fours, Pulsar NS200 parts on the RS 200 and the 2007-12 Pulsar
-200, the Himalayan slip-on on the Scrams). Each now fits the bikes it is
-named for and the bikes its maker's list names
-(seed_catalogs/named_fitment.py). The seed applies the same (seed-source
-fold rule).
+200, the Himalayan slip-on on the Scrams). Section 22 adds three: the BMC
+Hayabusa filter on the other Hayabusa generations and the B-King, and the
+Power Commander and K&N filter for the Interceptor 650 on the other Royal
+Enfield 650s. Each now fits the bikes it is named for and the bikes its
+maker's list names (seed_catalogs/named_fitment.py). The seed applies the
+same (seed-source fold rule).
 
 Idempotent: a second run changes nothing. Chain position: last.
 

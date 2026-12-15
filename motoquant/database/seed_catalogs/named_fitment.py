@@ -5,7 +5,7 @@ MotoQuant — bike-named parts fit the bikes they are sold for (Dec 2026)
 Many catalog rows are named for one bike ("Slip-On BMW R1250GS", "Air Filter
 BMW M1000RR") but fit by a family rule of maker, engine layout and
 displacement, which also reaches other models with the same engine size. The
-December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 8 and 19)
+December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 8, 19 and 22)
 listed those fits; this module narrows the rows whose maker's fitment list
 could be read.
 
@@ -42,6 +42,18 @@ was read twice, the second time by a reader that had only the urls
   450; GPR sells the Scram 411 its own silencers and lists none for the
   Scram 440 or 450.
 
+Section 22 adds three rows whose lists were read later:
+
+* **BMC Hayabusa race filter** (BMC FM529/04RACE: Hayabusa 1300, 2008-2020)
+  also fitted the 1999-2007 and 2021-on Hayabusas and the B-King, for which
+  BMC sells FM204/11, FM01131RACE and FM530/04.
+* **Dynojet Power Commander V for the RE 650s** (Dynojet 27-003: Interceptor
+  650 and Continental GT 650) also fitted the Shotgun 650, Bear 650,
+  Classic 650 and Super Meteor 650.
+* **K&N RE 650 air filter** (K&N RO-6518: Interceptor 650, Continental GT
+  650, Bear 650) also fitted the Shotgun 650, Classic 650 and Super Meteor
+  650.
+
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). Rows named for one bike whose maker list could
 not be read keep their rule and are listed in the report as leads.
@@ -52,6 +64,8 @@ from __future__ import annotations
 import json
 
 _CRUISER_MAKERS = ["Harley-Davidson", "Indian"]
+_RE_INTERCEPTOR = "Interceptor 650 (2018-2024)"
+_RE_GT = "Continental GT 650 (2018-2024)"
 _NS200 = [
     "Pulsar NS200 (2012-2016)",
     "Pulsar NS 200 (2017-2024)",
@@ -156,6 +170,41 @@ NAMED_FITMENT: dict[str, dict] = {
             "https://www.brixiamoto.com/en/gpr-motorcycle-exhaust-silencer-e5-"
             "roy-9-cat-albe5-1598474.html",
         ],
+    },
+    "BMC-RFD180-GSXR": {
+        "add": {"models": ["Hayabusa (2008-2012)"]},
+        "fits": (
+            "BMC FM529/04RACE: Suzuki Hayabusa 1300, 2008-2020 (BMC sells "
+            "FM204/11 for 1999-2007, FM01131RACE for 2021 on, FM530/04 for "
+            "the B-King)"
+        ),
+        "urls": [
+            "https://www.bmcairfilters.com/en/esp/race-bike-filters/"
+            "fm529-04race/708/art",
+            "https://fidanza.com/bmc-07-12-suzuki-b-king-1300-replacement-"
+            "air-filter-fm530-04",
+            "https://www.mpartz.com/airfilter-bmc-suzuki-king-08-p-19082",
+        ],
+    },
+    "PCV-RE650": {
+        "add": {"models": [_RE_INTERCEPTOR, _RE_GT]},
+        "fits": (
+            "Dynojet 27-003 Power Commander V: Royal Enfield Interceptor 650 "
+            "and Continental GT 650"
+        ),
+        "urls": [
+            "https://royalenfield.arhcustom.co.uk/product/dynojet-power-"
+            "commander-v-for-2019-royal-enfield-650-twins-27-003",
+            "https://www.happy-trail.com/power-commander-6-pc6-27003.html",
+        ],
+    },
+    "KAN-RE650-RF": {
+        "add": {"models": [_RE_INTERCEPTOR, _RE_GT, "Bear 650 (2024-2025)"]},
+        "fits": (
+            "K&N RO-6518: Royal Enfield Interceptor 650, Continental GT 650 "
+            "and Bear 650"
+        ),
+        "urls": ["https://www.cyclegear.com/parts/kn-air-filter-ro-6518"],
     },
 }
 
