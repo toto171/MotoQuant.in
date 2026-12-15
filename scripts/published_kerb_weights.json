@@ -1527,6 +1527,29 @@
    "reads": 2
   },
   {
+   "manufacturer": "Harley-Davidson",
+   "model": "VRSCA V-Rod",
+   "year_from": 2002,
+   "figure": "279.4 kg",
+   "label": "Vehicle Weight In Running Order (int'l measure)",
+   "fuel_state": "unspecified_wet",
+   "tank_l": 15.1,
+   "added_fuel_kg": null,
+   "kerb_kg": 279.4,
+   "replaced_dry_kg": 270.4,
+   "source": "Total Motorcycle 2002 VRSCA V-Rod guide (reproduces H-D spec table)",
+   "url": "https://www.totalmotorcycle.com/photos/2002models/2002models-Harley-Davidson-VRSCA_V-ROD",
+   "quote": "Vehicle Weight In Running Order (int'l measure) 615.5 lbs.(279.4 kg)",
+   "second_read": {
+    "url": "https://www.totalmotorcycle.com/photos/2003models/2003models-Harley-Davidson-VRSCAV-Rod.htm",
+    "quote": "Vehicle Weight In Running Order (unladen) 615.5 lbs. (279.4 kg)",
+    "footnote": "2003 VRSCA sheet, same engine and chassis; prints the same 270.4 kg dry weight",
+    "figure": "279.4 kg"
+   },
+   "reads": 2,
+   "note": "Added 15 Dec 2026 with the V-Rod's sourced gearing and rev limit (reports/rev_limits_2026_12.md)."
+  },
+  {
    "manufacturer": "Hero",
    "model": "Xtreme 250R",
    "year_from": 2024,

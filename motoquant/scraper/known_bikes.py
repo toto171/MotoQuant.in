@@ -9967,7 +9967,11 @@ HARLEY_VROD_2002 = spec_from_dict(
         # 2026-10 epoch: 272 -> 270.4 kg (595.7 lb dry, totalmotorcycle.com
         # 2003 VRSCA spec sheet; 115 hp @ 8,250 / 74 lb-ft = 100 Nm @ 7,000
         # rpm in the same sheet — matches the values below).
-        "dry_mass_kg": 270.4,
+        # Kerb weight: Total Motorcycle 2002 VRSCA V-Rod guide (reproduces H-D
+        # spec table) prints "Vehicle Weight In Running Order (int'l measure)
+        # 615.5 lbs.(279.4 kg)". Replaces the 270.4 kg this entry stored as dry
+        # mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 279.4,
         "wheelbase_mm": 1715.0,
         "front_tire_size": "120/70R19",
         "rear_tire_size": "180/55R18",

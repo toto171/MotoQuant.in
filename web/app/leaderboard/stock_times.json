@@ -695,6 +695,17 @@
    "trap_kmh": 223.8
   },
   {
+   "id": 4610,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-12R (2000-2006)",
+   "year_from": 2000,
+   "year_to": 2006,
+   "category": "sport",
+   "displacement_cc": 1199.0,
+   "et_s": 10.309,
+   "trap_kmh": 223.4
+  },
+  {
    "id": 109,
    "manufacturer": "KTM",
    "model": "1290 Super Duke R (2022-2024)",
@@ -728,15 +739,15 @@
    "trap_kmh": 227.5
   },
   {
-   "id": 4610,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-12R (2000-2006)",
-   "year_from": 2000,
-   "year_to": 2006,
+   "id": 224,
+   "manufacturer": "BMW",
+   "model": "K1300S (2008-2016)",
+   "year_from": 2008,
+   "year_to": 2016,
    "category": "sport",
-   "displacement_cc": 1199.0,
-   "et_s": 10.333,
-   "trap_kmh": 222.9
+   "displacement_cc": 1293.0,
+   "et_s": 10.349,
+   "trap_kmh": 215.2
   },
   {
    "id": 112,
@@ -746,8 +757,8 @@
    "year_to": 2020,
    "category": "naked",
    "displacement_cc": 1679.0,
-   "et_s": 10.347,
-   "trap_kmh": 217.2
+   "et_s": 10.373,
+   "trap_kmh": 215.8
   },
   {
    "id": 4644,
@@ -759,17 +770,6 @@
    "displacement_cc": 1099.0,
    "et_s": 10.39,
    "trap_kmh": 223.6
-  },
-  {
-   "id": 224,
-   "manufacturer": "BMW",
-   "model": "K1300S (2008-2016)",
-   "year_from": 2008,
-   "year_to": 2016,
-   "category": "sport",
-   "displacement_cc": 1293.0,
-   "et_s": 10.391,
-   "trap_kmh": 214.6
   },
   {
    "id": 64,
@@ -879,7 +879,7 @@
    "category": "sport",
    "displacement_cc": 1137.0,
    "et_s": 10.468,
-   "trap_kmh": 218.3
+   "trap_kmh": 217.5
   },
   {
    "id": 198,
@@ -1377,6 +1377,17 @@
    "trap_kmh": 209.4
   },
   {
+   "id": 125,
+   "manufacturer": "Triumph",
+   "model": "Rocket 3 R (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 2458.0,
+   "et_s": 10.872,
+   "trap_kmh": 205.2
+  },
+  {
    "id": 13,
    "manufacturer": "Suzuki",
    "model": "TL1000R (1998-2003)",
@@ -1430,17 +1441,6 @@
    "displacement_cc": 599.0,
    "et_s": 10.889,
    "trap_kmh": 210.9
-  },
-  {
-   "id": 125,
-   "manufacturer": "Triumph",
-   "model": "Rocket 3 R (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 2458.0,
-   "et_s": 10.902,
-   "trap_kmh": 204.4
   },
   {
    "id": 298,
@@ -1784,6 +1784,17 @@
    "trap_kmh": 197.7
   },
   {
+   "id": 102,
+   "manufacturer": "Harley-Davidson",
+   "model": "Sportster S (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "muscle",
+   "displacement_cc": 1252.0,
+   "et_s": 11.141,
+   "trap_kmh": 193.9
+  },
+  {
    "id": 47,
    "manufacturer": "Kawasaki",
    "model": "Z900 (2020-2024)",
@@ -1817,17 +1828,6 @@
    "trap_kmh": 197.5
   },
   {
-   "id": 102,
-   "manufacturer": "Harley-Davidson",
-   "model": "Sportster S (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "muscle",
-   "displacement_cc": 1252.0,
-   "et_s": 11.16,
-   "trap_kmh": 193.7
-  },
-  {
    "id": 251,
    "manufacturer": "KTM",
    "model": "1290 Super Adventure R (2021-2026)",
@@ -1848,6 +1848,17 @@
    "displacement_cc": 890.0,
    "et_s": 11.197,
    "trap_kmh": 197.9
+  },
+  {
+   "id": 4614,
+   "manufacturer": "Kawasaki",
+   "model": "ZRX1200R (2001-2008)",
+   "year_from": 2001,
+   "year_to": 2008,
+   "category": "naked",
+   "displacement_cc": 1164.0,
+   "et_s": 11.201,
+   "trap_kmh": 195.8
   },
   {
    "id": 3608,
@@ -1914,17 +1925,6 @@
    "displacement_cc": 749.0,
    "et_s": 11.264,
    "trap_kmh": 196.9
-  },
-  {
-   "id": 4614,
-   "manufacturer": "Kawasaki",
-   "model": "ZRX1200R (2001-2008)",
-   "year_from": 2001,
-   "year_to": 2008,
-   "category": "naked",
-   "displacement_cc": 1164.0,
-   "et_s": 11.268,
-   "trap_kmh": 194.9
   },
   {
    "id": 232,
@@ -2521,17 +2521,6 @@
    "trap_kmh": 183.7
   },
   {
-   "id": 103,
-   "manufacturer": "Harley-Davidson",
-   "model": "V-Rod Muscle (2009-2017)",
-   "year_from": 2009,
-   "year_to": 2017,
-   "category": "muscle",
-   "displacement_cc": 1247.0,
-   "et_s": 11.79,
-   "trap_kmh": 182.5
-  },
-  {
    "id": 802,
    "manufacturer": "Indian",
    "model": "Scout Bobber (2025-2026)",
@@ -2585,6 +2574,17 @@
    "displacement_cc": 1890.0,
    "et_s": 11.847,
    "trap_kmh": 184.0
+  },
+  {
+   "id": 103,
+   "manufacturer": "Harley-Davidson",
+   "model": "V-Rod Muscle (2009-2017)",
+   "year_from": 2009,
+   "year_to": 2017,
+   "category": "muscle",
+   "displacement_cc": 1247.0,
+   "et_s": 11.861,
+   "trap_kmh": 181.8
   },
   {
    "id": 221,
@@ -2796,6 +2796,17 @@
    "trap_kmh": 175.8
   },
   {
+   "id": 219,
+   "manufacturer": "Suzuki",
+   "model": "GSF1250 Bandit (2007-2016)",
+   "year_from": 2007,
+   "year_to": 2016,
+   "category": "naked",
+   "displacement_cc": 1255.0,
+   "et_s": 12.121,
+   "trap_kmh": 178.9
+  },
+  {
    "id": 120,
    "manufacturer": "Suzuki",
    "model": "GSX-8S (2023-2026)",
@@ -2825,8 +2836,8 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 975.0,
-   "et_s": 12.194,
-   "trap_kmh": 176.8
+   "et_s": 12.175,
+   "trap_kmh": 177.0
   },
   {
    "id": 4638,
@@ -2884,17 +2895,6 @@
    "trap_kmh": 177.8
   },
   {
-   "id": 219,
-   "manufacturer": "Suzuki",
-   "model": "GSF1250 Bandit (2007-2016)",
-   "year_from": 2007,
-   "year_to": 2016,
-   "category": "naked",
-   "displacement_cc": 1255.0,
-   "et_s": 12.24,
-   "trap_kmh": 175.9
-  },
-  {
    "id": 246,
    "manufacturer": "Harley-Davidson",
    "model": "VRSCA V-Rod (2002-2006)",
@@ -2902,8 +2902,8 @@
    "year_to": 2006,
    "category": "cruiser",
    "displacement_cc": 1130.0,
-   "et_s": 12.243,
-   "trap_kmh": 177.4
+   "et_s": 12.236,
+   "trap_kmh": 178.7
   },
   {
    "id": 4604,
@@ -2924,7 +2924,7 @@
    "year_to": 2024,
    "category": "cruiser",
    "displacement_cc": 1133.0,
-   "et_s": 12.254,
+   "et_s": 12.247,
    "trap_kmh": 176.7
   },
   {
@@ -3115,6 +3115,17 @@
    "trap_kmh": 169.6
   },
   {
+   "id": 203,
+   "manufacturer": "Honda",
+   "model": "CB1100 (2013-2020)",
+   "year_from": 2013,
+   "year_to": 2020,
+   "category": "naked",
+   "displacement_cc": 1140.0,
+   "et_s": 12.52,
+   "trap_kmh": 172.9
+  },
+  {
    "id": 4599,
    "manufacturer": "Harley-Davidson",
    "model": "Fat Bob 114 (2018-2026)",
@@ -3146,17 +3157,6 @@
    "displacement_cc": 499.0,
    "et_s": 12.544,
    "trap_kmh": 177.6
-  },
-  {
-   "id": 203,
-   "manufacturer": "Honda",
-   "model": "CB1100 (2013-2020)",
-   "year_from": 2013,
-   "year_to": 2020,
-   "category": "naked",
-   "displacement_cc": 1140.0,
-   "et_s": 12.545,
-   "trap_kmh": 171.4
   },
   {
    "id": 343,

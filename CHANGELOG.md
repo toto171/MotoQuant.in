@@ -10,6 +10,22 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — real rev limits for big-bore road and cruiser bikes (2026-12-15)
+- Twelve benchmarked big-bore road and cruiser bikes rev to the limit their
+  owner's manual, press kit or a magazine road test prints, instead of the
+  importer's class estimate (rated peak-power rpm x 1.10 / 1.22 / 1.30):
+  Bandit 1250, CB1100, K1300S, ZX-12R, ZRX1200R, VMAX 1700, Rocket 3 R,
+  V-Rod 2002, V-Rod Muscle, Sportster S, Nightster and Scout 2015. The
+  figures are in `motoquant/scraper/sourced_rev_limits.py`, each read three
+  times, guarded by `tests/test_sourced_rev_limits.py`.
+- The 2002 V-Rod takes H-D's gearing (first gear was 30 % too short) and its
+  279.4 kg running-order weight; the CBR1100XX's rated peak is Honda's
+  164 PS at 10,000 rpm (it had 164 hp at 9,500).
+- Accuracy 0.2108 → 0.2090 s (bias +0.0002 → −0.0009 s); big-bore road
+  0.2283 → 0.1954 s, cruiser 1300+ 0.2749 → 0.2578 s, cruiser 700–1300
+  0.3327 → 0.3261 s. Reference times unchanged. Surrogate v2.39. Details:
+  `reports/rev_limits_2026_12.md`.
+
 ### Changed — real gearing batch 18 and two engine corrections (2026-12-10)
 - A fourth sourcing pass through the manualslib mirror sites added
   manufacturer gearing for six benchmarked bikes: Suzuki B-King 2008,

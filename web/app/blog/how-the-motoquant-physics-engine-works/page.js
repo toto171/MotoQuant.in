@@ -151,7 +151,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Current state across 241 matched benchmarks (10 December 2026 sweep, each benchmark simulated under the test conditions its source states, and a bike timed by two magazines scored against the mean of their tests): the overall source-quality-weighted mean absolute error is 0.21 seconds, and the weighted bias is small (+0.0002 s). Across the ten cleanest validated runs the mean absolute error is ±0.014 s, and 132 of the 241 benchmarks fall within ±0.20 s. The sport classes are the tightest: 0.136 s weighted |Δ| for sport twins, 0.159 s for 600–1000 cc fours and triples. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
+    text: 'Current state across 241 matched benchmarks (15 December 2026 sweep, each benchmark simulated under the test conditions its source states, and a bike timed by two magazines scored against the mean of their tests): the overall source-quality-weighted mean absolute error is 0.21 seconds, and the weighted bias is small (−0.0009 s). Across the ten cleanest validated runs the mean absolute error is ±0.013 s, and 135 of the 241 benchmarks fall within ±0.20 s. The sport classes are the tightest: 0.136 s weighted |Δ| for sport twins, 0.159 s for 600–1000 cc fours and triples. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
   },
   {
     type: 'h2',
@@ -295,7 +295,7 @@ export default function Page() {
               ))}
             </div>
             <p className="text-white/60 text-xs mt-4">
-              The bias, mean absolute error and within-tolerance figures in this post come from the 10 December 2026 sweep against 251 published benchmarks (241 matched).
+              The bias, mean absolute error and within-tolerance figures in this post come from the 15 December 2026 sweep against 251 published benchmarks (241 matched).
             </p>
           </div>
         </footer>

@@ -31,6 +31,7 @@ from ..models import (
 from .gear_ratios import lookup_gear_ratios
 from .intake_review import IntakeReview, review_spec
 from .sourced_gearing import sourced_gearing_for
+from .sourced_rev_limits import sourced_rev_limit_for
 from .spec import BikeSpec, ValidationResult
 from .validator import score_spec, validate_spec
 
@@ -787,6 +788,15 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
         redline = int(peak_hp_rpm * redline_factor)
     else:
         redline = base.redline_rpm
+    # A rev limit read from a manufacturer document or a magazine test of
+    # this exact bike replaces the class-factor estimate above: big-bore
+    # road and cruiser engines spread from x1.09 to x1.27 of their rated
+    # peak-power rpm (see sourced_rev_limits.py).
+    sourced_redline = sourced_rev_limit_for(
+        spec.manufacturer, spec.model_name, spec.year_from
+    )
+    if sourced_redline is not None:
+        redline = sourced_redline
     # 2-strokes idle higher (needs transfer port gas velocity to sustain firing)
     idle = 1800 if is_two_stroke else 1200
 
@@ -971,7 +981,7 @@ _SOURCED_PRIMARY_BY_STROKE_CC: dict[tuple[int, int], float] = {
     (4, 300): 2.8445,
     (4, 500): 2.312,
     (4, 800): 1.955,
-    (4, 9999): 1.6555,
+    (4, 9999): 1.6591,
 }
 _SOURCED_PRIMARY_BY_STROKE: dict[int, float] = {2: 2.565, 4: 1.85}
 _PRIMARY_BAND_EDGES_CC = (200, 300, 500, 800)

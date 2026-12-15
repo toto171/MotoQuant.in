@@ -781,8 +781,14 @@ HONDA_CBR1100XX_1997 = spec_from_dict(
         "stroke_mm": 58.0,
         "compression_ratio": 11.0,
         "cylinders": 4,  # inline-4, liquid-cooled
-        "peak_power_hp": 164.0,  # Honda claim @ 9,500 (carb gen)
-        "peak_power_rpm": 9500,
+        # Honda's 1996 factbook prints "164PS/10,000rpm(DIN)" and
+        # "12.7kg-m/7,250rpm(DIN)"
+        # (https://www.honda.co.jp/factbook/motor/CBR1100/199607/cbr96-004.html);
+        # Cycle World 10/96 "claimed ... 162 horsepower at 10,000 revs". This
+        # entry had 164 hp at 9,500 rpm: 164 PS is 161.8 hp, and the peak sits
+        # 500 rpm higher (2026-12-15, reports/rev_limits_2026_12.md).
+        "peak_power_hp": 161.8,
+        "peak_power_rpm": 10000,
         "peak_torque_nm": 124.0,  # Honda claim @ 7,250
         "peak_torque_rpm": 7250,
         "fuel_system": "carb",  # 4x 42 mm Keihin CV (1997-98
