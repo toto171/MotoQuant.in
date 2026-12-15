@@ -7,16 +7,19 @@ The catalog's full systems (headers, mid pipe and silencer) for bikes over
 to +13 hp. Akrapovič prints a stock-against-system dyno table for many of its
 full systems, and for twelve of them the page says no remap is needed or says
 nothing about one (``AKRAPOVIC_FULL_TABLES`` and the Hayabusa system already
-in ``maker_dyno.py``). They split by engine layout:
+in ``maker_dyno.py``), and two more for the Kawasaki 650 parallel twin were
+added later the same day. They split by engine layout:
 
 * inline fours (Honda CB650R, Kawasaki Z900, ZX-6R and Z1000, Suzuki
   Hayabusa; 94 to 188 hp in the catalog): +4.3 % to +8.2 %, median +6.6 %;
 * parallel twins and inline triples (Yamaha YZF-R7, MT-07, MT-09 twice and
-  XSR900, Suzuki GSX-8S, Triumph Trident 660; 72 to 119 hp): +1.4 % to
-  +6.4 %, median +1.8 %. The three Yamaha triples share one engine; counted
-  as one, the median is +3.3 %.
+  XSR900, Suzuki GSX-8S, Triumph Trident 660, Kawasaki Ninja 650 / Z650 and
+  Versys 650; 68 to 119 hp): +1.4 % to +6.4 %, median +3.3 % (leave one bike
+  out: +2.5 % to +3.9 %). The three Yamaha triples share one engine; counted
+  as one, the median is +4.6 %. Before the two Kawasaki tables it was +1.8 %.
 
-Every inline four gains more than five of the seven twins and triples.
+Every inline four gains more than at least five of the nine twins and
+triples.
 No independent test met the rule (same bike and dyno, nothing else changed,
 both peaks printed): the two closest, an MCN YZF-R6 (+6.1 %) and a Bennetts
 YZF-R1M (+3.9 %, an air filter possibly changed as well), agree with the
@@ -26,7 +29,7 @@ so both factors may be high.
 
 A full system whose fitting bikes are all inline fours from 94 hp carries the
 four-cylinder median (``FULL_I4_SYSTEMS``); one whose bikes are all parallel
-twins or inline triples from 72.4 hp carries the twin / triple median
+twins or inline triples from 68 hp carries the twin / triple median
 (``TWIN_TRIPLE_FULL_SYSTEMS``). V-twins, V-fours and boxers were not tested
 and keep their values, as do rows for the Yamaha VMAX and the BMW boxers,
 which the catalog codes as inline (``LAYOUT_CODED_WRONG``). Each table was
@@ -44,9 +47,10 @@ _2WH = "https://2wheelshero.com/products/"
 _AI = "https://www.accessoryinternational.com/product/"
 
 # Catalog peak power (hp) of the smallest bike tested in each class: Honda
-# CB650R (2021-2025) and Yamaha YZF-R7 (2022-2026).
+# CB650R (2021-2025), and Kawasaki Ninja 650 (2020-2024) and Versys 650
+# (2015-2024).
 FULL_I4_MIN_HP: float = 94.0
-TWIN_TRIPLE_FULL_MIN_HP: float = 72.4
+TWIN_TRIPLE_FULL_MIN_HP: float = 68.0
 
 FULL_TYPES = frozenset({"full", "full_system", "full-system"})
 
@@ -149,6 +153,23 @@ AKRAPOVIC_FULL_TABLES: dict[str, dict] = {
         "url": _2WH + "akrapovic-s-y7r11-hapt-yamaha-yzf-r7-2021-exhaust-"
         "system-racing-line-titanium",
     },
+    "S-K6R10-HEGEHT": {
+        "bike": "Kawasaki Versys 650 (2020 on)",
+        "layout": "I2",
+        "stock_kw": 45.7,
+        "system_kw": 48.3,
+        "remap": "a simple plug-and-play system that needs no remapping",
+        "url": _2WH + "akrapovic-s-k6r10-hegeht-kawasaki-versys-650-2020-"
+        "exhaust-system-racing-line-titanium",
+    },
+    "S-K6R13-AFCRT": {
+        "bike": "Kawasaki Ninja 650 / Z650 (2017 on)",
+        "layout": "I2",
+        "stock_kw": 45.7,
+        "system_kw": 48.2,
+        "remap": "The simple plug-and-play installation requires no remapping.",
+        "url": _AI + "akrapovic-s-k6r13-afcrt-racing-line-full-exhaust.html",
+    },
 }
 
 
@@ -182,16 +203,18 @@ FULL_I4_POWER_SOURCE = (
     "no remap (mod audit Dec 2026)"
 )
 TWIN_TRIPLE_FULL_POWER_SOURCE = (
-    "median over 7 twin and triple bikes of Akrapovic full-system dyno tables, "
+    "median over 9 twin and triple bikes of Akrapovic full-system dyno tables, "
     "no remap (mod audit Dec 2026)"
 )
 
-# Rows whose bikes the catalog codes with the wrong layout: the VMAX is a V4
-# and the BMW R-series GS a boxer twin. Neither layout was tested.
+# Rows whose bikes the catalog codes with the wrong layout: the VMAX is a V4,
+# the BMW R-series GS a boxer twin and the V-Strom 650 a 90-degree V-twin.
+# None of those layouts was tested.
 LAYOUT_CODED_WRONG: dict[str, str] = {
     "TBR-VMAX1700-M1FS": "Yamaha VMAX 1700: a V4 (catalog: I4)",
     "LCE-VMAX1700-DRAG": "Yamaha VMAX 1700: a V4 (catalog: I4)",
     "REM-R1200GS-FS": "BMW R 1200 GS: a boxer twin (catalog: I2)",
+    "SCP-CRM-VS650-FS": "Suzuki V-Strom 650: a V-twin (catalog: I2)",
 }
 
 # Full systems (exclusive slot 'exhaust', no maker table) whose fitting bikes
@@ -232,6 +255,7 @@ TWIN_TRIPLE_FULL_SYSTEMS: frozenset[str] = frozenset(
         "VH-REBEL1100-HO",
         "AP-ROCKET3-FS",
         "ARROW-71001VAN",
+        "LV-VER650-FS",
     }
 )
 

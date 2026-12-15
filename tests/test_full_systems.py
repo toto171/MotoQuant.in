@@ -4,8 +4,9 @@ tests/test_full_systems.py
 December 2026 mod audit (reports/mod_audit_2026_12.md, section 9): full
 exhaust systems for bigger bikes with no maker table of their own carried a
 fixed +4.5 to +13 hp. Those that fit only inline fours from 94 hp, or only
-parallel twins and inline triples from 72.4 hp, now carry the median of
-Akrapovic's no-remap full-system tables for that layout.
+parallel twins and inline triples from 68 hp (72.4 hp until two Kawasaki
+650 tables joined the class), now carry the median of Akrapovic's no-remap
+full-system tables for that layout.
 
 * the module's tables match the evidence file, where each was read twice (the
   second time blind) and both reads print the stock and system figures; no
@@ -177,13 +178,14 @@ class TestEvidence:
 
     def test_gains_are_the_median_over_bikes(self, evidence):
         assert median_by_bike(FULL_I4_TESTS) == FULL_I4_GAIN == 1.066
-        assert median_by_bike(TWIN_TRIPLE_FULL_TESTS) == TWIN_TRIPLE_FULL_GAIN == 1.018
+        assert median_by_bike(TWIN_TRIPLE_FULL_TESTS) == TWIN_TRIPLE_FULL_GAIN == 1.033
         assert evidence["median_by_bike"] == {
             "i4": FULL_I4_GAIN,
             "twin_triple": TWIN_TRIPLE_FULL_GAIN,
         }
-        assert len(FULL_I4_TESTS) == 5 and len(TWIN_TRIPLE_FULL_TESTS) == 7
-        # every inline four gains more than five of the seven twins / triples
+        assert len(FULL_I4_TESTS) == 5 and len(TWIN_TRIPLE_FULL_TESTS) == 9
+        # every inline four gains more than at least five of the nine twins /
+        # triples
         i4 = [a / b for _l, _k, b, a in FULL_I4_TESTS]
         tt = [a / b for _l, _k, b, a in TWIN_TRIPLE_FULL_TESTS]
         assert all(sum(x > y for y in tt) >= 5 for x in i4)
@@ -198,7 +200,15 @@ class TestClasses:
     def test_bounds_are_the_catalog_power_of_the_smallest_bike_tested(self, bikes):
         hp = {b["model_name"]: b["peak_power_hp"] for b in bikes}
         assert hp["CB650R (2021-2025)"] == FULL_I4_MIN_HP
-        assert hp["YZF-R7 (2022-2026)"] == TWIN_TRIPLE_FULL_MIN_HP
+        assert hp["Ninja 650 (2020-2024)"] == TWIN_TRIPLE_FULL_MIN_HP
+        assert hp["Versys 650 (2015-2024)"] == TWIN_TRIPLE_FULL_MIN_HP
+        # the smallest of the twins / triples whose tables are used
+        tested = (
+            "Ninja 650 (2020-2024)",
+            "Versys 650 (2015-2024)",
+            "YZF-R7 (2022-2026)",
+        )
+        assert min(hp[m] for m in tested) == TWIN_TRIPLE_FULL_MIN_HP
 
     def test_class_lists_are_what_fitment_and_layout_give(self, conn, bikes):
         i4, twin_triple = set(), set()
@@ -233,7 +243,7 @@ class TestShippedRows:
         ("part_numbers", "gain", "phrase", "n"),
         [
             (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 21),
-            (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 6),
+            (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 7),
         ],
     )
     def test_every_class_row_carries_its_gain(

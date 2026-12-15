@@ -17,8 +17,10 @@ fitted no bike. Section 12 withdraws the one kind of value physics does not
 allow (the chain efficiency gains) and applies the same test to nitrous,
 wheelie bars, batteries and clutches, which keep their values. Section 14
 arms a nitrous shot only inside the window the kit makers' instructions give,
-and section 15 runs four builds that Cycle World tested, whole, against what
-the magazine measured (a validation set, kept out of the headline).
+section 15 runs four builds that Cycle World tested, whole, against what
+the magazine measured (a validation set, kept out of the headline), and
+section 16 adds two Akrapovič tables for 62 hp parallel twins to the twin and
+triple full-system class.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1046,3 +1048,61 @@ fits and is applied; no benchmark row is one of these tests and the headline's
 scripts never read them; the committed results are what a fresh run gives).
 Regenerate with `python scripts/build_validation.py --write`. Stock times and
 the headline do not move: nothing here is scored or fitted.
+
+## 16. Full systems on 62 hp parallel twins
+
+Section 7 left sixteen exhausts (fifteen after section 8) without a class
+because they fit a bike between 50.4 and 80 hp, and section 9's twin and
+triple class started at the YZF-R7's 72.4 hp. Two more of Akrapovič's
+full-system tables cover that band, for the Kawasaki 650 parallel twin, and
+both pages say the system needs no remap:
+
+| Bike (Akrapovič code) | Layout | Stock | System | Ratio |
+|---|---|---|---|---|
+| Kawasaki Versys 650, 2020 on (S-K6R10-HEGEHT) | I2 | 45.7 kW | 48.3 kW | 1.057 |
+| Kawasaki Ninja 650 / Z650, 2017 on (S-K6R13-AFCRT) | I2 | 45.7 kW | 48.2 kW | 1.055 |
+
+Each was read twice, the second time by a reader that had only the url, and
+both reads agree on every figure (`scripts/mod_evidence_2026_12.json`,
+"full_systems"). Left out: Akrapovič's EC-approved Z650 system with its
+catalyst (S-K6R14-HEGEHT/1), whose page prints only "+1.5 kW" and no peak;
+against the racing system's stock figure that would be +3.3 %.
+
+**Change.** The twin and triple class is now the median over nine bikes,
+**1.033** (was 1.018 over seven; leave one bike out: 1.025 to 1.039; the
+three Yamaha triples counted as one engine: 1.046; without the two Kawasaki
+tables it is still 1.018). Its lower bound is the smallest tested bike's
+catalog power, now 68.0 hp (Ninja 650 2020-2024 and Versys 650 2015-2024).
+Every inline four still gains more than at least five of the nine twins and
+triples; the four-cylinder factor stays 1.066.
+
+At the new bound two more rows qualify by fitment and layout. One joins: the
+LeoVince LV-10 full system for the Versys 650 (it carried +5.2 hp). The other,
+SC-Project's CR-M system for the V-Strom 650, fits a bike the catalog codes as
+a parallel twin; the V-Strom 650 is a 90-degree V-twin, a layout no table
+covers, so it joins the rows coded with the wrong layout and keeps its value.
+The Vulcan S system (61 hp) stays below the bound.
+
+Run on every bike they fit (8 pairs), the seven class rows now take a median
+0.09 s off the quarter mile (at most 0.15 s, the Arrow system on the Trident
+660, which also carries -4.5 kg), against 0.05 s before; the Versys 650
+system drops from 0.23 s (its fixed +5.2 hp was +7.6 %) to 0.10 s.
+
+**Still in the 50-80 hp gap** (14 rows): the cruiser-wide S&S and Vance &
+Hines systems and slip-ons (their smallest bikes are the Iron 883, 53 hp, and
+the Forty-Eight, 66 hp), the two Indian Chief systems (79 hp), the V-Strom 650
+slip-on and full system, the Vulcan S system, the Termignoni titanium system
+(its smallest bike is the Scrambler Icon 800, 73 hp), the universal SuperTrapp
+slip-on (397 bikes from 20 to 306 hp, which no single factor fits), and three
+small-bike rows whose only bike above 50.4 hp is the 51 hp KTM 450 Rally.
+
+Guard: `tests/test_full_systems.py` (tables equal the evidence file and both
+reads; no used table needs a remap; the factor is the median over nine bikes;
+the bound is the catalog power of the Ninja 650 and Versys 650; the class list
+is what fitment and layout give, less the wrong-layout rows; every class row
+carries 1.033). The shipped catalog was patched with the existing
+`scripts/patch_2026_12_15_full_systems.py` and
+`scripts/patch_2026_12_15_value_sources.py` (seven rows change; the Versys 650
+system's power is no longer marked unsourced: 325 parts marked, 75 for power).
+No stock bike moves: the reference times are bit-identical and `make accuracy`
+matches the committed baseline.

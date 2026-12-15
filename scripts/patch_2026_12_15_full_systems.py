@@ -10,8 +10,9 @@ engine layout:
 
 * the 21 full systems that fit only inline fours from 94 hp: +6.6 %
   (5 bikes, +4.3 to +8.2 %);
-* the 6 that fit only parallel twins or inline triples from 72.4 hp: +1.8 %
-  (7 bikes, +1.4 to +6.4 %).
+* the 7 that fit only parallel twins or inline triples from 68 hp: +3.3 %
+  (9 bikes, +1.4 to +6.4 %; 6 rows from 72.4 hp at +1.8 % over 7 bikes until
+  two Kawasaki 650 tables were added, report section 16).
 
 V-twins, V-fours and boxers were not tested and keep their values. A mass
 change a row carries is kept. The values live in
