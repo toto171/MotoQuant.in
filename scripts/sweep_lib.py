@@ -385,7 +385,17 @@ def find_spec_for_benchmark(mfr: str, model: str, year: int, specs):
 # 'MotoStatz (Dragy, ... instrumented)' rows carry the 'dragy'/'instrumented'
 # token and score 1.0. 'community'/'logged' (forum) and 'vbox' (instrumented)
 # were folded in without changing any live source's weight.
+#
+# 2026-12-15: UNVERIFIED CITATIONS. A row whose cited test could not be found
+# (not in the publisher's archive, no readable copy anywhere) carries the
+# word "unverified" in its source and scores 0.5, the aggregator tier, with
+# its own label, which the benchmark reviewer may hold
+# (scripts/benchmark_review.py). A citation nobody can read is not a
+# measurement, whatever outlet it names. The Cycle World rows it applies to
+# are listed in scripts/cycle_world_tests.json under 'not_found'.
 _ESTIMATE_TOKENS = ("estimate",)  # matches estimate / estimated / estimates
+_UNVERIFIED_TOKENS = ("unverified",)
+_UNVERIFIED_WEIGHT = 0.5
 _SUBSTITUTION_TOKENS = ("platform", "baseline")
 _SUBSTITUTION_CAP = 0.5
 
@@ -438,8 +448,8 @@ def source_quality(src: str) -> tuple[float, str]:
 
     Ordering matters: derived/estimate signals are checked first (a
     'DERIVED (... VBox ...)' row scores 0.1, not 1.0 via its 'vbox' token),
-    then forum/timeslip, then the outlet tiers; a platform/baseline
-    substitution finally caps the weight at 0.5.
+    then an unverified citation (0.5), then forum/timeslip, then the outlet
+    tiers; a platform/baseline substitution finally caps the weight at 0.5.
     """
     s = (src or "").lower()
     # 1. Heuristically-derived (0-100 x multiplier, ProfessCars estimates, ...)
@@ -448,8 +458,11 @@ def source_quality(src: str) -> tuple[float, str]:
     # 2. Explicit estimate (prose / aggregator estimate) — not a measurement
     if any(k in s for k in _ESTIMATE_TOKENS):
         return (0.1, "estimate")
+    # 3. A citation that could not be found or read
+    if any(k in s for k in _UNVERIFIED_TOKENS):
+        return (_UNVERIFIED_WEIGHT, "unverified")
     w, label = _base_tier(s)
-    # 3. Platform / baseline substitution — indirect evidence for this bike
+    # 4. Platform / baseline substitution — indirect evidence for this bike
     if w > _SUBSTITUTION_CAP and any(k in s for k in _SUBSTITUTION_TOKENS):
         return (_SUBSTITUTION_CAP, "platform_substitution")
     return (w, label)

@@ -239,7 +239,8 @@ def test_no_measured_row_is_held(shipped):
     for key in shipped["held"]:
         row = shipped["results"][key]
         assert row["label"] in BR.HOLDABLE_LABELS, key
-        assert row["weight"] < 0.5, key
+        # an unverified citation weighs 0.5: still below every measured row
+        assert row["weight"] < BR.REFERENCE_MIN_WEIGHT, key
 
 
 def test_known_impossible_rows_are_held(shipped):
@@ -285,3 +286,90 @@ def test_worklist_report_lists_held_and_advisory_rows(tmp_path, shipped):
     assert f"## Held ({len(shipped['held'])})" in text
     assert f"## Advisory ({len(shipped['advisory'])})" in text
     assert "Classic 350" in text
+
+
+# ── unverified citations and repeated figures (2026-12-15) ─────────────────
+
+_UNVERIFIED = (
+    "; unverified: not in Cycle World's print archive and no readable web copy"
+)
+
+
+def test_an_unverified_citation_weighs_below_a_measured_row():
+    assert SL.source_quality("Cycle World 2020" + _UNVERIFIED) == (0.5, "unverified")
+    # the label wins over the outlet tier, and keeps the timing basis
+    strip = "Cycle World 2021 (timing-strip)"
+    assert SL.source_quality(strip)[0] == 1.0
+    assert SL.source_quality(strip + _UNVERIFIED) == (0.5, "unverified")
+    assert SL.timing_convention_meta(strip + _UNVERIFIED) == SL.timing_convention_meta(
+        strip
+    )
+    # a derived figure stays derived
+    assert SL.source_quality("DERIVED 0-100 x 1.6" + _UNVERIFIED)[1] == "derived"
+    assert "unverified" in BR.HOLDABLE_LABELS
+    assert 0.5 < BR.REFERENCE_MIN_WEIGHT
+
+
+def test_publisher_is_the_leading_words_of_the_source():
+    assert BR.publisher("Cycle World 3/08 (road test)") == "cycle world"
+    assert BR.publisher("MotoStatz (Dragy, stock)") == "motostatz"
+    assert BR.publisher("MotoStatz 2021 (instrumented)") == "motostatz"
+    assert BR.publisher("Sport Rider, 2/09") == "sport rider"
+    assert BR.publisher("") == ""
+
+
+def _row(make, model, year, et, trap, src):
+    return (make, model, year, et, trap, src)
+
+
+def test_a_figure_repeated_for_different_bikes_in_one_source_is_found():
+    rows = [
+        _row("Kawasaki", "Z H2", 2020, 9.95, 240, "Cycle World 2020"),
+        _row("Honda", "CBR1000RR-R", 2020, 9.95, 240, "Cycle World 2020"),
+        # another outlet with the same figure is a coincidence, not a copy
+        _row("Suzuki", "Hayabusa", 2021, 9.95, 240, "MCN 2021"),
+        # the same bike in two model years is a second row, not a copy
+        _row("Yamaha", "YZF-R1", 2015, 10.10, 230, "Cycle World 2015"),
+        _row("Yamaha", "YZF-R1", 2018, 10.10, 230, "Cycle World 2018"),
+        # a speed a tenth apart is a different figure
+        _row("BMW", "S 1000 RR", 2019, 10.20, 228.0, "Sport Rider 2019"),
+        _row("Ducati", "1199", 2012, 10.20, 228.1, "Sport Rider 2012"),
+        # a platform substitution times a sibling on purpose
+        _row("Kawasaki", "ZX-6R", 2024, 10.74, 216, "MotoStatz (Dragy; platform)"),
+        _row("Kawasaki", "Ninja ZX-6R", 2019, 10.74, 216, "MotoStatz (Dragy)"),
+    ]
+    dups = BR.duplicate_rows(rows)
+    both = ["Honda CBR1000RR-R 2020", "Kawasaki Z H2 2020"]
+    assert dups == {
+        ("Cycle World 2020", 9.95, 240.0): both,
+    }
+
+
+def test_a_repeated_figure_holds_a_holdable_row_and_advises_a_measured_one():
+    et, trap = _law(150.0, 250.0)
+    held = _pair(900, 150.0, et=et, trap=trap, label="unverified")
+    measured = _pair(901, 150.0, et=et, trap=trap, label="instrumented")
+    held["src"] = measured["src"] = "Outlet 2020"
+    rows = [
+        _row("Maker", "Bike 900", 2020, et, trap, "Outlet 2020"),
+        _row("Maker", "Bike 901", 2020, et, trap, "Outlet 2020"),
+    ]
+    out = BR.review([*_corpus(), held, measured], rows=rows)
+    res = out["results"]
+    assert res[held["key"]]["status"] == "held"
+    assert res[measured["key"]]["status"] == "advisory"
+    for key in (held["key"], measured["key"]):
+        assert res[key]["failed"] == ["duplicate"]
+        assert "different bikes in the same source" in res[key]["reason"]
+    # without the second bike nothing is repeated
+    out = BR.review([*_corpus(), held], rows=rows[:1])
+    assert out["results"][held["key"]]["status"] == "ok"
+
+
+def test_the_cycle_world_template_figure_is_held(shipped):
+    # "Cycle World 2020" carried 9.95 s @ 240 km/h for both a Z H2 and a
+    # CBR1000RR-R; neither test is in print or on the web.
+    for key in ("kawasaki|z h2|2020", "honda|cbr1000rr-r fireblade sp|2020"):
+        row = shipped["results"][key]
+        assert row["status"] == "held" and "duplicate" in row["failed"], key
+        assert row["label"] == "unverified", key

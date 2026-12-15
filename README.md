@@ -40,9 +40,9 @@ bike at any strip. Everything here is free under the
 
 The simulator is checked against 271 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
-standing 400 m, scored over 400 m), matched to 259 catalog bikes. Weighted by
+standing 400 m, scored over 400 m), matched to 255 catalog bikes. Weighted by
 how trustworthy each source is, the simulated time is off by **0.22 s** on
-average, with a bias of **-0.002 s**; 141 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
+average, with a bias of **-0.001 s**; 138 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own
 scale weight and dyno power), the bike is simulated that way
 ([`reports/test_conditions_2026_12.md`](reports/test_conditions_2026_12.md),
@@ -54,10 +54,12 @@ scale weight and dyno power), the bike is simulated that way
 [`reports/sport_rider_repeat_tests_2026_12.md`](reports/sport_rider_repeat_tests_2026_12.md)). A bike timed in
 separate sessions is scored against the weighted mean of its tests, since one pass
 carries about 0.15 s of noise of its own
-([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 19 further matches, estimates and owner
-runs that contradict the measured tests, and does not score them
-([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md)).
-The figures come from `reports/acc_final_2026_12_15_sport_repeats.json`, and every
+([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 23 further matches, estimates, owner
+runs and unverified citations that contradict the measured tests or repeat one
+source's figure for a different bike, and does not score them
+([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md),
+[`reports/unverified_citations_2026_12.md`](reports/unverified_citations_2026_12.md)).
+The figures come from `reports/acc_final_2026_12_15_unverified_citations.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 

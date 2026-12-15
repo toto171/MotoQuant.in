@@ -166,14 +166,96 @@ The benchmark reviewer scores the row at z = +3.0 against a 3.5 cut, and
 aggregator rows are not a holdable label, so it stays. A measured test of any
 1250 cc Scout would replace it.
 
+## 6. The big-four trap deficit is Sport Rider's 2,000 ft venue (15 December, round 3)
+
+Measured on PR 223's tree. That tree adds 42 repeat Sport Rider tests, so
+this check has 124 Sport Rider tests that carry the test bike's own dyno
+power and scale weight. Every test is simulated under its venue's conditions
+and scored on the trap convention its label gives.
+
+**By power band and venue.** Below 120 hp at the wheel the simulation is
+centred at both venues. Above 140 hp it traps low only at the Honda Proving
+Center (HPCC), the 2,000 ft site Sport Rider used to 2010:
+
+| Wheel power | HPCC (to 2010) | Fontana / Buttonwillow (2011+) |
+|---|---|---|
+| under 120 hp | 32 tests, trap +0.00 %, ET +0.046 s | 20 tests, trap +0.04 %, ET +0.030 s |
+| 120-140 hp | 16 tests, trap -0.26 %, ET +0.091 s | 8 tests, trap +1.50 %, ET -0.095 s |
+| over 140 hp | 36 tests, trap -2.21 %, ET +0.178 s | 12 tests, trap -0.65 %, ET -0.059 s |
+
+The slopes per 100 hp at the wheel:
+
+- HPCC: trap -4.03 %, ET +0.244 s.
+- Fontana: trap -0.80 %, ET -0.066 s.
+- Cycle World's 16 measured-power rows: trap +0.61 %, ET -0.179 s.
+
+A missing high-speed force would show at every venue.
+
+**The same bike at both venues.** Eight catalog bikes were tested by Sport
+Rider at both venues, on the same dyno, at nearly the same measured power and
+weight. The litre fours trap 2.3 to 4.3 % higher, relative to the simulation,
+at HPCC than at Fontana:
+
+- Hayabusa 2008: -2.3 %.
+- YZF-R1 2009: -4.3 %.
+- CBR1000RR 2008: -3.6 %.
+
+The 600s and twins show no venue difference: CBR600RR -0.2 %, ZX-6R +1.2 %,
+YZF-R6 -0.8 %, 848 +0.9 %, FZ1 +0.2 %.
+
+Take the printed HPCC traps back off the NHRA speed factor (/1.0241):
+
+- At 2,000 ft the litre fours trapped faster than the same bikes did near sea
+  level in 2011+. R1: 140.3 to 143.8 mph at HPCC, 136.6 at Fontana. CBR1000RR:
+  143.4 to 146.8 against 140.1. Hayabusa: 142.3 and 144.8 against 141.7.
+- The 600s trapped 1 to 3 % slower at altitude, as the thinner air predicts.
+  ZX-6R: 127.4 and 128.8 against 131.3.
+
+A naturally aspirated bike cannot trap faster at 2,000 ft on the same power.
+The extra speed of the HPCC litre passes comes from how or where they were
+run. That cannot be checked:
+
+- HPCC is a proving ground, not a drag strip.
+- Neither Sport Rider's "Ask the Geek" column on its venues nor its archive
+  page says how runs were timed or how speed was measured. Both were read
+  again today.
+
+**What this rules out.**
+
+- *Drag area.* Sport Rider's measured top speeds of the CBR1100XX, ZX-12R and
+  ZZR1400 match the simulation at the test bike's power (section 1).
+- *Curve shape above peak.* No correlation over 72 runs (section 1).
+- *Drivetrain loss.* A fixed percentage would show below 120 hp too.
+- *Ram air.* Every catalog bike already carries the same small ram-air gain
+  (+0.8 % power at 245 km/h). More of it would also lift the Fontana litre
+  bikes, which already match.
+- *Trap convention.* Sport Rider rows are scored on the 66 ft average. If
+  HPCC used line speed, the sim would read about 0.9 % low for every bike,
+  600s included, which the under-120 hp rows do not show.
+
+**Cycle World's two hypersport tests.** The ZX-14R (3/12, 191.7 hp, 264 kg)
+traps 7.3 km/h low. The H2 SX SE (web, 12/18, 166 hp, 269 kg) traps 7.5 km/h
+low. Sport Rider's ZX-14R test at Fontana (6/12) traps only 3.2 km/h low,
+and Motorcyclist's ZX-14 1.8 km/h high. Cycle World's venue and timing for
+2012 and 2018 are not stated. Two rows with no stated conditions are not
+enough for a physics change.
+
+**Verdict.** The lane has run dry on evidence for a physics or catalog change
+to the big fours' top end. Nothing is tuned. The 2,000 ft era offset stays,
+as recorded in [noise_floor_2026_12.md](noise_floor_2026_12.md). The only
+lever would be a statement from Sport Rider of how its HPCC runs were timed
+and how long the course was.
+
 ## Leads, in order
 
-1. Settle the eleven "Cycle World YYYY" rows that are not in print: find each
-   web test or treat the rows as unverified.
-2. Measured wheel power for the modern superbike rows that trap high on rated
+1. ~~Settle the eleven "Cycle World YYYY" rows that are not in print~~: done in
+   PR 224 ([unverified_citations_2026_12.md](unverified_citations_2026_12.md)).
+2. How Sport Rider timed its HPCC runs, and how long its trap was (section 6).
+3. Cycle World's venue and timing for its 2012 ZX-14R and 2018 H2 SX tests.
+4. Measured wheel power for the modern superbike rows that trap high on rated
    power, from the test that timed each row.
-3. A measured quarter mile for the 1250 cc Scout.
-4. Real gearing for the ZX-7R, TL1000R and GSX-R750 2008, whose measured top
+5. A measured quarter mile for the 1250 cc Scout.
+6. Real gearing for the ZX-7R, TL1000R and GSX-R750 2008, whose measured top
    speeds are out of the sim's reach.
-5. A second measured top speed, or a drag figure, for the CBR900RR, Daytona
+7. A second measured top speed, or a drag figure, for the CBR900RR, Daytona
    955i, 1125R, Tracer 9 GT and VMAX 1700 before changing their drag areas.
