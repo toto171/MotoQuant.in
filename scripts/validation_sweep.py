@@ -4221,6 +4221,203 @@ BENCHMARKS.extend(
             0.0,
             "inSella instrumented 0-400 m test, logger not named (Italy, 2026 article)",
         ),
+        # Third batch (2026-12-15): retro and naked twins, adventure bikes and
+        # small triples, each read twice (scripts/insella_tests.json, which lists
+        # the pages left out: luggage or an extra-cost exhaust on the test bike,
+        # reprints, a model year outside the band, a doubtful table).
+        # inSella, "BMW Serie S S 1000 XR 2020": "0-400 m" 10,7 s
+        # The bound row was an owner timeslip (weight 0.3).
+        # URL: https://www.insella.it/prova/bmw-serie-s-s-1000-xr-2021
+        (
+            "BMW",
+            "S1000XR",
+            2020,
+            10.70,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+        ),
+        # inSella, "BMW R 1300 GS 2024": "0-400 m" 10,9 s
+        # Option 719 Tramuntana is a trim of the R 1300 GS; the row was DERIVED.
+        # URL: https://www.insella.it/prova/bmw-r-1300-gs-2024
+        (
+            "BMW",
+            "R 1300 GS",
+            2024,
+            10.90,
+            0.0,
+            "inSella instrumented 0-400 m test of the R 1300 GS Option 719 Tramuntana, Leane-Suchy GPS (Italy, 2024 bike)",
+        ),
+        # inSella, "Aprilia Tuono 457 2025": "0-400 m" 13,3 s
+        # URL: https://www.insella.it/prova/aprilia-tuono-457-2025
+        (
+            "Aprilia",
+            "Tuono 457",
+            2025,
+            13.30,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+        ),
+        # inSella, "Honda Hornet 750 2023": "0-400 m" 11,6 s
+        # URL: https://www.insella.it/prova/honda-hornet-750-2023
+        (
+            "Honda",
+            "CB750 Hornet",
+            2023,
+            11.60,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+        ),
+        # inSella, "Honda CB 1000 R Black Edition 2021": "0-400 m" 10,84 s
+        # Black Edition is a trim of the 2021 CB1000R; the row was DERIVED.
+        # URL: https://www.insella.it/prova/honda-cb-1000-r-black-edition-2021
+        (
+            "Honda",
+            "CB1000R",
+            2021,
+            10.84,
+            0.0,
+            "inSella instrumented 0-400 m test of the CB1000R Black Edition, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+        ),
+        # inSella, "Triumph Daytona 660 2024": "0-400 m" 11,3 s
+        # URL: https://www.insella.it/prova/triumph-daytona-660-2024
+        (
+            "Triumph",
+            "Daytona 660",
+            2024,
+            11.30,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)",
+        ),
+        # inSella, "Triumph Trident 660 2021": "0-400 m" 12,1 s
+        # The 2023 page triumph-trident-660-2022 reprints this table.
+        # URL: https://www.insella.it/prova/triumph-trident-660-2021
+        (
+            "Triumph",
+            "Trident 660",
+            2021,
+            12.10,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+        ),
+        # inSella, "Triumph Speed Twin 2020": "0-400 m" 11,9 s
+        # 'Speed Twin' in 2020 is the 1200 (the 900 was the Street Twin).
+        # URL: https://www.insella.it/prova/triumph-speed-twin-2020
+        (
+            "Triumph",
+            "Speed Twin 1200",
+            2020,
+            11.90,
+            0.0,
+            "inSella instrumented 0-400 m test of the Speed Twin, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+        ),
+        # inSella, "BMW F 900 R (2021 page)": "0-400 m" 11,9 s
+        # No model-year line; the URL names 2021, the page is dated January 2021.
+        # URL: https://www.insella.it/prova/bmw-serie-f-rgt-f-900-r-2021
+        (
+            "BMW",
+            "F900R",
+            2021,
+            11.90,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+        ),
+        # inSella, "Kawasaki W800 2020": "0-400 m" 14,7 s
+        # The bound row was FastestLaps' W800 Cafe figure (weight 0.5).
+        # URL: https://www.insella.it/prova/kawasaki-w-800
+        (
+            "Kawasaki",
+            "W800",
+            2020,
+            14.70,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+        ),
+        # inSella, "Ducati Streetfighter V2 V2 2022": "0-400 m" 10,5 s
+        # URL: https://www.insella.it/prova/ducati-streetfighter-v2-v2-2022
+        (
+            "Ducati",
+            "Streetfighter V2",
+            2022,
+            10.50,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+        ),
+        # inSella, "Suzuki GSX-8R 2025": "0-400 m" 11,6 s
+        # URL: https://www.insella.it/prova/suzuki-gsx-8r-2025
+        (
+            "Suzuki",
+            "GSX-8R",
+            2025,
+            11.60,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+        ),
+        # inSella, "Suzuki GSX-8S 2023": "0-400 m" 11,6 s
+        # URL: https://www.insella.it/prova/suzuki-gsx-8s-2023
+        (
+            "Suzuki",
+            "GSX-8S",
+            2023,
+            11.60,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+        ),
+        # inSella, "Kawasaki Z800 2013": "0-400 m" 12,2 s
+        # URL: https://www.insella.it/prova/kawasaki-z-800
+        (
+            "Kawasaki",
+            "Z800",
+            2013,
+            12.20,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2013 bike)",
+        ),
+        # inSella, "Triumph Bonneville T100 Black (2018 page)": "0-400 m" 14,4 s
+        # No model-year line; published November 2018. Black is a finish.
+        # URL: https://www.insella.it/prova/triumph
+        (
+            "Triumph",
+            "Bonneville T100",
+            2018,
+            14.40,
+            0.0,
+            "inSella instrumented 0-400 m test of the Bonneville T100 Black, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+        ),
+        # inSella, "CFMoto 675SR-R 2025": "0-400 m" 11,7 s
+        # URL: https://www.insella.it/prova/cfmoto-675sr-r-2025
+        (
+            "CFMoto",
+            "675SR-R",
+            2025,
+            11.70,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+        ),
+        # inSella, "CFMoto 800NK Advanced 2024": "0-400 m" 11,6 s
+        # Advanced is the better-equipped trim of the 800NK (same engine).
+        # URL: https://www.insella.it/prova/cfmoto-800nk-advanced-2024
+        (
+            "CFMoto",
+            "800NK",
+            2024,
+            11.60,
+            0.0,
+            "inSella instrumented 0-400 m test of the 800NK Advanced, Leane-Suchy GPS (Italy, 2024 bike)",
+        ),
+        # inSella, "Yamaha MT-07 2025": "0-400 m" 12,4 s
+        # The 2025 model; the page does not say the optional Y-AMT was fitted.
+        # The row names the catalog's 2025-26 entry: the 2025 MT-07 has a new
+        # frame, and the MT-07 SP (2021-26 in the catalog, built on the 2021
+        # bike) keeps Motorcycle Consumer News' test of the earlier frame.
+        # URL: https://www.insella.it/prova/yamaha-mt-07-2025
+        (
+            "Yamaha",
+            "MT-07 (2025-2026)",
+            2025,
+            12.40,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+        ),
     ]
 )
 
@@ -4627,6 +4824,19 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         12.10,
         0.0,
         "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
+        "insella",
+    ),
+    # inSella third batch (2026-12-15).
+    # inSella, "Triumph Speed Twin 1200 2023": "0-400 m" 11,8 s
+    # Second test next to the 2020 test of the same model.
+    # URL: https://www.insella.it/prova/triumph-speed-twin-1200-2023
+    (
+        "Triumph",
+        "Speed Twin 1200",
+        2023,
+        11.80,
+        0.0,
+        "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
         "insella",
     ),
     # Sport Rider tests of bikes already scored against another test
