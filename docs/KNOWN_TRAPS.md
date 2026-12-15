@@ -392,4 +392,8 @@ bike's stock exhaust is a bigger share of its restriction (+5.3 % up to
 50.4 hp, any type; +0.7 % for slip-ons from 80 hp,
 `seed_catalogs/exhaust_class.py`). Those classes are lists of part numbers; a
 new exhaust row, or a fitment change that moves a row across a bound, fails
-`tests/test_exhaust_class.py` until the lists are updated.
+`tests/test_exhaust_class.py` until the lists are updated. A family rule with
+no stroke rule also reaches two-strokes in the same displacement window:
+exhausts, engine-map devices and turbo / supercharger kits made for
+four-strokes carry `stroke_type: 4` (`seed_catalogs/stroke_fitment.py`), and
+`tests/test_stroke_fitment.py` fails on a new one that reaches a two-stroke.
