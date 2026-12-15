@@ -10,6 +10,22 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — red zones of the 689 cc Yamaha twins from their own manuals (2026-12-15)
+- The YZF-R7, XSR700 and Tracer 7 rev to the 10,000 rpm red zone their own
+  owner's manuals print, and the Ténéré 700 World Raid to its manual's
+  9,400 (the 500-700 cc factor had given 9,450 to 9,720). The Ténéré 700
+  entry cited the World Raid's manual; it now cites the standard bike's.
+  The 2019 Ténéré 700 manual prints 10,000, so the figure changed after the
+  first year; the entry follows the 2022-2023 bikes it is scored on, and
+  the 2025 MT-07 (manual unreadable) is held rather than given a sibling's
+  figure.
+- These entries name the MT-07 or Ténéré 700 entry as `sibling_of`, so the
+  500-700 cc class median counts the engine once (new guard test). The
+  x1.08 factor is unchanged, checked again on 20 held-out bikes.
+- Headline 0.2228 s over 286 runs (from 0.2232, bias +0.0080 s); sport
+  twins 0.175 -> 0.173 s; XSR700 on its MotoStatz test within 0.01 s, R7
+  0.40 s slow. See `reports/rev_limits_big_bikes_2026_12.md` section 9.
+
 ### Fixed — rev limits from 700 cc, and the big-cruiser factor (2026-12-15)
 - Twenty bikes from 700 cc gain a printed red zone or a measured limiter in
   `sourced_rev_limits.py`: Yamaha owner's manuals (MT-10, R1 2009 and 2015

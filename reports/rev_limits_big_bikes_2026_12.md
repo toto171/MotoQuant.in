@@ -188,12 +188,64 @@ now checks only that a measured curve does not run past the sourced limit.
 
 ## 8. Leads
 
-- 689 cc CP2 red zones (handed over by the measured-tests lane): Tracer 700
-  manual reads 10,000 once; MT-07 10,000 and Ténéré 700 9,400 are per model.
-  XSR700, YZF-R7 and Tracer 7 each need their own document, and a fifth
-  500-700 cc entry moves that class's median out of the 0.03 band unless
-  siblings are bound into one entry or `MID_TWIN_REDLINE_FACTOR` is refitted.
+- 689 cc CP2 red zones: done, section 9.
 - Rocket 3 Storm R: 7,000 vs 8,000 rpm needs Triumph's own 2024 figure.
 - K1600: no printed red zone found.
 - FJR1300 runs 0.32 s slow with its printed limit: look at gearing and launch.
 - Section 7 taper.
+
+## 9. The 689 cc twin (CP2) siblings (second PR)
+
+Handed over by the measured-tests lane: the MT-07 (10,000 rpm) and Ténéré
+700 (9,400) had entries; the XSR700, YZF-R7, Tracer 7, Ténéré 700 World Raid
+and 2025 MT-07 ran on the 500-700 cc factor (x1.08 of peak-power rpm: 9,450
+to 9,720). Each was looked up in its own owner's manual and read twice, the
+second time with a question that did not name the figure.
+
+| Bike | Document | Printed | Was |
+|---|---|---|---|
+| YZF-R7 2022 | YZF660N / YZF690N manual BEB-28199-20, September 2021 (Australia) | red zone 10,000 | 9,450 |
+| XSR700 2018 | XSR700M manual B2G-28199-13, July 2020 (US 2021 model); MTM690 manual B34-F8199-E1, July 2015 (Europe) | 10,000 in both | 9,720 |
+| Tracer 7 2020 | MTT690 (Tracer 700) manual B4T-F8199-E1, March 2020; MTT690 (Tracer 7) B4T-F8199-EA, November 2021 | 10,000 in both | 9,450 |
+| Ténéré 700 World Raid 2022 | XTZ690D manual BAG-F8199-E0, April 2022 (23 L in two tanks, Raid display theme) | 9,400 | 9,720 |
+| MT-07 2025 | MTN690 manual BLW-28199-E0 (September 2024) did not load | held | 9,450 |
+
+Two findings on the way:
+
+- The Ténéré 700 entry cited BAG-F8199-E0 as its first source. That is the
+  World Raid's manual (two tanks, 23 L). It now cites the standard bike's
+  own manual (BYC-F8199-30, January 2024, 16 L), and the World Raid has the
+  BAG manual as its own entry. The figure is the same.
+- The 2019 European Ténéré 700 manual (BW3-F8199-E0, July 2019, read twice)
+  prints "High-r/min zone: 10000 r/min and above". The printed figure
+  changed after the first model year. The catalog entry runs 2019-2026 and
+  is scored on inSella's 2022 and 2023 bikes, so 9,400 stays, with the 2019
+  figure in its note. For the same reason the 2025 MT-07 (new frame,
+  ride-by-wire) does not take a sibling's figure: it is held.
+
+**Class median.** Counted one per entry, these siblings would move the
+500-700 cc median from x1.078 to x1.111, outside the check's 0.03 band
+around 1.08. They are one engine at one printed figure, documented once per
+model Yamaha builds around it, so each names its `sibling_of` (the MT-07 or
+Ténéré 700 entry) and the median counts the engine once. A guard test checks
+that the named entry has the same rpm, maker, cylinders, bore and stroke.
+The factor itself was checked on the 20 scored 500-700 cc bikes with no
+sourced limit (CP2 excluded):
+
+| Factor | wMAE (s) | bias (s) | top speed bias (n=2) |
+|---|---|---|---|
+| 1.04 | 0.2669 | -0.031 | -6.8 km/h |
+| **1.08** | **0.2550** | -0.077 | +0.5 km/h |
+| 1.11 | 0.2581 | -0.109 | +6.0 km/h |
+| 1.14 | 0.2678 | -0.133 | +11.4 km/h |
+
+x1.08 stays.
+
+**Effect** (286 runs, on main 6833a87): headline 0.2232 -> 0.2228 s (bias
++0.0084 -> +0.0080 s); sport twins 600-1300 0.1753 -> 0.1734. XSR700 +0.034
+-> -0.001 s on MotoStatz's test, YZF-R7 +0.457 -> +0.403 s (trap 179.7 ->
+180.3 vs 187 km/h measured). Tracer 7 (derived row, weight 0.1) and World
+Raid (no test) move 0.05 and 0.02 s. Top speed: 82 matched, mean 9.6 -> 9.7
+km/h, bias +2.5 -> +2.6: the R7 now reaches 230 km/h against MCN's 220.
+Leads: the R7's 0.40 s miss with its trap 7 km/h low (drag or power, not the
+limit); the 2025 MT-07's own manual.
