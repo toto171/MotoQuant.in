@@ -10,6 +10,25 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — two-stroke chamber rows name the maker who sells them (2026-12-15)
+- Eight chamber rows named a product that two searches could not find. Each
+  named maker's own site was then read.
+- Higgspeed's H2 750 chambers are real, so that row stays.
+- Six rows now name the chamber a maker sells for the bike, read twice:
+  - JL Exhausts CY180GP for the RD500LC;
+  - Tyga EXCS-0050 for the RX-Z 135;
+  - Giannelli PACK00938 for the RS125;
+  - Jollymoto JK0950SS for the KR-1S;
+  - Jollymoto JS0600SS for the RG500;
+  - Delkevic PR2809 for the GT750.
+- Each fits only the bikes its page names and keeps the figures it shipped
+  with, still marked unsourced.
+- The Yezdi 250 chamber row is removed: no maker sells one.
+- The RZV500R, RX100, RX135 and Yezdi 250 Classic now have no exhaust row,
+  because no maker's page lists one.
+- The parts count on the site and in the docs now says 511.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 34).
+
 ### Removed — fifteen two-stroke parts rows that name a product no maker sells (2026-12-15)
 - Every row of the two-stroke catalog was searched twice for a real product.
   Fifteen were found from no maker and are removed like the rows of section

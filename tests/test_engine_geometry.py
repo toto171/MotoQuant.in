@@ -64,35 +64,27 @@ def test_scan_catches_wrong_figures_and_passes_rounding():
     assert found == {"cylinders", "other engine"}
 
 
-def test_yezdi_chambers_fit_the_single():
-    """The Yezdi 250 Classic is a single: its named chambers fit an I1 engine.
-
-    The rule matched the I2 engine the catalog wrongly gave the bike, so the
-    corrected bike lost its only part. Seed and shipped database both carry
-    the I1 rule (scripts/patch_2026_12_15_engine_geometry.py).
+def test_yezdi_chamber_rule_finds_no_row_since_its_removal():
+    """The Yezdi 250 Classic is a single. Its named chambers were given an I1
+    rule (scripts/patch_2026_12_15_engine_geometry.py), then removed: JollyMoto
+    sells no Jawa or Yezdi exhaust, and no maker was found for the bike (mod
+    audit section 34, seed_catalogs/phantom_parts.py). The geometry patch's
+    rule now matches no row in the shipped database and changes nothing.
     """
-    import json
+    import importlib.util
     import shutil
-    import sqlite3
     import tempfile
 
-    from motoquant.database.seed_catalogs import two_stroke
+    from motoquant.database.seed_catalogs.phantom_parts import REMOVED_PARTS
 
-    src = Path(two_stroke.__file__).read_text()
-    block = src[src.index('"part_number": "JM-YEZDI-250"') :]
-    block = block[: block.index('"price_inr"')]
-    assert '"engine_configs": ["I1"]' in block
-
+    spec = importlib.util.spec_from_file_location(
+        "geom_patch", ROOT / "scripts" / "patch_2026_12_15_engine_geometry.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert set(mod.RULES) <= set(REMOVED_PARTS)
     with tempfile.TemporaryDirectory() as tmp:
         db = Path(tmp) / "mq.db"
         shutil.copy(ROOT / "motoquant.db", db)
-        conn = sqlite3.connect(db)
-        try:
-            rows = conn.execute(
-                "SELECT fitment_rules FROM parts WHERE part_number = 'JM-YEZDI-250'"
-            ).fetchall()
-        finally:
-            conn.close()
-    assert rows
-    for (rules,) in rows:
-        assert json.loads(rules)["match"]["engine_configs"] == ["I1"]
+        res = mod.apply(str(db))
+    assert res == {"changed": [], "missing": sorted(mod.RULES)}
