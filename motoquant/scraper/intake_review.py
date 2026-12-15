@@ -37,6 +37,11 @@ Three stages, all pure functions over :class:`BikeSpec`:
    unattested dry mass, dry/kerb pairs that are the same figure or too far
    apart, power-to-weight, mass against same-class peers, and gearing
    sanity (gear count, ratio ranges, first- and top-gear road speed).
+   Figures copied from another engine are caught the same way: an
+   undocumented gear set or primary that a bike of a different bore and
+   stroke carries, and rated power and torque (with their rpm) identical to
+   a different engine's. Four catalog bikes carried another model's engine
+   or gearbox in December 2026 (reports/platform_errors_2026_12.md).
 
 Each finding has a severity:
 
@@ -362,6 +367,20 @@ FIRST_GEAR_MAX_KMH = 200.0  # first-gear road speed at peak-power rpm
 # beyond these the overall ratio is off by a factor (a missing primary,
 # swapped sprockets, a cassette from another bike).
 TOP_SPEED_RATIO_RANGE = (0.50, 2.40)
+
+# Copied figures (2026-12 engine-platform pass): four catalog bikes carried
+# another model's engine or gearbox figures (Daytona 660, V-Strom 800DE,
+# Tracer 9 GT, SV650 2016). Two bikes are on the same engine when their bore
+# and stroke agree within ENGINE_MM_TOL (any maker: the BMW G 310 and TVS 310
+# are one engine), or, without bore and stroke, when one maker's
+# displacements agree within ENGINE_CC_TOL with the same cylinder count.
+ENGINE_MM_TOL = 0.6
+ENGINE_CC_TOL = 15
+# A gear set is compared on at least this many ratios, rounded like the
+# documents print them.
+COPY_MIN_GEARS = 4
+# A primary that is a multiple of this is a placeholder, not a copy.
+ROUND_PRIMARY_STEP = 0.05
 
 
 def _is_primary_source(spec: BikeSpec) -> bool:
@@ -717,6 +736,150 @@ def _check_gearing(spec: BikeSpec, review: IntakeReview) -> None:
     _check_road_speeds(spec, review)
 
 
+def _same_engine(a: BikeSpec, b: BikeSpec) -> bool:
+    """Same engine platform, by bore and stroke (see ENGINE_MM_TOL)."""
+    if (a.cylinders or 0) != (b.cylinders or 0):
+        return False
+    if (a.stroke_type or 4) != (b.stroke_type or 4):
+        return False
+    if a.bore_mm and a.stroke_mm and b.bore_mm and b.stroke_mm:
+        return (
+            abs(a.bore_mm - b.bore_mm) <= ENGINE_MM_TOL
+            and abs(a.stroke_mm - b.stroke_mm) <= ENGINE_MM_TOL
+        )
+    same_maker = (a.manufacturer or "").strip().lower() == (
+        b.manufacturer or ""
+    ).strip().lower()
+    return (
+        same_maker
+        and abs((a.displacement_cc or 0) - (b.displacement_cc or 0)) <= ENGINE_CC_TOL
+    )
+
+
+def _gear_key(ratios) -> tuple[float, ...] | None:
+    key = tuple(round(float(r), 3) for r in (ratios or ()))
+    return key if len(key) >= COPY_MIN_GEARS else None
+
+
+def _documented_gearing(spec: BikeSpec) -> dict | None:
+    from .sourced_gearing import sourced_gearing_for
+
+    return sourced_gearing_for(spec.manufacturer, spec.model_name, spec.year_from)
+
+
+def _names(specs: Sequence[BikeSpec], limit: int = 4) -> str:
+    out = ", ".join(bike_label(s) for s in specs[:limit])
+    return out + (f" and {len(specs) - limit} more" if len(specs) > limit else "")
+
+
+def _is_other(spec: BikeSpec, peer: BikeSpec) -> bool:
+    return peer is not spec and identity_key(peer) != identity_key(spec)
+
+
+def _check_copied_gearing(
+    spec: BikeSpec, review: IntakeReview, peers: Sequence[BikeSpec]
+) -> None:
+    """An undocumented gear set or primary that another engine owns.
+
+    Only a bike without sourced gearing is checked: the simulation runs a
+    sourced bike on its documents, whatever its catalog row says. A set is
+    left alone when a documented bike of the same engine has it too (one
+    gearbox in several models); makers also share gearboxes between engines,
+    so a finding is a question for the documents, not a verdict."""
+    if _documented_gearing(spec) is not None:
+        return
+    key = _gear_key(spec.gear_ratios)
+    primary = spec.primary_ratio
+    if primary is not None and (
+        abs(primary / ROUND_PRIMARY_STEP - round(primary / ROUND_PRIMARY_STEP)) < 1e-6
+    ):
+        primary = None  # a round placeholder is no evidence of a copy
+    if key is None and primary is None:
+        return
+    set_same, set_doc, set_undoc = False, [], []
+    prim_same, prim_other = False, []
+    for peer in peers:
+        if not _is_other(spec, peer):
+            continue
+        doc = _documented_gearing(peer)
+        same = _same_engine(spec, peer)
+        peer_key = _gear_key(doc["ratios"]) if doc else _gear_key(peer.gear_ratios)
+        if key is not None and peer_key == key:
+            if same:
+                set_same = set_same or doc is not None
+            else:
+                (set_doc if doc else set_undoc).append(peer)
+        peer_primary = doc.get("primary") if doc else peer.primary_ratio
+        if primary is not None and peer_primary is not None:
+            if abs(peer_primary - primary) < 5e-4:
+                if same:
+                    prim_same = prim_same or doc is not None
+                else:
+                    prim_other.append(peer)
+    if not set_same and set_doc:
+        review.add(
+            "gear-set-of-another-engine",
+            FLAG,
+            "gear_ratios",
+            f"undocumented gear set {list(key)} is the documented set of "
+            f"{_names(set_doc)}, a different engine",
+        )
+    elif not set_same and set_undoc:
+        review.add(
+            "gear-set-shared-across-engines",
+            FLAG,
+            "gear_ratios",
+            f"undocumented gear set {list(key)} is also given to "
+            f"{_names(set_undoc)}, a different engine",
+        )
+    if not prim_same and prim_other:
+        review.add(
+            "primary-of-another-engine",
+            FLAG,
+            "primary_ratio",
+            f"undocumented primary {primary:g} is also the primary of "
+            f"{_names(prim_other)}, a different engine",
+        )
+
+
+def _check_copied_power(
+    spec: BikeSpec, review: IntakeReview, peers: Sequence[BikeSpec]
+) -> None:
+    """Rated power and torque, both with their rpm, identical to another
+    engine's: a copied figure, or a bore and stroke that do not belong to
+    one of the bikes (the platform grouping then splits one engine)."""
+    figures = (
+        spec.peak_power_hp,
+        spec.peak_power_rpm,
+        spec.peak_torque_nm,
+        spec.peak_torque_rpm,
+    )
+    if None in figures:
+        return
+    others = [
+        peer
+        for peer in peers
+        if _is_other(spec, peer)
+        and (
+            peer.peak_power_hp,
+            peer.peak_power_rpm,
+            peer.peak_torque_nm,
+            peer.peak_torque_rpm,
+        )
+        == figures
+        and not _same_engine(spec, peer)
+    ]
+    if others:
+        review.add(
+            "power-figures-of-another-engine",
+            FLAG,
+            "peak_power_hp",
+            f"{figures[0]:g} hp at {figures[1]} rpm and {figures[2]:g} Nm at "
+            f"{figures[3]} rpm are also the figures of {_names(others)}, whose "
+            "bore and stroke differ: a copied figure or a wrong bore and stroke",
+        )
+
+
 def _check_road_speeds(spec: BikeSpec, review: IntakeReview) -> None:
     """Road speed at peak-power rpm in first and top, on the built config.
 
@@ -797,6 +960,8 @@ def review_spec(
     _check_power_to_weight(spec, review)
     _check_peer_mass(spec, review, pool)
     _check_gearing(spec, review)
+    _check_copied_gearing(spec, review, pool)
+    _check_copied_power(spec, review, pool)
     return review
 
 

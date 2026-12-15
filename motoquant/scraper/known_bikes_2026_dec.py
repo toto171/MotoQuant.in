@@ -158,7 +158,10 @@ TRIUMPH_TRIDENT_800_2026 = spec_from_dict(
         "category": "naked",
         "displacement_cc": 798,
         "bore_mm": 78.0,
-        "stroke_mm": 61.9,
+        # 2026-12 engine-platform pass: stroke was 61.9, which is the torque in lb-ft (Cycle News'
+        # 2026 spec table prints 78.0 x 61.9). Triumph prints 78 x 55.7 mm (triumphmotorcycles.com
+        # Trident 800 page; Bennetts' 2026 review table 78 x 55.7). Read twice.
+        "stroke_mm": 55.7,
         "compression_ratio": 12.3,
         "cylinders": 3,
         "peak_power_hp": 113.0,

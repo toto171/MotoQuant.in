@@ -1275,8 +1275,11 @@ SUZUKI_GSX_S1000GX_2024 = spec_from_dict(
         "year_to": 2026,
         "category": "touring",
         "displacement_cc": 999,
-        "bore_mm": 76.0,
-        "stroke_mm": 55.1,
+        # 2026-12 engine-platform pass: bore and stroke were the GSX-R1000 L7's (76.0 x 55.1).
+        # Suzuki prints 73.4 x 59.0 mm (globalsuzuki.com 2025 GSX-S1000GX page; suzukicycles.com
+        # 2025 GSX-S1000GX brochure). Read twice.
+        "bore_mm": 73.4,
+        "stroke_mm": 59.0,
         "compression_ratio": 12.2,
         "cylinders": 4,
         "peak_power_hp": 152.0,
@@ -1551,8 +1554,17 @@ YAMAHA_TRACER_9_GT_2021 = spec_from_dict(
         "wheelbase_mm": 1500.0,  # longer than MT-09 1430 for stability
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
-        "cd": 0.60,  # full fairing + screen, more enclosed than MT-09
-        "frontal_area_m2": 0.52,
+        # 2026-12 engine-platform pass: was cd 0.60 x 0.52 m2 = 0.312 m2 ("full
+        # fairing", but the Tracer 9 GT has a half fairing), below the naked MT-09's
+        # 0.421 m2 and close to a faired sport bike in a tuck. Now the touring
+        # category default (CATEGORY_AERO, 0.78 x 0.65 = 0.507 m2), chosen without
+        # reference to its test. MotoStatz's Dragy test (11.49 s @ 118 mph, top speed
+        # 133 mph, "no difference in top speed with panniers on or off") asks for
+        # 0.507 m2 from the trap and 0.55 m2 from the top speed; the MT-09 and
+        # XSR900, on the same engine data, trap within 3-4 km/h of their tests at
+        # naked drag areas (reports/platform_errors_2026_12.md).
+        "cd": 0.78,
+        "frontal_area_m2": 0.65,
     },
     source_name="spec_sheet",
 )
@@ -5096,8 +5108,11 @@ KTM_890_SMT_2023 = spec_from_dict(
         "year_to": 2026,
         "category": "naked",
         "displacement_cc": 889,
-        "bore_mm": 90.0,
-        "stroke_mm": 70.0,
+        # 2026-12 engine-platform pass: was 90.0 x 70.0. The LC8c 889 cc is 90.7 x 68.8 mm
+        # (motorcycle.com 2027 KTM SMT 890 spec table; Husqvarna's Norden 901 Expedition page
+        # for the same engine). Read twice.
+        "bore_mm": 90.7,
+        "stroke_mm": 68.8,
         "compression_ratio": 13.5,
         "cylinders": 2,
         "peak_power_hp": 105.0,  # 105 hp @ 8,000 rpm — KTM press release 2023

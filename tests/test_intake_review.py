@@ -286,6 +286,100 @@ def test_cassette_from_another_bike_trips_the_road_speed_check():
     assert {"top-gear-mismatch", "primary-out-of-range"} & set(codes)
 
 
+# --- figures copied from another engine (2026-12 engine-platform pass) ---
+#
+# The Kawasaki 750 H2 Mach IV and the 1997 CBR1100XX have no sourced gearing;
+# the MT-07 2018 has (Yamaha's documents). Each review gets an explicit peer
+# pool so the test sees only the bikes it names.
+
+_COPY_CODES = {
+    "gear-set-of-another-engine",
+    "gear-set-shared-across-engines",
+    "primary-of-another-engine",
+    "power-figures-of-another-engine",
+}
+
+
+def _copy_codes(spec, peers):
+    return set(IR.review_spec(spec, peers=peers).codes) & _COPY_CODES
+
+
+def test_catalog_test_bikes_start_without_copy_findings():
+    mach = _spec("Kawasaki", "750 H2 Mach IV", 1972)
+    cbr = _spec("Honda", "CBR1100XX Super Blackbird (1997-1998)", 1997)
+    mt07 = _spec("Yamaha", "MT-07", 2018)
+    for spec in (mach, cbr):
+        assert _copy_codes(spec, [mach, cbr, mt07]) == set()
+
+
+def test_documented_gear_set_of_another_engine_is_flagged():
+    mt07 = _spec("Yamaha", "MT-07", 2018)
+    doc = [2.846, 2.125, 1.631, 1.3, 1.09, 0.964]  # Yamaha's MT-07 gearbox
+    copied = _mined(_spec("Kawasaki", "750 H2 Mach IV", 1972), gear_ratios=doc)
+    assert "gear-set-of-another-engine" in _copy_codes(copied, [copied, mt07])
+
+
+def test_gear_set_shared_by_two_undocumented_engines_is_flagged_on_both():
+    mach = _spec("Kawasaki", "750 H2 Mach IV", 1972)
+    cbr = _mined(
+        _spec("Honda", "CBR1100XX Super Blackbird (1997-1998)", 1997),
+        gear_ratios=list(mach.gear_ratios),
+    )
+    for spec in (mach, cbr):
+        assert "gear-set-shared-across-engines" in _copy_codes(spec, [mach, cbr])
+
+
+def test_one_gearbox_in_several_models_of_one_engine_is_not_flagged():
+    mt07 = _spec("Yamaha", "MT-07", 2018)
+    sibling = _mined(
+        mt07,
+        manufacturer="Testmoto",
+        model_name="Twin 700",
+        gear_ratios=[2.846, 2.125, 1.631, 1.3, 1.09, 0.964],
+        primary_ratio=1.925,
+    )
+    assert _copy_codes(sibling, [sibling, mt07]) == set()
+    # The same bike on another bore and stroke is another engine.
+    other = _mined(sibling, bore_mm=72.0, stroke_mm=60.0)
+    assert {"gear-set-of-another-engine", "primary-of-another-engine"} <= (
+        _copy_codes(other, [other, mt07])
+    )
+
+
+def test_primary_of_another_engine_is_flagged_but_a_round_one_is_not():
+    mt07 = _spec("Yamaha", "MT-07", 2018)
+    mach = _spec("Kawasaki", "750 H2 Mach IV", 1972)
+    copied = _mined(mach, primary_ratio=1.925)  # Yamaha's MT-07 primary
+    assert "primary-of-another-engine" in _copy_codes(copied, [copied, mt07])
+    cbr = _mined(
+        _spec("Honda", "CBR1100XX Super Blackbird (1997-1998)", 1997),
+        primary_ratio=2.0,
+    )
+    round_one = _mined(mach, primary_ratio=2.0)
+    assert "primary-of-another-engine" not in _copy_codes(round_one, [round_one, cbr])
+
+
+def test_power_figures_of_another_engine_are_flagged():
+    cbr = _spec("Honda", "CBR1100XX Super Blackbird (1997-1998)", 1997)
+    figures = {
+        "peak_power_hp": cbr.peak_power_hp,
+        "peak_power_rpm": cbr.peak_power_rpm,
+        "peak_torque_nm": cbr.peak_torque_nm,
+        "peak_torque_rpm": cbr.peak_torque_rpm,
+    }
+    copied = _mined(_spec("Kawasaki", "750 H2 Mach IV", 1972), **figures)
+    assert "power-figures-of-another-engine" in _copy_codes(copied, [copied, cbr])
+    # Same figures on the same bore, stroke and layout: one engine, no finding.
+    same = _mined(
+        copied,
+        bore_mm=cbr.bore_mm,
+        stroke_mm=cbr.stroke_mm,
+        cylinders=cbr.cylinders,
+        stroke_type=cbr.stroke_type,
+    )
+    assert "power-figures-of-another-engine" not in _copy_codes(same, [same, cbr])
+
+
 def test_review_never_mutates_the_spec():
     spec = _mined(
         _spec("Yamaha", "YZF-R6", 2017),
