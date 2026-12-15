@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — KTM 373 cc single rated at KTM's rpm (2026-12-15)
+- The Duke 390 (2017-2023), RC 390 (2022-2024), Svartpilen 401 and Vitpilen
+  401 carried peak power at 8,000 rpm and peak torque at 6,500 rpm, which
+  no KTM figure prints, and 43.5 hp, the 44 PS read as hp. They now carry
+  KTM's launch rating: 32 kW (42.9 hp) at 9,000 rpm and 37 Nm at 7,000 rpm.
+  The RC 390 carries 43.4 hp, because its source prints 44 PS only. Each
+  source was re-read blind.
+- Headline 0.2193 → 0.2185 s over 282 runs. Singles 300–500 cc go from
+  0.355 to 0.345 s. The RC 390 moves from 0.66 to 0.61 s slow and the
+  Duke 390 from 0.18 to 0.05 s quick. Top speed: mean error 9.7 → 9.5 km/h.
+- The catalog is reseeded for these four rows. The regression snapshot,
+  stock leaderboard and surrogate (v2.61) are regenerated. The reference
+  times are bit-identical.
+- Write-up: `reports/ktm_373_ratings_2026_12.md`.
+
 ### Fixed — generic exhausts give each bike its measured class gain, not flat horsepower (2026-12-15)
 - Four generic exhaust rows gave every fitted bike the same +1.5 to +2.5 hp,
   which was up to +12.5 % on the smallest. Austin's "300cc+" slip-on and

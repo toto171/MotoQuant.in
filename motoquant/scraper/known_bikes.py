@@ -3289,10 +3289,16 @@ KTM_DUKE_390_2017 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 12.5,
         "cylinders": 1,
-        "peak_power_hp": 43.5,
-        "peak_power_rpm": 8000,
+        # Rating: KTM's MY2017 launch data, 32 kW (44 PS) at 9,000 rpm and
+        # 37 Nm at 7,000 rpm (MOTORRAD, 'KTM 390 Duke (2017)', 8 Nov 2016,
+        # Technische Daten; moto.it EICMA report the same day prints 44 CV at
+        # 9,000). The entry carried 8,000 / 6,500 rpm, which no KTM figure
+        # prints, and 43.5 hp, which is the 44 PS read as hp (32 kW is
+        # 42.9 hp). reports/ktm_373_ratings_2026_12.md.
+        "peak_power_hp": 42.9,
+        "peak_power_rpm": 9000,
         "peak_torque_nm": 37.0,
-        "peak_torque_rpm": 6500,
+        "peak_torque_rpm": 7000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -3327,10 +3333,14 @@ KTM_RC_390_2022 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 12.5,
         "cylinders": 1,
-        "peak_power_hp": 43.5,
-        "peak_power_rpm": 8000,
+        # Rating: 44 PS at 9,000 rpm and 37 Nm at 7,000 rpm (MOTORRAD, 'KTM
+        # RC 390: In Modena gefahren', 4 Sep 2021, the 2022 bike's launch).
+        # The entry carried 8,000 / 6,500 rpm and 43.5 hp; 44 PS is 43.4 hp.
+        # reports/ktm_373_ratings_2026_12.md.
+        "peak_power_hp": 43.4,
+        "peak_power_rpm": 9000,
         "peak_torque_nm": 37.0,
-        "peak_torque_rpm": 6500,
+        "peak_torque_rpm": 7000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -4540,10 +4550,15 @@ HUSQVARNA_SVARTPILEN_401_2020 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 12.5,
         "cylinders": 1,
-        "peak_power_hp": 43.5,
-        "peak_power_rpm": 8000,
+        # Rating: 44 PS (32 kW) at 9,000 rpm and 37 Nm at 7,000 rpm, the KTM
+        # 373 cc single's rating (Motorrad & Reisen, 'Husqvarna Vitpilen 401
+        # und Svartpilen 401', 8 Feb 2022, model year 2022). The entry carried
+        # 8,000 / 6,500 rpm and 43.5 hp, the 44 PS read as hp (32 kW is
+        # 42.9 hp). reports/ktm_373_ratings_2026_12.md.
+        "peak_power_hp": 42.9,
+        "peak_power_rpm": 9000,
         "peak_torque_nm": 37.0,
-        "peak_torque_rpm": 6500,
+        "peak_torque_rpm": 7000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -4579,10 +4594,15 @@ HUSQVARNA_VITPILEN_401_2020 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 12.5,
         "cylinders": 1,
-        "peak_power_hp": 43.5,
-        "peak_power_rpm": 8000,
+        # Rating: 44 PS (32 kW) at 9,000 rpm and 37 Nm at 7,000 rpm, the KTM
+        # 373 cc single's rating (Motorrad & Reisen, 'Husqvarna Vitpilen 401
+        # und Svartpilen 401', 8 Feb 2022, model year 2022). The entry carried
+        # 8,000 / 6,500 rpm and 43.5 hp, the 44 PS read as hp (32 kW is
+        # 42.9 hp). reports/ktm_373_ratings_2026_12.md.
+        "peak_power_hp": 42.9,
+        "peak_power_rpm": 9000,
         "peak_torque_nm": 37.0,
-        "peak_torque_rpm": 6500,
+        "peak_torque_rpm": 7000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",

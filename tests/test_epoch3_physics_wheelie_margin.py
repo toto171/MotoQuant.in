@@ -129,7 +129,16 @@ R2_SPEC_DATA = {
     "Ducati|1199 Panigale|2012": {"dry_mass_kg": 164.0, "wet_mass_kg": None},
     # 2026-12 published kerb weights: the Duke 390 took KTM's kerb figure in
     # place of 149 kg stored as dry (scripts/published_kerb_weights.json).
-    "KTM|Duke 390|2017": {"dry_mass_kg": 149.0, "wet_mass_kg": None},
+    # 2026-12-15: its rating moved from 43.5 hp at 8,000 rpm / 37 Nm at
+    # 6,500 rpm to KTM's 42.9 hp at 9,000 / 37 Nm at 7,000
+    # (reports/ktm_373_ratings_2026_12.md).
+    "KTM|Duke 390|2017": {
+        "dry_mass_kg": 149.0,
+        "wet_mass_kg": None,
+        "peak_power_hp": 43.5,
+        "peak_power_rpm": 8000,
+        "peak_torque_rpm": 6500,
+    },
 }
 
 
