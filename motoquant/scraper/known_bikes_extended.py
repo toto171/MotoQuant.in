@@ -6642,9 +6642,12 @@ SUZUKI_SV650X_2018 = spec_from_dict(
 # Engine: 155 cc SOHC 4-valve liquid-cooled single with VVA (G3K3).
 # Peak power: 14.2 kW = 19.04 hp @ 10000 rpm (Yamaha Indonesia spec).
 # Peak torque: 14.7 Nm @ 8500 rpm.
-# Gearbox: 6-speed. Same internal cassette as YZF-R15 V3 / MT-15 V2
-# per Yamaha parts catalogue PN B65-E7400 series (G3K3 platform).
-# Sprockets F14/R42, 428-pitch chain (Yamaha India MT-15 V2 reference).
+# Gearbox: 6-speed, the R15 V3 / MT-15 box: Yamaha MTM155 (XSR155)
+# owner's manual B1V-F8199-E0, 1st edition July 2019 (Thailand) prints
+# 2.833 (34/12), 1.875 (30/16), 1.364 (30/22), 1.143 (24/21), 0.957 (22/23),
+# 0.840 (21/25) and curb weight 134 kg; it prints no primary or secondary
+# reduction. Sprockets F14/R42 are not from a maker document (the R15 V3
+# manuals print 48/14); see reports/entry_150_200_diagnosis_2026_12.md.
 # Dry mass: 134 kg (Yamaha Indonesia spec sheet — kerb 134 kg with
 # 10.4L fuel tank ~7.8 kg, so dry ~126 kg + 3 kg fluids = ~129 kg;
 # Yamaha lists 134 kg as "berat isi" / "filled weight" / kerb).
@@ -6685,13 +6688,13 @@ YAMAHA_XSR155_2019 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "sohc",  # VVA on intake cam
         "gears": 6,
-        # G3K3 6-speed cassette per Yamaha SM B65-F8197-E0.
-        # Same internal ratios as YZF-R15 V3 / MT-15 V2; sprockets unchanged.
-        # 1st 2.833 (34/12), 2nd 1.875 (30/16), 3rd 1.429 (25/17.5),
-        # 4th 1.160 (29/25), 5th 0.963 (26/27), 6th 0.840 (21/25).
-        "gear_ratios": [2.833, 1.875, 1.429, 1.160, 0.963, 0.840],
+        # Yamaha owner's manual B1V-F8199-E0 (July 2019), SPECIFICATIONS:
+        # 34/12, 30/16, 30/22, 24/21, 22/23, 21/25. The row carried 1.429,
+        # 1.160 and 0.963 for 3rd to 5th, with tooth counts no gear has
+        # ("25/17.5").
+        "gear_ratios": [2.833, 1.875, 1.364, 1.143, 0.957, 0.840],
         "front_sprocket": 14,
-        "rear_sprocket": 42,  # F14/R42 428-pitch — Yamaha Indonesia spec
+        "rear_sprocket": 42,  # not printed by the manual; unverified
         "chain_pitch": "428",
         # 2026-12 kerb-weight fix: replaces the 127 kg previously stored as dry mass,
         # which is not a figure the manufacturer publishes. Source: detikOto first

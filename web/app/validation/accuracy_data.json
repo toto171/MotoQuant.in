@@ -9,13 +9,13 @@
  "n_stated_conditions": 178,
  "overall": {
   "n": 286,
-  "w_mean_abs": 0.2232,
-  "w_bias": 0.0084,
-  "raw_mean_abs": 0.2471
+  "w_mean_abs": 0.2229,
+  "w_bias": 0.0081,
+  "raw_mean_abs": 0.2468
  },
  "distribution": {
   "within_0_05": 49,
-  "within_0_10": 90,
+  "within_0_10": 91,
   "within_0_20": 157,
   "within_0_50": 253,
   "within_1_00": 276
@@ -72,9 +72,9 @@
   },
   "entry-150-200": {
    "n": 11,
-   "w_mean_abs": 0.3895,
-   "w_bias": 0.1837,
-   "raw_mean_abs": 0.6116,
+   "w_mean_abs": 0.3812,
+   "w_bias": 0.1755,
+   "raw_mean_abs": 0.6054,
    "label": "Entry (150-200cc)"
   },
   "cruiser-700-1300": {
@@ -1809,6 +1809,27 @@
    ]
   },
   {
+   "make": "Yamaha",
+   "model": "XSR155",
+   "year": 2019,
+   "disp_cc": 155.0,
+   "real_et": 17.7,
+   "sim_et": 17.7675,
+   "delta": 0.0675,
+   "abs_delta": 0.0675,
+   "real_trap": 111.5,
+   "sim_trap": 119.0,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 3/2020)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Ducati",
    "model": "848 EVO",
    "year": 2008,
@@ -3167,27 +3188,6 @@
      "conditions": null
     }
    ]
-  },
-  {
-   "make": "Yamaha",
-   "model": "XSR155",
-   "year": 2019,
-   "disp_cc": 155.0,
-   "real_et": 17.7,
-   "sim_et": 17.8359,
-   "delta": 0.1359,
-   "abs_delta": 0.1359,
-   "real_trap": 111.5,
-   "sim_trap": 118.6,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 3/2020)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
   },
   {
    "make": "Husqvarna",

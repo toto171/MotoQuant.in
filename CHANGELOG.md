@@ -23,6 +23,22 @@ wheel-dyno power change re-pins them again.
   because its page names neither.
 - No stock time moves (`reports/mod_audit_2026_12.md` section 35).
 
+### Fixed — the XSR155's gearbox and red zone from Yamaha's owner's manual (2026-12-15)
+- Yamaha's 2019 owner's manual for the XSR155 (B1V-F8199-E0, Thailand) prints the
+  R15 V3 gearbox and a red zone from 11,000 rpm. The catalog row carried a
+  gearbox no document prints (1.429 / 1.160 / 0.963 for 3rd to 5th) and the
+  10,500 rpm limiter GridOto's test names; a limiter below the maker's own
+  red zone cannot both be right, so the maker's figure is used and GridOto's
+  is kept in the entry's note. The 14/42 sprockets are still unverified.
+- XSR155 +0.136 s to +0.068 s; entry 150-200 0.390 to 0.381 s; headline
+  0.2232 to 0.2229 s (286 runs, on top of the rev limits from 700 cc).
+- `reports/entry_150_200_diagnosis_2026_12.md` sets out what the class's
+  residual points at: power is not overstated (the XSR155 sims above its
+  sibling's dyno), the gap sits in the first 100 m at matched speed on the
+  high-revving 150s but not on the bigger bikes from the same sources (so
+  not a timing offset), and the MT-15 V2's +1.0 s is an Indian row scored
+  on an Indonesian test.
+
 ### Fixed — two-stroke chamber rows name the maker who sells them (2026-12-15)
 - Eight chamber rows named a product that two searches could not find. Each
   named maker's own site was then read.
