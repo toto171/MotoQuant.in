@@ -34,11 +34,13 @@ from motoquant.engine_select import make_engine
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 from scripts.sweep_lib import (
-    SIM_ET_KEY,
+    TIMING_ROLLOUT_1FT,
     TIMING_ROLLOUT_M,
     bind_benchmark_for_record,
     build_bench_map,
     model_specificity_score as _model_specificity_score,  # noqa: F401  (re-export, pinned by tests)
+    sim_et_key,
+    timed_split,
     timing_convention,
     wb_match as _wb_match,  # noqa: F401  (re-export)
 )
@@ -167,16 +169,19 @@ def run_sweep(out_path):
             if hit is not None and rec["sim_et"] is not None:
                 tgt_et, tgt_trap, src = hit
                 conv = timing_convention(src)
-                if conv != "rollout_1ft":
-                    r_fm = make_engine(cfg).run(
-                        use_adaptive_dt=False,
-                        max_time=26.0,
-                        rollout_m=TIMING_ROLLOUT_M[conv],
-                    )
-                    rec[SIM_ET_KEY[conv]] = (
-                        float(r_fm.time_quarter) if r_fm.finished_quarter else None
-                    )
-                scored = rec.get(SIM_ET_KEY[conv])
+                key = sim_et_key(src)
+                if key != "sim_et":
+                    # the row's own timing and distance (first motion, 400 m)
+                    r_row = r
+                    if conv != TIMING_ROLLOUT_1FT:
+                        r_row = make_engine(cfg).run(
+                            use_adaptive_dt=False,
+                            max_time=26.0,
+                            rollout_m=TIMING_ROLLOUT_M[conv],
+                        )
+                    split = timed_split(r_row, src)
+                    rec[key] = split[0] if split else None
+                scored = rec.get(key)
                 rec["bench_et"] = float(tgt_et)
                 rec["bench_trap_kmh"] = float(tgt_trap)
                 rec["bench_src"] = src

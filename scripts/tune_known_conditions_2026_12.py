@@ -107,13 +107,15 @@ def _task(args):
         physics.LAUNCH_WHEELIE_CONTROL = launch
     over = {tag: theta} if tag is not None else {}
     return [
-        _sim_one((i, rollout, over, key, strip))[1] for i, rollout, key, strip in rows
+        _sim_one((i, rollout, over, key, strip, src))[1]
+        for i, rollout, key, strip, src in rows
     ]
 
 
 def _rows_of(matches):
     return [
-        (m["i"], m["rollout_m"], m["conditions_row"], m["strip_trap"]) for m in matches
+        (m["i"], m["rollout_m"], m["conditions_row"], m["strip_trap"], m["source"])
+        for m in matches
     ]
 
 

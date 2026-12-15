@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "251 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "264 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -56,10 +56,10 @@ const SUGGEST_URL = `${REPO_URL}/issues/new?template=suggest-bike.yml`;
 const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 
 // ─── Accuracy: the clusters where published data is good ──────────────
-// Per the 10 December 2026 weighted sweep, each benchmark simulated under the
+// Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_10_gearing_b18.json).
+// (reports/acc_final_2026_12_15_insella.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -68,10 +68,10 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0389, mae: 0.2044, n: 26 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0214, mae: 0.1589, n: 75 },
   { name: 'Sport twins, 600–1300 cc', bias: 0.0056, mae: 0.1392, n: 40 },
-  { name: 'All bikes, weighted overall', bias: 0.0002, mae: 0.2108, n: 241 },
+  { name: 'All bikes, weighted overall', bias: -0.0033, mae: 0.2205, n: 252 },
 ];
 
-// MUST equal the docs/validation TOP10 (10 December 2026 sweep — the 10 smallest
+// MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
 // differences among non-derived benchmarks, mean ±0.014 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
@@ -96,11 +96,11 @@ const STATS = [
 ];
 const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 'venues' };
 
-// Aggregate accuracy tiles (10 December 2026 sweep).
+// Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '77',      label: 'within 0.10 s' },
-  { num: '132',     label: 'within 0.20 s' },
+  { num: '79',      label: 'within 0.10 s' },
+  { num: '133',     label: 'within 0.20 s' },
   { num: '±0.014 s', label: 'average error, 10 best' },
 ];
 
@@ -204,7 +204,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 251 published quarter-mile tests.
+                Checked against 264 published tests.
               </p>
             </div>
 
@@ -261,7 +261,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 241 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.20 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 252 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.22 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

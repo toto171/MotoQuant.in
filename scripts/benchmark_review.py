@@ -36,6 +36,11 @@ What a flag does depends on what the row is:
 * a **measured row** that fails is *advisory*: the measurement stands and
   the catalog entry (power, mass) is the thing to check.
 
+Only quarter-mile rows are reviewed: the fits are quarter-mile fits. A row
+timed over another distance (inSella's standing 400 m,
+``sweep_lib.distance_for_source``) is a measured test, which would only be
+advisory, so it is left out of the reference set and of the review.
+
 The reviewer uses peak power only, so it is a blunt instrument: it cannot
 tell a peaky two-stroke from a flat single. That is why the cut is wide and
 why it never overrides a measurement.
@@ -92,7 +97,7 @@ def speed_ratio(et_s: float, trap_kmh: float) -> float:
 
 
 def bound_pairs() -> list[dict]:
-    """Every catalog bike with a benchmark, holds ignored.
+    """Every catalog bike with a quarter-mile benchmark, holds ignored.
 
     One dict per bike: ``key``, ``manufacturer``, ``model``, ``year_from``,
     ``power_hp``, ``mass_kg`` (bike, fluids and rider, as the engine runs
@@ -104,6 +109,7 @@ def bound_pairs() -> list[dict]:
     from scripts.sweep_lib import (
         bind_benchmark_for_record,
         build_bench_map,
+        distance_for_source,
         source_quality,
     )
     from scripts.validation_sweep import BENCHMARKS
@@ -123,6 +129,8 @@ def bound_pairs() -> list[dict]:
         if hit is None or not spec.peak_power_hp:
             continue
         et, trap, src = hit
+        if distance_for_source(src) != QUARTER_MILE_M:
+            continue
         weight, label = source_quality(src)
         cfg = spec_to_bike_config(spec)
         out.append(

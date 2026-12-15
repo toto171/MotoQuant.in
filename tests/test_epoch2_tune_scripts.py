@@ -212,6 +212,9 @@ def test_phys_weighted_sweep_counts_timing_fallbacks():
     old_bound = pws.score_rows(rows, "epoch", average=False)
     for r in rows:
         r["sim_et_first_motion"] = 12.3
+        # rows timed over a standing 400 m read the runs' 400 m splits
+        r["sim_et_400m"] = 12.0
+        r["sim_et_400m_first_motion"] = 12.3
     new = pws.score_rows(rows, "epoch")
     assert new["n_timing_fallback"] == 0
     # the first-motion rows now score 0.3 s slower; nothing else moves

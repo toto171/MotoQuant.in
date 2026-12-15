@@ -10,6 +10,27 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — inSella 0-400 m tests of singles, adventure bikes and mid twins (2026-12-15)
+- 16 tests from inSella (Italy), each page read twice, the second time
+  blind (`scripts/insella_tests.json`, guard `tests/test_insella_tests.py`):
+  13 BENCHMARKS rows and 3 second tests (Ninja 400, CB500F, V-Strom
+  800DE). 11 bikes are scored for the first time (KTM Duke 390 2013-16 and
+  390 Adventure, Royal Enfield Himalayan 411 and 450, Guerrilla 450 and
+  Hunter 350, Transalp, Tiger 900 Rally, V85 TT, Tuareg 660, Tenere 700);
+  the Speed 400 is scored on a measured test instead of an estimate.
+- A row timed over a standing 400 m (label "0-400 m") is scored on the
+  sim's 400 m split (`sweep_lib.distance_for_source`, `timed_split`); the
+  sweep, the cluster and epoch tuners and the benchmark review read it so.
+  inSella's runs are timed from first motion (timing basis
+  `onboard_logger`: an on-board logger from standstill, no start beam).
+- `sweep_lib.NOT_SAME_MACHINE` keeps the Tenere 700 World Raid (15 kg
+  heavier) off the Tenere 700's tests.
+- Accuracy 0.2108 s over 241 bikes → 0.2205 s over 252 (allowed
+  regression: the new bikes average 0.39 s; the 241 scored before go to
+  0.2103 s). Singles, and both mid-twin classes, now have a noise floor.
+  Details, per-bike leads and a proposal for 0-100 km/h and 0-1000 m as
+  unscored secondary checks: `reports/insella_tests_2026_12.md`.
+
 ### Changed — real gearing batch 18 and two engine corrections (2026-12-10)
 - A fourth sourcing pass through the manualslib mirror sites added
   manufacturer gearing for six benchmarked bikes: Suzuki B-King 2008,

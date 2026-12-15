@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '251 published tests (241 matched). Weighted bias +0.0002s, weighted mean absolute error 0.21s, top-10 mean error ±0.014s, and where small bikes still miss.',
+  description: '264 published tests (252 matched). Weighted bias -0.0033s, weighted mean absolute error 0.22s, top-10 mean error ±0.014s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '251 published tests (241 matched). Weighted bias +0.0002s, weighted mean absolute error 0.21s, top-10 mean error ±0.014s, and where small bikes still miss.',
+      '264 published tests (252 matched). Weighted bias -0.0033s, weighted mean absolute error 0.22s, top-10 mean error ±0.014s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -43,7 +43,7 @@ const TOP10 = [
   { rank: 10, name: 'Honda CBR650R E-Clutch',     year: 2024, cc: '649 cc',  target: 11.45, sim: 11.4716, delta:  0.022, source: 'MotoStatz 2019' },
 ];
 
-// Per-cluster weighted bias and weighted |Δ|, 10 December 2026 sweep
+// Per-cluster weighted bias and weighted |Δ|, 15 December 2026 sweep
 // (reports/accuracy/baseline.json, clusters; classes as split on 1 December
 // 2026). N is the number of matches.
 // Badge rule: "Closed" = weighted |bias| ≤ 0.05s AND weighted |Δ| ≤ 0.30s.
@@ -52,14 +52,14 @@ const CLUSTERS = [
   { name: 'Sport twins 600–1300cc', bias: '+0.006s', status: 'closed', note: 'N=40 · weighted |Δ| 0.139s. Closed in December 2026, when the Sport Rider rows took the test bike\'s measured weight and dyno power: several of these twins weigh more and make less than their catalog figures.' },
   { name: 'Litre sport ≥195 hp', bias: '−0.039s', status: 'closed', note: 'N=26 · weighted |Δ| 0.204s. Wider since December 2026, when its Cycle World rows became the printed tests: the old rows were rounded figures that sat close to the simulation. The 2019–2022 Cycle World tests (S 1000 RR, M 1000 RR, RSV4 Factory) run 0.4 to 0.57 s slower than the simulation with the trap speed close, and nothing printed says how they were timed.' },
   { name: 'Cruiser 1300+', bias: '−0.155s', status: 'open', note: 'N=3 · weighted |Δ| 0.275s. Only three matches, so treat it as indicative.' },
-  { name: '500–700cc twin', bias: '+0.236s', status: 'open', note: 'N=6 · weighted |Δ| 0.263s. Predicted slow. Only six matches, three of them derived estimates. The V-Strom 650 got 0.09 s slower on its manufacturer\'s gearing (December 2026), which points at its power, mass or drag figures.' },
+  { name: '500–700cc twin', bias: '+0.314s', status: 'open', note: 'N=8 · weighted |Δ| 0.329s, 0.23 s above its noise floor. Predicted slow. inSella\'s 0-400 m tests of the Aprilia Tuareg 660 and the Yamaha Ténéré 700 (two tests, 2022 and 2023) were added in December 2026: the simulation is 0.37 s and 0.45 s slow on them, so the class\'s slow bias is not an artefact of its three derived estimates. The V-Strom 650 got 0.09 s slower on its manufacturer\'s gearing (December 2026), which points at its power, mass or drag figures.' },
   { name: '200–300cc entry', bias: '+0.037s', status: 'open', note: 'N=14 · weighted |Δ| 0.237s, 0.08 s above its noise floor. The R25, MT-25 and ZX-25R tests are simulated with the test bike\'s own dyno power (about 0.83 of the claimed figure) since December 2026. Three Indonesian Racelogic tests and a second CBR250R and MT-25 test were added in December 2026, and the bikes with no gearing document now take the median primary reduction of documented gearboxes of their size instead of a litre-class one.' },
-  { name: 'Singles 300–500cc', bias: '+0.126s', status: 'open', note: 'N=12 · weighted |Δ| 0.369s (unweighted 0.358s). Five derived estimates that contradict the measured tests are held by the benchmark review.' },
-  { name: '300–500cc twin', bias: '+0.030s', status: 'open', note: 'N=8 · weighted |Δ| 0.267s. Three of the eight are aggregator rows; the Benelli 302R row gives a 120 km/h trap speed, far below what a bike of its power reaches.' },
+  { name: 'Singles 300–500cc', bias: '+0.040s', status: 'open', note: 'N=18 · weighted |Δ| 0.360s (unweighted 0.368s), 0.23 s above its noise floor. Seven inSella 0-400 m tests were added in December 2026 (six bikes scored for the first time, and the Speed 400 on a measured test instead of an estimate). They split by engine: the 452 cc Royal Enfield Himalayan 450 and Guerrilla 450 and the KTM 390 Adventure run 0.33 to 0.38 s slow, the Royal Enfield Himalayan 411 and Hunter 350 0.37 to 0.68 s quick, which points at those engines\' catalog figures rather than at the class. Five derived estimates that contradict the measured tests are held by the benchmark review.' },
+  { name: '300–500cc twin', bias: '−0.070s', status: 'open', note: 'N=8 · weighted |Δ| 0.267s, 0.13 s above its noise floor. The Ninja 400 is scored on inSella\'s 0-400 m test since December 2026 (0.32 s quick; MotoStatz\'s aggregator row had it 0.17 s slow), and the CB500F on the mean of MotoStatz\'s and inSella\'s tests. Two of the eight are aggregator rows; the Benelli 302R row gives a 120 km/h trap speed, far below what a bike of its power reaches.' },
   { name: '150–200cc entry', bias: '−0.302s', status: 'open', note: 'N=12 · weighted |Δ| 0.512s (unweighted 0.636s). Wide spread against the instrumented Racelogic rows: two tests of the same 155 cc engine differ by 2 s, and the one article behind both MT-15 rows (1.3–1.4 s slower than the simulation) is contradicted by two other measured tests of that engine. With their testers\' dyno power and rider weight the Apache runs 0.61 s quick and the R15M 0.30 s slow, though the R15M\'s trap speed is within 2.4 km/h. GridOto\'s XSR155, the same engine, is within 0.12 s.' },
   { name: 'Small-cc I4 screamers', bias: '+0.290s', status: 'open', note: 'N=2 · weighted |Δ| 0.290s. Two matches. Simulated with its tester\'s 60 kg and the 41.62 hp its test bike made on Otomotif\'s dyno, the ZX-25R lands within 1.2 km/h of the printed trap speed but 0.27 s slow on time.' },
   { name: '2-stroke vintage', bias: '−0.036s', status: 'open', note: 'N=7 · weighted |Δ| 0.294s. No longer slow on average since the bikes with no gearing document stopped using a litre-class primary reduction (December 2026; the RD400 moved from 0.51 s slow to 0.15 s quick). The RD350 row is Cycle World\'s February 1973 test, simulated with its printed weather, half tank and 131 lb rider; it runs 0.34 s quick with a trap 11 km/h high.' },
-  { name: 'Adventure 700cc+', bias: '−0.111s', status: 'open', note: 'N=10 · weighted |Δ| 0.240s. Predicted quick. Three owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and three estimates, are held by the benchmark review; a fourth timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
+  { name: 'Adventure 700cc+', bias: '−0.155s', status: 'open', note: 'N=13 · weighted |Δ| 0.294s. Predicted quick. inSella\'s 0-400 m tests added the Transalp (within 0.05 s), the Tiger 900 Rally (0.10 s quick, replacing a held estimate) and the V85 TT, which runs 1.0 s quick of its test and 2.0 s quick over 1000 m with its wheel power at a normal share of the claim: a lead for its catalog gearing or torque curve. The V-Strom 800DE is scored on inSella\'s test instead of an aggregator figure. Owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and estimates that contradict the measured tests, are held by the benchmark review; one timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
   { name: 'Big-bore road 1100cc+', bias: '+0.176s', status: 'open', note: 'N=9 · weighted |Δ| 0.228s. Predicted slow (B-King, Bandit 1250, CB1100). The VMAX 1200 is scored against two magazine tests that are 0.51 s apart, so the model cannot match both. Split out of “Other”.' },
   { name: 'Cruiser 700–1300cc', bias: '−0.067s', status: 'open', note: 'N=9 · weighted |Δ| 0.333s. The Nightster row is Cycle World\'s 2022 test (12.52 s, not 11.99 s), which the simulation, given the test bike\'s weight and dyno power, runs 0.43 s quick. Split out of “Other”.' },
   { name: 'Touring', bias: '+0.052s', status: 'open', note: 'N=4 · weighted |Δ| 0.217s. Only four matches, so treat it as indicative.' },
@@ -73,8 +73,8 @@ export default function ValidationPage() {
         <p className="eyebrow mb-2">Accuracy</p>
         <h1 className="font-display font-bold text-3xl md:text-4xl text-white mb-4 tracking-tight">Benchmark results, December 2026</h1>
         <p className="text-white/70 text-base leading-relaxed mb-5">
-          Results of the 10 December 2026 sweep against 251 published tests, weighted by source quality
-          (241 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
+          Results of the 15 December 2026 sweep against 264 published tests, weighted by source quality
+          (252 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
           comparison is made.
         </p>
         <p className="rounded-xl border border-accent/25 bg-accent/5 px-4 py-3 text-base leading-relaxed text-white/85">
@@ -94,12 +94,12 @@ export default function ValidationPage() {
 
       {/* Headline stats */}
       <section className="mb-14">
-        <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (241 matched benchmarks)</h2>
+        <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (252 matched benchmarks)</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           {[
-            { num: '0.21s', label: 'Weighted |Δ|' },
+            { num: '0.22s', label: 'Weighted |Δ|' },
             { num: '0.158s', label: 'Median |Δ|' },
-            { num: '+0.000s', label: 'Weighted bias (sim − real)' },
+            { num: '-0.003s', label: 'Weighted bias (sim − real)' },
             { num: '±0.014s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -110,13 +110,13 @@ export default function ValidationPage() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { num: '77', label: 'Within ±0.10s' },
-            { num: '132', label: 'Within ±0.20s' },
-            { num: '217', label: 'Within ±0.50s' },
-            { num: '233', label: 'Within ±1.00s' },
+            { num: '79', label: 'Within ±0.10s' },
+            { num: '133', label: 'Within ±0.20s' },
+            { num: '226', label: 'Within ±0.50s' },
+            { num: '243', label: 'Within ±1.00s' },
           ].map((s, i) => (
             <div key={i} className="card p-4 text-center">
-              <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/241</span></div>
+              <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/252</span></div>
               <div className="text-xs text-white/60 mt-1">{s.label}</div>
             </div>
           ))}
@@ -254,9 +254,11 @@ export default function ValidationPage() {
         <div className="space-y-4 text-white/75 text-base leading-relaxed">
           <p>
             <strong className="text-white">Benchmark sources:</strong> Published magazine timeslips from Cycle World,
-            Sport Rider, MCN, Motorcyclist and BikeWale, and Indian community strip records from MotoStatz, Facebook
-            drag groups and published drag event results. All benchmarks are for a professional rider, race fuel and
-            an ideal strip unless noted otherwise.
+            Sport Rider, MCN, Motorcyclist and BikeWale, Indonesian and Italian magazine tests (Otomotif, GridOto,
+            inSella), and Indian community strip records from MotoStatz, Facebook drag groups and published drag
+            event results. All benchmarks are for a professional rider, race fuel and an ideal strip unless noted
+            otherwise. inSella times a standing 400 m, not a quarter mile, with an on-board logger from a standstill,
+            so its tests are scored on the simulation&apos;s 400 m time from first motion.
           </p>
           <p>
             <strong className="text-white">Simulation conditions:</strong> Where a source says how its test was run,
@@ -272,13 +274,13 @@ export default function ValidationPage() {
             the average over the last 66 ft, and the simulation is read the same way. Every other benchmark is
             simulated on one generic day: sea level (1013.25 hPa), 25 °C, 50 % humidity, no wind, a 75 kg rider and a
             full tank, the conditions the three reference bikes are pinned at. Scored on that generic day throughout,
-            the same 241 matches miss by 0.235 s instead of 0.210 s. Bikes use their stock configuration from the
+            the same 252 matches miss by 0.244 s instead of 0.221 s. Bikes use their stock configuration from the
             seeded database, with no per-bike tuning of Cd or μ.
           </p>
           <p>
             <strong className="text-white">Bikes tested more than once:</strong> One magazine pass carries about
             0.15 s of noise of its own: two magazines that weighed and dyno-tested the same bike alike still printed
-            times 0.15 s apart on average. So a bike that was timed separately by two measured sources (17 of the 241)
+            times 0.15 s apart on average. So a bike that was timed separately by two measured sources (19 of the 252)
             is scored against the weighted mean of their tests, each simulated under its own conditions, and the same
             pass printed twice counts once. The Target column then shows that mean.
           </p>

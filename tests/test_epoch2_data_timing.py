@@ -71,6 +71,12 @@ def test_rollout_constant_matches_the_engine():
             RO,
             "device_default_reported",
         ),
+        # inSella: an on-board logger from standstill, no start beam
+        (
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2013 bike)",
+            FM,
+            "onboard_logger",
+        ),
         # North-American magazines
         ("Sport Rider 2009", RO, "na_magazine"),
         ("Motorcycle Consumer News 2012", RO, "na_magazine"),
@@ -108,6 +114,24 @@ FIRST_MOTION_ROWS = {
     ("Yamaha", "XSR155", 2020),
     ("Honda", "CB150R StreetFire", 2021),
     ("Yamaha", "YZF-R15 V2", 2014),
+}
+
+#: every corpus row timed by inSella's on-board logger from standstill
+#: (2026-12-15: its 0-400 m tests, scripts/insella_tests.json).
+ONBOARD_LOGGER_ROWS = {
+    ("KTM", "Duke 390", 2013),
+    ("KTM", "390 Adventure", 2021),
+    ("Royal Enfield", "Himalayan 411", 2018),
+    ("Royal Enfield", "Himalayan 450", 2024),
+    ("Royal Enfield", "Guerrilla 450", 2025),
+    ("Royal Enfield", "Hunter 350", 2025),
+    ("Triumph", "Speed 400", 2024),
+    ("Honda", "XL750 Transalp", 2023),
+    ("Triumph", "Tiger 900 Rally", 2020),
+    ("Moto Guzzi", "V85 TT", 2019),
+    ("Aprilia", "Tuareg 660", 2022),
+    ("Yamaha", "Tenere 700", 2022),
+    ("Yamaha", "Tenere 700", 2023),
 }
 
 #: rows whose timing convention could NOT be established (aggregators,
@@ -151,9 +175,10 @@ def _keyed(basis=None, conv=None):
     return out
 
 
-def test_first_motion_rows_are_exactly_the_indonesian_racelogic_tests():
-    assert _keyed(conv=FM) == FIRST_MOTION_ROWS
+def test_first_motion_rows_are_exactly_the_indonesian_and_insella_tests():
+    assert _keyed(conv=FM) == FIRST_MOTION_ROWS | ONBOARD_LOGGER_ROWS
     assert _keyed(basis="device_default") == FIRST_MOTION_ROWS
+    assert _keyed(basis="onboard_logger") == ONBOARD_LOGGER_ROWS
 
 
 def test_undocumented_rows_are_pinned():
@@ -167,10 +192,80 @@ def test_every_row_has_a_known_basis():
         "strip_beam",
         "device_default",
         "device_default_reported",
+        "onboard_logger",
         "na_magazine",
         "derived",
         "undocumented",
     }
+
+
+# ── distance ──────────────────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize(
+    "src,dist,key",
+    [
+        ("Sport Rider 2009", SL.QUARTER_MILE_M, "sim_et"),
+        (
+            "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2021)",
+            SL.QUARTER_MILE_M,
+            "sim_et_first_motion",
+        ),
+        (
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)",
+            400.0,
+            "sim_et_400m_first_motion",
+        ),
+        ("Some magazine 0-400m test (timing-strip)", 400.0, "sim_et_400m"),
+        # a 0-100 km/h time is not a distance, and "10-400 m" is not a start
+        ("DERIVED from 0-100 (bikewale 2023)", SL.QUARTER_MILE_M, "sim_et"),
+        ("roll-on 10-400 m (magazine)", SL.QUARTER_MILE_M, "sim_et"),
+    ],
+)
+def test_distance_for_source(src, dist, key):
+    assert SL.distance_for_source(src) == dist
+    assert SL.sim_et_key(src) == key
+
+
+def test_only_insella_rows_are_timed_over_400_m():
+    rows = {
+        (b[0], b[1], b[2])
+        for b in BENCHMARKS
+        if SL.distance_for_source(b[5]) != SL.QUARTER_MILE_M
+    }
+    assert rows == ONBOARD_LOGGER_ROWS
+
+
+def test_a_400_m_row_reads_the_400_m_split_and_never_the_quarter():
+    src = "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)"
+    rec = {"sim_et": 15.0, "sim_et_first_motion": 15.3, "sim_trap_kmh": 140.0}
+    assert SL.sim_et_for_convention(rec, src) is None
+    assert SL.sim_trap_for_convention(rec, src) is None
+    rec.update(sim_et_400m=14.6, sim_et_400m_first_motion=14.9, sim_v400m_kmh=139.5)
+    assert SL.sim_et_for_convention(rec, src) == 14.9
+    assert SL.sim_trap_for_convention(rec, src) == 139.5
+
+
+@pytest.mark.skipif(
+    os.environ.get("MOTOQUANT_ENGINE", "auto") == "python",
+    reason="spot-check on the selected engine",
+)
+def test_timed_split_is_the_quarter_mile_split_or_the_400_m_split():
+    spec = next(
+        s
+        for s in ALL_KNOWN_BIKES
+        if (s.manufacturer, s.model_name) == ("Triumph", "Speed 400")
+    )
+    r = make_engine(spec_to_bike_config(spec)).run(
+        use_adaptive_dt=False, max_time=26.0, rollout_m=0.0
+    )
+    q = SL.timed_split(r, "Sport Rider 2009")
+    assert q == (float(r.time_quarter), float(r.speed_quarter * 3.6))
+    m400 = SL.timed_split(r, "inSella instrumented 0-400 m test (Italy, 2024 bike)")
+    t, v = r.split_at(400.0)
+    assert m400 == (float(t), float(v * 3.6))
+    # 2.3 m short of the quarter mile: quicker, and slower at the line
+    assert q[0] - 0.12 < m400[0] < q[0] and m400[1] < q[1]
 
 
 def test_sim_et_for_convention_never_substitutes():
