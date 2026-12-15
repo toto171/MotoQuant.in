@@ -32,11 +32,11 @@ import json
 
 # part_number -> what the part is built for (the reason it is four-stroke only)
 FOUR_STROKE_ONLY: dict[str, str] = {
-    "AU-RACE-300": "slip-on for 300 cc-plus four-stroke singles",
-    "FMF-PC4-SM": "FMF Powercore IV, FMF's four-stroke silencer line",
+    # AU-RACE-300 removed in section 39 (phantom_parts.py)
+    "FMF-PC4-SM": "FMF PowerCore 4, FMF's four-stroke silencer line",
     "AU-250-RACE": "slip-on for 250 cc four-strokes",
     "FMF-300-FULL": "full system (header and silencer) for a 300 cc four-stroke single",
-    "ST-SLIP-U": "SuperTrapp universal slip-on for four-stroke road bikes",
+    "ST-SLIP-U": "SuperTrapp universal silencer for four-stroke road bikes",
     "RB-SHORTY-IN": "slip-on for Indian 150-250 cc four-stroke commuters",
     "DAY-TPS-150": "full system for SE Asian 150 cc four-strokes",
     "RD-ECU-FLASH": "flash of a fuel-injection ECU (Indian four-strokes)",

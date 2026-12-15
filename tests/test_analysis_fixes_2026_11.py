@@ -476,14 +476,19 @@ class TestSwapRepairUnit:
 #     rupees. (Re-picked 2026-11-10: the catalog clean-up removed two of the
 #     original candidates, battery 209 and fuel-system part 286; battery 83
 #     and fuel-system part 95 take their places. With 286 the knapsack had
-#     settled for that fuel-system part instead of the exhaust.)
+#     settled for that fuel-system part instead of the exhaust.) Re-picked
+#     2026-12-15 (mod audit section 39): the SuperTrapp slip-on is now one row
+#     per power band, and the Interceptor's (598, bikes up to 50.4 hp) is
+#     priced from the maker's dealer. At ₹42,074 the rounding rejects exhaust
+#     + K&N filter (₹42,064.77) by ₹9.23 and the knapsack settles for the
+#     fuel-system part with the filter; the swap pass finds the exhaust.
 #   * Duke 390: a front and a rear sprocket each help alone but not together,
 #     so the gearing re-choice drops one and the budget it frees is never
 #     spent; swapping the rear sprocket for the fork kit is the better build.
 # (bike, budget, candidate part ids). The expected set is the brute-force
 # optimum over the same candidates, computed in the test.
 _CASES = [
-    (INTERCEPTOR, 45_887, [32, 83, 87, 89, 95, 185]),
+    (INTERCEPTOR, 42_074, [32, 83, 87, 89, 95, 598]),
     (DUKE_390, 55_603, [2, 18, 214, 215, 232, 262]),
 ]
 

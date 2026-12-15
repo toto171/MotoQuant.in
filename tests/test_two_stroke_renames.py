@@ -206,11 +206,13 @@ class TestShippedRows:
 
 
 class TestPatchAndSeed:
-    def test_patch_is_last_in_the_reseed_chain(self):
+    def test_patch_is_in_the_reseed_chain_after_the_chamber_makers(self):
         text = _MAKEFILE.read_text()
         chain = text.split("RESEED_CHAIN", 1)[1].split("\n\n", 1)[0]
         names = [w.strip(" \\=:") for w in chain.split() if w.startswith("patch_")]
-        assert names[-1] == "patch_2026_12_15_two_stroke_renames"
+        # last until section 39 added the universal-exhaust patch after it
+        i = names.index("patch_2026_12_15_two_stroke_renames")
+        assert i > names.index("patch_2026_12_15_chamber_makers")
 
     def test_patch_is_idempotent_and_fixes_an_unpatched_row(self, db_path):
         patch = _load_patch()
