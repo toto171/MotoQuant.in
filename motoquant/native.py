@@ -377,9 +377,12 @@ def resolve_engine(eng: MotoQuantEngine, *, exp_impl: str | None = None) -> dict
     #    in-loop sum keeps Python's ((m + a) + b) + c order with m mutating) ──
     tires = c.tires
     r_w = tires.rear_rolling_radius_m
+    # Crank-referred basket (BikeConfig.basket_inertia_at_crank): the same
+    # float goes to Rust as clutch.basket_inertia_kgm2 below, where
+    # engine.rs adds it to the engine inertia for the slip phase.
+    basket_at_crank = c.basket_inertia_at_crank()
     m_rot_engine = [
-        (e.engine_inertia_kgm2 + c.clutch.basket_inertia_kgm2)
-        * (dtp.overall_ratio(g) / r_w) ** 2
+        (e.engine_inertia_kgm2 + basket_at_crank) * (dtp.overall_ratio(g) / r_w) ** 2
         for g in range(n_gears)
     ]
     m_rot_rear = tires.rear_inertia_kgm2 / r_w**2
@@ -469,7 +472,7 @@ def resolve_engine(eng: MotoQuantEngine, *, exp_impl: str | None = None) -> dict
             "slider": c.clutch.clutch_type == CLUTCH_SLIDER,
             "engage_rpm": _f(c.clutch.engage_rpm),
             "engine_inertia_kgm2": _f(e.engine_inertia_kgm2),
-            "basket_inertia_kgm2": _f(c.clutch.basket_inertia_kgm2),
+            "basket_inertia_kgm2": _f(basket_at_crank),
             "thermal_mass_jk": _f(c.clutch.thermal_mass_jk),
             "t_clutch0": _f(e.coolant_temp_c),
         },

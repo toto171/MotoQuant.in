@@ -147,11 +147,11 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Three reference baselines are locked: GSX-R 1000 K5 (10.0941 s), YZF-R1 4C8 (10.1380 s), and Hayabusa Gen1 (10.1133 s). Every code change must keep these to four decimals. They catch "improvements" that quietly broke the engine.',
+    text: 'Three reference baselines are locked: GSX-R 1000 K5 (10.0798 s), YZF-R1 4C8 (10.1155 s), and Hayabusa Gen1 (10.0834 s). Every code change must keep these to four decimals. They catch "improvements" that quietly broke the engine.',
   },
   {
     type: 'p',
-    text: 'Current state across 286 matched benchmarks (15 December 2026 sweep, each benchmark simulated under the test conditions its source states, and a bike timed by two magazines scored against the mean of their tests): the overall source-quality-weighted mean absolute error is 0.22 seconds, and the weighted bias is small (+0.0049 s). Across the ten cleanest validated runs the mean absolute error is ±0.006 s, and 157 of the 286 benchmarks fall within ±0.20 s. The sport classes are the tightest: 0.178 s weighted |Δ| for 600–1000 cc fours and triples, 0.175 s for sport twins. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
+    text: 'Current state across 286 matched benchmarks (15 December 2026 sweep, each benchmark simulated under the test conditions its source states, and a bike timed by two magazines scored against the mean of their tests): the overall source-quality-weighted mean absolute error is 0.22 seconds, and the weighted bias is small (−0.041 s). Across the ten cleanest validated runs the mean absolute error is ±0.003 s, and 156 of the 286 benchmarks fall within ±0.20 s. The sport classes are the tightest: 0.178 s weighted |Δ| for 600–1000 cc fours and triples, 0.175 s for sport twins. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
   },
   {
     type: 'h2',
@@ -281,9 +281,9 @@ export default function Page() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                ['GSX-R 1000 K5', '10.0941'],
-                ['YZF-R1 4C8', '10.1380'],
-                ['Hayabusa Gen1', '10.1133'],
+                ['GSX-R 1000 K5', '10.0798'],
+                ['YZF-R1 4C8', '10.1155'],
+                ['Hayabusa Gen1', '10.0834'],
               ].map(([bike, et]) => (
                 <div key={bike}>
                   <div className="flex items-end gap-1">

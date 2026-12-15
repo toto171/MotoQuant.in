@@ -212,7 +212,7 @@ network: handshake, `tools/list` schema validation, `tools/call` in local mode
 against a temp copy of `motoquant.db`, both `gearing_impact` paths (the HTTP
 one served by a loopback stub), and every malformed-input branch. The gearing
 test asserts that setup A at the K5's stock 17/42 reproduces the pinned
-`10.0941 s` baseline. That proves the sprocket override goes through the
+`10.0798 s` baseline. That proves the sprocket override goes through the
 production config builder, not a parallel implementation.
 
 ```bash
@@ -235,12 +235,12 @@ ground truth and will over-claim on your behalf.
 ## Limits
 
 * Accuracy is **weighted mean |error| ≈ 0.22 s over 286 matched benchmarks**
-  (`reports/acc_final_2026_12_15_mt15_indonesia.json`). That is good enough to rank builds
+  (`reports/acc_final_2026_12_15_clutch_basket.json`). That is good enough to rank builds
   and answer what-if questions. It does not promise that a given bike will
   run an exact ET.
 * Top-speed predictions are weaker than ET: over 82 matched top-speed
   benchmarks the mean |error| is ~10 km/h with a ~+3 km/h (sim fast) bias
-  (`reports/acc_final_2026_12_15_mt15_indonesia.json` `topspeed`).
+  (`reports/acc_final_2026_12_15_clutch_basket.json` `topspeed`).
 * The parts catalog is Indian-market priced (INR) and does not cover engine
   internals (cams, big-bore). "Stage 3" is approximated with bolt-on power
   adders.

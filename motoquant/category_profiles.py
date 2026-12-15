@@ -932,11 +932,15 @@ _PROFILES: dict[str, CategoryProfile] = {
         # rated-power factor). The launch clutch also heats by the torque it
         # passes, which stops the K5's engine out-pulling a faded clutch. K5
         # 10.0941 s, R1 10.1380 s, Hayabusa 10.1133 s.
+        # 2026-12-15 CLUTCH-BASKET REFERRAL
+        # (reports/clutch_basket_inertia_2026_12.md): the basket turns at
+        # crank speed / primary, so it counts as I_b / primary². K5
+        # 10.0798 s, R1 10.1155 s, Hayabusa 10.0834 s.
         # The "published" figures every fit above aimed at were not what the
         # magazines printed. Sport Rider timed the 2005 GSX-R1000 at 9.79 s
         # and the 2007 YZF-R1 at 9.86 s, and Cycle World the 1999 Hayabusa at
-        # 9.86 s. Against those the three run +0.30, +0.28 and +0.25 s, with
-        # finish-line speeds 1 to 5 km/h low. The bands in
+        # 9.86 s. Against those the three run +0.29, +0.26 and +0.22 s, with
+        # finish-line speeds 0.4 to 4.5 km/h low. The bands in
         # tests/test_validation.py are that residual. Nothing in this profile
         # is fitted to it.
         mu_peak_scale=1.0,  # 2026-10 epoch round 3 (round 2: 0.95)

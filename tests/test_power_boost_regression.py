@@ -171,9 +171,9 @@ class TestReferenceBaselines(unittest.TestCase):
     in CLAUDE.md's session entry. Never widen the delta to "make the test pass".
     """
 
-    K5_BASELINE_S = 10.0941
-    R1_BASELINE_S = 10.1380
-    HAYABUSA_BASELINE_S = 10.1133
+    K5_BASELINE_S = 10.0798
+    R1_BASELINE_S = 10.1155
+    HAYABUSA_BASELINE_S = 10.0834
     BASELINE_TOLERANCE = 0.001  # 1 ms — sim is exact to 4 decimals
 
     def test_k5(self):

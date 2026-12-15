@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.58, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_58.npz` | v2.58 training dataset (9,087 rows × 26 features) | 646 KB |
+| `surrogate_numpy.npz` | **v2.59, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_59.npz` | v2.59 training dataset (9,087 rows × 26 features) | 646 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,24 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.59 (December 15, 2026)
+
+Regen trigger: a physics-core fix. The clutch basket sits on the gearbox
+input shaft and turns at crank speed divided by the primary ratio, so its
+inertia now counts at crank speed as I_basket / primary² (a crank-mounted
+clutch, the air/oil-cooled BMW R twins and the air-cooled Guzzi, keeps the
+full value). Almost every simulation gets 0.03 to 0.10 s quicker and the
+pinned references move to K5 10.0798 s, R1 10.1155 s and Hayabusa 10.0834 s
+(reports/clutch_basket_inertia_2026_12.md). Same recipe as v2.58 on 538
+bikes → 9,087 tasks, 9,087 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.58 | v2.59 |
+|---|---|---|
+| Holdout MAE | 51.5 ms (n=1,355) | 50.7 ms (n=1,355) |
+| Holdout RMSE | 81.3 ms | 76.0 ms |
+| Holdout R² | 0.9993 | 0.9994 |
+| Trap MAE | 0.82 km/h | 0.83 km/h |
 
 ## v2.58 (December 15, 2026)
 
@@ -572,7 +590,7 @@ delivers its own power, launch clutch heat follows the torque the clutch
 passes, and a library wheel curve may not peak above the rated crank power;
 reports/wheel_dyno_power_2026_12.md). 35 catalog bikes' simulated times
 moved, and the pinned references with them (10.1687 / 10.2077 / 10.1824 →
-10.0941 / 10.1380 / 10.1133 s). Same recipe as v2.26: 537 bikes → 9,058
+10.0798 / 10.1155 / 10.0834 s). Same recipe as v2.26: 537 bikes → 9,058
 tasks, 9,057 valid rows; hidden 128,64, 600 epochs, 3 restarts.
 
 | Metric (ET) | v2.26 | v2.27 |

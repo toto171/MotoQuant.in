@@ -69,9 +69,9 @@ def test_bayesian_gearing_knob_is_live():
 
 def test_reference_baselines_unchanged():
     for name, (fn, target) in {
-        "K5": (gsxr1000_k5, 10.0941),
-        "R1": (yzfr1_4c8, 10.1380),
-        "Hayabusa": (hayabusa_gen1, 10.1133),
+        "K5": (gsxr1000_k5, 10.0798),
+        "R1": (yzfr1_4c8, 10.1155),
+        "Hayabusa": (hayabusa_gen1, 10.0834),
     }.items():
         assert abs(_et(fn()) - target) < 1e-4, name
 

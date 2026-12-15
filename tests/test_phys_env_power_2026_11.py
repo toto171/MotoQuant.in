@@ -301,4 +301,4 @@ def test_run_accepts_the_ceilings_and_leaves_a_valid_run_unchanged():
     r = eng.run(distance=MAX_RUN_DISTANCE_M, max_time=0.5)
     assert len(r.t) > 100 and not r.finished_quarter
     # validation is argument-only: the pinned K5 reference is untouched
-    assert repr(float(eng.run().time_quarter)) == "10.094121589323242"
+    assert repr(float(eng.run().time_quarter)) == "10.079762065635517"

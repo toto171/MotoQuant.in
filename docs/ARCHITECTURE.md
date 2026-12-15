@@ -165,9 +165,9 @@ flowchart TD
 The three reference baselines are pinned bit-identical, and CI checks them:
 
 ```
-GSX-R 1000 K5 → 10.0941 s
-YZF-R1 4C8    → 10.1380 s
-Hayabusa Gen1 → 10.1133 s
+GSX-R 1000 K5 → 10.0798 s
+YZF-R1 4C8    → 10.1155 s
+Hayabusa Gen1 → 10.0834 s
 ```
 
 Any change that moves them is a regression, however correct it looks.

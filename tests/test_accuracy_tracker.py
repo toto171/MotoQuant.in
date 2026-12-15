@@ -47,7 +47,7 @@ def _summary(rows=None):
         _row("litre-sport-600-1000", 0.05, 1.0, 2.0),
         _row("litre-sport-600-1000", -0.15, 0.7),
     ]
-    return at.summarize(rows, 10, 0, {"K5": 10.0941}, "NativeEngine")
+    return at.summarize(rows, 10, 0, {"K5": 10.0798}, "NativeEngine")
 
 
 def test_summarize_weights_and_counts():
@@ -232,7 +232,7 @@ def test_measure_matches_published_sweep_on_a_slice():
     for cl, st in want["clusters"].items():
         assert got["clusters"][cl]["w_mean_abs"] == st["w_mean_abs"]
         assert got["clusters"][cl]["n"] == st["n"]
-    assert got["references"]["K5"] == 10.0941
+    assert got["references"]["K5"] == 10.0798
 
 
 def test_committed_baseline_is_consistent():
@@ -311,7 +311,7 @@ def test_a_class_needs_measured_rows_for_a_floor():
 
 def test_the_summary_reports_each_class_against_its_floor():
     rows = [_bike("c", [0.3, 0.1])] + [_bike("c", [d]) for d in (0.2, -0.1, 0.25)]
-    s = at.summarize(rows, 10, 0, {"K5": 10.0941}, "NativeEngine")
+    s = at.summarize(rows, 10, 0, {"K5": 10.0798}, "NativeEngine")
     # one pair, 0.2 apart: sqrt(0.2 ** 2 / 2)
     assert s["noise_floor"]["pass_noise_sd_s"] == pytest.approx(0.1414, abs=1e-4)
     assert s["clusters"]["c"]["floor_s"] is not None
@@ -388,7 +388,7 @@ def test_the_headline_is_also_reported_without_each_source():
     assert wo["w_mean_abs"] == 0.1 and wo["w_bias"] == 0.1
     # without Cycle World every bike stays, the first on its inSella test
     assert by["Cycle World"]["without"]["n"] == 3
-    s = at.summarize(scored, 3, 0, {"K5": 10.0941}, "NativeEngine")
+    s = at.summarize(scored, 3, 0, {"K5": 10.0798}, "NativeEngine")
     assert s["by_source"] == by
     table = at.source_table_md(s)
     assert "| inSella | 2 |" in table and "2 of 3" in table
@@ -484,7 +484,7 @@ def test_the_summary_and_history_carry_the_platforms_that_stand_out(monkeypatch)
         _pbike("b2", _ptest(cw, -0.05, 12.1)),
     ]
     platforms = {("M", m, 2020): m[0].upper() for m in ("a1", "a2", "b1", "b2")}
-    s = at.summarize(scored, 4, 0, {"K5": 10.0941}, "NativeEngine", platforms=platforms)
+    s = at.summarize(scored, 4, 0, {"K5": 10.0798}, "NativeEngine", platforms=platforms)
     assert [p["platform"] for p in s["by_platform"]["platforms"]] == ["A", "B"]
     assert "| A | 2 (2) | 2 | +0.650 |" in at.platform_table_md(s)
     assert "| B |" not in at.platform_table_md(s)

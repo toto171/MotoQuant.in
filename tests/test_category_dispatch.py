@@ -299,9 +299,9 @@ class TestReferenceBaselinesPreserved:
     @pytest.mark.parametrize(
         "factory,expected_et",
         [
-            (gsxr1000_k5, 10.0941),
-            (yzfr1_4c8, 10.1380),
-            (hayabusa_gen1, 10.1133),
+            (gsxr1000_k5, 10.0798),
+            (yzfr1_4c8, 10.1155),
+            (hayabusa_gen1, 10.0834),
         ],
     )
     def test_reference_et_within_1ms(self, factory, expected_et):

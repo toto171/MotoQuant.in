@@ -29,10 +29,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # current engine produces; the contract is Δ = 0.0000, i.e. bit-identical.
 # Re-pinned 2026-11-05 by the deliberate 2026-10/11 accuracy epoch (ADR-0002;
 # reports/acc_final_2026_11_05.json). Previous pins: 9.9331 / 10.1436 / 10.3633.
+# Last re-pinned 2026-12-15 by the clutch-basket referral (basket inertia
+# counts as I_b / primary²; reports/clutch_basket_inertia_2026_12.md).
+# Previous pins: 10.0941 / 10.1380 / 10.1133.
 BASELINES = {
-    "GSX-R 1000 K5": ("gsxr1000_k5", 10.094121589323242),
-    "YZF-R1 4C8": ("yzfr1_4c8", 10.137955614988126),
-    "Hayabusa Gen1": ("hayabusa_gen1", 10.113310025243408),
+    "GSX-R 1000 K5": ("gsxr1000_k5", 10.079762065635517),
+    "YZF-R1 4C8": ("yzfr1_4c8", 10.115493018501953),
+    "Hayabusa Gen1": ("hayabusa_gen1", 10.083353231672776),
 }
 
 

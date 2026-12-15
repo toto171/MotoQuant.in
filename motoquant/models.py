@@ -468,7 +468,18 @@ class ClutchParams:
     spring_preload_n: float = 1200.0  # Spring force
     slider_weight_g: float = 0.0  # Centrifugal weight (slider)
     engage_rpm: float = 6000.0  # Engagement RPM
-    basket_inertia_kgm2: float = 0.01  # Clutch basket inertia
+    # Clutch basket + plates + hub inertia at the clutch shaft's OWN speed.
+    # On nearly every motorcycle the clutch sits on the gearbox input shaft
+    # behind the primary reduction and turns at crank speed / primary
+    # ratio, so its crank-referred share is I_b / primary²
+    # (BikeConfig.basket_inertia_at_crank). Until Dec 2026 the sim added it
+    # at crank speed (reports/clutch_basket_inertia_2026_12.md).
+    basket_inertia_kgm2: float = 0.01
+    # True where the clutch is bolted to the crankshaft and the catalog's
+    # "primary" is the gearbox's own input stage: BMW air/oil boxers with a
+    # single-disc dry clutch (R nineT, R 12 nineT, R 18) and the Moto Guzzi
+    # small block (V85 TT). There the basket turns at crank speed.
+    basket_on_crankshaft: bool = False
     thermal_mass_jk: float = 500.0  # J/K (plates + basket)
     fade_temp_c: float = 250.0  # Fade onset
     slipper_ratio: float = 0.4  # Back-torque limit ratio
@@ -894,3 +905,25 @@ class BikeConfig:
     parasitic: ParasiticParams = field(default_factory=ParasiticParams)
     staging: StagingParams = field(default_factory=StagingParams)
     environment: EnvironmentParams = field(default_factory=EnvironmentParams)
+
+    def basket_inertia_at_crank(self) -> float:
+        """Clutch-basket inertia referred to the crankshaft (kg·m²).
+
+        The basket turns at crank speed / primary ratio when the clutch sits
+        behind the primary reduction (every wet multi-plate motorcycle
+        clutch), so its kinetic energy at crank speed ω is
+        ½·I_b·(ω/p)² — an equivalent crank inertia of I_b / p². A clutch
+        bolted to the crankshaft (``clutch.basket_on_crankshaft``) turns
+        with the crank and keeps I_b.
+
+        Every consumer of the basket term goes through this method
+        (DrivetrainModel.effective_mass, the clutch-slip engine body in
+        physics.run, and motoquant/native.py, which hands this value to the
+        Rust core as ``basket_inertia_kgm2``), so Python and Rust add the
+        same float.
+        """
+        basket = self.clutch.basket_inertia_kgm2
+        primary = self.drivetrain.primary_ratio
+        if self.clutch.basket_on_crankshaft or not primary or primary <= 0.0:
+            return basket
+        return basket / (primary * primary)
