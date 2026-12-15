@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '310 published tests (284 matched). Weighted bias -0.0178s, weighted mean absolute error 0.23s, top-10 mean error ±0.010s, and where small bikes still miss.',
+  description: '310 published tests (283 matched). Weighted bias -0.0120s, weighted mean absolute error 0.23s, top-10 mean error ±0.010s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '310 published tests (284 matched). Weighted bias -0.0178s, weighted mean absolute error 0.23s, top-10 mean error ±0.010s, and where small bikes still miss.',
+      '310 published tests (283 matched). Weighted bias -0.0120s, weighted mean absolute error 0.23s, top-10 mean error ±0.010s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -57,7 +57,7 @@ const CLUSTERS = [
   { name: '200–300cc entry', bias: '+0.060s', status: 'open', note: 'N=15 · weighted |Δ| 0.224s, 0.07 s above its noise floor. The R25, MT-25 and ZX-25R tests are simulated with the test bike\'s own dyno power (about 0.83 of the claimed figure) since December 2026. Three Indonesian Racelogic tests and a second CBR250R and MT-25 test were added in December 2026, and the bikes with no gearing document now take the median primary reduction of documented gearboxes of their size instead of a litre-class one. Sport Rider\'s own tests of the CBR250R and Ninja 300 (simulated at each test bike\'s scale weight and dyno power) were added the same month, and the Hyosung GT250R is scored for the first time, within 0.02 s of its Sport Rider test. Sport Rider\'s three Ninja 300 tests span 0.9 s (14.01 to 14.91 s), more than the simulation\'s miss on any of them.' },
   { name: 'Singles 300–500cc', bias: '−0.076s', status: 'open', note: 'N=20 · weighted |Δ| 0.377s (unweighted 0.376s), 0.25 s above its noise floor. Seven inSella 0-400 m tests were added in December 2026 (six bikes scored for the first time, and the Speed 400 on a measured test instead of an estimate). They split by engine: the 452 cc Royal Enfield Himalayan 450 and Guerrilla 450 and the KTM 390 Adventure run 0.33 to 0.38 s slow, the Royal Enfield Himalayan 411 and Hunter 350 0.37 to 0.68 s quick, which points at those engines\' catalog figures rather than at the class. A second batch the same month added the Royal Enfield Scram 411 (0.31 s quick, on the Himalayan 411\'s engine), the Honda CB350RS, scored on inSella\'s test of its GB350S sister (within 0.03 s), and a second test of the Yamaha SR400, which the simulation runs 1.10 s quick of: inSella\'s SR400 reached 125 km/h, 6 km/h above the speed the simulation reaches at 400 m. Five derived estimates that contradict the measured tests are held by the benchmark review.' },
   { name: '300–500cc twin', bias: '−0.157s', status: 'open', note: 'N=12 · weighted |Δ| 0.313s, 0.18 s above its noise floor. The Ninja 400 is scored on inSella\'s 0-400 m test since December 2026 (0.32 s quick; MotoStatz\'s aggregator row had it 0.17 s slow), and the CB500F on the mean of MotoStatz\'s and inSella\'s tests. The YZF-R3 is scored on the mean of MotoStatz\'s test and Sport Rider\'s 2015 test (0.35 s quick of the latter, at that bike\'s scale weight and dyno power). inSella\'s tests of the Honda Rebel 500 and CL500 and the CFMoto 450MT were added in December 2026: the 450MT lands within 0.03 s, the Rebel runs 0.89 s quick and the CL500 0.31 s quick, though both carry the same 471 cc engine and inSella timed them 0.9 s apart (at 39 and 43 CV on its dyno). inSella\'s TRK 502 test is not used: its printed 0-400 m does not fit the same table\'s 0-100 km/h and 0-1000 m. inSella\'s test of the Aprilia Tuono 457 (0.18 s slow) was added in a third batch. Two of the twelve are aggregator rows; the Benelli 302R row gives a 120 km/h trap speed, far below what a bike of its power reaches.' },
-  { name: '150–200cc entry', bias: '−0.055s', status: 'open', note: 'N=12 · weighted |Δ| 0.479s (unweighted 0.610s). Wide spread against the instrumented Racelogic rows. The MT-15 has two measured tests 2.3 s apart: Otomotif\'s 2021 test (17.3 s, scoring the 2021–24 bike since December 2026) is 1.0 s quicker than the simulation and OtoRider\'s 2019 article (19.6 s, scoring the 2019–20 bike) 1.4 s slower, and the three other tests of the same 155 cc engine sit within 0.3 s of the simulation. With their testers\' dyno power and rider weight the Apache runs 0.61 s quick and the R15M 0.30 s slow, though the R15M\'s trap speed is within 2.4 km/h. GridOto\'s XSR155, the same engine, is within 0.12 s.' },
+  { name: '150–200cc entry', bias: '+0.106s', status: 'open', note: 'N=11 · weighted |Δ| 0.370s (unweighted 0.539s). Wide spread against the instrumented Racelogic rows. The MT-15 has two measured tests 2.3 s apart: Otomotif\'s 2021 test (17.3 s, scoring the 2021–24 bike since December 2026) is 1.0 s quicker than the simulation and OtoRider\'s 2019 article (19.6 s) 1.4 s slower, and the four other tests of the same 155 cc engine sit within 0.3 s of the simulation. Since December 2026 the engine-family review holds OtoRider\'s test: it sits 1.5 s from the median of the five other measured tests of that engine, five times their spread, and the same article\'s 0-100 km/h and XSR155 run are slow too. The 2019–20 MT-15 is not scored until another test of it arrives. With their testers\' dyno power and rider weight the Apache runs 0.61 s quick and the R15M 0.30 s slow, though the R15M\'s trap speed is within 2.4 km/h. GridOto\'s XSR155, the same engine, is within 0.12 s.' },
   { name: 'Small-cc I4 screamers', bias: '+0.138s', status: 'open', note: 'N=2 · weighted |Δ| 0.138s. Two matches. The ZX-4RR, scored on inSella\'s 0-400 m test since December 2026, lands within 0.01 s. Simulated with its tester\'s 60 kg and the 41.62 hp its test bike made on Otomotif\'s dyno, the ZX-25R lands within 1.2 km/h of the printed trap speed but 0.27 s slow on time.' },
   { name: '2-stroke vintage', bias: '−0.036s', status: 'open', note: 'N=7 · weighted |Δ| 0.294s. No longer slow on average since the bikes with no gearing document stopped using a litre-class primary reduction (December 2026; the RD400 moved from 0.51 s slow to 0.15 s quick). The RD350 row is Cycle World\'s February 1973 test, simulated with its printed weather, half tank and 131 lb rider; it runs 0.34 s quick with a trap 11 km/h high.' },
   { name: 'Adventure 700cc+', bias: '−0.176s', status: 'open', note: 'N=15 · weighted |Δ| 0.255s, 0.11 s above its noise floor. Predicted quick. inSella\'s 0-400 m tests added the Transalp (within 0.05 s), the Tiger 900 Rally (0.10 s quick, replacing a held estimate) and the V85 TT, which runs 1.0 s quick of its test and 2.0 s quick over 1000 m with its wheel power at a normal share of the claim: a lead for its catalog gearing or torque curve. The V-Strom 800DE is scored on inSella\'s test instead of an aggregator figure, and the R 1200 GS on Sport Rider\'s 2014 test (0.11 s slow, at that bike\'s scale weight and dyno power) instead of an aggregator figure that had it 0.44 s slow; with it, enough of the class is measured to have a noise floor. A second batch of inSella tests added the BMW F 850 GS (on the Rallye\'s test) and the Honda X-ADV, both 0.4 s quick, and the V-Strom 1050 (on the SE\'s test, 0.16 s quick). A third batch replaced an owner timeslip for the S 1000 XR (now within 0.02 s) and a derived estimate for the R 1300 GS (0.12 s slow). Owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and estimates that contradict the measured tests, are held by the benchmark review; one timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
@@ -75,7 +75,7 @@ export default function ValidationPage() {
         <h1 className="font-display font-bold text-3xl md:text-4xl text-white mb-4 tracking-tight">Benchmark results, December 2026</h1>
         <p className="text-white/70 text-base leading-relaxed mb-5">
           Results of the 15 December 2026 sweep against 310 published tests, weighted by source quality
-          (284 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
+          (283 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
           comparison is made.
         </p>
         <p className="rounded-xl border border-accent/25 bg-accent/5 px-4 py-3 text-base leading-relaxed text-white/85">
@@ -95,12 +95,12 @@ export default function ValidationPage() {
 
       {/* Headline stats */}
       <section className="mb-14">
-        <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (284 matched benchmarks)</h2>
+        <h2 className="font-display font-bold text-2xl text-white mb-6">Overall results (283 matched benchmarks)</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           {[
             { num: '0.23s', label: 'Weighted |Δ|' },
             { num: '0.177s', label: 'Median |Δ|' },
-            { num: '-0.018s', label: 'Weighted bias (sim − real)' },
+            { num: '-0.012s', label: 'Weighted bias (sim − real)' },
             { num: '±0.010s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -117,7 +117,7 @@ export default function ValidationPage() {
             { num: '274', label: 'Within ±1.00s' },
           ].map((s, i) => (
             <div key={i} className="card p-4 text-center">
-              <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/284</span></div>
+              <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/283</span></div>
               <div className="text-xs text-white/60 mt-1">{s.label}</div>
             </div>
           ))}
@@ -275,13 +275,13 @@ export default function ValidationPage() {
             the average over the last 66 ft, and the simulation is read the same way. Every other benchmark is
             simulated on one generic day: sea level (1013.25 hPa), 25 °C, 50 % humidity, no wind, a 75 kg rider and a
             full tank, the conditions the three reference bikes are pinned at. Scored on that generic day throughout,
-            the same 284 matches miss by 0.256 s instead of 0.234 s. Bikes use their stock configuration from the
+            the same 283 matches miss by 0.251 s instead of 0.229 s. Bikes use their stock configuration from the
             seeded database, with no per-bike tuning of Cd or μ.
           </p>
           <p>
             <strong className="text-white">Bikes tested more than once:</strong> One magazine pass carries about
             0.15 s of noise of its own: two magazines that weighed and dyno-tested the same bike alike still printed
-            times 0.15 s apart on average. So a bike that was timed in separate sessions by measured sources (60 of the 284)
+            times 0.15 s apart on average. So a bike that was timed in separate sessions by measured sources (60 of the 283)
             is scored against the weighted mean of their tests, each simulated under its own conditions, and the same
             pass printed twice counts once. The Target column then shows that mean.
           </p>

@@ -11,13 +11,18 @@ the checked-in ``scripts/benchmark_holds.json``:
   * a held row that no longer fails also fails, so a hold never outlives
     its reason (re-run with ``--write``);
   * the same two rules apply to the advisory list (measured rows that sit
-    far from the corpus), so a new one is seen when it arrives.
+    far from the corpus), so a new one is seen when it arrives;
+  * and to the engine-family outliers (``scripts/outlier_review.py``):
+    measured tests that sit far from the other measured tests of the same
+    engine. That part simulates the bikes of each engine group with three or
+    more tests (a few seconds on the Rust core).
 
 Held rows are skipped by ``sweep_lib.bind_benchmark_for_record``, so a
 change to the file changes the accuracy figures: run ``make accuracy``
 afterwards and record the result.
 
-No simulation: the whole corpus reviews in about a second.
+The estimate review needs no simulation; the outlier review runs the
+engine on about a hundred bikes.
 
 Usage:
     python scripts/check_benchmark_review.py                  # compare to the file
@@ -39,6 +44,10 @@ from scripts.benchmark_review import (  # noqa: E402
     Z_LIMIT,
     review,
 )
+from scripts.outlier_review import (  # noqa: E402
+    K as OUTLIER_K,
+    review as review_outliers,
+)
 from scripts.sweep_lib import HOLDS_PATH  # noqa: E402
 
 ABOUT = (
@@ -48,7 +57,10 @@ ABOUT = (
     "benchmark until a measured test replaces the row. 'advisory': measured "
     "rows that sit far from the corpus; they still score, and the catalog "
     "entry is the thing to check. Keys are manufacturer|model|year_from in "
-    "lower case. Regenerate with "
+    "lower case. 'outliers': measured tests far from the other measured tests "
+    "of the same engine (scripts/outlier_review.py); keyed by row "
+    "(manufacturer|model|year[|test id] @ time), each is left out of binding "
+    "and scoring, and the bike keeps its other tests. Regenerate with "
     "`python scripts/check_benchmark_review.py --write`."
 )
 
@@ -97,6 +109,8 @@ def write_report(path: Path, result: dict) -> None:
 def main(argv: list[str]) -> int:
     result = review()
     held, advisory = result["held"], result["advisory"]
+    out = review_outliers()
+    outliers = out["held"]
 
     if "--report" in argv:
         out = Path(argv[argv.index("--report") + 1])
@@ -111,11 +125,17 @@ def main(argv: list[str]) -> int:
             "n_reference": model.get("n_reference", 0),
             "held": dict(sorted(held.items())),
             "advisory": dict(sorted(advisory.items())),
+            "outlier_k": OUTLIER_K,
+            "outlier_spread_s": round(out["spread_s"] or 0.0, 3),
+            "outliers": outliers,
         }
         HOLDS_PATH.write_text(
             json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
         )
-        print(f"wrote {HOLDS_PATH}: {len(held)} held, {len(advisory)} advisory")
+        print(
+            f"wrote {HOLDS_PATH}: {len(held)} held, {len(advisory)} advisory, "
+            f"{len(outliers)} outlier tests"
+        )
         return 0
 
     try:
@@ -123,7 +143,7 @@ def main(argv: list[str]) -> int:
     except FileNotFoundError:
         base = {}
     bad = 0
-    for name, now in (("held", held), ("advisory", advisory)):
+    for name, now in (("held", held), ("advisory", advisory), ("outliers", outliers)):
         then = base.get(name, {})
         for key in sorted(set(now) - set(then)):
             print(f"NEW {name.upper()}: {key}: {now[key]}")
@@ -133,7 +153,8 @@ def main(argv: list[str]) -> int:
             bad += 1
     print(
         f"{len(result['results'])} bound rows reviewed: {len(held)} held, "
-        f"{len(advisory)} advisory, {bad} different from {HOLDS_PATH.name}"
+        f"{len(advisory)} advisory; {len(out['deviations'])} tests in engine "
+        f"groups: {len(outliers)} outliers; {bad} different from {HOLDS_PATH.name}"
     )
     return 1 if bad else 0
 

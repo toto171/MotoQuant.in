@@ -674,6 +674,10 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # 2026-12-10: the speed was never published, so the row carries none
     # (an estimated speed was scored as if measured, and fed the review's
     # speed checks).
+    # 2026-12-15: held as an engine-family outlier (scripts/outlier_review.py,
+    # the outliers part of scripts/benchmark_holds.json): 1.51 s from the
+    # median of the five other measured tests of the 155 cc VVA engine. The
+    # row stays as printed; reports/platform_outliers_2026_12.md.
     (
         "Yamaha",
         "MT-15",

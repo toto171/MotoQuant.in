@@ -24,6 +24,7 @@ from scripts.phys_weighted_sweep import (  # noqa: E402
     tests_for,
 )
 from scripts.sweep_lib import (  # noqa: E402
+    row_holds_suspended,
     source_family,
     source_weight,
     timing_convention,
@@ -71,9 +72,12 @@ def _tests(model):
 
 def test_each_catalog_bike_is_scored_on_its_tests():
     assert _tests("MT-15 V2") == [(17.30, 114.3)]
-    # the 2019-20 MT-15 keeps OtoRider's 2019 test; the 2021 test is out of
-    # its years
-    assert _tests("MT-15 V1") == [(19.60, 0.0)]
+    # the 2019-20 MT-15's only test, OtoRider's 2019 row, is held as an
+    # engine-family outlier (scripts/outlier_review.py); the 2021 test is out
+    # of its years, so the bike is unscored. Without the hold it is the row.
+    assert _tests("MT-15 V1") == []
+    with row_holds_suspended():
+        assert _tests("MT-15 V1") == [(19.60, 0.0)]
     assert _tests("Y15ZR (Malaysia)") == [(18.60, 0.0), (19.30, 0.0)]
     assert _tests("Raider R150 Fi (2017-2026)") == [(17.50, 0.0)]
     assert _tests("Sonic 150R (Indonesia)") == [(18.40, 0.0)]
