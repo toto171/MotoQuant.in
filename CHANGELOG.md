@@ -10,6 +10,19 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — two-stroke ignition and reed rows name what the maker sells (2026-12-15)
+- Five two-stroke rows named a product their maker sells under another
+  name. Each now names that product, read twice:
+  - Zeeltronic PDCI-12 for the RS125;
+  - Zeeltronic PCDI-10VT for the KR-1S;
+  - Zeeltronic PCDI-24VT for the RD500LC;
+  - Vape 71 05 799 00 ignition and charging system for the RD350 and RD400;
+  - Boyesen Power Reeds 757 for the RD350 and RD400.
+- Each keeps the factors it shipped with, still marked unsourced.
+- The Zeeltronic RD500 unit no longer fits the RZV500R or the TZR250,
+  because its page names neither.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 35).
+
 ### Fixed — red zones of the 689 cc Yamaha twins from their own manuals (2026-12-15)
 - The YZF-R7, XSR700 and Tracer 7 rev to the 10,000 rpm red zone their own
   owner's manuals print, and the Ténéré 700 World Raid to its manual's

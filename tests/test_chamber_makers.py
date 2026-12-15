@@ -177,11 +177,18 @@ class TestShippedRows:
 
 
 class TestPatchAndSeed:
-    def test_patch_is_last_in_the_reseed_chain(self):
+    def test_patch_is_in_the_reseed_chain_after_the_cap_and_removals(self):
         text = _MAKEFILE.read_text()
         chain = text.split("RESEED_CHAIN", 1)[1].split("\n\n", 1)[0]
         names = [w.strip(" \\=:") for w in chain.split() if w.startswith("patch_")]
-        assert names[-1] == "patch_2026_12_15_chamber_makers"
+        # last until section 35's renames, which touch no chamber row
+        mine = names.index("patch_2026_12_15_chamber_makers")
+        for earlier in (
+            "patch_2026_12_15_chamber_bound",
+            "patch_2026_12_15_remove_phantom_parts",
+            "patch_2026_12_15_printed_weights",
+        ):
+            assert names.index(earlier) < mine, earlier
 
     def test_patch_is_idempotent_and_fixes_an_unpatched_row(self, db_path):
         patch = _load_patch()

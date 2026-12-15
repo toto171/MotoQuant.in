@@ -29,6 +29,7 @@ Price range: ₹4k (jet kit) – ₹75k (full expansion chamber + silencer).
 
 from motoquant.database.seed_catalogs import _create_parts_batch
 from motoquant.database.seed_catalogs.chamber_makers import seed_entry
+from motoquant.database.seed_catalogs.two_stroke_renames import renamed_entry
 
 
 def seed_two_stroke(db) -> int:
@@ -656,35 +657,41 @@ def seed_two_stroke(db) -> int:
             # Moto Tassinari's VForce 3 is listed for motocross two-strokes, not the
             # RGV250 or NSR250
             # Listed in seed_catalogs/phantom_parts.py.
-            {
-                "category": "air_filter",
-                "brand": "Boyesen",
-                "model_name": "Boyesen Super Stock Reeds RD350 / RD400",
-                "part_number": "BOY-SS-RD-400",
-                "specs": {
-                    "type": "reed_valve",
-                    "material": "fibreglass",
-                    "cage": "boyesen_super_stock",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.025},
-                "param_overrides": {"engine.reed_valve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 330,
-                        "displacement_max_cc": 410,
+            # BOY-SS-RD-400: its maker sells this kind of part for the bike under
+            # another name. The row is the product the maker sells (mod audit
+            # section 35, seed_catalogs/two_stroke_renames.py); the factors
+            # below are the ones it was written with.
+            renamed_entry(
+                {
+                    "category": "air_filter",
+                    "brand": "Boyesen",
+                    "model_name": "Boyesen Super Stock Reeds RD350 / RD400",
+                    "part_number": "BOY-SS-RD-400",
+                    "specs": {
+                        "type": "reed_valve",
+                        "material": "fibreglass",
+                        "cage": "boyesen_super_stock",
                         "stroke_type": 2,
                     },
-                    "description": "Boyesen replacement reeds for RD350/RD400 twins",
-                },
-                "price_inr": 9500,
-                "availability": "import_only",
-                "retailer": "Boyesen USA",
-                "delivery_days": 14,
-            },
+                    "param_multipliers": {"engine.peak_power_hp": 1.025},
+                    "param_overrides": {"engine.reed_valve": True},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Yamaha"],
+                            "engine_configs": ["I2"],
+                            "displacement_min_cc": 330,
+                            "displacement_max_cc": 410,
+                            "stroke_type": 2,
+                        },
+                        "description": "Boyesen replacement reeds for RD350/RD400 twins",
+                    },
+                    "price_inr": 9500,
+                    "availability": "import_only",
+                    "retailer": "Boyesen USA",
+                    "delivery_days": 14,
+                }
+            ),
             {
                 "category": "air_filter",
                 "brand": "VForce",
@@ -730,71 +737,83 @@ def seed_two_stroke(db) -> int:
 
     parts.extend(
         [
-            {
-                "category": "ecu",
-                "brand": "Zeeltronic",
-                "model_name": "Zeeltronic PPV-YZR YPVS Controller RD500LC / TZR250",
-                "part_number": "ZT-PPV-YPVS",
-                "specs": {
-                    "type": "programmable_powervalve_controller",
-                    "valve_system": "YPVS",
-                    "compatible": ["RD500LC", "RZV500R", "TZR250"],
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.025,
-                    "engine.peak_torque_nm": 1.030,
-                },
-                "param_overrides": {"engine.powervalve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "year_min": 1983,
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I2", "V4"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 510,
+            # ZT-PPV-YPVS: its maker sells this kind of part for the bike under
+            # another name. The row is the product the maker sells (mod audit
+            # section 35, seed_catalogs/two_stroke_renames.py); the factors
+            # below are the ones it was written with.
+            renamed_entry(
+                {
+                    "category": "ecu",
+                    "brand": "Zeeltronic",
+                    "model_name": "Zeeltronic PPV-YZR YPVS Controller RD500LC / TZR250",
+                    "part_number": "ZT-PPV-YPVS",
+                    "specs": {
+                        "type": "programmable_powervalve_controller",
+                        "valve_system": "YPVS",
+                        "compatible": ["RD500LC", "RZV500R", "TZR250"],
                         "stroke_type": 2,
                     },
-                    "description": "Zeeltronic YPVS controller for Yamaha 2T with powervalve; wider mid-range",
-                },
-                "price_inr": 28000,
-                "availability": "order",
-                "retailer": "Zeeltronic Slovenia",
-                "delivery_days": 14,
-            },
-            {
-                "category": "ecu",
-                "brand": "Zeeltronic",
-                "model_name": "Zeeltronic RAVE Controller Aprilia RS125 / RS250",
-                "part_number": "ZT-PPV-RAVE",
-                "specs": {
-                    "type": "programmable_powervalve_controller",
-                    "valve_system": "RAVE",
-                    "compatible": ["RS125", "RS250"],
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.030,
-                    "engine.peak_torque_nm": 1.025,
-                },
-                "param_overrides": {"engine.powervalve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Aprilia"],
-                        "engine_configs": ["I1", "V2"],
-                        "displacement_min_cc": 120,
-                        "displacement_max_cc": 260,
+                    "param_multipliers": {
+                        "engine.peak_power_hp": 1.025,
+                        "engine.peak_torque_nm": 1.030,
+                    },
+                    "param_overrides": {"engine.powervalve": True},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "year_min": 1983,
+                            "manufacturers": ["Yamaha"],
+                            "engine_configs": ["I2", "V4"],
+                            "displacement_min_cc": 245,
+                            "displacement_max_cc": 510,
+                            "stroke_type": 2,
+                        },
+                        "description": "Zeeltronic YPVS controller for Yamaha 2T with powervalve; wider mid-range",
+                    },
+                    "price_inr": 28000,
+                    "availability": "order",
+                    "retailer": "Zeeltronic Slovenia",
+                    "delivery_days": 14,
+                }
+            ),
+            # ZT-PPV-RAVE: its maker sells this kind of part for the bike under
+            # another name. The row is the product the maker sells (mod audit
+            # section 35, seed_catalogs/two_stroke_renames.py); the factors
+            # below are the ones it was written with.
+            renamed_entry(
+                {
+                    "category": "ecu",
+                    "brand": "Zeeltronic",
+                    "model_name": "Zeeltronic RAVE Controller Aprilia RS125 / RS250",
+                    "part_number": "ZT-PPV-RAVE",
+                    "specs": {
+                        "type": "programmable_powervalve_controller",
+                        "valve_system": "RAVE",
+                        "compatible": ["RS125", "RS250"],
                         "stroke_type": 2,
                     },
-                    "description": "Zeeltronic RAVE controller for Aprilia RS125/RS250; programmable opening curve",
-                },
-                "price_inr": 24000,
-                "availability": "order",
-                "retailer": "Zeeltronic Slovenia",
-                "delivery_days": 14,
-            },
+                    "param_multipliers": {
+                        "engine.peak_power_hp": 1.030,
+                        "engine.peak_torque_nm": 1.025,
+                    },
+                    "param_overrides": {"engine.powervalve": True},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Aprilia"],
+                            "engine_configs": ["I1", "V2"],
+                            "displacement_min_cc": 120,
+                            "displacement_max_cc": 260,
+                            "stroke_type": 2,
+                        },
+                        "description": "Zeeltronic RAVE controller for Aprilia RS125/RS250; programmable opening curve",
+                    },
+                    "price_inr": 24000,
+                    "availability": "order",
+                    "retailer": "Zeeltronic Slovenia",
+                    "delivery_days": 14,
+                }
+            ),
             # ZT-PPV-RCV-MC21 removed 2026-12-15 (mod audit section 33):
             # Zeeltronic lists no NSR250 MC21 controller (its RC-Valve sub-controller
             # is an HRC part)
@@ -803,34 +822,40 @@ def seed_two_stroke(db) -> int:
             # Nova Racing makes gearboxes, no SAPC; the VJ22 controller found is
             # Zeeltronic's PDCI-20V
             # Listed in seed_catalogs/phantom_parts.py.
-            {
-                "category": "ecu",
-                "brand": "Zeeltronic",
-                "model_name": "Zeeltronic KIPS Controller KR-1S",
-                "part_number": "ZT-PPV-KIPS",
-                "specs": {
-                    "type": "programmable_powervalve_controller",
-                    "valve_system": "KIPS",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.025},
-                "param_overrides": {"engine.powervalve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Kawasaki"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
+            # ZT-PPV-KIPS: its maker sells this kind of part for the bike under
+            # another name. The row is the product the maker sells (mod audit
+            # section 35, seed_catalogs/two_stroke_renames.py); the factors
+            # below are the ones it was written with.
+            renamed_entry(
+                {
+                    "category": "ecu",
+                    "brand": "Zeeltronic",
+                    "model_name": "Zeeltronic KIPS Controller KR-1S",
+                    "part_number": "ZT-PPV-KIPS",
+                    "specs": {
+                        "type": "programmable_powervalve_controller",
+                        "valve_system": "KIPS",
                         "stroke_type": 2,
                     },
-                    "description": "Zeeltronic KIPS controller for Kawasaki KR-1S 250",
-                },
-                "price_inr": 24000,
-                "availability": "order",
-                "retailer": "Zeeltronic Slovenia",
-                "delivery_days": 14,
-            },
+                    "param_multipliers": {"engine.peak_power_hp": 1.025},
+                    "param_overrides": {"engine.powervalve": True},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Kawasaki"],
+                            "engine_configs": ["I2"],
+                            "displacement_min_cc": 245,
+                            "displacement_max_cc": 260,
+                            "stroke_type": 2,
+                        },
+                        "description": "Zeeltronic KIPS controller for Kawasaki KR-1S 250",
+                    },
+                    "price_inr": 24000,
+                    "availability": "order",
+                    "retailer": "Zeeltronic Slovenia",
+                    "delivery_days": 14,
+                }
+            ),
         ]
     )
 
@@ -915,36 +940,42 @@ def seed_two_stroke(db) -> int:
 
     parts.extend(
         [
-            {
-                "category": "ecu",
-                "brand": "Vape",
-                "model_name": "Vape Digital CDI Ignition RD350 / RD400",
-                "part_number": "VAPE-RD-CDI",
-                "specs": {
-                    "type": "cdi_ignition",
-                    "programmable": True,
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.020,
-                    "engine.peak_torque_nm": 1.015,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 330,
-                        "displacement_max_cc": 410,
+            # VAPE-RD-CDI: its maker sells this kind of part for the bike under
+            # another name. The row is the product the maker sells (mod audit
+            # section 35, seed_catalogs/two_stroke_renames.py); the factors
+            # below are the ones it was written with.
+            renamed_entry(
+                {
+                    "category": "ecu",
+                    "brand": "Vape",
+                    "model_name": "Vape Digital CDI Ignition RD350 / RD400",
+                    "part_number": "VAPE-RD-CDI",
+                    "specs": {
+                        "type": "cdi_ignition",
+                        "programmable": True,
                         "stroke_type": 2,
                     },
-                    "description": "Vape CDI for RD350/RD400 — replaces aging points + coils",
-                },
-                "price_inr": 28000,
-                "availability": "import_only",
-                "retailer": "Vape Germany",
-                "delivery_days": 18,
-            },
+                    "param_multipliers": {
+                        "engine.peak_power_hp": 1.020,
+                        "engine.peak_torque_nm": 1.015,
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Yamaha"],
+                            "engine_configs": ["I2"],
+                            "displacement_min_cc": 330,
+                            "displacement_max_cc": 410,
+                            "stroke_type": 2,
+                        },
+                        "description": "Vape CDI for RD350/RD400 — replaces aging points + coils",
+                    },
+                    "price_inr": 28000,
+                    "availability": "import_only",
+                    "retailer": "Vape Germany",
+                    "delivery_days": 18,
+                }
+            ),
             # HPI-STATOR-RS-GP removed 2026-12-15 (mod audit section 33):
             # HPI's ignitions are for scooters and the CR500, none for the Aprilia RS
             # Listed in seed_catalogs/phantom_parts.py.
