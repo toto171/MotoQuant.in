@@ -1,11 +1,16 @@
-"""Guards for Otomotif's test rides of bigger bikes added on 15 December 2026.
+"""Guards for the Indonesian test rides of bigger bikes added on 15 December 2026.
 
-Five Otomotif Racelogic tests, each read twice, the second read blind
-(reports/otomotif_test_rides_2026_12.md): second tests of the Z800, CMX500
-Rebel, Interceptor 650 and Himalayan 411, which were scored against inSella's
-0-400 m test alone, and the first measured test of the BMW G 310 GS. The rows
-must keep the printed figures and score the catalog bike the write-up names,
-and the three tests the write-up leaves out must stay out.
+Eight Racelogic tests from Otomotif and GridOto, each read twice with the
+second read blind (reports/otomotif_test_rides_2026_12.md):
+
+- second tests of the Z800, CMX500 Rebel, Interceptor 650 and Himalayan 411,
+  which were scored against inSella's 0-400 m test alone;
+- the Z650's first measured test (its bound row is an aggregator figure);
+- first tests of the G 310 GS, CB650F and Gixxer SF 250.
+
+The rows must keep the printed figures and score the catalog bike the
+write-up names, the testers' stated weights must stay row conditions, and the
+three tests the write-up leaves out must stay out.
 """
 
 from __future__ import annotations
@@ -36,12 +41,23 @@ SECOND = {
     ("Kawasaki", "Z800", 2013): (11.80, 0.0),
     ("Royal Enfield", "Interceptor 650", 2020): (14.70, 144.7),
     ("Royal Enfield", "Himalayan 411", 2020): (17.70, 121.0),
+    ("Kawasaki", "Z 650", 2017): (13.10, 165.6),
 }
-FIRST = {("BMW", "G310GS", 2020): (16.30, 125.7)}
+FIRST = {
+    ("BMW", "G310GS", 2020): (16.30, 125.7),
+    ("Honda", "CB650F", 2015): (12.50, 177.5),
+    ("Suzuki", "Gixxer SF 250", 2022): (16.70, 124.6),
+}
 
 
 def _check_label(src):
-    assert src.startswith("Otomotif Racelogic instrumented 402m")
+    assert src.startswith(
+        (
+            "Otomotif Racelogic instrumented 402m",
+            "Otomotif instrumented 402m test, Racelogic method",
+            "GridOto Racelogic instrumented 402m",
+        )
+    )
     assert source_weight(src) == 1.0
     assert source_family(src) == "Indonesian press"
     assert timing_convention(src) == "first_motion"
@@ -56,8 +72,8 @@ def test_the_second_test_keeps_the_printed_figures(key):
     _check_label(row[5])
 
 
-def test_the_g310gs_row_keeps_the_printed_figures():
-    key = ("BMW", "G310GS", 2020)
+@pytest.mark.parametrize("key", sorted(FIRST))
+def test_the_first_test_keeps_the_printed_figures(key):
     hits = [b for b in BENCHMARKS if tuple(b[:3]) == key]
     assert len(hits) == 1
     assert (hits[0][3], hits[0][4]) == FIRST[key]
@@ -86,6 +102,23 @@ def test_each_catalog_bike_is_scored_on_both_tests():
     assert _tests("Royal Enfield", "Interceptor 650") == [(14.70, 0.0), (14.70, 144.7)]
     assert _tests("Royal Enfield", "Himalayan 411") == [(17.70, 121.0), (18.10, 0.0)]
     assert _tests("BMW", "G310GS") == [(16.30, 125.7)]
+    # MotoStatz's 2017 Z650 row is an aggregator figure (weight 0.5), so the
+    # measured test is the one the bike is scored against
+    assert _tests("Kawasaki", "Z 650") == [(13.10, 165.6)]
+    assert _tests("Honda", "CB650F") == [(12.50, 177.5)]
+    assert _tests("Suzuki", "Gixxer SF 250") == [(16.70, 124.6)]
+    # the naked Gixxer 250 keeps its own (derived) row
+    assert _tests("Suzuki", "Gixxer 250") == [(16.10, 126)]
+
+
+def test_the_tester_weights_are_row_conditions():
+    from scripts.benchmark_conditions import load_conditions, row_key
+
+    conds = load_conditions()
+    z650 = conds[row_key("Kawasaki", "Z 650", 2017, "otomotif")]
+    cb650f = conds[row_key("Honda", "CB650F", 2015)]
+    assert z650.settings == {"rider_body_mass_kg": 63.0}
+    assert cb650f.settings == {"rider_body_mass_kg": 65.0}
 
 
 def test_the_tests_left_out_stay_out():

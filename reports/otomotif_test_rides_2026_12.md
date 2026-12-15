@@ -116,3 +116,82 @@ Per bike, simulation minus test (negative means the simulation is quick):
   Data Tes block for them.
 - A corrected 390 Adventure figure would need another Otomotif page that
   prints it.
+
+## Batch 2 (same day): Z650, CB650F, Gixxer SF 250
+
+Every figure was read twice, and the second read was blind. The two reads
+agree.
+
+| Bike (catalog) | Source | 0-100 m | 0-201 m | 0-402 m | Use |
+|---|---|---|---|---|---|
+| Kawasaki Z 650 2017-24 | Otomotif, 12 Sep 2017 (reprinted Mar 2018 and Nov 2021) | 5.6 s @ 114 | 8.5 s @ 151.2 | 13.1 s @ 165.6 km/h | second test (bound row is MotoStatz 2017 at aggregator weight, so it becomes the scored test) |
+| Honda CB650F 2014-18 | Otomotif, 16 Nov 2015 | 5.5 s @ 120.3 | 8.1 s @ 152.4 | 12.5 s @ 177.5 km/h | first test |
+| Suzuki Gixxer SF 250 2019-25 | GridOto, 31 May 2022 | 6.6 s @ 86.9 | 10.4 s @ 105.5 | 16.7 s @ 124.6 km/h | first measured test (was scored on a derived estimate) |
+
+- The Z650 page names Racelogic. The CB650F page names no device: the row
+  follows Otomotif's stated Racelogic method, and its 201-402 m interval
+  fits the printed speeds. GridOto names its GPS Racelogic for the
+  Gixxer's top speed (137.6 km/h).
+- Tester weight goes in `benchmark_conditions`, as for the 2015 MT-25 test.
+  For the Z650, "Tester OTOMOTIF yang berpostur 173 cm 63 kg" gives 63 kg.
+  For the CB650F, "Pengetesan dilakukan tester berpostur 173 cm 65 kg"
+  gives 65 kg.
+- The Gixxer SF 250 row is a BENCHMARKS row of its own, so the naked
+  Gixxer 250 keeps its derived row.
+
+**Benchmark review:** the CB650F and Gixxer SF 250 rows are new
+reference rows for `scripts/benchmark_review.py` (175 rows, from 172 in
+the stored holds file). The refit moves the derived Tiger 900 GT Pro row
+(11.60 s at 202 km/h) from 3.6 to 3.49 spreads on the speed-to-time check.
+The limit is 3.5, so the row is no longer held. It now scores at weight 0.1,
+0.04 s from the simulation. The holds file was regenerated with `--write`.
+Every other hold and the one outlier are unchanged. None of the three new
+rows is flagged: CB650F is +2.15 spreads on time, and the others are inside
+1 spread.
+
+**Effect:** the headline goes from 0.2269 s over 284 to 0.2312 s over 286.
+This was recorded with ALLOW_REGRESSION: the tests are measured and
+truthful, and they replace an aggregator row and a derived estimate.
+
+| Class | Before | After |
+|---|---|---|
+| Entry 200-300 | 0.224 s | 0.256 s |
+| 600-1000 sport | 0.173 s over 80 | 0.179 s over 81 |
+| Sport twins | 0.173 s | 0.181 s |
+| Adventure 700+ | 0.255 s over 15 | 0.254 s over 16 |
+
+The Indonesian press family moves from 26 tests at bias -0.058 s to 29 at
+-0.109 s.
+
+**Where the time goes:**
+
+| Bike | Sim at 100 / 201 / 402 m | Printed at 100 / 201 / 402 m | Speed at 402 m, sim vs printed |
+|---|---|---|---|
+| Z650 | 5.30 / 8.08 / 12.64 s | 5.6 / 8.5 / 13.1 s | 171 vs 165.6 km/h |
+| CB650F | 5.13 / 7.73 / 11.89 s | 5.5 / 8.1 / 12.5 s | 191 vs 177.5 km/h |
+| Gixxer SF 250 | 6.61 / 10.22 / 16.13 s | 6.6 / 10.4 / 16.7 s | 133 vs 124.6 km/h |
+
+Today's first batch agrees: the simulated speed at 402 m is 4.6 km/h high
+on the Rebel and 5.7 km/h high on the G 310 GS. So on the bigger bikes,
+Otomotif's and GridOto's tests end 5-14 km/h slower than the simulation.
+For the 600s, part of the gap is at the launch (0.3-0.4 s by 100 m).
+
+None of these pages states its weather. Jakarta-area tests run at about
+30-34 °C, and the generic day is 25 °C. The Z800 and W800 articles also
+note RON 92 fuel on engines rated for RON 95 (the W800 knocked). Either
+would cost power at speed. Neither can be set until a page states it.
+
+**Lead:** an Otomotif or GridOto method page that states venue and weather.
+The Indonesian press family now carries -0.11 s of bias.
+
+**Not used, for later:** from 2022 Otomotif and GridOto time with a
+Racebox, not a Racelogic box. Two tests were found:
+
+- CRF250L 2023, 16.55 s @ 116.8 km/h. The catalog's CRF250L is
+  unscored.
+- Hunter 350 2022, 18.71 s. inSella has 18.6 s over 400 m.
+
+Racebox's manual says its distance times "support 1ft Rollout" and start
+"after you have traveled 1 foot" only if enabled. It does not say whether
+the option is on by default. So the timing convention of these rows
+cannot be established yet.
