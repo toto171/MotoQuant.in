@@ -514,6 +514,47 @@
    },
    "quote": "| Max. power kW | 33.7 / 11000 rpm | 35.8 / 11000 rpm | + 2.1 / 11000 rpm |",
    "note": "Stored copy retrieved 2026-11-28."
+  },
+  {
+   "part_number": "AK-TIGER1200-FS-TI",
+   "part_id": 308,
+   "model_name": "Slip-On Line (Titanium) Tiger 1200 GT / Rally",
+   "catalog_before": {
+    "param_deltas": null,
+    "param_multipliers": {
+     "engine.peak_power_hp": 1.033,
+     "engine.peak_torque_nm": 1.033
+    }
+   },
+   "maker_code": "S-T12SO6-HJA",
+   "fits": "Triumph Tiger 1200 GT / Rally (2022 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-t12so6-hja-triumph-tiger-1200gt-rally-2022-slip-on-exhaust-titanium",
+   "remap_note": "no remapping is needed",
+   "read_1": {
+    "stock_kw": 99.3,
+    "stock_rpm": 8500,
+    "system_kw": 99.6,
+    "system_rpm": 8600,
+    "max_gain_kw": 0.8,
+    "max_gain_rpm": 8300,
+    "stock_weight_kg": 3.77,
+    "system_weight_kg": 2.35,
+    "weight_change_kg": -1.4
+   },
+   "read_2_blind": {
+    "stock_kw": 99.3,
+    "stock_rpm": 8500,
+    "system_kw": 99.6,
+    "system_rpm": 8600,
+    "max_gain_kw": 0.8,
+    "max_gain_rpm": 8300,
+    "stock_weight_kg": 3.77,
+    "system_weight_kg": 2.35,
+    "weight_change_kg": -1.4
+   },
+   "read_2_url": "https://www.accessoryinternational.com/product/akrapovic-s-t12so6-hja-slip-on-exhaust-titanium.html",
+   "quote": "Max. power, kW: 99.3 / 8500 rpm | 99.6 / 8600 rpm | + 0.8 / 8300 rpm; Weight, kg: 3.77 | 2.35 | - 1.4",
+   "note": "Section 28. The catalog row was a 'Racing Full System Tiger 1200' that Akrapovic does not sell; renamed to this slip-on (seed_catalogs/exhaust_identity.py). catalog_before is the twin / triple full-system class gain it carried (its seed entry: +9.5 hp, +6.8 Nm, 4.1 kg). The second read is a different dealer reprint of the same table, by a fresh reader given only the url; it lists the fit as 'Tiger 1200 GT Pro / Rally Pro / GT Explorer / Rally Explorer (2022-current)'. sportsbikeshop.co.uk (Tiger 1200/GT ABS 22-24) prints the same gains (+1.1 hp at 8,300 rpm, -1.4 kg, -37.7 %). Earlier read of the same table: section 4."
   }
  ],
  "corroborating": [
@@ -565,12 +606,12 @@
   {
    "part_number": "AKR-CB350-FULL",
    "why": "No Akrapovič product for the Honda CB350 H'ness / CB350RS found.",
-   "now": "carries the small-bike exhaust class gain ('exhaust_classes')"
+   "now": "removed (section 28): Akrapovic's only product on this platform is a GB350S slip-on; 'phantom_parts'"
   },
   {
    "part_number": "AK-TIGER1200-FS-TI",
    "why": "Catalog row is a Racing full system for the 2022+ Tiger 1200; Akrapovič lists only a slip-on (S-T12SO6-HJA: 99.3 -> 99.6 kW, -1.4 kg, read twice). No full system found, so the row's values stay unsourced.",
-   "now": "carries the twin / triple full-system gain ('full_systems'); the product itself was not found"
+   "now": "renamed to the Slip-On Line (Titanium) S-T12SO6-HJA and sourced from its table (section 28; 'sourced')"
   },
   {
    "part_number": "AK-600-FS-TI / AK-SLIP-TI-S / AK-1K-FS-TI / AK-600-EVO-FS",
@@ -4534,7 +4575,7 @@
   ]
  },
  "phantom_parts": {
-  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (later section).",
+  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (section 28, seed_catalogs/exhaust_identity.py). Section 28 adds AKR-CB350-FULL: the related product found (a GB350S slip-on) fits no catalog bike, so the row is removed rather than renamed.",
   "rows": {
    "AKR-RE650-SLP": {
     "claimed": "Akrapovic slip-on, Royal Enfield Interceptor 650 (fit: the four RE 650 twins), +3.5 hp / -2.8 kg, retailer 'Powertec (Akrapovic Official)' (brand page only)",
@@ -4565,11 +4606,23 @@
     "search_1": "S&S Stealth kits found only for Harley Big Twin EFI, Twin Cam, Street 2015-17, Milwaukee-Eight (revzilla, jpcycles, cyclegear)",
     "search_2": "not found: sscycle.com/stealth 'Applications for most Harley-Davidson® Models', no X440 or 440 cc; the X440's own element is Harley part HDH17208RAA000S",
     "nearest_real": "Harley-Davidson X440 OEM element HDH17208RAA000S (not an S&S product)"
+   },
+   "AKR-CB350-FULL": {
+    "claimed": "Akrapovic full system, Honda H'ness CB350 (fit: H'ness CB350 2020-2025 and CB350RS 2021-2025 by a Honda 345-360 cc single family rule), took the small-bike exhaust class gain x1.053 plus an unsourced -2.7 kg, retailer 'Powertec (Akrapovic Official)' (brand page only)",
+    "search_1": "section 4 (Dec 2026): no Akrapovic product for the H'ness CB350 / CB350RS; searches returned other brands and unbranded copies sold as 'Akrapovic'.",
+    "search_2": "not found for the H'ness CB350 or CB350RS. The blind search (15 Dec) found Akrapovic's Slip-On Line (SS) S-H3SO12-HBFGSS and reported it as 'GB350S / CB350RS'; read again (section 28), every dealer page lists it for the Honda GB350S only: atomic-shop.eu 'for HONDA GB350S 2025+' (names no CB350RS, CB350, H'ness or GB350), drivos.com 'Honda GB350S 2025-2026' (no other fitment list), motoee.com 'Honda GB350S 25-26' (only model listed), grabadeal.nz 'Slip On Muffler GB350S'. Searches 'Akrapovic slip-on Honda CB350RS' and 'GB350S vs CB350RS exhaust' found no page saying the part fits the Indian bikes (bikedekho / bikeadvice compare the bikes without the exhaust; the Indian CB350RS is tuned to 21 PS against the GB350S's 20.4 PS).",
+    "nearest_real": "Akrapovic Slip-On Line (SS) S-H3SO12-HBFGSS, Honda GB350S 2025-26 (not in the catalog): +0.5 kW at 5,600 rpm max gain against a stock GB350, -0.8 kg (-25.8 %), no remap; pages print no stock or system maxima",
+    "why_not_renamed": "the renamed row would name the GB350S, which the catalog does not carry; under the named-fitment rule (section 19) it would fit no catalog bike. Restore it as a GB350S / CB350RS row if a maker or dealer list names the CB350RS.",
+    "urls": [
+     "https://atomic-shop.eu/products/akrapovic-s-h3so12-hbfgss-exhaust-slip-on-line-ss-for-honda-gb350s-2025",
+     "https://www.drivos.com/en/products/akrapovic-slip-on-line-ss-honda-gb350s-2025-2026",
+     "https://motoee.com/product/akrapovic-s-h3so12-hbfgss-slip-on-line-muffler-honda-gb350s-25-26/",
+     "https://www.grabadeal.nz/collections/all/products/slip-on-muffler-gb350s-ak-s-h3so12-hbfgss"
+    ]
    }
   },
   "renamed_later": {
-   "AKR-CB350-FULL": "Akrapovic sells a Slip-On Line (SS) for the GB350S / CB350RS (S-H3SO12-HBFGSS, 2025-26), not a full system: rename, not removal",
-   "AK-TIGER1200-FS-TI": "no Akrapovic Racing Line full system for the 2022-on Tiger 1200; Akrapovic sells the Slip-On Line (Titanium) S-T12SO6-HJA (table read twice in section 4): rename, not removal"
+   "AK-TIGER1200-FS-TI": "renamed in section 28 to the Slip-On Line (Titanium) S-T12SO6-HJA; its table is in 'sourced'"
   }
  }
 }

@@ -266,7 +266,8 @@ class TestShippedRows:
         [
             # 25, then 23: two Akrapovic rows with no real product removed
             # (section 27)
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 23),
+            # 22 after section 28 removed the H'ness CB350 row
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 22),
             (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 30),
         ],
     )
@@ -287,8 +288,9 @@ class TestShippedRows:
     def test_mass_changes_are_kept(self, conn):
         rows = _members(conn, SMALL_EXHAUSTS | LARGE_SLIP_ONS)
         with_mass = [r for r in rows if _MASS in (_params(r)["param_deltas"] or {})]
-        # 36, then 34: the two removed Akrapovic rows had mass deltas (section 27)
-        assert len(with_mass) == 34
+        # 36, then 34: the two removed Akrapovic rows had mass deltas (section 27);
+        # 33 after the CB350 row went too (section 28)
+        assert len(with_mass) == 33
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 
@@ -318,8 +320,9 @@ class TestShippedRows:
         # slot and are pinned in tests/test_full_systems.py (report sections
         # 17 and 20); the R1 system joined the litre class once its FZ1 Fazer
         # fit went (section 19); the V-Strom 650 system carries its own
-        # bike's table (section 20)
-        assert len(fixed) >= 14 and len(by_layout) == 18
+        # bike's table (section 20); 17 since the Tiger 1200 row was renamed
+        # to Akrapovic's slip-on and carries its table (section 28)
+        assert len(fixed) >= 14 and len(by_layout) == 17
         assert len(fixed) + len(by_layout) == len(fulls)
 
 

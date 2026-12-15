@@ -1,13 +1,14 @@
 """
 tests/test_phantom_parts.py
 ===========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, section 27): parts rows
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 27-28): parts rows
 that name a product its maker does not sell are removed, as catalog bikes with
 no real bike behind them are.
 
 * the rows are gone from the shipped database and from a fresh seed;
 * the patch deletes them and their price records from a copy that still has
-  them, and a second run changes nothing; it runs last in the reseed chain;
+  them, and a second run changes nothing; no reseed-chain script puts them
+  back;
 * each removal was searched for twice;
 * no code outside the removal list names a removed row except tombstone
   comments.
@@ -111,11 +112,20 @@ class TestRemoved:
 
 
 class TestPatch:
-    def test_patch_runs_last_in_the_reseed_chain(self):
+    def test_patch_is_in_the_reseed_chain_and_nothing_reinserts_rows(self):
+        """The removal may sit anywhere after the phantom-bike removal, as no
+        chain script inserts parts rows (the seed is the only source)."""
         text = _MAKEFILE.read_text()
         chain = text.split("RESEED_CHAIN", 1)[1].split("\n\n", 1)[0]
         names = [w.strip(" \\=:") for w in chain.split() if w.startswith("patch_")]
-        assert names[-1] == "patch_2026_12_15_remove_phantom_parts"
+        assert "patch_2026_12_15_remove_phantom_parts" in names
+        assert names.index("patch_2026_12_15_remove_phantom_parts") > names.index(
+            "patch_2026_12_01_remove_phantoms"
+        )
+        for name in names:
+            src = (_REPO / "scripts" / f"{name}.py").read_text()
+            assert "INSERT INTO parts" not in src, name
+            assert "INSERT OR IGNORE INTO parts" not in src, name
 
     def test_patch_removes_rows_and_prices_and_is_idempotent(self, db_path):
         patch = _load_patch()

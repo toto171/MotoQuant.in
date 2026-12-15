@@ -2,8 +2,8 @@
 MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
-The December 2026 mod audit (``reports/mod_audit_2026_12.md``, section 27)
-found catalog rows that name a product its maker does not sell. Each was
+The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
+and 28) found catalog rows that name a product its maker does not sell. Each was
 looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -13,8 +13,11 @@ row was, and ``scripts/patch_2026_12_15_remove_phantom_parts.py`` deletes them
 from an existing database. To restore one, put its seed entry back from git
 history and drop it from ``REMOVED_PARTS``.
 
-Rows whose maker does sell a related product under another name are renamed
-to it instead (not here).
+Rows whose maker does sell the product under another name or part number
+are renamed to it instead (``exhaust_identity.py``). A related product that
+fits no catalog bike the row fits is no such rename: the H'ness CB350 row is
+removed, because Akrapovic's slip-on on that platform is listed for the
+Japanese GB350S only.
 """
 
 from __future__ import annotations
@@ -30,6 +33,13 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "Akrapovic race slip-on, Yamaha Aerox 155",
         "no Akrapovic exhaust for the Aerox / NVX 155 found (Akrapovic's Yamaha "
         "scooter line is X-MAX, TMAX, Tricity); only unbranded 'Akrapovic' copies",
+    ),
+    "AKR-CB350-FULL": (
+        "Akrapovic full system, Honda H'ness CB350 (and CB350RS)",
+        "no Akrapovic exhaust for the H'ness CB350 or CB350RS found; Akrapovic's "
+        "only product on this platform is the Slip-On Line (SS) S-H3SO12-HBFGSS, "
+        "listed for the Honda GB350S (2025-26) only, a bike not in the catalog "
+        "(section 28)",
     ),
     "KN-RC2910-R1": (
         "K&N 'Power Kit RC-2910', Yamaha YZF-R1",

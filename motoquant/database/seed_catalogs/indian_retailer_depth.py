@@ -427,38 +427,10 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "order",
                 "estimated_delivery_days": 42,
             },
-            {
-                "category": "exhaust",
-                "brand": "Akrapovic",
-                "model_name": "Akrapovic Full System Honda CB350H'ness (350cc)",
-                "part_number": "AKR-CB350-FULL",
-                "specs": {
-                    "type": "full_system",
-                    "material": "titanium",
-                    "weight_kg": 2.5,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 3.8,
-                    "engine.peak_torque_nm": 2.2,
-                    "chassis.dry_mass_kg": -2.7,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Honda"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 345,
-                        "displacement_max_cc": 360,
-                        "chain_pitch": "520",
-                    },
-                },
-                "price_inr": 48000,
-                "mrp_inr": 55000,
-                "retailer": "Powertec (Akrapovic Official)",
-                "retailer_url": "https://powertec.in/akrapovic",
-                "availability": "order",
-                "estimated_delivery_days": 18,
-            },
+            # AKR-CB350-FULL removed 2026-12-15 (mod audit section 28):
+            # Akrapovic sells no exhaust for the H'ness CB350 or CB350RS (its
+            # only one on this platform is listed for the GB350S only).
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "exhaust",
                 "brand": "TFC",

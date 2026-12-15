@@ -282,7 +282,9 @@ class TestShippedRows:
         ("part_numbers", "gain", "phrase", "n"),
         [
             (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 10),
-            (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 7),
+            # 6 since the Tiger 1200 row became Akrapovic's slip-on, which
+            # carries its own table (seed_catalogs/exhaust_identity.py)
+            (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 6),
             (
                 LITRE_SUPERBIKE_FULL_SYSTEMS,
                 LITRE_SUPERBIKE_FULL_GAIN,
