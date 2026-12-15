@@ -347,3 +347,187 @@ documents confirmed the catalog.
     sourced.
 
   None of these shows a catalog figure that documents contradict.
+
+## 10. Power units, drag order and bore
+
+The Speed 400's 40 PS was stored as 40 hp (section 8), and the Tracer 9 GT
+had less drag area than the naked MT-09 on its engine (section 9). Both
+kinds of error pass every range check and push in one direction, so each now
+has a rule over the whole catalog and a CI guard. Measured on main after
+PR 249 (0.2297 s over 286 runs).
+
+### Power: PS or kW figures stored as hp
+
+`scripts/check_power_units.py` reads the comments next to each catalog entry,
+where the maker's figure is recorded. It flags an entry whose `peak_power_hp`
+equals a PS or CV figure printed there, or a kW figure times 1.36 (PS) and
+not times 1.341 (hp). Below about 8 kW the two cannot be told apart. A maker's
+"hp" is often PS: BMW prints "100 kW (136 hp)" and Ducati "158.9 kW (216
+hp)". `tests/test_power_units.py` fails on a new finding.
+
+31 entries were flagged. 24 are converted to hp (kW x 1.341, or PS x
+0.9863):
+
+| Bike | Was | Now | Basis |
+|---|---|---|---|
+| Ducati Panigale V4 2025 | 216 | 213.1 | 158.9 kW |
+| Kawasaki Ninja ZX-12R 2000-2006 | 178 | 175.7 | 131 kW (motorcyclespecs) |
+| MV Agusta Dragster 800 RR | 140 | 138.1 | 103 kW (MV MY22 sheet) |
+| Ducati Streetfighter V4 SP 2022 | 208 | 205.2 | 153 kW (Ducati) |
+| MV Agusta Brutale 1000 RR Assen 2024 | 208 | 205.2 | 153.0 kW (MV MY24 sheet) |
+| Kawasaki Ninja H2 SX 2018-2023 | 200 | 197.3 | 147.1 kW (mcnews.com.au) |
+| BMW R 1250 RT 2021 | 136 | 134.1 | 100 kW (BMW UK) |
+| Honda NT1100 2022 | 102 | 100.6 | 75 kW (Honda UK and EU press) |
+| Aprilia RS 660 Extrema 2024 | 100 | 98.6 | 73.5 kW (Aprilia sheet) |
+| Yamaha Tracer 7 2020 | 74 | 72.4 | 54.0 kW (CP2, as the MT-07 and R7 rows) |
+| Royal Enfield Super Meteor 650 2023 | 47 | 46.4 | 34.6 kW (RE sheet, 47 PS) |
+| Aprilia Tuono 457 | 47.6 | 46.9 | 35 kW (Piaggio) |
+| BSA Gold Star 650 2022 | 45 | 44.25 | 33 kW (BSA) |
+| Bajaj Pulsar NS160 2017 | 15.7 | 15.48 | 15.7 PS |
+| Honda CB Hornet 160R 2016 | 15.06 | 14.85 | 15.06 PS |
+| Bajaj Pulsar 150 2009 | 14.0 | 13.81 | 14 PS |
+| Yamaha YZF-R125, XSR125, MT-125 | 15 | 14.75 | 11 kW (A1 cap) |
+| Suzuki GSX-R125 2017 | 15 | 14.75 | 11 kW (A1 cap) |
+| Husqvarna Svartpilen 125 2024 | 15 | 14.75 | 11 kW (A1 cap) |
+| KTM RC 125 2017 | 14.5 | 14.35 | 10.7 kW (KTM EU) |
+| Bajaj Freedom 125 2024 | 9.5 | 9.37 | 9.5 PS (Bajaj) |
+| Yamaha Ténéré 700 World Raid | 72 | 72.4 | 72.4 hp (motorcycle.com) |
+
+The Ténéré 700 World Raid went the other way: it is the hp figure, so the
+correction is small and positive. Seven stay flagged in the script's `KNOWN`
+list, because documents disagree on the figure or the market (GSX1400:
+Europe 106 PS vs Suzuki Japan 100 PS; CL250: Japan 18 kW, not the stored
+19.5 kW; MT-15 V1: 2019 launch 14.2 kW vs BS6 13.5 kW), or because no
+maker's sheet was found (Apache RTR 180, Mavrick 440, Scram 450, Pulsar 125
+Neon).
+
+The rule sees only entries whose comments print the maker's figure. An
+entry whose comment gives no PS or kW figure is not checked.
+
+Scored tests that moved (simulated minus measured): Tuono 457 (inSella)
++0.18 -> +0.23 s, Super Meteor 650 (inSella) -0.31 -> -0.26, RS 660 Extrema
+-0.19 -> -0.16, R 1250 RT -0.04 -> -0.01, Streetfighter V4 SP -0.17 ->
+-0.16, Brutale 1000 RR (an unverified row) -0.04 -> -0.03, and the ZX-12R's
+two Motorcyclist rows +0.02 s each. Rows that run on the test bike's measured
+wheel power move 0.01-0.02 s the other way: the H2 SX's Cycle World 12/18 row
++0.12 -> +0.10, and the ZX-12R's Cycle World 6/00 and Sport Rider rows.
+
+### Drag area against bodywork
+
+`scripts/check_drag_order.py` checks the drag area the simulator uses
+(`importer._build_aero_from_spec`) against three rules:
+
+1. On one engine platform (`outlier_review.engine_signature`), a touring or
+   adventure bike has no less drag area than a naked or faired sport
+   sibling, and a naked bike no less than a faired sport sibling.
+2. A touring, adventure or cruiser bike has no less drag area than the
+   median faired sport bike (0.288 m²).
+3. No bike with a rider has a Cd below 0.50, lower than a racer tucked
+   behind a full fairing.
+
+18 bikes were flagged. The 13 that have no measured test take their class
+default, or the values of a sibling with the same bodywork:
+
+| Bike | Was (m²) | Now (m²) | Basis |
+|---|---|---|---|
+| Triumph Tiger Sport 660 | 0.358 | 0.507 | touring default (Tracer 9 GT's trap matched it) |
+| Triumph Tiger Sport 800 | 0.286 | 0.507 | touring default, as the Tiger Sport 660 |
+| Suzuki GSX-S1000GX | 0.325 | 0.507 | touring default |
+| Moto Guzzi V100 Mandello S | 0.253 | 0.507 | touring default; Cd 0.46 |
+| Ducati Multistrada V2 S | 0.341 | 0.493 | adventure default |
+| Triumph Scrambler 1200 XE | 0.360 | 0.493 | adventure default |
+| KTM 250 Adventure | 0.360 | 0.476 | 390 Adventure's values |
+| KTM 390 Adventure SW | 0.405 | 0.476 | 390 Adventure's values |
+| KTM 890 Adventure R | 0.377 | 0.459 | 790 Adventure's values |
+| KTM 990 Duke | 0.261 | 0.432 | naked default (below the 990 RC R) |
+| Triumph Speed Twin 1200 RS | 0.310 | 0.418 | Speed Twin 1200's values |
+| Jawa 42 Bobber | 0.260 | 0.522 | Perak's values (same engine, bobber body) |
+| Triumph Speed Triple 1200 RR | 0.210 | 0.293 | sport default; Cd 0.42 |
+
+The Speed Twin 1200's values are matched by both of its inSella tests
+(-0.06 s, +0.04 s). The V100's entry cited an "MCN tunnel test" CdA of 0.32
+m², which was not traced and did not match the stored pair. Its listed
+220 km/h at 115 hp (motorradtest.de) implies about 0.5 m². A Cd of 0.42 is
+the sub-500 cc faired-sport default that the importer dropped.
+
+Five flagged bikes have a measured test, and they keep their value. Each is
+listed with its reason in the script's `KNOWN`, so that a new violation
+fails `tests/test_drag_order.py`:
+
+- **Ninja H2 SX SE+**: Cycle World's trap is already 2.6 % above the
+  simulated one, so more drag widens the gap. Boost is not modelled.
+- **V-Strom 800DE** and **R 1300 GS**: the simulator is already 0.18 s and
+  0.12 s slow of inSella's 0-400 m tests. Neither has a trap.
+- **450MT**: inSella's 0-400 m test is matched at this value.
+- **CB650F**: Otomotif's trap is 7.5 % below the simulated one. More drag
+  would close the gap, but road-logger tests trap about that low on every
+  bike (`reports/logger_splits_2026_12.md`).
+
+No scored test moved.
+
+The catalog prints no width or height, so frontal area cannot be checked
+against the bike's dimensions.
+
+Two full-fairing tourers pass the rules but sit low. The R 1250 RT is at
+0.310 m², and its inSella 0-400 m test is matched (-0.01 s). The NT1100 is
+at 0.330 m² and has no test. The touring class's own values have a median
+of 0.38 m², level with the nakeds' median, while the touring default is
+0.507 m². A trap or top speed at measured power for a full-fairing tourer
+would settle it.
+
+### Bore and stroke against displacement
+
+The Duke 200 carried the 250 Duke's 72 x 61 mm. Its real 72 x 49 mm gives
+the 199.5 cc that KTM prints (Wikipedia; KTM 2023 sheet). The Duke 250
+carried 75 x 56 mm. Its real 72 x 61.1 mm (bikez; motorcyclespecs.co.za)
+gives 248.8 cc. Stroke does not enter the simulation, but bore and stroke
+define the engine platform for the copy rule and the outlier review. The
+Duke 200 sat on the 250 Adventure's platform.
+
+The validator only warns when bore x stroke x cylinders misses
+`displacement_cc` by more than 5 %. 15 more entries miss by more than 2 %:
+
+- ZX-6R 2009, on the 636's bore and stroke;
+- ZX-6R 2024 (74 x 73.2 mm);
+- RC 200 (the 250's);
+- Himalayan 450 and Scram 450 (79 x 73 mm for 452 cc);
+- Ninja 300 (65 x 70 mm);
+- Xtreme 160R;
+- Diavel V4 (the Panigale V4's 81 mm bore);
+- Yezdi 250 Classic;
+- Pulsar N160;
+- Bear 650 (88 x 105.8 mm);
+- SP 160;
+- CBR900RR 1998;
+- GSX-R 750 1985;
+- Speed T4 (349 cc stored for a 398 cc engine);
+- CB200X.
+
+The MV Agusta Superveloce 1000 Serie Oro stores 3 cylinders for a
+four-cylinder engine. Cylinder count and displacement do enter the
+simulation. These are the next change.
+
+### Effect
+
+Headline 0.2297 s over 286 runs, now 0.2293 over the same 286 (bias -0.0176
+-> -0.0170). The benchmark reviewer, re-run on the corrected catalog
+(`check_benchmark_review.py --write`), no longer holds the Africa Twin
+Adventure Sports owner timeslip (12.70 s at 166 km/h, weight 0.3). It sat at
+-3.5 spreads, at the limit, and the corrected power of the reference bikes
+moved it just inside. Scored, it is 0.84 s slower than the simulation, so the
+recorded headline is 0.2301 s over 287 (bias -0.0180), and adventure 700+
+goes 0.2522 -> 0.2658 over 16 (recorded with ALLOW_REGRESSION). The same
+timeslip on the plain Africa Twin stays held at -3.9 spreads.
+
+| Class | Before | After |
+|---|---|---|
+| litre-sport-195+ | 0.2128 | 0.2108 |
+| mid-twin-500-700 | 0.4221 | 0.4158 |
+| touring | 0.1783 | 0.1733 |
+| sport-twin-600-1300 | 0.1813 | 0.1806 |
+| big-road-1100+ | 0.1973 | 0.1976 |
+| adventure (Africa Twin AS timeslip scored) | 0.2522 | 0.2658 |
+| mid-twin-300-500 (Tuono 457) | 0.2879 | 0.2932 |
+
+The Tuono 457 is the one bike that gets worse, by 0.05 s, on its maker's
+35 kW. Report `reports/acc_final_2026_12_15_power_units.json`.
