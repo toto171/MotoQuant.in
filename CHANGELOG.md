@@ -10,6 +10,17 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Yamaha's 890 cc triple revs to its owner's-manual red zone (2026-12-15)
+- The importer gave every 890 cc CP3 bike 11,000 rpm (1.10 x the rated
+  10,000). Yamaha's owner's manuals start the red zone at 10,600 rpm on the
+  MT-09 (2021), XSR900 (2022) and Tracer 9 GT (2021), and at 10,500 on the
+  XSR900 GP (2024). They are in `sourced_rev_limits.py`, each read twice.
+  The MT-09 SP, MT-09 Y-AMT and YZF-R9 are held: no manual of their own
+  could be read (`reports/rev_limits_2026_12.md`, "Yamaha's 890 cc triple").
+- The four bikes run about 0.02 s slower. Headline 0.2277 -> 0.2276 s over
+  286 (bias -0.0188 -> -0.0186 s); touring 0.1733 -> 0.1694 s. Reference
+  times unchanged.
+
 ### Fixed — Honda CBR1000RR (2008-2012) peak torque at 8,500 rpm (2026-12-15)
 - The entry put its 112 Nm at 9,500 rpm. Honda's 95/1/EC launch figures
   (bikesales.com.au, 2008) and the Fireblade technical page at

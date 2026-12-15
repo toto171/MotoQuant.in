@@ -125,3 +125,45 @@ top speed `reports/sweep_topspeed_2026-12-15.json`; surrogate v2.39.
 * Sport Rider passed more big-road bikes than are bound (B-King '08, ZX-12R
   '01 and '05, CBR1100XX '97 and '99, K1300S '09); adding them as second tests
   is with the "Add measured tests for weak classes" lane.
+
+## Yamaha's 890 cc triple (later the same day)
+
+The importer gives a 700 cc-and-up four-stroke road engine 1.10 x its rated
+peak-power rpm, so every 890 cc CP3 bike in the catalog revved to 11,000 rpm.
+The owner's manuals print where the tachometer's red zone starts, and they
+put it lower, at 1.05-1.06 x the rated 10,000 rpm:
+
+| Catalog bike | Document | Red zone |
+|---|---|---|
+| MT-09 (2021) | MTN890 owner's manual, Yamaha Motor Europe, 1st edition August 2020 | 10,600 r/min |
+| XSR900 (2022) | MTM890N owner's manual, 1st edition December 2021 (Australian edition) | 10,600 r/min |
+| Tracer 9 GT (2021) | MTT890D Bedienungsanleitung, Yamaha Motor Europe, November 2020 | 10,600 U/min |
+| XSR900 GP (2024) | MTM890D owner's manual, Yamaha Motor Europe, December 2023 | 10,500 r/min |
+
+Each figure was read twice from its document, the second time with a
+question that did not name the figure. The 2024 engine prints 10,500 in every
+manual found (the 2024 MT-09 manual, MTN890R; the 2023 Tracer 9 GT+,
+MTT890D-K; the XSR900 GP). Not applied, and listed in `HELD`:
+
+* **MT-09 SP (2021).** The MT-09 manual covers the MTN890 only. The SP's own
+  US manual is on manuals.online, but the page with the tachometer did not
+  load, and manualshive's copy is behind bot protection.
+* **MT-09 Y-AMT (2024).** The 2024 MT-09 manual (10,500) and Common Tread's
+  2024 first ride ("10,500-rpm redline") are both the manual-gearbox bike.
+* **YZF-R9 (2025).** No manual readable from here.
+
+Effect (each bike's own tests, sim minus test):
+
+| Bike | Test | Before | After |
+|---|---|---|---|
+| MT-09 2021 | Cycle World 2021 (unverified, weight 0.5) | +0.046 s | +0.064 s |
+| MT-09 SP 2021 (unchanged entry, same row) | Cycle World 2021 | +0.052 s | +0.052 s |
+| XSR900 2022 | MotoStatz 2022 Dragy | -0.159 s | -0.143 s |
+| Tracer 9 GT 2021 | MotoStatz Dragy | -0.106 s | -0.088 s |
+| XSR900 GP 2024 | MotoStatz XSR900 platform row (weight 0.5) | -0.421 s | -0.397 s |
+
+Traps fall 0.2-0.5 km/h. Headline 0.2277 -> 0.2276 s over 286 (bias
+-0.0188 -> -0.0186 s, within 0.10 s 90 -> 91); touring 0.1733 -> 0.1694 s,
+600-1000 cc sport 0.1784 -> 0.1781 s. Top speeds unchanged (the triple's top
+speeds are drag-limited below the red zone). The benchmark review holds the
+same rows. Report `reports/acc_final_2026_12_15_cp3_rev_limits.json`.
