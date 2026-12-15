@@ -23,6 +23,19 @@ wheel-dyno power change re-pins them again.
   renamed as the kit it is. No stock time moves
   (`reports/mod_audit_2026_12.md` section 25).
 
+### Fixed — the Supra GTR 150 and Sonic 150R on Astra Honda's parts catalogues (2026-12-15)
+- Honda Supra GTR 150 (Indonesia): gears, primary (75/23), 15/44 sprockets,
+  and 90/80-17 and 120/70-17 tyres from Astra Honda's 2016 parts catalogue.
+  The row had a placeholder cassette, 15/42 and the Sonic's tyres.
+  `scripts/patch_2026_12_15_supra_gtr_tyres.py` re-picks its OEM tyres.
+- Honda Sonic 150R (Indonesia): the same gearbox and primary, and 15/42
+  sprockets, from the 2015 catalogue (15/39 before).
+- Both bikes get quicker against their Otomotif tests. On the same 288 tests
+  the headline goes from 0.2276 s to 0.2283 s and commuters from 0.258 s to
+  0.281 s, recorded as an allowed regression. All five commuters on maker
+  gearing now run quick, so that bias is not gearing
+  (`reports/gearing_sourcing_2026_12.md`, batch 21). Surrogate v2.48.
+
 ### Added — Harley-Davidson and Indian cruiser exhausts checked against published dyno tests (2026-12-15)
 - No test isolates an exhaust on the engines the catalog carries. Two Cycle
   World tests of slip-ons on stock fuel-injected Twin Cam tourers gain about
