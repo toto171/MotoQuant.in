@@ -9224,6 +9224,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
     from .seed_catalogs.map_devices import apply_map_device_gain
+    from .seed_catalogs.named_fitment import apply_named_fitment
     from .seed_catalogs.premium_universal import seed_premium_universal
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
@@ -9288,6 +9289,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # battery type it states (seed_catalogs/battery_rows.py;
     # scripts/patch_2026_12_15_batteries.py for existing rows).
     apply_battery_rows(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Rows named for one bike fit that bike and the bikes its maker's list
+    # names, not every model of the same maker and engine size
+    # (seed_catalogs/named_fitment.py;
+    # scripts/patch_2026_12_15_named_fitment.py for existing rows).
+    apply_named_fitment(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Values physics does not allow (a chain-efficiency gain over an OEM
     # sealed chain, a battery saving larger than the battery replaced) are
     # taken out of the parameters and kept in specifications["withdrawn"]
