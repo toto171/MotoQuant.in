@@ -11,10 +11,11 @@ every exhaust for bikes up to 50 hp and every slip-on for bikes from 80 hp the
 measured gain of its class, section 8 stops four-stroke parts fitting
 two-stroke bikes, and section 9 gives full systems on bigger inline fours,
 twins and triples the gain Akrapovič's tables show for that layout. Section
-11 writes into the data which values are still estimates (350 of the 522
+11 writes into the data which values are still estimates (329 of the 516
 parts that change the bike carry at least one) and fixes an exhaust that
-fitted no bike. No published test was found for shift, launch, clutch, chain
-or traction parts.
+fitted no bike. Section 12 withdraws the values physics does not allow,
+starting with the chain efficiency gains. No published test was found for
+shift, launch, clutch, chain or traction parts.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
 three pinned reference times are bit-identical and `make accuracy` matches the
@@ -652,10 +653,10 @@ fresh seed carries the same factors). Data:
   flashes set are unsourced too. Leads for big-bike full systems are in the
   evidence file ("exhaust_classes", leads).
 * **Exhaust + ECU synergy x1.10** and the other display-only synergy labels.
-* **Chains**: `chain_efficiency` x1.01-1.03 gives 0.08 s on a 520 chain swap
-  and 0.17-0.21 s for the EK 428 drag chain on 8-20 hp singles, and does
-  nothing on bikes with a wheel-dyno curve (the efficiency cancels). No
-  measurement found: the one same-dyno chain swap found (a new D.I.D. 530
+* **Chains** (withdrawn in section 12): `chain_efficiency` x1.01-1.03 gave
+  0.08 s on a 520 chain swap and 0.17-0.21 s for the EK 428 drag chain on
+  8-20 hp singles, and did nothing on bikes with a wheel-dyno curve (the
+  efficiency cancels). No measurement found: the one same-dyno chain swap found (a new D.I.D. 530
   O-ring chain and same-size sprockets on a ZX-11, motorcycle.com) went from
   120 to 118 hp, which the author puts down to the weather and a leaking head
   gasket, so it is not used; ProX's "40% less friction" for X-ring against
@@ -713,7 +714,7 @@ by `scripts/patch_2026_12_15_value_sources.py`).
 | boost kit | 31 | 25 | mass 25, boost 14, spool time 9, intercooler effectiveness 2 |
 | brakes | 30 | 30 | mass 30 |
 | suspension | 30 | 30 | mass 30 |
-| chain | 25 | 25 | chain efficiency 21, mass 4 |
+| chain | 19 | 4 | mass 4 (chain efficiency withdrawn, section 12) |
 | clutch kit | 24 | 22 | engage rpm 9, spring preload 8, slipper ratio 7, mass 7, mu 4 |
 | quickshifter | 24 | 24 | shift time 24, mass 5 |
 | battery | 22 | 22 | mass 22 |
@@ -727,8 +728,9 @@ by `scripts/patch_2026_12_15_value_sources.py`).
 | ignition | 4 | 4 | power 4 |
 | exhaust servo | 1 | 1 | mass 1 |
 
-In all, 522 parts change the bike, 350 of them carry at least one estimate,
-and 76 carry an estimated power figure. Most estimates are mass changes
+In all, 516 parts change the bike, 329 of them carry at least one estimate,
+and 76 carry an estimated power figure (522, 350 and 76 before section 12;
+15 of the 19 chains write only their link count, which no physics reads). Most estimates are mass changes
 (230 rows): no maker weight was read for them.
 
 `tests/test_value_sources.py` is the reviewer: every path a part writes must
@@ -748,7 +750,42 @@ quickshifter, filter and exhaust rows, and bike-named exhausts for the R1,
 GSX-R1000, Interceptor 650 and others) still use chain pitch to narrow their
 fit, which works only while the catalog's chain data is right.
 
-## 12. Stock-side leads seen on the way (other lanes)
+## 12. Withdrawn: values physics does not allow
+
+The test for a value nobody has measured: if it stays inside what physics
+allows, it keeps its number and its `unsourced` label (section 11); if
+physics does not allow it, it is withdrawn. A withdrawn value leaves the
+row's parameters, so the simulator stops applying it, and is kept in the
+row's `specifications["withdrawn"]` with its column and rule
+(`motoquant/database/seed_catalogs/withdrawn_values.py`, applied by the seed
+and by `scripts/patch_2026_12_15_chain_efficiency.py`).
+
+**Chain efficiency gains (21 chains).** Each multiplied the drivetrain's
+chain efficiency by 1.01 to 1.03 (RK and EK X-rings 1.02, D.I.D. and Regina
+O-rings 1.015, the 428 commuter chains 1.01, the drag chains 1.02-1.03). The
+bike's own chain efficiency is 0.95 (small and mid sport and naked bikes) or
+0.97, so the gain says a new sealed chain removes a fifth to nearly all of
+the loss of the OEM sealed chain it replaces: x1.03 on 0.97 is 0.999, a
+lossless chain. The OEM chains are the same O-ring and X-ring designs from
+the same makers, and the one same-dyno chain swap found went the other way
+and is confounded (section 10). The chains keep their link counts; the four
+chain rows with a mass change keep it. Effect: a chain swap no longer takes
+0.08 s off a 520 bike or 0.17-0.21 s off an 8-20 hp single; every chain now
+changes the quarter mile by 0.000-0.009 s (the mass rows) or not at all.
+
+**To reverse it**, run
+`withdrawn_values.restore_withdrawn(conn, ["chain_efficiency"])` on the
+database (it puts back each row's exact multiplier) and delete the rule from
+`WITHDRAWALS`, or the next reseed withdraws it again; then run
+`value_sources.apply_unsourced_marks(conn)` and put the pinned counts in
+`tests/test_value_sources.py` back to 522 / 350.
+
+`tests/test_withdrawn_values.py` pins the 21 old values, checks that no part
+in the catalog writes a chain efficiency (a new part that does fails), that
+restoring and withdrawing again gives the shipped rows exactly, and that a
+fresh seed carries the withdrawal.
+
+## 13. Stock-side leads seen on the way (other lanes)
 
 * Benda LFC 700: stock 15.03 s, 13.21 s with any front sprocket fitted (the
   stock gearing looks wrong).

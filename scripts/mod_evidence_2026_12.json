@@ -1709,6 +1709,7 @@
   "_about": "Section 11 of reports/mod_audit_2026_12.md: which part values have no source. Every parts row lists its estimated paths in specifications['unsourced'] (motoquant/database/seed_catalogs/value_sources.py). Below: what was searched for the chassis and drivetrain parts, and why nothing was used. Nothing here sets a value.",
   "chain_efficiency": {
    "rows": "21 chain rows with drivetrain.chain_efficiency x1.01-1.03",
+   "decision": "withdrawn 2026-12-15 (section 12 of the write-up): the multiplier left the 21 rows' parameters and is kept in specifications['withdrawn']; seed_catalogs/withdrawn_values.restore_withdrawn reverses it",
    "searched": "dyno tests of a chain swap with the gearing unchanged; bench measurements of sealed motorcycle chain losses",
    "not_used": [
     {
