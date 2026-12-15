@@ -10,6 +10,21 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — V-twin and V4 full systems: the V-Strom 650 table and Ducati's printed gains (2026-12-15)
+- Akrapovič prints one complete-system table without a map for a V-twin, the
+  Suzuki V-Strom 650 (+6.9 %). The SC-Project V-Strom 650 system now carries
+  it (was +6.5 hp, +9.3 %).
+- Ducati Performance and Termignoni print the gain at maximum power for
+  their Ducati complete systems, with the map supplied: seven bikes, +1.9 to
+  +10 %, median +4.6 % (each read twice). Termignoni's titanium system for
+  every Ducati from 800 cc now carries 1.046 and the engine-map slot, in place
+  of a flat +10 hp (+13.7 % on a Scrambler). Cycle World's 1098S kit build
+  now makes 152.3 hp at the wheel against the measured 150 (was 160.2).
+- Cruiser V-twins, boxers, the KTM and Moto Guzzi V-twins and the VMAX keep
+  their values: no table on those engines. No stock time moves
+  (`reports/mod_audit_2026_12.md` section 20, guard
+  `tests/test_full_systems.py`).
+
 ### Fixed — Parts named for one bike fit the bikes their makers list (2026-12-15)
 - Nine rows named for one bike also fitted other models of the same maker
   and engine size. Each now fits the bikes it is named for and the bikes the

@@ -26,7 +26,10 @@ full systems on litre superbikes, which their makers measure with a map and
 which now carry that combined figure. Section 18 removes the recommender's
 two breathing "synergy" labels, which the same packages contradict.
 Section 19 narrows nine rows named for one bike that fitted other models of
-the same maker and engine size to the bikes their makers list.
+the same maker and engine size to the bikes their makers list. Section 20 gives
+the V-Strom 650 full system its own bike's Akrapovič table, and Termignoni's
+Ducati system the median gain Ducati Performance and Termignoni print for
+their systems with the map.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -628,7 +631,8 @@ much less. The mass changes the rows carry are kept, unsourced. The full
 systems for V-twins and V-fours (10 rows: cruisers, the FTR 1200, the 1290
 Super Adventure, the V85 TT, the Panigale V4 R and RSV4 systems, and a
 Termignoni system that fits both layouts) keep their values: no table for those
-layouts was found without a remap. So do the two VMAX systems and the
+layouts was found without a remap (section 20 sources the Termignoni system
+from the gains Ducati prints with the map). So do the two VMAX systems and the
 R 1200 GS system, whose bikes the catalog codes as an inline four (the VMAX
 is a V4) and an inline twin (the GS is a boxer).
 
@@ -1000,7 +1004,7 @@ value; what has no counterpart is listed as not modelled.
 |---|---|---|---|
 | GSX-R1000 2009, full system + Auto Tune | +4.43 % | +10.65 % (1.066 x 1.038) | +6.2 points |
 | ZX-10R 2006, slip-ons + filter | +1.35 % | +2.21 % (1.007 x 1.015) | +0.9 points |
-| 1098S kit (peak, against the build's 149.97 hp) | | catalog build 160.2 hp | +6.8 % |
+| 1098S kit (peak, against the build's 149.97 hp) | | catalog build 160.2 hp (152.3 after section 20) | +6.8 % (+1.6 %) |
 
 **What it shows.**
 
@@ -1010,6 +1014,8 @@ value; what has no counterpart is listed as not modelled.
   +6.6 % and the map device adds 3.8 % on top. The 1098S kit's catalog parts
   (a +10 hp Termignoni system and a +2.2 hp filter, both unsourced, and a map
   device) give the bike 160 hp at the wheel; Cycle World measured 150.
+  (Section 20 gives the Termignoni system Ducati's printed gain with the map
+  and skips the map device: 152.3 hp.)
 * *The drag build gained far more than its catalog parts, because its biggest
   gains have no catalog part.* The stock ZX-10R ran within 0.17 mph of the
   sim's trap at this session, so the catalog's stock power is right for it.
@@ -1089,8 +1095,8 @@ At the new bound two more rows qualify by fitment and layout. One joins: the
 LeoVince LV-10 full system for the Versys 650 (it carried +5.2 hp). The other,
 SC-Project's CR-M system for the V-Strom 650, fits a bike the catalog codes as
 a parallel twin; the V-Strom 650 is a 90-degree V-twin, a layout no table
-covers, so it joins the rows coded with the wrong layout and keeps its value.
-The Vulcan S system (61 hp) stays below the bound.
+covers, so it joins the rows coded with the wrong layout and keeps its value
+(section 20 gives it its own bike's table). The Vulcan S system (61 hp) stays below the bound.
 
 Run on every bike they fit (8 pairs), the seven class rows now take a median
 0.09 s off the quarter mile (at most 0.15 s, the Arrow system on the Trident
@@ -1104,6 +1110,7 @@ slip-on and full system, the Vulcan S system, the Termignoni titanium system
 (its smallest bike is the Scrambler Icon 800, 73 hp), the universal SuperTrapp
 slip-on (397 bikes from 20 to 306 hp, which no single factor fits), and three
 small-bike rows whose only bike above 50.4 hp is the 51 hp KTM 450 Rally.
+Section 20 sources two of them, the V-Strom 650 and Termignoni systems.
 
 Guard: `tests/test_full_systems.py` (tables equal the evidence file and both
 reads; no used table needs a remap; the factor is the median over nine bikes;
@@ -1362,3 +1369,86 @@ sells another part for; every source read twice; the patch is idempotent and
 fixes an unpatched copy; a fresh seed carries the rules). Data:
 `motoquant/database/seed_catalogs/named_fitment.py`,
 `scripts/patch_2026_12_15_named_fitment.py` (last in the reseed chain).
+
+## 20. Full systems on V-twins and V4s
+
+Sections 9, 16 and 17 left V-twins, V4s and boxers untested. Akrapovič's
+complete systems for those engines were searched on the same dealer reprints
+(KTM 1290 / 1390, Suzuki SV650 and V-Strom 650, Ducati, Aprilia, BMW R nineT /
+R 1250 GS / R 18, Harley-Davidson, Indian, Moto Guzzi, Yamaha XV950, Kawasaki
+Vulcan, Honda Shadow). Two print a table. The V-Strom 650's (S-S6R9-WT,
+49.6 to 53.0 kW, +6.9 %) has no remap text. The RSV4 / Tuono V4 2021 is
+measured with a mandatory remap and is already a litre-superbike table. For
+the rest Akrapovič sells slip-ons or headers only, or the pages print no
+table.
+
+**V-Strom 650.** The catalog's SC-Project system for the V-Strom 650 fits
+that bike only, and the catalog codes the bike as a parallel twin (section
+16 keeps it out of the twin class for that reason). It now takes its own
+bike's table, ×1.069, in place of an unsourced +6.5 hp (+9.3 %). On the
+catalog bike it takes 0.207 s off the quarter mile, against 0.271 s before.
+
+**Ducati.** Ducati Performance sells complete systems made by Akrapovič and
+Termignoni, and Termignoni sells its own. Their pages print the gain at
+maximum power, with the map that comes with the kit, rather than the two
+peaks. Seven such figures were read twice (the second reader had only the
+urls):
+
+| Bike | System | Printed | Gain |
+|---|---|---|---|
+| Streetfighter V4 2020-22 | Akrapovič for DP, 96481653AA | Max Power +6 % | +6.0 % |
+| Streetfighter V4 2023-24 | Akrapovič for DP, 96482251AA | Max. power +6.0 hp | +2.9 % (208 hp) |
+| Panigale V2 2020-24 (955 cc) | Akrapovič for DP, 96481722AA | Max Power +3.0 cv | +1.9 % (155 cv) |
+| Panigale V2 2025 on (890 cc) | DP, 96482461BA | MAX. POWER [HP] +5.5 | +4.6 % (120 hp) |
+| Diavel 1260 2020-22 | Termignoni for DP, 96481862AA | Max Power +10 % | +10.0 % |
+| Hypermotard 939 2016-18 | DP, 96480961A | power and torque +5 % | +5.0 % |
+| Multistrada V4 2021 on | Termignoni, D23409400IGC | Pmax +9.8 hp at 10,750 rpm | +5.8 % (170 hp) |
+| 1299 Panigale | Akrapovič for DP, 96480761B (section 4) | Max. power +3 % | +3.0 % |
+
+A figure in hp or cv is taken against the catalog bike's claimed peak. The
+two Streetfighter V4 generations count as one bike. The median over the seven
+bikes is **+4.6 %**. Leaving any one bike out gives +4.5 % to +4.8 %, and the
+percentage figures alone give +5.5 %. Not used: a Termignoni Panigale V4 page
+("in the region of 6.5 %") and a Multistrada V4 page ("an increase of 14
+horsepower"), which do not say where on the curve; Termignoni's Force system
+for the 1199 / 1299 (+4.6 hp at 10,000 rpm, no map); and "max gain" figures,
+which are the largest gain anywhere on the curve (section 4). The Streetfighter
+V4 2023 page prints its maximum-power line in hp while every other line is a
+percentage; both reads agree, so it is used as printed (without it the median
+is +5.0 %).
+
+These are maker claims, rounded, and the inclusion rule asks for two printed
+peaks. The 1299 row has used the same kind of figure since section 4. They sit
+above Akrapovič's measured litre-superbike figure with a map (+3.4 %, section
+17) and below the inline-four factor without one (+6.6 %).
+
+**Change.** The one full system that fits only Ducatis outside the classes
+above, Termignoni's titanium system (`TERM-TI-FS`, every Ducati from 800 cc,
+29 bikes), carries ×1.046 and `includes_ecu_map`, in place of a flat +10 hp
+(`seed_catalogs/full_systems.DUCATI_FULL_SYSTEMS`). It now holds the
+engine-map slot, as every kit in the table ships with its map. The flat
+figure was +4.5 % on the 221 hp Panigale V4 R but +13.7 % on the 73 hp
+Scrambler. Across the 29 bikes the median quarter-mile gain goes from 0.127 s
+to 0.090 s, and the largest from 0.445 s (Scrambler 800) to 0.158 s.
+
+**Whole build.** Cycle World's 1098S with the Ducati Corse kit (section 15)
+used this row for the Termignoni exhaust and a Power Commander for the kit's
+ECU chip. The planner now keeps the system and skips the map device, as it
+does for the Graves GSX-R1000. The catalog build makes 152.3 hp at the wheel
+against the 149.97 hp Cycle World measured (+1.6 %, was +6.8 %). Its time
+error grows from +0.267 s to +0.362 s, because the sim already runs the
+measured 1098S slow: +0.377 s at the measured 150 hp and 434 lb (section 15).
+
+**Unchanged.** The cruiser V-twin systems (S&S, Vance & Hines, Rinehart), and
+the KTM 1290 Super Adventure, Moto Guzzi V85 TT, BMW R 1200 GS and Yamaha
+VMAX systems keep their unsourced values: no table was found on those
+engines.
+
+No stock time moves. Guard: `tests/test_full_systems.py`
+(`TestDucatiAndVStrom`: the claims and the V-Strom table are the evidence
+file, each read twice with its figure and its map; the median and the
+leave-one-out range; the Ducati class is what fitment gives; the rows carry
+their gains and the Ducati row the map slot). The planner's skip is pinned in
+`tests/test_build_validation.py`. Data: `scripts/mod_evidence_2026_12.json`,
+"v_twin_full_systems"; values applied by
+`scripts/patch_2026_12_15_full_systems.py`.

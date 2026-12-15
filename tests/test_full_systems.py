@@ -55,6 +55,10 @@ from motoquant.database.parts_repo import enrich_bike_row_for_fitment
 from motoquant.database.seed_catalogs.class_gain import median_by_bike
 from motoquant.database.seed_catalogs.full_systems import (
     AKRAPOVIC_FULL_TABLES,
+    DUCATI_FULL_CLAIMS,
+    DUCATI_FULL_GAIN,
+    DUCATI_FULL_SYSTEMS,
+    DUCATI_FULL_TESTS,
     FULL_I4_GAIN,
     FULL_I4_MIN_HP,
     FULL_I4_SYSTEMS,
@@ -67,10 +71,13 @@ from motoquant.database.seed_catalogs.full_systems import (
     LITRE_SUPERBIKE_MAKER_ROWS,
     LITRE_SUPERBIKE_TABLES,
     LITRE_SUPERBIKE_TESTS,
+    SAME_BIKE_FULL_SYSTEMS,
     TWIN_TRIPLE_FULL_GAIN,
     TWIN_TRIPLE_FULL_MIN_HP,
     TWIN_TRIPLE_FULL_SYSTEMS,
     TWIN_TRIPLE_FULL_TESTS,
+    VSTROM_650_FULL_GAIN,
+    VSTROM_650_TABLE,
     apply_full_system_gain,
     is_litre_superbike,
 )
@@ -259,10 +266,15 @@ class TestClasses:
         assert twin_triple == TWIN_TRIPLE_FULL_SYSTEMS
 
     def test_rows_coded_with_the_wrong_layout_are_left_out(self, conn, bikes):
+        # out of the layout classes; the V-Strom 650 system takes its own
+        # bike's table instead (report section 20), the others keep theirs
         for pn in LAYOUT_CODED_WRONG:
             (row,) = [r for r in _rows(conn) if r["part_number"] == pn]
             assert pn not in _ALL
-            assert _HP in (_params(row)["param_deltas"] or {}), pn
+            if pn in SAME_BIKE_FULL_SYSTEMS:
+                assert _params(row)["param_multipliers"][_HP] == VSTROM_650_FULL_GAIN
+            else:
+                assert _HP in (_params(row)["param_deltas"] or {}), pn
 
 
 class TestShippedRows:
@@ -408,7 +420,13 @@ class TestPatchAndSeed:
             top = c.execute("SELECT MAX(id) FROM parts").fetchone()[0]
             res = apply_full_system_gain(c, min_id=top, dry_run=True)
             empty = {"changed": [], "unchanged": []}
-            assert res == {"i4": empty, "twin_triple": empty, "litre_superbike": empty}
+            assert res == {
+                "i4": empty,
+                "twin_triple": empty,
+                "litre_superbike": empty,
+                "ducati": empty,
+                "same_bike": empty,
+            }
         finally:
             c.close()
 
@@ -524,3 +542,92 @@ class TestLitreSuperbikes:
         (skip,) = plan.skipped
         assert skip["id"] == device["id"] and skip["reason"] == SKIP_SLOT_TAKEN
         assert "already includes an ECU map" in skip["detail"]
+
+
+@pytest.fixture(scope="module")
+def vtwin(evidence_file):
+    return evidence_file["v_twin_full_systems"]
+
+
+class TestDucatiAndVStrom:
+    """Report section 20: V-twin and V4 full systems."""
+
+    def test_ducati_claims_are_the_evidence_file(self, vtwin):
+        pages = {u["code"]: u for u in vtwin["ducati"]["used"] if "url" in u}
+        assert set(pages) == set(DUCATI_FULL_CLAIMS)
+        for code, c in DUCATI_FULL_CLAIMS.items():
+            u = pages[code]
+            for key in ("bike", "url", "printed", "map"):
+                assert u[key] == c[key], (code, key)
+            for key in ("gain_pct", "gain_hp", "catalog_hp"):
+                assert u.get(key) == c.get(key), (code, key)
+        (see,) = [u for u in vtwin["ducati"]["used"] if "see" in u]
+        assert "AK-PANIGALE-FS" in see["see"]
+
+    def test_every_claim_was_read_twice_with_its_figure_and_map(self, vtwin):
+        for u in vtwin["ducati"]["used"]:
+            if "see" in u:
+                continue
+            gain = u.get("gain_pct", u.get("gain_hp"))
+            for read in ("read_1", "read_2"):
+                assert _figure_in(gain, u[read]), (u["code"], read)
+                assert re.search(r"map", u[read], re.I), (u["code"], read)
+            assert u["read_2_by"] == "fresh agent given only the urls"
+
+    def test_ducati_gain_is_the_median_over_bikes(self, vtwin):
+        assert len(DUCATI_FULL_TESTS) == 8
+        assert len({t[1] for t in DUCATI_FULL_TESTS}) == 7
+        assert median_by_bike(DUCATI_FULL_TESTS) == DUCATI_FULL_GAIN
+        assert DUCATI_FULL_GAIN == vtwin["ducati"]["median_by_bike"] == 1.046
+        lo, hi = vtwin["ducati"]["sensitivity"]["leave_one_bike_out"]
+        bikes = {t[1] for t in DUCATI_FULL_TESTS}
+        held_out = [
+            median_by_bike([t for t in DUCATI_FULL_TESTS if t[1] != b]) for b in bikes
+        ]
+        assert (min(held_out), max(held_out)) == (lo, hi)
+
+    def test_ducati_class_is_what_fitment_gives(self, conn, bikes):
+        ducati = set()
+        for r in _rows(conn):
+            if exclusive_slot(r) not in _SLOTS or r["part_number"] in MAKER_DYNO:
+                continue
+            if _type(r) not in FULL_TYPES or r["part_number"] in _ALL:
+                continue
+            fits = [b for b in bikes if is_compatible(r, b)[0]]
+            makers = {b.get("manufacturer") for b in fits}
+            if fits and makers == {"Ducati"}:
+                ducati.add(r["part_number"])
+        assert ducati == DUCATI_FULL_SYSTEMS
+
+    def test_ducati_rows_carry_the_gain_and_the_map_slot(self, conn):
+        rows = _members(conn, DUCATI_FULL_SYSTEMS)
+        assert len(rows) == len(DUCATI_FULL_SYSTEMS) == 1
+        for row in rows:
+            p = _params(row)
+            assert p["param_multipliers"] == {
+                _HP: DUCATI_FULL_GAIN,
+                _TQ: DUCATI_FULL_GAIN,
+            }
+            assert _HP not in (p["param_deltas"] or {})
+            specs = json.loads(row["specifications"])
+            assert specs["includes_ecu_map"] is True
+            assert "Ducati Performance" in specs["power_source"]
+            assert exclusive_slot(row) == "exhaust+ecu"
+
+    def test_v_strom_system_takes_its_own_bike_table(self, conn, bikes, vtwin):
+        v = vtwin["v_strom_650"]
+        assert (v["stock_kw"], v["system_kw"]) == (
+            VSTROM_650_TABLE["stock_kw"],
+            VSTROM_650_TABLE["system_kw"],
+        )
+        assert VSTROM_650_FULL_GAIN == v["ratio"] == 1.069
+        assert [s["url"] for s in v["sources"]] == list(VSTROM_650_TABLE["urls"])
+        for s in v["sources"]:
+            for read in ("read_1", "read_2"):
+                for x in (v["stock_kw"], v["system_kw"]):
+                    assert _figure_in(x, s[read]), (s["url"], read, x)
+        for pn in SAME_BIKE_FULL_SYSTEMS:
+            (row,) = _members(conn, {pn})
+            fits = [b["model_name"] for b in bikes if is_compatible(row, b)[0]]
+            assert fits == ["V-Strom 650 (DL650) (2012-2023)"], pn
+            assert _params(row)["param_multipliers"][_HP] == VSTROM_650_FULL_GAIN
