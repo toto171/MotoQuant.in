@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.57, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_57.npz` | v2.57 training dataset (9,058 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.58, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_58.npz` | v2.58 training dataset (9,087 rows × 26 features) | 646 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,23 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.58 (December 15, 2026)
+
+Regen trigger: a new catalog bike, the Indonesian/Malaysian MT-15, on
+Yamaha's own figures (Malaysian MTN155 owner's manual and parts catalogue:
+133 kg, 14/52, 11,500 rpm red zone); its two Indonesian tests move to it
+from the Indian MT-15 (reports/entry_150_200_diagnosis_2026_12.md section 7).
+One stock config is added; the pinned references do not move. Same recipe as
+v2.57 on 538 bikes → 9,087 tasks, 9,087 valid rows; hidden 128,64, 600
+epochs, 3 restarts.
+
+| Metric (ET) | v2.57 | v2.58 |
+|---|---|---|
+| Holdout MAE | 51.2 ms (n=1,351) | 51.5 ms (n=1,355) |
+| Holdout RMSE | 82.0 ms | 81.3 ms |
+| Holdout R² | 0.9993 | 0.9993 |
+| Trap MAE | 0.87 km/h | 0.82 km/h |
 
 ## v2.57 (December 15, 2026)
 

@@ -151,8 +151,9 @@ def build_bench_map(benchmarks) -> dict:
 #: stripped) or, where a model name covers several updates, ``(manufacturer,
 #: model, year_from)`` naming one catalog entry; the three-part key wins.
 SAME_PLATFORM_FALLBACKS: dict[tuple, frozenset] = {
-    # Same R155 VVA engine + Deltabox frame as the 2019 Indonesian MT-15.
-    ("yamaha", "mt-15 v2"): frozenset({("mt-15", 2019)}),
+    # (The Indian MT-15 V2 fell back to the 2019 Indonesian MT-15 test until
+    # 2026-12-15. Both MT-15 tests now bind the Indonesian/Malaysian MT-15,
+    # its own catalog entry from 2019, so the Indian bikes are unscored.)
     # 2019 launch bike == the 2020-24 entry (BS4 -> BS6 retune, 47 hp both).
     ("royal enfield", "interceptor 650"): frozenset({("interceptor 650", 2019)}),
     # SC82 2024 update: same 217.5 PS, same chassis family.

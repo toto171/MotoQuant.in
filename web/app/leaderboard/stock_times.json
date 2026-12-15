@@ -4886,6 +4886,17 @@
    "trap_kmh": 117.4
   },
   {
+   "id": 4649,
+   "manufacturer": "Yamaha",
+   "model": "MT-15 (Indonesia) (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 155.0,
+   "et_s": 17.652,
+   "trap_kmh": 115.8
+  },
+  {
    "id": 70,
    "manufacturer": "Bajaj",
    "model": "Pulsar NS 200 (2017-2024)",

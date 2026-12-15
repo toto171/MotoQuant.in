@@ -4040,6 +4040,66 @@ YAMAHA_MT15_V2_2021 = spec_from_dict(
     source_name="spec_sheet",
 )
 
+# Yamaha MT-15 as sold in Indonesia and Malaysia (MTN155, 2019-2024): the
+# bike Otomotif and OtoRider tested. The "MT-15 V2" above is the Indian bike
+# (18.1 hp at 10,000 rpm, 14.1 Nm at 7,500 rpm, 141 kg kerb); the Indonesian
+# one is rated 14.2 kW (19.0 hp) at 10,000 rpm and 14.7 Nm at 8,500 rpm, the
+# R15 V3's figures, and is lighter.
+# Sources:
+#   power/torque: Yamaha Indonesia's launch statement as printed by detikOto
+#     (18 Jan 2019, https://oto.detik.com/motor/d-4390413/): "14,2 kW di
+#     10.000 rpm dan torsi maksimum 14,7 Nm pada 8.500 rpm"; Otomotif's
+#     launch spec of the same day (231608132) prints the same.
+#   curb weight, gearbox, tyres, wheelbase, bore x stroke: Yamaha MTN155
+#     owner's manual BHM-F8199-30, 1st edition June 2020 (Malaysia,
+#     yamaha-motor.com.my BHM1-MTN155-FULL.pdf): curb 133 kg; 2.833 (34/12),
+#     1.875 (30/16), 1.364 (30/22), 1.143 (24/21), 0.957 (22/23), 0.840
+#     (21/25); 110/70-17 and 140/70-17; 1335 mm; 58.0 x 58.7 mm. It prints
+#     no primary or secondary reduction.
+#   sprockets: Yamaha MTN155 (BHM1) Malaysia parts catalogue, 1st edition
+#     June 2020: "SPROCKET, DRIVE (14T)", "B8D-F5452-00 SPROCKET, DRIVEN
+#     (52T)". The primary is the R15 V3's 3.042 (73/24, printed in the
+#     Malaysian R15 owner's manual B2S-F8199-30); the MT-15 catalogue names
+#     the gears (3C1-E6111-00, BK6-E6150-00) without tooth counts.
+#   drag: the MT-15 V2's estimate (same bodywork).
+# Every figure read twice, the second time blind
+# (reports/entry_150_200_diagnosis_2026_12.md).
+YAMAHA_MT15_INDONESIA_2019 = spec_from_dict(
+    {
+        "manufacturer": "Yamaha",
+        "model_name": "MT-15 (Indonesia)",
+        "model_code": "MTN155",
+        "year_from": 2019,
+        "year_to": 2024,
+        "category": "naked",
+        "displacement_cc": 155,
+        "bore_mm": 58.0,
+        "stroke_mm": 58.7,
+        "compression_ratio": 11.6,
+        "cylinders": 1,
+        "peak_power_hp": 19.04,  # 14.2 kW
+        "peak_power_rpm": 10000,
+        "peak_torque_nm": 14.7,
+        "peak_torque_rpm": 8500,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "sohc",
+        "gears": 6,
+        "gear_ratios": [2.833, 1.875, 1.364, 1.143, 0.957, 0.840],
+        "primary_ratio": 3.042,
+        "front_sprocket": 14,
+        "rear_sprocket": 52,
+        "chain_pitch": "428",
+        "wet_mass_kg": 133.0,
+        "wheelbase_mm": 1335.0,
+        "front_tire_size": "110/70-17",
+        "rear_tire_size": "140/70-17",
+        "cd": 0.80,
+        "frontal_area_m2": 0.46,
+    },
+    source_name="spec_sheet",
+)
+
 YAMAHA_FZ_X_2021 = spec_from_dict(
     {
         "manufacturer": "Yamaha",
@@ -13502,6 +13562,7 @@ ALL_KNOWN_BIKES = [
     # ── Yamaha (Indian market) ───────────────────────
     YAMAHA_R15_V4_2021,
     YAMAHA_MT15_V2_2021,
+    YAMAHA_MT15_INDONESIA_2019,
     YAMAHA_FZ_X_2021,
     # ── Honda (Indian market) ────────────────────────
     HONDA_CBR250R_2011,

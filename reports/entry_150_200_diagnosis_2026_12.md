@@ -105,8 +105,136 @@ The pinned reference times are bit-identical.
 
 ## 6. Leads, in order
 
-1. An Indonesian/Malaysian MT-15 catalog row: the maker's power, its 133 kg curb weight and its sprockets. The Malaysian parts catalogue prints 14/52.
+1. ~~An Indonesian/Malaysian MT-15 catalog row: the maker's power, its 133 kg curb weight and its sprockets. The Malaysian parts catalogue prints 14/52.~~ Done, section 7.
 2. A document for the XSR155's and Indonesian R15's sprockets: an Indonesian parts catalogue or a Yamaha Indonesia spec sheet.
 3. An engine-family check in the benchmark reviewer for derived rows, so that the Pulsar NS/RS 200 rows are held against the measured NS200 test.
 4. A document for the R15 V2 gearbox.
 5. A source that states the tester's weight for GridOto's XSR155 and R15M tests.
+
+## 7. The Indonesian MT-15 (second change)
+
+Both measured MT-15 tests are of the Indonesian bike (Otomotif's 2021 test,
+17.30 s @ 114.3 km/h, and OtoRider's 2019 test, held by the outlier review),
+but the catalog had only the Indian MT-15 V1 and V2. The 2021 test was scored
+on the Indian V2: 141 kg, 18.1 hp and the Indian bike's measured wheel curve
+(16.1 whp in the sim). That was the class's largest residual, +0.996 s.
+
+The new row `MT-15 (Indonesia)` (2019-2024) takes every figure from Yamaha's
+own documents, each read twice by a reader who had not seen the catalog:
+
+| Figure | Value | Source |
+|---|---|---|
+| Power, torque | 14.2 kW (19.0 hp) @ 10,000; 14.7 Nm @ 8,500 | Yamaha Indonesia launch figures (detikOto, 18 Jan 2019; Otomotif) |
+| Curb weight | 133 kg | Malaysian MTN155 owner's manual BHM-F8199-30, June 2020 |
+| Gearbox | 2.833 / 1.875 / 1.364 / 1.143 / 0.957 / 0.840 | same manual |
+| Tyres, wheelbase, bore x stroke | 110/70-17, 140/70-17; 1,335 mm; 58.0 x 58.7 mm | same manual |
+| Red zone | 11,500 rpm ("High-r/min zone") | same manual, in `sourced_rev_limits.py` |
+| Sprockets | 14/52 (93822-14800, B8D-F5452-00) | Malaysian MTN155 parts catalogue, June 2020 |
+| Primary | 3.042 (73/24) | Malaysian R15 owner's manual B2S-F8199-30 (same engine) |
+
+Effect, first motion against the printed splits of Otomotif's 2021 test:
+
+| | 0-60 km/h | 100 m | 201 m | 402 m |
+|---|---|---|---|---|
+| Printed | 3.5 s | 6.7 s @ 82.7 | 10.6 s @ 99.6 | 17.3 s @ 114.3 |
+| Indian MT-15 V2 row | 4.6 s | 7.38 s @ 79.2 | 11.49 s @ 96.6 | 18.30 s @ 113.7 |
+| MT-15 (Indonesia) | 4.0 s | 7.07 s @ 82.0 | 11.03 s @ 100.3 | 17.60 s @ 117.7 |
+
+The new row reaches 100 m at the printed speed but 0.37 s late, and from
+there it holds pace (+0.43 s at 201 m, +0.30 s at 402 m, trap 3.4 km/h
+fast). That is the same shape as the XSR155 in section 3: the rest of the
+error is in the launch, not in power, weight or gearing.
+
+Result: MT-15 +0.996 s to +0.296 s; entry 150-200 0.381 s to 0.297 s
+(bias +0.176 to +0.091); headline 0.2226 to 0.2196 s over 286 runs
+(bias +0.0078 to +0.0049), on top of the 689 cc red zones (PR 283). No
+other class moved. The Indian V1 and V2 rows
+are now unscored; the outlier hold on OtoRider's 2019 row moved with it
+(`yamaha|mt-15 (indonesia)|2019 @ 19.60`).
+
+
+## 8. Three launch candidates, checked held out
+
+The MT-15 and the XSR155 both reach 100 m about 0.3-0.4 s late at the
+printed speed. Three physical causes were checked, held out, against the
+printed 0-60 km/h and 100 m splits of the 27 road-logger tests in
+`reports/logger_splits_2026_12.json` (each row's stated conditions, first
+motion; the MT-15 test on the new row). The baseline:
+
+| Group | Tests | 0-60 km/h | 100 m | 402 m |
+|---|---|---|---|---|
+| up to 200 cc | 13 | +0.13 s | +0.08 s | -0.15 s |
+| 200-300 cc | 8 | +0.11 s | +0.08 s | -0.05 s |
+| over 300 cc | 6 | -0.11 s | -0.13 s | -0.27 s |
+
+The high-revving 150s sit well above their group: MT-15 +0.50 / +0.37,
+R15M +0.50 / +0.33, XSR155 +0.44 / +0.29, CBR150R +0.43 / +0.24 and
+CB150R +0.44 / +0.15 (0-60 km/h / 100 m).
+
+**1. Launch rpm.** The sim launches at the catalog's peak-torque rpm (8,500
+on the MT-15 and the XSR155, 7,500 on the R15M) and holds it while the
+clutch slips, until the clutch locks at about 30 km/h, 1.4 s in. While the
+clutch slips the wheel gets the engine's torque at the held rpm, so the
+peak-torque rpm is already the quickest launch the sim can make. Launching
+higher or lower is slower:
+
+| Launch rpm | up to 200 cc: 0-60 / 100 m | 200-300 cc: 0-60 / 100 m |
+|---|---|---|
+| peak torque (now) | +0.132 / +0.077 | +0.114 / +0.078 |
+| 1.10 x peak torque | +0.137 / +0.089 | +0.120 / +0.093 |
+| peak power | +0.155 / +0.116 | +0.139 / +0.122 |
+| 0.85 x peak torque | +0.248 / +0.163 | +0.247 / +0.170 |
+
+Rejected.
+
+**2. Torque curve shape of the VVA engines.** The synthetic crank curve of
+the MT-15 and the XSR155 against the measured wheel curve the catalog
+carries for the R15 V3 (same engine), each as a share of its own peak:
+
+| rpm | 5,000 | 6,000 | 7,000 | 7,500 | 8,000 | 8,500 | 9,000 | 10,000 | 11,000 |
+|---|---|---|---|---|---|---|---|---|---|
+| synthetic (MT-15, XSR155) | 0.74 | 0.87 | 0.95 | 0.98 | 0.99 | 1.00 | 0.97 | 0.92 | 0.80 / 0.69 |
+| measured (R15 V3) | 0.84 | 0.88 | 0.98 | 1.00 | 0.99 | 0.98 | 0.95 | 0.90 | 0.63 |
+
+The synthetic curve is low only below 7,000 rpm. The sim never runs there:
+it launches at 8,500 and every shift lands between 8,100 and 9,300. Between 7,500
+and 10,000 rpm the synthetic curve is level with or above the measured
+one. Rejected.
+
+**3. Clutch slip and heat.** The importer gives every bike the K5's plate
+pack, so the MT-15's clutch can pass 374 Nm against 14.7 Nm of crank
+torque and never limits. Over the 1.4 s slip it takes about 9 kJ into
+500 J/K, about +18 K, far from the 250 °C fade. Every category profile has
+over-clutching and the launch floor switched off. Nothing here binds on a
+150. Rejected.
+
+**What the trace shows instead.** When the clutch locks, the MT-15's
+acceleration drops from 6.1 to 4.3 m/s². That is the engine's inertia
+rejoining the bike: 0.00727 kg·m² seen through the 32.0:1 first-gear
+reduction is about 76 kg on a 224 kg bike and rider. That is physics, but
+the clutch basket's share (0.00155 kg·m²) is counted at crank speed,
+although the basket turns at crank speed divided by the primary ratio
+(3.042), so it should count about a ninth as much. Referred correctly on
+every importer-built four-stroke, held out:
+
+- Logger splits: up to 200 cc 0-60 km/h +0.13 to +0.05 s, 100 m +0.08 to
+  +0.03 s; 402 m quicker by 0.08 s in every group (already quick there).
+- Full weighted sweep: entry 150-200 0.297 to 0.260 s and 200-300 0.214
+  to 0.205 s, but commuters 0.218 to 0.262 s (bias -0.18 to -0.26),
+  adventure 0.252 to 0.275 s, headline 0.2200 to 0.2221 s, bias +0.005 to
+  -0.040 s (measured on top of PR 282, before the 689 cc red zones).
+
+Not applied: commuters move the wrong way, the headline gets worse, and it
+would cover only about 0.05 s of the 0.3-0.4 s. The basket referral is a
+lead for a physics-core pass, together with the gearbox shafts, which the
+sim leaves out once the clutch locks.
+
+**What fits the shape.** The sim is late to 100 m at the printed speed,
+then gains to the finish and traps 3-7 km/h fast. A lighter tester than
+the default 75 kg makes the launch quicker, and a road posture adds drag
+later. Where Indonesian sources state the tester they have been 57-59 kg.
+With 58 kg, held out, the MT-15 goes +0.50 / +0.37 / +0.30 to +0.24 /
++0.19 / -0.08 (0-60 / 100 m / 402 m) and the XSR155 +0.44 / +0.29 / +0.07
+to +0.13 / +0.08 / -0.35. Neither the tester's weight nor the posture is
+stated for these tests, so nothing is applied: benchmarks are simulated
+only under the conditions their sources state.

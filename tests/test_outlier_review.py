@@ -88,14 +88,14 @@ def test_a_held_test_is_left_out_of_binding_and_scoring(monkeypatch):
     bm = _bench_map()
     rec = {
         "manufacturer": "Yamaha",
-        "model": "MT-15 V1",
+        "model": "MT-15 (Indonesia)",
         "year_from": 2019,
         "year_to": 2020,
     }
     monkeypatch.setattr(sweep_lib, "_HELD_ROWS", frozenset())
     free = tests_for(rec, bm)
     assert [t[0] for t in free] == [19.6]
-    rid = row_id("Yamaha", "MT-15", 2019, 19.6)
+    rid = row_id("Yamaha", "MT-15 (Indonesia)", 2019, 19.6)
     monkeypatch.setattr(sweep_lib, "_HELD_ROWS", frozenset({rid}))
     assert tests_for(rec, bm) == []
     with sweep_lib.row_holds_suspended():
@@ -107,8 +107,8 @@ def test_row_id_matches_the_conditions_row_key():
     from scripts.benchmark_conditions import row_key
 
     assert (
-        row_id("Yamaha", "MT-15", 2019, 19.6)
-        == row_key("Yamaha", "MT-15", 2019) + " @ 19.60"
+        row_id("Yamaha", "MT-15 (Indonesia)", 2019, 19.6)
+        == row_key("Yamaha", "MT-15 (Indonesia)", 2019) + " @ 19.60"
     )
     assert row_id("Honda", "CB500F", 2022, 13.8, "insella") == (
         row_key("Honda", "CB500F", 2022, "insella") + " @ 13.80"
@@ -118,6 +118,6 @@ def test_row_id_matches_the_conditions_row_key():
 def test_the_holds_file_holds_the_otorider_mt15_and_not_the_otomotif_test():
     data = json.loads(HOLDS_PATH.read_text(encoding="utf-8"))
     out = data["outliers"]
-    assert "yamaha|mt-15|2019 @ 19.60" in out
-    assert "yamaha|mt-15|2021 @ 17.30" not in out
+    assert "yamaha|mt-15 (indonesia)|2019 @ 19.60" in out
+    assert "yamaha|mt-15 (indonesia)|2021 @ 17.30" not in out
     assert data["outlier_k"] == OR.K

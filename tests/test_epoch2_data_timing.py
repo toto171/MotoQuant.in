@@ -101,7 +101,7 @@ FIRST_MOTION_ROWS = {
     ("Bajaj", "Pulsar NS200", 2012),
     ("KTM", "Duke 250", 2017),
     ("TVS", "Apache RTR 200 4V", 2016),
-    ("Yamaha", "MT-15", 2019),
+    ("Yamaha", "MT-15 (Indonesia)", 2019),
     ("Honda", "CBR250RR", 2017),
     ("Yamaha", "YZF-R25", 2015),
     ("Yamaha", "MT-25", 2015),
@@ -115,7 +115,7 @@ FIRST_MOTION_ROWS = {
     ("Honda", "CB150R StreetFire", 2021),
     ("Yamaha", "YZF-R15 V2", 2014),
     # 2026-12-15: a third MT-15 test and Indonesian 150 cc commuters.
-    ("Yamaha", "MT-15", 2021),
+    ("Yamaha", "MT-15 (Indonesia)", 2021),
     ("Yamaha", "Y15ZR", 2015),
     ("Yamaha", "Y15ZR", 2016),
     ("Suzuki", "Raider R150 Fi", 2016),
