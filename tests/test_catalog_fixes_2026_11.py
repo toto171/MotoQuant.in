@@ -47,6 +47,17 @@ def _spec(model_fragment, year=None, mfr=None):
     raise LookupError(model_fragment)
 
 
+def _zx6r_with_wrong_stroke():
+    """The 636 cc 2024 ZX-6R given the 599 cc engine's 42.5 mm stroke.
+
+    67 x 42.5 mm x 4 makes 599 cc, not 636. The catalog's entry carried an
+    inconsistent pair (74.0 x 73.2 mm, 1,259 cc) until the December 2026
+    geometry pass fixed it from documents; the bridge must still drop such a
+    pair, so the test injects one.
+    """
+    return dataclasses.replace(_spec("ZX-6R", 2024), stroke_mm=42.5)
+
+
 # ── 1. Gear table ────────────────────────────────────────────────────────────
 
 
@@ -104,7 +115,7 @@ def imported_db():
         _spec("Monkey 125"),
         _spec("R 18", mfr="BMW"),
         _spec("800X"),
-        _spec("ZX-6R", 2024),
+        _zx6r_with_wrong_stroke(),
     ]
     out = import_batch(db, specs)
     assert out["errors"] == 0
@@ -144,7 +155,7 @@ def test_headline_bore_stroke_not_k5_when_spec_has_none(imported_db):
 
 
 def test_headline_bore_stroke_nulled_when_inconsistent_with_displacement(imported_db):
-    spec = _spec("ZX-6R", 2024)
+    spec = _zx6r_with_wrong_stroke()
     assert not bore_stroke_matches_displacement(
         spec.bore_mm, spec.stroke_mm, spec.cylinders, spec.displacement_cc
     )

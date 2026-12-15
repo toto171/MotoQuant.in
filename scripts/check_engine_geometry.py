@@ -107,7 +107,9 @@ def main() -> int:
     new = [f for f in findings if f["bike"] not in KNOWN]
     for f in sorted(findings, key=lambda f: -abs(f["gap"])):
         tag = "known" if f["bike"] in KNOWN else "NEW"
-        print(f"[{tag}] {' '.join(map(str, f['bike']))}: {f['gap']:+.1%}  {f['reason']}")
+        print(
+            f"[{tag}] {' '.join(map(str, f['bike']))}: {f['gap']:+.1%}  {f['reason']}"
+        )
     stale = set(KNOWN) - {f["bike"] for f in findings}
     for bike in sorted(stale):
         print(f"STALE KNOWN entry no longer flagged: {bike}")

@@ -19,6 +19,7 @@ scripts) and fail if either side goes back to its old rule.
 
 from __future__ import annotations
 
+import dataclasses
 import importlib.util
 import shutil
 import sqlite3
@@ -60,31 +61,51 @@ def _spec(model_fragment, year=None, mfr=None):
     raise LookupError(model_fragment)
 
 
+def _zx6r_with_wrong_stroke():
+    """The 636 cc 2024 ZX-6R given the 599 cc engine's 42.5 mm stroke.
+
+    67 x 42.5 mm x 4 makes 599 cc, not 636. The catalog's entry carried an
+    inconsistent pair (74.0 x 73.2 mm, 1,259 cc) until the December 2026
+    geometry pass fixed it from documents; the bridge must still drop such a
+    pair, so the test injects one.
+    """
+    return dataclasses.replace(_spec("ZX-6R", 2024), stroke_mm=42.5)
+
+
 @pytest.fixture()
 def unsynced_db():
     """A real-schema DB whose headline columns carry the reference bike's
-    defaults, as every catalog row did before the fix."""
+    defaults, as every catalog row did before the fix. The ZX-6R's catalog
+    spec carries an inconsistent bore and stroke for the test's duration (the
+    sync script reads the catalog)."""
+    real = _spec("ZX-6R", 2024)
+    wrong = _zx6r_with_wrong_stroke()
+    idx = ALL_KNOWN_BIKES.index(real)
+    ALL_KNOWN_BIKES[idx] = wrong
     tmpdir = Path(tempfile.mkdtemp())
-    path = tmpdir / "h.db"
-    db = MotoQuantDB(str(path))
-    db.connect()
-    db.initialize()
-    specs = [_spec("800X"), _spec("Monkey 125"), _spec("ZX-6R", 2024)]
-    assert import_batch(db, specs)["errors"] == 0
-    db.conn.execute(
-        "UPDATE bike_models SET seat_height_mm = ?, bore_mm = ?, stroke_mm = ?, "
-        "compression_ratio = ?",
-        (
-            K5.chassis.seat_height_mm,
-            K5.engine.bore_mm,
-            K5.engine.stroke_mm,
-            K5.engine.compression_ratio,
-        ),
-    )
-    db.conn.commit()
-    db.close()
-    yield path, specs
-    shutil.rmtree(tmpdir, ignore_errors=True)
+    try:
+        path = tmpdir / "h.db"
+        db = MotoQuantDB(str(path))
+        db.connect()
+        db.initialize()
+        specs = [_spec("800X"), _spec("Monkey 125"), wrong]
+        assert import_batch(db, specs)["errors"] == 0
+        db.conn.execute(
+            "UPDATE bike_models SET seat_height_mm = ?, bore_mm = ?, stroke_mm = ?, "
+            "compression_ratio = ?",
+            (
+                K5.chassis.seat_height_mm,
+                K5.engine.bore_mm,
+                K5.engine.stroke_mm,
+                K5.engine.compression_ratio,
+            ),
+        )
+        db.conn.commit()
+        db.close()
+        yield path, specs
+    finally:
+        ALL_KNOWN_BIKES[idx] = real
+        shutil.rmtree(tmpdir, ignore_errors=True)
 
 
 def _rows(path):
@@ -117,7 +138,7 @@ def test_config_sync_stores_null_not_the_reference_default(unsynced_db):
     # bore x stroke that contradicts the displacement is not listed
     zx6r = _row_like(rows, "ZX-6R")
     assert zx6r["bore_mm"] is None and zx6r["stroke_mm"] is None
-    assert zx6r["displacement_cc"] == _spec("ZX-6R", 2024).displacement_cc
+    assert zx6r["displacement_cc"] == _zx6r_with_wrong_stroke().displacement_cc
     assert all(v == 0 for v in sync.apply(str(path)).values())
 
 

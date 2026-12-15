@@ -573,7 +573,10 @@ power figures are the PS-as-hp error of section 10, which the power scan
 missed because the comments did not print the maker's kW. The Yezdi Classic
 is a two-stroke single with two exhaust pipes, which is likely where the
 second cylinder came from; its rpm figures are kept, as maxabout prints two
-different ones.
+different ones. Its one named part, Jolly Moto's JM-YEZDI-250 chambers, fitted
+through an I2 rule and so lost the corrected bike; the rule now names I1, in
+the seed and in the shipped database
+(`scripts/patch_2026_12_15_engine_geometry.py`).
 
 ### Two drag areas the new platforms exposed
 

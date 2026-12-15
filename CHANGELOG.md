@@ -22,6 +22,8 @@ wheel-dyno power change re-pins them again.
   Oro (four cylinders, 205.2 hp from 153.0 kW) and Yezdi 250 Classic (one
   cylinder, 13 hp). Himalayan 450 power is Royal Enfield's 29.44 kW at
   8,000 rpm; Diavel V4 is 168 PS = 165.7 hp.
+- The Yezdi's Jolly Moto chambers (JM-YEZDI-250) fitted an I2 engine; the
+  rule now names I1 (`scripts/patch_2026_12_15_engine_geometry.py`).
 - On their real platforms the Bear 650 and CB200X had less drag area than a
   naked sibling. Bear 650 takes the Interceptor 650's values, CB200X the
   Hornet 2.0's Cd on its own area.

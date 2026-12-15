@@ -127,7 +127,8 @@ RESEED_CHAIN := reseed_configs_from_specs \
   patch_2026_12_15_batteries \
   patch_2026_12_15_nitrous_ramp \
   patch_2026_12_15_cbr250rr_split \
-  patch_2026_12_15_named_fitment
+  patch_2026_12_15_named_fitment \
+  patch_2026_12_15_engine_geometry
 
 .PHONY: reseed
 reseed: ## Rebuild the catalog's bike configs from the specs, then run every data patch in order

@@ -62,3 +62,37 @@ def test_scan_catches_wrong_figures_and_passes_rounding():
     ]
     found = {f["bike"][1] for f in mod.scan(bikes)}
     assert found == {"cylinders", "other engine"}
+
+
+def test_yezdi_chambers_fit_the_single():
+    """The Yezdi 250 Classic is a single: its named chambers fit an I1 engine.
+
+    The rule matched the I2 engine the catalog wrongly gave the bike, so the
+    corrected bike lost its only part. Seed and shipped database both carry
+    the I1 rule (scripts/patch_2026_12_15_engine_geometry.py).
+    """
+    import json
+    import shutil
+    import sqlite3
+    import tempfile
+
+    from motoquant.database.seed_catalogs import two_stroke
+
+    src = Path(two_stroke.__file__).read_text()
+    block = src[src.index('"part_number": "JM-YEZDI-250"') :]
+    block = block[: block.index('"price_inr"')]
+    assert '"engine_configs": ["I1"]' in block
+
+    with tempfile.TemporaryDirectory() as tmp:
+        db = Path(tmp) / "mq.db"
+        shutil.copy(ROOT / "motoquant.db", db)
+        conn = sqlite3.connect(db)
+        try:
+            rows = conn.execute(
+                "SELECT fitment_rules FROM parts WHERE part_number = 'JM-YEZDI-250'"
+            ).fetchall()
+        finally:
+            conn.close()
+    assert rows
+    for (rules,) in rows:
+        assert json.loads(rules)["match"]["engine_configs"] == ["I1"]
