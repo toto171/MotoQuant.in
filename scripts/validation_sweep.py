@@ -5690,6 +5690,24 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         "Sport Rider 7/05, 999 ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
         "sport rider 7/05",
     ),
+    # MotoStatz, "Honda CBR250RR top speed acceleration" (27 August 2022),
+    # of "the new 2017 CBR250RR": "the CBR2500RR [sic] ran 14.55 seconds
+    # with a good terminal speed of 92 mph" (table: "SS/QM 14.55 @ 92 mph").
+    # MotoStatz times with a Dragy (its "How We Test Motorcycles" page), so
+    # the 1 ft rollout convention applies; the page names no market,
+    # modifications, venue or rider. A second test of the 2017-2019 entry,
+    # which Otomotif's 2016 Racelogic test (14.7 s) is bound to. Read twice,
+    # the second read blind (2026-12-15).
+    # URL: https://motostatz.com/honda-cbr250rr-top-speed-acceleration/
+    (
+        "Honda",
+        "CBR250RR",
+        2017,
+        14.55,
+        148.1,
+        "MotoStatz 2017 CBR250RR GPS test (instrumented, Dragy)",
+        "motostatz",
+    ),
 ]
 
 REFERENCE_BIKES: list[tuple[str, int, callable, float, float, str]] = [
