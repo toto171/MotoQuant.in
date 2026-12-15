@@ -67,7 +67,8 @@ BIG_SLIP_ONS = {"S-K10SO17-ASZ", "S-K10SO7T-HASZ", "SM-S10SO1T"}
 
 def test_generic_full_systems_sit_inside_the_printed_range(weights):
     full = _changes(weights, "full_system")
-    for part in ("SCP-CRM-1K", "M4-GP-1K-TI", "TBR-M2-1K-FS", "YO-R77-1K-SS"):
+    # (SC-Project's generic 1000 cc row was removed: section 31)
+    for part in ("M4-GP-1K-TI", "TBR-M2-1K-FS", "YO-R77-1K-SS"):
         assert min(full) <= _mass_change(part) <= max(full), part
     for part in ("AK-600-FS-TI", "YO-R77-600-SS"):
         assert min(full) <= _mass_change(part) <= max(full), part

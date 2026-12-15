@@ -268,11 +268,14 @@ class TestShippedRows:
             # (section 27)
             # 22 after section 28 removed the H'ness CB350 row; 21 after
             # section 29 removed FMF's Benelli 502C slip-on
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 21),
+            # 20 since the KTM 390 SC1-R row was removed (section 31)
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 20),
             # 28 since section 29 removed the Toce Rocket 3 and Cobra Scout
             # slip-ons; 33 since five rows catalogued as full systems are
             # their makers' slip-ons (section 30)
-            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 33),
+            # 34 since the R1 row became SC-Project's Oval slip-on pair
+            # (section 31)
+            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 34),
         ],
     )
     def test_every_class_row_carries_its_gain(
@@ -293,8 +296,10 @@ class TestShippedRows:
         rows = _members(conn, SMALL_EXHAUSTS | LARGE_SLIP_ONS)
         with_mass = [r for r in rows if _MASS in (_params(r)["param_deltas"] or {})]
         # 36, then 34: the two removed Akrapovic rows had mass deltas (section 27);
-        # 33 after the CB350 row went too (section 28)
-        assert len(with_mass) == 33
+        # 33 after the CB350 row went too (section 28); 35 since the KTM 1290
+        # Super Adventure and Norden 901 slip-ons carry their printed weight
+        # change (section 32)
+        assert len(with_mass) == 35
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 

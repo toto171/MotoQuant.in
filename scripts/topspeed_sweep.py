@@ -138,7 +138,12 @@ BENCHMARKS: list[tuple[str, str, int, float, str]] = [
     # the 160 is likely speedo-indicated), Benda LFC 700 181.9 (existing
     # Visordown 182 measured row already covers it).
     ("Bajaj", "Dominar 250", 2021, 142, "owner video test (CarToq / Dino's Vault)"),
-    ("Suzuki", "Gixxer 250", 2020, 151, "IndianAutosBlog top-speed test"),
+    # Suzuki Gixxer 250 "151 km/h" (IndianAutosBlog, relaying a YouTuber's
+    # video, no method stated) removed 2026-12-15: it is the speedometer
+    # figure. GridOto's 31 May 2022 Gixxer SF 250 test prints both readings
+    # of the same engine and gearing, "Top speed di spidometer: 151 km/jam"
+    # and "Top speed di Racelogic: 137,6 km/jam" (GPS, on its 1 km track),
+    # with the limiter at 9,800 rpm (sourced_rev_limits.py).
     ("Hero", "Karizma R", 2010, 126, "MotorBeam test ride review"),
     ("Honda", "RC30 (VFR750R)", 1988, 249.4, "Cycle World Feb 1988 (measured)"),
     ("Honda", "CB Hornet 160R", 2018, 119, "MotorBeam (VBOX tested)"),

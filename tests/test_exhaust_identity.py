@@ -40,6 +40,9 @@ from motoquant.database.seed_catalogs.full_systems import (
     TWIN_TRIPLE_FULL_SYSTEMS,
 )
 from motoquant.database.seed_catalogs.maker_dyno import MAKER_DYNO, power_ratio
+from motoquant.database.seed_catalogs.named_fitment import NAMED_FITMENT
+from motoquant.database.seed_catalogs.printed_weights import apply_printed_weights
+from motoquant.database.seed_catalogs.value_sources import apply_unsourced_marks
 
 _REPO = Path(__file__).resolve().parent.parent
 _SHIPPED_DB = _REPO / "motoquant.db"
@@ -107,7 +110,12 @@ class TestRenamed:
         assert specs["type"] == e["type"]
         assert specs["renamed_from"] == e["was"]
         assert row["fitment_notes"] == e["notes"]
-        assert _j(row["fitment_rules"])["description"] == e["notes"]
+        description = _j(row["fitment_rules"])["description"]
+        if pn in NAMED_FITMENT:
+            # the named-fitment rule states the maker's fitment
+            assert description.startswith(NAMED_FITMENT[pn]["fits"])
+        else:
+            assert description == e["notes"]
 
     @pytest.mark.parametrize("pn", sorted(EXHAUST_IDENTITY))
     def test_fresh_seed_carries_the_same_row(self, db_path, fresh_rows, pn):
@@ -161,7 +169,7 @@ class TestRenamed:
         for pn, e in EXHAUST_IDENTITY.items():
             if pn in MAKER_DYNO:
                 assert pn not in full | SMALL_EXHAUSTS | LARGE_SLIP_ONS, pn
-            elif e["type"] == "slip_on":
+            elif e["type"].startswith("slip"):
                 assert pn not in full, pn
             else:
                 assert pn not in SMALL_EXHAUSTS | LARGE_SLIP_ONS, pn
@@ -187,9 +195,12 @@ class TestRenamed:
         assert _HP in _j(chief["specifications"])["unsourced"]
 
     def test_every_rename_was_read_twice(self):
-        ev = json.loads(_EVIDENCE.read_text())["adv_cruiser_sweep"]["renamed"]
-        section_30 = {pn for pn in EXHAUST_IDENTITY if pn != _TIGER}
-        assert set(ev) == section_30
+        # the Tiger's table is in "sourced" (section 28); sections 30 and 31
+        # keep each rename's two reads with the sweep that found it
+        data = json.loads(_EVIDENCE.read_text())
+        ev = dict(data["adv_cruiser_sweep"]["renamed"])
+        ev.update(data["sc_project_rows"]["renamed"])
+        assert set(ev) == {pn for pn in EXHAUST_IDENTITY if pn != _TIGER}
         for pn, e in ev.items():
             assert e["url"].startswith("https://"), pn
             assert e["read_1"] and e["read_2_blind"], pn
@@ -288,6 +299,12 @@ class TestPatch:
             assert res["tables_changed"] == [_TIGER]
             assert res["class_rows_changed"] == 1
             assert not res["missing"]
+            # the chain then writes printed weights (section 32), which the
+            # shipped KTM row carries
+            c = sqlite3.connect(old)
+            apply_printed_weights(c)
+            apply_unsourced_marks(c)
+            c.close()
             a, b = sqlite3.connect(db_path), sqlite3.connect(old)
             for pn in (_TIGER, _KTM):
                 ra, rb = _row(a, pn), _row(b, pn)

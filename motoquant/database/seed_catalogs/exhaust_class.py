@@ -135,15 +135,15 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 
 # Exhaust rows (exclusive slot 'exhaust', no maker table, not a two-stroke
 # expansion chamber) whose fitting bikes all lie at or under SMALL_MAX_HP.
-# AKR-SO-AEROX, AKR-RE650-SLP (section 27), AKR-CB350-FULL (section 28) and
-# FMF-502C-SLIP (section 29) left with their rows: no such product is sold.
+# AKR-SO-AEROX, AKR-RE650-SLP (section 27), AKR-CB350-FULL (section 28),
+# FMF-502C-SLIP (section 29) and SC-SC1R-KTM (section 31) left with their
+# rows: no such product is sold.
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
         "AU-250-RACE",
         "FMF-300-FULL",
         "AR-RE650-FS",
         "RB-SHORTY-IN",
-        "SC-SC1R-KTM",
         "AKR-SO-KTM390",
         "DAY-TPS-150",
         "YOSHI-TRC-ZX25R",
@@ -165,8 +165,8 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
 
 # Slip-on rows (same filter) whose fitting bikes all lie at or over LARGE_MIN_HP.
 # TOCE-ROCKET3-SLIP and COBRA-SCOUT-SLIP left with their rows (section 29).
-# The last five were catalogued as full systems; their makers sell slip-ons
-# for those bikes (section 30, exhaust_identity.py).
+# The last six were catalogued as full systems; their makers sell slip-ons
+# for those bikes (sections 30 and 31, exhaust_identity.py).
 LARGE_SLIP_ONS: frozenset[str] = frozenset(
     {
         "AK-SLIP-TI-S",
@@ -202,6 +202,7 @@ LARGE_SLIP_ONS: frozenset[str] = frozenset(
         "REM-R1200GS-FS",
         "AGO-V85TT-FS",
         "VH-REBEL1100-HO",
+        "SCP-R1-FULL",
     }
 )
 

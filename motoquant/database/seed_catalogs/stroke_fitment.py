@@ -38,7 +38,6 @@ FOUR_STROKE_ONLY: dict[str, str] = {
     "FMF-300-FULL": "full system (header and silencer) for a 300 cc four-stroke single",
     "ST-SLIP-U": "SuperTrapp universal slip-on for four-stroke road bikes",
     "RB-SHORTY-IN": "slip-on for Indian 150-250 cc four-stroke commuters",
-    "SC-SC1R-KTM": "slip-on for the KTM / Husqvarna / Bajaj 200-390 four-strokes",
     "DAY-TPS-150": "full system for SE Asian 150 cc four-strokes",
     "RD-ECU-FLASH": "flash of a fuel-injection ECU (Indian four-strokes)",
     "EJK-KIT": "piggyback that drives fuel injectors",

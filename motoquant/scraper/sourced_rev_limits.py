@@ -566,6 +566,7 @@ SOURCED_REV_LIMITS: list[dict] = [
         "url": "https://otomotifnet.gridoto.com/read/231043762/aplikasi-2-cdi-di-kawasaki-pulsar-200ns-sukses-buka-limiter-mesin",
         "quote": "Putaran mesin Kawasaki Pulsar 200NS di-limiter di sekitar 10.700 rpm.",
         "evidence": "magazine",
+        "note": "Otomotif's 14 August 2013 comparison with the Duke 200 (231043357) states the limiter at 11,000 rpm in its riding impressions, without saying how it was read; the 2015 article, written about the limiter itself, is used.",
     },
     {
         "bikes": [("BMW", "G310R", 2017), ("BMW", "G310GS", 2017)],
@@ -600,6 +601,36 @@ SOURCED_REV_LIMITS: list[dict] = [
         "url": "https://ridermagazine.com/2018/10/05/2019-royal-enfield-interceptor-650-and-continental-gt-road-test-review/",
         "quote": "Claimed output is 47 horsepower at 7,250 rpm (redline is 7,500)",
         "evidence": "magazine",
+    },
+    {
+        "bikes": [("Honda", "CB150R StreetFire (Indonesia)", 2017)],
+        "rpm": 10800,
+        "kind": "rev_limiter",
+        "source": "Otomotif (Indonesia), All New CB150R StreetFire (2021) vs MT-15 comparison, 21 May 2021, the test the catalog entry is scored on",
+        "url": "https://otomotifnet.gridoto.com/read/232703667/adu-akselerasi-dan-top-speed-all-new-cb150r-dan-mt-15-menang-mana?page=all",
+        "quote": "dan kemudian seperti hampa serta bergetar sampai limiter di 10.800 rpm.",
+        "evidence": "magazine",
+        "note": "Otomotif's 30 June 2016 dyno comparison (231127235) printed the same 10,800 rpm limiter for the 2015-generation bike.",
+    },
+    {
+        "bikes": [("Yamaha", "XSR155", 2019)],
+        "rpm": 10500,
+        "kind": "rev_limiter",
+        "source": "GridOto (Indonesia), Yamaha XSR 155 full test ride, 30 March 2020, the test the catalog entry is scored on",
+        "url": "https://www.gridoto.com/read/222076771/test-ride-lengkap-yamaha-xsr-155-buat-yang-suka-motor-retro-dengan-teknologi-modern?page=all",
+        "quote": "hingga menyentuh limiter mesin yang dipatok diangka 10.500 rpm.",
+        "evidence": "magazine",
+        "note": "Lower than the figures read on the R15 V3 and MT-15 with the same 155 cc engine (11,200 limiter, 11,500 high-rpm zone; both held): the XSR155's own figure is used for the XSR155 only.",
+    },
+    {
+        "bikes": [("Suzuki", "Gixxer SF 250", 2019), ("Suzuki", "Gixxer 250", 2019)],
+        "rpm": 9800,
+        "kind": "rev_limiter",
+        "source": "GridOto (Indonesia), Suzuki Gixxer SF 250 test, 31 May 2022, the test the Gixxer SF 250 entry is scored on",
+        "url": "https://www.gridoto.com/read/223304900/gak-kencang-tapi-bikin-betah-suzuki-gixxer-sf-250-ternyata-irit-banget-cbr250rr-kalah-jauh?page=all",
+        "quote": "Getaran baru terasa di sekitar 7.000 rpm ke atas, hingga kena limiter di 9.800 rpm.",
+        "evidence": "magazine",
+        "note": "Read on the faired SF; the naked Gixxer 250 has the same 249 cc engine and rating (26.5 PS at 9,300 rpm).",
     },
 ]
 
@@ -641,11 +672,6 @@ HELD: list[dict] = [
         "why": "Read on the 2022 Pursuit Limited; the catalog entry is the 2024 Dark Horse.",
     },
     {
-        "bike": ("Honda", "CB150R StreetFire (Indonesia)", 2017),
-        "found": "Otomotif 30 June 2016 dyno comparison (231127235): 'Limiter sama mentok di 10.800 rpm' on the 2015-generation All New CB150R",
-        "why": "The catalog entry runs 2017-2024 and is scored on Otomotif's 2021 test of the facelifted bike, whose limiter is not printed.",
-    },
-    {
         "bike": ("Yamaha", "YZF-R15 V3", 2018),
         "found": "Otomotif 14 March 2017 dyno comparison (231139701): 'Limiter ada di 11.200 rpm' on the Indonesian All New R15; Malaysian YZF155 owner's manual B2S-F8199-30 (June 2018): 'High-r/min zone: 11500 r/min and above'",
         "why": "Read on the Indonesian-market bike; the catalog entry is the Indian 2018 V3. Not applied to a sibling market without its own source.",
@@ -684,6 +710,16 @@ HELD: list[dict] = [
         "bike": ("Kawasaki", "Ninja 650", 2020),
         "found": "Rider Magazine 28 January 2017, 2017 Ninja 650 first ride: redline 9,500 rpm; Otomotif read the Z650's limiter at 10,500 rpm",
         "why": "Read on the 2017 bike, not the 2020 update the catalog entry is, and the two figures for the engine disagree (see the Z 650 row).",
+    },
+    {
+        "bike": ("Royal Enfield", "Himalayan 411", 2016),
+        "found": "Otomotif 23 October 2020 Himalayan test (232395876): 'jangan heran redline mesinnya relatif rendah, hanya 6.500 rpm'",
+        "why": "Not above the catalog's rated peak-power rpm (24.3 hp at 6,500 rpm), so it cannot be the limit; the page prints no limiter.",
+    },
+    {
+        "bike": ("KTM", "Duke 200", 2017),
+        "found": "Otomotif 14 August 2013 Pulsar 200NS vs Duke 200 comparison (231043357): 'bar takometer di panel indikator menyentuh redline 10.500 rpm'",
+        "why": "A tachometer marking read on the 2013 bike; the catalog entry runs 2017-2023, into the 2020 second generation, and no limiter is printed.",
     },
 ]
 
