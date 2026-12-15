@@ -1244,3 +1244,59 @@ the taller inch-size rears let the RD400 (190.8 km/h simulated against
 limit, which exposes the two-stroke top-end power that the top-end lane is
 removing. Sourced bikes: 338 of 536 catalog bikes; 209 of the 288 scored
 runs are on sourced gearing.
+
+### Batch 21: the Supra GTR 150 and Sonic 150R on Astra Honda's parts catalogues (15 December 2026)
+
+Honda's Motopub service hosts Astra Honda's parts catalogues for Indonesia.
+The catalogues print tooth counts on the gear, clutch and sprocket lines, so
+a gearbox can be read part by part.
+
+**Honda Supra GTR 150 (Indonesia).** Catalogue 18K56G01 (FS150FG, type 3IN,
+first issue 1 March 2016) prints:
+- clutch outer 75T and primary drive gear 23T (primary 3.261);
+- mainshaft 12T and countershaft first 37T;
+- second 17T/33T, third and fourth 20T/22T against 30T and 27T, fifth 24T/25T,
+  sixth 26T/24T;
+- drive sprocket 15T and final driven sprocket 44T;
+- tyres 90/80-17 and 120/70-17;
+- a 428, 120-link chain.
+
+The catalog row carried a placeholder cassette (2.833 ... 0.852), 15/42
+sprockets, no primary (so the band median), and the Sonic's 70/90-17 and
+80/90-17 tyres. The gearing and both tyres now follow the catalogue, with
+evidence `oem_document`. The new database patch
+`scripts/patch_2026_12_15_supra_gtr_tyres.py` re-picks the bike's OEM tyre
+fitments. The catalogue covers the 2016 launch model. Otomotif's June 2016
+test is of that bike, and the row's 2018-2024 band uses the same K56 engine.
+
+**Honda Sonic 150R (Indonesia).** Catalogue 18K56GI1 (FS150G, 20 May 2015)
+prints the same clutch, primary and gears, with two exceptions:
+- the mainshaft third-and-fourth gear has no tooth count. It is the same
+  part, 23451-K56-N00, that the Supra catalogue prints as 20T/22T, and every
+  other gear part number is shared;
+- the final drive is 15/42 on a 118-link chain.
+
+The catalog row had the placeholder cassette, 15/39 sprockets and no primary.
+
+Both catalogues were read twice, the second read blind. The ratios agree with
+Honda's Philippine CBR150R manual (batch 20) to its three printed decimals,
+so the three bikes share one gearbox. The new gearboxes move the
+singles-under-200 cc band median primary from 3.255 to 3.2604.
+
+**Result.** Both bikes get quicker against their Otomotif tests:
+- Supra GTR 150: −0.03 s to −0.09 s;
+- Sonic 150R: −0.30 s to −0.41 s.
+
+Weighted ET error goes from 0.2276 s to 0.2283 s over the same 288 runs
+(bias −0.0192 → −0.0199 s), measured on main after PR 263 and recorded as
+an allowed regression in `reports/acc_final_2026_12_15_gearing_b21.json`. The commuter class goes from
+0.258 s to 0.281 s (bias −0.251 → −0.274 s); no other class moves.
+
+Five of the eight commuter rows now run on maker gearing documents: the
+Y15ZR, Raider, Sonic, Supra and CBR150R. All five run quick, by 0.04 to
+0.70 s (mean −0.32 s). The two bikes still on placeholder gearing are the
+CB150R StreetFire (+0.02 s) and the R15 V2 (−0.28 s). The class's quick bias
+therefore is not gearing. It matches the logger-splits finding: the
+Indonesian Racelogic tests lose their time past 100 m, a drag- or
+power-at-speed gap (`reports/logger_splits_2026_12.md`). With the gearing
+now real, that gap is ready for the retune the gearing rule was waiting for.
