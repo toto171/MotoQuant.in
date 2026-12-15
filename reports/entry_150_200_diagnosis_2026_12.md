@@ -151,3 +151,89 @@ Result: MT-15 +0.996 s to +0.296 s; entry 150-200 0.381 s to 0.297 s
 are now unscored; the outlier hold on OtoRider's 2019 row moved with it
 (`yamaha|mt-15 (indonesia)|2019 @ 19.60`).
 
+
+## 8. Three launch candidates, checked held out
+
+The MT-15 and the XSR155 both reach 100 m about 0.3-0.4 s late at the
+printed speed. Three physical causes were checked, held out, against the
+printed 0-60 km/h and 100 m splits of the 27 road-logger tests in
+`reports/logger_splits_2026_12.json` (each row's stated conditions, first
+motion; the MT-15 test on the new row). The baseline:
+
+| Group | Tests | 0-60 km/h | 100 m | 402 m |
+|---|---|---|---|---|
+| up to 200 cc | 13 | +0.13 s | +0.08 s | -0.15 s |
+| 200-300 cc | 8 | +0.11 s | +0.08 s | -0.05 s |
+| over 300 cc | 6 | -0.11 s | -0.13 s | -0.27 s |
+
+The high-revving 150s sit well above their group: MT-15 +0.50 / +0.37,
+R15M +0.50 / +0.33, XSR155 +0.44 / +0.29, CBR150R +0.43 / +0.24 and
+CB150R +0.44 / +0.15 (0-60 km/h / 100 m).
+
+**1. Launch rpm.** The sim launches at the catalog's peak-torque rpm (8,500
+on the MT-15 and the XSR155, 7,500 on the R15M) and holds it while the
+clutch slips, until the clutch locks at about 30 km/h, 1.4 s in. While the
+clutch slips the wheel gets the engine's torque at the held rpm, so the
+peak-torque rpm is already the quickest launch the sim can make. Launching
+higher or lower is slower:
+
+| Launch rpm | up to 200 cc: 0-60 / 100 m | 200-300 cc: 0-60 / 100 m |
+|---|---|---|
+| peak torque (now) | +0.132 / +0.077 | +0.114 / +0.078 |
+| 1.10 x peak torque | +0.137 / +0.089 | +0.120 / +0.093 |
+| peak power | +0.155 / +0.116 | +0.139 / +0.122 |
+| 0.85 x peak torque | +0.248 / +0.163 | +0.247 / +0.170 |
+
+Rejected.
+
+**2. Torque curve shape of the VVA engines.** The synthetic crank curve of
+the MT-15 and the XSR155 against the measured wheel curve the catalog
+carries for the R15 V3 (same engine), each as a share of its own peak:
+
+| rpm | 5,000 | 6,000 | 7,000 | 7,500 | 8,000 | 8,500 | 9,000 | 10,000 | 11,000 |
+|---|---|---|---|---|---|---|---|---|---|
+| synthetic (MT-15, XSR155) | 0.74 | 0.87 | 0.95 | 0.98 | 0.99 | 1.00 | 0.97 | 0.92 | 0.80 / 0.69 |
+| measured (R15 V3) | 0.84 | 0.88 | 0.98 | 1.00 | 0.99 | 0.98 | 0.95 | 0.90 | 0.63 |
+
+The synthetic curve is low only below 7,000 rpm. The sim never runs there:
+it launches at 8,500 and every shift lands between 8,100 and 9,300. Between 7,500
+and 10,000 rpm the synthetic curve is level with or above the measured
+one. Rejected.
+
+**3. Clutch slip and heat.** The importer gives every bike the K5's plate
+pack, so the MT-15's clutch can pass 374 Nm against 14.7 Nm of crank
+torque and never limits. Over the 1.4 s slip it takes about 9 kJ into
+500 J/K, about +18 K, far from the 250 °C fade. Every category profile has
+over-clutching and the launch floor switched off. Nothing here binds on a
+150. Rejected.
+
+**What the trace shows instead.** When the clutch locks, the MT-15's
+acceleration drops from 6.1 to 4.3 m/s². That is the engine's inertia
+rejoining the bike: 0.00727 kg·m² seen through the 32.0:1 first-gear
+reduction is about 76 kg on a 224 kg bike and rider. That is physics, but
+the clutch basket's share (0.00155 kg·m²) is counted at crank speed,
+although the basket turns at crank speed divided by the primary ratio
+(3.042), so it should count about a ninth as much. Referred correctly on
+every importer-built four-stroke, held out:
+
+- Logger splits: up to 200 cc 0-60 km/h +0.13 to +0.05 s, 100 m +0.08 to
+  +0.03 s; 402 m quicker by 0.08 s in every group (already quick there).
+- Full weighted sweep: entry 150-200 0.297 to 0.260 s and 200-300 0.214
+  to 0.205 s, but commuters 0.218 to 0.262 s (bias -0.18 to -0.26),
+  adventure 0.252 to 0.275 s, headline 0.2200 to 0.2221 s, bias +0.005 to
+  -0.040 s.
+
+Not applied: commuters move the wrong way, the headline gets worse, and it
+would cover only about 0.05 s of the 0.3-0.4 s. The basket referral is a
+lead for a physics-core pass, together with the gearbox shafts, which the
+sim leaves out once the clutch locks.
+
+**What fits the shape.** The sim is late to 100 m at the printed speed,
+then gains to the finish and traps 3-7 km/h fast. A lighter tester than
+the default 75 kg makes the launch quicker, and a road posture adds drag
+later. Where Indonesian sources state the tester they have been 57-59 kg.
+With 58 kg, held out, the MT-15 goes +0.50 / +0.37 / +0.30 to +0.24 /
++0.19 / -0.08 (0-60 / 100 m / 402 m) and the XSR155 +0.44 / +0.29 / +0.07
+to +0.13 / +0.08 / -0.35. Neither the tester's weight nor the posture is
+stated for these tests, so nothing is applied: benchmarks are simulated
+only under the conditions their sources state.
