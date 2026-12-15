@@ -1119,12 +1119,12 @@
       "trap_ms": 57.789043
     },
     "CBR1000RR (2008-2012)|2008": {
-      "eighth_s": 6.701081,
-      "et_s": 10.025236,
+      "eighth_s": 6.67604,
+      "et_s": 9.994743,
       "finished": true,
       "sixty_ft_s": 1.784416,
-      "trap_kmh": 239.2653,
-      "trap_ms": 66.46259
+      "trap_kmh": 239.5155,
+      "trap_ms": 66.532071
     },
     "CBR1000RR-R Fireblade SP (2020-2023)|2020": {
       "eighth_s": 6.639467,

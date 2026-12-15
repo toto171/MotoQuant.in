@@ -25,6 +25,15 @@ wheel-dyno power change re-pins them again.
 - The parts count on the site and in the docs now says 530.
 - No stock time moves (`reports/mod_audit_2026_12.md` section 29).
 
+### Fixed — Honda CBR1000RR (2008-2012) peak torque at 8,500 rpm (2026-12-15)
+- The entry put its 112 Nm at 9,500 rpm. Honda's 95/1/EC launch figures
+  (bikesales.com.au, 2008) and the Fireblade technical page at
+  mv.helsinki.fi both print 8,500 rpm. Their Nm and power differ, so those
+  stay (`reports/platform_errors_2026_12.md` section 9). The catalog
+  simulation runs 0.03 s quicker; the benchmark rows run on measured wheel
+  power and move by about 0.002 s (headline 0.2277 s over 286 unchanged).
+  Reference times unchanged. Surrogate v2.51.
+
 ### Fixed — the Tiger 1200 Akrapovič row is the slip-on Akrapovič sells (2026-12-15)
 - The catalog's "Racing Full System Tiger 1200" names a product Akrapovič
   does not sell. The row is renamed to the Slip-On Line (Titanium)

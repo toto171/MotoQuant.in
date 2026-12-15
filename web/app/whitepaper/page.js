@@ -322,7 +322,7 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                15 December 2026 sweep (reports/acc_final_2026_12_15_commuter_limits.json): 315 benchmarks,
+                15 December 2026 sweep (reports/acc_final_2026_12_15_cbr1000rr.json): 315 benchmarks,
                 286 matches, weighted bias -0.0189 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
