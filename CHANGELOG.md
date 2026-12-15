@@ -28,6 +28,21 @@ wheel-dyno power change re-pins them again.
 - Headline 0.2336 s over 284 -> 0.2287 s over 283 (the 2019-20 MT-15 has no
   other test; recorded with ALLOW_REGRESSION); entry 150-200 0.479 s over 12
   -> 0.370 s over 11. Report `reports/acc_final_2026_12_15_outliers.json`.
+### Changed — Chains no longer raise drivetrain efficiency (2026-12-15)
+- 21 aftermarket chains multiplied the chain efficiency by 1.01-1.03, a gain
+  over the OEM sealed chain that no measured test supports (x1.03 on 0.97 is
+  a lossless chain). The multiplier is withdrawn: it leaves the row's
+  parameters and is kept in `specifications["withdrawn"]`, so
+  `withdrawn_values.restore_withdrawn(conn, ["chain_efficiency"])` puts it
+  back exactly (`seed_catalogs/withdrawn_values.py`,
+  `scripts/patch_2026_12_15_chain_efficiency.py`, also applied by the seed).
+  A chain swap no longer takes 0.08 s off a 520 bike or 0.17-0.21 s off a
+  small single. Chains keep their link counts and mass changes.
+  `tests/test_withdrawn_values.py` fails on a part that writes a chain
+  efficiency. Parts with an estimate: 329 of 516 (was 350 of 522). Stock
+  times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 12.
+
 ### Added — Every part value says whether it is sourced (2026-12-15)
 - Each parts row's `specifications` now carries `unsourced`: the paths it
   writes that are neither the product itself (a tooth count, a fitted switch,
