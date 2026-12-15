@@ -31,6 +31,17 @@ wheel-dyno power change re-pins them again.
   figure (GridOto prints the same 151 on the speedometer and 137.6 km/h on
   its GPS). Top speed over 82 rows: 9.7 km/h mean error.
 
+### Fixed — six exhausts carry the weight change their makers print (2026-12-15)
+- SC-Project and Two Brothers print the stock silencer's weight next to their
+  product's. Six rows now carry that change in place of a catalogued guess
+  or none. The two SC-Project Speed Triple 1200 slip-ons save 1.2 and
+  0.8 kg, not 4.0 and 3.0. The Brutale 1000 RR CR-T saves 3.6 kg, not 4.0.
+  The KTM 1290 Super Adventure and Norden 901 slip-ons, and the Vulcan S
+  system, save 2.8, 0.9 and 5.4 kg where they had no mass change.
+- A new source mark, `weight_source`, covers a printed mass change alone
+  (`seed_catalogs/printed_weights.py`).
+- No stock time moves (`reports/mod_audit_2026_12.md` section 32).
+
 ### Removed — three SC-Project rows with no real product; two renamed (2026-12-15)
 - Every SC-Project row was checked against SC-Project's own shop and dealer
   sites. Three name products SC-Project does not make and are removed like

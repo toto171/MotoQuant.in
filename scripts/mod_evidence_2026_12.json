@@ -4871,5 +4871,161 @@
     "leads": "Dragster 800 RR fit of M08D-LT36T not printed (no years on the page); S1 M08D-LT41TR prints 7.1 -> 1.35 kg"
    }
   }
+ },
+ "printed_weights": {
+  "_about": "Section 32 (15 Dec 2026). Exhaust rows whose maker's page prints the stock silencer's weight and its product's weight. read_1: the auditor's WebFetch; read_2_blind: a fresh reader (sonnet) given only maker, product and bike. Figures as printed (decimal commas read as points). A row takes the change only if every catalog bike it fits is one the page names.",
+  "rows": {
+   "SCP-M09-T68C": {
+    "code": "M09A-T68C",
+    "product": "CR-T M2 carbon exhaust (slip-on, racing only)",
+    "bike_line": "BRUTALE 1000 RR - Serie Oro (2019 - 2024)",
+    "url": "https://shop.sc-project.com/en/brands/mv-agusta/brutale-1000-rr-serie-oro-2019-2023/m09a-t68c-cr-t-m2-carbon-exhaust",
+    "printed": "-3,6 Kg (Stock 4,5 Kg / SC 0,9 Kg)",
+    "read_1": {
+     "stock": 4.5,
+     "product": 0.9,
+     "change": -3.6,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 4.5,
+     "product": 0.9,
+     "change": -3.6,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "Brutale 1000 RR (2019-2024)",
+     "Brutale 1000 RR Assen (2024-2025)"
+    ],
+    "mass_was": -4.0
+   },
+   "SCP-T25-D38": {
+    "code": "T25A-D38TR",
+    "product": "Twin CR-T titanium exhaust (slip-on, Euro 5 street legal)",
+    "bike_line": "SPEED TRIPLE 1200 RS (2021 - 2025) - RR - Euro 5",
+    "url": "https://shop.sc-project.com/en/brands/triumph/speed-triple-1200-rs-2021-2023-2025-rr/t25a-d38tr-twin-cr-t-titanium-exhaust",
+    "printed": "-1,2 Kg (Stock 2,9 Kg / SC 1,7 Kg)",
+    "read_1": {
+     "stock": 2.9,
+     "product": 1.7,
+     "change": -1.2,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 2.9,
+     "product": 1.7,
+     "change": -1.2,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "Speed Triple 1200 RS (2021-2024)",
+     "Speed Triple 1200 RR (2022-2026)"
+    ],
+    "mass_was": -4.0,
+    "note": "the carbon-cap twin T25A-D38CR prints the same weights; the row is catalogued as a race can, but the page says Euro 5 street legal"
+   },
+   "SCP-T25A-102C": {
+    "code": "T25A-102C",
+    "product": "SC1-R GT carbon fibre exhaust (slip-on, Euro 5)",
+    "bike_line": "SPEED TRIPLE 1200 RS (2021 - 2025) - RR - Euro 5",
+    "url": "https://shop.sc-project.com/en/brands/triumph/speed-triple-1200-rs-2021-2023-2024-rr/t25a-102c-sc1-r-gt-carbon-exhaust",
+    "printed": "-0,8 Kg (Stock 2,9 Kg / SC 2,1 Kg)",
+    "read_1": {
+     "stock": 2.9,
+     "product": 2.1,
+     "change": -0.8,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 2.9,
+     "product": 2.1,
+     "change": -0.8,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "Speed Triple 1200 RS (2021-2024)",
+     "Speed Triple 1200 RR (2022-2026)"
+    ],
+    "mass_was": -3.0
+   },
+   "SCP-CRT-1290SAR-FS": {
+    "code": "KTM18A-88T",
+    "product": "Adventure titanium exhaust (slip-on)",
+    "bike_line": "1290 SUPER ADVENTURE - S - R (2021 - 2024)",
+    "url": "https://shop.sc-project.com/en/brands/ktm/1290-super-adventure-s-r-2021-2023-2024/ktm18a-88t-adventure-titanium-exhaust",
+    "printed": "-2,8 Kg (STOCK 6,6 Kg / SC 3,8 Kg)",
+    "read_1": {
+     "stock": 6.6,
+     "product": 3.8,
+     "change": -2.8,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 6.6,
+     "product": 3.8,
+     "change": -2.8,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "1290 Super Adventure R (2021-2026)"
+    ],
+    "mass_was": null,
+    "note": "read twice in section 30 (adv_cruiser_sweep.renamed) and a third time blind for this section"
+   },
+   "SCP-CRM-NORDEN-FS": {
+    "code": "HU08A-100T",
+    "product": "Rally Raid titanium exhaust (slip-on, Euro 5)",
+    "bike_line": "NORDEN 901 (2022 - 2023)",
+    "url": "https://shop.sc-project.com/en/brands/husqvarna/norden-901/hu08a-100t-rally-raid-titanium-exhaust",
+    "printed": "-0,9 Kg (Stock 3,6 Kg / SC 2,7 Kg)",
+    "read_1": {
+     "stock": 3.6,
+     "product": 2.7,
+     "change": -0.9,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 3.6,
+     "product": 2.7,
+     "change": -0.9,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "Norden 901 (2022-2026)",
+     "Norden 901 Expedition (2025)"
+    ],
+    "mass_was": null,
+    "note": "the older shop page (section 30's url) prints only '-0,9 Kg if compared to the OEM exhaust'; the row's weight_kg 3.9 was not the printed 2.7"
+   },
+   "TBR-VULCAN-S-M2": {
+    "code": "005-4200199",
+    "product": "Comp-S 2-into-1 stainless full system",
+    "bike_line": "Kawasaki Vulcan-S (2015+)",
+    "url": "https://www.twobros.com/sku/005-4200199/exhaust/KAW-VULCANS-COMP-FS_15.html",
+    "url_2": "https://www.twobros.com/products/kawasaki-vulcan-s-2015-2016-comp-stainless-full-system-part-number-005-4200199",
+    "printed": "Weight: stock 22 lbs, TBR 10 lbs, difference -12 lbs",
+    "read_1": {
+     "stock": 22,
+     "product": 10,
+     "change": -12,
+     "unit": "lb"
+    },
+    "read_2_blind": {
+     "stock": 22,
+     "product": 10,
+     "change": -12,
+     "unit": "lb"
+    },
+    "fitted_bikes": [
+     "Vulcan S (2015-2026)"
+    ],
+    "mass_was": null,
+    "note": "power table on the same page (56.24 -> 62.48 hp) stays unused: tune unstated"
+   }
+  },
+  "not_applied": {
+   "SCP-SC1R-MV-B3": "M08B-91C SC1-R carbon, 'F3 800 (2017 - 2024) - EAS ABS - RC', '-3,1 Kg (Stock 7,1 Kg / SC 4 Kg)' (both reads). The row also fits the Brutale 800 Dragster, the Dragster 800 RR and the F3 RR, which the page does not name (SC-Project sells other codes for the Dragster), so the row keeps its -2.5 kg, marked unsourced. Lead: narrow the fit (named_fitment).",
+   "M08D-LT41TR": "S1 titanium for the Dragster 800, 'stock 7.1 kg, SC 1.35 kg' (second reader only); no catalog row is this product."
+  }
  }
 }

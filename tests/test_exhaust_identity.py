@@ -41,6 +41,8 @@ from motoquant.database.seed_catalogs.full_systems import (
 )
 from motoquant.database.seed_catalogs.maker_dyno import MAKER_DYNO, power_ratio
 from motoquant.database.seed_catalogs.named_fitment import NAMED_FITMENT
+from motoquant.database.seed_catalogs.printed_weights import apply_printed_weights
+from motoquant.database.seed_catalogs.value_sources import apply_unsourced_marks
 
 _REPO = Path(__file__).resolve().parent.parent
 _SHIPPED_DB = _REPO / "motoquant.db"
@@ -297,6 +299,12 @@ class TestPatch:
             assert res["tables_changed"] == [_TIGER]
             assert res["class_rows_changed"] == 1
             assert not res["missing"]
+            # the chain then writes printed weights (section 32), which the
+            # shipped KTM row carries
+            c = sqlite3.connect(old)
+            apply_printed_weights(c)
+            apply_unsourced_marks(c)
+            c.close()
             a, b = sqlite3.connect(db_path), sqlite3.connect(old)
             for pn in (_TIGER, _KTM):
                 ra, rb = _row(a, pn), _row(b, pn)

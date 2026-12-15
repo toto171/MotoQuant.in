@@ -9157,6 +9157,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.map_devices import apply_map_device_gain
     from .seed_catalogs.named_fitment import apply_named_fitment
     from .seed_catalogs.premium_universal import seed_premium_universal
+    from .seed_catalogs.printed_weights import apply_printed_weights
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
     from .seed_catalogs.value_sources import apply_unsourced_marks
@@ -9247,6 +9248,10 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # (seed_catalogs/chamber_bound.py;
     # scripts/patch_2026_12_15_chamber_bound.py for existing rows).
     apply_chamber_bound(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Exhausts whose maker prints the stock and product weights carry that
+    # weight change (seed_catalogs/printed_weights.py;
+    # scripts/patch_2026_12_15_printed_weights.py for existing rows).
+    apply_printed_weights(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Last over the parts: every row lists, in specifications["unsourced"],
     # the values it writes that are neither the product itself nor covered by
     # a source mark (seed_catalogs/value_sources.py;
