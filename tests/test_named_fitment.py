@@ -1,7 +1,7 @@
 """
 tests/test_named_fitment.py
 ===========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, section 19): rows
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 19 and 22): rows
 named for one bike fit the bikes they are named for and the bikes the maker's
 list for that product names, not every model of the same maker and engine
 size.
@@ -66,9 +66,28 @@ DROPPED = {
         "Scram 440 (2025-2026)",
         "Scram 450 (2024-2026)",
     },
+    "BMC-RFD180-GSXR": {
+        "Hayabusa GSX1300R Gen1",
+        "Hayabusa (2021-2024)",
+        "B-King (2008-2012)",
+        "Hayabusa 25th Anniversary (2024)",
+    },
+    "PCV-RE650": {
+        "Shotgun 650 (2024-2026)",
+        "Bear 650 (2024-2025)",
+        "Classic 650 (2025-2026)",
+        "Super Meteor 650 (2023-2026)",
+    },
+    "KAN-RE650-RF": {
+        "Shotgun 650 (2024-2026)",
+        "Classic 650 (2025-2026)",
+        "Super Meteor 650 (2023-2026)",
+    },
 }
 OTHER_PART_FROM_MAKER = {
     ("DNA-M1KRR-AF", "M 1000 RR (2025)"),
+    # BMC sells FM01131RACE for the 2021-on Hayabusa (section 22)
+    ("BMC-RFD180-GSXR", "Hayabusa (2021-2024)"),
 }
 
 
@@ -124,6 +143,11 @@ def shipped(db_path):
     finally:
         c.close()
     return rows, bikes
+
+
+@pytest.fixture(scope="module")
+def sec():
+    return json.loads(_EVIDENCE.read_text())["generic_litre_full_systems"]
 
 
 class TestEvidence:
@@ -185,7 +209,9 @@ class TestShippedRows:
 
     def test_a_dropped_named_bike_has_its_own_part(self, shipped):
         # a row keeps the bikes its name names; the M 1000 RR filter loses
-        # only the 2025 update, which DNA lists under another filter
+        # only the 2025 update, which DNA lists under another filter, and the
+        # Hayabusa filter loses the 2021-on Hayabusa, which BMC lists under
+        # another filter
         rows, _ = shipped
         for pn, dropped in DROPPED.items():
             row_name = rows[pn]["model_name"].replace(" ", "").lower()
@@ -193,6 +219,63 @@ class TestShippedRows:
                 name = bike.split(" (")[0].replace(" ", "").lower()
                 named = name in row_name
                 assert named == ((pn, bike) in OTHER_PART_FROM_MAKER), (pn, bike)
+
+
+class TestGenericLitreSystems:
+    """Section 22: the generic 1000 cc full systems on the H2 family and the
+    Ninja 1000s. The fit stays and the litre factor stays unsourced there;
+    the one usable table (an H2 SX slip-on) checks the big slip-on class."""
+
+    def test_every_source_was_read_twice(self, sec):
+        assert len(sec["sources"]) == 6
+        for s in sec["sources"]:
+            assert s["read_1"] and s["read_2"] and s["read_2_by"], s["url"]
+            assert s["why"], s["url"]
+
+    def test_ratios_are_the_printed_figures(self, sec):
+        for s in sec["sources"]:
+            if "stock_kw" in s:
+                assert s["ratio"] == pytest.approx(
+                    s["product_kw"] / s["stock_kw"], abs=6e-4
+                ), s["url"]
+                assert str(s["stock_kw"]) in s["read_1"], s["url"]
+                assert str(s["stock_kw"]) in s["read_2"], s["url"]
+            if "stock_hp" in s:
+                assert s["ratio"] == pytest.approx(
+                    s["product_hp"] / s["stock_hp"], abs=6e-4
+                ), s["url"]
+
+    def test_only_the_slip_on_table_is_usable(self, sec):
+        usable = [s for s in sec["sources"] if s["usable"]]
+        assert [s["kind"] for s in usable] == ["slip_on"]
+        from motoquant.database.seed_catalogs.exhaust_class import (
+            LARGE_SLIP_ON_GAIN,
+        )
+
+        assert usable[0]["ratio"] == pytest.approx(LARGE_SLIP_ON_GAIN, abs=0.001)
+        assert sec["corroboration"]["ratio"] == usable[0]["ratio"]
+
+    def test_full_system_figures_fail_the_inclusion_rule(self, sec):
+        # gain-only lines, a header with the remap recommended, and a run
+        # with the insert out: none may feed the litre factor
+        for s in sec["sources"]:
+            if s["kind"] != "slip_on":
+                assert not s["usable"], s["url"]
+
+    def test_the_generic_rows_still_reach_these_bikes(self, shipped, sec):
+        from motoquant.database.seed_catalogs.full_systems import (
+            LITRE_SUPERBIKE_FULL_GAIN,
+        )
+
+        rows, bikes = shipped
+        by_name = {b["model_name"]: b for b in bikes}
+        for pn in sec["rows"]:
+            mult = _j(rows[pn]["param_multipliers"])
+            assert mult["engine.peak_power_hp"] == pytest.approx(
+                LITRE_SUPERBIKE_FULL_GAIN, abs=5e-4
+            ), pn
+            for bike in sec["bikes_in_question"]:
+                assert is_compatible(rows[pn], by_name[bike])[0], (pn, bike)
 
 
 class TestPatchAndSeed:

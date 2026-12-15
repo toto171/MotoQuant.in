@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — three more bike-named parts fit only the bikes their makers list (2026-12-15)
+- BMC's Hayabusa race filter now fits the 2008-2020 Hayabusa only (BMC sells
+  other filters for the first and third generations and the B-King). The
+  Power Commander for the Interceptor 650 fits the Interceptor and
+  Continental GT 650, and the K&N filter fits those two and the Bear 650.
+  They no longer reach the Shotgun, Classic or Super Meteor 650. Each maker
+  list was read twice.
+- The generic 1000 cc full systems keep their fit on the supercharged H2s
+  and the Ninja 1000s, because Akrapovič sells full systems for both. None
+  of Akrapovič's printed figures for those bikes can test the litre factor,
+  so it stays unsourced there; an H2 SX slip-on table agrees with the big
+  slip-on class (1.0067 against 1.007). No stock time moves
+  (`reports/mod_audit_2026_12.md` section 22).
+
 ### Added — Exhaust weights, SuperTrapp and two-stroke pipes checked against printed figures (2026-12-15)
 - Akrapovič's printed stock and system weights for 23 bikes, each read twice.
   The catalog's generic exhaust weight savings sit inside the printed ranges,
