@@ -11,6 +11,15 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Docs — an ET-versus-trap reviewer cannot separate the quick sessions (2026-12-15)
+- `reports/quick_classes_split_2026_12.md` section 6 tests a reviewer that
+  would hold rows slow for their trap speed. Tests at the same trap scatter
+  by 0.166 s. Sport Rider 2015-16 and Cycle World 2017-22 stand out as
+  groups (median +0.42 s and +0.27 s), but not row by row: a cut that
+  flags half their rows flags Dragy runs at the same rate. Only Sport
+  Rider's 9/15 issue stands out as a whole session. No reviewer was built
+  and nothing is held.
+
 ### Docs — the two quick magazine sessions checked; VMAX 1700 drag area labelled unverified (2026-12-15)
 - `reports/quick_classes_split_2026_12.md` section 6 checks the two sets of
   magazine tests that make litre sport bikes look quick: Cycle World
