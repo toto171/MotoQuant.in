@@ -10,6 +10,17 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Yamaha's 890 cc triple revs to its owner's-manual red zone (2026-12-15)
+- The importer gave every 890 cc CP3 bike 11,000 rpm (1.10 x the rated
+  10,000). Yamaha's owner's manuals start the red zone at 10,600 rpm on the
+  MT-09 (2021), XSR900 (2022) and Tracer 9 GT (2021), and at 10,500 on the
+  XSR900 GP (2024). They are in `sourced_rev_limits.py`, each read twice.
+  The MT-09 SP, MT-09 Y-AMT and YZF-R9 are held: no manual of their own
+  could be read (`reports/rev_limits_2026_12.md`, "Yamaha's 890 cc triple").
+- The four bikes run about 0.02 s slower. Headline 0.2244 -> 0.2243 s over
+  286 (bias +0.0064 -> +0.0066 s); touring 0.1733 -> 0.1694 s. Reference
+  times unchanged. Surrogate v2.53.
+
 ### Fixed — rev limits of singles and twins under 700 cc (2026-12-15)
 - Without a sourced limit the importer put a four-stroke single's or twin's
   rev limit at x1.30 its rated peak-power rpm (x1.32 from 500 cc). The
