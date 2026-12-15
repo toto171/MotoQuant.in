@@ -145,12 +145,15 @@ def _cfg(key: str, round2_data: bool = False):
         # gearing (December 2026) overrides it for some of these bikes, so
         # the pinned runs build them without it, and without the band-median
         # primary and the 1.05 small-cc claim rungs that replaced the Tier-2
-        # primary and the 1.13 / 1.10 rungs (2026-12-10).
+        # primary and the 1.13 / 1.10 rungs (2026-12-10). The derived rev
+        # limit of singles and twins under 500 cc was 1.30 x peak-power rpm
+        # until it was calibrated on sourced limits (1.15, 2026-12-15).
         import motoquant.defaults as _defaults
 
         with (
             mock.patch.object(importer, "sourced_gearing_for", lambda *a: None),
             mock.patch.object(importer, "band_primary", lambda spec: None),
+            mock.patch.object(importer, "SMALL_4T_REDLINE_FACTOR", 1.30),
             mock.patch.object(_defaults, "_CLAIM_LADDER_LT22", 1.13),
             mock.patch.object(_defaults, "_CLAIM_LADDER_LT30", 1.10),
         ):
