@@ -10,6 +10,14 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Honda CBR1000RR (2008-2012) peak torque at 8,500 rpm (2026-12-15)
+- The entry put its 112 Nm at 9,500 rpm. Honda's 95/1/EC launch figures
+  (bikesales.com.au, 2008) and the Fireblade technical page at
+  mv.helsinki.fi both print 8,500 rpm. Their Nm and power differ, so those
+  stay (`reports/platform_errors_2026_12.md` section 9). The catalog
+  simulation runs 0.03 s quicker; the benchmark rows run on measured wheel
+  power and do not move. Reference times unchanged. Surrogate v2.50.
+
 ### Fixed — the MWR KTM 390 filter fits the KTM 390s and Husqvarna 401s (2026-12-15)
 - The row named "KTM 390 / Husqvarna 401" fitted singles of 375-410 cc, so it
   missed every 373 cc KTM 390 and both 401s and reached only the 2024 Duke.

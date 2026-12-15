@@ -2511,7 +2511,14 @@ HONDA_CBR1000RR_2008 = spec_from_dict(
         "peak_power_hp": 178.0,
         "peak_power_rpm": 12000,
         "peak_torque_nm": 112.0,
-        "peak_torque_rpm": 9500,
+        # Peak torque at 8,500 rpm, not 9,500: Honda's 95/1/EC figures as
+        # bikesales.com.au printed them at the 2008 launch ("113.8Nm /
+        # 8,500min-1") and the Fireblade technical page at
+        # mv.helsinki.fi/home/jalaaman/bladetech.html ("112.0 Nm @ 8,500 rpm").
+        # The two reads differ on the Nm and the power (130.7 kW in the launch
+        # figures, 178 hp / 133 kW on the technical page and in this entry),
+        # so those stay as they were.
+        "peak_torque_rpm": 8500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
