@@ -20,6 +20,16 @@
    "id": "market: yamaha|yzf-r15m|2022 @ 17.90 on Yamaha|YZF-R15M|2021-2024",
    "message": "test from ID, catalog row named for IN",
    "why": "The test bike's own dyno run (Sportisi, 15.67 hp at the wheel) is a row condition in scripts/benchmark_conditions.json, so the Indonesian and Indian ratings do not enter. The Indonesian R15M's gearing and kerb weight are not documented yet (lead in reports/market_mismatch_2026_12.md)."
+  },
+  {
+   "id": "year: aprilia|tuono v4 1100|2021 @ 10.30 on Aprilia|Tuono V4 1100|2021-2024",
+   "message": "the source names 2016; the row covers 2021-2024",
+   "why": "Sport Rider's 2016 Tuono V4 1100 Factory: the same 1077 cc V4 rated 175 hp as the 2021-2024 entry (the 2021 update changed electronics, aero and brakes, not the engine). The row's year 2021 is a year hint that binds it in range; it meets the SAME_PLATFORM_FALLBACKS standard (same engine within 5 %, same frame)."
+  },
+  {
+   "id": "year: suzuki|gsx-s1000|2022 @ 10.64 on Suzuki|GSX-S1000|2021-2024",
+   "message": "the source names 2016; the row covers 2021-2024",
+   "why": "Sport Rider's 1/16 GSX-S1000F: the 2016 bike, faired, rated 145 PS against the 2021-2024 naked's Euro 5 152 PS (+4.8 %) on the same frame. Within the same-platform standard (5 %), at its edge; the corpus has no test of the 2021+ bike. The row's year 2022 is a year hint."
   }
  ]
 }

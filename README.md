@@ -38,7 +38,7 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 315 published tests (magazine road tests,
+The simulator is checked against 311 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
 standing 400 m, scored over 400 m), matched to 288 catalog bikes. Weighted by
 how trustworthy each source is, the simulated time is off by **0.22 s** on

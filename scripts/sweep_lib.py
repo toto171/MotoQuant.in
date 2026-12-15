@@ -208,6 +208,14 @@ NOT_SAME_MACHINE: dict[tuple, frozenset] = {
     # against the Tenere 700's 205 kg (the catalog's figures). inSella
     # tested the Tenere 700.
     ("yamaha", "tenere 700 world raid"): frozenset({"tenere 700"}),
+    # Another engine or tune than the base model's tests (the 2026-12-15
+    # platform check, scripts/check_benchmark_market.py): the Multistrada
+    # V4 RS has the 1103 cc engine against the V4's 1158 cc, the Tuono 660
+    # Factory is rated 100 hp against 95, the catalog RC 390 Gen 3 46 hp
+    # against the 2022 RC 390's 43.5.
+    ("ducati", "multistrada v4 rs"): frozenset({"multistrada v4"}),
+    ("aprilia", "tuono 660 factory"): frozenset({"tuono 660"}),
+    ("ktm", "rc 390 gen 3"): frozenset({"rc 390"}),
 }
 
 

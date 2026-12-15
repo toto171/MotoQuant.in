@@ -1591,7 +1591,7 @@
   }
  ],
  "not_found": {
-  "about": "Rows naming Cycle World whose test was not found in the print archive, on cycleworld.com (story pages there do not load for a fetch; web.archive.org and archive.ph are blocked from this workspace), in Cycle World's Ten Best features or in syndicated copies (December 2026). 'source_before' is the row's label before then; 'source' is the label now. Each untraced row is labelled 'unverified', which scripts/sweep_lib.source_quality weighs 0.5, below a measured row, and the benchmark reviewer may hold (scripts/benchmark_review.py). Their figures are kept as they were. The F3 RR row is a platform substitution and keeps its own label (weight 0.5). Z H2 2020 and CBR1000RR-R 2020 both carry 9.95 s @ 240 km/h, the same figure the 2017 GSX-R1000 row carried before print showed 10.44 s @ 144.13 mph: a templated figure, not three tests.",
+  "about": "Rows naming Cycle World whose test was not found in the print archive, on cycleworld.com (story pages there do not load for a fetch; web.archive.org and archive.ph are blocked from this workspace), in Cycle World's Ten Best features or in syndicated copies (December 2026). 'source_before' is the row's label before then; 'source' is the label now. Each untraced row is labelled 'unverified', which scripts/sweep_lib.source_quality weighs 0.5, below a measured row, and the benchmark reviewer may hold (scripts/benchmark_review.py). Their figures are kept as they were. The F3 RR row is a platform substitution whose 10.5 s is FastestLaps' quote of the F3 800 (Sport Rider prints 10.62 s); since December 2026 its label says so and calls it unverified (weight 0.5, reports/platform_rows_2026_12.md). Z H2 2020 and CBR1000RR-R 2020 both carry 9.95 s @ 240 km/h, the same figure the 2017 GSX-R1000 row carried before print showed 10.44 s @ 144.13 mph: a templated figure, not three tests.",
   "rows": [
    {
     "manufacturer": "Kawasaki",
@@ -1660,7 +1660,7 @@
     "manufacturer": "MV Agusta",
     "model": "F3 RR",
     "year": 2024,
-    "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)",
+    "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp); unverified: FastestLaps' quote, not in Cycle World's performance table",
     "source_before": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)"
    }
   ]

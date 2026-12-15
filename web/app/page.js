@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "540 bikes" / "509 parts" / "254 tires" /
- * "20 venues" / "315 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "311 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -59,16 +59,16 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_cw_dyno_power.json).
+// (reports/acc_final_2026_12_15_platform_rows.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.1125, mae: 0.228, n: 24 },
-  { name: 'Sport bikes, 600–1000 cc', bias: -0.001, mae: 0.1745, n: 81 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0287, mae: 0.1675, n: 50 },
-  { name: 'All bikes, weighted overall', bias: -0.0391, mae: 0.2193, n: 286 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.0009, mae: 0.1752, n: 81 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0303, mae: 0.1701, n: 48 },
+  { name: 'All bikes, weighted overall', bias: -0.0399, mae: 0.2193, n: 282 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -84,7 +84,7 @@ const TOP10 = [
   { rank: 7,  name: 'Kawasaki Ninja 650',        year: 2020, cc: '649 cc',  target:  12.30, sim: 12.3051, delta:  0.005, source: 'MotoStatz 2020' },
   { rank: 8,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target:   9.91, sim:  9.9042, delta: -0.006, source: 'Motorcycle Consumer News 2012' },
   { rank: 9,  name: 'Honda XL750 Transalp',      year: 2023, cc: '755 cc',  target:  11.90, sim: 11.8941, delta: -0.006, source: 'inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 model)' },
-  { rank: 10, name: 'Aprilia Tuono 660 Factory', year: 2022, cc: '659 cc',  target:  11.33, sim: 11.3239, delta: -0.006, source: 'MotoStatz (Dragy, Tuono 660 platform, 120 mph trap)' },
+  { rank: 10, name: 'Indian Scout',              year: 2015, cc: '1133 cc', target:  11.93, sim: 11.9229, delta: -0.007, source: 'Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -99,8 +99,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '94',      label: 'within 0.10 s' },
-  { num: '156',     label: 'within 0.20 s' },
+  { num: '92',      label: 'within 0.10 s' },
+  { num: '154',     label: 'within 0.20 s' },
   { num: '±0.003 s', label: 'average error, 10 best' },
 ];
 
@@ -204,7 +204,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 315 published tests.
+                Checked against 311 published tests.
               </p>
             </div>
 

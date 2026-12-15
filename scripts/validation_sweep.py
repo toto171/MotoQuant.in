@@ -2951,39 +2951,25 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         240,
         "MotoStatz (Dragy, Streetfighter V4 1103 platform, 149 mph trap)",
     ),
-    # Aprilia Tuono 660 Factory (659cc parallel-twin naked, 2022-2026) —
-    # MotoStatz Dragy on the Tuono 660 platform: 11.33s @ 120 mph (193 km/h).
-    # The Factory is the up-spec Tuono 660 (same 100 hp 660 twin, Ohlins +
-    # slightly less weight). Sibling RS 660 (11.24) already in list.
-    # URL: https://motostatz.com/aprilia-tuono-660-top-speed-acceleration/
-    (
-        "Aprilia",
-        "Tuono 660 Factory",
-        2022,
-        11.33,
-        193,
-        "MotoStatz (Dragy, Tuono 660 platform, 120 mph trap)",
-    ),
+    # 2026-12-15 platform check (scripts/check_benchmark_market.py, rule
+    # 'platform'): the Tuono 660 Factory row (the Tuono 660's MotoStatz
+    # 11.33 s; the Factory is rated 100 hp against 95, +5.3 %, with its own
+    # sprocket) is removed: the test timed another tune.
     # KTM RC 390 (373cc single sport, 2022-2024) — MotoStatz Dragy: 13.16s @
     # 99 mph (159 km/h). The faired RC sibling of the Duke 390; same 373cc
     # engine. (The existing "RC 390 2017" row binds the older catalog spec;
     # this is the 2022-2024 catalog entry.)
     # URL: https://motostatz.com/ktm-rc-390-top-speed-and-acceleration/
     ("KTM", "RC 390", 2022, 13.16, 159, "MotoStatz (Dragy, RC 390 373cc, 99 mph trap)"),
-    # KTM RC 390 Gen 3 (399cc single sport, 2024-2026) — same MotoStatz RC 390
-    # Dragy figure; the Gen-3 399cc engine (the 390 Duke Gen 3 ran 13.30 on
-    # MotoStatz) lands the RC at ~13.1-13.3s with its fairing aero edge.
-    (
-        "KTM",
-        "RC 390 Gen 3",
-        2024,
-        13.16,
-        159,
-        "MotoStatz (Dragy, RC 390 platform; Gen3 399cc engine)",
-    ),
+    # 2026-12-15 platform check: the RC 390 Gen 3 row (the 2022 RC 390's
+    # MotoStatz 13.16 s; the catalog Gen 3 is rated 46 hp against 43.5,
+    # +5.7 %) is removed: the test timed another tune.
     # Triumph Street Triple 765 R (765cc triple naked, 2023-2026) — MotoStatz
     # Dragy on the 765 RS platform (10.79 @ 132, already in list); the R is
     # ~10 hp down on the RS so ~10.9s. Same engine/chassis.
+    # 2026-12-15 platform check: 10.90 is the RS's 10.79 moved by hand, not
+    # a time anyone measured, so the row is labelled as the estimate it is
+    # (derived tier).
     # URL: https://motostatz.com/triumph-street-triple-rs-top-speed-acceleration/
     (
         "Triumph",
@@ -2991,7 +2977,7 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         2023,
         10.90,
         210,
-        "MotoStatz (Dragy, Street Triple 765 RS platform; R ~10hp down)",
+        "DERIVED (Street Triple 765 RS MotoStatz 10.79 s, adjusted for the R being ~10 hp down)",
     ),
     # Ducati Multistrada V4 (1158cc V4 ADV, 2021-2026) — MotoStatz Dragy
     # instrumented: 10.82s @ 131 mph (211 km/h). Same Dragy source bar.
@@ -3004,17 +2990,9 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         211,
         "MotoStatz (Dragy, stock instrumented, 131 mph trap)",
     ),
-    # Ducati Multistrada V4 RS (1158cc V4 ADV, 2024-2026) — same MotoStatz V4
-    # platform figure; the RS is the Streetfighter-engined lighter variant
-    # (so 10.82 is conservative).
-    (
-        "Ducati",
-        "Multistrada V4 RS",
-        2024,
-        10.82,
-        211,
-        "MotoStatz (Dragy, Multistrada V4 1158 platform; RS lighter)",
-    ),
+    # 2026-12-15 platform check: the Multistrada V4 RS row (the 1158 cc
+    # Multistrada V4's MotoStatz 10.82 s) is removed: the RS has the 1103 cc
+    # Desmosedici Stradale engine, another engine.
     # Ducati DesertX (937cc V-twin ADV, 2022-2026) — MotoStatz Dragy: 11.84s @
     # 110.5 mph (178 km/h). 110 hp Testastretta in a tall ADV.
     # URL: https://motostatz.com/ducati-desertx-top-speed-acceleration/
@@ -3038,16 +3016,10 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         206,
         "MotoStatz (Dragy, 890 Duke LC8c, 128 mph trap)",
     ),
-    # KTM 890 SMT (889cc LC8c supermoto-tourer, 2023-2026) — same MotoStatz
-    # 890 LC8c platform; the SMT is heavier (touring bodywork/tank) so ~11.2s.
-    (
-        "KTM",
-        "890 SMT",
-        2023,
-        11.20,
-        205,
-        "MotoStatz (Dragy, 890 LC8c platform; SMT heavier supermoto-tourer)",
-    ),
+    # 2026-12-15 platform check: the 890 SMT row (11.20 s, the 890 Duke's
+    # MotoStatz 11.00 s moved by hand for the SMT's weight) is removed: the
+    # SMT is rated 105 hp against the Duke's 115 (-8.7 %), another tune, and
+    # the time was an adjusted guess.
     # Yamaha MT-09 Y-AMT (890cc CP3 naked, automated transmission, 2024-2026) —
     # MotoStatz Dragy on the Y-AMT: 11.20s @ 121 mph (195 km/h). The auto-trans
     # launch is slower off the line than the manual MT-09 (10.95 CW), hence
@@ -3152,13 +3124,17 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # 0-60 in 2.9s. The RR is the 147hp up-spec F3; same 798 triple, so 10.5
     # is conservative. Magazine tier (0.7).
     # URL: https://fastestlaps.com/models/mv-augusta-f3-800 (Cycle World test)
+    # 2026-12-15 platform check: the Cycle World figure is FastestLaps'
+    # quote; Cycle World's own sportbike-performance-numbers table prints
+    # the F3 800 at 10.62 s @ 134 mph (the F3 800 row), and no copy of a
+    # 10.5 s test was found, so the citation is labelled unverified.
     (
         "MV Agusta",
         "F3 RR",
         2024,
         10.50,
         228,
-        "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)",
+        "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp); unverified: FastestLaps' quote, not in Cycle World's performance table",
     ),
     # Kawasaki Ninja ZX-10RR (998cc I4 superbike, 2021-2024) — MotoStatz Dragy
     # on the ZX-10R (9.98s @ 151 mph already cited); the RR is the lighter
@@ -5003,6 +4979,34 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         11.80,
         0.0,
         "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+        "insella",
+    ),
+    # inSella adventure batch (2026-12-15).
+    # inSella, "Ducati Multistrada V4 S 2021": "0-400 m" 11,1 s
+    # The S is the V4 with semi-active suspension: same 1158 cc engine,
+    # gearbox, sprockets and 19/17 tyres. Second test next to MotoStatz'.
+    # URL: https://www.insella.it/prova/ducati-multistrada-v4-s-2021
+    (
+        "Ducati",
+        "Multistrada V4",
+        2021,
+        11.10,
+        0.0,
+        "inSella instrumented 0-400 m test of the Multistrada V4 S, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+        "insella",
+    ),
+    # inSella, "Suzuki V-Strom 650 XT 2015": "0-400 m" 13,0 s
+    # The XT is the spoked-wheel trim: same 645 cc engine, gearing and tyre
+    # sizes. The bound row is a Motorcycle Consumer News figure quoted
+    # second-hand.
+    # URL: https://www.insella.it/prova/suzuki-v-strom-650-xt-2015
+    (
+        "Suzuki",
+        "V-Strom 650 (DL650)",
+        2015,
+        13.00,
+        0.0,
+        "inSella instrumented 0-400 m test of the V-Strom 650 XT, Corrsys-Datron DAS-1 (Italy, 2015 bike)",
         "insella",
     ),
     # Sport Rider tests of bikes already scored against another test
