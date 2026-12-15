@@ -19,6 +19,7 @@ import pytest
 from motoquant.database.connection import MotoQuantDB
 from motoquant.database.parts_repo import _enrich_bike_row_for_fitment
 from motoquant.database.seed import seed_all
+from motoquant.database.seed_catalogs.chamber_makers import NO_CHAMBER_BIKES
 from motoquant.parts.compatibility import is_compatible
 from motoquant.scraper.importer import (
     _infer_chain_pitch,
@@ -154,6 +155,10 @@ KNOWN_EXHAUST_GAPS = {
     "Honda Grom MSX125 (2022-2026)",
     "Honda Monkey 125 (2022-2026)",
     "TVS NTorq 125 Race XP (2021-2026)",
+    # No maker's or dealer's page lists a chamber for these two-strokes; the
+    # rows that fitted them named products no maker sells (mod audit
+    # sections 33 and 34, seed_catalogs/chamber_makers.py).
+    *NO_CHAMBER_BIKES,
 }
 KNOWN_LOW_PART_COUNT = {
     "Grom MSX125 (2022-2026)",
@@ -162,6 +167,9 @@ KNOWN_LOW_PART_COUNT = {
     # 18 since its Akrapovic slip-on row, a product Akrapovic does not sell,
     # was removed (mod audit section 27)
     "Aerox 155 (SE Asia) (2020-2026)",
+    # 18 since its chamber row, from a maker that sells none for it, was
+    # fitted to the RX-Z 135 only (mod audit section 34)
+    "RX100 (1985-1996)",
 }
 
 

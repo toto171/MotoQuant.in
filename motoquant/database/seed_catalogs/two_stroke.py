@@ -28,6 +28,7 @@ Price range: ₹4k (jet kit) – ₹75k (full expansion chamber + silencer).
 """
 
 from motoquant.database.seed_catalogs import _create_parts_batch
+from motoquant.database.seed_catalogs.chamber_makers import seed_entry
 
 
 def seed_two_stroke(db) -> int:
@@ -85,80 +86,92 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Jim Lomas UK",
                 "delivery_days": 30,
             },
-            {
-                "category": "exhaust",
-                "brand": "Tyga Performance",
-                "model_name": "Tyga Expansion Chambers RD500LC / RZV500R",
-                "part_number": "TYG-RD500-QUAD",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "mild_steel",
-                    "config": "quad_pipe_v4",
-                    "stroke_type": 2,
-                    "weight_kg": 11.0,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 22,
-                    "engine.peak_torque_nm": 10,
-                    "chassis.dry_mass_kg": -5.0,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 10200,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4", "V4"],
-                        "displacement_min_cc": 495,
-                        "displacement_max_cc": 510,
+            # TYG-RD500-QUAD: the maker named here sells no such chamber. The row is
+            # the chamber its maker sells for the bike (mod audit section 34,
+            # seed_catalogs/chamber_makers.py); the figures below are the ones
+            # it was written with.
+            seed_entry(
+                {
+                    "category": "exhaust",
+                    "brand": "Tyga Performance",
+                    "model_name": "Tyga Expansion Chambers RD500LC / RZV500R",
+                    "part_number": "TYG-RD500-QUAD",
+                    "specs": {
+                        "type": "expansion_chamber",
+                        "material": "mild_steel",
+                        "config": "quad_pipe_v4",
                         "stroke_type": 2,
+                        "weight_kg": 11.0,
                     },
-                    "description": "Tyga quad-pipe set for RD500LC / RZV500R V4 2T; full race, 10k tuned peak",
-                },
-                "price_inr": 75000,
-                "availability": "import_only",
-                "retailer": "Tyga Thailand",
-                "delivery_days": 21,
-            },
-            {
-                "category": "exhaust",
-                "brand": "Jolly Moto",
-                "model_name": "Jolly Moto Chambers RX100 / RX135 / RXZ",
-                "part_number": "JM-YAM-RX-100-135",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "mild_steel",
-                    "config": "single_pipe",
-                    "stroke_type": 2,
-                    "weight_kg": 3.8,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 4,
-                    "engine.peak_torque_nm": 2,
-                    "chassis.dry_mass_kg": -1.5,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 8000,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 95,
-                        "displacement_max_cc": 140,
+                    "param_deltas": {
+                        "engine.peak_power_hp": 22,
+                        "engine.peak_torque_nm": 10,
+                        "chassis.dry_mass_kg": -5.0,
+                    },
+                    "param_overrides": {
+                        "engine.expansion_chamber": True,
+                        "engine.tuned_rpm": 10200,
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Yamaha"],
+                            "engine_configs": ["I4", "V4"],
+                            "displacement_min_cc": 495,
+                            "displacement_max_cc": 510,
+                            "stroke_type": 2,
+                        },
+                        "description": "Tyga quad-pipe set for RD500LC / RZV500R V4 2T; full race, 10k tuned peak",
+                    },
+                    "price_inr": 75000,
+                    "availability": "import_only",
+                    "retailer": "Tyga Thailand",
+                    "delivery_days": 21,
+                }
+            ),
+            # JM-YAM-RX-100-135: the maker named here sells no such chamber. The row is
+            # the chamber its maker sells for the bike (mod audit section 34,
+            # seed_catalogs/chamber_makers.py); the figures below are the ones
+            # it was written with.
+            seed_entry(
+                {
+                    "category": "exhaust",
+                    "brand": "Jolly Moto",
+                    "model_name": "Jolly Moto Chambers RX100 / RX135 / RXZ",
+                    "part_number": "JM-YAM-RX-100-135",
+                    "specs": {
+                        "type": "expansion_chamber",
+                        "material": "mild_steel",
+                        "config": "single_pipe",
                         "stroke_type": 2,
+                        "weight_kg": 3.8,
                     },
-                    "description": "Jolly Moto pipe for Yamaha RX100/RX135/RXZ135 singles; drag-scene staple",
-                },
-                "price_inr": 14000,
-                "availability": "in_stock",
-                "retailer": "Jolly Moto India",
-                "delivery_days": 5,
-            },
+                    "param_deltas": {
+                        "engine.peak_power_hp": 4,
+                        "engine.peak_torque_nm": 2,
+                        "chassis.dry_mass_kg": -1.5,
+                    },
+                    "param_overrides": {
+                        "engine.expansion_chamber": True,
+                        "engine.tuned_rpm": 8000,
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Yamaha"],
+                            "engine_configs": ["I1"],
+                            "displacement_min_cc": 95,
+                            "displacement_max_cc": 140,
+                            "stroke_type": 2,
+                        },
+                        "description": "Jolly Moto pipe for Yamaha RX100/RX135/RXZ135 singles; drag-scene staple",
+                    },
+                    "price_inr": 14000,
+                    "availability": "in_stock",
+                    "retailer": "Jolly Moto India",
+                    "delivery_days": 5,
+                }
+            ),
             # --- Aprilia / Honda / Kawasaki / Suzuki 250 GP replica twins ---
             {
                 "category": "exhaust",
@@ -197,43 +210,49 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Arrow Europe",
                 "delivery_days": 25,
             },
-            {
-                "category": "exhaust",
-                "brand": "DEP Pipes",
-                "model_name": "DEP S7 Expansion Chamber Aprilia RS125",
-                "part_number": "DEP-S7-RS125",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "mild_steel",
-                    "config": "single_pipe",
-                    "stroke_type": 2,
-                    "weight_kg": 3.2,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 6,
-                    "engine.peak_torque_nm": 3,
-                    "chassis.dry_mass_kg": -1.8,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 11500,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Aprilia"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 120,
-                        "displacement_max_cc": 135,
+            # DEP-S7-RS125: the maker named here sells no such chamber. The row is
+            # the chamber its maker sells for the bike (mod audit section 34,
+            # seed_catalogs/chamber_makers.py); the figures below are the ones
+            # it was written with.
+            seed_entry(
+                {
+                    "category": "exhaust",
+                    "brand": "DEP Pipes",
+                    "model_name": "DEP S7 Expansion Chamber Aprilia RS125",
+                    "part_number": "DEP-S7-RS125",
+                    "specs": {
+                        "type": "expansion_chamber",
+                        "material": "mild_steel",
+                        "config": "single_pipe",
                         "stroke_type": 2,
+                        "weight_kg": 3.2,
                     },
-                    "description": "DEP S7 pipe for Aprilia RS125; race-spec, 11.5k tuned peak",
-                },
-                "price_inr": 22000,
-                "availability": "import_only",
-                "retailer": "DEP UK",
-                "delivery_days": 14,
-            },
+                    "param_deltas": {
+                        "engine.peak_power_hp": 6,
+                        "engine.peak_torque_nm": 3,
+                        "chassis.dry_mass_kg": -1.8,
+                    },
+                    "param_overrides": {
+                        "engine.expansion_chamber": True,
+                        "engine.tuned_rpm": 11500,
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Aprilia"],
+                            "engine_configs": ["I1"],
+                            "displacement_min_cc": 120,
+                            "displacement_max_cc": 135,
+                            "stroke_type": 2,
+                        },
+                        "description": "DEP S7 pipe for Aprilia RS125; race-spec, 11.5k tuned peak",
+                    },
+                    "price_inr": 22000,
+                    "availability": "import_only",
+                    "retailer": "DEP UK",
+                    "delivery_days": 14,
+                }
+            ),
             # --- Kawasaki triples & parallel twins ---
             {
                 "category": "exhaust",
@@ -272,119 +291,137 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Higgspeed Cycles",
                 "delivery_days": 35,
             },
-            {
-                "category": "exhaust",
-                "brand": "Tyga Performance",
-                "model_name": "Tyga Expansion Chambers KR-1S",
-                "part_number": "TYG-KAW-KR1S",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "mild_steel",
-                    "config": "twin_pipe",
-                    "stroke_type": 2,
-                    "weight_kg": 5.0,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 7,
-                    "engine.peak_torque_nm": 4,
-                    "chassis.dry_mass_kg": -2.5,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 11000,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Kawasaki"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
+            # TYG-KAW-KR1S: the maker named here sells no such chamber. The row is
+            # the chamber its maker sells for the bike (mod audit section 34,
+            # seed_catalogs/chamber_makers.py); the figures below are the ones
+            # it was written with.
+            seed_entry(
+                {
+                    "category": "exhaust",
+                    "brand": "Tyga Performance",
+                    "model_name": "Tyga Expansion Chambers KR-1S",
+                    "part_number": "TYG-KAW-KR1S",
+                    "specs": {
+                        "type": "expansion_chamber",
+                        "material": "mild_steel",
+                        "config": "twin_pipe",
                         "stroke_type": 2,
+                        "weight_kg": 5.0,
                     },
-                    "description": "Tyga pipes for KR-1S 250 parallel twin 2T",
-                },
-                "price_inr": 52000,
-                "availability": "import_only",
-                "retailer": "Tyga Thailand",
-                "delivery_days": 21,
-            },
+                    "param_deltas": {
+                        "engine.peak_power_hp": 7,
+                        "engine.peak_torque_nm": 4,
+                        "chassis.dry_mass_kg": -2.5,
+                    },
+                    "param_overrides": {
+                        "engine.expansion_chamber": True,
+                        "engine.tuned_rpm": 11000,
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Kawasaki"],
+                            "engine_configs": ["I2"],
+                            "displacement_min_cc": 245,
+                            "displacement_max_cc": 260,
+                            "stroke_type": 2,
+                        },
+                        "description": "Tyga pipes for KR-1S 250 parallel twin 2T",
+                    },
+                    "price_inr": 52000,
+                    "availability": "import_only",
+                    "retailer": "Tyga Thailand",
+                    "delivery_days": 21,
+                }
+            ),
             # --- Suzuki RG500 / GT750 ---
-            {
-                "category": "exhaust",
-                "brand": "Moto Carrera",
-                "model_name": "Moto Carrera Quad Pipes RG500 Gamma",
-                "part_number": "MC-SUZ-RG500",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "mild_steel",
-                    "config": "quad_pipe_square_four",
-                    "stroke_type": 2,
-                    "weight_kg": 11.5,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 20,
-                    "engine.peak_torque_nm": 10,
-                    "chassis.dry_mass_kg": -5.5,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 10200,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4", "V4"],
-                        "displacement_min_cc": 495,
-                        "displacement_max_cc": 510,
+            # MC-SUZ-RG500: the maker named here sells no such chamber. The row is
+            # the chamber its maker sells for the bike (mod audit section 34,
+            # seed_catalogs/chamber_makers.py); the figures below are the ones
+            # it was written with.
+            seed_entry(
+                {
+                    "category": "exhaust",
+                    "brand": "Moto Carrera",
+                    "model_name": "Moto Carrera Quad Pipes RG500 Gamma",
+                    "part_number": "MC-SUZ-RG500",
+                    "specs": {
+                        "type": "expansion_chamber",
+                        "material": "mild_steel",
+                        "config": "quad_pipe_square_four",
                         "stroke_type": 2,
+                        "weight_kg": 11.5,
                     },
-                    "description": "Moto Carrera quad pipes for RG500 Gamma square-four 2T; GP-derived",
-                },
-                "price_inr": 72000,
-                "availability": "import_only",
-                "retailer": "Moto Carrera Italy",
-                "delivery_days": 28,
-            },
+                    "param_deltas": {
+                        "engine.peak_power_hp": 20,
+                        "engine.peak_torque_nm": 10,
+                        "chassis.dry_mass_kg": -5.5,
+                    },
+                    "param_overrides": {
+                        "engine.expansion_chamber": True,
+                        "engine.tuned_rpm": 10200,
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Suzuki"],
+                            "engine_configs": ["I4", "V4"],
+                            "displacement_min_cc": 495,
+                            "displacement_max_cc": 510,
+                            "stroke_type": 2,
+                        },
+                        "description": "Moto Carrera quad pipes for RG500 Gamma square-four 2T; GP-derived",
+                    },
+                    "price_inr": 72000,
+                    "availability": "import_only",
+                    "retailer": "Moto Carrera Italy",
+                    "delivery_days": 28,
+                }
+            ),
             # --- Suzuki GT750 water-cooled triple ---
-            {
-                "category": "exhaust",
-                "brand": "MAC Exhaust",
-                "model_name": "MAC 3-into-3 Expansion Chambers GT750",
-                "part_number": "MAC-GT750-TRIPLE",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "mild_steel",
-                    "config": "triple_pipe",
-                    "stroke_type": 2,
-                    "weight_kg": 10.5,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 10,
-                    "engine.peak_torque_nm": 6,
-                    "chassis.dry_mass_kg": -5.0,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 7200,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I3"],
-                        "displacement_min_cc": 725,
-                        "displacement_max_cc": 760,
+            # MAC-GT750-TRIPLE: the maker named here sells no such chamber. The row is
+            # the chamber its maker sells for the bike (mod audit section 34,
+            # seed_catalogs/chamber_makers.py); the figures below are the ones
+            # it was written with.
+            seed_entry(
+                {
+                    "category": "exhaust",
+                    "brand": "MAC Exhaust",
+                    "model_name": "MAC 3-into-3 Expansion Chambers GT750",
+                    "part_number": "MAC-GT750-TRIPLE",
+                    "specs": {
+                        "type": "expansion_chamber",
+                        "material": "mild_steel",
+                        "config": "triple_pipe",
                         "stroke_type": 2,
+                        "weight_kg": 10.5,
                     },
-                    "description": "MAC 3-pipe set for Suzuki GT750 water-cooled triple 2T; vintage-resto drag",
-                },
-                "price_inr": 62000,
-                "availability": "import_only",
-                "retailer": "MAC Exhaust USA",
-                "delivery_days": 30,
-            },
+                    "param_deltas": {
+                        "engine.peak_power_hp": 10,
+                        "engine.peak_torque_nm": 6,
+                        "chassis.dry_mass_kg": -5.0,
+                    },
+                    "param_overrides": {
+                        "engine.expansion_chamber": True,
+                        "engine.tuned_rpm": 7200,
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Suzuki"],
+                            "engine_configs": ["I3"],
+                            "displacement_min_cc": 725,
+                            "displacement_max_cc": 760,
+                            "stroke_type": 2,
+                        },
+                        "description": "MAC 3-pipe set for Suzuki GT750 water-cooled triple 2T; vintage-resto drag",
+                    },
+                    "price_inr": 62000,
+                    "availability": "import_only",
+                    "retailer": "MAC Exhaust USA",
+                    "delivery_days": 30,
+                }
+            ),
             # --- Yamaha TZR250 3MA reverse-cylinder ---
             {
                 "category": "exhaust",
@@ -423,47 +460,10 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Tyga Thailand",
                 "delivery_days": 21,
             },
-            # --- Yezdi 250 Classic (Indian heritage 2T single) ---
-            # 2026-12 geometry pass: the Yezdi 250 Classic is a single-cylinder
-            # two-stroke (CarToq, maxabout); the rule matched an I2 engine the
-            # catalog wrongly gave it (reports/platform_errors_2026_12.md s11).
-            {
-                "category": "exhaust",
-                "brand": "Jolly Moto",
-                "model_name": "Jolly Moto Chambers Yezdi 250 Classic",
-                "part_number": "JM-YEZDI-250",
-                "specs": {
-                    "type": "expansion_chamber",
-                    "material": "mild_steel",
-                    "config": "twin_pipe",
-                    "stroke_type": 2,
-                    "weight_kg": 6.0,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 4,
-                    "engine.peak_torque_nm": 3,
-                    "chassis.dry_mass_kg": -2.2,
-                },
-                "param_overrides": {
-                    "engine.expansion_chamber": True,
-                    "engine.tuned_rpm": 7500,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yezdi", "Ideal Jawa"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 240,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "Jolly Moto pipes for the Yezdi 250 Classic single-cylinder 2T — Indian classic drag",
-                },
-                "price_inr": 16500,
-                "availability": "in_stock",
-                "retailer": "Jolly Moto India",
-                "delivery_days": 5,
-            },
+            # JM-YEZDI-250 removed 2026-12-15 (mod audit section 34):
+            # JollyMoto (JL Exhausts) sells no Jawa or Yezdi exhaust, and no chamber
+            # for the Yezdi 250 Classic was found from any maker
+            # Listed in seed_catalogs/phantom_parts.py.
             # --- Motocross / enduro: KTM 300 EXC, 250 SX, CR500R ---
             {
                 "category": "exhaust",

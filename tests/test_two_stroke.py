@@ -19,6 +19,7 @@ import pytest
 from motoquant.database.connection import MotoQuantDB
 from motoquant.database.parts_repo import _enrich_bike_row_for_fitment
 from motoquant.database.seed import seed_all
+from motoquant.database.seed_catalogs.chamber_makers import NO_CHAMBER_BIKES
 from motoquant.parts.compatibility import (
     FitmentMatch,
     is_compatible,
@@ -276,6 +277,7 @@ class TestTwoStrokeCatalogIntegrity:
             ]
             cur.execute(
                 """SELECT bm.id, mfr.name AS manufacturer, bm.model_name AS model,
+                          bm.model_name,
                           bm.displacement_cc, bm.cylinder_count, bm.cylinder_config,
                           bm.category, bc.engine_params
                    FROM bike_models bm
@@ -289,8 +291,9 @@ class TestTwoStrokeCatalogIntegrity:
     def test_two_stroke_catalog_has_parts(self, ts_parts_and_bikes):
         ts_parts, _ = ts_parts_and_bikes
         # 42 rows, 27 since section 33 of the mod audit removed 15 that name no
-        # product their maker sells (seed_catalogs/phantom_parts.py)
-        assert len(ts_parts) >= 27, f"Expected ≥27 2T parts, got {len(ts_parts)}"
+        # product their maker sells (seed_catalogs/phantom_parts.py), 26 since
+        # section 34 removed the Yezdi chamber row
+        assert len(ts_parts) >= 26, f"Expected ≥26 2T parts, got {len(ts_parts)}"
 
     def test_no_two_stroke_part_leaks_to_4t_bike(self, seeded_db, ts_parts_and_bikes):
         """Every 2T part must have zero 4T-bike matches."""
@@ -327,6 +330,9 @@ class TestTwoStrokeCatalogIntegrity:
             hits = sum(1 for p in ts_parts if is_compatible(p, bike_row)[0])
             if hits == 0:
                 uncovered.append(f"{b['manufacturer']} {b['model']}")
+        # no maker's page lists a chamber for these (mod audit section 34),
+        # and their other rows named products no maker sells (section 33)
+        uncovered = [u for u in uncovered if u not in NO_CHAMBER_BIKES]
         assert uncovered == [], f"Uncovered 2T bikes: {uncovered}"
 
     def test_exhaust_coverage_for_every_two_stroke_bike(
@@ -359,6 +365,8 @@ class TestTwoStrokeCatalogIntegrity:
             hits = sum(1 for p in ts_exhausts if is_compatible(p, bike_row)[0])
             if hits == 0:
                 uncovered.append(f"{b['manufacturer']} {b['model']}")
+        # no maker's page lists a chamber for these (mod audit section 34)
+        uncovered = [u for u in uncovered if u not in NO_CHAMBER_BIKES]
         assert uncovered == [], f"2T bikes with no matching exhaust: {uncovered}"
 
 

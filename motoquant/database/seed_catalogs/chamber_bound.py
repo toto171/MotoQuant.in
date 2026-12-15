@@ -3,8 +3,9 @@ MotoQuant — expansion-chamber gains held inside the largest measured gain
 =========================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, section 23).
-The catalog's fourteen two-stroke expansion chambers carry power figures
-nobody has measured (``two_stroke.py``). A chamber's gain over the stock pipe
+The catalog's two-stroke expansion chambers (fourteen then, thirteen since
+section 34) carry power figures nobody has measured (``two_stroke.py``). A
+chamber's gain over the stock pipe
 comes with the jetting it needs, and the only published test of a road bike's
 aftermarket chambers found, Cycle World's RD350 with DG chambers (March 1978,
 ``scripts/build_tests.json``), measured both runs on the same day:
@@ -55,11 +56,12 @@ BOUND_KEY = "bounded"
 RULE = "chamber_gain"
 
 # Capped row -> (its smallest fitted bike, that bike's catalog power, hp).
+# Section 34 (``chamber_makers.py``) turned the RD500 and RX rows, capped
+# here on the RZV500R and RX100, into chambers JL and Tyga sell for the RD500LC
+# and RX-Z 135 only. They keep the figures capped here, which sit inside the
+# bound on those bikes, and leave this list; the Yezdi row was removed.
 CAPS: dict[str, tuple[str, float]] = {
     "JL-RD-350-400": ("RD350 (1973-1975)", 39.0),
-    "TYG-RD500-QUAD": ("RZV500R (Japan) (1984-1986)", 64.0),
-    "JM-YAM-RX-100-135": ("RX100 (1985-1996)", 11.0),
-    "JM-YEZDI-250": ("250 Classic (1978-1996)", 13.0),
 }
 
 
