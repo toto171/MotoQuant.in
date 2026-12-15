@@ -10,6 +10,18 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — repeat Sport Rider tests of sport bikes (2026-12-15)
+- 42 more rows of Sport Rider's archive table as second tests of sport bikes
+  that already had one measured strip test (GSX-R600/750/1000, TL1000R,
+  YZF-R1, YZF-R6, FZ1, CBR1000RR, CBR600RR, CBR954RR, RC51, ZX-6R, ZX-9R,
+  ZX-10R, Ninja 1000, 848, 999), each at the test bike's scale weight and dyno
+  power. Variants, rows without a dyno row and one possible reprint are left
+  out. Write-up `reports/sport_rider_repeat_tests_2026_12.md`.
+- Accuracy 0.2172 s → 0.2164 s over 259 bikes (allowed +0.0004 s in 600-1000
+  sport). Pass noise 0.190 → 0.163 s over 125 pairs, which lowers every class
+  floor by 0.02-0.035 s. Lead: 2004-2010 litre fours run 0.2-0.3 s slow on
+  Sport Rider's tests with the trap 4-14 km/h low at measured power.
+
 ### Fixed — an exhaust measured with its own ECU map holds the engine-map slot (2026-12-15)
 - Akrapovič measures its Fireblade, RSV4, Africa Twin and Panigale systems
   with an ECU map it calls mandatory or ships in the kit, so their figures

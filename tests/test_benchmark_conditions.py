@@ -225,9 +225,9 @@ def test_measured_bike_figures_are_the_table_row():
         and r["profile"] != "motorcyclist-lacr"
         and r["measured_bike"].get("source") != "cycle_world_tests.json"
     ]
-    # 52 bound Sport Rider rows, and since 2026-12-15 the 30 rows of
-    # tests/test_sport_rider_second_tests.py (23 second tests, 7 bound)
-    assert len(measured) == 82
+    # 52 bound Sport Rider rows, and since 2026-12-15 the 72 rows of
+    # tests/test_sport_rider_second_tests.py (65 second tests, 7 bound)
+    assert len(measured) == 124
     for row in measured:
         assert row["profile"].startswith("sport-rider"), row
         ref = row["measured_bike"]
@@ -357,7 +357,10 @@ def swept():
     """A Sport Rider 2,000 ft row, a strip-timed row with no stated
     conditions, and a row whose source states nothing."""
     picks = [
-        ("Suzuki", "GSX-R 1000", 2007),  # Sport Rider 7/07: 2,000 ft, corrected
+        # Sport Rider 8/09: 2,000 ft, corrected. (The 2007-2008 bike used
+        # here until 2026-12-15 now has a second Sport Rider test, so its
+        # score is a mean of two runs.)
+        ("Suzuki", "GSX-R 1000", 2009),
         # Otomotifnet: 60 kg tester, 41.62 hp on the tester's dyno
         ("Kawasaki", "Ninja ZX-25R (Indonesia)", 2020),
     ]
@@ -392,15 +395,15 @@ def test_a_stated_altitude_row_is_run_at_altitude_and_corrected(swept):
 
 def test_a_measured_test_bike_replaces_the_catalogs(swept):
     rec = swept[0]
-    cond = bc.conditions_for("Suzuki", "GSX-R 1000", 2007)
-    assert cond.settings["bike_wet_mass_kg"] == 213.6
-    assert cond.settings["wheel_power_hp"] == 158.2
+    cond = bc.conditions_for("Suzuki", "GSX-R 1000", 2009)
+    assert cond.settings["bike_wet_mass_kg"] == 208.7
+    assert cond.settings["wheel_power_hp"] == 156.2
     # the scored run is the measured bike; the test-day run is the catalog's
     assert rec["sim_et_conditions"] != rec["sim_et_test_day"]
     day = pws.scored_deltas(swept, conditions=pws.CONDITIONS_TEST_DAY)[0]
     full = pws.scored_deltas(swept)[0]
-    assert day["delta_s"] == pytest.approx(rec["sim_et_test_day"] - 9.741)
-    assert full["delta_s"] == pytest.approx(rec["sim_et_conditions"] - 9.741)
+    assert day["delta_s"] == pytest.approx(rec["sim_et_test_day"] - 9.77)
+    assert full["delta_s"] == pytest.approx(rec["sim_et_conditions"] - 9.77)
     # the Indonesian row states its test bike's dyno power too (2026-12-10),
     # so it also gets the stated day with the catalog's bike
     assert "sim_et_test_day" in swept[1]

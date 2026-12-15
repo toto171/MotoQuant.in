@@ -1,6 +1,7 @@
 """Sport Rider tests added on 2026-12-15 from Sport Rider's archive table:
-a first batch for entry, mid-twin, adventure, big-road and touring bikes and
-a second for sport bikes without a measured row. Each row is a cell of the
+a first batch for entry, mid-twin, adventure, big-road and touring bikes, a
+second for sport bikes without a measured row, and a third of second tests
+for sport bikes that already had one measured strip test. Each row is a cell of the
 table as transcribed twice (scripts/sport_rider_tables.json), the test
 bike's scale weight and dyno power are its conditions, and it scores the
 catalog bike of the same model whose model years hold the tested year.
@@ -27,16 +28,20 @@ _LABEL = re.compile(
 )
 # Issue cells the label does not copy: the table prints one as a spreadsheet
 # date serial (41377 is 13 April 2013; the dyno table prints the same bike's
-# issue as 4/13), and the 996's cell lists two issues (the dyno table prints
-# its test as 4/99).
+# issue as 4/13), and some list two issues; the label names the first.
 _ISSUE_CELL = {
     ("GT250R ('13)", "4/13"): "41377",
     ("996 ('99)", "4/99"): "4/99, 10/00",
+    ("YZF-R6 ('03)", "6/03"): "6/03, 12/03",
+    ("999 ('05)", "7/05"): "7/05, 12/05",
 }
-# Test bikes whose dyno-table weights are not used: the ZX-14R's wet and
-# tank-empty figures differ by 15 lb (6.8 kg), less than its 22 L tank holds,
-# so one of them is wrong and only its power is a condition.
-_POWER_ONLY = {("Kawasaki", "Ninja ZX-14R", 2012, "sport rider 6/12")}
+# Test bikes whose dyno-table weights are not used: the wet and tank-empty
+# figures differ by less than a full tank (ZX-14R 6.8 kg, YZF-R6 4/08
+# 3.6 kg), so one of them is wrong and only the power is a condition.
+_POWER_ONLY = {
+    ("Kawasaki", "Ninja ZX-14R", 2012, "sport rider 6/12"),
+    ("Yamaha", "YZF-R6 (13S)", 2008, "sport rider 4/08"),
+}
 
 
 def _rows():
@@ -54,12 +59,12 @@ def _year(printed, issue):
     return 1900 + yy if yy > 50 else 2000 + yy
 
 
-def test_the_batches_are_the_thirty_tests():
+def test_the_batches_are_the_seventy_two_tests():
     rows = _rows()
     # 13 second tests and the GT250R (first batch); 10 second tests and six
-    # new bound rows (second batch)
-    assert len(rows) == 30
-    assert len({bc.row_key(r[0], r[1], r[2], r[6]) for r in rows}) == 30
+    # new bound rows (second batch); 42 second tests (third batch)
+    assert len(rows) == 72
+    assert len({bc.row_key(r[0], r[1], r[2], r[6]) for r in rows}) == 72
     assert len([r for r in rows if r[6] is None]) == 7
 
 
@@ -94,7 +99,10 @@ def test_every_row_carries_the_test_bike_from_the_dyno_table():
         row = listed[bc.row_key(mfr, model, year, test_id)]
         issue = _LABEL.match(src).group(1)
         assert row["test"] == f"Sport Rider {issue}"
-        assert row["measured_bike"]["issue"] == issue
+        # the dyno row of the issue the pass was printed in (its cell may
+        # list that issue and another)
+        dyno_issues = [i.strip() for i in row["measured_bike"]["issue"].split(",")]
+        assert issue in dyno_issues, row
         if (mfr, model, year, test_id) in _POWER_ONLY:
             assert set(row["set"]) == {"wheel_power_hp"}, row
         else:
