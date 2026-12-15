@@ -8,7 +8,9 @@ builds against published tests of modified bikes.
   the 1098S test bike's weight and dyno figure are the ones read twice off
   Cycle World's spec panel;
 * each test's catalog build fits the catalog bike whole: the app's build
-  planner keeps every part it names, none is skipped;
+  planner keeps every part it names, except a part marked ``expected_skip``,
+  which it skips for that reason (a map device next to a litre-superbike full
+  system, whose factor already includes a map; section 17);
 * the set stays out of the accuracy headline: no benchmark row is one of these
   tests, and the headline's scripts never read the build files;
 * the committed results are what a fresh run gives, so a change to these
@@ -100,9 +102,26 @@ class TestCatalogBuilds:
         by_id = {r["id"]: r for r in fresh["tests"]}
         for t in tests_data:
             r = by_id[t["id"]]
-            named = [p["part_number"] for p in t["catalog_build"]]
-            assert sorted(r["parts_applied"]) == sorted(named), t["id"]
-            assert r["parts_skipped"] == [], t["id"]
+            kept = [
+                p["part_number"] for p in t["catalog_build"] if "expected_skip" not in p
+            ]
+            assert sorted(r["parts_applied"]) == sorted(kept), t["id"]
+            expected = {
+                p["part_number"]: p["expected_skip"]
+                for p in t["catalog_build"]
+                if "expected_skip" in p
+            }
+            got = {d["part_number"]: d["reason"] for d in r["parts_skipped"]}
+            assert got == expected, t["id"]
+
+    def test_a_map_device_on_a_litre_superbike_system_is_skipped(self, fresh):
+        (r,) = [x for x in fresh["tests"] if "graves" in x["id"]]
+        (skip,) = r["parts_skipped"]
+        assert skip["part_number"] == "DJ-AUTOTUNE"
+        assert "already includes an ECU map" in skip["detail"]
+        # the build gains what the class measured with a map, near Cycle
+        # World's +4.4 % (it was +10.7 % with exhaust and map multiplied)
+        assert r["dyno"]["sim_gain_pct"] == pytest.approx(3.4, abs=0.05)
 
     def test_every_part_is_labelled_exact_or_stand_in(self, tests_data):
         for t in tests_data:

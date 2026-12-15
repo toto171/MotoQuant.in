@@ -14,8 +14,13 @@ engine layout:
   (9 bikes, +1.4 to +6.4 %; 6 rows from 72.4 hp at +1.8 % over 7 bikes until
   two Kawasaki 650 tables were added, report section 16).
 
-V-twins, V-fours and boxers were not tested and keep their values. A mass
-change a row carries is kept. The values live in
+* the 12 that fit only litre superbikes (sport-category inline fours and
+  V4s of 990 to 1,110 cc): +3.4 % with the engine-map slot (6 bikes, Akrapovič
+  tables measured with the ECU map the maker requires, +2.1 to +6.3 %; report
+  section 17). Ten of them were in the inline-four list before.
+
+Other V-twins, V-fours and boxers were not tested and keep their values. A
+mass change a row carries is kept. The values live in
 motoquant/database/seed_catalogs/full_systems.py, which the seed also applies
 (seed-source fold rule).
 
@@ -35,6 +40,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 from motoquant.database.seed_catalogs.full_systems import (  # noqa: E402
     FULL_I4_GAIN,
+    LITRE_SUPERBIKE_FULL_GAIN,
     TWIN_TRIPLE_FULL_GAIN,
     apply_full_system_gain,
 )
@@ -56,6 +62,11 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
             "changed": len(res["twin_triple"]["changed"]),
             "unchanged": len(res["twin_triple"]["unchanged"]),
             "gain": TWIN_TRIPLE_FULL_GAIN,
+        },
+        "litre_superbike": {
+            "changed": len(res["litre_superbike"]["changed"]),
+            "unchanged": len(res["litre_superbike"]["unchanged"]),
+            "gain": LITRE_SUPERBIKE_FULL_GAIN,
         },
     }
 

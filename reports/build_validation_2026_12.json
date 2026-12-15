@@ -129,10 +129,15 @@
    "catalog_bike": "Suzuki GSX-R 1000 (2009-2011)",
    "parts_applied": [
     "HT-IO-GSXR1K",
-    "DJ-AUTOTUNE",
     "YO-R77-1K-SS"
    ],
-   "parts_skipped": [],
+   "parts_skipped": [
+    {
+     "part_number": "DJ-AUTOTUNE",
+     "reason": "slot_taken",
+     "detail": "Dynojet Power Commander Auto-Tune Map was not fitted: Yoshimura R-77 1000cc Full Stainless already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Yoshimura R-77 1000cc Full Stainless's power figure already includes an ECU map)."
+    }
+   ],
    "sim_stock": {
     "et_s": 10.0554,
     "trap_mph": 147.31,
@@ -140,10 +145,10 @@
     "wheel_hp": 171.19
    },
    "sim_build": {
-    "et_s": 9.918,
-    "trap_mph": 152.69,
+    "et_s": 10.0044,
+    "trap_mph": 149.41,
     "sixty_ft_s": 1.7867,
-    "wheel_hp": 189.42
+    "wheel_hp": 177.01
    },
    "headline_stock": {
     "row": "Sport Rider 8/09 (Cycle World sportbike-performance-numbers, timing-strip)",
@@ -153,15 +158,15 @@
     "err_et_s": 0.2803,
     "err_trap_mph": -3.82
    },
-   "sim_wheel_gain_pct": 10.65,
+   "sim_wheel_gain_pct": 3.4,
    "dyno": {
     "stock_hp": 158,
     "build_hp": 165,
     "measured_gain_pct": 4.43,
-    "sim_gain_pct": 10.65,
-    "err_pp": 6.22
+    "sim_gain_pct": 3.4,
+    "err_pp": -1.03
    },
-   "sim_et_change_s": -0.1374
+   "sim_et_change_s": -0.051
   },
   {
    "id": "cw-2007-07-zx10r-quick-fix",
