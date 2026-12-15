@@ -178,7 +178,7 @@ def test_rd350_row_is_cycle_worlds_published_figure():
 
 
 def test_mt15_row_names_its_racelogic_device():
-    _, _, _, et, _, src = _row("Yamaha", "MT-15", 2019)
+    _, _, _, et, _, src = _row("Yamaha", "MT-15 (Indonesia)", 2019)
     assert et == 19.60
     assert "Racelogic" in src
     assert SL.source_quality(src) == (1.0, "instrumented")
@@ -198,7 +198,7 @@ def test_label_corrections_do_not_move_any_weight():
     tests/test_epoch_data_benchmarks.py's reviewed weight-change set stands."""
     for key in [
         ("Yamaha", "RD350", 1973),
-        ("Yamaha", "MT-15", 2019),
+        ("Yamaha", "MT-15 (Indonesia)", 2019),
         ("Kawasaki", "Ninja ZX-25R", 2020),
     ]:
         src = _row(*key)[5]

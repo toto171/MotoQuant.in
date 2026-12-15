@@ -616,6 +616,16 @@ SOURCED_REV_LIMITS: list[dict] = [
         "note": "Otomotif's 30 June 2016 dyno comparison (231127235) printed the same 10,800 rpm limiter for the 2015-generation bike.",
     },
     {
+        "bikes": [("Yamaha", "MT-15 (Indonesia)", 2019)],
+        "rpm": 11500,
+        "kind": "red_zone",
+        "source": "Yamaha MTN155 (MT-15) owner's manual BHM-F8199-30, 1st edition June 2020 (Malaysia)",
+        "url": "https://www.yamaha-motor.com.my/wp-content/uploads/2020/10/BHM1-MTN155-FULL.pdf",
+        "quote": "High-r/min zone: 11500 r/min and above",
+        "evidence": "oem_document",
+        "note": "The Malaysian manual of the bike Yamaha Indonesia sells as the MT-15 (same 14.2 kW rating, gearbox and sprockets). Equal to the derived 1.15 x 10,000 rpm.",
+    },
+    {
         "bikes": [("Yamaha", "XSR155", 2019)],
         "rpm": 11000,
         "kind": "red_zone",

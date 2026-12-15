@@ -10,7 +10,7 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "537 bikes" / "511 parts" / "254 tires" /
+ * (`num: N, label: 'BIKES'`), the "538 bikes" / "511 parts" / "254 tires" /
  * "20 venues" / "315 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
@@ -28,7 +28,7 @@ import StructuredData, { FAQ_ITEMS, faqSchema, SITE_URL, OG_IMAGE } from './Stru
 
 const HOME_TITLE = 'Motorcycle quarter-mile and drag race simulator | MotoQuant';
 const HOME_DESCRIPTION =
-  "Free quarter-mile simulator for 537 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
+  "Free quarter-mile simulator for 538 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
 
 export const metadata = {
   title: { absolute: HOME_TITLE },
@@ -89,7 +89,7 @@ const TOP10 = [
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
-  { num: 537, label: 'BIKES' },
+  { num: 538, label: 'BIKES' },
   { num: 511, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
@@ -134,7 +134,7 @@ const TASKS = [
 const STEPS = [
   {
     title: 'Pick your bike',
-    body: 'Choose from 537 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
+    body: 'Choose from 538 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
   },
   {
     title: 'Say where you are racing',
@@ -199,7 +199,7 @@ export default function HomePage() {
                   Open the simulator
                 </Link>
                 <Link href="/bikes" className="btn-ghost">
-                  Browse 537 bikes
+                  Browse 538 bikes
                 </Link>
               </div>
 

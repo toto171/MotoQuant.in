@@ -105,8 +105,49 @@ The pinned reference times are bit-identical.
 
 ## 6. Leads, in order
 
-1. An Indonesian/Malaysian MT-15 catalog row: the maker's power, its 133 kg curb weight and its sprockets. The Malaysian parts catalogue prints 14/52.
+1. ~~An Indonesian/Malaysian MT-15 catalog row: the maker's power, its 133 kg curb weight and its sprockets. The Malaysian parts catalogue prints 14/52.~~ Done, section 7.
 2. A document for the XSR155's and Indonesian R15's sprockets: an Indonesian parts catalogue or a Yamaha Indonesia spec sheet.
 3. An engine-family check in the benchmark reviewer for derived rows, so that the Pulsar NS/RS 200 rows are held against the measured NS200 test.
 4. A document for the R15 V2 gearbox.
 5. A source that states the tester's weight for GridOto's XSR155 and R15M tests.
+
+## 7. The Indonesian MT-15 (second change)
+
+Both measured MT-15 tests are of the Indonesian bike (Otomotif's 2021 test,
+17.30 s @ 114.3 km/h, and OtoRider's 2019 test, held by the outlier review),
+but the catalog had only the Indian MT-15 V1 and V2. The 2021 test was scored
+on the Indian V2: 141 kg, 18.1 hp and the Indian bike's measured wheel curve
+(16.1 whp in the sim). That was the class's largest residual, +0.996 s.
+
+The new row `MT-15 (Indonesia)` (2019-2024) takes every figure from Yamaha's
+own documents, each read twice by a reader who had not seen the catalog:
+
+| Figure | Value | Source |
+|---|---|---|
+| Power, torque | 14.2 kW (19.0 hp) @ 10,000; 14.7 Nm @ 8,500 | Yamaha Indonesia launch figures (detikOto, 18 Jan 2019; Otomotif) |
+| Curb weight | 133 kg | Malaysian MTN155 owner's manual BHM-F8199-30, June 2020 |
+| Gearbox | 2.833 / 1.875 / 1.364 / 1.143 / 0.957 / 0.840 | same manual |
+| Tyres, wheelbase, bore x stroke | 110/70-17, 140/70-17; 1,335 mm; 58.0 x 58.7 mm | same manual |
+| Red zone | 11,500 rpm ("High-r/min zone") | same manual, in `sourced_rev_limits.py` |
+| Sprockets | 14/52 (93822-14800, B8D-F5452-00) | Malaysian MTN155 parts catalogue, June 2020 |
+| Primary | 3.042 (73/24) | Malaysian R15 owner's manual B2S-F8199-30 (same engine) |
+
+Effect, first motion against the printed splits of Otomotif's 2021 test:
+
+| | 0-60 km/h | 100 m | 201 m | 402 m |
+|---|---|---|---|---|
+| Printed | 3.5 s | 6.7 s @ 82.7 | 10.6 s @ 99.6 | 17.3 s @ 114.3 |
+| Indian MT-15 V2 row | 4.6 s | 7.38 s @ 79.2 | 11.49 s @ 96.6 | 18.30 s @ 113.7 |
+| MT-15 (Indonesia) | 4.0 s | 7.07 s @ 82.0 | 11.03 s @ 100.3 | 17.60 s @ 117.7 |
+
+The new row reaches 100 m at the printed speed but 0.37 s late, and from
+there it holds pace (+0.43 s at 201 m, +0.30 s at 402 m, trap 3.4 km/h
+fast). That is the same shape as the XSR155 in section 3: the rest of the
+error is in the launch, not in power, weight or gearing.
+
+Result: MT-15 +0.996 s to +0.296 s; entry 150-200 0.381 s to 0.297 s
+(bias +0.176 to +0.091); headline 0.2229 to 0.2200 s over 286 runs
+(bias +0.0081 to +0.0052). No other class moved. The Indian V1 and V2 rows
+are now unscored; the outlier hold on OtoRider's 2019 row moved with it
+(`yamaha|mt-15 (indonesia)|2019 @ 19.60`).
+
