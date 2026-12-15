@@ -170,6 +170,38 @@ value to check. Guard: `tests/test_map_exhaust_slot.py` covers every
 surface, including the knapsack against brute force on 300 random
 instances.
 
+**Fitment, fixed.** Six of these rows had a family rule (maker, engine,
+displacement) that also reached generations the product was never made for.
+The Hayabusa system measured on the 2021-on bike was fitted to the 1999 and
+2008 Hayabusas with that bike's ratio and weight saving. Each row now fits
+the model years that two dealer pages list for its maker code
+(`maker_dyno.MAKER_FITMENT`). Each page was read twice, the second time by a
+reader given only the url (`scripts/mod_evidence_2026_12.json`, "fitment").
+
+| Part | Maker code | Fitted before | Fits now |
+|---|---|---|---|
+| AK-HAYA-FS-TI | S-S13R1-APLT | Hayabusa 1999, 2008, 2021, 2024 25th | 2021-2024 and 25th Anniversary |
+| AK-HAYA-SLIP | S-S13SO4-HRAATBL | the same four | the same two |
+| AK-CBR1K-FULL | S-H10E3-APLT | CBR1000RR 2004, 2008, 2017 SP, RR-R 2020, RR-R 2024 | RR-R 2020-2023 and 2024-2025 |
+| AK-RSV4-FULL | S-A10E9-RC | RSV4 1000 2009, Factory 2021, 1100 Factory 2025 | Factory 2021-2024 |
+| AK-PANIGALE-FS | 96480761B | 1199 and 1299 Panigale | 1299 Panigale |
+| AK-R12GS-SLIP-TI | S-B12SO23-HAAT | R 1200 GS 2013 and R 1250 GS 2019 | R 1250 GS |
+
+* **RSV4:** no page lists S-A10E9-RC for the 2025 update. RevZilla's
+  2021-2026 range is for its titanium sibling, S-A10E10-RT.
+* **Panigale:** the pages list the 959 and the 1299 for the Panigale code,
+  but its table is the 1299's, so the row is not opened to the 959.
+* **Older bikes:** they keep the class-wide and other-brand exhausts.
+* **Gen2 Hayabusa candidate:** Akrapovič's system for it (S-S13R2-RC,
+  132 → 138.9 kW, -15.9 kg, read twice) is in the evidence file as a
+  candidate row for the 2008 Hayabusa. It needs a price source first.
+* **Tests:** four tests fitted the 2021 system to the 1999 or 2008 Hayabusa.
+  They now use the 2021 bike.
+
+Guard: `tests/test_maker_fitment.py`. Data:
+`scripts/patch_2026_12_15_maker_fitment.py`; the seed applies the same
+rules.
+
 **No table found, values unchanged and unsourced:**
 
 * AKR-SO-KTM390 (390 Duke / RC): Akrapovič slip-ons exist as KTM PowerParts

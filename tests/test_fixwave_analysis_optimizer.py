@@ -172,17 +172,18 @@ class TestForcedInductionSlot:
         # both orders must build the same bike. The optimizer still applies in
         # its canonical order (NA parts first, roi._apply_order) and must
         # report that bike.
-        cfg = _cfg(conn, 11)
-        res = optimize_build(cfg, 400_000, _PoolRepo(repo, [143, 56]), bike_model_id=11)
+        # On the 2021-on Hayabusa: Akrapovic's system (56) is the
+        # third-generation product (maker fitment, December 2026 mod audit).
+        cfg = _cfg(conn, 12)
+        res = optimize_build(cfg, 400_000, _PoolRepo(repo, [143, 56]), bike_model_id=12)
         assert sorted(p.part_id for p in res.parts) == [56, 143]
         assert res.applied_part_ids == [56, 143]
         na_first = _full_et(repo, cfg, [56, 143])
         boost_first = _full_et(repo, cfg, [143, 56])
         assert na_first == pytest.approx(boost_first, abs=1e-9)
         # The exhaust's gain survives on top of the nitrous in the boost-first
-        # order too (the old bridge made it dead: [143, 56] == [143]). It is
-        # worth 0.019 s on the 2026-12 physics core, where tyre slip takes a
-        # share of every power gain.
+        # order too (the old bridge made it dead: [143, 56] == [143]). Tyre
+        # slip on the 2026-12 physics core takes a share of every power gain.
         assert boost_first < _full_et(repo, cfg, [143]) - 0.01
         assert res.optimized_et_s == pytest.approx(round(na_first, 4), abs=1e-4)
 

@@ -34,7 +34,10 @@ from tests._helpers import live_db_copy
 
 REPO_DB = Path(__file__).resolve().parent.parent / "motoquant.db"
 HAYABUSA_GEN2 = 11  # bike_models.id "Hayabusa (2008-2012)"
-AKRAPOVIC_HAYABUSA = 56  # "Racing Full System Hayabusa"
+HAYABUSA_GEN3 = 12  # bike_models.id "Hayabusa (2021-2024)"
+# "Racing Full System Hayabusa": Akrapovic's third-generation system, so it
+# fits the 2021-on Hayabusa only (maker fitment, December 2026 mod audit).
+AKRAPOVIC_HAYABUSA = 56
 
 
 @pytest.fixture(scope="module")
@@ -87,12 +90,12 @@ def test_string_ids_resolve(db):
 def test_repeated_part_is_applied_and_priced_once(db):
     ctx = _ctx(db)
     once, notes_once = _build_config_for(
-        ctx, {"bike_id": HAYABUSA_GEN2, "part_ids": [AKRAPOVIC_HAYABUSA]}
+        ctx, {"bike_id": HAYABUSA_GEN3, "part_ids": [AKRAPOVIC_HAYABUSA]}
     )
     thrice, notes_thrice = _build_config_for(
         ctx,
         {
-            "bike_id": HAYABUSA_GEN2,
+            "bike_id": HAYABUSA_GEN3,
             "part_ids": [AKRAPOVIC_HAYABUSA, str(AKRAPOVIC_HAYABUSA), "56.0"],
         },
     )

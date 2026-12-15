@@ -596,7 +596,9 @@ class TestAgentRefusesPartsThatDoNotFit(unittest.TestCase):
             ).fetchone()[0]
 
         cls.k5 = model_id("GSX-R 1000 K5/K6")
-        cls.busa = model_id("Hayabusa GSX1300R Gen1")
+        # The Akrapovic system is the third-generation product: it fits the
+        # 2021-on Hayabusa only (maker fitment, December 2026 mod audit).
+        cls.busa = model_id("Hayabusa (2021-2024)")
         cls.busa_exhaust = db.conn.execute(
             "SELECT id FROM parts WHERE brand = 'Akrapovic' "
             "AND model_name = 'Racing Full System Hayabusa'"

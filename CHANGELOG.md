@@ -24,7 +24,21 @@ wheel-dyno power change re-pins them again.
 - Accuracy 0.2203 s over 255 → 0.2297 s over 267 (allowed regression, more
   truthful data; the same 255 bikes 0.2203 → 0.2206 s). Over 400-1000 m the
   sim is 0.81 s quick of 20 of 21 of these bikes, a top-end lead for
-  upright bikes and cruisers. Write-up `reports/insella_tests_batch2_2026_12.md`.
+  upright bikes and cruisers. The "10 closest matches" now include the ZX-4RR
+  and the Nightster (±0.015 → ±0.012 s). Write-up
+  `reports/insella_tests_batch2_2026_12.md`.
+
+### Fixed — Akrapovič exhausts fit only the generation they are made for (2026-12-15)
+- Six bike-specific Akrapovič exhausts had a fitment rule (maker, engine,
+  displacement) that also reached other generations: the 2021-on Hayabusa
+  system and slip-on fitted the 1999 and 2008 Hayabusas, the CBR1000RR-R
+  system every CBR1000RR since 2004, the RSV4 1100 system the 2009 RSV4
+  1000, the 1299 Panigale system the 1199, and the R 1250 GS slip-on the
+  R 1200 GS. Each now fits the model years two dealer pages list for its
+  maker code, each read twice (`scripts/mod_evidence_2026_12.json`,
+  "fitment"; `scripts/patch_2026_12_15_maker_fitment.py`, also applied by the
+  seed). Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 4.
 
 ### Fixed — Cycle World citations nobody can find, and figures copied between bikes (2026-12-15)
 - Nine "Cycle World YYYY" rows that are in neither Cycle World's print
