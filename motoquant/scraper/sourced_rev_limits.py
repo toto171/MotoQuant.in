@@ -1,0 +1,199 @@
+"""
+MotoQuant — sourced rev limits
+==============================
+The rpm a catalog engine can be revved to, read from a manufacturer
+document or a magazine test of that bike, for bikes whose derived redline
+was wrong.
+
+Without an entry the importer derives the redline from the rated
+peak-power rpm and a factor per engine class (``importer._build_engine_
+from_spec``: 1.10 for big four-strokes, 1.22 or 1.30 for big cruisers).
+That factor is a class average. Big-bore road and cruiser engines spread
+far around it: the Bandit 1250 makes its rated power at 7,500 rpm and
+revs to 9,500 (factor 1.27), the V-Rod Muscle peaks at 8,250 and stops at
+9,000 (1.09, the class factor gave it 10,065). The redline sets where the
+synthetic torque curve ends, where the simulated rider shifts and where
+the rev limiter cuts, so a wrong one moves the trap speed of a quarter
+mile by several km/h. See reports/rev_limits_2026_12.md.
+
+An entry here REPLACES the derived redline for the catalog bikes it lists.
+Bikes are matched on the exact catalog key ``(manufacturer, model_name,
+year_from)``, never on a substring, so an entry cannot leak onto a sibling
+model.
+
+Fields
+------
+bikes    list of (manufacturer, model_name, year_from) catalog keys
+rpm      the engine's rev limit in the sim: the rev limiter (fuel or
+         ignition cut) where the source prints one, else the printed
+         redline, red-zone start or maximum engine speed
+kind     what the source prints: "rev_limiter", "redline", "red_zone",
+         "max_engine_speed" (an owner's manual "never exceed" figure) or
+         "revs_to" (a press kit's "it revs to")
+source   the document the figure was read from
+url      where it was read
+quote    the sentence that carries the figure, as printed
+evidence "two_sources"  — two independent documents print the figure
+         "oem_document" — one manufacturer document
+         "magazine"     — one magazine test of that bike
+note     caveats (optional)
+
+Every figure was read three times: once when found, once blind by a
+second reader given only the url and the model, and once more to record
+the quote. A figure goes in only if it is above the catalog's rated
+peak-power rpm; ``HELD`` lists what was found and not used, with the
+reason. Checked by tests/test_sourced_rev_limits.py.
+"""
+
+from __future__ import annotations
+
+SOURCED_REV_LIMITS: list[dict] = [
+    {
+        "bikes": [("Suzuki", "GSF1250 Bandit", 2007)],
+        "rpm": 9500,
+        "kind": "max_engine_speed",
+        "source": "Suzuki GSF1250/S/A/SA owner's manual (2007 model), break-in; second source Rider Magazine 2007 Bandit 1250S road test",
+        "url": "https://www.manualmachine.com/suzuki/gsf1250bandit/7075612-user-manual/",
+        "quote": "However, do not exceed 9 500 r/ min at any time.",
+        "second_url": "https://ridermagazine.com/2007/07/03/2007-suzuki-bandit-1250s-road-test/",
+        "second_quote": "Acceleration is sprightly and smooth, right up to the bike's 9,500-rpm redline",
+        "evidence": "two_sources",
+    },
+    {
+        "bikes": [("Honda", "CB1100", 2013)],
+        "rpm": 8500,
+        "kind": "revs_to",
+        "source": "Honda Motor Europe, CB1100 press pack",
+        "url": "https://hondanews.eu/eu/en/motorcycles/media/pressreleases/34713/cb1100-press-pack",
+        "quote": "It revs to 8,500rpm and features a compression ratio of 9.5:1.",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("BMW", "K1300S", 2008)],
+        "rpm": 11000,
+        "kind": "max_engine_speed",
+        "source": "BMW Motorrad K 1300 S rider's manual, Technical data (engine)",
+        "url": "https://www.manualsdir.com/manuals/51612/bmw-motorrad-k1300s.html?page=143",
+        "quote": "Maximum engine speed: max 11000 min-1",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Kawasaki", "Ninja ZX-12R (2000-2006)", 2000)],
+        "rpm": 12200,
+        "kind": "rev_limiter",
+        "source": "Cycle World, June 2000, Kawasaki ZX-12R road test",
+        "url": "https://issues.cycleworld.com/article/2000/6/1/zx-12r",
+        "quote": "as does the 11,500-rpm redline (electronic cutout occurs at 12,200).",
+        "evidence": "magazine",
+        "note": "Tachometer redline 11,500; the sim's redline is where the limiter cuts, so the printed cutout is used.",
+    },
+    {
+        "bikes": [("Kawasaki", "ZRX1200R (2001-2008)", 2001)],
+        "rpm": 10500,
+        "kind": "redline",
+        "source": "Motorcycle.com, 2001 Kawasaki ZRX1200S first ride",
+        "url": "https://www.motorcycle.com/manufacturer/2001-kawasaki-zrx1200s-15106.html",
+        "quote": "The surge of power keeps building all the way to the redline at 10,500 rpm.",
+        "evidence": "magazine",
+        "note": "Read on the half-faired ZRX1200S; it shares the ZRX1200R engine.",
+    },
+    {
+        "bikes": [("Yamaha", "VMAX 1700", 2009)],
+        "rpm": 9500,
+        "kind": "red_zone",
+        "source": "Yamaha 2009 VMAX owner's manual, tachometer",
+        "url": "https://www.manualowl.com/am/Yamaha%20Motorsports/2009-VMAX/Manual/11040?page=20",
+        "quote": "Red zone: 9500 r/min and above",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Triumph", "Rocket 3 R", 2020)],
+        "rpm": 7000,
+        "kind": "redline",
+        "source": "Triumph media kit, 2020 Rocket 3 R and Rocket 3 GT",
+        "url": "https://triumph-mediakits.com/en/all-motorcycles/rocket-3/2020-rocket-3-r-and-rocket-3-gt.html",
+        "quote": "all the way up to a higher red line of 7,000rpm",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Harley-Davidson", "VRSCA V-Rod", 2002)],
+        "rpm": 9000,
+        "kind": "rev_limiter",
+        "source": "Cycle World, November 2001, Harley-Davidson V-Rod road test",
+        "url": "https://issues.cycleworld.com/article/2001/11/1/harley-davidson-v-rod",
+        "quote": "zinging toward the 9000-rpm redline, ... at which point the rev-limiter kicks in.",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("Harley-Davidson", "V-Rod Muscle", 2009)],
+        "rpm": 9000,
+        "kind": "redline",
+        "source": "RevZilla Common Tread, Harley-Davidson V-Rod Muscle review",
+        "url": "https://www.revzilla.com/common-tread/harley-davidson-v-rod-muscle-review",
+        "quote": "Sky-high compression, dual overhead cams, liquid cooling, fuel injection, and a 9,000 rpm redline",
+        "evidence": "magazine",
+        "note": "Same Revolution engine family as the 2002 VRSCA, whose 9,000 rpm limiter Cycle World printed.",
+    },
+    {
+        "bikes": [("Harley-Davidson", "Sportster S", 2021)],
+        "rpm": 9500,
+        "kind": "rev_limiter",
+        "source": "RideApart, 2021 Harley-Davidson Sportster S review",
+        "url": "https://www.rideapart.com/reviews/521922/2021-harley-sportster-s-review/",
+        "quote": "power is accessible all the way up to the 9,500-rpm rev limit.",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("Harley-Davidson", "Nightster", 2022)],
+        "rpm": 8500,
+        "kind": "redline",
+        "source": "Cycle World, 2022 Harley-Davidson Nightster dyno test",
+        "url": "https://www.cycleworld.com/story/bikes/harley-davidson-nightster-dyno-test-2022/",
+        "quote": "It's quick revving too, hitting its 8,500 rpm redline shortly after peak power.",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("Indian", "Scout", 2015)],
+        "rpm": 9000,
+        "kind": "redline",
+        "source": "Cycle World, November 2014, Indian Scout ('Revival of the fittest')",
+        "url": "https://issues.cycleworld.com/article/2014/11/1/revival-of-the-fittest",
+        "quote": "It's a semi-dry sump design with a 9,000-rpm redline.",
+        "evidence": "magazine",
+    },
+]
+
+# Found and not used.
+HELD: list[dict] = [
+    {
+        "bike": ("Suzuki", "B-King", 2008),
+        "found": "Cycle World 2/2008: an '11,000-rpm rev range' and a gear-dependent limiter (9,300 rpm in fifth, 8,600 in sixth)",
+        "why": "No single rev limit: the phrase may describe the tachometer, and the sim has one limiter for every gear.",
+    },
+    {
+        "bike": ("Yamaha", "VMAX 1200 (1985-2007)", 1985),
+        "found": "2002 US owner's manual, red zone 8,500 r/min (manualowl, 2002-VMAX page 24)",
+        "why": "Below the catalog's rated peak-power rpm (9,000): the manual and the catalog rating disagree, so neither is changed.",
+    },
+]
+
+
+def _key(manufacturer: str, model_name: str, year_from: int | None) -> tuple:
+    return (manufacturer.strip().lower(), model_name.strip().lower(), year_from)
+
+
+_INDEX: dict[tuple, dict] = {}
+for _entry in SOURCED_REV_LIMITS:
+    for _mfr, _model, _year in _entry["bikes"]:
+        _k = _key(_mfr, _model, _year)
+        if _k in _INDEX:
+            raise ValueError(f"sourced rev limits: duplicate catalog key {_k}")
+        _INDEX[_k] = _entry
+
+
+def sourced_rev_limit_for(
+    manufacturer: str, model_name: str, year_from: int | None
+) -> int | None:
+    """The sourced rev limit (rpm) for this exact catalog bike, or None."""
+    entry = _INDEX.get(_key(manufacturer, model_name, year_from))
+    return None if entry is None else int(entry["rpm"])

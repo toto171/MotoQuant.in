@@ -59,7 +59,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_insella.json).
+// (reports/acc_final_2026_12_15_rev_limits.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -68,23 +68,23 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0389, mae: 0.2044, n: 26 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0214, mae: 0.1589, n: 75 },
   { name: 'Sport twins, 600–1300 cc', bias: 0.0056, mae: 0.1392, n: 40 },
-  { name: 'All bikes, weighted overall', bias: -0.0033, mae: 0.2205, n: 252 },
+  { name: 'All bikes, weighted overall', bias: -0.0043, mae: 0.2188, n: 252 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.014 s; DERIVED estimates
+// differences among non-derived benchmarks, mean ±0.013 s; DERIVED estimates
 // are excluded). Sync both together.
 const TOP10 = [
   { rank: 1,  name: 'Suzuki GSX-R 600',           year: 2008, cc: '599 cc',  target: 10.74, sim: 10.7343, delta: -0.006, source: 'Sport Rider 2008' },
   { rank: 2,  name: 'Kawasaki Ninja ZX-10RR',     year: 2021, cc: '998 cc',  target:  9.95, sim:  9.9434, delta: -0.007, source: 'MotoStatz (Dragy)' },
   { rank: 3,  name: 'MV Agusta Brutale 1000 RR',  year: 2019, cc: '998 cc',  target: 10.15, sim: 10.1434, delta: -0.007, source: 'Cycle World 2019' },
   { rank: 4,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
-  { rank: 5,  name: 'Ducati 848 EVO',             year: 2008, cc: '849 cc',  target: 10.75, sim: 10.7370, delta: -0.013, source: 'Sport Rider, January 2011' },
-  { rank: 6,  name: 'Kawasaki Ninja 650',         year: 2020, cc: '649 cc',  target: 12.30, sim: 12.2820, delta: -0.018, source: 'MotoStatz (Dragy)' },
-  { rank: 7,  name: 'Suzuki GSX-R 1000',          year: 2003, cc: '999 cc',  target: 10.09, sim: 10.1096, delta:  0.020, source: 'Sport Rider, August 2003' },
-  { rank: 8,  name: 'Aprilia RSV Mille',          year: 2001, cc: '998 cc',  target: 10.70, sim: 10.6751, delta: -0.020, source: 'Sport Rider 2002 and Motorcyclist 2001 (mean)' },
-  { rank: 9,  name: 'Triumph Daytona 955i',       year: 2002, cc: '955 cc',  target: 10.51, sim: 10.4898, delta: -0.020, source: 'Sport Rider 2002 and Motorcyclist 2004 (mean)' },
-  { rank: 10, name: 'Honda CBR650R E-Clutch',     year: 2024, cc: '649 cc',  target: 11.45, sim: 11.4716, delta:  0.022, source: 'MotoStatz 2019' },
+  { rank: 5,  name: 'BMW K1300S',                 year: 2008, cc: '1293 cc', target: 10.22, sim: 10.2300, delta:  0.010, source: 'Motorcycle Consumer News 2009' },
+  { rank: 6,  name: 'Ducati 848 EVO',             year: 2008, cc: '849 cc',  target: 10.75, sim: 10.7370, delta: -0.013, source: 'Sport Rider, January 2011' },
+  { rank: 7,  name: 'Kawasaki Ninja 650',         year: 2020, cc: '649 cc',  target: 12.30, sim: 12.2820, delta: -0.018, source: 'MotoStatz (Dragy)' },
+  { rank: 8,  name: 'Triumph Daytona 955i',       year: 2002, cc: '955 cc',  target: 10.51, sim: 10.4909, delta: -0.019, source: 'Sport Rider 2002 and Motorcyclist 2004 (mean)' },
+  { rank: 9,  name: 'Suzuki GSX-R 1000',          year: 2003, cc: '999 cc',  target: 10.09, sim: 10.1096, delta:  0.020, source: 'Sport Rider, August 2003' },
+  { rank: 10, name: 'Aprilia RSV Mille',          year: 2001, cc: '998 cc',  target: 10.70, sim: 10.6751, delta: -0.020, source: 'Sport Rider 2002 and Motorcyclist 2001 (mean)' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -99,9 +99,9 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '79',      label: 'within 0.10 s' },
-  { num: '133',     label: 'within 0.20 s' },
-  { num: '±0.014 s', label: 'average error, 10 best' },
+  { num: '78',      label: 'within 0.10 s' },
+  { num: '136',     label: 'within 0.20 s' },
+  { num: '±0.013 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [
