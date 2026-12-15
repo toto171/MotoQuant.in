@@ -140,8 +140,9 @@ class TestShippedMarks:
         # 508 since five rows with no real product were removed (section 27);
         # 507 after section 28 removed the H'ness CB350 row; 497 after
         # section 29 removed ten ADV / cruiser exhaust rows; 494 after
-        # section 31 removed three SC-Project rows
-        assert len(writing) == 494
+        # section 31 removed three SC-Project rows; 479 after section 33 removed
+        # fifteen two-stroke rows
+        assert len(writing) == 479
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -150,15 +151,17 @@ class TestShippedMarks:
         # since section 30's KTM 1290 Super Adventure, R 1200 GS and V85 TT
         # slip-ons took the big slip-on class gain; 306 after section 31
         # removed two marked SC-Project rows (KTM 390, generic 1000 cc); 303
-        # since three SC-Project slip-ons carry their printed weights (section 32)
-        assert len(marked) == 303
+        # since three SC-Project slip-ons carry their printed weights (section 32);
+        # 288 after section 33 removed fifteen marked two-stroke rows
+        assert len(marked) == 288
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
         # section 25: 68 (four drop-in rows sourced, DNA's Stage 2 kit not);
         # 65 after section 27 removed three rows with unsourced power; 62
-        # after section 29 removed three more; 59 after section 30
-        assert len(power) == 59
+        # after section 29 removed three more; 59 after section 30; 44 after
+        # section 33 removed fifteen two-stroke rows with unsourced power
+        assert len(power) == 44
 
     def test_class_gains_and_maker_tables_are_not_marked_for_power(self, conn):
         for row in _rows(conn):
@@ -238,7 +241,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 303
+            assert res["marks_changed"] == 288
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):
@@ -275,7 +278,7 @@ class TestPatchAndSeed:
             logging.disable(logging.NOTSET)
         for row in rows:
             assert _mark(row) == unsourced_paths(row), row["part_number"]
-        assert sum(1 for r in rows if _mark(r)) >= 300
+        assert sum(1 for r in rows if _mark(r)) >= 285
         # the fresh seed holds only the reference bikes, so check the rule
         x = next(r for r in rows if r["part_number"] == _XTREME)
         assert "chain_pitch" not in json.loads(x["fitment_rules"])["match"]

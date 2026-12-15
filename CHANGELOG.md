@@ -26,6 +26,19 @@ wheel-dyno power change re-pins them again.
   not a timing offset), and the MT-15 V2's +1.0 s is an Indian row scored
   on an Indonesian test.
 
+### Removed — fifteen two-stroke parts rows that name a product no maker sells (2026-12-15)
+- Every row of the two-stroke catalog was searched twice for a real product.
+  Fifteen were found from no maker and are removed like the rows of section
+  27: reed cages for the RGV250 / NSR250 and RX100, Dynojet kits for the
+  RD350 / RD400, RGV250 and RS125, heads for the KTM 300, RD350, CR500R and
+  RGV250, ignitions for the RS125, CR500R and RX100, power-valve controllers
+  for the RGV250 VJ22 and NSR250 MC21, and an "RD Stuff" jet kit. Each
+  carried an unsourced power factor worth 0.03-0.24 s on its bikes.
+- Eight expansion-chamber rows with no real product stay for now: removing
+  them would leave eleven two-stroke bikes with no exhaust row.
+- The parts count on the site and in the docs now says 512.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 33).
+
 ### Fixed — rev limits printed in the small-bike tests themselves, and a second CBR250RR test (2026-12-15)
 - The tests that score the small bikes were read again for a limiter.
   GridOto's XSR155 test (10,500 rpm), Otomotif's 2021 CB150R StreetFire

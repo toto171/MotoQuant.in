@@ -2292,3 +2292,80 @@ Re-pinned:
   printed-weights step that follows in the chain.
 
 No stock time moves.
+
+## 33. Removed: fifteen two-stroke parts rows with no real product
+
+Every one of the 42 rows in the two-stroke catalog (`seed_catalogs/two_stroke.py`)
+was searched twice for a real product. Each search was a fresh reader, run
+separately, given only the maker, the product and the bike. Where both were
+thin I searched again. Fifteen rows name a product that neither reader found
+from the named maker. Under the coordinator's rule from section 27 they are
+removed: tombstoned in the seed source, listed in
+`seed_catalogs/phantom_parts.py` and deleted by
+`scripts/patch_2026_12_15_remove_phantom_parts.py`. Each can be restored from
+git. The evidence is in `scripts/mod_evidence_2026_12.json` under
+"phantom_parts" and "two_stroke_sweep".
+
+| Row | Claimed | What the searches found | Quarter-mile gain it gave |
+|---|---|---|---|
+| MT-VF3-GP250 | Moto Tassinari VForce 3 reed cage, RGV250 / NSR250 | VForce 3 is listed for motocross two-strokes only | 0.12-0.19 s |
+| BAR-REED-RX | Barikit reed kit, RX100 / RX135 | Barikit makes scooter reeds; the RX-135 kit found is Moto Tassinari's | 0.14-0.18 s |
+| NOVA-SAPC-RGV-VJ22 | Nova Racing SAPC controller, RGV250 VJ22 | Nova Racing makes gearboxes; the VJ22 controller found is Zeeltronic's PDCI-20V | 0.14 s |
+| MILL-KTM-300-HEAD | Millennium Technologies "Mill-Tek" head, KTM 300 | Millennium plates cylinders; no Mill-Tek head | 0.04-0.08 s |
+| WIS-HEAD-RD-350 | Wiseco head insert, RD350 | Wiseco sells RD pistons and gaskets, no head insert | 0.09-0.12 s |
+| ATH-CR500-HEAD | Athena big-bore head, CR500R | Athena sells CR500R gaskets, no head | 0.04 s |
+| TM-RGV250-HEAD | TM Racing race head, RGV250 | nothing from TM for the RGV250 | 0.10 s |
+| HPI-STATOR-RS-GP | HPI stator + CDI, RS125 / RS250 | HPI's ignitions are for scooters and the CR500 | 0.24 s |
+| REX-CR500-IGN | Rex's Speedshop ignition, CR500R | none for the CR500 (the CR500 ignition found is HPI's) | 0.03 s |
+| VAPE-RX-CDI | Vape CDI, RX100 / RX135 | Vape lists RD, R5, DS7 and DT ignitions | 0.11-0.14 s |
+| DJ-2T-RD-400 | Dynojet Stage 2 kit, RD350 / RD400 | no RD kit; Dynojet's kit 4304 is for the RZ350, a bike the row does not fit | 0.12-0.15 s |
+| DJ-2T-RGV-250 | Dynojet Stage 3 kit, RGV250 | no RGV250 kit | 0.12 s |
+| DJ-2T-RS125 | Dynojet Stage 2 kit, RS125 | no RS125 kit | 0.24 s |
+| RDS-JET-RX | "RD Stuff" jet kit, RX100 / RX135 | no such maker | 0.13-0.16 s |
+| ZT-PPV-RCV-MC21 | Zeeltronic RC-Valve controller, NSR250R MC21 | none for the MC21; its RC-Valve sub-controller is an HRC part | 0.19 s |
+
+Each removed row carried a hand-written power factor of ×1.015 to ×1.035,
+marked unsourced. Together on one bike they could stack to several tenths of
+a second.
+
+Kept, as real products under the name given: JL's RD350 / RD400 chambers,
+Tyga's TZR250 3MA chambers, FMF's Gnarly (KTM 250 / 300) and Fatty (CR500R),
+Moto Tassinari's VForce 4 (KTM), Boyesen's RAD Valve (CR500R), the VForce 3
+for the RS125, and JD Jetting's KTM kit.
+
+Not removed yet, so that their bikes are not left without an exhaust: eight
+expansion-chamber rows whose product neither reader found. They are
+Higgspeed's H2 750 set, Tyga's RD500 and KR-1S sets, Jolly Moto's RX100 and
+Yezdi 250 sets, DEP's "S7" for the RS125, Moto Carrera's RG500 pipes and
+MAC's GT750 set. Removing them would leave eleven two-stroke bikes with no
+exhaust row, which three coverage tests forbid. Real chambers from other
+makers exist for some of these bikes (Delkevic for the H2 750 and GT750, Jim
+Lomas for the RZ500, Giannelli and Athena for the RS125), and none were found
+for others. How to handle them is a separate change.
+
+Renamed later, because the maker sells the product under another name:
+- Zeeltronic's controllers for the RS125 / RS250 (PDCI-12, PDCI-20V), the
+  KR-1S (PCDI-10VT) and the YPVS engines (PPV-RZ2 / RZ3, PDCI-11VT).
+- Vape's RD ignition (CDI Racing Ignition, 71 02 599).
+- Boyesen's RD reeds. Its Power Reeds list the liquid-cooled RD350 YPVS,
+  not the air-cooled RD350 / RD400.
+- The Keihin PWK 38 "kit". It is the 1996-99 KTM 250 SX / 300 EXC's stock
+  carburettor.
+
+Left open: Arrow's 250 chambers (only Arrow silencers were found), Tyga's
+NS400R set (a category exists that neither reader could list), and the
+Mikuni / Keihin carburettor rows. Those carburettors are universal products,
+not bike kits.
+
+Re-pinned:
+- `tests/test_two_stroke.py`: at least 27 two-stroke parts.
+- `tests/test_drop_in_filters.py`: at least 7 other intake rows.
+- `tests/test_value_sources.py`: 479 rows writing a value, 288 marked, 44
+  for power.
+- Catalog floors: 512 parts.
+- `scripts/patch_2026_07_13_scrape_data.py` repriced the VForce 3 row from a
+  dollar price. It now skips that row, like the other removed rows, so its
+  test expects 204 repriced rows instead of 205.
+
+The parts count on the site and in the docs now says 512. No stock time
+moves.
