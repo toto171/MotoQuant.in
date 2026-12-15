@@ -419,3 +419,17 @@ A part sold for named models fits by name (`models` in a family rule), not by
 a maker / engine / displacement window that also reaches the maker's other
 models: the M 1000 RR battery reached the S 1000 RR, whose stock battery is
 2 kg heavier.
+
+### T37: A bike can carry another model's engine or gearbox and still look right
+A gear set, primary or power figure copied from a neighbouring catalog row
+passes every range check, because it is a real figure for a real bike. In
+December 2026 the Daytona 660 ran on another engine and the V-Strom 800DE,
+Tracer 9 GT and SV650 2016 on another model's gearbox; a wrong bore and
+stroke (the GSX-S1000 on the GSX-R1000 L7's, the Trident 800's stroke being
+its torque in lb-ft) does the same to the engine-platform grouping.
+`intake_review` flags a gear set, primary, or rated power and torque that a
+bike of a different bore and stroke carries (`*-of-another-engine`,
+`gear-set-shared-across-engines`), and `make intake-review` fails on a new
+one. Makers do share gearboxes, so a finding is a question for the documents:
+source the gearing (`sourced_gearing.py`) or the bore and stroke, then
+rewrite the baseline (`reports/platform_errors_2026_12.md` sections 8-9).
