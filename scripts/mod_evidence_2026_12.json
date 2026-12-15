@@ -1,0 +1,575 @@
+{
+ "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited.",
+ "rule": "power multiplier = system max power / stock max power (printed maxima, whole-curve factor); mass delta = printed weight change; the max-gain column is recorded, not used.",
+ "sourced": [
+  {
+   "part_number": "AK-HAYA-FS-TI",
+   "part_id": 56,
+   "model_name": "Racing Full System Hayabusa",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 12.0,
+     "engine.peak_torque_nm": 8.0,
+     "chassis.dry_mass_kg": -6.8
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-S13R1-APLT",
+   "fits": "Suzuki GSX-1300R Hayabusa (2025 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-s13r1-aplt-suzuki-gsx-1300r-hayabusa-2025-exhaust-system-racing-line-titanium",
+   "remap_note": null,
+   "read_1": {
+    "stock_kw": 136.2,
+    "stock_rpm": 9600,
+    "system_kw": 142.0,
+    "system_rpm": 9800,
+    "max_gain_kw": 6.5,
+    "max_gain_rpm": 9900,
+    "stock_weight_kg": 20.44,
+    "system_weight_kg": 6.49,
+    "weight_change_kg": -14.0
+   },
+   "read_2_blind": {
+    "stock_kw": 136.2,
+    "stock_rpm": 9600,
+    "system_kw": 142.0,
+    "system_rpm": 9800,
+    "max_gain_kw": 6.5,
+    "max_gain_rpm": 9900,
+    "stock_weight_kg": 20.44,
+    "system_weight_kg": 6.49,
+    "weight_change_kg": -14.0
+   },
+   "quote": "Max. power kW | 136.2 / 9600 rpm | 142 / 9800 rpm | + 6.5 / 9900 rpm",
+   "note": "Catalog row fits Hayabusa Gen1-Gen3; table is the current titanium Racing Line. Gen2 corroboration below."
+  },
+  {
+   "part_number": "AK-HAYA-SLIP",
+   "part_id": 189,
+   "model_name": "Evolution Slip-On Hayabusa",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 5.0,
+     "engine.peak_torque_nm": 3.0
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-S13SO4-HRAATBL",
+   "fits": "Suzuki GSX1300R Hayabusa (2024 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-s13so4-hraatbl-suzuki-gsx1300r-hayabusa-2024-slip-on-exhaust-titanium",
+   "remap_note": "no remapping needed",
+   "read_1": {
+    "stock_kw": 136.2,
+    "stock_rpm": 9600,
+    "system_kw": 137.1,
+    "system_rpm": 9500,
+    "max_gain_kw": 1.2,
+    "max_gain_rpm": 8700,
+    "stock_weight_kg": 12.27,
+    "system_weight_kg": 8.39,
+    "weight_change_kg": -3.9
+   },
+   "read_2_blind": {
+    "stock_kw": 136.2,
+    "stock_rpm": 9600,
+    "system_kw": 137.1,
+    "system_rpm": 9500,
+    "max_gain_kw": 1.2,
+    "max_gain_rpm": 8700,
+    "stock_weight_kg": 12.27,
+    "system_weight_kg": 8.39,
+    "weight_change_kg": -3.9
+   },
+   "quote": "Max. power kW | 136.2 / 9600 rpm | 137.1 / 9500 rpm | + 1.2 / 8700 rpm",
+   "note": null
+  },
+  {
+   "part_number": "AK-PANIGALE-FS",
+   "part_id": 178,
+   "model_name": "Full System Panigale",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 9.0,
+     "engine.peak_torque_nm": 6.0
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "96480761B",
+   "fits": "Ducati Panigale 1299 (data for the 1299 only)",
+   "url": "https://ducatiparts-online.com/ducati-performance-panigale-1299-959-akrapovic-evolution-complete-exhaust-system-titanium-96480761b.html",
+   "remap_note": "up-map key with a dedicated map included",
+   "read_1": {
+    "max_power_gain_pct": 3.0,
+    "stock_weight_kg": 6.2,
+    "system_weight_kg": 4.5,
+    "weight_change_kg": -1.7
+   },
+   "read_2_blind": {
+    "max_power_gain_pct": 3.0,
+    "stock_weight_kg": 6.2,
+    "system_weight_kg": 4.5,
+    "weight_change_kg": -1.7
+   },
+   "quote": "Weight and power data relate to 1299 models only. Power at medium rpm = +10% (hp); Max. power = +3% (hp)",
+   "note": "Ducati Performance page prints percentages only; '+3 %' max power is used. Includes an up-map key. 1199 not covered."
+  },
+  {
+   "part_number": "AK-CBR1K-FULL",
+   "part_id": 191,
+   "model_name": "CBR1000RR Racing Full",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 10.0,
+     "engine.peak_torque_nm": 6.5
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-H10E3-APLT",
+   "fits": "Honda CBR1000RR-R Fireblade / SP (2023 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-h10e3-aplt-honda-cbr1000rr-r-fireblade-sp-2023-full-exhaust-system-evolution-line-titanium",
+   "remap_note": "ECU remapping is mandatory",
+   "read_1": {
+    "stock_kw": 143.8,
+    "stock_rpm": 13200,
+    "system_kw": 152.8,
+    "system_rpm": 14300,
+    "max_gain_kw": 11.9,
+    "max_gain_rpm": 8100,
+    "stock_weight_kg": 7.81,
+    "system_weight_kg": 5.04,
+    "weight_change_kg": -2.8
+   },
+   "read_2_blind": {
+    "stock_kw": 143.8,
+    "stock_rpm": 13200,
+    "system_kw": 152.8,
+    "system_rpm": 14300,
+    "max_gain_kw": 11.9,
+    "max_gain_rpm": 8100,
+    "stock_weight_kg": 7.81,
+    "system_weight_kg": 5.04,
+    "weight_change_kg": -2.8
+   },
+   "quote": "Max. power kW | 143.8 / 13200 rpm | 152.8 / 14300 rpm | + 11.9 / 8100 rpm",
+   "note": "Catalog row fits every CBR1000RR since 2004; table is the current RR-R Evolution Line (titanium). Max gain is mid-range (8,100 rpm)."
+  },
+  {
+   "part_number": "AK-RSV4-FULL",
+   "part_id": 196,
+   "model_name": "RSV4 Racing Full",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 11.0,
+     "engine.peak_torque_nm": 7.5
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-A10E9-RC",
+   "fits": "Aprilia RSV4 / RSV4 Factory 1100 (2021-2024)",
+   "url": "https://accessoryinternational.com/product/akrapovic-s-a10e9-rc-evolution-line-full-exhaust.html",
+   "remap_note": "requires mandatory remapping",
+   "read_1": {
+    "stock_kw": 149.7,
+    "stock_rpm": 13400,
+    "system_kw": 154.3,
+    "system_rpm": 13300,
+    "max_gain_kw": 4.0,
+    "max_gain_rpm": 13000,
+    "stock_weight_kg": 7.98,
+    "system_weight_kg": null,
+    "weight_change_kg": -3.5
+   },
+   "read_2_blind": {
+    "stock_kw": 149.7,
+    "stock_rpm": 13400,
+    "system_kw": 154.3,
+    "system_rpm": 13300,
+    "max_gain_kw": 4.0,
+    "max_gain_rpm": 13000,
+    "stock_weight_kg": 7.98,
+    "system_weight_kg": 4.47,
+    "weight_change_kg": -3.5
+   },
+   "quote": "Max. power | kW | 149.7 / 13400 rpm | 154.3 / 13300 rpm | + 4 / 13000 rpm",
+   "note": "Weight cell printed garbled '4.47- 3.5' (read 1 left system weight unread; read 2 took 4.47, which 7.98 - 3.5 confirms). Peak-to-peak 4.6 kW exceeds the printed max gain 4.0 kW (page inconsistency); the printed maxima are used. Catalog row also fits the 2009-2014 RSV4 1000."
+  },
+  {
+   "part_number": "AKR-SO-N400",
+   "part_id": 254,
+   "model_name": "Slip-On Line Ninja 400/Z400",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 3.2,
+     "chassis.dry_mass_kg": -3.0
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-K4SO7-HRT",
+   "fits": "Kawasaki Ninja 400 (2024 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-k4so7-hrt-kawasaki-ninja-400-2024-slip-on-exhaust-titanium",
+   "remap_note": null,
+   "read_1": {
+    "stock_kw": 32.6,
+    "stock_rpm": 10300,
+    "system_kw": 33.7,
+    "system_rpm": 10300,
+    "max_gain_kw": 1.1,
+    "max_gain_rpm": 10300,
+    "stock_weight_kg": 4.08,
+    "system_weight_kg": 2.78,
+    "weight_change_kg": -1.3
+   },
+   "read_2_blind": {
+    "stock_kw": 32.6,
+    "stock_rpm": 10300,
+    "system_kw": 33.7,
+    "system_rpm": 10300,
+    "max_gain_kw": 1.1,
+    "max_gain_rpm": 10300,
+    "stock_weight_kg": 4.08,
+    "system_weight_kg": 2.78,
+    "weight_change_kg": -1.3
+   },
+   "quote": "Max. power kW | 32.6 / 10300 rpm | 33.7 / 10300 rpm | + 1.1 / 10300 rpm",
+   "note": "Page lists Ninja 400 (2024 - ) for S-K4SO7-HRT; the same code is sold for 2018+ Ninja 400 elsewhere."
+  },
+  {
+   "part_number": "AK-VS1050-SLIP-TI",
+   "part_id": 299,
+   "model_name": "Titanium Slip-On V-Strom 1050",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 4.5,
+     "engine.peak_torque_nm": 3.0
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-S10SO18-HAFT",
+   "fits": "Suzuki V-Strom 1050 (2025 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-s10so18-haft-suzuki-v-strom-1050-2025-slip-on-exhaust-titanium",
+   "remap_note": null,
+   "read_1": {
+    "stock_kw": 76.3,
+    "stock_rpm": 8650,
+    "system_kw": 76.6,
+    "system_rpm": 8650,
+    "max_gain_kw": 1.0,
+    "max_gain_rpm": 7200,
+    "stock_weight_kg": 5.74,
+    "system_weight_kg": 4.42,
+    "weight_change_kg": -1.3
+   },
+   "read_2_blind": {
+    "stock_kw": 76.3,
+    "stock_rpm": 8650,
+    "system_kw": 76.6,
+    "system_rpm": 8650,
+    "max_gain_kw": 1.0,
+    "max_gain_rpm": 7200,
+    "stock_weight_kg": 5.74,
+    "system_weight_kg": 4.42,
+    "weight_change_kg": -1.3
+   },
+   "quote": "Max. power kW | 76.3 / 8650 rpm | 76.6 / 8650 rpm | + 1 / 7200 rpm",
+   "note": "Application line says V-Strom 1050 (2025 - ); description says it fits V-Strom 1000/1050DE/Tech."
+  },
+  {
+   "part_number": "AK-R12GS-SLIP-TI",
+   "part_id": 303,
+   "model_name": "Titanium Slip-On R1200/R1250GS",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 5.5,
+     "engine.peak_torque_nm": 3.8
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-B12SO23-HAAT",
+   "fits": "BMW R1250GS / Adventure (2019 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-b12so23-haat-bmw-r1250gs-adventure-2023-slip-on-exhaust-titanium",
+   "remap_note": null,
+   "read_1": {
+    "stock_kw": 90.7,
+    "stock_rpm": 7800,
+    "system_kw": 93.1,
+    "system_rpm": 7850,
+    "max_gain_kw": 2.6,
+    "max_gain_rpm": 7400,
+    "stock_weight_kg": 5.2,
+    "system_weight_kg": 4.8,
+    "weight_change_kg": -0.4
+   },
+   "read_2_blind": {
+    "stock_kw": 90.7,
+    "stock_rpm": 7800,
+    "system_kw": 93.1,
+    "system_rpm": 7850,
+    "max_gain_kw": 2.6,
+    "max_gain_rpm": 7400,
+    "stock_weight_kg": 5.2,
+    "system_weight_kg": 4.8,
+    "weight_change_kg": -0.4
+   },
+   "quote": "Max. power kW | 90.7 / 7800 rpm | 93.1 / 7850 rpm | + 2.6 / 7400 rpm",
+   "note": "Title 2019+, URL slug 2023+."
+  },
+  {
+   "part_number": "AK-TIGER900-SLIP-TI",
+   "part_id": 306,
+   "model_name": "Titanium Slip-On Tiger 900",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 5.0,
+     "engine.peak_torque_nm": 3.5
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-T9SO3-HRT",
+   "fits": "Triumph Tiger 850 Sport / Tiger 900 GT / Rally (2020 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-t9so3-hrt-triumph-tiger-850-900-2020-slip-on-exhaust-titanium",
+   "remap_note": null,
+   "read_1": {
+    "stock_kw": 69.6,
+    "stock_rpm": 8840,
+    "system_kw": 69.9,
+    "system_rpm": 8870,
+    "max_gain_kw": 0.4,
+    "max_gain_rpm": 8870,
+    "stock_weight_kg": 5.01,
+    "system_weight_kg": 2.68,
+    "weight_change_kg": -2.3
+   },
+   "read_2_blind": {
+    "stock_kw": 69.6,
+    "stock_rpm": 8840,
+    "system_kw": 69.9,
+    "system_rpm": 8870,
+    "max_gain_kw": 0.4,
+    "max_gain_rpm": 8870,
+    "stock_weight_kg": 5.01,
+    "system_weight_kg": 2.68,
+    "weight_change_kg": -2.3
+   },
+   "quote": "Max. power kW: 69.6 / 8840 rpm | 69.9 / 8870 rpm | + 0.4 / 8870 rpm",
+   "note": "Does not say whether the Tiger 850 Sport or 900 was measured."
+  },
+  {
+   "part_number": "AK-AFTATWIN-FS-TI",
+   "part_id": 310,
+   "model_name": "Titanium Full System Africa Twin",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 8.5,
+     "engine.peak_torque_nm": 5.8
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-H11R3-WT",
+   "fits": "Honda CRF1100L Africa Twin (2025 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-h11r3-wt-honda-crf1100l-africa-twin-2025-exhaust-system-racing-line-titanium",
+   "remap_note": "ECU remapping is mandatory (the page also says recommended)",
+   "read_1": {
+    "stock_kw": 68.1,
+    "stock_rpm": 7500,
+    "system_kw": 74.6,
+    "system_rpm": 7500,
+    "max_gain_kw": 6.4,
+    "max_gain_rpm": 7500,
+    "stock_weight_kg": 10.19,
+    "system_weight_kg": 5.29,
+    "weight_change_kg": -4.9
+   },
+   "read_2_blind": {
+    "stock_kw": 68.1,
+    "stock_rpm": 7500,
+    "system_kw": 74.6,
+    "system_rpm": 7500,
+    "max_gain_kw": 6.4,
+    "max_gain_rpm": 7500,
+    "stock_weight_kg": 10.19,
+    "system_weight_kg": 5.29,
+    "weight_change_kg": -4.9
+   },
+   "quote": "Max. power kW | 68.1 / 7500 rpm | 74.6 / 7500 rpm | + 6.4 / 7500 rpm",
+   "note": "Table is the 2025- Racing Line (titanium); the page calls the remap both recommended and mandatory."
+  },
+  {
+   "part_number": "AK-TENERE1200-SLIP-TI",
+   "part_id": 312,
+   "model_name": "Titanium Slip-On Super Tenere XT1200",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 5.2,
+     "engine.peak_torque_nm": 3.8
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-Y12SO2-HAAT",
+   "fits": "Yamaha XT1200Z / E Super Tenere",
+   "url": "https://2wheelshero.com/products/akrapovic-s-y12so2-haat-yamaha-xt1200z-e-2020-slip-on-exhaust-titanium",
+   "remap_note": null,
+   "read_1": {
+    "stock_kw": 75.4,
+    "stock_rpm": 7350,
+    "system_kw": 75.9,
+    "system_rpm": 7300,
+    "max_gain_kw": 0.9,
+    "max_gain_rpm": 6500,
+    "stock_weight_kg": 5.8,
+    "system_weight_kg": 3.8,
+    "weight_change_kg": -2.0
+   },
+   "read_2_blind": {
+    "stock_kw": 75.4,
+    "stock_rpm": 7350,
+    "system_kw": 75.9,
+    "system_rpm": 7300,
+    "max_gain_kw": 0.9,
+    "max_gain_rpm": 6500,
+    "stock_weight_kg": 5.8,
+    "system_weight_kg": 3.8,
+    "weight_change_kg": -2.0
+   },
+   "quote": "| Max. power kW | 75.4 / 7350 rpm | 75.9 / 7300 rpm | + 0.9 / 6500 rpm |",
+   "note": "Torque row inconsistent on the page (110.6 -> 122.6 Nm peak with a +2 Nm max gain); power and weight rows consistent."
+  },
+  {
+   "part_number": "S-MG8SO1-HFTT",
+   "part_id": 589,
+   "model_name": "Slip-On Line Titanium — V85 TT",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 3.0,
+     "engine.peak_torque_nm": 2.0,
+     "chassis.dry_mass_kg": -2.5
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-MG8SO1-HFTT",
+   "fits": "Moto Guzzi V85 TT (2019-2020)",
+   "url": "https://accessoryinternational.com/product/akrapovic-s-mg8so1-hftt-slip-on-line-exhaust.html",
+   "remap_note": null,
+   "read_1": {
+    "stock_kw": 53.4,
+    "stock_rpm": 7850,
+    "system_kw": 53.9,
+    "system_rpm": 7850,
+    "max_gain_kw": 0.8,
+    "max_gain_rpm": 7600,
+    "stock_weight_kg": 5.44,
+    "system_weight_kg": 2.93,
+    "weight_change_kg": -2.5
+   },
+   "read_2_blind": {
+    "stock_kw": 53.4,
+    "stock_rpm": 7850,
+    "system_kw": 53.9,
+    "system_rpm": 7850,
+    "max_gain_kw": 0.8,
+    "max_gain_rpm": 7600,
+    "stock_weight_kg": 5.44,
+    "system_weight_kg": 2.93,
+    "weight_change_kg": -2.5
+   },
+   "quote": "Max. power kW 53.4 / 7850 rpm 53.9 / 7850 rpm + 0.8 / 7600 rpm",
+   "note": "Same code as the catalog part. Weight rows garbled; 5.44 - 2.93 = 2.51 agrees with -2.5."
+  },
+  {
+   "part_number": "AK-CF450-SO-C",
+   "part_id": 591,
+   "model_name": "Slip-On Line Carbon — 450SR / 450NK",
+   "catalog_before": {
+    "param_deltas": {
+     "engine.peak_power_hp": 2.5,
+     "engine.peak_torque_nm": 1.5,
+     "chassis.dry_mass_kg": -2.5
+    },
+    "param_multipliers": null
+   },
+   "maker_code": "S-CF4SO1-APC",
+   "fits": "CFMOTO 450SR / 450NK (2024 – )",
+   "url": "https://2wheelshero.com/products/akrapovic-s-cf4so1-apc-cfmoto-450sr-450nk-2024-slip-on-exhaust-carbon",
+   "remap_note": "no remapping required",
+   "read_1": {
+    "stock_kw": 33.7,
+    "stock_rpm": 11000,
+    "system_kw": 35.8,
+    "system_rpm": 11000,
+    "max_gain_kw": 2.1,
+    "max_gain_rpm": 11000,
+    "stock_weight_kg": 4.09,
+    "system_weight_kg": 1.44,
+    "weight_change_kg": -2.7
+   },
+   "read_2_blind": {
+    "stock_kw": 33.7,
+    "stock_rpm": 11000,
+    "system_kw": 35.8,
+    "system_rpm": 11000,
+    "max_gain_kw": 2.1,
+    "max_gain_rpm": 11000,
+    "stock_weight_kg": 4.09,
+    "system_weight_kg": 1.44,
+    "weight_change_kg": -2.7
+   },
+   "quote": "| Max. power kW | 33.7 / 11000 rpm | 35.8 / 11000 rpm | + 2.1 / 11000 rpm |",
+   "note": "Stored copy retrieved 2026-11-28."
+  }
+ ],
+ "corroborating": [
+  {
+   "for": "AK-HAYA-FS-TI",
+   "maker_code": "S-S13R2-RC",
+   "fits": "Hayabusa 2008-2021 and 2022-2026 (dyno bike: 2008)",
+   "url": "https://www.revzilla.com/motorcycle/akrapovic-racing-exhaust-system-suzuki-hayabusa-2008-2015",
+   "variants": {
+    "single_muffler": {
+     "stock_kw": 132,
+     "system_kw": 138.9,
+     "max_gain_kw": 8.9,
+     "max_gain_rpm": 10370,
+     "stock_weight_kg": 21.5,
+     "system_weight_kg": 5.6,
+     "weight_change_kg": -15.9
+    },
+    "dual_muffler": {
+     "stock_kw": 132,
+     "system_kw": 138.6,
+     "max_gain_kw": 8.5,
+     "max_gain_rpm": 6000,
+     "stock_weight_kg": 21.5,
+     "system_weight_kg": 8.6,
+     "weight_change_kg": -12.9
+    }
+   },
+   "reads": "single muffler read twice; dual muffler read once (blind reader)",
+   "note": "Gen2 racing system: ratio 1.052 (single) / 1.050 (dual) against 1.043 for the Gen3 titanium system used."
+  }
+ ],
+ "unsourced": [
+  {
+   "part_number": "AKR-SO-KTM390",
+   "why": "Akrapovič slip-ons for the 390 Duke/RC exist (KTM PowerParts 93505999000, 94305999000) but no page found prints the dyno table (ktmdirect.co.uk, aomc.mx: no figures; akrapovic.com refused reads)."
+  },
+  {
+   "part_number": "AKR-SO-AEROX",
+   "why": "No Akrapovič product for the Yamaha Aerox 155 found; search results are other brands and unbranded 'Akrapovic' copies."
+  },
+  {
+   "part_number": "AKR-RE650-SLP",
+   "why": "No Akrapovič product for the Royal Enfield 650 twins found (LeoVince, S&S, SC-Project, GPR, Mistral exist)."
+  },
+  {
+   "part_number": "AKR-CB350-FULL",
+   "why": "No Akrapovič product for the Honda CB350 H'ness / CB350RS found."
+  },
+  {
+   "part_number": "AK-TIGER1200-FS-TI",
+   "why": "Catalog row is a Racing full system for the 2022+ Tiger 1200; Akrapovič lists only a slip-on (S-T12SO6-HJA: 99.3 -> 99.6 kW, -1.4 kg, read twice). No full system found, so the row's values stay unsourced."
+  },
+  {
+   "part_number": "AK-600-FS-TI / AK-SLIP-TI-S / AK-1K-FS-TI / AK-600-EVO-FS",
+   "why": "Class-wide rows (any 600 / 1000 I4 sport bike, generic slip-on): no single product, so no single table."
+  }
+ ]
+}

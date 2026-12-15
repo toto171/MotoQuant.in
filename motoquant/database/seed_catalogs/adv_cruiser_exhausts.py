@@ -117,6 +117,8 @@ def seed_adv_cruiser_exhausts(db) -> int:
                 "category": "exhaust",
                 "brand": "Akrapovic",
                 "model_name": "Akrapovic Titanium Slip-On V-Strom 1050",
+                # power and weight: the seed replaces the figures below with
+                # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
                 "part_number": "AK-VS1050-SLIP-TI",
                 "specs": {"type": "slip_on", "material": "titanium", "weight_kg": 2.1},
                 "param_deltas": {
@@ -258,6 +260,8 @@ def seed_adv_cruiser_exhausts(db) -> int:
                 "category": "exhaust",
                 "brand": "Akrapovic",
                 "model_name": "Akrapovic Titanium Slip-On R1200/R1250GS",
+                # power and weight: the seed replaces the figures below with
+                # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
                 "part_number": "AK-R12GS-SLIP-TI",
                 "specs": {"type": "slip_on", "material": "titanium", "weight_kg": 2.4},
                 "param_deltas": {
@@ -356,6 +360,8 @@ def seed_adv_cruiser_exhausts(db) -> int:
                 "category": "exhaust",
                 "brand": "Akrapovic",
                 "model_name": "Akrapovic Titanium Slip-On Tiger 900",
+                # power and weight: the seed replaces the figures below with
+                # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
                 "part_number": "AK-TIGER900-SLIP-TI",
                 "specs": {"type": "slip_on", "material": "titanium", "weight_kg": 2.3},
                 "param_deltas": {
@@ -486,6 +492,8 @@ def seed_adv_cruiser_exhausts(db) -> int:
                 "category": "exhaust",
                 "brand": "Akrapovic",
                 "model_name": "Akrapovic Titanium Full System Africa Twin",
+                # power and weight: the seed replaces the figures below with
+                # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
                 "part_number": "AK-AFTATWIN-FS-TI",
                 "specs": {
                     "type": "full_system",
@@ -548,6 +556,8 @@ def seed_adv_cruiser_exhausts(db) -> int:
                 "category": "exhaust",
                 "brand": "Akrapovic",
                 "model_name": "Akrapovic Titanium Slip-On Super Tenere XT1200",
+                # power and weight: the seed replaces the figures below with
+                # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
                 "part_number": "AK-TENERE1200-SLIP-TI",
                 "specs": {"type": "slip_on", "material": "titanium", "weight_kg": 2.4},
                 "param_deltas": {

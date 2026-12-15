@@ -1,11 +1,12 @@
-# Mod audit, December 2026: part 1, mechanisms and build rules
+# Mod audit, December 2026: mechanisms, build rules and exhaust evidence
 
 The question for this audit: does every catalog part change a simulated
 quarter mile only through what the real part changes (power, mass, gearing,
 shift time, grip, geometry), and do the values have a source? Part 1 covers the
 map of how mods are modelled, a run of every part on every bike it fits, and
-the fixes that needed no new number. Part 2 (power-mod evidence) and part 3
-(shift, launch and traction evidence) follow in later changes.
+the fixes that needed no new number (sections 1-3). Part 2 (section 4) sets
+thirteen Akrapovič exhausts from Akrapovič's own dyno tables. Part 3 (shift,
+launch and traction evidence) follows in a later change.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
 three pinned reference times are bit-identical and `make accuracy` matches the
@@ -87,7 +88,92 @@ lowering parts move the CoG; the damper leaves a two-step bike's time alone;
 slot and order rules; the OEM tyre is a no-op through `POST /api/simulate`;
 the fresh seed equals the patched catalog).
 
-## 4. Not changed: values with no source (parts 2 and 3)
+## 4. Part 2: exhausts from the maker's dyno table
+
+Akrapovič prints, for each exhaust it sells, a table from its own dyno: the
+stock bike's maximum power, the maximum with the system, the largest gain
+anywhere on the curve, and the weights of the stock and Akrapovič systems.
+akrapovic.com refused automated reads on 15 December (robots.txt
+unreachable), so the figures come from dealer pages that reprint the table
+(2Wheels Hero, Accessory International, Ducati Performance's own listing on
+ducatiparts-online.com, RevZilla for a second Hayabusa generation). Every
+figure was read twice, the second time by a reader that had only the URL;
+the two reads agree on every value used. Both reads, the quotes and the URLs
+are in `scripts/mod_evidence_2026_12.json`.
+
+**How a table becomes a part.** The simulator applies a naturally aspirated
+power part by scaling the whole torque curve, so the part carries the ratio
+of the two printed maxima (system max / stock max) as a multiplier, and the
+printed weight change as a mass delta. The max-gain column is recorded but
+not used: it is the gain at the one rpm where it is largest, often mid-range
+(the Fireblade system gains 11.9 kW at 8,100 rpm and 9.0 kW peak to peak), so
+as a whole-curve factor it would overstate. The catalog rows fit a model
+family (every Hayabusa, every CBR1000RR since 2004) while Akrapovič sells one
+system per generation; each row takes the current titanium product of the
+type it names. A second Hayabusa table (the 2008-on Racing system, 1.052 single
+muffler, 1.050 dual) is recorded as corroboration next to the 1.043 used.
+
+ET gain is stock minus with the part, median over the bikes it fits (n).
+
+| Part | Akrapovič product | Catalog before (power on the bikes it fits, mass) | Akrapovič table (power, mass) | ET gain before -> after |
+|---|---|---|---|---|
+| Racing Full System Hayabusa | S-S13R1-APLT | +6.1 to +7.1 %, -6.8 kg | +4.3 %, -14.0 kg | 0.135 -> 0.115 s (4) |
+| Evolution Slip-On Hayabusa | S-S13SO4-HRAATBL | +2.5 to +2.9 %, none | +0.7 %, -3.9 kg | 0.050 -> 0.025 s (4) |
+| Full System Panigale | Ducati 96480761B | +4.4 to +4.6 %, none | +3.0 % (printed as a percentage), -1.7 kg | 0.065 -> 0.048 s (2) |
+| CBR1000RR Racing Full | S-H10E3-APLT | +4.6 to +5.8 %, none | +6.3 %, -2.8 kg | 0.072 -> 0.083 s (5) |
+| RSV4 Racing Full | S-A10E9-RC | +5.0 to +6.1 %, none | +3.1 %, -3.5 kg | 0.062 -> 0.042 s (3) |
+| Slip-On Line Ninja 400/Z400 | S-K4SO7-HRT | +6.6 to +7.1 %, -3.0 kg | +3.4 %, -1.3 kg | 0.296 -> 0.164 s (2) |
+| Titanium Slip-On V-Strom 1050 | S-S10SO18-HAFT | +4.2 %, none | +0.4 %, -1.3 kg | 0.119 -> 0.027 s (1) |
+| Titanium Slip-On R1200/R1250GS | S-B12SO23-HAAT | +4.0 to +4.4 %, none | +2.6 %, -0.4 kg | 0.102 -> 0.068 s (2) |
+| Titanium Slip-On Tiger 900 | S-T9SO3-HRT | +4.6 to +5.3 %, none | +0.4 %, -2.3 kg | 0.124 -> 0.025 s (2) |
+| Titanium Full System Africa Twin | S-H11R3-WT | +8.4 %, none | +9.5 %, -4.9 kg | 0.222 -> 0.283 s (2) |
+| Titanium Slip-On Super Tenere XT1200 | S-Y12SO2-HAAT | +4.6 %, none | +0.7 %, -2.0 kg | 0.126 -> 0.031 s (1) |
+| Slip-On Line Titanium, V85 TT | S-MG8SO1-HFTT | +3.8 %, -2.5 kg | +0.9 %, -2.5 kg | 0.209 -> 0.077 s (1) |
+| Slip-On Line Carbon, 450SR / 450NK | S-CF4SO1-APC | +5.0 to +5.3 %, -2.5 kg | +6.2 %, -2.7 kg | 0.284 -> 0.337 s (2) |
+
+What the tables say about the catalog's habits:
+
+* **Slip-ons were written at +4-7 %.** Akrapovič's own tables give +0.4 to
+  +3.4 % for seven of the eight, and +6.2 % only for the CFMoto 450 (a small
+  engine with a restrictive stock silencer). The median slip-on gain in the
+  tables is +0.7 %: on a modern Euro 5 bike a slip-on is mostly a weight and
+  sound part.
+* **Full systems are +3 to +9.5 %**, and the two largest (Fireblade +6.3 %,
+  Africa Twin +9.5 %) are measured with an ECU remap Akrapovič calls
+  mandatory. The RSV4 system needs one too, and the Panigale kit ships with an
+  up-map key. These four parts are marked `includes_ecu_map` in their specs.
+* **Weight was missing.** Nine of the thirteen rows carried no mass change;
+  the Hayabusa system saves 14 kg (the catalog said 6.8).
+
+**Stacking, found but not yet changed.** A remap is part of four of these
+figures, and the engine-map slot is separate from the exhaust slot, so an
+ECU flash fitted next to one of them adds its own gain on top of a figure
+that already contains a map. The fix is a build rule (an exhaust whose
+figure includes its map also takes the engine-map slot); it changes the
+optimizer's slot model, so it comes as its own change.
+
+**No table found, values unchanged and unsourced:**
+
+* AKR-SO-KTM390 (390 Duke / RC): Akrapovič slip-ons exist as KTM PowerParts
+  (93505999000, 94305999000), but no page found prints the dyno table.
+* AKR-SO-AEROX (Aerox 155), AKR-RE650-SLP (Royal Enfield 650 twins),
+  AKR-CB350-FULL (CB350 H'ness): no Akrapovič product found for these bikes;
+  searches return other brands and unbranded copies sold as "Akrapovic". The
+  CB350 row is the one giving +18 % in section 5.
+* AK-TIGER1200-FS-TI: a Racing full system for the 2022-on Tiger 1200, which
+  Akrapovič does not list; its only product for that bike is a slip-on
+  (S-T12SO6-HJA, +0.3 %, -1.4 kg, read twice).
+* The class-wide Akrapovič rows (any 600 or 1000 inline-four sport bike, a
+  generic slip-on) stand for no single product, so no single table applies.
+
+Guard: `tests/test_maker_dyno_exhausts.py` (both reads agree with the values,
+the shipped rows carry them, the patch is idempotent and fixes an unpatched
+copy, a fresh seed carries them, and through the simulator each part raises
+peak power by exactly the printed ratio and mass by exactly the printed
+weight change). Data: `scripts/patch_2026_12_15_maker_dyno.py`; the seed
+applies the same values from `motoquant/database/seed_catalogs/maker_dyno.py`.
+
+## 5. Not changed: values with no source (part 3 and later)
 
 * **Power figures of every exhaust, ECU flash/piggyback, air filter, jet kit
   and two-stroke part.** Fixed-hp universal parts give implausible percentage
@@ -96,9 +182,11 @@ the fresh seed equals the patched catalog).
   to +29 %; RD NS200 tune +16.5 % (-1.04 s); universal air filters up to
   +16 %; Daytona full system for SE Asia 150s +11-28 %; Akrapovič CB350
   +18 %; two-stroke chambers +11-36 %. Litre-bike exhausts sit at 3-7 %.
-  Akrapovič publishes per-product gains ("power gain +X kW at rpm", the largest
-  gain anywhere on the curve, measured with a Dynojet remap), which part 2 will
-  use; stacking exhaust + tune is part of that check.
+  Part 2 (section 4) sourced the thirteen bike-specific Akrapovič exhausts
+  that have a published table; every other exhaust, ECU, intake and
+  two-stroke power figure is still unsourced. Seven of Akrapovič's eight
+  slip-on tables came in far below the catalog's +4-7 %, which suggests
+  other slip-on rows are high too, but no other maker's table was read.
 * **Exhaust + ECU synergy x1.10** and the other display-only synergy labels.
 * **Chains**: `chain_efficiency` x1.01-1.03 gives 0.08 s on a 520 chain swap
   and 0.17 s for the EK 428 drag chain, and does nothing on bikes with a
@@ -114,7 +202,7 @@ the fresh seed equals the patched catalog).
   "Wet System 20-Shot Commuter Kit", Schnitz "NX 50-Shot Indian Market Kit",
   the steering dampers' "launch_assist" feature list.
 
-## 5. Stock-side leads seen on the way (other lanes)
+## 6. Stock-side leads seen on the way (other lanes)
 
 * Benda LFC 700: stock 15.03 s, 13.21 s with any front sprocket fitted (the
   stock gearing looks wrong).
