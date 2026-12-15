@@ -221,39 +221,39 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 14.1939,
-    "trap_mph": 95.68,
-    "sixty_ft_s": 1.9233,
-    "wheel_hp": 40.99
+    "et_s": 14.6194,
+    "trap_mph": 92.54,
+    "sixty_ft_s": 1.9258,
+    "wheel_hp": 37.24
    },
    "sim_build": {
-    "et_s": 13.4685,
-    "trap_mph": 99.6,
-    "sixty_ft_s": 1.9205,
-    "wheel_hp": 50.18
+    "et_s": 13.8389,
+    "trap_mph": 98.09,
+    "sixty_ft_s": 1.9224,
+    "wheel_hp": 45.6
    },
    "headline_stock": null,
-   "sim_wheel_gain_pct": 22.42,
+   "sim_wheel_gain_pct": 22.45,
    "stock": {
     "et_s": 14.82,
     "trap_mph": 86.35,
-    "err_et_s": -0.6261,
-    "err_trap_mph": 9.33
+    "err_et_s": -0.2006,
+    "err_trap_mph": 6.19
    },
    "build": {
     "et_s": 13.91,
     "trap_mph": 92.3,
-    "err_et_s": -0.4415,
-    "err_trap_mph": 7.3,
+    "err_et_s": -0.0711,
+    "err_trap_mph": 5.79,
     "sixty_ft_s": null
    },
    "change": {
-    "sim_et_s": -0.7254,
+    "sim_et_s": -0.7805,
     "measured_et_s": -0.91,
-    "sim_trap_mph": 3.92,
+    "sim_trap_mph": 5.55,
     "measured_trap_mph": 5.95,
-    "err_et_s": 0.1846,
-    "err_trap_mph": -2.03
+    "err_et_s": 0.1295,
+    "err_trap_mph": -0.4
    }
   },
   {
@@ -265,27 +265,27 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 13.9459,
-    "trap_mph": 78.37,
-    "sixty_ft_s": 1.8543,
-    "wheel_hp": 51.22
+    "et_s": 14.0821,
+    "trap_mph": 78.09,
+    "sixty_ft_s": 1.8544,
+    "wheel_hp": 46.51
    },
    "sim_build": {
-    "et_s": 13.8733,
-    "trap_mph": 78.48,
-    "sixty_ft_s": 1.8564,
-    "wheel_hp": 54.5
+    "et_s": 13.9963,
+    "trap_mph": 78.21,
+    "sixty_ft_s": 1.856,
+    "wheel_hp": 49.49
    },
    "headline_stock": null,
-   "sim_wheel_gain_pct": 6.4,
+   "sim_wheel_gain_pct": 6.41,
    "dyno": {
     "stock_hp": 52.12,
     "build_hp": 53.38,
     "measured_gain_pct": 2.42,
-    "sim_gain_pct": 6.4,
+    "sim_gain_pct": 6.41,
     "err_pp": 3.99
    },
-   "sim_et_change_s": -0.0726
+   "sim_et_change_s": -0.0858
   }
  ]
 }
