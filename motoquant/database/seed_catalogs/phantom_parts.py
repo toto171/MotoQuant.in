@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31 and 33 to 38) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 38 and 39) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -219,6 +219,23 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "KOSO sells no cone filter for 125-165 cc motorcycles; its universal pod is "
         "a 35 mm angled scooter pod for 12-21 mm carbs, a size for no fitted bike, "
         "and most fitted bikes are injected",
+    ),
+    # section 39: generic class rows whose maker sells no universal product
+    # of that kind
+    "AU-RACE-300": (
+        "Austin Racing 'Racing Slip-On 300cc+' for every four-stroke single "
+        "280-450 cc (53 bikes)",
+        "Austin Racing sells no universal slip-on: its range is bike-specific "
+        "exhausts (KTM Duke 390 the only fitted bike it lists), dB killers and "
+        "tuning devices",
+    ),
+    "AR-IND400": (
+        "Arrow 'Indian 400cc Street Full System' for every single 380-450 cc "
+        "(11 bikes)",
+        "Arrow sells no universal full system and no full system for any fitted "
+        "bike; it lists bike-specific slip-ons for the Speed 400 / Scrambler 400 "
+        "X, the 2024 Duke 390 and the Kove 450 Rally (with a mid-pipe), and a "
+        "universal silencer only, not a full system",
     ),
 }
 

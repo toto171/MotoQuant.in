@@ -581,6 +581,61 @@ class TestStrokeTypeOnlyRule:
         assert ok
 
 
+class TestPowerBand:
+    """December 2026 (mod audit section 39): a universal exhaust sold across
+    the measured exhaust classes is one row per power band of the bike's
+    catalog peak power (parts/power_bands.py)."""
+
+    @staticmethod
+    def _part(band: str) -> dict:
+        return {
+            "id": 1,
+            "fitment_rules": json.dumps(
+                {"tier": "family", "match": {"stroke_type": 4, "power_band": band}}
+            ),
+        }
+
+    @pytest.mark.parametrize(
+        ("hp", "band"),
+        [
+            (13.3, "small"),
+            (50.4, "small"),
+            (51.0, "between"),
+            (79.9, "between"),
+            (80.0, "large"),
+            (305.8, "large"),
+        ],
+    )
+    def test_each_bike_fits_exactly_one_band(self, hp, band):
+        bike = {"id": 1, "peak_power_hp": hp, "stroke_type": 4}
+        fits = {
+            b
+            for b in ("small", "between", "large")
+            if is_compatible(self._part(b), bike)[0]
+        }
+        assert fits == {band}
+
+    def test_a_bike_without_power_fits_no_band(self):
+        for band in ("small", "between", "large"):
+            ok, reason = is_compatible(self._part(band), {"id": 1, "stroke_type": 4})
+            assert not ok
+            assert "power band" in reason
+
+    def test_round_trip_and_counts_as_a_constraint(self):
+        match = FitmentMatch.from_dict({"power_band": "between"})
+        assert match.to_dict() == {"power_band": "between"}
+        part = {
+            "id": 1,
+            "fitment_rules": json.dumps({"tier": "family", "match": match.to_dict()}),
+        }
+        ok, _ = is_compatible(part, {"id": 1, "peak_power_hp": 120.0})
+        assert not ok
+
+    def test_unknown_band_is_rejected(self):
+        with pytest.raises(ValueError, match="power_band"):
+            FitmentRules.from_dict({"tier": "family", "match": {"power_band": "mid"}})
+
+
 class TestSearchLimitAfterCompatFilter:
     """June 2026: PartsRepository.search applied the SQL LIMIT *before* the
     compatibility filter, so with the catalog ordered by brand any compatible

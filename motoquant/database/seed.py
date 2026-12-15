@@ -5570,19 +5570,12 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "days": 0,
         },
         # Family-tier small-cc (200-400cc Indian/SE Asia family)
-        {
-            "brand": "Austin",
-            "model": "Racing Slip-On 300cc+",
-            "pn": "AU-RACE-300",
-            "type": "slip_on",
-            "mat": "stainless",
-            "wt": 1.2,
-            "hp": 1.8,
-            "tq": 1.2,
-            "price": 18000,
-            "avail": "in_stock",
-            "days": 0,
-        },
+        # AU-RACE-300 (Austin "Racing Slip-On 300cc+") and AR-IND400 (Arrow
+        # "Indian 400cc Street Full System") removed 2026-12-15 (mod audit
+        # section 39): Austin Racing sells no universal slip-on and Arrow no
+        # universal full system. Listed in seed_catalogs/phantom_parts.py.
+        # FMF-PC4-SM is FMF's PowerCore 4 universal slip-on, one row per power
+        # band (seed_catalogs/universal_exhausts.py).
         {
             "brand": "FMF",
             "model": "Powercore IV Silencer Small-cc",
@@ -5595,19 +5588,6 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "price": 12000,
             "avail": "in_stock",
             "days": 0,
-        },
-        {
-            "brand": "Arrow",
-            "model": "Indian 400cc Street Full System",
-            "pn": "AR-IND400",
-            "type": "full",
-            "mat": "stainless",
-            "wt": 3.2,
-            "hp": 2.5,
-            "tq": 1.8,
-            "price": 28000,
-            "avail": "order",
-            "days": 15,
         },
     ]
     for ex in exhausts:
@@ -7256,6 +7236,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "in_stock",
             0,
         ),
+        # SuperTrapp's 4 in aluminium universal silencer, one row per power
+        # band (seed_catalogs/universal_exhausts.py, mod audit section 39)
         (
             "SuperTrapp",
             "Slip-On Universal",
@@ -9143,6 +9125,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.printed_weights import apply_printed_weights
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
+    from .seed_catalogs.universal_exhausts import apply_universal_exhausts
     from .seed_catalogs.value_sources import apply_unsourced_marks
     from .seed_catalogs.withdrawn_values import apply_withdrawals
     from .seed_recommended_fitments import seed_recommended_fitments
@@ -9194,6 +9177,15 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # back-to-back filter dyno tests (seed_catalogs/drop_in_filters.py;
     # scripts/patch_2026_12_15_drop_in_filters.py for existing rows).
     apply_drop_in_filter_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # FMF's and SuperTrapp's universal slip-ons are one row per power band, so
+    # each bike gets its own band's measured exhaust gain (a stand-in between
+    # the bands) in place of a flat hp figure (seed_catalogs/
+    # universal_exhausts.py; scripts/patch_2026_12_15_universal_exhausts.py
+    # for existing rows).
+    universal = apply_universal_exhausts(
+        db._conn, min_id=db.parts.protect_ids_upto or 0
+    )
+    n_parts += len(universal["added"])
     # Exhausts for bikes up to 50 hp, and slip-ons for bikes from 80 hp, carry
     # the median of published back-to-back exhaust dyno tests on bikes of that
     # size (seed_catalogs/exhaust_class.py;

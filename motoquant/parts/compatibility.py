@@ -13,6 +13,8 @@ from enum import Enum
 from functools import lru_cache
 from typing import Any
 
+from .power_bands import BANDS, power_band
+
 _logger = logging.getLogger(__name__)
 
 # ── Factory forced induction ──────────────────────────────────────────────────
@@ -98,6 +100,11 @@ class FitmentMatch:
     # named models fits only those, where maker, engine and displacement
     # windows would also reach other models (December 2026 mod audit).
     models: list[str] = field(default_factory=list)
+    # Power band of the measured exhaust classes ('small', 'between',
+    # 'large'; power_bands.py), read from the bike's catalog peak power. A
+    # universal exhaust sold across a class bound is one row per band, each
+    # carrying its band's gain (December 2026 mod audit, section 39).
+    power_band: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Convert to JSON-serializable dict."""
@@ -122,6 +129,8 @@ class FitmentMatch:
             d["stroke_type"] = self.stroke_type
         if self.models:
             d["models"] = self.models
+        if self.power_band is not None:
+            d["power_band"] = self.power_band
         return d
 
     @classmethod
@@ -138,6 +147,7 @@ class FitmentMatch:
             chain_pitch=d.get("chain_pitch"),
             stroke_type=d.get("stroke_type"),
             models=d.get("models", []),
+            power_band=d.get("power_band"),
         )
 
 
@@ -190,6 +200,8 @@ class FitmentRules:
 
         match_dict = d.get("match", {})
         match = FitmentMatch.from_dict(match_dict) if match_dict else FitmentMatch()
+        if match.power_band is not None and match.power_band not in BANDS:
+            raise ValueError(f"Invalid power_band: {match.power_band}")
 
         return cls(
             tier=tier,
@@ -327,6 +339,7 @@ def _has_any_match_constraint(match: FitmentMatch) -> bool:
         or match.chain_pitch is not None
         or match.stroke_type is not None
         or bool(match.models)
+        or match.power_band is not None
     )
 
 
@@ -421,5 +434,12 @@ def _test_match_constraints(match: FitmentMatch, bike_row: dict) -> tuple[bool, 
         allowed = {m.strip().lower() for m in match.models}
         if name not in allowed:
             return False, f"model '{bike_row.get('model_name')}' not in {match.models}"
+
+    # Power band (catalog peak power; power_bands.py). A bike with no power
+    # figure is in no band, so a banded row does not fit it.
+    if match.power_band is not None:
+        band = power_band(bike_row.get("peak_power_hp"))
+        if band != match.power_band:
+            return False, f"power band {band} is not {match.power_band}"
 
     return True, "all constraints satisfied"
