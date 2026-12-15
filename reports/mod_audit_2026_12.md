@@ -8,8 +8,9 @@ the fixes that needed no new number (sections 1-3). Part 2 (section 4) sets
 thirteen Akrapovič exhausts from Akrapovič's own dyno tables. Part 3
 (sections 5 to 7) gives every engine-map device, every drop-in air filter,
 every exhaust for bikes up to 50 hp and every slip-on for bikes from 80 hp the
-measured gain of its class, and section 8 stops four-stroke parts fitting
-two-stroke bikes; shift,
+measured gain of its class, section 8 stops four-stroke parts fitting
+two-stroke bikes, and section 9 gives full systems on bigger inline fours,
+twins and triples the gain Akrapovič's tables show for that layout; shift,
 launch and traction evidence follows in a later change.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
@@ -36,7 +37,7 @@ committed baseline.
   aspirated parts first, then boost; cheapest first; then id).
 * `recommendations.SYNERGIES` (for example "exhaust + ECU x1.10") is shown to
   users as a combined-effect label but never applied to a time. It has no
-  source (see section 9).
+  source (see section 10).
 
 ## 2. Every part on every bike
 
@@ -465,9 +466,11 @@ before.
 (the V-Strom 650, Versys 650 and Vulcan S systems, the cruiser-wide S&S
 and Vance & Hines systems, the two Indian Chief systems, a Termignoni full
 system, the universal SuperTrapp, and generic small-bike silencers that also
-fit a 51 hp KTM 450 Rally or a 70 hp bike) and keep their values. So do the 37 full systems for bikes over 80 hp: only two tests
-of a full system on a big bike were found (Akrapovič's 2025 Hayabusa table,
-+4.3 %, and the ZX-4RR above), too few for a class. Four of the small rows,
+fit a 51 hp KTM 450 Rally or a 70 hp bike) and keep their values. So do the
+37 full systems for bikes over 80 hp: only two tests of a full system on a
+big bike were found here (Akrapovič's 2025 Hayabusa table, +4.3 %, and the
+ZX-4RR above), too few for a class; section 9 later sources 27 of them from
+Akrapovič's full-system tables. Four of the small rows,
 and four of the untested ones, also fit two-stroke bikes, which a four-stroke
 exhaust cannot; section 8 removes those fits, after which one of the
 untested rows (Austin's "Racing 250cc Slip-On") fits only bikes up to 50 hp
@@ -547,17 +550,95 @@ Austin slip-on carries the small-bike factor; the patch is idempotent and
 fixes an unpatched copy; a fresh seed carries the same rule). Data:
 `scripts/patch_2026_12_15_stroke_fitment.py`.
 
-## 9. Not changed: values with no source (part 3 and later)
+## 9. Part 3: full systems by engine layout from Akrapovič's tables
 
-* **Power figures of full systems for big bikes, of exhausts that fit bikes
-  between 50 and 80 hp, and of every pod or cone filter, full intake, jet
-  kit and two-stroke part.** Two-stroke chambers give +11-36 %; litre-bike
-  full systems sit at 3-7 %. Part 2 (section 4) sourced the thirteen
-  bike-specific Akrapovič exhausts that have a published table, sections 5
-  to 7 the engine-map devices, drop-in filters, small-bike exhausts and
-  big-bike slip-ons as classes; the 37 big-bike full systems, the 15
-  exhausts that fit a bike between 50.4 and 80 hp, and every intake and
-  two-stroke power figure are still unsourced. That includes the
+The full systems (headers, mid pipe and silencer) for bikes over 70 hp that
+have no maker table of their own carried a fixed +3.5 to +13 hp. No
+independent test met the rule (same bike and dyno, nothing else changed,
+both peaks printed): magazine tests of full systems nearly always add a map,
+an auto-tune or a fuel module, or print only a gain. Akrapovič prints a
+stock-against-system table for many full systems, and twelve of those pages
+say no remap is needed or say nothing about one:
+
+| Bike (Akrapovič code) | Layout | Stock | System | Ratio |
+|---|---|---|---|---|
+| Honda CB650R / CBR650R (S-H6R11-AFT) | I4 | 61.3 kW | 64.7 kW | 1.055 |
+| Kawasaki Z900 2017-2019 (E-K9R2 header, Slip-On Line) | I4 | 86.0 kW | 92.5 kW | 1.076 |
+| Kawasaki Ninja ZX-6R 2024 on (S-K6R11-RC/1) | I4 | 86.5 kW | 92.2 kW | 1.066 |
+| Kawasaki Z1000 2020 on (S-K10R8-ZC) | I4 | 94.9 kW | 102.7 kW | 1.082 |
+| Suzuki Hayabusa 2025 on (S-S13R1-APLT, section 4) | I4 | 136.2 kW | 142.0 kW | 1.043 |
+| Yamaha YZF-R7 (S-Y7R11-HAPT) | I2 | 51.8 kW | 52.7 kW | 1.017 |
+| Yamaha MT-07 2021 on (S-Y7R2-AFC) | I2 | 52.1 kW | 53.8 kW | 1.033 |
+| Suzuki GSX-8S / 8R (S-S8R1-EEC) | I2 | 58.2 kW | 61.9 kW | 1.064 |
+| Triumph Trident 660 (S-T6R1-CQTBL) | I3 | 56.4 kW | 59.0 kW | 1.046 |
+| Yamaha MT-09 2020 on (S-Y9R8-HEGEHT) | I3 | 81.5 kW | 82.6 kW | 1.013 |
+| Yamaha MT-09 2025 on (S-Y9R15-HAPT/2) | I3 | 85.4 kW | 86.8 kW | 1.016 |
+| Yamaha XSR900 2022 on (S-Y9R16-HDT/2) | I3 | 85.6 kW | 87.1 kW | 1.018 |
+
+The inline fours gain more: their median is **1.066** (1.043 to 1.082), the
+twins and triples' **1.018** (1.013 to 1.064), and every four beats five of
+the seven twins and triples. All twelve together give 1.044. The three
+Yamaha triples share one engine; counted once, the twin / triple median is
+1.033. Each table was read twice, the second time by a reader that had only
+the url, and both reads agree on every figure
+(`scripts/mod_evidence_2026_12.json`, "full_systems"). Left out with the
+reason: eight Akrapovič products whose pages say the system needs, or is
+meant to run with, a remap (ZX-10R twice, CBR1000RR, GSX-R1000, S 1000 R/RR,
+Z900RS, Street Triple 765, 790/890 Duke; the last two print no table), and
+six magazine tests with an auto-tune, race fuel, an ignition module, a
+recommended map or only a gain. The two closest to
+the rule, an MCN YZF-R6 (+6.1 %) and a Bennetts YZF-R1M (+3.9 %; an air
+filter may have changed as well), agree with the inline-four figure.
+
+**Change.** The 21 full systems whose fitting bikes are all inline fours of
+at least 94 hp (the CB650R's catalog power) carry 1.066; the 6 whose bikes
+are all parallel twins or inline triples of at least 72.4 hp (the YZF-R7's)
+carry 1.018 (`seed_catalogs/full_systems.py`). Run on every bike they fit
+(405 pairs):
+
+| Class | Pairs | Gain before, median (range) | ET gain before, median (max) | ET gain now, median (max) |
+|---|---|---|---|---|
+| inline four, 94-150 hp | 116 | +5.1 % (+3.8 to +13.3 %) | 0.12 s (0.48 s) | 0.15 s (0.37 s) |
+| inline four, 150-200 hp | 158 | +5.5 % (+3.5 to +7.6 %) | 0.09 s (0.16 s) | 0.11 s (0.16 s) |
+| inline four, over 200 hp | 124 | +4.7 % (+2.3 to +5.5 %) | 0.06 s (0.10 s) | 0.08 s (0.12 s) |
+| twin / triple | 7 | +6.9 % (+5.2 to +7.5 %) | 0.17 s (0.28 s) | 0.05 s (0.10 s) |
+
+Inline-four systems gain a little more than before, twin and triple systems
+much less. The mass changes the rows carry are kept, unsourced. The full
+systems for V-twins and V-fours (10 rows: cruisers, the FTR 1200, the 1290
+Super Adventure, the V85 TT, the Panigale V4 R and RSV4 systems, and a
+Termignoni system that fits both layouts) keep their values: no table for those
+layouts was found without a remap. So do the two VMAX systems and the
+R 1200 GS system, whose bikes the catalog codes as an inline four (the VMAX
+is a V4) and an inline twin (the GS is a boxer).
+
+**Limits.** Every figure is the exhaust maker's own, and for slip-ons that
+maker's tables ran above the one independent test (section 7), so both
+factors may be high. The twin / triple class rests largely on one Yamaha
+engine. The 600 and 1000 cc rows that carry the inline-four factor were not
+tested as such; their maker tables need a remap.
+
+Guard: `tests/test_full_systems.py` (the tables are the evidence file's and
+both reads print their figures; no used table needs a remap; each factor is
+the median over bikes and the fours beat the twins and triples; the class
+lists are what fitment, layout and the bounds give, less the rows coded with
+the wrong layout; every class row carries its factor and keeps its mass
+change, and V-twin and V-four systems are untouched; through the simulator
+the factor holds; the patch is idempotent and fixes an unpatched copy; a
+fresh seed carries the same factors). Data:
+`scripts/patch_2026_12_15_full_systems.py`.
+
+## 10. Not changed: values with no source (part 3 and later)
+
+* **Power figures of V-twin, V-four and boxer full systems, of exhausts
+  that fit bikes between 50 and 80 hp, and of every pod or cone filter, full
+  intake, jet kit and two-stroke part.** Two-stroke chambers give +11-36 %.
+  Part 2 (section 4) sourced the thirteen bike-specific Akrapovič exhausts
+  that have a published table, sections 5 to 7 and 9 the engine-map devices,
+  drop-in filters, small-bike exhausts, big-bike slip-ons and inline-four,
+  twin and triple full systems as classes; the 13 V-twin, V-four, boxer and
+  VMAX full systems, the 15 exhausts that fit a bike between 50.4 and 80 hp,
+  and every intake and two-stroke power figure are still unsourced. That includes the
   BMC Race Air Filter (a "race kit" the row does not describe), the K&N,
   BMC, DNA, Sprint and KOSO pods and cones, the ProRam Hayabusa intake, the
   S&S Stealth air cleaner and the two-stroke reed valves, and the 0.15 to
@@ -580,7 +661,7 @@ fixes an unpatched copy; a fresh seed carries the same rule). Data:
   "Wet System 20-Shot Commuter Kit", Schnitz "NX 50-Shot Indian Market Kit",
   the steering dampers' "launch_assist" feature list.
 
-## 10. Stock-side leads seen on the way (other lanes)
+## 11. Stock-side leads seen on the way (other lanes)
 
 * Benda LFC 700: stock 15.03 s, 13.21 s with any front sprocket fitted (the
   stock gearing looks wrong).

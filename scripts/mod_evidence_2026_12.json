@@ -1,5 +1,5 @@
 {
- "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited. 'fitment' (added the same day): the model years each maker code fits, for the six rows whose family fitment rule reached other generations; two dealer pages per code, each read twice (read_2_blind by a reader given only the urls). 'map_devices': back-to-back dyno tests of engine-map devices (flashes, replacement ECUs, piggybacks) behind seed_catalogs/map_devices.py. 'drop_in_filters': back-to-back dyno tests of replacement air filter elements behind seed_catalogs/drop_in_filters.py. 'exhaust_classes': back-to-back dyno tests of exhausts on bikes up to 50 hp and of slip-ons on bikes from 80 hp behind seed_catalogs/exhaust_class.py.",
+ "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited. 'fitment' (added the same day): the model years each maker code fits, for the six rows whose family fitment rule reached other generations; two dealer pages per code, each read twice (read_2_blind by a reader given only the urls). 'map_devices': back-to-back dyno tests of engine-map devices (flashes, replacement ECUs, piggybacks) behind seed_catalogs/map_devices.py. 'drop_in_filters': back-to-back dyno tests of replacement air filter elements behind seed_catalogs/drop_in_filters.py. 'exhaust_classes': back-to-back dyno tests of exhausts on bikes up to 50 hp and of slip-ons on bikes from 80 hp behind seed_catalogs/exhaust_class.py. 'full_systems': Akrapovic stock-vs-system tables for full systems without a remap behind seed_catalogs/full_systems.py.",
  "rule": "power multiplier = system max power / stock max power (printed maxima, whole-curve factor); mass delta = printed weight change; the max-gain column is recorded, not used.",
  "sourced": [
   {
@@ -569,12 +569,13 @@
   },
   {
    "part_number": "AK-TIGER1200-FS-TI",
-   "why": "Catalog row is a Racing full system for the 2022+ Tiger 1200; Akrapovič lists only a slip-on (S-T12SO6-HJA: 99.3 -> 99.6 kW, -1.4 kg, read twice). No full system found, so the row's values stay unsourced."
+   "why": "Catalog row is a Racing full system for the 2022+ Tiger 1200; Akrapovič lists only a slip-on (S-T12SO6-HJA: 99.3 -> 99.6 kW, -1.4 kg, read twice). No full system found, so the row's values stay unsourced.",
+   "now": "carries the twin / triple full-system gain ('full_systems'); the product itself was not found"
   },
   {
    "part_number": "AK-600-FS-TI / AK-SLIP-TI-S / AK-1K-FS-TI / AK-600-EVO-FS",
    "why": "Class-wide rows (any 600 / 1000 I4 sport bike, generic slip-on): no single product, so no single table.",
-   "now": "AK-SLIP-TI-S carries the big-bike slip-on class gain ('exhaust_classes'); the three full systems stay unsourced"
+   "now": "AK-SLIP-TI-S carries the big-bike slip-on class gain ('exhaust_classes'); the three full systems carry the inline-four full-system gain ('full_systems')"
   }
  ],
  "fitment": [
@@ -1448,6 +1449,260 @@
    "otomotifnet CBR250R exhaust test 231043533",
    "advpulse Scorpion on KTM 1090",
    "motorradonline silencer tests for Z750, Z1000, Z800, Bandit 1250"
+  ]
+ },
+ "full_systems": {
+  "rule": "Full systems (exclusive_slot 'exhaust', specification type full / full_system / full-system, not in MAKER_DYNO) carry, by engine layout, the median over bikes of Akrapovic's stock-vs-system tables for full systems whose page says no remap is needed or says nothing about one (seed_catalogs/full_systems.py). Class 'i4': every bike the row fits is an inline four of at least 94.0 hp (catalog; Honda CB650R is the smallest tested). Class 'twin_triple': every bike is a parallel twin or inline triple of at least 72.4 hp (Yamaha YZF-R7). V-twins, V-fours, boxers and rows for bikes the catalog codes with the wrong layout (VMAX, BMW R GS) keep their values. A table whose page says the system needs, or ships with, a remap is not used.",
+  "readers": "read_1: a research reader that searched for the tables; read_2_blind: a fresh reader given only the urls. Hayabusa table: see 'sourced' (read twice for PR 219).",
+  "median_by_bike": {
+   "i4": 1.066,
+   "twin_triple": 1.018
+  },
+  "sensitivity": {
+   "all_layouts_together": 1.044,
+   "twin_triple_with_yamaha_cp3_as_one_engine": 1.033
+  },
+  "independent_tests": "none met the rule; the two closest (MCN YZF-R6 +6.1 %, Bennetts YZF-R1M +3.9 %) are listed under not_used",
+  "used": [
+   {
+    "code": "S-Y9R15-HAPT/2",
+    "bike": "Yamaha MT-09 (2025 on)",
+    "layout": "I3",
+    "class": "twin_triple",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y9r15-hapt-2-yamaha-mt-09-fz-09-2025-exhaust-system-racing-line-titanium",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 85.4,
+    "system_kw": 86.8,
+    "ratio": 1.0164,
+    "remap": "The plug-and-play fitting means no remapping is needed.",
+    "read_1": "85.4 kW / 10000; 116.2 hp -> 86.8 / 10000; 118.1; 'The plug-and-play fitting means no remapping is needed.' (tested on Tracer 9)",
+    "read_2_blind": "MT-09 (2025 -), FZ-09; stock 85.4 kW / 116.2 HP(m) @10000; Akrapovic 86.8 kW / 118.1 @10000; max gain +1.5 kW @10000; 'The plug-and-play fitting means no remapping is needed.'"
+   },
+   {
+    "code": "S-Y9R8-HEGEHT",
+    "bike": "Yamaha MT-09 (2020 on)",
+    "layout": "I3",
+    "class": "twin_triple",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y9r8-hegeht-yamaha-mt-09-fz-09-2020-exhaust-system-racing-line-titanium-1",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 81.5,
+    "system_kw": 82.6,
+    "ratio": 1.0135,
+    "remap": null,
+    "read_1": "81.5 / 10050; 110.9 -> 82.6 / 10100; 112.3; remap not mentioned",
+    "read_2_blind": "MT-09 (2020 -); stock 81.5 kW / 110.9 HP(m) @10050; Akrapovic 82.6 kW / 112.3 @10100; max gain printed '+ 4.9 / 10100 rpm' kW (larger than the peak difference); weights 8.42 -> 6.38 kg; no remapping sentence"
+   },
+   {
+    "code": "S-Y9R16-HDT/2",
+    "bike": "Yamaha XSR900 / GP (2022 on)",
+    "layout": "I3",
+    "class": "twin_triple",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y9r16-hdt-2-yamaha-xsr900-gp-2022-exhaust-system-racing-line-titanium",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 85.6,
+    "system_kw": 87.1,
+    "ratio": 1.0175,
+    "remap": "It has plug-and-play installation, with no remapping needed.",
+    "read_1": "85.6 / 10100; 116.4 -> 87.1 / 10100; 118.4; 'It has plug-and-play installation, with no remapping needed.'",
+    "read_2_blind": "XSR900 / GP (2022 -); stock 85.6 kW / 116.4 HP(m) @10100; Akrapovic 87.1 kW / 118.4 @10100; 'It has plug-and-play installation, with no remapping needed.'"
+   },
+   {
+    "code": "S-H6R11-AFT",
+    "bike": "Honda CB650R / CBR650R (2019 on)",
+    "layout": "I4",
+    "class": "i4",
+    "url": "https://www.accessoryinternational.com/product/akrapovic-s-h6r11-aft-racing-line-full-exhaust.html",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 61.3,
+    "system_kw": 64.7,
+    "ratio": 1.0555,
+    "remap": null,
+    "read_1": "61.3 / 11050; 83.4 -> 64.7 / 11200; 88 (same table on S-H6R15-AFT); remap not mentioned",
+    "read_2_blind": "CB650F/CBR650F 2014-2018, CB650R 2019-, CBR650R 2019-2023; stock 61.3 kW / 83.4 HP(m) @11050; Akrapovic 64.7 kW / 88 @11200; no remapping sentence (S-H6R15-AFT page prints the same power and torque)"
+   },
+   {
+    "code": "S-S8R1-EEC",
+    "bike": "Suzuki GSX-8S / GSX-8R (2024 on)",
+    "layout": "I2",
+    "class": "twin_triple",
+    "url": "https://2wheelshero.com/products/akrapovic-s-s8r1-eec-suzuki-gsx-8s-gsx-8r-2024-full-exhaust-system-racing-line-carbon",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 58.2,
+    "system_kw": 61.9,
+    "ratio": 1.0636,
+    "remap": "The plug-and-play installation means no remapping is needed.",
+    "read_1": "58.2 / 8400; 79.1 -> 61.9 / 9000; 84.2; 'plug-and-play installation means no remapping is needed.'",
+    "read_2_blind": "GSX-8S / GSX-8R (2024 -); stock 58.2 kW / 79.1 HP(m) @8400; Akrapovic 61.9 kW / 84.2 @9000; weights 7.95 -> 4.8 kg; 'The plug-and-play installation means no remapping is needed.'"
+   },
+   {
+    "code": "S-T6R1-CQTBL",
+    "bike": "Triumph Trident 660 (2021 on)",
+    "layout": "I3",
+    "class": "twin_triple",
+    "url": "https://www.accessoryinternational.com/product/akrapovic-s-t6r1-cqtbl-racing-line-full-exhaust.html",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 56.4,
+    "system_kw": 59.0,
+    "ratio": 1.0461,
+    "remap": "Plug-and-play installation with no remapping needed",
+    "read_1": "56.4 / 10000; 76.7 -> 59.0 / 10000; 80.2; 'Plug-and-play installation with no remapping needed'; Akrapovic dyno",
+    "read_2_blind": "Trident 660 2021-; stock 56.4 kW / 76.7 HP(m) @10000; Akrapovic 59 kW / 80.2 @10000; 'Plug-and-play installation with no remapping needed'"
+   },
+   {
+    "code": "S-K10R8-ZC",
+    "bike": "Kawasaki Z1000 (2020 on)",
+    "layout": "I4",
+    "class": "i4",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k10r8-zc-kawasaki-z1000-2020-exhaust-system-racing-line-carbon",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 94.9,
+    "system_kw": 102.7,
+    "ratio": 1.0822,
+    "remap": null,
+    "read_1": "94.9 / 10150; 129 -> 102.7 / 10450; 139.6; remap not mentioned",
+    "read_2_blind": "Z1000 (2020 -); stock 94.9 kW / 129 HP(m) @10150; Akrapovic 102.7 kW / 139.6 @10450; weights 14.6 -> 5 kg; no remapping sentence"
+   },
+   {
+    "code": "E-K9R2",
+    "bike": "Kawasaki Z900 (2017-2019), header with the Slip-On Line",
+    "layout": "I4",
+    "class": "i4",
+    "url": "https://2wheelshero.com/products/akrapovic-e-k9r2-kawasaki-z900-2019-optional-header-exhaust-ss",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 86.0,
+    "system_kw": 92.5,
+    "ratio": 1.0756,
+    "remap": null,
+    "read_1": "86 / 9950; 116.9 -> 92.5 / 10100; 125.8; header + Slip-On Line; remap not mentioned",
+    "read_2_blind": "Z900 (2017-2019) optional header; stock 86 kW / 116.9 HP(m) @9950; Akrapovic 92.5 kW / 125.8 @10100; weights 8.15 -> 3.38 kg; no remapping sentence"
+   },
+   {
+    "code": "S-K6R11-RC/1",
+    "bike": "Kawasaki Ninja ZX-6R (2024 on)",
+    "layout": "I4",
+    "class": "i4",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k6r11-rc-1-kawasaki-ninja-zx-6r-2024-full-exhaust-system-racing-line-carbon",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 86.5,
+    "system_kw": 92.2,
+    "ratio": 1.0659,
+    "remap": "requires no mandatory remapping",
+    "read_1": "86.5 / 13300; 117.7 -> 92.2 / 13200; 125.4; 'requires no mandatory remapping'",
+    "read_2_blind": "Ninja ZX-6R (2024 -); stock 86.5 kW / 117.7 HP(m) @13300; Akrapovic 92.2 kW / 125.4 @13200; weights 12.1 -> 3.8 kg; 'the system is a plug-and-play installation that requires no mandatory remapping.'"
+   },
+   {
+    "code": "S-Y7R2-AFC",
+    "bike": "Yamaha MT-07 (2021 on)",
+    "layout": "I2",
+    "class": "twin_triple",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y7r2-afc-yamaha-mt-07-fz-07-2021-exhaust-system-racing-line-carbon",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 52.1,
+    "system_kw": 53.8,
+    "ratio": 1.0326,
+    "remap": null,
+    "read_1": "52.1 / 9000; 70.8 -> 53.8 / 9100; 73.2; remap not mentioned",
+    "read_2_blind": "MT-07 (2021 -), Tracer 700, XSR700; stock 52.1 kW / 70.8 HP(m) @9000; Akrapovic 53.8 kW / 73.2 @9100; weights 7.2 -> 4.2 kg; no remapping sentence"
+   },
+   {
+    "code": "S-Y7R11-HAPT",
+    "bike": "Yamaha YZF-R7 (2021 on)",
+    "layout": "I2",
+    "class": "twin_triple",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y7r11-hapt-yamaha-yzf-r7-2021-exhaust-system-racing-line-titanium",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 51.8,
+    "system_kw": 52.7,
+    "ratio": 1.0174,
+    "remap": null,
+    "read_1": "51.8 / 8600; 70.4 -> 52.7 / 8700; 71.7; remap not mentioned",
+    "read_2_blind": "YZF-R7 (2021 -); stock 51.8 kW / 70.4 HP(m) @8600; Akrapovic 52.7 kW / 71.7 @8700; weights 7.59 -> 6.88 kg; no remapping sentence (checked twice)"
+   },
+   {
+    "code": "S-S13R1-APLT",
+    "bike": "Suzuki Hayabusa (2025 on)",
+    "layout": "I4",
+    "class": "i4",
+    "maker_table": "AK-HAYA-FS-TI",
+    "see": "sourced[AK-HAYA-FS-TI] (two reads)"
+   }
+  ],
+  "not_used": [
+   {
+    "label": "Kawasaki ZX-10R 2020, Akrapovic S-K10R9-ZC (185.2 -> 195.1 hp)",
+    "source": "2wheelshero.com product page",
+    "reason": "'ECU must be remapped': the figure includes a map"
+   },
+   {
+    "label": "Kawasaki ZX-10R/RR 2021, Akrapovic S-K10R10-RC",
+    "source": "accessoryinternational.com product page",
+    "reason": "'must be remapped'"
+   },
+   {
+    "label": "Honda CBR1000RR 2019, Akrapovic S-H10R8-APLT",
+    "source": "2wheelshero.com product page",
+    "reason": "'ECU remapping is required'"
+   },
+   {
+    "label": "Suzuki GSX-R1000 2024, Akrapovic S-S10R11-APLT",
+    "source": "2wheelshero.com product page",
+    "reason": "a Rapid Bike 'special mapping ... has to be used'"
+   },
+   {
+    "label": "BMW S 1000 R / RR, Akrapovic Evolution S-B10E10-APLT (166.1 -> 168.7 hp)",
+    "source": "accessoryinternational.com product page",
+    "reason": "'ECU remapping is recommended': unclear whether the table run used one"
+   },
+   {
+    "label": "Kawasaki Z900RS, Akrapovic header E-K9R3 (101.6 -> 112.3 hp)",
+    "source": "2wheelshero.com product page",
+    "reason": "Rapid Bike mapping 'is recommended'"
+   },
+   {
+    "label": "Triumph Street Triple 765 Evolution 2025",
+    "source": "motostorm.it",
+    "reason": "'ECU remapping is mandatory'; no table"
+   },
+   {
+    "label": "KTM 790/890 Duke Evolution",
+    "source": "ktmdirect.co.uk, aomc.mx",
+    "reason": "'+5 hp due to special engine mapping'; no table"
+   },
+   {
+    "label": "Yamaha YZF-R6 (MCN Fleet), Akrapovic slip-on with optional headers",
+    "url": "https://www.motorcyclenews.com/mcn-motorycles/2017/yamaha-yzf-r6/r6-dynod",
+    "reason": "stock 114.9 bhp and '+7 bhp' are on two pages with no statement that the dyno is the same (+6.1 %); read once; consistent with the inline-four figure"
+   },
+   {
+    "label": "Yamaha YZF-R1M 2017 (Bennetts BikeSocial), Austin Racing GP1R full system",
+    "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/yamaha/yamaha-yzf---r1m-update-1-review",
+    "reason": "181 -> 188 bhp, but a BMC filter was fitted at some point and the page does not say whether before the 188 run (+3.9 %); read once"
+   },
+   {
+    "label": "Cycle World, Graves on a 2009 GSX-R1000 (158 -> 165 hp)",
+    "source": "Cycle World, May 2010",
+    "reason": "Dynojet Auto Tune used"
+   },
+   {
+    "label": "Motorcycle.com, GMS system on a pre-production R6 (95.0 -> 99.4 hp)",
+    "source": "Motorcycle.com",
+    "reason": "race fuel for the system runs, maker's dyno"
+   },
+   {
+    "label": "Bikesales, 2004 Hayabusa with an Over Racing 4-1 (164.5 -> 170.7 hp)",
+    "source": "bikesales.com.au",
+    "reason": "a timing-retard eliminator was fitted between the runs"
+   },
+   {
+    "label": "Bennetts, 2019 S 1000 RR with a full Akrapovic system",
+    "source": "bennetts.co.uk",
+    "reason": "system peak only 'almost identical'; mapping recommended"
+   },
+   {
+    "label": "Motorcycle.com MO Tested, Trident 660 Akrapovic; Cycle World, 2006 ZX-6R Akrapovic Racing",
+    "source": "Motorcycle.com 2022; Cycle World Aug 2007",
+    "reason": "only a gain is printed, no peak"
+   }
   ]
  }
 }
