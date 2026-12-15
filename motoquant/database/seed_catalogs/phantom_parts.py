@@ -3,8 +3,8 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29) found catalog rows that name a product its maker does not sell. Each was
-looked for twice, the second time by a fresh reader given only the maker,
+to 29 and 31) found catalog rows that name a product its maker does not sell.
+Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
 bikes with no real bike behind them (``scripts/patch_2026_12_01_remove_phantoms.py``),
@@ -104,6 +104,24 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "S&S Stealth air cleaner, Harley-Davidson X440",
         "S&S lists Stealth air cleaners for Harley Big Twins, Sportsters, Street "
         "500/750 and Milwaukee-Eight only; nothing for the X440",
+    ),
+    # section 31: SC-Project rows checked against SC-Project's own site
+    "SC-SC1R-KTM": (
+        "SC-Project SC1-R slip-on, KTM / Husqvarna / Bajaj 200-400 cc",
+        "SC-Project lists no exhaust for the KTM 390 / 250 Duke or RC 390 and "
+        "none for any Bajaj; its SC1-R KTM codes are for the 790 / 890 / 990 "
+        "Duke, 790 Adventure and 1290 / 1390 Super Duke; 'SC Project style' "
+        "cans sold in India are other makers' replicas",
+    ),
+    "SCP-CRM-1K": (
+        "SC-Project 'CR-M' full system, generic 1000 cc superbikes",
+        "SC-Project has no CR-M line, and its GSX-R1000 and YZF-R1 pages list "
+        "slip-ons only",
+    ),
+    "SCP-1K-GP-C": (
+        "SC-Project 'GP' full carbon full system, generic 1000 cc superbikes",
+        "SC-Project sells no full system for the GSX-R1000 or YZF-R1; its only "
+        "GP item there is the GP70-R titanium silencer (GSX-R1000 2017-2020)",
     ),
 }
 

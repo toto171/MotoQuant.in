@@ -2520,13 +2520,9 @@
    },
    {
     "part_number": "SCP-R1-FULL",
-    "fits": "SC-Project YZF-R1 system: YZF-R1 only (the FZ1 Fazer has its own)",
+    "fits": "SC-Project Oval slip-on pair Y09A-12C: YZF-R1 2009-2014 only (no SC-Project exhaust for earlier R1s; the FZ1 Fazer has its own)",
     "rule_adds": {
      "models": [
-      "YZF-R1 4C8",
-      "YZF-R1 (2002-2003)",
-      "YZF-R1 (2004-2006)",
-      "YZF-R1 (2007-2008)",
       "YZF-R1 (2009-2014)"
      ]
     },
@@ -2539,21 +2535,27 @@
      "FZ1 Fazer (2006-2015)"
     ],
     "catalog_bikes_after": [
-     "YZF-R1 4C8",
-     "YZF-R1 (2002-2003)",
-     "YZF-R1 (2004-2006)",
-     "YZF-R1 (2007-2008)",
      "YZF-R1 (2009-2014)"
     ],
     "dropped": [
-     "FZ1 Fazer (2006-2015)"
+     "FZ1 Fazer (2006-2015)",
+     "YZF-R1 4C8",
+     "YZF-R1 (2002-2003)",
+     "YZF-R1 (2004-2006)",
+     "YZF-R1 (2007-2008)"
     ],
     "sources": [
      {
-      "url": "https://dealer.sc-project.com/en/brands/yamaha/yzf-r1-2015-2016-r1m",
-      "read_1": "category 'YZF R1 (2015 - 2016) - R1M'; silencers with de-cat link pipe Y11A-DET90C, DET93C, DET90T, DET36CR, DET36TR, DET70C, DET70T; FZ1 not listed",
-      "read_2": "YZF-R1 and R1M 2015-2016; Y11A-DET90C, -DET93C, -DET90T, -DET36CR, -DET36TR, -DET70C, -DET70T; FZ1 only as a navigation link 'FZ1 - FAZER (2006 - 2016)'",
-      "read_2_by": "fresh agent given only the urls"
+      "url": "https://shop.sc-project.com/en/brands/yamaha/yzf-r1-2009-2014/y09a-12c-pair-of-oval-carbon-exhaust",
+      "read_1": "Y09A-12C, pair of Oval carbon exhausts, slip-on pair, street legal (dB killer, EC/ECE approval); Yamaha YZF R1 2009-2014; no weight, power or remap; only slip-ons and link pipes for this bike, no full system.",
+      "read_2": "Y09A-12C, pair of oval carbon exhausts (slip-ons, not a full system); R1 2009-2014 page also lists Y09A-12T titanium; no SC-Project page found for the R1 1998-2008; the shop's Yamaha list has R1 2015-16, 2017-19, 2020-25 and R1 Race 2026.",
+      "read_2_by": "fresh agent given only maker, product and bike"
+     },
+     {
+      "url": "https://dealer.sc-project.com/en/brands/yamaha/yzf-r1-2009-2014/y09a-12t-pair-of-oval-titanium-exhaust",
+      "read_1": "Y09A-12T, pair of Oval titanium exhausts, slip-on pair, street legal; Yamaha YZF R1 2009-2014; no other products listed; no figures.",
+      "read_2": "Y09A-12T, pair of oval titanium exhausts for the R1 2009-2014: paired silencers, i.e. slip-ons, not a full system.",
+      "read_2_by": "fresh agent given only maker, product and bike"
      },
      {
       "url": "https://dealer.sc-project.com/en/brands/yamaha/fz1-fazer-2006-2016",
@@ -2561,7 +2563,8 @@
       "read_2": "'FZ1 - FAZER (2006 - 2016)': Y03A-01C Oval carbon, Y03A-01T Oval titanium, Y03A-21A Conic stainless",
       "read_2_by": "fresh agent given only the urls"
      }
-    ]
+    ],
+    "section_31": "Renamed to SC-Project's Oval pair Y09A-12C (exhaust_identity.py). Section 19 had kept every R1 on the strength of SC-Project's 2015-2016 R1 page; SC-Project sells no exhaust for the R1 before 2009 and no full system for any R1 of 1998-2014, so the row now fits the 2009-2014 R1 only."
    },
    {
     "part_number": "REM-R1250GS-SLP",
@@ -3578,9 +3581,7 @@
    "YO-R77-1K-SS",
    "M4-GP-1K-TI",
    "TBR-M2-1K-FS",
-   "SCP-CRM-1K",
-   "AK-1K-FS-TI",
-   "SCP-1K-GP-C"
+   "AK-1K-FS-TI"
   ],
   "bikes_in_question": [
    "Ninja H2 (2015-2023)",
@@ -3683,7 +3684,11 @@
    "bike": "Ninja H2 SX",
    "ratio": 1.0067,
    "note": "the generic 1000 cc slip-ons that reach the H2 SX carry 1.007; Akrapovic's own slip-on measured 1.0067"
-  }
+  },
+  "rows_removed_section_31": [
+   "SCP-CRM-1K",
+   "SCP-1K-GP-C"
+  ]
  },
  "chamber_bound": {
   "_about": "Section 23. Two-stroke expansion-chamber rows held inside the largest measured chamber gain. Hale's relations: trap speed goes with (power/weight)^(1/3), elapsed time with (weight/power)^(1/3), so a same-session pair gives the power ratio as (trap_2/trap_1)^3 or (et_1/et_2)^3. The bound is the larger of the two from the RD350 test. Rows whose delta would take their smallest fitted bike past it take the largest delta that does not; torque deltas shrink in proportion. Quarter-mile gains are on each bike's stored catalog config (db_row_to_config), before and after.",
@@ -4581,7 +4586,7 @@
   ]
  },
  "phantom_parts": {
-  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (section 28, seed_catalogs/exhaust_identity.py). Section 28 adds AKR-CB350-FULL: the related product found (a GB350S slip-on) fits no catalog bike, so the row is removed rather than renamed. Section 29 adds ten rows from the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py), each searched by the auditor and by a fresh reader given only maker, product and bike.",
+  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (section 28, seed_catalogs/exhaust_identity.py). Section 28 adds AKR-CB350-FULL: the related product found (a GB350S slip-on) fits no catalog bike, so the row is removed rather than renamed. Section 29 adds ten rows from the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py), each searched by the auditor and by a fresh reader given only maker, product and bike. Section 31 adds three SC-Project rows checked against SC-Project's own shop and dealer sites (shop.sc-project.com, dealer.sc-project.com).",
   "rows": {
    "AKR-RE650-SLP": {
     "claimed": "Akrapovic slip-on, Royal Enfield Interceptor 650 (fit: the four RE 650 twins), +3.5 hp / -2.8 kg, retailer 'Powertec (Akrapovic Official)' (brand page only)",
@@ -4685,6 +4690,24 @@
     "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: Indian Scout slip-ons listed: S&S Grand National, Trask, Dr Jekill, V&H PCX; Cobra's Indian slip-ons are the 4\" Neighbor Hater for the Chief / touring line. cobrausa-vtwin.com/indian/scout_15_22/ lists sissy bars, racks, backrests and freeway bars, no exhaust.",
     "search_2": "not found: cobrausa.com's Indian page has Scout (15-22) and Scout Bobber (18-24) categories; 'Speedsters' is a generic exhaust menu; retailer Speedster listings are all Harley Softail.",
     "nearest_real": "S&S Grand National / Trask / V&H PCX slip-ons for the Scout"
+   },
+   "SC-SC1R-KTM": {
+    "claimed": "SC-Project SC1-R titanium slip-on, KTM / Husqvarna / Bajaj 200-400 cc (seed.py; +2.5 hp, -2.5 kg), carried the small-bike exhaust class x1.053 on 21 bikes incl. Dominar 400 / 250, Pulsar 220F, Avenger 220",
+    "search_1": "section 31 (15 Dec), auditor's WebSearch: 'SC-Project SC1-R KTM 390 Duke' and 'shop.sc-project.com KTM 390 Duke' return SC1-R codes for the 790 Duke (KTM12A / KTM12D-91C), 890 SMT (KTM15C), 990 Duke (KTM22A), 1390 Super Duke (KTM21A) and nothing for any 390 / 250; 'SC-Project Bajaj Dominar 400' returns only Indian 'SC Project style' replicas and other makers (LeoVince, Red Rooster).",
+    "search_2": "not found: shop.sc-project.com's KTM brand page lists no 390, 250 or RC 390 pages (its only RC is the 990 RC R 2026-27); no Bajaj brand page; 'SC Project style' short cans from other sellers are replicas.",
+    "nearest_real": "Akrapovic Slip-On Line Duke 390 / RC 390 (AKR-SO-KTM390 stays); LeoVince LV-10 / LV Pro / LV One Evo for the 390 Duke"
+   },
+   "SCP-CRM-1K": {
+    "claimed": "SC-Project 'CR-M' carbon full system, generic 1000 cc (seed.py; +10 hp, -6.6 kg), carried the litre-superbike full-system class x1.034 with the map slot on 42 bikes (GSX-R1000 2001-2023, YZF-R1 1998-2019, ...)",
+    "search_1": "section 29's search of the three sc-project.com domains found no 'CR-M' line (lines: CR-T, Oval, X-Plorer II, Rally Raid, MX, Adventure, Twin S1, SC1-R, S1, GP70-R); section 31: SC-Project's GSX-R1000 2017-2020 page lists slip-ons only, its R1 2009-2014 page the Oval pair only.",
+    "search_2": "not found: a search for 'CR-M' at SC-Project returns only CR-T and SC1-M products; neither the GSX-R1000 nor the R1 has anything called CR-M; GSX-R1000 2017-2020: seven single silencers (SC1-R, GP70-R, CR-T, S16A codes); no older GSX-R1000 pages.",
+    "nearest_real": "SC-Project CR-T / SC1-R / GP70-R slip-ons S16A-* for the GSX-R1000 2017-2020 (other generic 1000 cc full systems stay: Yoshimura, M4, Two Brothers, Akrapovic)"
+   },
+   "SCP-1K-GP-C": {
+    "claimed": "SC-Project '1000cc GP Full Carbon' full system, generic 1000 cc (seed.py; +10.5 hp), carried the litre-superbike full-system class x1.034 with the map slot on 42 bikes",
+    "search_1": "section 31 (15 Dec), auditor's WebSearch over SC-Project's GSX-R1000 and R1 listings: slip-ons only (GSX-R1000 2017-2020 S16A-*, R1 2009-2014 Y09A-12C / 12T Oval pairs, R1 2015-2016 Y11A-DET* silencers with de-cat link pipe); no GP full system.",
+    "search_2": "not found: the only 'GP' item for these bikes is the GP70-R titanium silencer S16A-T70T (GSX-R1000 2017-2020), not a carbon full system; no GSX-R1000 full system on either GSX-R1000 page; no R1 full system 1998-2014.",
+    "nearest_real": "SC-Project GP70-R titanium slip-on S16A-T70T (GSX-R1000 2017-2020)"
    }
   },
   "renamed_later": {
@@ -4821,6 +4844,31 @@
     "read_1": "LeoVince LV ONE EVO for the Kawasaki Versys 650 2021-2023, part 14379ENU (Parts Unlimited 1810-3078), 'FULL SYSTEM' (muffler and pipe); no power or weight. LeoVince's LV-10 for this bike is a slip-on (15276U).",
     "read_2_blind": "14379ENU / 1810-3078; 'FULL SYSTEM', box holds muffler and 'Pipe'; Versys 650 2021-2023, also the 35 kW version; no power, weight or ECU statement.",
     "effect": "name only (no LV-10 full system for the Versys 650); stays in the twin and triple full-system class; no time moves"
+   }
+  }
+ },
+ "sc_project_rows": {
+  "_about": "Section 31 (15 Dec 2026). SC-Project exhaust rows checked against SC-Project's own shop and dealer sites (shop.sc-project.com, dealer.sc-project.com). Removed rows are in phantom_parts.rows; rows renamed to the SC-Project product for the bike the row fits are below, each read by the auditor (read_1) and by a fresh reader given only maker, product and bike (read_2_blind). A related product that fits no catalog bike the row fits is not a rename target.",
+  "renamed": {
+   "SCP-R1-FULL": {
+    "type": "slip_on",
+    "url": "https://shop.sc-project.com/en/brands/yamaha/yzf-r1-2009-2014/y09a-12c-pair-of-oval-carbon-exhaust",
+    "read_1": "Y09A-12C, pair of Oval carbon exhausts, slip-on pair, street legal (dB killer, EC/ECE approval); Yamaha YZF R1 2009-2014; no weight, power or remap; only slip-ons and link pipes for this bike, no full system.",
+    "read_2_blind": "Y09A-12C, pair of oval carbon exhausts (slip-ons, not a full system); R1 2009-2014 page also lists Y09A-12T titanium; no SC-Project page found for the R1 1998-2008; the shop's Yamaha list has R1 2015-16, 2017-19, 2020-25 and R1 Race 2026.",
+    "url_2": "https://dealer.sc-project.com/en/brands/yamaha/yzf-r1-2009-2014/y09a-12t-pair-of-oval-titanium-exhaust",
+    "read_2_url_2": "Y09A-12T, pair of oval titanium exhausts for the R1 2009-2014: paired silencers, i.e. slip-ons, not a full system.",
+    "effect": "litre-superbike full system x1.034 with ECU map -> big slip-on class x1.007 on the 2009-2014 R1; the R1 4C8, 2002-2008 R1s and FZ1 lose the row (named_fitment)",
+    "power_not_used": "no figure printed"
+   },
+   "SCP-M02-38C": {
+    "type": "slip_on_race",
+    "url": "https://shop.sc-project.com/en/brands/mv-agusta/dragster-800/m08d-lt36t-cr-t-titanium-exhaust-with-welded-sector-link-pipe",
+    "read_1": "Part number M08D-LT36T, 'CR-T titanium exhaust, with welded sector link pipe'; line Slip-On (muffler + 'S' link pipe Ø60 mm); body and end cap titanium; 'FOR RACING USE ONLY'; bike 'DRAGSTER 800', no years; no weight or power. The Dragster 800 model page lists only this product. The overview says the CR-T comes in titanium and carbon 'depending on the model'.",
+    "read_2_blind": "M08D-LT36T 'CR-T titanium exhaust, with welded sector link pipe', grade 2 titanium body and end cap, slip-on with welded link pipe, 'FOR RACING USE ONLY', no years, weight or power printed; the only CR-T on SC-Project's Dragster 800 pages (shop and dealer). The carbon CR-T M02A-38C is filed under Brutale 800 (2012-2015) and does not name the Dragster. Also on the dealer site for the Dragster: S1 titanium M08D-LT41TR (stock 7.1 kg, SC 1.35 kg).",
+    "url_2": "https://shop.sc-project.com/en/brands/mv-agusta/dragster-800",
+    "not_the_rename": "M02A-38C CR-T carbon (shop.sc-project.com/en/brands/mv-agusta/brutale-800-2012-2015/m02a-38c-cr-t-carbon-exhaust) is real but filed for the Brutale 800 2012-2015, which is not among the bikes the row fits (Brutale 800 Dragster 2016-2023, Dragster 800 RR 2018-2026).",
+    "effect": "name and material only: stays a race slip-on in the big slip-on class x1.007; mass change -3.0 kg stays unsourced",
+    "leads": "Dragster 800 RR fit of M08D-LT36T not printed (no years on the page); S1 M08D-LT41TR prints 7.1 -> 1.35 kg"
    }
   }
  }

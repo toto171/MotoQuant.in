@@ -295,8 +295,10 @@ class TestShippedRows:
                 LITRE_SUPERBIKE_FULL_GAIN,
                 "litre superbikes",
                 # 13: the R1 system joined once its FZ1 Fazer fit went
-                # (seed_catalogs/named_fitment.py, report section 19)
-                13,
+                # (seed_catalogs/named_fitment.py, report section 19); 10
+                # since SC-Project's two generic 1000 cc rows were removed
+                # and the R1 row became its Oval slip-on pair (section 31)
+                10,
             ),
         ],
     )

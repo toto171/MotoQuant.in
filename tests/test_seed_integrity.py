@@ -64,7 +64,8 @@ NESTED_CONSTRAINT_KEYS = {
 # removed (seed_catalogs/phantom_parts.py, mod audit section 27).
 # 541 -> 540 the same day: the H'ness CB350 Akrapovic row (section 28).
 # 540 -> 530 the same day: ten ADV / cruiser exhaust rows (section 29).
-MIN_CATALOG_PARTS = 530
+# 530 -> 527 the same day: three SC-Project rows (section 31).
+MIN_CATALOG_PARTS = 527
 
 
 @pytest.fixture(scope="module")

@@ -2138,3 +2138,95 @@ Re-pinned:
   figure.
 - `tests/test_full_systems.py`: 2 twin and triple full-system rows.
 - `tests/test_value_sources.py`: 308 rows marked unsourced, 59 for power.
+
+## 31. SC-Project rows checked against SC-Project's own site
+
+Sections 29 and 30 found that several SC-Project rows name lines or systems
+SC-Project does not make. This section checks every remaining SC-Project row
+against the maker's own shop and dealer sites (shop.sc-project.com,
+dealer.sc-project.com), which list each bike's products with their part
+codes. Each row was read by this audit and again by a fresh reader given only
+the maker, product and bike (`scripts/mod_evidence_2026_12.json`,
+"phantom_parts" for removals, "sc_project_rows" for renames). The
+coordinator's rule from section 27 applies: a row is removed when neither
+search finds the product, and renamed when SC-Project sells it for a bike the
+row fits under another name.
+
+Removed (tombstoned in `seed.py`, listed in `seed_catalogs/phantom_parts.py`,
+deleted by `scripts/patch_2026_12_15_remove_phantom_parts.py`):
+
+| Row | Claimed | What SC-Project sells | Quarter-mile gain it gave |
+|---|---|---|---|
+| SC-SC1R-KTM | SC1-R slip-on, KTM / Husqvarna / Bajaj 200-400 cc | No exhaust for any KTM 390 / 250, RC 390 or Bajaj; its SC1-R KTM codes are for the 790 Duke and larger. "SC Project style" cans sold in India are other makers' replicas | 0.21-0.42 s on 21 bikes (median 0.32 s), small-exhaust class ×1.053 |
+| SCP-CRM-1K | "CR-M" full system, generic 1000 cc | No CR-M line exists. The GSX-R1000 (2017-2020) and YZF-R1 pages list slip-ons only | 0.016-0.107 s on 42 bikes, litre-superbike class ×1.034 with the map |
+| SCP-1K-GP-C | "GP" full carbon system, generic 1000 cc | No full system for the GSX-R1000 or the 1998-2014 R1. The only GP item there is the GP70-R titanium silencer S16A-T70T (GSX-R1000 2017-2020) | 0.021-0.079 s on 42 bikes, same class |
+
+The 1000 cc bikes keep the other generic litre full systems (Yoshimura, M4,
+Two Brothers, Akrapovič), and the KTM 390s keep Akrapovič's Slip-On Line
+and the LeoVince rows. Every bike these rows fitted still has at least two
+exhaust rows.
+
+Renamed (`seed_catalogs/exhaust_identity.py`):
+
+| Row | Was | Is | What changes |
+|---|---|---|---|
+| SCP-R1-FULL | "CR-M Full Yamaha YZF-R1 (998cc)", full system | Pair of Oval carbon slip-ons Y09A-12C, YZF-R1 2009-2014 | Litre-superbike full system ×1.034 with the map becomes a big slip-on ×1.007: 0.064 → 0.021 s on the 2009-2014 R1. The R1 4C8 and the 2002-2008 R1s lose the row (0.060-0.082 s), because SC-Project sells no exhaust for an R1 before 2009 |
+| SCP-M02-38C | "CR-T Carbon — Brutale 800 Dragster (race)" | CR-T titanium M08D-LT36T with welded link pipe, Dragster 800 (racing only) | Name and material only: it stays a race slip-on in the big slip-on class (0.025 s on both Dragsters) |
+
+The R1 row's fit now comes from `seed_catalogs/named_fitment.py` (the 2009-2014
+R1 only). Section 19 had kept every R1 on the strength of SC-Project's
+2015-2016 R1 page, whose de-cat silencers are another product. A renamed row
+that is not a full system no longer carries the ECU-map flag. Where a row has
+a named-fitment entry, its description is the fitment note rather than the
+identity note.
+
+The Dragster's carbon CR-T is real but under another code. M02A-38C is filed
+for the Brutale 800 (2012-2015), and that bike is not one the row fits; the
+row fits the Brutale 800 Dragster (2016-2023) and the Dragster 800 RR
+(2018-2026). So, as in section 28, the related product is not the rename. The
+product on SC-Project's Dragster 800 page is the titanium M08D-LT36T. That
+page prints no model years, so its fit on the RR is not confirmed (lead).
+
+Real and kept as named: SCP-T25-D38, the Speed Triple titanium twin CR-T
+T25A-D38TR. Leads, not changed here:
+- SC-Project's MV SC1-R (M08B-91C) is listed for the F3 800 (2017-2024);
+  one retailer also lists the Brutale 800 (2013-2022). The row's fit is
+  left as is.
+- SCP-AFTATWIN-SLIP is generic. SC-Project sells H36A-85T / 101T / 122T and
+  H49A codes for the 2024 Africa Twin.
+
+Recorded for a later change (printed stock and SC-Project weights; the rows'
+mass changes stay marked unsourced, since `value_sources.SOURCE_MARKS` has no
+mark for a weight alone):
+
+| Code | Bike | Stock kg | SC-Project kg | Change | Row's change |
+|---|---|---|---|---|---|
+| M09A-T68C | MV 1000 | 4.5 | 0.9 | -3.6 | -4.0 |
+| T25A-D38TR / D38CR | Speed Triple | 2.9 | 1.7 | -1.2 | -4.0 |
+| T25A-102C | Speed Triple | 2.9 | 2.1 | -0.8 | -3.0 |
+| M08B-91C | F3 800 | 7.1 | 4.0 | -3.1 | -2.5 |
+| M08D-LT41TR (S1) | Dragster 800 | 7.1 | 1.35 | -5.75 | (no row) |
+
+These were read once, except M08D-LT41TR, which only the second reader saw.
+They need a blind second read before use.
+
+Guard:
+- `tests/test_phantom_parts.py` covers the three removals: no row shipped
+  or freshly seeded, no code names them, each searched twice, and the patch
+  is idempotent.
+- `tests/test_exhaust_identity.py` covers the two renames. Both reads are
+  checked, a slip-on sits in no full-system class, and a row with a
+  named-fitment entry takes its description from it.
+- `tests/test_named_fitment.py` drops the R1 4C8 and the 2002-2008 R1s. A row
+  whose name gives one generation names only that generation.
+
+Re-pinned:
+- `tests/test_full_systems.py`: 10 litre-superbike rows.
+- `tests/test_exhaust_class.py`: 20 small exhausts, 34 big slip-ons.
+- `tests/test_value_sources.py`: 494 rows writing a value, 306 marked.
+- `tests/test_exhaust_weights.py`: the generic 1000 cc range check drops the
+  SC-Project row.
+- Catalog floors: 527 parts.
+
+The parts count on the site and in the docs now says 527. No stock time
+moves.

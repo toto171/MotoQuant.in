@@ -112,19 +112,19 @@ NAMED_FITMENT: dict[str, dict] = {
             "output-2-into-1-exhaust-for-harley",
         ],
     },
+    # section 31: the row is SC-Project's Oval pair Y09A-12C, listed for the
+    # 2009-2014 R1 only (exhaust_identity.py); section 19 had kept every R1
     "SCP-R1-FULL": {
-        "add": {
-            "models": [
-                "YZF-R1 4C8",
-                "YZF-R1 (2002-2003)",
-                "YZF-R1 (2004-2006)",
-                "YZF-R1 (2007-2008)",
-                "YZF-R1 (2009-2014)",
-            ]
-        },
-        "fits": "SC-Project YZF-R1 system: YZF-R1 only (the FZ1 Fazer has its own)",
+        "add": {"models": ["YZF-R1 (2009-2014)"]},
+        "fits": (
+            "SC-Project Oval slip-on pair Y09A-12C: YZF-R1 2009-2014 only "
+            "(no SC-Project exhaust for earlier R1s; the FZ1 Fazer has its own)"
+        ),
         "urls": [
-            "https://dealer.sc-project.com/en/brands/yamaha/yzf-r1-2015-2016-r1m",
+            "https://shop.sc-project.com/en/brands/yamaha/yzf-r1-2009-2014/"
+            "y09a-12c-pair-of-oval-carbon-exhaust",
+            "https://dealer.sc-project.com/en/brands/yamaha/yzf-r1-2009-2014/"
+            "y09a-12t-pair-of-oval-titanium-exhaust",
             "https://dealer.sc-project.com/en/brands/yamaha/fz1-fazer-2006-2016",
         ],
     },
