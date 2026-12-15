@@ -34,7 +34,9 @@ universal slip-on and two-stroke pipes against what is printed, and changes
 no value. Section 22 narrows three more bike-named rows to their makers'
 lists and checks the generic 1000 cc full systems on the supercharged H2s
 and the Ninja 1000s. Section 23 holds the two-stroke expansion chambers
-inside the largest chamber gain anyone has measured.
+inside the largest chamber gain anyone has measured. Section 24 looks for
+dyno tests of the Harley-Davidson and Indian cruiser exhausts and changes no
+value.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1683,3 +1685,76 @@ fresh seed carries the caps). `tests/test_build_validation.py` pins the
 RD350 result. Data: `motoquant/database/seed_catalogs/chamber_bound.py`,
 `scripts/patch_2026_12_15_chamber_bound.py` (last in the reseed chain), and
 `scripts/mod_evidence_2026_12.json` ("chamber_bound").
+
+## 24. Cruiser exhausts on Harley-Davidson and Indian twins
+
+Twelve exhaust rows fit only Harley-Davidson and Indian V-twins: the
+cruiser-wide S&S Grand National and Vance & Hines systems and slip-ons, and
+model rows for the Scout, FTR 1200, Chief and Low Rider ST. Nine carry a flat
+horsepower figure with no source; three slip-ons carry the big slip-on class
+(x1.007) from section 7.
+
+| Row | Type | Value | Bikes | Power ratio on its bikes |
+|---|---|---|---|---|
+| S&S Grand National cruiser system | full | +4.0 hp | 19 | 1.033 (Challenger) to 1.075 (Iron 883) |
+| Vance & Hines Hi-Output 2-into-1 | full | +3.5 hp | 19 | 1.029 to 1.066 |
+| S&S Grand National, Scout | full | +6.5 hp | 1 | 1.065 |
+| Vance & Hines Hi-Output, Scout | full | +3.5 hp | 1 | 1.035 |
+| Vance & Hines 2-into-1, FTR 1200 | full | +5.8 hp | 1 | 1.047 |
+| S&S Tracer Grand National, Chief | full | +8.5 hp | 3 | 1.070 (Sport Chief) to 1.108 (Chief Bobber Dark Horse) |
+| Rinehart full system, Chief | full | +7.8 hp | 3 | 1.064 to 1.099 |
+| S&S Grand National slip-on | slip-on | +3.5 hp | 23 | 1.023 (Pan America) to 1.066 (Iron 883) |
+| Vance & Hines PowerDual | slip-on | +2.8 hp | 23 | 1.019 to 1.053 |
+| S&S slip-on Low Rider ST, Cobra Scout, S&S FTR 1200 | slip-on | x1.007 | 3, 1, 1 | 1.007 |
+
+**What was looked for.** The rule sections 5 to 7 use: same bike, same
+dyno, only the exhaust changed, both peaks printed (or one peak and the
+printed difference). A figure measured with its fuel tune would go in the
+engine-map slot, as Ducati's did in section 20. The search covered Cycle
+World, Hot Bike, Motorcycle Cruiser, Motorcyclist, Motorcycle.com, Ultimate
+Motorcycling, Common Tread, Fuel Moto University and the makers' pages.
+
+**What was found.** Two tests isolate the exhaust, both Cycle World
+evaluations of slip-ons on bone-stock, fuel-injected Twin Cam tourers, both
+read twice:
+
+| Test | Bike | Exhaust | Printed gain |
+|---|---|---|---|
+| Cycle World, September 2006 | 2006 Road King Classic | Samson Stealth slip-ons | almost 3 hp, slightly more than 6 ft-lb (stock not printed) |
+| Cycle World, March 2009 | 2009 Ultra Classic, stock EFI map | Vance & Hines Monster Ovals | peak power almost 5 %, peak torque more than 9 % |
+
+Nothing isolates a 2-into-1 or full system on any Harley or Indian. The
+tests that come closest do not pass:
+
+* Hot Bike's 2009 Street Glide went from 67.4 hp to 76.7 hp (x1.138) with
+  Vance & Hines Power Duals and a FuelPak, but the second reader found a
+  Drak air filter fitted in the same session: a package.
+* Hot Bike's 1996 Road King gained 68 to 75 hp with a Rinehart 2-into-1, but
+  from open, un-muffled duals on a rebuilt carburetted engine.
+* Ultimate Motorcycling's 2016 Low Rider S made 93.5 hp with a Bassani Road
+  Rage 3 on the stock map and on a Power Vision tune, against a stock
+  83 hp whose source the article does not give (x1.127 if it was the same
+  dyno).
+* The rest are packages (exhaust, air cleaner, tune and often cams), charts
+  without figures, or makers' average and "up to" gains. They are listed with
+  reasons in the evidence file.
+
+**Reading.** The two slip-on tests put a slip-on on a stock Harley tourer at
+about +5 % peak power. The two flat-delta slip-on rows give 1.019 to 1.066
+on their bikes, around that. No test exists on the engines the catalog
+carries (Milwaukee-Eight, Revolution Max, Evolution Sportster, Thunder
+Stroke, PowerPlus, Scout), so every value stays as it is and stays labelled.
+The packages with a 2-into-1 gain 1.10 to 1.14, more than the full-system
+rows (1.029 to 1.108), but none separates the exhaust from the rest.
+
+**Lead.** The big slip-on class (x1.007) comes from tests on sport and
+adventure bikes (the Hayabusa, Super Ténéré, V-Strom 1050 and R GS boxers),
+whose stock silencers breathe more freely. Cycle World measured
+about +5 % for slip-ons on two stock Harley tourers, so the class may not
+carry over to the three cruiser slip-ons that use it. Those tests are on
+pre-Milwaukee-Eight engines, so nothing is changed.
+
+Nothing here moves a time. Guard: `tests/test_cruiser_exhausts.py` (the
+evidence rows match the shipped catalog, the flat-delta rows stay marked
+unsourced, the tests used were read twice and the rest say why they are not
+used). Data: `scripts/mod_evidence_2026_12.json` ("cruiser_v_twin_exhausts").

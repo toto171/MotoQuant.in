@@ -10,6 +10,13 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Harley-Davidson and Indian cruiser exhausts checked against published dyno tests (2026-12-15)
+- No test isolates an exhaust on the engines the catalog carries. Two Cycle
+  World tests of slip-ons on stock fuel-injected Twin Cam tourers gain about
+  5 % peak power, around the cruiser slip-on rows' 1.02 to 1.07. Every value
+  stays as it is and stays labelled unsourced (`reports/mod_audit_2026_12.md`
+  section 24, `tests/test_cruiser_exhausts.py`).
+
 ### Fixed — two-stroke expansion chambers held inside the largest measured gain (2026-12-15)
 - Cycle World's 1978 RD350 test (chambers plus jetting, stock and piped on
   the same day) gives a power ratio of 1.221 from its trap speeds and 1.209
