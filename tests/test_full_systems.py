@@ -281,10 +281,13 @@ class TestShippedRows:
     @pytest.mark.parametrize(
         ("part_numbers", "gain", "phrase", "n"),
         [
-            (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 10),
+            # 9 since SC-Project's Versys 1000 row was removed: SC-Project
+            # sells no full system for it (report section 29)
+            (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 9),
             # 6 since the Tiger 1200 row became Akrapovic's slip-on, which
-            # carries its own table (seed_catalogs/exhaust_identity.py)
-            (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 6),
+            # carries its own table (seed_catalogs/exhaust_identity.py); 4
+            # since the F 850 GS and Rocket 3 rows were removed (section 29)
+            (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 4),
             (
                 LITRE_SUPERBIKE_FULL_SYSTEMS,
                 LITRE_SUPERBIKE_FULL_GAIN,

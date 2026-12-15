@@ -109,7 +109,7 @@ export function softwareApplicationSchema() {
     downloadUrl: `${SITE_URL}/simulator`,
     softwareVersion: '1.0',
     description:
-      'Physics-based quarter-mile drag racing simulator for motorcycles. 15-submodel engine (engine, drivetrain, clutch, chain, tires, aero, weight-transfer, rider dynamics, staging, environmental, braking, wheelie, parasitic, rolling resistance, forced induction) covering 537 bikes, 540 parts, 254 tires, 20 venues. Reference bikes, simulated at sea level: GSX-R1000 K5 10.09 s (9.79 s in Sport Rider), YZF-R1 10.14 s (9.86 s in Sport Rider), Hayabusa 10.11 s (9.86 s in Cycle World).',
+      'Physics-based quarter-mile drag racing simulator for motorcycles. 15-submodel engine (engine, drivetrain, clutch, chain, tires, aero, weight-transfer, rider dynamics, staging, environmental, braking, wheelie, parasitic, rolling resistance, forced induction) covering 537 bikes, 530 parts, 254 tires, 20 venues. Reference bikes, simulated at sea level: GSX-R1000 K5 10.09 s (9.79 s in Sport Rider), YZF-R1 10.14 s (9.86 s in Sport Rider), Hayabusa 10.11 s (9.86 s in Cycle World).',
     publisher: { '@id': `${SITE_URL}/#organization` },
     author: { '@id': `${SITE_URL}/#organization` },
     offers: {
@@ -122,7 +122,7 @@ export function softwareApplicationSchema() {
     featureList: [
       'Quarter-mile time, finish-line speed and top speed for 537 motorcycles',
       'Each bike with its own gearing, weight, aerodynamics and power curve',
-      '540-part catalog with the cost of each tenth of a second',
+      '530-part catalog with the cost of each tenth of a second',
       '15 independent physics sub-models',
       'Dragy GPS and dyno import, lined up against the simulation',
       'Instant estimates computed in the browser',
@@ -160,7 +160,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'How does it decide which parts are worth buying?',
-    a: 'Each part in the 540-part catalog is tested by running the simulation with and without it. The change in quarter-mile time is divided by the part\u2019s price to get the cost of each tenth of a second. The best-parts tool then picks the combination that gains the most within your budget, following the compatibility rules and known pairings such as exhaust plus ECU flash.',
+    a: 'Each part in the 530-part catalog is tested by running the simulation with and without it. The change in quarter-mile time is divided by the part\u2019s price to get the cost of each tenth of a second. The best-parts tool then picks the combination that gains the most within your budget, following the compatibility rules and known pairings such as exhaust plus ECU flash.',
   },
   {
     q: 'Who answers chat questions, and can I use my own key?',
