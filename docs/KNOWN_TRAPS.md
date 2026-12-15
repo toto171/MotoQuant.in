@@ -451,3 +451,9 @@ holds touring and adventure bikes above their naked and sport siblings and
 above the median sport bike, and every Cd at or above 0.50. A bike without a
 measured test takes its class default or a same-body sibling's values
 (`reports/platform_errors_2026_12.md` section 10).
+Bore, stroke and cylinders copied from another engine pass range checks as
+well, and the validator only warns past 5 %. They decide which bikes count as
+one engine, and the cylinder count enters the simulation.
+`scripts/check_engine_geometry.py` holds the swept volume within 1 % of the
+stated displacement (section 11). A wrong pair whose product lands near the
+displacement still passes, so read bore and stroke from a document.

@@ -10,6 +10,29 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — bore, stroke and cylinders that do not make the displacement (2026-12-15)
+- `scripts/check_engine_geometry.py` flags a catalog entry whose bore,
+  stroke and cylinder count miss its `displacement_cc` by more than 1 %
+  (real engines agree to about 0.6 %). `tests/test_engine_geometry.py`
+  fails on a new one.
+- 15 entries fixed from documents, two reads each: ZX-6R 2009 and 2024,
+  RC 200, Himalayan 450, Ninja 300, Diavel V4, Pulsar N160, Bear 650, SP 160
+  (162.71 cc), CBR900RR 1998, GSX-R 750 1985, CB200X, Speed T4 (398.15 cc,
+  30.6 hp, 36 Nm instead of another engine's 349 cc), Superveloce 1000 Serie
+  Oro (four cylinders, 205.2 hp from 153.0 kW) and Yezdi 250 Classic (one
+  cylinder, 13 hp). Himalayan 450 power is Royal Enfield's 29.44 kW at
+  8,000 rpm; Diavel V4 is 168 PS = 165.7 hp.
+- On their real platforms the Bear 650 and CB200X had less drag area than a
+  naked sibling. Bear 650 takes the Interceptor 650's values, CB200X the
+  Hornet 2.0's Cd on its own area.
+- Still listed: Xtreme 160R and Yezdi bore/stroke (unpublished), Scram 450
+  (a 2027 model, to be removed) and eight entries 1-2 % off with no reads
+  yet.
+- Same 287 tests: 0.2301 s -> 0.2304 s. The Himalayan 450 (+0.359 ->
+  +0.429 s) and Diavel V4 (+0.293 -> +0.312 s) were already slow and get
+  slower on their makers' figures. `reports/platform_errors_2026_12.md`
+  section 11.
+
 ### Fixed — power stored in the wrong unit, and drag areas that contradict bodywork (2026-12-15)
 - `scripts/check_power_units.py` flags a catalog entry whose `peak_power_hp`
   is the maker's PS or CV figure, or a kW figure times 1.36, as printed in

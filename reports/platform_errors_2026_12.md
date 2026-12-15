@@ -505,7 +505,7 @@ The validator only warns when bore x stroke x cylinders misses
 
 The MV Agusta Superveloce 1000 Serie Oro stores 3 cylinders for a
 four-cylinder engine. Cylinder count and displacement do enter the
-simulation. These are the next change.
+simulation. Section 11 fixes them.
 
 ### Effect
 
@@ -531,3 +531,102 @@ timeslip on the plain Africa Twin stays held at -3.9 spreads.
 
 The Tuono 457 is the one bike that gets worse, by 0.05 s, on its maker's
 35 kW. Report `reports/acc_final_2026_12_15_power_units.json`.
+
+## 11. Bore, stroke and displacement
+
+Bore squared, stroke, pi/4 and the cylinder count make the swept volume, so
+the four figures check each other. `scripts/check_engine_geometry.py` flags an
+entry whose swept volume misses `displacement_cc` by more than 1 %, and
+`tests/test_engine_geometry.py` fails on any entry not in its `KNOWN` list.
+Makers print bore and stroke to 0.1 mm and displacement to 1 cc, which allow
+about 0.6 % on a 125 cc single: the Svartpilen 125 entry rounds KTM's
+124.7 cc to 124. The validator only warns past 5 %, and a warning does not
+stop an import.
+
+### Fixed from documents
+
+Each figure has two reads. Pulsar N160 and SP 160 have one read of bore and
+stroke (BikeDekho), whose product matches the displacement that two other
+sources print to 0.01 cc.
+
+| Bike | Was | Now | Sources |
+|---|---|---|---|
+| Kawasaki Ninja ZX-6R 2009 | 68 x 43.8 mm (636 cc) | 67 x 42.5 mm, 599 cc | motorcyclespecs; bikez |
+| Kawasaki ZX-6R 2024 | 74 x 73.2 mm (1,259 cc) | 67 x 45.1 mm, 636 cc | motorcyclespecs; Cycle News |
+| KTM RC 200 | 72 x 61 mm (the 250's) | 72 x 49 mm | motorcyclespecs; BikeDekho |
+| Royal Enfield Himalayan 450 | 79 x 73 mm; 40.0 hp @ 7,250, 40 Nm @ 5,550 | 84 x 81.5 mm; 39.5 hp (29.44 kW) @ 8,000, 40 Nm @ 5,500 | two RE technical sheets; motorcycle.com |
+| Kawasaki Ninja 300 | 65 x 70 mm (465 cc) | 62 x 49 mm | Wikipedia; motorcycle.com |
+| Ducati Diavel V4 | 81 x 53.5 mm; 168.0 hp | 83 x 53.5 mm; 165.7 hp (168 PS) | ducati.com (123.5 kW); motorcycle.com, bikez, Goodwood (168 PS) |
+| Bajaj Pulsar N160 | 62 x 66 mm (199 cc) | 58 x 62.38 mm | BikeDekho; Bajaj and 91wheels print 164.82 cc |
+| Royal Enfield Bear 650 | 88 x 105.8 mm (1,287 cc) | 78 x 67.8 mm | motorcyclespecs; BikeDekho |
+| Honda SP 160 | 160 cc; 59.5 x 71.7 mm | 162.71 cc; 57.3 x 63.09 mm | 91wheels and BikeDekho (cc); BikeDekho |
+| Honda CBR900RR 1998 | 70 x 57.8 mm (the 1992 engine) | 71 x 58 mm | Wikipedia; motorcyclespecs |
+| Suzuki GSX-R 750 1985 | 71 x 59.6 mm (944 cc) | 70 x 48.7 mm | Wikipedia; bikez |
+| Triumph Speed T4 | 349 cc, 90 x 62 mm, 28.6 hp, 31 Nm | 398.15 cc, 89 x 64 mm, 30.6 hp (22.8 kW) @ 7,000, 36 Nm @ 5,000 | triumphmotorcycles.in; BikeDekho |
+| Honda CB200X | 57.3 x 63.8 mm (165 cc) | 61 x 63.1 mm | BikeDekho; bikez |
+| MV Agusta Superveloce 1000 Serie Oro | 3 cylinders; 208.0 hp; 116 Nm @ 10,100 | 4 cylinders; 205.2 hp (153.0 kW); 116.5 Nm @ 11,000 | MV MY25 sheet; motorcyclespecs |
+| Yezdi 250 Classic | 2 cylinders; 17 hp, 22 Nm | 1 cylinder; 13 hp, 20 Nm | CarToq; maxabout |
+
+The Speed T4 entry's own header already said 398 cc, 31 PS and 36 Nm; only
+the figures below it were another engine's. The Diavel V4 and Superveloce
+power figures are the PS-as-hp error of section 10, which the power scan
+missed because the comments did not print the maker's kW. The Yezdi Classic
+is a two-stroke single with two exhaust pipes, which is likely where the
+second cylinder came from; its rpm figures are kept, as maxabout prints two
+different ones.
+
+### Two drag areas the new platforms exposed
+
+With their real bore and stroke, the Bear 650 joins the Royal Enfield 650
+twins and the CB200X joins the Hornet 2.0. Both then broke the drag-order
+rule of section 10, as adventure bodies with less drag area than a naked
+sibling. Neither has a measured test. The Bear 650 takes the Interceptor
+650's values (0.432 -> 0.456 m²; same engine and frame, no screen). The
+CB200X takes the Hornet 2.0's Cd on its own frontal area (0.325 -> 0.400
+m²).
+
+### Still flagged
+
+- **Hero Xtreme 160R**: 65 x 61.5 mm gives 204 cc for a 163 cc engine. Hero,
+  autocarindia, BikeDekho and ultimatespecs print no bore or stroke.
+- **Yezdi 250 Classic**: 58 x 65 mm is the 350 twin's; no source prints the
+  250 single's.
+- **Royal Enfield Scram 450**: not on sale. Royal Enfield's Scram 450 is
+  announced for 2027 (Autocar India, Rushlane). The entry, with its 2024-2026
+  band and its cited November 2024 press release and January 2025 MCN
+  review, describes a bike that did not exist then. It should be removed
+  like the six entries of 1 December, which is the owner's call already made
+  for that case; it is left for its own change.
+- **Eight entries 1-2 % off**: Speed Twin 900 (81 x 86 mm), Z 650 (68 x 88
+  mm), Pulsar NS 200 and RS 200 (66 x 57.3 mm), Classic 350 Halcyon and Goan
+  Classic 350 (78 x 72 mm), YZF-R15 V1 and V2 (57.3 x 58.7 mm). These are
+  likely not the engines' figures, but no reads are in yet.
+
+The scan cannot see a wrong pair whose product lands within 1 %. Entries
+between 0.4 % and 1 % that look like that: SR400, Apache RTR 200 4V and RTR
+160 4V, Pulsar P150 and 220F, Dominar 250, ZX-9R 1994, FZS 25, X-Blade 160
+(60 x 57.8 mm for the 162.71 cc engine the SP 160 shares) and Passion XPro
+110.
+
+Leads outside geometry: the Pulsar N160 (Bajaj Sri Lanka 15.7 PS @ 8,750 and
+14.65 Nm @ 6,750; the entry has 16.2 hp @ 8,000 and 14.8 Nm @ 6,500) and SP
+160 (13.45 PS @ 7,500 and 14.58 Nm @ 5,500 at 91wheels; 14.5 hp @ 8,500 and
+13.9 Nm @ 6,500 stored) power figures, and the Bear 650's (RE UK 34.9 kW @
+7,150; 46.0 hp @ 7,250 stored), each with one read so far.
+
+### Effect
+
+Bore and stroke do not enter the simulation; they only decide engine
+platforms. The copied-figures findings (`tests/data/intake_review_baseline.json`)
+and the benchmark reviewer's holds do not change. Two scored bikes move:
+
+- Himalayan 450: inSella's 0-400 m test, +0.359 -> +0.429 s. The maker's
+  power peak at 8,000 rpm instead of 7,250 leaves less power in the
+  midrange.
+- Diavel V4: MCN's quarter mile, +0.293 -> +0.312 s.
+
+Headline 0.2301 -> 0.2304 s over the same 287 runs (bias -0.0180 ->
+-0.0177). single-300-500 0.3561 -> 0.3600, cruiser-700-1300 0.2903 ->
+0.2928. Both bikes were already slow in the simulation, and the corrected
+figures make them slower; nothing was tuned to win it back.
+
