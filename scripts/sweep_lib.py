@@ -811,3 +811,49 @@ def timed_split(result, src: str):
     if hit is None:
         return None
     return float(hit[0]), float(hit[1] * 3.6)
+
+
+# ── Source families (reported, never used to bind, weight or time a row) ───
+#: Publisher families for the per-source accuracy breakdown
+#: (``scripts/accuracy_tracker.source_breakdown``), first match wins.
+#: Estimates and substitutions go first, so a figure derived from a
+#: magazine's test is not counted as that magazine's; Sport Rider goes
+#: before Cycle World because its labels cite Cycle World's archive page.
+SOURCE_FAMILIES = (
+    (
+        "estimates and aggregators",
+        (
+            "derived",
+            "estimate",
+            "aggregator",
+            "platform",
+            "baseline",
+            "fastestlaps",
+            "motorbikecatalog",
+            "accelerationtimes",
+            "zeroto60",
+            "0to60",
+            "professcars",
+        ),
+    ),
+    ("inSella", _ONBOARD_LOGGER_TOKENS),
+    ("Sport Rider", ("sport rider",)),
+    ("Cycle World", ("cycle world",)),
+    ("Motorcyclist", ("motorcyclist",)),
+    ("Motorcycle Consumer News", ("motorcycle consumer",)),
+    ("MCN", ("mcn",)),
+    ("Indonesian press", _INDONESIA_TOKENS),
+    ("MotoStatz and other Dragy runs", _DRAGY_TOKENS),
+    ("owner timeslips", ("owner", "timeslip")),
+)
+SOURCE_FAMILY_OTHER = "other"
+
+
+def source_family(src: str) -> str:
+    """The publisher family of a benchmark row's source label
+    (``SOURCE_FAMILIES``), or ``SOURCE_FAMILY_OTHER``."""
+    s = (src or "").lower()
+    for family, tokens in SOURCE_FAMILIES:
+        if any(tok in s for tok in tokens):
+            return family
+    return SOURCE_FAMILY_OTHER

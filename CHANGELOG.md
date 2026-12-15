@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — The accuracy output reports the headline by source (2026-12-15)
+- `scripts/accuracy_tracker.py` reports each publisher family's tests
+  (`sweep_lib.source_family`) with their error and bias, and the headline
+  with that family's tests taken out (`by_source` in the baseline and each
+  history line; reported, not gated). No simulated time moved.
+- inSella's pages state nothing about how their tests were run beyond the
+  instruments (logger, dyno, scale). That is recorded in
+  `scripts/benchmark_conditions.json` (`sources_without_stated_conditions`),
+  and a guard test keeps conditions off inSella rows until a page states
+  some. The sim is 0.16 s quick of inSella's 0-400 m times on average; the
+  headline without inSella's tests is 0.2098 s over 236 bikes against
+  0.2297 s over 267, and removing the mean offset alone would give
+  0.2259 s. Write-up `reports/insella_method_2026_12.md`.
+
 ### Added — inSella 0-400 m tests of cruisers, mid twins, singles and touring bikes (2026-12-15)
 - A second batch of inSella road tests, each read twice: 15 benchmark rows
   (12 bikes scored for the first time; the ZX-4RR, Interceptor 650 and
