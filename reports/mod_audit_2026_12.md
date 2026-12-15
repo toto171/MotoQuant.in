@@ -41,7 +41,9 @@ moves BMC's race filters, Sprint's P08 for the Panigale V4 and MWR's KTM 390
 filter into the drop-in filter class and DNA's Stage 2 kit out of it.
 Section 26 fits the MWR filter to the KTM 390s and Husqvarna 401s it is
 named for, which its displacement range had left out. Section 27 removes five
-rows that name a product no maker sells.
+rows that name a product no maker sells. Section 28 renames the Tiger 1200
+"full system" to the slip-on Akrapovič sells for that bike and removes a
+sixth row, the H'ness CB350 system.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -248,10 +250,12 @@ since taken the small-bike exhaust class gain, section 7):
   AKR-CB350-FULL (CB350 H'ness): no Akrapovič product found for these bikes;
   searches return other brands and unbranded copies sold as "Akrapovic". The
   CB350 row gave +18 %. Section 27 removes the Aerox and RE 650 rows after a
-  second search; Akrapovič does sell a GB350S / CB350RS slip-on.
+  second search, and section 28 the CB350 row: Akrapovič's only slip-on on
+  that platform is listed for the Japanese GB350S.
 * AK-TIGER1200-FS-TI: a Racing full system for the 2022-on Tiger 1200, which
   Akrapovič does not list; its only product for that bike is a slip-on
-  (S-T12SO6-HJA, +0.3 %, -1.4 kg, read twice).
+  (S-T12SO6-HJA, +0.3 %, -1.4 kg, read twice). Section 28 renames the row to
+  that slip-on and gives it the table.
 * The class-wide Akrapovič rows (any 600 or 1000 inline-four sport bike, a
   generic slip-on) stand for no single product, so no single table applies.
 
@@ -1882,13 +1886,9 @@ the small-bike exhaust class gain of section 7, which now has 23 rows. No
 stock time moves.
 
 Two more Akrapovič rows name a product Akrapovič does not sell, but the
-maker sells a related one for the same bike. They are renamed to it rather
-than removed, in a later change:
-- AKR-CB350-FULL is a full system for the CB350 H'ness. Akrapovič sells a
-  Slip-On Line (SS) for the GB350S / CB350RS (S-H3SO12-HBFGSS, 2025-26).
-- AK-TIGER1200-FS-TI is a Racing full system for the 2022-on Tiger 1200.
-  Akrapovič sells the Slip-On Line S-T12SO6-HJA, whose table was read in
-  section 4.
+second search found a related one. Section 28 renames the Tiger 1200 row to
+the slip-on Akrapovič sells for that bike, and removes the CB350 row, whose
+related product is listed for a bike the catalog does not carry.
 
 Guard: `tests/test_phantom_parts.py` checks that:
 - the rows are gone from the shipped database and from a fresh seed;
@@ -1907,3 +1907,82 @@ Re-pinned:
   `tests/test_drop_in_filters.py`. The Aerox 155 (SE Asia) now has 18 parts
   and joins the documented low-count bikes in
   `tests/test_catalog_integration.py`.
+
+## 28. The Tiger 1200 row is Akrapovič's slip-on; the CB350 row goes
+
+Section 27's second searches found a related Akrapovič product for two
+more rows. Under the coordinator's rule, a row is renamed when the maker
+sells the product under another name or part number, and removed when it
+does not. Reading the related products again settles which applies.
+
+**AK-TIGER1200-FS-TI is renamed.** The row was a "Racing Full System Tiger
+1200" for the 2022-on Tiger 1200 GT. Akrapovič sells no full system for
+that bike. It sells the Slip-On Line (Titanium) S-T12SO6-HJA, listed for the
+Tiger 1200 GT / Rally from 2022. Two dealer reprints of Akrapovič's table
+agree:
+- [2wheelshero](https://2wheelshero.com/products/akrapovic-s-t12so6-hja-triumph-tiger-1200gt-rally-2022-slip-on-exhaust-titanium),
+  read by this audit.
+- [accessoryinternational](https://www.accessoryinternational.com/product/akrapovic-s-t12so6-hja-slip-on-exhaust-titanium.html),
+  read blind by a fresh reader given only the url.
+
+Both print 99.3 kW stock and 99.6 kW with the slip-on, 3.77 kg and 2.35 kg,
+a 1.4 kg saving, and "no remapping is needed". sportsbikeshop.co.uk prints
+the same gains. The row now carries the table like the other Akrapovič rows
+of section 4 (`maker_dyno.py`): x1.003 power and -1.4 kg. Before, it carried
+the twin and triple full-system gain of section 16 (x1.033), and its seed
+entry said +9.5 hp. It leaves that class, which keeps its factor (the class
+is measured on other bikes' tables) and now holds 6 rows. The rename is
+`seed_catalogs/exhaust_identity.py`, which the seed applies before the maker
+tables and `scripts/patch_2026_12_15_exhaust_identity.py` applies to the
+database. The part number stays as the catalog's key, and the old name and
+type are kept in `specifications["renamed_from"]`. On the Tiger 1200 GT Pro
+the part now gains 0.013 s over the quarter mile (0.066 s before). The row
+keeps the full system's price (Rs 2.15 lakh), which is not sourced either way.
+
+**AKR-CB350-FULL is removed.** The row was an Akrapovič full system fitted to
+the H'ness CB350 and the CB350RS. The second search reported Akrapovič's
+Slip-On Line (SS) S-H3SO12-HBFGSS as a "GB350S / CB350RS" part. Read again,
+every dealer page lists it for the Honda GB350S (2025-26) only:
+- [atomic-shop.eu](https://atomic-shop.eu/products/akrapovic-s-h3so12-hbfgss-exhaust-slip-on-line-ss-for-honda-gb350s-2025)
+- [drivos.com](https://www.drivos.com/en/products/akrapovic-slip-on-line-ss-honda-gb350s-2025-2026)
+- [motoee.com](https://motoee.com/product/akrapovic-s-h3so12-hbfgss-slip-on-line-muffler-honda-gb350s-25-26/)
+- [grabadeal.nz](https://www.grabadeal.nz/collections/all/products/slip-on-muffler-gb350s-ak-s-h3so12-hbfgss)
+
+None names the CB350RS, the H'ness CB350 or the GB350. A search for an
+Akrapovič CB350RS slip-on finds none. The GB350S is the Japanese sister of
+the CB350RS, but it is tuned differently (20.4 PS against 21 PS), and no page
+says the two share an exhaust. The catalog does not carry the GB350S.
+Renamed, the row would name the GB350S, and under the named-fitment rule of
+section 19 it would fit no catalog bike. So the row is removed like those of
+section 27 (`seed_catalogs/phantom_parts.py`, tombstone in
+`indian_retailer_depth.py`). The GB350S slip-on is recorded in the evidence
+file as the nearest real product. Its pages print only a mid-range gain
+(+0.5 kW at 5,600 rpm against a stock GB350) and -0.8 kg, with no stock or
+system maxima. If a maker or dealer list ever names the CB350RS, the row can
+come back as that slip-on. Before, the CB350 row gave the H'ness 0.39 s
+(the small-bike exhaust class, x1.053, and an unsourced -2.7 kg).
+
+No stock time moves.
+
+Also fixed: the parts count on the site and in the docs still said 546
+after section 27. `scripts/audit_headline_stats.py --fix` sets it to the
+catalog's 540.
+
+Guard: `tests/test_exhaust_identity.py` checks that:
+- the shipped row and a fresh seed carry the product's name, type and table;
+- both reads of the table agree;
+- the row is in no class list for rows without a table;
+- the patch is idempotent and renames a copy that still has the old row.
+
+`tests/test_phantom_parts.py` now covers six rows. It no longer requires its
+patch to run last in the chain, only that no chain script inserts parts rows.
+
+Re-pinned:
+- `tests/test_full_systems.py`: 6 twin and triple full-system rows.
+- `tests/test_exhaust_class.py`: 22 small-bike exhaust rows, 33 class rows
+  with a mass change, and 17 full systems carrying a layout factor.
+- `tests/test_value_sources.py`: 507 rows write a value and 314 are marked
+  unsourced; still 65 are marked for power.
+- `tests/test_maker_dyno_exhausts.py`: the one Akrapovič row with no table is
+  the KTM 390 slip-on.
+- The catalog floor is 540 parts.

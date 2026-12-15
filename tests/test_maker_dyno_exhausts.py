@@ -35,6 +35,7 @@ import pytest
 
 from motoquant.database.bridge import apply_part_to_config, db_row_to_config
 from motoquant.database.parts_repo import enrich_bike_row_for_fitment
+from motoquant.database.seed_catalogs.exhaust_identity import EXHAUST_IDENTITY
 from motoquant.database.seed_catalogs.maker_dyno import (
     MAKER_DYNO,
     REMAP_INCLUDED,
@@ -246,13 +247,17 @@ class TestThroughTheSimulator:
 
 class TestUnsourcedStayOut:
     def test_listed_unsourced_rows_exist_and_have_no_table(self, conn, evidence):
-        # rows removed as products no maker sells (section 27) are skipped
+        # rows removed as products no maker sells (sections 27-28) and rows
+        # renamed to the product the maker sells, which then has a table
+        # (section 28), are skipped
         singles = [
             u["part_number"]
             for u in evidence["unsourced"]
-            if "/" not in u["part_number"] and u["part_number"] not in REMOVED_PARTS
+            if "/" not in u["part_number"]
+            and u["part_number"] not in REMOVED_PARTS
+            and u["part_number"] not in EXHAUST_IDENTITY
         ]
-        assert len(singles) >= 3
+        assert singles == ["AKR-SO-KTM390"]
         for pn in singles:
             assert _row(conn, pn) is not None, f"{pn} is not in the catalog"
             assert pn not in MAKER_DYNO

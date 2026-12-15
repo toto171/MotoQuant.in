@@ -9187,6 +9187,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.drop_in_filters import apply_drop_in_filter_gain
     from .seed_catalogs.euro_brand_exhausts import seed_euro_brand_exhausts
     from .seed_catalogs.exhaust_class import apply_exhaust_class_gain
+    from .seed_catalogs.exhaust_identity import apply_exhaust_identity
     from .seed_catalogs.filter_types import apply_filter_types
     from .seed_catalogs.full_systems import apply_full_system_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
@@ -9218,7 +9219,12 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # Trask M8 turbo kits, and exhaust depth for Triumph/MV/Guzzi/CFMoto.
     n_parts += seed_drag_essentials(db)
     n_parts += seed_euro_brand_exhausts(db)
-    # December 2026 mod audit: Akrapovic exhausts whose maker publishes a
+    # December 2026 mod audit: rows that name a product their maker sells
+    # under another name are renamed to it first (the Tiger 1200 "Racing full
+    # system" is Akrapovic's Tiger 1200 slip-on; seed_catalogs/
+    # exhaust_identity.py, scripts/patch_2026_12_15_exhaust_identity.py).
+    apply_exhaust_identity(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Akrapovic exhausts whose maker publishes a
     # stock-vs-system dyno table carry that table's power ratio and weight
     # change (seed_catalogs/maker_dyno.py) in place of the hp / kg figures
     # their catalog entries above were written with. Rows that existed

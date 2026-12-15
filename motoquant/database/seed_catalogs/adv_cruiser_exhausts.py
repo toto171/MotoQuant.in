@@ -413,7 +413,10 @@ def seed_adv_cruiser_exhausts(db) -> int:
         ]
     )
 
-    # Triumph Tiger 1200 GT Pro (I3, 1160cc)
+    # Triumph Tiger 1200 GT Pro (I3, 1160cc). Akrapovic sells no full system
+    # for this bike: the seed renames this row to its Slip-On Line S-T12SO6-HJA
+    # and writes that product's dyno table (seed_catalogs/exhaust_identity.py,
+    # maker_dyno.py; mod audit section 28).
     parts.extend(
         [
             {
