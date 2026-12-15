@@ -4974,17 +4974,6 @@
    "trap_kmh": 114.6
   },
   {
-   "id": 150,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R15 V2 (2011-2017)",
-   "year_from": 2011,
-   "year_to": 2017,
-   "category": "sport",
-   "displacement_cc": 149.8,
-   "et_s": 17.943,
-   "trap_kmh": 115.8
-  },
-  {
    "id": 4645,
    "manufacturer": "KTM",
    "model": "160 Duke (2025-2026)",
@@ -5018,6 +5007,17 @@
    "trap_kmh": 112.5
   },
   {
+   "id": 150,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R15 V2 (2011-2017)",
+   "year_from": 2011,
+   "year_to": 2017,
+   "category": "sport",
+   "displacement_cc": 149.8,
+   "et_s": 18.025,
+   "trap_kmh": 115.7
+  },
+  {
    "id": 147,
    "manufacturer": "TVS",
    "model": "Ronin 225 (2022-2025)",
@@ -5027,28 +5027,6 @@
    "displacement_cc": 225.9,
    "et_s": 18.032,
    "trap_kmh": 112.7
-  },
-  {
-   "id": 261,
-   "manufacturer": "Honda",
-   "model": "CBR150R (Indonesia) (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.036,
-   "trap_kmh": 115.6
-  },
-  {
-   "id": 259,
-   "manufacturer": "Honda",
-   "model": "Sonic 150R (Indonesia) (2015-2022)",
-   "year_from": 2015,
-   "year_to": 2022,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.065,
-   "trap_kmh": 114.5
   },
   {
    "id": 349,
@@ -5071,6 +5049,17 @@
    "displacement_cc": 155.0,
    "et_s": 18.108,
    "trap_kmh": 116.1
+  },
+  {
+   "id": 261,
+   "manufacturer": "Honda",
+   "model": "CBR150R (Indonesia) (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.128,
+   "trap_kmh": 115.4
   },
   {
    "id": 154,
@@ -5117,6 +5106,17 @@
    "trap_kmh": 113.1
   },
   {
+   "id": 259,
+   "manufacturer": "Honda",
+   "model": "Sonic 150R (Indonesia) (2015-2022)",
+   "year_from": 2015,
+   "year_to": 2022,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.215,
+   "trap_kmh": 113.5
+  },
+  {
    "id": 4090,
    "manufacturer": "Kawasaki",
    "model": "W230 (2024-2026)",
@@ -5137,17 +5137,6 @@
    "displacement_cc": 155.09,
    "et_s": 18.259,
    "trap_kmh": 112.8
-  },
-  {
-   "id": 258,
-   "manufacturer": "Honda",
-   "model": "Supra GTR 150 (Indonesia) (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.265,
-   "trap_kmh": 112.6
   },
   {
    "id": 735,
@@ -5236,6 +5225,17 @@
    "displacement_cc": 223.0,
    "et_s": 18.384,
    "trap_kmh": 110.7
+  },
+  {
+   "id": 258,
+   "manufacturer": "Honda",
+   "model": "Supra GTR 150 (Indonesia) (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.391,
+   "trap_kmh": 111.7
   },
   {
    "id": 310,

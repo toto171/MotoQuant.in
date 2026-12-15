@@ -18,6 +18,34 @@ wheel-dyno power change re-pins them again.
   simulation runs 0.03 s quicker; the benchmark rows run on measured wheel
   power and do not move. Reference times unchanged. Surrogate v2.50.
 
+### Fixed — measured rev limiters for four 150 cc singles (2026-12-15)
+- The importer derived a small single's redline as 1.30 x its rated
+  peak-power rpm. Otomotif's Dynojet tests print where the limiter cuts:
+  Sonic 150R and Supra GTR 150 at 10,300 rpm (11,700 derived), the 2021
+  CBR150R at about 10,600 (11,700). Autocar India's review prints 10,000 for
+  the YZF-R15 V2 (11,050). They are in `sourced_rev_limits.py`, read three
+  times each. The CB150R's and the Indonesian R15 V3's printed limiters are
+  held: they were read on another generation or market. The rpm check in
+  `tests/test_sourced_rev_limits.py` now reads a dot as a thousands separator.
+- The CBR150R's top speed goes from +5.9 to -0.8 km/h against its factory
+  135 km/h. On the same 286 tests the headline goes from 0.2289 s to
+  0.2277 s and commuters from 0.281 s to 0.243 s; the MotoStatz Dragy tests
+  of the R15 V3/V4 and Duke 200 do not move. Surrogate v2.50.
+- The commuter diagnosis (`reports/commuter_bias_2026_12.md`) found the launch
+  right and the remaining quick bias (-0.22 s) above 60 km/h. The same
+  bias shows on the Racelogic road tests of bigger bikes, and the strip and
+  Dragy tests do not have it. The class is left untuned: no drag or power
+  change holds on the held-out tests.
+
+### Removed — five parts rows that name a product no maker sells (2026-12-15)
+- Two searches each found no Akrapovič exhaust for the Royal Enfield 650
+  twins or the Yamaha Aerox 155. They also found no K&N "Power Kit RC-2910"
+  for the R1, no "ProRam" Hayabusa intake and no S&S air cleaner for the
+  Harley-Davidson X440. The rows are removed, following the owner's rule for
+  phantom bikes. The seed sources carry tombstones, and
+  `seed_catalogs/phantom_parts.py` lists the rows so any one can be restored.
+  No stock time moves (`reports/mod_audit_2026_12.md` section 27).
+
 ### Fixed — the MWR KTM 390 filter fits the KTM 390s and Husqvarna 401s (2026-12-15)
 - The row named "KTM 390 / Husqvarna 401" fitted singles of 375-410 cc, so it
   missed every 373 cc KTM 390 and both 401s and reached only the 2024 Duke.

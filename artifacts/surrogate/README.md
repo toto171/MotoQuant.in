@@ -28,18 +28,19 @@ make surrogate-web   # browser export + Python-vs-browser parity test
 
 ## v2.50 (December 15, 2026)
 
-Regen trigger: the Honda CBR1000RR (2008-2012) takes its peak torque at
-8,500 rpm instead of 9,500 (reports/platform_errors_2026_12.md section 9);
-its catalog simulation runs 0.03 s quicker. No other bike moves; the pinned
-references do not move. Same recipe as v2.49: 537 bikes → 9,058 tasks,
-9,058 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+Regen trigger: measured rev limiters for four 150 cc singles in
+`motoquant/scraper/sourced_rev_limits.py` (Sonic 150R and Supra GTR 150 at
+10,300 rpm, CBR150R 2021 at 10,600, YZF-R15 V2 at 10,000;
+reports/commuter_bias_2026_12.md). No other bike moves; the pinned
+references do not move. Same recipe as v2.49: 537 bikes → 9,058 tasks, 9,058
+valid rows; hidden 128,64, 600 epochs, 3 restarts.
 
 | Metric (ET) | v2.49 | v2.50 |
 |---|---|---|
-| Holdout MAE | 52.9 ms (n=1,351) | 53.2 ms (n=1,351) |
-| Holdout RMSE | 83.7 ms | 82.7 ms |
+| Holdout MAE | 52.9 ms (n=1,351) | 54.0 ms (n=1,351) |
+| Holdout RMSE | 83.7 ms | 85.0 ms |
 | Holdout R² | 0.9992 | 0.9992 |
-| Trap MAE | 0.87 km/h | 0.88 km/h |
+| Trap MAE | 0.87 km/h | 0.84 km/h |
 
 ## v2.49 (December 15, 2026)
 

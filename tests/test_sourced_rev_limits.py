@@ -53,10 +53,11 @@ _IDS = [
 
 
 def _printed_rpm(quote: str) -> set[int]:
-    """Every rpm-sized number in a quote: '9,500', '9 500', '11000'."""
+    """Every rpm-sized number in a quote: '9,500', '9 500', '11000', and
+    '10.300' where the source prints a dot as the thousands separator."""
     out = set()
-    for m in re.finditer(r"\d{1,2}[ ,]?\d{3}", quote):
-        out.add(int(re.sub(r"[ ,]", "", m.group(0))))
+    for m in re.finditer(r"\d{1,2}[ ,.]?\d{3}", quote):
+        out.add(int(re.sub(r"[ ,.]", "", m.group(0))))
     return out
 
 

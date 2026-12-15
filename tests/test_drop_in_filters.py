@@ -183,7 +183,8 @@ class TestShippedRows:
             for r in _rows(conn)
             if exclusive_slot(r) == "air_filter" and not is_drop_in_filter(r)
         ]
-        assert len(others) >= 12
+        # 12, then 9: three intake rows naming no real product removed (section 27)
+        assert len(others) >= 9
         for r in others:
             assert "power_source" not in json.loads(r["specifications"] or "{}"), r[
                 "id"
