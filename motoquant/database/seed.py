@@ -9212,6 +9212,7 @@ def seed_all(db: MotoQuantDB, overwrite_existing: bool = False) -> dict:
 
 def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.adv_cruiser_exhausts import seed_adv_cruiser_exhausts
+    from .seed_catalogs.battery_rows import apply_battery_rows
     from .seed_catalogs.drag_essentials import seed_drag_essentials
     from .seed_catalogs.drag_prep_specialty import seed_drag_prep_specialty
     from .seed_catalogs.drag_specific import seed_drag_specific
@@ -9281,10 +9282,15 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # tables for that layout (seed_catalogs/full_systems.py;
     # scripts/patch_2026_12_15_full_systems.py for existing rows).
     apply_full_system_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Three battery rows fit the bikes their maker data names and carry the
+    # battery type it states (seed_catalogs/battery_rows.py;
+    # scripts/patch_2026_12_15_batteries.py for existing rows).
+    apply_battery_rows(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Values physics does not allow (a chain-efficiency gain over an OEM
-    # sealed chain) are taken out of the parameters and kept in
-    # specifications["withdrawn"] (seed_catalogs/withdrawn_values.py;
-    # scripts/patch_2026_12_15_chain_efficiency.py for existing rows).
+    # sealed chain, a battery saving larger than the battery replaced) are
+    # taken out of the parameters and kept in specifications["withdrawn"]
+    # (seed_catalogs/withdrawn_values.py; scripts/patch_2026_12_15_
+    # chain_efficiency.py and patch_2026_12_15_batteries.py for existing rows).
     apply_withdrawals(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Last over the parts: every row lists, in specifications["unsourced"],
     # the values it writes that are neither the product itself nor covered by

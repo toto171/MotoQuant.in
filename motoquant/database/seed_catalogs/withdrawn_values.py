@@ -22,6 +22,12 @@ Rules:
   published bike test (a ZX-11, 120 to 118 hp) went the other way and is
   confounded. The rows keep their link count (a product value) and any
   mass change; only the power multiplier goes.
+* ``battery_saving``: three batteries took off more weight than the battery
+  they replace weighs on the bikes they fit: 2.2 kg on the M 1000 RR, whose
+  own lithium-ion battery weighs 1,288 g; 1.85 kg for Yuasa's 3.2 kg AGM
+  YTZ10S on GSX-R1000s whose batteries weigh 3.2-4.2 kg; 2.0 kg for a 6.5 kg
+  Motobatt on bikes whose 20 Ah batteries weigh 6.3-7.1 kg. See
+  ``battery_rows.py``, which also corrects their fitment and type.
 """
 
 from __future__ import annotations
@@ -78,6 +84,20 @@ WITHDRAWALS: dict[str, Withdrawal] = {
             "a chain-efficiency gain over an OEM sealed chain of the same "
             "pitch; no measured chain-swap test (x1.03 on 0.97 is a lossless "
             "chain)"
+        ),
+    ),
+    "battery_saving": Withdrawal(
+        path="chassis.dry_mass_kg",
+        column="param_deltas",
+        parts=(
+            "AGV-M1KRR-RESTART",
+            "YUA-GSXR1K-YTZ10S",
+            "BATT-MOT-5",
+        ),
+        catalog_wide=False,
+        why=(
+            "a battery saving larger than the battery it replaces allows on "
+            "the bikes the row fits (seed_catalogs/battery_rows.py)"
         ),
     ),
 }

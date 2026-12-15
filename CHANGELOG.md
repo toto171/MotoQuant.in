@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Three battery rows follow their maker data (2026-12-15)
+- A battery cannot take off more than the battery it replaces weighs. The
+  Antigravity "M1000RR" battery (-2.2 kg) now fits only the M 1000 RR, whose
+  own lithium-ion battery weighs 1,288 g; the Yuasa YTZ10S row (-1.85 kg) is
+  named and typed as the 3.2 kg AGM battery it is; the Motobatt MBTX20UHD
+  (-2.0 kg on every bike from 300 cc) fits the seven catalog bikes Yuasa lists
+  with the 20 Ah batteries it replaces, which weigh about what it does. The
+  three savings are withdrawn and kept (rule `battery_saving`;
+  `seed_catalogs/battery_rows.py`, `scripts/patch_2026_12_15_batteries.py`,
+  also applied by the seed). Family fitment rules take a `models` key (exact
+  catalog model names). Guard: `tests/test_battery_rows.py`. Stock times,
+  pins and accuracy are unchanged. Write-up: `reports/mod_audit_2026_12.md`,
+  section 12.
+
 ### Changed — Chains no longer raise drivetrain efficiency (2026-12-15)
 - 21 aftermarket chains multiplied the chain efficiency by 1.01-1.03, a gain
   over the OEM sealed chain that no measured test supports (x1.03 on 0.97 is

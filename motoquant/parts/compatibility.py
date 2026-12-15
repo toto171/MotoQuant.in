@@ -94,6 +94,10 @@ class FitmentMatch:
     # versa) in the same displacement / cylinder-config window. Introduced
     # April 20, 2026 alongside the 2-stroke expansion catalog.
     stroke_type: int | None = None
+    # Model names (bike_models.model_name, case-insensitive): a part sold for
+    # named models fits only those, where maker, engine and displacement
+    # windows would also reach other models (December 2026 mod audit).
+    models: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         """Convert to JSON-serializable dict."""
@@ -116,6 +120,8 @@ class FitmentMatch:
             d["chain_pitch"] = self.chain_pitch
         if self.stroke_type is not None:
             d["stroke_type"] = self.stroke_type
+        if self.models:
+            d["models"] = self.models
         return d
 
     @classmethod
@@ -131,6 +137,7 @@ class FitmentMatch:
             year_max=d.get("year_max"),
             chain_pitch=d.get("chain_pitch"),
             stroke_type=d.get("stroke_type"),
+            models=d.get("models", []),
         )
 
 
@@ -319,6 +326,7 @@ def _has_any_match_constraint(match: FitmentMatch) -> bool:
         or match.year_max is not None
         or match.chain_pitch is not None
         or match.stroke_type is not None
+        or bool(match.models)
     )
 
 
@@ -406,5 +414,12 @@ def _test_match_constraints(match: FitmentMatch, bike_row: dict) -> tuple[bool, 
                 False,
                 f"stroke_type {bike_stroke_int} does not match required {match.stroke_type}",
             )
+
+    # Model names (exact, case-insensitive)
+    if match.models:
+        name = (bike_row.get("model_name") or "").strip().lower()
+        allowed = {m.strip().lower() for m in match.models}
+        if name not in allowed:
+            return False, f"model '{bike_row.get('model_name')}' not in {match.models}"
 
     return True, "all constraints satisfied"
