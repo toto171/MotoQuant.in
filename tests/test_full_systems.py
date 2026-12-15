@@ -269,13 +269,15 @@ class TestShippedRows:
     @pytest.mark.parametrize(
         ("part_numbers", "gain", "phrase", "n"),
         [
-            (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 11),
+            (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 10),
             (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 7),
             (
                 LITRE_SUPERBIKE_FULL_SYSTEMS,
                 LITRE_SUPERBIKE_FULL_GAIN,
                 "litre superbikes",
-                12,
+                # 13: the R1 system joined once its FZ1 Fazer fit went
+                # (seed_catalogs/named_fitment.py, report section 19)
+                13,
             ),
         ],
     )

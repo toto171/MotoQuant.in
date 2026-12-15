@@ -333,7 +333,6 @@ FULL_I4_SYSTEMS: frozenset[str] = frozenset(
         "MIV-600-FS",
         "TBR-M2-CBR600",
         "SCP-CRT-VER1K-FS",
-        "SCP-R1-FULL",
     }
 )
 
@@ -353,6 +352,8 @@ LITRE_SUPERBIKE_FULL_SYSTEMS: frozenset[str] = frozenset(
         "TRM-ZX10R-FULL",
         "ARR-PANI-V4R-FULL",
         "LEO-RSV4-LVONE",
+        # fits only YZF-R1s since its FZ1 Fazer fit went (named_fitment.py)
+        "SCP-R1-FULL",
     }
 )
 

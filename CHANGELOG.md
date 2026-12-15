@@ -36,6 +36,21 @@ wheel-dyno power change re-pins them again.
   (adventure 0.266 -> 0.251). Write-up: `reports/gearing_sourcing_2026_12.md`,
   batch 19. Surrogate v2.44.
 
+### Fixed — Parts named for one bike fit the bikes their makers list (2026-12-15)
+- Nine rows named for one bike also fitted other models of the same maker
+  and engine size. Each now fits the bikes it is named for and the bikes the
+  maker's list for that product names (each list read twice): the S&S and
+  Vance & Hines cruiser systems no longer fit the Ducati Diavel 1260 S or
+  the Moto Guzzi V100, the SC-Project R1 system the FZ1 Fazer, the Remus
+  R 1250 GS slip-on the R 1250 RT, the DNA M 1000 RR filter and the Arrow
+  S 1000 RR system the BMWs their makers sell other parts for, the BMC and
+  KustomHub NS200 parts the 2007-12 Pulsar 200, and the GPR Himalayan
+  slip-on the Scrams.
+- The SC-Project R1 system now fits only litre superbikes, so it carries
+  that class's 1.034 with the map slot (was 1.066). No stock time moves
+  (`reports/mod_audit_2026_12.md` section 19, guard
+  `tests/test_named_fitment.py`).
+
 ### Fixed — power stored in the wrong unit, and drag areas that contradict bodywork (2026-12-15)
 - `scripts/check_power_units.py` flags a catalog entry whose `peak_power_hp`
   is the maker's PS or CV figure, or a kW figure times 1.36, as printed in

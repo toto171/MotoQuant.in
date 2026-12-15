@@ -311,9 +311,10 @@ class TestShippedRows:
             if "full-system dyno tables"
             in json.loads(r["specifications"]).get("power_source", "")
         ]
-        # 18: the litre-superbike systems hold the 'exhaust+ecu' slot and
-        # are pinned in tests/test_full_systems.py (report section 17)
-        assert len(fixed) >= 15 and len(by_layout) == 18
+        # 17: the litre-superbike systems hold the 'exhaust+ecu' slot and
+        # are pinned in tests/test_full_systems.py (report section 17); the
+        # R1 system joined them once its FZ1 Fazer fit went (section 19)
+        assert len(fixed) >= 15 and len(by_layout) == 17
         assert len(fixed) + len(by_layout) == len(fulls)
 
 
