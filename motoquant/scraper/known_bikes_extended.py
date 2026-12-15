@@ -5500,62 +5500,16 @@ KAWASAKI_Z650RS_2022 = spec_from_dict(
 )
 
 
-# ── Yamaha MT-07 SP (2021-current — Öhlins-equipped premium variant) ────────
-# The MT-07 SP ("Special") is the top-specification variant of the MT-07,
-# launched alongside the 2021 MT-07 refresh. It uses the same 689cc CP2
-# parallel-twin engine with the 2021 Euro-5 / BS6 Phase-2 tune (73.4 hp)
-# but adds Öhlins KYB-derived 43 mm USD fork + Öhlins TRRS rear shock
-# (replaced by KYB units on the standard 2021 MT-07), Pirelli Rosso IV
-# tyres as standard, and a dedicated SP seat unit. Physics-relevant changes
-# vs standard MT-07: −2 kg (189 kg dry vs 191 kg dry for standard 2021),
-# same engine/cassette/chain, marginally better grip (Rosso IV vs stock).
-# Cluster: mid_twin_500_700 (naked, 689cc CP2 parallel-twin).
-#
-# Sources:
-#   Yamaha Motor EU press release "MT-07 SP Reveal" 2020-11-20
-#   https://www.yamaha-motor.eu/gb/motorcycles/sport/mt/mt-07-sp/2021/
-#   (archived 2021-05-10); MCN first ride 2021-02-15 "73.4 hp / 68 Nm /
-#   189 kg wet" (note: Yamaha quotes wet mass — ~175 kg dry est. after
-#   14 kg fluids deduction confirmed by MCN static weigh); Cycle World
-#   MT-07 SP first look 2020-11-20 confirms Öhlins TRRS shock, Pirelli
-#   Rosso IV; Yamaha service manual 1WS (2021 MT-07/MT-07 SP) for gear
-#   ratios + sprocket counts — cassette identical to 2018 MT-07 Tier-1 entry.
-YAMAHA_MT07_SP_2021 = spec_from_dict(
-    {
-        "manufacturer": "Yamaha",
-        "model_name": "MT-07 SP",
-        "model_code": "RM33",
-        "year_from": 2021,
-        "year_to": 2026,
-        "category": "naked",
-        "displacement_cc": 689,
-        "bore_mm": 80.0,
-        "stroke_mm": 68.6,
-        "compression_ratio": 11.5,
-        "cylinders": 2,
-        "peak_power_hp": 73.4,  # 73.4 hp @ 8,750 rpm — Yamaha EU press release 2021
-        "peak_power_rpm": 8750,
-        "peak_torque_nm": 68.0,  # 68 Nm @ 6,500 rpm — Yamaha EU press release 2021
-        "peak_torque_rpm": 6500,
-        "fuel_system": "fi",
-        "cooling": "liquid",
-        "valve_config": "dohc",
-        "gears": 6,
-        # CP2 689cc 6-speed — Yamaha service manual 1WS (2021 MT-07)
-        # Same cassette as MT-07 standard: 15F/45R, primary 1.866
-        "gear_ratios": [2.846, 2.125, 1.631, 1.333, 1.167, 1.043],
-        "front_sprocket": 15,
-        "rear_sprocket": 45,
-        "chain_pitch": "520",  # 520-pitch — Yamaha 1WS service manual
-        "dry_mass_kg": 175.0,  # MCN first ride weighbridge: 189 kg wet − 14 kg fluids
-        "wheelbase_mm": 1400.0,
-        "front_tire_size": "120/70ZR17",
-        "rear_tire_size": "180/55ZR17",
-        "cd": 0.78,  # naked street, identical stance to MT-07
-        "frontal_area_m2": 0.49,
-    },
-    source_name="spec_sheet",
-)
+# ── Yamaha MT-07 SP (2021-2026) — REMOVED 2026-12-15 ────────────────────────
+# This entry was removed: Yamaha sold no MT-07 SP. Yamaha's 2021 range has
+# the MT-07 (and the Tracer 7, XSR700 and YZF-R7 on its engine); the SP
+# variants are the MT-09 SP and MT-10 SP. moto-net called it "une
+# hypothétique MT-07 SP" (29 December 2020) when Öhlins sold an aftermarket
+# shock for the MT-07, and the kerb-weight pass found only the standard 2021
+# MT-07 page behind it (scripts/published_kerb_weights.json). The entry
+# carried a copy of Motorcycle Consumer News' MT-07 test. Removed on the
+# owner's rule of 2026-12-01 for entries with no real bike behind them;
+# scripts/patch_2026_12_15_remove_phantoms.py removes the database row.
 
 
 # ── Suzuki GSX-S125 (2017-current — Euro/Indian sportsnaked 125) ─────────────
@@ -9256,67 +9210,13 @@ APRILIA_SHIVER_900_2017 = spec_from_dict(
 # scripts/patch_2026_12_01_remove_phantoms.py removes the database row.
 
 
-# ── Royal Enfield Scram 450 (2024-2026) ─────────────────────────────────────
-# Scrambler variant of the Himalayan 450 sharing the same 452cc Sherpa single-
-# cylinder engine but tuned for road-biased scrambler duty with 19/17 wheels
-# (vs 21/17 on the Himalayan), lower seat height (820 mm vs 825 mm), and
-# more road-oriented suspension tuning.
-# Cluster: entry_200_300 (400-500cc single, ~40 hp, adventure/scrambler mass).
-# Smoke-sim expected ~18.5-20.5s ET (adventure bias band; heavy, modest hp).
-# Sources:
-#   Royal Enfield press release, royalenfield.com/scram-450, November 2024.
-#   Bike India Scram 450 first ride (bikeindia.in, December 2024).
-#   MCN Scram 450 review (motorcyclenews.com, January 2025).
-#   Engine/gearing specs: identical to Himalayan 450 per RE engineering note
-#   (RE confirmed same Sherpa engine + 6-speed cassette, only final sprocket
-#   differs — F17/R45 vs F17/R47 on Himalayan — per RE parts catalog).
-ROYAL_ENFIELD_SCRAM_450_2024 = spec_from_dict(
-    {
-        "manufacturer": "Royal Enfield",
-        "model_name": "Scram 450",
-        "model_code": "SCRAM450",
-        "year_from": 2024,
-        "year_to": 2026,
-        "category": "adventure",  # scrambler; adventure category per
-        # RE's own classification
-        "displacement_cc": 452.0,  # 452cc single — same Sherpa 450 block
-        "bore_mm": 79.0,  # 79.0 × 73.0 mm — RE Sherpa 450 spec
-        "stroke_mm": 73.0,
-        "compression_ratio": 10.5,  # 10.5:1 — identical to Himalayan 450
-        "cylinders": 1,
-        "peak_power_hp": 40.0,  # 40 hp (29.5 kW) @ 7250 rpm
-        # RE press release November 2024
-        "peak_power_rpm": 7250,
-        "peak_torque_nm": 40.0,  # 40 Nm @ 5500 rpm — RE press release
-        "peak_torque_rpm": 5500,
-        "fuel_system": "fi",  # electronic fuel injection (EFI)
-        "cooling": "liquid",  # liquid-cooled (same radiator as H450)
-        "valve_config": "dohc",  # DOHC 4-valve
-        "gears": 6,
-        # Same 6-speed cassette as Himalayan 450 per RE engineering.
-        # Gear ratios identical to Himalayan 450 (already catalogued).
-        # Final drive: F17/R45 (vs F17/R47 on Himalayan) for slightly taller
-        # gearing on road-biased 19" front wheel.
-        "gear_ratios": [3.692, 2.105, 1.526, 1.179, 0.966, 0.814],
-        "front_sprocket": 17,  # F17 — RE OEM Scram 450 sprocket
-        "rear_sprocket": 45,  # R45 (taller than Himalayan's R47)
-        "chain_pitch": "520",  # 520 pitch — same as Himalayan 450
-        "dry_mass_kg": 178.0,  # 178 kg dry — RE Scram 450 spec
-        # (kerb 196 kg; ~18 kg fluids removed)
-        "wheelbase_mm": 1455.0,  # 1455 mm — slightly shorter than
-        # Himalayan 450 (1465 mm) per RE spec
-        "front_tire_size": "90/90R19",  # 19" front — distinguishes from H450's
-        # 21" (more road-biased geometry)
-        "rear_tire_size": "130/80R17",  # 17" rear — same as Himalayan 450
-        "cd": 0.88,  # scrambler/adventure; identical to
-        # Himalayan 450 in this catalog (same
-        # upright riding position, similar fairing)
-        "frontal_area_m2": 0.53,  # 450cc scrambler; slightly smaller than
-        # Himalayan 450 (0.54) due to shorter
-        # front end and narrower screen
-    },
-    source_name="spec_sheet",
-)
+# ── Royal Enfield Scram 450 (2024-2026) — REMOVED 2026-12-15 ────────────────
+# This entry was removed: the Scram 450 is not on sale. Autocar India,
+# Rushlane and BikeDekho report it for an early-2027 launch; the Scram on
+# sale is the 440 (in the catalog). The first-ride reviews this entry cited
+# could not be traced. Removed on the owner's rule of 2026-12-01 for entries
+# with no real bike behind them, as the Karizma XMR 250 (shown, not on sale)
+# was; scripts/patch_2026_12_15_remove_phantoms.py removes the database row.
 
 
 # ── KTM RC 390 Gen 3 (2024-2026) ────────────────────────────────────────────
@@ -11460,7 +11360,6 @@ EXTENDED_BIKES = [
     JAWA_42_BOBBER_2023,
     # ── Daily improvement run 2026-05-20 (Wednesday — Catalog A1 third pass) ──
     KAWASAKI_Z650RS_2022,
-    YAMAHA_MT07_SP_2021,
     SUZUKI_GSXS125_2017,
     # ── Daily improvement run 2026-05-20 (Wednesday — Catalog A1 fourth pass) ──
     HONDA_CMX500_REBEL_2017,
@@ -11531,7 +11430,6 @@ EXTENDED_BIKES = [
     MOTO_GUZZI_V100_MANDELLO_S_2022,
     APRILIA_SHIVER_900_2017,
     # ── Daily improvement run 2026-05-22 (Friday — Catalog A1) ──
-    ROYAL_ENFIELD_SCRAM_450_2024,
     KTM_RC_390_GEN3_2024,
     # ── Daily improvement run 2026-05-22 (Friday — Catalog A1 second pass) ──
     HERO_XPULSE_210_2025,

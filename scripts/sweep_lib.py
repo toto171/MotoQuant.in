@@ -175,8 +175,6 @@ SAME_PLATFORM_FALLBACKS: dict[tuple, frozenset] = {
     ("aprilia", "rsv4 1100 factory fw1a"): frozenset({("rsv4 factory", 2021)}),
     # 2022 H2 SX update: same 200 PS supercharged 998 cc, same frame.
     ("kawasaki", "ninja h2 sx se+"): frozenset({("ninja h2 sx", 2018)}),
-    # 2021 CP2 Euro-5 update (73.4 vs 74.8 PS), same frame; SP = trim.
-    ("yamaha", "mt-07 sp"): frozenset({("mt-07", 2018)}),
     # 2022 CP4 update (166 vs 160 PS, +3.8 %), same frame; SP = trim.
     ("yamaha", "mt-10 sp"): frozenset({("mt-10", 2016)}),
     # E-Clutch = CBR650R + Honda E-Clutch actuator (same engine/frame).

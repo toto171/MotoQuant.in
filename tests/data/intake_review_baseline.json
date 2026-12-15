@@ -3,16 +3,13 @@
  "counts": {
   "dry-mass-from-kerb-only-oem": 2,
   "gear-set-of-another-engine": 6,
-  "gear-set-shared-across-engines": 46,
+  "gear-set-shared-across-engines": 44,
   "mass-off-peers": 5,
   "power-figures-of-another-engine": 4,
   "power-to-weight-high": 2,
   "primary-of-another-engine": 1
  },
  "flagged": {
-  "Aprilia|RS 660 Extrema|2024-2025": [
-   "gear-set-shared-across-engines"
-  ],
   "BMW|HP4 Race|2017-2018": [
    "power-to-weight-high"
   ],
@@ -162,9 +159,6 @@
    "mass-off-peers"
   ],
   "Yamaha|FZ-X|2021-2024": [
-   "gear-set-shared-across-engines"
-  ],
-  "Yamaha|MT-07 SP|2021-2026": [
    "gear-set-shared-across-engines"
   ],
   "Yamaha|MT-125|2020-2026": [

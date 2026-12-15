@@ -52,10 +52,6 @@ KNOWN: dict[tuple[str, str, int], str] = {
         "58 x 65 mm is the Yezdi 350 twin's; no source prints the 250 single's "
         "bore and stroke."
     ),
-    ("Royal Enfield", "Scram 450", 2024): (
-        "Not on sale: Royal Enfield's Scram 450 is announced for 2027 "
-        "(Autocar India, Rushlane); the entry is to be removed, not fixed."
-    ),
     # 1-2 % off. A real engine's printed figures agree to 0.6 %, so these are
     # likely not the engine's, but no reads are in yet: next geometry pass.
     ("Triumph", "Speed Twin 900", 2019): "81 x 86 mm, -1.5 %; not read yet.",
