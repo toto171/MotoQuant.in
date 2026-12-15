@@ -6,8 +6,9 @@
 The top-end lane had four leads besides the rev limits: big inline-fours that
 still trap low, drag-area outliers, Italian rated power and a boost model for
 the Kawasaki H2 family. None of them has the per-bike evidence a data change
-needs, so nothing in the catalog or the physics changes here. This note
-records what was checked, so the next pass starts from it.
+needs, so sections 1-7 change nothing in the catalog or the physics. Section
+8 makes one catalog correction, the FTR 1200 S's tyres and drag area. This
+note records what was checked, so the next pass starts from it.
 
 ## 1. Big inline-fours trapping low on measured power
 
@@ -421,6 +422,111 @@ Nothing is tuned. A lever needs data the lane does not have: a published
 dyno curve for the 2013 Daytona 675, a second top speed for the Daytona
 955i, or Sport Rider's account of its 2,000 ft runs.
 
+## 8. inSella's 400-1000 m segment, and the FTR 1200 S (15 December, round 5)
+
+The inSella lane (PR 228) passed on a lead: on upright bikes and cruisers the
+sim is 0.81 s quick over inSella's 400-1000 m segment (20 of 21 bikes), and
+its speed at 1000 m is above inSella's measured top speed on 19 of 21. Read
+literally, upright bikes carry too little drag in the catalog. This round
+checks that reading. It ends in one catalog correction, the FTR 1200 S, and
+no category-wide change.
+
+**Method.** The 39 inSella tests that PR 228 binds as benchmarks, second
+tests or calibration rows, re-simulated at inSella's own Dynojet wheel power,
+from rest with no rollout, over 1000 m (`engine.run_distance(1000,
+rollout_m=0)`, `split_at`). For each test, the drag-area multiplier that
+reproduces the 400-1000 m segment time was solved by bisection.
+
+**inSella is consistent with itself.** With the segment-matched drag, the
+sim's top speed lands on inSella's measured top speed: median error
+-0.2 km/h, mean absolute 4.3 km/h, 36 of 39 within 10 km/h. One drag factor
+explains both the segment and the top speed. The factor is large, median
+x1.28 of the catalog drag area (interquartile 1.13-1.45): adventure x1.17
+(14 tests), naked x1.20 (12), cruiser x1.32 (8), sport x1.44 (3).
+
+**The same bikes elsewhere do not ask for it.** Seven inSella bikes also have
+a quarter-mile test with a trap speed in another source. The drag that
+matches that trap, against the drag that matches inSella's segment (both
+relative to today's catalog drag area, FTR already corrected):
+
+| Bike | Other test | Trap error now | Drag for the trap | Drag for inSella | Ratio |
+|---|---|---|---|---|---|
+| MT-07 2018 | MCN, instrumented | +2.0 km/h | x1.08 | x1.19 | 1.10 |
+| FTR 1200 S 2019 | MotoStatz, Dragy | 0.0 | x1.00 | x1.40 | 1.40 |
+| Vulcan S 2015 | MotoStatz, GPS | -9.3 | x0.58 | x1.29 | 2.25 |
+| Rocket 3 R 2020 | Cycle World 2020, tuned 17-pass best | +4.1 | x1.24 | x1.36 | 1.10 |
+| CB500F 2019 | MotoStatz, GPS | -5.2 | x0.72 | x1.10 | 1.53 |
+| Z900RS 2018 | MotoStatz 2022, Dragy | +2.5 | x1.12 | x1.55 | 1.38 |
+| Nightster 2022 | Cycle World 3/22 | +2.7 | x1.11 | x1.39 | 1.25 |
+
+inSella asks for 1.38 times the drag the other sources ask for (median; every
+pair above 1.0). Across all other sources, naked-bike quarter-mile traps at
+pinned power and mass are centred: +0.15 % on average over 52 tests. Raising
+naked drag by inSella's x1.20 moves those traps to -2.1 % and makes ET worse
+on 31 of the 52 (mean absolute 0.180 -> 0.209 s). Cruisers at x1.32: traps
+-0.7 % -> -4.6 %, ET 0.35 -> 0.41 s over 7 tests. Adventure at x1.17:
++1.1 % -> -1.0 %, ET 0.216 -> 0.226 s over 4.
+
+So the segment is an inSella offset, not a property of upright bikes. Why
+inSella reads more drag is not settled. Its pages do not name rider, posture,
+venue or wind, and a top speed run sitting up on a bike with no screen would
+explain it, since the catalog drag areas are fitted to tucked quarter-mile
+traps. Sport Rider's 2000s top speeds also asked for more drag than the same
+tests' traps (x1.18, section 7). The headline scores quarter-mile times,
+where held-out rows get worse when drag rises, so the catalog keeps
+trap-fitted drag. inSella's 0-400 m split stays scored (it is centred,
+PR 228); the 400-1000 m segment and the top speeds are not.
+
+**FTR 1200 S: the one bike where both sources agree.** Before this round its
+MotoStatz Dragy test trapped 8.0 km/h fast (+4.1 %, ET -0.21 s), and inSella
+read the segment 1.18 s and the top speed 27 km/h quicker than the bike. The
+sim's wheel power (110.3 hp) matches inSella's Dynojet figure (108.7 hp), so
+power is not the cause. The catalog's tyres were: it carried 120/70ZR17 and
+150/60R17, while the 2019 FTR 1200 S, the bike both tests ran, wears Dunlop
+DT3-R 120/70R19 and 150/80R18 (Motorcycle.com's spec database for the 2019
+FTR 1200 S; motorcyclespecs.co.za prints the same sizes, read separately).
+The 17-inch rear made the overall gearing 12 % too short, so top gear ran
+into the 10,065 rpm limiter at 223 km/h and hid the low drag.
+
+With the tyres corrected the bike gets quicker still, which shows the drag
+area was wrong as well. It was fitted to the MotoStatz trap: 0.385 -> 0.532
+m2 (cd 0.74 -> 1.023 at the same 0.52 m2 frontal area, which is not
+measured; cd carries the fitted value). inSella is held out of the fit:
+
+| FTR 1200 S | MotoStatz ET | MotoStatz trap | inSella 0-400 m | inSella 400-1000 m | inSella top speed |
+|---|---|---|---|---|---|
+| Catalog before | -0.214 s | +8.0 km/h | -0.26 s | -1.18 s | +27.1 km/h |
+| Tyres only | -0.306 | +8.6 | -0.35 | -1.44 | +43.0 |
+| Tyres and drag area | -0.125 | 0.0 | -0.17 | -0.83 | +27.0 |
+
+Both of inSella's measures that the fit did not see improve, and its top
+speed returns to where it was, now on drag rather than on the rev limiter.
+What is left of inSella's segment error (-0.83 s) is about its usual
+offset. Pinned by `tests/test_ftr1200_drag_area.py`. Reference times
+bit-identical. On main with PR 227 the headline moves 0.2203 -> 0.2199 s
+over the same 255 runs (cruiser 700-1300 0.3261 -> 0.3132 s). Recorded on
+main with PR 228: 0.2297 -> 0.2293 s over the same 267, cruiser 700-1300
+0.3016 -> 0.2903 s, no other class moving
+(`reports/acc_final_2026_12_15_ftr1200.json`).
+
+**Not changed, and why.**
+
+- Z900RS: MotoStatz trap +1.3 %, inside strip noise; its inSella ratio
+  (1.38) is the source's usual offset.
+- MT-07: more drag makes the MCN ET worse (sim already +0.03 s).
+- Rocket 3 R: Cycle World's row is a tuned 17-pass best and the sim is
+  already 0.15 s slow on it.
+- Nightster: inSella's 0-400 m is already 0.55 s slow and the Cycle World
+  row is a 2022 session (section 7).
+- CB500F and Vulcan S: the other source's trap is slow, inSella's segment
+  quick. The sources disagree, so neither is evidence.
+
+**Single-source leads.** The bikes inSella asks the most drag for, well
+beyond its usual x1.28: the Indian Challenger 2021 (x2.02 of 0.462 m2), the
+Yamaha SR400 2016 (x1.90 of 0.320 m2) and the BMW R 1250 RT 2022 (x1.82 of
+0.310 m2, low for a full-faired tourer). None has a second top-end test in
+the corpus, so they are held until one agrees.
+
 ## Leads, in order
 
 1. ~~Settle the eleven "Cycle World YYYY" rows that are not in print~~: done in
@@ -437,3 +543,8 @@ dyno curve for the 2013 Daytona 675, a second top speed for the Daytona
    It must not be a Sport Rider 2000s top speed: those read low against the
    same tests' traps (section 7).
 8. A published dyno curve for the 2013-17 Daytona 675 (section 7).
+9. A second source for the R 1250 RT, SR400 and Challenger drag areas
+   (section 8). inSella's segment and top speeds cannot be that source on
+   their own: they read about 1.38 times the drag of other tests.
+10. How inSella runs its 1000 m and top-speed tests (rider posture, site,
+   wind), which would say whether its drag offset is a convention.
