@@ -25,9 +25,16 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
       - ecu (10 piggyback brands)
       - wheelie_bar (4 drag-specific)
       - bodywork (4 rearsets/winglets)
+      - lowering_kit (2: Galfer rear kit, Brock's linkage; filed under
+        suspension until the December 2026 mod audit)
 
     Returns count of parts created.
     """
+    # The lowering_kit category is registered by drag_essentials, which seeds
+    # after this module: register it here too (idempotent).
+    from .drag_essentials import _ensure_categories
+
+    _ensure_categories(db)
 
     parts = [
         # ═══════════════════════════════════════════════════════════════
@@ -520,7 +527,6 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
                 },
             },
             "param_deltas": {"chassis.dry_mass_kg": -1.2},
-            "param_multipliers": {"chassis.cog_height_mm": 0.98},
             "price_inr": 180000,
             "retailer": "Superbike India",
             "availability": "order",
@@ -875,7 +881,7 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
             "retailer": "MotoParts India",
         },
         {
-            "category": "suspension",
+            "category": "lowering_kit",
             "brand": "Galfer",
             "model_name": "Lowering Kit Rear",
             "part_number": "GF-LOWER-KIT",
@@ -894,8 +900,10 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
                     "categories": ["sport"],
                 },
             },
-            "param_multipliers": {"chassis.cog_height_mm": 0.90},
-            "param_deltas": {"chassis.dry_mass_kg": 0.2},
+            "param_deltas": {
+                "chassis.dry_mass_kg": 0.2,
+                "chassis.cog_height_mm": -15.0,
+            },
             "price_inr": 35000,
             "retailer": "MotoParts India",
         },
@@ -925,7 +933,7 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
             "availability": "import_only",
         },
         {
-            "category": "suspension",
+            "category": "lowering_kit",
             "brand": "Brock's",
             "model_name": "Lowering Linkage",
             "part_number": "BR-LOWER-LINK",
@@ -944,8 +952,10 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
                     "categories": ["sport"],
                 },
             },
-            "param_multipliers": {"chassis.cog_height_mm": 0.88},
-            "param_deltas": {"chassis.dry_mass_kg": 0.3},
+            "param_deltas": {
+                "chassis.dry_mass_kg": 0.3,
+                "chassis.cog_height_mm": -12.5,
+            },
             "price_inr": 45000,
             "retailer": "Grand Pitstop",
             "availability": "import_only",

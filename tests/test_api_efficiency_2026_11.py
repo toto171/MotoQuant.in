@@ -133,17 +133,22 @@ def _sim_counter():
 
 
 def _effective_parts(bike_id, n=2):
-    """Compatible part ids that actually change the config."""
+    """Compatible part ids that actually change the config, one per slot (a
+    second part in a taken slot is not fitted — parts.build.plan_build)."""
     r = client.get(
         "/api/parts", params={"bike_id": bike_id, "limit": 400, "include_rules": "true"}
     )
     assert r.status_code == 200
     out = []
+    slots = set()
     for p in r.json()["parts"]:
         if (p.get("param_deltas") or p.get("param_overrides")) and not p.get(
             "param_multipliers"
         ):
             if p["category_name"] in ("exhaust", "air_filter", "ecu", "sprocket"):
+                if p.get("slot") in slots:
+                    continue
+                slots.add(p.get("slot"))
                 out.append(p["id"])
         if len(out) == n:
             break

@@ -5279,7 +5279,7 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # GPR family-tier for Royal Enfield twins
     parts.append(
         {
-            "category": "ecu",
+            "category": "suspension",
             "brand": "GPR",
             "model_name": "GPR Stabiliser EVO for RE 650 Twin",
             "part_number": "GPR-STV-RE650",
@@ -5287,7 +5287,6 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "type": "stabilizer",
                 "features": ["engine_braking_control", "launch_assist"],
             },
-            "param_overrides": {"staging.launch_rpm": 4000},
             "fitment_rules": {
                 "tier": "family",
                 "match": {
@@ -6144,7 +6143,6 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "model_name": "Bosch High-Flow Fuel Pump",
             "part_number": "BSH-FP-HF",
             "specs": {"flow_lph": 150, "type": "in_tank"},
-            "param_deltas": {"engine.peak_power_hp": 1.5},
             "fitment_rules": {
                 "tier": "family",
                 "match": {"stroke_type": 4, "displacement_min_cc": 600},
@@ -6160,7 +6158,6 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "model_name": "ID1000X Fuel Injectors",
             "part_number": "ID-1000X",
             "specs": {"flow_cc_min": 1000, "type": "fuel_injector"},
-            "param_deltas": {"engine.peak_power_hp": 3.0},
             "fitment_rules": {
                 "tier": "family",
                 "match": {"displacement_min_cc": 900, "displacement_max_cc": 1200},
@@ -6420,7 +6417,6 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "part_number": "OHL-STX-SHOCK",
             "specs": {"type": "rear_shock", "adjustability": "fully_adjustable"},
             "param_deltas": {"chassis.dry_mass_kg": -0.8},
-            "param_multipliers": {"tires.mu_peak": 1.02},
             "fitment_rules": {
                 "tier": "family",
                 "match": {"categories": ["sport"]},
@@ -6771,12 +6767,11 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "delivery_days": 10,
         },
         {
-            "category": "ecu",
+            "category": "suspension",
             "brand": "GPR",
             "model_name": "GPR V5 Stabiliser Racing",
             "part_number": "GPR-V5-RACE",
             "specs": {"type": "stabilizer"},
-            "param_overrides": {"staging.launch_rpm": 3500},
             "fitment_rules": {
                 "tier": "family",
                 "match": {"displacement_min_cc": 600},
@@ -7032,7 +7027,7 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "specs": {"type": "dual_stage", "hp_shot": 60},
             "param_overrides": {
                 "forced_induction.boost_type": "n2o",
-                "forced_induction.n2o_hp_per_stage": 60.0,
+                "forced_induction.n2o_hp_per_stage": 30.0,
                 "forced_induction.n2o_stages": 2,
             },
             "fitment_rules": {
@@ -7058,7 +7053,6 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "model_name": "Walbro 450 LPH Fuel Pump",
             "part_number": "WAL-450-PUMP",
             "specs": {"flow_lph": 450, "type": "in_tank"},
-            "param_deltas": {"engine.peak_power_hp": 2.0},
             # 2026-07-06: merged with the duplicate drag_specific.py row
             # (removed there) — union rule: 600cc+ fuel-injected bikes.
             "fitment_rules": {
@@ -7079,7 +7073,6 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "model_name": "Radium Fuel Surge Tank Kit",
             "part_number": "RAD-SURGE-TANK",
             "specs": {"type": "surge_tank"},
-            "param_deltas": {"engine.peak_power_hp": 1.0},
             "fitment_rules": {
                 "tier": "family",
                 "match": {"displacement_min_cc": 800},
@@ -8075,8 +8068,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "model_name": "iQSE Quick Shifter Indian 200-400",
                 "part_number": "HT-IQSE-IN",
                 "specs": {"type": "up-only"},
-                "param_overrides": {"drivetrain.quickshifter": True},
-                "param_deltas": {"drivetrain.total_shift_time_ms": -40.0},
+                "param_overrides": {
+                    "drivetrain.quickshifter": True,
+                    "drivetrain.total_shift_time_ms": 60.0,
+                },
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -8115,8 +8110,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "model_name": "Intellishift SE Asia 150cc",
                 "part_number": "TL-INT-SEA",
                 "specs": {"type": "up-only"},
-                "param_overrides": {"drivetrain.quickshifter": True},
-                "param_deltas": {"drivetrain.total_shift_time_ms": -35.0},
+                "param_overrides": {
+                    "drivetrain.quickshifter": True,
+                    "drivetrain.total_shift_time_ms": 65.0,
+                },
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -8631,8 +8628,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "model_name": "QEM Entry Twins 300-500",
                 "part_number": "DJ-QEM-ENTRY",
                 "specs": {"type": "up-only"},
-                "param_overrides": {"drivetrain.quickshifter": True},
-                "param_deltas": {"drivetrain.total_shift_time_ms": -30.0},
+                "param_overrides": {
+                    "drivetrain.quickshifter": True,
+                    "drivetrain.total_shift_time_ms": 70.0,
+                },
                 "fitment_rules": {
                     "tier": "family",
                     "match": {

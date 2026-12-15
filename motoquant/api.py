@@ -405,7 +405,9 @@ class SkippedPartDict(TypedDict):
     """One entry of ``parts_skipped_detail``: a requested part id that was NOT
     applied, and why. ``reason`` is ``"unknown_part"`` (no such catalog id),
     ``"does_not_fit"`` (the part is not compatible with the chosen bike — the
-    same verdict ``GET /api/parts?bike_id=`` gives) or ``"not_applied"`` (the
+    same verdict ``GET /api/parts?bike_id=`` gives), ``"slot_taken"`` (an
+    earlier requested part already fills the same one-per-bike slot, e.g. a
+    second exhaust, or nitrous next to a turbo) or ``"not_applied"`` (the
     part row could not be applied). ``detail`` is a plain-language sentence."""
 
     id: int
@@ -941,15 +943,29 @@ def _build_config(
                 td = dict(trow)
                 mu = td.get("mu_peak") or td.get("pacejka_D")
                 if mu and float(mu) > 0:
-                    cfg.tires.mu_peak = float(mu)
+                    # Grip changes by the ratio of the new tyre to the bike's
+                    # OEM rear tyre (tire_repo.swapped_rear_mu): fitting the
+                    # tyre the bike already wears changes nothing.
+                    from .database.tire_repo import oem_rear_tyre_mu, swapped_rear_mu
+
+                    oem_mu = oem_rear_tyre_mu(
+                        db, _parts_model_id(db, bike_id, bike_preset)
+                    )
+                    cfg.tires.mu_peak = swapped_rear_mu(
+                        cfg.tires.mu_peak, float(mu), oem_mu
+                    )
 
     return cfg
 
 
 # Why a requested part id was not applied (``parts_skipped_detail[].reason``).
-SKIP_UNKNOWN = "unknown_part"
-SKIP_DOES_NOT_FIT = "does_not_fit"
-SKIP_NOT_APPLIED = "not_applied"
+# The codes live with the build rule in motoquant/parts/build.py.
+from .parts import build as _parts_build  # noqa: E402
+
+SKIP_UNKNOWN = _parts_build.SKIP_UNKNOWN
+SKIP_DOES_NOT_FIT = _parts_build.SKIP_DOES_NOT_FIT
+SKIP_SLOT_TAKEN = _parts_build.SKIP_SLOT_TAKEN
+SKIP_NOT_APPLIED = _parts_build.SKIP_NOT_APPLIED
 
 
 def _fitment_bike_row(db, bike_id: int | None, bike_preset: str | None) -> dict | None:
@@ -1053,65 +1069,24 @@ def _apply_parts_to_config(
         return cfg, parts_applied, build_cost
 
     try:
-        from .analysis.roi import _BOOST_CATEGORIES
         from .database.bridge import apply_part_to_config
-        from .parts.compatibility import is_compatible
         from .submodels.forced_induction import VALID_BOOST_TYPES
 
         fit_row = _fitment_bike_row(db, bike_id, bike_preset)
 
-        # De-duplicate while preserving order. A repeated id used to be applied
-        # once per occurrence, stacking that part's param_deltas: part_ids
-        # [56, 56, 56] applied ONE Akrapovic system three times (+36 hp,
-        # -20.4 kg from a single exhaust) and returned the fabricated ET as a
-        # 200 success (2026-07-25 audit). You cannot bolt the same exhaust on
-        # twice, so the physically meaningful reading of a repeated id is one
-        # part — the same rule the ROI knapsack already enforces via its
-        # exclusive-category groups.
-        seen: set[int] = set()
-        fitting: list[dict] = []
-        for pid in part_ids:
-            if pid in seen:
-                continue
-            seen.add(pid)
-            row = db.execute(
-                "SELECT p.*, pc.name AS category_name FROM parts p "
-                "LEFT JOIN parts_categories pc ON pc.id = p.category_id "
-                "WHERE p.id=?",
-                (pid,),
-            ).fetchone()
-            if not row:
-                why[pid] = (SKIP_UNKNOWN, "No part with this id is in the catalog.")
-                continue
-            part_dict = dict(row)
-            if fit_row is not None:
-                fits, fit_reason = is_compatible(part_dict, fit_row)
-                if not fits:
-                    label = " ".join(
-                        x
-                        for x in (part_dict.get("brand"), part_dict.get("model_name"))
-                        if x
-                    )
-                    why[pid] = (
-                        SKIP_DOES_NOT_FIT,
-                        f"{label or 'This part'} does not fit this bike"
-                        + (f" ({fit_reason})." if fit_reason else "."),
-                    )
-                    continue
-            fitting.append(part_dict)
-
-        # Apply in the optimizer's canonical order (roi._apply_order: NA parts
-        # before boost, then cheapest first, then id). Parts whose effects do
-        # not commute (a +10 hp delta and a x1.032 power multiplier) otherwise
-        # gave a different time for the same build depending on click order,
-        # and the simulator disagreed with the time the Upgrades page reported.
-        fitting.sort(
-            key=lambda d: (
-                1 if (d.get("category_name") or "").lower() in _BOOST_CATEGORIES else 0,
-                d.get("price_inr") or 0.0,
-                d["id"],
-            )
-        )
+        # One rule for every surface (motoquant/parts/build.py): a repeated id
+        # is one part (part_ids [56, 56, 56] once applied ONE Akrapovic system
+        # three times, +36 hp and -20.4 kg — 2026-07-25 audit); unknown and
+        # non-fitting parts are skipped; one part per physical slot, the
+        # first requested wins (two exhausts, or nitrous next to a turbo, were
+        # both applied — December 2026 mod audit); the fitted parts go on in
+        # the optimizer's canonical order (roi._apply_order), so a +10 hp
+        # delta and a x1.032 multiplier give the same time whatever the click
+        # order, and the simulator agrees with the Upgrades page.
+        plan = _parts_build.plan_build(db, part_ids, fit_row)
+        for d in plan.skipped:
+            why[d["id"]] = (d["reason"], d["detail"])
+        fitting = plan.parts
         for part_dict in fitting:
             part_dict.pop("category_name", None)
             cfg = apply_part_to_config(cfg, part_dict)
@@ -2585,6 +2560,7 @@ def list_parts(
                 bike_row = dict(raw)
                 enrich_bike_row_for_fitment(db, bike_row)
 
+            from .analysis.roi import exclusive_slot
             from .parts.compatibility import is_compatible
 
             parts = []
@@ -2602,6 +2578,12 @@ def list_parts(
                 if ids_only:
                     parts.append(d["id"])
                     continue
+
+                # The one-per-bike slot the part takes (None: it stacks), the
+                # rule the sim routes and the optimizer apply
+                # (roi.exclusive_slot), so a picker can replace a part in the
+                # same slot instead of keeping two.
+                d["slot"] = exclusive_slot(d)
 
                 if not with_rules:
                     d.pop("fitment_rules", None)

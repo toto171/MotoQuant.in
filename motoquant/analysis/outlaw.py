@@ -77,6 +77,28 @@ def _best_drag_tire(tire_repo, bike_model_id: int) -> dict[str, Any] | None:
     return best
 
 
+def drag_tire_mu(
+    tire_repo, bike_model_id: int | None, current_mu: float, tyre: dict
+) -> float:
+    """Grip with ``tyre`` (a fitment row) on the rear instead of the OEM tyre.
+
+    The swap rule of every tyre path (``tire_repo.swapped_rear_mu``): grip
+    scales by the ratio of the drag tyre's table grip to the bike's OEM rear
+    tyre's, so a drag tyre's gain does not depend on which scale the bike's
+    stock grip figure is on.
+    """
+    from ..database.tire_repo import swapped_rear_mu
+
+    oem_mu = None
+    getter = getattr(tire_repo, "oem_rear_mu", None)
+    if getter is not None:
+        try:
+            oem_mu = getter(bike_model_id)
+        except Exception:  # noqa: BLE001 — fall back to the table value
+            logger.debug("OEM rear tyre lookup failed", exc_info=True)
+    return swapped_rear_mu(current_mu, float(tyre["mu_peak"]), oem_mu)
+
+
 def optimize_outlaw(
     base_config,
     parts_repo,
@@ -132,7 +154,7 @@ def optimize_outlaw(
         best = _best_drag_tire(tire_repo, bike_model_id)
         if best is not None:
             stock_mu = float(config.tires.mu_peak)
-            new_mu = float(best["mu_peak"])
+            new_mu = drag_tire_mu(tire_repo, bike_model_id, stock_mu, best)
             price = float(best.get("price_inr") or 0.0)
             if new_mu > stock_mu and budget_limited and price > resolved_budget:
                 tire_stage = {
