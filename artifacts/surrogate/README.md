@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.44, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_44.npz` | v2.44 training dataset (9,084 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.45, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_45.npz` | v2.45 training dataset (9,084 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,25 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.45 (December 15, 2026)
+
+Regen trigger: catalog bore, stroke and cylinders that did not make the
+displacement (reports/platform_errors_2026_12.md section 11). The Himalayan
+450 takes Royal Enfield's 39.5 hp at 8,000 rpm and 40 Nm at 5,500 rpm, the
+Diavel V4 Ducati's 123.5 kW (165.7 hp), the Superveloce 1000 Serie Oro four
+cylinders, 153.0 kW and 116.5 Nm at 11,000 rpm, the Yezdi 250 Classic one
+cylinder, 13 hp and 20 Nm, the Speed T4 Triumph India's 398.15 cc, 31 PS and
+36 Nm, the SP 160 162.71 cc; the Bear 650 and CB200X take same-body drag
+figures. The pinned references do not move. Same recipe as v2.44: 539 bikes
+→ 9,084 tasks, 9,084 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.44 | v2.45 |
+|---|---|---|
+| Holdout MAE | 50.0 ms (n=1,355) | 49.2 ms (n=1,355) |
+| Holdout RMSE | 77.2 ms | 72.1 ms |
+| Holdout R² | 0.9994 | 0.9995 |
+| Trap MAE | 0.82 km/h | 0.77 km/h |
 
 ## v2.44 (December 15, 2026)
 

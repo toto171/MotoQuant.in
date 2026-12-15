@@ -39,12 +39,12 @@
     },
     "Diavel V4 (2023-2026)|2023": {
       "cluster": "cruiser",
-      "eighth_s": 7.007967,
-      "et_s": 10.727002,
+      "eighth_s": 7.014214,
+      "et_s": 10.744618,
       "finished": true,
-      "sixty_ft_s": 1.745919,
-      "trap_kmh": 213.1154,
-      "trap_ms": 59.198712
+      "sixty_ft_s": 1.745921,
+      "trap_kmh": 212.4076,
+      "trap_ms": 59.00211
     },
     "Dominar 250 (2020-2024)|2020": {
       "cluster": "entry_200",
@@ -431,12 +431,12 @@
       "trap_ms": 35.140765
     },
     "250 Classic (1978-1996)|1978": {
-      "eighth_s": 12.165976,
-      "et_s": 21.153755,
+      "eighth_s": 13.561741,
+      "et_s": 22.758909,
       "finished": true,
-      "sixty_ft_s": 2.400135,
-      "trap_kmh": 81.4401,
-      "trap_ms": 22.622246
+      "sixty_ft_s": 2.668123,
+      "trap_kmh": 78.9491,
+      "trap_ms": 21.930293
     },
     "250 SX (2020-2024)|2020": {
       "eighth_s": 8.265179,
@@ -863,12 +863,12 @@
       "trap_ms": 60.047697
     },
     "Bear 650 (2024-2025)|2024": {
-      "eighth_s": 8.944928,
-      "et_s": 14.286954,
+      "eighth_s": 8.957816,
+      "et_s": 14.328272,
       "finished": true,
-      "sixty_ft_s": 1.989666,
-      "trap_kmh": 146.0386,
-      "trap_ms": 40.56627
+      "sixty_ft_s": 1.989937,
+      "trap_kmh": 145.0065,
+      "trap_ms": 40.279571
     },
     "Bonneville Bobber (2017-2024)|2017": {
       "eighth_s": 8.159848,
@@ -1007,12 +1007,12 @@
       "trap_ms": 30.333814
     },
     "CB200X (2022-2026)|2022": {
-      "eighth_s": 11.47176,
-      "et_s": 18.351782,
+      "eighth_s": 11.539121,
+      "et_s": 18.565771,
       "finished": true,
-      "sixty_ft_s": 2.487592,
-      "trap_kmh": 113.3497,
-      "trap_ms": 31.486037
+      "sixty_ft_s": 2.488958,
+      "trap_kmh": 110.2318,
+      "trap_ms": 30.619943
     },
     "CB300F (2022-2025)|2022": {
       "eighth_s": 10.326243,
@@ -1439,12 +1439,12 @@
       "trap_ms": 58.176951
     },
     "Diavel V4 (2023-2026)|2023": {
-      "eighth_s": 7.007967,
-      "et_s": 10.727002,
+      "eighth_s": 7.014214,
+      "et_s": 10.744618,
       "finished": true,
-      "sixty_ft_s": 1.745919,
-      "trap_kmh": 213.1154,
-      "trap_ms": 59.198712
+      "sixty_ft_s": 1.745921,
+      "trap_kmh": 212.4076,
+      "trap_ms": 59.00211
     },
     "Dominar 250 (2020-2024)|2020": {
       "eighth_s": 10.535074,
@@ -2087,12 +2087,12 @@
       "trap_ms": 32.106128
     },
     "Himalayan 450 (2024)|2024": {
-      "eighth_s": 9.374592,
-      "et_s": 15.04133,
+      "eighth_s": 9.420158,
+      "et_s": 15.118089,
       "finished": true,
-      "sixty_ft_s": 2.037664,
-      "trap_kmh": 137.0736,
-      "trap_ms": 38.075987
+      "sixty_ft_s": 2.044307,
+      "trap_kmh": 136.4419,
+      "trap_ms": 37.900541
     },
     "Hornet 2.0 (2020-2026)|2020": {
       "eighth_s": 12.01147,
@@ -3367,12 +3367,12 @@
       "trap_ms": 27.297789
     },
     "SP 160 (2024-2025)|2024": {
-      "eighth_s": 11.908757,
-      "et_s": 19.030693,
+      "eighth_s": 11.914476,
+      "et_s": 19.038487,
       "finished": true,
-      "sixty_ft_s": 2.534511,
-      "trap_kmh": 109.9899,
-      "trap_ms": 30.552762
+      "sixty_ft_s": 2.535269,
+      "trap_kmh": 109.964,
+      "trap_ms": 30.545559
     },
     "SP160 (2023-2026)|2023": {
       "eighth_s": 12.22965,
@@ -3551,12 +3551,12 @@
       "trap_ms": 39.299151
     },
     "Speed T4 (2024-2026)|2024": {
-      "eighth_s": 10.012713,
-      "et_s": 16.079873,
+      "eighth_s": 9.926216,
+      "et_s": 15.962208,
       "finished": true,
-      "sixty_ft_s": 2.110968,
-      "trap_kmh": 128.2884,
-      "trap_ms": 35.635668
+      "sixty_ft_s": 2.065289,
+      "trap_kmh": 128.9983,
+      "trap_ms": 35.832858
     },
     "Speed Triple 1050 (2005-2010)|2005": {
       "eighth_s": 7.189576,
@@ -3727,12 +3727,12 @@
       "trap_ms": 49.520205
     },
     "Superveloce 1000 Serie Oro (2025)|2025": {
-      "eighth_s": 6.749041,
-      "et_s": 10.117572,
+      "eighth_s": 6.763838,
+      "et_s": 10.144027,
       "finished": true,
-      "sixty_ft_s": 1.78075,
-      "trap_kmh": 237.9947,
-      "trap_ms": 66.109645
+      "sixty_ft_s": 1.780746,
+      "trap_kmh": 237.1425,
+      "trap_ms": 65.872905
     },
     "Supra GTR 150 (Indonesia) (2018-2024)|2018": {
       "eighth_s": 11.43586,

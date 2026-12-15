@@ -28,10 +28,11 @@ wheel-dyno power change re-pins them again.
 - Still listed: Xtreme 160R and Yezdi bore/stroke (unpublished), Scram 450
   (a 2027 model, to be removed) and eight entries 1-2 % off with no reads
   yet.
-- Same 287 tests: 0.2301 s -> 0.2304 s. The Himalayan 450 (+0.359 ->
+- Same 288 tests: 0.2262 s -> 0.2266 s. The Himalayan 450 (+0.359 ->
   +0.429 s) and Diavel V4 (+0.293 -> +0.312 s) were already slow and get
   slower on their makers' figures. `reports/platform_errors_2026_12.md`
   section 11.
+
 ### Fixed — the Raider R150 Fi's gearbox, and the CBR250RR split by model year (2026-12-15)
 - The Suzuki Raider R150 Fi carried a 600-class supersport cassette with a
   1.9 primary and the carburetted Raider's 43T sprocket. It now runs on the

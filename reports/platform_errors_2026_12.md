@@ -625,8 +625,9 @@ and the benchmark reviewer's holds do not change. Two scored bikes move:
   midrange.
 - Diavel V4: MCN's quarter mile, +0.293 -> +0.312 s.
 
-Headline 0.2301 -> 0.2304 s over the same 287 runs (bias -0.0180 ->
--0.0177). single-300-500 0.3561 -> 0.3600, cruiser-700-1300 0.2903 ->
+Headline 0.2262 -> 0.2266 s over the same 288 runs (bias -0.0219 ->
+-0.0215), measured on top of the Raider R150 and CBR250RR gearbox change
+(PR 254). single-300-500 0.3561 -> 0.3600, cruiser-700-1300 0.2903 ->
 0.2928. Both bikes were already slow in the simulation, and the corrected
 figures make them slower; nothing was tuned to win it back.
 
