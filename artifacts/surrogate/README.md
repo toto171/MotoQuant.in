@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.52, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_52.npz` | v2.52 training dataset (9,058 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.53, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_53.npz` | v2.53 training dataset (9,058 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,23 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.53 (December 15, 2026)
+
+Regen trigger: Yamaha's 890 cc triple revs to the red zone its owner's
+manual prints, in `motoquant/scraper/sourced_rev_limits.py` (MT-09 2021,
+XSR900 2022 and Tracer 9 GT 2021 at 10,600 rpm, XSR900 GP 2024 at 10,500;
+the importer had derived 11,000; reports/rev_limits_2026_12.md). No other
+bike moves; the pinned references do not move. Same recipe as v2.52: 537
+bikes → 9,058 tasks, 9,058 valid rows; hidden 128,64, 600 epochs, 3
+restarts.
+
+| Metric (ET) | v2.52 | v2.53 |
+|---|---|---|
+| Holdout MAE | 49.6 ms (n=1,351) | 52.9 ms (n=1,351) |
+| Holdout RMSE | 76.4 ms | 88.9 ms |
+| Holdout R² | 0.9994 | 0.9992 |
+| Trap MAE | 0.85 km/h | 0.87 km/h |
 
 ## v2.52 (December 15, 2026)
 

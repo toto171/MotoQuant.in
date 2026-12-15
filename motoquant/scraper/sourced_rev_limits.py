@@ -163,6 +163,48 @@ SOURCED_REV_LIMITS: list[dict] = [
         "quote": "It's a semi-dry sump design with a 9,000-rpm redline.",
         "evidence": "magazine",
     },
+    # Yamaha's 890 cc CP3 triple (Dec 2026, reports/rev_limits_2026_12.md,
+    # "Yamaha's 890 cc triple"). The class factor 1.10 put every 890 at
+    # 11,000 rpm; each owner's manual starts the red zone at 10,600 (2021-23
+    # bikes) or 10,500 (the 2024 engine), 1.05-1.06 x the rated 10,000.
+    {
+        "bikes": [("Yamaha", "MT-09", 2021)],
+        "rpm": 10600,
+        "kind": "red_zone",
+        "source": "Yamaha MTN890 (MT-09) owner's manual, Yamaha Motor Europe, 1st edition August 2020 (B7N-28199-E0), Tachometer",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PB7N28199E0E.PDF",
+        "quote": "Red zone: 10600 r/min and above",
+        "evidence": "oem_document",
+        "note": "The manual covers the MTN890 only, not the MT-09 SP (see HELD).",
+    },
+    {
+        "bikes": [("Yamaha", "XSR900", 2022)],
+        "rpm": 10600,
+        "kind": "red_zone",
+        "source": "Yamaha MTM890N (XSR900) owner's manual, 1st edition December 2021 (BEA-28199-20), Australian edition, Tachometer",
+        "url": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BEA-28199-20.pdf",
+        "quote": "Red zone: 10600 r/min and above",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Yamaha", "Tracer 9 GT", 2021)],
+        "rpm": 10600,
+        "kind": "red_zone",
+        "source": "Yamaha MTT890D (Tracer 9 GT) Bedienungsanleitung, Yamaha Motor Europe, 1. Auflage November 2020, Drehzahlmesser",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PBAP28199G0G_1.PDF",
+        "quote": "Roter Bereich: 10600 U/min und darüber",
+        "evidence": "oem_document",
+        "note": "Read on the 2021 bike, the catalog entry's first year. The Tracer 9 GT+ manual of January 2023 (MTT890D-K) prints 10,500 (see HELD), so later years may carry the 2024 figure.",
+    },
+    {
+        "bikes": [("Yamaha", "XSR900 GP", 2024)],
+        "rpm": 10500,
+        "kind": "red_zone",
+        "source": "Yamaha MTM890D (XSR900 GP) owner's manual, Yamaha Motor Europe, 1st edition December 2023 (BMG-28199-E0), Tachometer",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PBMG28199E0E_1.pdf",
+        "quote": "Red zone: 10500 r/min and above",
+        "evidence": "oem_document",
+    },
     # Indonesian and Indian 150 cc singles (commuter diagnosis, Dec 2026,
     # reports/commuter_bias_2026_12.md). The class factor 1.30 gave these
     # engines 11,050-11,700 rpm; the limiters measured on a chassis dyno sit
@@ -345,6 +387,21 @@ HELD: list[dict] = [
         "bike": ("Yamaha", "VMAX 1200 (1985-2007)", 1985),
         "found": "2002 US owner's manual, red zone 8,500 r/min (manualowl, 2002-VMAX page 24)",
         "why": "Below the catalog's rated peak-power rpm (9,000): the manual and the catalog rating disagree, so neither is changed.",
+    },
+    {
+        "bike": ("Yamaha", "MT-09 SP", 2021),
+        "found": "Its own US owner's manual (MT09SPM/MT09SPMC, 1st edition October 2020) is on manuals.online, but the page carrying the tachometer did not load; manualshive's copy is behind bot protection",
+        "why": "The MT-09 manual that prints 10,600 covers the MTN890 only, and an entry is not carried to a sibling model without its own document.",
+    },
+    {
+        "bike": ("Yamaha", "MT-09 Y-AMT (2024-2026)", 2024),
+        "found": "2024 MT-09 owner's manual, MTN890R, 1st edition December 2023 (BME-28199-20, yamahacity.com.au): 'Red zone: 10500 r/min and above'; Common Tread's 2024 MT-09 first ride: 'its 10,500-rpm redline'",
+        "why": "Both are the manual-gearbox MT-09; the Y-AMT's own manual was not found.",
+    },
+    {
+        "bike": ("Yamaha", "YZF-R9", 2025),
+        "found": "No owner's manual readable from this environment (the copies found are on manualslib, which refuses direct requests)",
+        "why": "No document for this bike.",
     },
     {
         "bike": ("Honda", "CB150R StreetFire (Indonesia)", 2017),
