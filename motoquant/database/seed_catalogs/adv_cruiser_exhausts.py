@@ -30,7 +30,11 @@ to prevent cross-brand/cross-segment leaks. No chain_pitch constraints (not need
 for ADV/cruiser exhausts; all these bikes are chain-drive except HD/Indian belt-drive,
 which is handled by manufacturer-level rules).
 
-Parts count: 27 exhausts (slip-on + full-system variants per bike/brand pairing).
+Parts count: written as 32 rows; 22 since the December 2026 mod audit removed
+ten that name a product their maker does not sell (section 29; listed in
+seed_catalogs/phantom_parts.py). The V-Strom 650, Versys 1000, F850GS, VMAX
+1700, Rocket 3, FTR 1200 (2-into-1), Scout (Cobra) and Benelli 502C rows are
+gone; their bikes keep the other makers' rows above and in the main catalog.
 Price range: ₹18,000–₹2,50,000 depending on brand/material tier.
 """
 
@@ -51,36 +55,9 @@ def seed_adv_cruiser_exhausts(db) -> int:
     # Suzuki V-Strom 650 (DL650) — 645cc I2
     parts.extend(
         [
-            {
-                "category": "exhaust",
-                "brand": "SC-Project",
-                "model_name": "SC-Project CR-M Full System V-Strom 650",
-                "part_number": "SCP-CRM-VS650-FS",
-                "specs": {
-                    "type": "full_system",
-                    "material": "carbon_fiber",
-                    "weight_kg": 3.8,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 6.5,
-                    "engine.peak_torque_nm": 4.2,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 640,
-                        "displacement_max_cc": 650,
-                        "categories": ["adventure", "touring"],
-                    },
-                    "description": "SC-Project carbon full system for Suzuki V-Strom 650 I2 twin",
-                },
-                "price_inr": 185000,
-                "availability": "import_only",
-                "retailer": "SC-Project Europe",
-                "delivery_days": 45,
-            },
+            # SCP-CRM-VS650-FS removed 2026-12-15 (mod audit section 29):
+            # SC-Project sells no exhaust for the V-Strom 650 (and no CR-M line).
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "exhaust",
                 "brand": "Arrow",
@@ -183,72 +160,18 @@ def seed_adv_cruiser_exhausts(db) -> int:
     # Kawasaki Versys 1000 (1043cc I4)
     parts.extend(
         [
-            {
-                "category": "exhaust",
-                "brand": "SC-Project",
-                "model_name": "SC-Project CR-T Full System Versys 1000",
-                "part_number": "SCP-CRT-VER1K-FS",
-                "specs": {
-                    "type": "full_system",
-                    "material": "titanium",
-                    "weight_kg": 4.2,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 8.0,
-                    "engine.peak_torque_nm": 5.2,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Kawasaki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1040,
-                        "displacement_max_cc": 1050,
-                        "categories": ["adventure", "touring"],
-                    },
-                    "description": "SC-Project titanium full system for Kawasaki Versys 1000 I4 ADV",
-                },
-                "price_inr": 195000,
-                "availability": "import_only",
-                "retailer": "SC-Project Europe",
-                "delivery_days": 50,
-            },
+            # SCP-CRT-VER1K-FS removed 2026-12-15 (mod audit section 29):
+            # SC-Project sells no exhaust for the Versys 1000.
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
     # BMW F850GS (853cc I2 parallel twin)
     parts.extend(
         [
-            {
-                "category": "exhaust",
-                "brand": "SC-Project",
-                "model_name": "SC-Project CR-M Full System F850GS",
-                "part_number": "SCP-CRM-F850GS-FS",
-                "specs": {
-                    "type": "full_system",
-                    "material": "carbon",
-                    "weight_kg": 3.7,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 6.8,
-                    "engine.peak_torque_nm": 4.5,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["BMW"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 850,
-                        "displacement_max_cc": 860,
-                        "categories": ["adventure"],
-                    },
-                    "description": "SC-Project carbon full system for BMW F850GS I2 ADV",
-                },
-                "price_inr": 180000,
-                "availability": "import_only",
-                "retailer": "SC-Project Europe",
-                "delivery_days": 45,
-            },
+            # SCP-CRM-F850GS-FS removed 2026-12-15 (mod audit section 29):
+            # SC-Project sells no exhaust for the F 850 GS (and no CR-M line).
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
@@ -747,32 +670,9 @@ def seed_adv_cruiser_exhausts(db) -> int:
                 "retailer": "S&S Cycle USA",
                 "delivery_days": 50,
             },
-            {
-                "category": "exhaust",
-                "brand": "Cobra USA",
-                "model_name": "Cobra Speedster Slip-On Scout",
-                "part_number": "COBRA-SCOUT-SLIP",
-                "specs": {"type": "slip_on", "material": "steel", "weight_kg": 3.2},
-                "param_deltas": {
-                    "engine.peak_power_hp": 3.5,
-                    "engine.peak_torque_nm": 2.8,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Indian"],
-                        "engine_configs": ["V2"],
-                        "displacement_min_cc": 1130,
-                        "displacement_max_cc": 1140,
-                        "categories": ["cruiser"],
-                    },
-                    "description": "Cobra Speedster slip-on for Indian Scout V-twin",
-                },
-                "price_inr": 48000,
-                "availability": "order",
-                "retailer": "Cobra USA",
-                "delivery_days": 35,
-            },
+            # COBRA-SCOUT-SLIP removed 2026-12-15 (mod audit section 29):
+            # Cobra lists no exhaust for the Indian Scout.
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
@@ -805,32 +705,9 @@ def seed_adv_cruiser_exhausts(db) -> int:
                 "retailer": "S&S Cycle USA",
                 "delivery_days": 45,
             },
-            {
-                "category": "exhaust",
-                "brand": "Vance & Hines",
-                "model_name": "Vance & Hines 2-into-1 FTR 1200",
-                "part_number": "VH-FTR1200-2IN1",
-                "specs": {"type": "full_system", "material": "steel", "weight_kg": 6.5},
-                "param_deltas": {
-                    "engine.peak_power_hp": 5.8,
-                    "engine.peak_torque_nm": 4.5,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Indian"],
-                        "engine_configs": ["V2"],
-                        "displacement_min_cc": 1190,
-                        "displacement_max_cc": 1220,
-                        "categories": ["cruiser", "muscle", "naked", "sport"],
-                    },
-                    "description": "Vance & Hines 2-into-1 full system for Indian FTR 1200 S V-twin",
-                },
-                "price_inr": 95000,
-                "availability": "order",
-                "retailer": "Vance & Hines India",
-                "delivery_days": 40,
-            },
+            # VH-FTR1200-2IN1 removed 2026-12-15 (mod audit section 29):
+            # Vance & Hines lists no FTR 1200 exhaust.
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
@@ -899,127 +776,24 @@ def seed_adv_cruiser_exhausts(db) -> int:
     # Yamaha VMAX 1700 (1679cc I4 muscle bike)
     parts.extend(
         [
-            {
-                "category": "exhaust",
-                "brand": "Two Brothers Racing",
-                "model_name": "Two Brothers M-1 Full System VMAX 1700",
-                "part_number": "TBR-VMAX1700-M1FS",
-                "specs": {
-                    "type": "full_system",
-                    "material": "aluminum",
-                    "weight_kg": 5.8,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 7.5,
-                    "engine.peak_torque_nm": 5.2,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        # No categories: the DB stores the VMAX as 'naked', so a
-                        # ['cruiser'] filter matched nothing. Dropped per
-                        # patch_2026_06_11 D; the Yamaha/I4/1670-1690 window pins it.
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1670,
-                        "displacement_max_cc": 1690,
-                    },
-                    "description": "Two Brothers M-1 full system for Yamaha VMAX 1700 I4 muscle cruiser",
-                },
-                "price_inr": 128000,
-                "availability": "import_only",
-                "retailer": "Two Brothers USA",
-                "delivery_days": 45,
-            },
-            {
-                "category": "exhaust",
-                "brand": "LCE Racing",
-                "model_name": "LCE Drag Exhaust VMAX 1700",
-                "part_number": "LCE-VMAX1700-DRAG",
-                "specs": {"type": "full_system", "material": "steel", "weight_kg": 6.2},
-                "param_deltas": {
-                    "engine.peak_power_hp": 6.8,
-                    "engine.peak_torque_nm": 4.8,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        # No categories: DB stores the VMAX as 'naked'
-                        # (patch_2026_06_11 D); Yamaha/I4/1670-1690 pins it.
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1670,
-                        "displacement_max_cc": 1690,
-                    },
-                    "description": "LCE Racing drag exhaust for Yamaha VMAX 1700 muscle muscle-bike",
-                },
-                "price_inr": 105000,
-                "availability": "import_only",
-                "retailer": "LCE Racing",
-                "delivery_days": 50,
-            },
+            # TBR-VMAX1700-M1FS removed 2026-12-15 (mod audit section 29):
+            # no Two Brothers system listed for the VMAX 1700.
+            # Listed in seed_catalogs/phantom_parts.py.
+            # LCE-VMAX1700-DRAG removed 2026-12-15 (mod audit section 29):
+            # no 'LCE Racing' maker or VMAX 1700 drag exhaust found.
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
     # Triumph Rocket 3 R (2458cc I3 triple muscle-bike)
     parts.extend(
         [
-            {
-                "category": "exhaust",
-                "brand": "Agency Power",
-                "model_name": "Agency Power Full System Rocket 3",
-                "part_number": "AP-ROCKET3-FS",
-                "specs": {
-                    "type": "full_system",
-                    "material": "titanium",
-                    "weight_kg": 5.5,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 12.0,
-                    "engine.peak_torque_nm": 10.5,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Triumph"],
-                        "engine_configs": ["I3"],
-                        "displacement_min_cc": 2450,
-                        "displacement_max_cc": 2470,
-                        "categories": ["cruiser"],
-                    },
-                    "description": "Agency Power titanium full system for Triumph Rocket 3 R triple muscle-bike",
-                },
-                "price_inr": 250000,
-                "availability": "import_only",
-                "retailer": "Agency Power USA",
-                "delivery_days": 55,
-            },
-            {
-                "category": "exhaust",
-                "brand": "Toce Performance",
-                "model_name": "Toce Performance Slip-On Rocket 3",
-                "part_number": "TOCE-ROCKET3-SLIP",
-                "specs": {"type": "slip_on", "material": "titanium", "weight_kg": 2.8},
-                "param_deltas": {
-                    "engine.peak_power_hp": 6.5,
-                    "engine.peak_torque_nm": 5.0,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Triumph"],
-                        "engine_configs": ["I3"],
-                        "displacement_min_cc": 2450,
-                        "displacement_max_cc": 2470,
-                        "categories": ["cruiser"],
-                    },
-                    "description": "Toce Performance titanium slip-on for Triumph Rocket 3 R muscle triple",
-                },
-                "price_inr": 165000,
-                "availability": "import_only",
-                "retailer": "Toce Performance USA",
-                "delivery_days": 50,
-            },
+            # AP-ROCKET3-FS removed 2026-12-15 (mod audit section 29):
+            # Agency Power makes car and UTV exhausts, nothing for the Rocket 3.
+            # Listed in seed_catalogs/phantom_parts.py.
+            # TOCE-ROCKET3-SLIP removed 2026-12-15 (mod audit section 29):
+            # Toce lists no Rocket 3 exhaust.
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
@@ -1062,32 +836,9 @@ def seed_adv_cruiser_exhausts(db) -> int:
     # Benelli 502C (500cc I2 cruiser twin)
     parts.extend(
         [
-            {
-                "category": "exhaust",
-                "brand": "FMF Racing",
-                "model_name": "FMF Powercore IV Benelli 502C",
-                "part_number": "FMF-502C-SLIP",
-                "specs": {"type": "slip_on", "material": "aluminum", "weight_kg": 1.5},
-                "param_deltas": {
-                    "engine.peak_power_hp": 2.2,
-                    "engine.peak_torque_nm": 1.5,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Benelli"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 495,
-                        "displacement_max_cc": 510,
-                        "categories": ["cruiser"],
-                    },
-                    "description": "FMF Powercore IV slip-on for Benelli 502C I2 cruiser twin",
-                },
-                "price_inr": 32000,
-                "availability": "order",
-                "retailer": "FMF Asia",
-                "delivery_days": 20,
-            },
+            # FMF-502C-SLIP removed 2026-12-15 (mod audit section 29):
+            # FMF makes off-road exhausts, nothing for the Benelli 502C.
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 

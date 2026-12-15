@@ -266,9 +266,12 @@ class TestShippedRows:
         [
             # 25, then 23: two Akrapovic rows with no real product removed
             # (section 27)
-            # 22 after section 28 removed the H'ness CB350 row
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 22),
-            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 30),
+            # 22 after section 28 removed the H'ness CB350 row; 21 after
+            # section 29 removed FMF's Benelli 502C slip-on
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 21),
+            # 28 since section 29 removed the Toce Rocket 3 and Cobra Scout
+            # slip-ons
+            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 28),
         ],
     )
     def test_every_class_row_carries_its_gain(
@@ -302,7 +305,8 @@ class TestShippedRows:
             and r["part_number"] not in SMALL_EXHAUSTS | LARGE_SLIP_ONS
             and r["part_number"] not in MAKER_DYNO
         ]
-        assert len(others) >= 50
+        # 44 since section 29 removed seven full systems from this group
+        assert len(others) >= 40
         for r in others:
             specs = json.loads(r["specifications"] or "{}")
             assert "exhaust dyno tests" not in specs.get("power_source", ""), r["id"]
@@ -321,8 +325,11 @@ class TestShippedRows:
         # 17 and 20); the R1 system joined the litre class once its FZ1 Fazer
         # fit went (section 19); the V-Strom 650 system carries its own
         # bike's table (section 20); 17 since the Tiger 1200 row was renamed
-        # to Akrapovic's slip-on and carries its table (section 28)
-        assert len(fixed) >= 14 and len(by_layout) == 17
+        # to Akrapovic's slip-on and carries its table (section 28); 13 since
+        # section 29 removed the V-Strom 650, Versys 1000, F 850 GS and
+        # Rocket 3 systems, and 11 fixed since it removed the two VMAX
+        # systems and V&H's FTR 1200 2-into-1
+        assert len(fixed) >= 11 and len(by_layout) == 13
         assert len(fixed) + len(by_layout) == len(fulls)
 
 

@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-and 28) found catalog rows that name a product its maker does not sell. Each was
+to 29) found catalog rows that name a product its maker does not sell. Each was
 looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -40,6 +40,56 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "only product on this platform is the Slip-On Line (SS) S-H3SO12-HBFGSS, "
         "listed for the Honda GB350S (2025-26) only, a bike not in the catalog "
         "(section 28)",
+    ),
+    # section 29: the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py)
+    "SCP-CRM-VS650-FS": (
+        "SC-Project 'CR-M' carbon full system, Suzuki V-Strom 650",
+        "SC-Project lists no exhaust for the V-Strom 650 (its Suzuki pages are "
+        "the V-Strom 800 DE / SE, 1000 and 1050) and has no CR-M line",
+    ),
+    "SCP-CRT-VER1K-FS": (
+        "SC-Project 'CR-T' titanium full system, Kawasaki Versys 1000",
+        "SC-Project's only Versys page is the 2007-2011 Versys 650 (Oval "
+        "silencer); its CR-T is a slip-on line",
+    ),
+    "SCP-CRM-F850GS-FS": (
+        "SC-Project 'CR-M' carbon full system, BMW F 850 GS",
+        "SC-Project lists the F 650 / 800 / 900 GS, not the F 850 GS, and has no "
+        "CR-M line",
+    ),
+    "LCE-VMAX1700-DRAG": (
+        "'LCE Racing' drag exhaust, Yamaha VMAX 1700",
+        "no LCE Racing maker and no such VMAX 1700 exhaust found (VMAX 1700 "
+        "exhausts: Hindle, Akrapovic, Voodoo)",
+    ),
+    "TBR-VMAX1700-M1FS": (
+        "Two Brothers 'M-1' full system, Yamaha VMAX 1700",
+        "no Two Brothers system listed for the VMAX 1700; its only V-Max full "
+        "system sheet gives 'Year: All' and a single right-side canister, "
+        "likely the 1985-2007 V-Max 1200",
+    ),
+    "AP-ROCKET3-FS": (
+        "Agency Power full system, Triumph Rocket 3 (2020 on)",
+        "Agency Power makes car and UTV exhausts; nothing for any motorcycle",
+    ),
+    "TOCE-ROCKET3-SLIP": (
+        "Toce slip-on, Triumph Rocket 3 (2020 on)",
+        "Toce's Triumph page lists only the Street Triple 765 and Daytona "
+        "675 / Moto2 765",
+    ),
+    "FMF-502C-SLIP": (
+        "FMF Powercore IV slip-on, Benelli 502C",
+        "FMF makes off-road exhausts; Benelli 502C exhausts come from MIVV and GPR",
+    ),
+    "VH-FTR1200-2IN1": (
+        "Vance & Hines 2-into-1 full system, Indian FTR 1200",
+        "no Vance & Hines FTR exhaust found (its Indian line is Scout "
+        "slip-ons); FTR full systems come from S&S, Akrapovic, Toce, Zard",
+    ),
+    "COBRA-SCOUT-SLIP": (
+        "Cobra 'Speedster' slip-on, Indian Scout",
+        "Cobra's own Scout (2015-22) page lists no exhaust, and its Speedsters "
+        "are Harley parts",
     ),
     "KN-RC2910-R1": (
         "K&N 'Power Kit RC-2910', Yamaha YZF-R1",

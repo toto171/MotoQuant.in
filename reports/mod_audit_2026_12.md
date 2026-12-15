@@ -43,7 +43,8 @@ Section 26 fits the MWR filter to the KTM 390s and Husqvarna 401s it is
 named for, which its displacement range had left out. Section 27 removes five
 rows that name a product no maker sells. Section 28 renames the Tiger 1200
 "full system" to the slip-on Akrapovič sells for that bike and removes a
-sixth row, the H'ness CB350 system.
+sixth row, the H'ness CB350 system. Section 29 searches the adventure and
+cruiser exhaust rows the same way and removes ten more.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1404,6 +1405,9 @@ that bike only, and the catalog codes the bike as a parallel twin (section
 16 keeps it out of the twin class for that reason). It now takes its own
 bike's table, ×1.069, in place of an unsourced +6.5 hp (+9.3 %). On the
 catalog bike it takes 0.207 s off the quarter mile, against 0.271 s before.
+Section 29 later removed this row: SC-Project sells no system for the
+V-Strom 650. The Akrapovič table stays in `full_systems.py` and the
+evidence file for a real V-Strom 650 system.
 
 **Ducati.** Ducati Performance sells complete systems made by Akrapovič and
 Termignoni, and Termignoni sells its own. Their pages print the gain at
@@ -1986,3 +1990,75 @@ Re-pinned:
 - `tests/test_maker_dyno_exhausts.py`: the one Akrapovič row with no table is
   the KTM 390 slip-on.
 - The catalog floor is 540 parts.
+
+## 29. Removed: ten adventure and cruiser exhaust rows with no real product
+
+Sections 27 and 28 found phantom rows among parts that had been flagged.
+This section searches every row of `seed_catalogs/adv_cruiser_exhausts.py`,
+32 exhausts for adventure bikes, cruisers and big nakeds. The six Akrapovič
+rows there carry tables already read (sections 4 and 28). The other 26 were
+searched by this audit over the maker's and retailers' listings, and again
+by fresh readers given only the maker, the product and the bike
+(`scripts/mod_evidence_2026_12.json`, "phantom_parts" for the removed rows,
+"adv_cruiser_sweep" for the rest).
+
+Ten rows name a product that neither search found from the named maker for
+the named bike. They are removed under the same rule as section 27: a
+tombstone comment in the seed source, the part number in
+`seed_catalogs/phantom_parts.py`, and
+`scripts/patch_2026_12_15_remove_phantom_parts.py` deletes them and their
+price records from the database. To restore one, put its seed entry back
+from git history and drop it from `REMOVED_PARTS`.
+
+| Row | Claimed | What the searches found | Gain it gave |
+|---|---|---|---|
+| SCP-CRM-VS650-FS | SC-Project "CR-M" carbon full system, V-Strom 650 | SC-Project's Suzuki pages list the V-Strom 800, 1000 and 1050, no 650; SC-Project has no CR-M line | 0.207 s (Akrapovič's V-Strom 650 table, section 20) |
+| SCP-CRT-VER1K-FS | SC-Project CR-T titanium full system, Versys 1000 | SC-Project's CR-T items are for the Z900, Z1000, Z1100, Ninja 1100 SX and ZX-10R; its one Versys item is a 2007-11 Versys 650 silencer | 0.155 s on both Versys 1000s (inline-four class) |
+| SCP-CRM-F850GS-FS | SC-Project "CR-M" carbon full system, F 850 GS | SC-Project's BMW page lists the F 650, F 800 and F 900 GS, no F 850 GS or F 750 GS | 0.089 s (twin and triple class) |
+| LCE-VMAX1700-DRAG | "LCE Racing" drag exhaust, VMAX 1700 | no maker called LCE Racing; VMAX 1700 exhausts are Hindle, Akrapovič and Voodoo | 0.068 s (+6.8 hp, unsourced) |
+| TBR-VMAX1700-M1FS | Two Brothers M-1 full system, VMAX 1700 | Two Brothers' only V-Max item is an instruction sheet for an "all years" system with one right-side canister, likely the V-Max 1200; its site search finds no VMAX | 0.075 s (+7.5 hp, unsourced) |
+| AP-ROCKET3-FS | Agency Power full system, Rocket 3 (2020 on) | Agency Power sells car and UTV exhausts only | 0.074 s (twin and triple class) |
+| TOCE-ROCKET3-SLIP | Toce slip-on, Rocket 3 (2020 on) | Toce's Triumph page lists the Street Triple 765 and Daytona 675 / Moto2 765 only | 0.016 s (big slip-on class) |
+| FMF-502C-SLIP | FMF Powercore IV slip-on, Benelli 502C | FMF makes dirt bike and ATV exhausts; 502C slip-ons come from GPR and MIVV | 0.274 s (small-bike exhaust class) |
+| VH-FTR1200-2IN1 | Vance & Hines 2-into-1 full system, FTR 1200 | no Vance & Hines FTR product; FTR systems come from S&S (slip-on), Toce, Zard and others | 0.123 s (+5.8 hp, unsourced) |
+| COBRA-SCOUT-SLIP | Cobra "Speedster" slip-on, Scout | Cobra's Scout pages list bars, racks and backrests; its "Speedster" exhausts are Harley Softail parts | 0.033 s (big slip-on class) |
+
+The gain is the quarter-mile time the row took off each bike it fitted, on
+the database before this change. No stock time moves.
+
+The removals leave real exhausts for every one of these bikes except the
+Rocket 3 and the VMAX: the V-Strom 650 keeps Arrow's Race-Tech slip-on, the
+FTR 1200 S&S's Grand National slip-on, and the Scout S&S's Grand National
+system. The evidence file names the nearest real product for each removed
+row. The Akrapovič V-Strom 650 table of section 20 stays in
+`full_systems.VSTROM_650_TABLE` and the evidence file; with its row gone,
+`SAME_BIKE_FULL_SYSTEMS` is empty.
+
+Sixteen rows in that file are real. Ten name a real product under a
+different name, part number or type: SC-Project's Norden 901 and KTM 1290
+Super Adventure systems, Remus's R 1200 GS system, Agostini's V85 TT
+system, Rinehart's and S&S's Chief systems, Vance & Hines's and Two
+Brothers' Rebel 1100 rows, Two Brothers' Vulcan S row and LeoVince's
+Versys 650 row. Several are slip-ons the catalog calls full systems. Under
+the coordinator's rule they are renamed, not removed. That changes their
+type and so their class, and comes in a separate change. Six are right as
+they are: Arrow's V-Strom 650 slip-on, HP Corse's Tiger 900 and 1290 Super
+Adventure slip-ons, SC-Project's Africa Twin slip-on, and S&S's Scout system
+and FTR 1200 slip-on.
+
+Also fixed: `scripts/audit_headline_stats.py --fix` sets the parts count on
+the site and in the docs to the catalog's 530.
+
+Guard: `tests/test_phantom_parts.py` now covers sixteen rows, with the same
+checks as section 27 (gone from the shipped database and a fresh seed,
+searched twice, named in no class list or fitment rule).
+
+Re-pinned:
+- `tests/test_full_systems.py`: 9 inline-four and 4 twin and triple
+  full-system rows.
+- `tests/test_exhaust_class.py`: 21 small-bike exhaust rows, 28 big
+  slip-ons, at least 40 other exhausts, 13 full systems carrying a layout
+  factor and at least 11 carrying a fixed figure.
+- `tests/test_value_sources.py`: 497 rows write a value, 311 are marked
+  unsourced and 62 are marked for power.
+- The catalog floor is 530 parts.
