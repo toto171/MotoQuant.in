@@ -4380,5 +4380,69 @@
    "Fuel Moto University dyno charts are images: readable only with a browser.",
    "hotbike.com's WordPress search API (wp-json/wp/v2/posts?search=...) lists its install-and-dyno stories."
   ]
+ },
+ "filter_types": {
+  "_about": "Section 25. Whether an air filter row carries the drop-in filter class (x1.015, section 6) follows its specification type. Four rows were typed as products their makers do not sell. read_1: the auditor's WebFetch; read_2: a fresh reader given only the urls (sonnet). Both are WebFetch summaries of the page text.",
+  "sources": {
+   "bmc_fm529_04race": {
+    "url": "https://www.bmcairfilters.com/products/engine-filter/bike/panel/fm529-04race",
+    "read_1": "title 'BMC FM529/04RACE - Filtri Aria Sostitutivi Panel'; type 'Panel', breadcrumb Engine Filter > Panel; 'viene installato nell'airbox in sostituzione del filtro aria originale'; Suzuki Hayabusa 1300 / GSX R / Z, 2008 > 2020; no power figure",
+    "read_2": "FM529/04RACE, a panel filter; installed 'nell'airbox in sostituzione del filtro aria originale'; nothing about a cover, lid or snorkel; not a cone or pod; Home > Engine Filter > Panel; Hayabusa 1300 2008-2020; no power figure"
+   },
+   "bmc_fm527_04race": {
+    "url": "https://www.bmcairfilters.com/en/eng/race-bike-filters/fm527-04race/702/art",
+    "read_1": "title 'BMC FM527/04RACE - Engine Filter Panel'; Home > Engine Filter > Panel; 'It is installed in the vehicle's original airbox to replace the OEM air filter.'; Honda CBR 1000 RR / SP / SP Repsol Ed., 2008 > 2016; no power figure",
+    "read_2": "title 'BMC FM527/04RACE - Engine Filter Panel'; 'It is installed in the vehicle's original airbox to replace the OEM air filter.'; panel filter, no cover, lid, snorkel, cone or pod; CBR 1000 RR 2008-2016; no power figure"
+   },
+   "dna_stage2_motosport": {
+    "url": "https://www.motosport.com/dna-high-performance-stage-2-air-filter",
+    "read_1": "'This Stage 2 kit is designed to replace the stock air filter and the stock plastic air box intake cover'; 'eliminates the O.E.M. intake snorkel'; no power figure",
+    "read_2": "DNA High Performance Stage 2 Air Filter, part R-Y7N25-S2; 'designed to replace the stock air filter and the stock plastic air box intake cover'; 'eliminates the O.E.M. intake snorkel'; an intake kit; no power figure"
+   },
+   "dna_stage2_cyclegear": {
+    "url": "https://www.cyclegear.com/parts/dna-stage-2-air-filter-yamaha-mt-07-2025-2026",
+    "read_1": "'eliminating the restrictive OEM intake snorkel and replacing both the stock filter and airbox intake cover'; airflow 137.0 CFM against the OEM filter's 94.7 CFM (+44.67 %); no power figure",
+    "read_2": "'replacing both the stock filter and airbox intake cover'; 'Stage 2 intake system replaces OEM air filter and intake snorkel'; +44.67 % airflow (137.0 vs 94.7 CFM); 'Designed for race use only'; MT-07 / R7 2025-2026; no power figure"
+   }
+  },
+  "rows": {
+   "BMC-RACE": {
+    "type_was": "race_kit",
+    "type": "drop_in",
+    "source": "bmc_fm527_04race",
+    "before": "+2.2 hp / +1.2 Nm, unsourced",
+    "after": "x1.015 (drop-in class)",
+    "note": "generic BMC race filter for sport bikes from 300 cc; BMC's RACE line are panel elements (both RACE pages read)"
+   },
+   "BMC-RFD180-GSXR": {
+    "type_was": "race_cone",
+    "type": "drop_in",
+    "source": "bmc_fm529_04race",
+    "before": "x1.028, unsourced",
+    "after": "x1.015 (drop-in class)",
+    "note": "the row is BMC FM529/04RACE (section 22); renamed from 'Race Hi-Flow RFD-180', a 180 mm cone BMC does not sell for the Hayabusa"
+   },
+   "DNA-S2": {
+    "type_was": "drop_in",
+    "type": "airbox_kit",
+    "source": "dna_stage2_motosport",
+    "before": "x1.015 (drop-in class)",
+    "after": "x1.015 kept as a stand-in, marked unsourced",
+    "note": "a lid kit leaves the drop-in class; no isolated lid-kit test was found (section 6). Its catalog entry's flat +1.5 hp would be +6 % on a 24 hp single (0.39 s on the Scram 411), so the factor is kept, labelled"
+   },
+   "DNA-STAGE2-I4": {
+    "type_was": "cone",
+    "type": "airbox_kit",
+    "source": "dna_stage2_cyclegear",
+    "before": "x1.032, unsourced",
+    "after": "x1.032, unsourced (unchanged)",
+    "note": "renamed from 'Stage 2 Sport Cone Filter'"
+   }
+  },
+  "leads": [
+   "Sprint Filter P08 for the Panigale V4 (SPRINT-P08-PANI, typed race_cone, x1.03): code SF-PM160S; dealer pages do not say whether it is a panel; motostorm prints a bench test on a 1000 cc four without remapping, '2.5 HP more in the middle of the power curve' (not a peak).",
+   "MWR filter for the KTM 390 (MWR-PRO-KTM390, typed cone, x1.02): HHR's page calls MWR's Performance Filter 'a direct performance upgrade from your bikes standard filter' (likely a panel; not stated).",
+   "K&N RC-2910 'Power Kit' for the R1 (KN-RC2910-R1, typed race_kit, x1.025): K&N's RC part numbers are its universal clamp-on range (a pod; not read here); stays labelled."
+  ]
  }
 }

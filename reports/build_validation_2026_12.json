@@ -79,10 +79,10 @@
     "wheel_hp": 143.53
    },
    "sim_build": {
-    "et_s": 10.1773,
-    "trap_mph": 143.81,
+    "et_s": 10.175,
+    "trap_mph": 143.88,
     "sixty_ft_s": 1.7726,
-    "wheel_hp": 152.29
+    "wheel_hp": 152.48
    },
    "headline_stock": {
     "row": "Sport Rider 7/07, 1098 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
@@ -92,7 +92,7 @@
     "err_et_s": 0.0619,
     "err_trap_mph": -1.18
    },
-   "sim_wheel_gain_pct": 6.1,
+   "sim_wheel_gain_pct": 6.24,
    "passes": [
     {
      "et_s": 9.84,
@@ -106,8 +106,8 @@
    "build": {
     "et_s": 9.815,
     "trap_mph": 146.38,
-    "err_et_s": 0.3623,
-    "err_trap_mph": -2.57
+    "err_et_s": 0.36,
+    "err_trap_mph": -2.5
    },
    "sim_measured_bike": {
     "et_s": 10.1916,
@@ -123,9 +123,9 @@
    },
    "build_wheel_hp": {
     "sim_stock": 143.53,
-    "sim_build": 152.29,
+    "sim_build": 152.48,
     "measured_build": 149.97,
-    "err_pct": 1.55
+    "err_pct": 1.67
    }
   },
   {

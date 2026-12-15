@@ -154,7 +154,8 @@ class TestEvidence:
 class TestShippedRows:
     def test_every_drop_in_carries_the_measured_gain(self, conn):
         filters = _filters(conn)
-        assert len(filters) >= 19
+        # 19, then 20: BMC's two race filters in, DNA's Stage 2 kit out (section 25)
+        assert len(filters) >= 20
         for row in filters:
             p = _params(row)
             for key in ("param_overrides", "param_deltas"):
@@ -181,7 +182,7 @@ class TestShippedRows:
             for r in _rows(conn)
             if exclusive_slot(r) == "air_filter" and not is_drop_in_filter(r)
         ]
-        assert len(others) >= 15
+        assert len(others) >= 14
         for r in others:
             assert "power_source" not in json.loads(r["specifications"] or "{}"), r[
                 "id"

@@ -130,7 +130,8 @@ RESEED_CHAIN := reseed_configs_from_specs \
   patch_2026_12_15_named_fitment \
   patch_2026_12_15_engine_geometry \
   patch_2026_12_15_y15zr_rear_tyre \
-  patch_2026_12_15_chamber_bound
+  patch_2026_12_15_chamber_bound \
+  patch_2026_12_15_filter_types
 
 .PHONY: reseed
 reseed: ## Rebuild the catalog's bike configs from the specs, then run every data patch in order

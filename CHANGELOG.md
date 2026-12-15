@@ -10,6 +10,17 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — air filter rows typed as what their makers sell (2026-12-15)
+- BMC's RACE filters are panel elements for the stock airbox, so the BMC race
+  filter row (152 sport bikes) and the Hayabusa row (BMC FM529/04RACE) join
+  the measured drop-in filter class (x1.015). The race filter's largest gain
+  drops from 0.39 s to 0.09 s (Apache RR 310).
+- DNA's Stage 2 replaces the airbox intake cover and snorkel as well as the
+  filter: a lid kit, not a drop-in. The DNA Stage 2 row leaves the class and
+  keeps x1.015 as a stand-in, now marked unsourced; the "Sport Cone" row is
+  renamed as the kit it is. No stock time moves
+  (`reports/mod_audit_2026_12.md` section 25).
+
 ### Added — Harley-Davidson and Indian cruiser exhausts checked against published dyno tests (2026-12-15)
 - No test isolates an exhaust on the engines the catalog carries. Two Cycle
   World tests of slip-ons on stock fuel-injected Twin Cam tourers gain about

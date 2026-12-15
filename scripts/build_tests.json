@@ -127,7 +127,7 @@
    ],
    "catalog_build": [
     {"part_number": "TERM-TI-FS", "match": "stand-in", "for": "Termignoni kit exhaust with the kit's ECU map (catalog: Termignoni titanium full system, Ducati full-system class x1.046 with the map, report section 20)"},
-    {"part_number": "BMC-RACE", "match": "stand-in", "for": "Kit air filter (catalog: BMC race filter, +2.2 hp, unsourced)"},
+    {"part_number": "BMC-RACE", "match": "stand-in", "for": "Kit air filter (catalog: BMC race filter, a drop-in panel element: drop-in filter class x1.015, report section 25)"},
     {"part_number": "DJ-PCVI-S1", "match": "stand-in", "for": "Kit ECU chip (catalog has no Ducati kit ECU; a map device, class x1.038). The Termignoni system's figure already includes the kit's map, so the planner keeps the exhaust and skips this part (one engine map per bike).", "expected_skip": "slot_taken"}
    ],
    "not_modelled": [],

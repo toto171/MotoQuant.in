@@ -36,7 +36,9 @@ lists and checks the generic 1000 cc full systems on the supercharged H2s
 and the Ninja 1000s. Section 23 holds the two-stroke expansion chambers
 inside the largest chamber gain anyone has measured. Section 24 looks for
 dyno tests of the Harley-Davidson and Indian cruiser exhausts and changes no
-value.
+value. Section 25 types four air filter rows as what their makers sell, which
+moves BMC's race filters into the drop-in filter class and DNA's Stage 2 kit
+out of it.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1764,3 +1766,52 @@ Nothing here moves a time. Guard: `tests/test_cruiser_exhausts.py` (the
 evidence rows match the shipped catalog, the flat-delta rows stay marked
 unsourced, the tests used were read twice and the rest say why they are not
 used). Data: `scripts/mod_evidence_2026_12.json` ("cruiser_v_twin_exhausts").
+
+## 25. Air filter rows typed as what their makers sell
+
+Whether an air filter row carries the drop-in filter class of section 6
+(x1.015) follows its specification type: an element that sits in the stock
+airbox is a drop-in; pods, cones, airbox-lid kits and full intakes are a
+different change and keep labelled values. Four rows were typed as products
+their makers do not sell. Each maker page was read twice, the second time by
+a reader with only the url (`scripts/mod_evidence_2026_12.json`,
+"filter_types").
+
+| Row | Typed as | What the maker sells | Before | Now |
+|---|---|---|---|---|
+| BMC Race Air Filter (sport bikes from 300 cc, 152 bikes) | race kit | a RACE panel element: BMC files FM527/04RACE under Engine Filter > Panel, "installed in the vehicle's original airbox to replace the OEM air filter" | +2.2 hp, unsourced | x1.015, drop-in class |
+| BMC race filter, Hayabusa 2008-2012 (was "Race Hi-Flow RFD-180") | 180 mm cone | BMC FM529/04RACE (section 22), a panel filter for the original airbox | x1.028, unsourced | x1.015, drop-in class |
+| DNA Stage 2 Filter (400 cc and up, 356 bikes) | drop-in | a kit "designed to replace the stock air filter and the stock plastic air box intake cover" that "eliminates the O.E.M. intake snorkel" | x1.015 as a measured class | x1.015 kept as a stand-in, unsourced |
+| DNA Stage 2 Sport Cone Filter I4 600+ | foam cone | the same Stage 2 kit | x1.032, unsourced | unchanged; renamed Stage 2 Intake Kit |
+
+The drop-in class already covers race-grade elements: K&N's Race-Spec
+element on the GSX-R600 (x1.029) is one of its tests. A lid kit is not a
+drop-in, so the DNA Stage 2 row leaves the class. No lid-kit test was found,
+so it keeps the factor it carried, now marked unsourced. Its catalog entry's
+flat +1.5 hp would have been +6 % on a 24 hp single (0.39 s on the Scram
+411), which is the scaling the drop-in class removed. The old types are kept
+in `specifications["type_was"]`.
+
+**Effect.** The BMC race filter gave its smallest bikes the most:
+0.39 s on the Apache RR 310 (34 hp), 0.36 s on the G 310 RR and 0.35 s on
+the 302R. It now gives them 0.09 s. Across its 152 bikes the median gain
+goes from 0.034 s to 0.031 s; 66 of the largest bikes gain a little more
+(at most +0.007 s, on the H2s and the Hayabusa). On the 2008-2012 Hayabusa
+the BMC race filter now takes 0.025 s, not 0.047 s. The 1098S kit build of
+section 15 uses the BMC race filter as its kit filter: 152.5 hp at the
+wheel against the measured 149.97 (152.3 before). No stock time moves.
+
+**Leads.** Three more rows look mistyped, but no page says what they are:
+Sprint Filter's P08 for the Panigale V4 (typed a cone; a dealer prints
+"2.5 HP more in the middle of the power curve" on a 1000 cc four, not a
+peak), MWR's KTM 390 filter (typed a cone; "a direct performance upgrade
+from your bike's standard filter") and K&N's RC-2910 for the R1 (typed a race
+kit; K&N's RC numbers are its universal clamp-on range).
+
+Guard: `tests/test_filter_types.py` (the four rows and their types, the class
+following the type, the evidence read twice, the patch idempotent and fixing
+an unpatched copy, a fresh seed carrying the same rows). Re-pinned:
+`tests/test_value_sources.py` (322 rows marked, 70 for power) and
+`tests/test_drop_in_filters.py` (20 drop-in elements). Data:
+`motoquant/database/seed_catalogs/filter_types.py` and
+`scripts/patch_2026_12_15_filter_types.py` (last in the reseed chain).

@@ -9221,6 +9221,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.drop_in_filters import apply_drop_in_filter_gain
     from .seed_catalogs.euro_brand_exhausts import seed_euro_brand_exhausts
     from .seed_catalogs.exhaust_class import apply_exhaust_class_gain
+    from .seed_catalogs.filter_types import apply_filter_types
     from .seed_catalogs.full_systems import apply_full_system_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
@@ -9265,6 +9266,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # the fixed hp figures they were written with (seed_catalogs/map_devices.py;
     # scripts/patch_2026_12_15_map_devices.py for existing rows).
     apply_map_device_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Air filter rows typed as the product their maker sells: BMC's RACE
+    # filters are drop-in panels, DNA's Stage 2 is an airbox-lid kit
+    # (seed_catalogs/filter_types.py; scripts/patch_2026_12_15_filter_types.py
+    # for existing rows). Runs before the drop-in gain, which follows the type.
+    apply_filter_types(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Drop-in air filter elements likewise carry the median of published
     # back-to-back filter dyno tests (seed_catalogs/drop_in_filters.py;
     # scripts/patch_2026_12_15_drop_in_filters.py for existing rows).

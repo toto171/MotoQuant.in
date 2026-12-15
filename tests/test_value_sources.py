@@ -138,11 +138,14 @@ class TestShippedMarks:
         marked = [r for r in writing if _mark(r)]
         power = [r for r in marked if _HP in _mark(r)]
         assert len(writing) == 513
-        assert len(marked) == 323
+        # 322 since BMC's two race filters joined the drop-in class and DNA's
+        # Stage 2 lid kit left it (report section 25)
+        assert len(marked) == 322
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
-        # V-Strom 650 systems took measured gains (section 20)
-        assert len(power) == 71
+        # V-Strom 650 systems took measured gains (section 20); 70 since
+        # section 25 (two BMC race filters sourced, DNA's Stage 2 kit not)
+        assert len(power) == 70
 
     def test_class_gains_and_maker_tables_are_not_marked_for_power(self, conn):
         for row in _rows(conn):
@@ -222,7 +225,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 323
+            assert res["marks_changed"] == 322
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):
