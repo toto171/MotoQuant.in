@@ -52,10 +52,10 @@ own conditions:
 | Row | Current ET / trap | No boost | Honest |
 |---|---|---|---|
 | RD350, Cycle World 2/73 (14.30 s, 144.6 km/h) | -0.344 s / +11.5 | +0.069 / +7.5 | +0.420 / +3.1 |
-| RD400F, Cycle World 7/79 (14.18 s, 147.0) | -0.153 / +10.0 | +0.264 / +3.4 | +0.702 / -1.4 |
+| RD400F, Cycle World 7/79 (14.18 s, 147.0) | -0.116 / +7.7 | +0.355 / +2.5 | +0.815 / -0.3 |
 | RD500LC, Cycle via Hagerty (11.77 s, 188.3) | +0.478 / -6.3 | +0.478 / -6.3 | +0.848 / -13.0 |
 | RG500, Cycle 12/85 (11.37 s, 193) | -0.276 / +10.1 | -0.276 / +10.1 | -0.098 / +6.5 |
-| H2 750, period test (12.00 s, no trap) | -0.238 | -0.034 | +0.202 |
+| H2 750, period test (12.00 s, no trap) | -0.249 | -0.058 | +0.165 |
 | NS400R, period test (13.03 s, 164.2) | +0.221 / +8.4 | +0.497 / +2.4 | +0.814 / -5.8 |
 | NSR250R, estimate (13.40 s, 162; w 0.1) | +0.667 / -0.9 | +1.117 / -7.8 | +1.601 / -13.0 |
 
@@ -64,16 +64,20 @@ RG500 are rated over 80 hp, so the factor never reached them.
 
 | Version | ET weighted mean \|error\| | ET bias | Trap weighted mean \|error\| | Trap bias |
 |---|---|---|---|---|
-| current | 0.294 s | -0.036 s | 9.0 km/h | +6.5 km/h |
-| no boost | 0.289 s | +0.188 s | 6.0 km/h | +3.1 km/h |
-| honest | 0.539 s | +0.508 s | 6.2 km/h | -2.4 km/h |
+| current | 0.290 s | -0.031 s | 8.6 km/h | +6.1 km/h |
+| no boost | 0.308 s | +0.199 s | 5.8 km/h | +2.9 km/h |
+| honest | 0.552 s | +0.520 s | 5.9 km/h | -2.2 km/h |
 
-Removing the factor cuts the trap error by a third and leaves the time error
-slightly lower. The two rows that gain most in time (RD350, H2) are the ones
-it pushed furthest past their claims; the RD400 and NS400R lose time but
-their traps come within 3.5 km/h. The class goes from slightly quick to
+Removing the factor cuts the trap error by a third and costs 0.018 s on
+the class's time error. The rows split: the RD350 and H2 come within
+0.07 s, while the RD400 and NS400R go from quick to 0.36 and 0.50 s slow,
+but with their traps within 2.5 km/h instead of 7.7 and 8.4 km/h fast. With
+the factor those two rows matched their times only by running 5 mph faster
+than the bikes did through the trap. The class goes from slightly quick to
 slow on average, which is the signature of a curve with too little area,
-not too little peak (sections 3 and 4).
+not too little peak (sections 3 and 4). This is measured on top of the
+tyre-size fix (PR 260), which gave the RD400 and H2 their inch-size tyres;
+before it the class time error went from 0.294 to 0.289 s.
 
 The 1978 RD350 test is an independent check: nothing was fitted to it.
 Without the factor the stock bike's error goes from -0.63 s and +9.3 mph to
@@ -121,18 +125,19 @@ honest power the deficit builds through the first eighth after an equal
 
 With the boost gone, the curve's crank peak is the claim times 1.08, so
 wheel power is about the claim (RD350 39.2 hp). That is still above crank
-times drivetrain efficiency. Removing it as well (honest) costs 0.25 s on
-the class, and the rows do not agree on what would replace it:
+times drivetrain efficiency. Removing it as well (honest) costs another
+0.24 s on the class, and the rows do not agree on what would replace it:
 
 - **Piston-port twins (RD350, RD400).** Under honest power, widening the
   twin band recovers the time. Fitted on the RD350 (low side 0.40 instead
   of 0.30, baseline 0.35 instead of 0.25), the RD350 runs +0.05 s and the
-  held-out RD400 +0.25 s, but both traps run high (+4.6 and +1.4 km/h).
+  held-out RD400 +0.32 s, but both traps run high (+4.6 and +1.9 km/h).
 - **Drag on the same two bikes.** Both carry Cd 0.62 on 0.50 m², 0.31 m²,
   below the catalog's naked median of 0.384 m², though both are unfaired
-  1970s standards with an upright rider. At 0.384 m² without the boost their traps land at +2.9 and
-  -1.3 km/h and their times at +0.26 and +0.44 s slow: the remaining gap is
-  the narrow curve. Their drag is a lead, not a fix: no test prints it.
+  1970s standards with an upright rider. At 0.384 m² without the boost
+  their traps land at +2.9 and +0.1 km/h and their times at +0.26 and
+  +0.55 s slow: the remaining gap is the narrow curve. Their drag is a lead,
+  not a fix: no test prints it.
 - **Powervalve bikes.** The rows pull in opposite directions. The RD500LC
   wants a much wider band with more over-rev (its honest trap is 13 km/h
   low), the NS400R a narrower one (a wider band makes it 0.6 s quick and
@@ -155,9 +160,11 @@ band's peak can sit a little above the rated point). The largest is now
 it was 1.111 (1.20 times the claim).
 
 The pinned reference bikes are four-strokes with at-wheel curves and do not
-move. Two-stroke class: 0.2939 s -> 0.2894 s (bias -0.036 -> +0.188 s),
-trap 9.0 -> 6.0 km/h. All matches: 0.2266 s -> 0.2265 s over the same 288
-(bias -0.0215 -> -0.0176 s).
+move. Two-stroke class: 0.2897 s -> 0.3081 s (bias -0.031 -> +0.199 s),
+trap 8.6 -> 5.8 km/h. All matches: 0.2273 s -> 0.2276 s over the same 288
+(bias -0.0233 -> -0.0192 s). The class is recorded with an allowed
+regression: the time it loses was bought with power the engines do not
+make.
 
 ## 7. Leads
 

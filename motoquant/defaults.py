@@ -409,8 +409,10 @@ def _synthetic_2stroke_torque_curve(
     # 2-3.5 s slow, and it paid for the band shape with peak power: with it
     # the RD350 made 43 hp at the wheel from a 39 hp crank claim and trapped
     # 156 km/h against Cycle World's 144.6. Without it the measured two-stroke
-    # rows trap 6.0 km/h off instead of 9.0 and the class time error is
-    # 0.289 s instead of 0.294 (reports/two_stroke_power_2026_12.md).
+    # rows trap 5.8 km/h off instead of 8.6 (time error 0.308 s instead of
+    # 0.290, the RD400 and NS400R now slow with their traps matched), and
+    # Cycle World's 1978 RD350 test, which nothing was fitted to, is 0.20 s
+    # off instead of 0.63 (reports/two_stroke_power_2026_12.md).
 
     # 2026-08-08 epoch: same crank-mode recalibration as the 4T builder —
     # restores the calibrated wheel-power level under crank semantics so the
