@@ -131,12 +131,16 @@ class TestSharedImplementation(unittest.TestCase):
 # The 2026-10 epoch reclassified exactly these corpus sources on purpose
 # (estimates -> 0.1; a figure measured on a sibling platform and bound to this
 # bike -> capped at 0.5). Any OTHER weight change is unintended drift.
+# 2026-12-15: the Tuono 660 Factory, RC 390 Gen 3, Multistrada V4 RS and
+# 890 SMT platform rows were removed (another engine or tune, or a time moved
+# by hand), the Street Triple 765 R row is labelled DERIVED and the F3 RR
+# row unverified, so both classifiers agree on those
+# (reports/platform_rows_2026_12.md).
 EPOCH_REWEIGHTED = {
     "Corner Speed 2026 prose estimate (low-12s @ 110 mph; Cycle-World-dyno-referenced, not a timed run)": (
         0.5,
         0.1,
     ),
-    "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)": (0.7, 0.5),
     "Duke 390 baseline (Motorcycle Consumer News, RC adds ~\u22120.15s for fairing)": (
         1.0,
         0.5,
@@ -145,12 +149,7 @@ EPOCH_REWEIGHTED = {
         0.7,
         0.5,
     ),
-    "MotoStatz (Dragy, 890 LC8c platform; SMT heavier supermoto-tourer)": (1.0, 0.5),
-    "MotoStatz (Dragy, Multistrada V4 1158 platform; RS lighter)": (1.0, 0.5),
-    "MotoStatz (Dragy, RC 390 platform; Gen3 399cc engine)": (1.0, 0.5),
-    "MotoStatz (Dragy, Street Triple 765 RS platform; R ~10hp down)": (1.0, 0.5),
     "MotoStatz (Dragy, Streetfighter V4 1103 platform, 149 mph trap)": (1.0, 0.5),
-    "MotoStatz (Dragy, Tuono 660 platform, 120 mph trap)": (1.0, 0.5),
     "MotoStatz 2022 (Dragy, XSR900 CP3 platform, 125.5 mph trap)": (1.0, 0.5),
     "MotoStatz 2022 (Dragy, Z650 platform, 105 mph trap)": (1.0, 0.5),
     "MotorBikeCatalog (estimated 1991 MC21)": (0.5, 0.1),

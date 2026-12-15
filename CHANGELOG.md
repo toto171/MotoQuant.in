@@ -26,6 +26,26 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   neither could be traced. The catalog now labels it unverified and keeps
   the value. No simulated time moves.
 
+### Fixed — benchmark rows scored on another bike's test (2026-12-15)
+- Rows that score a bike on a sibling's test now have to name the timed
+  machine, and it must have the same engine (displacement within 1 %), the
+  same tune (rated power within 5 %) and the time as measured.
+  `scripts/check_benchmark_market.py` checks this as a new `platform` rule,
+  and a `year` rule flags a row whose label names no year near its catalog
+  row's. Two year findings are accepted in the baseline with reasons.
+- Removed: Tuono 660 Factory (scored on the 95 hp Tuono 660), RC 390 Gen 3
+  (on the 43.5 hp RC 390), Multistrada V4 RS (on the 1158 cc V4) and 890 SMT
+  (on the 890 Duke's time moved by hand). The Street Triple 765 R's
+  hand-moved time is labelled DERIVED and the F3 RR's FastestLaps quote
+  unverified.
+- inSella's tests of the Multistrada V4 S 2021 (11.1 s, sim 0.41 s quick)
+  and the V-Strom 650 XT 2015 (13.0 s, 0.12 s slow) are added as second
+  tests. No two-stroke test with readable figures was found.
+- Headline 0.2193 s over 286 → 0.2193 s over 282 (coverage cut on purpose),
+  bias −0.040 s. Adventure 0.273 → 0.268 s, mid twin 500–700
+  0.398 → 0.386 s. Data only: the reference times do not move.
+- Write-up: `reports/platform_rows_2026_12.md`.
+
 ### Fixed — six Cycle World tests use the test bike's printed dyno power (2026-12-15)
 - These six rows' panels print a dyno figure, but their weight cannot be
   used: a dry weight with no fuel capacity, or an unlabelled line. The rows
