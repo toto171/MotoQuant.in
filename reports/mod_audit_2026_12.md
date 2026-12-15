@@ -2230,3 +2230,65 @@ Re-pinned:
 
 The parts count on the site and in the docs now says 527. No stock time
 moves.
+
+## 32. Exhaust weights their makers print
+
+Several makers print the stock silencer's weight next to their own product's
+on the product page ("Stock 2,9 Kg / SC 1,7 Kg"). Six exhaust rows had a mass
+change written when they were catalogued, or none at all, for a product whose
+page prints both weights. Each page was read by this audit and again by a
+fresh reader given only the maker, product and bike, and both reads print the
+same weights (`scripts/mod_evidence_2026_12.json`, "printed_weights"). A row
+takes the printed change only when every catalog bike it fits is a bike the
+page names.
+
+| Row | Product | Printed (stock / product) | Mass change was → is | Quarter-mile gain was → is |
+|---|---|---|---|---|
+| SCP-M09-T68C | SC-Project CR-T M2 carbon M09A-T68C, Brutale 1000 RR | 4.5 / 0.9 kg | -4.0 → -3.6 kg | 0.016-0.017 → 0.016 s |
+| SCP-T25-D38 | SC-Project Twin CR-T titanium T25A-D38TR, Speed Triple 1200 RS / RR | 2.9 / 1.7 kg | -4.0 → -1.2 kg | 0.024 → 0.016 s |
+| SCP-T25A-102C | SC-Project SC1-R GT carbon T25A-102C, Speed Triple 1200 RS / RR | 2.9 / 2.1 kg | -3.0 → -0.8 kg | 0.021 → 0.014-0.015 s |
+| SCP-CRT-1290SAR-FS | SC-Project Adventure titanium KTM18A-88T, 1290 Super Adventure | 6.6 / 3.8 kg | none → -2.8 kg | 0.013 → 0.024 s |
+| SCP-CRM-NORDEN-FS | SC-Project Rally Raid titanium HU08A-100T, Norden 901 | 3.6 / 2.7 kg | none → -0.9 kg | 0.020-0.021 → 0.026 s |
+| TBR-VULCAN-S-M2 | Two Brothers Comp-S full system 005-4200199, Vulcan S | 22 / 10 lb | none → -5.4 kg | 0.268 → 0.310 s |
+
+The two Speed Triple slip-ons were credited with three to five times the
+weight their maker says they save. The two adventure slip-ons and the Vulcan
+S system had no mass change at all.
+
+The rows carry the new source mark `weight_source`, which covers the mass
+path alone (`value_sources.SOURCE_MARKS`). They also carry the product's
+printed weight as `weight_kg` (the Norden row had 3.9 kg, the page prints
+2.7), and the replaced guess in `mass_was`. Their power values keep the
+sources they had. The three SC-Project slip-ons on the Brutale and Speed
+Triples are now fully sourced. The Vulcan S row's +3.8 hp stays marked
+unsourced: Two Brothers' table on the same page (56.24 → 62.48 hp) does not
+say whether a fuel tune was fitted.
+
+Not applied:
+- SCP-SC1R-MV-B3. M08B-91C prints 7.1 / 4.0 kg, but its page names only
+  the F3 800 (2017-2024). The row also fits the Brutale 800 Dragster, the
+  Dragster 800 RR and the F3 RR, and SC-Project sells other codes for the
+  Dragster. So the row keeps its -2.5 kg, marked unsourced. Narrowing its
+  fit is a lead.
+- M08D-LT41TR, SC-Project's S1 for the Dragster 800, prints 7.1 / 1.35 kg
+  (seen by the second reader only). No catalog row is this product.
+
+Code:
+- `seed_catalogs/printed_weights.py`: the printed weights, a seed hook
+  before the unsourced marks, and
+  `scripts/patch_2026_12_15_printed_weights.py`, last in `RESEED_CHAIN`.
+  Two Brothers prints pounds, converted at 0.45359237 kg/lb and rounded to
+  0.1 kg.
+- Guard `tests/test_printed_weights.py` checks that:
+  - both reads print the module's weights;
+  - every fitted bike is one the page names;
+  - the shipped and freshly seeded rows carry the change and the mark;
+  - the patch is idempotent and fixes an unpatched copy.
+
+Re-pinned:
+- `tests/test_exhaust_class.py`: 35 class slip-ons with a mass change.
+- `tests/test_value_sources.py`: 303 rows marked unsourced.
+- `tests/test_exhaust_identity.py`: its old-copy check now runs the
+  printed-weights step that follows in the chain.
+
+No stock time moves.

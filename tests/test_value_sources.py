@@ -149,8 +149,9 @@ class TestShippedMarks:
         # 311 after section 29's (three of its ten rows were marked); 308
         # since section 30's KTM 1290 Super Adventure, R 1200 GS and V85 TT
         # slip-ons took the big slip-on class gain; 306 after section 31
-        # removed two marked SC-Project rows (KTM 390, generic 1000 cc)
-        assert len(marked) == 306
+        # removed two marked SC-Project rows (KTM 390, generic 1000 cc); 303
+        # since three SC-Project slip-ons carry their printed weights (section 32)
+        assert len(marked) == 303
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -237,7 +238,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 306
+            assert res["marks_changed"] == 303
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):

@@ -18,7 +18,9 @@ A path a part writes is one of three kinds:
 * **sourced**: the row carries a source mark that covers the path. A class
   gain (``power_source``, ``class_gain.apply_class_gain``) covers power; a
   maker dyno table (``dyno_source``, ``maker_dyno``) covers power and the
-  maker's weight change. ``SOURCE_MARKS``.
+  maker's weight change; the weights a maker prints for the stock part and
+  its own (``weight_source``, ``printed_weights``) cover the mass change.
+  ``SOURCE_MARKS``.
 * **estimate**: anything else, written when the part was catalogued, with no
   published evidence found for it. These are listed, sorted, in the row's
   ``specifications["unsourced"]``. ``ESTIMATE_PATHS`` names every such path a
@@ -93,6 +95,8 @@ ESTIMATE_PATHS: frozenset[str] = frozenset(
 SOURCE_MARKS: dict[str, frozenset[str]] = {
     "power_source": frozenset({_HP, _TQ}),
     "dyno_source": frozenset({_HP, _TQ, _MASS}),
+    # the stock and product weights the maker prints (printed_weights.py)
+    "weight_source": frozenset({_MASS}),
 }
 
 MARK_KEY = "unsourced"
