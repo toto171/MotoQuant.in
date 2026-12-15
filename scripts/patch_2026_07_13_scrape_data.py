@@ -27,7 +27,8 @@ parts and tires catalogs. Six independent, idempotent actions:
      (~210 of the 217 "USD-only" rows per SCRAPE_REPORT.md — 7 are
      hard-excluded, see EXCLUDE_USD_REPRICE_IDS. Since 2026-11-10 five more
      are skipped because the rows were removed from the catalog, and since
-     2026-12-15 one more, see REMOVED_FROM_CATALOG_IDS: 204.)
+     2026-12-15 one more, see REMOVED_FROM_CATALOG_IDS, and three rows
+     renamed to another product, see RENAMED_IN_CATALOG_IDS: 201.)
 
   3. Discontinued parts — 6 Bazzaz / AEM engine-management SKUs the
      manufacturers pulled from sale (Jan 2022 / May 2023, per the scrape
@@ -146,6 +147,16 @@ REMOVED_FROM_CATALOG_IDS = {
     # removed by scripts/patch_2026_12_15_remove_phantom_parts.py
     # (seed_catalogs/phantom_parts.py, mod audit section 33).
     440,  # Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250'
+}
+
+# 2026-12-15: rows that now name the product their maker sells for the bike,
+# renamed in place by scripts/patch_2026_12_15_two_stroke_renames.py
+# (seed_catalogs/two_stroke_renames.py, mod audit section 35). The scrape
+# priced the product they were written as, so its price is not theirs.
+RENAMED_IN_CATALOG_IDS = {
+    444,  # Zeeltronic 'PPV-YZR YPVS Controller' -> PCDI-24VT
+    445,  # Zeeltronic 'RAVE Controller' -> PDCI-12
+    458,  # Vape 'Digital CDI Ignition' -> 71 05 799 00
 }
 
 # ────────────────────────────────────────────────────────────────────
@@ -420,7 +431,11 @@ def _apply_usd_reprice(conn: sqlite3.Connection, parts: list[dict]) -> dict:
     noop = 0
     problems: list[str] = []
     for p in parts:
-        if p["id"] in EXCLUDE_USD_REPRICE_IDS or p["id"] in REMOVED_FROM_CATALOG_IDS:
+        if (
+            p["id"] in EXCLUDE_USD_REPRICE_IDS
+            or p["id"] in REMOVED_FROM_CATALOG_IDS
+            or p["id"] in RENAMED_IN_CATALOG_IDS
+        ):
             continue
         if p.get("price_usd") is None or p.get("price_inr") is not None:
             continue
