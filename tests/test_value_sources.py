@@ -141,8 +141,9 @@ class TestShippedMarks:
         # 507 after section 28 removed the H'ness CB350 row; 497 after
         # section 29 removed ten ADV / cruiser exhaust rows; 494 after
         # section 31 removed three SC-Project rows; 479 after section 33 removed
-        # fifteen two-stroke rows; 478 after section 34 removed the Yezdi chamber
-        assert len(writing) == 478
+        # fifteen two-stroke rows; 478 after section 34 removed the Yezdi chamber;
+        # 476 after section 36 removed two carburettor rows
+        assert len(writing) == 476
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -153,8 +154,9 @@ class TestShippedMarks:
         # removed two marked SC-Project rows (KTM 390, generic 1000 cc); 303
         # since three SC-Project slip-ons carry their printed weights (section 32);
         # 288 after section 33 removed fifteen marked two-stroke rows; 287
-        # after section 34 removed the Yezdi chamber row
-        assert len(marked) == 287
+        # after section 34 removed the Yezdi chamber row; 285 after section 36
+        # removed two carburettor rows
+        assert len(marked) == 285
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -162,8 +164,9 @@ class TestShippedMarks:
         # 65 after section 27 removed three rows with unsourced power; 62
         # after section 29 removed three more; 59 after section 30; 44 after
         # section 33 removed fifteen two-stroke rows with unsourced power; 43
-        # after section 34 removed the Yezdi chamber row
-        assert len(power) == 43
+        # after section 34 removed the Yezdi chamber row; 41 after section 36
+        # removed two carburettor rows
+        assert len(power) == 41
 
     def test_class_gains_and_maker_tables_are_not_marked_for_power(self, conn):
         for row in _rows(conn):
@@ -243,7 +246,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 287
+            assert res["marks_changed"] == 285
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):

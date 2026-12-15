@@ -37,6 +37,21 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Write-up: `reports/clutch_basket_inertia_2026_12.md`, which also covers the
   inertia defaults against the few published values and the leads.
 
+### Fixed — two-stroke carburettor rows: universal carbs named as such (2026-12-15)
+- Four rows named a carburettor "for" one bike that its maker sells only as
+  a universal carb.
+- Two are removed, because no bike they fit could take them:
+  - the Keihin PWK 38 "KTM 300 EXC" row, since the catalog KTMs are
+    injected or already carry a 38 mm flat-slide;
+  - the Mikuni VM34 "twin carbs" for the RD500, a four-carb V4 on 26 mm
+    Mikunis.
+- Two stay, renamed as the universal carb, marked "universal, adapted fit"
+  and fitting one bike each:
+  - the Keihin PWK 28 on the RS125;
+  - the Mikuni TMX 38 on the CR500R.
+- The parts count on the site and in the docs now says 509.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 36).
+
 ### Added — the Indonesian/Malaysian MT-15 as its own catalog bike (2026-12-15)
 - Both measured MT-15 tests (Otomotif 2021, 17.30 s @ 114.3 km/h; OtoRider
   2019, held as an outlier) are of the Indonesian bike, but they were scored
