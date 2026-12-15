@@ -541,7 +541,10 @@ def seed_indian_retailer_depth(db) -> int:
                         "engine_configs": ["I1"],
                         "displacement_min_cc": 155,
                         "displacement_max_cc": 165,
-                        "chain_pitch": "428",
+                        # No chain pitch: an exhaust does not depend on the
+                        # chain, and the catalog's Xtreme 160R runs a 520, so
+                        # a 428 rule left this exhaust fitting no bike
+                        # (mod audit, Dec 2026).
                     },
                 },
                 "price_inr": 9500,

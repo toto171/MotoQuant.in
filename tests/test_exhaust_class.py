@@ -264,7 +264,7 @@ class TestShippedRows:
     @pytest.mark.parametrize(
         ("part_numbers", "gain", "phrase", "n"),
         [
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 24),
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 25),
             (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 30),
         ],
     )
@@ -285,7 +285,7 @@ class TestShippedRows:
     def test_mass_changes_are_kept(self, conn):
         rows = _members(conn, SMALL_EXHAUSTS | LARGE_SLIP_ONS)
         with_mass = [r for r in rows if _MASS in (_params(r)["param_deltas"] or {})]
-        assert len(with_mass) == 35
+        assert len(with_mass) == 36
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 

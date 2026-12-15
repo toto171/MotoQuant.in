@@ -9222,6 +9222,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.premium_universal import seed_premium_universal
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
+    from .seed_catalogs.value_sources import apply_unsourced_marks
     from .seed_recommended_fitments import seed_recommended_fitments
 
     seed_reference_bikes(db)
@@ -9275,6 +9276,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # tables for that layout (seed_catalogs/full_systems.py;
     # scripts/patch_2026_12_15_full_systems.py for existing rows).
     apply_full_system_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Last over the parts: every row lists, in specifications["unsourced"],
+    # the values it writes that are neither the product itself nor covered by
+    # a source mark (seed_catalogs/value_sources.py;
+    # scripts/patch_2026_12_15_value_sources.py for existing rows).
+    apply_unsourced_marks(db._conn, min_id=db.parts.protect_ids_upto or 0)
     n_fitments = seed_bike_tire_fitments(db, preserve_existing=preserve_existing)
     # Recommended/drag_prep fitments (Apr 27, 2026): adds upgrade-tier fitments
     # beyond OEM with on-the-fly tire creation when referenced models are missing.

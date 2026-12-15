@@ -10,8 +10,11 @@ thirteen Akrapovič exhausts from Akrapovič's own dyno tables. Part 3
 every exhaust for bikes up to 50 hp and every slip-on for bikes from 80 hp the
 measured gain of its class, section 8 stops four-stroke parts fitting
 two-stroke bikes, and section 9 gives full systems on bigger inline fours,
-twins and triples the gain Akrapovič's tables show for that layout; shift,
-launch and traction evidence follows in a later change.
+twins and triples the gain Akrapovič's tables show for that layout. Section
+11 writes into the data which values are still estimates (350 of the 522
+parts that change the bike carry at least one) and fixes an exhaust that
+fitted no bike. No published test was found for shift, launch, clutch, chain
+or traction parts.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
 three pinned reference times are bit-identical and `make accuracy` matches the
@@ -474,7 +477,9 @@ Akrapovič's full-system tables. Four of the small rows,
 and four of the untested ones, also fit two-stroke bikes, which a four-stroke
 exhaust cannot; section 8 removes those fits, after which one of the
 untested rows (Austin's "Racing 250cc Slip-On") fits only bikes up to 50 hp
-and joins the small class (24 rows; 15 left in the gap).
+and joins the small class (24 rows; 15 left in the gap). Section 11 later
+adds the Hero Xtreme 160R full system, which fitted no bike until then (25
+rows).
 
 **Limits.** The small class spans 1.2 % to 11.4 % over eight bikes, so its
 factor is good to a few per cent; the slip-on class rests on one maker's
@@ -648,8 +653,27 @@ fresh seed carries the same factors). Data:
   evidence file ("exhaust_classes", leads).
 * **Exhaust + ECU synergy x1.10** and the other display-only synergy labels.
 * **Chains**: `chain_efficiency` x1.01-1.03 gives 0.08 s on a 520 chain swap
-  and 0.17 s for the EK 428 drag chain, and does nothing on bikes with a
-  wheel-dyno curve (the efficiency cancels). No measurement found.
+  and 0.17-0.21 s for the EK 428 drag chain on 8-20 hp singles, and does
+  nothing on bikes with a wheel-dyno curve (the efficiency cancels). No
+  measurement found: the one same-dyno chain swap found (a new D.I.D. 530
+  O-ring chain and same-size sprockets on a ZX-11, motorcycle.com) went from
+  120 to 118 hp, which the author puts down to the weather and a leaking head
+  gasket, so it is not used; ProX's "40% less friction" for X-ring against
+  O-ring is a maker's friction claim, not power. Many OEM chains come from
+  the same makers (D.I.D., RK) as these rows.
+* **Swingarm extensions**: -0.42 s to +0.68 s. A longer swingarm raises the
+  wheelie limit and lowers the rear's static load, so a bike the simulator
+  finds traction-limited gets slower (the 14-inch extension on a Hayabusa).
+  No before/after timeslip found.
+* **Clutch kits** change nothing in a quarter mile: the launch model does not
+  read `mu_static`, `slipper_ratio`, `spring_preload_n` or a lockup clutch's
+  `clutch_type`, so the MTC lockup clutches (a drag mod) do nothing.
+* **Batteries**: every mass change is unsourced (up to 0.08 s). Two kinds look
+  wrong on their face: the Yuasa YTZ10S row is labelled lithium and takes
+  1.85 kg off, though the YTZ10S is the GSX-R1000's own sealed lead-acid type;
+  and three lead-acid replacements (Amaron, Exide) add 0.45-0.85 kg.
+* **Lowering kits and straps**: the CoG drops about half the ride-height drop
+  (-0.02 to -0.13 s); no test.
 * **Quickshifter and air-shifter times** (40-70 ms) and the stock 100 ms; no
   factory quickshifter is modelled.
 * **Wheelie bars**: every bar acts as 450 mm long; the 4-inch to 16-inch
@@ -661,7 +685,70 @@ fresh seed carries the same factors). Data:
   "Wet System 20-Shot Commuter Kit", Schnitz "NX 50-Shot Indian Market Kit",
   the steering dampers' "launch_assist" feature list.
 
-## 11. Stock-side leads seen on the way (other lanes)
+## 11. Every value says whether it is sourced
+
+The audit's rule is to mark a value with no source rather than guess a new
+one. The mark now lives in the data: each parts row's `specifications`
+carries `unsourced`, the sorted paths it writes that are neither the product
+itself nor covered by a source mark
+(`motoquant/database/seed_catalogs/value_sources.py`, applied by the seed and
+by `scripts/patch_2026_12_15_value_sources.py`).
+
+* **Product values** need no test: a sprocket's tooth count, a chain's link
+  count, a swingarm extension's length, a fitted wheelie bar, quickshifter,
+  air shifter, two-step, reed valve or expansion chamber, a slipper or
+  lockup clutch's type, a turbo's boost type and intercooler type, and a
+  nitrous kit's labelled shot.
+* **Sourced values** are covered by a mark: `power_source` (a measured class
+  gain, sections 5 to 7 and 9) covers power; `dyno_source` (a maker's dyno
+  table, section 4) covers power and the maker's weight change.
+* **Estimates** are everything else.
+
+| Slot | Parts that change the bike | With an estimate | Estimated paths (rows) |
+|---|---|---|---|
+| exhaust | 134 | 87 | mass 70, power 39, tuned rpm 14 |
+| sprocket | 59 | 0 | |
+| ecu | 46 | 5 | rev limit 5, launch rpm 5 |
+| air filter | 34 | 25 | power 15, mass 11 |
+| boost kit | 31 | 25 | mass 25, boost 14, spool time 9, intercooler effectiveness 2 |
+| brakes | 30 | 30 | mass 30 |
+| suspension | 30 | 30 | mass 30 |
+| chain | 25 | 25 | chain efficiency 21, mass 4 |
+| clutch kit | 24 | 22 | engage rpm 9, spring preload 8, slipper ratio 7, mass 7, mu 4 |
+| quickshifter | 24 | 24 | shift time 24, mass 5 |
+| battery | 22 | 22 | mass 22 |
+| fuel system | 14 | 14 | power 9, mass 5 |
+| bodywork | 10 | 10 | mass 9, Cd 3, frontal area 2 |
+| wheelie bar | 9 | 9 | mass 9 |
+| swingarm extension | 8 | 0 | |
+| lowering kit | 8 | 8 | CoG height 8, mass 2 |
+| powervalve controller | 5 | 5 | power 5 |
+| cylinder head | 4 | 4 | compression 4, power 4 |
+| ignition | 4 | 4 | power 4 |
+| exhaust servo | 1 | 1 | mass 1 |
+
+In all, 522 parts change the bike, 350 of them carry at least one estimate,
+and 76 carry an estimated power figure. Most estimates are mass changes
+(230 rows): no maker weight was read for them.
+
+`tests/test_value_sources.py` is the reviewer: every path a part writes must
+be classified (product or estimate) and must be a real config field, and
+every row's mark must match what it writes, so a part added later with a new
+kind of value, or a sourced value that loses its mark, fails until it is
+dealt with. The counts above are pinned there.
+
+**Fitment fix.** The Daytona full system for the Hero Xtreme 160R fitted no
+bike: its family rule asked for a 428 chain, and the catalog's Xtreme 160R
+runs a 520. An exhaust does not depend on the chain, so the key goes (seed
+and patch). The system now fits its bike (15.2 hp) and joins the small-bike
+exhaust class (section 7, now 25 rows): +1.8 hp (+11.8 %) becomes +5.3 %. It
+was the only part in the catalog that fitted no bike; the test now checks
+that none does. Thirteen other non-drivetrain rows (SE-Asian 150 ECU,
+quickshifter, filter and exhaust rows, and bike-named exhausts for the R1,
+GSX-R1000, Interceptor 650 and others) still use chain pitch to narrow their
+fit, which works only while the catalog's chain data is right.
+
+## 12. Stock-side leads seen on the way (other lanes)
 
 * Benda LFC 700: stock 15.03 s, 13.21 s with any front sprocket fitted (the
   stock gearing looks wrong).
