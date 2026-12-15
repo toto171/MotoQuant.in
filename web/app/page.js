@@ -59,7 +59,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_gearing_b19.json).
+// (reports/acc_final_2026_12_15_geometry.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -68,7 +68,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0828, mae: 0.2128, n: 24 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0308, mae: 0.1784, n: 81 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0200, mae: 0.1813, n: 51 },
-  { name: 'All bikes, weighted overall', bias: -0.022, mae: 0.2262, n: 288 },
+  { name: 'All bikes, weighted overall', bias: -0.0215, mae: 0.2266, n: 288 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest

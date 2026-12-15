@@ -720,8 +720,11 @@ KAWASAKI_ZX6R_2009 = spec_from_dict(
         "year_to": 2012,
         "category": "sport",
         "displacement_cc": 599,
-        "bore_mm": 68.0,
-        "stroke_mm": 43.8,
+        # 2026-12 geometry pass: was 68.0 x 43.8 mm, which gives 636 cc, the later
+        # ZX-6R 636. The 599 cc 2009 engine is 67.0 x 42.5 mm (motorcyclespecs
+        # Kawasaki ZX-6R 2009; bikez 2009 Ninja ZX-6R).
+        "bore_mm": 67.0,
+        "stroke_mm": 42.5,
         "compression_ratio": 13.3,
         "cylinders": 4,
         "peak_power_hp": 123.0,
@@ -3398,7 +3401,9 @@ KTM_RC_200_2022 = spec_from_dict(
         "category": "sport",
         "displacement_cc": 199,
         "bore_mm": 72.0,
-        "stroke_mm": 61.0,
+        # 2026-12 geometry pass: stroke was 61.0, the 250 Duke's. 72 x 49 mm gives the
+        # 199.5 cc KTM prints (motorcyclespecs KTM RC 200 2020; BikeDekho RC 200).
+        "stroke_mm": 49.0,
         "compression_ratio": 11.5,
         "cylinders": 1,
         # 2026-10 epoch: was 24.8 hp @ 9000 / 18.5 Nm @ 6500 (inconsistent).
@@ -3892,14 +3897,19 @@ ROYAL_ENFIELD_HIMALAYAN_450_2024 = spec_from_dict(
         "year_to": 2024,
         "category": "adventure",
         "displacement_cc": 452,
-        "bore_mm": 79.0,
-        "stroke_mm": 73.0,
+        # 2026-12 geometry pass: was 79.0 x 73.0 mm (358 cc) and 40.0 hp @ 7,250,
+        # 40 Nm @ 5,550. Royal Enfield prints 84 x 81.5 mm, 452 cc, 29.44 kW
+        # (40.02 PS) @ 8,000 rpm and 40 Nm @ 5,500 rpm in both its new Himalayan
+        # 450 and its North America technical specification sheets; motorcycle.com
+        # 2027 Himalayan 450 spec agrees on the rpm. 29.44 kW = 39.5 hp.
+        "bore_mm": 84.0,
+        "stroke_mm": 81.5,
         "compression_ratio": 10.5,
         "cylinders": 1,
-        "peak_power_hp": 40.0,
-        "peak_power_rpm": 7250,
+        "peak_power_hp": 39.5,
+        "peak_power_rpm": 8000,
         "peak_torque_nm": 40.0,
-        "peak_torque_rpm": 5550,
+        "peak_torque_rpm": 5500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -4217,8 +4227,11 @@ KAWASAKI_NINJA_300_2013 = spec_from_dict(
         "year_to": 2024,
         "category": "sport",
         "displacement_cc": 296,
-        "bore_mm": 65.0,
-        "stroke_mm": 70.0,
+        # 2026-12 geometry pass: was 65.0 x 70.0 mm, which gives 465 cc for two
+        # cylinders. The 296 cc twin is 62 x 49 mm (Wikipedia Kawasaki Ninja 300;
+        # motorcycle.com 2016 Ninja 300 spec).
+        "bore_mm": 62.0,
+        "stroke_mm": 49.0,
         "compression_ratio": 11.0,
         "cylinders": 2,
         # 2026-10 epoch: torque was 23.8 Nm @ 9000 (inconsistent — 39 hp @
@@ -5130,11 +5143,15 @@ DUCATI_DIAVEL_V4_2023 = spec_from_dict(
         "year_to": 2026,
         "category": "cruiser",
         "displacement_cc": 1158,
-        "bore_mm": 81.0,
+        # 2026-12 geometry pass: bore was 81.0 mm, which gives 1,103 cc. Ducati prints
+        # 83 x 53.5 mm (ducati.com Diavel V4; motorcycle.com and bikez 2023 Diavel
+        # V4). Power was 168.0, Ducati's 168 PS taken as hp: Ducati prints 123.5 kW,
+        # Goodwood 168 PS (124 kW). 168 PS = 165.7 hp.
+        "bore_mm": 83.0,
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 168.0,
+        "peak_power_hp": 165.7,
         "peak_power_rpm": 10750,
         "peak_torque_nm": 126.0,
         "peak_torque_rpm": 7500,
@@ -11947,10 +11964,16 @@ YEZDI_250_CLASSIC_1990 = spec_from_dict(
         "bore_mm": 58.0,
         "stroke_mm": 65.0,  # within 30-120 bound
         "compression_ratio": 6.4,  # just below lower 6.0 bound; set to 6.5
-        "cylinders": 2,
-        "peak_power_hp": 17.0,
+        # 2026-12 geometry pass: cylinders was 2 and power 17 hp / 22 Nm. The Yezdi
+        # Classic is a 250 cc single-cylinder two-stroke (twin exhaust pipes, one
+        # cylinder) of 13 bhp and 20 Nm (CarToq "10 forgotten Jawa & Yezdi
+        # motorcycles"; maxabout Yezdi Classic 250: 1 cylinder, 13 bhp, 2 kgm). The
+        # rpm figures are kept: maxabout prints two different ones. Bore and stroke
+        # (58 x 65 mm, the 350 twin's) are unsourced; see scripts/check_engine_geometry.py.
+        "cylinders": 1,
+        "peak_power_hp": 13.0,
         "peak_power_rpm": 5500,
-        "peak_torque_nm": 22.0,
+        "peak_torque_nm": 20.0,
         "peak_torque_rpm": 4750,
         "fuel_system": "carb",
         "cooling": "air",
@@ -12279,8 +12302,11 @@ KAWASAKI_ZX6R_2024 = spec_from_dict(
         "year_to": 2025,
         "category": "sport",
         "displacement_cc": 636,
-        "bore_mm": 74.0,
-        "stroke_mm": 73.2,
+        # 2026-12 geometry pass: was 74.0 x 73.2 mm, which gives 1,259 cc. The 636 cc
+        # engine is 67.0 x 45.1 mm (motorcyclespecs Kawasaki ZX-6R 2024; Cycle News
+        # 2024 ZX-6R review spec table).
+        "bore_mm": 67.0,
+        "stroke_mm": 45.1,
         "compression_ratio": 12.8,
         "cylinders": 4,
         "peak_power_hp": 131.0,
@@ -12462,11 +12488,16 @@ MV_AGUSTA_SUPERVELOCE_1000_SERIE_ORO_2025 = spec_from_dict(
         "bore_mm": 79.0,
         "stroke_mm": 50.9,
         "compression_ratio": 13.0,
-        "cylinders": 3,
-        "peak_power_hp": 208.0,
+        # 2026-12 geometry pass: cylinders was 3 (79 x 50.9 mm x 3 = 749 cc). The 998 cc
+        # engine is the inline four of the F4/Brutale 1000 RR. MV Agusta MY25
+        # technical sheet: 153.0 kW (printed as 208 hp) @ 13,000 rpm, 116.5 Nm @
+        # 11,000 rpm; motorcyclespecs Superveloce 1000 Serie Oro agrees. 208 is the
+        # metric (CV) figure: 153.0 kW = 205.2 hp. Torque was 116 Nm @ 10,100.
+        "cylinders": 4,
+        "peak_power_hp": 205.2,
         "peak_power_rpm": 13000,
-        "peak_torque_nm": 116.0,
-        "peak_torque_rpm": 10100,
+        "peak_torque_nm": 116.5,
+        "peak_torque_rpm": 11000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -12583,8 +12614,11 @@ BAJAJ_PULSAR_N160_2023 = spec_from_dict(
         "year_to": 2024,
         "category": "naked",
         "displacement_cc": 164.82,
-        "bore_mm": 62.0,
-        "stroke_mm": 66.0,
+        # 2026-12 geometry pass: was 62.0 x 66.0 mm, which gives 199 cc. BikeDekho
+        # prints 58 x 62.38 mm, whose product is the 164.82 cc that Bajaj (bajajauto.com
+        # Pulsar N160) and 91wheels print, to 0.01 cc.
+        "bore_mm": 58.0,
+        "stroke_mm": 62.38,
         "compression_ratio": 9.8,
         "cylinders": 1,
         "peak_power_hp": 16.2,
@@ -12753,8 +12787,11 @@ ROYAL_ENFIELD_BEAR_650_2024 = spec_from_dict(
         "year_to": 2025,
         "category": "adventure",
         "displacement_cc": 648,
-        "bore_mm": 88.0,
-        "stroke_mm": 105.8,
+        # 2026-12 geometry pass: was 88.0 x 105.8 mm, which gives 1,287 cc. The 648 cc
+        # twin is 78 x 67.8 mm (motorcyclespecs Royal Enfield Bear 650 2025; BikeDekho
+        # Bear 650).
+        "bore_mm": 78.0,
+        "stroke_mm": 67.8,
         "compression_ratio": 9.0,
         "cylinders": 2,
         "peak_power_hp": 46.0,
@@ -12779,8 +12816,13 @@ ROYAL_ENFIELD_BEAR_650_2024 = spec_from_dict(
         "wheelbase_mm": 1495.0,
         "front_tire_size": "90/90-21",
         "rear_tire_size": "120/90-17",
-        "cd": 0.83,
-        "frontal_area_m2": 0.52,
+        # 2026-12 drag-order pass: was cd 0.83 x 0.52 m2 = 0.432 m2. With its real
+        # bore and stroke the Bear 650 joins the 650 twin platform, where a scrambler
+        # had less drag area than the naked Interceptor 650. No measured test of this
+        # bike: the Interceptor 650's values (same engine and frame, upright bars, no
+        # screen).
+        "cd": 0.86,
+        "frontal_area_m2": 0.53,
     },
     source_name="spec_sheet",
 )
@@ -12830,9 +12872,12 @@ HONDA_SP_160_2024 = spec_from_dict(
         "year_from": 2024,
         "year_to": 2025,
         "category": "naked",
-        "displacement_cc": 160,
-        "bore_mm": 59.5,
-        "stroke_mm": 71.7,
+        # 2026-12 geometry pass: was 160 cc (the badge) and 59.5 x 71.7 mm, which gives
+        # 199 cc. 91wheels and BikeDekho print 162.71 cc; BikeDekho prints 57.3 x
+        # 63.09 mm, whose product is that 162.71 cc to 0.01 cc.
+        "displacement_cc": 162.71,
+        "bore_mm": 57.3,
+        "stroke_mm": 63.09,
         "compression_ratio": 9.9,
         "cylinders": 1,
         "peak_power_hp": 14.5,
@@ -13033,8 +13078,11 @@ HONDA_CBR900RR_1998 = spec_from_dict(
         "year_to": 1999,
         "category": "sport",
         "displacement_cc": 918.5,
-        "bore_mm": 70.0,
-        "stroke_mm": 57.8,
+        # 2026-12 geometry pass: was 70.0 x 57.8 mm (the 893 cc 1992 engine). The 1998
+        # SC33 is 71 x 58 mm, 918.5 cc (Wikipedia Honda CBR900RR; motorcyclespecs
+        # CBR900RR 1998).
+        "bore_mm": 71.0,
+        "stroke_mm": 58.0,
         "compression_ratio": 10.2,
         "cylinders": 4,
         "peak_power_hp": 130.0,
@@ -13070,8 +13118,11 @@ SUZUKI_GSXR750_1985 = spec_from_dict(
         "year_to": 1987,
         "category": "sport",
         "displacement_cc": 750,
-        "bore_mm": 71.0,
-        "stroke_mm": 59.6,
+        # 2026-12 geometry pass: was 71.0 x 59.6 mm, which gives 944 cc. The 1985
+        # GSX-R750 is 70 x 48.7 mm, 749 cc (Wikipedia Suzuki GSX-R750; bikez 1985
+        # GSX-R 750).
+        "bore_mm": 70.0,
+        "stroke_mm": 48.7,
         "compression_ratio": 11.0,
         "cylinders": 4,
         "peak_power_hp": 108.0,
