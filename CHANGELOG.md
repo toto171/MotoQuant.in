@@ -15,12 +15,33 @@ wheel-dyno power change re-pins them again.
   the same day) gives a power ratio of 1.221 from its trap speeds and 1.209
   from its times. Four chamber rows gave their smallest bike more than that.
   They now take the largest gain inside it: the RX100 row goes from +4 to
-  +2.43 hp (x1.36 to x1.22, 1.96 to 1.34 s on the RX100), the Tyga RD500 /
+  +2.43 hp (x1.36 to x1.22, 1.92 to 1.31 s on the RX100), the Tyga RD500 /
   RZV500R row from +22 to +14.2 hp, the Yezdi row from +4 to +2.87 hp on
   the 13 hp single, and the JL RD350 row from +9 to +8.63 hp. Every other chamber test found (a Ninja 150 RR
   with four chambers, Motocross Action's FMF pipes) sits inside the bound.
   The values stay marked unsourced; the old figures are kept for
   `restore_bounded` (`reports/mod_audit_2026_12.md` section 23).
+
+### Fixed — wheel radius from two-digit, inch and slick tyre sizes; the Y15ZR and CBR150R on maker documents (2026-12-15)
+- The importer read a rear rolling radius only from three-digit metric tyre
+  sizes, so 21 bikes on 80/90-17, 80/100-18, inch (3.50-18, 4.00-18,
+  4.10-18) or 90/90-12 rears ran the 0.302 m default of a superbike tyre,
+  and the Ninja H2R's 190/650R17 slick was read as a 65 % sidewall.
+  `importer.tire_rolling_radius_m` reads every size in the catalog
+  (`tests/test_small_bike_wheels_and_gearing.py`). Reference times
+  unchanged.
+- Yamaha Y15ZR (Malaysia) 2015: gearbox, primary (3.042), kerb weight
+  (115 kg is the manual's curb weight, not dry), 120/70-17 rear and
+  wheelbase from Yamaha's T150 owner's manual served by Hong Leong Yamaha.
+  `scripts/patch_2026_12_15_y15zr_rear_tyre.py` re-picks its OEM rear tyre.
+- Honda CBR150R (Indonesia) 2021: gearing from Honda's Philippine owner's
+  manual for the same K45 engine (`other_market`), with the 2021 parts
+  catalogue's readable gears agreeing.
+- Same 288 tests: 0.2266 s -> 0.2273 s, recorded as an allowed regression:
+  the true kerb weight makes the Y15ZR 0.19 s quicker against tests it
+  already beat, and commuters go from 0.234 s to 0.258 s; two-strokes
+  improve from 0.294 s to 0.290 s, the CBR150R from +0.13 s to -0.04 s.
+  `reports/gearing_sourcing_2026_12.md`, batch 20. Surrogate v2.46.
 
 ### Fixed — three more bike-named parts fit only the bikes their makers list (2026-12-15)
 - BMC's Hayabusa race filter now fits the 2008-2020 Hayabusa only (BMC sells
