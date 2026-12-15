@@ -1150,6 +1150,20 @@ SOURCED_GEARING: list[dict] = [
     },
     {
         "bikes": [
+            ("Harley-Davidson", "VRSCA V-Rod", 2002),
+        ],
+        "primary": 1.8281,
+        "ratios": [2.5001, 1.68, 1.3447, 1.1613, 1.04],
+        "drive": "belt",
+        "front": 30,
+        "rear": 72,
+        "source": "Harley-Davidson 2003 VRSCA V-Rod specifications as reprinted by Total Motorcycle: primary 117/64 ratio; final drive belt 72/30 ratio; overall ratios 10.969 / 7.371 / 5.900 / 5.095 / 4.563. Second source: the 2002 VRSCA reprint (primary 64/117, final 30/72, overall 10.968 / 7.37 / 5.901 / 5.094 / 4.563)",
+        "url": "https://www.totalmotorcycle.com/photos/2003models/2003models-Harley-Davidson-VRSCAV-Rod.htm",
+        "evidence": "two_sources",
+        "note": "Overall ratios converted to internal by dividing by 117/64 x 72/30 = 4.3875. The catalog row carried Sportster-like ratios (3.25 ... 1.04): first gear was 30 % too short.",
+    },
+    {
+        "bikes": [
             ("MV Agusta", "F4 1000 R", 2010),
         ],
         "primary": 1.58,
