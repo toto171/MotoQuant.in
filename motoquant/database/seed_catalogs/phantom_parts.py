@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 and 34) found catalog rows that name a product its maker does not sell.
+to 29, 31 and 33 to 36) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -19,7 +19,9 @@ rows whose maker sells no chamber for the bike take the chamber another maker
 sells for it, where a page names the bike (``chamber_makers.py``). A related product that
 fits no catalog bike the row fits is no such rename: the H'ness CB350 row is
 removed, because Akrapovic's slip-on on that platform is listed for the
-Japanese GB350S only.
+Japanese GB350S only. A universal part named for one bike stays, renamed as
+the universal part, where the bike can take it and its size suits the
+engine (``two_stroke_renames.py``); otherwise it is removed here.
 """
 
 from __future__ import annotations
@@ -191,6 +193,18 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "Jolly Moto expansion chambers, Yezdi 250 Classic",
         "JollyMoto (JL Exhausts) sells no Jawa or Yezdi exhaust, and no chamber "
         "for the Yezdi 250 Classic was found from any maker",
+    ),
+    # section 36: carburettor rows with no carb the bike could take
+    "KEI-PWK-38-KTM": (
+        "Keihin PWK 38 carburettor, KTM 300 EXC (fits the 300 EXC TPI and 250 SX)",
+        "the catalog bikes have no carburettor to replace (the 300 EXC TPI and "
+        "2023-24 250 SX are injected) or carry a Mikuni TMX 38 (2020-22 250 SX); "
+        "the PWK 38 is listed for the 1996-99 KTMs and Honda/Suzuki ATVs",
+    ),
+    "MIK-VM-34-RD500": (
+        "Mikuni VM 34 twin carbs, Yamaha RD500LC / RZV500R",
+        "Mikuni's VM34 is a single universal carb listed for small engines; no "
+        "VM34 set exists for the RD500 / RZV500R V4, which runs four 26 mm Mikunis",
     ),
 }
 

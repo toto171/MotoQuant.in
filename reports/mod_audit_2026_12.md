@@ -2561,3 +2561,77 @@ Re-pinned:
 - The parts count is unchanged at 511.
 
 The new guard is `tests/test_two_stroke_renames.py`. No stock time moves.
+
+## 36. Two-stroke carburettor rows: universal carbs and rows no bike could take
+
+Four two-stroke rows named a carburettor "for" one bike. In each case the
+maker sells only a universal carb that no maker or dealer page lists for
+that bike. I asked the coordinator how to treat these. Its rule, its call
+and reversible:
+- a universal part stays only if the bike's induction can physically take
+  it and its size suits the engine;
+- one that stays is named honestly as the universal part, marked "universal,
+  adapted fit" and unsourced, and fits that bike only;
+- otherwise it is a phantom and is removed.
+
+Each row was read by me and again by a fresh reader given only the maker,
+the carb and the bikes. Neither found a page naming the bike, and no page
+prints a power figure. The evidence is in `scripts/mod_evidence_2026_12.json`
+under "phantom_parts" (removed rows) and "two_stroke_renames" (kept rows).
+
+Removed (`phantom_parts.py`):
+- **KEI-PWK-38-KTM**, a Keihin PWK 38 "KTM 300 EXC" carb.
+  - It fit the catalog's 300 EXC TPI (2018-24) and 250 SX (2020-24).
+  - KTM's own data prints a Dellorto 39 mm throttle body with Continental
+    TPI injection for the 300 EXC TPI, and a Mikuni TMX 38 for the 250 SX
+    up to 2022, which is injected from 2023.
+  - The PWK 38 is listed as the stock carb of the 1996-99 KTMs, and the
+    dealer page the July scrape priced it from lists Honda and Suzuki ATVs.
+  - So no bike the row fit has a carb this replaces as an upgrade.
+- **MIK-VM-34-RD500**, Mikuni VM 34 "twin carbs" for the RD500LC / RZV500R.
+  - The VM34 is a single universal carb; the July scrape's page lists it
+    for GX390 and Predator small engines.
+  - The RD500 runs four 26 mm Mikunis.
+  - One or two 34 mm carbs are the wrong count and size for that V4.
+
+Kept as the universal carb, fitting one bike (`two_stroke_renames.py`):
+
+| Row was | Row is now | Why it stays | Price printed |
+|---|---|---|---|
+| Keihin "PWK 28 Carb Kit RS125" | Keihin PWK 28 flat-slide carburettor (1000-29S-B000), universal, adapted fit (KEI-PWK28-UNIV-RS125) | Keihin lists it for off-road two-stroke singles of 80-200 cc; the RS 125's stock carb is a 28 mm Dell'Orto | $337.00 (Dime City Cycles) |
+| Mikuni "TMX 38 Flat-Slide Carb CR500R" | Mikuni TMX 38 flat-slide carburettor kit (TMX38-27-K), universal, adapted fit (MIK-TMX38-UNIV-CR500) | Mikuni sells it for "250cc race engines"; the CR500R's stock carb is a 38 mm Keihin flat-slide | $299.22 regular (Happy Trail) |
+
+Notes on the kept rows:
+- Dennis Kirk lists Mikuni's TMX 38 under the 2001 CR500R as a "possible
+  fit", as it lists every universal carb, with no exact fit. That listing is
+  not taken as fitment evidence.
+- The TMX kit's 44 mm spigot was not checked against the CR500R's intake
+  boot. "Adapted fit" covers that.
+- Both keep the factors they shipped with (PWK 28 ×1.025; TMX 38 ×1.035
+  power, ×1.03 torque). These stay unsourced.
+
+The July scrape had priced the removed KTM row and both kept rows. Its USD
+reprice now skips the KTM row, through `REMOVED_FROM_CATALOG_IDS`, and the
+kept rows, through `RENAMED_IN_CATALOG_IDS`. The patch
+`scripts/patch_2026_12_15_two_stroke_renames.py` now also runs the phantom
+removal, so one patch carries sections 35 and 36.
+
+Effect on the quarter mile:
+- The kept rows keep their gains: RS125 0.238 s, CR500R 0.044 s.
+- Options that are gone:
+  - KTM 300 EXC TPI: 0.097 s
+  - KTM 250 SX: 0.048 s
+  - RD500LC: 0.126 s
+  - RZV500R: 0.163 s
+
+The same test applies to the K&N RC-2910 "R1" clamp-on lead from section
+25. That is next.
+
+Re-pinned:
+- parts 509 (`MIN_CATALOG_PARTS`, the fresh-seed floor, the site and docs);
+- two-stroke parts at least 24;
+- value_sources: 476 rows writing a value, 285 marked, 41 for power;
+- `tests/test_patch_2026_07_13.py`: USD reprice total 198.
+
+The guard `tests/test_two_stroke_renames.py` now also checks the universal
+marking and the two removals. No stock time moves.

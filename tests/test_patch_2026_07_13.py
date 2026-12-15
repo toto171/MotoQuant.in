@@ -298,10 +298,11 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
             "inr_reprice": 72,
             # 210 in SCRAPE_REPORT.md; five of those rows were template-stamped
             # parts removed from the catalog on 2026-11-10, and one was a
-            # phantom part removed on 2026-12-15. All six are in
-            # REMOVED_FROM_CATALOG_IDS. Three more were renamed on 2026-12-15
-            # to the product their maker sells (RENAMED_IN_CATALOG_IDS).
-            "usd_reprice": 201,
+            # phantom part removed on 2026-12-15, and one more in section 36.
+            # All seven are in REMOVED_FROM_CATALOG_IDS. Five more were renamed
+            # on 2026-12-15 to the product their maker sells
+            # (RENAMED_IN_CATALOG_IDS).
+            "usd_reprice": 198,
             "discontinued": 6,
             "fictional_brand_renames": 25,
             "tire_family_status": 48,
