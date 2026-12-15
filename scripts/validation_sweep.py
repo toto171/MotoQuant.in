@@ -3804,6 +3804,99 @@ BENCHMARKS.extend(
             0.0,
             "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2014)",
         ),
+        # ── Indonesian 150 cc tests added 2026-12-15 (each page read twice,
+        # the second time blind; reports/se_asia_150_tests_2026_12.md).
+        # Otomotif, "Adu Akselerasi dan Top Speed All New CB150R dan MT-15,
+        # Menang Mana?" (21 May 2021): "Data tes Yamaha MT-15" ... "0-402 m:
+        # 17,3 detik (@114,3 km/jam)", 0-100 m 6.7 s (@82.7), 0-201 m
+        # 10.6 s (@99.6), Racelogic. The article does not say when the MT-15
+        # was timed or which model year it was (the CB150R half is the
+        # 27 May 2021 test above), so the row carries the article's year and
+        # binds the 2021-24 catalog MT-15. No rider weight, venue or dyno for
+        # the MT-15. It contradicts the OtoRider 19.6 s row above by 2.3 s;
+        # the sim sits between the two, and both stay.
+        # URL: https://otomotifnet.gridoto.com/read/232703667/adu-akselerasi-dan-top-speed-all-new-cb150r-dan-mt-15-menang-mana?page=all
+        (
+            "Yamaha",
+            "MT-15",
+            2021,
+            17.30,
+            114.3,
+            "Otomotif Racelogic instrumented 402m comparo vs CB150R (Indonesia, 5/2021)",
+        ),
+        # Otomotif, "Data Lengkap Test Ride Yamaha MX King 150, 201 Meter
+        # Dalam 12 Detik" (8 April 2015): "0-402 m = 19,3 detik", no speed at
+        # 402 m; "Hasil Racelogic". The Jupiter MX King 150 is Yamaha
+        # Indonesia's name for the 150 cc liquid-cooled underbone sold in
+        # Malaysia as the Y15ZR (same 149.7 cc engine, 15.4 PS claim, same
+        # frame), so the row binds the catalog Y15ZR. The same figures appear
+        # in Otomotif's MX King vs Satria F150 comparo of 24 April 2015. Two
+        # dyno readings of the bike (12.24 hp on a Dynomite, 13.56 hp on a
+        # Dynojet 250i) disagree, so no power condition is set.
+        # URL: https://otomotifnet.gridoto.com/read/231043163/data-lengkap-test-ride-yamaha-mx-king-150-201-meter-dalam-12-detik
+        (
+            "Yamaha",
+            "Y15ZR",
+            2015,
+            19.30,
+            0.0,
+            "Otomotif Racelogic instrumented 402m test of the Jupiter MX King 150 (Indonesia, 4/2015)",
+        ),
+        # Otomotif, "Ini Dia 25 Motor Terkencang Di Bawah 250cc Versi
+        # OTOMOTIF" (28 June 2016), Racelogic Performance Box, best of at
+        # least five runs on a 1 km track (the source of the Ninja RR Mono
+        # row above): "Yamaha MX King 150" 0-402 m 18.6 s, 0-201 m 11.5 s.
+        # That is not the April 2015 test (19.3 s, 0-201 m 12 s), so it is a
+        # separate session and a second test of the same bike.
+        (
+            "Yamaha",
+            "Y15ZR",
+            2016,
+            18.60,
+            0.0,
+            "Otomotif Racelogic instrumented 402m best-run list, MX King 150 (Indonesia, 6/2016)",
+        ),
+        # The same list: "All New Suzuki Satria F150" 0-402 m 17.5 s, 0-201 m
+        # 10.9 s. The All New Satria F150 is the fuel-injected model
+        # (Otomotif, 16 February 2016: "All New Suzuki Satria F150 FI",
+        # 13.6 kW at 10,000 rpm), sold elsewhere from 2017 as the Raider
+        # R150 Fi; the catalog entry starts in 2017, so it borrows this 2016
+        # test through sweep_lib.SAME_PLATFORM_FALLBACKS.
+        (
+            "Suzuki",
+            "Raider R150 Fi",
+            2016,
+            17.50,
+            0.0,
+            "Otomotif Racelogic instrumented 402m best-run list, All New Satria F150 FI (Indonesia, 6/2016)",
+        ),
+        # The same list: "New Honda Sonic 150R" 0-402 m 18.4 s, 0-201 m
+        # 11.4 s. The New Sonic 150R was launched in August 2015.
+        (
+            "Honda",
+            "Sonic 150R",
+            2016,
+            18.40,
+            0.0,
+            "Otomotif Racelogic instrumented 402m best-run list, New Sonic 150R (Indonesia, 6/2016)",
+        ),
+        # Otomotif, "Hasil Test Ride Lengkap Honda Supra GTR 150, Beberkan
+        # Data Akselerasi, Power dan Konsumsi BBM" (19 June 2016): "0-402 m:
+        # 18,2 detik (111,5 km/j)". The article names Racelogic for the top
+        # speed only; Otomotif's stated method times acceleration with the
+        # same Racelogic box. Dyno power is a row condition
+        # (scripts/benchmark_conditions.json). The catalog entry starts in
+        # 2018 and borrows this 2016 test through SAME_PLATFORM_FALLBACKS
+        # (same 149.16 cc DOHC engine and frame).
+        # URL: https://otomotifnet.gridoto.com/read/231126964/hasil-test-ride-lengkap-honda-supra-gtr-150-beberkan-data-akselerasi-power-dan-konsumsi-bbm
+        (
+            "Honda",
+            "Supra GTR 150",
+            2016,
+            18.20,
+            111.5,
+            "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2016)",
+        ),
     ]
 )
 

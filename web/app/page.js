@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "286 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "292 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -59,7 +59,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_ftr1200.json).
+// (reports/acc_final_2026_12_15_se_asia_150.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -68,23 +68,23 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0828, mae: 0.2128, n: 24 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0404, mae: 0.1662, n: 77 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.004, mae: 0.1411, n: 42 },
-  { name: 'All bikes, weighted overall', bias: -0.0293, mae: 0.2293, n: 267 },
+  { name: 'All bikes, weighted overall', bias: -0.0187, mae: 0.2303, n: 271 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.012 s; DERIVED estimates
+// differences among non-derived benchmarks, mean ±0.011 s; DERIVED estimates
 // and unverified citations are excluded). Sync both together.
 const TOP10 = [
   { rank: 1,  name: 'Kawasaki Ninja ZX-4RR',      year: 2023, cc: '399 cc',  target: 12.70, sim: 12.7030, delta:  0.003, source: 'inSella 0-400 m test, 2026' },
   { rank: 2,  name: 'Kawasaki Ninja ZX-10RR',     year: 2021, cc: '998 cc',  target:  9.95, sim:  9.9434, delta: -0.007, source: 'MotoStatz (Dragy)' },
   { rank: 3,  name: 'Harley-Davidson Nightster',  year: 2022, cc: '975 cc',  target: 12.155, sim: 12.1637, delta:  0.008, source: 'Cycle World 2022 and inSella 2023 (mean of two tests 0.6 s apart)' },
-  { rank: 4,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
-  { rank: 5,  name: 'Kawasaki Ninja ZX-10R',      year: 2011, cc: '998 cc',  target: 10.205, sim: 10.1935, delta: -0.012, source: 'Sport Rider 2011 and 2012 (mean)' },
-  { rank: 6,  name: 'Hyosung GT250R',             year: 2008, cc: '249 cc',  target: 16.28, sim: 16.2671, delta: -0.013, source: 'Sport Rider, April 2013' },
-  { rank: 7,  name: 'Suzuki TL1000R',             year: 1998, cc: '996 cc',  target: 10.755, sim: 10.7408, delta: -0.014, source: 'Sport Rider, October and December 1998 (mean)' },
-  { rank: 8,  name: 'Triumph Street Triple 675',  year: 2007, cc: '675 cc',  target: 11.11, sim: 11.1255, delta:  0.016, source: 'Sport Rider, May 2008' },
-  { rank: 9,  name: 'Yamaha YZF-R6',              year: 2008, cc: '599 cc',  target: 10.892, sim: 10.9099, delta:  0.018, source: 'Sport Rider, five tests 2008-2013 (mean)' },
-  { rank: 10, name: 'Kawasaki Ninja 650',         year: 2020, cc: '649 cc',  target: 12.30, sim: 12.2820, delta: -0.018, source: 'MotoStatz (Dragy)' },
+  { rank: 4,  name: 'Honda Supra GTR 150',        year: 2018, cc: '149 cc',  target: 18.20, sim: 18.1910, delta: -0.009, source: 'Otomotif, June 2016 (Racelogic, Indonesia)' },
+  { rank: 5,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
+  { rank: 6,  name: 'Kawasaki Ninja ZX-10R',      year: 2011, cc: '998 cc',  target: 10.205, sim: 10.1935, delta: -0.012, source: 'Sport Rider 2011 and 2012 (mean)' },
+  { rank: 7,  name: 'Hyosung GT250R',             year: 2008, cc: '249 cc',  target: 16.28, sim: 16.2671, delta: -0.013, source: 'Sport Rider, April 2013' },
+  { rank: 8,  name: 'Suzuki TL1000R',             year: 1998, cc: '996 cc',  target: 10.755, sim: 10.7408, delta: -0.014, source: 'Sport Rider, October and December 1998 (mean)' },
+  { rank: 9,  name: 'Triumph Street Triple 675',  year: 2007, cc: '675 cc',  target: 11.11, sim: 11.1255, delta:  0.016, source: 'Sport Rider, May 2008' },
+  { rank: 10, name: 'Yamaha YZF-R6',              year: 2008, cc: '599 cc',  target: 10.892, sim: 10.9099, delta:  0.018, source: 'Sport Rider, five tests 2008-2013 (mean)' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -99,9 +99,9 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '82',      label: 'within 0.10 s' },
-  { num: '145',     label: 'within 0.20 s' },
-  { num: '±0.012 s', label: 'average error, 10 best' },
+  { num: '83',      label: 'within 0.10 s' },
+  { num: '146',     label: 'within 0.20 s' },
+  { num: '±0.011 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [

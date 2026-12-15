@@ -10,6 +10,26 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — A third measured MT-15 test and five Indonesian commuter tests (2026-12-15)
+- Otomotif's May 2021 MT-15 test (17.3 s at 114.3 km/h, Racelogic) now scores
+  the 2021-24 MT-15, which had borrowed OtoRider's 2019 row (19.6 s). The
+  2019-20 MT-15 keeps that row. The two measured tests of the same machine
+  are 2.3 s apart, and the sim sits between them: 1.0 s slow on Otomotif's,
+  most of it in the first 100 m, and 1.4 s quick on OtoRider's.
+- Four 150 cc commuters are scored for the first time: the MX King 150 (the
+  catalog's Y15ZR; Otomotif April 2015, 19.3 s, and Otomotif's June 2016
+  best-run list, 18.6 s), the Satria F150 FI (the catalog's Raider R150 Fi,
+  17.5 s), the Sonic 150R (18.4 s) and the Supra GTR 150 (June 2016, 18.2 s
+  at 111.5 km/h, with its Dynojet 250i power as a row condition). The 2016
+  Satria and Supra GTR tests reach their later catalog entries through
+  `sweep_lib.SAME_PLATFORM_FALLBACKS`. Every page was read twice, the second
+  time blind; guard `tests/test_se_asia_150_tests.py`.
+- Headline 0.2293 s over 267 -> 0.2303 s over 271 (recorded with
+  ALLOW_REGRESSION); the same 267 bikes 0.2278 s. Entry 150-200 0.512 ->
+  0.479 s, bias -0.302 -> -0.055 s; commuter 0.177 s over 4 -> 0.280 s over
+  8. Report `reports/acc_final_2026_12_15_se_asia_150.json`, write-up
+  `reports/se_asia_150_tests_2026_12.md`.
+
 ### Fixed — Four-stroke parts no longer fit two-stroke bikes (2026-12-15)
 - Twelve parts built for four-stroke engines (eight exhausts, an ECU flash
   kit, an injector piggyback, a turbo kit and a supercharger kit) had no

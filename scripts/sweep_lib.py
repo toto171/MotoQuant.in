@@ -187,6 +187,13 @@ SAME_PLATFORM_FALLBACKS: dict[tuple, frozenset] = {
     # years); the 2025 update (ride-by-wire, revised engine tune) does not
     # borrow it, hence the year_from key.
     ("kawasaki", "z900", 2020): frozenset({("z900", 2017)}),
+    # Otomotif timed the Indonesian All New Satria F150 FI in 2016; the
+    # catalog's Raider R150 Fi entry (the same 147.3 cc injected engine,
+    # 13.6 kW, and frame under its export name) starts in 2017.
+    ("suzuki", "raider r150 fi"): frozenset({("raider r150 fi", 2016)}),
+    # Otomotif timed the Supra GTR 150 in June 2016; the catalog entry
+    # starts in 2018 with the same 149.16 cc engine and frame.
+    ("honda", "supra gtr 150 (indonesia)"): frozenset({("supra gtr 150", 2016)}),
 }
 
 
