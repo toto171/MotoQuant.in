@@ -10624,20 +10624,86 @@ HONDA_CBR150R_2021 = spec_from_dict(
     source_name="spec_sheet",
 )
 
+# Honda CBR250RR (Indonesia), MC51, built by Astra Honda Motor. Split by
+# model year in December 2026: the 2017-2019 bike, the 2020-2022 SP and the
+# 2023-2026 SP have different engine ratings and three different gearboxes.
+# Until then one 2017-2026 entry carried the later SP's 42 hp, 14/38
+# sprockets and a 1.9 primary (a Tier-1 match to the CBR250R) on the 2017
+# bike. Gearing is from Honda Motor Co.'s Japanese documents for the same
+# MC51 (no Astra Honda document prints it; see sourced_gearing.py, evidence
+# "other_market"); the 14T drive sprocket is in the Indonesian 2016 parts
+# catalog. Power, torque and curb mass are Astra Honda's Indonesian figures.
 HONDA_CBR250RR_2017 = spec_from_dict(
     {
         "manufacturer": "Honda",
         "model_name": "CBR250RR (Indonesia)",
         "model_code": "CBR250RR",
         "year_from": 2017,
-        "year_to": 2026,
+        "year_to": 2019,
         "category": "sport",
         "displacement_cc": 249.7,
         "bore_mm": 62.0,
         "stroke_mm": 41.4,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 42.0,
+        # Astra Honda's launch specification (October 2016): 27.1 kW
+        # (36.8 PS) at 12,500 rpm, 22.5 Nm at 10,500 rpm. Read in detikOto,
+        # 'Ini Spesifikasi Resmi Honda CBR250RR', 25 Oct 2016
+        # (https://oto.detik.com/motor/d-3328745/ini-spesifikasi-resmi-honda-cbr250rr)
+        # and Otomotifnet, 26 Oct 2016, "36,4 dk/12.500 rpm", "22,5 Nm/10.500
+        # rpm" (article 231133410). 27.1 kW = 36.3 hp.
+        "peak_power_hp": 36.3,
+        "peak_power_rpm": 12500,
+        "peak_torque_nm": 22.5,
+        "peak_torque_rpm": 10500,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        # Honda Motor Co. press information, CBR250RR (2BK-MC51), May 2017:
+        # primary 2.781, final 2.928 (41/14).
+        "gear_ratios": [3.272, 2.187, 1.727, 1.421, 1.222, 1.068],
+        "primary_ratio": 2.781,
+        "front_sprocket": 14,
+        "rear_sprocket": 41,
+        "chain_pitch": "520",
+        # 2026-12 kerb-weight fix: Source: detikOto (Indonesia), 'Ini Spesifikasi
+        # Resmi Honda CBR250RR', 25 Oct 2016 (reprints Astra Honda's official spec
+        # table) "Curb Mas (kg) 168 (ABS), 165 (STD)"
+        # (https://oto.detik.com/motor/d-3328745/ini-spesifikasi-resmi-honda-cbr250rr).
+        # STD model; ABS 168 kg. Tank 14.5 L.
+        "wet_mass_kg": 165.0,
+        "wheelbase_mm": 1389.0,
+        "front_tire_size": "110/70-17",
+        "rear_tire_size": "140/70-17",
+        "cd": 0.60,
+        "frontal_area_m2": 0.46,
+    },
+    source_name="spec_sheet",
+)
+
+# The 2020 SP and SP Quick Shifter: a new engine (12.1:1) that the standard
+# bike did not get; the standard kept the 2017 engine.
+HONDA_CBR250RR_SP_2020 = spec_from_dict(
+    {
+        "manufacturer": "Honda",
+        "model_name": "CBR250RR SP (Indonesia)",
+        "model_code": "CBR250RR-SP",
+        "year_from": 2020,
+        "year_to": 2022,
+        "category": "sport",
+        "displacement_cc": 249.7,
+        "bore_mm": 62.0,
+        "stroke_mm": 41.4,
+        "compression_ratio": 12.1,
+        "cylinders": 2,
+        # Astra Honda, July 2020: 30 kW (41 PS) at 13,000 rpm, 25 Nm at
+        # 11,000 rpm, curb 168 kg (detikOto, 'Spesifikasi Lengkap Honda
+        # CBR250RR SP Quick Shifter', 24 Jul 2020,
+        # https://oto.detik.com/motor/d-5106934); Otomotifnet, 5 Oct 2020,
+        # "40,4 dk pada 13.000 rpm", 25 Nm at 11,000 rpm (article 232367475).
+        # 41 PS = 40.4 hp.
+        "peak_power_hp": 40.4,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 25.0,
         "peak_torque_rpm": 11000,
@@ -10645,26 +10711,60 @@ HONDA_CBR250RR_2017 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        "gear_ratios": [2.909, 2.000, 1.555, 1.272, 1.095, 0.962],
+        # Honda Motor Co. press release, CBR250RR (2BK-MC51), 23 Jul 2020:
+        # primary 2.781, final 2.928 (41/14); first gear 3.181.
+        "gear_ratios": [3.181, 2.187, 1.727, 1.421, 1.222, 1.068],
+        "primary_ratio": 2.781,
         "front_sprocket": 14,
-        "rear_sprocket": 38,
+        "rear_sprocket": 41,
         "chain_pitch": "520",
-        # 2026-10 epoch round 2: was 165 kg = Honda's CURB mass for the
-        # standard 2017 type (168 kg ABS; Honda global newsroom 2017-08-11 —
-        # https://global.honda/en/newsroom/worldnews/2017/2170811CBR250RR.html)
-        # entered as dry. Tank 14.5 L (AHM / Indomoto launch spec). Dry ~=
-        # 165 - 14.5 L x 0.74 kg/L (10.7) = 154.3 kg (oil + coolant ignored).
-        # OPEN (not verified): the 42 hp rating looks like the 2020+ 41 PS
-        # update while the bound benchmark is a 2017 bike; the primary comes
-        # from a Tier-1 entry (1.9) that cites no source.
-        # 2026-12 kerb-weight fix: replaces the 154.3 kg previously stored as dry mass,
-        # which is not a figure the manufacturer publishes. Source: detikOto
-        # (Indonesia), 'Ini Spesifikasi Resmi Honda CBR250RR', 25 Oct 2016 (reprints
-        # Astra Honda's official spec table) "Curb Mas (kg) 168 (ABS), 165 (STD)"
-        # (https://oto.detik.com/motor/d-3328745/ini-spesifikasi-resmi-honda-cbr250rr).
-        # 2017 STD model; ABS 168 kg. The catalog's 42 hp is the later SP engine's
-        # rating.
-        "wet_mass_kg": 165.0,
+        "wet_mass_kg": 168.0,
+        "wheelbase_mm": 1389.0,
+        "front_tire_size": "110/70-17",
+        "rear_tire_size": "140/70-17",
+        "cd": 0.60,
+        "frontal_area_m2": 0.46,
+    },
+    source_name="spec_sheet",
+)
+
+# The 2023 SP (launched September 2022): cylinder head, piston rings and
+# camshaft changed, and a new gearbox and final drive.
+HONDA_CBR250RR_SP_2023 = spec_from_dict(
+    {
+        "manufacturer": "Honda",
+        "model_name": "CBR250RR SP (Indonesia)",
+        "model_code": "CBR250RR-SP",
+        "year_from": 2023,
+        "year_to": 2026,
+        "category": "sport",
+        "displacement_cc": 249.7,
+        "bore_mm": 62.0,
+        "stroke_mm": 41.4,
+        "compression_ratio": 12.1,
+        "cylinders": 2,
+        # Astra Honda, September 2022: 31 kW (42 PS) at 13,000 rpm, 25 Nm at
+        # 11,000 rpm (Otomotifnet, 19 Sep 2022, article 233485826; Autofun
+        # Indonesia, 24 Sep 2022, quoting AHM's technical service division).
+        # 42 PS = 41.4 hp. Honda Japan rates the same engine 42 PS at 13,500.
+        "peak_power_hp": 41.4,
+        "peak_power_rpm": 13000,
+        "peak_torque_nm": 25.0,
+        "peak_torque_rpm": 11000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        # Honda Motor Co. specification sheet, CBR250RR (8BK-MC51), as of
+        # January 2023: primary 2.781, final 3.000 (42/14).
+        "gear_ratios": [3.272, 2.285, 1.772, 1.428, 1.208, 1.041],
+        "primary_ratio": 2.781,
+        "front_sprocket": 14,
+        "rear_sprocket": 42,
+        "chain_pitch": "520",
+        # Honda Japan's vehicle mass for 8BK-MC51 (Astra Honda printed none
+        # for the 2023 SP; its 2020 SP was also 168 kg).
+        "wet_mass_kg": 168.0,
         "wheelbase_mm": 1389.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "140/70-17",
@@ -13564,6 +13664,8 @@ ALL_KNOWN_BIKES = [
     HONDA_CB150R_STREETFIRE_2017,
     HONDA_CBR150R_2021,
     HONDA_CBR250RR_2017,
+    HONDA_CBR250RR_SP_2020,
+    HONDA_CBR250RR_SP_2023,
     # Yamaha SE Asia underbones / small sports
     YAMAHA_Y15ZR_2015,
     YAMAHA_Y15ZR_V2_2021,

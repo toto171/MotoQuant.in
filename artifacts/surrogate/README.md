@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.43, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_43.npz` | v2.43 training dataset (9,058 rows × 26 features) | 642 KB |
+| `surrogate_numpy.npz` | **v2.44, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_44.npz` | v2.44 training dataset (9,084 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,23 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.44 (December 15, 2026)
+
+Regen trigger: gearing batch 19 (reports/gearing_sourcing_2026_12.md). The
+Raider R150 Fi runs on its owner's-manual gearbox; the Honda CBR250RR
+(Indonesia) is split into the 2017-2019 bike, the 2020-2022 SP and the
+2023-2026 SP, each with its own rated power and Honda's gearing for the
+engine; the twin-under-300 cc band primary moves (Hyosung GT250R). The
+pinned references do not move. Same recipe as v2.43: 539 bikes → 9,084
+tasks, 9,084 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.43 | v2.44 |
+|---|---|---|
+| Holdout MAE | 52.8 ms (n=1,351) | 50.0 ms (n=1,355) |
+| Holdout RMSE | 79.4 ms | 77.2 ms |
+| Holdout R² | 0.9993 | 0.9994 |
+| Trap MAE | 0.81 km/h | 0.82 km/h |
 
 ## v2.43 (December 15, 2026)
 

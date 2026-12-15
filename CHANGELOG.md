@@ -10,6 +10,32 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — the Raider R150 Fi's gearbox, and the CBR250RR split by model year (2026-12-15)
+- The Suzuki Raider R150 Fi carried a 600-class supersport cassette with a
+  1.9 primary and the carburetted Raider's 43T sprocket. It now runs on the
+  gearbox in Suzuki Philippines' owner's manual (primary 69/21, 14/38) and
+  goes from 0.69 s slow to 0.35 s quick of Otomotif's test; the 1.07 s it
+  lost by 100 m was the gearbox.
+- The Honda CBR250RR (Indonesia) is three catalog entries: the 2017-2019
+  bike (Astra Honda's 36.8 PS), the 2020-2022 SP (41 PS, a new first gear)
+  and the 2023-2026 SP (42 PS, a new gearbox and final drive). One
+  2017-2026 entry had carried the later SP's 42 hp and the single-cylinder
+  CBR250R's gearbox. Gearing is Honda Motor Co.'s Japanese documents for
+  the same MC51 engine; `sourced_gearing.py` has a new evidence kind,
+  `other_market`, for that, and the rear sprocket is unverified for
+  Indonesia. `scripts/patch_2026_12_15_cbr250rr_split.py` narrows the
+  database row and adds the two SPs (536 catalog bikes).
+- Otomotif's September 2020 test of the CBR250RR SP Quick Shifter (14.5 s
+  at 145.6 km/h) scores the 2020-2022 SP, with its 59 kg tester and the
+  test unit's 32.93 hp Sportisi dyno reading as row conditions. The 2017
+  bike goes from 0.51 s to 0.09 s slow; the SP lands 0.24 s slow.
+- 0.2301 s over 287 runs -> 0.2262 s over 288 (bias -0.0180 -> -0.0219).
+  Entry 200-300 0.256 -> 0.220, commuter 0.280 -> 0.234. The new reference
+  row refits the benchmark review: the Africa Twin Adventure Sports owner
+  timeslip is held again and the derived Tiger 900 GT Pro row scored
+  (adventure 0.266 -> 0.251). Write-up: `reports/gearing_sourcing_2026_12.md`,
+  batch 19. Surrogate v2.44.
+
 ### Changed — V-twin and V4 full systems: the V-Strom 650 table and Ducati's printed gains (2026-12-15)
 - Akrapovič prints one complete-system table without a map for a V-twin, the
   Suzuki V-Strom 650 (+6.9 %). The SC-Project V-Strom 650 system now carries
