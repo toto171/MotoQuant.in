@@ -1,6 +1,6 @@
 {
- "_doc": "Accuracy sweep of 15 December 2026 after Otomotif's Racelogic test of the Royal Enfield Meteor 350 (19.10 s @ 110.1 km/h, June 2021, read twice, the second read blind; reports/otomotif_test_rides_2026_12.md, batch 3), the catalog bike's first test: the simulation is 0.15 s quick of it. The new reference row moves the benchmark reviewer's trap fit back, so the derived Tiger 900 GT Pro row (3.6 spreads, limit 3.5) is held again (scripts/benchmark_holds.json: 20 held). Headline 0.2312 s over 286 -> 0.2309 s over 286; single 300-500 0.371 s over 21 -> 0.359 s over 22; adventure 0.251 s over 16 -> 0.252 s over 15. Every other class unchanged. Topspeed block copied from acc_final_2026_12_15_otomotif_batch2.json (no top-speed row changed).",
- "generated_at": "2026-12-15T13:41:12Z",
+ "_doc": "Accuracy sweep of 15 December 2026 after Otomotif's Racelogic test of the Royal Enfield Meteor 350 (19.10 s @ 110.1 km/h, June 2021, read twice, the second read blind; reports/otomotif_test_rides_2026_12.md, batch 3), the catalog bike's first test: the simulation is 0.15 s quick of it. The new reference row moves the benchmark reviewer's trap fit back, so the derived Tiger 900 GT Pro row (3.6 spreads, limit 3.5) is held again (scripts/benchmark_holds.json: 20 held). Measured on main after the copied-figures intake pass (PR 250). Headline 0.2299 s over 286 -> 0.2297 s over 286; single 300-500 0.368 s over 21 -> 0.356 s over 22; adventure 0.251 s over 16 -> 0.252 s over 15. Every other class unchanged. Topspeed block copied from acc_final_2026_12_15_copied_figures.json (no top-speed row changed).",
+ "generated_at": "2026-12-15T13:57:11Z",
  "references": {
   "K5": 10.0941,
   "R1": 10.138,
@@ -90,9 +90,9 @@
   "single-300-500": {
    "n": 22,
    "w_sum": 17.7,
-   "w_mean_abs": 0.3588,
-   "w_bias": -0.0918,
-   "raw_mean_abs": 0.3612
+   "w_mean_abs": 0.3561,
+   "w_bias": -0.0891,
+   "raw_mean_abs": 0.359
   },
   "small-i4-screamer": {
    "n": 2,
@@ -111,9 +111,9 @@
   "touring": {
    "n": 5,
    "w_sum": 4.7,
-   "w_mean_abs": 0.2319,
-   "w_bias": 0.0636,
-   "raw_mean_abs": 0.2336
+   "w_mean_abs": 0.1783,
+   "w_bias": 0.1172,
+   "raw_mean_abs": 0.1833
   },
   "two-stroke": {
    "n": 7,
@@ -126,9 +126,9 @@
  "overall": {
   "n": 286,
   "w_sum": 240.8,
-  "w_mean_abs": 0.2309,
-  "w_bias": -0.0189,
-  "raw_mean_abs": 0.2487
+  "w_mean_abs": 0.2297,
+  "w_bias": -0.0176,
+  "raw_mean_abs": 0.2477
  },
  "trap_clusters": {
   "adventure": {
@@ -217,9 +217,9 @@
   },
   "touring": {
    "n": 4,
-   "w_mean_abs_kmh": 6.16,
-   "w_bias_kmh": 0.38,
-   "raw_mean_abs_kmh": 5.78
+   "w_mean_abs_kmh": 2.91,
+   "w_bias_kmh": -2.88,
+   "raw_mean_abs_kmh": 2.77
   },
   "two-stroke": {
    "n": 6,
@@ -230,9 +230,9 @@
  },
  "trap_overall": {
   "n": 220,
-  "w_mean_abs_kmh": 3.99,
-  "w_bias_kmh": 0.05,
-  "raw_mean_abs_kmh": 4.2
+  "w_mean_abs_kmh": 3.92,
+  "w_bias_kmh": -0.02,
+  "raw_mean_abs_kmh": 4.15
  },
  "by_rules": {
   "epoch": {
@@ -322,9 +322,9 @@
     "single-300-500": {
      "n": 22,
      "w_sum": 17.7,
-     "w_mean_abs": 0.3588,
-     "w_bias": -0.0918,
-     "raw_mean_abs": 0.3612
+     "w_mean_abs": 0.3561,
+     "w_bias": -0.0891,
+     "raw_mean_abs": 0.359
     },
     "small-i4-screamer": {
      "n": 2,
@@ -343,9 +343,9 @@
     "touring": {
      "n": 5,
      "w_sum": 4.7,
-     "w_mean_abs": 0.2319,
-     "w_bias": 0.0636,
-     "raw_mean_abs": 0.2336
+     "w_mean_abs": 0.1783,
+     "w_bias": 0.1172,
+     "raw_mean_abs": 0.1833
     },
     "two-stroke": {
      "n": 7,
@@ -358,9 +358,9 @@
    "overall": {
     "n": 286,
     "w_sum": 240.8,
-    "w_mean_abs": 0.2309,
-    "w_bias": -0.0189,
-    "raw_mean_abs": 0.2487
+    "w_mean_abs": 0.2297,
+    "w_bias": -0.0176,
+    "raw_mean_abs": 0.2477
    },
    "trap_clusters": {
     "adventure": {
@@ -449,9 +449,9 @@
     },
     "touring": {
      "n": 4,
-     "w_mean_abs_kmh": 6.16,
-     "w_bias_kmh": 0.38,
-     "raw_mean_abs_kmh": 5.78
+     "w_mean_abs_kmh": 2.91,
+     "w_bias_kmh": -2.88,
+     "raw_mean_abs_kmh": 2.77
     },
     "two-stroke": {
      "n": 6,
@@ -462,9 +462,9 @@
    },
    "trap_overall": {
     "n": 220,
-    "w_mean_abs_kmh": 3.99,
-    "w_bias_kmh": 0.05,
-    "raw_mean_abs_kmh": 4.2
+    "w_mean_abs_kmh": 3.92,
+    "w_bias_kmh": -0.02,
+    "raw_mean_abs_kmh": 4.15
    }
   },
   "legacy": {
@@ -554,9 +554,9 @@
     "single-300-500": {
      "n": 28,
      "w_sum": 18.3,
-     "w_mean_abs": 0.4514,
-     "w_bias": -0.0608,
-     "raw_mean_abs": 0.8933
+     "w_mean_abs": 0.4511,
+     "w_bias": -0.0605,
+     "raw_mean_abs": 0.8915
     },
     "small-i4-screamer": {
      "n": 2,
@@ -575,9 +575,9 @@
     "touring": {
      "n": 5,
      "w_sum": 4.7,
-     "w_mean_abs": 0.1817,
-     "w_bias": 0.0134,
-     "raw_mean_abs": 0.182
+     "w_mean_abs": 0.1281,
+     "w_bias": 0.067,
+     "raw_mean_abs": 0.1317
     },
     "two-stroke": {
      "n": 9,
@@ -590,9 +590,9 @@
    "overall": {
     "n": 322,
     "w_sum": 253.7,
-    "w_mean_abs": 0.2765,
-    "w_bias": -0.0323,
-    "raw_mean_abs": 0.3587
+    "w_mean_abs": 0.2755,
+    "w_bias": -0.0313,
+    "raw_mean_abs": 0.3577
    },
    "trap_clusters": {
     "adventure": {
@@ -664,8 +664,8 @@
     "single-300-500": {
      "n": 16,
      "w_mean_abs_kmh": 3.05,
-     "w_bias_kmh": 0.43,
-     "raw_mean_abs_kmh": 5.12
+     "w_bias_kmh": 0.42,
+     "raw_mean_abs_kmh": 5.08
     },
     "small-i4-screamer": {
      "n": 2,
@@ -681,9 +681,9 @@
     },
     "touring": {
      "n": 4,
-     "w_mean_abs_kmh": 6.06,
-     "w_bias_kmh": 0.76,
-     "raw_mean_abs_kmh": 5.66
+     "w_mean_abs_kmh": 2.81,
+     "w_bias_kmh": -2.5,
+     "raw_mean_abs_kmh": 2.65
     },
     "two-stroke": {
      "n": 8,
@@ -694,9 +694,9 @@
    },
    "trap_overall": {
     "n": 262,
-    "w_mean_abs_kmh": 4.87,
-    "w_bias_kmh": 1.41,
-    "raw_mean_abs_kmh": 5.62
+    "w_mean_abs_kmh": 4.81,
+    "w_bias_kmh": 1.35,
+    "raw_mean_abs_kmh": 5.57
    }
   }
  },
@@ -787,9 +787,9 @@
    "single-300-500": {
     "n": 22,
     "w_sum": 17.2,
-    "w_mean_abs": 0.4379,
-    "w_bias": -0.2348,
-    "raw_mean_abs": 0.4274
+    "w_mean_abs": 0.4351,
+    "w_bias": -0.232,
+    "raw_mean_abs": 0.4252
    },
    "small-i4-screamer": {
     "n": 2,
@@ -808,9 +808,9 @@
    "touring": {
     "n": 5,
     "w_sum": 4.7,
-    "w_mean_abs": 0.2363,
-    "w_bias": -0.0412,
-    "raw_mean_abs": 0.2333
+    "w_mean_abs": 0.1827,
+    "w_bias": 0.0124,
+    "raw_mean_abs": 0.1829
    },
    "two-stroke": {
     "n": 7,
@@ -823,9 +823,9 @@
   "overall": {
    "n": 286,
    "w_sum": 236.3,
-   "w_mean_abs": 0.2916,
-   "w_bias": -0.1024,
-   "raw_mean_abs": 0.2995
+   "w_mean_abs": 0.2904,
+   "w_bias": -0.1012,
+   "raw_mean_abs": 0.2984
   },
   "trap_clusters": {
    "adventure": {
@@ -914,9 +914,9 @@
    },
    "touring": {
     "n": 4,
-    "w_mean_abs_kmh": 6.06,
-    "w_bias_kmh": 0.76,
-    "raw_mean_abs_kmh": 5.66
+    "w_mean_abs_kmh": 2.81,
+    "w_bias_kmh": -2.5,
+    "raw_mean_abs_kmh": 2.65
    },
    "two-stroke": {
     "n": 6,
@@ -927,9 +927,9 @@
   },
   "trap_overall": {
    "n": 219,
-   "w_mean_abs_kmh": 4.58,
-   "w_bias_kmh": 1.4,
-   "raw_mean_abs_kmh": 4.71
+   "w_mean_abs_kmh": 4.51,
+   "w_bias_kmh": 1.33,
+   "raw_mean_abs_kmh": 4.65
   }
  },
  "conditions_generic": {
@@ -1019,9 +1019,9 @@
    "single-300-500": {
     "n": 22,
     "w_sum": 17.2,
-    "w_mean_abs": 0.3349,
-    "w_bias": -0.0284,
-    "raw_mean_abs": 0.3468
+    "w_mean_abs": 0.3321,
+    "w_bias": -0.0256,
+    "raw_mean_abs": 0.3446
    },
    "small-i4-screamer": {
     "n": 2,
@@ -1040,9 +1040,9 @@
    "touring": {
     "n": 5,
     "w_sum": 4.7,
-    "w_mean_abs": 0.1817,
-    "w_bias": 0.0134,
-    "raw_mean_abs": 0.182
+    "w_mean_abs": 0.1281,
+    "w_bias": 0.067,
+    "raw_mean_abs": 0.1317
    },
    "two-stroke": {
     "n": 7,
@@ -1055,9 +1055,9 @@
   "overall": {
    "n": 286,
    "w_sum": 236.3,
-   "w_mean_abs": 0.2545,
-   "w_bias": -0.0149,
-   "raw_mean_abs": 0.2688
+   "w_mean_abs": 0.2533,
+   "w_bias": -0.0136,
+   "raw_mean_abs": 0.2678
   },
   "trap_clusters": {
    "adventure": {
@@ -1146,9 +1146,9 @@
    },
    "touring": {
     "n": 4,
-    "w_mean_abs_kmh": 6.06,
-    "w_bias_kmh": 0.76,
-    "raw_mean_abs_kmh": 5.66
+    "w_mean_abs_kmh": 2.81,
+    "w_bias_kmh": -2.5,
+    "raw_mean_abs_kmh": 2.65
    },
    "two-stroke": {
     "n": 6,
@@ -1159,9 +1159,9 @@
   },
   "trap_overall": {
    "n": 219,
-   "w_mean_abs_kmh": 4.58,
-   "w_bias_kmh": 1.4,
-   "raw_mean_abs_kmh": 4.71
+   "w_mean_abs_kmh": 4.51,
+   "w_bias_kmh": 1.33,
+   "raw_mean_abs_kmh": 4.65
   }
  },
  "conditions_delta": {

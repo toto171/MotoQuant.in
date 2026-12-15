@@ -211,10 +211,13 @@ its own tests.
 show the high speed at 402 m that the bigger Indonesian tests show
 (reports/logger_splits_2026_12.md).
 
+Measured on main after the copied-figures intake pass (PR 250), which
+changed the Speed 400's power and so the singles baseline:
+
 | | Before | After |
 |---|---|---|
-| Headline | 0.2312 s over 286 | 0.2309 s over 286 |
-| Singles 300-500 | 0.371 s over 21 | 0.359 s over 22 |
+| Headline | 0.2299 s over 286 | 0.2297 s over 286 |
+| Singles 300-500 | 0.368 s over 21 | 0.356 s over 22 |
 | Adventure 700+ | 0.251 s over 16 | 0.252 s over 15 |
 
 The Indonesian press family moves from 29 tests at bias -0.109 s to 30 at
