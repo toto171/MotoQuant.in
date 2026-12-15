@@ -72,7 +72,9 @@ BAND_MOVES = [
 ]
 
 
-def remove_phantoms(conn, log) -> dict:
+def remove_phantoms(conn, log, removed=None) -> dict:
+    """Delete each (manufacturer, model, model_code, year_from) row in
+    ``removed`` (default: this patch's REMOVED) and everything hanging off it."""
     counts = {
         "bikes_removed": 0,
         "configs_deleted": 0,
@@ -82,7 +84,7 @@ def remove_phantoms(conn, log) -> dict:
         "fitments_deleted": 0,
         "archetypes_deleted": 0,
     }
-    for mfr, model, code, year in REMOVED:
+    for mfr, model, code, year in REMOVED if removed is None else removed:
         row = _find_model(conn, mfr, model, code, year)
         if row is None:
             continue

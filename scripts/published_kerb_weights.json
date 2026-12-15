@@ -186,7 +186,7 @@
    "manufacturer": "Yamaha",
    "model": "MT-07 SP",
    "year_from": 2021,
-   "why": "Yamaha sold no 'MT-07 SP'; the page is the standard 2021 MT-07, and the entry needs a decision before it takes a weight."
+   "why": "Yamaha sold no 'MT-07 SP'; the page is the standard 2021 MT-07. The entry was removed from the catalog on 2026-12-15 (scripts/patch_2026_12_15_remove_phantoms.py)."
   },
   {
    "manufacturer": "Yamaha",

@@ -4494,8 +4494,8 @@ BENCHMARKS.extend(
         # inSella, "Yamaha MT-07 2025": "0-400 m" 12,4 s
         # The 2025 model; the page does not say the optional Y-AMT was fitted.
         # The row names the catalog's 2025-26 entry: the 2025 MT-07 has a new
-        # frame, and the MT-07 SP (2021-26 in the catalog, built on the 2021
-        # bike) keeps Motorcycle Consumer News' test of the earlier frame.
+        # frame, and the 2018-24 MT-07 keeps Motorcycle Consumer News' test of
+        # the earlier frame.
         # URL: https://www.insella.it/prova/yamaha-mt-07-2025
         (
             "Yamaha",
