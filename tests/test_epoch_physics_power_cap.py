@@ -164,3 +164,36 @@ def test_every_catalog_synthetic_curve_respects_rated_power():
     assert checked > 400
     assert band >= 33  # the plateau-band bikes the audit flagged are covered
     assert worst <= 1 + 1e-12, worst
+
+
+def test_two_stroke_catalog_curves_carry_no_claim_boost():
+    """A synthetic 2T curve makes its rated power x the 2T crank recal, no more.
+
+    Until December 2026 the builder also multiplied the curve by 1.10 under
+    50 hp and 1.07 from 50 to 80 hp, so the RD350 made 43 hp at the wheel
+    from a 39 hp crank claim (reports/two_stroke_power_2026_12.md). The band
+    is Gaussian around the tuned rpm and scaled to the rated power at
+    peak_power_rpm, so its peak can sit a little above it: 2 % is allowed.
+    """
+    from motoquant.scraper.importer import spec_to_bike_config
+    from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+
+    logging.disable(logging.WARNING)
+    checked = 0
+    worst = 0.0
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for spec in ALL_KNOWN_BIKES:
+                if (spec.stroke_type or 4) != 2 or not spec.peak_power_hp:
+                    continue
+                curve = spec_to_bike_config(spec).engine.dyno_curve
+                if curve is None or curve.is_at_wheel:
+                    continue
+                cap = float(spec.peak_power_hp) * defaults._CRANK_MODE_RECAL_2T
+                worst = max(worst, _max_power_hp(curve) / cap)
+                checked += 1
+    finally:
+        logging.disable(logging.NOTSET)
+    assert checked >= 15
+    assert worst <= 1.02, worst

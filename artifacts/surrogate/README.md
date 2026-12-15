@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.46, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_46.npz` | v2.46 training dataset (9,084 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.47, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_47.npz` | v2.47 training dataset (9,084 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,25 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.47 (December 15, 2026)
+
+Regen trigger: the synthetic two-stroke torque curve lost its 1.10 (under
+50 hp) / 1.07 (50-80 hp) power factor (reports/two_stroke_power_2026_12.md),
+which lowers the curves of the 19 catalog two-strokes rated under 80 hp
+without a measured dyno curve. The pinned references do not move. Same recipe
+as v2.46: 539 bikes → 9,084 tasks, 9,084 valid rows; hidden 128,64, 600
+epochs, 3 restarts.
+
+| Metric (ET) | v2.46 | v2.47 |
+|---|---|---|
+| Holdout MAE | 49.2 ms (n=1,355) | 54.2 ms (n=1,355) |
+| Holdout RMSE | 78.2 ms | 87.0 ms |
+| Holdout R² | 0.9994 | 0.9992 |
+| Trap MAE | 0.78 km/h | 0.80 km/h |
+
+The holdout moves by about what one retrain moves it (v2.45 to v2.46 took
+RMSE from 72.1 to 78.2 ms on a smaller data change).
 
 ## v2.46 (December 15, 2026)
 

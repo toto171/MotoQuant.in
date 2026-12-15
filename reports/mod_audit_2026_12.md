@@ -1523,9 +1523,10 @@ in `scripts/build_tests.json` (section 15). Two were found and read twice.
   86.35 mph. With DG road chambers and the jetting they need (mains 105 to
   110, needle one notch richer, timing 2.2 mm), and nothing else changed, it
   ran 13.91 s at 92.30 mph. The catalog's RD350 chambers (+9 hp, +23 %)
-  take 0.75 s off and add 4.0 mph in the sim. The measured change is 0.91 s
-  and 5.95 mph. The row is not too high: if anything, the measured trap
-  gain points to more.
+  took 0.75 s off and added 4.0 mph in the sim, with the two-stroke
+  curve's old 1.10 power factor (see below). The measured change is 0.91 s
+  and 5.95 mph. The row is not too high: if anything, the
+  measured trap gain points to more.
 * *Motocross Action, 2023.* The TC250, which shares the KTM 250 SX's engine,
   went from 52.12 to 53.38 hp (+2.4 %) with FMF's Factory Fatty pipe and
   Powercore 2.1 silencer. The catalog's FMF row (a Gnarly pipe, +3 hp) gives
@@ -1546,7 +1547,11 @@ headline's row). The two-stroke torque curve in `defaults.py` multiplies
 torque by 1.10 below 50 hp, and by 1.07 from 50 to 80 hp, to close an
 elapsed-time gap. The traps suggest the factor makes up for curve shape with
 top-end power. The 250 SX shows the same pattern: 51.2 hp at the wheel from
-a 48 hp claim.
+a 48 hp claim. *Taken up in `reports/two_stroke_power_2026_12.md`:* the
+factor is gone. The stock RD350 now runs 14.62 s at 92.5 mph with 37.2 hp at
+the wheel (error -0.20 s and +6.2 mph against the 1978 test, was -0.63 s and
++9.3 mph), and the piped build 13.84 s (error -0.07 s, was -0.44 s with
+the section 23 cap). The chambers now take 0.78 s and add 5.6 mph.
 
 Guards: `tests/test_exhaust_weights.py` (the reads agree and add up, the
 generic rows sit inside the printed ranges, and the flags hold) and
@@ -1662,7 +1667,8 @@ kept in `specifications["bounded"]`, and `restore_bounded` puts it back.
 The other ten rows already sit inside the bound, from x1.06 (the FMF
 Gnarly) to x1.21 (the RG500 and H2 750 pipes). On the RD350 build test the
 catalog's chambers now take 0.73 s and add 3.9 mph, against the measured
-0.91 s and 5.95 mph. The RX100's capped gain is 6.3 % of its quarter
+0.91 s and 5.95 mph (0.78 s and 5.6 mph once the two-stroke curve lost its
+1.10 power factor, section 21). The RX100's capped gain is 6.3 % of its quarter
 mile, about what the RD350 measured (6.1 %).
 
 The Yezdi's 13 hp is the single-cylinder figure from the geometry pass
