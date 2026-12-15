@@ -21,6 +21,17 @@ full-system tables for that layout.
 * through the simulator a class system raises peak power by its factor;
 * the patch is idempotent and fixes an unpatched copy; a fresh seed carries
   the same values (seed-source fold).
+
+Litre superbikes (section 17): full systems that fit only sport-category
+inline fours and V4s of 990 to 1,110 cc carry the median of Akrapovic's
+tables for such bikes measured with the map the page requires, and hold the
+engine-map slot, so a map device next to one is skipped:
+
+* the tables match the evidence file, each read twice, every page calls the
+  map required or mandatory, and the tables left out only recommend one;
+* the class list is what fitment gives, the tested bikes lie inside the
+  bounds, and every class row carries the factor and ``includes_ecu_map``;
+* the factor sits well under the inline-four factor times a map device.
 """
 
 from __future__ import annotations
@@ -50,14 +61,23 @@ from motoquant.database.seed_catalogs.full_systems import (
     FULL_I4_TESTS,
     FULL_TYPES,
     LAYOUT_CODED_WRONG,
+    LITRE_SUPERBIKE_CC,
+    LITRE_SUPERBIKE_FULL_GAIN,
+    LITRE_SUPERBIKE_FULL_SYSTEMS,
+    LITRE_SUPERBIKE_MAKER_ROWS,
+    LITRE_SUPERBIKE_TABLES,
+    LITRE_SUPERBIKE_TESTS,
     TWIN_TRIPLE_FULL_GAIN,
     TWIN_TRIPLE_FULL_MIN_HP,
     TWIN_TRIPLE_FULL_SYSTEMS,
     TWIN_TRIPLE_FULL_TESTS,
     apply_full_system_gain,
+    is_litre_superbike,
 )
 from motoquant.database.seed_catalogs.maker_dyno import MAKER_DYNO
+from motoquant.database.seed_catalogs.map_devices import MAP_DEVICE_GAIN
 from motoquant.parts import is_compatible
+from motoquant.parts.build import SKIP_SLOT_TAKEN, plan_build
 
 _REPO = Path(__file__).resolve().parent.parent
 _SHIPPED_DB = _REPO / "motoquant.db"
@@ -119,11 +139,15 @@ def _rows(conn) -> list[dict]:
     return [dict(r) for r in rows]
 
 
+_SLOTS = ("exhaust", "exhaust+ecu")
+_ALL = FULL_I4_SYSTEMS | TWIN_TRIPLE_FULL_SYSTEMS | LITRE_SUPERBIKE_FULL_SYSTEMS
+
+
 def _members(conn, part_numbers) -> list[dict]:
     return [
         r
         for r in _rows(conn)
-        if r["part_number"] in part_numbers and exclusive_slot(r) == "exhaust"
+        if r["part_number"] in part_numbers and exclusive_slot(r) in _SLOTS
     ]
 
 
@@ -211,9 +235,9 @@ class TestClasses:
         assert min(hp[m] for m in tested) == TWIN_TRIPLE_FULL_MIN_HP
 
     def test_class_lists_are_what_fitment_and_layout_give(self, conn, bikes):
-        i4, twin_triple = set(), set()
+        i4, twin_triple, litre = set(), set(), set()
         for r in _rows(conn):
-            if exclusive_slot(r) != "exhaust" or r["part_number"] in MAKER_DYNO:
+            if exclusive_slot(r) not in _SLOTS or r["part_number"] in MAKER_DYNO:
                 continue
             if _type(r) not in FULL_TYPES or r["part_number"] in LAYOUT_CODED_WRONG:
                 continue
@@ -224,17 +248,20 @@ class TestClasses:
                 continue
             layouts = {b.get("cylinder_config") for b in fits}
             low = min(b["peak_power_hp"] for b in fits)
-            if layouts == {"I4"} and low >= FULL_I4_MIN_HP:
+            if all(is_litre_superbike(b) for b in fits):
+                litre.add(r["part_number"])
+            elif layouts == {"I4"} and low >= FULL_I4_MIN_HP:
                 i4.add(r["part_number"])
             elif layouts <= {"I2", "I3"} and low >= TWIN_TRIPLE_FULL_MIN_HP:
                 twin_triple.add(r["part_number"])
+        assert litre == LITRE_SUPERBIKE_FULL_SYSTEMS
         assert i4 == FULL_I4_SYSTEMS
         assert twin_triple == TWIN_TRIPLE_FULL_SYSTEMS
 
     def test_rows_coded_with_the_wrong_layout_are_left_out(self, conn, bikes):
         for pn in LAYOUT_CODED_WRONG:
             (row,) = [r for r in _rows(conn) if r["part_number"] == pn]
-            assert pn not in FULL_I4_SYSTEMS | TWIN_TRIPLE_FULL_SYSTEMS
+            assert pn not in _ALL
             assert _HP in (_params(row)["param_deltas"] or {}), pn
 
 
@@ -242,8 +269,14 @@ class TestShippedRows:
     @pytest.mark.parametrize(
         ("part_numbers", "gain", "phrase", "n"),
         [
-            (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 21),
+            (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 11),
             (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN, "twin and triple", 7),
+            (
+                LITRE_SUPERBIKE_FULL_SYSTEMS,
+                LITRE_SUPERBIKE_FULL_GAIN,
+                "litre superbikes",
+                12,
+            ),
         ],
     )
     def test_every_class_row_carries_its_gain(
@@ -259,8 +292,15 @@ class TestShippedRows:
             assert p["param_multipliers"] == {_HP: gain, _TQ: gain}, row["id"]
             assert phrase in json.loads(row["specifications"])["power_source"]
 
+    def test_only_litre_superbike_rows_hold_the_engine_map_slot(self, conn):
+        for row in _members(conn, _ALL):
+            specs = json.loads(row["specifications"])
+            litre = row["part_number"] in LITRE_SUPERBIKE_FULL_SYSTEMS
+            assert bool(specs.get("includes_ecu_map")) is litre, row["part_number"]
+            assert exclusive_slot(row) == ("exhaust+ecu" if litre else "exhaust")
+
     def test_mass_changes_are_kept(self, conn):
-        rows = _members(conn, FULL_I4_SYSTEMS | TWIN_TRIPLE_FULL_SYSTEMS)
+        rows = _members(conn, _ALL)
         with_mass = [r for r in rows if _MASS in (_params(r)["param_deltas"] or {})]
         assert len(with_mass) >= 10
         for r in with_mass:
@@ -271,9 +311,13 @@ class TestShippedRows:
             if exclusive_slot(r) != "exhaust" or _type(r) not in FULL_TYPES:
                 continue
             fits = [b for b in bikes if is_compatible(r, b)[0]]
+            if r["part_number"] in LITRE_SUPERBIKE_FULL_SYSTEMS:
+                # V4 superbikes are in a tested class of their own
+                assert fits and all(is_litre_superbike(b) for b in fits)
+                continue
             if any(b.get("cylinder_config") in ("V2", "V4") for b in fits):
-                assert r["part_number"] not in (
-                    FULL_I4_SYSTEMS | TWIN_TRIPLE_FULL_SYSTEMS
+                assert (
+                    r["part_number"] not in FULL_I4_SYSTEMS | TWIN_TRIPLE_FULL_SYSTEMS
                 )
                 specs = json.loads(r["specifications"] or "{}")
                 assert "full-system dyno tables" not in specs.get("power_source", "")
@@ -285,6 +329,7 @@ class TestThroughTheSimulator:
         [
             (FULL_I4_SYSTEMS, FULL_I4_GAIN),
             (TWIN_TRIPLE_FULL_SYSTEMS, TWIN_TRIPLE_FULL_GAIN),
+            (LITRE_SUPERBIKE_FULL_SYSTEMS, LITRE_SUPERBIKE_FULL_GAIN),
         ],
     )
     def test_peak_power_rises_by_the_gain(self, conn, bikes, part_numbers, gain):
@@ -315,7 +360,8 @@ class TestPatchAndSeed:
         patch = _load_patch()
         res = patch.apply(db_path)
         assert res["i4"]["changed"] == res["twin_triple"]["changed"] == 0
-        members = FULL_I4_SYSTEMS | TWIN_TRIPLE_FULL_SYSTEMS
+        assert res["litre_superbike"]["changed"] == 0
+        members = _ALL
         shipped = {r["id"]: _params(r) for r in _members(conn, members)}
         tmp = tempfile.mkdtemp(prefix="mq_full_systems_old_")
         try:
@@ -333,10 +379,18 @@ class TestPatchAndSeed:
                 "WHERE part_number='ARROW-71001VAN'",
                 (json.dumps({_HP: 6.0}),),
             )
+            # a litre-superbike row as it was before section 17
+            c.execute(
+                "UPDATE parts SET param_deltas=?, param_multipliers=NULL, "
+                "specifications=json_remove(specifications, '$.includes_ecu_map') "
+                "WHERE part_number='LEO-RSV4-LVONE'",
+                (json.dumps({_HP: 8.8, _TQ: 4.1, _MASS: -3.9}),),
+            )
             c.commit()
             c.close()
             res = patch.apply(old)
             assert res["i4"]["changed"] == res["twin_triple"]["changed"] == 1
+            assert res["litre_superbike"]["changed"] == 1
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for row in _members(c, members):
@@ -352,7 +406,7 @@ class TestPatchAndSeed:
             top = c.execute("SELECT MAX(id) FROM parts").fetchone()[0]
             res = apply_full_system_gain(c, min_id=top, dry_run=True)
             empty = {"changed": [], "unchanged": []}
-            assert res == {"i4": empty, "twin_triple": empty}
+            assert res == {"i4": empty, "twin_triple": empty, "litre_superbike": empty}
         finally:
             c.close()
 
@@ -361,7 +415,7 @@ class TestPatchAndSeed:
         from motoquant.database.connection import MotoQuantDB
         from motoquant.database.seed import seed_all
 
-        members = FULL_I4_SYSTEMS | TWIN_TRIPLE_FULL_SYSTEMS
+        members = _ALL
         logging.disable(logging.CRITICAL)
         try:
             fresh = MotoQuantDB(":memory:")
@@ -385,3 +439,86 @@ class TestPatchAndSeed:
             ), key
             for k in ("param_overrides", "param_deltas"):
                 assert _HP not in (_params(seeded[key])[k] or {}), key
+            assert json.loads(seeded[key]["specifications"]).get(
+                "includes_ecu_map"
+            ) == json.loads(row["specifications"]).get("includes_ecu_map"), key
+
+
+@pytest.fixture(scope="module")
+def lsb(evidence_file):
+    return evidence_file["breathing_packages"]["litre_superbike"]
+
+
+class TestLitreSuperbikes:
+    def test_tables_are_the_evidence_file(self, lsb):
+        pages = {u["code"]: u for u in lsb["used"] if "url" in u}
+        assert set(pages) == set(LITRE_SUPERBIKE_TABLES)
+        for code, t in LITRE_SUPERBIKE_TABLES.items():
+            u = pages[code]
+            for key in ("stock_kw", "system_kw", "url", "layout", "remap"):
+                assert u[key] == t[key], (code, key)
+            assert u["ratio"] == round(t["system_kw"] / t["stock_kw"], 4)
+        makers = {u["maker_row"]: u for u in lsb["used"] if "maker_row" in u}
+        assert set(makers) == set(LITRE_SUPERBIKE_MAKER_ROWS)
+        for pn, u in makers.items():
+            e = MAKER_DYNO[pn]
+            assert (u["code"], u["stock_kw"], u["system_kw"]) == (
+                e["code"],
+                e["stock_kw"],
+                e["system_kw"],
+            )
+
+    def test_every_table_was_read_twice_with_its_figures(self, lsb):
+        for u in lsb["used"]:
+            if "url" not in u:
+                assert "two reads" in u["see"], u["code"]
+                continue
+            for read in ("read_1", "read_2_blind"):
+                for x in (u["stock_kw"], u["system_kw"]):
+                    assert _figure_in(x, u[read]), (u["code"], read, x)
+
+    def test_every_used_table_is_measured_with_a_required_map(self, lsb):
+        for t in LITRE_SUPERBIKE_TABLES.values():
+            assert re.search(r"required|must be remapped|has to be used", t["remap"])
+        for pn in LITRE_SUPERBIKE_MAKER_ROWS:
+            assert "mandatory" in MAKER_DYNO[pn]["remap"], pn
+        for n in lsb["not_used"]:
+            assert "recommend" in n["reason"], n["label"]
+
+    def test_gain_is_the_median_over_bikes(self, lsb):
+        assert len(LITRE_SUPERBIKE_TESTS) == 6
+        assert median_by_bike(LITRE_SUPERBIKE_TESTS) == LITRE_SUPERBIKE_FULL_GAIN
+        assert LITRE_SUPERBIKE_FULL_GAIN == lsb["median_by_bike"] == 1.034
+        # with the map, the system gains about a third of what the
+        # inline-four factor times a map device gave
+        product = FULL_I4_GAIN * MAP_DEVICE_GAIN
+        assert LITRE_SUPERBIKE_FULL_GAIN - 1 < (product - 1) / 2
+        assert max(a / b for _l, _k, b, a in LITRE_SUPERBIKE_TESTS) < product
+
+    def test_tested_bikes_lie_inside_the_bounds(self, bikes):
+        by_name = {b["model_name"]: b for b in bikes}
+        tested = (
+            "CBR1000RR-R Fireblade SP (2024-2025)",
+            "Ninja ZX-10R (2021-2024)",
+            "Ninja ZX-10RR (2021-2024)",
+            "GSX-R1000R (2026)",
+            "RSV4 Factory (2021-2024)",
+        )
+        for name in tested:
+            assert is_litre_superbike(by_name[name]), name
+        lo, hi = LITRE_SUPERBIKE_CC
+        cc = [by_name[n]["displacement_cc"] for n in tested]
+        assert lo <= min(cc) and max(cc) <= hi
+        # the Hayabusa keeps its own no-remap table; 600s are outside
+        assert not is_litre_superbike(by_name["Hayabusa (2021-2024)"])
+
+    def test_a_map_device_next_to_a_class_system_is_skipped(self, conn, bikes):
+        by_name = {b["model_name"]: b for b in bikes}
+        bike = by_name["GSX-R 1000 (2009-2011)"]
+        (exhaust,) = [r for r in _rows(conn) if r["part_number"] == "YO-R77-1K-SS"]
+        (device,) = [r for r in _rows(conn) if r["part_number"] == "DJ-AUTOTUNE"]
+        plan = plan_build(conn, [exhaust["id"], device["id"]], bike)
+        assert [p["id"] for p in plan.parts] == [exhaust["id"]]
+        (skip,) = plan.skipped
+        assert skip["id"] == device["id"] and skip["reason"] == SKIP_SLOT_TAKEN
+        assert "already includes an ECU map" in skip["detail"]

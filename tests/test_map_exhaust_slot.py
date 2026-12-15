@@ -1,12 +1,14 @@
-"""An exhaust whose figure includes its own ECU map holds the engine-map slot.
+"""An exhaust whose figure already includes an ECU map holds the engine-map slot.
 
 Akrapovič measures four of its full systems (Fireblade, RSV4, Africa Twin,
 Panigale) with an ECU map it calls mandatory or ships in the kit
 (``seed_catalogs/maker_dyno.REMAP_INCLUDED`` ->
-``specifications.includes_ecu_map``). Their power multiplier already contains
-a map, and a bike runs one map, so an ECU flash, piggyback or fuel controller
-must not add its own gain on top (December 2026 mod audit). These tests pin
-the rule on every surface:
+``specifications.includes_ecu_map``), and the litre-superbike full systems
+carry the median of such tables (``seed_catalogs/full_systems.
+LITRE_SUPERBIKE_FULL_SYSTEMS``, mod audit section 17). Their power multiplier
+already contains a map, and a bike runs one map, so an ECU flash, piggyback or
+fuel controller must not add its own gain on top (December 2026 mod audit).
+These tests pin the rule on every surface:
 
 * ``roi.exclusive_slot`` gives such an exhaust ``'exhaust+ecu'``;
   ``slot_atoms`` and ``groups_overlap`` read it as two slots;
@@ -48,11 +50,14 @@ from motoquant.analysis.roi import (
     slot_atoms,
 )
 from motoquant.database.parts_repo import enrich_bike_row_for_fitment
+from motoquant.database.seed_catalogs.full_systems import LITRE_SUPERBIKE_FULL_SYSTEMS
 from motoquant.database.seed_catalogs.maker_dyno import MAKER_DYNO, REMAP_INCLUDED
 from motoquant.parts import is_compatible
 from motoquant.parts.build import SKIP_SLOT_TAKEN, plan_build
 
 _SHIPPED_DB = Path(__file__).resolve().parents[1] / "motoquant.db"
+# every exhaust whose figure already includes a map
+MAPPED = frozenset(REMAP_INCLUDED) | LITRE_SUPERBIKE_FULL_SYSTEMS
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -226,20 +231,18 @@ class TestSlotKeys:
     def test_catalog_rows_carry_the_two_slot_key(self, conn):
         parts = _parts(conn)
         mapped = {p["part_number"] for p in parts if includes_ecu_map(p)}
-        assert mapped == set(REMAP_INCLUDED)
+        assert mapped == MAPPED
         for p in parts:
-            if p["part_number"] in REMAP_INCLUDED:
+            if p["part_number"] in MAPPED:
                 assert p["category_name"] == "exhaust"
                 assert exclusive_slot(p) == MAP_EXHAUST_SLOT, p["part_number"]
             elif p["part_number"] in MAKER_DYNO:
                 assert exclusive_slot(p) == "exhaust", p["part_number"]
         slots = part_slots(parts)
-        assert sum(1 for s in slots.values() if s == MAP_EXHAUST_SLOT) == len(
-            REMAP_INCLUDED
-        )
+        assert sum(1 for s in slots.values() if s == MAP_EXHAUST_SLOT) == len(MAPPED)
 
     def test_every_map_exhaust_has_a_test_bike(self, cases):
-        assert {c["map_exhaust"]["part_number"] for c in cases} == set(REMAP_INCLUDED)
+        assert {c["map_exhaust"]["part_number"] for c in cases} == MAPPED
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -353,7 +356,10 @@ class TestPlanBuild:
             assert [p["id"] for p in plan.parts] == [m["id"]]
             (skip,) = plan.skipped
             assert skip["id"] == f["id"] and skip["reason"] == SKIP_SLOT_TAKEN
-            assert "own ECU map" in skip["detail"] and "engine map" in skip["detail"]
+            assert (
+                "already includes an ECU map" in skip["detail"]
+                and "engine map" in skip["detail"]
+            )
 
     def test_map_exhaust_after_an_engine_map_is_skipped(self, conn, cases):
         for c in cases:
@@ -362,7 +368,7 @@ class TestPlanBuild:
             assert [p["id"] for p in plan.parts] == [f["id"]]
             (skip,) = plan.skipped
             assert skip["id"] == m["id"] and skip["reason"] == SKIP_SLOT_TAKEN
-            assert "own ECU map" in skip["detail"]
+            assert "already includes an ECU map" in skip["detail"]
 
     def test_second_exhaust_is_skipped_either_way(self, conn, cases):
         for c in cases:
@@ -421,7 +427,7 @@ class TestRoutes:
     def test_parts_list_carries_the_two_slot_key(self, client, _no_limits):
         rows = client.get("/api/parts", params={"limit": 5000}).json()["parts"]
         got = {r["part_number"]: r["slot"] for r in rows if r.get("part_number")}
-        for pn in REMAP_INCLUDED:
+        for pn in MAPPED:
             assert got[pn] == MAP_EXHAUST_SLOT, pn
 
     def test_simulate_refuses_a_flash_on_a_map_exhaust(self, client, cases, _no_limits):

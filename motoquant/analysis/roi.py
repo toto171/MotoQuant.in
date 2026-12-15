@@ -654,8 +654,10 @@ _ECU_NAME_SLOTS: tuple[tuple[re.Pattern, str], ...] = (
 
 # An exhaust whose maker measured its figure with an ECU map the maker calls
 # mandatory or ships in the kit (specifications.includes_ecu_map, set from
-# the maker's page: seed_catalogs/maker_dyno.py) holds the engine-map slot as
-# well as the exhaust slot. A bike runs one map: an ECU flash or piggyback
+# the maker's page: seed_catalogs/maker_dyno.py), or whose class factor was
+# measured that way (litre-superbike full systems:
+# seed_catalogs/full_systems.py), holds the engine-map slot as well as the
+# exhaust slot. A bike runs one map: an ECU flash or piggyback
 # next to it would add its own gain on top of a figure that already contains
 # a map (December 2026 mod audit, part 2).
 MAP_EXHAUST_SLOT = "exhaust+ecu"

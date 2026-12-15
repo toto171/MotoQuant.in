@@ -1941,5 +1941,399 @@
    "a Schnitz Racing nitrous kit for the Indian market (SCHNITZ-NX-50-INDIA) and a Holley 'Sniper 75-Shot Hayabusa Direct' kit (HOLLEY-SNIPER-75-GSXR): neither found (Holley's Sniper nitrous line is carbureted plate kits for cars); the rows get the NX/NOS rule",
    "any maker rule on which gear to use the shot in: none of the eight documents restricts first gear; NX offers a progressive controller 'if traction is a problem'"
   ]
+ },
+ "breathing_packages": {
+  "rule": "Packages of breathing and fuelling parts (exhaust, air filter, ECU map device) tested on one bike on one dyno, stock against the package or one package against a bigger one, with both peaks printed. Each is compared with the product of the catalog's current class factors for its parts (seed_catalogs/exhaust_class.py, drop_in_filters.py, map_devices.py, full_systems.py): residual = ln(measured ratio / product). A combination rule (a diminishing factor d on every part after the first: r = f1 * prod(1 + d (f_i - 1))) is fitted to them and checked leave-one-out. Litre superbikes are a separate case: their makers sell full systems only with a map, so Akrapovic's tables for them measure the system and the map together (litre_superbike). Report section 17.",
+  "readers": "read_1: the audit thread on 15 Dec 2026; read_2_blind: a fresh reader given only the urls (the same day). Entries with 'see' were read twice for an earlier section.",
+  "class_factors": {
+   "large_slip_on": 1.007,
+   "small_exhaust": 1.053,
+   "drop_in_filter": 1.015,
+   "map_device": 1.038,
+   "i4_full_system": 1.066,
+   "twin_triple_full_system": 1.033
+  },
+  "packages": [
+   {
+    "label": "Kawasaki Z800: slip-on, BMC filter, Power Commander V",
+    "bike": "Kawasaki Z800 (Indonesian test, 2013)",
+    "url": "https://otomotifnet.gridoto.com/read/231044279/upgrade-performa-kawasaki-z800-mudah-naik-5-dk-lebih",
+    "source": "Otomotif (22 Nov 2013)",
+    "dyno": "Dynojet 250i (Sportisi Motorsport)",
+    "before": 93.9,
+    "after": [
+     99.57
+    ],
+    "unit": "dk",
+    "base": "stock",
+    "added": [
+     "large_slip_on",
+     "drop_in_filter",
+     "map_device"
+    ],
+    "read_1": "standar 93,9 dk @ 10.600 rpm, 69,96 Nm @ 8.400; after 99,57 dk @ 10.250, 77,78 Nm @ 7.800; BMC filter, carbon slip-on (Scorpion RP1GP or Akrapovic named), Power Commander V set on the dyno with an AFR meter (~13:1); Dynojet 250i",
+    "read_2_blind": "standard 93,9 dk/10.600 rpm, 69,96 Nm/8.400; after upgrade 99,57 dk/10.250 rpm, 77,78 Nm/7.800; BMC filter, slip-on (Scorpion RP1GP carbon or Akrapovic carbon), Power Commander V tuned on the dyno with an AFR meter, ~13:1; Dynojet 250i of Sportisi Motorsport",
+    "note": "which of the two slip-ons was on the test bike is not said; both are slip-ons",
+    "measured_ratio": 1.0604,
+    "product": 1.0609,
+    "residual_pct": -0.05
+   },
+   {
+    "label": "Kawasaki Ninja RR Mono: exhaust and Power Commander V",
+    "bike": "Kawasaki Ninja RR Mono (Indonesian test, 2016)",
+    "url": "https://otomotifnet.gridoto.com/read/231123076/upgrade-performa-kawasaki-ninja-rr-mono-suntik-3-dk-dengan-2-item",
+    "source": "Otomotif (8 Jan 2016)",
+    "dyno": "Dynojet 250i",
+    "before": 24.07,
+    "after": [
+     27.11,
+     27.16
+    ],
+    "unit": "dk",
+    "base": "stock",
+    "added": [
+     "small_exhaust",
+     "map_device"
+    ],
+    "read_1": "standard 24,07 dk @ 10.500, 19,78 Nm @ 7.400; PCV + AR-1 exhaust 27,11 dk @ 10.050, 21,58 Nm; PCV + Sportisi VRZO 27,16 dk @ 10.100, 21,63 Nm; O2 sensor eliminator needed with the PCV; Dynojet 250i",
+    "read_2_blind": "standard 24,07 dk @ 10.500 rpm, 19,78 Nm @ 7.400; PCV + AR-1 27,11 dk @ 10.050 rpm, 21,58 Nm @ 8.400; PCV + Sportisi VRZO 27,16 dk @ 10.100 rpm, 21,63 Nm @ 6.900; O2 sensor eliminator needed with the piggyback; Dynojet 250i",
+    "note": "two racing exhausts, each with the PCV; their mean is used. Slip-on or full system is not certain from the page; on a 24 hp bike the catalog gives both the small-exhaust factor",
+    "measured_ratio": 1.1273,
+    "product": 1.093,
+    "residual_pct": 3.09
+   },
+   {
+    "label": "Yamaha MT-09 (Akrapovic slip-on fitted): + BMC filter and Power Commander V",
+    "bike": "Yamaha MT-09 (Indonesian test, 2016)",
+    "url": "https://otomotifnet.gridoto.com/read/231124307/upgrade-performa-yamaha-mt-09-menyempurnakan-knalpot-slip-on",
+    "source": "Otomotif (29 Feb 2016)",
+    "dyno": "Dynojet 250i",
+    "before": 89.84,
+    "after": [
+     95.88
+    ],
+    "unit": "dk",
+    "base": "Akrapovic carbon slip-on in both runs",
+    "added": [
+     "drop_in_filter",
+     "map_device"
+    ],
+    "read_1": "with the Akrapovic slip-on 89,84 dk @ 9.050, 71 Nm @ 7.500; + BMC filter + Dynojet Power Commander V (AFR ~14:1) 95,88 dk @ 10.700, 70,98 Nm @ 7.600; Dynojet 250i",
+    "read_2_blind": "baseline (slip-on) 89,84 dk @ 9.050 rpm, 71 Nm @ 7.500; slip-on + Power Commander + BMC filter 95,88 dk @ 10.700 rpm, 70,98 Nm @ 7.600; slip-on alone ran lean (above 15:1); Dynojet 250i at Aerospeed 74",
+    "measured_ratio": 1.0672,
+    "product": 1.0536,
+    "residual_pct": 1.29
+   },
+   {
+    "label": "Harley-Davidson Low Rider S 2016 (Bassani fitted): + Power Vision",
+    "bike": "Harley-Davidson Low Rider S 2016",
+    "url": "https://ultimatemotorcycling.com/?p=190763",
+    "source": "Ultimate Motorcycling, 9 Jun 2016",
+    "dyno": "Jett Tuning dyno",
+    "before": 93.5,
+    "after": [
+     93.5
+    ],
+    "unit": "hp",
+    "base": "Bassani Road Rage 3 exhaust in both runs",
+    "added": [
+     "map_device"
+    ],
+    "see": "map_devices.used['Harley-Davidson Low Rider S 2016 (Bassani), Power Vision'] (two reads)",
+    "measured_ratio": 1.0,
+    "product": 1.038,
+    "residual_pct": -3.73
+   },
+   {
+    "label": "Yamaha Super Tenere 2014: slip-on, Arrow mid pipe, ECUnleashed map",
+    "bike": "Yamaha XT1200Z Super Tenere 2014",
+    "url": "https://www.rideapart.com/news/247143/adding-power-to-our-2014-yamaha-super-tenere-project/",
+    "source": "RideApart (project bike)",
+    "dyno": "not named",
+    "before": 85.0,
+    "after": [
+     103.0
+    ],
+    "unit": "hp",
+    "base": "stock",
+    "added": [
+     "twin_triple_full_system",
+     "map_device"
+    ],
+    "read_1": "stock about 85 hp at the rear wheel; Yoshimura slip-on 93 hp; + Arrow mid pipe + ECUnleashed custom ECU map 103 hp (Power Commander V at a zero map, used only to trim idle and fuelling by < 2 %)",
+    "read_2_blind": "stock 'about 85hp at the rear wheel'; Yoshimura slip-on 93hp; Arrow mid pipe + ECU tune by ECUnleashed 103 hp; PowerCommander trimmed fuelling 'less than two percent in a few places'; no rpm printed",
+    "note": "slip-on plus mid pipe replace everything after the headers, so the full-system factor is used; the stock figure is approximate",
+    "measured_ratio": 1.2118,
+    "product": 1.0723,
+    "residual_pct": 12.23
+   },
+   {
+    "label": "Suzuki GSX-R600 2014: Akrapovic full system and Bazzaz with auto-tune",
+    "bike": "Suzuki GSX-R600 2014",
+    "url": "https://www.rideapart.com/reviews/247456/dyno-tuning-the-suzuki-gsx-r-project-bike/",
+    "source": "RideApart (undated)",
+    "dyno": "K&N's DynoJet",
+    "before": 102.45,
+    "after": [
+     109.88
+    ],
+    "unit": "HP",
+    "base": "stock",
+    "added": [
+     "i4_full_system",
+     "map_device"
+    ],
+    "see": "drop_in_filters.used['Suzuki GSX-R600 2014, K&N Hi-Flow'] (two reads; runs 1 and 4)",
+    "measured_ratio": 1.0725,
+    "product": 1.1065,
+    "residual_pct": -3.12
+   },
+   {
+    "label": "Suzuki GSX-R600 2014 (Akrapovic and Bazzaz fitted): + K&N Hi-Flow",
+    "bike": "Suzuki GSX-R600 2014",
+    "url": "https://www.rideapart.com/reviews/247456/dyno-tuning-the-suzuki-gsx-r-project-bike/",
+    "source": "RideApart (undated)",
+    "dyno": "K&N's DynoJet",
+    "before": 109.88,
+    "after": [
+     111.36
+    ],
+    "unit": "HP",
+    "base": "Akrapovic full system and Bazzaz auto-tune in both runs",
+    "added": [
+     "drop_in_filter"
+    ],
+    "see": "drop_in_filters.used['Suzuki GSX-R600 2014, K&N Hi-Flow'] (two reads; runs 4 and 5)",
+    "measured_ratio": 1.0135,
+    "product": 1.015,
+    "residual_pct": -0.15
+   },
+   {
+    "label": "Yamaha YZF-R6 2025: Akrapovic S-Y6E9-APT with the required Dynojet map",
+    "bike": "Yamaha YZF-R6 (2025 on)",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y6e9-apt-yamaha-yzf-r6-2025-full-exhaust-system-racing-line-titanium",
+    "source": "Akrapovic table reprinted by a dealer",
+    "dyno": "not named",
+    "before": 81.3,
+    "after": [
+     86.8
+    ],
+    "unit": "kW",
+    "base": "stock",
+    "added": [
+     "i4_full_system",
+     "map_device"
+    ],
+    "read_1": "YZF-R6 (2025 - ); max power 81.3 kW / 14800 -> 86.8 / 14800, + 7.8 / 12700; HP(m) 110.5 -> 118.1; 'special developed mapping from Dynojet has to be used.'",
+    "read_2_blind": "YZF-R6 (2025 - ); kW 81.3 / 14800 rpm; 86.8 / 14800 rpm; max gain + 7.8 / 12700 rpm; HP (m) 110.5; 118.1; 'For perfect performance, throttle response and durability special developed mapping from Dynojet has to be used.'",
+    "measured_ratio": 1.0677,
+    "product": 1.1065,
+    "residual_pct": -3.57
+   },
+   {
+    "label": "Honda Africa Twin 2025: Akrapovic S-H11R3-WT with the mandatory map",
+    "bike": "Honda CRF1100L Africa Twin (2025 on)",
+    "source": "Akrapovic table reprinted by a dealer",
+    "dyno": "not named",
+    "before": 68.1,
+    "after": [
+     74.6
+    ],
+    "unit": "kW",
+    "base": "stock",
+    "added": [
+     "twin_triple_full_system",
+     "map_device"
+    ],
+    "see": "sourced[AK-AFTATWIN-FS-TI] (two reads; 'ECU remapping is mandatory')",
+    "measured_ratio": 1.0954,
+    "product": 1.0723,
+    "residual_pct": 2.14
+   }
+  ],
+  "fit": {
+   "n_packages": 9,
+   "residual_pct": {
+    "median": -0.05,
+    "mean": 0.9
+   },
+   "d_all": 0.99,
+   "leave_one_out": {
+    "median_abs_pct": {
+     "product": 3.09,
+     "d_rule": 3.13
+    },
+    "mean_abs_pct": {
+     "product": 3.26,
+     "d_rule": 3.75
+    }
+   },
+   "d_without_approximate_stock": 0.99,
+   "leave_one_out_without_approximate_stock": {
+    "median_abs_pct": {
+     "product": 2.62,
+     "d_rule": 2.63
+    },
+    "mean_abs_pct": {
+     "product": 2.14,
+     "d_rule": 2.35
+    }
+   },
+   "litre_superbike": {
+    "n": 6,
+    "min_ratio": 1.0207,
+    "max_ratio": 1.0626,
+    "median": 1.0339,
+    "old_product": 1.1065,
+    "loo_median_abs_pct": {
+     "product": 6.79,
+     "class_median": 1.58
+    },
+    "loo_max_abs_pct_class_median": 3.04
+   }
+  },
+  "litre_superbike": {
+   "rule": "Full systems whose fitting bikes are all sport-category inline fours or V4s of 990 to 1,110 cc carry the median over bikes of Akrapovic's tables for such bikes measured with the ECU map the page calls required or mandatory, and hold the engine-map slot (includes_ecu_map). Tables whose page only recommends a remap are left out.",
+   "median_by_bike": 1.034,
+   "used": [
+    {
+     "code": "S-H10R8-APLT",
+     "bike": "Honda CBR1000RR (2019)",
+     "layout": "I4",
+     "url": "https://2wheelshero.com/products/akrapovic-s-h10r8-aplt-honda-cbr1000rr-2019-exhaust-system-racing-line-titanium",
+     "source": "Akrapovic table reprinted by a dealer",
+     "stock_kw": 130.3,
+     "system_kw": 133.0,
+     "remap": "ECU remapping is required.",
+     "read_1": "CBR1000RR / ABS and SP / SP2 (2019 - ); max power 130.3 kW / 10950 -> 133 / 12900, + 4.9 / 7550; HP(m) 177.1 -> 180.8; 'ECU remapping is required.'; 'special mapping developed by Akrapovic R&D in collaboration with Rapid Bike by Dimsport has to be used.'",
+     "read_2_blind": "CBR1000RR / ABS (2019 - ), SP / SP2; kW 130.3 / 10950 rpm; 133 / 12900 rpm; + 4.9 / 7550 rpm; HP (m) 177.1; 180.8; 'ECU remapping is required.' and 'special mapping ... Rapid Bike by Dimsport has to be used.'",
+     "ratio": 1.0207
+    },
+    {
+     "code": "S-K10R9-ZC",
+     "bike": "Kawasaki Ninja ZX-10R (2020)",
+     "layout": "I4",
+     "url": "https://2wheelshero.com/products/akrapovic-s-k10r9-zc-kawasaki-ninja-zx-10r-2020-full-exhaust-system-racing-line-carbon",
+     "source": "Akrapovic table reprinted by a dealer",
+     "stock_kw": 136.2,
+     "system_kw": 143.5,
+     "remap": "The bike's ECU must be remapped when the Racing Line system is installed.",
+     "read_1": "Ninja ZX-10R (2020 - ); max power 136.2 kW at 13150 -> 143.5 at 13200, +12.1 at 6700; HP(m) 185.2 -> 195.1; 'The bike's ECU must be remapped when the Racing Line system is installed.'",
+     "read_2_blind": "Ninja ZX-10R (2020 - ); kW 136.2 / 13150 rpm; 143.5 / 13200 rpm; + 12.1 / 6700 rpm; HP (m) 185.2; 195.1; 'The bike's ECU must be remapped when the Racing Line system is installed.'",
+     "ratio": 1.0536
+    },
+    {
+     "code": "S-K10R10-RC",
+     "bike": "Kawasaki Ninja ZX-10R / RR (2021 on)",
+     "layout": "I4",
+     "url": "https://www.accessoryinternational.com/product/akrapovic-s-k10r10-rc-racing-line-full-exhaust.html",
+     "source": "Akrapovic table reprinted by a dealer (Akrapovic's in-house dyno)",
+     "stock_kw": 137.8,
+     "system_kw": 142.9,
+     "remap": "The bike's ECU must be remapped when the Racing Line system is installed.",
+     "read_1": "ZX-10R/RR 2021-2025; max power 137.8 kW / 13450 -> 142.9 / 13900, +8.2 / 8550; HP(m) 187.3 -> 194.2; 'The bike's ECU must be remapped when the Racing Line system is installed.'; Akrapovic's in-house dyno",
+     "read_2_blind": "ZX-10R/RR (2021-2025); kW 137.8 / 13450 rpm; 142.9 / 13900 rpm; + 8.2 / 8550 rpm; HP (m) 187.3; 194.2; 'The bike's ECU must be remapped when the Racing Line system is installed.'; Akrapovic's in-house dyno",
+     "ratio": 1.037
+    },
+    {
+     "code": "S-S10R11-APLT",
+     "bike": "Suzuki GSX-R1000 (2024 on)",
+     "layout": "I4",
+     "url": "https://2wheelshero.com/products/akrapovic-s-s10r11-aplt-suzuki-gsx-r1000-2024-exhaust-system-racing-line-titanium",
+     "source": "Akrapovic table reprinted by a dealer",
+     "stock_kw": 134.6,
+     "system_kw": 137.4,
+     "remap": "special mapping developed by Akrapovič R&D in collaboration with Rapid Bike by Dimsport has to be used",
+     "read_1": "GSX-R1000 (2024 - ); max power 134.6 kW / 13050 -> 137.4 / 13000, +7.8 / 9000; HP(m) 182.9 -> 186.8; a special mapping by Akrapovic R&D with Rapid Bike by Dimsport is required (page points to dimsport.us)",
+     "read_2_blind": "GSX-R1000 (2024 - ); kW 134.6 / 13050 rpm -> 137.4 / 13000 rpm; max gain + 7.8 / 9000 rpm; HP (m) 182.9 -> 186.8; 'special mapping developed by Akrapovic R&D in collaboration with Rapid Bike by Dimsport has to be used'",
+     "note": "the printed max gain (+7.8 kW at 9000 rpm) is the largest gain on the curve, not the peak difference; the same max-gain line appears on the R6 2025 page. Only the two peaks are used.",
+     "ratio": 1.0208
+    },
+    {
+     "code": "S-H10E3-APLT",
+     "bike": "Honda CBR1000RR-R Fireblade / SP (2023 on)",
+     "layout": "I4",
+     "maker_row": "AK-CBR1K-FULL",
+     "stock_kw": 143.8,
+     "system_kw": 152.8,
+     "see": "sourced[AK-CBR1K-FULL] (two reads; 'ECU remapping is mandatory')",
+     "ratio": 1.0626
+    },
+    {
+     "code": "S-A10E9-RC",
+     "bike": "Aprilia RSV4 / RSV4 Factory 1100 (2021-2024)",
+     "layout": "V4",
+     "maker_row": "AK-RSV4-FULL",
+     "stock_kw": 149.7,
+     "system_kw": 154.3,
+     "see": "sourced[AK-RSV4-FULL] (two reads; 'requires mandatory remapping')",
+     "ratio": 1.0307
+    }
+   ],
+   "not_used": [
+    {
+     "label": "Yamaha YZF-R1 (2025 on), Akrapovic S-Y10R15-APLT (139.9 -> 143 kW)",
+     "url": "https://2wheelshero.com/products/akrapovic-s-y10r15-aplt-yamaha-yzf-r1-2025-full-exhaust-system-racing-line-titanium",
+     "reason": "the page only recommends a remap ('ECU remapping is recommended'), so the figure may be without one (read twice: 139.9 / 13750 -> 143 / 13800 kW)"
+    },
+    {
+     "label": "BMW S1000RR / M1000RR (2021 on), Akrapovic S-B10R5-APLT (148.5 -> 149.3 kW)",
+     "url": "https://2wheelshero.com/products/akrapovic-s-b10r5-aplt-bmw-s1000rr-m1000rr-2021-exhaust-system-racing-line-titanium",
+     "reason": "the page only recommends a remap, so the figure may be without one (read twice: 148.5 / 13400 -> 149.3 / 13400 kW)"
+    },
+    {
+     "label": "BMW S1000R / S1000RR, Akrapovic S-B10E10-APLT (166.1 -> 168.7 hp)",
+     "source": "full_systems.not_used",
+     "reason": "remap only recommended; listed with the full-system tables"
+    }
+   ]
+  },
+  "not_used": [
+   {
+    "label": "Kawasaki Vulcan S: Termignoni slip-on and Power Commander V (52,88 -> 53,35 dk)",
+    "url": "https://otomotifnet.gridoto.com/read/231123193/upgrade-performa-kawasaki-vulcan-s-enggak-dar-der-dor-lagi",
+    "reason": "no catalog exhaust class covers a 61 hp bike (exhausts for bikes from 50.4 to 80 hp are unsourced), so there is no product to compare (read twice: standard 52,88 dk, 54,65 Nm; Termignoni slip-on + PCV 53,35 dk @ 7.700, 55,39 Nm @ 5.300; Dynojet 250i)"
+   },
+   {
+    "label": "Kawasaki Z800 'paket upgrade' (3 parts)",
+    "url": "https://otomotifnet.gridoto.com/read/231043721/paket-upgrade-performa-kawasaki-z800-cukup-3-part-untuk-harian",
+    "reason": "prints the gain only, no stock and modified peaks"
+   },
+   {
+    "label": "Honda Fireblade, Akrapovic system (Bennetts)",
+    "source": "Bennetts road test",
+    "reason": "its +6.7 bhp at 7,550 rpm is Akrapovic's printed max-gain line for the CBR1000RR 2019 system, not an independent dyno run"
+   },
+   {
+    "label": "Yamaha V-Ixion package",
+    "source": "Otomotif",
+    "reason": "the package also changes the coil and the CO setting, which no catalog class covers"
+   },
+   {
+    "label": "Yamaha NMAX package",
+    "source": "Otomotif",
+    "reason": "CVT and coil parts in the package"
+   },
+   {
+    "label": "Honda CBR250RR, Yamaha XSR155, Kawasaki Ninja 250 packages",
+    "source": "Otomotif",
+    "reason": "engine internals (cam, porting or bore) in the package"
+   },
+   {
+    "label": "KTM 790 Duke package",
+    "source": "magazine project bike",
+    "reason": "no absolute stock and modified peaks printed"
+   },
+   {
+    "label": "Harley-Davidson Dyna 2014 project (K&N RK intake kit)",
+    "source": "Ultimate Motorcycling",
+    "reason": "the intake kit is not a drop-in element, and the modified peak is given only as 'a hair short of 80'"
+   },
+   {
+    "label": "Suzuki GSX-S1000 FlashTune",
+    "source": "dealer page",
+    "reason": "dyno chart only, no printed peaks"
+   }
+  ]
  }
 }

@@ -382,10 +382,13 @@ rows. Every surface that fits parts goes through `parts/build.plan_build`
 the CLI build the same bike (`reports/mod_audit_2026_12.md`). A part can hold
 two slots: an exhaust whose maker figure includes its own ECU map
 (`includes_ecu_map`) holds `exhaust+ecu`, so a flash cannot add a second map's
-gain on top. Compare slots with `roi.slot_atoms` / `groups_overlap`, never
-with `==`. A bike-specific part (one maker code) fits only the model years its
-maker lists: a family rule on maker, engine and displacement alone also
-reaches other generations (`year_min` / `year_max`;
+gain on top. Litre-superbike full systems carry such a figure too: makers
+sell them only with a map, and system plus map gains +3.4 %, about a third of
+the inline-four factor times a map device (+10.7 %;
+`seed_catalogs/full_systems.py`). Compare slots with `roi.slot_atoms` /
+`groups_overlap`, never with `==`. A bike-specific part (one maker code) fits
+only the model years its maker lists: a family rule on maker, engine and
+displacement alone also reaches other generations (`year_min` / `year_max`;
 `seed_catalogs/maker_dyno.MAKER_FITMENT`). A power part for many bikes is a
 factor, not a fixed hp figure: +10 hp from a fuel controller was +5 % on a
 superbike and +41 % on a small single. Engine-map devices and drop-in air

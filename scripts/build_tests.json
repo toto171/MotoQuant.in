@@ -1,7 +1,7 @@
 {
  "_about": "Published tests of modified bikes: what was fitted, what the bike did, and the same bike stock where the source prints it. scripts/build_validation.py simulates each build with the catalog's parts under the stated conditions and reports the error next to the stock error (reports/build_validation_2026_12.json). A validation set only: no row here is a benchmark, none is scored by the accuracy headline and nothing is fitted to them. Guard: tests/test_build_validation.py.",
  "inclusion": "A build test names its parts and prints either (a) a quarter-mile pass of the build and of the same bike stock from the same session, (b) a dyno peak of the build and of the same bike stock from the same article, or (c) a pass of the build with the build weighed and dyno-tested, so the simulator can be run with the measured bike. Every printed figure used is read twice: read_1 by the auditor, read_2 by a fresh agent given only the URL. Figures under 'printed' must equal both reads.",
- "catalog_build_rule": "Each published part is matched to a catalog part that fits the catalog bike. 'exact' = the same product; 'stand-in' = the same kind of part from the catalog's class (the value the app would use for an unlisted product of that kind). A part with no catalog counterpart goes under 'not_modelled'. The build is planned by motoquant.parts.build.plan_build, as the app plans it, so the one-part-per-slot rule applies.",
+ "catalog_build_rule": "Each published part is matched to a catalog part that fits the catalog bike. 'exact' = the same product; 'stand-in' = the same kind of part from the catalog's class (the value the app would use for an unlisted product of that kind). A part with no catalog counterpart goes under 'not_modelled'. The build is planned by motoquant.parts.build.plan_build, as the app plans it, so the one-part-per-slot rule applies. A part the planner is expected to skip carries 'expected_skip' with the reason code (a map device next to an exhaust whose factor already includes a map).",
  "tests": [
   {
    "id": "cw-2011-05-zx10r-kryptonite-express",
@@ -170,8 +170,8 @@
     "Two Brothers servo stop bracket"
    ],
    "catalog_build": [
-    {"part_number": "YO-R77-1K-SS", "match": "stand-in", "for": "Graves stainless full system (catalog has no Graves part; I4 full-system class x1.066, -4.7 kg)"},
-    {"part_number": "DJ-AUTOTUNE", "match": "exact", "for": "Dynojet Auto Tune (map-device class x1.038)"},
+    {"part_number": "YO-R77-1K-SS", "match": "stand-in", "for": "Graves stainless full system (catalog has no Graves part; litre-superbike full-system class x1.034, measured with a map, -4.7 kg)"},
+    {"part_number": "DJ-AUTOTUNE", "match": "exact", "for": "Dynojet Auto Tune (map-device class x1.038). The full system's litre-superbike factor already includes a map, so the planner keeps the exhaust and skips this part (one engine map per bike).", "expected_skip": "slot_taken"},
     {"part_number": "HT-IO-GSXR1K", "match": "stand-in", "for": "Two Brothers servo stop bracket (catalog: HealTech servo eliminator, mass only)"}
    ],
    "not_modelled": [],

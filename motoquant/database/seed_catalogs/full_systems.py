@@ -36,6 +36,20 @@ which the catalog codes as inline (``LAYOUT_CODED_WRONG``). Each table was
 read twice, the second time by a reader that had only the url
 (``scripts/mod_evidence_2026_12.json``, "full_systems"). A mass change a row
 carries is kept.
+
+Litre superbikes are the exception (added later the same day, section 17 of
+reports/mod_audit_2026_12.md). For sport-category four-cylinder bikes of 990
+to 1,110 cc Akrapovič publishes no table without a map: its systems for six
+of them (Honda CBR1000RR 2019 and CBR1000RR-R, Kawasaki ZX-10R 2020 and
+2021, Suzuki GSX-R1000, Aprilia RSV4) are measured with the ECU map the page
+calls required, and gain +2.1 % to +6.3 %, median +3.4 %
+(``LITRE_SUPERBIKE_TESTS``). Exhaust and map together on these bikes gain
+about a third of the inline-four factor times a map device (+10.7 %), so a
+full system that fits only such bikes (``LITRE_SUPERBIKE_FULL_SYSTEMS``)
+carries that median and the engine-map slot (``includes_ecu_map``): its
+figure already contains the map, and a separate map device would count it a
+second time. Package tests on smaller bikes (exhaust, filter and map on one
+dyno) match the product of the single-part factors, so they keep it.
 """
 
 from __future__ import annotations
@@ -51,6 +65,14 @@ _AI = "https://www.accessoryinternational.com/product/"
 # (2015-2024).
 FULL_I4_MIN_HP: float = 94.0
 TWIN_TRIPLE_FULL_MIN_HP: float = 68.0
+
+# Litre superbikes: sport-category four-cylinder bikes from 990 to 1,110 cc.
+# The tested bikes run from 998 cc (ZX-10R) to 1,099 cc (RSV4 1100); the
+# bounds take in the 1,103 cc Panigale V4 and leave out the 600s and the
+# 1,340 cc Hayabusa, whose own no-remap table is kept (maker_dyno.py).
+LITRE_SUPERBIKE_CC: tuple[float, float] = (990.0, 1110.0)
+LITRE_SUPERBIKE_LAYOUTS = frozenset({"I4", "V4"})
+LITRE_SUPERBIKE_CATEGORY = "sport"
 
 FULL_TYPES = frozenset({"full", "full_system", "full-system"})
 
@@ -207,6 +229,85 @@ TWIN_TRIPLE_FULL_POWER_SOURCE = (
     "no remap (mod audit Dec 2026)"
 )
 
+# Akrapovič code -> its table for a litre superbike (max power, kW), measured
+# with the ECU map the page calls required ("remap" quotes it). The CBR1000RR-R
+# and RSV4 tables are the maker_dyno.py rows for those bikes.
+LITRE_SUPERBIKE_TABLES: dict[str, dict] = {
+    "S-H10R8-APLT": {
+        "bike": "Honda CBR1000RR (2019)",
+        "layout": "I4",
+        "stock_kw": 130.3,
+        "system_kw": 133.0,
+        "remap": "ECU remapping is required.",
+        "url": _2WH + "akrapovic-s-h10r8-aplt-honda-cbr1000rr-2019-exhaust-"
+        "system-racing-line-titanium",
+    },
+    "S-K10R9-ZC": {
+        "bike": "Kawasaki Ninja ZX-10R (2020)",
+        "layout": "I4",
+        "stock_kw": 136.2,
+        "system_kw": 143.5,
+        "remap": "The bike's ECU must be remapped when the Racing Line system "
+        "is installed.",
+        "url": _2WH + "akrapovic-s-k10r9-zc-kawasaki-ninja-zx-10r-2020-full-"
+        "exhaust-system-racing-line-carbon",
+    },
+    "S-K10R10-RC": {
+        "bike": "Kawasaki Ninja ZX-10R / RR (2021 on)",
+        "layout": "I4",
+        "stock_kw": 137.8,
+        "system_kw": 142.9,
+        "remap": "The bike's ECU must be remapped when the Racing Line system "
+        "is installed.",
+        "url": _AI + "akrapovic-s-k10r10-rc-racing-line-full-exhaust.html",
+    },
+    "S-S10R11-APLT": {
+        "bike": "Suzuki GSX-R1000 (2024 on)",
+        "layout": "I4",
+        "stock_kw": 134.6,
+        "system_kw": 137.4,
+        "remap": "special mapping developed by Akrapovič R&D in collaboration "
+        "with Rapid Bike by Dimsport has to be used",
+        "url": _2WH + "akrapovic-s-s10r11-aplt-suzuki-gsx-r1000-2024-exhaust-"
+        "system-racing-line-titanium",
+    },
+}
+LITRE_SUPERBIKE_MAKER_ROWS: tuple[str, ...] = ("AK-CBR1K-FULL", "AK-RSV4-FULL")
+
+
+def _maker_test(part_number: str) -> tuple[str, str, float, float]:
+    e = MAKER_DYNO[part_number]
+    return (
+        f"{e['fits']}, Akrapovic {e['code']}",
+        e["fits"],
+        e["stock_kw"],
+        e["system_kw"],
+    )
+
+
+LITRE_SUPERBIKE_TESTS: tuple[tuple[str, str, float, float], ...] = tuple(
+    (f"{t['bike']}, Akrapovic {code}", t["bike"], t["stock_kw"], t["system_kw"])
+    for code, t in LITRE_SUPERBIKE_TABLES.items()
+) + tuple(_maker_test(pn) for pn in LITRE_SUPERBIKE_MAKER_ROWS)
+
+LITRE_SUPERBIKE_FULL_GAIN: float = median_by_bike(LITRE_SUPERBIKE_TESTS)
+
+LITRE_SUPERBIKE_POWER_SOURCE = (
+    "median over 6 litre superbikes of Akrapovic full-system dyno tables "
+    "measured with the ECU map the maker requires (mod audit Dec 2026)"
+)
+
+
+def is_litre_superbike(bike: dict) -> bool:
+    """A sport-category four-cylinder bike of 990 to 1,110 cc (catalog row)."""
+    cc = bike.get("displacement_cc") or 0.0
+    return (
+        str(bike.get("category") or "").lower() == LITRE_SUPERBIKE_CATEGORY
+        and bike.get("cylinder_config") in LITRE_SUPERBIKE_LAYOUTS
+        and LITRE_SUPERBIKE_CC[0] <= cc <= LITRE_SUPERBIKE_CC[1]
+    )
+
+
 # Rows whose bikes the catalog codes with the wrong layout: the VMAX is a V4,
 # the BMW R-series GS a boxer twin and the V-Strom 650 a 90-degree V-twin.
 # None of those layouts was tested.
@@ -218,30 +319,40 @@ LAYOUT_CODED_WRONG: dict[str, str] = {
 }
 
 # Full systems (exclusive slot 'exhaust', no maker table) whose fitting bikes
-# are all inline fours of at least FULL_I4_MIN_HP.
+# are all inline fours of at least FULL_I4_MIN_HP, and not all litre
+# superbikes.
 FULL_I4_SYSTEMS: frozenset[str] = frozenset(
     {
         "YO-HAYA-R77-TI",
         "AR-HAYA-PR-TI",
+        "YO-R77-600-SS",
+        "AK-600-FS-TI",
+        "YO-1200-ALPHA",
+        "AK-600-EVO-FS",
+        "YO-RS400-BMW",
+        "MIV-600-FS",
+        "TBR-M2-CBR600",
+        "SCP-CRT-VER1K-FS",
+        "SCP-R1-FULL",
+    }
+)
+
+# Full systems (no maker table) whose fitting bikes are all litre superbikes
+# (``is_litre_superbike``), inline fours and V4s alike.
+LITRE_SUPERBIKE_FULL_SYSTEMS: frozenset[str] = frozenset(
+    {
         "YO-R77-1K-SS",
         "M4-GP-1K-TI",
         "TBR-M2-1K-FS",
         "SCP-CRM-1K",
-        "YO-R77-600-SS",
-        "AK-600-FS-TI",
         "AK-1K-FS-TI",
-        "YO-1200-ALPHA",
         "SCP-1K-GP-C",
-        "AK-600-EVO-FS",
-        "YO-RS400-BMW",
-        "MIV-600-FS",
         "YO-R1-R77",
-        "TBR-M2-CBR600",
         "AR-S1KRR-PR",
-        "SCP-CRT-VER1K-FS",
-        "SCP-R1-FULL",
         "YSM-GSXR1K-RACE",
         "TRM-ZX10R-FULL",
+        "ARR-PANI-V4R-FULL",
+        "LEO-RSV4-LVONE",
     }
 )
 
@@ -260,14 +371,11 @@ TWIN_TRIPLE_FULL_SYSTEMS: frozenset[str] = frozenset(
 )
 
 
-def _in_class(part_numbers: frozenset[str]):
+def _in_class(part_numbers: frozenset[str], slots=("exhaust",)):
     def is_member(part: dict) -> bool:
         from ...analysis.roi import exclusive_slot
 
-        return (
-            part.get("part_number") in part_numbers
-            and exclusive_slot(part) == "exhaust"
-        )
+        return part.get("part_number") in part_numbers and exclusive_slot(part) in slots
 
     return is_member
 
@@ -276,7 +384,9 @@ def apply_full_system_gain(conn, *, min_id: int = 0, dry_run: bool = False) -> d
     """Write the layout gains to the full systems of both classes.
 
     Only rows with ``id > min_id`` are touched. Idempotent. Returns
-    ``{"i4": {"changed", "unchanged"}, "twin_triple": {...}}`` (part ids).
+    ``{"i4": {"changed", "unchanged"}, "twin_triple": {...},
+    "litre_superbike": {...}}`` (part ids). A litre-superbike row also gets
+    ``includes_ecu_map``, so it holds the engine-map slot.
     """
     return {
         "i4": apply_class_gain(
@@ -292,6 +402,17 @@ def apply_full_system_gain(conn, *, min_id: int = 0, dry_run: bool = False) -> d
             is_member=_in_class(TWIN_TRIPLE_FULL_SYSTEMS),
             gain=TWIN_TRIPLE_FULL_GAIN,
             power_source=TWIN_TRIPLE_FULL_POWER_SOURCE,
+            min_id=min_id,
+            dry_run=dry_run,
+        ),
+        "litre_superbike": apply_class_gain(
+            conn,
+            is_member=_in_class(
+                LITRE_SUPERBIKE_FULL_SYSTEMS, slots=("exhaust", "exhaust+ecu")
+            ),
+            gain=LITRE_SUPERBIKE_FULL_GAIN,
+            power_source=LITRE_SUPERBIKE_POWER_SOURCE,
+            extra_specs={"includes_ecu_map": True},
             min_id=min_id,
             dry_run=dry_run,
         ),
