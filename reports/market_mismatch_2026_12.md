@@ -216,3 +216,10 @@ drag-like loss the source does not explain.
 - The 2021 T100 owner's handbook, for the Euro 5 bike's gearing.
 - Where MotoStatz tests: its rows carry no market, so the `market` rule
   cannot see them.
+
+## 8. Follow-up: rows scored on another bike's test
+
+`reports/platform_rows_2026_12.md` checks the rows that score a bike on a
+sibling's test. Four were timed on another engine or tune, or on a time
+moved by hand, and are removed; two are relabelled. The gate gains a
+`platform` and a `year` rule.

@@ -1,5 +1,5 @@
 {
- "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes: a first batch for singles, adventure bikes and mid twins, a second for cruisers, mid twins, singles, touring bikes and the ZX-4RR, a third for retro and naked twins, adventure bikes and the small triples. Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used. In the second batch the first read missed the sidebar weight of six pages (Challenger, Scram 411, Diavel 1260 S, Rocket 3 R, 502C, FTR 1200 S). A table is a bike's only if no other bike's test prints the same top speed, times and braking: the Bear 650 page reprints the 2019 Interceptor test. A table's 0-400 m must fit its own 0-100 km/h and 0-1000 m: the guard test fits 0-400 m on those two over every other distinct table and excludes a used row more than 3.5 robust standard deviations off (the TRK 502's 14,4 s). Third batch: trims of the same machine are used (R 1300 GS Option 719 Tramuntana, CB1000R Black Edition, Bonneville T100 Black, 800NK Advanced: same engine, gearing and tyres), a test bike with its luggage or an extra-cost exhaust is not (V100 Mandello S, F 900 XR, S 1000 XR with the M pack, GSX-S1000 GT).",
+ "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes: a first batch for singles, adventure bikes and mid twins, a second for cruisers, mid twins, singles, touring bikes and the ZX-4RR, a third for retro and naked twins, adventure bikes and the small triples, a fourth for adventure bikes and the V-Strom 650. Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used. In the second batch the first read missed the sidebar weight of six pages (Challenger, Scram 411, Diavel 1260 S, Rocket 3 R, 502C, FTR 1200 S). A table is a bike's only if no other bike's test prints the same top speed, times and braking: the Bear 650 page reprints the 2019 Interceptor test. A table's 0-400 m must fit its own 0-100 km/h and 0-1000 m: the guard test fits 0-400 m on those two over every other distinct table and excludes a used row more than 3.5 robust standard deviations off (the TRK 502's 14,4 s). Third batch: trims of the same machine are used (R 1300 GS Option 719 Tramuntana, CB1000R Black Edition, Bonneville T100 Black, 800NK Advanced: same engine, gearing and tyres), a test bike with its luggage or an extra-cost exhaust is not (V100 Mandello S, F 900 XR, S 1000 XR with the M pack, GSX-S1000 GT).",
  "method": {
   "equipment": "Each page names its data logger: 'Acquisizione dati con CORRYS-DATRON DAS1A' (an optical speed-over-ground sensor) on tests to 2023, 'sistema satellitare Leane - Suchy Data System' (GPS) from 2024; wheel power on a 'Banco prova Dynojet's 150 Dynamometer'; weight on 'Bilancia Computer Scales Longacre 7263'.",
   "not_stated": "No page states the rider, fuel load, venue, surface or weather of the runs, so no row carries test conditions.",
@@ -3810,6 +3810,108 @@
     "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
     "test_id": null
    }
+  },
+  {
+   "url": "https://www.insella.it/prova/ducati-multistrada-v4-s-2021",
+   "page_model": "Ducati Multistrada V4 S 2021",
+   "model_year_line": "Ducati Multistrada V4 S 2021",
+   "published": "17 Agosto 2021",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 234.3,
+     "t400_s": 11.1,
+     "t1000_s": 21.0,
+     "t0_100_s": 3.4,
+     "ripresa400_s": 11.7,
+     "ripresa1000_s": 21.7,
+     "wheel_cv": 147.9,
+     "wheel_kw": 110.0,
+     "wheel_rpm": 10500,
+     "brake_100_m": 37.5,
+     "weight_kg": null,
+     "declared_kg": 215.0
+    },
+    "second_read": {
+     "vmax_kmh": 234.3,
+     "t400_s": 11.1,
+     "t1000_s": 21.0,
+     "t0_100_s": 3.4,
+     "ripresa400_s": 11.7,
+     "ripresa1000_s": 21.7,
+     "wheel_cv": 147.9,
+     "wheel_kw": 110.0,
+     "wheel_rpm": 10500,
+     "brake_100_m": 37.5,
+     "weight_kg": null,
+     "declared_kg": 215.0
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Ducati",
+   "model": "Multistrada V4",
+   "year": 2021,
+   "reason": "Second test next to MotoStatz' Dragy run. The V4 S is the V4 with semi-active suspension: same 1158 cc engine, gearbox, sprockets and 120/70-19, 170/60-17 tyres. The page names no cases, top case or accessory exhaust (the radar is an option of the Travel pack, not said to be fitted). No measured weight: the sidebar repeats the declared 215 kg.",
+   "row": {
+    "et": 11.1,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the Multistrada V4 S, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/suzuki-v-strom-650-xt-2015",
+   "page_model": "Suzuki V-Strom 650 XT 2015",
+   "model_year_line": "Suzuki V-Strom 650 XT 2015",
+   "published": "18 Luglio 2015",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 185.9,
+     "t400_s": 13.0,
+     "t1000_s": 25.3,
+     "t0_100_s": 4.4,
+     "ripresa400_s": 14.1,
+     "ripresa1000_s": 27.3,
+     "wheel_cv": 65.1,
+     "wheel_kw": 48.6,
+     "wheel_rpm": 8800,
+     "brake_100_m": 40.2,
+     "weight_kg": 204.0,
+     "declared_kg": 215.0
+    },
+    "second_read": {
+     "vmax_kmh": 185.9,
+     "t400_s": 13.0,
+     "t1000_s": 25.3,
+     "t0_100_s": 4.4,
+     "ripresa400_s": 14.1,
+     "ripresa1000_s": 27.3,
+     "wheel_cv": 65.1,
+     "wheel_kw": 48.6,
+     "wheel_rpm": 8800,
+     "brake_100_m": 40.2,
+     "weight_kg": 204.0,
+     "declared_kg": 215.0
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 650 (DL650)",
+   "year": 2015,
+   "reason": "Second test: the bound row is a Motorcycle Consumer News figure quoted second-hand by zeroto60times. The XT is the spoked-wheel trim of the DL650: same 645 cc engine, gearing and 110/80-19, 150/70-17 tyre sizes. The page says cases are an expensive option and names no fitted luggage. Sidebar weight 204 kg (basis not stated) against 215 kg declared.",
+   "row": {
+    "et": 13.0,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the V-Strom 650 XT, Corrsys-Datron DAS-1 (Italy, 2015 bike)",
+    "test_id": "insella"
+   }
   }
  ],
  "left_out_unread": {
@@ -3866,6 +3968,18 @@
    {
     "bike": "KTM RC 390 (2015), Benelli BN 302 (2016), Triumph Tiger 900 GT Pro (2022)",
     "reason": "Model years outside the catalog entries' bands (RC 390 2022-2024, TNT 300 2018-2022, Tiger 900 GT Pro 2024-2026)."
+   },
+   {
+    "bike": "Triumph Tiger Sport 800 (2025), 'quanto fa' page published 2026",
+    "reason": "A summary page, not a prova page: it names no instruments and does not say which version was tested while the Tour version with cases is described as new; 0-400 m 11.3 s, 111.6 CV at the wheel, 205.5 kg without fuel. Lead: a prova page or a stated version."
+   },
+   {
+    "bike": "Honda Africa Twin CRF1100L (2020, DCT Urban with top case; Adventure Sports DCT 'quanto fa' page)",
+    "reason": "DCT and luggage; the catalog bike is the manual Africa Twin. The summary page also prints two different 0-400 m times (11.8 s and 13.36 s)."
+   },
+   {
+    "bike": "Tiger 1200 Rally Explorer (2023), R 1250 GS Adventure (2019 Exclusive, 2023), Multistrada V2 S Travel (2025), V85 TT Travel (2020)",
+    "reason": "A variant of the catalog bike with another tank, wheels or luggage (the catalog carries the Tiger 1200 GT Pro, the R 1250 GS, the Multistrada V2 S, the V85 TT), not the same machine."
    }
   ]
  }
