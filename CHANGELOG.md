@@ -26,6 +26,13 @@ wheel-dyno power change re-pins them again.
   average (0.1806 -> 0.1823 s over 50), adventure 0.2505 -> 0.2522 s over
   15. Reference times unchanged. Surrogate v2.48.
 
+### Added — Harley-Davidson and Indian cruiser exhausts checked against published dyno tests (2026-12-15)
+- No test isolates an exhaust on the engines the catalog carries. Two Cycle
+  World tests of slip-ons on stock fuel-injected Twin Cam tourers gain about
+  5 % peak power, around the cruiser slip-on rows' 1.02 to 1.07. Every value
+  stays as it is and stays labelled unsourced (`reports/mod_audit_2026_12.md`
+  section 24, `tests/test_cruiser_exhausts.py`).
+
 ### Fixed — two-stroke curve no longer makes more power than the claim (2026-12-15)
 - `defaults._synthetic_2stroke_torque_curve` multiplied torque by 1.10
   (under 50 hp) or 1.07 (50-80 hp), set in April 2026 on elapsed time alone.
