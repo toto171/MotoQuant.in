@@ -31,7 +31,9 @@ the V-Strom 650 full system its own bike's Akrapovič table, and Termignoni's
 Ducati system the median gain Ducati Performance and Termignoni print for
 their systems with the map. Section 21 checks exhaust weights, SuperTrapp's
 universal slip-on and two-stroke pipes against what is printed, and changes
-no value.
+no value. Section 22 narrows three more bike-named rows to their makers'
+lists and checks the generic 1000 cc full systems on the supercharged H2s
+and the Ninja 1000s.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1550,3 +1552,67 @@ generic rows sit inside the printed ranges, and the flags hold) and
 `tests/test_build_validation.py` (`TestTwoStrokePipes`). Data:
 `scripts/mod_evidence_2026_12.json` ("exhaust_weights", "supertrapp",
 "two_stroke_pipes") and `reports/build_validation_2026_12.json`.
+
+## 22. Three more bike-named rows, and generic 1000 cc systems on the H2s and Ninja 1000s
+
+**Three rows narrowed.** Section 19 left the BMC Hayabusa filter and the
+Power Commander and K&N filter named for the Interceptor 650 as leads,
+because no maker list could be read. Three lists now read, each twice (the
+second reader had only the urls), and the section 19 rule applies:
+
+| Row | What the maker lists | Bikes it no longer fits |
+|---|---|---|
+| BMC race filter, Hayabusa | BMC FM529/04RACE: Hayabusa 1300, 2008-2020; BMC sells FM204/11 for 1999-2007, FM01131RACE for 2021 on and FM530/04 for the B-King | Hayabusa Gen1, Hayabusa 2021-2024, Hayabusa 25th Anniversary, B-King |
+| Dynojet Power Commander V, Interceptor 650 | 27-003: Continental GT 650 and Interceptor 650 | Shotgun 650, Bear 650, Classic 650, Super Meteor 650 |
+| K&N air filter, Interceptor 650 | RO-6518: Interceptor 650, Continental GT 650, Bear 650 (and the 2026 Bullet 650, not in the catalog) | Shotgun 650, Classic 650, Super Meteor 650 |
+
+The one named bike that goes, the 2021-on Hayabusa for the BMC filter, is
+one BMC lists under another part. No class list depends on these rows'
+bikes, so no value changes. Still leads: the M 1000 RR-named rows (Rapid
+Bike lists its Easy KRBEA2-017 for the 2015-18 S 1000 RR only and no Easy
+for the M 1000 RR was found; Translogic lists its quickshifter for the
+"S 1000 RR / R / HP4 2008-2022", which covers the row's whole reach), the
+TTS and Velocity forced-induction kits, the Vance & Hines Indian fitment,
+and the Akrapovič row named for the Interceptor 650: a second search found
+no Akrapovič product for any Royal Enfield 650, so it may describe a part
+that does not exist.
+
+**Generic 1000 cc full systems.** Six full-system rows carry no part number
+and fit every sport-category inline four of 990 to 1,050 cc. That reaches
+the supercharged Ninja H2, H2R, H2 SX, Z H2 SE and Tesi H2, the Ninja 1000
+and 1000SX sport tourers, the FZR1000 EXUP and the M 1000 XR, as well as
+the superbikes they are meant for (section 17 lead). Akrapovič sells
+model-specific full systems for the H2 / H2R (Evolution S-K10E3-HX2C,
+2015-2020) and the Ninja 1000 / Z1000 (Racing Line S-K10R6, and a 2014-19
+system), so these are not fits to bikes that no full system exists for. A
+generic row names no product, so no maker list can narrow it. **The fit
+stays.** Whether Yoshimura, M4, Two Brothers and SC-Project each make one
+for these bikes was not checked, and neither were the FZR1000 EXUP and the
+M 1000 XR.
+
+The litre factor (1.034, measured with a map) has no support on these
+bikes, and none of the printed figures found can test it:
+
+| Bike | What Akrapovič prints | Why it is not used |
+|---|---|---|
+| Ninja H2 / H2R | full system: +2.6 kW at 7,100 rpm, plug and play | a gain at 7,100 rpm, not peak to peak |
+| Z H2 | header: 131.8 to 138.9 kW (x1.054), remap recommended | a header whose table names no silencer or map state |
+| Ninja 1000 (Z1000SX) 2011 | full system: 91.9 to 103.2 kW (x1.123) | measured without the muffler insert |
+| Ninja 1000 / Z1000 2014-19 | full system: 8.0 kW at 10,500 rpm | a gain line only |
+
+Both system figures sit above 1.034, so a usable table would more likely
+move these bikes out of the litre class than confirm it. Akrapovič's
+systems also save 9.8 kg on the H2 and 9.85 kg on the Z1000SX, more than
+any generic row carries (4.7 to 6.6 kg). Both are leads. One table does
+meet the inclusion rule: Akrapovič's homologated H2 SX slip-on, plug and
+play, measured on the same dyno as the stock bike, goes from 135.3 to
+136.2 kW (x1.0067). The generic slip-ons that reach the H2 SX carry the
+big slip-on class's 1.007 (section 7). That figure agrees with it.
+
+No stock time moves. Guards: `tests/test_named_fitment.py` (the three rows
+join the evidence checks; `TestGenericLitreSystems` holds the reads, the
+printed ratios, the rule decisions and the unchanged fit). Data:
+`motoquant/database/seed_catalogs/named_fitment.py`,
+`scripts/patch_2026_12_15_named_fitment.py`, and
+`scripts/mod_evidence_2026_12.json` ("named_fitment",
+"generic_litre_full_systems").

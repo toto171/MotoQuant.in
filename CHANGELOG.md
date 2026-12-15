@@ -31,6 +31,20 @@ wheel-dyno power change re-pins them again.
   improve from 0.294 s to 0.290 s, the CBR150R from +0.13 s to -0.04 s.
   `reports/gearing_sourcing_2026_12.md`, batch 20. Surrogate v2.46.
 
+### Fixed — three more bike-named parts fit only the bikes their makers list (2026-12-15)
+- BMC's Hayabusa race filter now fits the 2008-2020 Hayabusa only (BMC sells
+  other filters for the first and third generations and the B-King). The
+  Power Commander for the Interceptor 650 fits the Interceptor and
+  Continental GT 650, and the K&N filter fits those two and the Bear 650.
+  They no longer reach the Shotgun, Classic or Super Meteor 650. Each maker
+  list was read twice.
+- The generic 1000 cc full systems keep their fit on the supercharged H2s
+  and the Ninja 1000s, because Akrapovič sells full systems for both. None
+  of Akrapovič's printed figures for those bikes can test the litre factor,
+  so it stays unsourced there; an H2 SX slip-on table agrees with the big
+  slip-on class (1.0067 against 1.007). No stock time moves
+  (`reports/mod_audit_2026_12.md` section 22).
+
 ### Fixed — bore, stroke and cylinders that do not make the displacement (2026-12-15)
 - `scripts/check_engine_geometry.py` flags a catalog entry whose bore,
   stroke and cylinder count miss its `displacement_cc` by more than 1 %
