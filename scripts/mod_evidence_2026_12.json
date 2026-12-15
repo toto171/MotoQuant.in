@@ -555,12 +555,12 @@
   {
    "part_number": "AKR-SO-AEROX",
    "why": "No Akrapovič product for the Yamaha Aerox 155 found; search results are other brands and unbranded 'Akrapovic' copies.",
-   "now": "carries the small-bike exhaust class gain ('exhaust_classes')"
+   "now": "removed (section 27, 'phantom_parts'): a second search found no such product either"
   },
   {
    "part_number": "AKR-RE650-SLP",
    "why": "No Akrapovič product for the Royal Enfield 650 twins found (LeoVince, S&S, SC-Project, GPR, Mistral exist).",
-   "now": "carries the small-bike exhaust class gain ('exhaust_classes')"
+   "now": "removed (section 27, 'phantom_parts'): a second search found no such product either"
   },
   {
    "part_number": "AKR-CB350-FULL",
@@ -2931,7 +2931,7 @@
    "HPC-M1KRR-SLP, RBE-M1KRR-EASY, TRG-M1KRR-QS, RAD-M1KRR-REG, GLF-M1KRR-280": "named for the M 1000 RR, also fit the 2015-18 S 1000 RR, HP4 Race and M 1000 XR; no maker list found (Rapid Bike lists its EVO2, not the Easy, for the M 1000 RR 2020-24 and S 1000 RR 2019 on; the DNA list shows the 2019 S 1000 RR shares the M 1000 RR's intake); Rapid Bike Easy KRBEA2-017 is listed for the S 1000 RR 2015-18 only, and no Easy part number for the M 1000 RR was found, so the row's reach is not stated; Translogic lists its QSXi DCS for 'S 1000 RR / R / HP4 2008-2022' (wrs.it), which fits the row's whole reach",
    "TTS-SC-S1000RR": "TTS supercharger kit: no maker page for an S 1000 RR kit found",
    "VT-STAGE1-GSXR": "Velocity Stage 1 Hayabusa turbo: the one page found prints no years and does not name the B-King",
-   "AKR-RE650-SLP": "no Akrapovic Interceptor 650 page found (Leo Vince lists its RE 650 slip-on for the Continental GT 650 and Interceptor 650 2019-2026); a second search (December 2026) found no Akrapovic product for any Royal Enfield 650, so the row may describe a part that does not exist",
+   "AKR-RE650-SLP": "no Akrapovic Interceptor 650 page found (Leo Vince lists its RE 650 slip-on for the Continental GT 650 and Interceptor 650 2019-2026); a second search (December 2026) found no Akrapovic product for any Royal Enfield 650, so the row may describe a part that does not exist; removed in section 27 (a second, blind search found no Akrapovic exhaust for any RE 650 either)",
    "VH-HO-2IN1 Indian": "Vance & Hines titles name Harley only; Indian kept because the row's rule text names it and no list was readable",
    "MWR-PRO-KTM390 390 Adventure": "moto-parts.ch links a next MWR product whose url names 'ktm-duke-125-200-390-2017-390-adventure-2020'; not read, so the 390 Adventure stays out of the MWR filter's fit"
   }
@@ -4530,7 +4530,46 @@
   },
   "leads": [
    "MWR-PRO-KTM390 fitment: fixed in section 26 (named_fitment): the 375 cc floor missed every 373 cc KTM 390 and both Husqvarna 401s.",
-   "K&N RC-2910 'Power Kit' for the R1 (KN-RC2910-R1, typed race_kit, x1.025): no page found names RC-2910; K&N's RC part numbers (RC-1910, RC-2900) are universal clamp-on filters and its R1 elements are YA- numbers. Stays labelled."
+   "K&N RC-2910 'Power Kit' for the R1 (KN-RC2910-R1): removed in section 27; no K&N part RC-2910 exists that either search found, and K&N's R1 elements are YA- numbers."
   ]
+ },
+ "phantom_parts": {
+  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (later section).",
+  "rows": {
+   "AKR-RE650-SLP": {
+    "claimed": "Akrapovic slip-on, Royal Enfield Interceptor 650 (fit: the four RE 650 twins), +3.5 hp / -2.8 kg, retailer 'Powertec (Akrapovic Official)' (brand page only)",
+    "search_1": "section 4 (Dec 2026): no Akrapovic product for the RE 650 twins; LeoVince, S&S, SC-Project, GPR, Mistral exist. Leo Vince lists 1811-4162 for the Continental GT 650 / Interceptor 650. 15 Dec: powertec.in/akrapovic redirects and fails to load.",
+    "search_2": "not found: revzilla's Akrapovic slip-on list names no Royal Enfield; RE's partner for 650 slip-ons is S&S (BikeWale 2019); LeoVince Classic Racer 1811-4162 exists. Searches: 'Akrapovic slip-on exhaust Royal Enfield Interceptor 650', 'Akrapovic Royal Enfield 650 exhaust Continental GT Super Meteor Shotgun Bear', site:akrapovic.com 'Royal Enfield'.",
+    "nearest_real": "LeoVince Classic Racer 1811-4162; S&S RE 650 slip-ons"
+   },
+   "AKR-SO-AEROX": {
+    "claimed": "Akrapovic race slip-on, Yamaha Aerox 155 (fit: Yamaha scooters), +1.2 hp / -1.5 kg",
+    "search_1": "section 4 (Dec 2026): no Akrapovic product for the Aerox 155; results are other brands and unbranded 'Akrapovic' copies",
+    "search_2": "not found: Akrapovic 2024 dealer catalogue (partseurope pageflips PDF) lists Yamaha scooters X-MAX, TMAX, Tricity only; Aerox / NVX results are Lazada, Tokopedia and eBay copies; GPR systems exist",
+    "nearest_real": "none from Akrapovic (GPR, Malossi for the Aerox)"
+   },
+   "KN-RC2910-R1": {
+    "claimed": "K&N 'Power Kit RC-2910', Yamaha YZF-R1 1998 on, x1.025, typed race_kit",
+    "search_1": "no page names RC-2910 (searches 'K&N RC-2910 filter', '\"RC-2910\" K&N air filter dimensions flange'); RC-1910 and RC-2900 are 'High-Flow Original Universal Air Filter' clamp-ons (knfilters.com)",
+    "search_2": "not found: knfilters.com search for RC-2910 shows no RC-2910; K&N R1 elements YA-1004 (2004-06), YA-1007 (2007-08), YA-1015 (2015-19), YA-1015R (race)",
+    "nearest_real": "K&N YA- replacement elements (drop-in; not the same product)"
+   },
+   "PRM-HAYABUSA-INT": {
+    "claimed": "'ProRam' intake system, Suzuki Hayabusa 1299 cc, +4.2 hp / -0.45 kg, typed full_intake",
+    "search_1": "no ProRam Hayabusa intake found ('ProRam intake Suzuki Hayabusa ram air intake system': OEM diagrams, Procharger, BT Moto velocity stacks)",
+    "search_2": "not found; no company or brand ProRam / Pro-Ram / Pro Ram making motorcycle intake parts (three searches)",
+    "nearest_real": "none"
+   },
+   "SS-STEALTH-X440": {
+    "claimed": "S&S Stealth air cleaner, Harley-Davidson X440, +0.8 hp",
+    "search_1": "S&S Stealth kits found only for Harley Big Twin EFI, Twin Cam, Street 2015-17, Milwaukee-Eight (revzilla, jpcycles, cyclegear)",
+    "search_2": "not found: sscycle.com/stealth 'Applications for most Harley-Davidson® Models', no X440 or 440 cc; the X440's own element is Harley part HDH17208RAA000S",
+    "nearest_real": "Harley-Davidson X440 OEM element HDH17208RAA000S (not an S&S product)"
+   }
+  },
+  "renamed_later": {
+   "AKR-CB350-FULL": "Akrapovic sells a Slip-On Line (SS) for the GB350S / CB350RS (S-H3SO12-HBFGSS, 2025-26), not a full system: rename, not removal",
+   "AK-TIGER1200-FS-TI": "no Akrapovic Racing Line full system for the 2022-on Tiger 1200; Akrapovic sells the Slip-On Line (Titanium) S-T12SO6-HJA (table read twice in section 4): rename, not removal"
+  }
  }
 }

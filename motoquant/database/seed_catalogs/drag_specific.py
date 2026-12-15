@@ -904,35 +904,9 @@ def seed_drag_specific(db) -> int:
                 "retailer": "BMC India",
                 "delivery_days": 2,
             },
-            {
-                "category": "air_filter",
-                "brand": "K&N",
-                "model_name": "K&N Power Kit RC-2910 Yamaha R1",
-                "part_number": "KN-RC2910-R1",
-                "specs": {
-                    "type": "race_kit",
-                    "material": "cotton",
-                    "diameter_mm": 152,
-                    "flow_improvement": 0.025,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.025},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "year_min": 1998,
-                        "categories": ["sport"],
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 998,
-                        "displacement_max_cc": 1008,
-                    },
-                    "description": "K&N Power Kit for Yamaha R1; +2.5% power, reusable/washable filter",
-                },
-                "price_inr": 7200,
-                "availability": "in_stock",
-                "retailer": "K&N India",
-                "delivery_days": 3,
-            },
+            # KN-RC2910-R1 removed 2026-12-15 (mod audit section 27):
+            # K&N sells no 'Power Kit RC-2910' for the R1.
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "air_filter",
                 "brand": "DNA",

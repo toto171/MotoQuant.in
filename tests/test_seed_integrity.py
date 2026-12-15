@@ -60,7 +60,9 @@ NESTED_CONSTRAINT_KEYS = {
 # (seed.py + drag_specific.py both seeded one) was merged into a single part.
 # 593 -> 546 on 2026-11-10: 47 template-stamped placeholder parts removed
 # (patch_2026_11_10_catalog_fixes: 9 PLACEHOLDER_PARTS + 38 SYNTHETIC_PARTS).
-MIN_CATALOG_PARTS = 546
+# 546 -> 541 on 2026-12-15: five parts rows naming products no maker sells
+# removed (seed_catalogs/phantom_parts.py, mod audit section 27).
+MIN_CATALOG_PARTS = 541
 
 
 @pytest.fixture(scope="module")

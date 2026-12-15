@@ -29,6 +29,15 @@ wheel-dyno power change re-pins them again.
   Dragy tests do not have it. The class is left untuned: no drag or power
   change holds on the held-out tests.
 
+### Removed — five parts rows that name a product no maker sells (2026-12-15)
+- Two searches each found no Akrapovič exhaust for the Royal Enfield 650
+  twins or the Yamaha Aerox 155. They also found no K&N "Power Kit RC-2910"
+  for the R1, no "ProRam" Hayabusa intake and no S&S air cleaner for the
+  Harley-Davidson X440. The rows are removed, following the owner's rule for
+  phantom bikes. The seed sources carry tombstones, and
+  `seed_catalogs/phantom_parts.py` lists the rows so any one can be restored.
+  No stock time moves (`reports/mod_audit_2026_12.md` section 27).
+
 ### Fixed — the MWR KTM 390 filter fits the KTM 390s and Husqvarna 401s (2026-12-15)
 - The row named "KTM 390 / Husqvarna 401" fitted singles of 375-410 cc, so it
   missed every 373 cc KTM 390 and both 401s and reached only the 2024 Duke.

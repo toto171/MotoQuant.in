@@ -159,6 +159,9 @@ KNOWN_LOW_PART_COUNT = {
     "Grom MSX125 (2022-2026)",
     "Monkey 125 (2022-2026)",
     "NTorq 125 Race XP (2021-2026)",
+    # 18 since its Akrapovic slip-on row, a product Akrapovic does not sell,
+    # was removed (mod audit section 27)
+    "Aerox 155 (SE Asia) (2020-2026)",
 }
 
 

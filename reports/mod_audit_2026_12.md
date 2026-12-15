@@ -40,7 +40,8 @@ value. Section 25 types six air filter rows as what their makers sell, which
 moves BMC's race filters, Sprint's P08 for the Panigale V4 and MWR's KTM 390
 filter into the drop-in filter class and DNA's Stage 2 kit out of it.
 Section 26 fits the MWR filter to the KTM 390s and Husqvarna 401s it is
-named for, which its displacement range had left out.
+named for, which its displacement range had left out. Section 27 removes five
+rows that name a product no maker sells.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -246,7 +247,8 @@ since taken the small-bike exhaust class gain, section 7):
 * AKR-SO-AEROX (Aerox 155), AKR-RE650-SLP (Royal Enfield 650 twins),
   AKR-CB350-FULL (CB350 H'ness): no Akrapovič product found for these bikes;
   searches return other brands and unbranded copies sold as "Akrapovic". The
-  CB350 row gave +18 %.
+  CB350 row gave +18 %. Section 27 removes the Aerox and RE 650 rows after a
+  second search; Akrapovič does sell a GB350S / CB350RS slip-on.
 * AK-TIGER1200-FS-TI: a Racing full system for the 2022-on Tiger 1200, which
   Akrapovič does not list; its only product for that bike is a slip-on
   (S-T12SO6-HJA, +0.3 %, -1.4 kg, read twice).
@@ -1854,3 +1856,54 @@ dropped ones: the MWR row gains exactly the seven listed bikes, each a
 KTM 390 or a Husqvarna 401 the rule names. Data:
 `motoquant/database/seed_catalogs/named_fitment.py`, applied by the
 existing `scripts/patch_2026_12_15_named_fitment.py`.
+
+## 27. Removed: parts rows with no real product
+
+Five rows name a product that its maker does not sell. Each was looked for
+twice. The second search was by a fresh reader given only the maker, the
+product and the bike (`scripts/mod_evidence_2026_12.json`,
+"phantom_parts"). Neither search found any of them. Following the owner's
+rule for catalog bikes with no real bike behind them, the rows are removed.
+The seed sources carry a tombstone comment where each row was, and
+`scripts/patch_2026_12_15_remove_phantom_parts.py` deletes them from the
+database. To restore one, put its seed entry back from git history and drop
+it from `seed_catalogs/phantom_parts.py`.
+
+| Row | Claimed | What the searches found |
+|---|---|---|
+| AKR-RE650-SLP | Akrapovič slip-on for the Royal Enfield 650 twins, +3.5 hp | no Akrapovič exhaust for any RE 650; RE's 650 slip-on partner is S&S, and LeoVince, SC-Project and GPR sell them |
+| AKR-SO-AEROX | Akrapovič race slip-on for the Yamaha Aerox 155, +1.2 hp | Akrapovič's Yamaha scooter line is the X-MAX, TMAX and Tricity; Aerox results are unbranded "Akrapovic" copies |
+| KN-RC2910-R1 | K&N "Power Kit RC-2910" for the YZF-R1, x1.025 | no K&N part RC-2910; K&N's RC numbers are universal clamp-on filters, and its R1 elements are YA-1004, YA-1007 and YA-1015 |
+| PRM-HAYABUSA-INT | "ProRam" intake system for the Hayabusa, +4.2 hp | no ProRam Hayabusa intake, and no ProRam intake brand |
+| SS-STEALTH-X440 | S&S Stealth air cleaner for the Harley-Davidson X440, +0.8 hp | S&S lists Stealth kits for Big Twins, Sportsters, the Street 500/750 and the Milwaukee-Eight only |
+
+All five carried unsourced values, except the two Akrapovič rows. Those took
+the small-bike exhaust class gain of section 7, which now has 23 rows. No
+stock time moves.
+
+Two more Akrapovič rows name a product Akrapovič does not sell, but the
+maker sells a related one for the same bike. They are renamed to it rather
+than removed, in a later change:
+- AKR-CB350-FULL is a full system for the CB350 H'ness. Akrapovič sells a
+  Slip-On Line (SS) for the GB350S / CB350RS (S-H3SO12-HBFGSS, 2025-26).
+- AK-TIGER1200-FS-TI is a Racing full system for the 2022-on Tiger 1200.
+  Akrapovič sells the Slip-On Line S-T12SO6-HJA, whose table was read in
+  section 4.
+
+Guard: `tests/test_phantom_parts.py` checks that:
+- the rows are gone from the shipped database and from a fresh seed;
+- the patch is idempotent and deletes the rows and their price records from
+  a copy that still has them;
+- each removal was searched for twice;
+- no class list or named-fitment rule still names a removed row.
+
+Re-pinned:
+- `tests/test_exhaust_class.py`: 23 small-bike exhaust rows, 34 class rows
+  with a mass change.
+- `tests/test_value_sources.py`: 508 rows write a value, 315 are marked
+  unsourced and 65 are marked for power.
+- The catalog floors: 541 parts in `tests/test_seed_integrity.py` and
+  `tests/test_fixwave_data_seed.py`; 9 non-drop-in intake rows in
+  `tests/test_drop_in_filters.py`. The Aerox 155 (SE Asia) now has 18 parts
+  and joins the documented low-count bikes in
+  `tests/test_catalog_integration.py`.
