@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "265 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "271 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -59,16 +59,16 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_sport_rider.json).
+// (reports/acc_final_2026_12_15_sport_bikes.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0389, mae: 0.2044, n: 26 },
-  { name: 'Sport bikes, 600–1000 cc', bias: 0.0214, mae: 0.1589, n: 75 },
-  { name: 'Sport twins, 600–1300 cc', bias: 0.0056, mae: 0.1392, n: 40 },
-  { name: 'All bikes, weighted overall', bias: -0.0051, mae: 0.2179, n: 253 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0694, mae: 0.2003, n: 28 },
+  { name: 'Sport bikes, 600–1000 cc', bias: 0.032, mae: 0.1632, n: 77 },
+  { name: 'Sport twins, 600–1300 cc', bias: 0.0132, mae: 0.1393, n: 42 },
+  { name: 'All bikes, weighted overall', bias: -0.0031, mae: 0.2172, n: 259 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -81,10 +81,10 @@ const TOP10 = [
   { rank: 4,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
   { rank: 5,  name: 'Hyosung GT250R',             year: 2008, cc: '249 cc',  target: 16.28, sim: 16.2671, delta: -0.013, source: 'Sport Rider, April 2013' },
   { rank: 6,  name: 'Ducati 848 EVO',             year: 2008, cc: '849 cc',  target: 10.75, sim: 10.7370, delta: -0.013, source: 'Sport Rider, January 2011' },
-  { rank: 7,  name: 'Kawasaki Ninja 650',         year: 2020, cc: '649 cc',  target: 12.30, sim: 12.2820, delta: -0.018, source: 'MotoStatz (Dragy)' },
-  { rank: 8,  name: 'Triumph Daytona 955i',       year: 2002, cc: '955 cc',  target: 10.51, sim: 10.4909, delta: -0.019, source: 'Sport Rider 2002 and Motorcyclist 2004 (mean)' },
-  { rank: 9,  name: 'Suzuki GSX-R 1000',          year: 2003, cc: '999 cc',  target: 10.09, sim: 10.1096, delta:  0.020, source: 'Sport Rider, August 2003' },
-  { rank: 10, name: 'Aprilia RSV Mille',          year: 2001, cc: '998 cc',  target: 10.70, sim: 10.6751, delta: -0.020, source: 'Sport Rider 2002 and Motorcyclist 2001 (mean)' },
+  { rank: 7,  name: 'Triumph Street Triple 675',  year: 2007, cc: '675 cc',  target: 11.11, sim: 11.1255, delta:  0.016, source: 'Sport Rider, May 2008' },
+  { rank: 8,  name: 'Kawasaki Ninja 650',         year: 2020, cc: '649 cc',  target: 12.30, sim: 12.2820, delta: -0.018, source: 'MotoStatz (Dragy)' },
+  { rank: 9,  name: 'Triumph Daytona 955i',       year: 2002, cc: '955 cc',  target: 10.51, sim: 10.4909, delta: -0.019, source: 'Sport Rider 2002 and Motorcyclist 2004 (mean)' },
+  { rank: 10, name: 'Suzuki GSX-R 1000',          year: 2003, cc: '999 cc',  target: 10.09, sim: 10.1096, delta:  0.020, source: 'Sport Rider, August 2003' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -99,8 +99,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '77',      label: 'within 0.10 s' },
-  { num: '138',     label: 'within 0.20 s' },
+  { num: '78',      label: 'within 0.10 s' },
+  { num: '141',     label: 'within 0.20 s' },
   { num: '±0.013 s', label: 'average error, 10 best' },
 ];
 
@@ -204,7 +204,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 265 published tests.
+                Checked against 271 published tests.
               </p>
             </div>
 
@@ -261,7 +261,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 253 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.22 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 259 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.22 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

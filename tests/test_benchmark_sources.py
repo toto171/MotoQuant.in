@@ -29,11 +29,9 @@ REFERENCE_PATH = ROOT / "scripts" / "reference_bike_sources.json"
 MPH_TO_KMH = 1.609344
 
 #: Rows that mention Sport Rider without taking their figures from it.
-_NOT_FROM_THE_ARCHIVE = (
-    # Daytona 675 (2013): an aggregate figure; the label says the Sport
-    # Rider run was set aside.
-    "set aside",
-)
+#: (The Daytona 675 aggregate row named Sport Rider's run as set aside until
+#: 2026-12-15, when that run became a second test of the bike.)
+_NOT_FROM_THE_ARCHIVE: tuple[str, ...] = ()
 
 
 def _archive() -> dict:

@@ -860,7 +860,11 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         # 2026-10 epoch: relabelled. The 10.70 target IS the aggregator figure
         # (0.5); the old label scored 1.0 only because its explanatory text
         # contained "timing-strip" / "instrumented".
-        "MotorBikeCatalog / MotoStatz aggregate (~10.70 @ 134 mph; Sport Rider's 10.32 strip run set aside as a pro-rider outlier)",
+        # 2026-12-15: Sport Rider's 7/13 strip run (10.32 @ 136.0 mph), once
+        # set aside here as a pro-rider outlier, is now a second test of this
+        # bike (SECOND_TESTS): a measured pass outranks an aggregate, so the
+        # bike is scored on it.
+        "MotorBikeCatalog / MotoStatz aggregate (~10.70 @ 134 mph)",
     ),
     # BMW R nineT (1170 cc boxer-twin retro, 2014-2020) — Cycle World
     # December 2014 comparison test (R nineT vs CB1100 vs Indian Scout vs
@@ -3917,6 +3921,83 @@ BENCHMARKS.extend(
     ]
 )
 
+# Sport Rider tests of sport bikes that had no measured row (2026-12-15,
+# second batch). Figures are the cells of Sport Rider's archive table,
+# transcribed twice (scripts/sport_rider_tables.json); the test bike's scale
+# weight and dyno power are the row's conditions
+# (scripts/benchmark_conditions.json). Left out: the 1098S ('07) and 1098R
+# ('08, '09), variants the catalog does not carry, and Sport Rider's
+# 2010-2014 S 1000 RR tests, whose model years no catalog entry holds.
+# tests/test_sport_rider_second_tests.py keeps the rows and the table in step.
+BENCHMARKS.extend(
+    [
+        # Sport Rider, "S 1000 RR ('15)", 9/15: 10.19 @ 151.46 mph.
+        # The catalog's 2015-2018 bike had no row since Cycle World's 2015
+        # runway test (a modified bike) was removed.
+        (
+            "BMW",
+            "S 1000 RR",
+            2015,
+            10.19,
+            243.8,
+            "Sport Rider 9/15, S 1000 RR ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+        ),
+        # Sport Rider, "YZF-R1M ('15)", 1/16: 10.45 @ 146.23 mph.
+        # The catalog's R1M had no row since Cycle World's 2015 runway test (a
+        # modified bike) was removed.
+        (
+            "Yamaha",
+            "YZF-R1M",
+            2015,
+            10.45,
+            235.3,
+            "Sport Rider 1/16, YZF-R1M ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+        ),
+        # Sport Rider, "1098 ('07)", 7/07: 10.178 @ 139.92 mph.
+        # The base 1098; the catalog had no row since Cycle World's 2007 test (a
+        # 1098S with a race exhaust) was removed.
+        (
+            "Ducati",
+            "1098",
+            2007,
+            10.178,
+            225.2,
+            "Sport Rider 7/07, 1098 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+        ),
+        # Sport Rider, "GSX-R600 ('11)", 8/11: 10.63 @ 129.5 mph.
+        # The catalog's 2011-2024 bike had no row.
+        (
+            "Suzuki",
+            "GSX-R 600",
+            2011,
+            10.63,
+            208.4,
+            "Sport Rider 8/11, GSX-R600 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+        ),
+        # Sport Rider, "GSX-R750 ('11)", 9/11: 10.4 @ 134.7 mph.
+        # The catalog's 2011-2024 bike had no row.
+        (
+            "Suzuki",
+            "GSX-R 750",
+            2011,
+            10.40,
+            216.8,
+            "Sport Rider 9/11, GSX-R750 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+        ),
+        # Sport Rider, "996 ('99)", 4/99, 10/00: 10.61 @ 130.15 mph.
+        # The catalog's 1999-2001 bike had no row; the issue cell lists 4/99 and
+        # 10/00, the dyno table prints this bike's test as 4/99.
+        (
+            "Ducati",
+            "996 Biposto",
+            1999,
+            10.61,
+            209.5,
+            "Sport Rider 4/99, 996 ('99) (Cycle World sportbike-performance-numbers, timing-strip)",
+        ),
+    ]
+)
+
 
 # ── Second tests (2026-12-09) ──────────────────────────────────────────────
 # A bike timed by another source in a separate session is scored against the
@@ -4293,6 +4374,120 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         235.9,
         "Sport Rider 4/08, ZX-14 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
         "sport rider 4/08",
+    ),
+    # Sport Rider tests of sport bikes scored against an aggregate figure or
+    # a road test only, and second tests of the bikes above (2026-12-15,
+    # second batch; same recipe as the batch above). Left out: the Daytona
+    # 675R ('13), a variant with other suspension the catalog does not carry.
+    # Sport Rider, "GSX-R600 ('13)", 8/13: 10.68 @ 130.7 mph. A second test of
+    # the 2011-2024 bike.
+    (
+        "Suzuki",
+        "GSX-R 600",
+        2013,
+        10.68,
+        210.3,
+        "Sport Rider 8/13, GSX-R600 ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/13",
+    ),
+    # Sport Rider, "GSX-R750 ('14)", 5/14: 10.45 @ 132.7 mph. A second test of
+    # the 2011-2024 bike.
+    (
+        "Suzuki",
+        "GSX-R 750",
+        2014,
+        10.45,
+        213.6,
+        "Sport Rider 5/14, GSX-R750 ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 5/14",
+    ),
+    # Sport Rider, "Daytona 675 ('13)", 7/13: 10.32 @ 136.0 mph. Bound row is an
+    # aggregate figure; the dyno table prints this issue's bike without a year.
+    (
+        "Triumph",
+        "Daytona 675",
+        2013,
+        10.32,
+        218.9,
+        "Sport Rider 7/13, Daytona 675 ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/13",
+    ),
+    # Sport Rider, "Street Triple ('08)", 5/08: 11.11 @ 121.3 mph. Bound row is
+    # a MotoStatz aggregate.
+    (
+        "Triumph",
+        "Street Triple 675",
+        2008,
+        11.11,
+        195.2,
+        "Sport Rider 5/08, Street Triple ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 5/08",
+    ),
+    # Sport Rider, "Hayabusa ('08)", 4/08: 9.68 @ 148.3 mph. Bound row is Cycle
+    # World's 3/08 road test.
+    (
+        "Suzuki",
+        "Hayabusa",
+        2008,
+        9.68,
+        238.7,
+        "Sport Rider 4/08, Hayabusa ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 4/08",
+    ),
+    # Sport Rider, "GSX1300R Hayabusa ('09)", 9/09: 9.96 @ 145.8 mph. The 2009
+    # bike.
+    (
+        "Suzuki",
+        "Hayabusa",
+        2009,
+        9.96,
+        234.6,
+        "Sport Rider 9/09, GSX1300R Hayabusa ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/09",
+    ),
+    # Sport Rider, "GSX1300R Hayabusa ('12)", 6/12: 9.89 @ 141.7 mph. The 2012
+    # bike.
+    (
+        "Suzuki",
+        "Hayabusa",
+        2012,
+        9.89,
+        228.0,
+        "Sport Rider 6/12, GSX1300R Hayabusa ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/12",
+    ),
+    # Sport Rider, "YZF-R1 ('15)", 9/15: 10.31 @ 148.12 mph. Bound row is Cycle
+    # World's 7/15 road test.
+    (
+        "Yamaha",
+        "YZF-R1",
+        2015,
+        10.31,
+        238.4,
+        "Sport Rider 9/15, YZF-R1 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/15",
+    ),
+    # Sport Rider, "YZF-R1 ('16)", 9/16: 10.36 @ 147.0 mph. The 2016 bike.
+    (
+        "Yamaha",
+        "YZF-R1",
+        2016,
+        10.36,
+        236.6,
+        "Sport Rider 9/16, YZF-R1 ('16) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/16",
+    ),
+    # Sport Rider, "ZX-14R ('12)", 6/12: 9.69 @ 148.7 mph. Bound row is Cycle
+    # World's 3/12 road test; the dyno table's wet and tank-empty weights differ
+    # by 15 lb, less than a 22 L tank holds, so only its power is used.
+    (
+        "Kawasaki",
+        "Ninja ZX-14R",
+        2012,
+        9.69,
+        239.3,
+        "Sport Rider 6/12, ZX-14R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/12",
     ),
 ]
 

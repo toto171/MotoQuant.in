@@ -480,6 +480,66 @@
    "et_s": 16.28,
    "trap_mph": 79.1,
    "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree). The issue cell prints 41377, a spreadsheet date serial for 13 April 2013; the dyno table prints this bike's issue as 4/13."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "S 1000 RR",
+   "year": 2015,
+   "printed": "S 1000 RR ('15)",
+   "issue": "9/15",
+   "et_s": 10.19,
+   "trap_mph": 151.46,
+   "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree)."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1M",
+   "year": 2015,
+   "printed": "YZF-R1M ('15)",
+   "issue": "1/16",
+   "et_s": 10.45,
+   "trap_mph": 146.23,
+   "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree)."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "1098",
+   "year": 2007,
+   "printed": "1098 ('07)",
+   "issue": "7/07",
+   "et_s": 10.178,
+   "trap_mph": 139.92,
+   "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree)."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2011,
+   "printed": "GSX-R600 ('11)",
+   "issue": "8/11",
+   "et_s": 10.63,
+   "trap_mph": 129.5,
+   "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree)."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year": 2011,
+   "printed": "GSX-R750 ('11)",
+   "issue": "9/11",
+   "et_s": 10.4,
+   "trap_mph": 134.7,
+   "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree)."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "996 Biposto",
+   "year": 1999,
+   "printed": "996 ('99)",
+   "issue": "4/99, 10/00",
+   "et_s": 10.61,
+   "trap_mph": 130.15,
+   "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree)."
   }
  ]
 }
