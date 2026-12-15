@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "310 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "311 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -59,16 +59,16 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_outliers.json).
+// (reports/acc_final_2026_12_15_otomotif.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0828, mae: 0.2128, n: 24 },
-  { name: 'Sport bikes, 600–1000 cc', bias: 0.0374, mae: 0.1764, n: 80 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0111, mae: 0.1734, n: 51 },
-  { name: 'All bikes, weighted overall', bias: -0.012, mae: 0.2287, n: 283 },
+  { name: 'Sport bikes, 600–1000 cc', bias: 0.0404, mae: 0.1733, n: 80 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0105, mae: 0.1728, n: 51 },
+  { name: 'All bikes, weighted overall', bias: -0.0111, mae: 0.2269, n: 284 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -204,7 +204,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 310 published tests.
+                Checked against 311 published tests.
               </p>
             </div>
 
@@ -261,7 +261,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 267 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.23 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 284 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.23 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

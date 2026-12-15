@@ -1,0 +1,99 @@
+"""Guards for Otomotif's test rides of bigger bikes added on 15 December 2026.
+
+Five Otomotif Racelogic tests, each read twice, the second read blind
+(reports/otomotif_test_rides_2026_12.md): second tests of the Z800, CMX500
+Rebel, Interceptor 650 and Himalayan 411, which were scored against inSella's
+0-400 m test alone, and the first measured test of the BMW G 310 GS. The rows
+must keep the printed figures and score the catalog bike the write-up names,
+and the three tests the write-up leaves out must stay out.
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES  # noqa: E402
+from scripts.phys_weighted_sweep import (  # noqa: E402
+    HEADLINE_RULES,
+    _bench_map,
+    tests_for,
+)
+from scripts.sweep_lib import (  # noqa: E402
+    source_family,
+    source_weight,
+    timing_convention,
+)
+from scripts.validation_sweep import BENCHMARKS, SECOND_TESTS  # noqa: E402
+
+# (manufacturer, model, year): (0-402 m s, speed at 402 m km/h or 0.0)
+SECOND = {
+    ("Honda", "CMX500 Rebel", 2017): (14.80, 142.7),
+    ("Kawasaki", "Z800", 2013): (11.80, 0.0),
+    ("Royal Enfield", "Interceptor 650", 2020): (14.70, 144.7),
+    ("Royal Enfield", "Himalayan 411", 2020): (17.70, 121.0),
+}
+FIRST = {("BMW", "G310GS", 2020): (16.30, 125.7)}
+
+
+def _check_label(src):
+    assert src.startswith("Otomotif Racelogic instrumented 402m")
+    assert source_weight(src) == 1.0
+    assert source_family(src) == "Indonesian press"
+    assert timing_convention(src) == "first_motion"
+
+
+@pytest.mark.parametrize("key", sorted(SECOND))
+def test_the_second_test_keeps_the_printed_figures(key):
+    hits = [r for r in SECOND_TESTS if tuple(r[:3]) == key and r[6] == "otomotif"]
+    assert len(hits) == 1, (key, len(hits))
+    row = hits[0]
+    assert (row[3], row[4]) == SECOND[key]
+    _check_label(row[5])
+
+
+def test_the_g310gs_row_keeps_the_printed_figures():
+    key = ("BMW", "G310GS", 2020)
+    hits = [b for b in BENCHMARKS if tuple(b[:3]) == key]
+    assert len(hits) == 1
+    assert (hits[0][3], hits[0][4]) == FIRST[key]
+    _check_label(hits[0][5])
+
+
+def _tests(manufacturer, model):
+    spec = next(
+        s
+        for s in ALL_KNOWN_BIKES
+        if s.manufacturer == manufacturer and s.model_name == model
+    )
+    rec = {
+        "manufacturer": spec.manufacturer,
+        "model": spec.model_name,
+        "year_from": spec.year_from,
+        "year_to": spec.year_to,
+    }
+    return sorted((t[0], t[1]) for t in tests_for(rec, _bench_map(), HEADLINE_RULES))
+
+
+def test_each_catalog_bike_is_scored_on_both_tests():
+    # inSella's 0-400 m test (no speed printed) and Otomotif's test
+    assert _tests("Honda", "CMX500 Rebel") == [(14.80, 142.7), (15.20, 0.0)]
+    assert _tests("Kawasaki", "Z800") == [(11.80, 0.0), (12.20, 0.0)]
+    assert _tests("Royal Enfield", "Interceptor 650") == [(14.70, 0.0), (14.70, 144.7)]
+    assert _tests("Royal Enfield", "Himalayan 411") == [(17.70, 121.0), (18.10, 0.0)]
+    assert _tests("BMW", "G310GS") == [(16.30, 125.7)]
+
+
+def test_the_tests_left_out_stay_out():
+    rows = list(BENCHMARKS) + list(SECOND_TESTS)
+    # Otomotif's 390 Adventure table prints 0-402 m 11.7 s after 0-201 m
+    # 9.3 s at 123.8 km/h, which cannot be.
+    assert not [r for r in rows if r[1] == "390 Adventure" and r[3] == 11.70]
+    # its Continental GT 650 test notes a slipping clutch
+    assert not [r for r in rows if r[1] == "Continental GT 650" and "Otomotif" in r[5]]
+    # its 2016 W800 is the earlier generation the catalog does not carry
+    assert not [r for r in rows if r[1] == "W800" and "Otomotif" in r[5]]
