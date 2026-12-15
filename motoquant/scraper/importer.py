@@ -983,7 +983,7 @@ _SOURCED_PRIMARY_BY_STROKE_CC: dict[tuple[int, int], float] = {
     (4, 800): 1.955,
     (4, 9999): 1.6591,
 }
-_SOURCED_PRIMARY_BY_STROKE: dict[int, float] = {2: 2.565, 4: 1.85}
+_SOURCED_PRIMARY_BY_STROKE: dict[int, float] = {2: 2.565, 4: 1.849}
 _PRIMARY_BAND_EDGES_CC = (200, 300, 500, 800)
 
 

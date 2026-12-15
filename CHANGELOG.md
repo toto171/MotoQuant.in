@@ -10,6 +10,30 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Engine platforms that share an error, and three engines' data fixed (2026-12-15)
+- `accuracy_tracker.platform_breakdown` groups the measured tests by engine
+  platform (the outlier review's signature), takes each source family's own
+  offset out (inSella -0.107 s, Sport Rider's 2,000 ft era +0.111 s), pools a
+  row shared by two years of one bike once, and ranks platforms with two or
+  more independent tests by z against one pass's noise. Stored as
+  `by_platform` in the baseline, printed by `make accuracy` and
+  `make accuracy-update`, top eight in each history line; not gated.
+- Daytona 660 2024: the row carried another engine (659 cc, 88 x 59.4 mm,
+  94 hp at 10,250 rpm, 1,380 mm wheelbase). Now Triumph's figures: 660 cc,
+  74.04 x 51.1 mm, 12.05:1, 95 PS at 11,250 rpm, 69 Nm at 8,250 rpm, 1,425.6
+  mm. inSella 400 m error +0.46 -> +0.40 s.
+- Sourced gearing for three bikes that carried another model's gearbox:
+  V-Strom 800DE (Suzuki Japan: 1.675, GSX-8 gears, 2.941), Tracer 9 GT
+  (Yamaha Japan: 1.680, 2.571 ... 1.037, 2.812; it had the 847 cc MT-09's)
+  and SV650 2016 (Suzuki: 2.088, 2.461 ... 0.851, 3.066; it had the 1999
+  bike's). 4-stroke fallback primary 1.85 -> 1.849.
+- The 776 twin's claims, owner's-manual gearing and Cycle World's wheel dyno
+  all agree with the catalog; its shared +0.49 s is in the first 100 km/h on
+  inSella, as is the 660 triple's (`reports/platform_errors_2026_12.md`).
+- Headline 0.2287 -> 0.2286 s over 283; touring 0.2205 -> 0.2319 on the
+  Tracer 9 GT's real gearing (ALLOW_REGRESSION). Report
+  `reports/acc_final_2026_12_15_platforms.json`.
+
 ### Added — Engine-family outlier review of the measured tests (2026-12-15)
 - `scripts/outlier_review.py` groups bikes by engine (manufacturer, bore and
   stroke to the millimetre, cylinders, stroke type), simulates each bike the
