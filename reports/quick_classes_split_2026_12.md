@@ -175,21 +175,24 @@ The trap is the check that was not fitted. Its mean error over the six
 falls from 2.8 to 1.3 km/h, and it moves toward zero on five of the six.
 The Z1000's dyno figure equals what the sim already put at the wheel.
 
-Per class (weighted MAE, bias; n unchanged):
+Per class (weighted MAE, bias; n unchanged), on top of main at PR 289
+(the Bonneville T100 and CB650F market splits):
 
 | Class | before | after |
 |---|---|---|
-| **ALL (286)** | 0.2217, −0.0410 | **0.2213, −0.0411** |
+| **ALL (286)** | 0.2197, −0.0390 | **0.2193, −0.0391** |
 | cruiser-1300+ | 0.2203, −0.220 | 0.2093, −0.209 |
 | big-road-1100+ | 0.1787, +0.074 | 0.1751, +0.070 |
-| sport-twin-600-1300 | 0.1772, −0.036 | 0.1757, −0.037 |
+| sport-twin-600-1300 | 0.1689, −0.027 | 0.1675, −0.029 |
 | litre-sport-195+ | 0.2276, −0.113 | 0.2280, −0.113 |
-| litre-sport-600-1000 | 0.1757, −0.003 | 0.1760, −0.003 |
+| litre-sport-600-1000 | 0.1742, −0.001 | 0.1745, −0.001 |
 
-Without the road-logger sources: 0.1936, +0.0007 → 0.1937, +0.0008. On
+Without the road-logger sources: 0.1936, +0.0007 → 0.1937, +0.0008 (PR 289
+moved only bikes scored on road-logger tests, so this figure is the same
+on either base). On
 strip tests alone the cruiser-1300+ class goes 0.243 → 0.282, because the
 Rocket 3 R's pro launch now shows at its true size. The trap error goes
-3.78 → 3.75 km/h, and 182 tests carry stated conditions (was 178). The
+3.76 → 3.73 km/h, and 182 tests carry stated conditions (was 178). The
 benchmark reviewer's holds are unchanged. Recorded as
 `reports/acc_final_2026_12_15_cw_dyno_power.json`.
 

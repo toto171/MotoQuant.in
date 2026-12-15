@@ -20,8 +20,8 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   ZRX1200R 2001 and Rocket 3 R 2020. Both reads are in
   `scripts/cycle_world_tests.json`.
 - The trap error on these six falls from 2.8 to 1.3 km/h. Headline
-  0.2217 → 0.2213 s over 286 runs. Cruiser 1,300 cc+ goes 0.220 → 0.209 s,
-  big-bore road 0.179 → 0.175 s and sport twins 0.177 → 0.176 s. Data only:
+  0.2197 → 0.2193 s over 286 runs. Cruiser 1,300 cc+ goes 0.220 → 0.209 s,
+  big-bore road 0.179 → 0.175 s and sport twins 0.169 → 0.168 s. Data only:
   the reference times do not move.
 - `reports/quick_classes_split_2026_12.md` splits the three quick classes'
   error into launch and trap. The trap is right in litre sport 195 hp+, and
