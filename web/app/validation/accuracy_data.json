@@ -5,34 +5,34 @@
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 286,
+ "n_matched": 282,
  "n_stated_conditions": 178,
  "overall": {
-  "n": 286,
+  "n": 282,
   "w_mean_abs": 0.2197,
-  "w_bias": -0.039,
-  "raw_mean_abs": 0.2438
+  "w_bias": -0.0398,
+  "raw_mean_abs": 0.2437
  },
  "distribution": {
-  "within_0_05": 51,
-  "within_0_10": 94,
-  "within_0_20": 156,
-  "within_0_50": 258,
-  "within_1_00": 277
+  "within_0_05": 50,
+  "within_0_10": 92,
+  "within_0_20": 154,
+  "within_0_50": 254,
+  "within_1_00": 273
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 81,
-   "w_mean_abs": 0.1742,
-   "w_bias": -0.0013,
+   "w_mean_abs": 0.175,
+   "w_bias": -0.0011,
    "raw_mean_abs": 0.1766,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
-   "n": 50,
-   "w_mean_abs": 0.1689,
-   "w_bias": -0.0272,
-   "raw_mean_abs": 0.1704,
+   "n": 48,
+   "w_mean_abs": 0.1715,
+   "w_bias": -0.0289,
+   "raw_mean_abs": 0.1754,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -43,10 +43,10 @@
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
-   "n": 22,
-   "w_mean_abs": 0.3546,
-   "w_bias": -0.0488,
-   "raw_mean_abs": 0.3509,
+   "n": 21,
+   "w_mean_abs": 0.3549,
+   "w_bias": -0.0602,
+   "raw_mean_abs": 0.3513,
    "label": "Singles (300-500cc)"
   },
   "entry-200-300": {
@@ -57,10 +57,10 @@
    "label": "Entry (200-300cc)"
   },
   "adventure": {
-   "n": 15,
-   "w_mean_abs": 0.2727,
-   "w_bias": -0.2244,
-   "raw_mean_abs": 0.2622,
+   "n": 14,
+   "w_mean_abs": 0.2676,
+   "w_bias": -0.2173,
+   "raw_mean_abs": 0.2506,
    "label": "Adventure (700cc+)"
   },
   "mid-twin-300-500": {
@@ -86,9 +86,9 @@
   },
   "mid-twin-500-700": {
    "n": 10,
-   "w_mean_abs": 0.3983,
-   "w_bias": -0.0674,
-   "raw_mean_abs": 0.4086,
+   "w_mean_abs": 0.386,
+   "w_bias": -0.0797,
+   "raw_mean_abs": 0.3956,
    "label": "Mid twins (500-700cc)"
   },
   "big-road-1100+": {
@@ -336,27 +336,6 @@
    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Aprilia",
-   "model": "Tuono 660 Factory",
-   "year": 2022,
-   "disp_cc": 659,
-   "real_et": 11.33,
-   "sim_et": 11.3239,
-   "delta": -0.0061,
-   "abs_delta": 0.0061,
-   "real_trap": 193,
-   "sim_trap": 197.7,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz (Dragy, Tuono 660 platform, 120 mph trap)",
-   "weight": 0.5,
-   "quality": "platform_substitution",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -808,9 +787,9 @@
    "sim_trap": 210.3,
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotoStatz (Dragy, Street Triple 765 RS platform; R ~10hp down)",
-   "weight": 0.5,
-   "quality": "platform_substitution",
+   "source": "DERIVED (Street Triple 765 RS MotoStatz 10.79 s, adjusted for the R being ~10 hp down)",
+   "weight": 0.1,
+   "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -1934,9 +1913,9 @@
    "sim_trap": 224.9,
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)",
+   "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp); unverified: FastestLaps' quote, not in Cycle World's performance table",
    "weight": 0.5,
-   "quality": "platform_substitution",
+   "quality": "unverified",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -2541,27 +2520,6 @@
      "conditions": "sport-rider-hpcc"
     }
    ]
-  },
-  {
-   "make": "KTM",
-   "model": "890 SMT",
-   "year": 2023,
-   "disp_cc": 889,
-   "real_et": 11.2,
-   "sim_et": 11.2979,
-   "delta": 0.0979,
-   "abs_delta": 0.0979,
-   "real_trap": 205,
-   "sim_trap": 190.0,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz (Dragy, 890 LC8c platform; SMT heavier supermoto-tourer)",
-   "weight": 0.5,
-   "quality": "platform_substitution",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
   },
   {
    "make": "Yamaha",
@@ -4591,6 +4549,44 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "V-Strom 650 (DL650)",
+   "year": 2012,
+   "disp_cc": 645.0,
+   "real_et": 12.811,
+   "sim_et": 13.0242,
+   "delta": 0.2136,
+   "abs_delta": 0.2136,
+   "real_trap": 162.5,
+   "sim_trap": 164.7,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "Motorcycle Consumer-News data quoted by zeroto60times (magazine)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Motorcycle Consumer-News data quoted by zeroto60times (magazine)",
+     "weight": 0.7,
+     "real_et": 12.54,
+     "sim_et": 12.8832,
+     "delta": 0.3432,
+     "conditions": null
+    },
+    {
+     "source": "inSella instrumented 0-400 m test of the V-Strom 650 XT, Corrsys-Datron DAS-1 (Italy, 2015 bike)",
+     "weight": 1.0,
+     "real_et": 13.0,
+     "sim_et": 13.1228,
+     "delta": 0.1228,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "Ducati",
    "model": "Panigale V4",
    "year": 2018,
@@ -5869,48 +5865,6 @@
    "tests": null
   },
   {
-   "make": "KTM",
-   "model": "RC 390 Gen 3",
-   "year": 2024,
-   "disp_cc": 373.2,
-   "real_et": 13.16,
-   "sim_et": 13.5029,
-   "delta": 0.3429,
-   "abs_delta": 0.3429,
-   "real_trap": 159,
-   "sim_trap": 158.3,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "MotoStatz (Dragy, RC 390 platform; Gen3 399cc engine)",
-   "weight": 0.5,
-   "quality": "platform_substitution",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Suzuki",
-   "model": "V-Strom 650 (DL650)",
-   "year": 2012,
-   "disp_cc": 645.0,
-   "real_et": 12.54,
-   "sim_et": 12.8832,
-   "delta": 0.3432,
-   "abs_delta": 0.3432,
-   "real_trap": 162.5,
-   "sim_trap": 164.7,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "Motorcycle Consumer-News data quoted by zeroto60times (magazine)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "BMW",
    "model": "R nineT",
    "year": 2014,
@@ -6142,27 +6096,6 @@
    "tests": null
   },
   {
-   "make": "Ducati",
-   "model": "Multistrada V4",
-   "year": 2021,
-   "disp_cc": 1158.0,
-   "real_et": 10.82,
-   "sim_et": 10.4659,
-   "delta": -0.3541,
-   "abs_delta": 0.3541,
-   "real_trap": 211,
-   "sim_trap": 214.1,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "MotoStatz (Dragy, stock instrumented, 131 mph trap)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Kawasaki",
    "model": "Ninja H2",
    "year": 2015,
@@ -6342,6 +6275,44 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Ducati",
+   "model": "Multistrada V4",
+   "year": 2021,
+   "disp_cc": 1158.0,
+   "real_et": 10.96,
+   "sim_et": 10.5777,
+   "delta": -0.3823,
+   "abs_delta": 0.3823,
+   "real_trap": 211,
+   "sim_trap": 214.1,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "MotoStatz (Dragy, stock instrumented, 131 mph trap)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "MotoStatz (Dragy, stock instrumented, 131 mph trap)",
+     "weight": 1.0,
+     "real_et": 10.82,
+     "sim_et": 10.4659,
+     "delta": -0.3541,
+     "conditions": null
+    },
+    {
+     "source": "inSella instrumented 0-400 m test of the Multistrada V4 S, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+     "weight": 1.0,
+     "real_et": 11.1,
+     "sim_et": 10.6896,
+     "delta": -0.4104,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Aprilia",
@@ -6708,27 +6679,6 @@
    "source": "inSella instrumented 0-400 m test of the F 850 GS Rallye, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Ducati",
-   "model": "Multistrada V4 RS",
-   "year": 2024,
-   "disp_cc": 1103.0,
-   "real_et": 10.82,
-   "sim_et": 10.3669,
-   "delta": -0.4531,
-   "abs_delta": 0.4531,
-   "real_trap": 211,
-   "sim_trap": 219.1,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "MotoStatz (Dragy, Multistrada V4 1158 platform; RS lighter)",
-   "weight": 0.5,
-   "quality": "platform_substitution",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,

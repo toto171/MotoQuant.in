@@ -127,3 +127,74 @@ def test_split_patch_runs_before_the_reseed():
     chain = [c for c in chain if c != "\\"]
     assert chain[0] == "patch_2026_12_15_market_splits"
     assert chain[1] == "reseed_configs_from_specs"
+
+
+# ── platform rows and test years (2026-12-15, second pass) ────────────────
+
+
+@pytest.mark.parametrize(
+    "source, years",
+    [
+        ("Sport Rider 1/16 GSX-S1000F (timing-strip)", {2016}),
+        ("Cycle World 2/73 (RD350 road test)", {1973}),
+        ("Motorcyclist Hard Numbers, Aprilia RSV Mille ('01), last tested 9/01", {2001}),
+        ("Cycle magazine 12/1985 (Rider Magazine 2015 retrospective)", {1985, 2015}),
+        ("MotoStatz (Dragy, stock instrumented)", set()),
+        ("checked 2026-12-10 against print", set()),
+    ],
+)
+def test_label_years(source, years):
+    assert gate.label_years(source) == years
+
+
+def test_platform_rule_refuses_another_engine_or_tune():
+    v4 = _spec("Multistrada V4", 2021)
+    rs = _spec("Multistrada V4 RS", 2024)
+    entry = {"sibling": ("Ducati", "Multistrada V4", 2021)}
+    assert "another engine" in gate.platform_problem(rs, entry, v4, [10.82], 10.82)
+    tuono = _spec("Tuono 660", 2021)
+    factory = _spec("Tuono 660 Factory", 2022)
+    entry = {"sibling": ("Aprilia", "Tuono 660", 2021)}
+    assert "another tune" in gate.platform_problem(
+        factory, entry, tuono, [11.33], 11.33
+    )
+    assert gate.platform_problem(factory, None, None, [], 11.33) is not None
+
+
+def test_platform_rule_refuses_a_time_moved_by_hand():
+    rs = _spec("Street Triple 765 RS", 2020)
+    r = _spec("Street Triple 765 R", 2023)
+    entry = {"sibling": ("Triumph", "Street Triple 765 RS", 2020)}
+    assert "not the timed machine's measured time" in gate.platform_problem(
+        r, entry, rs, [10.79], 10.90
+    )
+    assert gate.platform_problem(r, entry, rs, [10.79], 10.79) is None
+
+
+def test_removed_platform_rows_stay_out():
+    from sweep_lib import NOT_SAME_MACHINE
+    from validation_sweep import BENCHMARKS
+
+    gone = {
+        ("Ducati", "Multistrada V4 RS"),
+        ("KTM", "RC 390 Gen 3"),
+        ("KTM", "890 SMT"),
+        ("Aprilia", "Tuono 660 Factory"),
+    }
+    assert not [b for b in BENCHMARKS if (b[0], b[1]) in gone]
+    # and the variants cannot fall back to the base model's tests by name
+    assert "multistrada v4" in NOT_SAME_MACHINE[("ducati", "multistrada v4 rs")]
+    assert "tuono 660" in NOT_SAME_MACHINE[("aprilia", "tuono 660 factory")]
+    assert "rc 390" in NOT_SAME_MACHINE[("ktm", "rc 390 gen 3")]
+
+
+def test_every_platform_sibling_entry_names_a_benchmark_row():
+    from validation_sweep import BENCHMARKS
+
+    rows = {(b[0], b[1], b[2]) for b in BENCHMARKS}
+    assert set(gate.PLATFORM_SIBLINGS) <= rows
+    for key, entry in gate.PLATFORM_SIBLINGS.items():
+        assert entry.get("why"), key
+        assert entry.get("sibling") or (entry.get("cc") and entry.get("hp")), key
+        if "et" in entry:
+            assert entry.get("url", "").startswith("https://"), key

@@ -147,16 +147,10 @@ def test_corpus_weight_changes_are_exactly_the_reviewed_set():
         ("Aprilia", "RS250", 1996),
         ("Kawasaki", "Ninja ZX-4RR", 2023),
         ("KTM", "RC 390", 2017),
-        ("KTM", "RC 390 Gen 3", 2024),
         ("Kawasaki", "Z650RS", 2022),
         ("Yamaha", "XSR900 GP", 2024),
         ("Ducati", "Streetfighter V4S", 2024),
         ("Ducati", "Streetfighter V4 SP", 2022),
-        ("Aprilia", "Tuono 660 Factory", 2022),
-        ("Triumph", "Street Triple 765 R", 2023),
-        ("Ducati", "Multistrada V4 RS", 2024),
-        ("KTM", "890 SMT", 2023),
-        ("MV Agusta", "F3 RR", 2024),
         ("Suzuki", "GSX-S1000GT", 2022),
         # 2026-12-15: Cycle World citations found neither in print nor on
         # the web are 'unverified' (0.5), and a MotoStatz test copied to
@@ -172,6 +166,12 @@ def test_corpus_weight_changes_are_exactly_the_reviewed_set():
         ("KTM", "1290 Super Duke R", 2022),
         ("MV Agusta", "Brutale 1000 RR", 2019),
         ("Kawasaki", "ZX-6R", 2024),
+        # 2026-12-15 platform check (scripts/check_benchmark_market.py): the
+        # Multistrada V4 RS, RC 390 Gen 3, 890 SMT and Tuono 660 Factory
+        # rows (another engine or tune than the bike timed) were removed,
+        # the Street Triple 765 R's hand-moved time is labelled DERIVED,
+        # which both classifiers weigh 0.1, and the F3 RR's FastestLaps
+        # quote is labelled unverified, which both weigh 0.5.
     }
 
 
