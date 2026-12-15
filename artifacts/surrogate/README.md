@@ -10,7 +10,7 @@ category profiles, importer, catalog data).
 | Name | What it is | Size |
 |---|---|---|
 | `surrogate_numpy.npz` | **v2.48, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_48.npz` | v2.48 training dataset (9,058 rows × 26 features) | 645 KB |
+| `motoquant_surrogate_v2_48.npz` | v2.48 training dataset (9,084 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -28,18 +28,19 @@ make surrogate-web   # browser export + Python-vs-browser parity test
 
 ## v2.48 (December 15, 2026)
 
-Regen trigger: the Yamaha MT-07 SP and Royal Enfield Scram 450, catalog
-entries with no real bike behind them, are removed
-(reports/platform_errors_2026_12.md section 12). No other bike moves; the
-pinned references do not move. Same recipe as v2.47: 537 bikes → 9,058
-tasks, 9,058 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+Regen trigger: gearing batch 21 (reports/gearing_sourcing_2026_12.md). The
+Honda Supra GTR 150 and Sonic 150R (Indonesia) run the gearbox, primary and
+sprockets in Astra Honda's parts catalogues, the Supra its catalogue tyres,
+and the singles-under-200 cc band primary moves from 3.255 to 3.2604. The
+pinned references do not move. Same recipe as v2.47: 539 bikes → 9,084
+tasks, 9,084 valid rows; hidden 128,64, 600 epochs, 3 restarts.
 
 | Metric (ET) | v2.47 | v2.48 |
 |---|---|---|
-| Holdout MAE | 54.2 ms (n=1,355) | 53.4 ms (n=1,351) |
-| Holdout RMSE | 87.0 ms | 85.1 ms |
-| Holdout R² | 0.9992 | 0.9992 |
-| Trap MAE | 0.80 km/h | 0.83 km/h |
+| Holdout MAE | 54.2 ms (n=1,355) | 50.6 ms (n=1,355) |
+| Holdout RMSE | 87.0 ms | 78.8 ms |
+| Holdout R² | 0.9992 | 0.9994 |
+| Trap MAE | 0.80 km/h | 0.78 km/h |
 
 ## v2.47 (December 15, 2026)
 

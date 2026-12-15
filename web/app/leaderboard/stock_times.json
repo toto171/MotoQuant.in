@@ -4729,7 +4729,7 @@
    "category": "naked",
    "displacement_cc": 199.5,
    "et_s": 16.811,
-   "trap_kmh": 120.5
+   "trap_kmh": 120.6
   },
   {
    "id": 144,
@@ -4893,7 +4893,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 155.0,
-   "et_s": 17.578,
+   "et_s": 17.577,
    "trap_kmh": 117.4
   },
   {
@@ -5003,7 +5003,7 @@
    "year_to": 2022,
    "category": "naked",
    "displacement_cc": 164.9,
-   "et_s": 17.99,
+   "et_s": 17.989,
    "trap_kmh": 115.6
   },
   {
@@ -5038,6 +5038,17 @@
    "displacement_cc": 149.16,
    "et_s": 18.036,
    "trap_kmh": 115.6
+  },
+  {
+   "id": 259,
+   "manufacturer": "Honda",
+   "model": "Sonic 150R (Indonesia) (2015-2022)",
+   "year_from": 2015,
+   "year_to": 2022,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.065,
+   "trap_kmh": 114.5
   },
   {
    "id": 349,
@@ -5106,17 +5117,6 @@
    "trap_kmh": 113.1
   },
   {
-   "id": 259,
-   "manufacturer": "Honda",
-   "model": "Sonic 150R (Indonesia) (2015-2022)",
-   "year_from": 2015,
-   "year_to": 2022,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.165,
-   "trap_kmh": 114.5
-  },
-  {
    "id": 4090,
    "manufacturer": "Kawasaki",
    "model": "W230 (2024-2026)",
@@ -5139,6 +5139,17 @@
    "trap_kmh": 112.8
   },
   {
+   "id": 258,
+   "manufacturer": "Honda",
+   "model": "Supra GTR 150 (Indonesia) (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.265,
+   "trap_kmh": 112.6
+  },
+  {
    "id": 735,
    "manufacturer": "Hero",
    "model": "XPulse 200T (2021-2026)",
@@ -5157,19 +5168,8 @@
    "year_to": 2026,
    "category": "scooter",
    "displacement_cc": 155.0,
-   "et_s": 18.297,
+   "et_s": 18.296,
    "trap_kmh": 111.9
-  },
-  {
-   "id": 258,
-   "manufacturer": "Honda",
-   "model": "Supra GTR 150 (Indonesia) (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.317,
-   "trap_kmh": 112.3
   },
   {
    "id": 263,
@@ -5190,7 +5190,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.32,
+   "et_s": 18.319,
    "trap_kmh": 112.7
   },
   {
@@ -5223,7 +5223,7 @@
    "year_to": 2012,
    "category": "naked",
    "displacement_cc": 199.0,
-   "et_s": 18.38,
+   "et_s": 18.379,
    "trap_kmh": 109.8
   },
   {
@@ -5267,7 +5267,7 @@
    "year_to": 2020,
    "category": "sport",
    "displacement_cc": 149.7,
-   "et_s": 18.472,
+   "et_s": 18.471,
    "trap_kmh": 111.5
   },
   {
@@ -5289,7 +5289,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.7,
-   "et_s": 18.547,
+   "et_s": 18.546,
    "trap_kmh": 111.2
   },
   {
@@ -5300,7 +5300,7 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 184.0,
-   "et_s": 18.567,
+   "et_s": 18.566,
    "trap_kmh": 110.2
   },
   {
@@ -5344,7 +5344,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 164.82,
-   "et_s": 18.647,
+   "et_s": 18.646,
    "trap_kmh": 112.6
   },
   {
@@ -5366,7 +5366,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.9,
-   "et_s": 18.76,
+   "et_s": 18.759,
    "trap_kmh": 111.4
   },
   {
@@ -5399,7 +5399,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.84,
+   "et_s": 18.838,
    "trap_kmh": 110.2
   },
   {
@@ -5410,7 +5410,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 149.16,
-   "et_s": 18.858,
+   "et_s": 18.856,
    "trap_kmh": 109.2
   },
   {
@@ -5498,7 +5498,7 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.04,
+   "et_s": 19.039,
    "trap_kmh": 110.0
   },
   {
@@ -5509,7 +5509,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 160.3,
-   "et_s": 19.126,
+   "et_s": 19.125,
    "trap_kmh": 107.4
   },
   {
@@ -5586,7 +5586,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 125.0,
-   "et_s": 19.47,
+   "et_s": 19.469,
    "trap_kmh": 105.6
   },
   {
@@ -5619,7 +5619,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 149.68,
-   "et_s": 19.602,
+   "et_s": 19.601,
    "trap_kmh": 105.0
   },
   {
@@ -5630,7 +5630,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.655,
+   "et_s": 19.654,
    "trap_kmh": 103.8
   },
   {
@@ -5729,7 +5729,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 149.0,
-   "et_s": 20.273,
+   "et_s": 20.272,
    "trap_kmh": 100.6
   },
   {
@@ -5740,7 +5740,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.515,
+   "et_s": 20.513,
    "trap_kmh": 100.0
   },
   {
@@ -5762,7 +5762,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.817,
+   "et_s": 20.816,
    "trap_kmh": 99.0
   },
   {
@@ -5773,7 +5773,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 123.94,
-   "et_s": 20.841,
+   "et_s": 20.839,
    "trap_kmh": 97.7
   },
   {
@@ -5784,7 +5784,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.94,
-   "et_s": 20.846,
+   "et_s": 20.844,
    "trap_kmh": 98.3
   },
   {
@@ -5806,7 +5806,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.978,
+   "et_s": 20.975,
    "trap_kmh": 98.8
   },
   {
@@ -5883,7 +5883,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 110.0,
-   "et_s": 22.698,
+   "et_s": 22.695,
    "trap_kmh": 87.6
   },
   {
@@ -5894,7 +5894,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 125.0,
-   "et_s": 23.002,
+   "et_s": 23.001,
    "trap_kmh": 89.0
   },
   {

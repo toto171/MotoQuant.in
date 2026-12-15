@@ -37,10 +37,17 @@ from motoquant.database.seed import pick_oem_tire  # noqa: E402
 SLOTS = (("Yamaha", "Y15ZR (Malaysia) (", "rear"),)
 
 
-def refit(db: MotoQuantDB, dry_run: bool = False) -> int:
-    """Re-pick each listed OEM slot whose tyre differs from the config's size."""
+def refit(
+    db: MotoQuantDB,
+    dry_run: bool = False,
+    slots: tuple[tuple[str, str, str], ...] = SLOTS,
+) -> int:
+    """Re-pick each listed OEM slot whose tyre differs from the config's size.
+
+    ``slots`` defaults to the Y15ZR's; later tyre patches pass their own.
+    """
     count = 0
-    for manufacturer, prefix, position in SLOTS:
+    for manufacturer, prefix, position in slots:
         row = db._conn.execute(
             """SELECT bm.id, bc.tire_params FROM bike_models bm
                JOIN manufacturers m ON m.id = bm.manufacturer_id

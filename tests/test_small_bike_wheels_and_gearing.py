@@ -7,7 +7,8 @@ default of a superbike tyre, and the Ninja H2R's 190/650R17 slick was read
 as a 65 % sidewall. ``tire_rolling_radius_m`` now reads every notation in
 the catalog. The Yamaha Y15ZR runs Yamaha's own manual (gearbox, primary,
 kerb weight, rear tyre) and the Honda CBR150R Honda's Philippine manual for
-the same engine (reports/gearing_sourcing_2026_12.md, batch 20).
+the same engine (reports/gearing_sourcing_2026_12.md, batch 20). The Supra GTR
+150 and Sonic 150R run Astra Honda's parts catalogues (batch 21).
 """
 
 from __future__ import annotations
@@ -117,3 +118,51 @@ def test_the_cbr150r_runs_hondas_philippine_manual():
     assert src["ratios"][1] == pytest.approx(33 / 17, abs=5e-4)
     assert spec.gear_ratios == src["ratios"]
     assert (spec.front_sprocket, spec.rear_sprocket) == (15, 45)
+
+
+#: Astra Honda's K56 gearbox, as printed in its Supra GTR 150 (2016) and
+#: Sonic 150R (2015) parts catalogues: (countershaft, mainshaft) teeth.
+K56_GEARS = [(37, 12), (33, 17), (30, 20), (27, 22), (25, 24), (24, 26)]
+
+
+@pytest.mark.parametrize(
+    "model_name, year_from, rear",
+    [("Supra GTR 150 (Indonesia)", 2018, 44), ("Sonic 150R (Indonesia)", 2015, 42)],
+)
+def test_the_k56_underbones_run_astra_hondas_parts_catalogues(
+    model_name, year_from, rear
+):
+    spec = _spec("Honda", model_name, year_from)
+    src = sourced_gearing_for("Honda", model_name, year_from)
+    assert src["evidence"] == "oem_document"
+    assert "hondamotopub.com/pc/AHJ/" in src["url"]
+    assert src["ratios"] == pytest.approx([a / b for a, b in K56_GEARS], abs=5e-5)
+    assert src["primary"] == pytest.approx(
+        75 / 23, abs=5e-5
+    )  # clutch outer / primary drive
+    assert (src["front"], src["rear"]) == (15, rear)
+    assert spec.gear_ratios == src["ratios"]
+    assert spec.primary_ratio == src["primary"]
+    assert (spec.front_sprocket, spec.rear_sprocket) == (15, rear)
+    cfg = spec_to_bike_config(spec)
+    assert cfg.drivetrain.gear_ratios == pytest.approx(src["ratios"])
+    assert cfg.drivetrain.primary_ratio == pytest.approx(src["primary"])
+
+
+def test_the_supra_gtr_runs_its_catalogue_tyres():
+    # The row had carried the Sonic's 70/90-17 and 80/90-17.
+    spec = _spec("Honda", "Supra GTR 150 (Indonesia)", 2018)
+    assert (spec.front_tire_size, spec.rear_tire_size) == ("90/80-17", "120/70-17")
+    cfg = spec_to_bike_config(spec)
+    assert cfg.tires.rear_rolling_radius_m == pytest.approx(
+        tire_rolling_radius_m("120/70-17")
+    )
+
+
+def test_the_k56_gearbox_matches_the_cbr150r_manual():
+    # Honda's Philippine CBR150R manual prints the same ratios cut to three
+    # decimals (25/24 as 1.041): one gearbox family across the three bikes.
+    cbr = sourced_gearing_for("Honda", "CBR150R (Indonesia)", 2021)
+    supra = sourced_gearing_for("Honda", "Supra GTR 150 (Indonesia)", 2018)
+    assert supra["ratios"] == pytest.approx(cbr["ratios"], abs=1e-3)
+    assert supra["primary"] == pytest.approx(cbr["primary"], abs=1e-3)

@@ -3984,6 +3984,32 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "other_market",
         "note": "The Philippine CBR150R of 2016-2020, the same K45 engine as Astra Honda's; no Astra Honda document printing the gearing was found. Honda's parts catalogue for the 2021 update (CBR150RM/CBR150RAM, Philippines, issued 1 February 2021, hosted at notice-facile.com) lists the same K56 gears where its text is readable: mainshaft 12T and countershaft first 37T (3.083), mainshaft second 17T and countershaft second 33T (1.941), primary drive 23T (3.260 is 75/23). Its 3rd to 6th gears and sprockets are not readable, so the 2021 final drive is not checked. The catalog row carried a placeholder cassette (2.833 ... 0.852) with 15/40 sprockets and no primary. An Indonesian document would supersede it. Read twice, the second read blind.",
     },
+    {
+        "bikes": [
+            ("Honda", "Supra GTR 150 (Indonesia)", 2018),
+        ],
+        "primary": 3.2609,
+        "ratios": [3.0833, 1.9412, 1.5, 1.2273, 1.0417, 0.9231],
+        "front": 15,
+        "rear": 44,
+        "source": "Astra Honda parts catalogue, SUPRA GTR 150 (FS150FG, type 3IN), catalogue 18K56G01, first issue 1 March 2016: OUTER COMP., CLUTCH (75T) 22100-K56-N11; GEAR A/B/C, PRIMARY DRIVE (23T) 23121/23122/23123-K56-N00; MAINSHAFT (12T); GEAR, COUNTER FIRST (37T); MAINSHAFT SECOND (17T) / COUNTERSHAFT SECOND (33T); MAINSHAFT THIRD & FOURTH (20T/22T) 23451-K56-N00 / COUNTERSHAFT THIRD (30T), FOURTH (27T); MAINSHAFT FIFTH (24T) / COUNTERSHAFT FIFTH (25T); MAINSHAFT SIXTH (26T) / COUNTERSHAFT SIXTH (24T); SPROCKET, DRIVE (15T); SPROCKET COMP., FINAL DRIVEN (44T); TIRE, FR. (90/80-17M/C 46P); TIRE, RR. (120/70-17M/C 58P); CHAIN, DRIVE 428H-120",
+        "url": "https://2rom-prd-data.hondamotopub.com/pc/AHJ/SUPRA%20GTR150/2016/PC_SUPRA%20GTR%20150.pdf",
+        "evidence": "oem_document",
+        "note": "Ratios entered from the printed tooth counts (primary 75/23, gears countershaft/mainshaft, final 44/15). The catalogue is for the 2016 launch model; Otomotif's test (June 2016) is of that bike, and the catalog row's 2018-2024 band is the same K56 engine. The row carried a placeholder cassette (2.833 ... 0.852), 15/42 sprockets, no primary and 70/90-17 / 80/90-17 tyres. Same gears and primary as the Sonic 150R catalogue and Honda's Philippine CBR150R manual. Read twice, the second read blind.",
+    },
+    {
+        "bikes": [
+            ("Honda", "Sonic 150R (Indonesia)", 2015),
+        ],
+        "primary": 3.2609,
+        "ratios": [3.0833, 1.9412, 1.5, 1.2273, 1.0417, 0.9231],
+        "front": 15,
+        "rear": 42,
+        "source": "Astra Honda parts catalogue, SONIC 150R (FS150R; Repsol and Standard 2015, FS150G), catalogue 18K56GI1, 20 May 2015: OUTER COMP., CLUTCH (75T) 22100-K56-N01; GEAR A/B/C, PRIMARY DRIVE (23T) 23121/23122/23123-K56-N00; MAINSHAFT (12T); GEAR, COUNTERSHAFT FIRST (37T); MAINSHAFT SECOND (17T) / COUNTERSHAFT SECOND (33T); GEAR, MAINSHAFT THIRD & FOURTH 23451-K56-N00 (no count printed) / COUNTERSHAFT THIRD (30T), FOURTH (27T); MAINSHAFT FIFTH (24T) / COUNTERSHAFT FIFTH (25T); MAINSHAFT SIXTH (26T) / COUNTERSHAFT SIXTH (24T); SPROCKET, DRIVE (15T); SPROCKET COMP., FINAL DRIVEN (42T); TIRE, FR. (70/90-17M/C 38P); TIRE, RR. (80/90-17M/C 50P); CHAIN, DRIVE 428H-118",
+        "url": "https://2rom-prd-data.hondamotopub.com/pc/AHJ/SONIC%20150R/2015/PC_SONIC%20150R.pdf",
+        "evidence": "oem_document",
+        "note": "Ratios entered from the printed tooth counts (primary 75/23, gears countershaft/mainshaft, final 42/15). The Sonic catalogue prints no tooth count for the mainshaft third and fourth gear; the same part, 23451-K56-N00, is printed as 20T/22T in Astra Honda's Supra GTR 150 catalogue, and every other gear part number is shared. The row carried a placeholder cassette (2.833 ... 0.852), 15/39 sprockets and no primary. Read twice, the second read blind.",
+    },
 ]
 
 
