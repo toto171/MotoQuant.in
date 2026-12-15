@@ -707,6 +707,18 @@ def _library_curve_plausible(curve, spec: "BikeSpec") -> bool:
 SMALL_4T_REDLINE_FACTOR = 1.15  # singles / twins under 500 cc
 MID_TWIN_REDLINE_FACTOR = 1.08  # singles / twins 500-700 cc
 
+# The same rule from 700 cc (checked 2026-12-15 on 23 sourced road and sport
+# bikes and 11 cruisers and tourers, reports/rev_limits_big_bikes_2026_12.md):
+# road and sport engines of every layout sit at a median x1.09 of their rated
+# peak-power rpm (inline fours x1.10 over 12 bikes, from x1.03 for a modern
+# superbike to x1.27 for a midrange-tuned Bandit), so x1.10 stays. Cruisers
+# and tourers from 1,200 cc sit at x1.16 (x1.09-x1.27, 7 bikes), where the
+# rule gave x1.22 (1,200-1,400 cc) and x1.30 (from 1,400 cc); under 1,200 cc
+# they sit at x1.10. tests/test_sourced_rev_limits.py keeps each factor within
+# 0.03 of its class median.
+LARGE_4T_REDLINE_FACTOR = 1.10  # from 700 cc, and cruisers under 1,200 cc
+BIG_CRUISER_REDLINE_FACTOR = 1.16  # cruisers / tourers / muscle from 1,200 cc
+
 
 def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
     """
@@ -763,7 +775,9 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
     if spec.peak_power_rpm:
         # Peak power RPM is not the redline; engines continue to rev above it.
         # The headroom varies with engine type:
-        #   Large inline-4 / V4 / L-twin (1000cc+): ×1.10
+        #   Large inline-4 / V4 / triple / twin from 700 cc: ×1.10, cruisers
+        #     and tourers from 1,200 cc ×1.16 (LARGE_4T_ / BIG_CRUISER_
+        #     REDLINE_FACTOR, calibrated on printed and measured limits)
         #   600cc inline-4 (R6, CBR600, ZX-6R): ×1.14
         #   Single / twin under 700 cc: SMALL_4T_REDLINE_FACTOR (×1.15) under
         #     500 cc, MID_TWIN_REDLINE_FACTOR (×1.08) from 500 cc, both
@@ -788,16 +802,17 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
         elif cc < 700:
             redline_factor = 1.14  # 600cc-class inline-4 (R6, CBR600RR, ZX-6R)
         elif spec.category in ("cruiser", "touring", "muscle"):
-            # Big-bore V-twins and muscled-up engines (VMAX 1700, Rocket 3, etc)
-            # peak power at ~60% of redline — strong off-boost character
-            if cc >= 1400:
-                redline_factor = 1.30  # VMAX 1700, Rocket 3 — peak power lower
-            elif cc >= 1200:
-                redline_factor = 1.22  # Panigale V4, larger cruiser V-twins
+            # 2026-12-15: 1.30 (from 1,400 cc) and 1.22 (1,200-1,400 cc) ->
+            # 1.16. The printed limits of big cruisers and tourers (Challenger
+            # 6,500 at 5,500, R 18 5,500 at 4,750, Milwaukee-Eight 117 5,500
+            # at 4,750, FJR1300 9,000 at 8,000) sit well under the old factors.
+            if cc >= 1200:
+                redline_factor = BIG_CRUISER_REDLINE_FACTOR
             else:
-                redline_factor = 1.10  # fallback
+                redline_factor = LARGE_4T_REDLINE_FACTOR
         else:
-            redline_factor = 1.10  # large inline-4, V4, L-twin (≥ 1000cc class)
+            # Large inline-4, triple, V4 and twin from 700 cc.
+            redline_factor = LARGE_4T_REDLINE_FACTOR
         redline = int(peak_hp_rpm * redline_factor)
     else:
         redline = base.redline_rpm
