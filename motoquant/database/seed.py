@@ -9215,6 +9215,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.euro_brand_exhausts import seed_euro_brand_exhausts
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
+    from .seed_catalogs.map_devices import apply_map_device_gain
     from .seed_catalogs.premium_universal import seed_premium_universal
     from .seed_catalogs.two_stroke import seed_two_stroke
     from .seed_recommended_fitments import seed_recommended_fitments
@@ -9246,6 +9247,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # ... and fit only the model years the maker lists for that product
     # (scripts/patch_2026_12_15_maker_fitment.py for existing rows).
     apply_maker_fitment(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Engine-map devices (flashes, replacement ECUs, piggybacks) carry the
+    # median gain of published back-to-back map-device dyno tests in place of
+    # the fixed hp figures they were written with (seed_catalogs/map_devices.py;
+    # scripts/patch_2026_12_15_map_devices.py for existing rows).
+    apply_map_device_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
     n_fitments = seed_bike_tire_fitments(db, preserve_existing=preserve_existing)
     # Recommended/drag_prep fitments (Apr 27, 2026): adds upgrade-tier fitments
     # beyond OEM with on-the-fly tire creation when referenced models are missing.
