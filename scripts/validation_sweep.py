@@ -3946,6 +3946,22 @@ BENCHMARKS.extend(
             124.6,
             "GridOto Racelogic instrumented 402m test (Indonesia, 5/2022)",
         ),
+        # Otomotif, "Test Ride Royal Enfield Meteor 350, Konsumsi Bensinnya
+        # Seirit Sport 150 Cc!" (8 June 2021; the same "Data tes" block is
+        # reprinted on 10 June 2021, 232734244): "0-402 m: 19,1 detik
+        # (@110,1 km/jam)"; "Top speed di Racelogic: 121,9 km/jam". Read
+        # twice, the second read blind. The page names Racelogic only for
+        # the top speed and states no tester weight or weather. First test of
+        # the 2020-2026 catalog bike.
+        # URL: https://otomotifnet.gridoto.com/read/232731753/test-ride-royal-enfield-meteor-350-konsumsi-bensinnya-seirit-sport-150-cc?page=all
+        (
+            "Royal Enfield",
+            "Meteor 350",
+            2021,
+            19.10,
+            110.1,
+            "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2021)",
+        ),
     ]
 )
 

@@ -196,3 +196,38 @@ Racebox's manual says its distance times "support 1ft Rollout" and start
 "after you have traveled 1 foot" only if enabled. It does not say whether
 the option is on by default. So the timing convention of these rows
 cannot be established yet.
+
+## Batch 3: the Meteor 350 (15 December 2026)
+
+**Row:** Otomotif, "Test Ride Royal Enfield Meteor 350" (8 June 2021,
+article 232731753; the same "Data tes" block is reprinted on 10 June 2021,
+232734244): 0-402 m 19.1 s at 110.1 km/h, Racelogic. Read twice, the
+second read blind. It is the first measured test of the catalog's
+2020-2026 Meteor 350. The Super Meteor 650 is a different bike and keeps
+its own tests.
+
+**Result:** the simulation gives 18.95 s at 108.7 km/h, 0.15 s quick and
+1.4 km/h slow at the line. Like the other bikes under 25 hp, it does not
+show the high speed at 402 m that the bigger Indonesian tests show
+(reports/logger_splits_2026_12.md).
+
+| | Before | After |
+|---|---|---|
+| Headline | 0.2312 s over 286 | 0.2309 s over 286 |
+| Singles 300-500 | 0.371 s over 21 | 0.359 s over 22 |
+| Adventure 700+ | 0.251 s over 16 | 0.252 s over 15 |
+
+The Indonesian press family moves from 29 tests at bias -0.109 s to 30 at
+-0.110 s.
+
+**The Tiger 900 GT Pro is held again.** The new reference row moves the
+benchmark reviewer's fit, and the derived Tiger 900 GT Pro row goes back
+over the 3.5-spread limit, (+3.6 spreads on its speed for its time), so it is held as it was before batch 2.
+`scripts/benchmark_holds.json` was regenerated: 20 held. This row sits
+within a few hundredths of a spread of the limit, so any new reference row
+can flip it either way. That is a property of the reviewer, not of the
+data.
+
+**Why the sim is quick on the bigger Indonesian tests:** see
+reports/logger_splits_2026_12.md. It is not the timing basis or the
+launch. The time is gained between 100 m and 402 m.

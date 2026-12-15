@@ -38,11 +38,11 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 313 published tests (magazine road tests,
+The simulator is checked against 314 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
 standing 400 m, scored over 400 m), matched to 286 catalog bikes. Weighted by
 how trustworthy each source is, the simulated time is off by **0.23 s** on
-average, with a bias of **-0.018 s**; 153 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
+average, with a bias of **-0.019 s**; 153 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own
 scale weight and dyno power), the bike is simulated that way
 ([`reports/test_conditions_2026_12.md`](reports/test_conditions_2026_12.md),
@@ -56,7 +56,7 @@ scale weight and dyno power), the bike is simulated that way
 [`reports/sport_rider_repeat_tests_2026_12.md`](reports/sport_rider_repeat_tests_2026_12.md)). A bike timed in
 separate sessions is scored against the weighted mean of its tests, since one pass
 carries about 0.15 s of noise of its own
-([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 19 further matches, estimates, owner
+([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 20 further matches, estimates, owner
 runs and unverified citations that contradict the measured tests or repeat one
 source's figure for a different bike, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md),

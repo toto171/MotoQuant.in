@@ -9,13 +9,13 @@
  "n_stated_conditions": 177,
  "overall": {
   "n": 286,
-  "w_mean_abs": 0.2312,
-  "w_bias": -0.0183,
-  "raw_mean_abs": 0.2484
+  "w_mean_abs": 0.2309,
+  "w_bias": -0.0189,
+  "raw_mean_abs": 0.2487
  },
  "distribution": {
-  "within_0_05": 47,
-  "within_0_10": 86,
+  "within_0_05": 46,
+  "within_0_10": 85,
   "within_0_20": 153,
   "within_0_50": 253,
   "within_1_00": 277
@@ -43,18 +43,11 @@
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
-   "n": 21,
-   "w_mean_abs": 0.3713,
-   "w_bias": -0.0883,
-   "raw_mean_abs": 0.3712,
+   "n": 22,
+   "w_mean_abs": 0.3588,
+   "w_bias": -0.0918,
+   "raw_mean_abs": 0.3612,
    "label": "Singles (300-500cc)"
-  },
-  "adventure": {
-   "n": 16,
-   "w_mean_abs": 0.2505,
-   "w_bias": -0.1779,
-   "raw_mean_abs": 0.225,
-   "label": "Adventure (700cc+)"
   },
   "entry-200-300": {
    "n": 15,
@@ -62,6 +55,13 @@
    "w_bias": 0.0035,
    "raw_mean_abs": 0.3916,
    "label": "Entry (200-300cc)"
+  },
+  "adventure": {
+   "n": 15,
+   "w_mean_abs": 0.2522,
+   "w_bias": -0.179,
+   "raw_mean_abs": 0.2374,
+   "label": "Adventure (700cc+)"
   },
   "mid-twin-300-500": {
    "n": 12,
@@ -1147,27 +1147,6 @@
    "source": "MotoStatz (Dragy, stock 636 test with 2021 photos, not a 2024 bike; platform: same engine)",
    "weight": 0.5,
    "quality": "platform_substitution",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Triumph",
-   "model": "Tiger 900 GT Pro (2024-2026)",
-   "year": 2024,
-   "disp_cc": 888.0,
-   "real_et": 11.6,
-   "sim_et": 11.5609,
-   "delta": -0.0391,
-   "abs_delta": 0.0391,
-   "real_trap": 202,
-   "sim_trap": 188.5,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
-   "weight": 0.1,
-   "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -3249,6 +3228,27 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "MotoStatz (Dragy, stock instrumented, 110.5 mph trap)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Royal Enfield",
+   "model": "Meteor 350",
+   "year": 2020,
+   "disp_cc": 349.34,
+   "real_et": 19.1,
+   "sim_et": 18.95,
+   "delta": -0.15,
+   "abs_delta": 0.15,
+   "real_trap": 110.1,
+   "sim_trap": 108.7,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2021)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
