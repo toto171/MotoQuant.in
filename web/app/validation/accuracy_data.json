@@ -5,34 +5,34 @@
   "R1": 10.138,
   "Hayabusa": 10.1133
  },
- "n_matched": 283,
+ "n_matched": 284,
  "n_stated_conditions": 175,
  "overall": {
-  "n": 283,
-  "w_mean_abs": 0.2286,
-  "w_bias": -0.0125,
-  "raw_mean_abs": 0.2469
+  "n": 284,
+  "w_mean_abs": 0.2268,
+  "w_bias": -0.0116,
+  "raw_mean_abs": 0.2453
  },
  "distribution": {
   "within_0_05": 47,
   "within_0_10": 86,
   "within_0_20": 153,
-  "within_0_50": 251,
-  "within_1_00": 274
+  "within_0_50": 253,
+  "within_1_00": 275
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 80,
-   "w_mean_abs": 0.1755,
-   "w_bias": 0.0365,
-   "raw_mean_abs": 0.1765,
+   "w_mean_abs": 0.1725,
+   "w_bias": 0.0395,
+   "raw_mean_abs": 0.1738,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 51,
-   "w_mean_abs": 0.1741,
-   "w_bias": -0.0104,
-   "raw_mean_abs": 0.1731,
+   "w_mean_abs": 0.1735,
+   "w_bias": -0.0098,
+   "raw_mean_abs": 0.1726,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -43,10 +43,10 @@
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
-   "n": 20,
-   "w_mean_abs": 0.3767,
-   "w_bias": -0.0757,
-   "raw_mean_abs": 0.3755,
+   "n": 21,
+   "w_mean_abs": 0.3713,
+   "w_bias": -0.0883,
+   "raw_mean_abs": 0.3712,
    "label": "Singles (300-500cc)"
   },
   "entry-200-300": {
@@ -65,9 +65,9 @@
   },
   "mid-twin-300-500": {
    "n": 12,
-   "w_mean_abs": 0.3127,
-   "w_bias": -0.1566,
-   "raw_mean_abs": 0.2753,
+   "w_mean_abs": 0.2879,
+   "w_bias": -0.1318,
+   "raw_mean_abs": 0.2562,
    "label": "Mid twins (300-500cc)"
   },
   "entry-150-200": {
@@ -5511,6 +5511,44 @@
    "tests": null
   },
   {
+   "make": "Royal Enfield",
+   "model": "Interceptor 650",
+   "year": 2018,
+   "disp_cc": 648,
+   "real_et": 14.7,
+   "sim_et": 14.3962,
+   "delta": -0.3038,
+   "abs_delta": 0.3038,
+   "real_trap": 0.0,
+   "sim_trap": 147.6,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+     "weight": 1.0,
+     "real_et": 14.7,
+     "sim_et": 14.3677,
+     "delta": -0.3323,
+     "conditions": null
+    },
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 12/2020)",
+     "weight": 1.0,
+     "real_et": 14.7,
+     "sim_et": 14.4247,
+     "delta": -0.2753,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "Suzuki",
    "model": "V-Strom 650 (DL650)",
    "year": 2012,
@@ -5848,27 +5886,6 @@
    "cluster": "single-300-500",
    "cluster_label": "Singles (300-500cc)",
    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Royal Enfield",
-   "model": "Interceptor 650",
-   "year": 2018,
-   "disp_cc": 648,
-   "real_et": 14.7,
-   "sim_et": 14.3677,
-   "delta": -0.3323,
-   "abs_delta": 0.3323,
-   "real_trap": 0.0,
-   "sim_trap": 147.6,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
@@ -6335,6 +6352,44 @@
    "tests": null
   },
   {
+   "make": "Kawasaki",
+   "model": "Z800",
+   "year": 2013,
+   "disp_cc": 806.0,
+   "real_et": 12.0,
+   "sim_et": 11.599,
+   "delta": -0.401,
+   "abs_delta": 0.401,
+   "real_trap": 0.0,
+   "sim_trap": 193.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2013 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2013 bike)",
+     "weight": 1.0,
+     "real_et": 12.2,
+     "sim_et": 11.5772,
+     "delta": -0.6228,
+     "conditions": null
+    },
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 8/2013)",
+     "weight": 1.0,
+     "real_et": 11.8,
+     "sim_et": 11.6207,
+     "delta": -0.1793,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "BMW",
    "model": "F850GS",
    "year": 2018,
@@ -6501,6 +6556,44 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Royal Enfield",
+   "model": "Himalayan 411",
+   "year": 2016,
+   "disp_cc": 411.0,
+   "real_et": 17.9,
+   "sim_et": 17.4526,
+   "delta": -0.4474,
+   "abs_delta": 0.4474,
+   "real_trap": 0.0,
+   "sim_trap": 117.3,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+     "weight": 1.0,
+     "real_et": 18.1,
+     "sim_et": 17.4167,
+     "delta": -0.6833,
+     "conditions": null
+    },
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 10/2020)",
+     "weight": 1.0,
+     "real_et": 17.7,
+     "sim_et": 17.4884,
+     "delta": -0.2116,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Yamaha",
@@ -6706,6 +6799,27 @@
   },
   {
    "make": "BMW",
+   "model": "G310GS",
+   "year": 2017,
+   "disp_cc": 313.0,
+   "real_et": 16.3,
+   "sim_et": 15.7779,
+   "delta": -0.5221,
+   "abs_delta": 0.5221,
+   "real_trap": 125.7,
+   "sim_trap": 131.4,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "Otomotif Racelogic instrumented 402m comparo vs 390 Adventure and Himalayan (Indonesia, 11/2020)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "BMW",
    "model": "M1000RR",
    "year": 2021,
    "disp_cc": 999,
@@ -6831,27 +6945,6 @@
    "tests": null
   },
   {
-   "make": "Kawasaki",
-   "model": "Z800",
-   "year": 2013,
-   "disp_cc": 806.0,
-   "real_et": 12.2,
-   "sim_et": 11.5772,
-   "delta": -0.6228,
-   "abs_delta": 0.6228,
-   "real_trap": 0.0,
-   "sim_trap": 193.0,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2013 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Harley-Davidson",
    "model": "VRSCA V-Rod",
    "year": 2002,
@@ -6886,6 +6979,44 @@
      "sim_et": 11.9798,
      "delta": 0.6698,
      "conditions": "motorcyclist-lacr"
+    }
+   ]
+  },
+  {
+   "make": "Honda",
+   "model": "CMX500 Rebel",
+   "year": 2017,
+   "disp_cc": 471,
+   "real_et": 15.0,
+   "sim_et": 14.3409,
+   "delta": -0.6591,
+   "abs_delta": 0.6591,
+   "real_trap": 0.0,
+   "sim_trap": 147.1,
+   "cluster": "mid-twin-300-500",
+   "cluster_label": "Mid twins (300-500cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
+     "weight": 1.0,
+     "real_et": 15.2,
+     "sim_et": 14.3124,
+     "delta": -0.8876,
+     "conditions": null
+    },
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2017)",
+     "weight": 1.0,
+     "real_et": 14.8,
+     "sim_et": 14.3695,
+     "delta": -0.4305,
+     "conditions": null
     }
    ]
   },
@@ -6968,27 +7099,6 @@
    "source": "MotorbikeCatalog 2017",
    "weight": 0.5,
    "quality": "aggregator",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Royal Enfield",
-   "model": "Himalayan 411",
-   "year": 2016,
-   "disp_cc": 411.0,
-   "real_et": 18.1,
-   "sim_et": 17.4167,
-   "delta": -0.6833,
-   "abs_delta": 0.6833,
-   "real_trap": 0.0,
-   "sim_trap": 117.3,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -7092,27 +7202,6 @@
    "cluster": "mid-twin-500-700",
    "cluster_label": "Mid twins (500-700cc)",
    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Honda",
-   "model": "CMX500 Rebel",
-   "year": 2017,
-   "disp_cc": 471,
-   "real_et": 15.2,
-   "sim_et": 14.3124,
-   "delta": -0.8876,
-   "abs_delta": 0.8876,
-   "real_trap": 0.0,
-   "sim_trap": 147.1,
-   "cluster": "mid-twin-300-500",
-   "cluster_label": "Mid twins (300-500cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,

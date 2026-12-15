@@ -30,9 +30,26 @@ wheel-dyno power change re-pins them again.
 - The 776 twin's claims, owner's-manual gearing and Cycle World's wheel dyno
   all agree with the catalog; its shared +0.49 s is in the first 100 km/h on
   inSella, as is the 660 triple's (`reports/platform_errors_2026_12.md`).
-- Headline 0.2287 -> 0.2286 s over 283; touring 0.2205 -> 0.2319 on the
+- Headline 0.2269 -> 0.2268 s over 284; touring 0.2205 -> 0.2319 on the
   Tracer 9 GT's real gearing (ALLOW_REGRESSION). Report
   `reports/acc_final_2026_12_15_platforms.json`.
+
+### Added — Otomotif test rides of bigger bikes (2026-12-15)
+- Otomotif's Racelogic test rides give second tests for four bikes that only
+  inSella's 0-400 m test scored: the Z800 (11.8 s), CMX500 Rebel (14.8 s),
+  Interceptor 650 (14.7 s) and Himalayan 411 (17.7 s). They also give the
+  first measured test of the G 310 GS (16.3 s). Each figure was read twice,
+  the second read blind.
+- Three tests were left out. The 390 Adventure's printed 11.7 s cannot follow
+  its 0-201 m split. The Continental GT 650's clutch slipped. The 2016 W800
+  is a generation the catalog does not carry.
+- On every bike both outlets timed, Otomotif printed a time 0.0 to 0.4 s
+  quicker than inSella did.
+- Headline 0.2287 s over 283 -> 0.2269 s over 284. Mid twins 300-500 went
+  0.313 -> 0.288 s, singles 300-500 went 0.377 s over 20 -> 0.371 s over 21,
+  and 600-1000 sport went 0.176 -> 0.173 s. Write-up:
+  `reports/otomotif_test_rides_2026_12.md`. Report:
+  `reports/acc_final_2026_12_15_otomotif.json`.
 
 ### Added — Engine-family outlier review of the measured tests (2026-12-15)
 - `scripts/outlier_review.py` groups bikes by engine (manufacturer, bore and

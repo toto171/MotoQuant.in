@@ -121,6 +121,8 @@ FIRST_MOTION_ROWS = {
     ("Suzuki", "Raider R150 Fi", 2016),
     ("Honda", "Sonic 150R", 2016),
     ("Honda", "Supra GTR 150", 2016),
+    # 2026-12-15: Otomotif's G 310 GS comparison test.
+    ("BMW", "G310GS", 2020),
 }
 
 #: every corpus row timed by inSella's on-board logger from standstill
