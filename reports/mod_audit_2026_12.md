@@ -15,8 +15,10 @@ twins and triples the gain Akrapovič's tables show for that layout. Section
 parts that change the bike carry at least one) and fixes an exhaust that
 fitted no bike. Section 12 withdraws the one kind of value physics does not
 allow (the chain efficiency gains) and applies the same test to nitrous,
-wheelie bars, batteries and clutches, which keep their values. No published
-test was found for shift, launch, clutch, chain or traction parts.
+wheelie bars, batteries and clutches, which keep their values. Section 14
+arms a nitrous shot only inside the window the kit makers' instructions give.
+No published test was found for shift, launch, clutch, chain or traction
+parts.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
 three pinned reference times are bit-identical and `make accuracy` matches the
@@ -801,8 +803,9 @@ the maker data and the savings are withdrawn. Reads are in
   kit jetted for 10, 15, 20 or 25 hp for "any single cylinder engine". The
   simulator has no engine-durability model, so it cannot say the engine
   breaks. Two leads: Nitrous Express says never to engage a system below
-  3,000 rpm, and the simulator ramps the shot in from the start of the run
-  at any rpm above 1,000; and six kits (NX 20, 40, micro 15 and dual 60, ZEX
+  3,000 rpm, and the simulator ramped the shot in from the start of the run
+  at any rpm above 1,000 (section 14 now arms it only inside the makers'
+  window); and six kits (NX 20, 40, micro 15 and dual 60, ZEX
   35 and 50) carry no mass although each has a bottle (the other eleven add
   3.5-6.5 kg, unsourced). A missing mass cannot be withdrawn, and no kit
   weight was found to put in.
@@ -852,3 +855,82 @@ the maker data and the savings are withdrawn. Reads are in
   stock gearing looks wrong).
 * Yezdi 250 Classic: trap 81 km/h.
 * Honda CR500R geared low.
+
+## 14. Nitrous: armed only where the makers allow
+
+The simulator added a nitrous shot from the start of the run at any engine
+speed above 1,000 rpm, kept it on through the rev limiter, and ramped it in
+over 1.5 s. No instruction sheet describes that ramp. Eight documents from the
+makers whose kits the catalog carries (Nitrous Express, NOS, ZEX), each read
+twice (`scripts/mod_evidence_2026_12.json`, "nitrous_window"), give the rules
+below, and the simulator now follows them in Python and in the Rust core.
+
+| Rule | What the makers say | In the simulator |
+|---|---|---|
+| Arm at wide-open throttle | NX power-sports sheet: a wide-open-throttle micro-switch, or a TPS module at "90% or more"; NX 62110: the solenoid clicks above 90 % throttle; NOS: "only at wide-open throttle"; ZEX 82080 and 82239: a TPS switch at wide-open throttle | Every run is at wide-open throttle. While the launch holds a bike at its wheelie or grip limit, the extra torque is not passed to the tyre, as with a rider short of full throttle, so the shot changes nothing there (traction check below). |
+| Not below 3,000 rpm | NX: "Never engage the system below 3,000 RPM's."; NOS: "at engine speeds above 3000 RPM" (ZEX's car kit says 2,500 rpm; its motorcycle sheet gives no figure) | `constants.N2O_MIN_RPM = 3000`: no shot below it (was 1,000 rpm) |
+| Never on the rev limiter | ZEX 82080: "Don't activate or have the system activated when you hit the stock rev limiter."; NX 62110: "If the rev-limiter is engaged with the N2O system on, serious engine damage could result." | No shot above redline, where the soft cut starts (it stayed on through the cut) |
+| Off during shifts | Not stated; closing the throttle for a shift opens the throttle switch | Already so: the engine makes no torque while shifting |
+| Progressive controller | NX sells its controllers (PN 15957P, 15835P) as separate parts, "if traction is a problem"; no other document lists one | `n2o_ramp_duration_s` defaults to 0 s: the shot is full once armed. A config that sets a ramp time still ramps from the start of the run. No catalog kit sets one. |
+| Wet or dry | Per kit | Each kit's `type` (wet, dry, dry plate, direct port, wet EFI) stays in its specifications; the model gives the same power either way |
+
+Four rows have no maker sheet: the two DynoTune Harley kits (DynoTune sells
+generic kits through eBay listings, and none found states a rule), the Schnitz
+"Indian market" kit and the Holley "Sniper 75-Shot Hayabusa Direct" (neither
+product was found; Holley's Sniper nitrous line is carbureted plate kits for
+cars). They take the Nitrous Express and NOS rule.
+
+**Not adopted: NX's RPM window switch.** The 62110 sheet says a window switch
+"should be used to disengage the N2O system 200 RPM's before the rev-limiter
+activates". The switch is a separate part (NX PN 18959), and many bikes shift
+at redline in the simulator, so cutting 200 rpm early takes the shot off the
+top of every gear: up to 0.35 s on a 51-pair sample (Kawasaki W800 with the
+NOS 40-shot). It stays a lead, for a build that lists the switch.
+
+**Stored configs.** Every catalog bike's stored config spelled out the old
+1.5 s default, and that stored value is what a nitrous part meets on a catalog
+bike, so the new default alone would not have reached the builds (and `db seed`
+would have minted a new config version for every bike).
+`scripts/patch_2026_12_15_nitrous_ramp.py` rewrites that one key to 0 in all
+547 rows (last in `RESEED_CHAIN`); the rows are naturally aspirated, so no
+stock time moves.
+
+**What it changes on the builds.** 328 kit and bike pairs (17 kits, up to 25
+fitted bikes each): median change 0.000 s, 274 within 0.005 s. 49 are quicker,
+by up to 0.19 s, where the 1.5 s ramp held back a bike that is not held by
+grip or wheelie at the launch: small bikes with a large shot (Bajaj Avenger
+220 and Honda CB400X with the NOS 20-shot, -0.19 and -0.17 s) and Harleys
+(Iron 883 and Road Glide with the NX V-twin Piranha, -0.14 and -0.13 s). Five
+are slower, by up to 0.044 s, where the shot is now cut on the limiter in top
+gear (Suzuki GT750 and Honda X-ADV 750 with the NOS 40-shot, +0.044 and
++0.041 s; TVS Apache RTR 160 4V with the NOS 20-shot, +0.037 s). Litre bikes
+barely move, because they are held by grip or wheelie for longer than 1.5 s.
+
+**Traction check: a shot in first gear.** The three reference bikes launch at
+their wheelie limit (the K5's front tyre carries 47 N at its lightest in first
+gear). With a 25, 50 or 100 hp shot from the start:
+
+| Bike | 60 ft change | First gear (time to the stock 1-2 shift speed), 25 / 100 hp | Whole quarter, 25 / 100 hp | Shot in first gear only, 100 hp |
+|---|---|---|---|---|
+| GSX-R 1000 K5 | 0.000 s | -0.028 / -0.032 s | -0.19 / -0.39 s | -0.013 s |
+| YZF-R1 4C8 | 0.000 s | -0.081 / -0.095 s | -0.24 / -0.55 s | -0.050 s |
+| Hayabusa Gen1 | 0.000 s | -0.037 / -0.067 s | -0.23 / -0.63 s | -0.039 s |
+
+The physics core shows it without any fitted term: the launch is capped at the
+wheelie or grip limit, so the shot does nothing to the 60 ft time and four
+times the shot buys almost nothing more in first gear; the gain comes from
+the later gears. It cannot cost time here, because the launch model holds the
+limit whatever the torque (a perfect clutch and throttle hand). A rider who
+lets the tyre spin is not modelled; that is what NX's progressive controller
+is sold for.
+
+Nothing here moves a stock bike: the pinned reference times are bit-identical
+and `make accuracy` matches the committed baseline. Python and the Rust core
+give identical times on the full parity sweep (1,947 of 1,947 cases, every
+catalog bike plus the stress set, which includes nitrous with and without a
+ramp; `reports/native_parity_2026-12-15.json`). The browser engine's 70
+fixture cases, regenerated with `make wasm`, also pick up catalog changes made
+since their last regeneration. Guard:
+`tests/test_nitrous_window.py` (window, instant shot, controller ramp, catalog
+kits, two reads of every source, the traction check on the three reference
+bikes).

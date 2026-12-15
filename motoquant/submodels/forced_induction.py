@@ -5,7 +5,7 @@ Turbocharger, supercharger (roots/centrifugal), and N2O models.
 Computes torque multiplier and boost pressure dynamics.
 """
 
-from ..constants import RPM_TO_RADS
+from ..constants import N2O_MIN_RPM, RPM_TO_RADS
 from ..models import (
     BOOST_N2O,
     BOOST_NA,
@@ -67,13 +67,21 @@ class ForcedInductionModel:
             return boost_ratio
 
         elif fi.boost_type == BOOST_N2O:
-            ramp = min(1.0, t / max(0.1, fi.n2o_ramp_duration_s))
+            # Armed only inside the makers' window (constants.N2O_MIN_RPM):
+            # from 3,000 rpm up to redline, never on the limiter. Until
+            # 2026-12-15 it ran from 1,000 rpm, through the limiter, and
+            # ramped in over 1.5 s that no kit's instructions describe.
+            if rpm < N2O_MIN_RPM or rpm > self.cfg.engine.redline_rpm:
+                return 1.0
+            if fi.n2o_ramp_duration_s > 0.0:
+                ramp = min(1.0, t / max(0.1, fi.n2o_ramp_duration_s))
+            else:
+                ramp = 1.0
             hp_add = fi.n2o_hp_per_stage * fi.n2o_stages * ramp
-            if rpm > 1000:
-                T_base = self.cfg.engine.get_torque(rpm)
-                if T_base > 0:
-                    T_add = hp_add * 745.7 / (rpm * RPM_TO_RADS)
-                    return 1.0 + T_add / T_base
+            T_base = self.cfg.engine.get_torque(rpm)
+            if T_base > 0:
+                T_add = hp_add * 745.7 / (rpm * RPM_TO_RADS)
+                return 1.0 + T_add / T_base
             return 1.0
 
         return 1.0
