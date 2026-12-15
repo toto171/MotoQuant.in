@@ -17,7 +17,7 @@ All parts target the 20 2-stroke bikes seeded in `known_bikes.py`:
   NSR250R/CR500R (Honda)
   RS125/RS250 (Aprilia)
   KTM 300 EXC / 250 SX
-  Yezdi 250
+  Yezdi 250 (single)
 
 Fitment rules use `manufacturers` + `engine_configs` + displacement bounds. Many
 fitment blocks include `stroke_type_filter: 2` as a description hint — the runtime
@@ -423,7 +423,10 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Tyga Thailand",
                 "delivery_days": 21,
             },
-            # --- Yezdi 250 Classic (Indian heritage 2T twin) ---
+            # --- Yezdi 250 Classic (Indian heritage 2T single) ---
+            # 2026-12 geometry pass: the Yezdi 250 Classic is a single-cylinder
+            # two-stroke (CarToq, maxabout); the rule matched an I2 engine the
+            # catalog wrongly gave it (reports/platform_errors_2026_12.md s11).
             {
                 "category": "exhaust",
                 "brand": "Jolly Moto",
@@ -449,12 +452,12 @@ def seed_two_stroke(db) -> int:
                     "tier": "family",
                     "match": {
                         "manufacturers": ["Yezdi", "Ideal Jawa"],
-                        "engine_configs": ["I2"],
+                        "engine_configs": ["I1"],
                         "displacement_min_cc": 240,
                         "displacement_max_cc": 260,
                         "stroke_type": 2,
                     },
-                    "description": "Jolly Moto pipes for Yezdi 250 Classic I2 2T twin — Indian classic drag",
+                    "description": "Jolly Moto pipes for the Yezdi 250 Classic single-cylinder 2T — Indian classic drag",
                 },
                 "price_inr": 16500,
                 "availability": "in_stock",

@@ -365,17 +365,6 @@
    "trap_kmh": 235.0
   },
   {
-   "id": 302,
-   "manufacturer": "MV Agusta",
-   "model": "Superveloce 1000 Serie Oro (2025)",
-   "year_from": 2025,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.118,
-   "trap_kmh": 238.0
-  },
-  {
    "id": 60,
    "manufacturer": "Ducati",
    "model": "Streetfighter V4 (2020-2024)",
@@ -418,6 +407,17 @@
    "displacement_cc": 1352.0,
    "et_s": 10.134,
    "trap_kmh": 228.5
+  },
+  {
+   "id": 302,
+   "manufacturer": "MV Agusta",
+   "model": "Superveloce 1000 Serie Oro (2025)",
+   "year_from": 2025,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.144,
+   "trap_kmh": 237.1
   },
   {
    "id": 28,
@@ -1157,17 +1157,6 @@
    "trap_kmh": 213.1
   },
   {
-   "id": 123,
-   "manufacturer": "Ducati",
-   "model": "Diavel V4 (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 1158.0,
-   "et_s": 10.727,
-   "trap_kmh": 213.1
-  },
-  {
    "id": 206,
    "manufacturer": "Yamaha",
    "model": "FZ1 Fazer (2006-2015)",
@@ -1188,6 +1177,17 @@
    "displacement_cc": 999.0,
    "et_s": 10.73,
    "trap_kmh": 209.4
+  },
+  {
+   "id": 123,
+   "manufacturer": "Ducati",
+   "model": "Diavel V4 (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 1158.0,
+   "et_s": 10.745,
+   "trap_kmh": 212.4
   },
   {
    "id": 320,
@@ -3874,17 +3874,6 @@
    "trap_kmh": 153.4
   },
   {
-   "id": 311,
-   "manufacturer": "Royal Enfield",
-   "model": "Bear 650 (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "adventure",
-   "displacement_cc": 648.0,
-   "et_s": 14.287,
-   "trap_kmh": 146.0
-  },
-  {
    "id": 153,
    "manufacturer": "Yamaha",
    "model": "MT-03 (2020-2025)",
@@ -3905,6 +3894,17 @@
    "displacement_cc": 249.7,
    "et_s": 14.312,
    "trap_kmh": 150.1
+  },
+  {
+   "id": 311,
+   "manufacturer": "Royal Enfield",
+   "model": "Bear 650 (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "adventure",
+   "displacement_cc": 648.0,
+   "et_s": 14.328,
+   "trap_kmh": 145.0
   },
   {
    "id": 284,
@@ -4248,17 +4248,6 @@
    "trap_kmh": 137.9
   },
   {
-   "id": 80,
-   "manufacturer": "Royal Enfield",
-   "model": "Himalayan 450 (2024)",
-   "year_from": 2024,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 452.0,
-   "et_s": 15.041,
-   "trap_kmh": 137.1
-  },
-  {
    "id": 738,
    "manufacturer": "Yamaha",
    "model": "MT-25 (2014-2026)",
@@ -4268,6 +4257,17 @@
    "displacement_cc": 249.0,
    "et_s": 15.091,
    "trap_kmh": 141.2
+  },
+  {
+   "id": 80,
+   "manufacturer": "Royal Enfield",
+   "model": "Himalayan 450 (2024)",
+   "year_from": 2024,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 452.0,
+   "et_s": 15.118,
+   "trap_kmh": 136.4
   },
   {
    "id": 4636,
@@ -4507,9 +4507,9 @@
    "year_from": 2024,
    "year_to": 2026,
    "category": "naked",
-   "displacement_cc": 349.0,
-   "et_s": 16.08,
-   "trap_kmh": 128.3
+   "displacement_cc": 398.15,
+   "et_s": 15.962,
+   "trap_kmh": 129.0
   },
   {
    "id": 84,
@@ -5216,17 +5216,6 @@
    "trap_kmh": 112.5
   },
   {
-   "id": 700,
-   "manufacturer": "Honda",
-   "model": "CB200X (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 184.0,
-   "et_s": 18.352,
-   "trap_kmh": 113.3
-  },
-  {
    "id": 757,
    "manufacturer": "Royal Enfield",
    "model": "Hunter 350 (2022-2026)",
@@ -5324,6 +5313,17 @@
    "displacement_cc": 149.7,
    "et_s": 18.557,
    "trap_kmh": 111.2
+  },
+  {
+   "id": 700,
+   "manufacturer": "Honda",
+   "model": "CB200X (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 184.0,
+   "et_s": 18.566,
+   "trap_kmh": 110.2
   },
   {
    "id": 77,
@@ -5541,8 +5541,8 @@
    "year_from": 2024,
    "year_to": 2025,
    "category": "naked",
-   "displacement_cc": 160.0,
-   "et_s": 19.031,
+   "displacement_cc": 162.71,
+   "et_s": 19.038,
    "trap_kmh": 110.0
   },
   {
@@ -5876,17 +5876,6 @@
    "trap_kmh": 97.1
   },
   {
-   "id": 290,
-   "manufacturer": "Yezdi",
-   "model": "250 Classic (1978-1996)",
-   "year_from": 1978,
-   "year_to": 1996,
-   "category": "naked",
-   "displacement_cc": 246.0,
-   "et_s": 21.154,
-   "trap_kmh": 81.4
-  },
-  {
    "id": 789,
    "manufacturer": "Honda",
    "model": "Monkey 125 (2022-2026)",
@@ -5918,6 +5907,17 @@
    "displacement_cc": 110.0,
    "et_s": 22.677,
    "trap_kmh": 87.6
+  },
+  {
+   "id": 290,
+   "manufacturer": "Yezdi",
+   "model": "250 Classic (1978-1996)",
+   "year_from": 1978,
+   "year_to": 1996,
+   "category": "naked",
+   "displacement_cc": 246.0,
+   "et_s": 22.759,
+   "trap_kmh": 78.9
   },
   {
    "id": 777,

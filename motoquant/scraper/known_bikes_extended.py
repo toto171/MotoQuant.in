@@ -965,14 +965,18 @@ TRIUMPH_SPEED_T4_2024 = spec_from_dict(
         "year_from": 2024,
         "year_to": 2026,
         "category": "naked",
-        "displacement_cc": 349,
-        "bore_mm": 90.0,
-        "stroke_mm": 62.0,
+        # 2026-12 geometry pass: was 349 cc, 90.0 x 62.0 mm, 28.6 hp and 31 Nm, which
+        # is not the T4's engine. Triumph India prints 398.15 cc, 89.0 x 64.0 mm, 31 PS
+        # (22.8 kW) @ 7,000 rpm and 36 Nm @ 5,000 rpm (triumphmotorcycles.in Speed T4
+        # specification; BikeDekho Speed T4 agrees). 22.8 kW = 30.6 hp.
+        "displacement_cc": 398.15,
+        "bore_mm": 89.0,
+        "stroke_mm": 64.0,
         "compression_ratio": 10.5,  # detuned from Speed 400's 11.0
         "cylinders": 1,
-        "peak_power_hp": 28.6,
+        "peak_power_hp": 30.6,
         "peak_power_rpm": 7000,
-        "peak_torque_nm": 31.0,
+        "peak_torque_nm": 36.0,
         "peak_torque_rpm": 5000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -1212,8 +1216,11 @@ HONDA_CB200X_2022 = spec_from_dict(
         "year_to": 2026,
         "category": "adventure",
         "displacement_cc": 184,
-        "bore_mm": 57.3,
-        "stroke_mm": 63.8,
+        # 2026-12 geometry pass: was 57.3 x 63.8 mm, which gives 165 cc. The 184.4 cc
+        # Hornet 2.0 engine is 61.0 x 63.1 mm (BikeDekho CB200X 61.0 x 63.096; bikez
+        # CB200X 61.0 x 63.0).
+        "bore_mm": 61.0,
+        "stroke_mm": 63.1,
         "compression_ratio": 9.5,
         "cylinders": 1,
         "peak_power_hp": 17.0,
@@ -1237,7 +1244,12 @@ HONDA_CB200X_2022 = spec_from_dict(
         "wheelbase_mm": 1347.0,
         "front_tire_size": "100/80R17",
         "rear_tire_size": "130/70R17",
-        "cd": 0.65,  # ADV-styled, tall visor + upright stance
+        # 2026-12 drag-order pass: was cd 0.65 x 0.50 m2 = 0.325 m2. With its real
+        # bore and stroke the CB200X joins the Hornet 2.0 platform, where a crossover
+        # with a visor had less drag area than the naked Hornet 2.0. No measured test
+        # of this bike: the Hornet 2.0's Cd (a small visor does not lower it) on this
+        # entry's own frontal area (taller seat and bars), 0.80 x 0.50 = 0.400 m2.
+        "cd": 0.8,
         "frontal_area_m2": 0.50,  # taller seat + tall handlebar
     },
     source_name="spec_sheet",
