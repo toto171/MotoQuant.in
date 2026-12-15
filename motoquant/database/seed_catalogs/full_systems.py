@@ -50,6 +50,21 @@ carries that median and the engine-map slot (``includes_ecu_map``): its
 figure already contains the map, and a separate map device would count it a
 second time. Package tests on smaller bikes (exhaust, filter and map on one
 dyno) match the product of the single-part factors, so they keep it.
+
+V-twins and V4s (added later the same day, section 20 of the report).
+Akrapovič publishes one complete-system table without a map for a V-twin,
+the Suzuki V-Strom 650 (+6.9 %), and none for a boxer or a cruiser V-twin.
+The V-Strom 650 system the catalog carries from another maker takes that
+bike's own table (``SAME_BIKE_FULL_SYSTEMS``). Ducati Performance (systems
+made by Akrapovič and Termignoni) and Termignoni print, for their Ducati
+complete systems, the gain at maximum power with the map that comes with the
+kit: eight figures on seven bikes, +1.9 % to +10 %, median +4.6 %
+(``DUCATI_FULL_CLAIMS``). They print the gain, not the two peaks, so a figure
+in hp is taken against the catalog bike's claimed power; the 1299 Panigale
+row in ``maker_dyno.py`` uses the same kind of figure. A full system that
+fits only Ducatis, outside the classes above (``DUCATI_FULL_SYSTEMS``),
+carries that median and the engine-map slot. Cruiser V-twins, boxers, the
+KTM and Moto Guzzi V-twins and the VMAX keep their values.
 """
 
 from __future__ import annotations
@@ -297,6 +312,137 @@ LITRE_SUPERBIKE_POWER_SOURCE = (
     "measured with the ECU map the maker requires (mod audit Dec 2026)"
 )
 
+# The one Akrapovič complete-system table found for a V-twin (no remap text).
+# A full system from another maker that fits only this bike takes its ratio.
+VSTROM_650_TABLE: dict = {
+    "code": "S-S6R9-WT",
+    "bike": "Suzuki V-Strom 650 / XT (2017 on)",
+    "layout": "V2",
+    "stock_kw": 49.6,
+    "system_kw": 53.0,
+    "remap": None,
+    "urls": (
+        _2WH + "akrapovic-s-s6r9-wt-suzuki-v-strom-650-2024-exhaust-system-"
+        "racing-line-titanium",
+        _AI + "akrapovic-s-s6r9-wt-racing-line-full-exhaust.html",
+    ),
+}
+SAME_BIKE_FULL_SYSTEMS: dict[str, dict] = {"SCP-CRM-VS650-FS": VSTROM_650_TABLE}
+VSTROM_650_FULL_GAIN: float = round(
+    VSTROM_650_TABLE["system_kw"] / VSTROM_650_TABLE["stock_kw"], 3
+)
+VSTROM_650_POWER_SOURCE = (
+    "Akrapovic S-S6R9-WT full-system dyno table on the same bike, no remap "
+    "(mod audit Dec 2026)"
+)
+
+_WRS = "https://www.wrs.it/en/"
+_MS = "https://www.motostorm.it/en/accessories/exhaust/"
+# Ducati complete systems: the gain at maximum power the maker prints, with
+# the map that comes with the kit. ``gain_pct`` is printed as a percentage;
+# ``gain_hp`` is printed in hp (or cv) and taken against ``catalog_hp``, the
+# catalog bike's claimed peak. ``bike`` groups generations of one engine.
+DUCATI_FULL_CLAIMS: dict[str, dict] = {
+    "96481653AA": {
+        "bike": "Ducati Streetfighter V4",
+        "years": "2020-2022",
+        "maker": "Akrapovic for Ducati Performance",
+        "gain_pct": 6.0,
+        "printed": "Max Power: +6% cv",
+        "map": "possible to have the Ducati mapping specific for your motorcycle model",
+        "url": _WRS + "full-exhaust/290648-akrapovic-racing-complete-exhaust-"
+        "ducati-streetfighter-v4s-2020-ducati-official.html",
+    },
+    "96482251AA": {
+        "bike": "Ducati Streetfighter V4",
+        "years": "2023-2024",
+        "maker": "Akrapovic for Ducati Performance",
+        "gain_hp": 6.0,
+        "catalog_hp": 208.0,
+        "printed": "Max. power: +6.0 hp",
+        "map": "the supplied engine mapping",
+        "url": _WRS + "complete-exhaust-system/373733-akrapovic-complete-"
+        "exhaust-ducati-performance-ducati-streetfighter-v4-s-sp2-2023.html",
+    },
+    "96481722AA": {
+        "bike": "Ducati Panigale V2 (955 cc)",
+        "years": "2020-2024",
+        "maker": "Akrapovic for Ducati Performance",
+        "gain_hp": 3.0,
+        "catalog_hp": 155.0,
+        "printed": "Max Power: +3.0 cv",
+        "map": "There is a dedicated racing mapping",
+        "url": _WRS + "complete-exhaust-system/327559-akrapovic-titanium-"
+        "complete-exhaust-ducati-performance-ducati-panigale-v2-2020.html",
+    },
+    "96482461BA": {
+        "bike": "Ducati Panigale V2 (890 cc)",
+        "years": "2025 on",
+        "maker": "Ducati Performance",
+        "gain_hp": 5.5,
+        "catalog_hp": 120.0,
+        "printed": "MAX. POWER [HP] : +5.5",
+        "map": "MAPPING INSTALL MUST BE PERFORMED AT AN AUTHORIZED DUCATI DEALER",
+        "url": "https://ducatiomaha.com/products/96482461aa-complete-exhaust-assembly",
+    },
+    "96481862AA": {
+        "bike": "Ducati Diavel 1260",
+        "years": "2020-2022",
+        "maker": "Termignoni for Ducati Performance",
+        "gain_pct": 10.0,
+        "printed": "Max Power: +10% cv",
+        "map": "UPMAP KEY INCLUDED",
+        "url": _WRS + "full-exhaust/297124-ducati-official-complete-exhaust-"
+        "termigoni-ducati-diavel-1260-s-2019-2020.html",
+    },
+    "96480961A": {
+        "bike": "Ducati Hypermotard 939",
+        "years": "2016-2018",
+        "maker": "Ducati Performance",
+        "gain_pct": 5.0,
+        "printed": "power and torque increased by 5%",
+        "map": "the included up-map key",
+        "url": "https://www.ducatiomaha.com/products/96480961a",
+    },
+    "D23409400IGC": {
+        "bike": "Ducati Multistrada V4",
+        "years": "2021 on",
+        "maker": "Termignoni",
+        "gain_hp": 9.8,
+        "catalog_hp": 170.0,
+        "printed": "Pmax 9.8Hp@10750rpm (delta vs OEM)",
+        "map": "Supplied with UpMap T800+ kit and dedicated map.",
+        "url": _MS + "termignoni-inox-titanium-grey-racing-kit-multistrada-v4.html",
+    },
+}
+
+
+def _ducati_test(code: str, c: dict) -> tuple[str, str, float, float]:
+    if "gain_pct" in c:
+        before, after = 100.0, 100.0 + c["gain_pct"]
+    else:
+        before, after = c["catalog_hp"], c["catalog_hp"] + c["gain_hp"]
+    return (f"{c['bike']} {c['years']}, {code}", c["bike"], before, after)
+
+
+_PANIGALE_1299 = MAKER_DYNO["AK-PANIGALE-FS"]
+DUCATI_FULL_TESTS: tuple[tuple[str, str, float, float], ...] = tuple(
+    _ducati_test(code, c) for code, c in DUCATI_FULL_CLAIMS.items()
+) + (
+    (
+        f"Ducati Panigale 1299, {_PANIGALE_1299['code']}",
+        "Ducati Panigale 1299",
+        100.0,
+        100.0 + _PANIGALE_1299["max_power_gain_pct"],
+    ),
+)
+DUCATI_FULL_GAIN: float = median_by_bike(DUCATI_FULL_TESTS)
+DUCATI_FULL_POWER_SOURCE = (
+    "median over 7 Ducatis of the gain at maximum power Ducati Performance and "
+    "Termignoni print for their complete systems with the map supplied "
+    "(mod audit Dec 2026)"
+)
+
 
 def is_litre_superbike(bike: dict) -> bool:
     """A sport-category four-cylinder bike of 990 to 1,110 cc (catalog row)."""
@@ -371,6 +517,10 @@ TWIN_TRIPLE_FULL_SYSTEMS: frozenset[str] = frozenset(
     }
 )
 
+# Full systems (no maker table) whose fitting bikes are all Ducatis and that
+# are in no class above.
+DUCATI_FULL_SYSTEMS: frozenset[str] = frozenset({"TERM-TI-FS"})
+
 
 def _in_class(part_numbers: frozenset[str], slots=("exhaust",)):
     def is_member(part: dict) -> bool:
@@ -386,8 +536,9 @@ def apply_full_system_gain(conn, *, min_id: int = 0, dry_run: bool = False) -> d
 
     Only rows with ``id > min_id`` are touched. Idempotent. Returns
     ``{"i4": {"changed", "unchanged"}, "twin_triple": {...},
-    "litre_superbike": {...}}`` (part ids). A litre-superbike row also gets
-    ``includes_ecu_map``, so it holds the engine-map slot.
+    "litre_superbike": {...}, "ducati": {...}, "same_bike": {...}}`` (part
+    ids). A litre-superbike or Ducati row also gets ``includes_ecu_map``, so
+    it holds the engine-map slot.
     """
     return {
         "i4": apply_class_gain(
@@ -414,6 +565,23 @@ def apply_full_system_gain(conn, *, min_id: int = 0, dry_run: bool = False) -> d
             gain=LITRE_SUPERBIKE_FULL_GAIN,
             power_source=LITRE_SUPERBIKE_POWER_SOURCE,
             extra_specs={"includes_ecu_map": True},
+            min_id=min_id,
+            dry_run=dry_run,
+        ),
+        "ducati": apply_class_gain(
+            conn,
+            is_member=_in_class(DUCATI_FULL_SYSTEMS, slots=("exhaust", "exhaust+ecu")),
+            gain=DUCATI_FULL_GAIN,
+            power_source=DUCATI_FULL_POWER_SOURCE,
+            extra_specs={"includes_ecu_map": True},
+            min_id=min_id,
+            dry_run=dry_run,
+        ),
+        "same_bike": apply_class_gain(
+            conn,
+            is_member=_in_class(frozenset(SAME_BIKE_FULL_SYSTEMS)),
+            gain=VSTROM_650_FULL_GAIN,
+            power_source=VSTROM_650_POWER_SOURCE,
             min_id=min_id,
             dry_run=dry_run,
         ),
