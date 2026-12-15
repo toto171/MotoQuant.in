@@ -25,6 +25,8 @@ the product of their factors: they do on nine published packages, except
 full systems on litre superbikes, which their makers measure with a map and
 which now carry that combined figure. Section 18 removes the recommender's
 two breathing "synergy" labels, which the same packages contradict.
+Section 19 narrows nine rows named for one bike that fitted other models of
+the same maker and engine size to the bikes their makers list.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -546,7 +548,8 @@ up to 50 hp, so it takes the small-bike exhaust factor of section 7 (+5.3 %, in
 place of +2.0 hp).
 
 **Flagged, not changed.** Other fits look wrong but need each product's
-fitment list as a source, which this change does not have:
+fitment list as a source, which this change does not have (section 19 later
+fixes the rows whose maker list could be read):
 
 * bike-named rows from the Indian retailer catalog fit every bike of the
   same maker and displacement: the SC-Project R1 system fits the FZ1 Fazer,
@@ -1190,7 +1193,8 @@ systems from Yoshimura, M4, Two Brothers, SC-Project and Akrapovič, and the
 R1, S1000RR, GSX-R1000 and ZX-10R systems), and the Arrow Panigale V4 and
 LeoVince RSV4 systems, whose +9.2 / +8.8 hp were unsourced. Their mass changes
 stay. The inline-four class keeps 1.066 for the other eleven rows (600s,
-nakeds, Hayabusa).
+nakeds, Hayabusa). (Section 19 later moves the SC-Project R1 system, which
+had stayed out only because it also fitted the FZ1 Fazer: thirteen and ten.)
 
 What the user sees: a map device after one of these systems is skipped with
 the reason "the exhaust's power figure already includes an ECU map" (the
@@ -1294,3 +1298,67 @@ Guard: `tests/test_package_combination.py` (no pair of exhaust, filter and
 engine-map parts is listed while the packages' fitted factor is at most 1)
 and `tests/test_recommendations.py` (an exhaust, a filter and an ECU flash
 together show no synergy).
+
+## 19. Bike-named parts fit the bikes they are sold for
+
+Many rows are named for one bike ("Slip-On BMW R1250GS", "Air Filter BMW
+M1000RR") but fit by a family rule of maker, engine layout and displacement,
+so they also reach other models with the same engine size. Section 8 listed
+some; a scan of every family rule against the model its row names finds more.
+The rule applied here: **a row keeps the bikes it is named for and the bikes
+the maker's fitment list for that product names. It loses a bike that neither
+names, and a named bike for which the maker sells a different part number.**
+Each list was read twice: first by this audit, then by a reader that had only
+the urls (one Vance & Hines page was found and read by a second reader's own
+search). The reads are in `scripts/mod_evidence_2026_12.json`,
+"named_fitment".
+
+| Row | What the maker lists | Bikes it no longer fits |
+|---|---|---|
+| S&S Grand National cruiser system | Grand National systems for Harley-Davidson (Dyna, Softail) and Indian (Scout, FTR 1200) only | Ducati Diavel 1260 S, Moto Guzzi V100 Mandello S |
+| Vance & Hines Hi-Output 2-into-1 | sold "for Harley"; the row's own rule text names Harley-Davidson and Indian | Diavel 1260 S, V100 Mandello S |
+| SC-Project YZF-R1 full system | the FZ1 Fazer has its own SC-Project silencers (Y03A-01C, -01T, -21A) | FZ1 Fazer (2006-2015) |
+| Remus R 1250 GS slip-on | R 1200 GS / R 1250 GS / Adventure; the R 1250 RT has its own (64583 088119) | R 1250 RT (2021-2024) |
+| DNA M 1000 RR air filter | DNA P-BM10S20-0R: S 1000 RR from 2019, M 1000 RR 2021-24, M 1000 XR, S 1000 R, M 1000 R, S 1000 XR; the 2009-18 S 1000 RR, HP4 and 2025 M 1000 RR take other DNA filters | S 1000 RR (2015-2018), M 1000 RR (2025), HP4 Race |
+| Arrow S 1000 RR Pro-Race full system | Arrow 71204CP: S 1000 RR 2019-2024 | M 1000 RR (both entries), HP4 Race, M 1000 XR |
+| BMC Pulsar NS200 air filter | BMC FM828/20: Pulsar 200 NS / AS, 2012-2019 | Pulsar RS 200, Pulsar 200 (2007-2012) |
+| KustomHub Pulsar NS200 full system | NS200 systems are sold for the NS 200 and RS 200 (LRL Rogue) | Pulsar 200 (2007-2012) |
+| GPR Himalayan 411 / 450 slip-on | GPR's Evo4 for the Himalayan 410 / 411 lists no Scram; the Scram 411 has its own GPR silencers | Scram 411, Scram 440, Scram 450 |
+
+The 2007-12 Pulsar 200 is the air-cooled two-valve DTS-i engine, not the
+liquid-cooled NS200 engine. The named bike that goes, the 2025 M 1000 RR for
+the DNA filter, is one DNA lists under another part. Where a list names a
+bike the row's rule does not reach (the DNA filter's naked and adventure
+BMWs), nothing is added: the row stays a filter for the sport-category bikes.
+The BMC filter keeps the 2020-on NS200: the row is named for it and BMC names
+no other part for it, though it lists FM828/20 only to 2019.
+
+**One power value moves with the fit.** The SC-Project R1 system had stayed
+out of the litre-superbike class (section 17) only because it also fitted the
+FZ1 Fazer, a naked bike. Its bikes are now all YZF-R1s, so it joins the class:
+1.034 with the engine-map slot, in place of the inline-four 1.066. On the five
+R1 generations it fits it takes 0.060 to 0.082 s off the quarter mile, against
+0.106 to 0.138 s before (stored catalog configs). The litre class has
+thirteen rows, the inline-four class ten. No other value changes.
+
+**Left as leads** (no maker list could be read; listed in the evidence file):
+the HP Corse slip-on, Rapid Bike Easy, Translogic quickshifter, Radium
+regulator and Gold Fren rotor named for the M 1000 RR, which also fit the
+2015-18 S 1000 RR, HP4 Race and M 1000 XR (the DNA list shows the 2019-on
+S 1000 RR shares the M 1000 RR's intake, so narrowing them to the name alone
+could drop a real fit); the TTS S 1000 RR supercharger kit; the Velocity
+Hayabusa turbo kit and the BMC Hayabusa filter on the B-King; the Akrapovič,
+K&N and Power Commander rows named for the Interceptor 650, which also fit
+the Shotgun, Bear, Classic and Super Meteor 650 (K&N ties RO-6518 to the
+Interceptor and Continental GT, Dynojet sells its module for "650 Twins");
+and Indian fitment for the Vance & Hines system. The non-drivetrain NS200
+rows (shock, pads, clutch) still reach the old Pulsar 200; they change no
+time.
+
+No stock time moves; the accuracy sweep never fits a part. Guard:
+`tests/test_named_fitment.py` (each row fits exactly the bikes in the
+evidence, lost only the listed bikes and no named bike except one the maker
+sells another part for; every source read twice; the patch is idempotent and
+fixes an unpatched copy; a fresh seed carries the rules). Data:
+`motoquant/database/seed_catalogs/named_fitment.py`,
+`scripts/patch_2026_12_15_named_fitment.py` (last in the reseed chain).

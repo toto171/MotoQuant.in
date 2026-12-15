@@ -10,6 +10,21 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Parts named for one bike fit the bikes their makers list (2026-12-15)
+- Nine rows named for one bike also fitted other models of the same maker
+  and engine size. Each now fits the bikes it is named for and the bikes the
+  maker's list for that product names (each list read twice): the S&S and
+  Vance & Hines cruiser systems no longer fit the Ducati Diavel 1260 S or
+  the Moto Guzzi V100, the SC-Project R1 system the FZ1 Fazer, the Remus
+  R 1250 GS slip-on the R 1250 RT, the DNA M 1000 RR filter and the Arrow
+  S 1000 RR system the BMWs their makers sell other parts for, the BMC and
+  KustomHub NS200 parts the 2007-12 Pulsar 200, and the GPR Himalayan
+  slip-on the Scrams.
+- The SC-Project R1 system now fits only litre superbikes, so it carries
+  that class's 1.034 with the map slot (was 1.066). No stock time moves
+  (`reports/mod_audit_2026_12.md` section 19, guard
+  `tests/test_named_fitment.py`).
+
 ### Removed — Breathing "synergy" labels in the build recommender (2026-12-15)
 - The recommender no longer shows "Full exhaust + ECU flash unlocks ~10%
   more power than either alone" (x1.10) or the exhaust + filter note
