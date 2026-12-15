@@ -293,8 +293,9 @@ class TestTwoStrokeCatalogIntegrity:
         # 42 rows, 27 since section 33 of the mod audit removed 15 that name no
         # product their maker sells (seed_catalogs/phantom_parts.py), 26 since
         # section 34 removed the Yezdi chamber row, 24 since section 36 removed
-        # two carburettor rows
-        assert len(ts_parts) >= 24, f"Expected ≥24 2T parts, got {len(ts_parts)}"
+        # two carburettor rows, 25 since section 37 split the Arrow 250 chamber
+        # row into three Tyga rows and removed the NS400R row
+        assert len(ts_parts) >= 25, f"Expected ≥25 2T parts, got {len(ts_parts)}"
 
     def test_no_two_stroke_part_leaks_to_4t_bike(self, seeded_db, ts_parts_and_bikes):
         """Every 2T part must have zero 4T-bike matches."""

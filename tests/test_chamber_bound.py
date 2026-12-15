@@ -153,8 +153,10 @@ class TestBound:
 class TestShippedRows:
     def test_every_chamber_keeps_every_bike_inside_the_bound(self, shipped):
         rows, fits = shipped
-        # fourteen, thirteen since mod audit section 34 removed the Yezdi row
-        assert len(rows) == 13
+        # fourteen, thirteen since mod audit section 34 removed the Yezdi row,
+        # fourteen again since section 37 split the Arrow 250 row into three
+        # Tyga rows and removed the NS400R row
+        assert len(rows) == 14
         for pn, row in rows.items():
             hp = _j(row["param_deltas"])[_HP]
             for bike in fits[pn]:

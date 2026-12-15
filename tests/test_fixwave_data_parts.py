@@ -332,8 +332,9 @@ class TestExpansionChambers:
     def _pipe_pairs(self, db):
         bikes = _bike_rows(db)
         pipes = _parts_where(db, "p.param_overrides LIKE '%engine.tuned_rpm%'")
-        # 13 since mod audit section 34 removed the Yezdi chamber row
-        assert len(pipes) >= 13
+        # 13 since mod audit section 34 removed the Yezdi chamber row, 14 since
+        # section 37 split the Arrow 250 row into three and removed the NS400R row
+        assert len(pipes) >= 14
         return [(p, b) for p in pipes for b in bikes if is_compatible(p, b)[0]]
 
     def test_every_pipe_makes_every_compatible_2t_faster(self, db):
@@ -344,8 +345,9 @@ class TestExpansionChambers:
             slower = []
             pairs = self._pipe_pairs(db)
             # 17 since mod audit section 34: no chamber is sold for the RZV500R,
-            # RX100, RX135 or Yezdi 250 Classic, so they have none
-            assert len(pairs) >= 17
+            # RX100, RX135 or Yezdi 250 Classic, so they have none; 16 since
+            # section 37 found none for the NS400R either
+            assert len(pairs) >= 16
             for pipe, bike in pairs:
                 base = _cfg(db, bike["id"])
                 d_et = _et(_apply(base, pipe)) - _et(base)
