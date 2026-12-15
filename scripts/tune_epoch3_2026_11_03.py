@@ -192,7 +192,7 @@ def _grid_job(job):
     TE.set_knobs(tag, theta_of(tag, *pt))
     try:
         res = [
-            sim_quarter(TE.cfg_for(r["i"]), r["rollout_m"])[:3]
+            sim_quarter(TE.cfg_for(r["i"]), r["rollout_m"], r["distance_m"])[:3]
             for r in ROWS_BY_TAG[tag]
         ]
     finally:

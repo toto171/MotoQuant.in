@@ -194,6 +194,8 @@ def _has_rollout() -> bool:
 
 #: Strip speed traps average over the last 66 ft before the finish line.
 TRAP_66FT_M = 66 * 0.3048
+#: The quarter mile in metres (exact).
+QUARTER_MILE_M = 402.336
 
 
 def _trap_66ft(r, distance_m: float):
@@ -209,10 +211,12 @@ def _trap_66ft(r, distance_m: float):
     return TRAP_66FT_M / (b[0] - a[0]) * 3.6
 
 
-def sim_quarter(cfg, rollout_m: float) -> tuple:
+def sim_quarter(cfg, rollout_m: float, distance_m: float = QUARTER_MILE_M) -> tuple:
     """(et_s, trap_kmh, t60_s, trap66_kmh) — all None on a DNF / exception.
     ``trap_kmh`` is the instantaneous finish speed (the published metric);
-    ``trap66_kmh`` the 66-ft-average strip trap (report-only sensitivity)."""
+    ``trap66_kmh`` the 66-ft-average strip trap (report-only sensitivity).
+    A row timed over a standing 400 m (``distance_m``) reads the same run's
+    400 m split (``SimResult.split_at``); it has no strip trap."""
     try:
         eng = CTX["make_engine"](cfg)
         if _has_rollout():
@@ -224,18 +228,32 @@ def sim_quarter(cfg, rollout_m: float) -> tuple:
     if not r.finished_quarter:
         return (None, None, None, None)
     t60 = getattr(r, "time_60ft", None)
+    t60 = float(t60) if t60 is not None and t60 > 0 else None
+    if distance_m != QUARTER_MILE_M:
+        hit = r.split_at(distance_m)
+        if hit is None:
+            return (None, None, None, None)
+        return (float(hit[0]), float(hit[1] * 3.6), t60, None)
     return (
         float(r.time_quarter),
         float(r.speed_quarter * 3.6),
-        float(t60) if t60 is not None and t60 > 0 else None,
-        _trap_66ft(r, 402.336),
+        t60,
+        _trap_66ft(r, QUARTER_MILE_M),
     )
 
 
 def _sim_pair(key):
-    i, ro = key
+    i, ro, dist = key
     cfg = TE.cfg_for(i)
-    return (key, sim_quarter(cfg, ro) if cfg is not None else (None,) * 4)
+    return (key, sim_quarter(cfg, ro, dist) if cfg is not None else (None,) * 4)
+
+
+def _distance_for(src: str) -> float:
+    """The row's standing-start distance (THIS checkout's
+    ``sweep_lib.distance_for_source``; a checkout older than 2026-12 times
+    every row over the quarter mile)."""
+    fn = getattr(RULES, "distance_for_source", None)
+    return QUARTER_MILE_M if fn is None else fn(src)
 
 
 def pool_map(fn, items, procs: int):
@@ -305,6 +323,7 @@ def bind_rows(policy: str, benchmarks, head_members: dict | None = None) -> list
                 "timing": timing,
                 "timing_basis": basis,
                 "rollout_m": RULES.TIMING_ROLLOUT_M[timing],
+                "distance_m": _distance_for(src),
             }
         )
     return rows
@@ -546,9 +565,13 @@ def measure(
         bench = head_bench if labels == "head" else CTX["benchmarks"]
         bound[name] = (bind_rows(policy, bench, head_members), timing)
     need = sorted(
-        {(r["i"], _rollout_for(r, tm)) for rows, tm in bound.values() for r in rows}
+        {
+            (r["i"], _rollout_for(r, tm), r["distance_m"])
+            for rows, tm in bound.values()
+            for r in rows
+        }
     )
-    for i, _ in need:
+    for i, *_ in need:
         TE.cfg_for(i)  # build configs before forking
     t0 = time.time()
     sims = dict(pool_map(_sim_pair, need, procs))
@@ -556,7 +579,7 @@ def measure(
     out["n_quarter_sims"] = len(need)
     for name, (rows, tm) in bound.items():
         for r in rows:
-            et, trap, t60, trap66 = sims[(r["i"], _rollout_for(r, tm))]
+            et, trap, t60, trap66 = sims[(r["i"], _rollout_for(r, tm), r["distance_m"])]
             r["rollout_used_m"] = _rollout_for(r, tm)
             r["sim_trap66"] = round(trap66, 2) if trap66 is not None else None
             r["sim_et"] = round(et, 4) if et is not None else None
@@ -697,7 +720,7 @@ def _grid_job(job):
     TE.set_knobs(tag, theta_of(tag, mu, lr))
     try:
         res = [
-            sim_quarter(TE.cfg_for(r["i"]), r["rollout_m"])[:3]
+            sim_quarter(TE.cfg_for(r["i"]), r["rollout_m"], r["distance_m"])[:3]
             for r in ROWS_BY_TAG[tag]
         ]
     finally:
@@ -897,7 +920,8 @@ def _ensure_point(tag, pt, theta, rows, grids) -> None:
     TE.set_knobs(tag, theta)
     try:
         grids[tag][pt] = [
-            sim_quarter(TE.cfg_for(r["i"]), r["rollout_m"])[:3] for r in rows
+            sim_quarter(TE.cfg_for(r["i"]), r["rollout_m"], r["distance_m"])[:3]
+            for r in rows
         ]
     finally:
         TE.set_knobs(tag, None)

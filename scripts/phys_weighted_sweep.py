@@ -23,7 +23,9 @@ Test conditions (2026-12): where a benchmark's source states how its test
 was run (venue altitude, the correction it applied to its own pass, the
 tester's weight: ``scripts/benchmark_conditions.json``), the bike is also
 simulated that way (``sim_et_conditions``) and the row is scored on that run.
-Rows whose source states nothing keep the generic day. A strip-timed row's
+Rows whose source states nothing keep the generic day. A row timed over a
+standing 400 m (``sweep_lib.distance_for_source``) is scored on the same
+runs' 400 m splits (``sim_et_400m``, ``sim_et_400m_first_motion``). A strip-timed row's
 finish speed is compared with the sim's average over the last 66 ft, which is
 what a strip's speed trap prints (``sweep_lib.trap_convention``).
 ``conditions_generic`` in the report scores every row the old way (generic
@@ -72,15 +74,20 @@ from scripts.benchmark_conditions import (
     row_key,
 )
 from scripts.sweep_lib import (
+    DISTANCE_400M,
+    SIM_ET_400M_KEY,
+    SIM_V400M_KEY,
+    TIMING_FIRST_MOTION,
+    TIMING_ROLLOUT_1FT,
     TRAP_STRIP_66FT,
     bind_benchmark_for_record,
     build_bench_map,
     rollout_m_for_source,
-    sim_et_for_convention,
+    sim_et_key,
     sim_trap_for_convention,
     source_quality_legacy,
     source_weight,  # noqa: F401  (canonical classifier; re-exported)
-    timing_convention,
+    timed_split,
     trap_66ft_kmh,
     trap_convention,
 )
@@ -265,12 +272,13 @@ def _conditions_runs(spec, src, cond):
         r = make_engine(cfg).run(
             use_adaptive_dt=False, max_time=26.0, rollout_m=rollout_m_for_source(src)
         )
-        if not r.finished_quarter:
+        split = timed_split(r, src)
+        if split is None:
             return None
-        trap = float(r.speed_quarter * 3.6)
+        et, trap = split
         if trap_convention(src) == TRAP_STRIP_66FT:
             trap = trap_66ft_kmh(r) or trap
-        return publish(float(r.time_quarter), trap, c)
+        return publish(et, trap, c)
 
     full = run(cond)
     if full is None:
@@ -309,6 +317,9 @@ def sweep_bike(i, spec):
         # the same run timed from first motion (rows timed that way)
         r0 = make_engine(cfg).run(use_adaptive_dt=False, max_time=26.0, rollout_m=0.0)
         fin0 = bool(r0.finished_quarter)
+        # the standing 400 m of the same two runs (rows timed over 400 m)
+        s400 = r.split_at(DISTANCE_400M) if fin else None
+        s400_0 = r0.split_at(DISTANCE_400M) if fin0 else None
         # the same bike under the conditions its benchmark's source states
         cond = conditions_run(spec) if fin else {}
         return {
@@ -333,6 +344,11 @@ def sweep_bike(i, spec):
             "sim_t60_first_motion": (
                 float(r0.time_60ft) if fin0 and r0.time_60ft > 0 else None
             ),
+            SIM_ET_400M_KEY[TIMING_ROLLOUT_1FT]: float(s400[0]) if s400 else None,
+            SIM_ET_400M_KEY[TIMING_FIRST_MOTION]: (
+                float(s400_0[0]) if s400_0 else None
+            ),
+            SIM_V400M_KEY: float(s400[1] * 3.6) if s400 else None,
         }
     except Exception as exc:
         return {
@@ -394,15 +410,18 @@ def trap_wstats(items):
 
 
 def scored_sim_et(rec, src, timing="row"):
-    """``(sim_et, fell_back)`` — the record's sim ET under the row's timing
-    convention (``timing="row"``) or always the default 1-ft run
-    (``timing="1ft"``). A first-motion row on a record without the
-    rollout-0 run falls back to ``sim_et`` with ``fell_back=True``."""
+    """``(sim_et, fell_back)`` — the record's sim time at the row's distance
+    under the row's timing convention (``timing="row"``) or always from the
+    1-ft rollout (``timing="1ft"``). A row whose run the record lacks (a
+    first-motion or 400 m row on an older sweep) falls back to ``sim_et``
+    with ``fell_back=True``."""
     if timing == "1ft":
-        return rec["sim_et"], False
-    et = sim_et_for_convention(rec, src)
+        key = sim_et_key(src, TIMING_ROLLOUT_1FT)
+    else:
+        key = sim_et_key(src)
+    et = rec.get(key) if key != "sim_et" else rec["sim_et"]
     if et is None:
-        return rec["sim_et"], timing_convention(src) != "rollout_1ft"
+        return rec["sim_et"], True
     return et, False
 
 

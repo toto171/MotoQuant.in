@@ -1,0 +1,1211 @@
+{
+ "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes (singles, adventure, mid twins). Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used.",
+ "method": {
+  "equipment": "Each page names its data logger: 'Acquisizione dati con CORRYS-DATRON DAS1A' (an optical speed-over-ground sensor) on tests to 2023, 'sistema satellitare Leane - Suchy Data System' (GPS) from 2024; wheel power on a 'Banco prova Dynojet's 150 Dynamometer'; weight on 'Bilancia Computer Scales Longacre 7263'.",
+  "not_stated": "No page states the rider, fuel load, venue, surface or weather of the runs, so no row carries test conditions.",
+  "timing": "Timed from standstill with an on-board logger, no start beam: scored from first motion (sweep_lib.timing_convention_meta basis 'onboard_logger'). Check on the 19 tests of catalog bikes (the 16 used and the 3 calibration tests): the sim is 0.02 s quick of them on average from first motion and 0.31 s quick with a 1-ft rollout (reports/insella_tests_2026_12.md).",
+  "distance": "0-400 m, not a quarter mile: scored on the sim's 400 m split (sweep_lib.distance_for_source).",
+  "speed": "No speed at 400 m is printed: rows carry trap 0.0 (not scored). 'vmax_kmh' is the top speed.",
+  "power_and_weight_not_used": "inSella's Dynojet reads 0.82-1.03 of the maker's claim (Sport Rider's 0.865 on average), so its wheel power is not on the dyno basis the conditions pipeline is calibrated to; its weights rarely say what was in the tank ('rilevati a secco' on the Ninja 400, 'in ordine di marcia' on the 2023 Tenere 700). Neither is a row condition.",
+  "dates": "'published' is the page's date, sometimes a republication (the Speed 400 2024 test is dated 19 August 2026; 'Redazione online' pages repost earlier tests). The row year is the 'Allestimento della prova' model year."
+ },
+ "rows": [
+  {
+   "url": "https://www.insella.it/prova/ktm-duke-390-2013-0",
+   "page_model": "KTM 390 Duke 2013",
+   "model_year_line": "KTM Duke 390 2013 (page: 390 Duke)",
+   "published": "23 Novembre 2013",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 172.6,
+     "t400_s": 14.4,
+     "t1000_s": 27.8,
+     "t0_100_s": 6.2,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 28.7,
+     "wheel_cv": 44.3,
+     "wheel_kw": 33.0,
+     "wheel_rpm": 9000,
+     "brake_100_m": 44.4,
+     "weight_kg": 144.5,
+     "declared_kg": 139
+    },
+    "second_read": {
+     "vmax_kmh": 172.6,
+     "t400_s": 14.4,
+     "t1000_s": 27.8,
+     "t0_100_s": 6.2,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 28.7,
+     "wheel_cv": 44.3,
+     "wheel_kw": 33.0,
+     "wheel_rpm": 9000,
+     "brake_100_m": 44.4,
+     "weight_kg": 144.5,
+     "declared_kg": 139
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "KTM",
+   "model": "Duke 390",
+   "year": 2013,
+   "reason": "Catalog Duke 390 (2013-2016), no measured test before.",
+   "row": {
+    "et": 14.4,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2013 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/ktm-390-adventure-2021",
+   "page_model": "KTM 390 Adventure 2021",
+   "model_year_line": "KTM 390 Adventure 2021",
+   "published": "14 Giugno 2021",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 173.7,
+     "t400_s": 13.97,
+     "t1000_s": 28.24,
+     "t0_100_s": 5.21,
+     "ripresa400_s": 15.73,
+     "ripresa1000_s": 30.31,
+     "wheel_cv": 38.66,
+     "wheel_kw": 28.83,
+     "wheel_rpm": 8900,
+     "brake_100_m": 41.9,
+     "weight_kg": 162.0,
+     "declared_kg": 158
+    },
+    "second_read": {
+     "vmax_kmh": 173.7,
+     "t400_s": 13.97,
+     "t1000_s": 28.24,
+     "t0_100_s": 5.21,
+     "ripresa400_s": 15.73,
+     "ripresa1000_s": 30.31,
+     "wheel_cv": 38.66,
+     "wheel_kw": 28.83,
+     "wheel_rpm": 8900,
+     "brake_100_m": 41.9,
+     "weight_kg": 162.0,
+     "declared_kg": 158
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "Text says only \"Con soli 162 kg (rilevati)\" and \"con i suoi 162 kg\"; no condition (a secco / in ordine di marcia / con il pieno) stated.",
+   "decision": "benchmark",
+   "manufacturer": "KTM",
+   "model": "390 Adventure",
+   "year": 2021,
+   "reason": "Catalog 390 Adventure (2020-2026), no test before.",
+   "row": {
+    "et": 13.97,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/royal-enfield-himalayan-450-2024",
+   "page_model": "Royal Enfield Himalayan 450 2024",
+   "model_year_line": "Royal Enfield Himalayan 450 2024",
+   "published": "03 Dicembre 2024",
+   "author": "Stefano Lissi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 156.5,
+     "t400_s": 14.6,
+     "t1000_s": 29.4,
+     "t0_100_s": 6.1,
+     "ripresa400_s": 15.0,
+     "ripresa1000_s": 29.6,
+     "wheel_cv": 37.6,
+     "wheel_kw": 3.8,
+     "wheel_rpm": 5883,
+     "brake_100_m": 42.9,
+     "weight_kg": 188.0,
+     "declared_kg": 181
+    },
+    "second_read": {
+     "vmax_kmh": 156.5,
+     "t400_s": 14.6,
+     "t1000_s": 29.4,
+     "t0_100_s": 6.1,
+     "ripresa400_s": 15.0,
+     "ripresa1000_s": 29.6,
+     "wheel_cv": 37.6,
+     "wheel_kw": 3.8,
+     "wheel_rpm": 5883,
+     "brake_100_m": 42.9,
+     "weight_kg": 188.0,
+     "declared_kg": 181
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Royal Enfield",
+   "model": "Himalayan 450",
+   "year": 2024,
+   "reason": "No test before. The printed kW (3,8) drops a digit; the time is unaffected.",
+   "row": {
+    "et": 14.6,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/triumph-speed-400-2024",
+   "page_model": "Triumph Speed 400 2024",
+   "model_year_line": "Triumph Speed 400 2024",
+   "published": "19 Agosto 2026",
+   "author": "Guido Sassi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 148.9,
+     "t400_s": 14.7,
+     "t1000_s": 29.6,
+     "t0_100_s": 6.0,
+     "ripresa400_s": 14.6,
+     "ripresa1000_s": 29.3,
+     "wheel_cv": 38.3,
+     "wheel_kw": 28.5,
+     "wheel_rpm": 7865,
+     "brake_100_m": 40.9,
+     "weight_kg": 164.0,
+     "declared_kg": 170
+    },
+    "second_read": {
+     "vmax_kmh": 148.9,
+     "t400_s": 14.7,
+     "t1000_s": 29.6,
+     "t0_100_s": 6.0,
+     "ripresa400_s": 14.6,
+     "ripresa1000_s": 29.3,
+     "wheel_cv": 38.3,
+     "wheel_kw": 28.5,
+     "wheel_rpm": 7865,
+     "brake_100_m": 40.9,
+     "weight_kg": 164.0,
+     "declared_kg": 170
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Triumph",
+   "model": "Speed 400",
+   "year": 2024,
+   "reason": "The bound row was DERIVED from 0-100 (weight 0.1). Page dated 19 August 2026, a republication; the model-year line says 2024.",
+   "row": {
+    "et": 14.7,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/royal-enfield-guerrilla-2025",
+   "page_model": "Royal Enfield Guerrilla 450, 2025 (title \"Prova Royal Enfield Guerrilla 2025\")",
+   "model_year_line": "Royal Enfield Guerrilla 2025",
+   "published": "04 Maggio 2026",
+   "author": "Massimo Miliani",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 165.2,
+     "t400_s": 14.5,
+     "t1000_s": 28.6,
+     "t0_100_s": 5.8,
+     "ripresa400_s": 15.2,
+     "ripresa1000_s": 29.2,
+     "wheel_cv": 38.1,
+     "wheel_kw": 28.4,
+     "wheel_rpm": 8093,
+     "brake_100_m": 40.6,
+     "weight_kg": 178.0,
+     "declared_kg": 184
+    },
+    "second_read": {
+     "vmax_kmh": 165.2,
+     "t400_s": 14.5,
+     "t1000_s": 28.6,
+     "t0_100_s": 5.8,
+     "ripresa400_s": 15.2,
+     "ripresa1000_s": 29.2,
+     "wheel_cv": 38.1,
+     "wheel_kw": 28.4,
+     "wheel_rpm": 8093,
+     "brake_100_m": 40.6,
+     "weight_kg": 178.0,
+     "declared_kg": 184
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Royal Enfield",
+   "model": "Guerrilla 450",
+   "year": 2025,
+   "reason": "No test before.",
+   "row": {
+    "et": 14.5,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/royal-enfield-hntr-350-2025",
+   "page_model": "Royal Enfield HNTR 350 2025",
+   "model_year_line": "Royal Enfield HNTR 350 2025",
+   "published": "12 Gennaio 2026",
+   "author": "Stefano Lissi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 118.3,
+     "t400_s": 18.6,
+     "t1000_s": 37.8,
+     "t0_100_s": 14.5,
+     "ripresa400_s": 17.9,
+     "ripresa1000_s": 37.3,
+     "wheel_cv": 16.5,
+     "wheel_kw": 12.3,
+     "wheel_rpm": 5955,
+     "brake_100_m": 41.3,
+     "weight_kg": 171.0,
+     "declared_kg": 181
+    },
+    "second_read": {
+     "vmax_kmh": 118.3,
+     "t400_s": 18.6,
+     "t1000_s": 37.8,
+     "t0_100_s": 14.5,
+     "ripresa400_s": 17.9,
+     "ripresa1000_s": 37.3,
+     "wheel_cv": 16.5,
+     "wheel_kw": 12.3,
+     "wheel_rpm": 5955,
+     "brake_100_m": 41.3,
+     "weight_kg": 171.0,
+     "declared_kg": 181
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Royal Enfield",
+   "model": "Hunter 350",
+   "year": 2025,
+   "reason": "The page names the bike HNTR 350 (the 2025 Hunter 350, same 349 cc engine). No test before.",
+   "row": {
+    "et": 18.6,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the HNTR 350 (Hunter 350), Leane-Suchy GPS (Italy, 2025 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/royal-enfield-himalayan",
+   "page_model": "Royal Enfield Himalayan (411), review published November 2018",
+   "model_year_line": null,
+   "published": "15 Novembre 2018",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 131.2,
+     "t400_s": 18.1,
+     "t1000_s": 35.8,
+     "t0_100_s": 11.8,
+     "ripresa400_s": 17.7,
+     "ripresa1000_s": 37.7,
+     "wheel_cv": 23.1,
+     "wheel_kw": 17.2,
+     "wheel_rpm": 6146,
+     "brake_100_m": 43.1,
+     "weight_kg": 188.5,
+     "declared_kg": 185
+    },
+    "second_read": {
+     "vmax_kmh": 131.2,
+     "t400_s": 18.1,
+     "t1000_s": 35.8,
+     "t0_100_s": 11.8,
+     "ripresa400_s": 17.7,
+     "ripresa1000_s": 37.7,
+     "wheel_cv": 23.1,
+     "wheel_kw": 17.2,
+     "wheel_rpm": 6146,
+     "brake_100_m": 43.1,
+     "weight_kg": 188.5,
+     "declared_kg": 185
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Royal Enfield",
+   "model": "Himalayan 411",
+   "year": 2018,
+   "reason": "No model-year line; published 15 November 2018, so the row year is 2018 (inside the catalog band 2016-2023). No test before.",
+   "row": {
+    "et": 18.1,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/honda-transalp-xl-750-2023",
+   "page_model": "Honda Transalp XL 750 2023",
+   "model_year_line": "Honda Transalp XL 750 2023",
+   "published": "01 Settembre 2024",
+   "author": "Redazione online",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 195.6,
+     "t400_s": 11.9,
+     "t1000_s": 23.3,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 14.3,
+     "ripresa1000_s": 27.4,
+     "wheel_cv": 75.4,
+     "wheel_kw": 56.2,
+     "wheel_rpm": 8100,
+     "brake_100_m": 40.7,
+     "weight_kg": 204.0,
+     "declared_kg": 208
+    },
+    "second_read": {
+     "vmax_kmh": 195.6,
+     "t400_s": 11.9,
+     "t1000_s": 23.3,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 14.3,
+     "ripresa1000_s": 27.4,
+     "wheel_cv": 75.4,
+     "wheel_kw": 56.2,
+     "wheel_rpm": 8100,
+     "brake_100_m": 40.7,
+     "weight_kg": 204.0,
+     "declared_kg": 208
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Honda",
+   "model": "XL750 Transalp",
+   "year": 2023,
+   "reason": "No test before. 'Redazione online' 2024 page reposting the test of the 2023 bike.",
+   "row": {
+    "et": 11.9,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/triumph-tiger-rally-pro",
+   "page_model": "Triumph Tiger 900 Rally Pro 2020",
+   "model_year_line": "Triumph Tiger 900 Rally Pro 2020",
+   "published": "26 Maggio 2021",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 194.8,
+     "t400_s": 12.1,
+     "t1000_s": 23.5,
+     "t0_100_s": 3.6,
+     "ripresa400_s": 13.0,
+     "ripresa1000_s": 24.9,
+     "wheel_cv": 87.0,
+     "wheel_kw": 64.8,
+     "wheel_rpm": 8257,
+     "brake_100_m": 35.8,
+     "weight_kg": null,
+     "declared_kg": 201
+    },
+    "second_read": {
+     "vmax_kmh": 194.8,
+     "t400_s": 12.1,
+     "t1000_s": 23.5,
+     "t0_100_s": 3.6,
+     "ripresa400_s": 13.0,
+     "ripresa1000_s": 24.9,
+     "wheel_cv": 87,
+     "wheel_kw": 64.8,
+     "wheel_rpm": 8257,
+     "brake_100_m": 35.8,
+     "weight_kg": 201.0,
+     "declared_kg": 201
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Triumph",
+   "model": "Tiger 900 Rally",
+   "year": 2020,
+   "reason": "Rally Pro is the Rally's equipment trim (same engine and chassis). The bike was held: its only row was DERIVED and failed the benchmark review.",
+   "row": {
+    "et": 12.1,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the Tiger 900 Rally Pro, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/moto-guzzi-v85-tt-2019",
+   "page_model": "Moto Guzzi V85 TT 2019",
+   "model_year_line": "Moto Guzzi V85 TT 2019",
+   "published": "20 Marzo 2020",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 193.7,
+     "t400_s": 13.9,
+     "t1000_s": 26.9,
+     "t0_100_s": 5.4,
+     "ripresa400_s": 15.1,
+     "ripresa1000_s": 28.6,
+     "wheel_cv": 68.1,
+     "wheel_kw": 50.7,
+     "wheel_rpm": 7750,
+     "brake_100_m": 37.1,
+     "weight_kg": 224.0,
+     "declared_kg": 229
+    },
+    "second_read": {
+     "vmax_kmh": 193.7,
+     "t400_s": 13.9,
+     "t1000_s": 26.9,
+     "t0_100_s": 5.4,
+     "ripresa400_s": 15.1,
+     "ripresa1000_s": 28.6,
+     "wheel_cv": 68.1,
+     "wheel_kw": 50.7,
+     "wheel_rpm": 7750,
+     "brake_100_m": 37.1,
+     "weight_kg": 224.0,
+     "declared_kg": 229
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "\"Il peso a secco dichiarato corrisponde a 208 kg\" (declared dry weight; nothing on how the 224 kg was measured)",
+   "decision": "benchmark",
+   "manufacturer": "Moto Guzzi",
+   "model": "V85 TT",
+   "year": 2019,
+   "reason": "No test before. The sim is 1.0 s quick of it over 400 m and 2.0 s over 1000 m with wheel power at a normal 0.84 of claim: a catalog lead (gearing or curve), not a reason to drop a measurement.",
+   "row": {
+    "et": 13.9,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/suzuki-v-strom-800-de-2023",
+   "page_model": "Suzuki V-Strom 800 DE 2023",
+   "model_year_line": "Suzuki V-Strom 800 DE 2023",
+   "published": "26 Agosto 2024",
+   "author": "Redazione online",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 188.9,
+     "t400_s": 12.2,
+     "t1000_s": 23.9,
+     "t0_100_s": 3.9,
+     "ripresa400_s": 12.0,
+     "ripresa1000_s": 23.8,
+     "wheel_cv": 77.6,
+     "wheel_kw": 57.9,
+     "wheel_rpm": 8500,
+     "brake_100_m": 39.9,
+     "weight_kg": 215.5,
+     "declared_kg": 230
+    },
+    "second_read": {
+     "vmax_kmh": 188.9,
+     "t400_s": 12.2,
+     "t1000_s": 23.9,
+     "t0_100_s": 3.9,
+     "ripresa400_s": 12.0,
+     "ripresa1000_s": 23.8,
+     "wheel_cv": 77.6,
+     "wheel_kw": 57.9,
+     "wheel_rpm": 8500,
+     "brake_100_m": 39.9,
+     "weight_kg": 215.5,
+     "declared_kg": 230
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "In sintesi: \"Peso in ordine di marcia di 230 kg\" (refers to the declared 230 kg, not the measured 215,5)",
+   "decision": "second_test",
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 800DE",
+   "year": 2023,
+   "reason": "Second test: the bound row is FastestLaps' (aggregator weight 0.5), so this is the test the bike is scored on.",
+   "row": {
+    "et": 12.2,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/ducati-multistrada-v2-s-2022",
+   "page_model": "Ducati Multistrada V2 S 2022 (page title says \"Multistrada V2S Traveller\")",
+   "model_year_line": "Ducati Multistrada V2 S 2022",
+   "published": "13 Settembre 2023",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 214.8,
+     "t400_s": 11.4,
+     "t1000_s": 22.1,
+     "t0_100_s": 3.4,
+     "ripresa400_s": 12.8,
+     "ripresa1000_s": 23.7,
+     "wheel_cv": 95.3,
+     "wheel_kw": 71.1,
+     "wheel_rpm": 7800,
+     "brake_100_m": 38.9,
+     "weight_kg": 222.5,
+     "declared_kg": 225
+    },
+    "second_read": {
+     "vmax_kmh": 214.8,
+     "t400_s": 11.4,
+     "t1000_s": 22.1,
+     "t0_100_s": 3.4,
+     "ripresa400_s": 12.8,
+     "ripresa1000_s": 23.7,
+     "wheel_cv": 95.3,
+     "wheel_kw": 71.1,
+     "wheel_rpm": 7800,
+     "brake_100_m": 38.9,
+     "weight_kg": 222.5,
+     "declared_kg": 225
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "excluded",
+   "manufacturer": "Ducati",
+   "model": "Multistrada V2 S",
+   "year": 2022,
+   "reason": "The page title says 'V2S Traveller': the touring pack (panniers) may have been fitted; the catalog bike is the plain V2 S."
+  },
+  {
+   "url": "https://www.insella.it/prova/kawasaki-ninja-400-2018/rilevamenti",
+   "page_model": "Kawasaki Ninja 400 2018",
+   "model_year_line": "Kawasaki Ninja 400 2018",
+   "published": "18 Agosto 2019",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 182.9,
+     "t400_s": 13.7,
+     "t1000_s": 26.6,
+     "t0_100_s": 5.0,
+     "ripresa400_s": 14.2,
+     "ripresa1000_s": 27.3,
+     "wheel_cv": 46.2,
+     "wheel_kw": 34.4,
+     "wheel_rpm": 9500,
+     "brake_100_m": 41.6,
+     "weight_kg": 158.0,
+     "declared_kg": 168
+    },
+    "second_read": {
+     "vmax_kmh": 182.9,
+     "t400_s": 13.7,
+     "t1000_s": 26.6,
+     "t0_100_s": 5.0,
+     "ripresa400_s": 14.2,
+     "ripresa1000_s": 27.3,
+     "wheel_cv": 46.2,
+     "wheel_kw": 34.4,
+     "wheel_rpm": 9500,
+     "brake_100_m": 41.6,
+     "weight_kg": 158.0,
+     "declared_kg": 168
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "In sintesi: \"Il peso è di soli 158 kg rilevati a secco.\"",
+   "decision": "second_test",
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 400",
+   "year": 2018,
+   "reason": "Second test: the bound row is MotoStatz's (aggregator weight 0.5).",
+   "row": {
+    "et": 13.7,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/honda-cb-f-cb-500-f-2022",
+   "page_model": "Honda CB 500 F 2022 (title \"Honda CB F CB 500 F 2022\")",
+   "model_year_line": "Honda CB F CB 500 F 2022",
+   "published": "30 Maggio 2022",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 167.2,
+     "t400_s": 13.8,
+     "t1000_s": 27.2,
+     "t0_100_s": 5.1,
+     "ripresa400_s": 14.6,
+     "ripresa1000_s": 28.3,
+     "wheel_cv": 41.9,
+     "wheel_kw": 31.2,
+     "wheel_rpm": 8700,
+     "brake_100_m": 39.4,
+     "weight_kg": 177.0,
+     "declared_kg": 189
+    },
+    "second_read": {
+     "vmax_kmh": 167.2,
+     "t400_s": 13.8,
+     "t1000_s": 27.2,
+     "t0_100_s": 5.1,
+     "ripresa400_s": 14.6,
+     "ripresa1000_s": 28.3,
+     "wheel_cv": 41.9,
+     "wheel_kw": 31.2,
+     "wheel_rpm": 8700,
+     "brake_100_m": 39.4,
+     "weight_kg": 177.0,
+     "declared_kg": 189
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Honda",
+   "model": "CB500F",
+   "year": 2022,
+   "reason": "Second test next to MotoStatz's 2021 GPS test (weight 1.0): the bike is scored on both.",
+   "row": {
+    "et": 13.8,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/aprilia-tuareg-660-2022",
+   "page_model": "Aprilia Tuareg 660 2022",
+   "model_year_line": "Aprilia Tuareg 660 2022",
+   "published": "12 Dicembre 2022",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 194.6,
+     "t400_s": 12.3,
+     "t1000_s": 24.1,
+     "t0_100_s": 3.8,
+     "ripresa400_s": 13.1,
+     "ripresa1000_s": 25.2,
+     "wheel_cv": 70.3,
+     "wheel_kw": 52.4,
+     "wheel_rpm": 9600,
+     "brake_100_m": 40.5,
+     "weight_kg": null,
+     "declared_kg": 204
+    },
+    "second_read": {
+     "vmax_kmh": 194.6,
+     "t400_s": 12.3,
+     "t1000_s": 24.1,
+     "t0_100_s": 3.8,
+     "ripresa400_s": 13.1,
+     "ripresa1000_s": 25.2,
+     "wheel_cv": 70.3,
+     "wheel_kw": 52.4,
+     "wheel_rpm": 9600,
+     "brake_100_m": 40.5,
+     "weight_kg": 204.0,
+     "declared_kg": 204
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Aprilia",
+   "model": "Tuareg 660",
+   "year": 2022,
+   "reason": "No test before.",
+   "row": {
+    "et": 12.3,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/aprilia-tuareg-660-2023",
+   "page_model": "Aprilia Tuareg 660 2023",
+   "model_year_line": "Aprilia Tuareg 660 2023",
+   "published": "30 Agosto 2024",
+   "author": "Redazione online",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 194.6,
+     "t400_s": 12.3,
+     "t1000_s": 24.1,
+     "t0_100_s": 3.8,
+     "ripresa400_s": 13.1,
+     "ripresa1000_s": 25.2,
+     "wheel_cv": 70.3,
+     "wheel_kw": 52.4,
+     "wheel_rpm": 9600,
+     "brake_100_m": 40.5,
+     "weight_kg": 193.5,
+     "declared_kg": 204
+    },
+    "second_read": {
+     "vmax_kmh": 194.6,
+     "t400_s": 12.3,
+     "t1000_s": 24.1,
+     "t0_100_s": 3.8,
+     "ripresa400_s": 13.1,
+     "ripresa1000_s": 25.2,
+     "wheel_cv": 70.3,
+     "wheel_kw": 52.4,
+     "wheel_rpm": 9600,
+     "brake_100_m": 40.5,
+     "weight_kg": 193.5,
+     "declared_kg": 204
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "same_pass",
+   "manufacturer": "Aprilia",
+   "model": "Tuareg 660",
+   "year": 2023,
+   "reason": "The Rilevamenti table is identical in every field to the 2022 page: the same measurements reprinted, so it is not a second test."
+  },
+  {
+   "url": "https://www.insella.it/prova/yamaha-tenere-700-2022",
+   "page_model": "Yamaha Ténéré 700 2022",
+   "model_year_line": "Yamaha Ténéré 700 2022",
+   "published": "24 Giugno 2022",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 187.4,
+     "t400_s": 12.5,
+     "t1000_s": 24.6,
+     "t0_100_s": 4.1,
+     "ripresa400_s": 13.1,
+     "ripresa1000_s": 25.3,
+     "wheel_cv": 67.0,
+     "wheel_kw": 49.9,
+     "wheel_rpm": 8800,
+     "brake_100_m": 41.6,
+     "weight_kg": 204.0,
+     "declared_kg": 204
+    },
+    "second_read": {
+     "vmax_kmh": 187.4,
+     "t400_s": 12.5,
+     "t1000_s": 24.6,
+     "t0_100_s": 4.1,
+     "ripresa400_s": 13.1,
+     "ripresa1000_s": 25.3,
+     "wheel_cv": 67.0,
+     "wheel_kw": 49.9,
+     "wheel_rpm": 8800,
+     "brake_100_m": 41.6,
+     "weight_kg": 204.0,
+     "declared_kg": 204
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Yamaha",
+   "model": "Tenere 700",
+   "year": 2022,
+   "reason": "No test before. The Tenere 700 World Raid (220 kg against 205 kg) is kept off these rows (sweep_lib.NOT_SAME_MACHINE).",
+   "row": {
+    "et": 12.5,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/yamaha-tenere-700-2023",
+   "page_model": "Yamaha Ténéré 700 2023",
+   "model_year_line": "Yamaha Ténéré 700 2023",
+   "published": "08 Febbraio 2024",
+   "author": "Redazione online",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 181.9,
+     "t400_s": 12.6,
+     "t1000_s": 24.8,
+     "t0_100_s": 4.0,
+     "ripresa400_s": 13.3,
+     "ripresa1000_s": 25.8,
+     "wheel_cv": 65.2,
+     "wheel_kw": 48.6,
+     "wheel_rpm": 8700,
+     "brake_100_m": 40.5,
+     "weight_kg": 196.5,
+     "declared_kg": 205
+    },
+    "second_read": {
+     "vmax_kmh": 181.9,
+     "t400_s": 12.6,
+     "t1000_s": 24.8,
+     "t0_100_s": 4.0,
+     "ripresa400_s": 13.3,
+     "ripresa1000_s": 25.8,
+     "wheel_cv": 65.2,
+     "wheel_kw": 48.6,
+     "wheel_rpm": 8700,
+     "brake_100_m": 40.5,
+     "weight_kg": 196.5,
+     "declared_kg": 205
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "In sintesi: \"peso di 196,5 kg in ordine di marcia\"; Come va: \"peso in ordine di marcia di soli 196 kg\"",
+   "decision": "benchmark",
+   "manufacturer": "Yamaha",
+   "model": "Tenere 700",
+   "year": 2023,
+   "reason": "A separate test of the 2023 bike: top speed, wheel power and weight differ from the 2022 test's.",
+   "row": {
+    "et": 12.6,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/kawasaki-versys-650-grand-tourer-2016",
+   "page_model": "Kawasaki Versys 650 Grand Tourer 2016 (text also calls it \"Versys my15\")",
+   "model_year_line": "Kawasaki Versys 650 Grand Tourer 2016",
+   "published": "03 Gennaio 2016",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 180.9,
+     "t400_s": 13.4,
+     "t1000_s": 26.1,
+     "t0_100_s": 4.7,
+     "ripresa400_s": 14.6,
+     "ripresa1000_s": 28.0,
+     "wheel_cv": 64.1,
+     "wheel_kw": 47.8,
+     "wheel_rpm": 8800,
+     "brake_100_m": 42.1,
+     "weight_kg": 204.0,
+     "declared_kg": 216
+    },
+    "second_read": {
+     "vmax_kmh": 180.9,
+     "t400_s": 13.4,
+     "t1000_s": 26.1,
+     "t0_100_s": 4.7,
+     "ripresa400_s": 14.6,
+     "ripresa1000_s": 28.0,
+     "wheel_cv": 64.1,
+     "wheel_kw": 47.8,
+     "wheel_rpm": 8800,
+     "brake_100_m": 42.1,
+     "weight_kg": 204.0,
+     "declared_kg": 216
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "excluded",
+   "manufacturer": "Kawasaki",
+   "model": "Versys 650",
+   "year": 2016,
+   "reason": "The Grand Tourer carries panniers and a top box; the catalog bike is the plain Versys 650."
+  },
+  {
+   "url": "https://www.insella.it/prova/yamaha-mt-07-2021/rilevamenti",
+   "page_model": "Yamaha MT-07 2021",
+   "model_year_line": "Yamaha MT-07 2021",
+   "published": "27 Dicembre 2021",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 198.9,
+     "t400_s": 12.3,
+     "t1000_s": 23.9,
+     "t0_100_s": 4.0,
+     "ripresa400_s": 13.0,
+     "ripresa1000_s": 24.9,
+     "wheel_cv": 69.2,
+     "wheel_kw": 51.6,
+     "wheel_rpm": 8600,
+     "brake_100_m": 39.0,
+     "weight_kg": 184.0,
+     "declared_kg": null
+    },
+    "second_read": {
+     "vmax_kmh": 198.9,
+     "t400_s": 12.3,
+     "t1000_s": 23.9,
+     "t0_100_s": 4.0,
+     "ripresa400_s": 13.0,
+     "ripresa1000_s": 24.9,
+     "wheel_cv": 69.2,
+     "wheel_kw": 51.6,
+     "wheel_rpm": 8600,
+     "brake_100_m": 39.0,
+     "weight_kg": 184.0,
+     "declared_kg": 184
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "calibration",
+   "manufacturer": "Yamaha",
+   "model": "MT-07",
+   "year": 2021,
+   "reason": "A class with a floor already (mid twins 500-700 has Sport Rider rows); kept for the timing-convention check, not bound in this batch."
+  },
+  {
+   "url": "https://www.insella.it/prova/kawasaki-z650-2017-0",
+   "page_model": "Kawasaki Z650 2017",
+   "model_year_line": "Kawasaki Z650 2017",
+   "published": "12 Agosto 2017",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 182.3,
+     "t400_s": 13.3,
+     "t1000_s": 26.2,
+     "t0_100_s": 4.7,
+     "ripresa400_s": 13.7,
+     "ripresa1000_s": 26.4,
+     "wheel_cv": 62.1,
+     "wheel_kw": 46.3,
+     "wheel_rpm": 8000,
+     "brake_100_m": 41.4,
+     "weight_kg": 176.5,
+     "declared_kg": 187
+    },
+    "second_read": {
+     "vmax_kmh": 182.3,
+     "t400_s": 13.3,
+     "t1000_s": 26.2,
+     "t0_100_s": 4.7,
+     "ripresa400_s": 13.7,
+     "ripresa1000_s": 26.4,
+     "wheel_cv": 62.1,
+     "wheel_kw": 46.3,
+     "wheel_rpm": 8000,
+     "brake_100_m": 41.4,
+     "weight_kg": 176.5,
+     "declared_kg": 187
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "excluded",
+   "manufacturer": "Kawasaki",
+   "model": "Z650",
+   "year": 2017,
+   "reason": "The catalog carries no Z650 (its Z650RS is the retro sibling), so there is no bike to score."
+  },
+  {
+   "url": "https://www.insella.it/prova/kawasaki-z650-2023-0",
+   "page_model": "Kawasaki Z650 2023",
+   "model_year_line": "Kawasaki Z650 2023",
+   "published": "05 Settembre 2024",
+   "author": "Redazione online",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 187.9,
+     "t400_s": 12.2,
+     "t1000_s": 24.2,
+     "t0_100_s": 3.7,
+     "ripresa400_s": 13.0,
+     "ripresa1000_s": 25.0,
+     "wheel_cv": 60.4,
+     "wheel_kw": 45.6,
+     "wheel_rpm": 8300,
+     "brake_100_m": 41.1,
+     "weight_kg": 178.0,
+     "declared_kg": 188
+    },
+    "second_read": {
+     "vmax_kmh": 187.9,
+     "t400_s": 12.2,
+     "t1000_s": 24.2,
+     "t0_100_s": 3.7,
+     "ripresa400_s": 13.0,
+     "ripresa1000_s": 25.0,
+     "wheel_cv": 60.4,
+     "wheel_kw": 45.6,
+     "wheel_rpm": 8300,
+     "brake_100_m": 41.1,
+     "weight_kg": 178.0,
+     "declared_kg": 188
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "excluded",
+   "manufacturer": "Kawasaki",
+   "model": "Z650",
+   "year": 2023,
+   "reason": "The catalog carries no Z650 (its Z650RS is the retro sibling), so there is no bike to score. CV and kW printed disagree (60,4 CV against 45,6 kW)."
+  },
+  {
+   "url": "https://www.insella.it/prova/kawasaki-z900rs-se-2023",
+   "page_model": "Kawasaki Z900RS SE 2023",
+   "model_year_line": "Kawasaki Z900RS SE 2023",
+   "published": "24 Luglio 2024",
+   "author": "Redazione online",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 210.8,
+     "t400_s": 11.8,
+     "t1000_s": 22.8,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 13.6,
+     "ripresa1000_s": 25.3,
+     "wheel_cv": 93.2,
+     "wheel_kw": 69.5,
+     "wheel_rpm": 7252,
+     "brake_100_m": 39.1,
+     "weight_kg": 203.0,
+     "declared_kg": 215
+    },
+    "second_read": {
+     "vmax_kmh": 210.8,
+     "t400_s": 11.8,
+     "t1000_s": 22.8,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 13.6,
+     "ripresa1000_s": 25.3,
+     "wheel_cv": 93.2,
+     "wheel_kw": 69.5,
+     "wheel_rpm": 7252,
+     "brake_100_m": 39.1,
+     "weight_kg": 203.0,
+     "declared_kg": 215
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "calibration",
+   "manufacturer": "Kawasaki",
+   "model": "Z900RS",
+   "year": 2023,
+   "reason": "Timing-convention check only, not bound in this batch; the SE is a trim of the Z900RS (catalog Z900RS 2018-2026)."
+  },
+  {
+   "url": "https://www.insella.it/prova/yamaha-tracer-7-2023",
+   "page_model": "Yamaha Tracer 7 2023 (fetch summary described the bike as Tracer 7 GT; allestimento says Tracer 7)",
+   "model_year_line": "Yamaha Tracer 7 2023",
+   "published": "28 Gennaio 2025",
+   "author": "Luca Frigerio",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 200.3,
+     "t400_s": 12.4,
+     "t1000_s": 23.9,
+     "t0_100_s": 3.9,
+     "ripresa400_s": 13.4,
+     "ripresa1000_s": 25.4,
+     "wheel_cv": 70.6,
+     "wheel_kw": 52.6,
+     "wheel_rpm": 8900,
+     "brake_100_m": 40.8,
+     "weight_kg": 191.0,
+     "declared_kg": 203
+    },
+    "second_read": {
+     "vmax_kmh": 200.3,
+     "t400_s": 12.4,
+     "t1000_s": 23.9,
+     "t0_100_s": 3.9,
+     "ripresa400_s": 13.4,
+     "ripresa1000_s": 25.4,
+     "wheel_cv": 70.6,
+     "wheel_kw": 52.6,
+     "wheel_rpm": 8900,
+     "brake_100_m": 40.8,
+     "weight_kg": 191.0,
+     "declared_kg": 203
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "calibration",
+   "manufacturer": "Yamaha",
+   "model": "Tracer 7",
+   "year": 2023,
+   "reason": "Timing-convention check only; the second reader's summary called it a Tracer 7 GT, so the variant is uncertain."
+  }
+ ],
+ "left_out_unread": {
+  "about": "inSella tests seen while searching and left out before a full double read, with the reason.",
+  "rows": [
+   {
+    "bike": "Triumph Tiger Sport 660",
+    "reason": "No model-year line, and the table's 92 CV at the wheel is impossible for an 81 PS bike: the table is not this bike's."
+   },
+   {
+    "bike": "Husqvarna Svartpilen 401 (2018)",
+    "reason": "A 2018 test; the catalog entry covers 2020-2024."
+   },
+   {
+    "bike": "Honda NC750X (2014, 2016), Kawasaki Versys 1000 (2012, 2015), Honda Africa Twin CRF1000L (2016)",
+    "reason": "Model years before the catalog entries' bands; the catalog does not carry the CRF1000L."
+   },
+   {
+    "bike": "Triumph Scrambler 400 XC (2025), Honda Africa Twin 1100 Adventure Sports DCT, KTM 890 Adventure, BMW R 1250 GS Adventure",
+    "reason": "A variant of the catalog bike (the catalog carries the Scrambler 400 X, the 890 Adventure R, the R 1250 GS), not the same machine."
+   }
+  ]
+ }
+}

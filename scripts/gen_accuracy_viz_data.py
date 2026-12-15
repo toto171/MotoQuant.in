@@ -61,9 +61,9 @@ from scripts.phys_weighted_sweep import (  # noqa: E402
 from scripts.sweep_lib import (  # noqa: E402
     bind_benchmark_for_record,
     sim_et_for_convention,
+    sim_et_key,
     source_quality,
     source_quality_legacy,
-    timing_convention,
 )
 
 # Human labels for the cluster keys the sweep emits (cluster_for() returns
@@ -138,10 +138,12 @@ def scored_sim_et(rec, src):
     row is scored on the record's ``sim_et_first_motion`` run when the sweep
     stored one. A sweep that only ran the default 1-ft rollout has no such
     run; the row then falls back to ``sim_et`` with ``fell_back=True`` and
-    :func:`main` reports how many rows did (the output schema is unchanged)."""
+    :func:`main` reports how many rows did (the output schema is unchanged).
+    A row timed over a standing 400 m is scored on the run's 400 m split
+    (``sweep_lib.distance_for_source``) and falls back the same way."""
     et = sim_et_for_convention(rec, src)
     if et is None:
-        return rec["sim_et"], timing_convention(src) != "rollout_1ft"
+        return rec["sim_et"], sim_et_key(src) != "sim_et"
     return et, False
 
 

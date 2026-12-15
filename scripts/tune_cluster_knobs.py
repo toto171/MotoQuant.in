@@ -16,8 +16,9 @@ row is simmed under its benchmark's timing convention
 (``sweep_lib.rollout_m_for_source``: 1-ft rollout, or 0.0 for rows timed
 from first motion) and, under the headline rules, under the test conditions
 its source states (``scripts/benchmark_conditions.json``), with a strip-timed
-row's finish speed taken as the 66 ft trap average: the objective a knob is
-tuned on is the published sweep's.
+row's finish speed taken as the 66 ft trap average and a row timed over a
+standing 400 m read at 400 m (``sweep_lib.timed_split``): the objective a
+knob is tuned on is the published sweep's.
 
 For the joint ET + trap retune with cross-validation see
 scripts/tune_epoch_2026_10_24.py; this script stays the quick per-cluster
@@ -63,6 +64,7 @@ from scripts.sweep_lib import (  # noqa: E402
     TRAP_STRIP_66FT,
     bind_benchmark_for_record,
     rollout_m_for_source,
+    timed_split,
     trap_66ft_kmh,
     trap_convention,
 )
@@ -161,10 +163,12 @@ def _sim_one(args):
     """``(i, (et, trap) | None)``. ``args`` is ``(i, rollout_m, overrides)``
     plus, optionally, the benchmark row whose stated conditions the run
     takes (``benchmark_conditions.row_key``; None = the generic day) and
-    whether the finish speed is a strip's 66 ft trap average."""
+    whether the finish speed is a strip's 66 ft trap average, and the row's
+    source label (its distance; None = the quarter mile)."""
     i, rollout_m, overrides_by_tag = args[:3]
     cond_key = args[3] if len(args) > 3 else None
     strip_trap = args[4] if len(args) > 4 else False
+    src = args[5] if len(args) > 5 else None
     _apply_overrides(overrides_by_tag)
     spec = ALL_KNOWN_BIKES[i]
     try:
@@ -174,10 +178,10 @@ def _sim_one(args):
             cfg = apply_to_config(cfg, cond)
         kw = {} if rollout_m is None else {"rollout_m": rollout_m}
         r = make_engine(cfg).run(use_adaptive_dt=False, max_time=26.0, **kw)
-        if not r.finished_quarter:
+        split = timed_split(r, src or "")
+        if split is None or not r.finished_quarter:
             return (i, None)
-        et = float(r.time_quarter)
-        trap = float(r.speed_quarter * 3.6)
+        et, trap = split
         if strip_trap:
             trap = trap_66ft_kmh(r) or trap
         if cond is not None:
@@ -202,6 +206,7 @@ def sim_batch(indices, overrides_by_tag=None, procs=4, rollouts=None, matches=No
             overrides_by_tag,
             by_i.get(i, {}).get("conditions_row"),
             by_i.get(i, {}).get("strip_trap", False),
+            by_i.get(i, {}).get("source"),
         )
         for i in indices
     ]
