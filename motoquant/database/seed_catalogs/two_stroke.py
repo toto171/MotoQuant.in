@@ -996,128 +996,85 @@ def seed_two_stroke(db) -> int:
 
     parts.extend(
         [
-            {
-                "category": "fuel_system",
-                "brand": "Keihin",
-                "model_name": "Keihin PWK 38 Carburetor KTM 300 EXC",
-                "part_number": "KEI-PWK-38-KTM",
-                "specs": {
-                    "type": "carburetor",
-                    "diameter_mm": 38,
-                    "slide_type": "flat",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.030,
-                    "engine.peak_torque_nm": 1.025,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["KTM"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 310,
+            # KEI-PWK-38-KTM removed 2026-12-15 (mod audit section 36):
+            # the KTM 300 EXC TPI and 250 SX it fit are injected or carry a Mikuni
+            # TMX 38; Keihin's PWK 38 is listed for the 1996-99 KTMs and ATVs
+            # Listed in seed_catalogs/phantom_parts.py.
+            # MIK-TMX-38-CR500: a universal carb that riders adapt to the bike; the row
+            # names it as the universal part (mod audit section 36,
+            # seed_catalogs/two_stroke_renames.py); the factors below are the
+            # ones it was written with.
+            renamed_entry(
+                {
+                    "category": "fuel_system",
+                    "brand": "Mikuni",
+                    "model_name": "Mikuni TMX 38 Flat-Slide Carb CR500R",
+                    "part_number": "MIK-TMX-38-CR500",
+                    "specs": {
+                        "type": "carburetor",
+                        "diameter_mm": 38,
+                        "slide_type": "flat",
                         "stroke_type": 2,
                     },
-                    "description": "Keihin PWK 38 flat-slide for KTM 300 EXC; better throttle response",
-                },
-                "price_inr": 18500,
-                "availability": "order",
-                "retailer": "Keihin USA",
-                "delivery_days": 12,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "Mikuni",
-                "model_name": "Mikuni TMX 38 Flat-Slide Carb CR500R",
-                "part_number": "MIK-TMX-38-CR500",
-                "specs": {
-                    "type": "carburetor",
-                    "diameter_mm": 38,
-                    "slide_type": "flat",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.035,
-                    "engine.peak_torque_nm": 1.030,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Honda"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 480,
-                        "displacement_max_cc": 510,
+                    "param_multipliers": {
+                        "engine.peak_power_hp": 1.035,
+                        "engine.peak_torque_nm": 1.030,
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Honda"],
+                            "engine_configs": ["I1"],
+                            "displacement_min_cc": 480,
+                            "displacement_max_cc": 510,
+                            "stroke_type": 2,
+                        },
+                        "description": "Mikuni TMX 38 flat-slide for CR500R — big-bore 2T race-ready",
+                    },
+                    "price_inr": 22000,
+                    "availability": "import_only",
+                    "retailer": "Mikuni Japan",
+                    "delivery_days": 18,
+                }
+            ),
+            # KEI-PWK-28-RS125: a universal carb that riders adapt to the bike; the row
+            # names it as the universal part (mod audit section 36,
+            # seed_catalogs/two_stroke_renames.py); the factors below are the
+            # ones it was written with.
+            renamed_entry(
+                {
+                    "category": "fuel_system",
+                    "brand": "Keihin",
+                    "model_name": "Keihin PWK 28 Carb Kit RS125",
+                    "part_number": "KEI-PWK-28-RS125",
+                    "specs": {
+                        "type": "carburetor",
+                        "diameter_mm": 28,
+                        "slide_type": "flat",
                         "stroke_type": 2,
                     },
-                    "description": "Mikuni TMX 38 flat-slide for CR500R — big-bore 2T race-ready",
-                },
-                "price_inr": 22000,
-                "availability": "import_only",
-                "retailer": "Mikuni Japan",
-                "delivery_days": 18,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "Keihin",
-                "model_name": "Keihin PWK 28 Carb Kit RS125",
-                "part_number": "KEI-PWK-28-RS125",
-                "specs": {
-                    "type": "carburetor",
-                    "diameter_mm": 28,
-                    "slide_type": "flat",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.025},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Aprilia"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 120,
-                        "displacement_max_cc": 135,
-                        "stroke_type": 2,
+                    "param_multipliers": {"engine.peak_power_hp": 1.025},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Aprilia"],
+                            "engine_configs": ["I1"],
+                            "displacement_min_cc": 120,
+                            "displacement_max_cc": 135,
+                            "stroke_type": 2,
+                        },
+                        "description": "Keihin PWK 28 for Aprilia RS125 — superior to stock Dellorto at high RPM",
                     },
-                    "description": "Keihin PWK 28 for Aprilia RS125 — superior to stock Dellorto at high RPM",
-                },
-                "price_inr": 15500,
-                "availability": "import_only",
-                "retailer": "Keihin USA",
-                "delivery_days": 14,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "Mikuni",
-                "model_name": "Mikuni VM 34 Twin Carbs RD500LC / RZV500R",
-                "part_number": "MIK-VM-34-RD500",
-                "specs": {
-                    "type": "carburetor_set",
-                    "quantity": 4,
-                    "diameter_mm": 34,
-                    "slide_type": "round",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.025,
-                    "engine.peak_torque_nm": 1.020,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4", "V4"],
-                        "displacement_min_cc": 495,
-                        "displacement_max_cc": 510,
-                        "stroke_type": 2,
-                    },
-                    "description": "Mikuni VM 34 quad carbs for RD500LC / RZV500R",
-                },
-                "price_inr": 45000,
-                "availability": "import_only",
-                "retailer": "Mikuni Japan",
-                "delivery_days": 21,
-            },
+                    "price_inr": 15500,
+                    "availability": "import_only",
+                    "retailer": "Keihin USA",
+                    "delivery_days": 14,
+                }
+            ),
+            # MIK-VM-34-RD500 removed 2026-12-15 (mod audit section 36):
+            # Mikuni's VM34 is a single universal carb; no set exists for the
+            # RD500 / RZV500R V4 (four 26 mm Mikunis stock)
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 

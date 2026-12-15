@@ -67,7 +67,8 @@ NESTED_CONSTRAINT_KEYS = {
 # 530 -> 527 the same day: three SC-Project rows (section 31).
 # 527 -> 512 the same day: fifteen two-stroke rows (section 33).
 # 512 -> 511 the same day: the Yezdi 250 chamber row (section 34).
-MIN_CATALOG_PARTS = 511
+# 511 -> 509 the same day: two two-stroke carburettor rows (section 36).
+MIN_CATALOG_PARTS = 509
 
 
 @pytest.fixture(scope="module")

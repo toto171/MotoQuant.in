@@ -6,7 +6,9 @@ a product their maker does not sell under that name (three Zeeltronic
 power-valve controllers, the Vape RD ignition, the Boyesen RD reeds); each is
 now the product the maker sells for the bike, read twice
 (``scripts/mod_evidence_2026_12.json``, "two_stroke_renames"), and fits only
-the catalog bikes its page names.
+the catalog bikes its page names. Section 36 renames two carburettor rows as
+the universal carb they are ("universal, adapted fit", one bike each) and
+removes two carb rows no catalog bike could take (``phantom_parts.py``).
 """
 
 from __future__ import annotations
@@ -46,6 +48,8 @@ _SHIPPED_FACTORS = {
     "ZT-PPV-YPVS": {_HP: 1.025, "engine.peak_torque_nm": 1.03},
     "VAPE-RD-CDI": {_HP: 1.02, "engine.peak_torque_nm": 1.015},
     "BOY-SS-RD-400": {_HP: 1.025},
+    "KEI-PWK-28-RS125": {_HP: 1.025},
+    "MIK-TMX-38-CR500": {_HP: 1.035, "engine.peak_torque_nm": 1.03},
 }
 
 # catalog bikes each row fits now (model names), from the pages' fit lists
@@ -55,7 +59,14 @@ _FITS = {
     "ZT-PCDI-24VT-RD500": ["RD500LC (1984-1986)"],
     "VAPE-7105799-RD": ["RD350 (1973-1975)", "RD400 Daytona (1976-1979)"],
     "BOY-PR-757-RD": ["RD350 (1973-1975)", "RD400 Daytona (1976-1979)"],
+    "KEI-PWK28-UNIV-RS125": ["RS125 (1995-2012)"],
+    "MIK-TMX38-UNIV-CR500": ["CR500R (1989-2001)"],
 }
+
+# section 36: universal carbs kept under the coordinator's universal-part rule,
+# and carb rows removed as phantoms
+_UNIVERSAL = {"KEI-PWK28-UNIV-RS125", "MIK-TMX38-UNIV-CR500"}
+_REMOVED = {"KEI-PWK-38-KTM", "MIK-VM-34-RD500"}
 
 
 def _j(v) -> dict:
@@ -118,17 +129,21 @@ class TestEvidence:
             assert now["price_printed"] == f"{currency} {amount:.2f} ({note})", old
             assert now["read_1"] and now["read_2"].startswith("fresh reader"), old
 
-    def test_the_sweep_points_at_this_section(self):
-        sweep = json.loads(_EVIDENCE.read_text())["two_stroke_sweep"]["rename_next"]
-        for old in TWO_STROKE_RENAMES:
-            assert "section 35" in sweep[old], old
+    def test_the_sweep_points_at_these_sections(self):
+        sweep = json.loads(_EVIDENCE.read_text())["two_stroke_sweep"]
+        notes = {**sweep["rename_next"], **sweep["unsettled"]}
+        for old in list(TWO_STROKE_RENAMES) + sorted(_REMOVED):
+            section = TWO_STROKE_RENAMES.get(old, {}).get(
+                "section", "mod audit section 36" if old in _REMOVED else "section 35"
+            )
+            assert section.split()[-1] in notes[old], old
 
 
 class TestShippedRows:
     def test_old_part_numbers_are_gone(self, db_path):
         c = sqlite3.connect(db_path)
         try:
-            for old in TWO_STROKE_RENAMES:
+            for old in list(TWO_STROKE_RENAMES) + sorted(_REMOVED):
                 n = c.execute(
                     "SELECT COUNT(*) FROM parts WHERE part_number = ?", (old,)
                 ).fetchone()[0]
@@ -166,6 +181,23 @@ class TestShippedRows:
         for pn in rows:
             assert [b["model_name"] for b in fits[pn]] == _FITS[pn], pn
 
+    def test_universal_carbs_say_so_and_fit_one_bike(self, shipped):
+        rows, fits = shipped
+        for pn, row in rows.items():
+            specs = _j(row["specifications"])
+            if pn in _UNIVERSAL:
+                assert specs["fit"] == "universal, adapted fit", pn
+                assert "universal, adapted fit" in row["model_name"], pn
+                assert "kit for" not in row["model_name"].lower(), pn
+                assert len(fits[pn]) == 1, pn
+            else:
+                assert "fit" not in specs, pn
+
+    def test_removed_carb_rows_are_listed_as_phantoms(self):
+        from motoquant.database.seed_catalogs.phantom_parts import REMOVED_PARTS
+
+        assert _REMOVED <= set(REMOVED_PARTS)
+
     def test_yamaha_row_no_longer_reaches_bikes_its_page_omits(self, shipped):
         rows, fits = shipped
         names = {b["model_name"] for b in fits["ZT-PCDI-24VT-RD500"]}
@@ -182,7 +214,7 @@ class TestPatchAndSeed:
 
     def test_patch_is_idempotent_and_fixes_an_unpatched_row(self, db_path):
         patch = _load_patch()
-        assert patch.apply(db_path) == {"renamed": [], "missing": []}
+        assert patch.apply(db_path) == {"renamed": [], "missing": [], "removed": []}
         tmp = tempfile.mkdtemp(prefix="mq_two_stroke_renames_old_")
         try:
             old_db = os.path.join(tmp, "old.db")
@@ -239,7 +271,7 @@ class TestPatchAndSeed:
         finally:
             logging.disable(logging.NOTSET)
         rows, _ = shipped
-        for old in TWO_STROKE_RENAMES:
+        for old in list(TWO_STROKE_RENAMES) + sorted(_REMOVED):
             assert old not in seeded, old
         for pn, row in rows.items():
             s = seeded[pn]

@@ -27,6 +27,17 @@ PCDI-24VT is listed for the RD 500 and RZ 500 of 1984-86 only, no page names
 the RZV500R, and Zeeltronic's TZR250 3MA unit is another product
 (PDCI-11VT), so the row now fits the RD500LC alone.
 
+Section 36 adds two carburettor rows. Each named a "kit" for one bike, but
+its maker sells only a universal carb that no page lists for that bike. The
+coordinator's rule for these (its call, reversible): a universal part stays
+when it is physically installable on the bike's induction and of a sensible
+size for the engine, named honestly as the universal part, marked
+"universal, adapted fit" and fitting that bike only; otherwise it is a
+phantom (``phantom_parts.py``). The Keihin PWK 28 (listed for off-road
+two-stroke singles of 80-200 cc) stays for the RS 125, whose stock carb is a
+28 mm Dell'Orto; the Mikuni TMX 38 stays for the CR500R, whose stock carb is
+a 38 mm Keihin.
+
 A renamed row keeps the power and torque factors it shipped with. They were
 never measured, so they stay marked unsourced (``value_sources.py``). The
 row's catalog id stays; its part number, name, fitment, price and retailer
@@ -188,6 +199,61 @@ TWO_STROKE_RENAMES: dict[str, dict] = {
             "condenser, coils and regulator"
         ),
     },
+    "KEI-PWK-28-RS125": {
+        "section": "mod audit section 36",
+        "was": {
+            "brand": "Keihin",
+            "model_name": "PWK 28 Carb Kit RS125",
+            "reason": (
+                "Keihin sells no RS 125 kit; the PWK 28 is a universal carb "
+                "listed for off-road two-stroke singles of 80-200 cc"
+            ),
+        },
+        "part_number": "KEI-PWK28-UNIV-RS125",
+        "brand": "Keihin",
+        "model_name": "PWK 28 Flat-Slide Carburettor (universal, adapted fit)",
+        "fits_text": "Offroad 2-Stroke Single 80-200cc (motorcycle fitment: N/A)",
+        "models": ["RS125 (1995-2012)"],
+        "price": (337.00, "USD", "as listed"),
+        "retailer": "Dime City Cycles",
+        "retailer_url": "https://www.dimecitycycles.com/carburetor-keihin-pwk-28mm.html",
+        "specs": {
+            "fit": "universal, adapted fit",
+            "product_code": "1000-29S-B000",
+        },
+        "description": (
+            "Keihin PWK 28 universal flat-slide carburettor, adapted to the "
+            "Aprilia RS 125 two-stroke in place of its 28 mm Dell'Orto"
+        ),
+    },
+    "MIK-TMX-38-CR500": {
+        "section": "mod audit section 36",
+        "was": {
+            "brand": "Mikuni",
+            "model_name": "TMX 38 Flat-Slide Carb CR500R",
+            "reason": (
+                "Mikuni lists no TMX 38 for the CR500R; its 38 mm TMX carbs "
+                "are sold for 250 cc race engines and fit no named bike"
+            ),
+        },
+        "part_number": "MIK-TMX38-UNIV-CR500",
+        "brand": "Mikuni",
+        "model_name": "TMX 38 Flat Slide Carburetor Kit (universal, adapted fit)",
+        "fits_text": "no bike named (Mikuni: TM38-27 '38mm TMX Carburetor for 250cc race engines (44mm Spigot)')",
+        "models": ["CR500R (1989-2001)"],
+        "price": (299.22, "USD", "regular price"),
+        "retailer": "Happy Trail",
+        "retailer_url": "https://www.happy-trail.com/tmx-flat-slide-carburetor-kit-38mm.html",
+        "specs": {
+            "fit": "universal, adapted fit",
+            "product_code": "TMX38-27-K",
+            "spigot_mm": 44,
+        },
+        "description": (
+            "Mikuni TMX 38 flat-slide carburettor kit, adapted to the Honda "
+            "CR500R two-stroke in place of its 38 mm Keihin"
+        ),
+    },
     "BOY-SS-RD-400": {
         "was": {
             "brand": "Boyesen",
@@ -245,7 +311,7 @@ def replaced_from(old_pn: str) -> dict:
         "brand": e["was"]["brand"],
         "model_name": e["was"]["model_name"],
         "reason": e["was"]["reason"],
-        "audit": SECTION,
+        "audit": e.get("section", SECTION),
     }
 
 

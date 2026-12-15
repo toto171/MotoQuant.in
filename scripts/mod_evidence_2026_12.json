@@ -4757,6 +4757,42 @@
       "after": null
      }
     ]
+   },
+   "KEI-PWK-38-KTM": {
+    "claimed": "Keihin 'PWK 38 Carburetor KTM 300 EXC' (two_stroke.py; x1.030 hp, x1.025 Nm; fits the KTM 300 EXC TPI (2018-2024) and 250 SX (2020-2024))",
+    "search_1": "section 33 (15 Dec), fresh readers A and B: the Keihin PWK 38AG is the stock carb of the 1996-99 KTM 250 SX / 300 EXC (KTM 50331001644). Section 36, the audit: Duncan Racing's 'Keihin 38mm PWK Carburetor' (K-38PWK, $499, the July scrape's source) lists 'Honda ATC/TRX 250R & Suzuki LT 250R & Suzuki LT 500', no KTM; KTM's MY22 EXC tech data prints 'Dellorto throttle body Ø 39 mm' and 'Continental TPI System' for the 300 EXC TPI; KTM's MY22 SX tech data prints 'Mikuni TMX 38' for the 250 SX.",
+    "search_2": "not found: a fresh reader (section 36) found no Keihin PWK listing for the 300 EXC TPI or the 2020-2024 250 SX; pronorthparts lists the PWK 38AG (50331001644) for the '250 SX 1996 - 1999' and '300 EXC 1996 - 1999' only; motorcyclespareparts.eu lists a genuine KTM 'Carburetor TMX38' (55431001244) for the 2020 250 SX.",
+    "nearest_real": "Keihin PWK 38 (universal 'Airstryker'; OEM on the 1996-99 KTM 250 SX / 300 EXC). Coordinator's universal-part rule (15 Dec): the 300 EXC TPI and the 2023-24 250 SX have no carburettor to replace, and the 2020-22 250 SX already carries a 38 mm flat-slide, so no catalog bike the row fits can take it as an upgrade.",
+    "quarter_mile_gain_s": [
+     {
+      "bike": "300 EXC TPI (2018-2024)",
+      "before": 0.097,
+      "after": null
+     },
+     {
+      "bike": "250 SX (2020-2024)",
+      "before": 0.048,
+      "after": null
+     }
+    ]
+   },
+   "MIK-VM-34-RD500": {
+    "claimed": "Mikuni 'VM 34 Twin Carbs RD500LC / RZV500R' (two_stroke.py; specs quantity 4, 34 mm round slide; x1.025 hp, x1.020 Nm)",
+    "search_1": "section 33, fresh readers A and B: Mikuni VM34 exists; no RD500 / RZV500 set found. Section 36, the audit: gopowersports' '34mm Mikuni Carburetor (VM34)' (the July scrape's source) is 'Carb Only!', a single carb for the 'GX390' and '420cc Predator' engines, 'mini bikes and other small engines'; motorcyclespecs prints '4x 26mm Mikuni carburetors' for the 1984 RD 500LC / RZV 500 / RZ 500.",
+    "search_2": "not found: a fresh reader (section 36) found no VM34 twin or quad set naming the RD500LC or RZV500R; yambits' RD500LC intake page shows stock parts only; generic VM34 pages name a KZ750 kit and a Virago kit.",
+    "nearest_real": "Mikuni VM34 single universal round-slide carb (VM34-275 etc.). Coordinator's universal-part rule (15 Dec): one 34 mm carb, or a pair, is the wrong count and size for a four-carb 26 mm V4.",
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RD500LC (1984-1986)",
+      "before": 0.126,
+      "after": null
+     },
+     {
+      "bike": "RZV500R (Japan) (1984-1986)",
+      "before": 0.163,
+      "after": null
+     }
+    ]
    }
   },
   "renamed_later": {
@@ -5098,14 +5134,14 @@
    "ZT-PPV-YPVS": "renamed in section 35: see two_stroke_renames",
    "VAPE-RD-CDI": "renamed in section 35: see two_stroke_renames",
    "BOY-SS-RD-400": "renamed in section 35: see two_stroke_renames",
-   "KEI-PWK-38-KTM": "the Keihin PWK 38AG is the stock carburettor of the 1996-99 KTM 250 SX / 300 EXC (KTM 50331001644); JD Jetting sells a prejetted Keihin 38 PWK kit JDKH08 (both readers)"
+   "KEI-PWK-38-KTM": "removed in section 36: see phantom_parts"
   },
   "unsettled": {
    "ARR-GP250-PIPE": "Arrow sells silencers for the RS250 / RGV250 (rrd-preparation.com), no chambers found (both readers)",
    "TYGA-NS400R-EX": "Tyga has an NS400R category with an Exhausts subcategory; neither reader could list it",
-   "MIK-TMX-38-CR500": "TMX 38 exists (TMX38-18-K); CR500R fitment not confirmed",
-   "KEI-PWK-28-RS125": "Keihin PWK 28 is a universal carburettor; no Keihin RS125 kit",
-   "MIK-VM-34-RD500": "Mikuni VM34 exists; no RD500 / RZV500 twin set found"
+   "MIK-TMX-38-CR500": "kept as a universal carb in section 36: see two_stroke_renames",
+   "KEI-PWK-28-RS125": "kept as a universal carb in section 36: see two_stroke_renames",
+   "MIK-VM-34-RD500": "removed in section 36: see phantom_parts"
   }
  },
  "chamber_makers": {
@@ -5310,7 +5346,7 @@
   "kept_caps": "JL-CY180GP and TYGA-EXCS-0050 keep the figures section 23 capped them to on the RZV500R and RX100 (14.16 / 6.44 and 2.43 / 1.22), x1.163 and x1.162 on the bikes they now fit; capping again on those bikes would raise them to the bound with nothing measured behind it."
  },
  "two_stroke_renames": {
-  "_about": "Mod audit section 35. Five two-stroke rows named a product their maker does not sell under that name, while the maker sells a product of the same kind for the bike. Each row is renamed in place to that product (seed_catalogs/two_stroke_renames.py), fits only the catalog bikes its page names and keeps its shipped factors, marked unsourced. read_1 is the audit's read; read_2 a fresh reader given only the maker and the bikes. Prices are the regular printed price. quarter_mile_gain_s is the stock quarter-mile minus the time with the row fitted (before: as written; after: renamed; null: no longer fits).",
+  "_about": "Mod audit sections 35 and 36. Section 35: five two-stroke rows named a product their maker does not sell under that name, while the maker sells a product of the same kind for the bike. Each row is renamed in place to that product (seed_catalogs/two_stroke_renames.py), fits only the catalog bikes its page names and keeps its shipped factors, marked unsourced. read_1 is the audit's read; read_2 a fresh reader given only the maker and the bikes. Prices are the regular printed price. quarter_mile_gain_s is the stock quarter-mile minus the time with the row fitted (before: as written; after: renamed; null: no longer fits). Section 36: two carburettor rows named a kit for one bike, but the maker sells only a universal carb; under the coordinator's universal-part rule they are renamed as the universal part, marked 'universal, adapted fit', fitting that bike only. Two other carb rows are removed (phantom_parts).",
   "renamed": {
    "ZT-PPV-RAVE": {
     "now": {
@@ -5434,6 +5470,50 @@
       "bike": "RD400 Daytona (1976-1979)",
       "before_s": 0.149,
       "after_s": 0.149
+     }
+    ]
+   },
+   "KEI-PWK-28-RS125": {
+    "now": {
+     "part_number": "KEI-PWK28-UNIV-RS125",
+     "product_code": "1000-29S-B000",
+     "fits_text": "Offroad 2-Stroke Single 80-200cc (motorcycle fitment: N/A)",
+     "url": "https://www.dimecitycycles.com/carburetor-keihin-pwk-28mm.html",
+     "price_printed": "USD 337.00 (as listed)",
+     "read_1": "Dime City Cycles: 'Carburetor - Keihin - PWK - 28mm', SKU 801-0251, Keihin reference 1000-29S-B000, universal, 'Offroad 2-Stroke Single 80-200cc', motorcycle fitment N/A, USD 337.00. Keihin (Astemo aftermarket): PWK 'Available in 28, 33, 35, 36, 38, and 39mm throttle bores', sold 'As Is' for off-road / racing use. RS 125 stock carb: Dell'Orto PHBH 28 (motorcyclespareparts.eu, 2008 RS 125, part 895897; easyparts PHBH 28BD 1995 and 1999-2002, VHST 28CD 2006-07). No power figure.",
+     "read_2": "fresh reader: not found as an RS 125 kit; the only RS 125 carb kit seen is an eBay 'Keihin PWK 35 + Krümmer Aprilia 125 RS' (a 35, not Keihin's); stock carb on the 2008 RS 125 is a genuine Aprilia 'Phbh 28 Bd' (895897); no power figure."
+    },
+    "universal": {
+     "rule": "coordinator, 15 Dec (its call, reversible): a universal part stays if physically installable on the bike's induction and a sensible size for the engine; named as the universal part, marked 'universal, adapted fit', fitting that bike only",
+     "installable": "a 28 mm flat-slide on the RS 125's reed-valve intake, in place of its 28 mm Dell'Orto; Keihin lists the PWK 28 for off-road two-stroke singles of 80-200 cc"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RS125 (1995-2012)",
+      "before": 0.238,
+      "after": 0.238
+     }
+    ]
+   },
+   "MIK-TMX-38-CR500": {
+    "now": {
+     "part_number": "MIK-TMX38-UNIV-CR500",
+     "product_code": "TMX38-27-K",
+     "fits_text": "no bike named (Mikuni: TM38-27 '38mm TMX Carburetor for 250cc race engines (44mm Spigot)')",
+     "url": "https://www.happy-trail.com/tmx-flat-slide-carburetor-kit-38mm.html",
+     "price_printed": "USD 299.22 (regular price)",
+     "read_1": "Happy Trail: 'Tmx Flat Slide Carburetor Kit 38mm', Mikuni, manufacturer SKU TMX38-27-K, size 38 mm, regular USD 299.22 (special 249.97), no bike named. Mikuni's own shop: 'TM38-27 38mm TMX Carburetor for 250cc race engines (44mm Spigot)', TM38-18 (47mm spigot), TM38-101 snowmobile, TMX38-59 oval slide; none names the CR500R. Dennis Kirk lists the TM38-101 under the 2001 CR500R as 'possible fit' (0 exact fits). CR500R stock: 'Single 38mm Keihin flat-slide carburettor', 1999-01 (motorcyclespecs). No power figure.",
+     "read_2": "fresh reader: not found as a CR500R kit; Dennis Kirk's 2001 CR500R page lists 'TMX 38mm Flat Valve Carb' (TM38-101, USD 195.88) among 50 'possible fit' items with 'Exact Fit (0)'; Mikuni's TMX page lists TM38-27, TM38-18, TMX38-59 with no CR500R; no power figure."
+    },
+    "universal": {
+     "rule": "as KEI-PWK-28-RS125",
+     "installable": "a 38 mm flat-slide on the CR500R's reed intake, in place of its 38 mm Keihin flat-slide; the kit's 44 mm spigot was not checked against the CR500R's intake boot"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "CR500R (1989-2001)",
+      "before": 0.044,
+      "after": 0.044
      }
     ]
    }
