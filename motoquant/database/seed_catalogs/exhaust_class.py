@@ -165,6 +165,8 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
 
 # Slip-on rows (same filter) whose fitting bikes all lie at or over LARGE_MIN_HP.
 # TOCE-ROCKET3-SLIP and COBRA-SCOUT-SLIP left with their rows (section 29).
+# The last five were catalogued as full systems; their makers sell slip-ons
+# for those bikes (section 30, exhaust_identity.py).
 LARGE_SLIP_ONS: frozenset[str] = frozenset(
     {
         "AK-SLIP-TI-S",
@@ -195,6 +197,11 @@ LARGE_SLIP_ONS: frozenset[str] = frozenset(
         "MISTRAL-V85TT-E5",
         "LV-14444E",
         "SCP-M02-38C",
+        "SCP-CRM-NORDEN-FS",
+        "SCP-CRT-1290SAR-FS",
+        "REM-R1200GS-FS",
+        "AGO-V85TT-FS",
+        "VH-REBEL1100-HO",
     }
 )
 

@@ -17,9 +17,27 @@ row is renamed to it here, and its values come from that product.
   that table through ``maker_dyno.py`` and leaves the twin and triple
   full-system class (``full_systems.py``).
 
+* **Ten adventure and cruiser rows** (section 30). Section 29 searched every
+  row of ``adv_cruiser_exhausts.py`` twice. Ten name a product their maker
+  sells under another name, part number or type, read on the maker's or a
+  dealer's page and again by a reader given only the url
+  (``scripts/mod_evidence_2026_12.json``, "adv_cruiser_sweep", "renamed").
+  Six "full systems" are slip-ons: SC-Project's Norden 901 and KTM 1290
+  Super Adventure rows, Remus's R 1200 GS row, Agostini's V85 TT row,
+  Rinehart's Chief row and Vance & Hines's Rebel 1100 row. As slip-ons, the
+  five whose bikes all make at least 80 hp join the big slip-on class
+  (``exhaust_class.LARGE_SLIP_ONS``), and the Norden and Rebel rows leave the
+  twin and triple full-system class. The Rinehart row also fits the 79 hp
+  Chief Bobber Dark Horse, so it keeps its value, like every row on a bike
+  between 50 and 80 hp. Four keep their type under the product's real name:
+  S&S's Qualifier for the Chief, Two Brothers' Comp-S slip-on for the Rebel
+  1100 and Comp-S system for the Vulcan S, and LeoVince's LV ONE EVO system
+  for the Versys 650.
+
 The part number stays as the catalog's key (saved builds name it); the
-name, type and fitment wording change. The old name and type are kept in
-``specifications["renamed_from"]``.
+name, type and fitment wording change, and so do the product details in
+``specs`` where the product's page prints them. The old name and type are
+kept in ``specifications["renamed_from"]``.
 """
 
 from __future__ import annotations
@@ -40,6 +58,106 @@ EXHAUST_IDENTITY: dict[str, dict] = {
         "notes": (
             "Akrapovic Slip-On Line (Titanium) S-T12SO6-HJA for the Triumph "
             "Tiger 1200 GT / Rally (2022 on); no remap needed"
+        ),
+    },
+    # section 30: the adventure and cruiser rows
+    "SCP-CRM-NORDEN-FS": {
+        "was": {"model_name": "CR-M Full System Norden 901", "type": "full_system"},
+        "model_name": "Rally Raid Titanium Slip-On Norden 901",
+        "type": "slip_on",
+        "specs": {"material": "titanium"},
+        "notes": (
+            "SC-Project Rally Raid titanium slip-on HU08A-100T for the Husqvarna "
+            "Norden 901 (2022 on)"
+        ),
+    },
+    "SCP-CRT-1290SAR-FS": {
+        "was": {"model_name": "CR-T Full System KTM 1290 SAR", "type": "full_system"},
+        "model_name": "Adventure Titanium Slip-On KTM 1290 Super Adventure",
+        "type": "slip_on",
+        "specs": {"weight_kg": 3.8},
+        "notes": (
+            "SC-Project Adventure titanium slip-on KTM18A-88T for the KTM 1290 "
+            "Super Adventure S / R (2021-2024); no remap needed"
+        ),
+    },
+    "REM-R1200GS-FS": {
+        "was": {"model_name": "Stainless Full System R1200GS", "type": "full_system"},
+        "model_name": "8 2.0 Slip-On R 1200 GS",
+        "type": "slip_on",
+        "notes": "Remus 8 2.0 slip-on 0582783 088022 for the BMW R 1200 GS (2013-2018)",
+    },
+    "AGO-V85TT-FS": {
+        "was": {"model_name": "Full System Moto Guzzi V85 TT", "type": "full_system"},
+        "model_name": "Oval Stainless Slip-On Moto Guzzi V85 TT",
+        "type": "slip_on",
+        "notes": (
+            "Agostini oval stainless slip-on for the Moto Guzzi V85 TT (Euro 4 "
+            "2019-2020, Euro 5 2021-2023)"
+        ),
+    },
+    "RH-CHIEF-FS": {
+        "was": {"model_name": "Racing Full System Chief", "type": "full_system"},
+        "model_name": "4 in. Slip-On Mufflers Chief",
+        "type": "slip_on",
+        "notes": (
+            "Rinehart 4 inch slip-on mufflers 500-1501 / 500-1500 for the Indian "
+            "Chief family (2022 on), Dark Horse, Bobber Dark Horse and Sport Chief "
+            "included"
+        ),
+    },
+    "SS-CHIEF-GN-TRACE": {
+        "was": {
+            "model_name": "Tracer Grand National Chief Dark Horse",
+            "type": "full_system",
+        },
+        "model_name": "Qualifier 2-into-1 Full System Chief",
+        "type": "full_system",
+        "specs": {"material": "stainless_steel"},
+        "notes": (
+            "S&S Qualifier 2-into-1 full system 550-1115 for the Indian Chief "
+            "family (2022-2024), Dark Horse, Bobber Dark Horse and Sport Chief "
+            "included"
+        ),
+    },
+    "VH-REBEL1100-HO": {
+        "was": {"model_name": "Hi-Output Rebel 1100", "type": "full_system"},
+        "model_name": "Hi-Output Slip-On Rebel 1100",
+        "type": "slip_on",
+        "notes": (
+            "Vance & Hines Hi-Output slip-on 48427 (muffler and mid-pipe) for the "
+            "Honda Rebel 1100 / 1100T (2021-2025)"
+        ),
+    },
+    "TBR-REBEL1100-M2": {
+        "was": {"model_name": "Two Brothers M-2 Slip-On Rebel 1100", "type": "slip_on"},
+        "model_name": "Comp-S Slip-On Rebel 1100",
+        "type": "slip_on",
+        "specs": {"material": "stainless_steel"},
+        "notes": (
+            "Two Brothers Comp-S slip-on 005-5400499 for the Honda Rebel 1100 (2021 on)"
+        ),
+    },
+    "TBR-VULCAN-S-M2": {
+        "was": {
+            "model_name": "Two Brothers M-2 Full System Vulcan S",
+            "type": "full_system",
+        },
+        "model_name": "Comp-S 2-into-1 Full System Vulcan S",
+        "type": "full_system",
+        "specs": {"material": "stainless_steel"},
+        "notes": (
+            "Two Brothers Comp-S 2-into-1 full system 005-4200199 for the Kawasaki "
+            "Vulcan S (2015 on)"
+        ),
+    },
+    "LV-VER650-FS": {
+        "was": {"model_name": "LV-10 Full System Versys 650", "type": "full_system"},
+        "model_name": "LV ONE EVO Full System Versys 650",
+        "type": "full_system",
+        "notes": (
+            "LeoVince LV ONE EVO full system 14379E for the Kawasaki Versys 650 "
+            "(2021-2023)"
         ),
     },
 }
@@ -73,6 +191,7 @@ def renamed_row(
     if "renamed_from" in specs:
         name = e["model_name"]
         specs["type"] = e["type"]
+        specs.update(e.get("specs") or {})
         notes = e["notes"]
         if rules and rules.get("description"):
             rules["description"] = e["notes"]

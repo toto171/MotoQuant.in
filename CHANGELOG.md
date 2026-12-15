@@ -33,6 +33,19 @@ wheel-dyno power change re-pins them again.
   already slow. Reference times unchanged. Surrogate v2.52.
   `reports/rev_limits_small_bikes_2026_12.md`.
 
+### Fixed — ten adventure and cruiser exhaust rows renamed to the products their makers sell (2026-12-15)
+- Six "full systems" are their makers' slip-ons: SC-Project's Norden 901
+  and KTM 1290 Super Adventure rows, Remus's R 1200 GS row, Agostini's
+  V85 TT row, Vance & Hines's Rebel 1100 row and Rinehart's Chief row. Five
+  of them fit only bikes of at least 80 hp and now carry the measured big
+  slip-on gain (x1.007), in place of a full system's value (for example the
+  V85 TT row took 0.315 s off its bike's quarter mile, now 0.034 s). The
+  Chief row also fits a 79 hp bike, so it keeps its value.
+- Four keep their type under the product's real name: S&S's Qualifier for
+  the Chief, Two Brothers' Comp-S slip-on (Rebel 1100) and system (Vulcan S),
+  and LeoVince's LV ONE EVO system (Versys 650).
+- No stock time moves (`reports/mod_audit_2026_12.md` section 30).
+
 ### Removed — ten adventure and cruiser exhaust rows that name a product no maker sells (2026-12-15)
 - Every row of the adventure / cruiser exhaust catalog was searched twice
   for a real product. Ten were found from no maker and are removed like the

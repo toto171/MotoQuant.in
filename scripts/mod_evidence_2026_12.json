@@ -4692,7 +4692,7 @@
   }
  },
  "adv_cruiser_sweep": {
-  "_about": "Section 29. Every row of seed_catalogs/adv_cruiser_exhausts.py (32) checked for a real product. Six Akrapovic rows carry tables already read (maker_dyno.py, sections 4 and 28). The other 26 were searched by the auditor (WebSearch over maker and retailer listings) and by fresh readers (sonnet) given only maker, product and bike. Ten found from no maker are in phantom_parts. Of the rest, rename_next lists rows whose maker sells a product for that bike under another name, part number or type (to be renamed under the section 28 rule, then classed by their real type); real_as_named lists rows found as named. Values unchanged in section 29.",
+  "_about": "Section 29. Every row of seed_catalogs/adv_cruiser_exhausts.py (32) checked for a real product. Six Akrapovic rows carry tables already read (maker_dyno.py, sections 4 and 28). The other 26 were searched by the auditor (WebSearch over maker and retailer listings) and by fresh readers (sonnet) given only maker, product and bike. Ten found from no maker are in phantom_parts. Of the rest, rename_next lists rows whose maker sells a product for that bike under another name, part number or type (to be renamed under the section 28 rule, then classed by their real type); real_as_named lists rows found as named. Values unchanged in section 29. Section 30 renames the ten rename_next rows (seed_catalogs/exhaust_identity.py); 'renamed' holds each product page as read by the auditor (read_1, WebFetch) and by a fresh reader given only the urls (read_2_blind, sonnet), and what the rename changes. Max-gain and gain-only power figures are recorded, not used. Printed weights are recorded here; no mass change is applied in section 30.",
   "akrapovic_rows": [
    "AK-VS1050-SLIP-TI",
    "AK-R12GS-SLIP-TI",
@@ -4732,6 +4732,96 @@
    "HPC-1290SAR-SLIP": "HP Corse slip-on, KTM 1290 Super Adventure",
    "SS-SCOUT-GN": "S&S Grand National, Indian Scout",
    "SS-FTR1200-SLIP": "S&S Grand National slip-on 550-0854, Indian FTR 1200"
+  },
+  "renamed": {
+   "SCP-CRM-NORDEN-FS": {
+    "type": "slip_on",
+    "url": "https://shop.sc-project.com/en-IT/4711_HU08A-100T-Rally-Raid-Muffler.htm",
+    "read_1": "Rally Raid titanium muffler for the Husqvarna Norden 901; racing decat link optional (not Euro 5); 'maximum gain of +1,5 hp and +1,6 Nm of torque @ 6700 rpm'; saves 0.9 kg vs OEM; remap suggested only with the decat link. bfdmoto.com lists it as HU08-100T, Norden 901 2022-23; the search lists it as HU08A-100T.",
+    "read_2_blind": "silencer, not a full system; decat 'provided as additional option'; Norden 901 only; '+1,5 hp' '+1,6 Nm @ 6700 rpm' (max gain, no stock figure); '-0,9 Kg' vs OEM; remap suggested only with the decat. bfdmoto: SKU HU08-100T, 'Norden 901 2022-23'.",
+    "effect": "full system -> slip-on; twin/triple full-system class x1.033 -> big slip-on class x1.007 (Norden 901: 0.093 -> 0.020 s; Expedition 0.085 -> 0.021 s)",
+    "url_2": "https://bfdmoto.com/products/sc-project-rally-raid-exhaust-norden-901-hu08-100t",
+    "printed_weight_change_kg": -0.9,
+    "power_not_used": "max gain at 6,700 rpm, no stock or system maxima"
+   },
+   "SCP-CRT-1290SAR-FS": {
+    "type": "slip_on",
+    "url": "https://shop.sc-project.com/en/brands/ktm/1290-super-adventure-s-r-2021-2023-2024/ktm18a-88t-adventure-titanium-exhaust",
+    "read_1": "Adventure titanium exhaust KTM18A-88T, slip-on; '1290 SUPER ADVENTURE - S - R (2021 - 2024)' (meta description says 2021-2023); stock 6.6 kg, SC 3.8 kg, -2.8 kg; 'ECU remapping is not necessary'; no power figure.",
+    "read_2_blind": "KTM18A-88T; 'Line: Slip-On', kit lists 'Slip-On muffler'; heading 2021-2024, meta 2021-2023; stock 6,6 Kg, SC 3,8 Kg, -2,8 Kg; 'ECU remapping is not necessary'; no power figure.",
+    "effect": "full system -> slip-on; +10.2 hp unsourced -> big slip-on class x1.007 (1290 Super Adventure R: 0.114 -> 0.013 s); product weight_kg 4.5 -> 3.8 (printed)",
+    "printed_stock_kg": 6.6,
+    "printed_product_kg": 3.8,
+    "printed_weight_change_kg": -2.8
+   },
+   "REM-R1200GS-FS": {
+    "type": "slip_on",
+    "url": "https://www.jpcycles.com/product/remus-8-20-slip-on-exhaust-bmw-r1200gs-r1250gs-adventure",
+    "read_1": "Remus 8 2.0 slip-on exhaust, MFR 0582783 088022, connecting tube included; fits R1200GS 2013-2018, R1200GS Adventure 2013-2018, R1250GS 2019-2023 and Adventure 2019-2024; '+3.6 hp performance increase', '+4.7 Nm', 'Weight reduction of 2 lbs'; no remap statement. Remus also sells the Hexacone slip-on for the 2013 R 1200 GS (happy-trail.com, 4882 088013).",
+    "read_2_blind": "Remus 8 2.0 Slip On Exhaust, MFR 0582783 088022; 'Slip-On Exhaust', 'Connecting tube included'; R1200GS 2013-2018 and R1250GS listed; '+3.6 hp', '+4.7 Nm' (no stock figure, no rpm); 'Weight reduction of 2 lbs'; ECU not mentioned.",
+    "effect": "full system -> slip-on; +4.8 hp unsourced -> big slip-on class x1.007 (R1200GS 2013-2018: 0.096 -> 0.018 s); leaves LAYOUT_CODED_WRONG",
+    "power_not_used": "gain only, no stock or system maxima, retailer copy"
+   },
+   "AGO-V85TT-FS": {
+    "type": "slip_on",
+    "url": "https://www.stein-dinse.com/en/item-1-1430151.html",
+    "read_1": "Agostini oval stainless matt Euro 4 exhaust for the V85 TT; 'Slip on : Fitting to mounting points of the original silencer without modification'; V85 TT / Travel Euro 4 2019-2020; no power or weight figure. Euro 5 version: stein-dinse item 1677007 (V85 TT 2021-2023).",
+    "read_2_blind": "item 300001265, slip-on ('Fitting to mounting points of the original silencer'); V85 TT / Travel Euro 4 2019, 2020, Polizia 2021; no figures. Item 1677007 (300017844): oval stainless muffler, Euro 5, V85 TT 2021-2023, mounts to the original muffler's points; no figures.",
+    "effect": "full system -> slip-on; +5.5 hp unsourced -> big slip-on class x1.007 (V85 TT: 0.315 -> 0.034 s)",
+    "url_2": "https://www.stein-dinse.com/en/item-1-1677007.html"
+   },
+   "RH-CHIEF-FS": {
+    "type": "slip_on",
+    "url": "https://www.cyclegear.com/parts/rinehart-4-slip-on-mufflers-for-indian-chief-super-chief-2022-2023",
+    "read_1": "Rinehart 4 inch slip-on mufflers 500-1501 / 500-1500 / 500-1500C; fit Chief, Chief Bobber, Chief Bobber Dark Horse, Chief Dark Horse, Super Chief 2022-2026, Sport Chief 2023-2026; no power figure. westendmotorsports: 500-1501 for '22-up Indian Chief models, 'without requiring any tuning'.",
+    "read_2_blind": "Set of 4 inch slip-on mufflers, Mfr 500-1501 / 500-1500 / 500-1500C; Chief, Chief Bobber, Bobber Dark Horse, Chief Dark Horse 2022-2026, Sport Chief 2023-2026, Super Chief 2022-2026; 'No tuning required or recommended' on catalyst OEM headers; no power or weight.",
+    "effect": "full system -> slip-on; keeps +7.8 hp unsourced (fits the 79 hp Chief Bobber Dark Horse, below the big slip-on class); no time moves"
+   },
+   "SS-CHIEF-GN-TRACE": {
+    "type": "full_system",
+    "url": "https://www.sscycle.com/products/qualifier-2-1-exhaust-system-for-2022-2024-indian-chief-models-brushed-stainless-finish/",
+    "read_1": "S&S Qualifier 2-1 exhaust system 550-1115, brushed stainless, 'a two-in-one exhaust'; '2022-2024 Indian Chief Models'; no power figure. foreverrad.com lists the Sport Chief 2023-24 and the Chief, Chief Dark Horse, Chief Bobber, Bobber Dark Horse, Super Chief 2022-24.",
+    "read_2_blind": "Item 550-1115; full system with 'stepped header construction'; '2022-2024 Indian Chief Models'; no power, weight or ECU. foreverrad: 2023-2024 Sport Chief; 2022-2024 Chief, Chief Dark Horse, Chief Bobber, Bobber Dark Horse, Super Chief.",
+    "effect": "name only (no S&S 'Tracer Grand National' for the Chief); keeps +8.5 hp unsourced; no time moves",
+    "url_2": "https://www.foreverrad.com/fr/products/2-into-1-qualifier-exhaust-system-for-22-24-indian-chief-models"
+   },
+   "VH-REBEL1100-HO": {
+    "type": "slip_on",
+    "url": "https://www.vanceandhines.com/product/48/rebel-1100t-hi-output-slip-on",
+    "read_1": "Vance & Hines Rebel 1100T Hi-Output slip-on 48427 (4.5 inch stepped muffler, 2.5 inch mid-pipe); 'Also fits 2021-2025 Honda Rebel 1100 models'; no power or weight.",
+    "read_2_blind": "48427; called a slip-on; 4.5-inch stepped muffler and 2.5-inch mid-pipe, no headers; 'Also fits 2021-2025 Honda Rebel 1100 models'; no figures.",
+    "effect": "full system -> slip-on; twin/triple full-system class x1.033 -> big slip-on class x1.007 (Rebel 1100: 0.102 -> 0.022 s)"
+   },
+   "TBR-REBEL1100-M2": {
+    "type": "slip_on",
+    "url": "https://twobros.com/products/honda-rebel-1100-2021-low-mount-ceramic-black-comp-s-slip-on-part-number-005-5400499-b",
+    "read_1": "Two Brothers Comp-S slip-on 005-5400499(-B) for the Honda Rebel 1100 (2021+), low or high mount; no power or weight; no tune needed (sound tuning part 005-DB-CR optional).",
+    "read_2_blind": "005-5400499-B; Comp-S slip-on; 'Honda Rebel 1100 (2021+)'; no figures; tuning only for sound (005-DB-CR).",
+    "effect": "name only (Two Brothers sells no M-2 for the Rebel 1100); stays in the big slip-on class; no time moves"
+   },
+   "TBR-VULCAN-S-M2": {
+    "type": "full_system",
+    "url": "https://www.twobros.com/sku/005-4200199/exhaust/KAW-VULCANS-COMP-FS_15.html",
+    "read_1": "Two Brothers Comp-S 2-into-1 stainless full system 005-4200199 for the Vulcan S (2015+); stock 56.24 hp, TBR 62.48 hp (+6.24 hp); stock 22 lbs, TBR 10 lbs (-12 lbs); 83 vs 102 dB at 2000 rpm; tuning not stated (the instruction sheet says nothing about fuel management).",
+    "read_2_blind": "005-4200199(-B), 'our Vulcan-S full exhaust system', (2015+); stock 56.24 hp, product 62.48 hp, +6.24 hp; stock 22 lbs, product 10 lbs, -12 lbs; 83 vs 102 dB @ 2000 rpm; ECU not mentioned.",
+    "effect": "name only (no M-2 for the Vulcan S); keeps +3.8 hp unsourced (61 hp bike, below the twin and triple class); no time moves",
+    "printed_power_hp": [
+     56.24,
+     62.48
+    ],
+    "printed_weight_lb": [
+     22,
+     10
+    ],
+    "power_not_used": "the maker's table does not say whether a fuel tune was fitted (102 dB race system); recorded as a lead"
+   },
+   "LV-VER650-FS": {
+    "type": "full_system",
+    "url": "https://www.leovince.com/en-us/product/1810-3078-lv-one-evo-kawasaki-versys-650-2021-2023",
+    "read_1": "LeoVince LV ONE EVO for the Kawasaki Versys 650 2021-2023, part 14379ENU (Parts Unlimited 1810-3078), 'FULL SYSTEM' (muffler and pipe); no power or weight. LeoVince's LV-10 for this bike is a slip-on (15276U).",
+    "read_2_blind": "14379ENU / 1810-3078; 'FULL SYSTEM', box holds muffler and 'Pipe'; Versys 650 2021-2023, also the 35 kW version; no power, weight or ECU statement.",
+    "effect": "name only (no LV-10 full system for the Versys 650); stays in the twin and triple full-system class; no time moves"
+   }
   }
  }
 }
