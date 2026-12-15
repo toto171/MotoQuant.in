@@ -1,5 +1,5 @@
 {
- "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes: a first batch for singles, adventure bikes and mid twins, a second for cruisers, mid twins, singles, touring bikes and the ZX-4RR. Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used. In the second batch the first read missed the sidebar weight of six pages (Challenger, Scram 411, Diavel 1260 S, Rocket 3 R, 502C, FTR 1200 S). A table is a bike's only if no other bike's test prints the same top speed, times and braking: the Bear 650 page reprints the 2019 Interceptor test.",
+ "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes: a first batch for singles, adventure bikes and mid twins, a second for cruisers, mid twins, singles, touring bikes and the ZX-4RR. Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used. In the second batch the first read missed the sidebar weight of six pages (Challenger, Scram 411, Diavel 1260 S, Rocket 3 R, 502C, FTR 1200 S). A table is a bike's only if no other bike's test prints the same top speed, times and braking: the Bear 650 page reprints the 2019 Interceptor test. A table's 0-400 m must fit its own 0-100 km/h and 0-1000 m: the guard test fits 0-400 m on those two over every other distinct table and excludes a used row more than 3.5 robust standard deviations off (the TRK 502's 14,4 s).",
  "method": {
   "equipment": "Each page names its data logger: 'Acquisizione dati con CORRYS-DATRON DAS1A' (an optical speed-over-ground sensor) on tests to 2023, 'sistema satellitare Leane - Suchy Data System' (GPS) from 2024; wheel power on a 'Banco prova Dynojet's 150 Dynamometer'; weight on 'Bilancia Computer Scales Longacre 7263'.",
   "not_stated": "No page states the rider, fuel load, venue, surface or weather of the runs, so no row carries test conditions.",
@@ -1882,17 +1882,11 @@
    },
    "measured_figures_agree": true,
    "weight_basis_quote": "\"223 kg (rilevati a secco)\"",
-   "decision": "benchmark",
+   "decision": "excluded",
    "manufacturer": "Benelli",
    "model": "TRK 502",
    "year": 2017,
-   "reason": "No test before. The side bags in the photos are optional; the text rides without them.",
-   "row": {
-    "et": 14.4,
-    "trap_kmh": 0.0,
-    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
-    "test_id": null
-   }
+   "reason": "No test before, but the printed 0-400 m (14,4 s) does not fit the same table's 0-100 km/h (6,95 s) and 0-1000 m (30,35 s): fitted on every other inSella table, those two predict 15.2 s, 5.4 robust standard deviations away (no other table is past 2.8). The bike is also the slowest of inSella's three Benelli 500s to 100 km/h and over 1000 m, at the same dyno power, yet 0.65 s the quickest at 400 m. Read the same way twice; taken as a misprint. No row."
   },
   {
    "url": "https://www.insella.it/prova/yamaha-sr-400-2016",

@@ -4061,16 +4061,9 @@ BENCHMARKS.extend(
             0.0,
             "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
         ),
-        # inSella, "Benelli TRK 502 2017": "0-400 m" 14,4 s
-        # URL: https://www.insella.it/prova/benelli-trk-502-2017
-        (
-            "Benelli",
-            "TRK 502",
-            2017,
-            14.40,
-            0.0,
-            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
-        ),
+        # inSella's Benelli TRK 502 2017 test is not used: its printed 0-400 m
+        # (14,4 s) does not fit its own 0-100 km/h and 0-1000 m (see
+        # scripts/insella_tests.json and test_insella_tests.py).
         # inSella, "Honda X-ADV DCT 2025": "0-400 m" 14,0 s
         # URL: https://www.insella.it/prova/honda-x-adv-dct-2025
         (

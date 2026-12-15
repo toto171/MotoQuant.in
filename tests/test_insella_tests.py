@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from scripts import phys_weighted_sweep as pws, sweep_lib
@@ -110,6 +111,53 @@ def test_no_bike_is_scored_on_another_bikes_table():
             ]
     bear = next(r for r in DATA["rows"] if r["model"] == "Bear 650")
     assert bear["decision"] == "excluded"
+
+
+def _t400_consistency():
+    """``{table: (rows, z)}``: for each distinct inSella table, how far its
+    0-400 m sits from what its own 0-100 km/h and 0-1000 m predict, in robust
+    standard deviations of a linear fit over every other table (leave one
+    out). A 0-400 m under 5 s is no road bike's (the NT1100's "2,1") and is
+    left out of the fits."""
+    tables = {}
+    for r in DATA["rows"]:
+        fr = r["reads"]["first_read"]
+        t400, t100, t1000 = fr["t400_s"], fr["t0_100_s"], fr["t1000_s"]
+        if not (t400 and t100 and t1000) or t400 < 5.0:
+            continue
+        tables.setdefault((t400, t100, t1000, fr["vmax_kmh"]), []).append(r)
+    keys = list(tables)
+    x = np.array([[1.0, k[1], k[2]] for k in keys])
+    y = np.array([k[0] for k in keys])
+    out = {}
+    for i, k in enumerate(keys):
+        others = np.arange(len(keys)) != i
+        beta, *_ = np.linalg.lstsq(x[others], y[others], rcond=None)
+        res = y[others] - x[others] @ beta
+        sd = 1.4826 * float(np.median(np.abs(res - np.median(res))))
+        out[k] = (tables[k], float(y[i] - x[i] @ beta) / sd)
+    return out
+
+
+def test_a_0_400_m_that_does_not_fit_its_own_table_is_not_used():
+    # inSella's 0-100 km/h and 0-1000 m pin down its 0-400 m to about 0.17 s
+    # across the tables read. A printed 0-400 m more than 3.5 robust standard
+    # deviations from what its own table predicts is a misprint, not a test:
+    # the TRK 502's 14,4 s sits 5.4 away (its 0-100 and 0-1000 m predict
+    # 15.2 s, and it is the slowest Benelli 500 to 100 km/h and over 1000 m
+    # but the quickest at 400 m). No table in use is past 3.
+    consistency = _t400_consistency()
+    assert len(consistency) >= 40
+    for rows, z in consistency.values():
+        if abs(z) > 3.5:
+            assert all(r["decision"] == "excluded" for r in rows), (
+                [r["url"] for r in rows],
+                round(z, 1),
+            )
+    trk = next(r for r in DATA["rows"] if r["model"] == "TRK 502")
+    assert trk["decision"] == "excluded"
+    trk_z = next(z for rows, z in consistency.values() if trk in rows)
+    assert trk_z < -3.5
 
 
 @pytest.mark.parametrize("row", _corpus_rows(), ids=lambda r: f"{r[1]} {r[2]}")

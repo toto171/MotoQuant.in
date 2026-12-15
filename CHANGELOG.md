@@ -10,6 +10,22 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — inSella 0-400 m tests of cruisers, mid twins, singles and touring bikes (2026-12-15)
+- A second batch of inSella road tests, each read twice: 15 benchmark rows
+  (12 bikes scored for the first time; the ZX-4RR, Interceptor 650 and
+  Super Meteor 650 move from estimates to measured tests) and 6 second tests
+  (Nightster, Vulcan S, Rocket 3 R, SR400, FTR 1200 S, V-Strom 1050).
+- Left out: the Bear 650 page, which reprints the 2019 Interceptor 650
+  table; an altered 450MT reprint; the NT1100's misprinted 0-400 m; and the
+  TRK 502, whose printed 0-400 m does not fit its own 0-100 km/h and
+  0-1000 m. Guard tests now refuse a table that matches a different bike's
+  test, and a 0-400 m more than 3.5 robust SDs from what its own table
+  predicts.
+- Accuracy 0.2203 s over 255 → 0.2297 s over 267 (allowed regression, more
+  truthful data; the same 255 bikes 0.2203 → 0.2206 s). Over 400-1000 m the
+  sim is 0.81 s quick of 20 of 21 of these bikes, a top-end lead for
+  upright bikes and cruisers. Write-up `reports/insella_tests_batch2_2026_12.md`.
+
 ### Fixed — Cycle World citations nobody can find, and figures copied between bikes (2026-12-15)
 - Nine "Cycle World YYYY" rows that are in neither Cycle World's print
   archive nor a readable web copy are labelled `unverified`: weight 0.5
