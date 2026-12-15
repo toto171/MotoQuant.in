@@ -10,6 +10,18 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — an exhaust measured with its own ECU map holds the engine-map slot (2026-12-15)
+- Akrapovič measures its Fireblade, RSV4, Africa Twin and Panigale systems
+  with an ECU map it calls mandatory or ships in the kit, so their figures
+  already include a map. An ECU flash, piggyback or fuel controller fitted
+  next to one used to add its own gain on top. Such an exhaust
+  (`includes_ecu_map`) now holds both slots (`exhaust+ecu`) in the sim
+  routes, the chat, the CLI, the optimizer and the web picker. Before the
+  change the optimizer paired one of these exhausts with a PCVI Stage 2 in
+  34 of 96 builds on the 12 bikes they fit; after it, in none.
+  Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 4.
+
 ### Added — Sport Rider tests for sport bikes without a measured row (2026-12-15)
 - 16 more rows of Sport Rider's archive table: first rows for the S 1000 RR
   2015-18, YZF-R1M, 1098, GSX-R600 and GSX-R750 2011-2024 and 996 Biposto,
