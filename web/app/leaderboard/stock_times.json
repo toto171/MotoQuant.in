@@ -3027,17 +3027,6 @@
    "trap_kmh": 171.8
   },
   {
-   "id": 771,
-   "manufacturer": "Yamaha",
-   "model": "MT-07 SP (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 689.0,
-   "et_s": 12.439,
-   "trap_kmh": 171.9
-  },
-  {
    "id": 303,
    "manufacturer": "Indian",
    "model": "Pursuit Dark Horse (2024-2025)",
@@ -4235,17 +4224,6 @@
    "displacement_cc": 676.0,
    "et_s": 15.031,
    "trap_kmh": 159.3
-  },
-  {
-   "id": 3601,
-   "manufacturer": "Royal Enfield",
-   "model": "Scram 450 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 452.0,
-   "et_s": 15.033,
-   "trap_kmh": 137.9
   },
   {
    "id": 738,

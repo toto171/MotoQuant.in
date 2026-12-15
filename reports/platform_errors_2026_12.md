@@ -671,8 +671,12 @@ carrying it, the rule can no longer see it.
 ### Effect
 
 The MT-07 SP's copied Motorcycle Consumer News row (12.13 s) simulated
-about 0.1 s slow, closer than the class average, so the class and the
-headline get slightly worse on fewer, real tests: sport twins 0.1806 -> 0.1823 s over 50 (was 51), all
-matches 0.2276 -> 0.2281 s over 287 (was 288; bias -0.0192 -> -0.0197).
-The Scram 450 had no test. Nothing else moves; the reference times are
+about 0.1 s slow, closer than the class average: sport twins go from
+0.1806 to 0.1823 s over 50 (was 51). With one reference row fewer
+(177 -> 176), the benchmark reviewer's spreads move a little, and the
+derived Tiger 900 GT Pro row (11.60 s at 202 km/h, weight 0.1) now sits
+at +3.6 spreads on trap speed for its time, past the 3.5 cut, so it is held
+(`scripts/benchmark_holds.json`): adventure 0.2505 -> 0.2522 s over 15.
+All matches 0.2276 -> 0.2282 s over 286 (was 288; bias -0.0192 ->
+-0.0197). The Scram 450 had no test. The reference times are
 bit-identical.

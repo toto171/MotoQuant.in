@@ -5,20 +5,20 @@
   "R1": 10.138,
   "Hayabusa": 10.1133
  },
- "n_matched": 288,
+ "n_matched": 286,
  "n_stated_conditions": 178,
  "overall": {
-  "n": 288,
-  "w_mean_abs": 0.2276,
-  "w_bias": -0.0192,
-  "raw_mean_abs": 0.2466
+  "n": 286,
+  "w_mean_abs": 0.2282,
+  "w_bias": -0.0197,
+  "raw_mean_abs": 0.2478
  },
  "distribution": {
-  "within_0_05": 49,
-  "within_0_10": 91,
-  "within_0_20": 156,
-  "within_0_50": 257,
-  "within_1_00": 278
+  "within_0_05": 48,
+  "within_0_10": 90,
+  "within_0_20": 154,
+  "within_0_50": 255,
+  "within_1_00": 276
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -29,10 +29,10 @@
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
-   "n": 51,
-   "w_mean_abs": 0.1806,
-   "w_bias": -0.0193,
-   "raw_mean_abs": 0.1805,
+   "n": 50,
+   "w_mean_abs": 0.1823,
+   "w_bias": -0.0221,
+   "raw_mean_abs": 0.182,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -57,10 +57,10 @@
    "label": "Entry (200-300cc)"
   },
   "adventure": {
-   "n": 16,
-   "w_mean_abs": 0.2505,
-   "w_bias": -0.1779,
-   "raw_mean_abs": 0.225,
+   "n": 15,
+   "w_mean_abs": 0.2522,
+   "w_bias": -0.179,
+   "raw_mean_abs": 0.2374,
    "label": "Adventure (700cc+)"
   },
   "mid-twin-300-500": {
@@ -1189,27 +1189,6 @@
    "source": "MotoStatz (Dragy, stock 636 test with 2021 photos, not a 2024 bike; platform: same engine)",
    "weight": 0.5,
    "quality": "platform_substitution",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Triumph",
-   "model": "Tiger 900 GT Pro (2024-2026)",
-   "year": 2024,
-   "disp_cc": 888.0,
-   "real_et": 11.6,
-   "sim_et": 11.5609,
-   "delta": -0.0391,
-   "abs_delta": 0.0391,
-   "real_trap": 202,
-   "sim_trap": 188.5,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
-   "weight": 0.1,
-   "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -2708,27 +2687,6 @@
    "cluster": "touring",
    "cluster_label": "Touring",
    "source": "MotoStatz 2026 (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "MT-07 SP",
-   "year": 2021,
-   "disp_cc": 689,
-   "real_et": 12.13,
-   "sim_et": 12.2365,
-   "delta": 0.1065,
-   "abs_delta": 0.1065,
-   "real_trap": 173,
-   "sim_trap": 174.8,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Motorcycle Consumer News (stock instrumented, FZ-07/MT-07 CP2)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
