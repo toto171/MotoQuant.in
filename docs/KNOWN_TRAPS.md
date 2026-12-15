@@ -400,4 +400,9 @@ four-strokes carry `stroke_type: 4` (`seed_catalogs/stroke_fitment.py`), and
 systems split by engine layout (inline fours +6.6 %, twins and triples
 +1.8 %; `seed_catalogs/full_systems.py`), and the catalog codes the VMAX
 (a V4) as I4 and BMW's boxers as I2, so a layout rule needs an exception
-list (`LAYOUT_CODED_WRONG`).
+list (`LAYOUT_CODED_WRONG`). Every parts row lists its estimated values in
+`specifications["unsourced"]` (`seed_catalogs/value_sources.py`); a part
+that writes a new kind of path, or a sourced value that loses its mark,
+fails `tests/test_value_sources.py` until it is classified. Fit by what the
+part attaches to: an exhaust rule that also asked for a chain pitch fitted no
+bike once the catalog's chain data disagreed.

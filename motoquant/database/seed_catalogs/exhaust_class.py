@@ -161,6 +161,7 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "TFC-APACHE310-FULL",
         "TSL-CB300R-SLP",
         "YOSH-19450BP520",
+        "DYS-XTREME160-FULL",
     }
 )
 
