@@ -3632,6 +3632,17 @@
    "trap_kmh": 154.6
   },
   {
+   "id": 93,
+   "manufacturer": "Husqvarna",
+   "model": "Vitpilen 401 (2020-2024)",
+   "year_from": 2020,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 373.0,
+   "et_s": 13.851,
+   "trap_kmh": 153.1
+  },
+  {
    "id": 114,
    "manufacturer": "Honda",
    "model": "CBR500R (2022-2026)",
@@ -3641,17 +3652,6 @@
    "displacement_cc": 471.0,
    "et_s": 13.857,
    "trap_kmh": 154.3
-  },
-  {
-   "id": 93,
-   "manufacturer": "Husqvarna",
-   "model": "Vitpilen 401 (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 373.0,
-   "et_s": 13.866,
-   "trap_kmh": 153.1
   },
   {
    "id": 185,
@@ -3731,15 +3731,15 @@
    "trap_kmh": 149.0
   },
   {
-   "id": 66,
+   "id": 67,
    "manufacturer": "KTM",
-   "model": "Duke 390 (2017-2023)",
-   "year_from": 2017,
-   "year_to": 2023,
-   "category": "naked",
+   "model": "RC 390 (2022-2024)",
+   "year_from": 2022,
+   "year_to": 2024,
+   "category": "sport",
    "displacement_cc": 373.0,
-   "et_s": 14.039,
-   "trap_kmh": 148.1
+   "et_s": 14.06,
+   "trap_kmh": 150.8
   },
   {
    "id": 762,
@@ -3786,17 +3786,6 @@
    "trap_kmh": 141.1
   },
   {
-   "id": 67,
-   "manufacturer": "KTM",
-   "model": "RC 390 (2022-2024)",
-   "year_from": 2022,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 373.0,
-   "et_s": 14.11,
-   "trap_kmh": 151.3
-  },
-  {
    "id": 92,
    "manufacturer": "Husqvarna",
    "model": "Svartpilen 401 (2020-2024)",
@@ -3804,8 +3793,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 373.0,
-   "et_s": 14.115,
-   "trap_kmh": 147.9
+   "et_s": 14.101,
+   "trap_kmh": 146.8
   },
   {
    "id": 152,
@@ -3861,6 +3850,17 @@
    "displacement_cc": 373.2,
    "et_s": 14.157,
    "trap_kmh": 146.0
+  },
+  {
+   "id": 66,
+   "manufacturer": "KTM",
+   "model": "Duke 390 (2017-2023)",
+   "year_from": 2017,
+   "year_to": 2023,
+   "category": "naked",
+   "displacement_cc": 373.0,
+   "et_s": 14.167,
+   "trap_kmh": 146.2
   },
   {
    "id": 4647,

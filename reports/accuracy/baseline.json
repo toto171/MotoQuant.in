@@ -3,7 +3,7 @@
   "offsets_s": {
    "Cycle World": 0.0152,
    "Indonesian press": -0.1706,
-   "MotoStatz and other Dragy runs": 0.0144,
+   "MotoStatz and other Dragy runs": 0.0131,
    "Sport Rider": -0.0399,
    "Sport Rider (2,000 ft era)": 0.0803,
    "inSella": -0.1077
@@ -76,7 +76,7 @@
    },
    {
     "bikes": {
-     "Suzuki SV650 (2016)": 0.333,
+     "Suzuki SV650 (2016)": 0.334,
      "Suzuki V-Strom 650 (DL650) (2012)": 0.287
     },
     "bikes_same_sign": 2,
@@ -84,24 +84,24 @@
     "n_tests": 3,
     "platform": "Suzuki 81 x 63 mm twin",
     "trap_pct": -2.39,
-    "w_bias": 0.2977,
-    "z": 2.87
+    "w_bias": 0.2982,
+    "z": 2.88
    },
    {
     "bikes": {
      "Yamaha MT-07 (2018)": 0.012,
      "Yamaha MT-07 (2025-2026) (2025)": 0.21,
      "Yamaha Tenere 700 (2019)": 0.553,
-     "Yamaha XSR700 (2018)": -0.065,
-     "Yamaha YZF-R7 (2022)": 0.338
+     "Yamaha XSR700 (2018)": -0.063,
+     "Yamaha YZF-R7 (2022)": 0.34
     },
     "bikes_same_sign": 4,
     "n_bikes": 5,
     "n_tests": 6,
     "platform": "Yamaha 80 x 69 mm twin",
     "trap_pct": -0.48,
-    "w_bias": 0.2668,
-    "z": 2.7
+    "w_bias": 0.2672,
+    "z": 2.71
    },
    {
     "bikes": {
@@ -143,8 +143,8 @@
     "bikes": {
      "Yamaha MT-15 (Indonesia) (2019)": 0.386,
      "Yamaha XSR155 (2019)": 0.179,
-     "Yamaha YZF-R15 V3 (2018)": -0.014,
-     "Yamaha YZF-R15 V4 (2021)": 0.024,
+     "Yamaha YZF-R15 V3 (2018)": -0.013,
+     "Yamaha YZF-R15 V4 (2021)": 0.025,
      "Yamaha YZF-R15M (2021)": 0.507
     },
     "bikes_same_sign": 4,
@@ -152,8 +152,8 @@
     "n_tests": 5,
     "platform": "Yamaha 58 x 59 mm single",
     "trap_pct": 2.6,
-    "w_bias": 0.2164,
-    "z": 2.39
+    "w_bias": 0.2169,
+    "z": 2.4
    },
    {
     "bikes": {
@@ -169,28 +169,28 @@
    },
    {
     "bikes": {
-     "Ducati DesertX (2022)": -0.244,
-     "Ducati Monster 937 (2021)": -0.307
+     "Ducati DesertX (2022)": -0.243,
+     "Ducati Monster 937 (2021)": -0.306
     },
     "bikes_same_sign": 2,
     "n_bikes": 2,
     "n_tests": 2,
     "platform": "Ducati 94 x 68 mm twin",
     "trap_pct": 5.34,
-    "w_bias": -0.2755,
-    "z": -2.17
+    "w_bias": -0.2742,
+    "z": -2.16
    },
    {
     "bikes": {
-     "Yamaha YZF-R3 (2015)": -0.27
+     "Yamaha YZF-R3 (2015)": -0.269
     },
     "bikes_same_sign": 1,
     "n_bikes": 1,
     "n_tests": 2,
     "platform": "Yamaha 68 x 44 mm twin",
     "trap_pct": 1.12,
-    "w_bias": -0.27,
-    "z": -2.13
+    "w_bias": -0.2693,
+    "z": -2.12
    },
    {
     "bikes": {
@@ -235,34 +235,34 @@
      "Kawasaki Ninja H2 (2015)": 0.364,
      "Kawasaki Ninja H2 SX (2018-2023) (2018)": 0.179,
      "Kawasaki Ninja H2 SX SE+ (2024)": 0.179,
-     "Kawasaki Ninja H2R (2015)": -0.124,
+     "Kawasaki Ninja H2R (2015)": -0.123,
      "Kawasaki Ninja ZX-10R (2004)": 0.088,
      "Kawasaki Ninja ZX-10R (2006)": 0.086,
      "Kawasaki Ninja ZX-10R (2008)": 0.121,
      "Kawasaki Ninja ZX-10R (2011)": 0.016,
-     "Kawasaki Ninja ZX-10RR (2021)": -0.042
+     "Kawasaki Ninja ZX-10RR (2021)": -0.041
     },
     "bikes_same_sign": 7,
     "n_bikes": 9,
     "n_tests": 13,
     "platform": "Kawasaki 76 x 55 mm four",
     "trap_pct": -1.5,
-    "w_bias": 0.0864,
-    "z": 1.73
+    "w_bias": 0.0866,
+    "z": 1.74
    },
    {
     "bikes": {
-     "Yamaha MT-09 Y-AMT (2024-2026) (2024)": -0.193,
-     "Yamaha Tracer 9 GT (2021)": -0.145,
-     "Yamaha XSR900 (2022)": -0.198
+     "Yamaha MT-09 Y-AMT (2024-2026) (2024)": -0.191,
+     "Yamaha Tracer 9 GT (2021)": -0.144,
+     "Yamaha XSR900 (2022)": -0.197
     },
     "bikes_same_sign": 3,
     "n_bikes": 3,
     "n_tests": 3,
     "platform": "Yamaha 78 x 62 mm triple",
     "trap_pct": 0.73,
-    "w_bias": -0.1787,
-    "z": -1.72
+    "w_bias": -0.1774,
+    "z": -1.71
    },
    {
     "bikes": {
@@ -280,19 +280,19 @@
    },
    {
     "bikes": {
-     "Aprilia RS 660 (2021)": -0.038,
-     "Aprilia RS 660 Extrema (2024)": -0.038,
-     "Aprilia RS 660 Factory (2025)": -0.038,
+     "Aprilia RS 660 (2021)": -0.037,
+     "Aprilia RS 660 Extrema (2024)": -0.037,
+     "Aprilia RS 660 Factory (2025)": -0.037,
      "Aprilia Tuareg 660 (2022)": 0.493,
-     "Aprilia Tuono 660 (2021)": 0.171
+     "Aprilia Tuono 660 (2021)": 0.172
     },
     "bikes_same_sign": 2,
     "n_bikes": 5,
     "n_tests": 3,
     "platform": "Aprilia 81 x 64 mm twin",
     "trap_pct": -0.88,
-    "w_bias": 0.2083,
-    "z": 1.65
+    "w_bias": 0.2092,
+    "z": 1.66
    },
    {
     "bikes": {
@@ -322,16 +322,16 @@
    {
     "bikes": {
      "Honda CB650F (2014)": -0.375,
-     "Honda CBR650R (2019)": -0.018,
-     "Honda CBR650R E-Clutch (2024)": -0.018
+     "Honda CBR650R (2019)": -0.017,
+     "Honda CBR650R E-Clutch (2024)": -0.017
     },
     "bikes_same_sign": 3,
     "n_bikes": 3,
     "n_tests": 2,
     "platform": "Honda 67 x 46 mm four",
     "trap_pct": 3.52,
-    "w_bias": -0.1965,
-    "z": -1.55
+    "w_bias": -0.1959,
+    "z": -1.54
    },
    {
     "bikes": {
@@ -360,14 +360,27 @@
    },
    {
     "bikes": {
-     "Kawasaki Ninja ZX-9R (2000)": 0.135
+     "Honda CBR250RR (Indonesia) (2017)": 0.078,
+     "Honda CBR250RR SP (Indonesia) (2020)": 0.322
+    },
+    "bikes_same_sign": 2,
+    "n_bikes": 2,
+    "n_tests": 3,
+    "platform": "Honda 62 x 41 mm twin",
+    "trap_pct": 1.43,
+    "w_bias": 0.1595,
+    "z": 1.51
+   },
+   {
+    "bikes": {
+     "Kawasaki Ninja ZX-9R (2000)": 0.136
     },
     "bikes_same_sign": 1,
     "n_bikes": 1,
     "n_tests": 4,
     "platform": "Kawasaki 73 x 53 mm four",
     "trap_pct": -2.0,
-    "w_bias": 0.1353,
+    "w_bias": 0.1357,
     "z": 1.51
    },
    {
@@ -384,19 +397,6 @@
    },
    {
     "bikes": {
-     "Honda CBR250RR (Indonesia) (2017)": 0.077,
-     "Honda CBR250RR SP (Indonesia) (2020)": 0.322
-    },
-    "bikes_same_sign": 2,
-    "n_bikes": 2,
-    "n_tests": 3,
-    "platform": "Honda 62 x 41 mm twin",
-    "trap_pct": 1.43,
-    "w_bias": 0.159,
-    "z": 1.5
-   },
-   {
-    "bikes": {
      "Honda CB1000R (2021)": 0.135,
      "Honda CBR 1000RR Fireblade (2004)": 0.115
     },
@@ -407,6 +407,21 @@
     "trap_pct": -2.01,
     "w_bias": 0.119,
     "z": 1.48
+   },
+   {
+    "bikes": {
+     "KTM 390 Adventure (2020)": 0.512,
+     "KTM Duke 390 (2013)": -0.122,
+     "KTM Duke 390 (2017)": -0.054,
+     "KTM RC 390 (2022)": 0.594
+    },
+    "bikes_same_sign": 2,
+    "n_bikes": 4,
+    "n_tests": 4,
+    "platform": "KTM 89 x 60 mm single",
+    "trap_pct": -2.15,
+    "w_bias": 0.2326,
+    "z": 1.44
    },
    {
     "bikes": {
@@ -435,21 +450,6 @@
    },
    {
     "bikes": {
-     "KTM 390 Adventure (2020)": 0.512,
-     "KTM Duke 390 (2013)": -0.122,
-     "KTM Duke 390 (2017)": -0.177,
-     "KTM RC 390 (2022)": 0.648
-    },
-    "bikes_same_sign": 2,
-    "n_bikes": 4,
-    "n_tests": 4,
-    "platform": "KTM 89 x 60 mm single",
-    "trap_pct": -1.49,
-    "w_bias": 0.2153,
-    "z": 1.17
-   },
-   {
-    "bikes": {
      "Yamaha MT-10 (2016)": -0.096,
      "Yamaha MT-10 SP (2022)": -0.096,
      "Yamaha YZF-R1 (2015)": 0.011,
@@ -465,27 +465,27 @@
    },
    {
     "bikes": {
-     "Indian FTR 1200 S (2019)": -0.135
+     "Indian FTR 1200 S (2019)": -0.134
     },
     "bikes_same_sign": 1,
     "n_bikes": 1,
     "n_tests": 2,
     "platform": "Indian 107 x 67 mm twin",
     "trap_pct": 0.12,
-    "w_bias": -0.1349,
+    "w_bias": -0.1342,
     "z": -1.06
    },
    {
     "bikes": {
      "Yamaha YZF-R6 (13S) (2008)": -0.065,
-     "Yamaha YZF-R6 (2017)": -0.123
+     "Yamaha YZF-R6 (2017)": -0.121
     },
     "bikes_same_sign": 2,
     "n_bikes": 2,
     "n_tests": 6,
     "platform": "Yamaha 67 x 43 mm four",
     "trap_pct": -0.47,
-    "w_bias": -0.075,
+    "w_bias": -0.0748,
     "z": -1.02
    },
    {
@@ -543,7 +543,7 @@
      "BMW M1000RR (2021)": -0.581,
      "BMW S 1000 RR (2015)": -0.169,
      "BMW S 1000 RR (2019)": -0.439,
-     "BMW S1000R (2021)": -0.071,
+     "BMW S1000R (2021)": -0.07,
      "BMW S1000XR (2020)": 0.06
     },
     "bikes_same_sign": 4,
@@ -551,20 +551,20 @@
     "n_tests": 6,
     "platform": "BMW 80 x 50 mm four",
     "trap_pct": 0.31,
-    "w_bias": -0.1132,
+    "w_bias": -0.113,
     "z": -0.95
    },
    {
     "bikes": {
      "Ducati Diavel V4 (2023)": 0.244,
-     "Ducati Multistrada V4 (2021)": -0.336
+     "Ducati Multistrada V4 (2021)": -0.335
     },
     "bikes_same_sign": 1,
     "n_bikes": 2,
     "n_tests": 3,
     "platform": "Ducati 83 x 54 mm four",
     "trap_pct": 1.45,
-    "w_bias": -0.1423,
+    "w_bias": -0.1419,
     "z": -0.9
    },
    {
@@ -595,7 +595,7 @@
    {
     "bikes": {
      "Kawasaki Ninja 1000 (Z1000SX) (2011)": -0.329,
-     "Kawasaki Ninja 1000SX (2020)": -0.154,
+     "Kawasaki Ninja 1000SX (2020)": -0.153,
      "Kawasaki Z1000 (2014)": 0.333
     },
     "bikes_same_sign": 2,
@@ -603,7 +603,7 @@
     "n_tests": 4,
     "platform": "Kawasaki 77 x 56 mm four",
     "trap_pct": 0.83,
-    "w_bias": -0.1198,
+    "w_bias": -0.1194,
     "z": -0.84
    },
    {
@@ -657,7 +657,7 @@
     "n_tests": 2,
     "platform": "Kawasaki 83 x 60 mm twin",
     "trap_pct": -5.86,
-    "w_bias": 0.0897,
+    "w_bias": 0.0903,
     "z": 0.71
    },
    {
@@ -679,14 +679,14 @@
    {
     "bikes": {
      "Kawasaki Z900 (2020)": 0.018,
-     "Kawasaki Z900RS (2018)": -0.194
+     "Kawasaki Z900RS (2018)": -0.193
     },
     "bikes_same_sign": 1,
     "n_bikes": 2,
     "n_tests": 2,
     "platform": "Kawasaki 73 x 56 mm four",
     "trap_pct": 0.31,
-    "w_bias": -0.0882,
+    "w_bias": -0.0876,
     "z": -0.69
    },
    {
@@ -732,19 +732,19 @@
    },
    {
     "bikes": {
-     "Kawasaki Ninja 300 (2013)": 0.085
+     "Kawasaki Ninja 300 (2013)": 0.086
     },
     "bikes_same_sign": 1,
     "n_bikes": 1,
     "n_tests": 4,
     "platform": "Kawasaki 62 x 49 mm twin",
     "trap_pct": 0.37,
-    "w_bias": 0.0852,
+    "w_bias": 0.0855,
     "z": 0.58
    },
    {
     "bikes": {
-     "Honda CB500F (2019)": 0.303,
+     "Honda CB500F (2019)": 0.304,
      "Honda CL500 (2023)": -0.171,
      "Honda CMX500 Rebel (2017)": -0.46
     },
@@ -753,7 +753,7 @@
     "n_tests": 5,
     "platform": "Honda 67 x 67 mm twin",
     "trap_pct": -0.43,
-    "w_bias": -0.097,
+    "w_bias": -0.0967,
     "z": -0.57
    },
    {
@@ -809,7 +809,7 @@
    },
    {
     "bikes": {
-     "Ducati Panigale V2 (2020)": -0.162,
+     "Ducati Panigale V2 (2020)": -0.161,
      "Ducati Streetfighter V2 (2022)": 0.208
     },
     "bikes_same_sign": 1,
@@ -817,20 +817,20 @@
     "n_tests": 2,
     "platform": "Ducati 100 x 61 mm twin",
     "trap_pct": -0.73,
-    "w_bias": 0.0229,
+    "w_bias": 0.0235,
     "z": 0.18
    },
    {
     "bikes": {
      "Kawasaki Ninja ZX-6R (2003)": -0.023,
-     "Kawasaki Ninja ZX-6R (2019)": -0.005
+     "Kawasaki Ninja ZX-6R (2019)": -0.003
     },
     "bikes_same_sign": 2,
     "n_bikes": 2,
     "n_tests": 3,
     "platform": "Kawasaki 68 x 44 mm four",
     "trap_pct": 0.04,
-    "w_bias": -0.0166,
+    "w_bias": -0.0161,
     "z": -0.16
    },
    {
@@ -897,28 +897,28 @@
    {
     "bikes": {
      "Kawasaki Ninja 400 (2018)": -0.235,
-     "Kawasaki Z400 (2019)": 0.21
+     "Kawasaki Z400 (2019)": 0.212
     },
     "bikes_same_sign": 1,
     "n_bikes": 2,
     "n_tests": 2,
     "platform": "Kawasaki 70 x 52 mm twin",
     "trap_pct": -3.41,
-    "w_bias": -0.0121,
-    "z": -0.08
+    "w_bias": -0.0115,
+    "z": -0.07
    },
    {
     "bikes": {
      "Honda CBR 600RR (2007)": 0.023,
-     "Honda CBR 600RR (2013-2020) (2013)": -0.059
+     "Honda CBR 600RR (2013-2020) (2013)": -0.058
     },
     "bikes_same_sign": 1,
     "n_bikes": 2,
     "n_tests": 6,
     "platform": "Honda 67 x 43 mm four",
     "trap_pct": 0.49,
-    "w_bias": -0.0041,
-    "z": -0.06
+    "w_bias": -0.0039,
+    "z": -0.05
    },
    {
     "bikes": {
@@ -954,8 +954,8 @@
    "w_sum": 31.5,
    "without": {
     "n": 252,
-    "w_bias": -0.0412,
-    "w_mean_abs": 0.2223,
+    "w_bias": -0.0408,
+    "w_mean_abs": 0.2215,
     "w_sum": 218.6
    }
   },
@@ -966,8 +966,8 @@
    "w_sum": 31.0,
    "without": {
     "n": 259,
-    "w_bias": -0.0293,
-    "w_mean_abs": 0.2182,
+    "w_bias": -0.029,
+    "w_mean_abs": 0.2174,
     "w_sum": 215.4
    }
   },
@@ -978,32 +978,32 @@
    "w_sum": 4.0,
    "without": {
     "n": 279,
-    "w_bias": -0.0441,
-    "w_mean_abs": 0.2184,
+    "w_bias": -0.0438,
+    "w_mean_abs": 0.2176,
     "w_sum": 235.4
    }
   },
   "MotoStatz and other Dragy runs": {
    "n_tests": 46,
-   "w_bias": 0.0128,
-   "w_mean_abs": 0.1601,
+   "w_bias": 0.0116,
+   "w_mean_abs": 0.1589,
    "w_sum": 45.0,
    "without": {
     "n": 245,
-    "w_bias": -0.0527,
-    "w_mean_abs": 0.2323,
+    "w_bias": -0.0521,
+    "w_mean_abs": 0.2317,
     "w_sum": 202.4
    }
   },
   "Motorcycle Consumer News": {
    "n_tests": 7,
-   "w_bias": 0.0691,
-   "w_mean_abs": 0.1324,
+   "w_bias": 0.0883,
+   "w_mean_abs": 0.1131,
    "w_sum": 6.4,
    "without": {
     "n": 278,
-    "w_bias": -0.0393,
-    "w_mean_abs": 0.2233,
+    "w_bias": -0.0395,
+    "w_mean_abs": 0.2231,
     "w_sum": 235.0
    }
   },
@@ -1014,8 +1014,8 @@
    "w_sum": 16.7,
    "without": {
     "n": 282,
-    "w_bias": -0.0393,
-    "w_mean_abs": 0.218,
+    "w_bias": -0.039,
+    "w_mean_abs": 0.2172,
     "w_sum": 238.4
    }
   },
@@ -1026,8 +1026,8 @@
    "w_sum": 123.0,
    "without": {
     "n": 231,
-    "w_bias": -0.0563,
-    "w_mean_abs": 0.2363,
+    "w_bias": -0.056,
+    "w_mean_abs": 0.2354,
     "w_sum": 187.4
    }
   },
@@ -1038,8 +1038,8 @@
    "w_sum": 12.1,
    "without": {
     "n": 244,
-    "w_bias": -0.0344,
-    "w_mean_abs": 0.2122,
+    "w_bias": -0.0341,
+    "w_mean_abs": 0.2114,
     "w_sum": 227.3
    }
   },
@@ -1050,8 +1050,8 @@
    "w_sum": 58.0,
    "without": {
     "n": 237,
-    "w_bias": -0.0238,
-    "w_mean_abs": 0.202,
+    "w_bias": -0.0234,
+    "w_mean_abs": 0.2011,
     "w_sum": 193.4
    }
   },
@@ -1062,8 +1062,8 @@
    "w_sum": 5.2,
    "without": {
     "n": 275,
-    "w_bias": -0.0389,
-    "w_mean_abs": 0.2169,
+    "w_bias": -0.0386,
+    "w_mean_abs": 0.2161,
     "w_sum": 233.2
    }
   },
@@ -1074,8 +1074,8 @@
    "w_sum": 1.2,
    "without": {
     "n": 278,
-    "w_bias": -0.0387,
-    "w_mean_abs": 0.2189,
+    "w_bias": -0.0385,
+    "w_mean_abs": 0.2181,
     "w_sum": 237.2
    }
   }
@@ -1226,15 +1226,15 @@
   },
   "single-300-500": {
    "floor_s": 0.1404,
-   "gap_s": 0.2258,
+   "gap_s": 0.2139,
    "label": "Singles (300-500cc)",
    "measured_n": 15,
    "measured_share": 0.872,
-   "measured_w_mean_abs": 0.3662,
+   "measured_w_mean_abs": 0.3543,
    "n": 21,
-   "trap_w_mean_abs_kmh": 3.11,
-   "w_bias": -0.0602,
-   "w_mean_abs": 0.3549,
+   "trap_w_mean_abs_kmh": 3.27,
+   "w_bias": -0.0563,
+   "w_mean_abs": 0.3446,
    "w_sum": 17.2
   },
   "small-i4-screamer": {
@@ -1294,8 +1294,8 @@
  "generic_day": {
   "n": 282,
   "trap_w_mean_abs_kmh": 4.44,
-  "w_bias": -0.0363,
-  "w_mean_abs": 0.243,
+  "w_bias": -0.036,
+  "w_mean_abs": 0.2422,
   "w_sum": 233.9
  },
  "metric": "weighted mean |sim ET - published ET| (s) over every catalog bike bound to a published standing quarter-mile (or standing 400 m, scored at 400 m), epoch binding and source weights (scripts/phys_weighted_sweep.py), each row timed under its own convention and simulated under the test conditions its source states, with the test bike's own measured weight and power where the tester printed them (scripts/benchmark_conditions.json; the generic day and the catalog's bike otherwise); a bike with several separately timed measured tests is scored against their source-weighted mean (phys_weighted_sweep.tests_for)",
@@ -1313,11 +1313,11 @@
   "n": 282,
   "n_stated_conditions": 182,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 3.7,
-  "w_bias": -0.0399,
-  "w_mean_abs": 0.2193,
+  "trap_w_mean_abs_kmh": 3.71,
+  "w_bias": -0.0396,
+  "w_mean_abs": 0.2185,
   "w_sum": 238.4,
-  "within_0_10": 91,
+  "within_0_10": 92,
   "within_0_20": 153
  },
  "references": {
