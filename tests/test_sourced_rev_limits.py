@@ -8,19 +8,30 @@ from manufacturer documents and magazine tests.
   leave an entry silently orphaned.
 * Every entry cites its page, quotes the figure and sits above the bike's
   rated peak-power rpm.
-* The production path (``spec_to_bike_config``) really uses the figure.
+* The production path (``spec_to_bike_config``) really uses the figure,
+  and so does the shipped database (a missed reseed fails here).
+* The importer's derived factor for singles and twins under 700 cc stays
+  at the median of the sourced figures of its class.
 * The three pinned reference bikes are never touched.
 """
 
 from __future__ import annotations
 
+import json
 import logging
 import re
+import sqlite3
+import statistics
 import warnings
+from pathlib import Path
 
 import pytest
 
-from motoquant.scraper.importer import spec_to_bike_config
+from motoquant.scraper.importer import (
+    MID_TWIN_REDLINE_FACTOR,
+    SMALL_4T_REDLINE_FACTOR,
+    spec_to_bike_config,
+)
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 from motoquant.scraper.sourced_rev_limits import (
     HELD,
@@ -110,3 +121,75 @@ def test_lookup_is_exact_not_a_substring():
     assert sourced_rev_limit_for("Harley-Davidson", "V-Rod", 2002) is None
     assert sourced_rev_limit_for("Harley-Davidson", "VRSCA V-Rod", 2003) is None
     assert sourced_rev_limit_for(" harley-davidson ", "vrsca v-rod", 2002) == 9000
+
+
+DB = Path(__file__).resolve().parents[1] / "motoquant.db"
+
+
+def _db_redline(conn, spec) -> list:
+    """Redline of the current stock config of this catalog bike in the
+    database. The database names a bike after its catalog model with the
+    year range appended, unless the catalog name already carries it."""
+    names = {
+        spec.model_name,
+        f"{spec.model_name} ({spec.year_from})",
+        f"{spec.model_name} ({spec.year_from}-{spec.year_to})",
+    }
+    rows = conn.execute(
+        "SELECT b.model_name, c.engine_params FROM bike_configs c "
+        "JOIN bike_models b ON b.id = c.bike_model_id "
+        "JOIN manufacturers m ON m.id = b.manufacturer_id "
+        "WHERE m.name = ? AND b.year_from = ? "
+        "AND c.config_name = 'stock' AND c.is_current = 1",
+        (spec.manufacturer, spec.year_from),
+    ).fetchall()
+    return [json.loads(e)["redline_rpm"] for name, e in rows if name in names]
+
+
+@pytest.mark.parametrize("entry", SOURCED_REV_LIMITS, ids=_IDS)
+def test_the_shipped_database_carries_the_sourced_rev_limit(entry):
+    """A sourced limit must win in motoquant.db too, not only in the
+    importer: the site and the API read the database, so an entry added
+    without ``make reseed`` would leave the derived redline live there."""
+    if not DB.exists():
+        pytest.skip("no motoquant.db")
+    conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    try:
+        for mfr, model, year in entry["bikes"]:
+            (spec,) = _CATALOG[_key(mfr, model, year)]
+            found = _db_redline(conn, spec)
+            assert len(found) == 1, (model, year, found)
+            assert found[0] == entry["rpm"], (model, year, found[0], entry["rpm"])
+    finally:
+        conn.close()
+
+
+def _class_ratios(lo_cc: float, hi_cc: float) -> list[float]:
+    """Sourced limit / rated peak-power rpm of each entry whose bike is a
+    four-stroke single or twin of ``lo_cc`` <= cc < ``hi_cc`` (one figure
+    per entry: entries that bind sibling bikes count once)."""
+    out = []
+    for entry in SOURCED_REV_LIMITS:
+        (spec,) = _CATALOG[_key(*entry["bikes"][0])]
+        cc = spec.displacement_cc or 0
+        if spec.stroke_type == 2 or (spec.cylinders or 4) > 2:
+            continue
+        if lo_cc <= cc < hi_cc:
+            out.append(entry["rpm"] / spec.peak_power_rpm)
+    return out
+
+
+@pytest.mark.parametrize(
+    "lo_cc, hi_cc, factor",
+    [(0, 500, SMALL_4T_REDLINE_FACTOR), (500, 700, MID_TWIN_REDLINE_FACTOR)],
+)
+def test_derived_factor_sits_at_the_median_of_its_sourced_class(lo_cc, hi_cc, factor):
+    """The importer derives an unsourced bike's redline as factor x rated
+    peak-power rpm. The factor was calibrated (2026-12-15) as the median of
+    the sourced figures of its class; it must not drift from them as
+    entries are added (re-fit it, then re-run the accuracy sweep)."""
+    ratios = _class_ratios(lo_cc, hi_cc)
+    assert len(ratios) >= 4, ratios
+    assert factor == pytest.approx(statistics.median(ratios), abs=0.03), sorted(
+        round(r, 3) for r in ratios
+    )
