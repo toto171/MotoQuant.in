@@ -10499,9 +10499,14 @@ HONDA_SUPRA_GTR150_2018 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        "gear_ratios": [2.833, 1.875, 1.400, 1.133, 0.969, 0.852],
+        # Gearing and tyres from Astra Honda's SUPRA GTR 150 parts catalogue
+        # (FS150FG, first issue 1 March 2016): primary 75/23, gears 37/12,
+        # 33/17, 30/20, 27/22, 25/24, 24/26, sprockets 15/44, tyres 90/80-17
+        # and 120/70-17 (reports/gearing_sourcing_2026_12.md, batch 21).
+        "primary_ratio": 3.2609,
+        "gear_ratios": [3.0833, 1.9412, 1.5, 1.2273, 1.0417, 0.9231],
         "front_sprocket": 15,
-        "rear_sprocket": 42,
+        "rear_sprocket": 44,
         "chain_pitch": "428",
         # 2026-12 kerb-weight fix: replaces the 122 kg previously stored as dry mass,
         # which is not a figure the manufacturer publishes. Source: Wahana Honda
@@ -10510,8 +10515,8 @@ HONDA_SUPRA_GTR150_2018 = spec_from_dict(
         # Astra Honda's 'berat kosong' is its curb-weight figure (fuel and fluids in).
         "wet_mass_kg": 119.0,
         "wheelbase_mm": 1286.0,
-        "front_tire_size": "70/90-17",
-        "rear_tire_size": "80/90-17",
+        "front_tire_size": "90/80-17",
+        "rear_tire_size": "120/70-17",
         "cd": 0.74,
         "frontal_area_m2": 0.44,
     },
@@ -10539,9 +10544,14 @@ HONDA_SONIC_150R_2015 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        "gear_ratios": [2.833, 1.875, 1.400, 1.133, 0.969, 0.852],
+        # Gearing from Astra Honda's SONIC 150R parts catalogue (FS150G, 20 May
+        # 2015): primary 75/23, gears 37/12, 33/17, 30/20, 27/22, 25/24, 24/26
+        # (3rd/4th mainshaft teeth from the same part in the Supra GTR 150
+        # catalogue), sprockets 15/42 (gearing_sourcing_2026_12.md, batch 21).
+        "primary_ratio": 3.2609,
+        "gear_ratios": [3.0833, 1.9412, 1.5, 1.2273, 1.0417, 0.9231],
         "front_sprocket": 15,
-        "rear_sprocket": 39,
+        "rear_sprocket": 42,
         "chain_pitch": "428",
         # 2026-12 kerb-weight fix: the 114 kg previously stored as dry mass is the
         # published kerb figure. Source: Wahana Honda (official Astra Honda Motor main
