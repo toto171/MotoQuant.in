@@ -1,13 +1,17 @@
 """
 tests/test_exhaust_identity.py
 ==============================
-December 2026 mod audit (reports/mod_audit_2026_12.md, section 28): a parts
-row that names a product its maker sells under another name is renamed to
-that product (seed_catalogs/exhaust_identity.py) and carries its values.
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 28 and 30):
+a parts row that names a product its maker sells under another name is
+renamed to that product (seed_catalogs/exhaust_identity.py) and carries its
+values.
 
 * the shipped row and a fresh seed carry the product's name, type and table;
-* the row left the class lists that hold rows without a maker table;
-* the patch is idempotent, renames a copy that still has the old row, and is
+* a row with a maker table is in no class list, and a row that is a slip-on
+  is in no full-system class list (tests/test_exhaust_class.py recomputes the
+  slip-on classes from the rows' types and bikes);
+* every renamed row was read twice;
+* the patch is idempotent, renames a copy that still has the old rows, and is
   in the reseed chain.
 """
 
@@ -46,6 +50,7 @@ _HP = "engine.peak_power_hp"
 _TQ = "engine.peak_torque_nm"
 _MASS = "chassis.dry_mass_kg"
 _TIGER = "AK-TIGER1200-FS-TI"
+_KTM = "SCP-CRT-1290SAR-FS"
 
 
 def _load_patch():
@@ -146,17 +151,49 @@ class TestRenamed:
         for k in ("stock_kw", "system_kw", "system_weight_kg", "weight_change_kg"):
             assert e["read_1"][k] == e["read_2_blind"][k] == MAKER_DYNO[_TIGER][k]
 
-    def test_renamed_rows_left_the_class_lists(self):
-        classes = (
-            SMALL_EXHAUSTS
-            | LARGE_SLIP_ONS
-            | FULL_I4_SYSTEMS
+    def test_renamed_rows_sit_in_the_class_their_type_gives(self):
+        full = (
+            FULL_I4_SYSTEMS
             | TWIN_TRIPLE_FULL_SYSTEMS
             | LITRE_SUPERBIKE_FULL_SYSTEMS
             | DUCATI_FULL_SYSTEMS
         )
-        for pn in EXHAUST_IDENTITY:
-            assert pn not in classes, pn
+        for pn, e in EXHAUST_IDENTITY.items():
+            if pn in MAKER_DYNO:
+                assert pn not in full | SMALL_EXHAUSTS | LARGE_SLIP_ONS, pn
+            elif e["type"] == "slip_on":
+                assert pn not in full, pn
+            else:
+                assert pn not in SMALL_EXHAUSTS | LARGE_SLIP_ONS, pn
+
+    def test_section_30_slip_ons_took_the_big_slip_on_gain(self, db_path):
+        c = sqlite3.connect(db_path)
+        for pn in (
+            "SCP-CRM-NORDEN-FS",
+            _KTM,
+            "REM-R1200GS-FS",
+            "AGO-V85TT-FS",
+            "VH-REBEL1100-HO",
+        ):
+            assert pn in LARGE_SLIP_ONS, pn
+            row = _row(c, pn)
+            assert _j(row["param_multipliers"])[_HP] == 1.007, pn
+            assert _HP not in (_j(row["param_deltas"]) or {}), pn
+        # the Chief slip-ons also fit the 79 hp Bobber Dark Horse, below the
+        # class: the row keeps its value, marked unsourced
+        chief = _row(c, "RH-CHIEF-FS")
+        assert "RH-CHIEF-FS" not in LARGE_SLIP_ONS
+        assert _HP in _j(chief["param_deltas"])
+        assert _HP in _j(chief["specifications"])["unsourced"]
+
+    def test_every_rename_was_read_twice(self):
+        ev = json.loads(_EVIDENCE.read_text())["adv_cruiser_sweep"]["renamed"]
+        section_30 = {pn for pn in EXHAUST_IDENTITY if pn != _TIGER}
+        assert set(ev) == section_30
+        for pn, e in ev.items():
+            assert e["url"].startswith("https://"), pn
+            assert e["read_1"] and e["read_2_blind"], pn
+            assert e["type"] == EXHAUST_IDENTITY[pn]["type"], pn
 
 
 class TestPatch:
@@ -182,6 +219,7 @@ class TestPatch:
             "renamed": [],
             "missing": [],
             "tables_changed": [],
+            "class_rows_changed": 0,
             "marks_changed": 0,
         }
         tmp = tempfile.mkdtemp(prefix="mq_exhaust_identity_old_")
@@ -215,23 +253,53 @@ class TestPatch:
                     row["id"],
                 ),
             )
+            # and the KTM 1290 Super Adventure row as main had it before
+            # section 30
+            row = _row(c, _KTM)
+            rules = _j(row["fitment_rules"])
+            rules["description"] = (
+                "SC-Project titanium full system for KTM 1290 Super Adventure "
+                "R V2 litre ADV"
+            )
+            c.execute(
+                "UPDATE parts SET model_name=?, fitment_notes=?, fitment_rules=?, "
+                "specifications=?, param_deltas=?, param_multipliers=NULL "
+                "WHERE id=?",
+                (
+                    "CR-T Full System KTM 1290 SAR",
+                    rules["description"],
+                    json.dumps(rules),
+                    json.dumps(
+                        {
+                            "type": "full_system",
+                            "material": "titanium",
+                            "weight_kg": 4.5,
+                            "unsourced": [_HP, _TQ],
+                        }
+                    ),
+                    json.dumps({_HP: 10.2, _TQ: 7.0}),
+                    row["id"],
+                ),
+            )
             c.commit()
             c.close()
             res = patch.apply(old)
-            assert res["renamed"] == [_TIGER]
+            assert res["renamed"] == [_TIGER, _KTM]
             assert res["tables_changed"] == [_TIGER]
+            assert res["class_rows_changed"] == 1
             assert not res["missing"]
             a, b = sqlite3.connect(db_path), sqlite3.connect(old)
-            ra, rb = _row(a, _TIGER), _row(b, _TIGER)
-            for k in (
-                "model_name",
-                "fitment_notes",
-                "fitment_rules",
-                "param_deltas",
-                "param_multipliers",
-            ):
-                assert ra[k] == rb[k] or _j(ra[k]) == _j(rb[k]), k
-            assert _j(ra["specifications"]) == _j(rb["specifications"])
+            for pn in (_TIGER, _KTM):
+                ra, rb = _row(a, pn), _row(b, pn)
+                for k in (
+                    "model_name",
+                    "fitment_notes",
+                    "fitment_rules",
+                    "param_deltas",
+                    "param_multipliers",
+                ):
+                    assert ra[k] == rb[k] or _j(ra[k]) == _j(rb[k]), (pn, k)
+                assert _j(ra["specifications"]) == _j(rb["specifications"]), pn
             assert patch.apply(old)["renamed"] == []
         finally:
             shutil.rmtree(tmp, ignore_errors=True)

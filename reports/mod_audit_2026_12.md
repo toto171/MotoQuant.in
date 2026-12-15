@@ -44,7 +44,9 @@ named for, which its displacement range had left out. Section 27 removes five
 rows that name a product no maker sells. Section 28 renames the Tiger 1200
 "full system" to the slip-on Akrapovič sells for that bike and removes a
 sixth row, the H'ness CB350 system. Section 29 searches the adventure and
-cruiser exhaust rows the same way and removes ten more.
+cruiser exhaust rows the same way and removes ten more. Section 30 renames
+ten others to the products their makers sell, six of which are slip-ons the
+catalog had as full systems.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -2040,8 +2042,7 @@ Super Adventure systems, Remus's R 1200 GS system, Agostini's V85 TT
 system, Rinehart's and S&S's Chief systems, Vance & Hines's and Two
 Brothers' Rebel 1100 rows, Two Brothers' Vulcan S row and LeoVince's
 Versys 650 row. Several are slip-ons the catalog calls full systems. Under
-the coordinator's rule they are renamed, not removed. That changes their
-type and so their class, and comes in a separate change. Six are right as
+the coordinator's rule they are renamed, not removed (section 30). Six are right as
 they are: Arrow's V-Strom 650 slip-on, HP Corse's Tiger 900 and 1290 Super
 Adventure slip-ons, SC-Project's Africa Twin slip-on, and S&S's Scout system
 and FTR 1200 slip-on.
@@ -2062,3 +2063,78 @@ Re-pinned:
 - `tests/test_value_sources.py`: 497 rows write a value, 311 are marked
   unsourced and 62 are marked for power.
 - The catalog floor is 530 parts.
+
+## 30. Ten adventure and cruiser rows renamed to the products their makers sell
+
+Section 29 found ten rows that name a real maker's product for the right
+bike, but under the wrong name or type. Under the coordinator's rule they are
+renamed (`seed_catalogs/exhaust_identity.py`), as the Tiger 1200 row was in
+section 28. Each product page was read by this audit and again by a fresh
+reader given only the urls. The two reads agree on type, part number and
+fitment (`scripts/mod_evidence_2026_12.json`, "adv_cruiser_sweep",
+"renamed").
+
+| Row | Was | Is | Type | What changes |
+|---|---|---|---|---|
+| SCP-CRM-NORDEN-FS | SC-Project CR-M full system, Norden 901 | SC-Project Rally Raid titanium slip-on HU08A-100T | full → slip-on | twin / triple class ×1.033 → big slip-on class ×1.007: 0.093 → 0.020 s |
+| SCP-CRT-1290SAR-FS | SC-Project CR-T full system, 1290 Super Adventure | SC-Project Adventure titanium slip-on KTM18A-88T (2021-24, no remap) | full → slip-on | +10.2 hp, unsourced → ×1.007: 0.114 → 0.013 s |
+| REM-R1200GS-FS | Remus stainless full system, R 1200 GS | Remus 8 2.0 slip-on 0582783 088022 (2013-18) | full → slip-on | +4.8 hp, unsourced → ×1.007: 0.096 → 0.018 s |
+| AGO-V85TT-FS | Agostini full system, V85 TT | Agostini oval stainless slip-on (Euro 4 2019-20, Euro 5 2021-23) | full → slip-on | +5.5 hp, unsourced → ×1.007: 0.315 → 0.034 s |
+| VH-REBEL1100-HO | Vance & Hines Hi-Output full system, Rebel 1100 | Vance & Hines Hi-Output slip-on 48427 (muffler and mid-pipe) | full → slip-on | twin / triple class ×1.033 → ×1.007: 0.102 → 0.022 s |
+| RH-CHIEF-FS | Rinehart Racing full system, Chief | Rinehart 4 in. slip-on mufflers 500-1501 / 500-1500 | full → slip-on | none: also fits the 79 hp Chief Bobber Dark Horse, so it keeps +7.8 hp, unsourced |
+| SS-CHIEF-GN-TRACE | S&S "Tracer Grand National", Chief Dark Horse | S&S Qualifier 2-into-1 full system 550-1115 (2022-24) | full | none: keeps +8.5 hp, unsourced |
+| TBR-REBEL1100-M2 | Two Brothers M-2 slip-on, Rebel 1100 | Two Brothers Comp-S slip-on 005-5400499 | slip-on | none: already in the big slip-on class |
+| TBR-VULCAN-S-M2 | Two Brothers M-2 full system, Vulcan S | Two Brothers Comp-S 2-into-1 full system 005-4200199 | full | none: keeps +3.8 hp, unsourced (61 hp, below the twin and triple class) |
+| LV-VER650-FS | LeoVince LV-10 full system, Versys 650 | LeoVince LV ONE EVO full system 14379E (2021-23) | full | none: stays in the twin and triple class |
+
+Times are the quarter-mile gain on each catalog bike the row fits; the
+Norden row's two bikes move alike. No stock time moves.
+
+A row's class follows from its type and its bikes' power, as section 7 set
+it: a slip-on on bikes of at least 80 hp takes the median of the big
+slip-on tests (×1.007), and a slip-on that also fits a bike between 50 and 80
+hp keeps its value. Five of the six slip-ons qualify. Of their old values,
+the three hand-written ones (+4.8 to +10.2 hp, 4 % to 7 %) were a full
+system's guess for a slip-on, and the two class values were for a full
+system. The R 1200 GS row was the last full system on a bike whose layout
+the catalog codes wrongly (a boxer coded I2), so `LAYOUT_CODED_WRONG` is now
+empty. The twin and triple full-system class keeps its factor and now has
+two rows.
+
+The rows keep their prices, which are full-system prices for several of
+them and are not sourced either way. Product details the pages print are
+set where the row had them wrong: the Norden slip-on is titanium, the KTM
+slip-on weighs 3.8 kg, and the S&S and Two Brothers systems are stainless.
+
+Recorded, not used:
+- **Printed weights.** The KTM slip-on saves 2.8 kg (6.6 kg stock, 3.8 kg),
+  the Norden slip-on 0.9 kg, and the Two Brothers Vulcan S system 12 lb
+  (22 lb stock, 10 lb). Remus's retailer copy says 2 lb. The rows carry no
+  mass change today. Adding one needs a source mark for a weight alone
+  (today only a maker dyno table covers mass), which is a change of its own.
+- **Power claims.** SC-Project prints "+1.5 hp at 6,700 rpm" for the Norden
+  slip-on, a mid-curve gain. Remus's retailer copy prints +3.6 hp with no
+  stock figure. Neither is a maximum against a maximum, so neither is used.
+- **The Two Brothers Vulcan S table.** Two Brothers prints 56.24 hp stock
+  and 62.48 hp with the system (×1.111). Neither its page nor its
+  instruction sheet says whether a fuel tune was fitted, and the system is a
+  102 dB race pipe. It stays a lead.
+
+Guard: `tests/test_exhaust_identity.py` now covers all eleven renames. It
+checks that:
+- the shipped and freshly seeded rows agree;
+- each rename was read twice;
+- slip-ons are in no full-system class;
+- the five new big slip-ons carry ×1.007, and the Chief row keeps its
+  marked value;
+- the patch renames an old copy of the KTM row.
+
+`scripts/patch_2026_12_15_exhaust_identity.py` now also runs the exhaust and
+full-system class passes. It changes only the ten rows in the database.
+
+Re-pinned:
+- `tests/test_exhaust_class.py`: 33 big slip-ons; at least 35 other
+  exhausts; 11 full systems carrying a layout factor and at least 7 a fixed
+  figure.
+- `tests/test_full_systems.py`: 2 twin and triple full-system rows.
+- `tests/test_value_sources.py`: 308 rows marked unsourced, 59 for power.
