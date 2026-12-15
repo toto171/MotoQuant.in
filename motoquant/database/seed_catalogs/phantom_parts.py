@@ -123,6 +123,67 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "SC-Project sells no full system for the GSX-R1000 or YZF-R1; its only "
         "GP item there is the GP70-R titanium silencer (GSX-R1000 2017-2020)",
     ),
+    # section 33: the two-stroke catalog (two_stroke.py)
+    "MT-VF3-GP250": (
+        "Moto Tassinari VForce 3 Reed Cage RGV250 / NSR250",
+        "Moto Tassinari's VForce 3 is listed for motocross two-strokes, not the RGV250 or NSR250",
+    ),
+    "BAR-REED-RX": (
+        "Barikit Reed Kit RX100 / RX135",
+        "Barikit's reeds are for scooter engines; the RX-135 reed kit found is Moto Tassinari's VForce 4",
+    ),
+    "NOVA-SAPC-RGV-VJ22": (
+        "Nova SAPC Powervalve Controller RGV250 VJ22",
+        "Nova Racing makes gearboxes, no SAPC; the VJ22 controller found is Zeeltronic's PDCI-20V",
+    ),
+    "MILL-KTM-300-HEAD": (
+        "Millennium Technologies Mill-Tek Race Head KTM 300",
+        "Millennium Technologies plates cylinders and makes no 'Mill-Tek' head",
+    ),
+    "WIS-HEAD-RD-350": (
+        "Wiseco High-Comp Head Insert RD350",
+        "Wiseco sells RD350 pistons and gaskets, no head insert",
+    ),
+    "ATH-CR500-HEAD": (
+        "Athena Big-Bore Head CR500R",
+        "Athena sells CR500R gaskets, no big-bore head",
+    ),
+    "TM-RGV250-HEAD": (
+        "TM Race Head RGV250",
+        "TM Racing makes its own bikes' parts, nothing for the RGV250",
+    ),
+    "HPI-STATOR-RS-GP": (
+        "HPI Racing Stator + CDI RS125 / RS250",
+        "HPI's ignitions are for scooters and the CR500, none for the Aprilia RS",
+    ),
+    "REX-CR500-IGN": (
+        "Rex's Ignition Upgrade CR500R",
+        "Rex's Speedshop lists no CR500R ignition (the CR500 ignition found is HPI's)",
+    ),
+    "VAPE-RX-CDI": (
+        "Vape CDI Ignition RX100 / RX135",
+        "Vape lists RD, R5, DS7 and DT ignitions, none for the RX100 / RX135",
+    ),
+    "DJ-2T-RD-400": (
+        "Dynojet Stage 2 Jet Kit RD350 / RD400",
+        "Dynojet lists no RD350 / RD400 kit (its two-stroke Yamaha kit is for the RZ350)",
+    ),
+    "DJ-2T-RGV-250": (
+        "Dynojet Stage 3 Jet Kit RGV250",
+        "Dynojet lists no RGV250 kit",
+    ),
+    "DJ-2T-RS125": (
+        "Dynojet Stage 2 Jet Kit Aprilia RS125",
+        "Dynojet lists no RS125 kit",
+    ),
+    "RDS-JET-RX": (
+        "RD Stuff Performance Jet Kit RX100 / RX135",
+        "no maker called RD Stuff found",
+    ),
+    "ZT-PPV-RCV-MC21": (
+        "Zeeltronic RC-Valve Controller NSR250R MC21",
+        "Zeeltronic lists no NSR250 MC21 controller (its RC-Valve sub-controller is an HRC part)",
+    ),
 }
 
 
