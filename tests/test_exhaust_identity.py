@@ -1,7 +1,8 @@
 """
 tests/test_exhaust_identity.py
 ==============================
-December 2026 mod audit (reports/mod_audit_2026_12.md, sections 28 and 30):
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 28, 30, 31
+and 40):
 a parts row that names a product its maker sells under another name is
 renamed to that product (seed_catalogs/exhaust_identity.py) and carries its
 values.
@@ -195,11 +196,12 @@ class TestRenamed:
         assert _HP in _j(chief["specifications"])["unsourced"]
 
     def test_every_rename_was_read_twice(self):
-        # the Tiger's table is in "sourced" (section 28); sections 30 and 31
-        # keep each rename's two reads with the sweep that found it
+        # the Tiger's table is in "sourced" (section 28); sections 30, 31 and
+        # 40 keep each rename's two reads with the sweep that found it
         data = json.loads(_EVIDENCE.read_text())
         ev = dict(data["adv_cruiser_sweep"]["renamed"])
         ev.update(data["sc_project_rows"]["renamed"])
+        ev.update(data["sc_project_fitment"]["renamed"])
         assert set(ev) == {pn for pn in EXHAUST_IDENTITY if pn != _TIGER}
         for pn, e in ev.items():
             assert e["url"].startswith("https://"), pn

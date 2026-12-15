@@ -64,6 +64,18 @@ Section 26 adds a row whose family rule missed the bikes it is named for:
   displacement floor goes (``drop``) and the rule names those models. No
   MWR list names the 390 Adventure, so it stays out.
 
+Section 40 adds two SC-Project rows for MV Agusta's 800 cc triples, read on
+SC-Project's own shop:
+
+* **SC-Project SC1-R carbon M08B-91C** fitted every MV Agusta triple of
+  670-805 cc, the two Dragsters included. SC-Project lists the SC1-R for the
+  F3 800 (2017-2024) only and sells the Dragster 800 the CR-T M08D-LT36T.
+  The rule names the F3 800 and the F3 RR, which SC-Project's F3 800 year
+  range covers without naming (``fit_checks.py`` marks it unverified).
+* **SC-Project CR-T titanium M08D-LT36T** keeps its two Dragsters; the rule
+  names them, so a Brutale 800 added to the catalog does not take it
+  (SC-Project sells the Brutale its own CR-T, M08C-LT36T).
+
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). ``drop`` names match keys the maker's list
 makes wrong, with the value the row was written with. Rows named for one
@@ -126,6 +138,39 @@ NAMED_FITMENT: dict[str, dict] = {
             "https://dealer.sc-project.com/en/brands/yamaha/yzf-r1-2009-2014/"
             "y09a-12t-pair-of-oval-titanium-exhaust",
             "https://dealer.sc-project.com/en/brands/yamaha/fz1-fazer-2006-2016",
+        ],
+    },
+    # section 40: SC-Project's MV Agusta 800 triples (fit_checks.py marks the
+    # bikes the maker's list covers without naming)
+    "SCP-SC1R-MV-B3": {
+        "add": {"models": ["F3 800 (2014-2025)", "F3 RR (2024-2026)"]},
+        "fits": (
+            "SC-Project SC1-R carbon M08B-91C: MV Agusta F3 800 (2017-2024), "
+            "and the F3 RR the range covers (SC-Project sells the Dragster 800 "
+            "the CR-T M08D-LT36T)"
+        ),
+        "urls": [
+            "https://shop.sc-project.com/en/brands/mv-agusta/f3-800-2017-2023-"
+            "eas-abs-rc/m08b-91c-sc1-r-carbon-exhaust",
+            "https://shop.sc-project.com/en/brands/mv-agusta",
+        ],
+    },
+    "SCP-M02-38C": {
+        "add": {
+            "models": [
+                "Brutale 800 Dragster (2016-2023)",
+                "Dragster 800 RR (2018-2026)",
+            ]
+        },
+        "fits": (
+            "SC-Project CR-T titanium M08D-LT36T: MV Agusta Dragster 800 (no "
+            "model years printed; the Brutale 800 has its own M08C-LT36T)"
+        ),
+        "urls": [
+            "https://shop.sc-project.com/en/brands/mv-agusta/dragster-800/"
+            "m08d-lt36t-cr-t-titanium-exhaust-with-welded-sector-link-pipe",
+            "https://shop.sc-project.com/en/brands/mv-agusta/brutale-2016-2023-"
+            "2024-675-800-rr",
         ],
     },
     "REM-R1250GS-SLP": {

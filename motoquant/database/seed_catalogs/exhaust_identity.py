@@ -43,6 +43,14 @@ row is renamed to it here, and its values come from that product.
   to the big slip-on class. The "CR-T carbon" for the Brutale 800 Dragster is
   the CR-T titanium M08D-LT36T, SC-Project's only CR-T for the Dragster 800.
 
+* **Two more SC-Project rows** (section 40). The "SC1-R Carbon — F3 800 /
+  Brutale 800" is the SC1-R carbon M08B-91C, which SC-Project lists for the
+  F3 800 (2017-2024) only (its fit is narrowed in ``named_fitment.py``). The
+  generic "Slip-On Africa Twin" (titanium, 2.5 kg) is the Rally Raid
+  titanium slip-on, the only SC-Project silencer sold under one name for
+  both CRF1100L generations (H36A-101T for 2020-2023, H49A-101T for
+  2024-2026; 2.8 and 2.3 kg), and racing only.
+
 The part number stays as the catalog's key (saved builds name it); the
 name, type and fitment wording change, and so do the product details in
 ``specs`` where the product's page prints them. The old name and type are
@@ -191,6 +199,28 @@ EXHAUST_IDENTITY: dict[str, dict] = {
         "notes": (
             "SC-Project CR-T titanium slip-on M08D-LT36T with welded sector link "
             "pipe for the MV Agusta Dragster 800 (racing use only)"
+        ),
+    },
+    # section 40: SC-Project's own shop names the product and its bikes
+    "SCP-SC1R-MV-B3": {
+        "was": {"model_name": "SC1-R Carbon — F3 800 / Brutale 800", "type": "slip_on"},
+        "model_name": "SC1-R Carbon — F3 800 (M08B-91C)",
+        "type": "slip_on",
+        "specs": {"material": "carbon_fiber", "homologation": "Euro 4 street legal"},
+        "notes": (
+            "SC-Project SC1-R carbon slip-on M08B-91C (Euro 4) for the MV Agusta "
+            "F3 800 (2017-2024)"
+        ),
+    },
+    "SCP-AFTATWIN-SLIP": {
+        "was": {"model_name": "Slip-On Africa Twin", "type": "slip_on"},
+        "model_name": "Rally Raid Titanium Slip-On Africa Twin",
+        "type": "slip_on_race",
+        "specs": {"material": "titanium", "homologation": "racing only"},
+        "notes": (
+            "SC-Project Rally Raid titanium slip-on H36A-101T (2020-2023) / "
+            "H49A-101T (2024-2026) for the Honda CRF1100L Africa Twin and "
+            "Adventure Sports (racing use only)"
         ),
     },
 }
