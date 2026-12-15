@@ -4586,7 +4586,7 @@
   ]
  },
  "phantom_parts": {
-  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (section 28, seed_catalogs/exhaust_identity.py). Section 28 adds AKR-CB350-FULL: the related product found (a GB350S slip-on) fits no catalog bike, so the row is removed rather than renamed. Section 29 adds ten rows from the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py), each searched by the auditor and by a fresh reader given only maker, product and bike. Section 31 adds three SC-Project rows checked against SC-Project's own shop and dealer sites (shop.sc-project.com, dealer.sc-project.com).",
+  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (section 28, seed_catalogs/exhaust_identity.py). Section 28 adds AKR-CB350-FULL: the related product found (a GB350S slip-on) fits no catalog bike, so the row is removed rather than renamed. Section 29 adds ten rows from the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py), each searched by the auditor and by a fresh reader given only maker, product and bike. Section 31 adds three SC-Project rows checked against SC-Project's own shop and dealer sites (shop.sc-project.com, dealer.sc-project.com). Section 33 adds 15 rows of the two-stroke catalog (two_stroke.py; reeds, heads, ignitions, jet kits, a power-valve controller): each of its 42 rows was searched by two fresh readers in separate runs, each given only maker, product and bike, and the auditor searched again where both were thin. The rest of the sweep is in two_stroke_sweep.",
   "rows": {
    "AKR-RE650-SLP": {
     "claimed": "Akrapovic slip-on, Royal Enfield Interceptor 650 (fit: the four RE 650 twins), +3.5 hp / -2.8 kg, retailer 'Powertec (Akrapovic Official)' (brand page only)",
@@ -4708,6 +4708,96 @@
     "search_1": "section 31 (15 Dec), auditor's WebSearch over SC-Project's GSX-R1000 and R1 listings: slip-ons only (GSX-R1000 2017-2020 S16A-*, R1 2009-2014 Y09A-12C / 12T Oval pairs, R1 2015-2016 Y11A-DET* silencers with de-cat link pipe); no GP full system.",
     "search_2": "not found: the only 'GP' item for these bikes is the GP70-R titanium silencer S16A-T70T (GSX-R1000 2017-2020), not a carbon full system; no GSX-R1000 full system on either GSX-R1000 page; no R1 full system 1998-2014.",
     "nearest_real": "SC-Project GP70-R titanium slip-on S16A-T70T (GSX-R1000 2017-2020)"
+   },
+   "MT-VF3-GP250": {
+    "claimed": "Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250' (two_stroke.py; {\"engine.peak_power_hp\": 1.03})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: VForce 3 listings found are for Honda CR, Suzuki RM, Yamaha YZ, KTM; RevZilla's 'Suzuki/Yamaha 250cc 1996-2022' kit names RM250 / YZ250-type bikes. Auditor's search: RevZilla VForce 3 pages for YZ250, KX250, RM125, CR250R, CR125R, KTM 200-300, TM EN 250 only.",
+    "search_2": "not found: fresh reader B, same brief, separate run: no RGV250 / NSR250 VForce 3; the 250 kit is for motocross bikes",
+    "nearest_real": "none"
+   },
+   "BAR-REED-RX": {
+    "claimed": "Barikit 'Reed Kit RX100 / RX135' (two_stroke.py; {\"engine.peak_power_hp\": 1.02})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: Barikit reeds listed for scooters (Minarelli AM6, Derbi, Piaggio NRG); no RX100 / RX135 kit",
+    "search_2": "not found: fresh reader B, same brief, separate run: Barikit reeds for scooter engines; no RX kit; the RX-135 kit found is Moto Tassinari V4144-1 VForce4",
+    "nearest_real": "Moto Tassinari VForce 4 V4144-1 for the RX-135 (another maker)"
+   },
+   "NOVA-SAPC-RGV-VJ22": {
+    "claimed": "Nova Racing 'Nova SAPC Powervalve Controller RGV250 VJ22' (two_stroke.py; {\"engine.peak_power_hp\": 1.035})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: Nova Racing makes gearboxes and gears (Classic Racer); no SAPC; the VJ22 controller found is Zeeltronic PDCI-20V",
+    "search_2": "not found: fresh reader B, same brief, separate run: nothing for 'Nova Racing SAPC'; the VJ22 controller found is Zeeltronic PDCI-20V",
+    "nearest_real": "Zeeltronic PDCI-20V for the RGV250 VJ22 (another maker)"
+   },
+   "MILL-KTM-300-HEAD": {
+    "claimed": "Millennium Technologies 'Mill-Tek Race Head KTM 300' (two_stroke.py; {\"engine.compression_ratio\": 1.2})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: Millennium Technologies does cylinder plating and M-Spec big-bore kits; no 'Mill-Tek' head",
+    "search_2": "not found: fresh reader B, same brief, separate run: Millennium Technologies makes cylinders and plating; nothing on a Mill-Tek head; KTM 300 heads found are Tusk, TSP, R1 Industries, RK Tek",
+    "nearest_real": "other makers' KTM 300 heads"
+   },
+   "WIS-HEAD-RD-350": {
+    "claimed": "Wiseco 'High-Comp Head Insert RD350' (two_stroke.py; {\"engine.compression_ratio\": 1.0})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: Wiseco lists RD350 / RD400 piston kits (K133); no head insert",
+    "search_2": "not found: fresh reader B, same brief, separate run: Wiseco sells RD piston kits and a gasket set W5561-YA01; no head insert",
+    "nearest_real": "none"
+   },
+   "ATH-CR500-HEAD": {
+    "claimed": "Athena 'Big-Bore Head CR500R' (two_stroke.py; {\"engine.compression_ratio\": 1.0})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: no Athena CR500R head; its big-bore results are for the CRF450R",
+    "search_2": "not found: fresh reader B, same brief, separate run: Athena lists CR500R gasket kits; no CR500R big-bore kit or head",
+    "nearest_real": "none"
+   },
+   "TM-RGV250-HEAD": {
+    "claimed": "TM Racing 'TM Race Head RGV250' (two_stroke.py; {\"engine.compression_ratio\": 0.8})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: TM Racing exists; no RGV250 head (results were VHM and Athena heads)",
+    "search_2": "not found: fresh reader B, same brief, separate run: TM makes its own MX / enduro bikes' parts; no RGV250 part",
+    "nearest_real": "none"
+   },
+   "HPI-STATOR-RS-GP": {
+    "claimed": "HPI Racing 'Stator + CDI RS125 / RS250' (two_stroke.py; {\"engine.peak_power_hp\": 1.025})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: HPI makes CDI / stators for scooters, KTM and the Honda CR500; no RS125 / RS250 kit",
+    "search_2": "not found: fresh reader B, same brief, separate run: HPI sells Piaggio / Gilera 2T and CR500 ignitions; no Aprilia RS listing",
+    "nearest_real": "none"
+   },
+   "REX-CR500-IGN": {
+    "claimed": "Rex's Speed Shop 'Rex's Ignition Upgrade CR500R' (two_stroke.py; {\"engine.peak_power_hp\": 1.02})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: Rex's Speedshop (UK) sells CDIs for SR500, Suzuki GT, Kawasaki triples, RZ250/350; no CR500; the CR500 ignition found is HPI's 068K295",
+    "search_2": "not found: fresh reader B, same brief, separate run: Rex's lists DT360/400, SR500, GT/TS, RZ250/350 units; no CR500",
+    "nearest_real": "HPI complete ignition 068K295 for the CR500 (another maker)"
+   },
+   "VAPE-RX-CDI": {
+    "claimed": "Vape 'CDI Ignition RX100 / RX135' (two_stroke.py; {\"engine.peak_power_hp\": 1.015})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: Vape pages cover RD350 / RD400 / R5 / DS7 and DT models; no RX100 / RX135",
+    "search_2": "not found: fresh reader B, same brief, separate run: Vape lists Yamaha RD / R5 / DS7 and DT ignitions; the RX135 CDI found is generic",
+    "nearest_real": "none from Vape"
+   },
+   "DJ-2T-RD-400": {
+    "claimed": "Dynojet 'Stage 2 Jet Kit RD350 / RD400' (two_stroke.py; {\"engine.peak_power_hp\": 1.025})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: no Dynojet RD350 / RD400 kit; Dynojet lists a Stage 3 kit for the RZ350 1984-85 (4304)",
+    "search_2": "not found: fresh reader B, same brief, separate run: no Dynojet RD350 / RD400 kit; the RZ350 Stage 3 kit 4304 exists",
+    "nearest_real": "Dynojet Stage 3 kit 4304 for the RZ350, which the row's bikes (air-cooled RD350, RD400) are not"
+   },
+   "DJ-2T-RGV-250": {
+    "claimed": "Dynojet 'Stage 3 Jet Kit RGV250' (two_stroke.py; {\"engine.peak_power_hp\": 1.03})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: no Dynojet RGV250 kit found",
+    "search_2": "not found: fresh reader B, same brief, separate run: no Dynojet Suzuki two-stroke 250 kit found. Auditor's search 'Dynojet jet kit Suzuki RGV250': four-stroke kits only.",
+    "nearest_real": "none"
+   },
+   "DJ-2T-RS125": {
+    "claimed": "Dynojet 'Stage 2 Jet Kit Aprilia RS125' (two_stroke.py; {\"engine.peak_power_hp\": 1.025})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: no Dynojet RS125 kit found",
+    "search_2": "not found: fresh reader B, same brief, separate run: no Dynojet RS125 kit found",
+    "nearest_real": "none"
+   },
+   "RDS-JET-RX": {
+    "claimed": "RD Stuff 'Performance Jet Kit RX100 / RX135' (two_stroke.py; {\"engine.peak_power_hp\": 1.018})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: no company 'RD Stuff' found",
+    "search_2": "not found: fresh reader B, same brief, separate run: no company 'RD Stuff' found",
+    "nearest_real": "none"
+   },
+   "ZT-PPV-RCV-MC21": {
+    "claimed": "Zeeltronic 'RC-Valve Controller NSR250R MC21' (two_stroke.py; {\"engine.peak_power_hp\": 1.03, \"engine.peak_torque_nm\": 1.03})",
+    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: no Zeeltronic NSR250 MC21 controller; nsr-world.com: the MC21 RC-Valve sub-controller is an HRC part, Zeeltronic is named only for the MC16",
+    "search_2": "not found: fresh reader B, same brief, separate run: nsr-world.com names Zeeltronic for the MC16 only; the MC21 RC-Valve part is HRC 30490-NKD-840. Auditor's search: Zeeltronic PDCI-20V (RGV / RS250), PCDI-10VT (TZR250 2MA, RD350), PDCI-11VT (TZR250 3MA), a PDCI-NS1V manual; nothing listed for the NSR250 MC21.",
+    "nearest_real": "HRC RC-Valve sub-controller (Honda's own race part)"
    }
   },
   "renamed_later": {
@@ -5026,6 +5116,45 @@
   "not_applied": {
    "SCP-SC1R-MV-B3": "M08B-91C SC1-R carbon, 'F3 800 (2017 - 2024) - EAS ABS - RC', '-3,1 Kg (Stock 7,1 Kg / SC 4 Kg)' (both reads). The row also fits the Brutale 800 Dragster, the Dragster 800 RR and the F3 RR, which the page does not name (SC-Project sells other codes for the Dragster), so the row keeps its -2.5 kg, marked unsourced. Lead: narrow the fit (named_fitment).",
    "M08D-LT41TR": "S1 titanium for the Dragster 800, 'stock 7.1 kg, SC 1.35 kg' (second reader only); no catalog row is this product."
+  }
+ },
+ "two_stroke_sweep": {
+  "_about": "Section 33 (15 Dec 2026): the 42 rows of two_stroke.py, each searched by two fresh readers (sonnet) in separate runs given only maker, product and bike. Removed rows are in phantom_parts.rows.",
+  "real_as_named": {
+   "JL-RD-350-400": "JL (Jim Lomas) expansion chambers Yamaha R5 / RD350 / RD400, SKU LSR10(3,4,5,6) (economycycle.com/?p=5630; both readers)",
+   "TYG-YAM-TZR250-3MA": "Tyga 'Set, Exhaust Chamber, Stainless, Yamaha TZR250 (3MA)' (tyga-performance.com; both readers)",
+   "FMF-GNARLY-KTM-300": "FMF Gold Series Gnarly KTM 250 / 300 SX / XC / EXC / MXC (RevZilla P244020; both readers)",
+   "FMF-FATTY-CR500": "FMF Fatty Pipe Honda CR500R 1989-2001 (RevZilla P293977; both readers)",
+   "MT-VF4-KTM-300": "Moto Tassinari VForce4 V417A, KTM 250 SX 03-15, 250/300 EXC/MXC 04-16 (motoscoot.net; both readers)",
+   "BOY-RAD-CR500": "Boyesen RAD Valve Honda CR500R (RevZilla; MSV RAD03A; both readers)",
+   "VF3-RS125": "VForce 3 reed kit listed for the Aprilia RS125 (cycletreads.co.nz; motoracingshop 'V Force 3 kit reed for Aprilia RS 125 Extrema'); second reader found VForce carbon-valve RS125 manifolds",
+   "JDJ-KTM-300": "JD Jetting jet kits KTM 250/300 XC/EXC (JDK005, JDK014, JDK027; both readers)"
+  },
+  "chambers_no_product": {
+   "_note": "Both readers found no such product from the named maker, but removing these eight rows leaves eleven two-stroke bikes with no exhaust row at all (tests/test_catalog_integration, test_two_stroke and test_seed_integrity hold every bike to an exhaust). Kept until that is decided; real chambers from other makers exist for some bikes.",
+   "HIG-KAW-H2-750": "no Higgspeed H2 750 chambers (Higgspeed makes upswept triple exhausts; one reader found no such maker); real: Delkevic, Western Washington Welding, Z1 Parts H2 chambers",
+   "TYG-RD500-QUAD": "no Tyga RD500 / RZV500 product (Tyga's 2T chambers: NSR250, RGV250, RS250, TZR250); real: Jim Lomas RZ500 chambers",
+   "JM-YAM-RX-100-135": "no maker 'Jolly Moto' (both readers)",
+   "DEP-S7-RS125": "DEP sells no RS125 chamber and no 'S7'; real: Giannelli, Athena RS125 pipes",
+   "TYG-KAW-KR1S": "Tyga's Kawasaki range has no KR-1S; no KR-1S chamber from any maker found",
+   "MC-SUZ-RG500": "no maker 'Moto Carrera' (both readers)",
+   "MAC-GT750-TRIPLE": "MAC sells no GT750 chambers; real: Delkevic GT750 3-into-3 PR2809",
+   "JM-YEZDI-250": "no maker 'Jolly Moto' (both readers)"
+  },
+  "rename_next": {
+   "ZT-PPV-RAVE": "Zeeltronic PDCI-12 (RS125 1995-2005, 'RAVE output') and PDCI-20V (RS250 1995-2004): ignition + power-valve units (both readers)",
+   "ZT-PPV-KIPS": "Zeeltronic PCDI-10VT KR1S (1990-92), ignition + power-valve controller (both readers)",
+   "ZT-PPV-YPVS": "Zeeltronic PPV-RZ2 / PPV-RZ3 (RD350 YPVS; listing url names RD500, RZ500, TZR250 2MA / 3MA) and PDCI-11VT (TZR250 3MA) (both readers)",
+   "VAPE-RD-CDI": "Vape CDI Racing Ignition RD350 / RD400 / R5 / DS7, SKU 71 02 599 (both readers; no 'digital')",
+   "BOY-SS-RD-400": "Boyesen Power Reeds SKU 732 list the RZ350 / RD350 YPVS / LC400, not the air-cooled RD350 / RD400; Super Stock reeds not tied to the RD (both readers)",
+   "KEI-PWK-38-KTM": "the Keihin PWK 38AG is the stock carburettor of the 1996-99 KTM 250 SX / 300 EXC (KTM 50331001644); JD Jetting sells a prejetted Keihin 38 PWK kit JDKH08 (both readers)"
+  },
+  "unsettled": {
+   "ARR-GP250-PIPE": "Arrow sells silencers for the RS250 / RGV250 (rrd-preparation.com), no chambers found (both readers)",
+   "TYGA-NS400R-EX": "Tyga has an NS400R category with an Exhausts subcategory; neither reader could list it",
+   "MIK-TMX-38-CR500": "TMX 38 exists (TMX38-18-K); CR500R fitment not confirmed",
+   "KEI-PWK-28-RS125": "Keihin PWK 28 is a universal carburettor; no Keihin RS125 kit",
+   "MIK-VM-34-RD500": "Mikuni VM34 exists; no RD500 / RZV500 twin set found"
   }
  }
 }

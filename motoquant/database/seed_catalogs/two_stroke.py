@@ -652,35 +652,10 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Boyesen USA",
                 "delivery_days": 12,
             },
-            {
-                "category": "air_filter",
-                "brand": "Moto Tassinari",
-                "model_name": "VForce 3 Reed Cage RGV250 / NSR250",
-                "part_number": "MT-VF3-GP250",
-                "specs": {
-                    "type": "reed_valve",
-                    "material": "carbon_fibre_petals",
-                    "cage": "vforce_3",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.030},
-                "param_overrides": {"engine.reed_valve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki", "Honda"],
-                        "engine_configs": ["I2", "V2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "VForce 3 for RGV250 / NSR250 V-twin 2T; throttle response + top-end",
-                },
-                "price_inr": 19500,
-                "availability": "import_only",
-                "retailer": "Moto Tassinari USA",
-                "delivery_days": 15,
-            },
+            # MT-VF3-GP250 removed 2026-12-15 (mod audit section 33):
+            # Moto Tassinari's VForce 3 is listed for motocross two-strokes, not the
+            # RGV250 or NSR250
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "air_filter",
                 "brand": "Boyesen",
@@ -739,34 +714,10 @@ def seed_two_stroke(db) -> int:
                 "retailer": "VForce EU",
                 "delivery_days": 14,
             },
-            {
-                "category": "air_filter",
-                "brand": "Barikit",
-                "model_name": "Barikit Reed Kit RX100 / RX135",
-                "part_number": "BAR-REED-RX",
-                "specs": {
-                    "type": "reed_valve",
-                    "material": "stainless_petals",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.020},
-                "param_overrides": {"engine.reed_valve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 95,
-                        "displacement_max_cc": 140,
-                        "stroke_type": 2,
-                    },
-                    "description": "Barikit reed upgrade for RX100/RX135 — drag-scene mod",
-                },
-                "price_inr": 3500,
-                "availability": "in_stock",
-                "retailer": "Moto Madras Parts",
-                "delivery_days": 4,
-            },
+            # BAR-REED-RX removed 2026-12-15 (mod audit section 33):
+            # Barikit's reeds are for scooter engines; the RX-135 reed kit found is
+            # Moto Tassinari's VForce 4
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
@@ -844,65 +795,14 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Zeeltronic Slovenia",
                 "delivery_days": 14,
             },
-            {
-                "category": "ecu",
-                "brand": "Zeeltronic",
-                "model_name": "Zeeltronic RC-Valve Controller NSR250R MC21",
-                "part_number": "ZT-PPV-RCV-MC21",
-                "specs": {
-                    "type": "programmable_powervalve_controller",
-                    "valve_system": "HPP_RC_Valve",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.030,
-                    "engine.peak_torque_nm": 1.030,
-                },
-                "param_overrides": {"engine.powervalve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Honda"],
-                        "engine_configs": ["I2", "V2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "Zeeltronic RC Valve controller for NSR250R MC21 V-twin 2T",
-                },
-                "price_inr": 26000,
-                "availability": "order",
-                "retailer": "Zeeltronic Slovenia",
-                "delivery_days": 14,
-            },
-            {
-                "category": "ecu",
-                "brand": "Nova Racing",
-                "model_name": "Nova SAPC Powervalve Controller RGV250 VJ22",
-                "part_number": "NOVA-SAPC-RGV-VJ22",
-                "specs": {
-                    "type": "powervalve_controller",
-                    "valve_system": "SAPC",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.035},
-                "param_overrides": {"engine.powervalve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I2", "V2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "Nova SAPC controller for RGV250 VJ22; race-proven",
-                },
-                "price_inr": 22000,
-                "availability": "import_only",
-                "retailer": "Nova Racing UK",
-                "delivery_days": 21,
-            },
+            # ZT-PPV-RCV-MC21 removed 2026-12-15 (mod audit section 33):
+            # Zeeltronic lists no NSR250 MC21 controller (its RC-Valve sub-controller
+            # is an HRC part)
+            # Listed in seed_catalogs/phantom_parts.py.
+            # NOVA-SAPC-RGV-VJ22 removed 2026-12-15 (mod audit section 33):
+            # Nova Racing makes gearboxes, no SAPC; the VJ22 controller found is
+            # Zeeltronic's PDCI-20V
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "ecu",
                 "brand": "Zeeltronic",
@@ -941,62 +841,13 @@ def seed_two_stroke(db) -> int:
 
     parts.extend(
         [
-            {
-                "category": "fuel_system",
-                "brand": "Dynojet",
-                "model_name": "Dynojet Stage 2 Jet Kit RD350 / RD400",
-                "part_number": "DJ-2T-RD-400",
-                "specs": {
-                    "type": "jet_kit",
-                    "stage": 2,
-                    "carb": "Mikuni_VM_28mm",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.025},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 330,
-                        "displacement_max_cc": 410,
-                        "stroke_type": 2,
-                    },
-                    "description": "Dynojet Stage 2 jet kit for RD350/RD400; pairs with expansion chambers",
-                },
-                "price_inr": 6500,
-                "availability": "import_only",
-                "retailer": "Dynojet USA",
-                "delivery_days": 14,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "Dynojet",
-                "model_name": "Dynojet Stage 3 Jet Kit RGV250",
-                "part_number": "DJ-2T-RGV-250",
-                "specs": {
-                    "type": "jet_kit",
-                    "stage": 3,
-                    "carb": "Mikuni_TM_32mm",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.030},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I2", "V2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "Dynojet Stage 3 for RGV250; race-tuned + K&N filter needed",
-                },
-                "price_inr": 7800,
-                "availability": "import_only",
-                "retailer": "Dynojet USA",
-                "delivery_days": 14,
-            },
+            # DJ-2T-RD-400 removed 2026-12-15 (mod audit section 33):
+            # Dynojet lists no RD350 / RD400 kit (its two-stroke Yamaha kit is for the
+            # RZ350)
+            # Listed in seed_catalogs/phantom_parts.py.
+            # DJ-2T-RGV-250 removed 2026-12-15 (mod audit section 33):
+            # Dynojet lists no RGV250 kit
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "fuel_system",
                 "brand": "JD Jetting",
@@ -1025,62 +876,12 @@ def seed_two_stroke(db) -> int:
                 "retailer": "JD Jetting USA",
                 "delivery_days": 10,
             },
-            {
-                "category": "fuel_system",
-                "brand": "Dynojet",
-                "model_name": "Dynojet Stage 2 Jet Kit Aprilia RS125",
-                "part_number": "DJ-2T-RS125",
-                "specs": {
-                    "type": "jet_kit",
-                    "stage": 2,
-                    "carb": "Dellorto_VHSB_34mm",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.025},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Aprilia"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 120,
-                        "displacement_max_cc": 135,
-                        "stroke_type": 2,
-                    },
-                    "description": "Dynojet Stage 2 for RS125 Dellorto; pairs with DEP pipe",
-                },
-                "price_inr": 5900,
-                "availability": "import_only",
-                "retailer": "Dynojet EU",
-                "delivery_days": 18,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "RD Stuff",
-                "model_name": "RD Stuff Performance Jet Kit RX100 / RX135",
-                "part_number": "RDS-JET-RX",
-                "specs": {
-                    "type": "jet_kit",
-                    "stage": 1,
-                    "carb": "Mikuni_VM_20mm",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.018},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 95,
-                        "displacement_max_cc": 140,
-                        "stroke_type": 2,
-                    },
-                    "description": "RD Stuff jet kit for RX100/RX135 — Indian drag-scene standard",
-                },
-                "price_inr": 2800,
-                "availability": "in_stock",
-                "retailer": "RD Stuff India",
-                "delivery_days": 3,
-            },
+            # DJ-2T-RS125 removed 2026-12-15 (mod audit section 33):
+            # Dynojet lists no RS125 kit
+            # Listed in seed_catalogs/phantom_parts.py.
+            # RDS-JET-RX removed 2026-12-15 (mod audit section 33):
+            # no maker called RD Stuff found
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
@@ -1092,125 +893,18 @@ def seed_two_stroke(db) -> int:
 
     parts.extend(
         [
-            {
-                "category": "ecu",  # engine-section category — head mod maps here
-                "brand": "Millennium Technologies",
-                "model_name": "Mill-Tek Race Head KTM 300",
-                "part_number": "MILL-KTM-300-HEAD",
-                "specs": {
-                    "type": "cylinder_head",
-                    "squish_band_deg": 12,
-                    "compression_bump": 1.2,
-                    "stroke_type": 2,
-                },
-                "param_deltas": {"engine.compression_ratio": 1.2},
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.025,
-                    "engine.peak_torque_nm": 1.030,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["KTM"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 310,
-                        "stroke_type": 2,
-                    },
-                    "description": "Mill-Tek race head for KTM 300 — higher compression, optimized squish",
-                },
-                "price_inr": 21000,
-                "availability": "order",
-                "retailer": "Millennium Technologies USA",
-                "delivery_days": 18,
-            },
-            {
-                "category": "ecu",
-                "brand": "Wiseco",
-                "model_name": "Wiseco High-Comp Head Insert RD350",
-                "part_number": "WIS-HEAD-RD-350",
-                "specs": {
-                    "type": "head_insert",
-                    "compression_bump": 1.0,
-                    "stroke_type": 2,
-                },
-                "param_deltas": {"engine.compression_ratio": 1.0},
-                "param_multipliers": {"engine.peak_power_hp": 1.020},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 330,
-                        "displacement_max_cc": 410,
-                        "stroke_type": 2,
-                    },
-                    "description": "Wiseco high-compression head inserts for RD350/RD400",
-                },
-                "price_inr": 12500,
-                "availability": "order",
-                "retailer": "Wiseco USA",
-                "delivery_days": 14,
-            },
-            {
-                "category": "ecu",
-                "brand": "Athena",
-                "model_name": "Athena Big-Bore Head CR500R",
-                "part_number": "ATH-CR500-HEAD",
-                "specs": {
-                    "type": "cylinder_head_big_bore",
-                    "compression_bump": 1.0,
-                    "stroke_type": 2,
-                },
-                "param_deltas": {"engine.compression_ratio": 1.0},
-                "param_multipliers": {
-                    "engine.peak_power_hp": 1.030,
-                    "engine.peak_torque_nm": 1.040,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Honda"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 480,
-                        "displacement_max_cc": 510,
-                        "stroke_type": 2,
-                    },
-                    "description": "Athena big-bore head for CR500R — pairs with FMF Fatty",
-                },
-                "price_inr": 18500,
-                "availability": "import_only",
-                "retailer": "Athena Italy",
-                "delivery_days": 21,
-            },
-            {
-                "category": "ecu",
-                "brand": "TM Racing",
-                "model_name": "TM Race Head RGV250",
-                "part_number": "TM-RGV250-HEAD",
-                "specs": {
-                    "type": "cylinder_head",
-                    "compression_bump": 0.8,
-                    "stroke_type": 2,
-                },
-                "param_deltas": {"engine.compression_ratio": 0.8},
-                "param_multipliers": {"engine.peak_power_hp": 1.025},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I2", "V2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "TM race-spec head for RGV250 — V-twin 2T optimization",
-                },
-                "price_inr": 24500,
-                "availability": "import_only",
-                "retailer": "TM Racing Italy",
-                "delivery_days": 25,
-            },
+            # MILL-KTM-300-HEAD removed 2026-12-15 (mod audit section 33):
+            # Millennium Technologies plates cylinders and makes no 'Mill-Tek' head
+            # Listed in seed_catalogs/phantom_parts.py.
+            # WIS-HEAD-RD-350 removed 2026-12-15 (mod audit section 33):
+            # Wiseco sells RD350 pistons and gaskets, no head insert
+            # Listed in seed_catalogs/phantom_parts.py.
+            # ATH-CR500-HEAD removed 2026-12-15 (mod audit section 33):
+            # Athena sells CR500R gaskets, no big-bore head
+            # Listed in seed_catalogs/phantom_parts.py.
+            # TM-RGV250-HEAD removed 2026-12-15 (mod audit section 33):
+            # TM Racing makes its own bikes' parts, nothing for the RGV250
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
@@ -1251,79 +945,16 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Vape Germany",
                 "delivery_days": 18,
             },
-            {
-                "category": "ecu",
-                "brand": "HPI Racing",
-                "model_name": "HPI Racing Stator + CDI RS125 / RS250",
-                "part_number": "HPI-STATOR-RS-GP",
-                "specs": {
-                    "type": "race_stator_cdi_combo",
-                    "programmable": True,
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.025},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Aprilia"],
-                        "engine_configs": ["I1", "V2"],
-                        "displacement_min_cc": 120,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "HPI race stator + CDI for RS125/RS250 — programmable timing",
-                },
-                "price_inr": 32000,
-                "availability": "import_only",
-                "retailer": "HPI Racing France",
-                "delivery_days": 21,
-            },
-            {
-                "category": "ecu",
-                "brand": "Rex's Speed Shop",
-                "model_name": "Rex's Ignition Upgrade CR500R",
-                "part_number": "REX-CR500-IGN",
-                "specs": {"type": "programmable_cdi", "stroke_type": 2},
-                "param_multipliers": {"engine.peak_power_hp": 1.020},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Honda"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 480,
-                        "displacement_max_cc": 510,
-                        "stroke_type": 2,
-                    },
-                    "description": "Rex's Speed Shop programmable CDI for CR500R",
-                },
-                "price_inr": 19500,
-                "availability": "import_only",
-                "retailer": "Rex's Speed Shop USA",
-                "delivery_days": 21,
-            },
-            {
-                "category": "ecu",
-                "brand": "Vape",
-                "model_name": "Vape CDI Ignition RX100 / RX135",
-                "part_number": "VAPE-RX-CDI",
-                "specs": {"type": "cdi_ignition", "stroke_type": 2},
-                "param_multipliers": {"engine.peak_power_hp": 1.015},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 95,
-                        "displacement_max_cc": 140,
-                        "stroke_type": 2,
-                    },
-                    "description": "Vape-style upgrade CDI for RX100/RX135 singles",
-                },
-                "price_inr": 8500,
-                "availability": "order",
-                "retailer": "Vape India",
-                "delivery_days": 10,
-            },
+            # HPI-STATOR-RS-GP removed 2026-12-15 (mod audit section 33):
+            # HPI's ignitions are for scooters and the CR500, none for the Aprilia RS
+            # Listed in seed_catalogs/phantom_parts.py.
+            # REX-CR500-IGN removed 2026-12-15 (mod audit section 33):
+            # Rex's Speedshop lists no CR500R ignition (the CR500 ignition found is
+            # HPI's)
+            # Listed in seed_catalogs/phantom_parts.py.
+            # VAPE-RX-CDI removed 2026-12-15 (mod audit section 33):
+            # Vape lists RD, R5, DS7 and DT ignitions, none for the RX100 / RX135
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
