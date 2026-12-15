@@ -149,16 +149,17 @@ Every other hold and the one outlier are unchanged. None of the three new
 rows is flagged: CB650F is +2.15 spreads on time, and the others are inside
 1 spread.
 
-**Effect:** the headline goes from 0.2269 s over 284 to 0.2312 s over 286.
+**Effect:** the headline goes from 0.2268 s over 284 (main after the
+engine-platform change) to 0.2312 s over 286.
 This was recorded with ALLOW_REGRESSION: the tests are measured and
 truthful, and they replace an aggregator row and a derived estimate.
 
 | Class | Before | After |
 |---|---|---|
 | Entry 200-300 | 0.224 s | 0.256 s |
-| 600-1000 sport | 0.173 s over 80 | 0.179 s over 81 |
-| Sport twins | 0.173 s | 0.181 s |
-| Adventure 700+ | 0.255 s over 15 | 0.254 s over 16 |
+| 600-1000 sport | 0.173 s over 80 | 0.178 s over 81 |
+| Sport twins | 0.174 s | 0.181 s |
+| Adventure 700+ | 0.252 s over 15 | 0.251 s over 16 |
 
 The Indonesian press family moves from 26 tests at bias -0.058 s to 29 at
 -0.109 s.

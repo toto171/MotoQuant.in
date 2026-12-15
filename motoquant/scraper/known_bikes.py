@@ -12291,15 +12291,25 @@ TRIUMPH_DAYTONA_660_2024 = spec_from_dict(
         "year_from": 2024,
         "year_to": 2025,
         "category": "sport",
-        "displacement_cc": 659,
-        "bore_mm": 88.0,
-        "stroke_mm": 59.4,
-        "compression_ratio": 12.5,
+        # Engine figures from Triumph's specification pages for the Daytona
+        # 660 (triumphmotorcycles.com and triumphmotorcycles.co.uk, read
+        # separately, 15 Dec 2026): 660 cc, bore 74.04 mm, stroke 51.1 mm,
+        # compression 12.05:1, "70 kW (95PS) at 11,250 rpm", "69 Nm @ 8,250
+        # rpm", wheelbase 1425.6 mm. The entry carried another engine's bore
+        # and stroke (88 x 59.4), 12.5:1, peak power at 10,250 rpm (the
+        # Trident 660's), peak torque at 7,100 rpm and a 1,380 mm wheelbase.
+        # Cycle World's Dynojet run (2025 dyno test: 85.1 hp at 11,330 rpm,
+        # 44.7 lb-ft at 8,360 rpm) peaks where Triumph says.
+        "displacement_cc": 660,
+        "bore_mm": 74.04,
+        "stroke_mm": 51.1,
+        "compression_ratio": 12.05,
         "cylinders": 3,
-        "peak_power_hp": 94.0,
-        "peak_power_rpm": 10250,
+        # 95 PS = 93.7 hp
+        "peak_power_hp": 93.7,
+        "peak_power_rpm": 11250,
         "peak_torque_nm": 69.0,
-        "peak_torque_rpm": 7100,
+        "peak_torque_rpm": 8250,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -12314,7 +12324,7 @@ TRIUMPH_DAYTONA_660_2024 = spec_from_dict(
         # (https://www.triumphmotorcycles.com/motorcycles/sport/daytona-660/specification).
         # 443 lb = 200.9 kg.
         "wet_mass_kg": 200.9,
-        "wheelbase_mm": 1380.0,
+        "wheelbase_mm": 1425.6,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
         "cd": 0.73,

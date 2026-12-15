@@ -1916,6 +1916,17 @@
    "trap_kmh": 199.8
   },
   {
+   "id": 705,
+   "manufacturer": "Yamaha",
+   "model": "Tracer 9 GT (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "touring",
+   "displacement_cc": 889.0,
+   "et_s": 11.261,
+   "trap_kmh": 198.4
+  },
+  {
    "id": 763,
    "manufacturer": "Suzuki",
    "model": "GSX-S750 (2015-2021)",
@@ -1991,17 +2002,6 @@
    "displacement_cc": 921.0,
    "et_s": 11.307,
    "trap_kmh": 200.0
-  },
-  {
-   "id": 705,
-   "manufacturer": "Yamaha",
-   "model": "Tracer 9 GT (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "touring",
-   "displacement_cc": 889.0,
-   "et_s": 11.318,
-   "trap_kmh": 197.6
   },
   {
    "id": 798,
@@ -2356,6 +2356,17 @@
    "trap_kmh": 185.8
   },
   {
+   "id": 301,
+   "manufacturer": "Triumph",
+   "model": "Daytona 660 (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 660.0,
+   "et_s": 11.635,
+   "trap_kmh": 188.2
+  },
+  {
    "id": 4595,
    "manufacturer": "Suzuki",
    "model": "GSX-S950 (2022-2026)",
@@ -2431,17 +2442,6 @@
    "displacement_cc": 755.0,
    "et_s": 11.704,
    "trap_kmh": 188.2
-  },
-  {
-   "id": 301,
-   "manufacturer": "Triumph",
-   "model": "Daytona 660 (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 659.0,
-   "et_s": 11.709,
-   "trap_kmh": 188.3
   },
   {
    "id": 790,
@@ -2950,6 +2950,17 @@
    "trap_kmh": 173.3
   },
   {
+   "id": 713,
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 800DE (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 776.0,
+   "et_s": 12.323,
+   "trap_kmh": 174.8
+  },
+  {
    "id": 126,
    "manufacturer": "Triumph",
    "model": "Trident 660 (2021-2026)",
@@ -2972,17 +2983,6 @@
    "trap_kmh": 172.1
   },
   {
-   "id": 119,
-   "manufacturer": "Suzuki",
-   "model": "SV650 (2016-2026)",
-   "year_from": 2016,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 645.0,
-   "et_s": 12.339,
-   "trap_kmh": 171.1
-  },
-  {
    "id": 25,
    "manufacturer": "Yamaha",
    "model": "MT-07 (2018-2024)",
@@ -2994,15 +2994,15 @@
    "trap_kmh": 172.2
   },
   {
-   "id": 713,
+   "id": 119,
    "manufacturer": "Suzuki",
-   "model": "V-Strom 800DE (2023-2026)",
-   "year_from": 2023,
+   "model": "SV650 (2016-2026)",
+   "year_from": 2016,
    "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 776.0,
-   "et_s": 12.37,
-   "trap_kmh": 174.8
+   "category": "naked",
+   "displacement_cc": 645.0,
+   "et_s": 12.372,
+   "trap_kmh": 170.5
   },
   {
    "id": 694,

@@ -406,3 +406,107 @@ def test_the_committed_baseline_reports_each_source():
         last["by_source"]["inSella"]["without_w_mean_abs"]
         == (by["inSella"]["without"]["w_mean_abs"])
     )
+
+
+def _ptest(src, delta, et, weight=1.0, trap=None, tgt_trap=None, conditions=None):
+    return {
+        "src": src,
+        "delta_s": delta,
+        "weight": weight,
+        "tgt_et": et,
+        "delta_trap_kmh": trap,
+        "tgt_trap_kmh": tgt_trap,
+        "conditions": conditions,
+    }
+
+
+def _pbike(model, *tests):
+    W = sum(t["weight"] for t in tests)
+    return {
+        "manufacturer": "M",
+        "model": model,
+        "year_from": 2020,
+        **_row("c", sum(t["delta_s"] * t["weight"] for t in tests) / W),
+        "src": tests[0]["src"],
+        "tests": list(tests),
+    }
+
+
+def test_tests_are_pooled_by_engine_platform_net_of_source_offsets(monkeypatch):
+    ins = "inSella instrumented 0-400 m test"
+    cw = "Cycle World 3/08 (road test)"
+    monkeypatch.setattr(at, "PLATFORM_OFFSET_MIN_TESTS", 3)
+    scored = [
+        # engine A: both bikes slow, one on inSella and one on Cycle World
+        _pbike("a1", _ptest(ins, 0.4, 11.6)),
+        _pbike("a2", _ptest(cw, 0.5, 11.5, trap=-2.0, tgt_trap=200.0)),
+        # engine B: one magazine row bound to two bikes counts once
+        _pbike("b1", _ptest(ins, -0.6, 12.0)),
+        _pbike("b2", _ptest(ins, -0.6, 12.0)),
+        # engine C: one test only, not ranked
+        _pbike("c1", _ptest(cw, 0.9, 10.0)),
+        # an estimate does not count
+        _pbike("a3", _ptest("DERIVED (0-100 x 1.6)", 2.0, 12.0, weight=0.1)),
+    ]
+    platforms = {
+        ("M", m, 2020): m[0].upper() for m in ("a1", "a2", "a3", "b1", "b2", "c1")
+    }
+    by = at.platform_breakdown(scored, platforms, noise_sd=0.15)
+    # inSella has 3 tests (its offset -0.2667 is taken out); Cycle World 2 (kept)
+    assert by["offsets_s"] == {"inSella": -0.2667}
+    names = [p["platform"] for p in by["platforms"]]
+    assert names == ["A"]  # B has one independent test, C one test
+    a = by["platforms"][0]
+    assert a["n_bikes"] == 2 and a["n_tests"] == 2 and a["bikes_same_sign"] == 2
+    assert a["w_bias"] == pytest.approx((0.4 + 0.2667 + 0.5) / 2, abs=1e-4)
+    assert a["trap_pct"] == -1.0
+    # spread of the two tests is below one pass's noise: the floor is used
+    assert a["z"] == pytest.approx(a["w_bias"] / (0.15 / 2**0.5), abs=0.01)
+
+
+def test_sport_riders_2000_ft_era_is_its_own_offset_group():
+    sr = "Sport Rider 7/07 (timing-strip)"
+    assert at.offset_group({"src": sr, "conditions": "sport-rider-hpcc"}) == (
+        "Sport Rider (2,000 ft era)"
+    )
+    assert at.offset_group({"src": sr, "conditions": "sport-rider-fontana"}) == (
+        "Sport Rider"
+    )
+
+
+def test_the_summary_and_history_carry_the_platforms_that_stand_out(monkeypatch):
+    cw = "Cycle World 3/08 (road test)"
+    monkeypatch.setattr(at, "PLATFORM_OFFSET_MIN_TESTS", 99)
+    scored = [
+        _pbike("a1", _ptest(cw, 0.6, 11.6)),
+        _pbike("a2", _ptest(cw, 0.7, 11.5)),
+        _pbike("b1", _ptest(cw, 0.05, 12.0)),
+        _pbike("b2", _ptest(cw, -0.05, 12.1)),
+    ]
+    platforms = {("M", m, 2020): m[0].upper() for m in ("a1", "a2", "b1", "b2")}
+    s = at.summarize(scored, 4, 0, {"K5": 10.0941}, "NativeEngine", platforms=platforms)
+    assert [p["platform"] for p in s["by_platform"]["platforms"]] == ["A", "B"]
+    assert "| A | 2 (2) | 2 | +0.650 |" in at.platform_table_md(s)
+    assert "| B |" not in at.platform_table_md(s)
+    entry = at.history_entry(s, "note")
+    assert [p["platform"] for p in entry["by_platform"]] == ["A"]
+    # no platform map, no block (synthetic summaries stay as they were)
+    assert "by_platform" not in at.summarize(scored, 4, 0, {}, "NativeEngine")
+
+
+def test_the_committed_baseline_ranks_engine_platforms():
+    base = at.load_baseline()
+    plat = base["by_platform"]["platforms"]
+    assert len(plat) >= 20
+    assert all(p["n_tests"] >= at.PLATFORM_MIN_TESTS for p in plat)
+    zs = [abs(p["z"] or 0.0) for p in plat]
+    assert zs == sorted(zs, reverse=True)
+    assert "inSella" in base["by_platform"]["offsets_s"]
+
+
+def test_platforms_are_named_with_the_catalogs_spelling_of_the_maker():
+    from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+
+    names = set(at.platforms_of(ALL_KNOWN_BIKES).values())
+    assert any(n.startswith("BMW ") for n in names)
+    assert not any(n.startswith("Bmw ") for n in names)

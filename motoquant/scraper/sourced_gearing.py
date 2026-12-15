@@ -3859,6 +3859,48 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "Latin American edition, not the Indian one. The catalog row already carried these figures (from the service manual and Indian OEM sprocket kits), so this entry adds a citation and changes no simulated time. Ratios are stored as printed (3 decimals) so the row stays identical to the V4, which shares the gearbox.",
     },
+    # 2026-12-15, engine-platform pass (reports/platform_errors_2026_12.md):
+    # two bikes whose engine group read with a shared error carried another
+    # gearbox's ratios.
+    {
+        "bikes": [
+            ("Yamaha", "Tracer 9 GT", 2021),
+        ],
+        "primary": 1.68,
+        "ratios": [2.571, 1.947, 1.619, 1.38, 1.19, 1.037],
+        "front": 16,
+        "rear": 45,
+        "source": "Yamaha Motor Japan press release 2021-06-22, TRACER9 GT ABS (8BL-RN70J / N718E), 主要仕様諸元: 888 cm3, 78.0 x 62.0 mm; 1次減速比/2次減速比 1.680 (79/47) / 2.812 (45/16); 変速比 2.571 / 1.947 / 1.619 / 1.380 / 1.190 / 1.037",
+        "url": "https://global.yamaha-motor.com/jp/news/2021/0622/tracer9gt.html",
+        "evidence": "oem_document",
+        "note": "The table's heading reads TRACER900 GT, but its displacement, bore and stroke and type code are the 890 cc Tracer 9 GT's (the 900 GT was 847 cc, 78 x 59). Same N718E figures as the MT-09 2021 entry. The catalog row carried the 847 cc MT-09's ratios (2.846 ... 1.178) and a 1.634 primary. Read twice.",
+    },
+    {
+        "bikes": [
+            ("Suzuki", "SV650", 2016),
+        ],
+        "primary": 2.0882,
+        "ratios": [2.461, 1.777, 1.38, 1.125, 0.961, 0.851],
+        "front": 15,
+        "rear": 46,
+        "source": "Suzuki SV650 (SV650A) M0 Product Information DEC'19: 6-speed constant mesh, primary 2.088 (71/34), final 3.066 (46/15); Suzuki Japan SV650 ABS (8BL-VP55E) specification as printed in motor-fan.jp's 2022 article: 減速比 2.088 / 3.066, 変速比 2.461 / 1.777 / 1.380 / 1.125 / 0.961 / 0.851",
+        "url": "https://api-motor.suzuki.hu/files/SV650-5.pdf",
+        "evidence": "two_sources",
+        "note": "Gear set from the Japanese sheet of the same generation, primary and final confirmed on the export document (the batch 7 rule, as for the SV650X entry, which shares the gearbox). The catalog row carried a 1.901 primary and the 1999 SV650's ratios (2.562 ... 0.827). Japanese page: https://motor-fan.jp/article/23790/. Read twice.",
+    },
+    {
+        "bikes": [
+            ("Suzuki", "V-Strom 800DE", 2023),
+        ],
+        "primary": 1.675,
+        "ratios": [3.071, 2.2, 1.7, 1.416, 1.23, 1.107],
+        "front": 17,
+        "rear": 50,
+        "source": "Suzuki Motor Corporation (Japan) V-STROM 800DE (8BL-EM1BA) specification page: 減速比（1次 / 2次） 1.675 / 2.941; 変速比 3.071 / 2.200 / 1.700 / 1.416 / 1.230 / 1.107; 60 kW (82 PS) / 8,500 rpm, 76 N·m / 6,800 rpm",
+        "url": "https://www1.suzuki.co.jp/motor/lineup/dl800dercm5/?page=style",
+        "evidence": "oem_document",
+        "note": "Same primary and gear set as the GSX-8S/GSX-8R owner's manual (the engines share the gearbox); only the final drive differs. 2.941 is 50/17, the sprocket pair inferred from the ratio. The catalog row carried a gear set that matches no Suzuki document (2.785 ... 0.954), the 2.05 band primary and 15/42. The same figures are printed by motor-fan.jp (article 71186) and young-machine.com. Read twice.",
+    },
 ]
 
 

@@ -42,7 +42,7 @@ The simulator is checked against 313 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
 standing 400 m, scored over 400 m), matched to 286 catalog bikes. Weighted by
 how trustworthy each source is, the simulated time is off by **0.23 s** on
-average, with a bias of **-0.018 s**; 152 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
+average, with a bias of **-0.018 s**; 153 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own
 scale weight and dyno power), the bike is simulated that way
 ([`reports/test_conditions_2026_12.md`](reports/test_conditions_2026_12.md),
@@ -63,7 +63,7 @@ source's figure for a different bike, and does not score them
 [`reports/unverified_citations_2026_12.md`](reports/unverified_citations_2026_12.md)),
 and one measured test far from the other measured tests of the same engine
 ([`reports/platform_outliers_2026_12.md`](reports/platform_outliers_2026_12.md)).
-The figures come from `reports/acc_final_2026_12_15_outliers.json`, and every
+The figures come from `reports/acc_final_2026_12_15_platforms.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 
