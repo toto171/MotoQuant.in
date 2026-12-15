@@ -2779,3 +2779,137 @@ Re-pinned:
 
 The July scrape never priced the row, so its reprice lists do not change.
 No stock time moves.
+
+## 39. Generic exhausts: real universal parts, each bike's own class gain
+
+Four generic exhaust rows fitted every bike in a displacement window and gave
+each the same flat horsepower, all unsourced:
+
+| Row | Claimed | Fit | Flat figure |
+|---|---|---|---|
+| AU-RACE-300 | Austin "Racing Slip-On 300cc+" | 53 singles, 280-450 cc | +1.8 hp, -2.5 kg |
+| FMF-PC4-SM | FMF "Powercore IV Silencer Small-cc" | 117 singles, 150-450 cc | +1.5 hp, -1.8 kg |
+| AR-IND400 | Arrow "Indian 400cc Street Full System" | 11 singles, 380-450 cc | +2.5 hp, -3.0 kg |
+| ST-SLIP-U | SuperTrapp "Slip-On Universal" | 397 road bikes from 300 cc | +1.8 hp |
+
+A flat figure is a different percentage on every bike: +1.5 hp is +11 % on
+the 13 hp Honda Unicorn and +3 % on a 51 hp single, and +1.8 hp is +9 % on a
+20 hp Royal Enfield and +0.6 % on a 306 hp superbike. No silencer behaves
+like that. On their stored configs the four rows gave up to 0.83 s
+(FMF on the Unicorn), 0.80 s (Arrow on the SR400), 0.70 s (Austin) and
+0.65 s (SuperTrapp on the Thunderbird 350) over the quarter mile.
+
+**The rule (coordinator's call, 15 Dec 2026, reversible).**
+- A generic row whose maker sells no universal product of that kind is a
+  phantom and is removed.
+- A generic row naming a real universal product stays. It is renamed as that
+  product, marked "universal, adapted fit", and fits the four-stroke road
+  bikes in its range.
+- Its gain is a percentage, not flat horsepower: the measured exhaust class
+  of the bike it is fitted to.
+- A CI check holds every generic power part at or under its measured class on
+  every bike it fits.
+
+**Removed (searched twice, `phantom_parts.py`, tombstoned in `seed.py`).**
+- **Austin Racing** sells no universal slip-on. Its site lists bike-specific
+  exhausts, dB killers, an O2 bung, a servo eliminator, the ATOM tuning
+  device and springs. Of the 53 fitted bikes, only the KTM Duke 390 has an
+  Austin exhaust.
+- **Arrow** sells no universal full system, and no full system for any of the
+  11 fitted bikes. It sells bike-specific slip-ons for the Speed 400 and
+  Scrambler 400 X (71974PRI/PRN), the 2024 Duke 390 (71972 series) and the
+  Kove 450 Rally (Indy Race, with mid-pipe 72193PD). Its universal silencer
+  (54 mm, four-strokes 125-1200 cc) is a silencer, not a full system, so the
+  row is no rename.
+
+**Renamed as the real universal part (`seed_catalogs/universal_exhausts.py`).**
+- **FMF PowerCore 4 universal spark-arrestor slip-on, 040633.** The maker's
+  page lists "Universal Application", 4.7 lb (2.13 kg) and USD 359.99 (sold
+  out), for closed-course use. Two dealers print the inlet: 1.5 to 2.0 in
+  tubing. FMF sells the same can for the 149 cc CRF150F, so it suits singles
+  from 150 cc. The fit keeps four-stroke singles of 150-450 cc in the road
+  categories. The one scooter, the Aerox 155, leaves: a scooter's header and
+  silencer are one piece, with no joint to slip onto. The -1.8 kg mass change
+  stays, unsourced.
+- **SuperTrapp 4 in aluminium universal slip-on silencer, 412-17500.** It has
+  a 1.75 in inlet and is also sold in 1.5, 2.0 and 2.5 in. Eastern
+  Performance lists USD 268.95 and "universal mounting hardware included";
+  FortNine lists the four inlet sizes. The fit is unchanged: four-stroke road
+  bikes from 300 cc.
+
+**One row per power band (`parts/power_bands.py`).** The measured exhaust
+classes (section 7) split by the bike's catalog peak power:
+- bikes up to 50.4 hp gain ×1.053;
+- slip-ons on bikes from 80 hp gain ×1.007;
+- nothing between was tested.
+
+The fitment engine gained one key, `power_band` ("small", "between",
+"large"), read from the bike's catalog peak power with the same bounds as
+the classes. Each universal part is one row per band:
+
+| Band | FMF | SuperTrapp | Gain |
+|---|---|---|---|
+| up to 50.4 hp | FMF-PC4-SM, 115 bikes | ST-SLIP-U-S, 81 bikes | ×1.053 (measured) |
+| 50.4-80 hp | FMF-PC4-SM-MID, Kove 450 Rally | ST-SLIP-U-MID, 38 bikes | ×1.03 (stand-in) |
+| from 80 hp | — | ST-SLIP-U, 278 bikes | ×1.007 (measured) |
+
+Every bike sees exactly one row of each part, and it carries that bike's own
+class gain. The 50.4-80 hp rows carry ×1.03, the midpoint of the two measured
+gains, so they are bounded by both. They are marked unsourced, with the basis
+in `specifications["gain_basis"]`. Splitting by band is the alternative the
+coordinator accepted to resolving the gain inside the simulation, which
+would have meant changes in the bridge, the API, the ROI code and the web
+catalog. The Kove 450 Rally (51.0 hp) is the only single above 50.4 hp, so it
+keeps both parts through the "between" rows. It is not dropped.
+
+**What the change does to quarter-mile gains (stored configs):**
+- FMF: before, 0.07-0.83 s (median 0.42); now 0.21-0.44 s (median 0.37) on
+  the small band, 0.07 s on the Kove. The Unicorn falls 0.82 → 0.42 s. The
+  390 Adventure rises 0.21 → 0.29 s, because ×1.053 is more than +1.5 hp on a
+  43 hp bike.
+- SuperTrapp: before, 0.004-0.65 s; now 0.19-0.39 s on the small band, 0.06-0.17 s
+  between, 0.004-0.05 s from 80 hp. Big bikes lose up to 0.10 s, since +1.8 hp
+  was up to +2.3 % and the class is +0.7 %.
+
+**CI guard (`tests/test_generic_power_rows.py`).** For every generic row, one
+whose fit names no maker or model, the guard fails when:
+- the row writes a fixed horsepower;
+- the row belongs to a kind no class covers;
+- any fitted bike gets more than the measured class for that kind and that
+  bike.
+
+The class ceilings are:
+- exhausts by power band (full systems by the layout classes of sections 9 and 17);
+- drop-in filters ×1.015;
+- engine-map devices ×1.038.
+
+On the database before this section, the guard fails on all four rows. Now
+all 59 generic power rows pass (58 before: two removed, three band rows added).
+
+**Other changes:**
+- The July 2026 scrape's USD reprice skips the renamed FMF row (id 71,
+  `RENAMED_IN_CATALOG_IDS`); its count goes 198 → 197. The other three rows
+  were never priced by the scrape.
+- The Interceptor 650 swap-repair case (`test_analysis_fixes_2026_11.py`) is
+  re-picked. The case now uses SuperTrapp's small-band row (598) at
+  ₹42,074. There the bucket rounding rejects exhaust plus K&N filter by
+  ₹9.23, and only the swap pass finds that build.
+
+Re-pinned:
+- parts 510;
+- small-bike exhaust class 22 rows, big slip-on class 35;
+- class rows with a mass change 36;
+- fixed-hp full systems at least 6;
+- value_sources: 477 rows writing a value, 284 marked, 39 for power;
+- the two-stroke rename patch is no longer last in the chain.
+
+No stock time moves. The evidence is in `scripts/mod_evidence_2026_12.json`
+under "universal_exhausts" and "phantom_parts".
+
+Leads:
+- The other generic class rows already carry a measured class factor
+  (sections 5 to 9). Examples: AU-250-RACE, FMF-300-FULL, DAY-TPS-150,
+  the I4 and litre system rows, the ECU piggybacks and the AF-* filters.
+  None has been checked against the first rule, that its maker sells a
+  universal product of that kind.
+- On twins with two silencers, the SuperTrapp part needs two cans.

@@ -26,6 +26,24 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   times are bit-identical.
 - Write-up: `reports/ktm_373_ratings_2026_12.md`.
 
+### Fixed — generic exhausts give each bike its measured class gain, not flat horsepower (2026-12-15)
+- Four generic exhaust rows gave every fitted bike the same +1.5 to +2.5 hp,
+  which was up to +12.5 % on the smallest. Austin's "300cc+" slip-on and
+  Arrow's "Indian 400cc" full system are not sold, so they are removed.
+  FMF's PowerCore 4 (040633) and SuperTrapp's 4 in aluminium silencer
+  (412-17500) are real universal slip-ons. They are renamed as those parts,
+  with "universal, adapted fit".
+- Each of the two is now one row per power band of the bike. The new
+  fitment key `power_band` (`motoquant/parts/power_bands.py`) uses the same
+  50.4 hp and 80 hp bounds as the measured exhaust classes. A bike sees one
+  row: ×1.053 up to 50.4 hp, ×1.007 from 80 hp, and an unsourced ×1.03
+  stand-in between.
+- `tests/test_generic_power_rows.py` fails when a generic power part writes
+  a fixed horsepower, or gives any bike it fits more than the measured class
+  for that bike.
+- Parts 510. Mod audit section 39 (`reports/mod_audit_2026_12.md`). The
+  stock reference times do not move.
+
 ### Docs — the two quick magazine sessions checked; VMAX 1700 drag area labelled unverified (2026-12-15)
 - `reports/quick_classes_split_2026_12.md` section 6 checks the two sets of
   magazine tests that make litre sport bikes look quick: Cycle World

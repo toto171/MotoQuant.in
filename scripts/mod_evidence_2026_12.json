@@ -3556,7 +3556,8 @@
  "supertrapp": {
   "row": "ST-SLIP-U, universal slip-on, flat +1.8 hp / +1.0 Nm, fits 397 four-stroke bikes from 300 cc (about 20 to 306 hp)",
   "search": "SuperTrapp tests found are on Harley-Davidson baggers with tunable discs and fuel tuners (Hot Bike), or print no peaks. No figure for the universal slip-on.",
-  "check": "+1.8 hp is +0.6 to +2.3 % on bikes of 80 hp and more, against the measured slip-on class +0.7 %, and +3.6 to +9 % on bikes of 20-50 hp, around the small-bike exhaust class +5.3 %. Physically bounded: kept, labelled unsourced."
+  "check": "+1.8 hp is +0.6 to +2.3 % on bikes of 80 hp and more, against the measured slip-on class +0.7 %, and +3.6 to +9 % on bikes of 20-50 hp, around the small-bike exhaust class +5.3 %. Physically bounded: kept, labelled unsourced.",
+  "settled": "Section 39: the row is SuperTrapp's 4 in aluminium universal silencer (412-17500), one row per power band, each with its band's measured gain (universal_exhausts above)."
  },
  "two_stroke_pipes": {
   "rows": "13 expansion-chamber rows carry flat gains of +3 to +22 hp (+6 to +36 %), unsourced.",
@@ -4827,6 +4828,32 @@
      "max": 0.868,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
+   },
+   "AU-RACE-300": {
+    "claimed": "Austin 'Racing Slip-On 300cc+' (seed.py; {\"engine.peak_power_hp\": 1.8, \"engine.peak_torque_nm\": 1.2, \"chassis.dry_mass_kg\": -2.5}, all unsourced; fit rule: four-stroke singles 280-450 cc, 53 catalog bikes from the Honda CB300F to the Kove 450 Rally)",
+    "search_1": "the audit, 15 Dec 2026: Austin Racing's range on its dealers (2to4wheels.com) is bike-specific: GP1R, V3 and V3 Mini slip-ons for the 2021-23 and 2024 KTM Duke 390. No universal silencer or link pipe. The July 2026 scrape also found no '300cc+' SKU and no price (found: false).",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 15 Dec 2026, read austinracing.com (home, parts, KTM and dB-killer pages): bike-specific exhausts, dB killers, an O2 bung, a servo eliminator, the ATOM tuning device and springs. No universal can, no link pipe sold by inlet size, no '300cc+' product. Of the bikes named, only the KTM Duke 390 has an Austin Racing exhaust (slip-on and GP1 hi-slung system, 2021-23; slip-on, 2024-26).",
+    "nearest_real": "Austin Racing's bike-specific slip-ons for the KTM Duke 390 (austinracing.com/slip-ons/265-ktm-duke-390-rc390-slip-on.html, /358-ktm-duke-390-2024-slip-on-compliant-race-exhaust-systems.html). Under the coordinator's generic-row rule (15 Dec 2026), a generic row whose maker sells no universal product of that kind is a phantom; the Duke 390's own Austin slip-on would be a bike-named row, which the catalog does not carry.",
+    "quarter_mile_gain_s": {
+     "bikes": 53,
+     "min": 0.089,
+     "median": 0.376,
+     "max": 0.703,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "AR-IND400": {
+    "claimed": "Arrow 'Indian 400cc Street Full System' (seed.py; {\"engine.peak_power_hp\": 2.5, \"engine.peak_torque_nm\": 1.8, \"chassis.dry_mass_kg\": -3.0}, all unsourced; fit rule: singles 380-450 cc, 11 catalog bikes: Speed 400, Scrambler 400 X, Speed T4, Himalayan 411, Scram 411, Scram 440, X440, Mavrick 440, SR400, 390 Duke Gen 3, Kove 450 Rally)",
+    "search_1": "the audit, 15 Dec 2026: Arrow's range for 400-class singles is bike-specific: Indy Race / Pro-Race slip-ons and headers for the KTM 390 Duke, 390 Adventure and Svartpilen 401 (hurtlegear, brixiamoto). No universal full system. The July 2026 scrape found no such product and called the name a possible composite (found: false).",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 15 Dec 2026, found no Arrow product of that name, no universal full system and no full system for any listed bike. It found bike-specific slip-ons: 71974PRI / 71974PRN Pro-Race for the Speed 400 and Scrambler 400 X (2024-25; hurtlegear, motosports.gr, brixiamoto), 71972PRI / PRN / AKN / PK for the 2024-25 Duke 390 (xpertmotogear, sixty61), an Indy Race slip-on and mid-pipe 72193PD for the Kove 450 Rally (revzilla), and one universal silencer without manifold (54 mm, four-strokes 125-1200 cc; rrd-preparation.com). Nothing for the Royal Enfield, Harley-Davidson X440, Hero Mavrick or SR400.",
+    "nearest_real": "Arrow's universal silencer without manifold (rrd-preparation.com/en/exhaust-silencer-brushless-for-motor-bike-125cc-4-stroke/30821-arrow-universal-silencer-without-manifold-for-4-stroke-motorcycle-from-125-to-1200cc.html) is a silencer, not a full system, so the row is no rename: under the coordinator's generic-row rule (15 Dec 2026) a generic row whose maker sells no universal product of that kind is a phantom. The bike-specific slip-ons would be bike-named rows.",
+    "quarter_mile_gain_s": {
+     "bikes": 11,
+     "min": 0.119,
+     "median": 0.495,
+     "max": 0.803,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {
@@ -5662,6 +5689,96 @@
   "leads": [
    "Zeeltronic PDCI-11VT for the TZR250 3MA (1989-90) is a real product with no catalog row.",
    "No power-valve or ignition row fits the RZV500R now; no page names it."
+  ]
+ },
+ "universal_exhausts": {
+  "_about": "Mod audit section 39 (15 Dec 2026): the four generic exhaust rows with a flat hp figure. Austin's and Arrow's are removed (phantom_parts rows above); FMF's and SuperTrapp's are their makers' real universal slip-ons, one row per power band of the bike (seed_catalogs/universal_exhausts.py, parts/power_bands.py).",
+  "rule": "Coordinator's call, 15 Dec 2026 ~22:40 UTC, reversible, not the owner's: a generic row whose maker sells no universal product of that kind is a phantom; a generic row naming a real universal product stays, renamed 'universal, adapted fit', fitted to four-stroke road bikes in range. Generic rows carry a percentage, not flat hp: the measured class gain resolved per bike by that bike's own power (x1.053 up to 50.4 hp, x1.007 from 80 hp, a bounded unsourced value between); splitting the row at the class bounds is an accepted equivalent. A CI check holds every generic power part at or under its measured class on every bike it fits (tests/test_generic_power_rows.py).",
+  "bands": {
+   "small": "catalog peak power up to 50.4 hp: x1.053, the small-bike exhaust class (exhaust_classes)",
+   "between": "over 50.4 and under 80 hp: x1.03, the midpoint of the two measured gains, bounded by both, unsourced (no bike in this band was tested)",
+   "large": "from 80 hp: x1.007, the big-bike slip-on class (exhaust_classes)"
+  },
+  "rows": {
+   "FMF-PC4-SM": {
+    "was": "FMF 'Powercore IV Silencer Small-cc', flat +1.5 hp / +1.0 Nm / -1.8 kg, all unsourced; fit: four-stroke singles 150-450 cc (117 bikes, 13.3-51.0 hp, one scooter)",
+    "product": "FMF PowerCore 4 universal spark-arrestor slip-on, 040633",
+    "read_1": "fmfracing.com/products/powercore-4-040633 (maker, 15 Dec 2026): 'Universal Application', single slip-on, 4.7 lb, USD 359.99 (sold out), 'Closed Course Use Only', no power figure",
+    "read_2": "fortnine.ca/en/fmf-racing-universal-powercore-4-spark-arrestor-slip-on-1-5in-to-2-0in-inlet-040633: '1.5in to 2.0in inlet', Q&A 'Universal with no specific fitments', inlet 1-15/16 in ID by 2 in OD; partsgiant.com/p420033-fmf-universal-powercore-4-slip-on-exhaust: fits tubing 1-1/2 to 2 in, removable USFS spark arrestor, no power figure",
+    "size_check": "FMF sells the PowerCore 4 for 149 cc four-strokes: cyclegear.com/parts/fmf-powercore-4-slip-on-exhaust-honda-crf150f-crf230f-2003-2019 (041048, CRF150F 2003-2017 and CRF230F 2003-2019, 3.8 lb), so the can suits singles from 150 cc",
+    "fit": "four-stroke singles 150-450 cc in the road categories (naked, sport, adventure, cruiser); the Yamaha Aerox 155 scooter leaves (a scooter's header and silencer are one piece with no slip-on joint)",
+    "band_rows": {
+     "small": "FMF-PC4-SM (115 bikes, 13.3-46.0 hp)",
+     "between": "FMF-PC4-SM-MID (Kove 450 Rally, 51.0 hp)"
+    },
+    "kept": "mass change -1.8 kg (unsourced; the maker prints the can at 2.13 kg, the stock silencers are not printed)"
+   },
+   "ST-SLIP-U": {
+    "was": "SuperTrapp 'Slip-On Universal', flat +1.8 hp / +1.0 Nm, unsourced; fit: four-stroke road bikes from 300 cc (397 bikes, 19.8-305.8 hp)",
+    "product": "SuperTrapp 4 in aluminium universal slip-on silencer, 412-17500 (1.75 in inlet; also 1.5, 2.0 and 2.5 in)",
+    "read_1": "easternperformance.com/supertrapp-4-aluminum-universal-slip-on-muffler-1-75-inlet-412-17500-4mcu-1750.html: 412-17500 / 4MCU-1750, 'Universal 1.75\" Inlet', 'Universal mounting hardware included', 'the same silencers used in SuperTrapp's Dirt and SuperStreet systems', USD 268.95 list (236.42 special), no power figure",
+    "read_2": "fortnine.ca/en/supertrapp-aluminum-universal-silencer: inlets 1.5, 1.75, 2.0 and 2.5 in, eight or twelve 4 in discs, universal mounting hardware, marked discontinued there; jj-motorsports.com/supertrapp-silencer-1-75-inlet-1-75-core-412-17500 lists the same part",
+    "fit": "unchanged: four-stroke road bikes from 300 cc (inlets 1.5-2.5 in cover the range); a twin with two silencers would take two",
+    "band_rows": {
+     "large": "ST-SLIP-U (278 bikes, 80.0-305.8 hp)",
+     "small": "ST-SLIP-U-S (81 bikes, 19.8-50.4 hp)",
+     "between": "ST-SLIP-U-MID (38 bikes, 51.0-79.0 hp)"
+    }
+   }
+  },
+  "quarter_mile_gain_s": {
+   "note": "each fitted bike's gain on its stored catalog config, before (flat hp row) and after (band rows)",
+   "FMF-PC4-SM": {
+    "before": {
+     "bikes": 117,
+     "min": 0.073,
+     "median": 0.416,
+     "max": 0.827
+    },
+    "after_small": {
+     "bikes": 115,
+     "min": 0.209,
+     "median": 0.368,
+     "max": 0.436
+    },
+    "after_between": {
+     "bikes": 1,
+     "min": 0.074,
+     "median": 0.074,
+     "max": 0.074
+    }
+   },
+   "ST-SLIP-U": {
+    "before": {
+     "bikes": 397,
+     "min": 0.004,
+     "median": 0.045,
+     "max": 0.654
+    },
+    "after_large": {
+     "bikes": 278,
+     "min": 0.004,
+     "median": 0.016,
+     "max": 0.049
+    },
+    "after_small": {
+     "bikes": 81,
+     "min": 0.19,
+     "median": 0.282,
+     "max": 0.392
+    },
+    "after_between": {
+     "bikes": 38,
+     "min": 0.064,
+     "median": 0.101,
+     "max": 0.169
+    }
+   },
+   "largest_changes": "FMF: Honda Unicorn 0.821 -> 0.424 s (flat +1.5 hp was +11 % on 13.3 hp); 390 Adventure 0.205 -> 0.292 s (x1.053 is more than +1.5 hp on 43 hp). SuperTrapp: Thunderbird 350 0.654 -> 0.392 s; big bikes lose up to 0.099 s (+1.8 hp was up to +2.3 %, the class is +0.7 %)."
+  },
+  "leads": [
+   "Generic class rows that already carry a measured class factor (AU-250-RACE, FMF-300-FULL, DAY-TPS-150, the I4 and litre system rows, ECU piggybacks, AF-* filters) were not checked against rule (1): whether each maker sells a universal product of that kind.",
+   "SuperTrapp on twins with two silencers (Bonneville T100, Iron 883, Forty-Eight) takes two cans; the row prices one."
   ]
  }
 }

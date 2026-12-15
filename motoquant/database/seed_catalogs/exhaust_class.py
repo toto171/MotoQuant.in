@@ -33,13 +33,16 @@ A mass change a row carries is kept (no source for it was found).
 
 from __future__ import annotations
 
+from ...parts import power_bands
 from .class_gain import apply_class_gain, median_by_bike
 from .maker_dyno import MAKER_DYNO
 
 # Catalog peak power (hp) of the largest small bike and the smallest big bike
 # that were tested: CFMOTO 450SR (2022-2026) and Moto Guzzi V85 TT (2019-2026).
-SMALL_MAX_HP: float = 50.4
-LARGE_MIN_HP: float = 80.0
+# Defined with the fitment bands (parts/power_bands.py), which split a
+# universal exhaust's row at the same bounds (section 39).
+SMALL_MAX_HP: float = power_bands.SMALL_MAX_HP
+LARGE_MIN_HP: float = power_bands.LARGE_MIN_HP
 
 SLIP_ON_TYPES = frozenset({"slip_on", "slip-on", "slip_on_race", "slip_on_kit"})
 
@@ -160,6 +163,10 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "TSL-CB300R-SLP",
         "YOSH-19450BP520",
         "DYS-XTREME160-FULL",
+        # the band rows of FMF's and SuperTrapp's universal slip-ons for bikes
+        # up to 50.4 hp (section 39, universal_exhausts.py)
+        "FMF-PC4-SM",
+        "ST-SLIP-U-S",
     }
 )
 
@@ -203,6 +210,9 @@ LARGE_SLIP_ONS: frozenset[str] = frozenset(
         "AGO-V85TT-FS",
         "VH-REBEL1100-HO",
         "SCP-R1-FULL",
+        # SuperTrapp's universal silencer, its band row for bikes from 80 hp
+        # (section 39, universal_exhausts.py)
+        "ST-SLIP-U",
     }
 )
 
