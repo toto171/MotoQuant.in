@@ -964,11 +964,11 @@ def _build_chassis_from_spec(spec: BikeSpec) -> ChassisParams:
 # when the two drift apart. Keys: (stroke, cylinder group 1/2/3+, displacement
 # upper edge in cc, 9999 = no edge).
 _SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
-    (4, 1, 200): 3.25,
+    (4, 1, 200): 3.2614,
     (4, 1, 300): 2.808,
     (4, 1, 500): 2.6061,
     (4, 1, 800): 2.1944,
-    (4, 2, 300): 3.087,
+    (4, 2, 300): 2.9123,
     (4, 2, 500): 2.0587,
     (4, 2, 800): 2.05,
     (4, 2, 9999): 1.77,
@@ -977,13 +977,13 @@ _SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
 }
 _SOURCED_PRIMARY_BY_STROKE_CC: dict[tuple[int, int], float] = {
     (2, 300): 2.6864,
-    (4, 200): 3.25,
-    (4, 300): 2.8445,
+    (4, 200): 3.2614,
+    (4, 300): 2.808,
     (4, 500): 2.312,
     (4, 800): 1.955,
     (4, 9999): 1.6591,
 }
-_SOURCED_PRIMARY_BY_STROKE: dict[int, float] = {2: 2.565, 4: 1.849}
+_SOURCED_PRIMARY_BY_STROKE: dict[int, float] = {2: 2.565, 4: 1.85}
 _PRIMARY_BAND_EDGES_CC = (200, 300, 500, 800)
 
 

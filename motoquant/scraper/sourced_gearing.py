@@ -28,6 +28,11 @@ source     the document(s) the figures were read from
 url        where the primary document was read (optional)
 evidence   "two_sources"  — primary document plus an independent second one
            "oem_document" — one manufacturer document, no contradiction
+           "other_market" — the maker's document for the same engine and
+                            frame sold in another market (no document from
+                            the catalog bike's own market was found); the
+                            note names what the documents could not settle,
+                            and a home-market document supersedes the entry
 note       caveats (optional)
 
 How to add an entry: read the figures from a manufacturer document, never
@@ -3900,6 +3905,58 @@ SOURCED_GEARING: list[dict] = [
         "url": "https://www1.suzuki.co.jp/motor/lineup/dl800dercm5/?page=style",
         "evidence": "oem_document",
         "note": "Same primary and gear set as the GSX-8S/GSX-8R owner's manual (the engines share the gearbox); only the final drive differs. 2.941 is 50/17, the sprocket pair inferred from the ratio. The catalog row carried a gear set that matches no Suzuki document (2.785 ... 0.954), the 2.05 band primary and 15/42. The same figures are printed by motor-fan.jp (article 71186) and young-machine.com. Read twice.",
+    },
+    {
+        "bikes": [
+            ("Suzuki", "Raider R150 Fi (2017-2026)", 2017),
+        ],
+        "primary": 3.2857,
+        "ratios": [2.9231, 1.9333, 1.4762, 1.2174, 1.0455, 0.9259],
+        "front": 14,
+        "rear": 38,
+        "source": "Suzuki Philippines owner's manual, Raider R150 Fi (FU150MF), SPECIFICATIONS: 6-speed constant mesh, primary reduction 3.285 (69/21), Low 2.923 (38/13), 2nd 1.933 (29/15), 3rd 1.476 (31/21), 4th 1.217 (28/23), 5th 1.045 (23/22), Top 0.925 (25/27), final reduction 2.714 (38/14), drive chain RK 428KLO 116 links, curb mass 109 kg",
+        "url": "https://mc.suzuki.com.ph/wp-content/uploads/2024/04/RAIDER-150-FI.pdf",
+        "evidence": "oem_document",
+        "note": "Ratios entered from the printed tooth counts (the manual cuts 69/21 and 25/27 off at the third decimal). The catalog row carried a 600-class supersport cassette (2.75 ... 1.208) with a 1.9 primary, and 14/43 sprockets: 43/14 is the carburetted Raider R150's final drive (Suzuki PH owner's manual FU150CD3/DX3: primary 3.500, Low 2.750 ... Top 0.800, final 3.071 (43/14)), a different gearbox. The edition year is not printed. Read twice, the second read blind.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CBR250RR (Indonesia)", 2017),
+        ],
+        "primary": 2.781,
+        "ratios": [3.272, 2.187, 1.727, 1.421, 1.222, 1.068],
+        "front": 14,
+        "rear": 41,
+        "source": "Honda Motor Co. press information, CBR250RR (2BK-MC51), May 2017: 減速比（1次★/2次） 2.781 / 2.928; 変速比 1速 3.272, 2速 2.187, 3速 1.727, 4速 1.421, 5速 1.222, 6速 1.068; 28 kW [38 PS] / 12,500 rpm, 23 N·m / 11,000 rpm, 車両重量 165 kg (ABS 167)",
+        "url": "https://www.honda.co.jp/factbook/motor/CBR250RR/201704/201704_CBR250RR.pdf",
+        "evidence": "other_market",
+        "note": "Same MC51 engine and frame as the Astra Honda bike, from Honda Motor Co.'s Japanese document: no Astra Honda document printing the gearing was found. Final 2.928 is 41/14, the pair inferred from the ratio; Astra Honda's 2016 parts catalog prints the 14T drive sprocket but not the rear, so the 41T rear is not checked for Indonesia (searched December 2026). Japan's first gear became 3.181 in July 2020 (a Malaysian manual of unstated year prints 3.181 too), so this entry is the 2016-2019 gearbox and the 2020 SP has its own. An Indonesian document would supersede it. Read twice, the second read blind.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CBR250RR SP (Indonesia)", 2020),
+        ],
+        "primary": 2.781,
+        "ratios": [3.181, 2.187, 1.727, 1.421, 1.222, 1.068],
+        "front": 14,
+        "rear": 41,
+        "source": "Honda Motor Co. press release, CBR250RR (2BK-MC51), 23 July 2020 (on sale 18 September 2020): 減速比（1次★/2次） 2.781 / 2.928; 変速比 1速 3.181, 2速 2.187, 3速 1.727, 4速 1.421, 5速 1.222, 6速 1.068; 30 kW [41 PS] / 13,000 rpm, 25 N·m / 11,000 rpm, 車両重量 168 kg",
+        "url": "https://global.honda/jp/news/2020/2200723-cbr250rr.html",
+        "evidence": "other_market",
+        "note": "Same MC51 update as Astra Honda's July 2020 CBR250RR SP (41 PS / 13,000, 25 N·m / 11,000, 168 kg in detik's 24 July 2020 report of the Indonesian launch), from Honda Motor Co.'s Japanese release: no Astra Honda document printing the gearing was found. Only first gear changed from the 2017 bike (3.272 to 3.181). Final 2.928 is 41/14, inferred from the ratio and not checked against an Indonesian rear sprocket. An Indonesian document would supersede it. Read twice, the second read blind.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CBR250RR SP (Indonesia)", 2023),
+        ],
+        "primary": 2.781,
+        "ratios": [3.272, 2.285, 1.772, 1.428, 1.208, 1.041],
+        "front": 14,
+        "rear": 42,
+        "source": "Honda Motor Co. specification sheet, CBR250RR (8BK-MC51), as of January 2023: 減速比（1次/2次） 2.781 / 3.000; 変速比 1速 3.272, 2速 2.285, 3速 1.772, 4速 1.428, 5速 1.208, 6速 1.041; 31 kW [42 PS] / 13,500 rpm, 25 N·m / 10,750 rpm, 車両重量 168 kg",
+        "url": "https://www.honda.co.jp/CBR250RR/assets/files/CBR250RR_sp_spec.pdf",
+        "evidence": "other_market",
+        "note": "Same MC51 update as Astra Honda's September 2022 CBR250RR SP, whose launch reports say the gear ratios changed (Otomotif 19 September 2022) but print none; from Honda Motor Co.'s Japanese sheet. The PDF's text layer prints labels apart from values, so the figures were matched to their rows by position on both reads. Final 3.000 is 42/14, inferred from the ratio and not checked against an Indonesian rear sprocket. An Indonesian document would supersede it. Read twice, the second read blind.",
     },
 ]
 

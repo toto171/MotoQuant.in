@@ -30,7 +30,7 @@ from motoquant.scraper.sourced_gearing import (
 warnings.filterwarnings("ignore")
 logging.getLogger("motoquant").setLevel(logging.ERROR)
 
-EVIDENCE = {"two_sources", "oem_document"}
+EVIDENCE = {"two_sources", "oem_document", "other_market"}
 
 _CATALOG = {}
 for _s in ALL_KNOWN_BIKES:

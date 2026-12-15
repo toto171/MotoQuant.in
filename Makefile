@@ -126,6 +126,7 @@ RESEED_CHAIN := reseed_configs_from_specs \
   patch_2026_12_15_chain_efficiency \
   patch_2026_12_15_batteries \
   patch_2026_12_15_nitrous_ramp \
+  patch_2026_12_15_cbr250rr_split \
   patch_2026_12_15_named_fitment
 
 .PHONY: reseed

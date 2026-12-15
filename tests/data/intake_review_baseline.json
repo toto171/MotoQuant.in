@@ -3,7 +3,7 @@
  "counts": {
   "dry-mass-from-kerb-only-oem": 2,
   "gear-set-of-another-engine": 6,
-  "gear-set-shared-across-engines": 47,
+  "gear-set-shared-across-engines": 46,
   "mass-off-peers": 5,
   "power-figures-of-another-engine": 4,
   "power-to-weight-high": 2,
@@ -160,9 +160,6 @@
   ],
   "Suzuki|Hayabusa|2021-2024": [
    "mass-off-peers"
-  ],
-  "Suzuki|Raider R150 Fi (2017-2026)|2017-2026": [
-   "gear-set-shared-across-engines"
   ],
   "Yamaha|FZ-X|2021-2024": [
    "gear-set-shared-across-engines"
