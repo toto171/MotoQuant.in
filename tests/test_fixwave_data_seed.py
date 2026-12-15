@@ -124,8 +124,8 @@ class TestFreshSeedUnchanged:
             summary = seed_all(db)
         finally:
             logging.disable(logging.NOTSET)
-        # 593 - 47 placeholder parts (2026-11-10) - 6 phantom parts (2026-12-15)
-        assert summary["parts"] >= 540
+        # 593 - 47 placeholder parts (2026-11-10) - 16 phantom parts (2026-12-15)
+        assert summary["parts"] >= 530
         assert db.conn.execute("SELECT COUNT(*) FROM tire_models").fetchone()[0] > 150
         assert db.parts.protect_ids_upto is None  # protection is released
         assert db.tires.protect_ids_upto is None

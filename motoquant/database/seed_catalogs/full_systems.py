@@ -327,7 +327,10 @@ VSTROM_650_TABLE: dict = {
         _AI + "akrapovic-s-s6r9-wt-racing-line-full-exhaust.html",
     ),
 }
-SAME_BIKE_FULL_SYSTEMS: dict[str, dict] = {"SCP-CRM-VS650-FS": VSTROM_650_TABLE}
+# Its one row, SC-Project's "CR-M" V-Strom 650 system, was removed in section
+# 29 (SC-Project sells nothing for that bike); the table stays for any row
+# that names a full system for it.
+SAME_BIKE_FULL_SYSTEMS: dict[str, dict] = {}
 VSTROM_650_FULL_GAIN: float = round(
     VSTROM_650_TABLE["system_kw"] / VSTROM_650_TABLE["stock_kw"], 3
 )
@@ -454,14 +457,12 @@ def is_litre_superbike(bike: dict) -> bool:
     )
 
 
-# Rows whose bikes the catalog codes with the wrong layout: the VMAX is a V4,
-# the BMW R-series GS a boxer twin and the V-Strom 650 a 90-degree V-twin.
-# None of those layouts was tested.
+# Rows whose bikes the catalog codes with the wrong layout: the BMW R-series GS
+# is a boxer twin. None of those layouts was tested. (The two VMAX 1700 rows,
+# a V4 coded I4, and the V-Strom 650 row, a V-twin coded I2, were removed in
+# section 29: no such products.)
 LAYOUT_CODED_WRONG: dict[str, str] = {
-    "TBR-VMAX1700-M1FS": "Yamaha VMAX 1700: a V4 (catalog: I4)",
-    "LCE-VMAX1700-DRAG": "Yamaha VMAX 1700: a V4 (catalog: I4)",
     "REM-R1200GS-FS": "BMW R 1200 GS: a boxer twin (catalog: I2)",
-    "SCP-CRM-VS650-FS": "Suzuki V-Strom 650: a V-twin (catalog: I2)",
 }
 
 # Full systems (exclusive slot 'exhaust', no maker table) whose fitting bikes
@@ -478,7 +479,6 @@ FULL_I4_SYSTEMS: frozenset[str] = frozenset(
         "YO-RS400-BMW",
         "MIV-600-FS",
         "TBR-M2-CBR600",
-        "SCP-CRT-VER1K-FS",
     }
 )
 
@@ -507,10 +507,8 @@ LITRE_SUPERBIKE_FULL_SYSTEMS: frozenset[str] = frozenset(
 # of at least TWIN_TRIPLE_FULL_MIN_HP.
 TWIN_TRIPLE_FULL_SYSTEMS: frozenset[str] = frozenset(
     {
-        "SCP-CRM-F850GS-FS",
         "SCP-CRM-NORDEN-FS",
         "VH-REBEL1100-HO",
-        "AP-ROCKET3-FS",
         "ARROW-71001VAN",
         "LV-VER650-FS",
     }

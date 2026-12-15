@@ -33,6 +33,21 @@ wheel-dyno power change re-pins them again.
   already slow. Reference times unchanged. Surrogate v2.52.
   `reports/rev_limits_small_bikes_2026_12.md`.
 
+### Removed — ten adventure and cruiser exhaust rows that name a product no maker sells (2026-12-15)
+- Every row of the adventure / cruiser exhaust catalog was searched twice
+  for a real product. Ten were found from no maker and are removed like the
+  rows of section 27: SC-Project's V-Strom 650, Versys 1000 and F 850 GS
+  systems, the LCE Racing and Two Brothers VMAX 1700 systems, Agency Power's
+  and Toce's Rocket 3 exhausts, FMF's Benelli 502C slip-on, Vance & Hines's
+  FTR 1200 2-into-1 and Cobra's Scout slip-on. Each is tombstoned in the seed
+  source and listed in `seed_catalogs/phantom_parts.py`, so any can be
+  restored from git.
+- The Akrapovič V-Strom 650 table stays recorded but now applies to no row.
+- Ten more rows name a real product under another name or type; they are
+  renamed in a separate change.
+- The parts count on the site and in the docs now says 530.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 29).
+
 ### Fixed — Honda CBR1000RR (2008-2012) peak torque at 8,500 rpm (2026-12-15)
 - The entry put its 112 Nm at 9,500 rpm. Honda's 95/1/EC launch figures
   (bikesales.com.au, 2008) and the Fireblade technical page at

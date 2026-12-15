@@ -3003,7 +3003,8 @@
      "read_2": "same peaks (49.6 -> 53 kW, 66.6 -> 71.1 HP(i)); saving 4.2 kg; no ECU text; not CARB compliant",
      "read_2_by": "fresh agent given only the urls"
     }
-   ]
+   ],
+   "rows_note": "SCP-CRM-VS650-FS was removed in section 29 (SC-Project sells nothing for the V-Strom 650); the table now applies to no row (full_systems.SAME_BIKE_FULL_SYSTEMS is empty)."
   },
   "ducati": {
    "rule": "Ducati complete systems: the gain at maximum power that Ducati Performance (systems made by Akrapovic or Termignoni) or Termignoni prints, with the map that comes with the kit. A figure in hp or cv is taken against the catalog bike's claimed peak. Median over bikes (generations of one engine count once).",
@@ -4256,21 +4257,6 @@
     "power_unsourced": true
    },
    {
-    "part_number": "VH-FTR1200-2IN1",
-    "type": "full_system",
-    "power_delta_hp": 5.8,
-    "bikes_fitted": 1,
-    "power_ratio_min": [
-     1.047,
-     "FTR 1200 S (2019-2024)"
-    ],
-    "power_ratio_max": [
-     1.047,
-     "FTR 1200 S (2019-2024)"
-    ],
-    "power_unsourced": true
-   },
-   {
     "part_number": "SS-CHIEF-GN-TRACE",
     "type": "full_system",
     "power_delta_hp": 8.5,
@@ -4346,21 +4332,6 @@
     "power_unsourced": false
    },
    {
-    "part_number": "COBRA-SCOUT-SLIP",
-    "type": "slip_on",
-    "power_multiplier": 1.007,
-    "bikes_fitted": 1,
-    "power_ratio_min": [
-     1.007,
-     "Scout (2015-2024)"
-    ],
-    "power_ratio_max": [
-     1.007,
-     "Scout (2015-2024)"
-    ],
-    "power_unsourced": false
-   },
-   {
     "part_number": "SS-FTR1200-SLIP",
     "type": "slip_on",
     "power_multiplier": 1.007,
@@ -4376,6 +4347,41 @@
     "power_unsourced": false
    }
   ],
+  "removed_rows": {
+   "note": "Removed in section 29: neither row names a product its maker sells (see phantom_parts). Kept here as they stood in section 24.",
+   "rows": [
+    {
+     "part_number": "VH-FTR1200-2IN1",
+     "type": "full_system",
+     "power_delta_hp": 5.8,
+     "bikes_fitted": 1,
+     "power_ratio_min": [
+      1.047,
+      "FTR 1200 S (2019-2024)"
+     ],
+     "power_ratio_max": [
+      1.047,
+      "FTR 1200 S (2019-2024)"
+     ],
+     "power_unsourced": true
+    },
+    {
+     "part_number": "COBRA-SCOUT-SLIP",
+     "type": "slip_on",
+     "power_multiplier": 1.007,
+     "bikes_fitted": 1,
+     "power_ratio_min": [
+      1.007,
+      "Scout (2015-2024)"
+     ],
+     "power_ratio_max": [
+      1.007,
+      "Scout (2015-2024)"
+     ],
+     "power_unsourced": false
+    }
+   ]
+  },
   "usable": [
    {
     "id": "cw-2006-09-samson-stealth-road-king",
@@ -4575,7 +4581,7 @@
   ]
  },
  "phantom_parts": {
-  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (section 28, seed_catalogs/exhaust_identity.py). Section 28 adds AKR-CB350-FULL: the related product found (a GB350S slip-on) fits no catalog bike, so the row is removed rather than renamed.",
+  "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (section 28, seed_catalogs/exhaust_identity.py). Section 28 adds AKR-CB350-FULL: the related product found (a GB350S slip-on) fits no catalog bike, so the row is removed rather than renamed. Section 29 adds ten rows from the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py), each searched by the auditor and by a fresh reader given only maker, product and bike.",
   "rows": {
    "AKR-RE650-SLP": {
     "claimed": "Akrapovic slip-on, Royal Enfield Interceptor 650 (fit: the four RE 650 twins), +3.5 hp / -2.8 kg, retailer 'Powertec (Akrapovic Official)' (brand page only)",
@@ -4619,10 +4625,113 @@
      "https://motoee.com/product/akrapovic-s-h3so12-hbfgss-slip-on-line-muffler-honda-gb350s-25-26/",
      "https://www.grabadeal.nz/collections/all/products/slip-on-muffler-gb350s-ak-s-h3so12-hbfgss"
     ]
+   },
+   "SCP-CRM-VS650-FS": {
+    "claimed": "SC-Project 'CR-M' carbon full system, Suzuki V-Strom 650 (adv_cruiser_exhausts.py; seed +6.5 hp), carried the Akrapovic V-Strom 650 full-system table x1.069 (section 20)",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: dealer.sc-project.com / shop.sc-project.com Suzuki results are the V-Strom 800 DE / SE (S22A), 1000 (S10A) and 1050 (S21A); V-Strom 650 results are Akrapovic, MIVV, Arrow, GPR, Yoshimura.",
+    "search_2": "not found: the shop.sc-project.com Suzuki brand page lists the V-Strom 1050 XT and 800 DE / SE, no V-Strom 650 / DL650; a site search of the three sc-project.com domains finds no 'CR-M' line (lines seen: CR-T, Oval, X-Plorer II, Rally Raid, MX, Adventure, Twin S1).",
+    "nearest_real": "Akrapovic Racing Line S-S6R9-WT (V-Strom 650 2017 on; the table this row carried); Arrow Race-Tech slip-on (AR-VS650-SLIP stays)"
+   },
+   "SCP-CRT-VER1K-FS": {
+    "claimed": "SC-Project 'CR-T' titanium full system, Kawasaki Versys 1000 (seed +7.2 hp class), carried the I4 full-system class x1.066",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: SC-Project CR-T results are the Z900, Z1000, Z1100, Ninja 1100 SX and ZX-10R; no Versys 1000.",
+    "search_2": "not found: shop.sc-project.com's Kawasaki page has one Versys entry, 'VERSYS (2007 - 2011)' (the 650, K10B-01C Oval carbon silencer); its CR-T items are for the Z1000, Z900, Z1100 and Ninja 1100 SX.",
+    "nearest_real": "LeoVince LV-14 R / Nero slip-ons for the Versys 1000 (2019-2023)"
+   },
+   "SCP-CRM-F850GS-FS": {
+    "claimed": "SC-Project 'CR-M' carbon full system, BMW F 850 GS, carried the twin / triple full-system class x1.033",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: SC-Project BMW GS results are the F 650 GS (B04A Oval), F 800 GS 2024 (B42B X-Plorer II GT), F 900 GS 2024 (B41A Rally Raid / MX); no F 850 GS.",
+    "search_2": "not found: shop.sc-project.com's BMW page lists the F 900 GS / Adventure (2024-2026), F 800 GS (2024-2026), F 800 GS (2008-2015) Adventure and F 650 GS (2008-2012), no F 850 GS or F 750 GS; no CR-M line.",
+    "nearest_real": "SC-Project X-Plorer II GT / Rally Raid slip-ons for the 2024 F 800 / 900 GS (other bikes)"
+   },
+   "LCE-VMAX1700-DRAG": {
+    "claimed": "'LCE Racing' drag exhaust, Yamaha VMAX 1700, +6.8 hp unsourced",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: VMAX 1700 exhausts listed: Hindle Evolution system / slip-on / headers (2009-2015), Akrapovic slip-on (2009-2015), Voodoo slip-ons; no LCE.",
+    "search_2": "not found: two searches found no maker called LCE Racing and no VMAX 1700 drag exhaust; VMAX 1700 exhausts on revzilla / cyclegear are Hindle and Akrapovic, Voodoo on sixty61.",
+    "nearest_real": "Hindle Evolution full system, Yamaha VMAX 1700 (2009-2015)"
+   },
+   "TBR-VMAX1700-M1FS": {
+    "claimed": "Two Brothers 'M-1' full system, Yamaha VMAX 1700, +7.5 hp unsourced",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: VMAX 1700 listings are Hindle and Akrapovic; Two Brothers' only V-Max item is an instruction sheet 'Mfg: Yamaha Make: V-Max Year: All Product: Full Exhaust System' (header 005-2401N, right-side canister only), which does not name the 1700.",
+    "search_2": "not found for the VMAX 1700: twobros.com search for 'vmax' returns nothing; the same V-Max full-system sheet gives 'Year: All', a single right-side canister and no system part number, likely the 1985-2007 V-Max 1200.",
+    "nearest_real": "Two Brothers V-Max full system (sheet, 'Year: All', likely the V-Max 1200, not in the catalog); Hindle Evolution for the VMAX 1700"
+   },
+   "AP-ROCKET3-FS": {
+    "claimed": "Agency Power full system, Triumph Rocket 3 (2020 on), carried the twin / triple full-system class x1.033",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: Rocket 3 (2020 on) exhausts listed: Zard, Competition Werkes, Ixil, Vandemon; nothing from Agency Power.",
+    "search_2": "not found: searches restricted to agencypower.com return car and UTV exhausts only, nothing for a motorcycle.",
+    "nearest_real": "Zard 3-1 / Competition Werkes GP slip-ons for the Rocket 3"
+   },
+   "TOCE-ROCKET3-SLIP": {
+    "claimed": "Toce slip-on, Triumph Rocket 3 (2020 on), carried the big slip-on class x1.007",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: Rocket 3 slip-ons listed: Zard, Competition Werkes, Ixil; no Toce.",
+    "search_2": "not found: toceperformance.com/triumph lists the Street Triple R / RS 765 (2017-2022, 2023-2025), Daytona 675 (2009-2016) and Daytona Moto2 765 only.",
+    "nearest_real": "Zard / Competition Werkes / Ixil Rocket 3 slip-ons"
+   },
+   "FMF-502C-SLIP": {
+    "claimed": "FMF Powercore IV slip-on, Benelli 502C, carried the small-bike exhaust class x1.053",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: Benelli 502C slip-ons listed: GPR M3 / Deeptone, MIVV MK3; FMF Powercore IV results are KTM, Husqvarna, Beta dirt bikes.",
+    "search_2": "not found: fmfracing.com is dirt bike / ATV only (collections Dirt, ATV, Mufflers, Headers); Benelli 502C exhausts come from MIVV (MK3, 2019-2024) and GPR.",
+    "nearest_real": "GPR M3 / MIVV MK3 slip-ons for the Benelli 502C"
+   },
+   "VH-FTR1200-2IN1": {
+    "claimed": "Vance & Hines 2-into-1 full system, Indian FTR 1200, +5.8 hp unsourced",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: FTR 1200 exhausts listed: S&S Grand National slip-on (550-0854, EC 550-0962), Akrapovic link pipe, Zard, Toce high-mount 2-1, Sawicki, Dr Jekill; Vance & Hines hits are Harley parts.",
+    "search_2": "not found: no Vance & Hines FTR product in any search (vanceandhines.com would not load for the reader); V&H's Indian exhausts seen are Scout PCX slip-ons (48323 / 18323); FTR full systems come from Toce (50122-IND-SPLM) and others.",
+    "nearest_real": "S&S Grand National slip-on for the FTR 1200 (SS-FTR1200-SLIP stays); Toce / Zard full systems"
+   },
+   "COBRA-SCOUT-SLIP": {
+    "claimed": "Cobra 'Speedster' slip-on, Indian Scout (1133 cc), carried the big slip-on class x1.007",
+    "search_1": "section 29 (15 Dec), auditor's WebSearch over maker and retailer listings: Indian Scout slip-ons listed: S&S Grand National, Trask, Dr Jekill, V&H PCX; Cobra's Indian slip-ons are the 4\" Neighbor Hater for the Chief / touring line. cobrausa-vtwin.com/indian/scout_15_22/ lists sissy bars, racks, backrests and freeway bars, no exhaust.",
+    "search_2": "not found: cobrausa.com's Indian page has Scout (15-22) and Scout Bobber (18-24) categories; 'Speedsters' is a generic exhaust menu; retailer Speedster listings are all Harley Softail.",
+    "nearest_real": "S&S Grand National / Trask / V&H PCX slip-ons for the Scout"
    }
   },
   "renamed_later": {
    "AK-TIGER1200-FS-TI": "renamed in section 28 to the Slip-On Line (Titanium) S-T12SO6-HJA; its table is in 'sourced'"
+  }
+ },
+ "adv_cruiser_sweep": {
+  "_about": "Section 29. Every row of seed_catalogs/adv_cruiser_exhausts.py (32) checked for a real product. Six Akrapovic rows carry tables already read (maker_dyno.py, sections 4 and 28). The other 26 were searched by the auditor (WebSearch over maker and retailer listings) and by fresh readers (sonnet) given only maker, product and bike. Ten found from no maker are in phantom_parts. Of the rest, rename_next lists rows whose maker sells a product for that bike under another name, part number or type (to be renamed under the section 28 rule, then classed by their real type); real_as_named lists rows found as named. Values unchanged in section 29.",
+  "akrapovic_rows": [
+   "AK-VS1050-SLIP-TI",
+   "AK-R12GS-SLIP-TI",
+   "AK-TIGER900-SLIP-TI",
+   "AK-TIGER1200-FS-TI",
+   "AK-AFTATWIN-FS-TI",
+   "AK-TENERE1200-SLIP-TI"
+  ],
+  "removed": [
+   "SCP-CRM-VS650-FS",
+   "SCP-CRT-VER1K-FS",
+   "SCP-CRM-F850GS-FS",
+   "LCE-VMAX1700-DRAG",
+   "TBR-VMAX1700-M1FS",
+   "AP-ROCKET3-FS",
+   "TOCE-ROCKET3-SLIP",
+   "FMF-502C-SLIP",
+   "VH-FTR1200-2IN1",
+   "COBRA-SCOUT-SLIP"
+  ],
+  "rename_next": {
+   "SCP-CRM-NORDEN-FS": "SC-Project sells no 'CR-M' system; for the Husqvarna Norden 901 it sells the Rally Raid titanium slip-on HU08A-100T (2022-23) / HU08B-100T (2024 on) and the X-Plorer II HU08A-121",
+   "SCP-CRT-1290SAR-FS": "SC-Project's KTM 1290 Super Adventure product is the Adventure titanium slip-on KTM18A-88T (1290 SAR S / R 2021-2024), not a CR-T full system",
+   "REM-R1200GS-FS": "Remus sells slip-ons for the R 1200 GS 2013-2018 (8 2.0 stainless, Hexacone), not a full system",
+   "AGO-V85TT-FS": "Agostini sells an oval stainless slip-on muffler for the V85 TT (stein-dinse items 1677007, 1430151), not a full system",
+   "RH-CHIEF-FS": "Rinehart sells 4 inch slip-on mufflers for the 2022 on Chief (500-1501 / 500-1500)",
+   "SS-CHIEF-GN-TRACE": "S&S sells the Qualifier 2-1 full system for the 2022-2024 Chief (550-1115 / 550-1117 / 550-1118)",
+   "VH-REBEL1100-HO": "Vance & Hines Hi-Output slip-on 48427 (Rebel 1100T; also 2021-2025 Rebel 1100), a slip-on, not a full system",
+   "TBR-REBEL1100-M2": "Two Brothers Comp-S slip-on 005-5400499 / 005-5400499-B for the Rebel 1100",
+   "TBR-VULCAN-S-M2": "Two Brothers Comp-S 2-into-1 full system 005-4200199 for the Vulcan S",
+   "LV-VER650-FS": "LeoVince sells the LV-10 slip-on (15276U, Versys 650 2021-2026) and the LV ONE EVO full system (14379E); which one the row is still to be settled"
+  },
+  "real_as_named": {
+   "AR-VS650-SLIP": "Arrow Race-Tech slip-on, V-Strom 650",
+   "HPC-TIGER900-SLIP": "HP Corse slip-on, Tiger 900",
+   "SCP-AFTATWIN-SLIP": "SC-Project slip-on, Africa Twin",
+   "HPC-1290SAR-SLIP": "HP Corse slip-on, KTM 1290 Super Adventure",
+   "SS-SCOUT-GN": "S&S Grand National, Indian Scout",
+   "SS-FTR1200-SLIP": "S&S Grand National slip-on 550-0854, Indian FTR 1200"
   }
  }
 }

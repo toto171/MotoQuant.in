@@ -138,19 +138,22 @@ class TestShippedMarks:
         marked = [r for r in writing if _mark(r)]
         power = [r for r in marked if _HP in _mark(r)]
         # 508 since five rows with no real product were removed (section 27);
-        # 507 after section 28 removed the H'ness CB350 row
-        assert len(writing) == 507
+        # 507 after section 28 removed the H'ness CB350 row; 497 after
+        # section 29 removed ten ADV / cruiser exhaust rows
+        assert len(writing) == 497
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
-        # 314 after section 28's (the CB350 row's mass delta was unsourced)
-        assert len(marked) == 314
+        # 314 after section 28's (the CB350 row's mass delta was unsourced);
+        # 311 after section 29's (three of its ten rows were marked)
+        assert len(marked) == 311
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
         # section 25: 68 (four drop-in rows sourced, DNA's Stage 2 kit not);
-        # 65 after section 27 removed three rows with unsourced power
-        assert len(power) == 65
+        # 65 after section 27 removed three rows with unsourced power; 62
+        # after section 29 removed three more
+        assert len(power) == 62
 
     def test_class_gains_and_maker_tables_are_not_marked_for_power(self, conn):
         for row in _rows(conn):
@@ -230,7 +233,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 314
+            assert res["marks_changed"] == 311
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):

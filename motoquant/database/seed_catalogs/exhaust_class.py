@@ -135,8 +135,8 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 
 # Exhaust rows (exclusive slot 'exhaust', no maker table, not a two-stroke
 # expansion chamber) whose fitting bikes all lie at or under SMALL_MAX_HP.
-# AKR-SO-AEROX, AKR-RE650-SLP (section 27) and AKR-CB350-FULL (section 28)
-# left with their rows: Akrapovic sells no such exhausts.
+# AKR-SO-AEROX, AKR-RE650-SLP (section 27), AKR-CB350-FULL (section 28) and
+# FMF-502C-SLIP (section 29) left with their rows: no such product is sold.
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
         "AU-250-RACE",
@@ -154,7 +154,6 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "SS-GN-RE650-V2",
         "GPR-EVO4-HIM",
         "TBR-S1R-R3",
-        "FMF-502C-SLIP",
         "RRP-EX-R15V4-SLP",
         "KH-EX-NS200-FULL",
         "TFC-APACHE310-FULL",
@@ -165,6 +164,7 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
 )
 
 # Slip-on rows (same filter) whose fitting bikes all lie at or over LARGE_MIN_HP.
+# TOCE-ROCKET3-SLIP and COBRA-SCOUT-SLIP left with their rows (section 29).
 LARGE_SLIP_ONS: frozenset[str] = frozenset(
     {
         "AK-SLIP-TI-S",
@@ -182,9 +182,7 @@ LARGE_SLIP_ONS: frozenset[str] = frozenset(
         "SCP-AFTATWIN-SLIP",
         "HPC-1290SAR-SLIP",
         "TBR-REBEL1100-M2",
-        "COBRA-SCOUT-SLIP",
         "SS-FTR1200-SLIP",
-        "TOCE-ROCKET3-SLIP",
         "TBR-HAYABUSA-SLP",
         "HPC-M1KRR-SLP",
         "REM-R1250GS-SLP",
