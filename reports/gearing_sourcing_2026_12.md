@@ -1156,3 +1156,91 @@ Sports owner timeslip again (−3.6 spreads; PR 253's refit had let it in) and
 scores the derived Tiger 900 GT Pro estimate (weight 0.1) again. Top-speed
 error 10.2 → 10.1 km/h. Sourced bikes: 336 of 536 catalog bikes; 206 of the
 288 scored runs are on sourced gearing.
+
+
+### Batch 20: wheel sizes the importer could not read, the Y15ZR and the CBR150R (15 December 2026)
+
+**Wheel radius.** The importer took each bike's rear rolling radius from its
+tyre size with a pattern that matched only a three-digit metric width
+("190/50ZR17", "120/70-17"). Every other size fell back to 0.302 m, the
+default of a 190/50-17 superbike tyre. That hit 21 catalog bikes: the
+80/90-17 rears of the Indonesian and Malaysian 150 cc underbones (Sonic
+150R, Supra GTR 150, RS150R, Y15ZR, Exciter 150, Raider R150 Fi), the
+80/100-18 and inch-size rears of Indian commuters and of the 1970s
+two-strokes (RD400 Daytona 3.50-18, GT750 and H2 Mach IV 4.00-18, Yezdi
+250 3.25-18), the KLX230 and KLX300 (4.10-18, 4.60-18) and the NTorq
+scooter's 90/90-12. The Ninja H2R's slick, "190/650R17", was read as a
+65 % sidewall (0.339 m) instead of its 650 mm overall diameter (0.325 m).
+`importer.tire_rolling_radius_m` now reads two- and three-digit metric
+widths, three-digit aspects, inch sizes (the full-profile series, section
+height equal to width) and slick diameters, and a test checks that every
+catalog rear size is read. The radius moves by 1 to 23 % on those bikes, but
+times move little: the underbones gain 0.01 to 0.03 s, the RD400 loses
+0.04 s, the GT750 gains 0.14 s. The three reference bikes use three-digit
+sizes and are bit-identical.
+
+**Yamaha Y15ZR (Malaysia) 2015-2020.** Hong Leong Yamaha Motor serves
+Yamaha's T150 owner's manual (B17-F8199-30, first edition July 2015,
+printed in Malaysia) as the Y15ZR manual. It prints primary 3.042 (73/24),
+a five-speed box 34/12, 30/16, 30/21, 24/21, 22/23, final 3.000 (42/14),
+"Curb weight: 115 kg" and a 120/70-17 rear tyre. The catalog row carried a
+placeholder cassette (1.882, 1.400, 1.133, 0.956 in 2nd to 5th), no primary
+(so the 3.26 band median), an 80/90-17 rear, and the 115 kg as a dry weight
+from a launch report. All four now follow the manual (evidence
+`oem_document`; wheelbase 1,290 mm too). Yamaha's March 2019 Y15ZR manual
+(B17-F8199-31) and Yamaha Thailand's July 2017 T150 Exciter manual print the
+same gearbox. The Y15ZR V2 row (2021-2026) keeps its placeholder: the
+document closest to it is the 2019 manual.
+
+The true data makes the sim quicker, not slower. The taller primary alone
+moves the bike from -0.51 s to -0.45 s against Otomotif's two tests, but
+reading 115 kg as kerb rather than dry takes 16 kg off the simulated bike
+(-0.74 s alone). Together: -0.51 s to -0.70 s (19.3 s and 18.6 s printed,
+17.90 s simulated).
+
+**Honda CBR150R (Indonesia) 2021-2026.** No Astra Honda document printing
+the gearing was found. Honda Motor Co.'s owner's manual for the Philippine
+CBR150R (© 2016), the same K45 engine, prints reductions 3.260 / 3.000,
+15T and 45T sprockets and gears 3.083, 1.941, 1.500, 1.227, 1.041, 0.923.
+Honda's parts catalogue for the 2021 update (CBR150RM and CBR150RAM,
+Philippines, issued 1 February 2021) lists the same K56 gears where its text
+can be read: mainshaft 12T with countershaft first 37T (3.083), second 17T
+and 33T (1.941), and a 23T primary drive gear (3.260 is 75/23). Its other
+gears and the sprockets cannot be read, so the 2021 final drive is not
+checked. Evidence `other_market`, as for the CBR250RR in batch 19; an
+Indonesian document would supersede it. The row had a placeholder cassette
+(2.833 ... 0.852) on 15/40 with no primary. GridOto's 2021 test: +0.13 s to
+-0.04 s.
+
+Both documents were read twice, the second read blind. The two gearboxes
+join the singles-under-200 cc band, whose median primary goes from 3.2614 to
+3.255; that moves the undocumented small singles by a millisecond or two.
+The database patch `scripts/patch_2026_12_15_y15zr_rear_tyre.py` re-picks
+the Y15ZR's OEM rear tyre for the new size.
+
+Not found, again: a gear-ratio document for the Pulsar NS200 2012 (Bajaj's
+global parts catalogue, revision February 2017, prints only the 14T output
+sprocket and a 39T rear in the chain kit, which agrees with the Kawasaki
+Indonesia service manual's 14/39 but leaves the gears), and for the MT-15
+(Yamaha Malaysia, Thailand and India publish no MT-15 manual with ratios).
+Honda's Philippine RS150R manual (© 2015, the Sonic 150R) exists but its
+specification pages could not be read; the Sonic, Supra GTR 150 and CB150R
+use K56 gear parts like the CBR150R, so their gearboxes are a lead.
+
+Weighted ET error 0.2266 s → 0.2273 s over the same 288 runs (bias
+−0.0215 → −0.0233 s), measured on main after PR 259 and recorded as an
+allowed regression in `reports/acc_final_2026_12_15_gearing_b20.json`.
+All of the rise is the commuter class, 0.234 s → 0.258 s (bias −0.191 →
+−0.251 s): the Y15ZR goes from −0.51 s to −0.70 s, the Sonic 150R from
+−0.26 s to −0.30 s and the Raider from −0.35 s to −0.38 s, while the
+CBR150R goes from +0.13 s to −0.04 s. Six of the seven Indonesian
+Racelogic tests now run quick (only the CB150R StreetFire is slow, by
+0.03 s), which fits the logger-splits finding that these tests lose their
+time past 100 m (`reports/logger_splits_2026_12.md`), not at the launch.
+Two-strokes improve from 0.294 s to 0.290 s (the RD400 from −0.15 s to
+−0.12 s), and the H2R moves by 2 ms. Top-speed error 10.1 → 10.3 km/h:
+the taller inch-size rears let the RD400 (190.8 km/h simulated against
+177) and the H2 Mach IV (217.6 against 201) run further before the rev
+limit, which exposes the two-stroke top-end power that the top-end lane is
+removing. Sourced bikes: 338 of 536 catalog bikes; 209 of the 288 scored
+runs are on sourced gearing.
