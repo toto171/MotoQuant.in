@@ -10,6 +10,23 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Whole builds checked against Cycle World's tests of modified bikes (2026-12-15)
+- `scripts/build_validation.py` fits the catalog's nearest parts to four
+  builds Cycle World measured (a 2011 ZX-10R drag build timed stock and built
+  on the same day, the Ducati Corse kit on a 1098S, a Graves full system on a
+  2009 GSX-R1000, slip-ons and a filter on a 2006 ZX-10R; every figure read
+  twice, `scripts/build_tests.json`) and runs them under the stated
+  conditions next to the stock error. Stacked power parts run high: +10.7 %
+  catalog against +4.4 % measured for the full system and tuner, +2.2 %
+  against +1.4 % for slip-ons and filter, 160 hp against 150 hp for the 1098S
+  kit. The drag build gained 10.1 mph of trap against the catalog's 3.2 mph,
+  because its biggest gains (throttle plates and exhaust valve removed, race
+  fuel) have no catalog part, and it launched 0.15 s quicker to 60 ft than
+  the sim gives it. A validation set only: no value changes and the headline
+  does not see it (`reports/build_validation_2026_12.json`,
+  `reports/mod_audit_2026_12.md` section 15, guard
+  `tests/test_build_validation.py`).
+
 ### Added — Engine platforms that share an error, and three engines' data fixed (2026-12-15)
 - `accuracy_tracker.platform_breakdown` groups the measured tests by engine
   platform (the outlier review's signature), takes each source family's own

@@ -1,0 +1,242 @@
+{
+ "_about": "Published tests of modified bikes: what was fitted, what the bike did, and the same bike stock where the source prints it. scripts/build_validation.py simulates each build with the catalog's parts under the stated conditions and reports the error next to the stock error (reports/build_validation_2026_12.json). A validation set only: no row here is a benchmark, none is scored by the accuracy headline and nothing is fitted to them. Guard: tests/test_build_validation.py.",
+ "inclusion": "A build test names its parts and prints either (a) a quarter-mile pass of the build and of the same bike stock from the same session, (b) a dyno peak of the build and of the same bike stock from the same article, or (c) a pass of the build with the build weighed and dyno-tested, so the simulator can be run with the measured bike. Every printed figure used is read twice: read_1 by the auditor, read_2 by a fresh agent given only the URL. Figures under 'printed' must equal both reads.",
+ "catalog_build_rule": "Each published part is matched to a catalog part that fits the catalog bike. 'exact' = the same product; 'stand-in' = the same kind of part from the catalog's class (the value the app would use for an unlisted product of that kind). A part with no catalog counterpart goes under 'not_modelled'. The build is planned by motoquant.parts.build.plan_build, as the app plans it, so the one-part-per-slot rule applies.",
+ "tests": [
+  {
+   "id": "cw-2011-05-zx10r-kryptonite-express",
+   "kind": "quarter_mile_same_session",
+   "source": "Cycle World, May 2011, 'Kryptonite Express'",
+   "url": "https://issues.cycleworld.com/article/2011/5/1/kryptonite-express",
+   "bike": {"manufacturer": "Kawasaki", "model": "Ninja ZX-10R", "year": 2011},
+   "timing_label": "Cycle World 5/11 (Kryptonite Express, timing-strip at Speedworld Raceway Park)",
+   "conditions": {
+    "set": {"altitude_m": 396.2},
+    "states": "Speedworld Raceway Park, Surprise, Arizona, an NHRA strip at 1,300 ft (396.2 m). The track does not correct its times; every pass below is as run. Weather and rider weight are not stated, so the sim's reference day (25 C, 50 % humidity) and rider are used at the strip's altitude."
+   },
+   "printed": {
+    "stock_et_s": 9.93,
+    "stock_trap_mph": 144.14,
+    "build_et_s": 9.40,
+    "build_trap_mph": 154.22,
+    "build_60ft_s": 1.62,
+    "build_corrected_et_s": 9.269,
+    "build_corrected_trap_mph": 156.42,
+    "seventh_run_et_s": 9.55,
+    "seventh_run_trap_mph": 150.16,
+    "richard_gadson_et_s": 9.49,
+    "richard_gadson_trap_mph": 153.53,
+    "plates_removed_only_trap_mph": 145.21,
+    "altitude_ft": 1300,
+    "stock_front_sprocket": 17,
+    "stock_rear_sprocket": 39
+   },
+   "printed_notes": [
+    "Stock: two stock bikes, three base runs each; 9.93 s at 144.14 mph is the better bike's figure, uncorrected.",
+    "Build: 9.40 s at 154.22 mph is the quickest pass, by Rickey Gadson, 60 ft 1.62 s; two more runs followed at 9.41 s (speeds not printed). Corrected to sea level it 'equates to' 9.269 s at 156.42 mph (the only corrected figure).",
+    "Gearing: one tooth off the countershaft sprocket and two onto the rear (17/39 to 16/41). Launch rpm about 9,000 with clutch slip before, about 6,500 after.",
+    "One single-change run: with only the secondary throttle plates removed, the trap speed rose to 145.21 mph (no time printed).",
+    "Cycle World's own stock test of this bike ran 9.73 s, corrected from its 2,600 ft site; not used here (different session)."
+   ],
+   "published_build": [
+    "LeoVince GP Pro slip-on ($629)",
+    "Cat-replacement link pipe, eliminates the exhaust valve ($269)",
+    "Bazzaz Z-Fi Fuel Management System ($379.95)",
+    "Bazzaz quick shifter ($479.95)",
+    "Bazzaz Self-Mapping Module ($299.95)",
+    "Secondary throttle plates removed",
+    "Gearing one tooth down front, two up rear (16/41)",
+    "Brock's radial-mount front-end lowering kit ($159.95)",
+    "Roaring Toyz Z1000 adjustable lowering link, modified ($124.99)",
+    "Fork tubes raised 1.25 in in the triple clamps",
+    "Rear axle moved as far back in the swingarm as it goes, new chain",
+    "Brock's clutch spring kit: three of six springs plus six 0.280 in shims, fresh clutch pack ($219.95)",
+    "VP MR 12 leaded race fuel in place of 91-octane pump fuel"
+   ],
+   "catalog_build": [
+    {"part_number": "LV-1K-SLIP", "match": "stand-in", "for": "LeoVince GP Pro slip-on and link pipe (catalog: LeoVince LV-10 1000cc slip-on, slip-on class x1.007)"},
+    {"part_number": "BZ-ZFI", "match": "exact", "for": "Bazzaz Z-Fi Fuel Management System (map-device class x1.038)"},
+    {"part_number": "DJ-PCQS", "match": "stand-in", "for": "Bazzaz quick shifter (catalog has no Bazzaz shifter; Dynojet's fuel-controller shifter module is the same kind of part)"},
+    {"part_number": "DR-520-F-16", "match": "exact", "for": "16-tooth countershaft sprocket"},
+    {"part_number": "DR-520-R-41", "match": "exact", "for": "41-tooth rear sprocket"},
+    {"part_number": "BP-STRAP-RADIAL", "match": "exact", "for": "Brock's radial-mount front-end lowering kit"}
+   ],
+   "not_modelled": [
+    "Bazzaz Self-Mapping Module (a second map device: one part per slot)",
+    "Secondary throttle plates removed (no catalog part; worth +1.07 mph trap on its own at this session)",
+    "Roaring Toyz rear lowering link (the catalog's lowering slot holds one part; the front kit is fitted)",
+    "Fork tubes raised 1.25 in (no catalog part)",
+    "Rear axle moved back (no catalog part; swingarm extensions are 4 in or more)",
+    "Brock's clutch springs (the launch model does not read clutch parts)",
+    "VP MR 12 race fuel (no catalog part)"
+   ],
+   "reads": {
+    "read_1": {
+     "by": "auditor, WebFetch of the archive text, 2026-12-15",
+     "stock_et_s": 9.93, "stock_trap_mph": 144.14, "build_et_s": 9.40, "build_trap_mph": 154.22, "build_60ft_s": 1.62,
+     "build_corrected_et_s": 9.269, "build_corrected_trap_mph": 156.42, "seventh_run_et_s": 9.55, "seventh_run_trap_mph": 150.16,
+     "richard_gadson_et_s": 9.49, "richard_gadson_trap_mph": 153.53, "plates_removed_only_trap_mph": 145.21,
+     "altitude_ft": 1300, "stock_front_sprocket": 17, "stock_rear_sprocket": 39
+    },
+    "read_2": {
+     "by": "fresh agent given only the URL, WebFetch, 2026-12-15",
+     "stock_et_s": 9.93, "stock_trap_mph": 144.14, "build_et_s": 9.40, "build_trap_mph": 154.22, "build_60ft_s": 1.62,
+     "build_corrected_et_s": 9.269, "build_corrected_trap_mph": 156.42, "seventh_run_et_s": 9.55, "seventh_run_trap_mph": 150.16,
+     "richard_gadson_et_s": 9.49, "richard_gadson_trap_mph": 153.53, "plates_removed_only_trap_mph": 145.21,
+     "altitude_ft": 1300, "stock_front_sprocket": 17, "stock_rear_sprocket": 39,
+     "differs": "Calls 9.93 s 'the second stock run' rather than the better bike's; same figure. Notes shift points 11,500 rpm stock and 13,500 rpm modified (not used)."
+    }
+   }
+  },
+  {
+   "id": "cw-2007-06-1098s-ducati-corse-kit",
+   "kind": "quarter_mile_measured_build",
+   "source": "Cycle World, June 2007, '2007 Ducati 1098S' road test; August 2007, 'Ducati 1098S' (Streetwise)",
+   "url": "https://issues.cycleworld.com/article/2007/6/1/2007-ducati-1098s",
+   "second_url": "https://issues.cycleworld.com/article/2007/8/1/ducati-1098s",
+   "bike": {"manufacturer": "Ducati", "model": "1098", "year": 2007},
+   "bike_note": "The test bike is the 1098S (Ohlins, forged wheels); the catalog carries the 1098, whose engine it shares.",
+   "timing_label": "Cycle World 6/07 (1098S road test)",
+   "conditions": {
+    "set": {},
+    "states": "Venue, weather, correction and rider are not stated for either pass (the June text's 'sea level here in Southern California' is about a ride, not the strip). The sim's reference day is used."
+   },
+   "measured_bike": {
+    "from": "scripts/cycle_world_tests.json (spec panel, June 2007, read twice)",
+    "wheel_power_hp": 149.97,
+    "tank_full_lb": 434,
+    "bike_wet_mass_kg": 196.86
+   },
+   "printed": {
+    "build_et_s": 9.84,
+    "build_trap_mph": 145.64,
+    "second_pass_et_s": 9.79,
+    "second_pass_trap_mph": 147.12,
+    "build_wheel_hp": 150,
+    "build_wheel_torque_ftlb": 83
+   },
+   "printed_notes": [
+    "June: the 1098S 'fitted with optional Termignoni pipes', with the kit's air filter and ECU chip from Ducati Corse ($2,800), made 150 hp and 83 ft-lb at the rear wheel on Cycle World's dyno and ran 9.845 s (text) / 9.84 s (spec panel) at 145.64 mph.",
+    "August: the same 'hot-rod' 1098S with '$2800 worth of intake, exhaust and ECU mods', 150 hp and 83 ft-lb at the rear wheel, 410 lb 'dry' (the June panel's tank-empty figure), ran 9.79 s at 147.12 mph, ridden by Don Canet back-to-back with the competition.",
+    "No stock 1098 or 1098S was dyno-tested or timed in either article. Sport Rider's stock 1098 (7/07) made 137.9 hp at the rear wheel at 200.9 kg full (scripts/benchmark_conditions.json): a different dyno, so its 8.7 % gap to 150 hp is context, not a measured gain."
+   ],
+   "published_build": [
+    "Termignoni full exhaust (Ducati Corse kit, carbon-fibre mufflers)",
+    "Kit air filter",
+    "Kit ECU chip ($2,800 with the above)"
+   ],
+   "catalog_build": [
+    {"part_number": "TERM-TI-FS", "match": "stand-in", "for": "Termignoni kit exhaust (catalog: Termignoni titanium full system, +10 hp, unsourced)"},
+    {"part_number": "BMC-RACE", "match": "stand-in", "for": "Kit air filter (catalog: BMC race filter, +2.2 hp, unsourced)"},
+    {"part_number": "DJ-PCVI-S1", "match": "stand-in", "for": "Kit ECU chip (catalog has no Ducati kit ECU; a map device, class x1.038)"}
+   ],
+   "not_modelled": [],
+   "reads": {
+    "read_1": {
+     "by": "auditor, WebFetch of the archive text, 2026-12-15 (spec panel figures in scripts/cycle_world_tests.json)",
+     "build_et_s": 9.84, "build_trap_mph": 145.64, "second_pass_et_s": 9.79, "second_pass_trap_mph": 147.12,
+     "build_wheel_hp": 150, "build_wheel_torque_ftlb": 83
+    },
+    "read_2": {
+     "by": "fresh agent given only the URLs, WebFetch, 2026-12-15",
+     "build_et_s": 9.84, "build_trap_mph": 145.64, "second_pass_et_s": 9.79, "second_pass_trap_mph": 147.12,
+     "build_wheel_hp": 150, "build_wheel_torque_ftlb": 83,
+     "differs": "Reads the June time from the text as 9.845 s; the spec panel prints 9.84 s (both reads of the panel)."
+    }
+   }
+  },
+  {
+   "id": "cw-2010-05-gsxr1000-graves-full-system",
+   "kind": "dyno_same_article",
+   "source": "Cycle World, May 2010, 'Graves Motorsports exhaust system'",
+   "url": "https://magazine.cycleworld.com/article/2010/5/1/graves-motorsports-exhaust-system",
+   "bike": {"manufacturer": "Suzuki", "model": "GSX-R 1000", "year": 2009},
+   "printed": {
+    "stock_hp": 158,
+    "stock_hp_rpm": 11600,
+    "build_hp": 165,
+    "build_hp_rpm": 12500,
+    "build_exhaust_lb": 9.6,
+    "stock_exhaust_lb": 29.4
+   },
+   "printed_notes": [
+    "Graves full system (mandrel-bent stainless headers, billet aluminium flanges, carbon-fibre canister, $1,443), tuned with a Dynojet Auto Tune wideband O2 controller; a Two Brothers servo stop bracket ($26) stops the fault code from the removed exhaust servo.",
+    "158 hp at 11,600 rpm stock, 165 hp at 12,500 rpm with the system. The article does not say whether the figures are rear-wheel; both are from the article's own dyno runs. It also says the system lost up to 7 ft-lb at 5,000 rpm and mentions a 12 hp gap near redline, which is not the peak difference.",
+    "The system weighs 9.6 lb against the stock system's 29.4 lb (8.98 kg lighter)."
+   ],
+   "published_build": [
+    "Graves Motorsports full exhaust system, stainless headers",
+    "Dynojet Auto Tune wideband O2 controller",
+    "Two Brothers servo stop bracket"
+   ],
+   "catalog_build": [
+    {"part_number": "YO-R77-1K-SS", "match": "stand-in", "for": "Graves stainless full system (catalog has no Graves part; I4 full-system class x1.066, -4.7 kg)"},
+    {"part_number": "DJ-AUTOTUNE", "match": "exact", "for": "Dynojet Auto Tune (map-device class x1.038)"},
+    {"part_number": "HT-IO-GSXR1K", "match": "stand-in", "for": "Two Brothers servo stop bracket (catalog: HealTech servo eliminator, mass only)"}
+   ],
+   "not_modelled": [],
+   "reads": {
+    "read_1": {
+     "by": "auditor, WebFetch of the archive text, 2026-12-15",
+     "stock_hp": 158, "stock_hp_rpm": 11600, "build_hp": 165, "build_hp_rpm": 12500, "build_exhaust_lb": 9.6, "stock_exhaust_lb": 29.4
+    },
+    "read_2": {
+     "by": "fresh agent given only the URL, WebFetch, 2026-12-15",
+     "stock_hp": 158, "stock_hp_rpm": 11600, "build_hp": 165, "build_hp_rpm": 12500, "build_exhaust_lb": 9.6, "stock_exhaust_lb": 29.4,
+     "differs": "Flags the '12 hp' near-redline gap as not equal to the 7 hp peak difference."
+    }
+   }
+  },
+  {
+   "id": "cw-2007-07-zx10r-quick-fix",
+   "kind": "dyno_same_article",
+   "source": "Cycle World, July 2007, 'Quick Fix'",
+   "url": "https://issues.cycleworld.com/article/2007/7/1/quick-fix",
+   "bike": {"manufacturer": "Kawasaki", "model": "Ninja ZX-10R", "year": 2006},
+   "printed": {
+    "stock_hp": 162.8,
+    "stock_hp_rpm": 12150,
+    "stock_torque_ftlb": 79.4,
+    "build_hp": 165.0,
+    "build_torque_ftlb": 80.1,
+    "kit_ecu_build_hp": 163.8,
+    "kit_ecu_build_torque_ftlb": 80.5
+   },
+   "printed_notes": [
+    "Cycle World's 2006 Ten Best ZX-10R test bike. Stock 162.8 hp at 12,150 rpm and 79.4 ft-lb at 8,450 rpm.",
+    "Scored build: stock ECU, Uni foam air filter ($27) and LeoVince Factory slip-ons (stainless pipe, titanium silencer, $1,037): 165.0 hp and 80.1 ft-lb peak.",
+    "Not scored: the same parts with Kawasaki's race-kit ECU and about three hours of dyno tuning made 163.8 hp and 80.5 ft-lb (no catalog counterpart for the kit ECU).",
+    "The article does not say whether the figures are rear-wheel."
+   ],
+   "published_build": [
+    "LeoVince Factory slip-ons, stainless pipe, titanium silencer",
+    "Uni Filter foam air filter",
+    "Stock ECU"
+   ],
+   "catalog_build": [
+    {"part_number": "LV-1K-SLIP", "match": "stand-in", "for": "LeoVince Factory slip-ons (slip-on class x1.007)"},
+    {"part_number": "KAN-ZX10R-AF", "match": "stand-in", "for": "Uni foam filter (catalog has no Uni part; drop-in filter class x1.015)"}
+   ],
+   "not_modelled": [],
+   "reads": {
+    "read_1": {
+     "by": "auditor, WebFetch of the archive text, 2026-12-15",
+     "stock_hp": 162.8, "stock_hp_rpm": 12150, "stock_torque_ftlb": 79.4, "build_hp": 165.0, "build_torque_ftlb": 80.1,
+     "kit_ecu_build_hp": 163.8, "kit_ecu_build_torque_ftlb": 80.5
+    },
+    "read_2": {
+     "by": "fresh agent given only the URL, WebFetch, 2026-12-15",
+     "stock_hp": 162.8, "stock_hp_rpm": 12150, "stock_torque_ftlb": 79.4, "build_hp": 165.0, "build_torque_ftlb": 80.1,
+     "kit_ecu_build_hp": 163.8, "kit_ecu_build_torque_ftlb": 80.5
+    }
+   }
+  }
+ ],
+ "not_used": [
+  {"source": "Cycle World, Buell S3 with Race Pipe", "why": "no catalog bike"},
+  {"source": "Cycle World, Honda VTX1800 with Cobra pipes", "why": "no catalog bike"},
+  {"source": "Cycle World, 2008 ZX-10R with Two Brothers pipe", "why": "no peak figure printed"},
+  {"source": "Cycle World 2015 S1000RR and R1M runway tests", "why": "GPS runway runs with modified ECUs, read off a chart"},
+  {"source": "Cycle World 1986 V-Max builds", "why": "engine work beyond any catalog part"}
+ ]
+}
