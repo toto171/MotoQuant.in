@@ -5093,11 +5093,11 @@
    "_note": "Settled in section 34: see 'chamber_makers'. Higgspeed and JollyMoto exist (both section 33 readers missed them); six rows now name a real chamber, the Yezdi row is removed."
   },
   "rename_next": {
-   "ZT-PPV-RAVE": "Zeeltronic PDCI-12 (RS125 1995-2005, 'RAVE output') and PDCI-20V (RS250 1995-2004): ignition + power-valve units (both readers)",
-   "ZT-PPV-KIPS": "Zeeltronic PCDI-10VT KR1S (1990-92), ignition + power-valve controller (both readers)",
-   "ZT-PPV-YPVS": "Zeeltronic PPV-RZ2 / PPV-RZ3 (RD350 YPVS; listing url names RD500, RZ500, TZR250 2MA / 3MA) and PDCI-11VT (TZR250 3MA) (both readers)",
-   "VAPE-RD-CDI": "Vape CDI Racing Ignition RD350 / RD400 / R5 / DS7, SKU 71 02 599 (both readers; no 'digital')",
-   "BOY-SS-RD-400": "Boyesen Power Reeds SKU 732 list the RZ350 / RD350 YPVS / LC400, not the air-cooled RD350 / RD400; Super Stock reeds not tied to the RD (both readers)",
+   "ZT-PPV-RAVE": "renamed in section 35: see two_stroke_renames",
+   "ZT-PPV-KIPS": "renamed in section 35: see two_stroke_renames",
+   "ZT-PPV-YPVS": "renamed in section 35: see two_stroke_renames",
+   "VAPE-RD-CDI": "renamed in section 35: see two_stroke_renames",
+   "BOY-SS-RD-400": "renamed in section 35: see two_stroke_renames",
    "KEI-PWK-38-KTM": "the Keihin PWK 38AG is the stock carburettor of the 1996-99 KTM 250 SX / 300 EXC (KTM 50331001644); JD Jetting sells a prejetted Keihin 38 PWK kit JDKH08 (both readers)"
   },
   "unsettled": {
@@ -5308,5 +5308,139 @@
    "source": "exchange-rates.org converter pages, 15 Dec 2026 (USD 08:30, EUR 03:10, MYR 20:30 UTC)"
   },
   "kept_caps": "JL-CY180GP and TYGA-EXCS-0050 keep the figures section 23 capped them to on the RZV500R and RX100 (14.16 / 6.44 and 2.43 / 1.22), x1.163 and x1.162 on the bikes they now fit; capping again on those bikes would raise them to the bound with nothing measured behind it."
+ },
+ "two_stroke_renames": {
+  "_about": "Mod audit section 35. Five two-stroke rows named a product their maker does not sell under that name, while the maker sells a product of the same kind for the bike. Each row is renamed in place to that product (seed_catalogs/two_stroke_renames.py), fits only the catalog bikes its page names and keeps its shipped factors, marked unsourced. read_1 is the audit's read; read_2 a fresh reader given only the maker and the bikes. Prices are the regular printed price. quarter_mile_gain_s is the stock quarter-mile minus the time with the row fitted (before: as written; after: renamed; null: no longer fits).",
+  "renamed": {
+   "ZT-PPV-RAVE": {
+    "now": {
+     "part_number": "ZT-PDCI-12-RS125",
+     "product_code": "PDCI-12",
+     "fits_text": "Aprilia RS 125 95-05 (PDCI-12 RS125 95-05 con.); RS 125 06-10 (PDCI-12 RS125 euro 3 con.)",
+     "url": "https://www.motoracingshop.com/en/zeeltronic-programmable-ignition-controller-aprilia-rs125-pdci-12-with-connector-plug-and-play-for-model-95-05.html",
+     "price_printed": "EUR 457.32 (regular price, 95-05 unit)",
+     "read_1": "motoracingshop: 'Unit Zeeltronic PDCI-12 RS125 95-05 con. programmable ignition + power valve controller for Aprilia RS 125 95-05', features 'RAVE output (Aprilia exhaust valve)', regular EUR 457.32 (special 350.63); the Euro 3 unit 'PDCI-12 RS125 euro 3 con.' lists RS 125 2006-2010, regular EUR 461.05. No power figure.",
+     "read_2": "fresh reader: the same two PDCI-12 units and prices (95-05; 06-10), both 'programmable ignition + power valve controller'; no Zeeltronic page for 2011-2012; no power figure."
+    },
+    "other_products": [
+     "PDCI-12 RS125 euro 3 con. (RS 125 2006-2010), EUR 461.05: https://www.motoracingshop.com/en/zeeltronic-programmable-ignition-controller-aprilia-rs125-pdci-12-with-connector-plug-and-play-for-model-euro3-06.html"
+    ],
+    "note": "The catalog RS125 row spans 1995-2012; the pages cover 1995-2010.",
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RS125 (1995-2012)",
+      "before_s": 0.284,
+      "after_s": 0.284
+     }
+    ]
+   },
+   "ZT-PPV-KIPS": {
+    "now": {
+     "part_number": "ZT-PCDI-10VT-KR1S",
+     "product_code": "PCDI-10VT KR1S",
+     "fits_text": "Kawasaki KR1S 1990, 1991, 1992",
+     "url": "https://www.motoracingshop.com/en/zeeltronic-programmable-ignition-power-valve-cdi-kawasaki-kr1s-pcdi-10k.html",
+     "price_printed": "EUR 391.99 (regular price)",
+     "read_1": "motoracingshop: 'Unit Zeeltronic PCDI-10VT KR1S con. programmable ignition + power valve controller' for Kawasaki KR1S 1990, 1991, 1992; regular EUR 391.99 (special 300.53); 'programmable power valve actuation'; the page does not say KIPS. No power figure.",
+     "read_2": "fresh reader: the same product, code 'PCDI-10VT KR1S con.', KR1S 1990-1992, regular EUR 391.99; no 'KIPS' wording; no power figure."
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "KR-1S (1990-1992)",
+      "before_s": 0.107,
+      "after_s": 0.107
+     }
+    ]
+   },
+   "ZT-PPV-YPVS": {
+    "now": {
+     "part_number": "ZT-PCDI-24VT-RD500",
+     "product_code": "PCDI-24VT",
+     "fits_text": "Yamaha RD 500 84-86; RZ 500 84-86",
+     "url": "https://www.motoracingshop.com/en/zeeltronic-programmable-ignition-power-valve-cdi-yamaha-rd500-rz500-pcdi-24v.html",
+     "price_printed": "EUR 450.79 (regular price)",
+     "read_1": "motoracingshop: 'Unit Zeeltronic PCDI-24VT programmable ignition + power valve controller for Yamaha RD 500 84-86', compatible 'RD 500 84-86' and 'RZ 500 84-86'; RZV500R not named; regular EUR 450.79 (special 345.63). TZR250 3MA: separate unit PDCI-11VT (TZR 250 3MA 1989-1990, EUR 436.78). The old PPV-RZ power-valve-only controller manual (2007) names the RZ350 servo and 'RD500, TZR125/250' servos; its successor PPV-RZ3 (2014 manual) names only the RZ350; the PPV-RZ2 dealer url now serves the RD350 YPVS PCDI-10VT. No power figure.",
+     "read_2": "fresh reader: RD500LC -> PCDI-24VT (RD 500 / RZ 500 84-86, EUR 450.79); RZV500R not found on any Zeeltronic or dealer page; TZR250 3MA -> PDCI-11VT (89-90, EUR 436.78); no power figure."
+    },
+    "dropped_bikes": {
+     "RZV500R (Japan) (1984-1986)": "no Zeeltronic or dealer page names it (both readers)",
+     "TZR250 Reverse-Cylinder (1989-1991)": "Zeeltronic sells another unit for it (PDCI-11VT TZR250 3MA, https://www.motoracingshop.com/en/zeeltronic-programmable-ignition-power-valve-cdi-yamaha-tzr250-3ma-pdci-11vt.html); not added as a row, its factor would be unsourced"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RD500LC (1984-1986)",
+      "before_s": 0.126,
+      "after_s": 0.126
+     },
+     {
+      "bike": "RZV500R (Japan) (1984-1986)",
+      "before_s": 0.163,
+      "after_s": null
+     },
+     {
+      "bike": "TZR250 Reverse-Cylinder (1989-1991)",
+      "before_s": 0.144,
+      "after_s": null
+     }
+    ]
+   },
+   "VAPE-RD-CDI": {
+    "now": {
+     "part_number": "VAPE-7105799-RD",
+     "product_code": "71 05 799 00",
+     "fits_text": "Yamaha RD250/350/400, R5, and DS7",
+     "url": "https://www.economycycle.com/product/mzb-cdi-electronic-igntion-for-yamaha-rd250350400r5ds7-street-version/",
+     "price_printed": "USD 899.95 (regular price)",
+     "read_1": "economycycle: 'Vape CDI Electronic Ignition for Yamaha RD's, R5 & DS7 (formerly Powerdynamo/MZB)', SKU 71 05 799 00, 'Vape CDI Ignition and Charging System for the Yamaha RD250/350/400, R5, and DS7', 'Electrical output at 150W/12V', 'Replaces the stock generator, points, condenser, coils and regulator', regular USD 899.95 (sale 799.95). The racing unit SKU 71 02 599 is 'Race only total loss ignition, no generator for charging or lights' (USD 799.95, sale 699.95). Neither says digital or programmable. No power figure.",
+     "read_2": "fresh reader: the same two Vape products and SKUs (71 02 599 race only; 71 05 799 00 with 150W/12V charging), no years printed, no power figure."
+    },
+    "other_products": [
+     "Vape CDI Racing Ignition RD350/RD400/R5/DS7, SKU 71 02 599, race only: https://www.economycycle.com/?p=1299"
+    ],
+    "note": "The catalog bikes are road bikes, so the row is the unit with lighting and charging.",
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RD350 (1973-1975)",
+      "before_s": 0.092,
+      "after_s": 0.092
+     },
+     {
+      "bike": "RD400 Daytona (1976-1979)",
+      "before_s": 0.12,
+      "after_s": 0.12
+     }
+    ]
+   },
+   "BOY-SS-RD-400": {
+    "now": {
+     "part_number": "BOY-PR-757-RD",
+     "product_code": "757",
+     "fits_text": "Yamaha RD250/350/400, RD250/350LC",
+     "url": "https://www.economycycle.com/?p=899",
+     "price_printed": "USD 69.99 (as listed, two sets)",
+     "read_1": "economycycle: 'Boyesen Power Reeds - Yamaha RD250/350/400, RD250/350LC', SKU 757, USD 69.99; sip-scootershop 'Reed Valve Petals BOYESEN 757 for YAMAHA RD250/350/400'; motorcyclepartsstore 'Boyesen Power Reeds for 757 Yamaha RD250A-D, LC, YPVS, RD350, RD400'. No Super Stock reed for the RD. No power figure ('More Airflow, More Air Velocity, More overall Power').",
+     "read_2": "fresh reader: economycycle Power Reeds RD250/350/400, RD250/350LC, USD 69.99 (no SKU seen on that listing); SKU 732 is the water-cooled RZ/YPVS/LC400 set; no Boyesen Super Stock reed for these bikes."
+    },
+    "other_products": [
+     "Boyesen Power Reeds 732 (RZ350/250, RD250/350 YPVS, LC400, RZ400): https://www.economycycle.com/?p=903"
+    ],
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RD350 (1973-1975)",
+      "before_s": 0.115,
+      "after_s": 0.115
+     },
+     {
+      "bike": "RD400 Daytona (1976-1979)",
+      "before_s": 0.149,
+      "after_s": 0.149
+     }
+    ]
+   }
+  },
+  "leads": [
+   "Zeeltronic PDCI-11VT for the TZR250 3MA (1989-90) is a real product with no catalog row.",
+   "No power-valve or ignition row fits the RZV500R now; no page names it."
+  ]
  }
 }

@@ -2484,3 +2484,80 @@ Re-pinned:
 - Catalog floors: 511 parts.
 
 The new guard is `tests/test_chamber_makers.py`. No stock time moves.
+
+## 35. Two-stroke electronics and reeds: the product the maker sells
+
+Section 33 found five more two-stroke rows naming a product their maker
+does not sell under that name. In each case the maker does sell a product
+of the same kind for the bike. Under the coordinator's phantom rule (its
+call, reversible), such a row is renamed rather than removed.
+
+Each product below was read by me and again by a fresh reader given only
+the maker and the bikes. Both reads print the same product code, fitment
+and price, and neither found a power figure on any page. The evidence is in
+`scripts/mod_evidence_2026_12.json` under "two_stroke_renames".
+
+| Row was | Why it goes | Row is now | Page says it fits | Regular price |
+|---|---|---|---|---|
+| Zeeltronic RAVE controller, RS125 / RS250 | no stand-alone RAVE controller | Zeeltronic PDCI-12, programmable ignition with a RAVE output (ZT-PDCI-12-RS125) | RS 125 95-05; a Euro 3 version lists 2006-10 | €457.32 (motoracingshop) |
+| Zeeltronic KIPS controller, KR-1S | no stand-alone KIPS controller | Zeeltronic PCDI-10VT KR1S, ignition with power-valve drive (ZT-PCDI-10VT-KR1S) | KR1S 1990, 1991, 1992 | €391.99 |
+| Zeeltronic "PPV-YZR" YPVS controller, RD500LC / TZR250 | no PPV-YZR | Zeeltronic PCDI-24VT, ignition with power-valve drive (ZT-PCDI-24VT-RD500) | RD 500 and RZ 500, 84-86 | €450.79 |
+| Vape "digital" CDI, RD350 / RD400 | Vape's RD units are neither digital nor programmable | Vape 71 05 799 00, CDI ignition and 150 W charging system (VAPE-7105799-RD) | RD250/350/400, R5, DS7 | $899.95 (economycycle) |
+| Boyesen Super Stock reeds, RD350 / RD400 | no Super Stock reed for the air-cooled RD | Boyesen Power Reeds 757 (BOY-PR-757-RD) | RD250/350/400, RD250/350LC | $69.99, two sets |
+
+Choices worth knowing:
+- Vape also sells a race-only RD ignition (71 02 599, "no generator for
+  charging or lights"). The catalog's RD350 and RD400 are road bikes, so
+  the row is the unit with lighting and charging.
+- Boyesen's 732 Power Reeds are for the water-cooled RZ350, RD350 YPVS and
+  LC400, not the air-cooled bikes this row fits.
+- Section 33's lead pointed at Zeeltronic's PPV-RZ power-valve controller
+  for the Yamaha row. Its 2007 manual names the RD500 and TZR servos, but
+  its successor, the PPV-RZ3, names only the RZ350. The dealer page that
+  sold the PPV-RZ2 now sells the RD350 YPVS ignition. The unit sold for the
+  RD500 today is the PCDI-24VT.
+
+Each row keeps its catalog id. Its part number, name, fitment wording,
+price, retailer and url change. What it was written as is kept in
+`specifications["replaced_from"]` (`seed_catalogs/two_stroke_renames.py`,
+patch `scripts/patch_2026_12_15_two_stroke_renames.py`). Prices are the
+regular printed price, not the sale price, converted at the 15 December
+rates and run through the landed-cost helper as an import.
+
+The power and torque factors are kept as shipped (×1.02 to ×1.03) and stay
+marked unsourced.
+
+Fitment changes on one row only. The Yamaha row reached the RD500LC, the
+RZV500R and the TZR250 reverse-cylinder. The PCDI-24VT page names the RD 500
+and RZ 500 but not the RZV500R, and Zeeltronic sells another unit for the
+TZR250 3MA (PDCI-11VT). So the row now fits the RD500LC alone. Neither
+dropped bike has another power-valve or ignition row. The PDCI-11VT is a
+real product, but it was not added as a row, because its factor would be
+unsourced.
+
+One years mismatch is noted, not acted on: the catalog RS125 spans
+1995-2012, and the two PDCI-12 units cover 1995-2010.
+
+Effect on the quarter mile:
+- Every bike that keeps the row keeps its gain:
+  - RS125 0.284 s
+  - KR-1S 0.107 s
+  - RD500LC 0.126 s
+  - RD350 0.092 s (ignition) and 0.115 s (reeds)
+  - RD400 0.120 s (ignition) and 0.149 s (reeds)
+- The RZV500R loses a 0.163 s option and the TZR250 a 0.144 s option. No
+  page lists the row's product for either bike.
+
+Re-pinned:
+- `tests/test_chamber_makers.py`: its patch must run after the cap,
+  removal and weight patches, not last. This section's patch now ends the
+  chain.
+- `scripts/patch_2026_07_13_scrape_data.py`: the July scrape priced three
+  of these rows as the product they were written as. Its USD reprice now
+  skips them (`RENAMED_IN_CATALOG_IDS`), so the chain no longer writes the
+  old price back. `tests/test_patch_2026_07_13.py` counts 201 rows.
+- `tests/test_catalog_integrity_2026_07_06.py`: the YPVS controller check
+  looks the row up by its new name and allows the RD500LC only.
+- The parts count is unchanged at 511.
+
+The new guard is `tests/test_two_stroke_renames.py`. No stock time moves.

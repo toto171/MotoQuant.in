@@ -138,6 +138,7 @@ RESEED_CHAIN := reseed_configs_from_specs \
   patch_2026_12_15_exhaust_identity \
   patch_2026_12_15_printed_weights \
   patch_2026_12_15_chamber_makers \
+  patch_2026_12_15_two_stroke_renames \
   patch_2026_12_15_mt15_indonesia
 
 .PHONY: reseed
