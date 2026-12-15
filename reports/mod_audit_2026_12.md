@@ -33,7 +33,8 @@ their systems with the map. Section 21 checks exhaust weights, SuperTrapp's
 universal slip-on and two-stroke pipes against what is printed, and changes
 no value. Section 22 narrows three more bike-named rows to their makers'
 lists and checks the generic 1000 cc full systems on the supercharged H2s
-and the Ninja 1000s.
+and the Ninja 1000s. Section 23 holds the two-stroke expansion chambers
+inside the largest chamber gain anyone has measured.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1616,3 +1617,69 @@ printed ratios, the rule decisions and the unchanged fit). Data:
 `scripts/patch_2026_12_15_named_fitment.py`, and
 `scripts/mod_evidence_2026_12.json` ("named_fitment",
 "generic_litre_full_systems").
+
+## 23. Two-stroke chambers held inside the largest measured gain
+
+Section 21 found one published test of a road bike's aftermarket chambers:
+Cycle World's RD350 with DG chambers (March 1978), stock 14.82 s at
+86.35 mph and 13.91 s at 92.30 mph with the pipes and the jetting and timing
+they need, on the same day. The other chamber rows kept their figures,
+labelled. The largest of them is the RX100 row: +4 hp on an 11 hp bike
+(x1.36), worth 1.92 s on the stored RX100 config.
+
+**The bound.** Trap speed goes with the cube root of power to weight, and
+elapsed time with its inverse (Hale's relations). The RD350's chambers
+therefore raised its power by (92.30 / 86.35)^3 = 1.221 by the trap, and
+(14.82 / 13.91)^3 = 1.209 by the time. The two agree, and the larger is
+the bound. This does not use the sim, whose stock RD350 is already 9 mph
+fast at the trap (section 21's stock-side lead). Every other chamber test
+found sits well inside it:
+
+| Test | Power ratio |
+|---|---|
+| Cycle World 3/78, RD350, DG chambers plus jetting | 1.221 (trap), 1.209 (ET) |
+| Otomotif, Ninja 150 RR (stock, Dynojet 250i), four chambers, plug and play | 1.075, 1.077, 1.111, 1.112 |
+| Motocross Action 2023, TC250 / KTM 300SX, FMF pipe and silencer | 1.024, 1.057 |
+
+The Ninja 150 RR test was read twice. The Indonesian university papers on
+the RX-King 135 that a search turns up test drilled plates in the stock
+silencer, not chambers, so they are not used.
+
+**The cap.** A chamber row is a horsepower delta on every bike it fits. A
+row that would raise the smallest bike it fits past the bound now takes
+the largest delta that does not, and its torque delta shrinks in the same
+proportion. Rows inside the bound keep their figures. Every value stays
+marked unsourced: this is a bound, not a measurement. The old figure is
+kept in `specifications["bounded"]`, and `restore_bounded` puts it back.
+
+| Row | Smallest bike | Power delta | Power ratio, before and after | Quarter mile, before and after |
+|---|---|---|---|---|
+| Chambers RX100 / RX135 / RXZ | RX100, 11 hp | +4 to +2.43 hp | RX100 1.364 to 1.221; RX135 1.286 to 1.174; RXZ135 1.267 to 1.162 | RX100 -1.92 to -1.31 s; RX135 -1.77 to -1.18 s; RXZ135 -1.61 to -1.04 s |
+| Tyga RD500LC / RZV500R | RZV500R, 64 hp | +22 to +14.16 hp | RZV500R 1.344 to 1.221; RD500LC 1.253 to 1.163 | RZV500R -1.22 to -0.86 s; RD500LC -0.73 to -0.55 s |
+| Yezdi 250 chambers | 250 Classic, 13 hp | +4 to +2.87 hp | 1.308 to 1.221 | -1.25 to -0.93 s |
+| JL RD350 / RD400 | RD350, 39 hp | +9 to +8.63 hp | RD350 1.231 to 1.221; RD400 1.205 to 1.196 | RD350 -0.79 to -0.76 s; RD400 -0.68 to -0.66 s |
+
+The other ten rows already sit inside the bound, from x1.06 (the FMF
+Gnarly) to x1.21 (the RG500 and H2 750 pipes). On the RD350 build test the
+catalog's chambers now take 0.73 s and add 3.9 mph, against the measured
+0.91 s and 5.95 mph. The RX100's capped gain is 6.3 % of its quarter
+mile, about what the RD350 measured (6.1 %).
+
+The Yezdi's 13 hp is the single-cylinder figure from the geometry pass
+(`reports/platform_errors_2026_12.md` section 11); at the 17 hp the catalog
+carried before, the same row sat just outside the bound. A cap is worked
+out from the figure the row was written with, so a later change to a bike's
+power re-caps it cleanly.
+
+Caveats: one road-bike test sets the bound, and its figure includes the
+jetting and timing the pipes need. The RZV500R is the 64 hp Japanese-market
+model, so the cap on its row also holds the RD500LC to 1.163.
+
+No stock time moves. Guard: `tests/test_chamber_bound.py` (the bound comes
+from the twice-read Cycle World figures; the other tests sit inside it;
+every chamber keeps every bike it fits inside the bound; capped rows name
+their smallest bike and keep their old figures; the patch round-trips; a
+fresh seed carries the caps). `tests/test_build_validation.py` pins the
+RD350 result. Data: `motoquant/database/seed_catalogs/chamber_bound.py`,
+`scripts/patch_2026_12_15_chamber_bound.py` (last in the reseed chain), and
+`scripts/mod_evidence_2026_12.json` ("chamber_bound").

@@ -3584,5 +3584,513 @@
    "ratio": 1.0067,
    "note": "the generic 1000 cc slip-ons that reach the H2 SX carry 1.007; Akrapovic's own slip-on measured 1.0067"
   }
+ },
+ "chamber_bound": {
+  "_about": "Section 23. Two-stroke expansion-chamber rows held inside the largest measured chamber gain. Hale's relations: trap speed goes with (power/weight)^(1/3), elapsed time with (weight/power)^(1/3), so a same-session pair gives the power ratio as (trap_2/trap_1)^3 or (et_1/et_2)^3. The bound is the larger of the two from the RD350 test. Rows whose delta would take their smallest fitted bike past it take the largest delta that does not; torque deltas shrink in proportion. Quarter-mile gains are on each bike's stored catalog config (db_row_to_config), before and after.",
+  "rd350": {
+   "test_id": "cw-1978-03-rd350-dg-chambers",
+   "source": "Cycle World, March 1978 (reads in scripts/build_tests.json)",
+   "stock": {
+    "et_s": 14.82,
+    "trap_mph": 86.35
+   },
+   "chambers": {
+    "et_s": 13.91,
+    "trap_mph": 92.3
+   },
+   "with": "DG road chambers plus the jetting and timing they need (mains 105 to 110, needle one notch richer, timing 2.0 to 2.2 mm BTDC)",
+   "power_ratio_from_trap": 1.2213,
+   "power_ratio_from_et": 1.2094,
+   "bound": 1.2213
+  },
+  "other_tests": [
+   {
+    "source": "Otomotif (otomotifnet.gridoto.com), Kawasaki Ninja 150 RR, stock engine, 21,000 km, Dynojet 250i",
+    "url": "https://otomotifnet.gridoto.com/read/231086535/knalpot-racing-ninja-150-rr-tingkatkan-tenaga-hingga-20-persen",
+    "read_1": "Standar 26,14 dk/10.200 rpm, 20,28 Nm/8.700 rpm; R9 New Mugelo 29,06 dk/11.300 rpm; AHM 29,03 dk/10.600 rpm; Sportisi Motorsport 28,11 dk/11.700 rpm; Paddock Speed Clinic 28,14 dk/10.250 rpm. Dynojet 250i. Jetting not mentioned.",
+    "read_2": "Stock 26,14 dk/10.200 rpm, 20,28 Nm/8.700 rpm; R9 New Mugelo 29,06 dk/11.300 rpm; AHM 29,03 dk/10.600 rpm; SM 28,11 dk/11.700 rpm; PSC 28,14 dk/10.250 rpm. Dynojet tipe 250i, 4 runs per exhaust; motor 'kondisi standar pabrik', 21.000 km; installed 'plug n play'; nothing on jetting.",
+    "read_2_by": "fresh agent given only the url, WebFetch, 2026-12-15",
+    "stock_dk": 26.14,
+    "chambers_dk": {
+     "R9 New Mugelo": 29.06,
+     "AHM": 29.03,
+     "Sportisi Motorsport": 28.11,
+     "Paddock Speed Clinic": 28.14
+    },
+    "power_ratios": [
+     1.1117,
+     1.1106,
+     1.0754,
+     1.0765
+    ],
+    "note": "no catalog bike; all four inside the bound"
+   },
+   {
+    "source": "Motocross Action 2023 (section 21, evidence 'two_stroke_pipes')",
+    "power_ratios": {
+     "Husqvarna TC250 (KTM 250 SX engine)": 1.0242,
+     "KTM 300SX": 1.0568
+    },
+    "note": "inside the bound"
+   }
+  ],
+  "rows": [
+   {
+    "part_number": "JL-RD-350-400",
+    "capped": true,
+    "power_delta_hp": [
+     9,
+     8.63
+    ],
+    "torque_delta_nm": [
+     5,
+     4.79
+    ],
+    "bikes": [
+     {
+      "bike": "RD350 (1973-1975)",
+      "catalog_hp": 39.0,
+      "power_ratio": [
+       1.2308,
+       1.2213
+      ],
+      "quarter_mile_gain_s": [
+       0.786,
+       0.76
+      ]
+     },
+     {
+      "bike": "RD400 Daytona (1976-1979)",
+      "catalog_hp": 44.0,
+      "power_ratio": [
+       1.2045,
+       1.1961
+      ],
+      "quarter_mile_gain_s": [
+       0.681,
+       0.658
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "TYG-RD500-QUAD",
+    "capped": true,
+    "power_delta_hp": [
+     22,
+     14.16
+    ],
+    "torque_delta_nm": [
+     10,
+     6.44
+    ],
+    "bikes": [
+     {
+      "bike": "RD500LC (1984-1986)",
+      "catalog_hp": 87.0,
+      "power_ratio": [
+       1.2529,
+       1.1628
+      ],
+      "quarter_mile_gain_s": [
+       0.726,
+       0.546
+      ]
+     },
+     {
+      "bike": "RZV500R (Japan) (1984-1986)",
+      "catalog_hp": 64.0,
+      "power_ratio": [
+       1.3438,
+       1.2212
+      ],
+      "quarter_mile_gain_s": [
+       1.22,
+       0.861
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "JM-YAM-RX-100-135",
+    "capped": true,
+    "power_delta_hp": [
+     4,
+     2.43
+    ],
+    "torque_delta_nm": [
+     2,
+     1.22
+    ],
+    "bikes": [
+     {
+      "bike": "RX100 (1985-1996)",
+      "catalog_hp": 11.0,
+      "power_ratio": [
+       1.3636,
+       1.2209
+      ],
+      "quarter_mile_gain_s": [
+       1.921,
+       1.313
+      ]
+     },
+     {
+      "bike": "RX135 (5-speed India) (1997-2005)",
+      "catalog_hp": 14.0,
+      "power_ratio": [
+       1.2857,
+       1.1736
+      ],
+      "quarter_mile_gain_s": [
+       1.765,
+       1.182
+      ]
+     },
+     {
+      "bike": "RXZ135 (Malaysia) (1985-2000)",
+      "catalog_hp": 15.0,
+      "power_ratio": [
+       1.2667,
+       1.162
+      ],
+      "quarter_mile_gain_s": [
+       1.614,
+       1.039
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "ARR-GP250-PIPE",
+    "capped": false,
+    "power_delta_hp": [
+     8,
+     8
+    ],
+    "torque_delta_nm": [
+     4,
+     4
+    ],
+    "bikes": [
+     {
+      "bike": "RGV250 Gamma (1991-1996)",
+      "catalog_hp": 62.0,
+      "power_ratio": [
+       1.129,
+       1.129
+      ],
+      "quarter_mile_gain_s": [
+       0.469,
+       0.469
+      ]
+     },
+     {
+      "bike": "NSR250R SP (1990-1993)",
+      "catalog_hp": 45.0,
+      "power_ratio": [
+       1.1778,
+       1.1778
+      ],
+      "quarter_mile_gain_s": [
+       0.709,
+       0.709
+      ]
+     },
+     {
+      "bike": "RS250 (1995-2002)",
+      "catalog_hp": 70.0,
+      "power_ratio": [
+       1.1143,
+       1.1143
+      ],
+      "quarter_mile_gain_s": [
+       0.427,
+       0.427
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "DEP-S7-RS125",
+    "capped": false,
+    "power_delta_hp": [
+     6,
+     6
+    ],
+    "torque_delta_nm": [
+     3,
+     3
+    ],
+    "bikes": [
+     {
+      "bike": "RS125 (1995-2012)",
+      "catalog_hp": 33.0,
+      "power_ratio": [
+       1.1818,
+       1.1818
+      ],
+      "quarter_mile_gain_s": [
+       1.163,
+       1.163
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "HIG-KAW-H2-750",
+    "capped": false,
+    "power_delta_hp": [
+     15,
+     15
+    ],
+    "torque_delta_nm": [
+     8,
+     8
+    ],
+    "bikes": [
+     {
+      "bike": "750 H2 Mach IV (1972-1975)",
+      "catalog_hp": 74.0,
+      "power_ratio": [
+       1.2027,
+       1.2027
+      ],
+      "quarter_mile_gain_s": [
+       0.499,
+       0.499
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "TYG-KAW-KR1S",
+    "capped": false,
+    "power_delta_hp": [
+     7,
+     7
+    ],
+    "torque_delta_nm": [
+     4,
+     4
+    ],
+    "bikes": [
+     {
+      "bike": "KR-1S (1990-1992)",
+      "catalog_hp": 55.0,
+      "power_ratio": [
+       1.1273,
+       1.1273
+      ],
+      "quarter_mile_gain_s": [
+       0.477,
+       0.477
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "MC-SUZ-RG500",
+    "capped": false,
+    "power_delta_hp": [
+     20,
+     20
+    ],
+    "torque_delta_nm": [
+     10,
+     10
+    ],
+    "bikes": [
+     {
+      "bike": "RG500 Gamma (1985-1987)",
+      "catalog_hp": 95.0,
+      "power_ratio": [
+       1.2105,
+       1.2105
+      ],
+      "quarter_mile_gain_s": [
+       0.386,
+       0.386
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "MAC-GT750-TRIPLE",
+    "capped": false,
+    "power_delta_hp": [
+     10,
+     10
+    ],
+    "torque_delta_nm": [
+     6,
+     6
+    ],
+    "bikes": [
+     {
+      "bike": "GT750 'Water Buffalo' (1971-1977)",
+      "catalog_hp": 70.0,
+      "power_ratio": [
+       1.1429,
+       1.1429
+      ],
+      "quarter_mile_gain_s": [
+       0.393,
+       0.393
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "TYG-YAM-TZR250-3MA",
+    "capped": false,
+    "power_delta_hp": [
+     8,
+     8
+    ],
+    "torque_delta_nm": [
+     4,
+     4
+    ],
+    "bikes": [
+     {
+      "bike": "TZR250 Reverse-Cylinder (1989-1991)",
+      "catalog_hp": 45.0,
+      "power_ratio": [
+       1.1778,
+       1.1778
+      ],
+      "quarter_mile_gain_s": [
+       0.721,
+       0.721
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "JM-YEZDI-250",
+    "capped": true,
+    "power_delta_hp": [
+     4,
+     2.87
+    ],
+    "torque_delta_nm": [
+     3,
+     2.15
+    ],
+    "bikes": [
+     {
+      "bike": "250 Classic (1978-1996)",
+      "catalog_hp": 13.0,
+      "power_ratio": [
+       1.3077,
+       1.2208
+      ],
+      "quarter_mile_gain_s": [
+       1.253,
+       0.933
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "FMF-GNARLY-KTM-300",
+    "capped": false,
+    "power_delta_hp": [
+     3,
+     3
+    ],
+    "torque_delta_nm": [
+     2,
+     2
+    ],
+    "bikes": [
+     {
+      "bike": "300 EXC TPI (2018-2024)",
+      "catalog_hp": 48.0,
+      "power_ratio": [
+       1.0625,
+       1.0625
+      ],
+      "quarter_mile_gain_s": [
+       0.161,
+       0.161
+      ]
+     },
+     {
+      "bike": "250 SX (2020-2024)",
+      "catalog_hp": 48.0,
+      "power_ratio": [
+       1.0625,
+       1.0625
+      ],
+      "quarter_mile_gain_s": [
+       0.081,
+       0.081
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "FMF-FATTY-CR500",
+    "capped": false,
+    "power_delta_hp": [
+     5,
+     5
+    ],
+    "torque_delta_nm": [
+     3,
+     3
+    ],
+    "bikes": [
+     {
+      "bike": "CR500R (1989-2001)",
+      "catalog_hp": 65.0,
+      "power_ratio": [
+       1.0769,
+       1.0769
+      ],
+      "quarter_mile_gain_s": [
+       0.097,
+       0.097
+      ]
+     }
+    ]
+   },
+   {
+    "part_number": "TYGA-NS400R-EX",
+    "capped": false,
+    "power_delta_hp": [
+     8,
+     8
+    ],
+    "torque_delta_nm": [
+     4,
+     4
+    ],
+    "bikes": [
+     {
+      "bike": "NS400R (1985-1987)",
+      "catalog_hp": 71.0,
+      "power_ratio": [
+       1.1127,
+       1.1127
+      ],
+      "quarter_mile_gain_s": [
+       0.408,
+       0.408
+      ]
+     }
+    ]
+   }
+  ],
+  "not_used": [
+   "Indonesian university papers on the Yamaha RX-King 135 (jurnal.umpp.ac.id articles 1624 and 1327): a stock muffler with its baffles replaced by drilled plates, not a chamber, on an unnamed dyno",
+   "a Ninja SS 150 paper (journal.umpo.ac.id 6132): drilled-plate silencers, power at one rpm only"
+  ],
+  "caveats": [
+   "One road-bike chamber test sets the bound, and it includes the jetting and timing the pipes need.",
+   "The RZV500R is the 64 hp Japanese-market model; capping the Tyga row on it also holds the RD500LC (87 hp) to 1.163."
+  ]
  }
 }
