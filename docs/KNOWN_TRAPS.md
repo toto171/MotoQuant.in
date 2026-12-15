@@ -378,4 +378,7 @@ the CLI build the same bike (`reports/mod_audit_2026_12.md`). A part can hold
 two slots: an exhaust whose maker figure includes its own ECU map
 (`includes_ecu_map`) holds `exhaust+ecu`, so a flash cannot add a second map's
 gain on top. Compare slots with `roi.slot_atoms` / `groups_overlap`, never
-with `==`.
+with `==`. A bike-specific part (one maker code) fits only the model years its
+maker lists: a family rule on maker, engine and displacement alone also
+reaches other generations (`year_min` / `year_max`;
+`seed_catalogs/maker_dyno.MAKER_FITMENT`).

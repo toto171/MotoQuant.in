@@ -1,5 +1,5 @@
 {
- "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited.",
+ "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited. 'fitment' (added the same day): the model years each maker code fits, for the six rows whose family fitment rule reached other generations; two dealer pages per code, each read twice (read_2_blind by a reader given only the urls).",
  "rule": "power multiplier = system max power / stock max power (printed maxima, whole-curve factor); mass delta = printed weight change; the max-gain column is recorded, not used.",
  "sourced": [
   {
@@ -570,6 +570,191 @@
   {
    "part_number": "AK-600-FS-TI / AK-SLIP-TI-S / AK-1K-FS-TI / AK-600-EVO-FS",
    "why": "Class-wide rows (any 600 / 1000 I4 sport bike, generic slip-on): no single product, so no single table."
+  }
+ ],
+ "fitment": [
+  {
+   "part_number": "AK-HAYA-FS-TI",
+   "part_id": 56,
+   "maker_code": "S-S13R1-APLT",
+   "fits": "Suzuki Hayabusa, third generation (2021 on)",
+   "rule": {
+    "year_min": 2021
+   },
+   "catalog_bikes_before": [
+    "Hayabusa GSX1300R Gen1",
+    "Hayabusa (2008-2012)",
+    "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)"
+   ],
+   "catalog_bikes_after": [
+    "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wrs.it/en/complete-exhaust-system/338466-akrapovic-titanium-racing-complete-exhaust-system-suzuki-gsx-1300-r-hayabusa-2021-2024-3831113538954.html",
+     "read_1": "S-S13R1-APLT; Suzuki GSX 1300 R Hayabusa 2021-2024 in the compatibility line, 2021-2025 in the title; not compatible with Euro5+ vehicles",
+     "read_2_blind": "S-S13R1-APLT; Hayabusa 2021-2025 in title, meta, H1 and breadcrumb; 2021-2024 in the 'Compatible with' line; not compatible with Euro5+ vehicles"
+    },
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-s13r1-aplt-suzuki-gsx-1300r-hayabusa-2025-exhaust-system-racing-line-titanium",
+     "read_1": "S-S13R1-APLT; application Suzuki GSX-1300R Hayabusa (2025 - ); no other years",
+     "read_2_blind": "S-S13R1-APLT; application Hayabusa (2025 - ), title 2025+; no exclusions"
+    }
+   ]
+  },
+  {
+   "part_number": "AK-HAYA-SLIP",
+   "part_id": 189,
+   "maker_code": "S-S13SO4-HRAATBL",
+   "fits": "Suzuki Hayabusa, third generation (2021 on)",
+   "rule": {
+    "year_min": 2021
+   },
+   "catalog_bikes_before": [
+    "Hayabusa GSX1300R Gen1",
+    "Hayabusa (2008-2012)",
+    "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)"
+   ],
+   "catalog_bikes_after": [
+    "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wrs.it/en/silencers/338465-akrapovic-slip-on-black-titanium-silencer-suzuki-gsx-1300-r-hayabusa-2021-2024-3831113538954.html",
+     "read_1": "S-S13SO4-HRAATBL; Suzuki GSX 1300 R Hayabusa 2021-2024",
+     "read_2_blind": "S-S13SO4-HRAATBL; Hayabusa 2021-2024 everywhere on the page; 2025 not mentioned"
+    },
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-s13so4-hraatbl-suzuki-gsx1300r-hayabusa-2024-slip-on-exhaust-titanium",
+     "read_1": "S-S13SO4-HRAATBL; application Suzuki GSX1300R Hayabusa (2024 - )",
+     "read_2_blind": "S-S13SO4-HRAATBL; application 2024 -, title 2024+"
+    }
+   ]
+  },
+  {
+   "part_number": "AK-CBR1K-FULL",
+   "part_id": 191,
+   "maker_code": "S-H10E3-APLT",
+   "fits": "Honda CBR1000RR-R Fireblade / SP (2020 on)",
+   "rule": {
+    "year_min": 2020
+   },
+   "catalog_bikes_before": [
+    "CBR 1000RR Fireblade (2004-2007)",
+    "CBR1000RR (2008-2012)",
+    "CBR 1000RR Fireblade SP (2017-2019)",
+    "CBR1000RR-R Fireblade SP (2020-2023)",
+    "CBR1000RR-R Fireblade SP (2024-2025)"
+   ],
+   "catalog_bikes_after": [
+    "CBR1000RR-R Fireblade SP (2020-2023)",
+    "CBR1000RR-R Fireblade SP (2024-2025)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wrs.it/en/complete-exhaust-system/303717-akrapovic-complete-exhaust-evolution-line-honda-cbr-1000-rr-r-sp-2020-2024-3831113555050.html",
+     "read_1": "S-H10E3-APLT; Honda CBR 1000 RR-R / SP 2020-2023",
+     "read_2_blind": "S-H10E3-APLT; Honda CBR 1000 RR-R / SP 2020-2023 (the url slug says 2024, the page text does not)"
+    },
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-h10e3-aplt-honda-cbr1000rr-r-fireblade-sp-2023-full-exhaust-system-evolution-line-titanium",
+     "read_1": "S-H10E3-APLT; application Honda CBR1000RR-R Fireblade / SP (2023 - )",
+     "read_2_blind": "S-H10E3-APLT; application 2023 -, title 2023+"
+    }
+   ]
+  },
+  {
+   "part_number": "AK-RSV4-FULL",
+   "part_id": 196,
+   "maker_code": "S-A10E9-RC",
+   "fits": "Aprilia RSV4 1100 / Factory (2021-2024)",
+   "rule": {
+    "year_min": 2021,
+    "year_max": 2024
+   },
+   "catalog_bikes_before": [
+    "RSV4 1000 (2009-2014)",
+    "RSV4 Factory (2021-2024)",
+    "RSV4 1100 Factory FW1A (2025-2026)"
+   ],
+   "catalog_bikes_after": [
+    "RSV4 Factory (2021-2024)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.accessoryinternational.com/product/akrapovic-s-a10e9-rc-evolution-line-full-exhaust.html",
+     "read_1": "S-A10E9-RC; fits Tuono V4 2022-2024, Tuono V4 Factory 2022-2024, RSV4 1100 Factory 2021-2024, RSV4 1100 2021-2024, Tuono V4 1100 RR 2021-2023, Tuono V4 1100 Factory 2021",
+     "read_2_blind": "S-A10E9-RC; same six models and years in the 'Fits Aprilia' list"
+    },
+    {
+     "url": "https://mxlocker.com/product/akrapovic-evolution-line-exhaust-system/S-A10E9-RC",
+     "read_1": "S-A10E9-RC; Aprilia RSV4 / Tuono V4 2021-2024",
+     "read_2_blind": "S-A10E9-RC; Aprilia RSV4 / Tuono V4 2021-2024 in title, H1 and meta"
+    }
+   ],
+   "note": "RevZilla lists 2021-2026 for the titanium sibling S-A10E10-RT, not for this code; no page lists S-A10E9-RC for the 2025 RSV4."
+  },
+  {
+   "part_number": "AK-PANIGALE-FS",
+   "part_id": 178,
+   "maker_code": "96480761B",
+   "fits": "Ducati 1299 Panigale / S (2015-2018); not the 1199",
+   "rule": {
+    "year_min": 2015,
+    "year_max": 2018
+   },
+   "catalog_bikes_before": [
+    "1199 Panigale (2012-2014)",
+    "1299 Panigale (2015-2017)"
+   ],
+   "catalog_bikes_after": [
+    "1299 Panigale (2015-2017)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.kfm-motorraeder.de/en/item/ducati-96480761B",
+     "read_1": "96480761B; 959 Panigale ABS 2016-2019, 1299 Panigale ABS 2015-2017, 1299 Panigale S ABS 2015-2017; no 1199",
+     "read_2_blind": "96480761B (replaces 96480761A); same three models and years; no 1199"
+    },
+    {
+     "url": "https://www.wrs.it/en/complete-exhaust-system/377440-akrapovic-titanium-complete-exhaust-upmap-ducati-panigale-1299-s-2015-2018.html",
+     "read_1": "96480761B; Ducati Panigale 1299 / S 2015-2018; no 1199",
+     "read_2_blind": "96480761B; Panigale 1299 / S 2015-2018; 959 not mentioned"
+    }
+   ],
+   "note": "The table is for the 1299 only, so the row is not opened to the 959."
+  },
+  {
+   "part_number": "AK-R12GS-SLIP-TI",
+   "part_id": 303,
+   "maker_code": "S-B12SO23-HAAT",
+   "fits": "BMW R 1250 GS / Adventure (2019 on); not the R 1200 GS",
+   "rule": {
+    "year_min": 2019
+   },
+   "catalog_bikes_before": [
+    "R 1250 GS (2019-2025)",
+    "R1200GS (2013-2018)"
+   ],
+   "catalog_bikes_after": [
+    "R 1250 GS (2019-2025)"
+   ],
+   "sources": [
+    {
+     "url": "https://accessoryinternational.com/product/akrapovic-s-b12so23-haat-slip-on-line-exhaust.html",
+     "read_1": "S-B12SO23-HAAT; BMW R1250GS / Adventure 2019-2024 (breadcrumb 2019-2023); R1200GS not listed",
+     "read_2_blind": "S-B12SO23-HAAT; R1250GS 2019-2024 in title and description, breadcrumb 2019-2023"
+    },
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-b12so23-haat-bmw-r1250gs-adventure-2023-slip-on-exhaust-titanium",
+     "read_1": "S-B12SO23-HAAT; BMW R1250GS / Adventure (2019 - ); url slug 2023",
+     "read_2_blind": "S-B12SO23-HAAT; application 2019 -, 2023+ in meta and slug"
+    }
+   ]
   }
  ]
 }
