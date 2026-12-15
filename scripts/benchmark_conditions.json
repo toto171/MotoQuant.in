@@ -976,7 +976,16 @@
    "model": "Hayabusa",
    "year": 2008,
    "profile": "cycle-world-high-desert",
-   "test": "Cycle World 3/08"
+   "test": "Cycle World 3/08",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20080301",
+    "weight": "not used",
+    "note": "The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08)."
+   },
+   "set": {
+    "wheel_power_hp": 173.4
+   }
   },
   {
    "manufacturer": "Yamaha",
@@ -1000,7 +1009,16 @@
    "model": "CBR954RR Fireblade",
    "year": 2002,
    "profile": "cycle-world-california-speedway",
-   "test": "Cycle World 6/02"
+   "test": "Cycle World 6/02",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20020601",
+    "weight": "not used",
+    "note": "The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08)."
+   },
+   "set": {
+    "wheel_power_hp": 135.8
+   }
   },
   {
    "manufacturer": "Yamaha",
@@ -1904,6 +1922,70 @@
    "set": {
     "bike_wet_mass_kg": 269.4,
     "wheel_power_hp": 166.0
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Z1000",
+   "year": 2014,
+   "profile": null,
+   "test": "Cycle World 8/14",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20140801",
+    "weight": "not used",
+    "note": "The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08)."
+   },
+   "set": {
+    "wheel_power_hp": 127.5
+   }
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "R nineT",
+   "year": 2014,
+   "profile": null,
+   "test": "Cycle World 12/14",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20141201",
+    "weight": "not used",
+    "note": "The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08)."
+   },
+   "set": {
+    "wheel_power_hp": 96.5
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZRX1200R",
+   "year": 2001,
+   "profile": null,
+   "test": "Cycle World 6/01",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20010601",
+    "weight": "not used",
+    "note": "The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08)."
+   },
+   "set": {
+    "wheel_power_hp": 113.4
+   }
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Rocket 3 R",
+   "year": 2020,
+   "profile": null,
+   "test": "Cycle World 2020",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20200101",
+    "weight": "not used",
+    "note": "The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08)."
+   },
+   "set": {
+    "wheel_power_hp": 134.7
    }
   },
   {

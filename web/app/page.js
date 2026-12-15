@@ -59,16 +59,16 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_clutch_basket.json).
+// (reports/acc_final_2026_12_15_cw_dyno_power.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: -0.113, mae: 0.2276, n: 24 },
-  { name: 'Sport bikes, 600–1000 cc', bias: -0.0028, mae: 0.1757, n: 81 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0355, mae: 0.1772, n: 50 },
-  { name: 'All bikes, weighted overall', bias: -0.041, mae: 0.2217, n: 286 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: -0.1125, mae: 0.228, n: 24 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.0025, mae: 0.176, n: 81 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0369, mae: 0.1757, n: 50 },
+  { name: 'All bikes, weighted overall', bias: -0.041, mae: 0.2213, n: 286 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
