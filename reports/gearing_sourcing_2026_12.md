@@ -1051,3 +1051,108 @@ quicker than before against an 11.20 s road-test row (weight 0.7, no
 trap), with its naked-bike drag still in place. Sourced bikes: 328 of 534
 catalog bikes. 169 of the 241 scored runs are on sourced gearing; 72 are
 not, 52 of them at weight 0.7 or more.
+
+
+### Batch 19: the Raider R150 Fi and the CBR250RR by model year (15 December 2026)
+
+The Raider R150 Fi became a scored bike on 15 December, through Otomotif's
+2016 test of the Satria F150 FI (the same injected FU150 engine; see
+`reports/se_asia_150_tests_2026_12.md`). Its catalog row carried a
+600-class supersport cassette (2.75 / 2.0 / 1.667 / 1.444 / 1.304 / 1.208,
+the R6 and CBR600RR set) with a 1.9 primary and 14/43 sprockets. First gear
+ran to about 71 km/h at the power peak, and the simulation was 1.07 s
+behind the printed 100 m split (`reports/logger_splits_2026_12.md`).
+
+- Suzuki Raider R150 Fi 2017-2026: Suzuki Philippines' Raider R150 Fi
+  owner's manual (FU150MF), SPECIFICATIONS. Primary 3.285 (69/21), gears
+  2.923 (38/13), 1.933 (29/15), 1.476 (31/21), 1.217 (28/23), 1.045
+  (23/22), 0.925 (25/27), final 2.714 (38/14), RK 428KLO chain, 116 links,
+  curb mass 109 kg (the catalog's figure). Ratios are entered from the
+  printed tooth counts. The edition year is not printed. Read twice, the
+  second read blind.
+- The catalog's 43T rear sprocket belongs to the carburetted Raider R150:
+  Suzuki PH's FU150CD3/DX3 owner's manual prints primary 3.500 (70/20),
+  2.750 to 0.800 and final 3.071 (43/14), a different gearbox.
+
+With its own gearbox the Raider is 7.00 s at 100 m (printed 6.9 s) and
+17.15 s at 402 m (printed 17.5 s). The 100 m deficit is gone. What is left
+is the 0.45 s it gains between 100 and 402 m, the same pattern the other
+Indonesian Racelogic tests show.
+
+The new gearbox moves the band median that singles under 200 cc without a
+document take as their primary (`importer._SOURCED_PRIMARY_BANDS`) from
+3.25 back to 3.2614, and the four-stroke fallback from 1.849 to 1.85. That
+moves 37 undocumented bikes by a few milliseconds.
+
+**Honda CBR250RR (Indonesia), split by model year.** One catalog entry
+covered 2017-2026 with the later SP's 42 hp, and a Tier-1 substring match
+gave it the single-cylinder CBR250R's gearbox (1.9 primary, 14/38), which
+ran first gear to about 102 km/h. The bike scored +0.51 s against
+Otomotifnet's December 2016 test. Astra Honda sold three different machines
+under the name, so the entry is now three:
+
+| Catalog entry | Astra Honda rating | Gearbox (Honda Motor Co., Japan) |
+|---|---|---|
+| CBR250RR (Indonesia) 2017-2019 | 27.1 kW (36.8 PS) / 12,500, 22.5 Nm / 10,500, 165 kg | May 2017 press information (2BK-MC51): primary 2.781, gears 3.272 / 2.187 / 1.727 / 1.421 / 1.222 / 1.068, final 2.928 |
+| CBR250RR SP (Indonesia) 2020-2022 | 30 kW (41 PS) / 13,000, 25 Nm / 11,000, 168 kg | 23 July 2020 release (2BK-MC51): first gear 3.181, the rest and the final unchanged |
+| CBR250RR SP (Indonesia) 2023-2026 | 31 kW (42 PS) / 13,000, 25 Nm / 11,000, 168 kg (Honda Japan's figure) | January 2023 specification sheet (8BK-MC51): gears 3.272 / 2.285 / 1.772 / 1.428 / 1.208 / 1.041, final 3.000 |
+
+The ratings were read twice each from two Indonesian reports of the
+launches (detik and Otomotif for 2016 and 2020; Otomotif and autofun for
+2022). The gearing is the maker's own, for the same MC51 engine and frame,
+but from the Japanese market: no Astra Honda document printing it was
+found. The entries carry a new evidence kind, `other_market`, so the
+gearing table shows that. What the documents do not settle: the rear
+sprocket. The final ratios are 41/14 and 42/14; Astra Honda's 2016 parts
+catalog prints the 14T drive sprocket but not the rear, and a December 2026
+search found no Indonesian source for it. The only disagreement between the
+Japanese documents and a Malaysian manual of unstated year is first gear
+(3.272 against 3.181), which follows the 2020 change. Each document was
+read twice, the second read blind; the 2023 sheet's text layer prints the
+labels apart from the values, so both reads matched them by position.
+
+A second test now scores the 2020-2022 SP: Otomotif's September 2020 test
+of the SP Quick Shifter, Racelogic on a straight of about 1.5 km, 14.5 s at
+145.6 km/h, by a 59 kg tester (read twice, the second read blind). The same
+full-test article prints the test unit's reading on Sportisi's Dynojet 250i
+in Sport+ mode, 32.93 hp at the wheel, so both are row conditions, as on
+the ZX-25R, R25 and MT-25 tests. Otomotif's 2016 test stays without a
+power condition (`reports/noise_floor_2026_12.md` section 9: three modes
+on the dyno, none named for the runs). The 2023 SP has no test.
+
+| Split (sim / printed) | 2017 bike, 2016 test | SP QS, 2020 test |
+|---|---|---|
+| 0-60 km/h | 2.80 / 2.8 s | 2.74 / 2.6 s |
+| 0-100 km/h | 6.43 / 6.2 s | 6.36 / 5.8 s |
+| 0-100 m | 6.16 / 6.1 s | 6.13 / 6.1 s |
+| 0-201 m | 9.46 / 9.3 s | 9.42 / 9.2 s |
+| 0-402 m | 14.79 / 14.7 s, 147.1 / 144 km/h | 14.74 / 14.5 s, 148.1 / 145.6 km/h |
+
+The 2017 bike goes from +0.51 s to +0.09 s. The SP lands +0.24 s slow;
+on its rated power, without the dyno reading, it would be 0.39 s quick
+and 8 km/h fast at 402 m, so the reading matters more than the gearbox
+here. The sim does not model the SP's quick shifter, which may account for
+part of the 0.24 s (its 0-100 km/h is 0.56 s behind).
+
+The three MC51 gearboxes join the twin-under-300 cc band, whose median
+primary goes from 3.087 to 2.9123 (six gearboxes), and the four-stroke
+200-300 cc fallback from 2.8445 to 2.808. The only bike on the twin band
+is the Hyosung GT250R 2008 (no document), which moves from -0.013 s to
++0.035 s against Sport Rider's test; no bike uses the fallback.
+
+Held: an Astra Honda owner's manual, service manual or parts catalog that
+prints the primary and the rear sprocket would supersede all three
+CBR250RR entries. The 2023 SP's standard sibling (a new transmission and
+final drive in 2022, ratios unpublished) is not in the catalog.
+
+Weighted ET error 0.2301 s over 287 runs → 0.2262 s over 288 (bias
+−0.0180 → −0.0219 s), measured on main after PR 253 and recorded in
+`reports/acc_final_2026_12_15_gearing_b19.json`. Entry 200-300 goes from
+0.256 s to 0.220 s (16 runs, bias −0.009 s), the commuter class from 0.280 s
+to 0.234 s (bias −0.191 s), and adventure from 0.266 s to 0.251 s. The
+adventure change is not this batch's data: the SP's test is a new reference
+row for the benchmark review, whose refit holds the Africa Twin Adventure
+Sports owner timeslip again (−3.6 spreads; PR 253's refit had let it in) and
+scores the derived Tiger 900 GT Pro estimate (weight 0.1) again. Top-speed
+error 10.2 → 10.1 km/h. Sourced bikes: 336 of 536 catalog bikes; 206 of the
+288 scored runs are on sourced gearing.

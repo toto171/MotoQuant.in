@@ -133,7 +133,12 @@ power, so nothing is applied.
   1.07 s slow by 100 m on the MT-15 and the Raider R150, and 0.2 to 0.4 s
   slow on the CBR150R, R15M, XSR155 and R25. This matches the MT-15 finding
   in `reports/se_asia_150_tests_2026_12.md`. Anything that slows the launch
-  would make these worse.
+  would make these worse. *Update, 15 December:* the Raider's 1.07 s was
+  its gearbox. The catalog row carried a 600-class supersport cassette with
+  a 1.9 primary; on the gearbox in Suzuki's owner's manual it is 7.00 s at
+  100 m against 6.9 s printed, and 0.35 s quick at 402 m
+  (`reports/gearing_sourcing_2026_12.md`, batch 19). The CBR250RR's two
+  Otomotif tests, scored on their own gearboxes, are within 0.06 s at 100 m.
 - **The road-test signature.** If the coordinator wants a stated-or-derived
   per-source condition, the evidence points at drag at speed (posture, or
   road and wind) rather than the launch or power. inSella's 1000 m segments

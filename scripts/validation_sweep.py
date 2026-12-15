@@ -3169,10 +3169,13 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         243,
         "MotoStatz (Dragy, ZX-10R 9.98s @151mph; RR lighter race-spec)",
     ),
-    # Honda CBR250RR (Indonesia, 249.7cc parallel-twin sport, 2017-2026):
+    # Honda CBR250RR (Indonesia, 249.7cc parallel-twin sport, 2017-2019):
     # Otomotifnet's Racelogic test of December 2016 prints "0-402 m: 14,7
     # detik (@144 km/j)" (read twice, 2026-12-08). The earlier 14.60 was the
-    # middle of a range quoted second-hand.
+    # middle of a range quoted second-hand. Otomotif reprints the same
+    # figures for the "versi lama" in its September 2020 SP Quick Shifter
+    # test (the SP row below). The row binds to the 2017-2019 catalog entry
+    # only: the 2020 SP has its own engine rating, gearbox and test.
     (
         "Honda",
         "CBR250RR",
@@ -3961,6 +3964,25 @@ BENCHMARKS.extend(
             19.10,
             110.1,
             "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2021)",
+        ),
+        # Otomotif, "Honda CBR250RR SP QS Dibejek di Trek Lurus, 0-402 Meter
+        # Dapat Segini" (24 September 2020): the CBR250RR SP Quick Shifter
+        # (the July 2020 update, 41 PS) timed with Racelogic on a straight
+        # of about 1.5 km by a 170 cm, 59 kg tester (row condition in
+        # scripts/benchmark_conditions.json): "0-402 meter: 14,5 detik
+        # (@145,6 km/jam)", "0-100 meter: 6,1 detik (@100,9 km/jam)",
+        # "Top speed Racelogic: 171,1 km/jam". Read twice, the second read
+        # blind. The page does not say whether the quick shifter was used or
+        # which riding mode was set. Binds to the 2020-2022 SP entry only;
+        # the 2023 SP (new gearbox, 42 PS) has no test.
+        # URL: https://otomotifnet.gridoto.com/read/232352434/honda-cbr250rr-sp-qs-dibejek-di-trek-lurus-0-402-meter-dapat-segini?page=all
+        (
+            "Honda",
+            "CBR250RR SP",
+            2020,
+            14.50,
+            145.6,
+            "Otomotif Racelogic instrumented 402m test, SP Quick Shifter (Indonesia, 9/2020)",
         ),
     ]
 )

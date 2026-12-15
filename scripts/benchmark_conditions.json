@@ -3050,6 +3050,38 @@
     "bike_wet_mass_kg": 216.8,
     "wheel_power_hp": 131.6
    }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR250RR SP",
+   "year": 2020,
+   "profile": null,
+   "test": "Otomotif, September 2020 test of the SP Quick Shifter",
+   "set": {
+    "rider_body_mass_kg": 59.0,
+    "wheel_power_hp": 32.93
+   },
+   "evidence": [
+    {
+     "source": "Otomotif, 'Honda CBR250RR SP QS Dibejek di Trek Lurus, 0-402 Meter Dapat Segini' (24 September 2020)",
+     "url": "https://otomotifnet.gridoto.com/read/232352434/honda-cbr250rr-sp-qs-dibejek-di-trek-lurus-0-402-meter-dapat-segini?page=all",
+     "quotes": [
+      "CBR250RR SP QS dibejek di lintasan lurus sekitar 1,5 km oleh tester berpostur 170 cm dengan berat 59 kg."
+     ],
+     "reads": 2,
+     "note": "The sentence introduces the Racelogic run. Gear is not mentioned; taken as body weight."
+    },
+    {
+     "source": "Otomotif, 'Honda CBR250RR SP Dites Lengkap, Konsumsi Bensin hingga Performa' (25 September 2020); the same reading in 'Honda CBR250RR SP QS Didyno, Ternyata Tenaga dan Torsi Dapat Segini' (23 September 2020)",
+     "url": "https://otomotifnet.gridoto.com/read/232353223/honda-cbr250rr-sp-dites-lengkap-konsumsi-bensin-hingga-performa?page=all",
+     "quotes": [
+      "didapat tenaga maksimal 32,93 dk pada 13.110 rpm dan torsi maksimal 20,33 Nm di 10.990 rpm.",
+      "0-402 meter: 14,5 detik (@145,6 km/jam)"
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test unit (Honda Racing Red SP QS), printed in the same full-test article as the Racelogic data block. The dyno runs were in Sport+ mode; the article names no mode for the Racelogic runs, and Sport+ is taken as for the ZX-25R's Full mode. Otomotif ran the 2016 CBR250RR on the same dyno at 31.03 hp (23 September 2020 article); that bike's own 2016 test is left without a power condition, as in reports/noise_floor_2026_12.md (three modes dyno'd, no mode named for its runs)."
+    }
+   ]
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes).",
