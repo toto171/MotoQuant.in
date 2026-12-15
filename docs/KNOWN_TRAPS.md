@@ -396,4 +396,8 @@ new exhaust row, or a fitment change that moves a row across a bound, fails
 no stroke rule also reaches two-strokes in the same displacement window:
 exhausts, engine-map devices and turbo / supercharger kits made for
 four-strokes carry `stroke_type: 4` (`seed_catalogs/stroke_fitment.py`), and
-`tests/test_stroke_fitment.py` fails on a new one that reaches a two-stroke.
+`tests/test_stroke_fitment.py` fails on a new one that reaches a two-stroke. Full
+systems split by engine layout (inline fours +6.6 %, twins and triples
++1.8 %; `seed_catalogs/full_systems.py`), and the catalog codes the VMAX
+(a V4) as I4 and BMW's boxers as I2, so a layout rule needs an exception
+list (`LAYOUT_CODED_WRONG`).

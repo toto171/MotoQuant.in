@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Full exhaust systems carry the measured gain for their engine layout (2026-12-15)
+- Full systems for bikes over 70 hp without a maker table of their own
+  carried a fixed +4.5 to +13 hp. Akrapovič's stock-against-system tables for
+  twelve full systems sold without a remap, each read twice, show inline
+  fours gaining more (median +6.6 %, five bikes) than parallel twins and
+  triples (+1.8 %, seven bikes). The 21 full systems that fit only inline
+  fours from 94 hp and the 6 that fit only twins or triples from 72.4 hp now
+  carry those factors (`seed_catalogs/full_systems.py`,
+  `scripts/patch_2026_12_15_full_systems.py`, also applied by the seed;
+  evidence `scripts/mod_evidence_2026_12.json`, "full_systems"). V-twin,
+  V-four and boxer systems keep their unsourced values. All figures are the
+  maker's; no independent test met the rule. Stock times, pins and accuracy
+  are unchanged. Write-up: `reports/mod_audit_2026_12.md`, section 9.
+
 ### Added — A third measured MT-15 test and five Indonesian commuter tests (2026-12-15)
 - Otomotif's May 2021 MT-15 test (17.3 s at 114.3 km/h, Racelogic) now scores
   the 2021-24 MT-15, which had borrowed OtoRider's 2019 row (19.6 s). The

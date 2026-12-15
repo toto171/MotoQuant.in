@@ -9215,6 +9215,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.drop_in_filters import apply_drop_in_filter_gain
     from .seed_catalogs.euro_brand_exhausts import seed_euro_brand_exhausts
     from .seed_catalogs.exhaust_class import apply_exhaust_class_gain
+    from .seed_catalogs.full_systems import apply_full_system_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
     from .seed_catalogs.map_devices import apply_map_device_gain
@@ -9269,6 +9270,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # (seed_catalogs/stroke_fitment.py;
     # scripts/patch_2026_12_15_stroke_fitment.py for existing rows).
     apply_four_stroke_fitment(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Full systems for inline fours from 94 hp, and for parallel twins and
+    # triples from 72 hp, carry the median of Akrapovic's no-remap full-system
+    # tables for that layout (seed_catalogs/full_systems.py;
+    # scripts/patch_2026_12_15_full_systems.py for existing rows).
+    apply_full_system_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
     n_fitments = seed_bike_tire_fitments(db, preserve_existing=preserve_existing)
     # Recommended/drag_prep fitments (Apr 27, 2026): adds upgrade-tier fitments
     # beyond OEM with on-the-fly tire creation when referenced models are missing.

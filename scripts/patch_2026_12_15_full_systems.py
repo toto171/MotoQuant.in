@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""patch_2026_12_15_full_systems.py -- full systems carry a measured gain by layout.
+
+Part of the December 2026 mod audit (reports/mod_audit_2026_12.md). The full
+exhaust systems for bigger bikes that have no maker table of their own carried
+a fixed +4.5 to +13 hp. Akrapovic's stock-against-system tables for twelve full
+systems sold without a remap (each read twice, the second time by a reader
+with only the url; scripts/mod_evidence_2026_12.json, "full_systems") split by
+engine layout:
+
+* the 21 full systems that fit only inline fours from 94 hp: +6.6 %
+  (5 bikes, +4.3 to +8.2 %);
+* the 6 that fit only parallel twins or inline triples from 72.4 hp: +1.8 %
+  (7 bikes, +1.4 to +6.4 %).
+
+V-twins, V-fours and boxers were not tested and keep their values. A mass
+change a row carries is kept. The values live in
+motoquant/database/seed_catalogs/full_systems.py, which the seed also applies
+(seed-source fold rule).
+
+Idempotent: a second run changes nothing. Chain position: last.
+
+Usage:
+    MOTOQUANT_DB=<db> python scripts/patch_2026_12_15_full_systems.py [--dry-run]
+"""
+
+from __future__ import annotations
+
+import os
+import sqlite3
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from motoquant.database.seed_catalogs.full_systems import (  # noqa: E402
+    FULL_I4_GAIN,
+    TWIN_TRIPLE_FULL_GAIN,
+    apply_full_system_gain,
+)
+
+
+def apply(db_path: str, dry_run: bool = False) -> dict:
+    conn = sqlite3.connect(db_path)
+    try:
+        res = apply_full_system_gain(conn, dry_run=dry_run)
+    finally:
+        conn.close()
+    return {
+        "i4": {
+            "changed": len(res["i4"]["changed"]),
+            "unchanged": len(res["i4"]["unchanged"]),
+            "gain": FULL_I4_GAIN,
+        },
+        "twin_triple": {
+            "changed": len(res["twin_triple"]["changed"]),
+            "unchanged": len(res["twin_triple"]["unchanged"]),
+            "gain": TWIN_TRIPLE_FULL_GAIN,
+        },
+    }
+
+
+if __name__ == "__main__":
+    db = os.environ.get("MOTOQUANT_DB", "motoquant.db")
+    dry = "--dry-run" in sys.argv
+    print(f"full-system patch on {db}{' (dry run)' if dry else ''}:")
+    print(f"  {apply(db, dry_run=dry)}")
