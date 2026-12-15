@@ -196,14 +196,95 @@ Rocket 3 R's pro launch now shows at its true size. The trap error goes
 benchmark reviewer's holds are unchanged. Recorded as
 `reports/acc_final_2026_12_15_cw_dyno_power.json`.
 
-## 6. Leads
+## 6. The two quick sessions, checked
 
-* **Cycle World 2017-22 and Sport Rider 2015-16 timing.** These sessions
-  make the litre class look quick. A statement of how either magazine timed
-  them (start beam or GPS from first motion, surface) would settle it.
-* **VMAX 1700 drag area.** It cites a source that could not be found. A
-  second test or a measured top speed is needed before it changes. MCN's
-  235 km/h also disputes the catalog's 220 km/h limiter.
+The coordinator asked for three checks before section 2's finding is
+treated as a source difference.
+
+**Conditions.** Both sets run under what their sources state, the same
+way as the sessions around them:
+
+* Sport Rider 2015-16 rows use the same profile as its 2011-14 rows:
+  Fontana (1,200 ft) or Buttonwillow (near sea level), simulated at the
+  midpoint, 183 m, with no correction. Sport Rider wrote in October 2012
+  that it had stopped correcting, and NHRA does not correct below 1,300 ft.
+  Each row carries that test bike's own scale weight (full tank) and dyno
+  power.
+* Cycle World 2017-22 rows carry no venue profile, because the panels
+  name no venue and no correction. They carry the test bike's measured
+  weight (or dry weight plus the printed fuel) and dyno power.
+* Corrections run only on the profiles for Sport Rider's HPCC era (to 2010)
+  and Cycle World's high-desert site (2008-11). No correction is applied
+  twice or missed in these years.
+* Every row of both sets is timed with the North-American 1 ft rollout,
+  like the rows before them.
+
+**Splits.** Sport Rider's tables print no standing-start splits, only
+top-gear roll-ons. The Cycle World panels read for these rows print the
+quarter mile alone. The one Cycle World test of the period with splits is
+the 2018 Ninja H2 SX SE (web, 12/18): 0-60 mph in 2.98 s, then 2.39 s on to
+100 mph, and 10.04 s for the quarter. The sim, at that bike's 269 kg and
+166 hp, gives:
+
+* 0-60 mph: 2.65 s with the 1 ft rollout, 2.92 s from first motion.
+* 60-100 mph: 2.64 s.
+* Quarter: 10.13 s with the rollout, 10.40 s from first motion.
+
+So by 60 mph the sim is 0.34 s ahead of the magazine. Between 60 and
+100 mph it loses 0.25 s, where its trap is 6.7 km/h low. The gap to the
+magazine opens in the first 60 mph. That is the same place as the launch
+part in section 2. It is also as large as the first foot of travel (0.27 s
+in the sim), but one test cannot tell a timing basis from a slower start.
+
+**The same bike in the same magazine.** Both magazines have sessions that
+run well behind their own earlier tests at the same trap speed. The sim
+deltas below are at each test bike's own weight and dyno power.
+
+| Bike | Earlier test | Later test | Sim delta, earlier → later |
+|---|---|---|---|
+| Ninja 300 (unchanged 2013-17) | SR 4/13 14.01 s @ 91.5 mph; 8/13 14.23 @ 89.9 | SR 9/15 14.91 @ 89.8 | +0.41, +0.19 → −0.39 |
+| FZ-09 (unchanged 2014-16) | SR 5/14 11.06 @ 123.4 (107.2 hp) | SR 11/15 11.29 @ 123.7 (104.3 hp) | not scored |
+| CBR1000RR 2014 | SR 6/14 SP 9.83 @ 143.8 | SR 10/14 10.33 @ 145.6 | not scored |
+| Superbikes at ~150 mph | CW 7/15 YZF-R1 9.83 @ 149.9 | CW 9/19 S 1000 RR 10.35 @ 149.7; 2022 RSV4 Factory 10.43 @ 149.9 | +0.28 → −0.42, −0.55 |
+
+Not every later session is slow. Sport Rider's Ninja 1000 ran 11.24 s in
+12/14 and 11.00 s in 1/16, at nearly the same trap and power. Its Tuono V4
+ran 10.40 s in 7/14 and 10.30 s in 7/16, with 10 hp more. The slow ones are
+particular sessions, not one date: Sport Rider's 10/14 superbike test and
+most of its 2015-16 tests, and Cycle World's 2017-22 tests.
+
+**No document states the cause.**
+
+* Sport Rider's only statement of method (Ask the Geek, Andrew Trevitt,
+  17 October 2012) names Fontana or Buttonwillow. Wikipedia describes
+  Buttonwillow Raceway as a road course and names no drag strip. A run
+  there would be timed on an unprepared surface by something other than a
+  strip's beams. But no 2014-16 test says where it ran.
+* Cycle World's 2015 Turn & Burn feature used a VBox on the NAS Lemoore
+  runway (230 ft). It does not say whether its times start at first motion
+  or after a rollout, or that the road tests are timed the same way.
+* The print archive refuses fetches from this workspace
+  (magazine.cycleworld.com: robots), and cycleworld.com story pages return
+  no body text.
+
+**Nothing changed.** By the lane rule, an undocumented condition is not
+applied. The two sets stay as they are, reported per source here and on
+the validation page. A printed statement of venue and timing basis for
+either magazine's sessions would let a per-row condition be applied
+(rollout or surface).
+
+## 7. Leads
+
+* **Cycle World 2017-22 and Sport Rider 2014-16 timing.** These are the
+  sessions in section 6. A printed statement of venue and timing basis
+  (start beam or GPS from first motion, prepared surface or not) would
+  settle them.
+* **VMAX 1700 drag area.** Its citation ("Yamaha press kit + MCN tunnel")
+  could not be traced. Yamaha's 2008 technical review of the VMAX gives no
+  aero figure, and no MCN tunnel test was found. The catalog now labels the
+  value unverified and keeps it. A second test or a measured top speed is
+  needed before it changes. MCN's 235 km/h also disputes the catalog's
+  220 km/h limiter.
 * **MotoStatz Ducatis.** Location and elevation for the Multistrada V4 and
   DesertX entries. The V4 RS should have its own test, not the V4's.
 * **Unverified Cycle World superbike rows.** These are the Panigale V4/V4R,

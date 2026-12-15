@@ -4785,8 +4785,15 @@ YAMAHA_VMAX_2009 = spec_from_dict(
         # April 24, 2026 — Cd lowered 0.85 → 0.55. Original spec was an
         # upright-stance Cd; VMAX in any meaningful drag-strip launch is
         # ridden tucked over the tank, with the aero profile dominated by
-        # the bike's flat tank + small front fairing. Real published Cd
-        # for VMAX in tuck is 0.55-0.65 (Yamaha press kit + MCN tunnel).
+        # the bike's flat tank + small front fairing.
+        # UNVERIFIED (December 2026): this note had cited "0.55-0.65 (Yamaha
+        # press kit + MCN tunnel)", and neither could be traced. Yamaha's
+        # Technical Review article on the 2008 VMAX
+        # (https://global.yamaha-motor.com/jp/profile/technical/product/pdf/browse/44ss02.pdf)
+        # gives no aero figure, and no MCN tunnel test was found. The value is kept until a second
+        # test or a measured top speed allows a held-out check: Cycle
+        # World's test traps 4.5 km/h high at the test bike's own dyno power
+        # and weight (reports/quick_classes_split_2026_12.md, section 4).
         "cd": 0.55,
         "frontal_area_m2": 0.58,
         # Factory limiter: VMAX 1700 is electronically limited to 220 km/h
