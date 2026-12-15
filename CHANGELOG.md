@@ -10,6 +10,26 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Otomotif's Meteor 350 test, and where the sim gains on Racelogic tests (2026-12-15)
+- New row: Otomotif's Meteor 350 (19.1 s at 110.1 km/h, Racelogic), read
+  twice with the second read blind. It is the 2020-2026 Meteor 350's first
+  measured test. The simulation is 0.15 s quick of it.
+- The new reference row moves the benchmark reviewer's fit. The derived
+  Tiger 900 GT Pro row goes back over the limit (+3.6 spreads) and is held
+  again. `scripts/benchmark_holds.json` was regenerated: 20 held.
+- Headline 0.2299 s -> 0.2297 s over 286 (measured on top of the
+  copied-figures pass). Singles 300-500: 0.368 s over 21 -> 0.356 s over 22.
+  Adventure 700+: back to 0.252 s over 15.
+- `reports/logger_splits_2026_12.md` splits the error on 27 Otomotif and
+  GridOto tests at 100 m. The timing basis is right: these rows are timed
+  from first motion and simulated with no rollout. The launch is not the
+  gap either: the sim is +0.06 s at 100 m on average. The time is gained
+  between 100 and 402 m (-0.21 s, quick on 24 of 27), and the speed at
+  402 m is 4.6 km/h high. Segment fits point at drag at speed (CdA x1.31
+  median), as on inSella's 400-1000 m segment. No page states posture or
+  weather, so nothing is applied. Held-out family factors and the headline
+  both ways are in the write-up.
+
 ### Added — figures copied from another engine are caught at intake (2026-12-15)
 - `intake_review.review_spec` flags four new codes (all flags, not rejects):
   - an undocumented gear set equal to a documented set of a different

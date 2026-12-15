@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "313 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "314 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -59,7 +59,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_otomotif_batch2.json).
+// (reports/acc_final_2026_12_15_meteor350.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -68,7 +68,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0828, mae: 0.2128, n: 24 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0308, mae: 0.1784, n: 81 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0200, mae: 0.1813, n: 51 },
-  { name: 'All bikes, weighted overall', bias: -0.0171, mae: 0.2299, n: 286 },
+  { name: 'All bikes, weighted overall', bias: -0.0176, mae: 0.2297, n: 286 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -99,7 +99,7 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '86',      label: 'within 0.10 s' },
+  { num: '85',      label: 'within 0.10 s' },
   { num: '154',     label: 'within 0.20 s' },
   { num: '±0.010 s', label: 'average error, 10 best' },
 ];
@@ -204,7 +204,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 313 published tests.
+                Checked against 314 published tests.
               </p>
             </div>
 

@@ -1,12 +1,12 @@
 """Guards for the Indonesian test rides of bigger bikes added on 15 December 2026.
 
-Eight Racelogic tests from Otomotif and GridOto, each read twice with the
+Nine Racelogic tests from Otomotif and GridOto, each read twice with the
 second read blind (reports/otomotif_test_rides_2026_12.md):
 
 - second tests of the Z800, CMX500 Rebel, Interceptor 650 and Himalayan 411,
   which were scored against inSella's 0-400 m test alone;
 - the Z650's first measured test (its bound row is an aggregator figure);
-- first tests of the G 310 GS, CB650F and Gixxer SF 250.
+- first tests of the G 310 GS, CB650F, Gixxer SF 250 and Meteor 350.
 
 The rows must keep the printed figures and score the catalog bike the
 write-up names, the testers' stated weights must stay row conditions, and the
@@ -47,6 +47,7 @@ FIRST = {
     ("BMW", "G310GS", 2020): (16.30, 125.7),
     ("Honda", "CB650F", 2015): (12.50, 177.5),
     ("Suzuki", "Gixxer SF 250", 2022): (16.70, 124.6),
+    ("Royal Enfield", "Meteor 350", 2021): (19.10, 110.1),
 }
 
 
@@ -109,6 +110,9 @@ def test_each_catalog_bike_is_scored_on_both_tests():
     assert _tests("Suzuki", "Gixxer SF 250") == [(16.70, 124.6)]
     # the naked Gixxer 250 keeps its own (derived) row
     assert _tests("Suzuki", "Gixxer 250") == [(16.10, 126)]
+    assert _tests("Royal Enfield", "Meteor 350") == [(19.10, 110.1)]
+    # the Meteor 350 test does not reach the 650 twin of the same name
+    assert (19.10, 110.1) not in _tests("Royal Enfield", "Super Meteor 650")
 
 
 def test_the_tester_weights_are_row_conditions():
