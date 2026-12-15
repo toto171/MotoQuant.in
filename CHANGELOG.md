@@ -20,9 +20,25 @@ wheel-dyno power change re-pins them again.
   `scripts/benchmark_conditions.json` (`sources_without_stated_conditions`),
   and a guard test keeps conditions off inSella rows until a page states
   some. The sim is 0.16 s quick of inSella's 0-400 m times on average; the
-  headline without inSella's tests is 0.2098 s over 236 bikes against
-  0.2297 s over 267, and removing the mean offset alone would give
-  0.2259 s. Write-up `reports/insella_method_2026_12.md`.
+  headline without inSella's tests is 0.2093 s over 236 bikes against
+  0.2293 s over 267, and removing the mean offset alone would give
+  0.2255 s. Write-up `reports/insella_method_2026_12.md`.
+
+### Fixed — The FTR 1200 S's tyres and drag area; inSella's 400-1000 m segment is a source offset (2026-12-15)
+- inSella's 400-1000 m segment and top speeds read about 1.38 times the drag
+  that other sources' quarter-mile traps read for the same seven bikes, and
+  naked-bike traps in every other source are centred (+0.15 % over 52
+  tests). Raising naked drag to inSella's level makes ET worse on 31 of those
+  52, so no category's drag area changes and the segment is not scored.
+- The Indian FTR 1200 S carried 17-inch tyres; the 2019 bike wears
+  120/70R19 and 150/80R18 (Motorcycle.com spec database,
+  motorcyclespecs.co.za). The short rear kept top gear on the rev limiter
+  and hid a drag area that was too low. Drag area 0.385 -> 0.532 m2, fitted
+  to the MotoStatz Dragy trap; inSella's test, held out of the fit, improves
+  (0-400 m -0.26 -> -0.17 s, 400-1000 m -1.18 -> -0.83 s).
+- Headline 0.2297 -> 0.2293 s over the same 267 bikes; cruiser 700-1300
+  0.3016 -> 0.2903 s. Reference times unchanged. Surrogate v2.40. Write-up:
+  `reports/top_end_leads_2026_12.md`, section 8.
 
 ### Added — inSella 0-400 m tests of cruisers, mid twins, singles and touring bikes (2026-12-15)
 - A second batch of inSella road tests, each read twice: 15 benchmark rows

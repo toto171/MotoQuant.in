@@ -3113,9 +3113,27 @@ INDIAN_FTR1200 = spec_from_dict(
         # entry stored as dry mass. scripts/published_kerb_weights.json.
         "wet_mass_kg": 235.0,
         "wheelbase_mm": 1524.0,
-        "front_tire_size": "120/70ZR17",
-        "rear_tire_size": "150/60R17",
-        "cd": 0.74,
+        # Tyres of the 2019 FTR 1200 S, the bike every test of this entry
+        # ran (MotoStatz ~2020, inSella 2019): Dunlop DT3-R "120/70R 19 60V"
+        # front and "150/80R 18 70V" rear on a 19 x 3 in / 18 x 4.25 in
+        # pair (motorcycle.com spec database, 2019 Indian FTR 1200 S;
+        # motorcyclespecs.co.za Indian_FTR1200S_19 prints the same sizes).
+        # The entry carried 17-inch sizes, a 12 % shorter rear rolling
+        # radius than the bike's.
+        "front_tire_size": "120/70R19",
+        "rear_tire_size": "150/80R18",
+        # Drag area 0.532 m^2 (was 0.74 x 0.52 = 0.385, a faired-naked
+        # value on a bike with flat-track bars and no screen). Fitted to
+        # the MotoStatz Dragy trap (193 km/h) with the tyres above: at
+        # 0.385 the sim traps 8.6 km/h fast. Checked against the source it
+        # was not fitted to, inSella's 2019 test at its own Dynojet power
+        # (108.7 hp at the wheel): 400 m error -0.35 -> -0.17 s, 400-1000 m
+        # -1.44 -> -0.83 s, top speed +43 -> +27 km/h. inSella asks for more
+        # drag still; across the bikes both sources tested it reads about
+        # 1.3x the drag of the quarter-mile tests, so the smaller value is
+        # kept (reports/top_end_leads_2026_12.md section 8). The frontal
+        # area is not measured: cd carries the fitted drag area.
+        "cd": 1.023,
         "frontal_area_m2": 0.52,
     },
     source_name="spec_sheet",

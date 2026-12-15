@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.39, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_39.npz` | v2.39 training dataset (9,058 rows × 26 features) | 642 KB |
+| `surrogate_numpy.npz` | **v2.40, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_40.npz` | v2.40 training dataset (9,058 rows × 26 features) | 642 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,24 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.40 (December 15, 2026)
+
+Regen trigger: the Indian FTR 1200 S's tyres (the 2019 bike's 120/70R19 and
+150/80R18, was 17-inch) and its drag area fitted to the MotoStatz Dragy trap
+(0.385 -> 0.532 m2; reports/top_end_leads_2026_12.md section 8). The
+pinned references do not move. Same recipe as v2.39: 537 bikes → 9,058 tasks, 9,058 valid rows;
+hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.39 | v2.40 |
+|---|---|---|
+| Holdout MAE | 51.3 ms (n=1,351) | 51.6 ms (n=1,351) |
+| Holdout RMSE | 84.8 ms | 76.6 ms |
+| Holdout R² | 0.9992 | 0.9993 |
+| Trap MAE | 0.83 km/h | 0.86 km/h |
+
+Reference sanity (surrogate − physics): K5 +0.018 / R1 −0.002 / Hayabusa
+−0.028 s.
 
 ## v2.39 (December 15, 2026)
 

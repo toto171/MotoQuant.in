@@ -45,34 +45,34 @@ out. A bike keeps its other tests; a bike with no other test drops out.
 The breakdown is reported, not gated, and it goes into
 `reports/accuracy/baseline.json` (`by_source`) and each history line.
 
-Measured on the tree of 15 December (0.2297 s over 267 runs):
+Measured on the tree of 15 December after PR 230 (0.2293 s over 267 runs):
 
 | Source | Tests | Error (s) | Bias (s) | Headline without it (s) | Runs without it |
 |---|---|---|---|---|---|
-| Sport Rider | 123 | 0.1839 | +0.0715 | 0.2514 | 216 |
-| MotoStatz and other Dragy runs | 47 | 0.1659 | +0.0291 | 0.2450 | 227 |
-| estimates and aggregators | 47 | 0.3081 | -0.0994 | 0.2237 | 220 |
-| Cycle World | 42 | 0.2118 | +0.0102 | 0.2334 | 237 |
-| inSella | 37 | 0.3524 | -0.1640 | 0.2098 | 236 |
-| Indonesian press | 17 | 0.3549 | -0.1762 | 0.2188 | 252 |
-| Motorcyclist | 17 | 0.2381 | +0.0199 | 0.2290 | 267 |
-| Motorcycle Consumer News | 8 | 0.1302 | +0.1070 | 0.2351 | 262 |
-| other | 7 | 0.3037 | -0.1157 | 0.2279 | 260 |
-| owner timeslips | 5 | 0.2726 | -0.2277 | 0.2294 | 262 |
-| MCN | 4 | 0.2789 | +0.2789 | 0.2283 | 264 |
+| Sport Rider | 123 | 0.1839 | +0.0715 | 0.2509 | 216 |
+| MotoStatz and other Dragy runs | 47 | 0.1640 | +0.0311 | 0.2445 | 227 |
+| estimates and aggregators | 47 | 0.3081 | -0.0994 | 0.2233 | 220 |
+| Cycle World | 42 | 0.2118 | +0.0102 | 0.2329 | 237 |
+| inSella | 37 | 0.3500 | -0.1616 | 0.2093 | 236 |
+| Indonesian press | 17 | 0.3549 | -0.1762 | 0.2184 | 252 |
+| Motorcyclist | 17 | 0.2381 | +0.0199 | 0.2286 | 267 |
+| Motorcycle Consumer News | 8 | 0.1302 | +0.1070 | 0.2347 | 262 |
+| other | 7 | 0.3037 | -0.1157 | 0.2274 | 260 |
+| owner timeslips | 5 | 0.2726 | -0.2277 | 0.2290 | 262 |
+| MCN | 4 | 0.2789 | +0.2789 | 0.2279 | 264 |
 
 ## 3. How much of the rise is inSella's basis
 
-- Without inSella's tests the headline is 0.2098 s over 236 bikes. Its
-  rows account for about 0.020 s of the 0.2297 s, almost all of it from
+- Without inSella's tests the headline is 0.2093 s over 236 bikes. Its
+  rows account for about 0.020 s of the 0.2293 s, almost all of it from
   the 31 bikes that only inSella scores: singles, adventure bikes,
   cruisers and mid twins, the classes the rows were added to test.
-- The mean offset is a small part of that. The sim is 0.164 s quick of
+- The mean offset is a small part of that. The sim is 0.162 s quick of
   inSella's 0-400 m times on average (median 0.189 s, spread 0.41 s). If
   every inSella test were moved by that mean, the headline would fall only
-  from 0.2297 to 0.2259 s. The rest is spread: bikes on either side of the
+  from 0.2293 to 0.2255 s. The rest is spread: bikes on either side of the
   mean, as on any source.
-- The offset is larger on the Corrsys-Datron tests (25 tests, -0.198 s) than
+- The offset is larger on the Corrsys-Datron tests (25 tests, -0.194 s) than
   on the Leane-Suchy ones (11, -0.102 s). With a spread of 0.41 s the
   difference is within noise.
 - Only five bikes have both an inSella test and another measured test

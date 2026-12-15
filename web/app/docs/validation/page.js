@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '286 published tests (267 matched). Weighted bias -0.0297s, weighted mean absolute error 0.23s, top-10 mean error ±0.012s, and where small bikes still miss.',
+  description: '286 published tests (267 matched). Weighted bias -0.0293s, weighted mean absolute error 0.23s, top-10 mean error ±0.012s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '286 published tests (267 matched). Weighted bias -0.0297s, weighted mean absolute error 0.23s, top-10 mean error ±0.012s, and where small bikes still miss.',
+      '286 published tests (267 matched). Weighted bias -0.0293s, weighted mean absolute error 0.23s, top-10 mean error ±0.012s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -62,7 +62,7 @@ const CLUSTERS = [
   { name: '2-stroke vintage', bias: '−0.036s', status: 'open', note: 'N=7 · weighted |Δ| 0.294s. No longer slow on average since the bikes with no gearing document stopped using a litre-class primary reduction (December 2026; the RD400 moved from 0.51 s slow to 0.15 s quick). The RD350 row is Cycle World\'s February 1973 test, simulated with its printed weather, half tank and 131 lb rider; it runs 0.34 s quick with a trap 11 km/h high.' },
   { name: 'Adventure 700cc+', bias: '−0.215s', status: 'open', note: 'N=15 · weighted |Δ| 0.284s, 0.15 s above its noise floor. Predicted quick. inSella\'s 0-400 m tests added the Transalp (within 0.05 s), the Tiger 900 Rally (0.10 s quick, replacing a held estimate) and the V85 TT, which runs 1.0 s quick of its test and 2.0 s quick over 1000 m with its wheel power at a normal share of the claim: a lead for its catalog gearing or torque curve. The V-Strom 800DE is scored on inSella\'s test instead of an aggregator figure, and the R 1200 GS on Sport Rider\'s 2014 test (0.11 s slow, at that bike\'s scale weight and dyno power) instead of an aggregator figure that had it 0.44 s slow; with it, enough of the class is measured to have a noise floor. A second batch of inSella tests added the BMW F 850 GS (on the Rallye\'s test) and the Honda X-ADV, both 0.4 s quick, and the V-Strom 1050 (on the SE\'s test, 0.16 s quick). Owner timeslips whose finish-line speeds are far below what measured bikes of that power-to-weight ratio reach, and estimates that contradict the measured tests, are held by the benchmark review; one timeslip sits just inside the cut and is scored. Split out of “Other” in December 2026.' },
   { name: 'Big-bore road 1100cc+', bias: '+0.106s', status: 'open', note: 'N=9 · weighted |Δ| 0.197s, 0.11 s above its noise floor. Predicted slow (B-King, Bandit 1250, CB1100). Since December 2026 the Bandit, CB1100, K1300S, ZX-12R and ZRX1200R rev to the limit their owner\'s manual, press kit or road test prints instead of a class estimate (the Bandit revs to 9,500 rpm, not 8,250), which took 0.03 s off the class; the Bandit and ZX-12R still trap 5 km/h low. The VMAX 1200 is scored against two magazine tests that are 0.51 s apart, so the model cannot match both. Sport Rider\'s tests of the B-King, ZX-12R (two), CBR1100XX and K1300S were added in December 2026 as second tests, each at the test bike\'s scale weight and dyno power: the CBR1100XX lands within 0.05 s of Sport Rider\'s test, the B-King stays 0.35 s slow with its trap 7 km/h low, and the K1300S is 0.29 s quick of Sport Rider\'s test and within 0.01 s of MCN\'s. Split out of “Other”.' },
-  { name: 'Cruiser 700–1300cc', bias: '+0.033s', status: 'open', note: 'N=10 · weighted |Δ| 0.302s, 0.13 s above its noise floor. The 2002 V-Rod runs 0.62 s slow on two magazine tests that agree, with its trap speed within 3 km/h: the miss is in the launch, not the top end. The Nightster is scored on the mean of Cycle World\'s 2022 test (12.52 s, not 11.99 s), which the simulation, given the test bike\'s weight and dyno power, runs 0.44 s quick, and inSella\'s 2023 test (11.90 s), which it runs 0.32 s slow: two measured tests 0.62 s apart. inSella\'s tests added the Diavel 1260 S (0.40 s slow) and a second test of the FTR 1200 S (0.29 s quick, MotoStatz\'s 0.21 s). Split out of “Other”.' },
+  { name: 'Cruiser 700–1300cc', bias: '+0.045s', status: 'open', note: 'N=10 · weighted |Δ| 0.290s, 0.12 s above its noise floor. The 2002 V-Rod runs 0.62 s slow on two magazine tests that agree, with its trap speed within 3 km/h: the miss is in the launch, not the top end. The Nightster is scored on the mean of Cycle World\'s 2022 test (12.52 s, not 11.99 s), which the simulation, given the test bike\'s weight and dyno power, runs 0.44 s quick, and inSella\'s 2023 test (11.90 s), which it runs 0.32 s slow: two measured tests 0.62 s apart. inSella\'s tests added the Diavel 1260 S (0.40 s slow) and a second test of the FTR 1200 S (0.20 s quick, MotoStatz\'s 0.13 s, since the FTR carries its 2019 tyres and a drag area fitted to MotoStatz\'s trap). Split out of “Other”.' },
   { name: 'Touring', bias: '+0.075s', status: 'open', note: 'N=5 · weighted |Δ| 0.221s, 0.10 s above its noise floor. Five matches, so treat it as indicative. The BMW R 1250 RT, on inSella\'s 0-400 m test, lands within 0.04 s. The ZZR1400 (ZX-14) is scored on four tests since December 2026, two of them Sport Rider\'s, which the simulation runs 0.24 and 0.28 s slow. The 2024 Ninja H2 SX SE+ is scored on Cycle World\'s 2018 H2 SX SE test, at that bike\'s 269 kg and 166 hp dyno power, and runs 0.33 s slow with its trap 6 km/h low.' },
   { name: 'Commuter under 150cc', bias: '−0.078s', status: 'open', note: 'N=4 · an owner timeslip (Grom) and three Indonesian Racelogic tests: the CBR150R within 0.14 s, the 2021 CB150R StreetFire within 0.03 s and the 2014 R15 within 0.28 s (quick), the last two with Otomotif\'s dyno power. Four rows are not yet a measurement of the class.' },
 ];
@@ -100,7 +100,7 @@ export default function ValidationPage() {
           {[
             { num: '0.23s', label: 'Weighted |Δ|' },
             { num: '0.177s', label: 'Median |Δ|' },
-            { num: '-0.030s', label: 'Weighted bias (sim − real)' },
+            { num: '-0.029s', label: 'Weighted bias (sim − real)' },
             { num: '±0.012s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">
@@ -112,7 +112,7 @@ export default function ValidationPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { num: '82', label: 'Within ±0.10s' },
-            { num: '144', label: 'Within ±0.20s' },
+            { num: '145', label: 'Within ±0.20s' },
             { num: '239', label: 'Within ±0.50s' },
             { num: '257', label: 'Within ±1.00s' },
           ].map((s, i) => (
