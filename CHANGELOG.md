@@ -32,6 +32,61 @@ wheel-dyno power change re-pins them again.
   +0.429 s) and Diavel V4 (+0.293 -> +0.312 s) were already slow and get
   slower on their makers' figures. `reports/platform_errors_2026_12.md`
   section 11.
+### Fixed — the Raider R150 Fi's gearbox, and the CBR250RR split by model year (2026-12-15)
+- The Suzuki Raider R150 Fi carried a 600-class supersport cassette with a
+  1.9 primary and the carburetted Raider's 43T sprocket. It now runs on the
+  gearbox in Suzuki Philippines' owner's manual (primary 69/21, 14/38) and
+  goes from 0.69 s slow to 0.35 s quick of Otomotif's test; the 1.07 s it
+  lost by 100 m was the gearbox.
+- The Honda CBR250RR (Indonesia) is three catalog entries: the 2017-2019
+  bike (Astra Honda's 36.8 PS), the 2020-2022 SP (41 PS, a new first gear)
+  and the 2023-2026 SP (42 PS, a new gearbox and final drive). One
+  2017-2026 entry had carried the later SP's 42 hp and the single-cylinder
+  CBR250R's gearbox. Gearing is Honda Motor Co.'s Japanese documents for
+  the same MC51 engine; `sourced_gearing.py` has a new evidence kind,
+  `other_market`, for that, and the rear sprocket is unverified for
+  Indonesia. `scripts/patch_2026_12_15_cbr250rr_split.py` narrows the
+  database row and adds the two SPs (536 catalog bikes).
+- Otomotif's September 2020 test of the CBR250RR SP Quick Shifter (14.5 s
+  at 145.6 km/h) scores the 2020-2022 SP, with its 59 kg tester and the
+  test unit's 32.93 hp Sportisi dyno reading as row conditions. The 2017
+  bike goes from 0.51 s to 0.09 s slow; the SP lands 0.24 s slow.
+- 0.2301 s over 287 runs -> 0.2262 s over 288 (bias -0.0180 -> -0.0219).
+  Entry 200-300 0.256 -> 0.220, commuter 0.280 -> 0.234. The new reference
+  row refits the benchmark review: the Africa Twin Adventure Sports owner
+  timeslip is held again and the derived Tiger 900 GT Pro row scored
+  (adventure 0.266 -> 0.251). Write-up: `reports/gearing_sourcing_2026_12.md`,
+  batch 19. Surrogate v2.44.
+
+### Changed — V-twin and V4 full systems: the V-Strom 650 table and Ducati's printed gains (2026-12-15)
+- Akrapovič prints one complete-system table without a map for a V-twin, the
+  Suzuki V-Strom 650 (+6.9 %). The SC-Project V-Strom 650 system now carries
+  it (was +6.5 hp, +9.3 %).
+- Ducati Performance and Termignoni print the gain at maximum power for
+  their Ducati complete systems, with the map supplied: seven bikes, +1.9 to
+  +10 %, median +4.6 % (each read twice). Termignoni's titanium system for
+  every Ducati from 800 cc now carries 1.046 and the engine-map slot, in place
+  of a flat +10 hp (+13.7 % on a Scrambler). Cycle World's 1098S kit build
+  now makes 152.3 hp at the wheel against the measured 150 (was 160.2).
+- Cruiser V-twins, boxers, the KTM and Moto Guzzi V-twins and the VMAX keep
+  their values: no table on those engines. No stock time moves
+  (`reports/mod_audit_2026_12.md` section 20, guard
+  `tests/test_full_systems.py`).
+
+### Fixed — Parts named for one bike fit the bikes their makers list (2026-12-15)
+- Nine rows named for one bike also fitted other models of the same maker
+  and engine size. Each now fits the bikes it is named for and the bikes the
+  maker's list for that product names (each list read twice): the S&S and
+  Vance & Hines cruiser systems no longer fit the Ducati Diavel 1260 S or
+  the Moto Guzzi V100, the SC-Project R1 system the FZ1 Fazer, the Remus
+  R 1250 GS slip-on the R 1250 RT, the DNA M 1000 RR filter and the Arrow
+  S 1000 RR system the BMWs their makers sell other parts for, the BMC and
+  KustomHub NS200 parts the 2007-12 Pulsar 200, and the GPR Himalayan
+  slip-on the Scrams.
+- The SC-Project R1 system now fits only litre superbikes, so it carries
+  that class's 1.034 with the map slot (was 1.066). No stock time moves
+  (`reports/mod_audit_2026_12.md` section 19, guard
+  `tests/test_named_fitment.py`).
 
 ### Fixed — power stored in the wrong unit, and drag areas that contradict bodywork (2026-12-15)
 - `scripts/check_power_units.py` flags a catalog entry whose `peak_power_hp`

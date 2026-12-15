@@ -10,8 +10,8 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "314 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * (`num: N, label: 'BIKES'`), the "539 bikes" / "546 parts" / "254 tires" /
+ * "20 venues" / "315 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -28,7 +28,7 @@ import StructuredData, { FAQ_ITEMS, faqSchema, SITE_URL, OG_IMAGE } from './Stru
 
 const HOME_TITLE = 'Motorcycle quarter-mile and drag race simulator | MotoQuant';
 const HOME_DESCRIPTION =
-  "Free quarter-mile simulator for 537 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
+  "Free quarter-mile simulator for 539 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
 
 export const metadata = {
   title: { absolute: HOME_TITLE },
@@ -59,7 +59,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_15_power_units.json).
+// (reports/acc_final_2026_12_15_gearing_b19.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -68,7 +68,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0828, mae: 0.2128, n: 24 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0308, mae: 0.1784, n: 81 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0200, mae: 0.1813, n: 51 },
-  { name: 'All bikes, weighted overall', bias: -0.018, mae: 0.2301, n: 287 },
+  { name: 'All bikes, weighted overall', bias: -0.022, mae: 0.2262, n: 288 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -78,18 +78,18 @@ const TOP10 = [
   { rank: 1,  name: 'Kawasaki Ninja ZX-4RR',      year: 2023, cc: '399 cc',  target: 12.70, sim: 12.7030, delta:  0.003, source: 'inSella 0-400 m test, 2026' },
   { rank: 2,  name: 'Kawasaki Ninja ZX-10RR',     year: 2021, cc: '998 cc',  target:  9.95, sim:  9.9434, delta: -0.007, source: 'MotoStatz (Dragy)' },
   { rank: 3,  name: 'Harley-Davidson Nightster',  year: 2022, cc: '975 cc',  target: 12.155, sim: 12.1637, delta:  0.008, source: 'Cycle World 2022 and inSella 2023 (mean of two tests 0.6 s apart)' },
-  { rank: 4,  name: 'Honda Supra GTR 150',        year: 2018, cc: '149 cc',  target: 18.20, sim: 18.1910, delta: -0.009, source: 'Otomotif, June 2016 (Racelogic, Indonesia)' },
-  { rank: 5,  name: 'Triumph Speed Twin 1200',    year: 2019, cc: '1200 cc', target: 11.85, sim: 11.8408, delta: -0.009, source: 'inSella 2020 and 2023 (mean of two 0-400 m tests)' },
-  { rank: 6,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
-  { rank: 7,  name: 'Kawasaki Ninja ZX-10R',      year: 2011, cc: '998 cc',  target: 10.205, sim: 10.1935, delta: -0.012, source: 'Sport Rider 2011 and 2012 (mean)' },
-  { rank: 8,  name: 'Hyosung GT250R',             year: 2008, cc: '249 cc',  target: 16.28, sim: 16.2671, delta: -0.013, source: 'Sport Rider, April 2013' },
+  { rank: 4,  name: 'Triumph Speed Twin 1200',    year: 2019, cc: '1200 cc', target: 11.85, sim: 11.8408, delta: -0.009, source: 'inSella 2020 and 2023 (mean of two 0-400 m tests)' },
+  { rank: 5,  name: 'Ducati Monster 1200',        year: 2014, cc: '1198 cc', target: 10.57, sim: 10.5798, delta:  0.010, source: 'MotoStatz (Dragy)' },
+  { rank: 6,  name: 'Kawasaki Ninja ZX-10R',      year: 2011, cc: '998 cc',  target: 10.205, sim: 10.1935, delta: -0.012, source: 'Sport Rider 2011 and 2012 (mean)' },
+  { rank: 7,  name: 'Honda Supra GTR 150',        year: 2018, cc: '149 cc',  target: 18.20, sim: 18.1879, delta: -0.012, source: 'Otomotif, June 2016 (Racelogic, Indonesia)' },
+  { rank: 8,  name: 'BMW R 1250 RT',              year: 2021, cc: '1254 cc', target: 11.40, sim: 11.3859, delta: -0.014, source: 'inSella 0-400 m test, 2022' },
   { rank: 9,  name: 'Suzuki TL1000R',             year: 1998, cc: '996 cc',  target: 10.755, sim: 10.7408, delta: -0.014, source: 'Sport Rider, October and December 1998 (mean)' },
   { rank: 10, name: 'Triumph Street Triple 675',  year: 2007, cc: '675 cc',  target: 11.11, sim: 11.1255, delta:  0.016, source: 'Sport Rider, May 2008' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
-  { num: 537, label: 'BIKES' },
+  { num: 539, label: 'BIKES' },
   { num: 546, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
@@ -99,8 +99,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '86',      label: 'within 0.10 s' },
-  { num: '153',     label: 'within 0.20 s' },
+  { num: '88',      label: 'within 0.10 s' },
+  { num: '155',     label: 'within 0.20 s' },
   { num: '±0.010 s', label: 'average error, 10 best' },
 ];
 
@@ -134,7 +134,7 @@ const TASKS = [
 const STEPS = [
   {
     title: 'Pick your bike',
-    body: 'Choose from 537 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
+    body: 'Choose from 539 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
   },
   {
     title: 'Say where you are racing',
@@ -199,12 +199,12 @@ export default function HomePage() {
                   Open the simulator
                 </Link>
                 <Link href="/bikes" className="btn-ghost">
-                  Browse 537 bikes
+                  Browse 539 bikes
                 </Link>
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 314 published tests.
+                Checked against 315 published tests.
               </p>
             </div>
 

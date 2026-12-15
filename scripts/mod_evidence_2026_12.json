@@ -2335,5 +2335,604 @@
     "reason": "dyno chart only, no printed peaks"
    }
   ]
+ },
+ "named_fitment": {
+  "_about": "Section 19 of reports/mod_audit_2026_12.md: rows named for one bike that fitted other models of the same maker and engine size. Rule: a row keeps the bikes it is named for and the bikes the maker's list for that product names; it loses a bike neither names, and a named bike the maker sells a different part number for. read_1 by the audit thread (first reader), read_2 by a second reader (read_2_by says how it reached the page). Applied by motoquant/database/seed_catalogs/named_fitment.py; guard tests/test_named_fitment.py.",
+  "rows": [
+   {
+    "part_number": "SS-GN-CRUISE",
+    "fits": "S&S Grand National systems: Harley-Davidson and Indian V-twin cruisers and tourers from 800 cc",
+    "rule_adds": {
+     "manufacturers": [
+      "Harley-Davidson",
+      "Indian"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Scout (2015-2024)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "VRSCA V-Rod (2002-2006)",
+     "Chief Dark Horse (2022-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Nightster (2022-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Scout Bobber (2025-2026)",
+     "V100 Mandello S (2022-2026)",
+     "Sport Chief (2023-2026)",
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)",
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)",
+     "Challenger (2020-2026)",
+     "101 Scout (2025-2026)",
+     "Chief Bobber Dark Horse (2022-2026)",
+     "Diavel 1260 S (2019-2022)"
+    ],
+    "catalog_bikes_after": [
+     "Scout (2015-2024)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "VRSCA V-Rod (2002-2006)",
+     "Chief Dark Horse (2022-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Nightster (2022-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Scout Bobber (2025-2026)",
+     "Sport Chief (2023-2026)",
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)",
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)",
+     "Challenger (2020-2026)",
+     "101 Scout (2025-2026)",
+     "Chief Bobber Dark Horse (2022-2026)"
+    ],
+    "dropped": [
+     "V100 Mandello S (2022-2026)",
+     "Diavel 1260 S (2019-2022)"
+    ],
+    "sources": [
+     {
+      "url": "https://partsgiant.com/p359341-s-and-s-grand-national-2-into-2-exhaust-system?r=b-31964",
+      "read_1": "Grand National 2-into-2; Harley-Davidson Dyna 2006-2017 and Softail 2018-2024 models (FLDE Softail Deluxe 2018-2020 ... FXFBS Softail Fat Bob 114 2018-2023, FXLRS Softail Low Rider S 2020-2024); Indian FTR 1200 2019-2020, 2022, FTR 1200 Rally, FTR 1200 S 2019-2020; no Ducati or Moto Guzzi",
+      "read_2": "same Harley-Davidson list (FLDE Softail Deluxe 2018-2020 ... FXLRS Softail Low Rider S 2020-2024) and Indian FTR 1200 2019-2020, 2022, FTR 1200 Rally 2020, 2022, FTR 1200 S 2019-2020; Ducati no, Moto Guzzi no",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.partsgiant.com/p419502-s-and-s-grand-national-2-into-1-exhaust-system",
+      "read_1": "Grand National 2-into-1; Indian only: Scout 2015-2023, Scout Bobber 2018-2023, Scout Bobber Icon 2022-2023, Scout Sixty 2016-2023, Scout Sixty Bobber 2020-2023, Scout Twenty Bobber 2020-2023; no Ducati or Moto Guzzi",
+      "read_2": "419502; Indian only, the same six Scout models and years; Ducati no, Moto Guzzi no",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ]
+   },
+   {
+    "part_number": "VH-HO-2IN1",
+    "fits": "Vance & Hines Hi-Output 2-into-1: Harley-Davidson and Indian V-twin cruisers and tourers from 800 cc",
+    "rule_adds": {
+     "manufacturers": [
+      "Harley-Davidson",
+      "Indian"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Scout (2015-2024)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "VRSCA V-Rod (2002-2006)",
+     "Chief Dark Horse (2022-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Nightster (2022-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Scout Bobber (2025-2026)",
+     "V100 Mandello S (2022-2026)",
+     "Sport Chief (2023-2026)",
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)",
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)",
+     "Challenger (2020-2026)",
+     "101 Scout (2025-2026)",
+     "Chief Bobber Dark Horse (2022-2026)",
+     "Diavel 1260 S (2019-2022)"
+    ],
+    "catalog_bikes_after": [
+     "Scout (2015-2024)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "VRSCA V-Rod (2002-2006)",
+     "Chief Dark Horse (2022-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Nightster (2022-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Scout Bobber (2025-2026)",
+     "Sport Chief (2023-2026)",
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)",
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)",
+     "Challenger (2020-2026)",
+     "101 Scout (2025-2026)",
+     "Chief Bobber Dark Horse (2022-2026)"
+    ],
+    "dropped": [
+     "V100 Mandello S (2022-2026)",
+     "Diavel 1260 S (2019-2022)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.revzilla.com/motorcycle/vance-hines-stainless-hi-output-2-into-1-exhaust-for-harley",
+      "read_1": "title 'Vance & Hines Stainless Hi-Output 2-into-1 Exhaust For Harley'; fitment behind a vehicle selector; tag manufacturer-harley-davidson; no other make in the text",
+      "read_2": "title '... For Harley'; 'Price depends on fitment. Select your vehicle'; no make other than Harley-Davidson in the text",
+      "read_2_by": "fresh agent that found the page by its own search"
+     }
+    ]
+   },
+   {
+    "part_number": "SCP-R1-FULL",
+    "fits": "SC-Project YZF-R1 system: YZF-R1 only (the FZ1 Fazer has its own)",
+    "rule_adds": {
+     "models": [
+      "YZF-R1 4C8",
+      "YZF-R1 (2002-2003)",
+      "YZF-R1 (2004-2006)",
+      "YZF-R1 (2007-2008)",
+      "YZF-R1 (2009-2014)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "YZF-R1 4C8",
+     "YZF-R1 (2002-2003)",
+     "YZF-R1 (2004-2006)",
+     "YZF-R1 (2007-2008)",
+     "YZF-R1 (2009-2014)",
+     "FZ1 Fazer (2006-2015)"
+    ],
+    "catalog_bikes_after": [
+     "YZF-R1 4C8",
+     "YZF-R1 (2002-2003)",
+     "YZF-R1 (2004-2006)",
+     "YZF-R1 (2007-2008)",
+     "YZF-R1 (2009-2014)"
+    ],
+    "dropped": [
+     "FZ1 Fazer (2006-2015)"
+    ],
+    "sources": [
+     {
+      "url": "https://dealer.sc-project.com/en/brands/yamaha/yzf-r1-2015-2016-r1m",
+      "read_1": "category 'YZF R1 (2015 - 2016) - R1M'; silencers with de-cat link pipe Y11A-DET90C, DET93C, DET90T, DET36CR, DET36TR, DET70C, DET70T; FZ1 not listed",
+      "read_2": "YZF-R1 and R1M 2015-2016; Y11A-DET90C, -DET93C, -DET90T, -DET36CR, -DET36TR, -DET70C, -DET70T; FZ1 only as a navigation link 'FZ1 - FAZER (2006 - 2016)'",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://dealer.sc-project.com/en/brands/yamaha/fz1-fazer-2006-2016",
+      "read_1": "FZ1 Fazer (2006-2016) has its own category (Y03A-21A, Y03A-01C); no part shared with the R1",
+      "read_2": "'FZ1 - FAZER (2006 - 2016)': Y03A-01C Oval carbon, Y03A-01T Oval titanium, Y03A-21A Conic stainless",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ]
+   },
+   {
+    "part_number": "REM-R1250GS-SLP",
+    "fits": "Remus R 1250 GS slip-on: R 1200 GS / R 1250 GS / Adventure",
+    "rule_adds": {
+     "models": [
+      "R 1250 GS (2019-2025)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "R 1250 GS (2019-2025)",
+     "R 1250 RT (2021-2024)"
+    ],
+    "catalog_bikes_after": [
+     "R 1250 GS (2019-2025)"
+    ],
+    "dropped": [
+     "R 1250 RT (2021-2024)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.revzilla.com/motorcycle/remus-hexacone-slip-on-exhaust-bmw-r1200gs-r1250gs-adventure-2013-2022",
+      "read_1": "'BMW R1200GS / R1250GS / Adventure', title 2013-2024 (url 2013-2022); R 1250 RT not listed",
+      "read_2": "title 'Remus Hexacone Slip-On Exhaust BMW R1200GS / R1250GS / Adventure 2013-2024'; MFR 4882-088013; whole page read; R 1250 RT not listed",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.happy-trail.com/remus-2019-bmw-r-1250-rt-black-hawk-stainless-steel-race-slip-on-64583-088119.html",
+      "read_1": "Remus Black Hawk slip-on for the 2019 BMW R 1250 RT, part 64583 088119",
+      "read_2": "2019 BMW R 1250 RT Black Hawk race slip-on, part 64583 088119",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ]
+   },
+   {
+    "part_number": "DNA-M1KRR-AF",
+    "fits": "DNA P-BM10S20-0R: S 1000 RR 2019 on, M 1000 RR 2021-2024, M 1000 XR 2024 on (also S 1000 R, M 1000 R, S 1000 XR)",
+    "rule_adds": {
+     "models": [
+      "S 1000 RR (2019-2024)",
+      "M1000RR (2021-2024)",
+      "M 1000 XR (2024-2026)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "S 1000 RR (2015-2018)",
+     "S 1000 RR (2019-2024)",
+     "M1000RR (2021-2024)",
+     "M 1000 RR (2025)",
+     "HP4 Race (2017-2018)",
+     "M 1000 XR (2024-2026)"
+    ],
+    "catalog_bikes_after": [
+     "S 1000 RR (2019-2024)",
+     "M1000RR (2021-2024)",
+     "M 1000 XR (2024-2026)"
+    ],
+    "dropped": [
+     "S 1000 RR (2015-2018)",
+     "M 1000 RR (2025)",
+     "HP4 Race (2017-2018)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.cyclegear.com/parts/dna-air-filter-bmw-s1000rr-s1000r-m1000rr-m1000xr-s1000xr-2019-2025",
+      "read_1": "DNAP-BM10S20-0R fits M1000RR 2021-2024, M1000XR 2024-2026, S1000R 2021-2026, S1000RR 2019-2026, S1000XR 2020-2026",
+      "read_2": "DNAP-BM10S20-0R fits M1000RR 2021, 2022, 2023, 2024; M1000XR 2024-2026; S1000R 2021-2026; S1000RR 2019-2026; S1000XR 2020-2026; S1000RR 2009-2018, HP4 2013-2014, HP4 Race 2018 and M1000RR 2025-2026 are listed under other DNA parts",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://bt-moto.com/product/19-26-bmw-s1000rrrxr-dna-high-flow-air-filter",
+      "read_1": "20-27 S1000RR; 21-24 M1000RR; 21-27 S1000R; 20-27 S1000XR; 24-27 M1000XR; 23-27 M1000R; the 2026 M1000RR takes a different filter",
+      "read_2": "same list; 2026 M1000RR a different filter; S 1000 RR 2015-2018, HP4 / HP4 Race and the 2025 M 1000 RR not listed",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ]
+   },
+   {
+    "part_number": "AR-S1KRR-PR",
+    "fits": "Arrow S 1000 RR Pro-Race full system (71204CP: S 1000 RR 2019-2024)",
+    "rule_adds": {
+     "models": [
+      "S 1000 RR (2015-2018)",
+      "S 1000 RR (2019-2024)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "S 1000 RR (2015-2018)",
+     "S 1000 RR (2019-2024)",
+     "M1000RR (2021-2024)",
+     "M 1000 RR (2025)",
+     "HP4 Race (2017-2018)",
+     "M 1000 XR (2024-2026)"
+    ],
+    "catalog_bikes_after": [
+     "S 1000 RR (2015-2018)",
+     "S 1000 RR (2019-2024)"
+    ],
+    "dropped": [
+     "M1000RR (2021-2024)",
+     "M 1000 RR (2025)",
+     "HP4 Race (2017-2018)",
+     "M 1000 XR (2024-2026)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.hurtlegear.com.au/71204CP",
+      "read_1": "Arrow 71204CP Competition Low with Pro Race; 'Fits On: BMW S 1000 RR (2019)', title 2019 > 2024; M 1000 RR, HP4 Race, M 1000 XR not listed",
+      "read_2": "71204CP; 'Fits On: BMW S 1000 RR (2019)', title 2019 > 2024; whole page read, no other compatibility table; M 1000 RR, HP4 Race, M 1000 XR not listed",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ]
+   },
+   {
+    "part_number": "BMC-NS200-AF",
+    "fits": "BMC FM828/20: Pulsar 200 NS / AS, 2012-2019",
+    "rule_adds": {
+     "models": [
+      "Pulsar NS200 (2012-2016)",
+      "Pulsar NS 200 (2017-2024)",
+      "Pulsar NS200 BS6 (2020-2026)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Pulsar NS 200 (2017-2024)",
+     "Pulsar RS 200 (2015-2024)",
+     "Pulsar 200 (2007-2012)",
+     "Pulsar NS200 (2012-2016)",
+     "Pulsar NS200 BS6 (2020-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Pulsar NS 200 (2017-2024)",
+     "Pulsar NS200 (2012-2016)",
+     "Pulsar NS200 BS6 (2020-2026)"
+    ],
+    "dropped": [
+     "Pulsar RS 200 (2015-2024)",
+     "Pulsar 200 (2007-2012)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.bmcairfilters.com/en/products/engine-filter/bike/panel/fm828-20",
+      "read_1": "FM828/20; Bajaj Pulsar 200 / NS / AS (carb.); 2012 to 2019",
+      "read_2": "FM828/20 (OEM Bajaj JL581009); BAJAJ PULSAR 200 / NS / AS (carb.), 2012 > 2019; RS 200, NS200 BS6 and the 2007-2012 Pulsar 200 not listed",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://underthehood.co.in/products/bmc-air-filter-fm828-20-bajaj-pulsar-ns200-bs3-bs4-as200-jl581009",
+      "read_1": "FM828/20: Pulsar NS 200 BS3 2012-2016, NS 200 BS4 2017-2019, AS 200 2015 on; NS200 BS6 not confirmed",
+      "read_2": "same list; 'Not confirmed by BMC' for NS200 BS6 and later; RS 200 and the 2007-2012 Pulsar 200 not mentioned",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ]
+   },
+   {
+    "part_number": "KH-EX-NS200-FULL",
+    "fits": "Pulsar NS 200 full system: Pulsar NS 200 and RS 200",
+    "rule_adds": {
+     "models": [
+      "Pulsar NS200 (2012-2016)",
+      "Pulsar NS 200 (2017-2024)",
+      "Pulsar NS200 BS6 (2020-2026)",
+      "Pulsar RS 200 (2015-2024)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Pulsar NS 200 (2017-2024)",
+     "Pulsar RS 200 (2015-2024)",
+     "Pulsar 200 (2007-2012)",
+     "Pulsar NS200 (2012-2016)",
+     "Pulsar NS200 BS6 (2020-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Pulsar NS 200 (2017-2024)",
+     "Pulsar RS 200 (2015-2024)",
+     "Pulsar NS200 (2012-2016)",
+     "Pulsar NS200 BS6 (2020-2026)"
+    ],
+    "dropped": [
+     "Pulsar 200 (2007-2012)"
+    ],
+    "sources": [
+     {
+      "url": "https://lrlmotors.com/products/rogue-for-pulsar-200-ns-rs",
+      "read_1": "Rogue full system: Bajaj Pulsar NS 200 and RS 200, no years",
+      "read_2": "PR-00104; 'Bajaj Pulsar NS / RS 200'; no table, no years; the 2007-2012 Pulsar 200 DTS-i not listed",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ]
+   },
+   {
+    "part_number": "GPR-EVO4-HIM",
+    "fits": "GPR Himalayan slip-on: Himalayan 411 / 450 (Scram 411 has its own)",
+    "rule_adds": {
+     "models": [
+      "Himalayan 411 (2016-2023)",
+      "Himalayan 450 (2024)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Himalayan 450 (2024)",
+     "Himalayan 411 (2016-2023)",
+     "Scram 411 (2022-2026)",
+     "Scram 450 (2024-2026)",
+     "Scram 440 (2025-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Himalayan 450 (2024)",
+     "Himalayan 411 (2016-2023)"
+    ],
+    "dropped": [
+     "Scram 411 (2022-2026)",
+     "Scram 450 (2024-2026)",
+     "Scram 440 (2025-2026)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.brixiamoto.com/en/gpr-motorcycle-exhaust-silencer-e5-roy-9-cat-albe5-1598474.html",
+      "read_1": "GPR Albus Evo4 E5.ROY.9.CAT.ALBE5; compatibility 'ROYAL ENFIELD HIMALAYAN ABS 400 2021-2024' (title Himalayan 410 2021-2024); no Scram",
+      "read_2": "ref. 1598474, E5.ROY.9.CAT.ALBE5; title Himalayan 410 2021-2024, table 'HIMALAYAN ABS 400 2021-2024'; no Scram 411, 440 or 450",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ]
+   }
+  ],
+  "leads": {
+   "HPC-M1KRR-SLP, RBE-M1KRR-EASY, TRG-M1KRR-QS, RAD-M1KRR-REG, GLF-M1KRR-280": "named for the M 1000 RR, also fit the 2015-18 S 1000 RR, HP4 Race and M 1000 XR; no maker list found (Rapid Bike lists its EVO2, not the Easy, for the M 1000 RR 2020-24 and S 1000 RR 2019 on; the DNA list shows the 2019 S 1000 RR shares the M 1000 RR's intake)",
+   "TTS-SC-S1000RR": "TTS supercharger kit: no maker page for an S 1000 RR kit found",
+   "VT-STAGE1-GSXR": "Velocity Stage 1 Hayabusa turbo: the one page found prints no years and does not name the B-King",
+   "BMC-RFD180-GSXR": "BMC Hayabusa filter (Cyclegear P177962, Hayabusa GSX1300R 2008-2021): the B-King was not on the part of the list read; a B-King filter FM530/04 is named only in a url",
+   "AKR-RE650-SLP": "no Akrapovic Interceptor 650 page found (Leo Vince lists its RE 650 slip-on for the Continental GT 650 and Interceptor 650 2019-2026)",
+   "KAN-RE650-RF": "K&N RO-6518 is tied to the Interceptor 650 and Continental GT 650; its application list was empty, so the other RE 650s are not stated",
+   "PCV-RE650": "Dynojet 27-003 is sold for 'Royal Enfield 650 Twins' with no model list",
+   "VH-HO-2IN1 Indian": "Vance & Hines titles name Harley only; Indian kept because the row's rule text names it and no list was readable"
+  }
+ },
+ "v_twin_full_systems": {
+  "_about": "Section 20 of reports/mod_audit_2026_12.md: full systems on V-twins, V4s and boxers. read_1 by a research reader that searched for the pages, read_2 by a fresh reader given only the urls. Applied by motoquant/database/seed_catalogs/full_systems.py (DUCATI_FULL_SYSTEMS, SAME_BIKE_FULL_SYSTEMS); guard tests/test_full_systems.py.",
+  "search": "Akrapovic complete (Racing / Evolution Line) systems with a stock-against-system table were looked for on V-twins, V4s and boxers: KTM 1290 / 1390, Suzuki SV650 and V-Strom 650, Ducati, Aprilia Tuono / RSV4, BMW R nineT / R 1250 GS / R 18, Harley-Davidson, Indian, Moto Guzzi, Yamaha XV950, Kawasaki Vulcan, Honda Shadow. Found: the V-Strom 650 (no remap text) and the RSV4 / Tuono V4 2021 (S-A10E9-RC, mandatory remap; already a litre-superbike table, section 17). The others sell slip-ons or headers only, or print no table.",
+  "v_strom_650": {
+   "code": "S-S6R9-WT",
+   "bike": "Suzuki V-Strom 650 / XT (2017 on)",
+   "stock_kw": 49.6,
+   "system_kw": 53.0,
+   "ratio": 1.069,
+   "remap": null,
+   "rows": [
+    "SCP-CRM-VS650-FS"
+   ],
+   "sources": [
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-s6r9-wt-suzuki-v-strom-650-2024-exhaust-system-racing-line-titanium",
+     "read_1": "S-S6R9-WT, Suzuki DL650 V-Strom (2024 - ); stock 49.6 kW @ 8900, Akrapovic 53 kW @ 9050, max gain +3.5 kW @ 6050; torque 59.7 Nm @ 6450 -> 61 @ 6550; no remap text",
+     "read_2": "stock 49.6 kW / 67.5 HP(m) @ 8900, Akrapovic 53 kW / 72.1 HP(m) @ 9050, max gain +3.5 kW @ 6050; 59.7 -> 61 Nm; weight 7.8 -> 3.6 kg (-4.2 kg, -53.8 %); no ECU text",
+     "read_2_by": "fresh agent given only the urls"
+    },
+    {
+     "url": "https://www.accessoryinternational.com/product/akrapovic-s-s6r9-wt-racing-line-full-exhaust.html",
+     "read_1": "S-S6R9-WT, V-Strom 650 / XT 2017 to current; 49.6 kW / 66.6 HP(i) @ 8900 -> 53 kW / 71.1 HP(i) @ 9050; no remap text",
+     "read_2": "same peaks (49.6 -> 53 kW, 66.6 -> 71.1 HP(i)); saving 4.2 kg; no ECU text; not CARB compliant",
+     "read_2_by": "fresh agent given only the urls"
+    }
+   ]
+  },
+  "ducati": {
+   "rule": "Ducati complete systems: the gain at maximum power that Ducati Performance (systems made by Akrapovic or Termignoni) or Termignoni prints, with the map that comes with the kit. A figure in hp or cv is taken against the catalog bike's claimed peak. Median over bikes (generations of one engine count once).",
+   "median_by_bike": 1.046,
+   "sensitivity": {
+    "leave_one_bike_out": [
+     1.045,
+     1.048
+    ],
+    "with_termignoni_panigale_v4_about_6_5_pct": 1.048,
+    "without_streetfighter_v4_2023_hp_figure": 1.05,
+    "percent_figures_only": 1.055
+   },
+   "rows": [
+    "TERM-TI-FS"
+   ],
+   "used": [
+    {
+     "code": "96481653AA",
+     "bike": "Ducati Streetfighter V4",
+     "years": "2020-2022",
+     "maker": "Akrapovic for Ducati Performance",
+     "url": "https://www.wrs.it/en/full-exhaust/290648-akrapovic-racing-complete-exhaust-ducati-streetfighter-v4s-2020-ducati-official.html",
+     "printed": "Max Power: +6% cv",
+     "map": "possible to have the Ducati mapping specific for your motorcycle model",
+     "gain_pct": 6.0,
+     "read_1": "Max Power: +6% cv; Power at mid-range: +6% cv; Max Pair: +6% nm; Mid-range torque: +6% nm; 'We remind you that buying this exhaust is possible to have the Ducati mapping specific for your motorcycle model.'",
+     "read_2": "'Max Power: +6% cv', mid-range +6% cv, 'Max Pair: +6% nm', mid-range torque +6% nm, no rpm; 'We remind you that buying this exhaust is possible to have the Ducati mapping specific for your motorcycle model.'; 'Lightening: 5.5 Kg'",
+     "read_2_by": "fresh agent given only the urls"
+    },
+    {
+     "code": "96482251AA",
+     "bike": "Ducati Streetfighter V4",
+     "years": "2023-2024",
+     "maker": "Akrapovic for Ducati Performance",
+     "url": "https://www.wrs.it/en/complete-exhaust-system/373733-akrapovic-complete-exhaust-ducati-performance-ducati-streetfighter-v4-s-sp2-2023.html",
+     "printed": "Max. power: +6.0 hp",
+     "map": "the supplied engine mapping",
+     "gain_hp": 6.0,
+     "catalog_hp": 208.0,
+     "read_1": "Max. power: +6.0 hp; Mid-range power: +6%; Max. torque: +6%; Mid-range torque: +6%; map: 'the supplied engine mapping, which adjusts all DTC - DWC - DPL and DSC parameters'",
+     "read_2": "'Max. power: +6.0 hp' (unit hp, not %); 'Mid-range power: +6%', 'Max. torque: +6%', 'Mid-range torque: +6%'; 'the supplied engine mapping, which adjusts all DTC - DWC - DPL and DSC parameters'; 'Weight reduction: 5.5 kg'",
+     "read_2_by": "fresh agent given only the urls"
+    },
+    {
+     "code": "96481722AA",
+     "bike": "Ducati Panigale V2 (955 cc)",
+     "years": "2020-2024",
+     "maker": "Akrapovic for Ducati Performance",
+     "url": "https://www.wrs.it/en/complete-exhaust-system/327559-akrapovic-titanium-complete-exhaust-ducati-performance-ducati-panigale-v2-2020.html",
+     "printed": "Max Power: +3.0 cv",
+     "map": "There is a dedicated racing mapping",
+     "gain_hp": 3.0,
+     "catalog_hp": 155.0,
+     "read_1": "Max Power: +3.0 cv; no torque line; 'There is a dedicated racing mapping to significantly increase the performance of the bike.'",
+     "read_2": "'Max Power: +3.0 cv', no rpm, no torque; 'There is a dedicated racing mapping to significantly increase the performance of the bike.'; 'Lightening: 470 Kg' (misprint)",
+     "read_2_by": "fresh agent given only the urls"
+    },
+    {
+     "code": "96482461BA",
+     "bike": "Ducati Panigale V2 (890 cc)",
+     "years": "2025 on",
+     "maker": "Ducati Performance",
+     "url": "https://ducatiomaha.com/products/96482461aa-complete-exhaust-assembly",
+     "printed": "MAX. POWER [HP] : +5.5",
+     "map": "MAPPING INSTALL MUST BE PERFORMED AT AN AUTHORIZED DUCATI DEALER",
+     "gain_hp": 5.5,
+     "catalog_hp": 120.0,
+     "read_1": "Panigale V2 2025-27, V2 S, Streetfighter V2 2025-27; MAX. POWER [HP] : +5.5; MAX. TORQUE [FT-LBS] : +3.0; 'MAPPING INSTALL MUST BE PERFORMED AT AN AUTHORIZED DUCATI DEALER'",
+     "read_2": "part 96482461BA; Panigale V2 2025-2027, V2 S, Streetfighter V2 / V2 S 2025-2027; 'MAX. POWER [HP] : +5.5', 'MAX. TORQUE [FT-LBS] : +3.0'; 'MAPPING INSTALL MUST BE PERFORMED AT AN AUTHORIZED DUCATI DEALER'; weight reduction 9.9 lb",
+     "read_2_by": "fresh agent given only the urls"
+    },
+    {
+     "code": "96481862AA",
+     "bike": "Ducati Diavel 1260",
+     "years": "2020-2022",
+     "maker": "Termignoni for Ducati Performance",
+     "url": "https://www.wrs.it/en/full-exhaust/297124-ducati-official-complete-exhaust-termigoni-ducati-diavel-1260-s-2019-2020.html",
+     "printed": "Max Power: +10% cv",
+     "map": "UPMAP KEY INCLUDED",
+     "gain_pct": 10.0,
+     "read_1": "Max Power: +10% cv; Power at mid-range: +6% cv; Max Pair: +10% nm; Mid-range torque: +6% nm; 'NOTE: UPMAP KEY INCLUDED'",
+     "read_2": "'Max Power: +10% cv', mid-range +6% cv, 'Max Pair: +10% nm', mid-range torque +6% nm; 'NOTE: UPMAP KEY INCLUDED'; 'Lightening: 6 Kg'",
+     "read_2_by": "fresh agent given only the urls"
+    },
+    {
+     "code": "96480961A",
+     "bike": "Ducati Hypermotard 939",
+     "years": "2016-2018",
+     "maker": "Ducati Performance",
+     "url": "https://www.ducatiomaha.com/products/96480961a",
+     "printed": "power and torque increased by 5%",
+     "map": "the included up-map key",
+     "gain_pct": 5.0,
+     "read_1": "Hypermotard 939 / SP 2016-2018; 'power and torque increased by 5%'; 'the included up-map key, which allows enabling the upload of a dedicated mapping'",
+     "read_2": "Hypermotard 939 / 939 SP 2016-2018, Hyperstrada 939 2016; 'its power and torque increased by 5%'; 'the included up-map key, which allows enabling the upload of a dedicated mapping'",
+     "read_2_by": "fresh agent given only the urls"
+    },
+    {
+     "code": "D23409400IGC",
+     "bike": "Ducati Multistrada V4",
+     "years": "2021 on",
+     "maker": "Termignoni",
+     "url": "https://www.motostorm.it/en/accessories/exhaust/termignoni-inox-titanium-grey-racing-kit-multistrada-v4.html",
+     "printed": "Pmax 9.8Hp@10750rpm (delta vs OEM)",
+     "map": "Supplied with UpMap T800+ kit and dedicated map.",
+     "gain_hp": 9.8,
+     "catalog_hp": 170.0,
+     "read_1": "Multistrada V4 2021 on; delta vs OEM: MAX Gain 12Hp@8400rpm, Pmax 9.8Hp@10750rpm, Max Gain 9Nm@8400rpm, Cmax 6.1Nm@9000rpm; 'Supplied with UpMap T800+ kit and dedicated map.'",
+     "read_2": "Multistrada V4 MY 2021-2025 and variants; 'Pmax 9.8Hp@10750rpm' (gain at peak power), 'MAX Gain 12Hp@8400rpm' (largest gain), 'Cmax 6.1Nm@9000rpm', 'Max Gain 9Nm@8400rpm'; 'Supplied with UpMap T800+ kit and dedicated map.'; weight -5 kg",
+     "read_2_by": "fresh agent given only the urls"
+    },
+    {
+     "code": "96480761B",
+     "bike": "Ducati Panigale 1299",
+     "see": "maker_dyno.py AK-PANIGALE-FS ('Max. power +3 %', up-map key included); two reads under 'sourced'"
+    }
+   ],
+   "not_used": [
+    {
+     "label": "Termignoni D18209401ITX, Panigale V4 2018-2024",
+     "url": "https://www.motostorm.it/en/accessories/exhaust/termignoni-full-system-exhaust-racing-ducati-panigale-v4.html",
+     "quote": "the power increase recorded is in the region of 6.5 %",
+     "reason": "does not say where on the curve; both reads"
+    },
+    {
+     "label": "Termignoni D21109440ITC, Multistrada V4 2020-2024",
+     "url": "https://www.wrs.it/en/complete-exhaust-system/382280-termignoni-titanium-steel-silencer-kit-upmap-ducati-multistrada-v4-s-2021-2023.html",
+     "quote": "an increase of 14 horsepower",
+     "reason": "does not say where on the curve; both reads"
+    },
+    {
+     "label": "Termignoni Force D17009400ITC, Panigale 1199 / 1299",
+     "url": "https://www.wrs.it/en/complete-exhaust-system/108065-scarico-completo-termignoni-force-ducati-panigale-1199-1299-2012-18.html",
+     "quote": "+ 4.6 HP at 10,000 rpm ... maximum gain found is +13.4 hp at 5,400 rpm and 7,000 rpm",
+     "reason": "gain at a stated rpm, not at maximum power; no map (up-map key sold separately); both reads"
+    },
+    {
+     "label": "Termignoni D23109400ITC, Panigale V4 2025",
+     "url": "https://www.wrs.it/en/complete-exhaust-system/467988-termignoni-stainless-steel-complete-exhaust-system-ducati-panigale-v4-s-2025.html",
+     "quote": "Max Gain 27.7 hp @ 13,750 rpm",
+     "reason": "largest gain anywhere on the curve, not at maximum power; one read"
+    },
+    {
+     "label": "Hypermotard 950 (96481601A), Scrambler 2023 (96482181AA), Streetfighter V4 WSBK (D20509400TNT), Panigale V4 Marquez replica (ACC012662)",
+     "reason": "no figure printed"
+    }
+   ]
+  },
+  "unchanged": "Cruiser V-twin systems (S&S, Vance & Hines, Rinehart), the KTM 1290 Super Adventure, Moto Guzzi V85 TT, BMW R 1200 GS boxer and Yamaha VMAX systems keep their unsourced values: no table on those engines."
  }
 }

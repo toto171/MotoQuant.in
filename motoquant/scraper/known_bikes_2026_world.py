@@ -535,16 +535,20 @@ HONDA_CBR600RR_2024 = spec_from_dict(
 # Satria F150 Fi). THE entry-level drag bike of the Philippine scene ("king
 # of underbones"); carb version sold 2004-2018, Fi from 2017. 428 chain
 # pitch per the SE-Asia underbone pattern (ref Honda RS150R / Yamaha Y15ZR
-# entries). 6-speed; internal cassette ratios not published in the owner-
-# facing spec sheet — OMITTED (Tier-2 defaults); sprockets ARE verified.
+# entries). 6-speed. Gearing from Suzuki PH's Raider R150 Fi owner's
+# manual (FU150MF), also in sourced_gearing.py: primary 3.285 (69/21),
+# 2.923 / 1.933 / 1.476 / 1.217 / 1.045 / 0.925, final 2.714 (38/14). The
+# 43T rear sprocket this entry carried until December 2026 is the
+# carburetted Raider R150's (FU150CD3/DX3 owner's manual: final 43/14,
+# primary 3.500), a different gearbox.
 # Sources:
 #   - Suzuki Philippines official spec sheet (mc.suzuki.com.ph
 #     RAIDER-150-FI.pdf): 147.3 cc DOHC 4 v single, 62.0 x 48.8 mm, 11.5:1,
 #     13.6 kW (18.2 hp) @ 10,000 rpm / 13.8 Nm @ 8,500 rpm, 6-speed,
 #     curb 109 kg, wheelbase 1,280 mm, 70/90-17 F / 80/90-17 R, 4 L tank,
 #     seat 765 mm
-#   - Webike Japan Raider R150 parts/spec page + Suzuki PH parts catalog
-#     (FU150SC): OEM sprockets F14/R43, 428 chain
+#   - Suzuki PH Raider R150 Fi owner's manual (FU150MF, SPECIFICATIONS):
+#     gearing above, drive chain RK 428KLO, curb mass 109 kg
 #   - ZigWheels PH spec table corroborates output/mass
 SUZUKI_RAIDER_R150_FI_2017 = spec_from_dict(
     {
@@ -568,17 +572,13 @@ SUZUKI_RAIDER_R150_FI_2017 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        # Internal cassette unpublished by the manufacturer — this is the
-        # MotoQuant Tier-2 category cassette the importer selects, made
-        # EXPLICIT per the test_all_known_bikes_have_gear_ratios contract
-        # (every spec ships a cassette; behaviour identical to the
-        # implicit fallback, and replaceable when a service manual surfaces).
-        "gear_ratios": [2.75, 2.0, 1.667, 1.444, 1.304, 1.208],
-        "primary_ratio": 1.9,
-        # gear_ratios OMITTED — Suzuki PH publishes no cassette table for the
-        # Fi (Tier-2 defaults apply); sprockets are OEM-verified:
+        # Suzuki PH Raider R150 Fi owner's manual (tooth counts printed).
+        # Until December 2026 this carried a 600-class supersport cassette
+        # (2.75 ... 1.208) with a 1.9 primary.
+        "gear_ratios": [2.9231, 1.9333, 1.4762, 1.2174, 1.0455, 0.9259],
+        "primary_ratio": 3.2857,  # 69/21
         "front_sprocket": 14,
-        "rear_sprocket": 43,  # F14/R43 — Suzuki PH parts catalog
+        "rear_sprocket": 38,  # final 2.714 (38/14), owner's manual
         "chain_pitch": "428",  # SE-Asia underbone standard
         # The kerb weight below is the sourced figure; the 105 kg dry
         # figure this entry derived from it is dropped so the importer builds

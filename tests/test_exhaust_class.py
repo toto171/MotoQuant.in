@@ -308,12 +308,15 @@ class TestShippedRows:
         by_layout = [
             r
             for r in fulls
-            if "full-system dyno tables"
+            if "full-system dyno table"
             in json.loads(r["specifications"]).get("power_source", "")
         ]
-        # 18: the litre-superbike systems hold the 'exhaust+ecu' slot and
-        # are pinned in tests/test_full_systems.py (report section 17)
-        assert len(fixed) >= 15 and len(by_layout) == 18
+        # 18: the litre-superbike and Ducati systems hold the 'exhaust+ecu'
+        # slot and are pinned in tests/test_full_systems.py (report sections
+        # 17 and 20); the R1 system joined the litre class once its FZ1 Fazer
+        # fit went (section 19); the V-Strom 650 system carries its own
+        # bike's table (section 20)
+        assert len(fixed) >= 14 and len(by_layout) == 18
         assert len(fixed) + len(by_layout) == len(fulls)
 
 

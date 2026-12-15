@@ -90,3 +90,21 @@ def test_the_same_machine_under_another_name_is_not_bound_twice():
     so only the Y15ZR carries the MX King tests."""
     assert _tests("Exciter 150 (Vietnam)") == []
     assert _tests("Y15ZR V2 (Malaysia)") == []
+
+
+def test_the_raider_runs_on_its_own_gearbox():
+    """The Satria F150 FI row scores the Raider R150 Fi, which until
+    December 2026 ran on a 600-class supersport cassette with a 1.9 primary
+    (1.07 s slow by 100 m). Suzuki PH's Raider R150 Fi owner's manual prints
+    its gearing; the carburetted Raider's 43/14 final drive is a different
+    gearbox (reports/gearing_sourcing_2026_12.md, batch 19)."""
+    from motoquant.scraper.importer import spec_to_bike_config
+
+    spec = next(
+        s for s in ALL_KNOWN_BIKES if s.model_name == "Raider R150 Fi (2017-2026)"
+    )
+    d = spec_to_bike_config(spec).drivetrain
+    assert d.primary_ratio == pytest.approx(69 / 21, abs=1e-4)
+    teeth = [(38, 13), (29, 15), (31, 21), (28, 23), (23, 22), (25, 27)]
+    assert d.gear_ratios == pytest.approx([a / b for a, b in teeth], abs=1e-4)
+    assert (d.front_sprocket, d.rear_sprocket) == (14, 38)
