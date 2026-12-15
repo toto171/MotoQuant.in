@@ -3901,6 +3901,22 @@ BENCHMARKS.extend(
             111.5,
             "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2016)",
         ),
+        # Otomotif, "G 310 GS, 390 Adventure dan Himalayan Performa Diadu,
+        # Siapa Tercepat?" (1 November 2020), Racelogic: "0-402 m: 16,3
+        # detik (@125,7 km/jam)", Racelogic top speed 145.7 km/h. The table
+        # is headed "Data Tes BMW G 310 R", but the article tests the G 310
+        # GS. Its 390 Adventure table prints "0-402 m: 11,7 detik" after
+        # "0-201 m: 9,3 detik (@123,8 km/jam)", which cannot be (201 m at
+        # 124-143 km/h takes about 5.4 s), so that bike is left out.
+        # URL: https://otomotifnet.gridoto.com/read/232408338/g-310-gs-390-adventure-dan-himalayan-performa-diadu-siapa-tercepat?page=all
+        (
+            "BMW",
+            "G310GS",
+            2020,
+            16.30,
+            125.7,
+            "Otomotif Racelogic instrumented 402m comparo vs 390 Adventure and Himalayan (Indonesia, 11/2020)",
+        ),
     ]
 )
 
@@ -4717,6 +4733,64 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         16.2,
         0.0,
         "Otomotif Racelogic instrumented 402m test, New CBR250R (Indonesia)",
+        "otomotif",
+    ),
+    # Otomotif test rides of bikes scored only against inSella (2026-12-15,
+    # each read twice, the second read blind). Otomotif times with a
+    # Racelogic box from first motion and prints the speed at 402 m where it
+    # gives one. None states venue, rider weight or weather; the fuel each
+    # names (RON 92 to 95) is not a sim input.
+    # Otomotif, "Hasil Test Ride Honda CMX500 Rebel ala OTOMOTIF" (12 May
+    # 2017), "Dites pakai Racelogic": "0-402 m: 14,8 detik (@142,7 km/j)".
+    # URL: https://otomotifnet.gridoto.com/read/231141037/hasil-test-ride-honda-cmx500-rebel-ala-otomotif-simak-ulasan-lengkapnya?page=3
+    (
+        "Honda",
+        "CMX500 Rebel",
+        2017,
+        14.80,
+        142.7,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2017)",
+        "otomotif",
+    ),
+    # Otomotif, "Test Ride Kawasaki Z800, Capai 100 Km/Jam Dalam 3,5 Detik"
+    # (28 August 2013), "Di tes pakai Racelogic": "0-201 m: 7,7 detik",
+    # "0-402 m: 11,8 detik", no speed at 402 m.
+    # URL: https://otomotifnet.gridoto.com/read/231043352/test-ride-kawasaki-z800-capai-100-kmjam-dalam-35-detik
+    (
+        "Kawasaki",
+        "Z800",
+        2013,
+        11.80,
+        0.0,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, 8/2013)",
+        "otomotif",
+    ),
+    # Otomotif, "Royal Enfield Interceptor Gas Dibetot, Catatan Akselerasi
+    # dan Konsumsi Bensin Segini" (14 December 2020), "hasil tes pakai
+    # Racelogic": "0-402 m : 14,7 detik (@144,7 km/jam)".
+    # URL: https://otomotifnet.gridoto.com/read/232470150/royal-enfield-interceptor-gas-dibetot-catatan-akselerasi-dan-konsumsi-bensin-segini?page=all
+    (
+        "Royal Enfield",
+        "Interceptor 650",
+        2020,
+        14.70,
+        144.7,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, 12/2020)",
+        "otomotif",
+    ),
+    # Otomotif, "Royal Enfield Himalayan Moge 411 cc Digas, Top Speed Mentok
+    # Segini" (23 October 2020, the ABS update), "pakai Racelogic":
+    # "0-402 m : 17,7 detik (@121 km/jam)"; the G 310 GS / 390 Adventure
+    # comparison of 1 November 2020 reprints the same table, so it is one
+    # session.
+    # URL: https://otomotifnet.gridoto.com/read/232395876/royal-enfield-himalayan-moge-411-cc-digas-top-speed-mentok-segini?page=all
+    (
+        "Royal Enfield",
+        "Himalayan 411",
+        2020,
+        17.70,
+        121.0,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, 10/2020)",
         "otomotif",
     ),
     # inSella 0-400 m tests of bikes already scored against another test
