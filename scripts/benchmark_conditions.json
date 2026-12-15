@@ -2312,6 +2312,678 @@
    "set": {
     "wheel_power_hp": 183.9
    }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2007,
+   "test_id": "sport rider 5/07",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 5/07",
+   "measured_bike": {
+    "printed": "GSX-R600 ('07)",
+    "issue": "5/07"
+   },
+   "set": {
+    "bike_wet_mass_kg": 197.8,
+    "wheel_power_hp": 103.0
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2009,
+   "test_id": "sport rider 6/09",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/09",
+   "measured_bike": {
+    "printed": "GSX-R600 ('09)",
+    "issue": "6/09"
+   },
+   "set": {
+    "bike_wet_mass_kg": 200.0,
+    "wheel_power_hp": 105.3
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2002,
+   "test_id": "sport rider 8/02",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/02",
+   "measured_bike": {
+    "printed": "GSX-R1000 ('02)",
+    "issue": "8/02"
+   },
+   "set": {
+    "bike_wet_mass_kg": 199.1,
+    "wheel_power_hp": 144.8
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2004,
+   "test_id": "sport rider 6/04",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/04",
+   "measured_bike": {
+    "printed": "GSX-R1000 ('04)",
+    "issue": "6/04"
+   },
+   "set": {
+    "bike_wet_mass_kg": 200.9,
+    "wheel_power_hp": 152.3
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2008,
+   "test_id": "sport rider 6/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/08",
+   "measured_bike": {
+    "printed": "GSX-R1000 ('08)",
+    "issue": "6/08"
+   },
+   "set": {
+    "bike_wet_mass_kg": 212.7,
+    "wheel_power_hp": 157.2
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R750 K5",
+   "year": 2006,
+   "test_id": "sport rider 12/06",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 12/06",
+   "measured_bike": {
+    "printed": "GSX-R750 ('06)",
+    "issue": "12/06"
+   },
+   "set": {
+    "bike_wet_mass_kg": 199.6,
+    "wheel_power_hp": 129.1
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "TL1000R",
+   "year": 1998,
+   "test_id": "sport rider 10/98",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 10/98",
+   "measured_bike": {
+    "printed": "TL1000R ('98)",
+    "issue": "10/98"
+   },
+   "set": {
+    "bike_wet_mass_kg": 229.1,
+    "wheel_power_hp": 118.6
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2007,
+   "test_id": "sport rider 3/07",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 3/07",
+   "measured_bike": {
+    "printed": "YZF-R1 ('07)",
+    "issue": "3/07"
+   },
+   "set": {
+    "bike_wet_mass_kg": 209.6,
+    "wheel_power_hp": 156.0
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2010,
+   "test_id": "sport rider 6/10",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/10",
+   "measured_bike": {
+    "printed": "YZF-R1 ('10)",
+    "issue": "6/10"
+   },
+   "set": {
+    "bike_wet_mass_kg": 216.4,
+    "wheel_power_hp": 146.6
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2012,
+   "test_id": "sport rider 9/12",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/12",
+   "measured_bike": {
+    "printed": "YZF-R1 ('12)",
+    "issue": "9/12"
+   },
+   "set": {
+    "bike_wet_mass_kg": 215.5,
+    "wheel_power_hp": 147.2
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2003,
+   "test_id": "sport rider 6/03",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/03",
+   "measured_bike": {
+    "printed": "YZF-R6 ('03)",
+    "issue": "6/03, 12/03"
+   },
+   "set": {
+    "bike_wet_mass_kg": 188.2,
+    "wheel_power_hp": 105.4
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2004,
+   "test_id": "sport rider 8/04",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/04",
+   "measured_bike": {
+    "printed": "YZF-R6 ('04)",
+    "issue": "8/04"
+   },
+   "set": {
+    "bike_wet_mass_kg": 190.1,
+    "wheel_power_hp": 105.3
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6",
+   "year": 2006,
+   "test_id": "sport rider 7/06",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/06",
+   "measured_bike": {
+    "printed": "YZF-R6 ('06)",
+    "issue": "7/06"
+   },
+   "set": {
+    "bike_wet_mass_kg": 191.9,
+    "wheel_power_hp": 112.1
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S)",
+   "year": 2008,
+   "test_id": "sport rider 4/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 4/08",
+   "measured_bike": {
+    "printed": "YZF-R6 ('08)",
+    "issue": "4/08",
+    "note": "weight not used: 428 lb wet and 420 lb tank empty differ by 3.6 kg, less than a full tank"
+   },
+   "set": {
+    "wheel_power_hp": 108.3
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S)",
+   "year": 2008,
+   "test_id": "sport rider 7/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/08",
+   "measured_bike": {
+    "printed": "YZF-R6 ('08)",
+    "issue": "7/08"
+   },
+   "set": {
+    "bike_wet_mass_kg": 193.7,
+    "wheel_power_hp": 108.5
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S)",
+   "year": 2010,
+   "test_id": "sport rider 8/10",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/10",
+   "measured_bike": {
+    "printed": "YZF-R6 ('10)",
+    "issue": "8/10"
+   },
+   "set": {
+    "bike_wet_mass_kg": 197.3,
+    "wheel_power_hp": 102.8
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S)",
+   "year": 2013,
+   "test_id": "sport rider 8/13",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/13",
+   "measured_bike": {
+    "printed": "YZF-R6 ('13)",
+    "issue": "8/13"
+   },
+   "set": {
+    "bike_wet_mass_kg": 193.2,
+    "wheel_power_hp": 101.7
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ1 Fazer",
+   "year": 2011,
+   "test_id": "sport rider 8/11",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/11",
+   "measured_bike": {
+    "printed": "FZ1 ('11)",
+    "issue": "8/11"
+   },
+   "set": {
+    "bike_wet_mass_kg": 220.9,
+    "wheel_power_hp": 128.3
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2005,
+   "test_id": "sport rider 5/05",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 5/05",
+   "measured_bike": {
+    "printed": "CBR1000RR ('05)",
+    "issue": "5/05"
+   },
+   "set": {
+    "bike_wet_mass_kg": 211.4,
+    "wheel_power_hp": 154.1
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2007,
+   "test_id": "sport rider 7/07",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/07",
+   "measured_bike": {
+    "printed": "CBR1000RR ('07)",
+    "issue": "7/07"
+   },
+   "set": {
+    "bike_wet_mass_kg": 206.4,
+    "wheel_power_hp": 146.0
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1000RR",
+   "year": 2009,
+   "test_id": "sport rider 8/09",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/09",
+   "measured_bike": {
+    "printed": "CBR1000RR ('09)",
+    "issue": "8/09"
+   },
+   "set": {
+    "bike_wet_mass_kg": 201.4,
+    "wheel_power_hp": 151.7
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1000RR",
+   "year": 2010,
+   "test_id": "sport rider 6/10",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/10",
+   "measured_bike": {
+    "printed": "CBR1000RR ('10)",
+    "issue": "6/10"
+   },
+   "set": {
+    "bike_wet_mass_kg": 200.5,
+    "wheel_power_hp": 148.7
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1000RR",
+   "year": 2012,
+   "test_id": "sport rider 9/12",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/12",
+   "measured_bike": {
+    "printed": "CBR1000RR ('12)",
+    "issue": "9/12"
+   },
+   "set": {
+    "bike_wet_mass_kg": 201.8,
+    "wheel_power_hp": 147.6
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 600RR",
+   "year": 2008,
+   "test_id": "sport rider 7/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/08",
+   "measured_bike": {
+    "printed": "CBR600RR ('08)",
+    "issue": "7/08"
+   },
+   "set": {
+    "bike_wet_mass_kg": 187.3,
+    "wheel_power_hp": 102.0
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 600RR",
+   "year": 2009,
+   "test_id": "sport rider 6/09",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/09",
+   "measured_bike": {
+    "printed": "CBR600RR ('09)",
+    "issue": "6/09"
+   },
+   "set": {
+    "bike_wet_mass_kg": 186.9,
+    "wheel_power_hp": 100.5
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 600RR",
+   "year": 2011,
+   "test_id": "sport rider 8/11",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/11",
+   "measured_bike": {
+    "printed": "CBR600RR ('11)",
+    "issue": "8/11"
+   },
+   "set": {
+    "bike_wet_mass_kg": 186.9,
+    "wheel_power_hp": 100.7
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 600RR",
+   "year": 2013,
+   "test_id": "sport rider 8/13",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/13",
+   "measured_bike": {
+    "printed": "CBR600RR ('13)",
+    "issue": "8/13"
+   },
+   "set": {
+    "bike_wet_mass_kg": 189.1,
+    "wheel_power_hp": 97.7
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR954RR Fireblade",
+   "year": 2002,
+   "test_id": "sport rider 8/02",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/02",
+   "measured_bike": {
+    "printed": "CBR954RR ('02)",
+    "issue": "8/02"
+   },
+   "set": {
+    "bike_wet_mass_kg": 196.9,
+    "wheel_power_hp": 139.0
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VTR1000 SP2 (RC51)",
+   "year": 2005,
+   "test_id": "sport rider 7/05",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/05",
+   "measured_bike": {
+    "printed": "RC51 ('05)",
+    "issue": "7/05"
+   },
+   "set": {
+    "bike_wet_mass_kg": 219.1,
+    "wheel_power_hp": 120.9
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year": 2004,
+   "test_id": "sport rider 8/04",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/04",
+   "measured_bike": {
+    "printed": "ZX-6R ('04)",
+    "issue": "8/04"
+   },
+   "set": {
+    "bike_wet_mass_kg": 189.6,
+    "wheel_power_hp": 111.4
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year": 2010,
+   "test_id": "sport rider 10/10",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 10/10",
+   "measured_bike": {
+    "printed": "ZX-6R ('10)",
+    "issue": "8/10, 10/10"
+   },
+   "set": {
+    "bike_wet_mass_kg": 191.0,
+    "wheel_power_hp": 109.8
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R",
+   "year": 2011,
+   "test_id": "sport rider 8/11",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/11",
+   "measured_bike": {
+    "printed": "ZX-6R ('11)",
+    "issue": "8/11"
+   },
+   "set": {
+    "bike_wet_mass_kg": 192.3,
+    "wheel_power_hp": 109.6
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZX-9R Ninja",
+   "year": 1997,
+   "test_id": "sport rider 10/97",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 10/97",
+   "measured_bike": {
+    "printed": "ZX-9R ('97)",
+    "issue": "10/97"
+   },
+   "set": {
+    "bike_wet_mass_kg": 241.8,
+    "wheel_power_hp": 123.1
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-9R",
+   "year": 2002,
+   "test_id": "sport rider 8/02",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/02",
+   "measured_bike": {
+    "printed": "ZX-9R ('02)",
+    "issue": "8/02"
+   },
+   "set": {
+    "bike_wet_mass_kg": 212.7,
+    "wheel_power_hp": 129.0
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2005,
+   "test_id": "sport rider 5/05",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 5/05",
+   "measured_bike": {
+    "printed": "ZX-10R ('05)",
+    "issue": "5/05"
+   },
+   "set": {
+    "bike_wet_mass_kg": 197.8,
+    "wheel_power_hp": 158.4
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2007,
+   "test_id": "sport rider 7/07",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/07",
+   "measured_bike": {
+    "printed": "ZX-10R ('07)",
+    "issue": "7/07"
+   },
+   "set": {
+    "bike_wet_mass_kg": 205.5,
+    "wheel_power_hp": 155.4
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2009,
+   "test_id": "sport rider 8/09",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/09",
+   "measured_bike": {
+    "printed": "ZX-10R ('09)",
+    "issue": "8/09"
+   },
+   "set": {
+    "bike_wet_mass_kg": 209.6,
+    "wheel_power_hp": 161.7
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2010,
+   "test_id": "sport rider 6/10",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 6/10",
+   "measured_bike": {
+    "printed": "ZX-10R ('10)",
+    "issue": "6/10"
+   },
+   "set": {
+    "bike_wet_mass_kg": 209.6,
+    "wheel_power_hp": 157.9
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2012,
+   "test_id": "sport rider 9/12",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/12",
+   "measured_bike": {
+    "printed": "ZX-10R ('12)",
+    "issue": "9/12"
+   },
+   "set": {
+    "bike_wet_mass_kg": 200.5,
+    "wheel_power_hp": 160.6
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 1000",
+   "year": 2015,
+   "test_id": "sport rider 1/16",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 1/16",
+   "measured_bike": {
+    "printed": "Ninja 1000 ('15)",
+    "issue": "1/16"
+   },
+   "set": {
+    "bike_wet_mass_kg": 231.3,
+    "wheel_power_hp": 123.5
+   }
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "848 EVO",
+   "year": 2008,
+   "test_id": "sport rider 7/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/08",
+   "measured_bike": {
+    "printed": "848 ('08)",
+    "issue": "7/08"
+   },
+   "set": {
+    "bike_wet_mass_kg": 197.3,
+    "wheel_power_hp": 116.5
+   }
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "999",
+   "year": 2005,
+   "test_id": "sport rider 7/05",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/05",
+   "measured_bike": {
+    "printed": "999 ('05)",
+    "issue": "7/05, 12/05"
+   },
+   "set": {
+    "bike_wet_mass_kg": 216.8,
+    "wheel_power_hp": 131.6
+   }
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes)."

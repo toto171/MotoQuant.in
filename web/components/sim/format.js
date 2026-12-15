@@ -75,8 +75,25 @@ function specsOf(part) {
 }
 
 /**
+ * The one-per-bike slots a slot key holds: 'exhaust+ecu' (an exhaust whose
+ * figure includes its own ECU map, roi.slot_atoms) holds two, null none.
+ */
+export function slotAtoms(slot) {
+  if (!slot) return [];
+  return String(slot).split('+');
+}
+
+/** True when two slot keys share a slot (two parts cannot both be fitted). */
+export function slotsOverlap(a, b) {
+  if (!a || !b) return false;
+  const bs = slotAtoms(b);
+  return slotAtoms(a).some((x) => bs.includes(x));
+}
+
+/**
  * Exclusivity slot for a part, or null when it can be stacked freely.
- * Two selected parts with the same non-null slot cannot both be in a build.
+ * Two selected parts whose slots overlap (slotsOverlap) cannot both be in a
+ * build.
  */
 export function partSlot(part, categoryName) {
   // GET /api/parts sends each part's slot (roi.exclusive_slot, the rule the

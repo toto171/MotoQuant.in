@@ -75,6 +75,7 @@ from .roi import (
     _objective_gain,
     apply_order_ids,
     compute_parts_roi,
+    groups_overlap,
     noise_floored_metrics,
     part_slots,
     passes_noise_floor,
@@ -627,8 +628,12 @@ def _swap_repair(
             for s_ in current:
                 if spend - s_.price_inr + u.price_inr > budget_inr:
                     continue
-                rest_groups = {group(r) for r in current if r.part_id != s_.part_id}
-                if group(u) in rest_groups:
+                gu = group(u)
+                if any(
+                    groups_overlap(gu, group(r))
+                    for r in current
+                    if r.part_id != s_.part_id
+                ):
                     continue
                 est = gain(u) - gain(s_)
                 if est < -_SWAP_ESTIMATE_WINDOW:

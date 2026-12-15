@@ -175,6 +175,14 @@ class TestIdenticalPicksRandomBattery:
             assert _ids(new) == _ids(old)
 
 
+def _single_slot(rows):
+    """Rows the legacy DP can model: one slot each. A part holding two slots
+    (an exhaust whose figure includes its own ECU map, ``roi.slot_atoms``) is
+    checked against brute force in tests/test_map_exhaust_slot.py."""
+    slot_of = part_slots(rows)
+    return [r for r in rows if "+" not in (slot_of.get(r["id"]) or "")]
+
+
 def _catalog_rows():
     if not DB_PATH.exists():
         pytest.skip("catalog DB not present")
@@ -200,7 +208,7 @@ class TestIdenticalPicksRealCatalog:
     def test_catalog_instances_match_legacy(self, chunk):
         rows = _catalog_rows()
         rng = random.Random(77 + chunk)
-        sample = rng.sample(rows, 120)
+        sample = _single_slot(rng.sample(rows, 120))
         slot_of = part_slots(sample)
         position_of = {
             pid: s.split(":", 1)[1]
@@ -230,7 +238,7 @@ class TestIdenticalPicksRealCatalog:
 
     def test_fast_path_matches_legacy_when_budget_covers_everything(self):
         rows = _catalog_rows()
-        sample = random.Random(5).sample(rows, 60)
+        sample = _single_slot(random.Random(5).sample(rows, 60))
         slot_of = part_slots(sample)
         parts = [
             _mk(r["id"], r["category_name"], (r["price_inr"] or 0.0) / 50.0, 0.05)

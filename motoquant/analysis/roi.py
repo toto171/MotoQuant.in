@@ -652,6 +652,38 @@ _ECU_NAME_SLOTS: tuple[tuple[re.Pattern, str], ...] = (
     ),
 )
 
+# An exhaust whose maker measured its figure with an ECU map the maker calls
+# mandatory or ships in the kit (specifications.includes_ecu_map, set from
+# the maker's page: seed_catalogs/maker_dyno.py) holds the engine-map slot as
+# well as the exhaust slot. A bike runs one map: an ECU flash or piggyback
+# next to it would add its own gain on top of a figure that already contains
+# a map (December 2026 mod audit, part 2).
+MAP_EXHAUST_SLOT = "exhaust+ecu"
+_SLOT_JOIN = "+"
+
+
+def slot_atoms(slot) -> frozenset:
+    """The one-per-bike slots a slot key or knapsack group key occupies.
+
+    A plain key is one slot; ``'exhaust+ecu'`` (or its knapsack group,
+    ``frozenset({'exhaust', 'ecu'})``) is two. ``None`` occupies nothing.
+    """
+    if slot is None:
+        return frozenset()
+    if isinstance(slot, frozenset):
+        return slot
+    if isinstance(slot, str) and _SLOT_JOIN in slot:
+        return frozenset(slot.split(_SLOT_JOIN))
+    return frozenset((slot,))
+
+
+def includes_ecu_map(part: dict) -> bool:
+    """True for an exhaust whose power figure includes its own ECU map."""
+    try:
+        return bool(_json_field(part, "specifications").get("includes_ecu_map"))
+    except Exception:  # noqa: BLE001 — classification must never break a build
+        return False
+
 
 def _first_name_slot(name: str, table) -> str | None:
     for pattern, slot in table:
@@ -736,6 +768,9 @@ def part_slot(part: dict) -> str | None:
         if cat == "ecu":
             # None here = the engine map itself: the 'ecu' category slot.
             return _ECU_TYPE_SLOT.get(stype) or _first_name_slot(name, _ECU_NAME_SLOTS)
+
+        if cat == "exhaust" and specs.get("includes_ecu_map"):
+            return MAP_EXHAUST_SLOT
     except Exception:  # noqa: BLE001 — classification must never break a build
         logging.getLogger(__name__).debug("part_slot failed", exc_info=True)
     return None
@@ -748,8 +783,10 @@ def exclusive_slot(part: dict) -> str | None:
     part row carrying ``category_name``: its physical slot when it has one,
     else its exclusive category, with the cross-category aliases (nitrous
     shares the forced-induction slot, a fuel controller the engine-map slot).
-    The simulation routes, the chat agent and the parts list use it, so every
-    surface refuses the builds the optimizer can never pick. Never raises.
+    An exhaust whose figure includes its own ECU map gives ``'exhaust+ecu'``,
+    two slots (``slot_atoms``). The simulation routes, the chat agent and the
+    parts list use it, so every surface refuses the builds the optimizer can
+    never pick. Never raises.
     """
     if not isinstance(part, dict):
         return None
@@ -764,6 +801,13 @@ def exclusive_slot(part: dict) -> str | None:
     if cat in EXCLUSIVE_CATEGORIES:
         return _EXCLUSIVE_CATEGORY_ALIASES.get(cat, cat)
     return None
+
+
+def groups_overlap(a, b) -> bool:
+    """True when two knapsack group keys share a slot (see ``slot_atoms``)."""
+    if isinstance(a, tuple) or isinstance(b, tuple):
+        return a == b  # ('__solo__', id): a freely stackable part's own group
+    return bool(slot_atoms(a) & slot_atoms(b))
 
 
 def part_slots(parts) -> dict[int, str]:
@@ -820,12 +864,70 @@ def _knapsack_group_key(
             return slot
         return ("__solo__", r.part_id)
     if slot:
+        if _SLOT_JOIN in slot:
+            # a part holding two slots (an exhaust with its own ECU map)
+            return slot_atoms(slot)
         return _EXCLUSIVE_CATEGORY_ALIASES.get(slot, slot)
     if cat in ("brakes", "suspension"):
         return ("__solo__", r.part_id)
     if cat in EXCLUSIVE_CATEGORIES:
         return _EXCLUSIVE_CATEGORY_ALIASES.get(cat, cat)
     return ("__solo__", r.part_id)
+
+
+def _merge_spanning_groups(groups: dict) -> dict:
+    """Fold groups joined by a multi-slot part into one choice group.
+
+    ``groups`` maps knapsack group keys to their parts, in first-seen order;
+    a ``frozenset`` key is a part that holds several slots (see
+    ``slot_atoms``). Every group sharing a slot with such a part becomes one
+    group whose options are each single part plus every combination of one
+    part from each of two or more of the plain groups (an ordinary exhaust
+    with an ECU flash stays allowed; the map-carrying exhaust with either does
+    not). Options are tuples of parts. Groups with no multi-slot part keep
+    their parts as they are. The merged group sits where its first member was.
+    """
+    from itertools import combinations, product
+
+    keys = list(groups)
+    atoms_of = {
+        k: slot_atoms(k) if isinstance(k, (frozenset, str)) else None for k in keys
+    }
+    parent = {k: k for k in keys}
+
+    def find(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    for k in keys:
+        if not isinstance(k, frozenset):
+            continue
+        for j in keys:
+            if j is not k and atoms_of[j] and atoms_of[j] & atoms_of[k]:
+                parent[find(j)] = find(k)
+    members: dict = {}
+    for k in keys:
+        members.setdefault(find(k), []).append(k)
+    out: dict = {}
+    for k in keys:
+        root = find(k)
+        group = members[root]
+        if len(group) == 1 and not isinstance(k, frozenset):
+            out[k] = groups[k]
+            continue
+        if group[0] != k:
+            continue  # emitted with its first member
+        options: list = [(r,) for g in group for r in groups[g]]
+        plain = [g for g in group if not isinstance(g, frozenset)]
+        for n in range(2, len(plain) + 1):
+            for combo in combinations(plain, n):
+                if any(atoms_of[a] & atoms_of[b] for a, b in combinations(combo, 2)):
+                    continue
+                options.extend(product(*(groups[g] for g in combo)))
+        out[("__merged__", tuple(sorted(map(str, group))))] = options
+    return out
 
 
 _KNAPSACK_BUCKET_INR = 100
@@ -867,18 +969,34 @@ def _grouped_knapsack(
     # (part, value, weight) per group, keeping exactly the items the legacy DP
     # considered (it skipped non-positive values and parts heavier than W).
     blocks: list[list[tuple[PartROIResult, int, int]]] = []
-    for items in groups.values():
-        block = []
-        for r in items:
-            v = int(round(gain(r) * SCALE))
-            if v <= 0:
-                continue
-            w = _bucket_weight(r.price_inr, BUCKET)
-            if w > W:
-                continue
-            block.append((r, v, w))
-        if block:
-            blocks.append(block)
+    if any(isinstance(k, frozenset) for k in groups):
+        # A part holding two slots (an exhaust with its own ECU map): its
+        # slots' groups become one choice group of single parts and allowed
+        # pairs (an item is then a tuple of parts, expanded on the way out).
+        for opts in _merge_spanning_groups(groups).values():
+            block = []
+            for opt in opts:
+                parts = opt if isinstance(opt, tuple) else (opt,)
+                vals = [int(round(gain(r) * SCALE)) for r in parts]
+                wts = [_bucket_weight(r.price_inr, BUCKET) for r in parts]
+                if min(vals) <= 0 or sum(wts) > W:
+                    continue
+                block.append((opt, sum(vals), sum(wts)))
+            if block:
+                blocks.append(block)
+    else:
+        for items in groups.values():
+            block = []
+            for r in items:
+                v = int(round(gain(r) * SCALE))
+                if v <= 0:
+                    continue
+                w = _bucket_weight(r.price_inr, BUCKET)
+                if w > W:
+                    continue
+                block.append((r, v, w))
+            if block:
+                blocks.append(block)
     if not blocks:
         return []
 
@@ -890,7 +1008,7 @@ def _grouped_knapsack(
                 if item[1] > best[1]:
                     best = item
             picks.append(best[0])
-        return picks
+        return _flatten_picks(picks)
 
     dp = np.zeros(W + 1, dtype=np.int64)
     back: list[np.ndarray] = []
@@ -918,7 +1036,18 @@ def _grouped_knapsack(
             picks.append(r)
             cap -= w
     picks.reverse()
-    return picks
+    return _flatten_picks(picks)
+
+
+def _flatten_picks(picks: list) -> list[PartROIResult]:
+    """Expand the tuple items of merged groups into their parts."""
+    out: list[PartROIResult] = []
+    for p in picks:
+        if isinstance(p, tuple):
+            out.extend(p)
+        else:
+            out.append(p)
+    return out
 
 
 def _run_et(config: BikeConfig) -> tuple[float, float]:

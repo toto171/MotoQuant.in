@@ -10,22 +10,29 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
-### Fixed — Cycle World citations nobody can find, and figures copied between bikes (2026-12-15)
-- Nine "Cycle World YYYY" rows that are in neither Cycle World's print
-  archive nor a readable web copy are labelled `unverified`: weight 0.5
-  (was 0.7 or 1.0) and holdable by the benchmark review. Their figures are
-  unchanged. The 2018 Ninja H2 SX row traced to a Cycle World web article,
-  read three times; its test bike's 269.4 kg and 166 hp dyno power are row
-  conditions.
-- The benchmark review flags one time and speed given for different bikes
-  in one source. This holds the "Cycle World 2020" 9.95 s @ 240 km/h figure
-  carried by both the Z H2 and the CBR1000RR-R (four bindings). The 2024
-  ZX-6R row, a copy of the 2019 MotoStatz test, is now a platform
-  substitution.
-- The "10 closest matches" tables leave out unverified citations
-  (±0.013 → ±0.014 s).
-- Accuracy 0.2172 s over 259 → 0.2212 s over 255 (allowed regression,
-  more truthful data). Write-up `reports/unverified_citations_2026_12.md`.
+### Added — repeat Sport Rider tests of sport bikes (2026-12-15)
+- 42 more rows of Sport Rider's archive table as second tests of sport bikes
+  that already had one measured strip test (GSX-R600/750/1000, TL1000R,
+  YZF-R1, YZF-R6, FZ1, CBR1000RR, CBR600RR, CBR954RR, RC51, ZX-6R, ZX-9R,
+  ZX-10R, Ninja 1000, 848, 999), each at the test bike's scale weight and dyno
+  power. Variants, rows without a dyno row and one possible reprint are left
+  out. Write-up `reports/sport_rider_repeat_tests_2026_12.md`.
+- Accuracy 0.2172 s → 0.2164 s over 259 bikes (allowed +0.0004 s in 600-1000
+  sport). Pass noise 0.190 → 0.163 s over 125 pairs, which lowers every class
+  floor by 0.02-0.035 s. Lead: 2004-2010 litre fours run 0.2-0.3 s slow on
+  Sport Rider's tests with the trap 4-14 km/h low at measured power.
+
+### Fixed — an exhaust measured with its own ECU map holds the engine-map slot (2026-12-15)
+- Akrapovič measures its Fireblade, RSV4, Africa Twin and Panigale systems
+  with an ECU map it calls mandatory or ships in the kit, so their figures
+  already include a map. An ECU flash, piggyback or fuel controller fitted
+  next to one used to add its own gain on top. Such an exhaust
+  (`includes_ecu_map`) now holds both slots (`exhaust+ecu`) in the sim
+  routes, the chat, the CLI, the optimizer and the web picker. Before the
+  change the optimizer paired one of these exhausts with a PCVI Stage 2 in
+  34 of 96 builds on the 12 bikes they fit; after it, in none.
+  Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 4.
 
 ### Added — Sport Rider tests for sport bikes without a measured row (2026-12-15)
 - 16 more rows of Sport Rider's archive table: first rows for the S 1000 RR
