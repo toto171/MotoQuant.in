@@ -29,6 +29,13 @@ wheel-dyno power change re-pins them again.
   Dragy tests do not have it. The class is left untuned: no drag or power
   change holds on the held-out tests.
 
+### Fixed — the MWR KTM 390 filter fits the KTM 390s and Husqvarna 401s (2026-12-15)
+- The row named "KTM 390 / Husqvarna 401" fitted singles of 375-410 cc, so it
+  missed every 373 cc KTM 390 and both 401s and reached only the 2024 Duke.
+  It now fits the Duke 390s and RC 390s that MWR lists (MC-050-15,
+  MC-050-17-R) and the 401s it is named for: eight bikes, 0.05-0.07 s each.
+  No stock time moves (`reports/mod_audit_2026_12.md` section 26).
+
 ### Removed — the Yamaha MT-07 SP and Royal Enfield Scram 450 (2026-12-15)
 - Neither entry has a real bike behind it. Yamaha sold no MT-07 SP (its SP
   models are the MT-09 SP and MT-10 SP); the entry carried the RS 660

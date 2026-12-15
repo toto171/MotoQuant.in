@@ -39,6 +39,8 @@ dyno tests of the Harley-Davidson and Indian cruiser exhausts and changes no
 value. Section 25 types six air filter rows as what their makers sell, which
 moves BMC's race filters, Sprint's P08 for the Panigale V4 and MWR's KTM 390
 filter into the drop-in filter class and DNA's Stage 2 kit out of it.
+Section 26 fits the MWR filter to the KTM 390s and Husqvarna 401s it is
+named for, which its displacement range had left out.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1807,11 +1809,8 @@ the one bike it fits, not 0.076 s. The Sprint dealer's "2.5 HP" is a bench
 figure for an unnamed 1000 cc four "halfway through the power curve", not a
 peak, so it is not used. No stock time moves.
 
-**Leads.** The MWR row's 375-410 cc range leaves out every 373 cc KTM 390
-(Duke 2013-2023, RC 390, 390 Adventure) and both Husqvarna 401s, and fits
-only the 399 cc 2024 390 Duke. MWR lists its KTM 390 elements for the Duke
-from 2012 and the RC 390 from 2015 (one read so far), and names no
-Husqvarna 401: a fitment fix for a later change. K&N's
+**Leads.** The MWR row's 375-410 cc range left out every 373 cc KTM 390
+and both Husqvarna 401s; section 26 fixes its fit. K&N's
 RC-2910 for the R1 (typed a race kit) stays labelled: no page names it, and
 K&N's RC numbers are its universal clamp-on range while its R1 elements are
 YA- numbers.
@@ -1823,3 +1822,35 @@ an unpatched copy, a fresh seed carrying the same rows). Re-pinned:
 `tests/test_drop_in_filters.py` (22 drop-in elements). Data:
 `motoquant/database/seed_catalogs/filter_types.py` and
 `scripts/patch_2026_12_15_filter_types.py` (last in the reseed chain).
+
+## 26. The MWR KTM 390 filter fits the bikes it is named for
+
+The MWR filter row is named "KTM 390 / Husqvarna 401" but fitted KTM and
+Husqvarna singles of 375-410 cc. Every KTM 390 the catalog carries before
+2024 and both Husqvarna 401s are 373 cc, so the row reached only the 399 cc
+2024 390 Duke. This is the named-fitment rule of section 19 the other way
+round: the row keeps the bikes it is named for and the bikes the maker's
+list names. Two MWR lists were read twice
+(`scripts/mod_evidence_2026_12.json`, "named_fitment"):
+
+- MC-050-15 (the row's own retailer page): Duke 390 2012-2016 and RC 390
+  2015-2020.
+- MC-050-17-R (the Full Race element for the same airbox): Duke 390
+  2017-2024 and RC 390 2017-2024.
+
+Neither list names a Husqvarna 401, but the row's name does, and the 401s
+share the 2017-on Duke intake. No MWR list names the 390 Adventure, so it
+stays out. The displacement floor goes and the rule names eight models:
+the three 373 cc Duke rows, the 399 cc 2024 Duke, the two RC 390 rows and
+the Svartpilen and Vitpilen 401. `named_fitment.py` gains a `drop` key for
+match keys a maker's list makes wrong (with the value the row was written
+with, so the test can restore it).
+
+**Effect.** The filter (drop-in class x1.015, section 25) now reaches seven
+more bikes and takes 0.054-0.070 s on each. No stock time moves.
+
+Guard: `tests/test_named_fitment.py` now checks gained bikes as well as
+dropped ones: the MWR row gains exactly the seven listed bikes, each a
+KTM 390 or a Husqvarna 401 the rule names. Data:
+`motoquant/database/seed_catalogs/named_fitment.py`, applied by the
+existing `scripts/patch_2026_12_15_named_fitment.py`.
