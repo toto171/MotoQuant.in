@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.45, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_45.npz` | v2.45 training dataset (9,084 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.46, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_46.npz` | v2.46 training dataset (9,084 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,25 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.46 (December 15, 2026)
+
+Regen trigger: wheel radius and gearing batch 20
+(reports/gearing_sourcing_2026_12.md). The importer now reads a rear
+rolling radius from two-digit metric, inch and slick tyre sizes, which moves
+21 small bikes, two-strokes and commuters and the Ninja H2R; the Yamaha
+Y15ZR runs its owner's-manual gearbox, kerb weight and rear tyre, the Honda
+CBR150R Honda's Philippine gearing; the singles-under-200 cc band primary
+moves (3.2614 to 3.255). The pinned references do not move. Same recipe as
+v2.45: 539 bikes → 9,084 tasks, 9,084 valid rows; hidden 128,64, 600
+epochs, 3 restarts.
+
+| Metric (ET) | v2.45 | v2.46 |
+|---|---|---|
+| Holdout MAE | 49.2 ms (n=1,355) | 49.2 ms (n=1,355) |
+| Holdout RMSE | 72.1 ms | 78.2 ms |
+| Holdout R² | 0.9995 | 0.9994 |
+| Trap MAE | 0.77 km/h | 0.78 km/h |
 
 ## v2.45 (December 15, 2026)
 
