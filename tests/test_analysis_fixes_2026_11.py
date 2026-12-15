@@ -37,6 +37,7 @@ from motoquant.database.connection import MotoQuantDB
 REPO_DB = os.path.join(os.path.dirname(__file__), "..", "motoquant.db")
 
 HAYABUSA = 3  # GSX1300R Gen1 reference bike (two_step False)
+HAYABUSA_GEN3 = 12  # "Hayabusa (2021-2024)"
 DUKE_390 = 66
 INTERCEPTOR = 79
 
@@ -747,9 +748,11 @@ class TestZeroEffectParts:
         assert rows[0].part_id == 56  # real upgrade ranks first
 
     def test_never_selected_or_recommended(self, db):
+        # Akrapovic's system (56) fits the 2021-on Hayabusa only (maker
+        # fitment, December 2026 mod audit), so the build is on that bike.
         repo = _Subset(db.parts, [self.NO_MODIFIER_PART, 56])
         res = bo.optimize_build(
-            _cfg(db, HAYABUSA), 10_000_000, repo, bike_model_id=HAYABUSA
+            _cfg(db, HAYABUSA_GEN3), 10_000_000, repo, bike_model_id=HAYABUSA_GEN3
         )
         assert self.NO_MODIFIER_PART not in {p.part_id for p in res.parts}
         flagged = {

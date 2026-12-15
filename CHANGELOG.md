@@ -10,6 +10,18 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Akrapovič exhausts fit only the generation they are made for (2026-12-15)
+- Six bike-specific Akrapovič exhausts had a fitment rule (maker, engine,
+  displacement) that also reached other generations: the 2021-on Hayabusa
+  system and slip-on fitted the 1999 and 2008 Hayabusas, the CBR1000RR-R
+  system every CBR1000RR since 2004, the RSV4 1100 system the 2009 RSV4
+  1000, the 1299 Panigale system the 1199, and the R 1250 GS slip-on the
+  R 1200 GS. Each now fits the model years two dealer pages list for its
+  maker code, each read twice (`scripts/mod_evidence_2026_12.json`,
+  "fitment"; `scripts/patch_2026_12_15_maker_fitment.py`, also applied by the
+  seed). Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 4.
+
 ### Fixed — Cycle World citations nobody can find, and figures copied between bikes (2026-12-15)
 - Nine "Cycle World YYYY" rows that are in neither Cycle World's print
   archive nor a readable web copy are labelled `unverified`: weight 0.5
