@@ -10,6 +10,19 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Removed — fifteen two-stroke parts rows that name a product no maker sells (2026-12-15)
+- Every row of the two-stroke catalog was searched twice for a real product.
+  Fifteen were found from no maker and are removed like the rows of section
+  27: reed cages for the RGV250 / NSR250 and RX100, Dynojet kits for the
+  RD350 / RD400, RGV250 and RS125, heads for the KTM 300, RD350, CR500R and
+  RGV250, ignitions for the RS125, CR500R and RX100, power-valve controllers
+  for the RGV250 VJ22 and NSR250 MC21, and an "RD Stuff" jet kit. Each
+  carried an unsourced power factor worth 0.03-0.24 s on its bikes.
+- Eight expansion-chamber rows with no real product stay for now: removing
+  them would leave eleven two-stroke bikes with no exhaust row.
+- The parts count on the site and in the docs now says 512.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 33).
+
 ### Fixed — six exhausts carry the weight change their makers print (2026-12-15)
 - SC-Project and Two Brothers print the stock silencer's weight next to their
   product's. Six rows now carry that change in place of a catalogued guess

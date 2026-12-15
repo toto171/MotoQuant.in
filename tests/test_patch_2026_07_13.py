@@ -296,9 +296,10 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
         expected_totals = {
             "inr_reprice": 72,
             # 210 in SCRAPE_REPORT.md; five of those rows were template-stamped
-            # parts removed from the catalog on 2026-11-10 and are now in
+            # parts removed from the catalog on 2026-11-10, and one was a
+            # phantom part removed on 2026-12-15. All six are in
             # REMOVED_FROM_CATALOG_IDS.
-            "usd_reprice": 205,
+            "usd_reprice": 204,
             "discontinued": 6,
             "fictional_brand_renames": 25,
             "tire_family_status": 48,

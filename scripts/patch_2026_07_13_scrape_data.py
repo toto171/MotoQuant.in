@@ -26,8 +26,8 @@ parts and tires catalogs. Six independent, idempotent actions:
      last_price_check are stamped the same way as action 1.
      (~210 of the 217 "USD-only" rows per SCRAPE_REPORT.md — 7 are
      hard-excluded, see EXCLUDE_USD_REPRICE_IDS. Since 2026-11-10 five more
-     are skipped because the rows were removed from the catalog, see
-     REMOVED_FROM_CATALOG_IDS: 205.)
+     are skipped because the rows were removed from the catalog, and since
+     2026-12-15 one more, see REMOVED_FROM_CATALOG_IDS: 204.)
 
   3. Discontinued parts — 6 Bazzaz / AEM engine-management SKUs the
      manufacturers pulled from sale (Jan 2022 / May 2023, per the scrape
@@ -142,6 +142,10 @@ REMOVED_FROM_CATALOG_IDS = {
     159,  # Brembo 'Gold pad V6'
     167,  # Hotbodies 'Fiberglass Fairing V6'
     201,  # Dynojet 'Power Commander QS' (duplicate of the real DJ-PCQS row)
+    # 2026-12-15: a parts row naming a product its maker does not sell,
+    # removed by scripts/patch_2026_12_15_remove_phantom_parts.py
+    # (seed_catalogs/phantom_parts.py, mod audit section 33).
+    440,  # Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250'
 }
 
 # ────────────────────────────────────────────────────────────────────

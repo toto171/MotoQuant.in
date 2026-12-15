@@ -65,7 +65,8 @@ NESTED_CONSTRAINT_KEYS = {
 # 541 -> 540 the same day: the H'ness CB350 Akrapovic row (section 28).
 # 540 -> 530 the same day: ten ADV / cruiser exhaust rows (section 29).
 # 530 -> 527 the same day: three SC-Project rows (section 31).
-MIN_CATALOG_PARTS = 527
+# 527 -> 512 the same day: fifteen two-stroke rows (section 33).
+MIN_CATALOG_PARTS = 512
 
 
 @pytest.fixture(scope="module")

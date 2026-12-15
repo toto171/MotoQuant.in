@@ -153,7 +153,7 @@ const SECTIONS = [
     n: '7',
     title: 'Reproducibility',
     body: [
-      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 537-bike catalog, the 527-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
+      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 537-bike catalog, the 512-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
     ],
     list: {
       title: '',

@@ -288,7 +288,9 @@ class TestTwoStrokeCatalogIntegrity:
 
     def test_two_stroke_catalog_has_parts(self, ts_parts_and_bikes):
         ts_parts, _ = ts_parts_and_bikes
-        assert len(ts_parts) >= 35, f"Expected ≥35 2T parts, got {len(ts_parts)}"
+        # 42 rows, 27 since section 33 of the mod audit removed 15 that name no
+        # product their maker sells (seed_catalogs/phantom_parts.py)
+        assert len(ts_parts) >= 27, f"Expected ≥27 2T parts, got {len(ts_parts)}"
 
     def test_no_two_stroke_part_leaks_to_4t_bike(self, seeded_db, ts_parts_and_bikes):
         """Every 2T part must have zero 4T-bike matches."""
