@@ -7,9 +7,9 @@ was wrong.
 
 Without an entry the importer derives the redline from the rated
 peak-power rpm and a factor per engine class (``importer._build_engine_
-from_spec``: 1.10 for big four-strokes, 1.22 or 1.30 for big cruisers,
-1.15 and 1.08 for singles and twins under 500 and 700 cc, the last two
-calibrated on the entries below).
+from_spec``: 1.10 for four-strokes from 700 cc, 1.16 for cruisers and
+tourers from 1,200 cc, 1.15 and 1.08 for singles and twins under 500 and
+700 cc, each calibrated on the entries below).
 That factor is a class average. Big-bore road and cruiser engines spread
 far around it: the Bandit 1250 makes its rated power at 7,500 rpm and
 revs to 9,500 (factor 1.27), the V-Rod Muscle peaks at 8,250 and stops at
@@ -35,9 +35,15 @@ kind     what the source prints: "rev_limiter", "redline", "red_zone",
 source   the document the figure was read from
 url      where it was read
 quote    the sentence that carries the figure, as printed
-evidence "two_sources"  — two independent documents print the figure
-         "oem_document" — one manufacturer document
-         "magazine"     — one magazine test of that bike
+evidence "two_sources"   — two independent documents print the figure
+         "oem_document"  — one manufacturer document
+         "magazine"      — one magazine test of that bike
+         "same_platform" — the printed figure of the catalog bike named in
+                           ``platform_of``, which shares this bike's engine
+                           (same maker, bore, stroke, cylinders, rated power
+                           within 2 %); used when the bike's own document
+                           could not be read
+platform_of  (same_platform only) the catalog key the figure belongs to
 note     caveats (optional)
 
 Every figure was read three times: once when found, once blind by a
@@ -204,6 +210,230 @@ SOURCED_REV_LIMITS: list[dict] = [
         "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PBMG28199E0E_1.pdf",
         "quote": "Red zone: 10500 r/min and above",
         "evidence": "oem_document",
+    },
+    # Big bikes from 700 cc (Dec 2026, reports/rev_limits_big_bikes_2026_12.md).
+    # Read to check the derived factor (1.10 x rated peak-power rpm) by
+    # layout: owner's-manual red zones where the maker prints one (Yamaha,
+    # Suzuki's RPM-set range), else a limiter or redline from a magazine test
+    # of that bike. Modern superbikes stop 1.03-1.05 x their rated peak,
+    # road engines tuned for midrange 1.09-1.27 x.
+    {
+        "bikes": [("Yamaha", "MT-10", 2016)],
+        "rpm": 11800,
+        "kind": "red_zone",
+        "source": "Yamaha MTN1000 (MT-10) owner's manual, Yamaha Motor Europe, 1st edition January 2016 (B67-28199-E0), Tachometer",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PB6728199E0E.PDF",
+        "quote": "Red zone: 11800 r/min and above",
+        "evidence": "oem_document",
+        "note": "The June 2017 edition (B67-28199-E2, pieces-yam.com copy) prints the same red zone.",
+    },
+    {
+        "bikes": [("Yamaha", "YZF-R1", 2015), ("Yamaha", "YZF-R1M", 2015)],
+        "rpm": 14000,
+        "kind": "red_zone",
+        "source": "Yamaha YZF-R1 / YZF-R1M owner's manual, 1st edition December 2014 (2CR-28199-E0), Tachometer (manualmachine.com copy)",
+        "url": "https://manualmachine.com/yamaha/yzfr1m2015/15771486-user-manual",
+        "quote": "Red zone: 14000 r/min and above",
+        "evidence": "oem_document",
+        "note": "One manual covers both bikes.",
+    },
+    {
+        "bikes": [("Yamaha", "YZF-R1", 2009)],
+        "rpm": 13750,
+        "kind": "red_zone",
+        "source": "Yamaha YZF-R1Y owner's manual, 1st edition December 2008 (14B-28199-20), Tachometer (manualmachine.com copy)",
+        "url": "https://manualmachine.com/yamaha/yzfr1y2009/1185037-owners-manual",
+        "quote": "Red zone: 13750 r/min and above",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Yamaha", "FZ1 Fazer", 2006)],
+        "rpm": 12000,
+        "kind": "red_zone",
+        "source": "Yamaha FZ1-S / FZ1-SA owner's manual, 1st edition June 2007 (3C3-28199-E2), Tachometer (manualmachine.com copy)",
+        "url": "https://manualmachine.com/yamaha/fz1s/10593274-user-manual",
+        "quote": "Red zone: 12000 r/min and above",
+        "evidence": "oem_document",
+        "note": "Read on the 2008 FZ1-S, inside the catalog entry's 2006-2015 span with the same 150 PS rating; the FZ1-SX manual of October 2007 (3C3-28199-22) prints the same. The 2006 manual itself was not read.",
+    },
+    {
+        "bikes": [("Yamaha", "FJR1300", 2013)],
+        "rpm": 9000,
+        "kind": "red_zone",
+        "source": "Yamaha FJR1300AE owner's manual, 1st edition April 2015 (2PD-28199-EH), Tachometer (manualmachine.com copy)",
+        "url": "https://manualmachine.com/yamaha/fjr1300ae/10878834-user-manual",
+        "quote": "Red zone: 9000 r/min and above",
+        "evidence": "oem_document",
+        "note": "Read on the 2016 FJR1300AE, inside the catalog entry's 2013-2022 span with the same 146 PS rating; the first FJR1300 manual of July 2004 prints the same red zone.",
+    },
+    {
+        "bikes": [("Yamaha", "MT-01", 2005)],
+        "rpm": 5500,
+        "kind": "red_zone",
+        "source": "Yamaha MT-01T owner's manual, 1st edition November 2004 (5YU-28199-20), Tachometer (manualmachine.com copy)",
+        "url": "https://manualmachine.com/yamaha/mt01y2005/1185417-owners-manual",
+        "quote": "Red zone: 5500 r/min and above",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Yamaha", "Super Tenere XT1200Z", 2014)],
+        "rpm": 7750,
+        "kind": "red_zone",
+        "source": "Yamaha XT1200Z owner's manual, 1st edition September 2013 (2BS-28199-E0), Tachometer (manualmachine.com copy)",
+        "url": "https://manualmachine.com/yamaha/xt1200z/10880007-user-manual",
+        "quote": "High-rpm zone: 7750 r/min and above",
+        "evidence": "oem_document",
+        "note": "The first XT1200Z manual of February 2010 (23P-28199-E0, cdn2.yamaha-motor.eu) prints 'Red zone: 7750 r/min and above'.",
+    },
+    {
+        "bikes": [("Suzuki", "GSX-S1000GT", 2022)],
+        "rpm": 11750,
+        "kind": "red_zone",
+        "source": "Suzuki GSX-S1000GT owner's manual 99011-48K00-01A (M2), Suzuki Australia, RPM SET",
+        "url": "https://suzukimotorcycles.com.au/wp-content/uploads/2021/09/Web99011-48K00-01A-GSX-S1000GT-M2-min.pdf",
+        "quote": "from 4000 r/min to 11750 r/min (RPM at which the red zone starts) in increments of 250 r/min",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Kawasaki", "Ninja ZX-10R", 2011)],
+        "rpm": 13500,
+        "kind": "rev_limiter",
+        "source": "Cycle World, May 2011, 2011 Kawasaki ZX-10R test (dyno section)",
+        "url": "https://issues.cycleworld.com/article/2011/5/1/2011-kawasaki-zx-10r",
+        "quote": "about 10 fewer ponies at the 13,500-rpm rev limiter",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("BMW", "S 1000 RR", 2015)],
+        "rpm": 14200,
+        "kind": "rev_limiter",
+        "source": "Ultimate Motorcycling, 17 March 2015, 2015 BMW S1000RR review at Circuit of the Americas",
+        "url": "https://ultimatemotorcycling.com/2015/03/17/2015-bmw-s1000rr-review-forgiveness-at-cota/",
+        "quote": "For those who like screamers, the engine still has a rev limiter set at a lofty 14,200 rpm.",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("Ducati", "Panigale V4", 2018)],
+        "rpm": 14500,
+        "kind": "redline",
+        "source": "Cycle News, February 2018, 2018 Ducati Panigale V4S full test; second source Motorcycle.com, 2018 Panigale V4 first ride",
+        "url": "https://cyclenews.com/2018/02/article/2018-ducati-panigale-v4s-full-test",
+        "quote": "rocketing from 6500 rpm to a redline of 14,500 rpm so fast it'll make your head spin",
+        "second_url": "https://www.motorcycle.com/manufacturer/ducati/2018-ducati-panigale-v4-first-ride-review-10-things-you-need-to-know.html",
+        "second_quote": "letting the potent motor climb up to its 14,500-rpm redline reveals a roaring howl",
+        "evidence": "two_sources",
+        "note": "The tested bikes are the V4 S, same engine and 214 hp rating as the catalog's Panigale V4.",
+    },
+    {
+        "bikes": [("Ducati", "Streetfighter V4", 2020)],
+        "rpm": 14500,
+        "kind": "redline",
+        "source": "Motorcycle.com, 2020 Ducati Streetfighter V4 S first ride review",
+        "url": "https://www.motorcycle.com/features/2020-ducati-streetfighter-v4s-review-first-ride.html",
+        "quote": "the Desmosedici Stradale inside the 2020 Ducati Streetfighter V4S I'm piloting shows an (indicated) redline of 14,500 rpm",
+        "evidence": "magazine",
+        "note": "The tested bike is the V4 S, same engine and 208 hp rating as the catalog's Streetfighter V4.",
+    },
+    {
+        "bikes": [("Triumph", "Speed Triple 1050 (2005-2010)", 2005)],
+        "rpm": 10000,
+        "kind": "rev_limiter",
+        "source": "Cycle World, June 2005, Triumph Speed Triple riding impression",
+        "url": "https://issues.cycleworld.com/article/2005/6/1/speed-triple",
+        "quote": "In fact, it's really easy to smack into the 10,000-rpm rev-limiter.",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("Buell", "1125R", 2008)],
+        "rpm": 10500,
+        "kind": "redline",
+        "source": "Cycle World, June 2008, Buell 1125R vs Ducati 848 ('Black & White')",
+        "url": "https://magazine.cycleworld.com/article/2008/6/1/black-white",
+        "quote": "maintains a 15-20 horsepower edge from 5000 rpm to its 10,500-rpm redline",
+        "evidence": "magazine",
+    },
+    # Cruisers and tourers from 1,200 cc (same pass). The derived factor for
+    # these was 1.22 (1,200-1,400 cc) and 1.30 (from 1,400 cc); the printed
+    # and tested limits sit 1.09-1.27 x the rated peak, median 1.16.
+    {
+        "bikes": [("Indian", "Challenger (2020-2026)", 2020)],
+        "rpm": 6500,
+        "kind": "redline",
+        "source": "Rider Magazine, 29 October 2019, 2020 Indian Challenger Limited road test (dyno section)",
+        "url": "https://ridermagazine.com/2019/10/29/2020-indian-challenger-limited-road-test-review/",
+        "quote": "with redline at 6,500 rpm (see chart below)",
+        "evidence": "magazine",
+        "note": "Rider's 2022 Pursuit Limited test (same PowerPlus 108) prints the same 6,500 rpm redline.",
+    },
+    {
+        "bikes": [("BMW", "R 18", 2020)],
+        "rpm": 5500,
+        "kind": "max_engine_speed",
+        "source": "Cycle World, September 2020, 2021 BMW R 18 test ('Berlin-built, American soul')",
+        "url": "https://issues.cycleworld.com/article/2020/9/1/berlin-built-american-soul",
+        "quote": "Maximum engine speed is a stated 5,500 rpm",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("Harley-Davidson", "Low Rider S 117 (2022-2026)", 2022)],
+        "rpm": 5500,
+        "kind": "redline",
+        "source": "Rider Magazine, 2023 Harley-Davidson Low Rider S vs Indian Sport Chief",
+        "url": "https://ridermagazine.com/harley-davidson-low-rider-s-vs-indian-sport-chief/",
+        "quote": "continues surging with a strong pull on the way to its 5,500-rpm redline",
+        "evidence": "magazine",
+        "note": "Read on the 2023 bike, inside the catalog entry's 2022-2026 span with the same Milwaukee-Eight 117.",
+    },
+    {
+        "bikes": [
+            ("Indian", "Scout Bobber", 2025),
+            ("Indian", "101 Scout (2025-2026)", 2025),
+        ],
+        "rpm": 8500,
+        "kind": "rev_limiter",
+        "source": "Rider Magazine, 2025 Indian Scout first ride (Bobber, Classic, Super Scout, Sport Scout and 101 Scout, all SpeedPlus 1250)",
+        "url": "https://ridermagazine.com/2025-indian-scout-review-first-ride/",
+        "quote": "long before the 8,500-rpm rev limiter kicks in",
+        "evidence": "magazine",
+        "note": "The limiter is given for the SpeedPlus 1250 that every 2025 Scout uses; the 101 Scout's tune raises its power, not its stated limit.",
+    },
+    # Same-platform fallbacks: a trim or sibling whose own document was not
+    # readable takes the printed figure of the catalog bike it shares its
+    # engine with (same maker, bore, stroke and cylinders, rated power within
+    # 2 %), labelled so. The url and quote are the sibling's; ``platform_of``
+    # names it. Not counted when a class factor is calibrated.
+    {
+        "bikes": [("Yamaha", "MT-09 SP", 2021)],
+        "rpm": 10600,
+        "kind": "red_zone",
+        "source": "Same platform as the MT-09 (2021): Yamaha MTN890 (MT-09) owner's manual, 1st edition August 2020 (B7N-28199-E0), Tachometer",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PB7N28199E0E.PDF",
+        "quote": "Red zone: 10600 r/min and above",
+        "evidence": "same_platform",
+        "platform_of": ("Yamaha", "MT-09", 2021),
+        "note": "The SP is the MT-09 with other suspension and trim; its own US manual (MT09SPM, October 2020) did not load.",
+    },
+    {
+        "bikes": [("Yamaha", "YZF-R9", 2025)],
+        "rpm": 10500,
+        "kind": "red_zone",
+        "source": "Same platform as the XSR900 GP (2024 engine): Yamaha MTM890D (XSR900 GP) owner's manual, 1st edition December 2023 (BMG-28199-E0), Tachometer",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PBMG28199E0E_1.pdf",
+        "quote": "Red zone: 10500 r/min and above",
+        "evidence": "same_platform",
+        "platform_of": ("Yamaha", "XSR900 GP", 2024),
+        "note": "The R9's own manual is only on manualslib, which refuses direct requests. Every 2024-engine manual read prints 10,500 (MT-09 BME-28199-20, XSR900 GP, Tracer 9 GT+).",
+    },
+    {
+        "bikes": [("Yamaha", "MT-09 Y-AMT (2024-2026)", 2024)],
+        "rpm": 10500,
+        "kind": "red_zone",
+        "source": "Same platform as the XSR900 GP (2024 engine): Yamaha MTM890D (XSR900 GP) owner's manual, 1st edition December 2023 (BMG-28199-E0), Tachometer",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PBMG28199E0E_1.pdf",
+        "quote": "Red zone: 10500 r/min and above",
+        "evidence": "same_platform",
+        "platform_of": ("Yamaha", "XSR900 GP", 2024),
+        "note": "The manual-gearbox 2024 MT-09 (MTN890R, BME-28199-20, yamahacity.com.au) prints the same 'Red zone: 10500 r/min and above'; the Y-AMT's own manual was not found.",
     },
     # Indonesian and Indian 150 cc singles (commuter diagnosis, Dec 2026,
     # reports/commuter_bias_2026_12.md). The class factor 1.30 gave these
@@ -420,19 +650,29 @@ HELD: list[dict] = [
         "why": "Below the catalog's rated peak-power rpm (9,000): the manual and the catalog rating disagree, so neither is changed.",
     },
     {
-        "bike": ("Yamaha", "MT-09 SP", 2021),
-        "found": "Its own US owner's manual (MT09SPM/MT09SPMC, 1st edition October 2020) is on manuals.online, but the page carrying the tachometer did not load; manualshive's copy is behind bot protection",
-        "why": "The MT-09 manual that prints 10,600 covers the MTN890 only, and an entry is not carried to a sibling model without its own document.",
+        "bike": ("Aprilia", "RSV4 1000", 2009),
+        "found": "Cycle World 12/2009 RSV4 Factory test: peak power 'a tick shy of the 12,900rpm rev-limiter', which 'allows an additional 500 rpm of over-rev in fifth and sixth gears' (13,400)",
+        "why": "No single rev limit: the limiter depends on the gear, and the sim has one limiter for every gear.",
     },
     {
-        "bike": ("Yamaha", "MT-09 Y-AMT (2024-2026)", 2024),
-        "found": "2024 MT-09 owner's manual, MTN890R, 1st edition December 2023 (BME-28199-20, yamahacity.com.au): 'Red zone: 10500 r/min and above'; Common Tread's 2024 MT-09 first ride: 'its 10,500-rpm redline'",
-        "why": "Both are the manual-gearbox MT-09; the Y-AMT's own manual was not found.",
+        "bike": ("Aprilia", "RSV Mille", 2001),
+        "found": "Cycle World 4/2000 RSV Mille test: 'all the way to the 10,500 revlimiter'",
+        "why": "Read on the 2000 bike, before the 2001 update the catalog entry starts with.",
     },
     {
-        "bike": ("Yamaha", "YZF-R9", 2025),
-        "found": "No owner's manual readable from this environment (the copies found are on manualslib, which refuses direct requests)",
-        "why": "No document for this bike.",
+        "bike": ("KTM", "1190 RC8 R", 2009),
+        "found": "Cycle World 7/2012 RC8 R test: its '10,500-rpm rev limit'",
+        "why": "Read on the 2012 bike; the RC8 R was re-rated in 2011 and the catalog entry starts in 2009.",
+    },
+    {
+        "bike": ("Triumph", "Rocket 3 Storm R (2024-2026)", 2024),
+        "found": "Common Tread 2024 first ride: 'the redline is raised by 500 rpm to 8,000 rpm'; Triumph's 2024 media kit prints no red line",
+        "why": "One source, and it contradicts Triumph's own 2020 media kit (red line 7,000, the Rocket 3 R entry): 7,000 + 500 is not 8,000.",
+    },
+    {
+        "bike": ("Indian Motorcycle", "Pursuit Dark Horse", 2024),
+        "found": "Rider Magazine 2022 Pursuit Limited test (PowerPlus 108): redline 6,500 rpm",
+        "why": "Read on the 2022 Pursuit Limited; the catalog entry is the 2024 Dark Horse.",
     },
     {
         "bike": ("Yamaha", "YZF-R15 V3", 2018),
