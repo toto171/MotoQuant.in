@@ -28,13 +28,24 @@ weakest of them, and the reverse at the strong end.
 
 What a flag does depends on what the row is:
 
-* an **estimate or an owner's run** (source labels ``derived``,
-  ``estimate`` and ``forum_or_timeslip``) that fails is *held*: the bike is
+* an **estimate, an owner's run or an unverified citation** (source labels
+  ``derived``, ``estimate``, ``forum_or_timeslip`` and ``unverified``) that
+  fails is *held*: the bike is
   left without a benchmark until a measured test replaces the row. Held
   bindings live in ``scripts/benchmark_holds.json`` and
   ``sweep_lib.bind_benchmark_for_record`` skips them;
 * a **measured row** that fails is *advisory*: the measurement stands and
   the catalog entry (power, mass) is the thing to check.
+
+A fourth check needs no fit. A row whose time and speed another bike's
+row from the same publisher repeats exactly (``duplicate``) cannot be two
+tests: two different bikes do not run the same time to the hundredth and
+the same speed to the tenth in one magazine's pages, and the rows that did
+(the bare "Cycle World 2017/2020" rows at 9.95 s @ 240 km/h for a
+GSX-R1000, a Z H2 and a CBR1000RR-R) turned out to be templated, not
+printed. Declared platform substitutions repeat a sibling's run on purpose
+and are exempt. A duplicate is held or advisory by the same rule as the
+other checks.
 
 Only quarter-mile rows are reviewed: the fits are quarter-mile fits. A row
 timed over another distance (inSella's standing 400 m,
@@ -52,6 +63,7 @@ equal to what this module computes.
 from __future__ import annotations
 
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -75,8 +87,17 @@ REFERENCE_MIN_WEIGHT = 0.7
 
 #: Source labels (``sweep_lib.source_quality``) that are not measurements
 #: of the bike under controlled conditions. A flagged row with one of
-#: these labels is held.
-HOLDABLE_LABELS = frozenset({"derived", "estimate", "forum_or_timeslip"})
+#: these labels is held. ``unverified`` is a row whose cited test could not
+#: be found or read: a citation nobody can check is not a measurement.
+HOLDABLE_LABELS = frozenset({"derived", "estimate", "forum_or_timeslip", "unverified"})
+
+#: Labels that may repeat another bike's figures on purpose: a declared
+#: platform substitution times a sibling, and estimates are already held
+#: on their own merits. The duplicate check skips them.
+DUPLICATE_EXEMPT_LABELS = frozenset({"platform_substitution", "derived", "estimate"})
+
+#: Two finish-line speeds this close (km/h) are the same printed figure.
+DUPLICATE_TRAP_KMH = 0.05
 
 #: Below this many reference rows the fit is not trusted and nothing is
 #: flagged.
@@ -149,6 +170,59 @@ def bound_pairs() -> list[dict]:
             }
         )
     return out
+
+
+def publisher(src: str) -> str:
+    """The outlet a source string names: its leading words, before the first
+    digit, bracket, comma or semicolon, in lower case ("Cycle World 3/08
+    (road test)" -> "cycle world", "MotoStatz (Dragy, ...)" -> "motostatz")."""
+    m = re.match(r"[^\d(,;]+", (src or "").strip())
+    return m.group(0).strip().lower() if m else ""
+
+
+def _same_trap(a, b) -> bool:
+    if not a or not b:
+        return not a and not b
+    return abs(float(a) - float(b)) <= DUPLICATE_TRAP_KMH
+
+
+def duplicate_rows(rows=None) -> dict:
+    """Rows whose time and speed a different bike's row from the same
+    publisher repeats.
+
+    ``rows`` are ``(manufacturer, model, year, et, trap, src, ...)`` tuples
+    (default: ``BENCHMARKS`` and ``SECOND_TESTS``). Returns
+    ``(src, et, trap)`` -> sorted ``"Manufacturer Model year"`` of every
+    bike that carries the repeated figures, for each row whose label is not
+    in ``DUPLICATE_EXEMPT_LABELS``.
+    """
+    from scripts.sweep_lib import source_quality
+
+    if rows is None:
+        from scripts.validation_sweep import BENCHMARKS, SECOND_TESTS
+
+        rows = list(BENCHMARKS) + list(SECOND_TESTS)
+    live = [
+        r for r in rows if source_quality(r[5])[1] not in DUPLICATE_EXEMPT_LABELS
+    ]
+    out: dict = {}
+    for i, a in enumerate(live):
+        for b in live[i + 1 :]:
+            if (a[0].lower(), a[1].lower()) == (b[0].lower(), b[1].lower()):
+                continue
+            if a[3] != b[3] or not _same_trap(a[4], b[4]):
+                continue
+            if publisher(a[5]) != publisher(b[5]):
+                continue
+            bikes = {f"{a[0]} {a[1]} {a[2]}", f"{b[0]} {b[1]} {b[2]}"}
+            for x in (a, b):
+                key = (x[5], float(x[3]), float(x[4]) if x[4] else None)
+                out.setdefault(key, set()).update(bikes)
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def _row_id(pair: dict) -> tuple:
+    return (pair["src"], float(pair["et_s"]), pair.get("trap_kmh") or None)
 
 
 def _robust_sigma(residuals: np.ndarray) -> float:
@@ -257,6 +331,12 @@ def reason(pair: dict, result: dict) -> str:
     """One plain sentence saying which checks failed and by how much."""
     parts = []
     for name in result["failed"]:
+        if name == "duplicate":
+            parts.append(
+                "the same time and speed appear for different bikes in the "
+                "same source (" + "; ".join(result["duplicate_of"]) + ")"
+            )
+            continue
         zi = result["z"][name]
         hi, lo = _WORDS[name]
         text = hi if zi > 0 else lo
@@ -267,8 +347,11 @@ def reason(pair: dict, result: dict) -> str:
     return f"{pair['et_s']:.2f} s{trap}: " + "; ".join(parts)
 
 
-def review(pairs: list[dict] | None = None) -> dict:
+def review(pairs: list[dict] | None = None, rows=None) -> dict:
     """Review every bound pair.
+
+    ``rows`` are the benchmark rows the duplicate check scans (default:
+    ``BENCHMARKS`` and ``SECOND_TESTS``; see ``duplicate_rows``).
 
     Returns ``model`` (None when the corpus is too small to review),
     ``results`` (``key`` -> pair fields plus the review fields and a
@@ -281,8 +364,14 @@ def review(pairs: list[dict] | None = None) -> dict:
     results, held, advisory = {}, {}, {}
     if model is None:
         return {"model": None, "results": results, "held": held, "advisory": advisory}
+    dups = duplicate_rows(rows)
     for pair in pairs:
         res = review_pair(pair, model)
+        others = dups.get(_row_id(pair))
+        if others and pair["label"] not in DUPLICATE_EXEMPT_LABELS:
+            res["failed"].append("duplicate")
+            res["duplicate_of"] = others
+            res["status"] = "held" if pair["label"] in HOLDABLE_LABELS else "advisory"
         entry = {**pair, **res}
         if res["status"] != "ok":
             entry["reason"] = reason(pair, res)

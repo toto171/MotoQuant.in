@@ -1824,6 +1824,23 @@
    }
   },
   {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja H2 SX",
+   "year": 2018,
+   "profile": null,
+   "test": "Cycle World web 12/18",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20181213",
+    "weight": "full",
+    "note": "Web article (Ten Best): 594 lb wet, 166 hp on the CW dyno; no venue or weather stated."
+   },
+   "set": {
+    "bike_wet_mass_kg": 269.4,
+    "wheel_power_hp": 166.0
+   }
+  },
+  {
    "manufacturer": "BMW",
    "model": "R1200GS",
    "year": 2014,

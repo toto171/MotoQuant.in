@@ -280,7 +280,7 @@ def test_cycle_world_measured_bikes_are_the_printed_test():
         for r in DATA["rows"]
         if r.get("measured_bike", {}).get("source") == "cycle_world_tests.json"
     ]
-    assert len(rows) == sum("set" in t for t in tests) == 20
+    assert len(rows) == sum("set" in t for t in tests) == 21
     for row in rows:
         t = by_key[(row["manufacturer"], row["model"], row["year"])]
         assert t["action"] == "keep" and t["reads"] == 2, row
@@ -317,6 +317,28 @@ def test_cycle_world_measured_bikes_are_the_printed_test():
             sweep_lib.trap_convention,
         ):
             assert fn(after["source"]) == fn(old), (t["model"], fn.__name__)
+
+
+def test_cycle_world_rows_not_found_are_labelled_unverified():
+    # A Cycle World citation that is in neither the print archive nor a
+    # readable web copy keeps its figures but not a measured row's weight.
+    path = bc.CONDITIONS_PATH.with_name("cycle_world_tests.json")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    printed = {(t["manufacturer"], t["model"], t["year"]) for t in data["rows"]}
+    bench = {(b[0], b[1], b[2]): b for b in BENCHMARKS}
+    missing = data["not_found"]["rows"]
+    assert len(missing) == 10
+    for t in missing:
+        key = (t["manufacturer"], t["model"], t["year"])
+        assert key not in printed, key
+        src = bench[key][5]
+        assert src == t["source"], key
+        weight, label = sweep_lib.source_quality(src)
+        assert label in ("unverified", "platform_substitution"), key
+        assert weight <= 0.5, key
+        # the label keeps the row's timing basis
+        for fn in (sweep_lib.timing_convention_meta, sweep_lib.trap_convention):
+            assert fn(src) == fn(t["source_before"]), (key, fn.__name__)
 
 
 def test_a_measured_weight_is_what_the_sim_carries():

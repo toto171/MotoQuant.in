@@ -92,6 +92,9 @@ def _row(mfr, model, year):
         ("Cycle World 2022", 0.7, "magazine"),
         ("MotoStatz 2020", 0.5, "aggregator"),
         ("HDForums timeslip 2021", 0.3, "forum_or_timeslip"),
+        # a citation nobody could find or read (2026-12-15)
+        ("Cycle World 2020; unverified: not in print", 0.5, "unverified"),
+        ("Cycle World 2021 (timing-strip); unverified", 0.5, "unverified"),
     ],
 )
 def test_source_quality(src, weight, label):
@@ -155,6 +158,20 @@ def test_corpus_weight_changes_are_exactly_the_reviewed_set():
         ("KTM", "890 SMT", 2023),
         ("MV Agusta", "F3 RR", 2024),
         ("Suzuki", "GSX-S1000GT", 2022),
+        # 2026-12-15: Cycle World citations found neither in print nor on
+        # the web are 'unverified' (0.5), and a MotoStatz test copied to
+        # the 2024 ZX-6R is a platform substitution
+        # (scripts/cycle_world_tests.json 'not_found').
+        ("Kawasaki", "Z H2", 2020),
+        ("Kawasaki", "Ninja ZX-10R", 2021),
+        ("Honda", "CBR1000RR-R", 2020),
+        ("Ducati", "Panigale V4", 2018),
+        ("Ducati", "Panigale V4R", 2019),
+        ("Ducati", "Streetfighter V4", 2020),
+        ("Yamaha", "MT-09", 2021),
+        ("KTM", "1290 Super Duke R", 2022),
+        ("MV Agusta", "Brutale 1000 RR", 2019),
+        ("Kawasaki", "ZX-6R", 2024),
     }
 
 

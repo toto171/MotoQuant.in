@@ -1525,76 +1525,125 @@
     "source": "Cycle World 6/01 (ZRX1200R road test)"
    },
    "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja H2 SX",
+   "year": 2018,
+   "row_before": {
+    "year": 2018,
+    "et": 10.04,
+    "trap_kmh": 232,
+    "source": "Cycle World 2018 (timing-strip, Best Open-Class Streetbike)"
+   },
+   "issue": "20181213",
+   "issue_label": "cycleworld.com, 13 December 2018 (web only; not in the print archive)",
+   "article": "Best Open-Class Streetbike—2018 Kawasaki Ninja H2 SX SE (Cycle World Ten Best, Justin Dawes)",
+   "url": "https://www.cycleworld.com/best-open-class-streetbike-2018-kawasaki-ninja-h2-sx-se/",
+   "printed": {
+    "first_read": {
+     "quarter-mile": "10.04 seconds, crossing the line at an absurd 144 mph",
+     "0-60 mph": "2.98 seconds; 100 mph 2.39 seconds later",
+     "weight": "594-pound wet weight",
+     "power": "998cc inline-four's 166 hp and massive plateau of torque (89 lb-ft), curves recorded on the CW dyno"
+    },
+    "second_read": {
+     "quarter-mile": "10.04 sec at 144 mph",
+     "0-60 mph": "2.98 sec",
+     "wet weight": "594 lb",
+     "horsepower": "166 hp",
+     "torque": "89 lb-ft plateau"
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "10.04 sec. @ 144 mph",
+   "row_after": {
+    "year": 2018,
+    "et": 10.04,
+    "trap_kmh": 231.7,
+    "source": "Cycle World web 12/18 (Ninja H2 SX SE, Ten Best, timing-strip)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 269.4,
+    "wheel_power_hp": 166.0
+   },
+   "note": "A web article, not a printed test: read twice (the second read blind, given only the URL and the bike) and a third time for the timing method, which the article does not state; the label keeps 'timing-strip' from the original row because the Cycle World pass keeps each row's timing basis. 'Wet weight' is taken as full tank, as Cycle World's 2021-22 'Measured Wet Weight'. 166 hp is the CW dyno figure (Kawasaki claims about 197 hp at the crank), so it is rear-wheel power. The test bike is the SE, which the catalog's Ninja H2 SX entry covers; its own weight is the row's condition."
   }
  ],
  "not_found": {
-  "about": "Rows naming Cycle World whose test was not found in the print archive (likely web-only tests); left as they were.",
+  "about": "Rows naming Cycle World whose test was not found in the print archive, on cycleworld.com (story pages there do not load for a fetch; web.archive.org and archive.ph are blocked from this workspace), in Cycle World's Ten Best features or in syndicated copies (December 2026). 'source_before' is the row's label before then; 'source' is the label now. Each untraced row is labelled 'unverified', which scripts/sweep_lib.source_quality weighs 0.5, below a measured row, and the benchmark reviewer may hold (scripts/benchmark_review.py). Their figures are kept as they were. The F3 RR row is a platform substitution and keeps its own label (weight 0.5). Z H2 2020 and CBR1000RR-R 2020 both carry 9.95 s @ 240 km/h, the same figure the 2017 GSX-R1000 row carried before print showed 10.44 s @ 144.13 mph: a templated figure, not three tests.",
   "rows": [
-   {
-    "manufacturer": "Kawasaki",
-    "model": "Ninja H2 SX",
-    "year": 2018,
-    "source": "Cycle World 2018 (timing-strip, Best Open-Class Streetbike)"
-   },
    {
     "manufacturer": "Kawasaki",
     "model": "Z H2",
     "year": 2020,
-    "source": "Cycle World 2020"
+    "source": "Cycle World 2020; unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2020"
    },
    {
     "manufacturer": "Kawasaki",
     "model": "Ninja ZX-10R",
     "year": 2021,
-    "source": "Cycle World 2021"
+    "source": "Cycle World 2021; unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2021"
    },
    {
     "manufacturer": "Honda",
     "model": "CBR1000RR-R",
     "year": 2020,
-    "source": "Cycle World 2020"
+    "source": "Cycle World 2020; unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2020"
    },
    {
     "manufacturer": "Ducati",
     "model": "Panigale V4",
     "year": 2018,
-    "source": "Cycle World 2018"
+    "source": "Cycle World 2018; unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2018"
    },
    {
     "manufacturer": "Ducati",
     "model": "Panigale V4R",
     "year": 2019,
-    "source": "Cycle World 2019"
+    "source": "Cycle World 2019; unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2019"
    },
    {
     "manufacturer": "Ducati",
     "model": "Streetfighter V4",
     "year": 2020,
-    "source": "Cycle World 2020"
+    "source": "Cycle World 2020; unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2020"
    },
    {
     "manufacturer": "Yamaha",
     "model": "MT-09",
     "year": 2021,
-    "source": "Cycle World 2021 (timing-strip)"
+    "source": "Cycle World 2021 (timing-strip); unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2021 (timing-strip)"
    },
    {
     "manufacturer": "KTM",
     "model": "1290 Super Duke R",
     "year": 2022,
-    "source": "Cycle World 2022"
+    "source": "Cycle World 2022; unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2022"
    },
    {
     "manufacturer": "MV Agusta",
     "model": "Brutale 1000 RR",
     "year": 2019,
-    "source": "Cycle World 2019"
+    "source": "Cycle World 2019; unverified: not in Cycle World's print archive and no readable web copy",
+    "source_before": "Cycle World 2019"
    },
    {
     "manufacturer": "MV Agusta",
     "model": "F3 RR",
     "year": 2024,
-    "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)"
+    "source": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)",
+    "source_before": "Cycle World (F3 800 platform 10.5s; RR up-spec 147hp)"
    }
   ]
  }
