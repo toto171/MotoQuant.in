@@ -30,6 +30,36 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   are not the cause. Adventure has no class-wide lever. The VMAX 1700's
   drag area cites a source that could not be found (lead).
 
+### Fixed — two catalog bikes carried a later year's rating; market and tune gate (2026-12-15)
+- Every scored test was checked against the market and model year of the
+  catalog row it is scored on (reports/market_mismatch_2026_12.md). Two rows
+  carried a later year's rating and are now split by rating, on maker
+  documents read twice:
+  - Bonneville T100: 2017-2020 at Triumph's 55 PS @ 5,900 rpm and 80 Nm @
+    3,230 (the 2018 inSella test bike's dyno run peaks at 6,000 rpm), and
+    2021-2026 at Triumph's Euro 5 65 PS @ 7,400 rpm, 228 kg wet. The
+    2017-2026 entry had carried the 2021 rating. Its test went from 1.02 s
+    to 0.65 s quick.
+  - CB650F: 2014-2016 at Honda Europe's 64 kW and 63 Nm, and 2017-2018 at
+    66 kW and 64 Nm (Honda Austria 2017 brochure). The entry had carried
+    67 kW, a figure no Honda document prints. Otomotif's 2015 test went from
+    0.66 s to 0.55 s quick.
+- `scripts/patch_2026_12_15_market_splits.py` narrows the two database rows
+  (ids kept) and imports the later bikes. It runs first in `RESEED_CHAIN`,
+  before `reseed_configs_from_specs`, which binds a row to the spec with the
+  widest year overlap. Catalog 538 to 540 bikes.
+- New gate `scripts/check_benchmark_market.py` (CI, `make
+  benchmark-market`). It flags a test from another market than the catalog
+  row is named or stated for, a test scored beside its own market's row of
+  the model, and a test whose own dyno run is off the row's rating in both
+  peak rpm (over 15 %) and power. Accepted findings say why in
+  `tests/data/benchmark_market_baseline.json` (4 now). It would have flagged
+  the old T100 row, and the Indian MT-15 V2 on the Indonesian tests before
+  PR 285.
+- Headline 0.2217 to 0.2197 s over 286 runs, bias −0.041 to −0.039 s;
+  600-1000 cc 0.176 to 0.174 s, sport twins 0.177 to 0.169 s. Surrogate
+  v2.60. Reference times bit-identical.
+
 ### Fixed — the clutch basket counts through the primary ratio (2026-12-15)
 - The clutch basket turns at crank speed divided by the primary ratio, but
   the sim added its inertia at crank speed: in the locked effective mass, in

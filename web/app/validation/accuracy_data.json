@@ -6,40 +6,40 @@
   "Hayabusa": 10.0834
  },
  "n_matched": 286,
- "n_stated_conditions": 182,
+ "n_stated_conditions": 178,
  "overall": {
   "n": 286,
-  "w_mean_abs": 0.2213,
-  "w_bias": -0.0411,
-  "raw_mean_abs": 0.245
+  "w_mean_abs": 0.2197,
+  "w_bias": -0.039,
+  "raw_mean_abs": 0.2438
  },
  "distribution": {
-  "within_0_05": 52,
+  "within_0_05": 51,
   "within_0_10": 94,
   "within_0_20": 156,
   "within_0_50": 258,
-  "within_1_00": 276
+  "within_1_00": 277
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 81,
-   "w_mean_abs": 0.176,
-   "w_bias": -0.0025,
-   "raw_mean_abs": 0.1782,
+   "w_mean_abs": 0.1742,
+   "w_bias": -0.0013,
+   "raw_mean_abs": 0.1766,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 50,
-   "w_mean_abs": 0.1757,
-   "w_bias": -0.0369,
-   "raw_mean_abs": 0.1766,
+   "w_mean_abs": 0.1689,
+   "w_bias": -0.0272,
+   "raw_mean_abs": 0.1704,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
    "n": 24,
-   "w_mean_abs": 0.228,
-   "w_bias": -0.1125,
-   "raw_mean_abs": 0.2272,
+   "w_mean_abs": 0.2276,
+   "w_bias": -0.113,
+   "raw_mean_abs": 0.2267,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
@@ -93,9 +93,9 @@
   },
   "big-road-1100+": {
    "n": 9,
-   "w_mean_abs": 0.1751,
-   "w_bias": 0.07,
-   "raw_mean_abs": 0.1613,
+   "w_mean_abs": 0.1787,
+   "w_bias": 0.0735,
+   "raw_mean_abs": 0.1654,
    "label": "Big-bore road (1100cc+)"
   },
   "commuter-sub150": {
@@ -121,9 +121,9 @@
   },
   "cruiser-1300+": {
    "n": 4,
-   "w_mean_abs": 0.2093,
-   "w_bias": -0.2093,
-   "raw_mean_abs": 0.2121,
+   "w_mean_abs": 0.2203,
+   "w_bias": -0.2203,
+   "raw_mean_abs": 0.2243,
    "label": "Cruiser (1300cc+)"
   },
   "small-i4-screamer": {
@@ -672,6 +672,44 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CBR954RR Fireblade",
+   "year": 2002,
+   "disp_cc": 954.0,
+   "real_et": 10.275,
+   "sim_et": 10.3008,
+   "delta": 0.0258,
+   "abs_delta": 0.0258,
+   "real_trap": 222.3,
+   "sim_trap": 223.3,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 6/02 (timing-strip, California Speedway)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "cycle-world-california-speedway",
+   "sim_et_generic": 10.3257,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 6/02 (timing-strip, California Speedway)",
+     "weight": 1.0,
+     "real_et": 10.32,
+     "sim_et": 10.3924,
+     "delta": 0.0724,
+     "conditions": "cycle-world-california-speedway"
+    },
+    {
+     "source": "Sport Rider 8/02, CBR954RR ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.23,
+     "sim_et": 10.2091,
+     "delta": -0.0209,
+     "conditions": "sport-rider-hpcc"
+    }
+   ]
   },
   {
    "make": "Triumph",
@@ -1249,82 +1287,6 @@
      "sim_et": 10.412,
      "delta": 0.002,
      "conditions": "motorcyclist-lacr"
-    }
-   ]
-  },
-  {
-   "make": "Honda",
-   "model": "CBR954RR Fireblade",
-   "year": 2002,
-   "disp_cc": 954.0,
-   "real_et": 10.275,
-   "sim_et": 10.3198,
-   "delta": 0.0448,
-   "abs_delta": 0.0448,
-   "real_trap": 222.3,
-   "sim_trap": 221.9,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 6/02 (timing-strip, California Speedway)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "cycle-world-california-speedway",
-   "sim_et_generic": 10.3257,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World 6/02 (timing-strip, California Speedway)",
-     "weight": 1.0,
-     "real_et": 10.32,
-     "sim_et": 10.4305,
-     "delta": 0.1105,
-     "conditions": "cycle-world-california-speedway"
-    },
-    {
-     "source": "Sport Rider 8/02, CBR954RR ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.23,
-     "sim_et": 10.2091,
-     "delta": -0.0209,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
-  },
-  {
-   "make": "Triumph",
-   "model": "Rocket 3 R",
-   "year": 2020,
-   "disp_cc": 2458,
-   "real_et": 10.878,
-   "sim_et": 10.8317,
-   "delta": -0.0459,
-   "abs_delta": 0.0459,
-   "real_trap": 203.4,
-   "sim_trap": 204.7,
-   "cluster": "cruiser-1300+",
-   "cluster_label": "Cruiser (1300cc+)",
-   "source": "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "row",
-   "sim_et_generic": 10.6686,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)",
-     "weight": 0.7,
-     "real_et": 10.56,
-     "sim_et": 10.7864,
-     "delta": 0.2264,
-     "conditions": "row"
-    },
-    {
-     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
-     "weight": 1.0,
-     "real_et": 11.1,
-     "sim_et": 10.8635,
-     "delta": -0.2365,
-     "conditions": null
     }
    ]
   },
@@ -2505,6 +2467,44 @@
    "tests": null
   },
   {
+   "make": "Triumph",
+   "model": "Rocket 3 R",
+   "year": 2020,
+   "disp_cc": 2458,
+   "real_et": 10.878,
+   "sim_et": 10.7832,
+   "delta": -0.0944,
+   "abs_delta": 0.0944,
+   "real_trap": 203.4,
+   "sim_trap": 207.9,
+   "cluster": "cruiser-1300+",
+   "cluster_label": "Cruiser (1300cc+)",
+   "source": "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)",
+     "weight": 0.7,
+     "real_et": 10.56,
+     "sim_et": 10.6686,
+     "delta": 0.1086,
+     "conditions": null
+    },
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+     "weight": 1.0,
+     "real_et": 11.1,
+     "sim_et": 10.8635,
+     "delta": -0.2365,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "Ducati",
    "model": "848 EVO",
    "year": 2008,
@@ -2971,6 +2971,60 @@
    ]
   },
   {
+   "make": "Suzuki",
+   "model": "Hayabusa",
+   "year": 2008,
+   "disp_cc": 1340,
+   "real_et": 9.826,
+   "sim_et": 9.9486,
+   "delta": 0.1229,
+   "abs_delta": 0.1229,
+   "real_trap": 236.6,
+   "sim_trap": 238.8,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "cycle-world-high-desert",
+   "sim_et_generic": 9.943,
+   "n_tests": 4,
+   "tests": [
+    {
+     "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)",
+     "weight": 0.7,
+     "real_et": 9.75,
+     "sim_et": 9.7655,
+     "delta": 0.0155,
+     "conditions": "cycle-world-high-desert"
+    },
+    {
+     "source": "Sport Rider 4/08, Hayabusa ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.68,
+     "sim_et": 9.9026,
+     "delta": 0.2226,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 9/09, GSX1300R Hayabusa ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.96,
+     "sim_et": 9.9651,
+     "delta": 0.0051,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 6/12, GSX1300R Hayabusa ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.89,
+     "sim_et": 10.1061,
+     "delta": 0.2161,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    }
+   ]
+  },
+  {
    "make": "KTM",
    "model": "890 Duke",
    "year": 2020,
@@ -3101,44 +3155,6 @@
    "tests": null
   },
   {
-   "make": "Kawasaki",
-   "model": "ZRX1200R (2001-2008)",
-   "year": 2001,
-   "disp_cc": 1164,
-   "real_et": 10.762,
-   "sim_et": 10.8932,
-   "delta": 0.1314,
-   "abs_delta": 0.1314,
-   "real_trap": 202.3,
-   "sim_trap": 202.2,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Cycle World 6/01 (ZRX1200R road test)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "row",
-   "sim_et_generic": 11.0167,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World 6/01 (ZRX1200R road test)",
-     "weight": 0.7,
-     "real_et": 10.85,
-     "sim_et": 10.9263,
-     "delta": 0.0763,
-     "conditions": "row"
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Kawasaki ZRX1200R ('01), last tested 7/01 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 10.7,
-     "sim_et": 10.87,
-     "delta": 0.17,
-     "conditions": "motorcyclist-lacr"
-    }
-   ]
-  },
-  {
    "make": "Suzuki",
    "model": "V-Strom 800DE",
    "year": 2023,
@@ -3158,60 +3174,6 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Suzuki",
-   "model": "Hayabusa",
-   "year": 2008,
-   "disp_cc": 1340,
-   "real_et": 9.826,
-   "sim_et": 9.9607,
-   "delta": 0.135,
-   "abs_delta": 0.135,
-   "real_trap": 236.6,
-   "sim_trap": 235.9,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "cycle-world-high-desert",
-   "sim_et_generic": 9.943,
-   "n_tests": 4,
-   "tests": [
-    {
-     "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)",
-     "weight": 0.7,
-     "real_et": 9.75,
-     "sim_et": 9.8295,
-     "delta": 0.0795,
-     "conditions": "cycle-world-high-desert"
-    },
-    {
-     "source": "Sport Rider 4/08, Hayabusa ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.68,
-     "sim_et": 9.9026,
-     "delta": 0.2226,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 9/09, GSX1300R Hayabusa ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.96,
-     "sim_et": 9.9651,
-     "delta": 0.0051,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 6/12, GSX1300R Hayabusa ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.89,
-     "sim_et": 10.1061,
-     "delta": 0.2161,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
   },
   {
    "make": "Suzuki",
@@ -3769,6 +3731,44 @@
      "sim_et": 10.0451,
      "delta": 0.2651,
      "conditions": "sport-rider-hpcc"
+    }
+   ]
+  },
+  {
+   "make": "Kawasaki",
+   "model": "ZRX1200R (2001-2008)",
+   "year": 2001,
+   "disp_cc": 1164,
+   "real_et": 10.762,
+   "sim_et": 10.9304,
+   "delta": 0.1686,
+   "abs_delta": 0.1686,
+   "real_trap": 202.3,
+   "sim_trap": 199.7,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Cycle World 6/01 (ZRX1200R road test)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 6/01 (ZRX1200R road test)",
+     "weight": 0.7,
+     "real_et": 10.85,
+     "sim_et": 11.0167,
+     "delta": 0.1667,
+     "conditions": null
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Kawasaki ZRX1200R ('01), last tested 7/01 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 10.7,
+     "sim_et": 10.87,
+     "delta": 0.17,
+     "conditions": "motorcyclist-lacr"
     }
    ]
   },
@@ -5339,27 +5339,6 @@
    "tests": null
   },
   {
-   "make": "BMW",
-   "model": "R nineT",
-   "year": 2014,
-   "disp_cc": 1170.0,
-   "real_et": 11.05,
-   "sim_et": 11.3304,
-   "delta": 0.2804,
-   "abs_delta": 0.2804,
-   "real_trap": 193.6,
-   "sim_trap": 190.4,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Cycle World 12/14 (timing-strip, retro comparison)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 11.3942,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Yamaha",
    "model": "YZF-R3",
    "year": 2015,
@@ -5932,6 +5911,27 @@
    "tests": null
   },
   {
+   "make": "BMW",
+   "model": "R nineT",
+   "year": 2014,
+   "disp_cc": 1170.0,
+   "real_et": 11.05,
+   "sim_et": 11.3942,
+   "delta": 0.3442,
+   "abs_delta": 0.3442,
+   "real_trap": 193.6,
+   "sim_trap": 188.8,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Cycle World 12/14 (timing-strip, retro comparison)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Ducati",
    "model": "Diavel 1260 S (2019-2022)",
    "year": 2019,
@@ -5995,27 +5995,6 @@
    "tests": null
   },
   {
-   "make": "Kawasaki",
-   "model": "Z1000",
-   "year": 2014,
-   "disp_cc": 1043,
-   "real_et": 10.38,
-   "sim_et": 10.7285,
-   "delta": 0.3485,
-   "abs_delta": 0.3485,
-   "real_trap": 209.0,
-   "sim_trap": 207.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 10.7288,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Triumph",
    "model": "Daytona 660",
    "year": 2024,
@@ -6029,6 +6008,27 @@
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Z1000",
+   "year": 2014,
+   "disp_cc": 1043,
+   "real_et": 10.38,
+   "sim_et": 10.7288,
+   "delta": 0.3488,
+   "abs_delta": 0.3488,
+   "real_trap": 209.0,
+   "sim_trap": 207.2,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
@@ -6861,6 +6861,27 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "CB650F",
+   "year": 2014,
+   "disp_cc": 649,
+   "real_et": 12.5,
+   "sim_et": 11.9545,
+   "delta": -0.5455,
+   "abs_delta": 0.5455,
+   "real_trap": 177.5,
+   "sim_trap": 188.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Otomotif instrumented 402m test, Racelogic method (Indonesia, 11/2015)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 12.0208,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Aprilia",
    "model": "RSV4 Factory",
    "year": 2021,
@@ -7021,6 +7042,27 @@
    "tests": null
   },
   {
+   "make": "Triumph",
+   "model": "Bonneville T100",
+   "year": 2017,
+   "disp_cc": 900,
+   "real_et": 14.4,
+   "sim_et": 13.7502,
+   "delta": -0.6498,
+   "abs_delta": 0.6498,
+   "real_trap": 0.0,
+   "sim_trap": 157.5,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "inSella instrumented 0-400 m test of the Bonneville T100 Black, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Benelli",
    "model": "502C",
    "year": 2020,
@@ -7038,27 +7080,6 @@
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Honda",
-   "model": "CB650F",
-   "year": 2014,
-   "disp_cc": 649,
-   "real_et": 12.5,
-   "sim_et": 11.8425,
-   "delta": -0.6575,
-   "abs_delta": 0.6575,
-   "real_trap": 177.5,
-   "sim_trap": 191.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Otomotif instrumented 402m test, Racelogic method (Indonesia, 11/2015)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 11.9089,
    "n_tests": 1,
    "tests": null
   },
@@ -7282,27 +7303,6 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Triumph",
-   "model": "Bonneville T100",
-   "year": 2017,
-   "disp_cc": 900,
-   "real_et": 14.4,
-   "sim_et": 13.3753,
-   "delta": -1.0247,
-   "abs_delta": 1.0247,
-   "real_trap": 0.0,
-   "sim_trap": 163.1,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "inSella instrumented 0-400 m test of the Bonneville T100 Black, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,

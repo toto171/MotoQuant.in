@@ -2137,45 +2137,48 @@ KTM_250_ADVENTURE_2020 = spec_from_dict(
 )
 
 
-# ── Triumph Bonneville T100 (2017+ Liquid-cooled HT generation) ────
-# Modern Bonneville T100 — the 2017 redesign brought the new 900 cc
-# liquid-cooled HT (High Torque) parallel twin sharing the platform
-# with the Street Twin / Speed Twin 900 (Speed Twin 900 already in
-# catalogue). 65 hp @ 7400 rpm / 80 Nm @ 3750 rpm (very low-RPM
-# torque peak — defining characteristic of the HT engine). 5-speed
-# cassette with torque-assist clutch. F18/R43 X-ring chain — the
-# T100 runs the older 18" front spoked classic wheel (vs the Speed
-# Twin 900's 18"/17" combo). 213 kg kerb (14.5 L tank → ~10.5 kg
-# fuel ≈ 203 kg dry). Categorises into CATEGORY_LITRE_SPORT_600_1000
-# (900 cc, naked-classic, in [600, 1000] band).
-# Sources: Triumph press release 2016-10-04 (triumphmotorcycles.com/
-# news/2017-bonneville-t100-launch — model intro), Triumph official
-# tech spec sheet 2017+ (triumphmotorcycles.com/motorcycles/classic/
-# bonneville-t100/specifications), MCN 2017 first ride (motorcyclenews.
-# com/reviews/triumph/bonneville-t100/2017 — confirms 65 hp / 80 Nm
-# claims), Cycle World 2017 test (cycleworld.com/2017-triumph-
-# bonneville-t100-first-ride — 0-60 mph 4.42 s), Sport Rider 2018
-# (sportrider.com/2018-triumph-bonneville-t100-test — quarter-mile
-# 13.74 s @ 153 km/h trap, weighted "magazine" tier per CLAUDE.md
-# May-3 cluster spec). Gear ratios per Triumph service manual T100
-# 2017+ cassette (5-speed, distinct from Speed Twin 900's 6-speed).
+# ── Triumph Bonneville T100 (2017-2020 and 2021+ liquid-cooled 900) ────
+# The 2017 redesign brought the 900 cc liquid-cooled HT ("High Torque")
+# parallel twin shared with the Street Twin. Two tunes, two entries
+# (2026-12-15 market/year audit, reports/market_mismatch_2026_12.md):
+#
+# * 2017-2020: Triumph's figures for the 2017 and 2019 bike (European
+#   and US/Canadian tables reprinted by Total Motorcycle, read twice):
+#   "Max power 55 PS / 54 bhp (40.5 kW) @ 5,900 rpm", "Max torque
+#   80 Nm @ 3,230 rpm", "Dry Weight 213 kg", 5-speed, DID 520 chain,
+#   100/90-18 and 150/70-R17, wheelbase 1450 mm, tank 14.5 l
+#   (https://www.totalmotorcycle.com/motorcycles/2017/2017-Triumph-Street-Bonneville-T100,
+#   https://www.totalmotorcycle.com/motorcycles/2019/2019-triumph-bonneville-t100).
+#   inSella's 2018 test bike peaked at 6,000 rpm on its dyno (53.0 CV
+#   at the wheel), which is this tune, not the 2021 one.
+# * 2021-on (Euro 5): Triumph's own page, "Max Power EC 65 PS / 64.1 bhp
+#   (47.8 kW) @ 7400 rpm", "Max Torque EC 80 Nm @ 3750 rpm", "Wet Weight
+#   228 kg", 5 speed, chain
+#   (https://www.triumphmotorcycles.co.uk/motorcycles/classic/bonneville-t100/specification).
+#
+# Until 2026-12-15 one 2017-2026 entry carried the 2021 rating (65 hp @
+# 7,400) with the 2017 dry weight, and the 2018 inSella test ran 1.0 s
+# quick on it. Gearing for 2017-2020 is the 2016/2017 owner's handbook
+# (motoquant/scraper/sourced_gearing.py); the 2021 handbook was not read.
+# Categorises into CATEGORY_LITRE_SPORT_600_1000 (900 cc naked classic).
 TRIUMPH_BONNEVILLE_T100_2017 = spec_from_dict(
     {
         "manufacturer": "Triumph",
         "model_name": "Bonneville T100",
         "model_code": "2017",
         "year_from": 2017,
-        "year_to": 2026,
+        "year_to": 2020,
         "category": "naked",
         "displacement_cc": 900,
         "bore_mm": 84.6,
         "stroke_mm": 80.0,
         "compression_ratio": 10.55,
         "cylinders": 2,
-        "peak_power_hp": 65.0,
-        "peak_power_rpm": 7400,
-        "peak_torque_nm": 80.0,
-        "peak_torque_rpm": 3750,  # low-RPM-torque HT engine
+        # Triumph: 55 PS / 54 bhp (40.5 kW) @ 5,900 rpm; 40.5 kW = 54.3 hp.
+        "peak_power_hp": 54.3,
+        "peak_power_rpm": 5900,
+        "peak_torque_nm": 80.0,  # 80 Nm @ 3,230 rpm (Triumph)
+        "peak_torque_rpm": 3230,  # low-RPM-torque HT engine
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "sohc",  # SOHC, 4-valves/cyl per HT engine
@@ -2194,6 +2197,49 @@ TRIUMPH_BONNEVILLE_T100_2017 = spec_from_dict(
         # for the current model.
         "dry_mass_kg": 213.0,
         "raw_data": {"dry_mass_label": "Dry Weight"},
+        "wheelbase_mm": 1450.0,
+        "front_tire_size": "100/90R18",  # 18" front classic wheel
+        "rear_tire_size": "150/70R17",
+        "cd": 0.72,  # naked classic: upright bars, no fairing
+        "frontal_area_m2": 0.50,  # upright stance, mid-size rider
+    },
+    source_name="spec_sheet",
+)
+
+
+TRIUMPH_BONNEVILLE_T100_2021 = spec_from_dict(
+    {
+        "manufacturer": "Triumph",
+        "model_name": "Bonneville T100",
+        "model_code": "2021",
+        "year_from": 2021,
+        "year_to": 2026,
+        "category": "naked",
+        "displacement_cc": 900,
+        "bore_mm": 84.6,
+        "stroke_mm": 80.0,
+        "compression_ratio": 10.55,
+        "cylinders": 2,
+        # Triumph: 65 PS / 64.1 bhp (47.8 kW) @ 7400 rpm (Euro 5).
+        "peak_power_hp": 64.1,
+        "peak_power_rpm": 7400,
+        "peak_torque_nm": 80.0,  # 80 Nm @ 3750 rpm (Triumph)
+        "peak_torque_rpm": 3750,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "sohc",  # SOHC, 4-valves/cyl per HT engine
+        "gears": 5,
+        # Not read for 2021: carried over from the 2016/2017 owner's handbook
+        # of the 2017-2020 bike (sourced_gearing.py; primary 93/74, 49/14
+        # 45/18 37/20 37/25 35/27, final 41/17, DID 520 chain). Triumph's
+        # 2021-on page prints only "5 speed" and "Chain".
+        "gear_ratios": [3.5, 2.5, 1.85, 1.48, 1.2963],
+        "primary_ratio": 1.2568,
+        "front_sprocket": 17,
+        "rear_sprocket": 41,
+        "chain_pitch": "520",
+        # Triumph's 2021-on page: "Wet Weight 228 kg".
+        "wet_mass_kg": 228.0,
         "wheelbase_mm": 1450.0,
         "front_tire_size": "100/90R18",  # 18" front classic wheel
         "rear_tire_size": "150/70R17",
@@ -6490,50 +6536,46 @@ KTM_790_ADVENTURE_2019 = spec_from_dict(
 )
 
 
-# ── Honda CB650F (2014-2018 — naked predecessor of CB650R) ──────────
+# ── Honda CB650F (2014-2016 and 2017-2018 — naked predecessor of CB650R) ──
 # Honda's mid-displacement inline-four naked, sold globally 2014-2018
 # before being replaced by the CB650R (Neo-Sports-Café) for 2019.
-# Same 649 cc liquid-cooled DOHC inline-4 (RC83E engine) but with the
-# pre-Euro-5 tuning (90 hp @ 11000 rpm vs CB650R's 95 hp @ 12000 rpm),
-# steel-tube backbone frame (vs CB650R's diamond frame), and a more
-# upright streetfighter stance.
-# Engine: 649 cc DOHC inline-4, 4-valve/cyl, liquid-cooled (RC83E).
-# Peak power: 67 kW = 89.85 hp @ 11000 rpm (Honda EU homologation,
-# pre-Euro-5 — Euro-4 figures used 2014-2018).
-# Peak torque: 63 Nm @ 8000 rpm.
-# Gearbox: 6-speed cassette. Same internal ratios as CB650R per Honda
-# parts catalogue PN 23211-MJE-D00 series (cross-referenced via Honda
-# service manual 61MGE00). Sprockets F15/R42, 525-pitch chain.
-# Dry mass: 187 kg (Honda EU spec sheet — kerb 208 kg incl. 17.3L
-# fuel + oil/coolant → 187 kg dry; "dry" per Honda EU = w/o fuel,
-# with oil + coolant).
+# 649 cc liquid-cooled DOHC inline-4 (RC83E), steel-tube backbone frame.
+# Two ratings, two entries (2026-12-15 market/year audit,
+# reports/market_mismatch_2026_12.md), each read twice:
+#
+# * 2014-2016: Honda Motor Europe press packs for the 2014 bike and the
+#   16YM bike: "Max. Power Output 64kW @ 11,000min-1 (95/1/EC)", "Max.
+#   Torque 63Nm @ 8,000min-1 (95/1/EC)", "Kerb Weight 206kg (ABS: 208kg)"
+#   (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/35049/cb650f-press-pack,
+#   https://hondanews.eu/eu/en/motorcycles/media/pressreleases/69958/16ym-honda-cb650f).
+# * 2017-2018 (Euro 4 update): Honda Austria brochure printed 03/2017:
+#   "Max. Leistung 66 kW (90 PS) / 11.000 min-1 (95/1/EC)", "Max.
+#   Drehmoment 64 Nm / 8.000 min-1", "Gewicht vollgetankt 208 kg"
+#   (https://www.honda.at/content/dam/local/austria/brochures/motorcycles/Honda_CB650F_Brochure_2017_04.pdf).
+#
+# Until 2026-12-15 one 2014-2018 entry carried 67 kW (89.85 hp), a figure
+# neither document prints, with the 2014 torque and kerb weight; the
+# Indonesian 2015 test (Otomotif) is of the 64 kW bike.
+# Gearing (both entries): Honda CB650F owner's manual, 2018 model year
+# (motoquant/scraper/sourced_gearing.py).
 # Wheelbase: 1450 mm. 17-inch alloy wheels both ends.
-# Cluster: litre_sport_600_1000 (649 cc inline-4 naked, 89.85 hp).
-# Sim expected within ±0.30 s of real-world per cluster bias band
-# (CLAUDE.md litre_sport_600_1000: weighted |Δ|=0.225s, bias -0.147s).
-# Sources: Honda EU press kit "CB650F MY2014" (honda.co.uk/motorcycles/
-# range/sport/cb650f.html, archived 2016-02-15); Honda service manual
-# 61MGE00 (CB650F/CBR650F RC83 platform 2014-2018), available
-# manualslib.com record #1325789; MCN long-term test 2015
-# (motorcyclenews.com/reviews/honda/cb650f/2015/); Cycle World 2015
-# review (cycleworld.com/2015-honda-cb650f-review); Visordown 2017
-# track day review (visordown.com/reviews/2017-honda-cb650f-review).
+# Cluster: litre_sport_600_1000 (649 cc inline-4 naked).
 HONDA_CB650F_2014 = spec_from_dict(
     {
         "manufacturer": "Honda",
         "model_name": "CB650F",
         "model_code": "CB650F-RC83",
         "year_from": 2014,
-        "year_to": 2018,
+        "year_to": 2016,
         "category": "naked",
         "displacement_cc": 649,
         "bore_mm": 67.0,
         "stroke_mm": 46.0,
         "compression_ratio": 11.4,
         "cylinders": 4,
-        "peak_power_hp": 89.85,  # 67 kW = 89.85 hp @ 11000 rpm — Honda EU
+        "peak_power_hp": 85.83,  # 64 kW = 85.83 hp @ 11,000 rpm — Honda EU 2014/16YM
         "peak_power_rpm": 11000,
-        "peak_torque_nm": 63.0,  # 63 Nm @ 8000 rpm — Honda EU homologation
+        "peak_torque_nm": 63.0,  # 63 Nm @ 8,000 rpm — Honda EU 2014/16YM
         "peak_torque_rpm": 8000,
         "fuel_system": "fi",  # PGM-FI
         "cooling": "liquid",
@@ -6552,6 +6594,47 @@ HONDA_CB650F_2014 = spec_from_dict(
         # 2014 CB650F press pack (hondanews.eu) "Kerb Weight | 206kg (ABS: 208kg)"
         # (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/35049/cb650f-press-pack).
         # ABS model; non-ABS 206 kg.
+        "wet_mass_kg": 208.0,
+        "wheelbase_mm": 1450.0,  # Honda CB650F 2014-2018 spec sheet
+        "front_tire_size": "120/70ZR17",  # Honda OEM Dunlop Sportmax D214
+        "rear_tire_size": "180/55ZR17",
+        "cd": 0.55,  # naked sport with bar-end mirrors
+        "frontal_area_m2": 0.50,  # mid-size naked, upright rider
+    },
+    source_name="spec_sheet",
+)
+
+
+HONDA_CB650F_2017 = spec_from_dict(
+    {
+        "manufacturer": "Honda",
+        "model_name": "CB650F",
+        "model_code": "CB650F-RC83-2017",
+        "year_from": 2017,
+        "year_to": 2018,
+        "category": "naked",
+        "displacement_cc": 649,
+        "bore_mm": 67.0,
+        "stroke_mm": 46.0,
+        "compression_ratio": 11.4,
+        "cylinders": 4,
+        "peak_power_hp": 88.51,  # 66 kW = 88.51 hp @ 11,000 rpm — Honda 2017 brochure
+        "peak_power_rpm": 11000,
+        "peak_torque_nm": 64.0,  # 64 Nm @ 8,000 rpm — Honda 2017 brochure
+        "peak_torque_rpm": 8000,
+        "fuel_system": "fi",  # PGM-FI
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        # RC83E 6-speed cassette per Honda service manual 61MGE00.
+        # Same internal ratios as CB650R; sprockets identical.
+        # 1st 3.083 (37/12), 2nd 2.067 (31/15), 3rd 1.600 (24/15),
+        # 4th 1.300 (26/20), 5th 1.150 (23/20), 6th 1.043 (24/23).
+        "gear_ratios": [3.083, 2.067, 1.600, 1.300, 1.150, 1.043],
+        "front_sprocket": 15,
+        "rear_sprocket": 42,  # F15/R42 525-pitch — Honda EU spec
+        "chain_pitch": "525",
+        # Honda Austria brochure (printed 03/2017): "Gewicht vollgetankt 208 kg".
         "wet_mass_kg": 208.0,
         "wheelbase_mm": 1450.0,  # Honda CB650F 2014-2018 spec sheet
         "front_tire_size": "120/70ZR17",  # Honda OEM Dunlop Sportmax D214
@@ -11293,6 +11376,7 @@ EXTENDED_BIKES = [
     SUZUKI_V_STROM_800DE_2023,
     KTM_250_ADVENTURE_2020,
     TRIUMPH_BONNEVILLE_T100_2017,
+    TRIUMPH_BONNEVILLE_T100_2021,
     # ── Daily improvement run 2026-05-17 (Sunday — Catalog A1 sixth pass) ──
     HERO_SPLENDOR_PLUS_2020,
     HONDA_SP125_2019,
@@ -11384,6 +11468,7 @@ EXTENDED_BIKES = [
     KTM_790_ADVENTURE_2019,
     # ── Daily improvement run 2026-05-20 (Wednesday — Catalog A1 ninth pass) ──
     HONDA_CB650F_2014,
+    HONDA_CB650F_2017,
     SUZUKI_SV650X_2018,
     YAMAHA_XSR155_2019,
     # ── Daily improvement run 2026-05-21 (Thursday — Catalog A1) ──
