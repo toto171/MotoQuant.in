@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Akrapovič exhausts carry Akrapovič's own dyno table (2026-12-15)
+- Thirteen bike-specific Akrapovič exhausts lose their hand-written hp and
+  kg figures for the ratio of the two printed maxima in Akrapovič's
+  stock-vs-system dyno table and its printed weight change, each figure read
+  twice (`scripts/mod_evidence_2026_12.json`). Seven of eight slip-ons were
+  written at +2.5 to +7.1 % for real gains of +0.4 to +3.4 %; nine rows had no
+  weight saving (the Hayabusa system saves 14 kg). Values in
+  `motoquant/database/seed_catalogs/maker_dyno.py`, applied by the seed and by
+  `scripts/patch_2026_12_15_maker_dyno.py`. Five bike-specific Akrapovič
+  rows have no table (no product found, or none published) and are listed as
+  unsourced.
+  Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 4.
+
 ### Added — Sport Rider tests for entry, mid-twin, adventure, big-road and touring bikes (2026-12-15)
 - 14 rows of Sport Rider's archive table (`scripts/sport_rider_tables.json`,
   transcribed twice) that no benchmark used: 13 second tests (R 1200 GS,

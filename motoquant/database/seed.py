@@ -5392,6 +5392,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
         {
             "brand": "Akrapovic",
             "model": "Racing Full System Hayabusa",
+            # power and weight: the seed replaces the figures below with
+            # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
             "pn": "AK-HAYA-FS-TI",
             "type": "full",
             "mat": "titanium",
@@ -7216,6 +7218,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
         (
             "Akrapovic",
             "Full System Panigale",
+            # power and weight: the seed replaces the figures below with
+            # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
             "AK-PANIGALE-FS",
             9.0,
             6.0,
@@ -7301,6 +7305,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
         (
             "Akrapovic",
             "Evolution Slip-On Hayabusa",
+            # power and weight: the seed replaces the figures below with
+            # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
             "AK-HAYA-SLIP",
             5.0,
             3.0,
@@ -7312,6 +7318,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
         (
             "Akrapovic",
             "CBR1000RR Racing Full",
+            # power and weight: the seed replaces the figures below with
+            # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
             "AK-CBR1K-FULL",
             10.0,
             6.5,
@@ -7355,6 +7363,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
         (
             "Akrapovic",
             "RSV4 Racing Full",
+            # power and weight: the seed replaces the figures below with
+            # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
             "AK-RSV4-FULL",
             11.0,
             7.5,
@@ -8551,6 +8561,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "category": "exhaust",
                 "brand": "Akrapovic",
                 "model_name": "Slip-On Line Ninja 400/Z400",
+                # power and weight: the seed replaces the figures below with
+                # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
                 "part_number": "AKR-SO-N400",
                 "specs": {"type": "slip-on", "material": "titanium"},
                 "param_deltas": {
@@ -9202,6 +9214,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.drag_tires_cruiser import seed_drag_tires_cruiser
     from .seed_catalogs.euro_brand_exhausts import seed_euro_brand_exhausts
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
+    from .seed_catalogs.maker_dyno import apply_maker_dyno
     from .seed_catalogs.premium_universal import seed_premium_universal
     from .seed_catalogs.two_stroke import seed_two_stroke
     from .seed_recommended_fitments import seed_recommended_fitments
@@ -9224,6 +9237,12 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # Trask M8 turbo kits, and exhaust depth for Triumph/MV/Guzzi/CFMoto.
     n_parts += seed_drag_essentials(db)
     n_parts += seed_euro_brand_exhausts(db)
+    # December 2026 mod audit: Akrapovic exhausts whose maker publishes a
+    # stock-vs-system dyno table carry that table's power ratio and weight
+    # change (seed_catalogs/maker_dyno.py) in place of the hp / kg figures
+    # their catalog entries above were written with. Rows that existed
+    # before this seed are left to scripts/patch_2026_12_15_maker_dyno.py.
+    apply_maker_dyno(db._conn, min_id=db.parts.protect_ids_upto or 0)
     n_fitments = seed_bike_tire_fitments(db, preserve_existing=preserve_existing)
     # Recommended/drag_prep fitments (Apr 27, 2026): adds upgrade-tier fitments
     # beyond OEM with on-the-fly tire creation when referenced models are missing.
