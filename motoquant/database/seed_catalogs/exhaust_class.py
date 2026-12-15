@@ -135,6 +135,8 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 
 # Exhaust rows (exclusive slot 'exhaust', no maker table, not a two-stroke
 # expansion chamber) whose fitting bikes all lie at or under SMALL_MAX_HP.
+# AKR-SO-AEROX and AKR-RE650-SLP left with their rows (section 27: Akrapovic
+# sells no such exhausts).
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
         "AU-250-RACE",
@@ -152,11 +154,9 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "SS-GN-RE650-V2",
         "GPR-EVO4-HIM",
         "TBR-S1R-R3",
-        "AKR-SO-AEROX",
         "FMF-502C-SLIP",
         "RRP-EX-R15V4-SLP",
         "KH-EX-NS200-FULL",
-        "AKR-RE650-SLP",
         "AKR-CB350-FULL",
         "TFC-APACHE310-FULL",
         "TSL-CB300R-SLP",

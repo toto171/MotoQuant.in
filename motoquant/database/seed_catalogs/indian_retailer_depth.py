@@ -99,38 +99,9 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "in_stock",
                 "estimated_delivery_days": 2,
             },
-            {
-                "category": "exhaust",
-                "brand": "Akrapovic",
-                "model_name": "Akrapovic Slip-On Royal Enfield Interceptor 650",
-                "part_number": "AKR-RE650-SLP",
-                "specs": {
-                    "type": "slip_on",
-                    "material": "titanium",
-                    "weight_kg": 2.1,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 3.5,
-                    "engine.peak_torque_nm": 2.8,
-                    "chassis.dry_mass_kg": -2.8,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Royal Enfield"],
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 640,
-                        "displacement_max_cc": 660,
-                        "chain_pitch": "520",
-                    },
-                },
-                "price_inr": 58000,
-                "mrp_inr": 68000,
-                "retailer": "Powertec (Akrapovic Official)",
-                "retailer_url": "https://powertec.in/akrapovic",
-                "availability": "order",
-                "estimated_delivery_days": 14,
-            },
+            # AKR-RE650-SLP removed 2026-12-15 (mod audit section 27):
+            # Akrapovic sells no exhaust for the Royal Enfield 650 twins.
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "exhaust",
                 "brand": "Arrow",
@@ -749,36 +720,9 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "order",
                 "estimated_delivery_days": 14,
             },
-            {
-                "category": "air_filter",
-                "brand": "ProRam",
-                "model_name": "ProRam Intake System Suzuki Hayabusa (1299cc)",
-                "part_number": "PRM-HAYABUSA-INT",
-                "specs": {
-                    "type": "full_intake",
-                    "material": "aluminum",
-                    "diameter_mm": 89,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 4.2,
-                    "chassis.dry_mass_kg": -0.45,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1290,
-                        "displacement_max_cc": 1310,
-                    },
-                },
-                "price_inr": 18500,
-                "mrp_inr": 22000,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 28,
-            },
+            # PRM-HAYABUSA-INT removed 2026-12-15 (mod audit section 27):
+            # no 'ProRam' Hayabusa intake or ProRam brand found.
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "air_filter",
                 "brand": "K&N",

@@ -8386,26 +8386,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "retailer": "Vance & Hines India",
                 "delivery_days": 14,
             },
-            {
-                "category": "air_filter",
-                "brand": "S&S Cycle",
-                "model_name": "Stealth Air Cleaner HD X440",
-                "part_number": "SS-STEALTH-X440",
-                "specs": {"type": "high-flow"},
-                "param_deltas": {"engine.peak_power_hp": 0.8},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Harley-Davidson"],
-                        "displacement_min_cc": 430,
-                        "displacement_max_cc": 450,
-                    },
-                    "description": "S&S Stealth air cleaner for HD X440",
-                },
-                "price_inr": 9500,
-                "availability": "in_stock",
-                "retailer": "S&S India",
-            },
+            # SS-STEALTH-X440 removed 2026-12-15 (mod audit section 27):
+            # S&S sells no air cleaner for the H-D X440.
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 
@@ -8683,26 +8666,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "availability": "in_stock",
                 "retailer": "Malossi India",
             },
-            {
-                "category": "exhaust",
-                "brand": "Akrapovic",
-                "model_name": "Slip-On Race Aerox 155",
-                "part_number": "AKR-SO-AEROX",
-                "specs": {"type": "slip-on", "material": "titanium"},
-                "param_deltas": {
-                    "engine.peak_power_hp": 1.2,
-                    "chassis.dry_mass_kg": -1.5,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {"manufacturers": ["Yamaha"], "categories": ["scooter"]},
-                    "description": "Akrapovic race slip-on for Yamaha Aerox 155",
-                },
-                "price_inr": 28000,
-                "availability": "order",
-                "retailer": "Akrapovic EU",
-                "delivery_days": 21,
-            },
+            # AKR-SO-AEROX removed 2026-12-15 (mod audit section 27):
+            # Akrapovic sells no exhaust for the Yamaha Aerox 155.
+            # Listed in seed_catalogs/phantom_parts.py.
         ]
     )
 

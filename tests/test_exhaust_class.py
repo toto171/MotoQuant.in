@@ -264,7 +264,9 @@ class TestShippedRows:
     @pytest.mark.parametrize(
         ("part_numbers", "gain", "phrase", "n"),
         [
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 25),
+            # 25, then 23: two Akrapovic rows with no real product removed
+            # (section 27)
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 23),
             (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 30),
         ],
     )
@@ -285,7 +287,8 @@ class TestShippedRows:
     def test_mass_changes_are_kept(self, conn):
         rows = _members(conn, SMALL_EXHAUSTS | LARGE_SLIP_ONS)
         with_mass = [r for r in rows if _MASS in (_params(r)["param_deltas"] or {})]
-        assert len(with_mass) == 36
+        # 36, then 34: the two removed Akrapovic rows had mass deltas (section 27)
+        assert len(with_mass) == 34
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 
