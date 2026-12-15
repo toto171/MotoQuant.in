@@ -110,6 +110,14 @@ jobs:
         # hold must still have its reason. No simulation (~1 s).
         run: python scripts/check_benchmark_review.py
 
+      - name: Benchmark market gate (test vs catalog row market and tune)
+        # A measured test scored on a catalog row of another market, beside
+        # that market's own row, or on a row whose rating its own dyno run
+        # contradicts (peak rpm and power both off) fails unless baselined
+        # with a reason in tests/data/benchmark_market_baseline.json.
+        # No simulation (~1 s).
+        run: python scripts/check_benchmark_market.py
+
       - name: Seed dev database
         run: |
           python -m motoquant.run --db /tmp/ci.db db init

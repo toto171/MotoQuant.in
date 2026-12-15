@@ -79,6 +79,11 @@ KNOWN: dict[tuple[str, str, int], str] = {
         "road-logger tests trap low by about that much on every bike "
         "(reports/logger_splits_2026_12.md), so it does not settle drag."
     ),
+    ("Honda", "CB650F", 2017): (
+        "The 2017-2018 CB650F: the 2014 entry's body and drag figures, split "
+        "from it by power rating on 2026-12-15 (reports/market_mismatch_2026_12.md); "
+        "no test of its own."
+    ),
 }
 
 

@@ -2675,15 +2675,15 @@
    "trap_kmh": 181.2
   },
   {
-   "id": 786,
+   "id": 4651,
    "manufacturer": "Honda",
-   "model": "CB650F (2014-2018)",
-   "year_from": 2014,
+   "model": "CB650F (2017-2018)",
+   "year_from": 2017,
    "year_to": 2018,
    "category": "naked",
    "displacement_cc": 649.0,
-   "et_s": 11.925,
-   "trap_kmh": 186.8
+   "et_s": 11.927,
+   "trap_kmh": 186.0
   },
   {
    "id": 766,
@@ -2750,6 +2750,17 @@
    "displacement_cc": 799.0,
    "et_s": 12.02,
    "trap_kmh": 183.3
+  },
+  {
+   "id": 786,
+   "manufacturer": "Honda",
+   "model": "CB650F (2014-2016)",
+   "year_from": 2014,
+   "year_to": 2016,
+   "category": "naked",
+   "displacement_cc": 649.0,
+   "et_s": 12.037,
+   "trap_kmh": 184.0
   },
   {
    "id": 228,
@@ -3434,15 +3445,15 @@
    "trap_kmh": 160.5
   },
   {
-   "id": 715,
+   "id": 4650,
    "manufacturer": "Triumph",
-   "model": "Bonneville T100 (2017-2026)",
-   "year_from": 2017,
+   "model": "Bonneville T100 (2021-2026)",
+   "year_from": 2021,
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 900.0,
-   "et_s": 13.454,
-   "trap_kmh": 161.6
+   "et_s": 13.475,
+   "trap_kmh": 161.1
   },
   {
    "id": 192,
@@ -3608,6 +3619,17 @@
    "displacement_cc": 249.0,
    "et_s": 13.833,
    "trap_kmh": 165.3
+  },
+  {
+   "id": 715,
+   "manufacturer": "Triumph",
+   "model": "Bonneville T100 (2017-2020)",
+   "year_from": 2017,
+   "year_to": 2020,
+   "category": "naked",
+   "displacement_cc": 900.0,
+   "et_s": 13.836,
+   "trap_kmh": 154.6
   },
   {
    "id": 114,

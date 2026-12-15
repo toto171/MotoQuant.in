@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""patch_2026_12_15_market_splits.py -- split two catalog bikes by power rating.
+
+The 2026-12-15 market/year audit (reports/market_mismatch_2026_12.md) found
+two catalog entries whose rating belonged to a later model year than the
+test scored on them:
+
+* "Bonneville T100" 2017-2026 carried the 2021 Euro 5 rating (65 PS at
+  7,400 rpm); the 2017-2020 bike is rated 55 PS at 5,900 rpm, and inSella's
+  2018 test bike is that one. Now 2017-2020 and 2021-2026.
+* "CB650F" 2014-2018 carried 67 kW, which no Honda document prints; the
+  2014-2016 bike is rated 64 kW and the 2017-2018 bike 66 kW. Otomotif's
+  2015 test bike is a 64 kW one. Now 2014-2016 and 2017-2018.
+
+This patch:
+
+1. narrows each existing database row to its first generation (renaming
+   "Bonneville T100 (2017-2026)" to "(2017-2020)" and "CB650F (2014-2018)"
+   to "(2014-2016)"), keeping its id so links to the bike's page keep
+   working;
+2. imports the later generation of each through the validator-gated
+   importer (``import_batch``) and links its OEM tyre fitments with the
+   picker ``patch_2026_12_01_new_models`` uses.
+
+Chain position: FIRST in ``RESEED_CHAIN``, before
+``reseed_configs_from_specs``. The reseed matches a row to the spec with the
+widest year overlap, and the old 2017-2026 T100 row overlaps the 2021-2026
+spec more than the 2017-2020 one, so the rows must be narrowed before the
+reseed runs. Running first also gives the two new rows the reseed and every
+later patch, like any other catalog bike.
+
+Idempotent: a rename only touches a row that still carries the old name,
+``import_batch`` reuses a row with the same name and years, and a fitment
+is linked only for an empty (bike, position) slot.
+
+Usage:
+    MOTOQUANT_DB=<db> python scripts/patch_2026_12_15_market_splits.py [--dry-run]
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from patch_2026_12_01_new_models import fill_fitments  # noqa: E402
+
+from motoquant.database import MotoQuantDB  # noqa: E402
+from motoquant.scraper.importer import import_batch  # noqa: E402
+from motoquant.scraper.known_bikes_extended import (  # noqa: E402
+    HONDA_CB650F_2017,
+    TRIUMPH_BONNEVILLE_T100_2021,
+)
+
+#: (manufacturer, old row name, new row name, new year_to)
+RENAMES = (
+    ("Triumph", "Bonneville T100 (2017-2026)", "Bonneville T100 (2017-2020)", 2020),
+    ("Honda", "CB650F (2014-2018)", "CB650F (2014-2016)", 2016),
+)
+
+NEW_SPECS = (TRIUMPH_BONNEVILLE_T100_2021, HONDA_CB650F_2017)
+
+#: The importer writes "Scraped at <spec.scraped_at>" into each provenance
+#: row; a fixed date keeps a re-run from adding fresh copies.
+SCRAPED_AT = "2026-12-15T00:00:00"
+
+
+def _maker_id(db: MotoQuantDB, name: str) -> int | None:
+    row = db._conn.execute(
+        "SELECT id FROM manufacturers WHERE name = ?", (name,)
+    ).fetchone()
+    return None if row is None else row[0]
+
+
+def narrow_rows(db: MotoQuantDB, dry_run: bool) -> int:
+    """Narrow each old row to the first generation it now holds."""
+    count = 0
+    for maker, old, new, year_to in RENAMES:
+        mid = _maker_id(db, maker)
+        if mid is None:
+            continue
+        row = db._conn.execute(
+            "SELECT id FROM bike_models WHERE manufacturer_id = ? AND model_name = ?",
+            (mid, old),
+        ).fetchone()
+        if row is None:
+            continue
+        count += 1
+        if not dry_run:
+            db._conn.execute(
+                "UPDATE bike_models SET model_name = ?, year_to = ?, "
+                "updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+                (new, year_to, row[0]),
+            )
+    if not dry_run:
+        db._conn.commit()
+    return count
+
+
+def new_rows(db: MotoQuantDB) -> list[tuple[int, object]]:
+    """(bike id, spec) of each row the import created."""
+    rows = []
+    for spec in NEW_SPECS:
+        mid = _maker_id(db, spec.manufacturer)
+        if mid is None:
+            continue
+        row = db._conn.execute(
+            """SELECT id FROM bike_models
+               WHERE manufacturer_id = ? AND model_name LIKE ?
+                 AND year_from = ? AND year_to = ?""",
+            (mid, f"{spec.model_name}%", spec.year_from, spec.year_to),
+        ).fetchone()
+        if row is not None:
+            rows.append((row[0], spec))
+    return rows
+
+
+def main(argv: list[str]) -> int:
+    logging.getLogger("motoquant").setLevel(logging.ERROR)
+    dry_run = "--dry-run" in argv
+    db_path = os.environ.get("MOTOQUANT_DB", str(ROOT / "motoquant.db"))
+    db = MotoQuantDB(db_path)
+    db.initialize()
+    try:
+        narrowed = narrow_rows(db, dry_run)
+        print(f"rows narrowed to their first generation: {narrowed}")
+        for spec in NEW_SPECS:
+            spec.scraped_at = SCRAPED_AT
+        before = db.bikes.count_models()
+        summary = import_batch(db, list(NEW_SPECS), dry_run=dry_run)
+        after = db.bikes.count_models()
+        print(
+            f"later generations: {len(NEW_SPECS)} specs, imported {summary['imported']}, "
+            f"invalid {summary['skipped_invalid']}, "
+            f"held back {summary['held_back_review']}, errors {summary['errors']}; "
+            f"bike models {before} -> {after}" + (" [dry run]" if dry_run else "")
+        )
+        if (
+            summary["skipped_invalid"]
+            or summary["errors"]
+            or summary.get("held_back_review")
+        ):
+            return 1
+        if not dry_run:
+            rows = new_rows(db)
+            print(f"tire fitments filled: {fill_fitments(db, [r[0] for r in rows])}")
+    finally:
+        db.close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

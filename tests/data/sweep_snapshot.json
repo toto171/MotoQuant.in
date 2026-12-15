@@ -878,13 +878,21 @@
       "trap_kmh": 168.0671,
       "trap_ms": 46.685305
     },
-    "Bonneville T100 (2017-2026)|2017": {
-      "eighth_s": 8.571232,
-      "et_s": 13.45422,
+    "Bonneville T100 (2017-2020)|2017": {
+      "eighth_s": 8.74321,
+      "et_s": 13.83637,
       "finished": true,
-      "sixty_ft_s": 2.025024,
-      "trap_kmh": 161.6113,
-      "trap_ms": 44.892039
+      "sixty_ft_s": 1.993101,
+      "trap_kmh": 154.6399,
+      "trap_ms": 42.955531
+    },
+    "Bonneville T100 (2021-2026)|2021": {
+      "eighth_s": 8.578207,
+      "et_s": 13.474903,
+      "finished": true,
+      "sixty_ft_s": 2.021764,
+      "trap_kmh": 161.1336,
+      "trap_ms": 44.759326
     },
     "Bonneville T120 (2016-2026)|2016": {
       "eighth_s": 8.174916,
@@ -1054,13 +1062,21 @@
       "trap_kmh": 147.7582,
       "trap_ms": 41.043938
     },
-    "CB650F (2014-2018)|2014": {
-      "eighth_s": 7.679381,
-      "et_s": 11.925266,
+    "CB650F (2014-2016)|2014": {
+      "eighth_s": 7.732555,
+      "et_s": 12.037438,
       "finished": true,
-      "sixty_ft_s": 1.865047,
-      "trap_kmh": 186.7799,
-      "trap_ms": 51.883305
+      "sixty_ft_s": 1.8654,
+      "trap_kmh": 184.0236,
+      "trap_ms": 51.117655
+    },
+    "CB650F (2017-2018)|2017": {
+      "eighth_s": 7.665594,
+      "et_s": 11.927354,
+      "finished": true,
+      "sixty_ft_s": 1.85027,
+      "trap_kmh": 185.977,
+      "trap_ms": 51.66029
     },
     "CB650R (2021-2025)|2021": {
       "eighth_s": 7.615139,

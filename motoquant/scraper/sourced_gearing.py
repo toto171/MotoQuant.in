@@ -3246,6 +3246,7 @@ SOURCED_GEARING: list[dict] = [
     {
         "bikes": [
             ("Honda", "CB650F", 2014),
+            ("Honda", "CB650F", 2017),
         ],
         "primary": 1.69,
         "ratios": [3.071, 2.352, 1.888, 1.56, 1.37, 1.214],
@@ -3254,7 +3255,7 @@ SOURCED_GEARING: list[dict] = [
         "source": "Honda CB650F/CB650FA owner's manual (2018 J model year, North American edition), specifications: gears 3.071 / 2.352 / 1.888 / 1.560 / 1.370 / 1.214; reduction ratio (primary / final) 1.690 / 2.800",
         "url": "https://www.bike-parts-honda.es/thumbs/pdf_url/img/owner_manuals/owner_CB650FJ_FAJ_EN/2500_2500/0128.pdf",
         "evidence": "oem_document",
-        "note": "Last year of the 2014-2018 generation. Teeth not printed; 15/42 reproduces 2.800.",
+        "note": "Last year of the 2014-2018 generation (both catalog entries since the 2026-12-15 split by power rating). Teeth not printed; 15/42 reproduces 2.800.",
     },
     {
         "bikes": [

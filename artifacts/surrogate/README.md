@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.59, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_59.npz` | v2.59 training dataset (9,087 rows × 26 features) | 646 KB |
+| `surrogate_numpy.npz` | **v2.60, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_60.npz` | v2.60 training dataset (9,113 rows × 26 features) | 648 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,23 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.60 (December 15, 2026)
+
+Regen trigger: catalog change. The Bonneville T100 and the CB650F are each
+split into two entries by power rating (T100 2017-2020 at 55 PS @ 5,900
+rpm and 2021-2026 at 65 PS @ 7,400; CB650F 2014-2016 at 64 kW and
+2017-2018 at 66 kW), so the catalog grows from 538 to 540 bikes
+(reports/market_mismatch_2026_12.md). No physics change; the pinned
+references are unchanged. Same recipe as v2.59 → 9,113 tasks, 9,113 valid
+rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.59 | v2.60 |
+|---|---|---|
+| Holdout MAE | 50.7 ms (n=1,355) | 50.8 ms (n=1,359) |
+| Holdout RMSE | 76.0 ms | 72.9 ms |
+| Holdout R² | 0.9994 | 0.9994 |
+| Trap MAE | 0.83 km/h | 0.83 km/h |
 
 ## v2.59 (December 15, 2026)
 
