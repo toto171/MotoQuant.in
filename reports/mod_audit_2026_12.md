@@ -13,9 +13,10 @@ two-stroke bikes, and section 9 gives full systems on bigger inline fours,
 twins and triples the gain Akrapovič's tables show for that layout. Section
 11 writes into the data which values are still estimates (329 of the 516
 parts that change the bike carry at least one) and fixes an exhaust that
-fitted no bike. Section 12 withdraws the values physics does not allow,
-starting with the chain efficiency gains. No published test was found for
-shift, launch, clutch, chain or traction parts.
+fitted no bike. Section 12 withdraws the one kind of value physics does not
+allow (the chain efficiency gains) and applies the same test to nitrous,
+wheelie bars, batteries and clutches, which keep their values. No published
+test was found for shift, launch, clutch, chain or traction parts.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
 three pinned reference times are bit-identical and `make accuracy` matches the
@@ -784,6 +785,58 @@ database (it puts back each row's exact multiplier) and delete the rule from
 in the catalog writes a chain efficiency (a new part that does fails), that
 restoring and withdrawing again gives the shipped rows exactly, and that a
 fresh seed carries the withdrawal.
+
+**The same test on nitrous, wheelie bars, batteries and clutches.** None
+of these has a value physics rules out on every bike it fits, so nothing
+else is withdrawn; each keeps its value and its `unsourced` label. Reads
+are in `scripts/mod_evidence_2026_12.json` ("bounds"), each figure read
+twice.
+
+* **Nitrous shots** are the product (the jetting a kit is sold with) and
+  stay. The largest shot against engine size is the NOS 20-shot on the Hero
+  Xtreme 160R (163 cc, 15.2 hp): 35 hp is a brake mean effective pressure of
+  about 23 bar, more than twice a road engine's, but inside what nitrous and
+  boosted racing engines run, and Nitrous Express sells its single-cylinder
+  kit jetted for 10, 15, 20 or 25 hp for "any single cylinder engine". The
+  simulator has no engine-durability model, so it cannot say the engine
+  breaks. Two leads: Nitrous Express says never to engage a system below
+  3,000 rpm, and the simulator ramps the shot in from the start of the run
+  at any rpm above 1,000; and six kits (NX 20, 40, micro 15 and dual 60, ZEX
+  35 and 50) carry no mass although each has a bottle (the other eleven add
+  3.5-6.5 kg, unsourced). A missing mass cannot be withdrawn, and no kit
+  weight was found to put in.
+* **Wheelie bars** raise the wheelie limit, which is physics. Every bar acts
+  as 450 mm long (the config default); the 4 to 16 inch lengths in the
+  names are not read, and no source says what those inches measure (the
+  bar, or the reach behind the tyre), so the length is not changed.
+* **Clutch kits** change nothing in a quarter mile (section 10). Their
+  friction, spring and slipper values sit near the config defaults and stay
+  labelled.
+* **Batteries**: a battery cannot save more than the battery it replaces
+  weighs. Two rows break that bound on some of the bikes they fit, but not
+  on all, so they are flagged rather than withdrawn:
+  * Antigravity RE-START "BMW M1000RR", -2.2 kg: the M 1000 RR comes with
+    BMW's M Lightweight Battery (lithium-ion, 12 V / 5 Ah, standard
+    equipment), which weighs 1,288 g, so on the two M 1000 RR entries the
+    saving is impossible. The row also fits the S 1000 RR 2015-2024, HP4
+    Race and M 1000 XR; on an S 1000 RR with the standard battery (about
+    2 kg heavier, per the same page) 2.2 kg is within bounds.
+  * Yuasa YTZ10S "lithium", -1.85 kg on the GSX-R1000: Yuasa's YTZ10S is an
+    AGM battery weighing 3.2 kg, and Yuasa lists the YTX12-BS (9.2 lb,
+    4.2 kg) for the 2001-04 GSX-R1000, the YT12A-BS (7.7 lb, 3.5 kg) for
+    2005-16 and the YTZ10S itself for 2017-20. If the row is Yuasa's
+    YTZ10S, it saves 1.0, 0.3 and 0 kg; if it is a lithium battery in the
+    YTZ10S size (other makers sell those), 1.85 kg is within bounds on
+    every generation. The row's brand and code say one thing and its name
+    and type the other, so it stays as it is, flagged.
+  * The Motobatt MBTX20UHD (AGM, 21-23.5 Ah, 6.5 kg) takes 2.0 kg off every
+    bike from 300 cc. It is a 20 Ah-size battery; on a bike that carries
+    one, it saves about nothing, and it does not fit the battery box of a
+    300-600 cc bike. The fault is its fitment, which needs per-bike battery
+    data the catalog does not have.
+  The catalog has no OEM battery type or weight per bike, so every battery
+  mass change is an estimate against an unknown; per-bike battery data
+  would turn these rows into measured differences.
 
 ## 13. Stock-side leads seen on the way (other lanes)
 

@@ -1735,5 +1735,68 @@
     }
    ]
   }
+ },
+ "bounds": {
+  "_about": "Section 12 of reports/mod_audit_2026_12.md: the bounded-or-impossible test on nitrous, wheelie bars, batteries and clutches. Every figure read twice (first read by the audit, second by a fresh agent given only the urls). Nothing here sets or withdraws a value.",
+  "rule": "a value nobody has measured keeps its number and its unsourced label if physics allows it on the bikes it fits; it is withdrawn only if physics rules it out on every bike it fits",
+  "reads": [
+   {
+    "source": "https://coyotedirect.com/products/nitrous-express-single-cyl-piranha-nitrous-kit-w-2-5lb-bottle",
+    "what": "Nitrous Express Single Cyl Piranha Nitrous Kit w/2.5lb Bottle (NEX60011P)",
+    "figures": "'jetting for 10,15,20 or 25HP'; 'Direct-port system for any single cylinder engine'",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "a 20 hp shot on a single is a jetting the maker sells, so the NOS 20-shot on 150-200 cc bikes stays"
+   },
+   {
+    "source": "https://www.nitrousexpress.com/images/mcistructions20099.pdf",
+    "what": "Nitrous Express motorcycle installation instructions",
+    "figures": "'Never engage the system below 3,000 RPM's.'; no kit or bottle weight (bottle sizes are N2O capacity)",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "lead only: the simulator ramps the shot in from the start at any rpm above 1,000; no kit mass to fill the six kits without one"
+   },
+   {
+    "source": "https://bmw-motorrad.co.uk/en/models/m/m1000rr/technicaldata.html",
+    "what": "BMW M 1000 RR technical data",
+    "figures": "Battery 'M Lightweight Battery, 12 V / 5 Ah, Lithium-ion', standard equipment",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "the M 1000 RR's own battery is lithium-ion"
+   },
+   {
+    "source": "https://www.leebmann24.com/li/en/product/bmw-motorrad-m-lightweight-battery-5-ah-10001014",
+    "what": "BMW Motorrad M lightweight battery 5 Ah (dealer page)",
+    "figures": "'weighs just 1,288 grams'; 'a full 2,000 grams lighter than the standard battery'",
+    "read_1": "as quoted",
+    "read_2": "1288 g; 2,000 grams lighter than the standard battery",
+    "use": "Antigravity RE-START M1000RR (-2.2 kg) cannot save 2.2 kg on an M 1000 RR (its battery weighs 1.288 kg); within bounds on an S 1000 RR with the standard battery; flagged, not withdrawn"
+   },
+   {
+    "source": "https://cdn.shopify.com/s/files/1/0656/3128/9563/files/Yuasa-HPMF-YTZ10S-Datasheet.pdf",
+    "what": "Yuasa HPMF YTZ10S datasheet",
+    "figures": "separator AGM; 8.6 Ah (10 h); 'Mean Weight with Acid' 3.2kg",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "Yuasa's YTZ10S is AGM, 3.2 kg"
+   },
+   {
+    "source": "https://www.yuasabatteries.com/wp-content/uploads/2021/03/2021-Application-Guide.pdf",
+    "what": "Yuasa 2021 application guide",
+    "figures": "GSX-R1000 '01-'04 YTX12-BS; '05-'16 YT12A-BS; '17-'18 and '20 YTZ10S. Weight with acid: YTZ10S 7.0 lb, YTX12-BS 9.2 lb, YT12A-BS 7.7 lb",
+    "read_1": "as quoted",
+    "read_2": "as quoted (both reads covered characters 0-100000 of 120000)",
+    "use": "Yuasa's YTZ10S saves 1.0, 0.3 and 0 kg on the three GSX-R1000 generations; the row's -1.85 kg fits only a lithium battery of that size, which its name says and its brand and code do not; flagged, not withdrawn"
+   },
+   {
+    "source": "https://www.xpertmotogear.com.au/products/mbtx20uhd",
+    "what": "Motobatt Quadflex AGM MBTX20UHD",
+    "figures": "AGM; C10 22.5Ah, C20 23.5Ah; weight 6.50kg / 14.33lbs",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "a 20 Ah-size AGM battery saves about nothing on a bike that carries one and does not fit a 300-600 cc bike; the -2.0 kg on every bike from 300 cc is a fitment fault; flagged"
+   }
+  ],
+  "not_found": "kit or installed weights for nitrous kits; what the inch figure of a wheelie bar measures; OEM battery type or weight per catalog bike"
  }
 }
