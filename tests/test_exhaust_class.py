@@ -296,8 +296,10 @@ class TestShippedRows:
         rows = _members(conn, SMALL_EXHAUSTS | LARGE_SLIP_ONS)
         with_mass = [r for r in rows if _MASS in (_params(r)["param_deltas"] or {})]
         # 36, then 34: the two removed Akrapovic rows had mass deltas (section 27);
-        # 33 after the CB350 row went too (section 28)
-        assert len(with_mass) == 33
+        # 33 after the CB350 row went too (section 28); 35 since the KTM 1290
+        # Super Adventure and Norden 901 slip-ons carry their printed weight
+        # change (section 32)
+        assert len(with_mass) == 35
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 
