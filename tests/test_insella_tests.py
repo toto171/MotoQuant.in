@@ -79,6 +79,39 @@ def test_a_reprinted_table_is_not_a_second_test():
         assert sum(d != "same_pass" for d in decisions) == 1, decisions
 
 
+def test_no_bike_is_scored_on_another_bikes_table():
+    # inSella has printed one bike's table on another bike's page: the Bear
+    # 650 page (2025) carries the 2019 Interceptor 650 test, every time,
+    # speed and braking figure equal and only kW and rpm rounded differently.
+    # A table whose top speed, times, roll-ons and braking match a test of a
+    # different bike is not that bike's, so it is never used.
+    core = (
+        "vmax_kmh",
+        "t400_s",
+        "t1000_s",
+        "t0_100_s",
+        "ripresa400_s",
+        "ripresa1000_s",
+        "brake_100_m",
+    )
+    bikes = {}
+    for r in DATA["rows"]:
+        key = tuple(r["reads"]["first_read"][k] for k in core)
+        bikes.setdefault(key, []).append(r)
+    for rows in bikes.values():
+        models = {(r["manufacturer"], r["model"]) for r in rows}
+        if len(models) > 1:
+            used = [r for r in rows if r["decision"] in ("benchmark", "second_test")]
+            assert len({(r["manufacturer"], r["model"]) for r in used}) <= 1, [
+                r["url"] for r in rows
+            ]
+            assert any(r["decision"] == "excluded" for r in rows), [
+                r["url"] for r in rows
+            ]
+    bear = next(r for r in DATA["rows"] if r["model"] == "Bear 650")
+    assert bear["decision"] == "excluded"
+
+
 @pytest.mark.parametrize("row", _corpus_rows(), ids=lambda r: f"{r[1]} {r[2]}")
 def test_rows_are_measured_first_motion_400_m_tests(row):
     src = row[5]

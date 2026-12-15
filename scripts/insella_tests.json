@@ -1,5 +1,5 @@
 {
- "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes (singles, adventure, mid twins). Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used.",
+ "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes: a first batch for singles, adventure bikes and mid twins, a second for cruisers, mid twins, singles, touring bikes and the ZX-4RR. Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used. In the second batch the first read missed the sidebar weight of six pages (Challenger, Scram 411, Diavel 1260 S, Rocket 3 R, 502C, FTR 1200 S). A table is a bike's only if no other bike's test prints the same top speed, times and braking: the Bear 650 page reprints the 2019 Interceptor test.",
  "method": {
   "equipment": "Each page names its data logger: 'Acquisizione dati con CORRYS-DATRON DAS1A' (an optical speed-over-ground sensor) on tests to 2023, 'sistema satellitare Leane - Suchy Data System' (GPS) from 2024; wheel power on a 'Banco prova Dynojet's 150 Dynamometer'; weight on 'Bilancia Computer Scales Longacre 7263'.",
   "not_stated": "No page states the rider, fuel load, venue, surface or weather of the runs, so no row carries test conditions.",
@@ -1185,6 +1185,1263 @@
    "model": "Tracer 7",
    "year": 2023,
    "reason": "Timing-convention check only; the second reader's summary called it a Tracer 7 GT, so the variant is uncertain."
+  },
+  {
+   "url": "https://www.insella.it/prova/royal-enfield-super-meteor-650-2023",
+   "page_model": "Royal Enfield Super Meteor 650 2023",
+   "model_year_line": "Royal Enfield Super Meteor 650 2023",
+   "published": "01 Febbraio 2025",
+   "author": "Ferdinando Restelli",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 155.8,
+     "t400_s": 15.0,
+     "t1000_s": 29.5,
+     "t0_100_s": 6.5,
+     "ripresa400_s": 15.5,
+     "ripresa1000_s": 30.5,
+     "wheel_cv": 43.5,
+     "wheel_kw": 32.4,
+     "wheel_rpm": 7447,
+     "brake_100_m": 36.5,
+     "weight_kg": 231.0,
+     "declared_kg": 241
+    },
+    "second_read": {
+     "vmax_kmh": 155.8,
+     "t400_s": 15.0,
+     "t1000_s": 29.5,
+     "t0_100_s": 6.5,
+     "ripresa400_s": 15.5,
+     "ripresa1000_s": 30.5,
+     "wheel_cv": 43.5,
+     "wheel_kw": 32.4,
+     "wheel_rpm": 7447,
+     "brake_100_m": 36.5,
+     "weight_kg": 231.0,
+     "declared_kg": 241
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Royal Enfield",
+   "model": "Super Meteor 650",
+   "year": 2023,
+   "reason": "The bound row was DERIVED from 0-100 km/h (weight 0.1).",
+   "row": {
+    "et": 15.0,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/royal-enfield-interceptor-2019",
+   "page_model": "Royal Enfield Interceptor 2019",
+   "model_year_line": "Royal Enfield Interceptor 2019",
+   "published": "30 Gennaio 2021",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 172.4,
+     "t400_s": 14.7,
+     "t1000_s": 28.6,
+     "t0_100_s": 6.1,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 29.2,
+     "wheel_cv": 43.4,
+     "wheel_kw": 32.3,
+     "wheel_rpm": 6872,
+     "brake_100_m": 41.5,
+     "weight_kg": 202.0,
+     "declared_kg": 210
+    },
+    "second_read": {
+     "vmax_kmh": 172.4,
+     "t400_s": 14.7,
+     "t1000_s": 28.6,
+     "t0_100_s": 6.1,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 29.2,
+     "wheel_cv": 43.4,
+     "wheel_kw": 32.3,
+     "wheel_rpm": 6872,
+     "brake_100_m": 41.5,
+     "weight_kg": 202.0,
+     "declared_kg": 210
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Royal Enfield",
+   "model": "Interceptor 650",
+   "year": 2019,
+   "reason": "The bound row was DERIVED from 0-100 km/h (weight 0.1). inSella's 2025 summary article (news/quanto-fa-royal-enfield-interceptor-650-ecco-tutti-dati-71805) prints the same figures to two decimals (0-400 m 14,70 s).",
+   "row": {
+    "et": 14.7,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/royal-enfield-bear-650-2025",
+   "page_model": "Royal Enfield Bear 650 2025",
+   "model_year_line": "Royal Enfield Bear 650 2025",
+   "published": "13 Agosto 2026",
+   "author": "Massimo Miliani",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 172.4,
+     "t400_s": 14.7,
+     "t1000_s": 28.6,
+     "t0_100_s": 6.1,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 29.2,
+     "wheel_cv": 43.4,
+     "wheel_kw": 32.4,
+     "wheel_rpm": 6870,
+     "brake_100_m": 41.5,
+     "weight_kg": 210.0,
+     "declared_kg": 214
+    },
+    "second_read": {
+     "vmax_kmh": 172.4,
+     "t400_s": 14.7,
+     "t1000_s": 28.6,
+     "t0_100_s": 6.1,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 29.2,
+     "wheel_cv": 43.4,
+     "wheel_kw": 32.4,
+     "wheel_rpm": 6870,
+     "brake_100_m": 41.5,
+     "weight_kg": 210.0,
+     "declared_kg": 214
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "\"210,5 kg rilevati in ordine di marcia, senza carburante\" (the same 210,5 kg that inSella's Interceptor 650 summary prints)",
+   "decision": "excluded",
+   "manufacturer": "Royal Enfield",
+   "model": "Bear 650",
+   "year": 2025,
+   "reason": "Not this bike's table: top speed, every time, braking and all ten fuel and range figures equal the 2019 Interceptor test's; only kW and rpm differ by a rounding (32,4 against 32,3; 6870 against 6872). The Bear 650 has a different chassis, wheels and gearing."
+  },
+  {
+   "url": "https://www.insella.it/prova/harley-davidson-nightster-2023",
+   "page_model": "Harley-Davidson Nightster 2023",
+   "model_year_line": "Harley-Davidson Nightster 2023",
+   "published": "31 Maggio 2023",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 179.3,
+     "t400_s": 11.9,
+     "t1000_s": 24.0,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 14.0,
+     "ripresa1000_s": 26.5,
+     "wheel_cv": 74.3,
+     "wheel_kw": 55.4,
+     "wheel_rpm": 6100,
+     "brake_100_m": 37.4,
+     "weight_kg": 213.0,
+     "declared_kg": 221
+    },
+    "second_read": {
+     "vmax_kmh": 179.3,
+     "t400_s": 11.9,
+     "t1000_s": 24.0,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 14.0,
+     "ripresa1000_s": 26.5,
+     "wheel_cv": 74.3,
+     "wheel_kw": 55.4,
+     "wheel_rpm": 6100,
+     "brake_100_m": 37.4,
+     "weight_kg": 213.0,
+     "declared_kg": 221
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Harley-Davidson",
+   "model": "Nightster",
+   "year": 2023,
+   "reason": "Second test next to Cycle World's 2022 comparison figure (magazine weight 0.7).",
+   "row": {
+    "et": 11.9,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/indian-challenger-limited-2021",
+   "page_model": "Indian Motorcycle Challenger Dark Limited 2021",
+   "model_year_line": "Indian Motorcycle Challenger Dark Limited 2021",
+   "published": "26 Aprile 2021",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 172.3,
+     "t400_s": 12.5,
+     "t1000_s": 25.1,
+     "t0_100_s": 3.9,
+     "ripresa400_s": 12.7,
+     "ripresa1000_s": 25.4,
+     "wheel_cv": 100.9,
+     "wheel_kw": 74.2,
+     "wheel_rpm": 5300,
+     "brake_100_m": 40.2,
+     "weight_kg": null,
+     "declared_kg": 381
+    },
+    "second_read": {
+     "vmax_kmh": 172.3,
+     "t400_s": 12.5,
+     "t1000_s": 25.1,
+     "t0_100_s": 3.9,
+     "ripresa400_s": 12.7,
+     "ripresa1000_s": 25.4,
+     "wheel_cv": 100.9,
+     "wheel_kw": 74.2,
+     "wheel_rpm": 5300,
+     "brake_100_m": 40.2,
+     "weight_kg": 381.0,
+     "declared_kg": 381
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Indian",
+   "model": "Challenger",
+   "year": 2021,
+   "reason": "No test before. Dark Limited is a trim of the Challenger (same PowerPlus 108 engine, chassis and fairing).",
+   "row": {
+    "et": 12.5,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the Challenger Dark Limited, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/kawasaki-vulcan-s-2023",
+   "page_model": "Kawasaki Vulcan S 2023",
+   "model_year_line": "Kawasaki Vulcan S 2023",
+   "published": "26 Maggio 2024",
+   "author": "Redazione online",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 173.5,
+     "t400_s": 13.7,
+     "t1000_s": 27.0,
+     "t0_100_s": 5.0,
+     "ripresa400_s": 14.2,
+     "ripresa1000_s": 27.5,
+     "wheel_cv": 57.3,
+     "wheel_kw": 42.7,
+     "wheel_rpm": 7200,
+     "brake_100_m": 34.3,
+     "weight_kg": 221.0,
+     "declared_kg": 229
+    },
+    "second_read": {
+     "vmax_kmh": 173.5,
+     "t400_s": 13.7,
+     "t1000_s": 27.0,
+     "t0_100_s": 5.0,
+     "ripresa400_s": 14.2,
+     "ripresa1000_s": 27.5,
+     "wheel_cv": 57.3,
+     "wheel_kw": 42.7,
+     "wheel_rpm": 7200,
+     "brake_100_m": 34.3,
+     "weight_kg": 221.0,
+     "declared_kg": 229
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Kawasaki",
+   "model": "Vulcan S",
+   "year": 2023,
+   "reason": "Second test next to MotoStatz's GPS test (weight 1.0). The 2025 page kawasaki-vulcan-s-2023-0 reprints this table.",
+   "row": {
+    "et": 13.7,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/royal-enfield-scram-411-2022",
+   "page_model": "Royal Enfield Scram 411 2022",
+   "model_year_line": "Royal Enfield Scram 411 2022",
+   "published": "12 Gennaio 2023",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 126.4,
+     "t400_s": 17.7,
+     "t1000_s": 35.6,
+     "t0_100_s": 11.6,
+     "ripresa400_s": 17.0,
+     "ripresa1000_s": 35.5,
+     "wheel_cv": 23.1,
+     "wheel_kw": 17.2,
+     "wheel_rpm": 6146,
+     "brake_100_m": 44.1,
+     "weight_kg": null,
+     "declared_kg": 185
+    },
+    "second_read": {
+     "vmax_kmh": 126.4,
+     "t400_s": 17.7,
+     "t1000_s": 35.6,
+     "t0_100_s": 11.6,
+     "ripresa400_s": 17.0,
+     "ripresa1000_s": 35.5,
+     "wheel_cv": 23.1,
+     "wheel_kw": 17.2,
+     "wheel_rpm": 6146,
+     "brake_100_m": 44.1,
+     "weight_kg": 185.0,
+     "declared_kg": 185
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Royal Enfield",
+   "model": "Scram 411",
+   "year": 2022,
+   "reason": "No test before.",
+   "row": {
+    "et": 17.7,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/honda-cmx-500-rebel-2017",
+   "page_model": "Honda CMX 500 Rebel 2017",
+   "model_year_line": "Honda CMX 500 Rebel 2017",
+   "published": "25 Giugno 2018",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 150.6,
+     "t400_s": 15.2,
+     "t1000_s": 30.2,
+     "t0_100_s": 6.7,
+     "ripresa400_s": 16.3,
+     "ripresa1000_s": 32.2,
+     "wheel_cv": 38.71,
+     "wheel_kw": 28.87,
+     "wheel_rpm": 7740,
+     "brake_100_m": 40.0,
+     "weight_kg": 185.5,
+     "declared_kg": 190
+    },
+    "second_read": {
+     "vmax_kmh": 150.6,
+     "t400_s": 15.2,
+     "t1000_s": 30.2,
+     "t0_100_s": 6.7,
+     "ripresa400_s": 16.3,
+     "ripresa1000_s": 32.2,
+     "wheel_cv": 38.71,
+     "wheel_kw": 28.87,
+     "wheel_rpm": 7740,
+     "brake_100_m": 40.0,
+     "weight_kg": 185.5,
+     "declared_kg": 190
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Honda",
+   "model": "CMX500 Rebel",
+   "year": 2017,
+   "reason": "No test before. The page honda-cmx-500-rebel-2021 (2023, 'Allestimento: 2021') reprints this table, rounded.",
+   "row": {
+    "et": 15.2,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/honda-cl500-2023",
+   "page_model": "Honda CL500 2023",
+   "model_year_line": "Honda CL500 2023",
+   "published": "18 Settembre 2024",
+   "author": "Guido Sassi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 163.5,
+     "t400_s": 14.3,
+     "t1000_s": 28.2,
+     "t0_100_s": 5.7,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 29.1,
+     "wheel_cv": 42.8,
+     "wheel_kw": 31.9,
+     "wheel_rpm": 8060,
+     "brake_100_m": 42.1,
+     "weight_kg": 183.0,
+     "declared_kg": 192
+    },
+    "second_read": {
+     "vmax_kmh": 163.5,
+     "t400_s": 14.3,
+     "t1000_s": 28.2,
+     "t0_100_s": 5.7,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 29.1,
+     "wheel_cv": 42.8,
+     "wheel_kw": 31.9,
+     "wheel_rpm": 8060,
+     "brake_100_m": 42.1,
+     "weight_kg": 183.0,
+     "declared_kg": 192
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Honda",
+   "model": "CL500",
+   "year": 2023,
+   "reason": "No test before.",
+   "row": {
+    "et": 14.3,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/ducati-diavel-1260-s-2020",
+   "page_model": "Ducati Diavel 1260 S 2020",
+   "model_year_line": "Ducati Diavel 1260 S 2020",
+   "published": "17 Dicembre 2020",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 250.05,
+     "t400_s": 10.6,
+     "t1000_s": 19.95,
+     "t0_100_s": 3.05,
+     "ripresa400_s": 12.2,
+     "ripresa1000_s": 22.0,
+     "wheel_cv": 146.0,
+     "wheel_kw": 108.9,
+     "wheel_rpm": 9500,
+     "brake_100_m": 35.5,
+     "weight_kg": null,
+     "declared_kg": 244
+    },
+    "second_read": {
+     "vmax_kmh": 250.05,
+     "t400_s": 10.6,
+     "t1000_s": 19.95,
+     "t0_100_s": 3.05,
+     "ripresa400_s": 12.2,
+     "ripresa1000_s": 22.0,
+     "wheel_cv": 146.0,
+     "wheel_kw": 108.9,
+     "wheel_rpm": 9500,
+     "brake_100_m": 35.5,
+     "weight_kg": 244.0,
+     "declared_kg": 244
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Ducati",
+   "model": "Diavel 1260 S",
+   "year": 2020,
+   "reason": "No test before.",
+   "row": {
+    "et": 10.6,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/triumph-rocket-iii",
+   "page_model": "Triumph Rocket 3R (no model-year line)",
+   "model_year_line": null,
+   "published": "13 Dicembre 2020",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 224.3,
+     "t400_s": 11.1,
+     "t1000_s": 21.0,
+     "t0_100_s": 3.2,
+     "ripresa400_s": 12.4,
+     "ripresa1000_s": 22.8,
+     "wheel_cv": 142.1,
+     "wheel_kw": 105.9,
+     "wheel_rpm": 5634,
+     "brake_100_m": 36.8,
+     "weight_kg": null,
+     "declared_kg": 291
+    },
+    "second_read": {
+     "vmax_kmh": 224.3,
+     "t400_s": 11.1,
+     "t1000_s": 21.0,
+     "t0_100_s": 3.2,
+     "ripresa400_s": 12.4,
+     "ripresa1000_s": 22.8,
+     "wheel_cv": 142.1,
+     "wheel_kw": 105.9,
+     "wheel_rpm": 5634,
+     "brake_100_m": 36.8,
+     "weight_kg": 291.0,
+     "declared_kg": 291
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Triumph",
+   "model": "Rocket 3 R",
+   "year": 2020,
+   "reason": "Second test next to Cycle World's 2020 figure (magazine weight 0.7). No model-year line; published December 2020 on the 2020 bike, so the row year is 2020.",
+   "row": {
+    "et": 11.1,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/benelli-leoncino-2018",
+   "page_model": "Benelli Leoncino 2018",
+   "model_year_line": "Benelli Leoncino 2018",
+   "published": "24 Agosto 2018",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 154.0,
+     "t400_s": 15.05,
+     "t1000_s": 29.9,
+     "t0_100_s": 6.3,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 29.8,
+     "wheel_cv": 40.9,
+     "wheel_kw": 30.5,
+     "wheel_rpm": 7900,
+     "brake_100_m": 39.0,
+     "weight_kg": 201.5,
+     "declared_kg": 186
+    },
+    "second_read": {
+     "vmax_kmh": 154.0,
+     "t400_s": 15.05,
+     "t1000_s": 29.9,
+     "t0_100_s": 6.3,
+     "ripresa400_s": 14.9,
+     "ripresa1000_s": 29.8,
+     "wheel_cv": 40.9,
+     "wheel_kw": 30.5,
+     "wheel_rpm": 7900,
+     "brake_100_m": 39.0,
+     "weight_kg": 201.5,
+     "declared_kg": 186
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Benelli",
+   "model": "Leoncino 500",
+   "year": 2018,
+   "reason": "No test before. The 2024 page benelli-leoncino-500-2024 ('Allestimento: 2020', Redazione online) reprints this table.",
+   "row": {
+    "et": 15.05,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/benelli-502c-2020",
+   "page_model": "Benelli 502 C 2020",
+   "model_year_line": "Benelli 502 C 2020",
+   "published": "02 Novembre 2020",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 159.7,
+     "t400_s": 15.2,
+     "t1000_s": 29.9,
+     "t0_100_s": 6.5,
+     "ripresa400_s": 14.7,
+     "ripresa1000_s": 29.4,
+     "wheel_cv": 41.4,
+     "wheel_kw": 30.9,
+     "wheel_rpm": 7953,
+     "brake_100_m": 37.6,
+     "weight_kg": null,
+     "declared_kg": 217
+    },
+    "second_read": {
+     "vmax_kmh": 159.7,
+     "t400_s": 15.2,
+     "t1000_s": 29.9,
+     "t0_100_s": 6.5,
+     "ripresa400_s": 14.7,
+     "ripresa1000_s": 29.4,
+     "wheel_cv": 41.4,
+     "wheel_kw": 30.9,
+     "wheel_rpm": 7953,
+     "brake_100_m": 37.6,
+     "weight_kg": 217.0,
+     "declared_kg": 217
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Benelli",
+   "model": "502C",
+   "year": 2020,
+   "reason": "No test before. The 2023 page benelli-502-c-2022 reprints this table.",
+   "row": {
+    "et": 15.2,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/benelli-trk-502-2017",
+   "page_model": "Benelli TRK 502 2017",
+   "model_year_line": "Benelli TRK 502 2017",
+   "published": "18 Maggio 2018",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 157.49,
+     "t400_s": 14.4,
+     "t1000_s": 30.35,
+     "t0_100_s": 6.95,
+     "ripresa400_s": 15.05,
+     "ripresa1000_s": 29.85,
+     "wheel_cv": 40.4,
+     "wheel_kw": 30.13,
+     "wheel_rpm": 8200,
+     "brake_100_m": 39.7,
+     "weight_kg": 223.0,
+     "declared_kg": 213
+    },
+    "second_read": {
+     "vmax_kmh": 157.49,
+     "t400_s": 14.4,
+     "t1000_s": 30.35,
+     "t0_100_s": 6.95,
+     "ripresa400_s": 15.05,
+     "ripresa1000_s": 29.85,
+     "wheel_cv": 40.4,
+     "wheel_kw": 30.13,
+     "wheel_rpm": 8200,
+     "brake_100_m": 39.7,
+     "weight_kg": 223.0,
+     "declared_kg": 213
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "\"223 kg (rilevati a secco)\"",
+   "decision": "benchmark",
+   "manufacturer": "Benelli",
+   "model": "TRK 502",
+   "year": 2017,
+   "reason": "No test before. The side bags in the photos are optional; the text rides without them.",
+   "row": {
+    "et": 14.4,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/yamaha-sr-400-2016",
+   "page_model": "Yamaha SR 400 2016",
+   "model_year_line": "Yamaha SR 400 2016",
+   "published": "02 Gennaio 2016",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 124.5,
+     "t400_s": 18.6,
+     "t1000_s": 37.0,
+     "t0_100_s": 13.5,
+     "ripresa400_s": 18.2,
+     "ripresa1000_s": 37.2,
+     "wheel_cv": 20.5,
+     "wheel_kw": 15.3,
+     "wheel_rpm": 6200,
+     "brake_100_m": 54.7,
+     "weight_kg": 169.5,
+     "declared_kg": 174
+    },
+    "second_read": {
+     "vmax_kmh": 124.5,
+     "t400_s": 18.6,
+     "t1000_s": 37.0,
+     "t0_100_s": 13.5,
+     "ripresa400_s": 18.2,
+     "ripresa1000_s": 37.2,
+     "wheel_cv": 20.5,
+     "wheel_kw": 15.3,
+     "wheel_rpm": 6200,
+     "brake_100_m": 54.7,
+     "weight_kg": 169.5,
+     "declared_kg": 174
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Yamaha",
+   "model": "SR400",
+   "year": 2016,
+   "reason": "Second test: the bound row is an aggregator's (0to60times, weight 0.5), so this is the test the bike is scored on.",
+   "row": {
+    "et": 18.6,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2016 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/indian-ftr-1200-s-2019",
+   "page_model": "Indian Motorcycle FTR 1200 S 2019",
+   "model_year_line": "Indian Motorcycle FTR 1200 S 2019",
+   "published": "13 Agosto 2020",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 195.6,
+     "t400_s": 11.5,
+     "t1000_s": 22.7,
+     "t0_100_s": 3.2,
+     "ripresa400_s": 11.9,
+     "ripresa1000_s": 23.1,
+     "wheel_cv": 110.2,
+     "wheel_kw": 82.2,
+     "wheel_rpm": 7389,
+     "brake_100_m": 36.9,
+     "weight_kg": null,
+     "declared_kg": 226
+    },
+    "second_read": {
+     "vmax_kmh": 195.6,
+     "t400_s": 11.5,
+     "t1000_s": 22.7,
+     "t0_100_s": 3.2,
+     "ripresa400_s": 11.9,
+     "ripresa1000_s": 23.1,
+     "wheel_cv": 110.2,
+     "wheel_kw": 82.2,
+     "wheel_rpm": 7389,
+     "brake_100_m": 36.9,
+     "weight_kg": 226.0,
+     "declared_kg": 226
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Indian",
+   "model": "FTR 1200 S",
+   "year": 2019,
+   "reason": "Second test next to MotoStatz's Dragy test (weight 1.0).",
+   "row": {
+    "et": 11.5,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/honda-x-adv-dct-2025",
+   "page_model": "Honda X-ADV DCT 2025",
+   "model_year_line": "Honda X-ADV DCT 2025",
+   "published": "12 Giugno 2025",
+   "author": "Massimo Miliani",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 164.9,
+     "t400_s": 14.0,
+     "t1000_s": 27.5,
+     "t0_100_s": 5.3,
+     "ripresa400_s": 15.4,
+     "ripresa1000_s": 30.3,
+     "wheel_cv": null,
+     "wheel_kw": null,
+     "wheel_rpm": null,
+     "brake_100_m": 37.9,
+     "weight_kg": 239.0,
+     "declared_kg": 237
+    },
+    "second_read": {
+     "vmax_kmh": 164.9,
+     "t400_s": 14.0,
+     "t1000_s": 27.5,
+     "t0_100_s": 5.3,
+     "ripresa400_s": 15.4,
+     "ripresa1000_s": 30.3,
+     "wheel_cv": null,
+     "wheel_kw": null,
+     "wheel_rpm": null,
+     "brake_100_m": 37.9,
+     "weight_kg": 239.0,
+     "declared_kg": 237
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Honda",
+   "model": "X-ADV 750",
+   "year": 2025,
+   "reason": "No test before. The X-ADV is sold with DCT only. Wheel power printed 'nr' (not measured).",
+   "row": {
+    "et": 14.0,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/honda-gb350s-2025",
+   "page_model": "Honda GB350S 2025",
+   "model_year_line": "Honda GB350S 2025",
+   "published": "02 Gennaio 2026",
+   "author": "Stefano Lissi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 125.7,
+     "t400_s": 17.9,
+     "t1000_s": 35.8,
+     "t0_100_s": 12.2,
+     "ripresa400_s": 17.1,
+     "ripresa1000_s": 35.5,
+     "wheel_cv": 17.7,
+     "wheel_kw": 13.2,
+     "wheel_rpm": 5341,
+     "brake_100_m": 37.6,
+     "weight_kg": 168.0,
+     "declared_kg": 178
+    },
+    "second_read": {
+     "vmax_kmh": 125.7,
+     "t400_s": 17.9,
+     "t1000_s": 35.8,
+     "t0_100_s": 12.2,
+     "ripresa400_s": 17.1,
+     "ripresa1000_s": 35.5,
+     "wheel_cv": 17.7,
+     "wheel_kw": 13.2,
+     "wheel_rpm": 5341,
+     "brake_100_m": 37.6,
+     "weight_kg": 168.0,
+     "declared_kg": 178
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Honda",
+   "model": "CB350RS",
+   "year": 2025,
+   "reason": "The GB350S is the CB350RS under its Japanese and European name (same 348 cc single; the page declares 21 CV and 178 kg, the catalog 20.8 hp and 179 kg). The catalog's only row was a held DERIVED figure.",
+   "row": {
+    "et": 17.9,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the GB350S, Leane-Suchy GPS (Italy, 2025 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/bmw-serie-f-gs-f-850-gs-rallye-2020",
+   "page_model": "BMW F 850 GS Rallye 2020",
+   "model_year_line": "BMW Serie F GS F 850 GS Rallye 2020",
+   "published": "15 Aprile 2021",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 201.3,
+     "t400_s": 12.6,
+     "t1000_s": 24.3,
+     "t0_100_s": 4.0,
+     "ripresa400_s": 14.4,
+     "ripresa1000_s": 26.8,
+     "wheel_cv": 80.9,
+     "wheel_kw": 60.6,
+     "wheel_rpm": 8357,
+     "brake_100_m": 37.1,
+     "weight_kg": 229.0,
+     "declared_kg": 233
+    },
+    "second_read": {
+     "vmax_kmh": 201.3,
+     "t400_s": 12.6,
+     "t1000_s": 24.3,
+     "t0_100_s": 4.0,
+     "ripresa400_s": 14.4,
+     "ripresa1000_s": 26.8,
+     "wheel_cv": 80.9,
+     "wheel_kw": 60.6,
+     "wheel_rpm": 8357,
+     "brake_100_m": 37.1,
+     "weight_kg": 229.0,
+     "declared_kg": 233
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "BMW",
+   "model": "F850GS",
+   "year": 2020,
+   "reason": "No test before. Rallye is a trim of the F 850 GS (same engine and chassis; paint, seat, suspension pack), like the Tiger 900 Rally Pro.",
+   "row": {
+    "et": 12.6,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the F 850 GS Rallye, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/bmw-r-1250-rt-2022",
+   "page_model": "BMW R 1250 RT 2022",
+   "model_year_line": "BMW R 1250 RT 2022",
+   "published": "16 Maggio 2022",
+   "author": "Andrea Malossini",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 227.6,
+     "t400_s": 11.4,
+     "t1000_s": 21.6,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 12.1,
+     "ripresa1000_s": 22.5,
+     "wheel_cv": 126.6,
+     "wheel_kw": 94.4,
+     "wheel_rpm": 7755,
+     "brake_100_m": 37.7,
+     "weight_kg": 260.5,
+     "declared_kg": 279
+    },
+    "second_read": {
+     "vmax_kmh": 227.6,
+     "t400_s": 11.4,
+     "t1000_s": 21.6,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 12.1,
+     "ripresa1000_s": 22.5,
+     "wheel_cv": 126.6,
+     "wheel_kw": 94.4,
+     "wheel_rpm": 7755,
+     "brake_100_m": 37.7,
+     "weight_kg": 260.5,
+     "declared_kg": 279
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "\"260,5 kg rilevati senza carburante\"; \"oltre 280 kg col pieno\"",
+   "decision": "benchmark",
+   "manufacturer": "BMW",
+   "model": "R 1250 RT",
+   "year": 2022,
+   "reason": "No test before. The measured 260,5 kg without fuel plus a full 25-litre tank matches the catalog's 279 kg.",
+   "row": {
+    "et": 11.4,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/cfmoto-450mt-2024",
+   "page_model": "CFMoto 450MT 2024",
+   "model_year_line": "CFMoto 450MT 2024",
+   "published": "27 Novembre 2024",
+   "author": "Stefano Lissi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 154.8,
+     "t400_s": 14.1,
+     "t1000_s": 28.6,
+     "t0_100_s": 5.7,
+     "ripresa400_s": 14.1,
+     "ripresa1000_s": 28.7,
+     "wheel_cv": 37.8,
+     "wheel_kw": 21.2,
+     "wheel_rpm": 8800,
+     "brake_100_m": 41.0,
+     "weight_kg": 182.0,
+     "declared_kg": 182.5
+    },
+    "second_read": {
+     "vmax_kmh": 154.8,
+     "t400_s": 14.1,
+     "t1000_s": 28.6,
+     "t0_100_s": 5.7,
+     "ripresa400_s": 14.1,
+     "ripresa1000_s": 28.7,
+     "wheel_cv": 37.8,
+     "wheel_kw": 21.2,
+     "wheel_rpm": 8800,
+     "brake_100_m": 41.0,
+     "weight_kg": 182.0,
+     "declared_kg": 182.5
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "CFMoto",
+   "model": "450MT",
+   "year": 2024,
+   "reason": "No test before. The printed 21,2 kW does not fit 37,8 CV (27,8 kW); the time cells are used.",
+   "row": {
+    "et": 14.1,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/cfmoto-450mt-2026",
+   "page_model": "CFMoto 450MT 2024 (2026 page)",
+   "model_year_line": "CFMoto 450MT 2024",
+   "published": "02 Luglio 2026",
+   "author": "Guido Sassi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 154.8,
+     "t400_s": 14.3,
+     "t1000_s": 28.6,
+     "t0_100_s": 5.7,
+     "ripresa400_s": 14.1,
+     "ripresa1000_s": 28.7,
+     "wheel_cv": 37.8,
+     "wheel_kw": 28.2,
+     "wheel_rpm": 8800,
+     "brake_100_m": 41.1,
+     "weight_kg": 182.0,
+     "declared_kg": 173
+    },
+    "second_read": {
+     "vmax_kmh": 154.8,
+     "t400_s": 14.3,
+     "t1000_s": 28.6,
+     "t0_100_s": 5.7,
+     "ripresa400_s": 14.1,
+     "ripresa1000_s": 28.7,
+     "wheel_cv": 37.8,
+     "wheel_kw": 28.2,
+     "wheel_rpm": 8800,
+     "brake_100_m": 41.1,
+     "weight_kg": 182.0,
+     "declared_kg": 173
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "excluded",
+   "manufacturer": "CFMoto",
+   "model": "450MT",
+   "year": 2024,
+   "reason": "A 2026 reprint of the 2024 test (same 'Allestimento: 2024', same top speed, 0-1000 m, 0-100 km/h, roll-ons and power) with three cells changed (0-400 m 14,3 against 14,1; kW; braking 41,1 against 41,0). The original 2024 page is used."
+  },
+  {
+   "url": "https://www.insella.it/prova/suzuki-v-strom-1050-se-2023",
+   "page_model": "Suzuki V-Strom 1050 SE 2023",
+   "model_year_line": "Suzuki V-Strom 1050 SE 2023",
+   "published": "08 Ottobre 2024",
+   "author": "Stefano Lissi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 199.5,
+     "t400_s": 12.1,
+     "t1000_s": 23.2,
+     "t0_100_s": 3.9,
+     "ripresa400_s": 13.1,
+     "ripresa1000_s": 24.8,
+     "wheel_cv": 88.1,
+     "wheel_kw": 65.7,
+     "wheel_rpm": 7488,
+     "brake_100_m": 38.7,
+     "weight_kg": 233.0,
+     "declared_kg": 242
+    },
+    "second_read": {
+     "vmax_kmh": 199.5,
+     "t400_s": 12.1,
+     "t1000_s": 23.2,
+     "t0_100_s": 3.9,
+     "ripresa400_s": 13.1,
+     "ripresa1000_s": 24.8,
+     "wheel_cv": 88.1,
+     "wheel_kw": 65.7,
+     "wheel_rpm": 7488,
+     "brake_100_m": 38.7,
+     "weight_kg": 233.0,
+     "declared_kg": 242
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 1050",
+   "year": 2023,
+   "reason": "Second test: the bound row is FastestLaps' (aggregator weight 0.5), so this is the test the bike is scored on. SE is the road trim (19-inch front wheel), not the DE.",
+   "row": {
+    "et": 12.1,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/honda-nt1100-2022",
+   "page_model": "Honda NT1100 2022",
+   "model_year_line": "Honda NT1100 2022",
+   "published": "26 Maggio 2022",
+   "author": "Guido Sassi",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 194.3,
+     "t400_s": 2.1,
+     "t1000_s": 23.9,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 13.4,
+     "ripresa1000_s": 24.9,
+     "wheel_cv": 102.0,
+     "wheel_kw": 75.0,
+     "wheel_rpm": 7500,
+     "brake_100_m": 40.7,
+     "weight_kg": 252.0,
+     "declared_kg": 238
+    },
+    "second_read": {
+     "vmax_kmh": 194.3,
+     "t400_s": 2.1,
+     "t1000_s": 23.9,
+     "t0_100_s": 3.5,
+     "ripresa400_s": 13.4,
+     "ripresa1000_s": 24.9,
+     "wheel_cv": 102.0,
+     "wheel_kw": 75.0,
+     "wheel_rpm": 7500,
+     "brake_100_m": 40.7,
+     "weight_kg": 252.0,
+     "declared_kg": 238
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "excluded",
+   "manufacturer": "Honda",
+   "model": "NT1100",
+   "year": 2022,
+   "reason": "The 0-400 m cell is printed '2,1', a misprint; the page does not say whether the bike had DCT. No row."
+  },
+  {
+   "url": "https://www.insella.it/da-sapere/vivere-moto/kawasaki-ninja-zx-4rr-quanto-veloce-monella-giapponese-76399",
+   "page_model": "Kawasaki Ninja ZX-4RR (article 'quanto è veloce')",
+   "model_year_line": null,
+   "published": "01 Luglio 2026",
+   "author": "Riccardo Villa",
+   "equipment": "not named (inSella test centre)",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 213.4,
+     "t400_s": 12.7,
+     "t1000_s": 23.8,
+     "t0_100_s": 4.2,
+     "ripresa400_s": 15.0,
+     "ripresa1000_s": 28.0,
+     "wheel_cv": 72.5,
+     "wheel_kw": null,
+     "wheel_rpm": 14300,
+     "brake_100_m": 45.5,
+     "weight_kg": 180.0,
+     "declared_kg": null
+    },
+    "second_read": {
+     "vmax_kmh": 213.4,
+     "t400_s": 12.7,
+     "t1000_s": 23.8,
+     "t0_100_s": 4.2,
+     "ripresa400_s": 15.0,
+     "ripresa1000_s": 28.0,
+     "wheel_cv": 72.5,
+     "wheel_kw": null,
+     "wheel_rpm": 14300,
+     "brake_100_m": 45.5,
+     "weight_kg": 180.0,
+     "declared_kg": null
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": "\"Peso in ordine di marcia con il serbatoio vuoto: 180 kg\"",
+   "decision": "benchmark",
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-4RR",
+   "year": 2026,
+   "reason": "inSella's test-centre figures in an article, not a prova page (no prova page of the ZX-4RR was found); the logger is not named and no model year is stated, so the row year is the publication year, inside the catalog's 2023-2026. The bound row was a prose estimate (weight 0.1). The figures are this bike's: wheel power peaks at 14,300 rpm.",
+   "row": {
+    "et": 12.7,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, logger not named (Italy, 2026 article)",
+    "test_id": null
+   }
   }
  ],
  "left_out_unread": {
@@ -1205,6 +2462,42 @@
    {
     "bike": "Triumph Scrambler 400 XC (2025), Honda Africa Twin 1100 Adventure Sports DCT, KTM 890 Adventure, BMW R 1250 GS Adventure",
     "reason": "A variant of the catalog bike (the catalog carries the Scrambler 400 X, the 890 Adventure R, the R 1250 GS), not the same machine."
+   },
+   {
+    "bike": "Honda CMX 500 Rebel, 2021 page (published 2023)",
+    "reason": "Reprints the 2017 test's table, rounded; the 2017 page is used."
+   },
+   {
+    "bike": "Benelli Leoncino 500, 2024 page ('Allestimento: 2020')",
+    "reason": "Reprints the 2018 test's table; the 2018 page is used."
+   },
+   {
+    "bike": "Benelli 502 C, 2022 page (published 2023)",
+    "reason": "Reprints the 2020 test's table; the 2020 page is used."
+   },
+   {
+    "bike": "Kawasaki Vulcan S, page kawasaki-vulcan-s-2023-0 (published 2025)",
+    "reason": "Reprints the table of the 2024 page of the same 2023 bike; the 2024 page is used."
+   },
+   {
+    "bike": "Harley-Davidson Nightster Special (page published 2026)",
+    "reason": "The 2023 Nightster table reprinted with small changes (0-400 m 12 s against 11,9 s; same top speed, wheel power, braking and range); the 2023 page is used."
+   },
+   {
+    "bike": "Harley-Davidson Low Rider S (2021), BMW R 18 First Edition (2021)",
+    "reason": "The Rilevamenti table is blank."
+   },
+   {
+    "bike": "Suzuki GSX-S 1000 GX Sport (2025)",
+    "reason": "The Sport pack carries side cases and an Akrapovic exhaust; the catalog bike is the plain GSX-S1000GX."
+   },
+   {
+    "bike": "Benelli TRK 502 X (2021), Honda CMX 1100 Rebel Tour DCT (2025), Husqvarna Svartpilen 701 (2020)",
+    "reason": "A variant of the catalog bike (the catalog carries the TRK 502, the Rebel 1100, the Vitpilen 701), not the same machine."
+   },
+   {
+    "bike": "KTM RC 390 (2015), Benelli BN 302 (2016), Triumph Tiger 900 GT Pro (2022)",
+    "reason": "Model years outside the catalog entries' bands (RC 390 2022-2024, TNT 300 2018-2022, Tiger 900 GT Pro 2024-2026)."
    }
   ]
  }
