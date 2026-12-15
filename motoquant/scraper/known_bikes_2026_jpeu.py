@@ -63,7 +63,9 @@ KAWASAKI_ZX12R_2000 = spec_from_dict(
         "stroke_mm": 55.4,
         "compression_ratio": 12.2,
         "cylinders": 4,
-        "peak_power_hp": 178.0,  # 178 PS @ 10,500 static (no ram air);
+        # 2026-12 power-unit pass: was 178. 178 was PS: 131 kW (motorcyclespecs 2000
+        # table, 178 hp / 131 kW) = 175.7 hp.
+        "peak_power_hp": 175.7,  # 178 PS @ 10,500 static (no ram air);
         # ~190 hp at speed — sim's static crank
         # figure per catalogue convention
         "peak_power_rpm": 10500,
@@ -836,7 +838,9 @@ MV_AGUSTA_DRAGSTER_800RR_2018 = spec_from_dict(
         "stroke_mm": 54.3,
         "compression_ratio": 13.3,
         "cylinders": 3,
-        "peak_power_hp": 140.0,  # 140 PS claim; 13,100 rpm per the
+        # 2026-12 power-unit pass: was 140. 140 was CV: 103 kW (MV Agusta Dragster RR
+        # MY22 sheet, 103 kW (140 hp)) = 138.1 hp.
+        "peak_power_hp": 138.1,  # 140 PS claim; 13,100 rpm per the
         # Wikipedia RR figure (Euro5 re-rates
         # quote 12,300 — flagged in comment)
         "peak_power_rpm": 13100,

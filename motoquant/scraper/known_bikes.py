@@ -3234,8 +3234,10 @@ KTM_DUKE_200_2017 = spec_from_dict(
         "year_to": 2023,
         "category": "naked",
         "displacement_cc": 199,
+        # 2026-12: stroke was 61.0, the 250 Duke's. 72 x 49 mm gives the 199.5 cc
+        # KTM prints (Wikipedia KTM 200 Duke; KTM CA 2023 sheet 199.5 cm3).
         "bore_mm": 72.0,
-        "stroke_mm": 61.0,
+        "stroke_mm": 49.0,
         "compression_ratio": 11.5,
         "cylinders": 1,
         # 2026-10 epoch: was 24.8 hp @ 9000 / 18.5 Nm @ 6500 — physically
@@ -3350,8 +3352,10 @@ KTM_DUKE_250_2017 = spec_from_dict(
         "year_to": 2023,
         "category": "naked",
         "displacement_cc": 248,
-        "bore_mm": 75.0,
-        "stroke_mm": 56.0,
+        # 2026-12: was 75 x 56 mm. 72 x 61.1 mm, 248.8 cc (bikez KTM 250 Duke
+        # 2017; motorcyclespecs.co.za KTM Duke 250 2015).
+        "bore_mm": 72.0,
+        "stroke_mm": 61.1,
         "compression_ratio": 11.6,
         "cylinders": 1,
         # 2026-10 epoch: was 30.0 hp @ 8000 / 24 Nm @ 6500 (inconsistent:
@@ -11940,7 +11944,9 @@ DUCATI_PANIGALE_V4_2025 = spec_from_dict(
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 216.0,
+        # 2026-12 power-unit pass: was 216. Ducati's 216 hp is metric: 158.9 kW (entry's
+        # figure; Cycle News 2025 first look prints 216 hp non-US) = 213.1 hp.
+        "peak_power_hp": 213.1,
         "peak_power_rpm": 13500,
         "peak_torque_nm": 120.9,
         "peak_torque_rpm": 11250,
@@ -12834,8 +12840,12 @@ KTM_390_ADVENTURE_SW_2024 = spec_from_dict(
         "wheelbase_mm": 1370.0,
         "front_tire_size": "110/80R19",
         "rear_tire_size": "150/70R17",
-        "cd": 0.81,
-        "frontal_area_m2": 0.50,
+        # 2026-12 drag-order pass: was cd 0.81 x 0.50 m2 = 0.405 m2. An
+        # adventure body had less drag area than the naked Duke 390 on its
+        # engine. No measured test of this bike: the 390 Adventure's values,
+        # same bodywork.
+        "cd": 0.82,
+        "frontal_area_m2": 0.58,
     },
     source_name="spec_sheet",
 )
