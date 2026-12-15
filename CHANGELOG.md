@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Removed — three SC-Project rows with no real product; two renamed (2026-12-15)
+- Every SC-Project row was checked against SC-Project's own shop and dealer
+  sites. Three name products SC-Project does not make and are removed like
+  the rows of section 27: the SC1-R slip-on for KTM 390 / 250 and Bajaj
+  bikes (it took 0.21-0.42 s off 21 bikes' quarter miles), and the "CR-M"
+  and "GP" full systems for generic 1000 cc superbikes. Each is tombstoned
+  in the seed source and listed in `seed_catalogs/phantom_parts.py`.
+- The "CR-M Full" YZF-R1 row is SC-Project's Oval slip-on pair for the
+  2009-2014 R1. It now carries the big slip-on gain (0.064 → 0.021 s) and
+  no longer fits earlier R1s, for which SC-Project sells nothing. The
+  Dragster 800 "CR-T Carbon" row is the titanium CR-T M08D-LT36T.
+- The parts count on the site and in the docs now says 527.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 31).
+
 ### Fixed — ten adventure and cruiser exhaust rows renamed to the products their makers sell (2026-12-15)
 - Six "full systems" are their makers' slip-ons: SC-Project's Norden 901
   and KTM 1290 Super Adventure rows, Remus's R 1200 GS row, Agostini's

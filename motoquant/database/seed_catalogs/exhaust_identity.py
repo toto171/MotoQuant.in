@@ -34,6 +34,15 @@ row is renamed to it here, and its values come from that product.
   1100 and Comp-S system for the Vulcan S, and LeoVince's LV ONE EVO system
   for the Versys 650.
 
+* **Two SC-Project rows** (section 31), checked against SC-Project's own
+  shop and dealer pages. The "CR-M full system" for the YZF-R1 is a pair of
+  slip-ons: SC-Project has no CR-M line and sells no full system for any R1
+  of 1998-2014, only the Oval pair Y09A-12C (carbon) / Y09A-12T (titanium)
+  for the 2009-2014 bike, so the row fits that R1 only
+  (``named_fitment.py``) and moves from the litre-superbike full-system class
+  to the big slip-on class. The "CR-T carbon" for the Brutale 800 Dragster is
+  the CR-T titanium M08D-LT36T, SC-Project's only CR-T for the Dragster 800.
+
 The part number stays as the catalog's key (saved builds name it); the
 name, type and fitment wording change, and so do the product details in
 ``specs`` where the product's page prints them. The old name and type are
@@ -45,6 +54,7 @@ from __future__ import annotations
 import json
 
 from .maker_dyno import MAKER_DYNO
+from .named_fitment import NAMED_FITMENT
 
 # part_number -> what the row was written as, and the product it is.
 EXHAUST_IDENTITY: dict[str, dict] = {
@@ -160,6 +170,29 @@ EXHAUST_IDENTITY: dict[str, dict] = {
             "(2021-2023)"
         ),
     },
+    # section 31: SC-Project rows
+    "SCP-R1-FULL": {
+        "was": {"model_name": "CR-M Full Yamaha YZF-R1 (998cc)", "type": "full_system"},
+        "model_name": "Pair of Oval Carbon Slip-Ons YZF-R1 (2009-2014)",
+        "type": "slip_on",
+        "notes": (
+            "SC-Project pair of Oval carbon slip-ons Y09A-12C for the Yamaha "
+            "YZF-R1 (2009-2014)"
+        ),
+    },
+    "SCP-M02-38C": {
+        "was": {
+            "model_name": "CR-T Carbon — Brutale 800 Dragster (race)",
+            "type": "slip_on_race",
+        },
+        "model_name": "CR-T Titanium — Dragster 800 (race)",
+        "type": "slip_on_race",
+        "specs": {"material": "titanium"},
+        "notes": (
+            "SC-Project CR-T titanium slip-on M08D-LT36T with welded sector link "
+            "pipe for the MV Agusta Dragster 800 (racing use only)"
+        ),
+    },
 }
 
 
@@ -192,8 +225,12 @@ def renamed_row(
         name = e["model_name"]
         specs["type"] = e["type"]
         specs.update(e.get("specs") or {})
+        if not e["type"].startswith("full"):
+            # a slip-on is in no full-system class, so carries no map
+            specs.pop("includes_ecu_map", None)
         notes = e["notes"]
-        if rules and rules.get("description"):
+        # a row with a named-fitment rule keeps that rule's description
+        if rules and rules.get("description") and part_number not in NAMED_FITMENT:
             rules["description"] = e["notes"]
     if part_number in MAKER_DYNO:
         specs.pop("power_source", None)

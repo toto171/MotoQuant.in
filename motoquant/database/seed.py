@@ -5472,19 +5472,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "avail": "order",
             "days": 18,
         },
-        {
-            "brand": "SC-Project",
-            "model": "CR-M Full System 1000cc",
-            "pn": "SCP-CRM-1K",
-            "type": "full",
-            "mat": "carbon",
-            "wt": 3.9,
-            "hp": 10.0,
-            "tq": 6.5,
-            "price": 215000,
-            "avail": "import_only",
-            "days": 45,
-        },
+        # SCP-CRM-1K removed 2026-12-15 (mod audit section 31):
+        # SC-Project has no CR-M line and sells no 1000 cc full system.
+        # Listed in seed_catalogs/phantom_parts.py.
         # Family-tier 600cc sport (GSX-R 600, CBR 600, YZF-R6, etc.)
         {
             "brand": "Yoshimura",
@@ -7176,16 +7166,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "import_only",
             45,
         ),
-        (
-            "SC-Project",
-            "1000cc GP Full Carbon",
-            "SCP-1K-GP-C",
-            10.5,
-            6.8,
-            245000,
-            "import_only",
-            50,
-        ),
+        # SCP-1K-GP-C removed 2026-12-15 (mod audit section 31):
+        # SC-Project sells no GP full system for 1000 cc superbikes.
+        # Listed in seed_catalogs/phantom_parts.py.
         (
             "Akrapovic",
             "600cc Evolution Full System",
@@ -8180,30 +8163,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "availability": "in_stock",
                 "retailer": "Red Baron India",
             },
-            {
-                "category": "exhaust",
-                "brand": "SC-Project",
-                "model_name": "SC1-R Slip-On Indian/KTM 200-390",
-                "part_number": "SC-SC1R-KTM",
-                "specs": {"type": "slip-on", "material": "titanium"},
-                "param_deltas": {
-                    "engine.peak_power_hp": 2.5,
-                    "chassis.dry_mass_kg": -2.5,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["KTM", "Husqvarna", "Bajaj"],
-                        "displacement_min_cc": 200,
-                        "displacement_max_cc": 400,
-                    },
-                    "description": "SC-Project SC1-R slip-on for KTM/Husqvarna/Bajaj 200-400cc",
-                },
-                "price_inr": 32000,
-                "availability": "order",
-                "retailer": "SC-Project EU",
-                "delivery_days": 14,
-            },
+            # SC-SC1R-KTM removed 2026-12-15 (mod audit section 31):
+            # SC-Project sells no exhaust for the KTM 390 / 250 or any Bajaj.
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "exhaust",
                 "brand": "Akrapovic",
