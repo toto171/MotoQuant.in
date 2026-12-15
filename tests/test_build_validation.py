@@ -130,10 +130,36 @@ class TestCatalogBuilds:
                 assert p["for"], (t["id"], p)
 
 
+class TestTwoStrokePipes:
+    def test_rd350_chambers_change_is_near_cycle_world(self, fresh):
+        # The catalog's +9 hp chambers take 0.75 s and add 4 mph; Cycle World's
+        # pipes (with the jetting they need) took 0.91 s and added 5.95 mph,
+        # so the row is not too high (report section 21).
+        (r,) = [x for x in fresh["tests"] if "rd350" in x["id"]]
+        c = r["change"]
+        assert c["measured_et_s"] == pytest.approx(-0.91, abs=1e-9)
+        assert -0.91 < c["sim_et_s"] < -0.5
+        assert 0 < c["sim_trap_mph"] < c["measured_trap_mph"]
+
+    def test_fmf_pipe_on_the_250_runs_above_mxa(self, fresh):
+        # A flat +3 hp is +6.4 % on the catalog's 48 hp 250 SX; MXA measured
+        # +2.4 % with the Factory Fatty and silencer (the row is a Gnarly).
+        (r,) = [x for x in fresh["tests"] if "tc250" in x["id"]]
+        assert r["dyno"]["measured_gain_pct"] == pytest.approx(2.42, abs=0.01)
+        assert r["dyno"]["sim_gain_pct"] == pytest.approx(6.4, abs=0.05)
+
+
 class TestSeparateFromHeadline:
     def test_no_benchmark_row_is_a_build_test(self, tests_data):
         labels = [str(row[5]).lower() for row in list(BENCHMARKS) + list(SECOND_TESTS)]
-        for word in ("kryptonite", "1098s", "graves", "quick fix"):
+        for word in (
+            "kryptonite",
+            "1098s",
+            "graves",
+            "quick fix",
+            "dg chambers",
+            "fmf",
+        ):
             assert not any(word in lab for lab in labels), word
 
     def test_headline_scripts_do_not_read_the_build_files(self):

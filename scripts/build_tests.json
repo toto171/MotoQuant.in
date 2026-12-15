@@ -230,6 +230,97 @@
      "kit_ecu_build_hp": 163.8, "kit_ecu_build_torque_ftlb": 80.5
     }
    }
+  },
+  {
+   "id": "cw-1978-03-rd350-dg-chambers",
+   "kind": "quarter_mile_same_session",
+   "source": "Cycle World, March 1978, 'Quick Power For Yamaha's RD' (Len Vucci)",
+   "url": "https://magazine.cycleworld.com/article/19780301049",
+   "bike": {"manufacturer": "Yamaha", "model": "RD350", "year": 1975},
+   "bike_note": "A 1975 RD350, 'basically stock' apart from Accel ignition amplifiers and coils, low bars and aftermarket suspension, in every pass below.",
+   "timing_label": "Cycle World 3/78 (RD350 with DG chambers, drag strip)",
+   "conditions": {
+    "set": {},
+    "states": "Strip, weather, altitude and correction are not stated. The sim's reference day is used for both passes."
+   },
+   "printed": {
+    "stock_et_s": 14.82,
+    "stock_trap_mph": 86.35,
+    "build_et_s": 13.91,
+    "build_trap_mph": 92.3
+   },
+   "printed_notes": [
+    "Stock: the first runs were 'right at 15 seconds flat' at 86 mph; the best stock run was 14.82 s at 86.35 mph.",
+    "DG cylinder heads alone: 14.68 s and 14.66 s with the stock trap speed (not scored: no catalog head for the RD350).",
+    "Scored build: DG Performance Specialties road expansion chambers (pre-production) alone, 13.91 s at 92.30 mph. With them the main jets went from 105 to 110, the needle one notch richer (clip #4) and the timing from 2.0 to 2.2 mm BTDC: the jetting the pipes need, tuned on the day.",
+    "Heads and pipes together ran about 14.20 s at 90 mph until a loose throttle-cable adjuster was found (slide not opening fully); the day's best after that was 13.77 s at 93.26 mph (not scored: the heads are not modelled).",
+    "No horsepower figure is printed."
+   ],
+   "published_build": [
+    "DG Performance Specialties road expansion chambers, chrome, pre-production",
+    "Main jets 105 to 110, needle one notch richer, timing 2.2 mm BTDC"
+   ],
+   "catalog_build": [
+    {"part_number": "JL-RD-350-400", "match": "stand-in", "for": "DG road expansion chambers (catalog: JL chambers for the air-cooled RD350 / RD400, +9 hp, unsourced)"}
+   ],
+   "not_modelled": [
+    "Rejetting and timing (no catalog part; the chambers' figure stands for the pipes as fitted)"
+   ],
+   "reads": {
+    "read_1": {
+     "by": "auditor, WebFetch of the archive text, 2026-12-15",
+     "stock_et_s": 14.82, "stock_trap_mph": 86.35, "build_et_s": 13.91, "build_trap_mph": 92.3,
+     "jetting": "mains 105 to 110, needle #4 (one notch richer), timing 2.2 mm BTDC (stock 2.0)",
+     "loose_cable": "found after the heads-and-pipes runs, not before the stock or pipes-only runs"
+    },
+    "read_2": {
+     "by": "fresh agent given only the URL, WebFetch, 2026-12-15",
+     "stock_et_s": 14.82, "stock_trap_mph": 86.35, "build_et_s": 13.91, "build_trap_mph": 92.3,
+     "jetting": "main jet 105 to 110, needle clip #4 one notch richer, timing 2.2 mm BTDC (stock 2.0 mm)"
+    }
+   }
+  },
+  {
+   "id": "mxa-2023-tc250-fmf-pipe-silencer",
+   "kind": "dyno_same_article",
+   "source": "Motocross Action, 'MXA Team Tested: FMF 2023 KTM 250/300SX pipe/silencer'",
+   "url": "https://motocrossactionmag.com/mxa-team-tested-fmf-2023-ktm-250-300sx-pipe-silencer",
+   "bike": {"manufacturer": "KTM", "model": "250 SX", "year": 2023},
+   "bike_note": "MXA's 250 is the 2023 Husqvarna TC250, which shares the KTM 250 SX's engine; the catalog carries the 250 SX.",
+   "printed": {
+    "stock_hp": 52.12,
+    "stock_hp_rpm": 8600,
+    "build_hp": 53.38,
+    "build_hp_rpm": 8800,
+    "stock_torque_ftlb": 32.17,
+    "build_torque_ftlb": 32.4
+   },
+   "printed_notes": [
+    "2023 Husqvarna TC250, stock pipe and silencer (green map): 52.12 hp at 8,600 rpm, 32.17 ft-lb at 8,150 rpm.",
+    "FMF Factory Fatty pipe with titanium Powercore 2.1 silencer: 53.38 hp at 8,800 rpm, 32.40 ft-lb at 8,250 rpm.",
+    "Not scored: the 2023 KTM 300SX in the same article went from 54.96 hp at 8,560 rpm to 58.08 hp at 8,800 rpm (+5.7 %): the catalog has no 300SX.",
+    "No jetting or map change is mentioned."
+   ],
+   "published_build": [
+    "FMF Factory Fatty pipe",
+    "FMF titanium Powercore 2.1 silencer"
+   ],
+   "catalog_build": [
+    {"part_number": "FMF-GNARLY-KTM-300", "match": "stand-in", "for": "FMF Factory Fatty pipe and Powercore 2.1 silencer (catalog: FMF Gnarly pipe for the KTM 300 EXC / 250 SX, +3 hp, unsourced)"}
+   ],
+   "not_modelled": [],
+   "reads": {
+    "read_1": {
+     "by": "auditor, WebFetch, 2026-12-15",
+     "stock_hp": 52.12, "stock_hp_rpm": 8600, "build_hp": 53.38, "build_hp_rpm": 8800, "stock_torque_ftlb": 32.17, "build_torque_ftlb": 32.4,
+     "ktm_300sx": "54.96 hp at 8,560 rpm stock, 58.08 hp at 8,800 rpm with the FMF pipe and silencer"
+    },
+    "read_2": {
+     "by": "fresh agent given only the URL, WebFetch, 2026-12-15",
+     "stock_hp": 52.12, "stock_hp_rpm": 8600, "build_hp": 53.38, "build_hp_rpm": 8800, "stock_torque_ftlb": 32.17, "build_torque_ftlb": 32.4,
+     "ktm_300sx": "54.96 hp at 8,560 rpm stock, 58.08 hp at 8,800 rpm"
+    }
+   }
   }
  ],
  "not_used": [
@@ -237,6 +328,7 @@
   {"source": "Cycle World, Honda VTX1800 with Cobra pipes", "why": "no catalog bike"},
   {"source": "Cycle World, 2008 ZX-10R with Two Brothers pipe", "why": "no peak figure printed"},
   {"source": "Cycle World 2015 S1000RR and R1M runway tests", "why": "GPS runway runs with modified ECUs, read off a chart"},
-  {"source": "Cycle World 1986 V-Max builds", "why": "engine work beyond any catalog part"}
+  {"source": "Cycle World 1986 V-Max builds", "why": "engine work beyond any catalog part"},
+  {"source": "Motocross Action 2023 KTM 300SX with FMF Factory Fatty and Powercore 2.1 (54.96 to 58.08 hp)", "why": "no catalog bike (the catalog's 300 is the fuel-injected 300 EXC TPI enduro)"}
  ]
 }

@@ -10,6 +10,18 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Exhaust weights, SuperTrapp and two-stroke pipes checked against printed figures (2026-12-15)
+- Akrapovič's printed stock and system weights for 23 bikes, each read twice.
+  The catalog's generic exhaust weight savings sit inside the printed ranges,
+  so no value changes. Three flags are recorded (`tests/test_exhaust_weights.py`).
+- No figure exists for SuperTrapp's universal slip-on, so it keeps its
+  labelled +1.8 hp.
+- Two pipe tests join the whole-build checks: Cycle World's 1978 RD350 with
+  chambers (0.91 s quicker; the catalog's chambers give 0.75 s) and Motocross
+  Action's 2023 TC250 with an FMF pipe (+2.4 %; the catalog's FMF row gives
+  +6.4 %). Stock times do not move (`reports/mod_audit_2026_12.md`
+  section 21).
+
 ### Changed — V-twin and V4 full systems: the V-Strom 650 table and Ducati's printed gains (2026-12-15)
 - Akrapovič prints one complete-system table without a map for a V-twin, the
   Suzuki V-Strom 650 (+6.9 %). The SC-Project V-Strom 650 system now carries
