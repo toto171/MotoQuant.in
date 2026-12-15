@@ -117,7 +117,8 @@ RESEED_CHAIN := reseed_configs_from_specs \
   patch_2026_12_01_remove_phantoms patch_2026_12_15_mod_physics \
   patch_2026_12_15_maker_dyno \
   patch_2026_12_15_maker_fitment \
-  patch_2026_12_15_map_devices
+  patch_2026_12_15_map_devices \
+  patch_2026_12_15_drop_in_filters
 
 .PHONY: reseed
 reseed: ## Rebuild the catalog's bike configs from the specs, then run every data patch in order
