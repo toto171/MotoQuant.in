@@ -786,11 +786,12 @@ in the catalog writes a chain efficiency (a new part that does fails), that
 restoring and withdrawing again gives the shipped rows exactly, and that a
 fresh seed carries the withdrawal.
 
-**The same test on nitrous, wheelie bars, batteries and clutches.** None
-of these has a value physics rules out on every bike it fits, so nothing
-else is withdrawn; each keeps its value and its `unsourced` label. Reads
-are in `scripts/mod_evidence_2026_12.json` ("bounds"), each figure read
-twice.
+**The same test on nitrous, wheelie bars, batteries and clutches.**
+Nitrous, wheelie bar and clutch values stay inside what physics allows and
+keep their values and `unsourced` labels. Three battery savings break the
+bound on the bikes the rows are sold for; their fitment and type now follow
+the maker data and the savings are withdrawn. Reads are in
+`scripts/mod_evidence_2026_12.json` ("bounds"), each figure read twice.
 
 * **Nitrous shots** are the product (the jetting a kit is sold with) and
   stay. The largest shot against engine size is the NOS 20-shot on the Hero
@@ -813,30 +814,37 @@ twice.
   friction, spring and slipper values sit near the config defaults and stay
   labelled.
 * **Batteries**: a battery cannot save more than the battery it replaces
-  weighs. Two rows break that bound on some of the bikes they fit, but not
-  on all, so they are flagged rather than withdrawn:
+  weighs. Three rows broke that bound on the bikes they are sold for, so
+  their fitment and type follow the maker data and their savings are
+  withdrawn (rule `battery_saving`, `seed_catalogs/battery_rows.py`,
+  `scripts/patch_2026_12_15_batteries.py`):
   * Antigravity RE-START "BMW M1000RR", -2.2 kg: the M 1000 RR comes with
     BMW's M Lightweight Battery (lithium-ion, 12 V / 5 Ah, standard
-    equipment), which weighs 1,288 g, so on the two M 1000 RR entries the
-    saving is impossible. The row also fits the S 1000 RR 2015-2024, HP4
-    Race and M 1000 XR; on an S 1000 RR with the standard battery (about
-    2 kg heavier, per the same page) 2.2 kg is within bounds.
+    equipment), which weighs 1,288 g, so the saving is impossible on it. The
+    row fitted the S 1000 RR, HP4 Race and M 1000 XR too; it now fits the
+    two M 1000 RR entries it is named for (a new `models` key in family
+    rules, `parts/compatibility.py`). The replacement's weight is not
+    published, so no saving goes in.
   * Yuasa YTZ10S "lithium", -1.85 kg on the GSX-R1000: Yuasa's YTZ10S is an
     AGM battery weighing 3.2 kg, and Yuasa lists the YTX12-BS (9.2 lb,
     4.2 kg) for the 2001-04 GSX-R1000, the YT12A-BS (7.7 lb, 3.5 kg) for
-    2005-16 and the YTZ10S itself for 2017-20. If the row is Yuasa's
-    YTZ10S, it saves 1.0, 0.3 and 0 kg; if it is a lithium battery in the
-    YTZ10S size (other makers sell those), 1.85 kg is within bounds on
-    every generation. The row's brand and code say one thing and its name
-    and type the other, so it stays as it is, flagged.
-  * The Motobatt MBTX20UHD (AGM, 21-23.5 Ah, 6.5 kg) takes 2.0 kg off every
-    bike from 300 cc. It is a 20 Ah-size battery; on a bike that carries
-    one, it saves about nothing, and it does not fit the battery box of a
-    300-600 cc bike. The fault is its fitment, which needs per-bike battery
-    data the catalog does not have.
-  The catalog has no OEM battery type or weight per bike, so every battery
-  mass change is an estimate against an unknown; per-bike battery data
-  would turn these rows into measured differences.
+    2005-16 and the YTZ10S itself for 2017-20, so it saves 1.0, 0.3 or 0 kg.
+    The July 2026 retailer scrape had already found the row sold as AGM.
+    The row is now named and typed AGM.
+  * Motobatt MBTX20UHD (AGM, 6.5 kg), -2.0 kg on every bike from 300 cc: it
+    replaces the 20 Ah batteries (YTX20L-BS, YTX20HL-BS, GYZ20HL and their
+    YTX20 / YB16 forerunners). Yuasa lists those for the Harley-Davidson
+    Softails of 1991-2022, the V-Rod of 2007-17, and Indian's Chief Dark
+    Horse (2016-22) and Challenger (2020-22); in the catalog that is the
+    Fat Bob 114, Street Bob 114, Low Rider S 117, Low Rider ST, V-Rod
+    Muscle, Chief Dark Horse and Challenger, which it now fits. Those
+    batteries weigh 13.9-15.7 lb (6.3-7.1 kg), so it changes the bike's
+    weight by -0.6 to +0.2 kg, not -2.0. The dealer's own model list
+    (Softail, Dyna, Sportster, FX to 2012, Gold Wing, Road Star and others)
+    names no catalog bike in its years.
+  The catalog has no OEM battery type or weight per bike, so the other
+  battery mass changes stay estimates against an unknown; per-bike battery
+  data would turn them into measured differences.
 
 ## 13. Stock-side leads seen on the way (other lanes)
 

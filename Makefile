@@ -123,7 +123,8 @@ RESEED_CHAIN := reseed_configs_from_specs \
   patch_2026_12_15_stroke_fitment \
   patch_2026_12_15_full_systems \
   patch_2026_12_15_value_sources \
-  patch_2026_12_15_chain_efficiency
+  patch_2026_12_15_chain_efficiency \
+  patch_2026_12_15_batteries
 
 .PHONY: reseed
 reseed: ## Rebuild the catalog's bike configs from the specs, then run every data patch in order
