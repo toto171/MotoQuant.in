@@ -27,6 +27,19 @@ wheel-dyno power change re-pins them again.
   adventure 0.2505 -> 0.2522 s over 15. Reference times unchanged.
   Surrogate v2.49.
 
+### Fixed — air filter rows typed as what their makers sell (2026-12-15)
+- BMC's RACE filters are panel elements for the stock airbox, so the BMC race
+  filter row (152 sport bikes) and the Hayabusa row (BMC FM529/04RACE) join
+  the measured drop-in filter class (x1.015). The race filter's largest gain
+  drops from 0.39 s to 0.09 s (Apache RR 310). Sprint's P08 for the
+  Panigale V4 (a "Direct OEM replacement") and MWR's KTM 390 filter
+  ("interchangeable with the original") were typed as cones and join too.
+- DNA's Stage 2 replaces the airbox intake cover and snorkel as well as the
+  filter: a lid kit, not a drop-in. The DNA Stage 2 row leaves the class and
+  keeps x1.015 as a stand-in, now marked unsourced; the "Sport Cone" row is
+  renamed as the kit it is. No stock time moves
+  (`reports/mod_audit_2026_12.md` section 25).
+
 ### Fixed — the Supra GTR 150 and Sonic 150R on Astra Honda's parts catalogues (2026-12-15)
 - Honda Supra GTR 150 (Indonesia): gears, primary (75/23), 15/44 sprockets,
   and 90/80-17 and 120/70-17 tyres from Astra Honda's 2016 parts catalogue.
