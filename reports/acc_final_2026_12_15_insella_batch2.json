@@ -1,6 +1,6 @@
 {
  "_doc": "Accuracy sweep of 15 December 2026 after the second batch of inSella 0-400 m tests: 21 road tests of catalog cruisers, mid twins, singles, touring bikes and the Ninja ZX-4RR, each read twice (scripts/insella_tests.json; reports/insella_tests_batch2_2026_12.md). 15 rows are new or replace a DERIVED, estimate or aggregator row (12 bikes are scored for the first time), 6 are second tests. Rows are scored on the sim's 400 m split from first motion. The page of the Bear 650 reprints the 2019 Interceptor 650 test, and the TRK 502's printed 0-400 m does not fit its own 0-100 km/h and 0-1000 m; both are left out. Headline 0.2203 s over 255 -> 0.2297 s over 267; the same 255 bikes 0.2203 -> 0.2206 s. The topspeed block is copied from reports/acc_final_2026_12_15_unverified_citations.json: no catalog, physics or gearing value changed, so top speeds did not move.",
- "generated_at": "2026-12-15T10:30:00Z",
+ "generated_at": "2026-12-15T09:22:00Z",
  "references": {
   "K5": 10.0941,
   "R1": 10.138,
