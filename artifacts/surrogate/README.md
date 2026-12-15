@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.40, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_40.npz` | v2.40 training dataset (9,058 rows × 26 features) | 642 KB |
+| `surrogate_numpy.npz` | **v2.41, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_41.npz` | v2.41 training dataset (9,058 rows × 26 features) | 642 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,26 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.41 (December 15, 2026)
+
+Regen trigger: the Daytona 660 2024's engine data from Triumph (it carried
+another engine: now 74.04 x 51.1 mm, 95 PS at 11,250 rpm, 69 Nm at 8,250 rpm,
+1,425.6 mm wheelbase), the makers' own gearing for the V-Strom 800DE, Tracer 9
+GT and SV650 2016, and the 4-stroke fallback band primary 1.85 -> 1.849
+(reports/platform_errors_2026_12.md). The pinned references do not move. Same
+recipe as v2.40: 537 bikes → 9,058 tasks, 9,058 valid rows; hidden 128,64, 600
+epochs, 3 restarts.
+
+| Metric (ET) | v2.40 | v2.41 |
+|---|---|---|
+| Holdout MAE | 51.6 ms (n=1,351) | 51.5 ms (n=1,351) |
+| Holdout RMSE | 76.6 ms | 83.8 ms |
+| Holdout R² | 0.9993 | 0.9992 |
+| Trap MAE | 0.86 km/h | 0.83 km/h |
+
+Reference sanity (surrogate − physics): K5 +0.001 / R1 +0.002 / Hayabusa
+−0.045 s.
 
 ## v2.40 (December 15, 2026)
 
