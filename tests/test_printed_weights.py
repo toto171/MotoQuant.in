@@ -174,9 +174,14 @@ class TestShipped:
 
 
 class TestPatch:
-    def test_patch_is_last_in_the_reseed_chain(self):
+    def test_patch_is_in_the_reseed_chain_after_exhaust_identity(self):
         text = _MAKEFILE.read_text()
-        assert "patch_2026_12_15_printed_weights\n" in text
+        chain = text.split("RESEED_CHAIN", 1)[1].split("\n\n", 1)[0]
+        names = [w.strip(" \\=:") for w in chain.split() if w.startswith("patch_")]
+        # last until section 34's chamber patch, which touches no exhaust mass
+        assert names.index("patch_2026_12_15_printed_weights") > names.index(
+            "patch_2026_12_15_exhaust_identity"
+        )
 
     def test_patch_is_idempotent_and_fixes_an_unpatched_copy(self, db_path):
         mod = _load_patch()

@@ -3,7 +3,7 @@
  "counts": {
   "dry-mass-from-kerb-only-oem": 2,
   "gear-set-of-another-engine": 6,
-  "gear-set-shared-across-engines": 44,
+  "gear-set-shared-across-engines": 42,
   "mass-off-peers": 5,
   "power-figures-of-another-engine": 4,
   "power-to-weight-high": 2,
@@ -173,14 +173,8 @@
   "Yamaha|XSR125|2021-2026": [
    "power-figures-of-another-engine"
   ],
-  "Yamaha|XSR155|2019-2026": [
-   "gear-set-shared-across-engines"
-  ],
   "Yamaha|YZF-R125|2019-2024": [
    "power-figures-of-another-engine"
-  ],
-  "Yamaha|YZF-R15 V2|2011-2017": [
-   "gear-set-shared-across-engines"
   ],
   "Yezdi|250 Classic|1978-1996": [
    "dry-mass-from-kerb-only-oem"

@@ -3779,8 +3779,8 @@
     ]
    },
    {
-    "part_number": "TYG-RD500-QUAD",
-    "capped": true,
+    "part_number": "JL-CY180GP",
+    "capped": false,
     "power_delta_hp": [
      22,
      14.16
@@ -3801,24 +3801,14 @@
        0.726,
        0.546
       ]
-     },
-     {
-      "bike": "RZV500R (Japan) (1984-1986)",
-      "catalog_hp": 64.0,
-      "power_ratio": [
-       1.3438,
-       1.2212
-      ],
-      "quarter_mile_gain_s": [
-       1.22,
-       0.861
-      ]
      }
-    ]
+    ],
+    "was_part_number": "TYG-RD500-QUAD",
+    "note": "section 34: fits only RD500LC (1984-1986); keeps the figures capped here on the bike it no longer fits"
    },
    {
-    "part_number": "JM-YAM-RX-100-135",
-    "capped": true,
+    "part_number": "TYGA-EXCS-0050",
+    "capped": false,
     "power_delta_hp": [
      4,
      2.43
@@ -3828,30 +3818,6 @@
      1.22
     ],
     "bikes": [
-     {
-      "bike": "RX100 (1985-1996)",
-      "catalog_hp": 11.0,
-      "power_ratio": [
-       1.3636,
-       1.2209
-      ],
-      "quarter_mile_gain_s": [
-       1.921,
-       1.313
-      ]
-     },
-     {
-      "bike": "RX135 (5-speed India) (1997-2005)",
-      "catalog_hp": 14.0,
-      "power_ratio": [
-       1.2857,
-       1.1736
-      ],
-      "quarter_mile_gain_s": [
-       1.765,
-       1.182
-      ]
-     },
      {
       "bike": "RXZ135 (Malaysia) (1985-2000)",
       "catalog_hp": 15.0,
@@ -3864,7 +3830,9 @@
        1.039
       ]
      }
-    ]
+    ],
+    "was_part_number": "JM-YAM-RX-100-135",
+    "note": "section 34: fits only RXZ135 (Malaysia) (1985-2000); keeps the figures capped here on the bike it no longer fits"
    },
    {
     "part_number": "ARR-GP250-PIPE",
@@ -3917,7 +3885,7 @@
     ]
    },
    {
-    "part_number": "DEP-S7-RS125",
+    "part_number": "GIA-PACK00938",
     "capped": false,
     "power_delta_hp": [
      6,
@@ -3940,7 +3908,8 @@
        1.163
       ]
      }
-    ]
+    ],
+    "was_part_number": "DEP-S7-RS125"
    },
    {
     "part_number": "HIG-KAW-H2-750",
@@ -3969,7 +3938,7 @@
     ]
    },
    {
-    "part_number": "TYG-KAW-KR1S",
+    "part_number": "JOLLY-JK0950SS",
     "capped": false,
     "power_delta_hp": [
      7,
@@ -3992,10 +3961,11 @@
        0.477
       ]
      }
-    ]
+    ],
+    "was_part_number": "TYG-KAW-KR1S"
    },
    {
-    "part_number": "MC-SUZ-RG500",
+    "part_number": "JOLLY-JS0600SS",
     "capped": false,
     "power_delta_hp": [
      20,
@@ -4018,10 +3988,11 @@
        0.386
       ]
      }
-    ]
+    ],
+    "was_part_number": "MC-SUZ-RG500"
    },
    {
-    "part_number": "MAC-GT750-TRIPLE",
+    "part_number": "DLK-PR2809",
     "capped": false,
     "power_delta_hp": [
      10,
@@ -4044,7 +4015,8 @@
        0.393
       ]
      }
-    ]
+    ],
+    "was_part_number": "MAC-GT750-TRIPLE"
    },
    {
     "part_number": "TYG-YAM-TZR250-3MA",
@@ -4068,32 +4040,6 @@
       "quarter_mile_gain_s": [
        0.721,
        0.721
-      ]
-     }
-    ]
-   },
-   {
-    "part_number": "JM-YEZDI-250",
-    "capped": true,
-    "power_delta_hp": [
-     4,
-     2.87
-    ],
-    "torque_delta_nm": [
-     3,
-     2.15
-    ],
-    "bikes": [
-     {
-      "bike": "250 Classic (1978-1996)",
-      "catalog_hp": 13.0,
-      "power_ratio": [
-       1.3077,
-       1.2208
-      ],
-      "quarter_mile_gain_s": [
-       1.253,
-       0.933
       ]
      }
     ]
@@ -4798,6 +4744,19 @@
     "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: no Zeeltronic NSR250 MC21 controller; nsr-world.com: the MC21 RC-Valve sub-controller is an HRC part, Zeeltronic is named only for the MC16",
     "search_2": "not found: fresh reader B, same brief, separate run: nsr-world.com names Zeeltronic for the MC16 only; the MC21 RC-Valve part is HRC 30490-NKD-840. Auditor's search: Zeeltronic PDCI-20V (RGV / RS250), PCDI-10VT (TZR250 2MA, RD350), PDCI-11VT (TZR250 3MA), a PDCI-NS1V manual; nothing listed for the NSR250 MC21.",
     "nearest_real": "HRC RC-Valve sub-controller (Honda's own race part)"
+   },
+   "JM-YEZDI-250": {
+    "claimed": "Jolly Moto 'Chambers Yezdi 250 Classic' (two_stroke.py; {\"engine.peak_power_hp\": 4, written; 2.87 after the section 23 cap})",
+    "search_1": "section 33 (15 Dec), fresh readers A and B given only maker, product and bike: no maker 'Jolly Moto' found (wrong: see search_2). Section 34: a third reader found no aftermarket chamber for the Yezdi 250 Classic from any maker (Team-BHP build threads only).",
+    "search_2": "not found: the maker's own site, jl-exhausts.com (JL Exhausts / Jollymoto, Moto Legend s.r.o., Czech Republic), read by the audit and again by a fresh reader: its menu has no Jawa, Yezdi or CZ exhaust category (a 'JAWA' category under ignition systems is empty), and its Jollymoto Yamaha, Kawasaki and Suzuki road ranges name no Yezdi.",
+    "nearest_real": "none for the 250 Classic two-stroke; the 2026-07-13 scrape's Red Rooster Celesta exhaust is for the later four-stroke Yezdi Roadster / Classic",
+    "quarter_mile_gain_s": [
+     {
+      "bike": "250 Classic (1978-1996)",
+      "before": 1.037,
+      "after": null
+     }
+    ]
    }
   },
   "renamed_later": {
@@ -5131,15 +5090,7 @@
    "JDJ-KTM-300": "JD Jetting jet kits KTM 250/300 XC/EXC (JDK005, JDK014, JDK027; both readers)"
   },
   "chambers_no_product": {
-   "_note": "Both readers found no such product from the named maker, but removing these eight rows leaves eleven two-stroke bikes with no exhaust row at all (tests/test_catalog_integration, test_two_stroke and test_seed_integrity hold every bike to an exhaust). Kept until that is decided; real chambers from other makers exist for some bikes.",
-   "HIG-KAW-H2-750": "no Higgspeed H2 750 chambers (Higgspeed makes upswept triple exhausts; one reader found no such maker); real: Delkevic, Western Washington Welding, Z1 Parts H2 chambers",
-   "TYG-RD500-QUAD": "no Tyga RD500 / RZV500 product (Tyga's 2T chambers: NSR250, RGV250, RS250, TZR250); real: Jim Lomas RZ500 chambers",
-   "JM-YAM-RX-100-135": "no maker 'Jolly Moto' (both readers)",
-   "DEP-S7-RS125": "DEP sells no RS125 chamber and no 'S7'; real: Giannelli, Athena RS125 pipes",
-   "TYG-KAW-KR1S": "Tyga's Kawasaki range has no KR-1S; no KR-1S chamber from any maker found",
-   "MC-SUZ-RG500": "no maker 'Moto Carrera' (both readers)",
-   "MAC-GT750-TRIPLE": "MAC sells no GT750 chambers; real: Delkevic GT750 3-into-3 PR2809",
-   "JM-YEZDI-250": "no maker 'Jolly Moto' (both readers)"
+   "_note": "Settled in section 34: see 'chamber_makers'. Higgspeed and JollyMoto exist (both section 33 readers missed them); six rows now name a real chamber, the Yezdi row is removed."
   },
   "rename_next": {
    "ZT-PPV-RAVE": "Zeeltronic PDCI-12 (RS125 1995-2005, 'RAVE output') and PDCI-20V (RS250 1995-2004): ignition + power-valve units (both readers)",
@@ -5156,5 +5107,206 @@
    "KEI-PWK-28-RS125": "Keihin PWK 28 is a universal carburettor; no Keihin RS125 kit",
    "MIK-VM-34-RD500": "Mikuni VM34 exists; no RD500 / RZV500 twin set found"
   }
+ },
+ "chamber_makers": {
+  "_about": "Section 34 (15 Dec 2026). The eight chamber rows of two_stroke.py that section 33's two readers could not find. The coordinator's rule: remove a phantom chamber but put in a real chamber where a maker's or dealer's page names the exact bike; its figures stay unsourced and inside the x1.2213 chamber bound; check small makers' own sites before removing. Both section 33 readers missed two small makers that do exist: Higgspeed (Blackpool, UK) and JollyMoto (JL Exhausts, Czech Republic).",
+  "real_as_named": {
+   "HIG-KAW-H2-750": "Higgspeed (HIGGSPEED LIMITED, Blackpool, UK) lists 'KAWASAKI – H2 -1972-1975' expansion chambers from GBP 650.00 ex VAT, and an H2 3-into-1, on higgspeed.com/product-category/expansion-chambers/kawasaki/ (read by the audit and again by a fresh reader). The row stays as it is."
+  },
+  "renamed": {
+   "TYG-RD500-QUAD": {
+    "claimed": "Tyga Performance 'Tyga Expansion Chambers RD500LC / RZV500R' (two_stroke.py)",
+    "search_1": "section 33 (15 Dec): two fresh readers given only maker, product and bike found no such product: no Tyga RD500 / RZV500 product (Tyga's 2T chambers: NSR250, RGV250, RS250, TZR250); real: Jim Lomas RZ500 chambers",
+    "maker_site": "Tyga lists no product for the RD500LC, RZV500R or RZ500",
+    "now": {
+     "part_number": "JL-CY180GP",
+     "maker": "JL Exhausts",
+     "product": "Mild Steel GP Style Exhausts RZ/RD500",
+     "product_code": "CY180GP",
+     "fits_text": "Will fit all Yamaha RZ/RD500 1984-1986",
+     "fits_catalog_bikes": [
+      "RD500LC (1984-1986)"
+     ],
+     "price_printed": "EUR 1141.00 (ex VAT)",
+     "price_inr": 173395.82,
+     "url": "https://www.jl-exhausts.com/yamaha-rz500-mild-steel-gp-style-exhausts-1534-p.asp",
+     "read_1": "audit, 15 Dec 2026",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same maker, product, code, fitment and price"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RD500LC (1984-1986)",
+      "before": 0.546,
+      "after": 0.546
+     },
+     {
+      "bike": "RZV500R (Japan) (1984-1986)",
+      "before": 1.016,
+      "after": null
+     }
+    ],
+    "note": "JL prints 'approx 14 kg' in the text and 18 kg in its table; the page names the RZ/RD500 and not the RZV500R, so the row fits the RD500LC only. JL also sells Jollymoto 'RZ/RD500LC STD / GP' sets."
+   },
+   "JM-YAM-RX-100-135": {
+    "claimed": "Jolly Moto 'Chambers RX100 / RX135 / RXZ' (two_stroke.py)",
+    "search_1": "section 33 (15 Dec): two fresh readers given only maker, product and bike found no such product: no maker 'Jolly Moto' (both readers)",
+    "maker_site": "JollyMoto lists no Yamaha RX exhaust",
+    "now": {
+     "part_number": "TYGA-EXCS-0050",
+     "maker": "Tyga Performance",
+     "product": "Stainless Steel Exhaust Chamber Kit RX-Z 135",
+     "product_code": "EXCS-0050",
+     "fits_text": "YAMAHA RX-Z 135",
+     "fits_catalog_bikes": [
+      "RXZ135 (Malaysia) (1985-2000)"
+     ],
+     "price_printed": "MYR 2464.83 (as listed)",
+     "price_inr": 83557.24,
+     "url": "https://www.webike.my/products/25945310.html",
+     "read_1": "audit, 15 Dec 2026",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same maker, product, code, fitment and price"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RX100 (1985-1996)",
+      "before": 1.441,
+      "after": null
+     },
+     {
+      "bike": "RX135 (5-speed India) (1997-2005)",
+      "before": 1.233,
+      "after": null
+     },
+     {
+      "bike": "RXZ135 (Malaysia) (1985-2000)",
+      "before": 1.038,
+      "after": 1.038
+     }
+    ],
+    "note": "Tyga lists the kit for the 'RX-Z 135' only; no chamber for the RX100 or Indian RX135 was found from any maker. JollyMoto lists no Yamaha RX exhaust."
+   },
+   "DEP-S7-RS125": {
+    "claimed": "DEP Pipes 'DEP S7 Expansion Chamber Aprilia RS125' (two_stroke.py)",
+    "search_1": "section 33 (15 Dec): two fresh readers given only maker, product and bike found no such product: DEP sells no RS125 chamber and no 'S7'; real: Giannelli, Athena RS125 pipes",
+    "maker_site": "DEP sells off-road pipes; no RS125 chamber and no 'S7'",
+    "now": {
+     "part_number": "GIA-PACK00938",
+     "maker": "Giannelli",
+     "product": "Exhaust Line Aprilia RS 125 (1995-2011), aluminium",
+     "product_code": "PACK00938",
+     "fits_text": "RS 125 2T (1995 to 1998), (1999 to 2005), (2006 to 2008), (2009 to 2011)",
+     "fits_catalog_bikes": "every bike the rule matched before",
+     "price_printed": "EUR 321.50 (as listed)",
+     "price_inr": 49091.23,
+     "url": "https://en.50factory.com/parts%20news/81819-exhaust-aprilia-rs-125-1995-a-2011-giannelli-aluminium.html",
+     "read_1": "audit, 15 Dec 2026",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same maker, product, code, fitment and price"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RS125 (1995-2012)",
+      "before": 1.382,
+      "after": 1.382
+     }
+    ],
+    "note": "Athena also sells an RS 125 chamber (AT-P400010120001, maxiscoot, 'RS Extrema 125' in its list); Giannelli's page names every RS 125 2T year 1995-2011."
+   },
+   "TYG-KAW-KR1S": {
+    "claimed": "Tyga Performance 'Tyga Expansion Chambers KR-1S' (two_stroke.py)",
+    "search_1": "section 33 (15 Dec): two fresh readers given only maker, product and bike found no such product: Tyga's Kawasaki range has no KR-1S; no KR-1S chamber from any maker found",
+    "maker_site": "Tyga's Kawasaki range has no KR-1S",
+    "now": {
+     "part_number": "JOLLY-JK0950SS",
+     "maker": "Jollymoto",
+     "product": "KR1S 250 1991-92 Exhausts",
+     "product_code": "JK0950SS",
+     "fits_text": "Will fit all Kawasaki KR1S 250cc",
+     "fits_catalog_bikes": "every bike the rule matched before",
+     "price_printed": "EUR 748.00 (ex VAT)",
+     "price_inr": 113784.22,
+     "url": "https://www.jl-exhausts.com/kawasaki-kr1s-250-1991-92-jollymoto-exhausts-8905-p.asp",
+     "read_1": "audit, 15 Dec 2026",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same maker, product, code, fitment and price"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "KR-1S (1990-1992)",
+      "before": 0.486,
+      "after": 0.486
+     }
+    ],
+    "note": "The page's title says 1991-92; its text says 'Will fit all Kawasaki KR1S 250cc'. Its weight is printed twice (3.5 kg text, 14 kg table)."
+   },
+   "MC-SUZ-RG500": {
+    "claimed": "Moto Carrera 'Quad Pipes RG500 Gamma' (two_stroke.py)",
+    "search_1": "section 33 (15 Dec): two fresh readers given only maker, product and bike found no such product: no maker 'Moto Carrera' (both readers)",
+    "maker_site": "no exhaust maker 'Moto Carrera' found",
+    "now": {
+     "part_number": "JOLLY-JS0600SS",
+     "maker": "Jollymoto",
+     "product": "RG500 Gamma STD Exhausts",
+     "product_code": "JS0600SS",
+     "fits_text": "Will fit all models of Suzuki RG500/400 1985-87",
+     "fits_catalog_bikes": "every bike the rule matched before",
+     "price_printed": "EUR 1233.00 (ex VAT)",
+     "price_inr": 187350.7,
+     "url": "https://www.jl-exhausts.com/suzuki-rg500-gamma-std-jollymoto-exhausts-8900-p.asp",
+     "read_1": "audit, 15 Dec 2026",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same maker, product, code, fitment and price"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "RG500 Gamma (1985-1987)",
+      "before": 0.386,
+      "after": 0.386
+     }
+    ],
+    "note": "Weight printed twice (approx 14 kg text, 28 kg table)."
+   },
+   "MAC-GT750-TRIPLE": {
+    "claimed": "MAC Exhaust 'MAC 3-into-3 Expansion Chambers GT750' (two_stroke.py)",
+    "search_1": "section 33 (15 Dec): two fresh readers given only maker, product and bike found no such product: MAC sells no GT750 chambers; real: Delkevic GT750 3-into-3 PR2809",
+    "maker_site": "MAC sells no GT750 chambers",
+    "now": {
+     "part_number": "DLK-PR2809",
+     "maker": "Delkevic",
+     "product": "GT750 74-77 Full 3-3 Chrome Expansion Chambers",
+     "product_code": "PR2809",
+     "fits_text": "Suzuki GT750L, GT750M, GT750A, GT750B (1974-1977)",
+     "fits_catalog_bikes": "every bike the rule matched before",
+     "price_printed": "USD 869.99 (as listed)",
+     "price_inr": 123083.6,
+     "url": "https://delkevic.com/full-chrome-expansion-chamber-exhaust-system-to-fit-gt750-1974-1977",
+     "read_1": "audit, 15 Dec 2026",
+     "read_2": "fresh reader given only the url, 15 Dec 2026: same maker, product, code, fitment and price"
+    },
+    "quarter_mile_gain_s": [
+     {
+      "bike": "GT750 'Water Buffalo' (1971-1977)",
+      "before": 0.415,
+      "after": 0.415
+     }
+    ],
+    "note": "Delkevic lists the 1974-77 GT750 L, M, A and B; the catalog bike spans 1971-77. Higgspeed (UK) also sells GT750 chambers (J+K 1972-73; L, M, A+B 1974-78)."
+   }
+  },
+  "removed": {
+   "JM-YEZDI-250": "see phantom_parts.rows"
+  },
+  "no_chamber_bikes": [
+   "Yamaha RX100 (1985-1996)",
+   "Yamaha RX135 (5-speed India) (1997-2005)",
+   "Yamaha RZV500R (Japan) (1984-1986)",
+   "Yezdi 250 Classic (1978-1996)"
+  ],
+  "fx_to_inr": {
+   "rates": {
+    "USD": 91.984,
+    "EUR": 98.881,
+    "MYR": 22.013
+   },
+   "source": "exchange-rates.org converter pages, 15 Dec 2026 (USD 08:30, EUR 03:10, MYR 20:30 UTC)"
+  },
+  "kept_caps": "JL-CY180GP and TYGA-EXCS-0050 keep the figures section 23 capped them to on the RZV500R and RX100 (14.16 / 6.44 and 2.43 / 1.22), x1.163 and x1.162 on the bikes they now fit; capping again on those bikes would raise them to the bound with nothing measured behind it."
  }
 }

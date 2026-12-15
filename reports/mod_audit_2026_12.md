@@ -2369,3 +2369,118 @@ Re-pinned:
 
 The parts count on the site and in the docs now says 512. No stock time
 moves.
+
+## 34. Two-stroke chambers: the maker who sells them
+
+Section 33 left eight expansion-chamber rows whose product neither reader
+found. Removing them all would have left eleven two-stroke bikes with no
+exhaust row. The coordinator's rule for these, its call and reversible:
+- remove a phantom chamber, but put in a real chamber where a maker's or
+  dealer's page names the exact bike;
+- keep the real chamber's figures unsourced and inside the ×1.2213 chamber
+  bound;
+- since small chamber makers are thinly indexed, read the named maker's own
+  site before removing a row.
+
+That last check changed two findings. Both of section 33's readers missed
+two small makers that do exist:
+- Higgspeed: Blackpool, UK.
+- JollyMoto: sold with JL Exhausts by Moto Legend s.r.o., Czech Republic.
+
+Every product below was read by me and again by a fresh reader given only
+the url. Both reads print the same maker, product code, fitment and price.
+The evidence is in `scripts/mod_evidence_2026_12.json` under
+"chamber_makers".
+
+Real as named: **HIG-KAW-H2-750**. Higgspeed lists "H2 - 1972-1975"
+expansion chambers, from £650 ex VAT. The row stays as it is.
+
+Renamed to the chamber a maker sells for the bike
+(`seed_catalogs/chamber_makers.py`, patch
+`scripts/patch_2026_12_15_chamber_makers.py`):
+
+| Row was | Why it goes | Row is now | Page says it fits | Price printed |
+|---|---|---|---|---|
+| Tyga RD500LC / RZV500R chambers | Tyga lists nothing for the RD500, RZV500 or RZ500 | JL Exhausts CY180GP, GP-style chambers (JL-CY180GP) | "all Yamaha RZ/RD500 1984-1986" | €1,141 ex VAT |
+| Jolly Moto RX100 / RX135 / RXZ chambers | JollyMoto lists no Yamaha RX exhaust | Tyga EXCS-0050 stainless chamber kit (TYGA-EXCS-0050) | "RX-Z 135" | MYR 2,464.83 (webike.my) |
+| DEP "S7" RS125 chamber | DEP makes off-road pipes; no RS125 chamber, no S7 | Giannelli PACK00938, chamber and aluminium silencer (GIA-PACK00938) | RS 125 2T 1995-2011 | €321.50 (50factory) |
+| Tyga KR-1S chambers | Tyga's Kawasaki range has no KR-1S | Jollymoto JK0950SS (JOLLY-JK0950SS) | "all Kawasaki KR1S 250cc" (title: 1991-92) | €748 ex VAT |
+| Moto Carrera RG500 quad pipes | no exhaust maker of that name | Jollymoto JS0600SS (JOLLY-JS0600SS) | "all models of Suzuki RG500/400 1985-87" | €1,233 ex VAT |
+| MAC GT750 3-into-3 | MAC sells no GT750 chambers | Delkevic PR2809 chrome 3-into-3 (DLK-PR2809) | GT750 L, M, A, B (1974-77) | $869.99 |
+
+Each row keeps its catalog id. These change:
+- part number, maker and name;
+- fitment wording;
+- price: the printed price, converted at the 15 December rates from
+  exchange-rates.org and run through the landed-cost helper as an import;
+- retailer and url.
+
+What the row was written as is kept in `specifications["replaced_from"]`.
+
+A row fits only the catalog bikes its page names:
+- JL's set for the RD500LC: the page does not name the RZV500R.
+- Tyga's kit for the RX-Z 135: the page does not name the RX100 or the
+  Indian RX135.
+
+Two years mismatches are noted, not acted on. The catalog's GT750 spans
+1971-77 and Delkevic lists the 1974-77 bikes. The KR-1S spans 1990-92 and
+Jollymoto's title says 1991-92, although its text says "all KR1S".
+
+The power, torque and mass figures are kept as shipped. They stay marked
+unsourced. Two rows had been capped in section 23 on a bike they no longer
+fit:
+
+| Row | Capped on | Figures kept | Gain on the bike it now fits |
+|---|---|---|---|
+| RD500 | RZV500R | 14.16 hp / 6.44 Nm | ×1.163 on the RD500LC |
+| RX | RX100 | 2.43 hp / 1.22 Nm | ×1.162 on the RX-Z 135 |
+
+Capping them again on their new smallest bike would raise them to the bound
+(19.25 hp and 3.31 hp) with nothing measured behind it. So they keep these
+figures and leave the cap list. The figures they were written with are kept
+in `replaced_from["kept_cap"]`.
+
+Removed: **JM-YEZDI-250**. JollyMoto sells no Jawa or Yezdi exhaust, and no
+chamber for the Yezdi 250 Classic was found from any maker. It is listed in
+`phantom_parts.py`.
+
+No maker's or dealer's page lists a chamber for four catalog bikes, so they
+now have no exhaust row:
+- RZV500R;
+- RX100;
+- RX135 (5-speed India);
+- Yezdi 250 Classic.
+
+They are listed in `chamber_makers.NO_CHAMBER_BIKES`, and the coverage tests
+take them as a known gap.
+
+Effect on the quarter mile:
+- Every bike that keeps a chamber keeps the gain it had:
+  - RD500LC 0.546 s
+  - RX-Z 135 1.038 s
+  - RS125 1.382 s
+  - KR-1S 0.486 s
+  - RG500 0.386 s
+  - GT750 0.415 s
+- The four bikes above lose a chamber option they could not buy:
+  - RZV500R 1.016 s
+  - RX100 1.441 s
+  - RX135 1.233 s
+  - Yezdi 250 Classic 1.037 s
+
+Re-pinned:
+- `tests/test_two_stroke.py`: at least 26 two-stroke parts. Its bike query
+  now carries `model_name`, which exact-model fitment needs.
+- Coverage gaps: `KNOWN_EXHAUST_GAPS` gains the four bikes, and
+  `KNOWN_LOW_PART_COUNT` gains the RX100 (18 parts).
+- `tests/test_chamber_bound.py`: 13 chamber rows. Its re-cap check uses the
+  JL RD350 row.
+- `tests/test_engine_geometry.py`: the Yezdi rule now finds no row.
+- `tests/test_fixwave_data_parts.py`: at least 13 pipes and 17 pipe-bike
+  pairs.
+- `tests/test_printed_weights.py`: its patch must come after the
+  exhaust-identity patch, not last. The chamber patch now ends the chain.
+- value_sources: 478 rows writing a value, 287 marked, 43 for power.
+- Catalog floors: 511 parts.
+
+The new guard is `tests/test_chamber_makers.py`. No stock time moves.

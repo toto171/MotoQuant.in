@@ -153,7 +153,8 @@ class TestBound:
 class TestShippedRows:
     def test_every_chamber_keeps_every_bike_inside_the_bound(self, shipped):
         rows, fits = shipped
-        assert len(rows) == 14
+        # fourteen, thirteen since mod audit section 34 removed the Yezdi row
+        assert len(rows) == 13
         for pn, row in rows.items():
             hp = _j(row["param_deltas"])[_HP]
             for bike in fits[pn]:
@@ -243,12 +244,12 @@ class TestPatchAndSeed:
             path = os.path.join(tmp, "recap.db")
             shutil.copyfile(db_path, path)
             c = sqlite3.connect(path)
-            pn = "JM-YAM-RX-100-135"
+            pn = "JL-RD-350-400"
             (deltas_json,) = c.execute(
                 "SELECT param_deltas FROM parts WHERE part_number=?", (pn,)
             ).fetchone()
             shipped = _j(deltas_json)
-            stale = dict(shipped, **{_HP: 3.5, _TQ: 1.75})
+            stale = dict(shipped, **{_HP: 8.8, _TQ: 4.9})
             c.execute(
                 "UPDATE parts SET param_deltas=? WHERE part_number=?",
                 (json.dumps(stale), pn),
