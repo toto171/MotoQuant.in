@@ -10,7 +10,7 @@ MotoQuant simulates motorcycle quarter-mile drag runs from first
 principles. It integrates 15 physics sub-models (engine torque, clutch slip
 and heat, tire grip and temperature, aero, weight transfer, wheelie limit,
 drivetrain losses, atmospherics) with RK4. It is not a lookup table or a
-regression on published numbers. Catalog: 537 bikes, 511 parts, 254 tires,
+regression on published numbers. Catalog: 538 bikes, 511 parts, 254 tires,
 20 venues.
 
 **Run the tools. Do not answer performance questions from memory.** The

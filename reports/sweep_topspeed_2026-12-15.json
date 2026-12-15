@@ -2,10 +2,10 @@
   "summary": {
     "date": "2026-12-15",
     "engine": "NativeEngine",
-    "n_bikes_simmed": 534,
+    "n_bikes_simmed": 535,
     "n_fails": 0,
-    "plateau_count": 534,
-    "wall_time_s": 5.8,
+    "plateau_count": 535,
+    "wall_time_s": 6.3,
     "benchmarks_matched": 82,
     "mean_abs_delta_kmh": 9.7,
     "median_abs_delta_kmh": 8.1,
@@ -1293,6 +1293,22 @@
       "gear_at_term": 6,
       "rpm_at_term": 10518.0,
       "power_at_term_kw": 11.3,
+      "reached_plateau": true
+    },
+    {
+      "manufacturer": "Yamaha",
+      "model": "MT-15 (Indonesia)",
+      "year": 2019,
+      "disp_cc": 155,
+      "power_hp": 19.04,
+      "mass_kg": null,
+      "stroke_type": 4,
+      "v_max_kmh": 132.9,
+      "time_to_term_s": 35.32,
+      "dist_to_term_m": 1029.0,
+      "gear_at_term": 6,
+      "rpm_at_term": 10840.0,
+      "power_at_term_kw": 12.2,
       "reached_plateau": true
     },
     {

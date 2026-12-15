@@ -9,15 +9,15 @@
  "n_stated_conditions": 178,
  "overall": {
   "n": 286,
-  "w_mean_abs": 0.2226,
-  "w_bias": 0.0078,
-  "raw_mean_abs": 0.2465
+  "w_mean_abs": 0.2196,
+  "w_bias": 0.0049,
+  "raw_mean_abs": 0.2441
  },
  "distribution": {
   "within_0_05": 49,
   "within_0_10": 91,
   "within_0_20": 157,
-  "within_0_50": 253,
+  "within_0_50": 254,
   "within_1_00": 276
  },
  "clusters": {
@@ -72,9 +72,9 @@
   },
   "entry-150-200": {
    "n": 11,
-   "w_mean_abs": 0.3812,
-   "w_bias": 0.1755,
-   "raw_mean_abs": 0.6054,
+   "w_mean_abs": 0.2969,
+   "w_bias": 0.0912,
+   "raw_mean_abs": 0.5418,
    "label": "Entry (150-200cc)"
   },
   "cruiser-700-1300": {
@@ -5478,6 +5478,27 @@
    "tests": null
   },
   {
+   "make": "Yamaha",
+   "model": "MT-15 (Indonesia)",
+   "year": 2019,
+   "disp_cc": 155,
+   "real_et": 17.3,
+   "sim_et": 17.5956,
+   "delta": 0.2956,
+   "abs_delta": 0.2956,
+   "real_trap": 114.3,
+   "sim_trap": 117.7,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "Otomotif Racelogic instrumented 402m comparo vs CB150R (Indonesia, 5/2021)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Honda",
    "model": "CBR1000RR",
    "year": 2008,
@@ -7242,27 +7263,6 @@
    "source": "DERIVED (0-100 ~10.3s x1.6 BS6, BikeDekho)",
    "weight": 0.1,
    "quality": "derived",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "MT-15 V2",
-   "year": 2021,
-   "disp_cc": 155,
-   "real_et": 17.3,
-   "sim_et": 18.2956,
-   "delta": 0.9956,
-   "abs_delta": 0.9956,
-   "real_trap": 114.3,
-   "sim_trap": 113.7,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "Otomotif Racelogic instrumented 402m comparo vs CB150R (Indonesia, 5/2021)",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,

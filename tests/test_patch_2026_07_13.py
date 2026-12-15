@@ -85,6 +85,7 @@ def _qualifies_for_usd_reprice(p: dict) -> bool:
     return (
         p["id"] not in patch_mod.EXCLUDE_USD_REPRICE_IDS
         and p["id"] not in patch_mod.REMOVED_FROM_CATALOG_IDS
+        and p["id"] not in patch_mod.RENAMED_IN_CATALOG_IDS
         and p.get("price_usd") is not None
         and p.get("price_inr") is None
         and patch_mod._is_http(p.get("source_url"))
@@ -298,8 +299,9 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
             # 210 in SCRAPE_REPORT.md; five of those rows were template-stamped
             # parts removed from the catalog on 2026-11-10, and one was a
             # phantom part removed on 2026-12-15. All six are in
-            # REMOVED_FROM_CATALOG_IDS.
-            "usd_reprice": 204,
+            # REMOVED_FROM_CATALOG_IDS. Three more were renamed on 2026-12-15
+            # to the product their maker sells (RENAMED_IN_CATALOG_IDS).
+            "usd_reprice": 201,
             "discontinued": 6,
             "fictional_brand_renames": 25,
             "tire_family_status": 48,

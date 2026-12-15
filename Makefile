@@ -137,7 +137,9 @@ RESEED_CHAIN := reseed_configs_from_specs \
   patch_2026_12_15_remove_phantom_parts \
   patch_2026_12_15_exhaust_identity \
   patch_2026_12_15_printed_weights \
-  patch_2026_12_15_chamber_makers
+  patch_2026_12_15_chamber_makers \
+  patch_2026_12_15_mt15_indonesia \
+  patch_2026_12_15_two_stroke_renames
 
 .PHONY: reseed
 reseed: ## Rebuild the catalog's bike configs from the specs, then run every data patch in order

@@ -10,6 +10,39 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — the Indonesian/Malaysian MT-15 as its own catalog bike (2026-12-15)
+- Both measured MT-15 tests (Otomotif 2021, 17.30 s @ 114.3 km/h; OtoRider
+  2019, held as an outlier) are of the Indonesian bike, but they were scored
+  on the Indian MT-15 V1/V2 rows: 141 kg, 18.1 hp and the Indian bike's
+  dyno curve. The new `MT-15 (Indonesia)` row (2019-2024) carries Yamaha's
+  own figures, each read twice from the maker's documents:
+  - 14.2 kW (19.0 hp) at 10,000 rpm and 14.7 Nm at 8,500 rpm (Yamaha
+    Indonesia's launch figures);
+  - curb 133 kg, the six-speed box, tyres, wheelbase and bore x stroke from
+    the Malaysian MTN155 owner's manual (BHM-F8199-30, June 2020), whose
+    high-r/min zone starts at 11,500 rpm;
+  - 14/52 sprockets from the Malaysian MTN155 parts catalogue (June 2020);
+    the 3.042 primary is the R15's (same engine, Malaysian R15 manual).
+- The two tests now bind the new row; the Indian MT-15 V1 and V2 are unscored.
+- MT-15 +0.996 s (Indian row) to +0.296 s; entry 150-200 0.381 to 0.297 s;
+  headline 0.2226 to 0.2196 s over 286 runs (on top of the 689 cc red
+  zones). The rest of the MT-15's error
+  is in the first 100 m: the sim reaches 100 m 0.37 s late at the printed
+  speed, then holds pace (`reports/entry_150_200_diagnosis_2026_12.md`
+  section 7).
+### Fixed — two-stroke ignition and reed rows name what the maker sells (2026-12-15)
+- Five two-stroke rows named a product their maker sells under another
+  name. Each now names that product, read twice:
+  - Zeeltronic PDCI-12 for the RS125;
+  - Zeeltronic PCDI-10VT for the KR-1S;
+  - Zeeltronic PCDI-24VT for the RD500LC;
+  - Vape 71 05 799 00 ignition and charging system for the RD350 and RD400;
+  - Boyesen Power Reeds 757 for the RD350 and RD400.
+- Each keeps the factors it shipped with, still marked unsourced.
+- The Zeeltronic RD500 unit no longer fits the RZV500R or the TZR250,
+  because its page names neither.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 35).
+
 ### Fixed — red zones of the 689 cc Yamaha twins from their own manuals (2026-12-15)
 - The YZF-R7, XSR700 and Tracer 7 rev to the 10,000 rpm red zone their own
   owner's manuals print, and the Ténéré 700 World Raid to its manual's

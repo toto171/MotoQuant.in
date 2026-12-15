@@ -200,10 +200,15 @@ class TestStrokeGates:
         assert not _matches(repo, bike, part)
 
     def test_ypvs_controller_only_matches_powervalve_yamahas(self, conn):
-        """P444 must match exactly its named platforms (RD500LC / RZV500R /
-        TZR250 — all YPVS) and neither air-cooled RD350/RD400."""
+        """P444 must match only YPVS Yamahas, never the air-cooled RD350/RD400.
+
+        Since mod audit section 35 it is Zeeltronic's PCDI-24VT, whose page
+        names the RD/RZ 500 only (it was written for the RD500LC, RZV500R
+        and TZR250)."""
         part_id = _part_id(
-            conn, "Zeeltronic", "PPV-YZR YPVS Controller RD500LC / TZR250"
+            conn,
+            "Zeeltronic",
+            "PCDI-24VT Programmable Ignition + Power Valve Controller Yamaha RD/RZ 500",
         )
         part = dict(
             conn.execute(
@@ -221,7 +226,7 @@ class TestStrokeGates:
                 matched.append(row["model_name"])
         assert matched, "YPVS controller lost all fitments"
         for name in matched:
-            assert any(tok in name for tok in ("RD500", "RZV500", "TZR250")), (
+            assert "RD500" in name, (
                 f"YPVS controller leaked onto {name!r} (matched: {matched})"
             )
 
