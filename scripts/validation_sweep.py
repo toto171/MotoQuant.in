@@ -116,24 +116,31 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     ("Kawasaki", "ZZR1400", 2006, 9.90, 242, "MCN 2006"),
     ("Kawasaki", "Ninja H2", 2015, 9.62, 247, "MCN 2015"),
     # Kawasaki Ninja H2 SX (998 cc supercharged I4 sport-tourer, 2018-2023) —
-    # Cycle World 2018 Best Open-Class Streetbike feature, timing-strip at a
-    # licensed drag strip: 10.04s @ 144 mph (231.7 km/h). Same Cycle World
-    # source and methodology as the Ninja H2 2015, Z H2 2020, ZX-14R 2012 and
-    # S 1000 RR 2015/2019 entries. The H2 SX is the sport-tourer variant of the
-    # H2 supercharged platform — heavier and softer-tuned than the track-only
-    # H2 (hence 10.04 vs 9.62), but still supercharged. The 4-token model key
-    # "Ninja H2 SX" has higher specificity than "Ninja H2" (2-token) and will
-    # be matched first after the matcher-specificity fix applied 2026-05-25.
+    # Cycle World web article "Best Open-Class Streetbike—2018 Kawasaki Ninja
+    # H2 SX SE" (Justin Dawes, 13 Dec 2018, Ten Best): 10.04 s, "crossing the
+    # line at an absurd 144 mph" (231.7 km/h), 594 lb wet, 166 hp on the CW
+    # dyno. Read three times in Dec 2026 (scripts/cycle_world_tests.json; the
+    # test bike's weight and power are row conditions). The article does not
+    # say how or where the run was timed; the label keeps "timing-strip" from
+    # the original row, as the Cycle World pass keeps each row's timing basis.
+    # The 4-token model key "Ninja H2 SX" is matched before "Ninja H2".
     # URL: https://www.cycleworld.com/best-open-class-streetbike-2018-kawasaki-ninja-h2-sx-se/
     (
         "Kawasaki",
         "Ninja H2 SX",
         2018,
         10.04,
-        232,
-        "Cycle World 2018 (timing-strip, Best Open-Class Streetbike)",
+        231.7,
+        "Cycle World web 12/18 (Ninja H2 SX SE, Ten Best, timing-strip)",
     ),
-    ("Kawasaki", "Z H2", 2020, 9.95, 240, "Cycle World 2020"),
+    (
+        "Kawasaki",
+        "Z H2",
+        2020,
+        9.95,
+        240,
+        "Cycle World 2020; unverified: not in Cycle World's print archive and no readable web copy",
+    ),
     # GSX-R 1000 family
     # ACCURACY 2026-12-02: every row that cited a bare "Sport Rider YYYY" was
     # checked against the Sport Rider archive
@@ -254,7 +261,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         235.1,
         "Sport Rider 7/11 (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
-    ("Kawasaki", "Ninja ZX-10R", 2021, 10.00, 241, "Cycle World 2021"),
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2021,
+        10.00,
+        241,
+        "Cycle World 2021; unverified: not in Cycle World's print archive and no readable web copy",
+    ),
     # ZX-6R (2009). The archive's 6/09 test is 10.57 @ 131.9 mph; the row
     # carried 10.69 @ 211 before 2026-12-02.
     (
@@ -274,7 +288,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         237.9,
         "Sport Rider 6/08 (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
-    ("Honda", "CBR1000RR-R", 2020, 9.95, 240, "Cycle World 2020"),
+    (
+        "Honda",
+        "CBR1000RR-R",
+        2020,
+        9.95,
+        240,
+        "Cycle World 2020; unverified: not in Cycle World's print archive and no readable web copy",
+    ),
     # 2026-12-02: the old row cited "Sport Rider 2017" (10.10 @ 238); the
     # archive has no 2017 Fireblade test. Replaced by MotoStatz's own run on
     # the 2017 CBR1000RR (same engine as the SP), read twice. The page gives
@@ -298,8 +319,22 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
     # Ducati
-    ("Ducati", "Panigale V4", 2018, 10.00, 240, "Cycle World 2018"),
-    ("Ducati", "Panigale V4R", 2019, 10.05, 238, "Cycle World 2019"),
+    (
+        "Ducati",
+        "Panigale V4",
+        2018,
+        10.00,
+        240,
+        "Cycle World 2018; unverified: not in Cycle World's print archive and no readable web copy",
+    ),
+    (
+        "Ducati",
+        "Panigale V4R",
+        2019,
+        10.05,
+        238,
+        "Cycle World 2019; unverified: not in Cycle World's print archive and no readable web copy",
+    ),
     ("Ducati", "1199 Panigale", 2012, 9.91, 235, "Motorcycle Consumer News 2012"),
     # The archive's only 1299 test is the Panigale S of 9/15.
     (
@@ -313,7 +348,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # Removed 2026-12-10: 1098 2007 ('Cycle World 2007', 10.4 s @ 230 km/h).
     # The test bike was a 1098S with Ducati Corse's Termignoni exhaust, air
     # filter and ECU kit: a modified bike. (scripts/cycle_world_tests.json)
-    ("Ducati", "Streetfighter V4", 2020, 10.10, 235, "Cycle World 2020"),
+    (
+        "Ducati",
+        "Streetfighter V4",
+        2020,
+        10.10,
+        235,
+        "Cycle World 2020; unverified: not in Cycle World's print archive and no readable web copy",
+    ),
     # Yamaha R1 family
     (
         "Yamaha",
@@ -370,7 +412,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "Cycle World 1/17 (FZ-10 road test)",
     ),
     # MT-09 third-gen (890cc CP3) — Cycle World 2021 road test, timing-strip
-    ("Yamaha", "MT-09", 2021, 10.95, 204, "Cycle World 2021 (timing-strip)"),
+    (
+        "Yamaha",
+        "MT-09",
+        2021,
+        10.95,
+        204,
+        "Cycle World 2021 (timing-strip); unverified: not in Cycle World's print archive and no readable web copy",
+    ),
     # Various
     (
         "Kawasaki",
@@ -412,7 +461,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         225.5,
         "Sport Rider 6/10 RSV4 R (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
-    ("KTM", "1290 Super Duke R", 2022, 10.15, 230, "Cycle World 2022"),
+    (
+        "KTM",
+        "1290 Super Duke R",
+        2022,
+        10.15,
+        230,
+        "Cycle World 2022; unverified: not in Cycle World's print archive and no readable web copy",
+    ),
     # Rocket 3 R 2020 — trap-speed transcription fixed 2026-05-31 (urgent inbox
     # item). Cycle World "Rickey Gadson and the Triumph Rocket 3 R" feature
     # records 10.562s @ 126.41 mph (= 203.4 km/h) at Silver Dollar Motorsport
@@ -433,7 +489,14 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         203.4,
         "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)",
     ),
-    ("MV Agusta", "Brutale 1000 RR", 2019, 10.15, 240, "Cycle World 2019"),
+    (
+        "MV Agusta",
+        "Brutale 1000 RR",
+        2019,
+        10.15,
+        240,
+        "Cycle World 2019; unverified: not in Cycle World's print archive and no readable web copy",
+    ),
     # 2-stroke benchmarks (Cycle World / historical drag tests / magazine)
     # 2026-10 epoch round 2: the old row (14.00 @ 146, "Cycle World 1973")
     # could not be located. The Feb 1973 road test prints 14.30 s @ 89.82 mph
@@ -1598,7 +1661,7 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "YZF-R1",
         2002,
         10.10,
-        228,
+        228.1,  # 141.75 mph as printed (was rounded to 228)
         "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002 5PW)",
     ),
     # Honda CBR929RR Fireblade (929 cc I4 sport, 2000-2001 SC44 chassis) —
@@ -2708,17 +2771,21 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "Corner Speed 2026 prose estimate (low-12s @ 110 mph; Cycle-World-dyno-referenced, not a timed run)",
     ),
     # Kawasaki ZX-6R 636 (636cc I4 supersport, 2024-2025) — MotoStatz Dragy
-    # instrumented: 10.74s @ 134 mph (216 km/h). Same Dragy methodology as the
-    # ZX-6R 2009 / CBR 600RR / Street Triple 765 RS entries already in this
-    # list. The 2024 636 is the updated Ninja ZX-6R catalog row.
+    # instrumented: 10.74s @ 134 mph (216 km/h). The 2024 636 is the updated
+    # Ninja ZX-6R catalog row.
     # URL: https://motostatz.com/kawasaki-zx-6r-636-acceleration-top-speed/
+    # 2026-12-15: this is the same page, and the same figure, as the Ninja
+    # ZX-6R 2019 row. The page names no model year and its photos were
+    # uploaded in June 2021, so it is not a test of the 2024 bike: the row
+    # is a platform substitution (same engine), weight 0.5, and the 2019
+    # row keeps the test. Found by the benchmark reviewer's duplicate check.
     (
         "Kawasaki",
         "ZX-6R",
         2024,
         10.74,
         216,
-        "MotoStatz 2024 (Dragy, stock instrumented)",
+        "MotoStatz (Dragy, stock 636 test with 2021 photos, not a 2024 bike; platform: same engine)",
     ),
     # Kawasaki Z900RS (948cc I4 retro-naked, 2018-2026) — MotoStatz Dragy
     # instrumented: 11.35s @ 120.7 mph (194 km/h). Heavier/softer-tuned retro

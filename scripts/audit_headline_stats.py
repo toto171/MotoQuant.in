@@ -398,9 +398,13 @@ def _accuracy_truth():
         out["acc_w100"] = int(d["within_1_00"])
         out["acc_w005"] = int(d["within_0_05"])
         # top-10 mean: the ten smallest |d| among non-derived benchmarks, the
-        # set every page's "10 closest matches" table shows
+        # set every page's "10 closest matches" table shows. A citation that
+        # could not be found in print or online ("unverified") is not a
+        # validated run either (2026-12-15).
         _nd = sorted(
-            b["abs_delta"] for b in viz["bikes"] if b.get("quality") != "derived"
+            b["abs_delta"]
+            for b in viz["bikes"]
+            if b.get("quality") not in ("derived", "unverified")
         )[:10]
         out["acc_top10"] = sum(_nd) / len(_nd)
         # self-consistency: the viz data must come from the same sweep
