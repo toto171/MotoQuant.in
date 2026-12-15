@@ -137,7 +137,10 @@ def test_split_patch_runs_before_the_reseed():
     [
         ("Sport Rider 1/16 GSX-S1000F (timing-strip)", {2016}),
         ("Cycle World 2/73 (RD350 road test)", {1973}),
-        ("Motorcyclist Hard Numbers, Aprilia RSV Mille ('01), last tested 9/01", {2001}),
+        (
+            "Motorcyclist Hard Numbers, Aprilia RSV Mille ('01), last tested 9/01",
+            {2001},
+        ),
         ("Cycle magazine 12/1985 (Rider Magazine 2015 retrospective)", {1985, 2015}),
         ("MotoStatz (Dragy, stock instrumented)", set()),
         ("checked 2026-12-10 against print", set()),

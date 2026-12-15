@@ -237,7 +237,9 @@ def platform_problem(spec, entry: dict | None, sibling, sibling_ets, et) -> str 
     if not cc or not hp or not spec.displacement_cc or not spec.peak_power_hp:
         return "the timed machine's displacement or rating is unknown"
     if abs(spec.displacement_cc / cc - 1.0) > PLATFORM_CC_TOLERANCE:
-        return f"another engine: {spec.displacement_cc:g} cc against the timed {cc:g} cc"
+        return (
+            f"another engine: {spec.displacement_cc:g} cc against the timed {cc:g} cc"
+        )
     off = spec.peak_power_hp / hp - 1.0
     if abs(off) > PLATFORM_POWER_TOLERANCE:
         return (
