@@ -301,9 +301,18 @@ class TestShippedRows:
         for r in others:
             specs = json.loads(r["specifications"] or "{}")
             assert "exhaust dyno tests" not in specs.get("power_source", ""), r["id"]
-        # full systems for big bikes still carry their fixed hp figure
+        # full systems outside these classes carry their fixed hp figure or the
+        # layout factor of seed_catalogs/full_systems.py
         fulls = [r for r in others if _type(r) in ("full", "full_system")]
-        assert sum(_HP in (_params(r)["param_deltas"] or {}) for r in fulls) >= 30
+        fixed = [r for r in fulls if _HP in (_params(r)["param_deltas"] or {})]
+        by_layout = [
+            r
+            for r in fulls
+            if "full-system dyno tables"
+            in json.loads(r["specifications"]).get("power_source", "")
+        ]
+        assert len(fixed) >= 15 and len(by_layout) == 27
+        assert len(fixed) + len(by_layout) == len(fulls)
 
 
 class TestThroughTheSimulator:
