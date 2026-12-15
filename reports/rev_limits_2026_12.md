@@ -92,7 +92,9 @@ Reference times bit-identical (K5 10.0941 s, R1 10.1380 s, Hayabusa
 | Trap, weighted mean abs | 4.09 km/h | 4.07 km/h |
 | Top speed vs published (83) | mean 10.4, median 9.0 km/h | mean 10.3, median 8.4 km/h |
 
-No other class moved. Report `reports/acc_final_2026_12_15_rev_limits.json`;
+No other class moved. Measured again on top of the inSella tests (PR 215, 252 runs) the
+headline goes 0.2205 -> 0.2188 s (bias -0.0033 -> -0.0043 s) with the same class
+figures. Report `reports/acc_final_2026_12_15_rev_limits.json`;
 top speed `reports/sweep_topspeed_2026-12-15.json`; surrogate v2.39.
 
 ## Tried and dropped in the same pass

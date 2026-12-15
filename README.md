@@ -38,19 +38,20 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 251 published quarter-mile tests (magazine
-road tests, instrumented GPS runs and timeslips), matched to 241 catalog
-bikes. Weighted by how trustworthy each source is, the simulated time is off
-by **0.21 s** on average, with a bias of **−0.001 s**; 135 matches land within
-0.20 s. Where a source states how its test was run (track altitude, the
+The simulator is checked against 264 published tests (magazine road tests,
+instrumented GPS runs and timeslips: quarter-mile times, and inSella's
+standing 400 m, scored over 400 m), matched to 252 catalog bikes. Weighted by
+how trustworthy each source is, the simulated time is off by **0.22 s** on
+average, with a bias of **-0.004 s**; 136 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own
 scale weight and dyno power), the bike is simulated that way
 ([`reports/test_conditions_2026_12.md`](reports/test_conditions_2026_12.md),
 [`reports/measured_bike_2026_12.md`](reports/measured_bike_2026_12.md),
-[`reports/cycle_world_tests_2026_12.md`](reports/cycle_world_tests_2026_12.md)). A bike that two magazines timed
+[`reports/cycle_world_tests_2026_12.md`](reports/cycle_world_tests_2026_12.md),
+[`reports/insella_tests_2026_12.md`](reports/insella_tests_2026_12.md)). A bike that two magazines timed
 separately is scored against the weighted mean of their tests, since one pass
 carries about 0.15 s of noise of its own
-([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 21 further matches, estimates and owner
+([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 19 further matches, estimates and owner
 runs that contradict the measured tests, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md)).
 The figures come from `reports/acc_final_2026_12_15_rev_limits.json`, and every

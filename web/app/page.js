@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "537 bikes" / "546 parts" / "254 tires" /
- * "20 venues" / "251 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "264 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -68,7 +68,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0389, mae: 0.2044, n: 26 },
   { name: 'Sport bikes, 600–1000 cc', bias: 0.0214, mae: 0.1589, n: 75 },
   { name: 'Sport twins, 600–1300 cc', bias: 0.0056, mae: 0.1392, n: 40 },
-  { name: 'All bikes, weighted overall', bias: -0.0009, mae: 0.209, n: 241 },
+  { name: 'All bikes, weighted overall', bias: -0.0043, mae: 0.2188, n: 252 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -99,8 +99,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '76',      label: 'within 0.10 s' },
-  { num: '135',     label: 'within 0.20 s' },
+  { num: '78',      label: 'within 0.10 s' },
+  { num: '136',     label: 'within 0.20 s' },
   { num: '±0.013 s', label: 'average error, 10 best' },
 ];
 
@@ -204,7 +204,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 251 published quarter-mile tests.
+                Checked against 264 published tests.
               </p>
             </div>
 
@@ -261,7 +261,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 241 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.20 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 252 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.22 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

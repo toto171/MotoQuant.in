@@ -35,6 +35,7 @@ from pathlib import Path
 
 __all__ = [
     "SAME_PLATFORM_FALLBACKS",
+    "NOT_SAME_MACHINE",
     "wb_match",
     "model_specificity_score",
     "best_benchmark_match",
@@ -60,6 +61,12 @@ __all__ = [
     "trap_convention",
     "trap_66ft_kmh",
     "sim_trap_for_convention",
+    "DISTANCE_400M",
+    "SIM_ET_400M_KEY",
+    "SIM_V400M_KEY",
+    "distance_for_source",
+    "sim_et_key",
+    "timed_split",
 ]
 
 _SPLIT_RE = re.compile(r"[\s\-\.]+")
@@ -183,6 +190,20 @@ SAME_PLATFORM_FALLBACKS: dict[tuple, frozenset] = {
 }
 
 
+#: Catalog variants that must not be scored against their base model's test
+#: even in range: the benchmark pattern's words are all in the variant's
+#: name, but the variant is another machine (other weight class, tank or
+#: chassis), so the base bike's time is not its time. Key: (manufacturer,
+#: catalog model) lower-case, year suffix stripped; value: the benchmark
+#: models it must not bind to.
+NOT_SAME_MACHINE: dict[tuple, frozenset] = {
+    # World Raid: 23 L twin tanks and long-travel suspension, 220 kg wet
+    # against the Tenere 700's 205 kg (the catalog's figures). inSella
+    # tested the Tenere 700.
+    ("yamaha", "tenere 700 world raid"): frozenset({"tenere 700"}),
+}
+
+
 def _strip_year_suffix(model: str) -> str:
     """'GSX-R 600 (2011-2024)' -> 'gsx-r 600' (lower-case)."""
     return re.sub(r"\s*\(\d{4}(?:-\d{4})?\)\s*$", "", model or "").strip().lower()
@@ -264,12 +285,15 @@ def bind_benchmark_for_record(
     allowed = SAME_PLATFORM_FALLBACKS.get(
         (m_lo, _stripped, yf)
     ) or SAME_PLATFORM_FALLBACKS.get((m_lo, _stripped), frozenset())
+    not_same = NOT_SAME_MACHINE.get((m_lo, _stripped), frozenset())
 
     best_match = None
     best_score = -1
     best_in_range = False
     for (bm, bmod), entries in bench_map.items():
         if not (wb_match(bm, m_lo) and wb_match(bmod, mod_lo)):
+            continue
+        if bmod in not_same:
             continue
         in_range = [e for e in entries if yf <= e[0] <= yt or (not yt and yf == e[0])]
         if in_range:
@@ -506,6 +530,15 @@ def source_weight(src: str) -> float:
 #   option, and the rollout convention is North-American — so they are
 #   scored from first motion.
 #
+# inSella (Italy) times its 0-400 m runs on the road or a test track with an
+# on-board data logger: a Corrsys-Datron DAS-1 optical speed sensor until
+# 2024, then a Leane / Suchy Data System GPS logger (named on each test's
+# "Rilevamenti" page). There is no start beam and no strip, and the 1-ft
+# rollout is a North-American drag-strip convention, so its runs are timed
+# from standstill. The 19 inSella tests of catalog bikes agree with that
+# reading: the sim is 0.02 s quick of them on average timed from first
+# motion and 0.31 s quick with the rollout (reports/insella_tests_2026_12.md).
+#
 # Dragy (MotoStatz's device — https://motostatz.com/how-we-test-motorcycles/)
 # reports distance ETs (1/8, 1/4 mile) with the 1-ft rollout applied: owner
 # reports comparing Dragy with track timeslips agree to ~0.01 s on the ET
@@ -573,6 +606,9 @@ _RACELOGIC_TOKENS = ("racelogic", "race logic", "vbox", "v-box", "performance bo
 _INDONESIA_TOKENS = ("indonesia", "otomotif", "otorider", "tmcblog", "gridoto")
 # Dragy (directly, or MotoStatz, whose methodology page names Dragy).
 _DRAGY_TOKENS = ("dragy", "motostatz")
+# Outlets that time their runs with an on-board logger from standstill, on
+# the road or a test track (no start beam): first motion.
+_ONBOARD_LOGGER_TOKENS = ("insella",)
 # North-American magazines (rollout is the N.A. publication convention).
 _NA_MAGAZINE_TOKENS = (
     "cycle world",
@@ -596,6 +632,9 @@ def timing_convention_meta(src: str) -> tuple[str, str]:
       documented rollout setting (device default = first motion);
     * ``device_default_reported`` — a Dragy figure (rollout applied to
       distance ETs per owner reports, no official statement);
+    * ``onboard_logger`` — a magazine that times its runs with an on-board
+      logger from standstill on the road or a test track, no start beam
+      (inSella);
     * ``na_magazine`` — a North-American magazine test (the N.A. convention);
     * ``derived`` — a DERIVED / estimated figure: no timed run exists, so the
       convention is moot and the default applies;
@@ -614,6 +653,8 @@ def timing_convention_meta(src: str) -> tuple[str, str]:
         k in s for k in _INDONESIA_TOKENS
     ):
         return (TIMING_FIRST_MOTION, "device_default")
+    if any(k in s for k in _ONBOARD_LOGGER_TOKENS):
+        return (TIMING_FIRST_MOTION, "onboard_logger")
     if any(k in s for k in _DRAGY_TOKENS):
         return (TIMING_ROLLOUT_1FT, "device_default_reported")
     if any(k in s for k in _NA_MAGAZINE_TOKENS):
@@ -636,8 +677,9 @@ def sim_et_for_convention(rec: dict, src: str):
     """The swept record's sim ET timed under ``src``'s convention, or
     ``None`` when the record lacks that run (a first-motion row on a sweep
     that only ran the default rollout). Never silently substitutes the
-    other convention's ET."""
-    return rec.get(SIM_ET_KEY[timing_convention(src)])
+    other convention's ET, nor the quarter-mile ET for a row timed over
+    another distance (``distance_for_source``)."""
+    return rec.get(sim_et_key(src))
 
 
 # ── Per-source finish-speed convention (2026-12) ───────────────────────────
@@ -695,6 +737,64 @@ def trap_66ft_kmh(result, distance_m: float = QUARTER_MILE_M):
 def sim_trap_for_convention(rec: dict, src: str):
     """The swept record's finish speed measured the way ``src`` measured
     it. A record without the 66 ft figure (a sweep older than 2026-12)
-    gives its speed at the line."""
+    gives its speed at the line. A row timed over another distance gets the
+    sim's speed at that distance (``None`` when the sweep did not store it)."""
+    if distance_for_source(src) != QUARTER_MILE_M:
+        return rec.get(SIM_V400M_KEY)
     trap = rec.get(SIM_TRAP_KEY[trap_convention(src)])
     return rec.get("sim_trap_kmh") if trap is None else trap
+
+
+# ── Per-source distance (2026-12) ──────────────────────────────────────────
+# Most rows are quarter-mile (402.336 m) times. European magazines time a
+# standing 400 m instead (inSella's "0-400 m"); the 2.3 m difference is worth
+# 0.05-0.08 s on a small bike, so such a row is scored on the sim's 400 m
+# split of the same run (``SimResult.split_at``: distance from the rest
+# position, clock started under the row's timing convention). The label
+# names the distance ("0-400 m"); every other row is a quarter mile.
+
+#: A standing 400 m, in metres.
+DISTANCE_400M = 400.0
+_DISTANCE_400M_RE = re.compile(r"(?<![\d.])0-400 ?m\b")
+
+#: convention -> the swept-record key that holds the sim's 400 m time.
+SIM_ET_400M_KEY = {
+    TIMING_ROLLOUT_1FT: "sim_et_400m",
+    TIMING_FIRST_MOTION: "sim_et_400m_first_motion",
+}
+#: The swept-record key that holds the sim's speed at 400 m (km/h; the same
+#: under either timing convention).
+SIM_V400M_KEY = "sim_v400m_kmh"
+
+
+def distance_for_source(src: str) -> float:
+    """The standing-start distance (m) a benchmark row was timed over:
+    ``DISTANCE_400M`` when its label names "0-400 m", else the quarter mile."""
+    if _DISTANCE_400M_RE.search((src or "").lower()):
+        return DISTANCE_400M
+    return QUARTER_MILE_M
+
+
+def sim_et_key(src: str, convention: str | None = None) -> str:
+    """The swept-record key of the sim time ``src`` is scored on: its
+    distance, timed under ``convention`` (default: the row's own)."""
+    conv = convention or timing_convention(src)
+    if distance_for_source(src) == QUARTER_MILE_M:
+        return SIM_ET_KEY[conv]
+    return SIM_ET_400M_KEY[conv]
+
+
+def timed_split(result, src: str):
+    """``(time_s, speed_kmh)`` of a run at ``src``'s distance, timed with
+    the run's own rollout; ``None`` when the run did not get there. A
+    quarter-mile row reads the run's own quarter-mile split, so existing
+    scores are unchanged to the bit."""
+    dist = distance_for_source(src)
+    if dist == QUARTER_MILE_M:
+        if not result.finished_quarter:
+            return None
+        return float(result.time_quarter), float(result.speed_quarter * 3.6)
+    hit = result.split_at(dist)
+    if hit is None:
+        return None
+    return float(hit[0]), float(hit[1] * 3.6)

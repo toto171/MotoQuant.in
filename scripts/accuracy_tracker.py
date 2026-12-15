@@ -80,10 +80,14 @@ HISTORY_PATH = _REPO_ROOT / "reports" / "accuracy" / "history.jsonl"
 #: 4 (2026-12-09): a bike with several separately timed measured tests is
 #: scored against their weighted mean (owner decision), each test under its
 #: own convention and conditions; Motorcyclist's tests are second tests.
+#: (2026-12-15, still 4: a row timed over a standing 400 m is scored on the
+#: sim's 400 m split. No existing row's measurement changed, so the numbers
+#: stay comparable and the new rows' effect shows as a change.)
 METRIC_VERSION = 4
 METRIC = (
     "weighted mean |sim ET - published ET| (s) over every catalog bike bound "
-    "to a published standing quarter-mile, epoch binding and source weights "
+    "to a published standing quarter-mile (or standing 400 m, scored at 400 m), "
+    "epoch binding and source weights "
     "(scripts/phys_weighted_sweep.py), each row timed under its own convention "
     "and simulated under the test conditions its source states, with the "
     "test bike's own measured weight and power where the tester printed them "

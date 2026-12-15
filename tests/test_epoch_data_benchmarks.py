@@ -238,9 +238,11 @@ def test_real_corpus_bindings():
     ]:
         assert bind(mfr, model) is None, (mfr, model)
         assert bind(mfr, model, "legacy") is not None, (mfr, model)
-    # Gen1 Duke 390 (2013-16) no longer borrows the 2019 Gen2 test
-    assert bind("KTM", "Duke 390", year=2013) is None
-    assert bind("KTM", "Duke 390", "legacy", year=2013)[3] == 2019
+    # Gen1 Duke 390 (2013-16) no longer borrows the 2019 Gen2 test; since
+    # 2026-12-15 it has its own (inSella's 2013 test), which the legacy
+    # first-in-range rule takes too
+    assert bind("KTM", "Duke 390", year=2013)[3] == 2013
+    assert bind("KTM", "Duke 390", "legacy", year=2013)[3] == 2013
     # allowlisted same-platform variants keep their fallback
     assert bind("Aprilia", "RS 660 Extrema")[0] == 11.24
     assert bind("Kawasaki", "Ninja H2 SX SE+")[3] == 2018
