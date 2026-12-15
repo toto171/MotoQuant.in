@@ -114,6 +114,13 @@ FIRST_MOTION_ROWS = {
     ("Yamaha", "XSR155", 2020),
     ("Honda", "CB150R StreetFire", 2021),
     ("Yamaha", "YZF-R15 V2", 2014),
+    # 2026-12-15: a third MT-15 test and Indonesian 150 cc commuters.
+    ("Yamaha", "MT-15", 2021),
+    ("Yamaha", "Y15ZR", 2015),
+    ("Yamaha", "Y15ZR", 2016),
+    ("Suzuki", "Raider R150 Fi", 2016),
+    ("Honda", "Sonic 150R", 2016),
+    ("Honda", "Supra GTR 150", 2016),
 }
 
 #: every corpus row timed by inSella's on-board logger from standstill
