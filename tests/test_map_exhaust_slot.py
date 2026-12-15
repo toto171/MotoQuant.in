@@ -50,14 +50,17 @@ from motoquant.analysis.roi import (
     slot_atoms,
 )
 from motoquant.database.parts_repo import enrich_bike_row_for_fitment
-from motoquant.database.seed_catalogs.full_systems import LITRE_SUPERBIKE_FULL_SYSTEMS
+from motoquant.database.seed_catalogs.full_systems import (
+    DUCATI_FULL_SYSTEMS,
+    LITRE_SUPERBIKE_FULL_SYSTEMS,
+)
 from motoquant.database.seed_catalogs.maker_dyno import MAKER_DYNO, REMAP_INCLUDED
 from motoquant.parts import is_compatible
 from motoquant.parts.build import SKIP_SLOT_TAKEN, plan_build
 
 _SHIPPED_DB = Path(__file__).resolve().parents[1] / "motoquant.db"
 # every exhaust whose figure already includes a map
-MAPPED = frozenset(REMAP_INCLUDED) | LITRE_SUPERBIKE_FULL_SYSTEMS
+MAPPED = frozenset(REMAP_INCLUDED) | LITRE_SUPERBIKE_FULL_SYSTEMS | DUCATI_FULL_SYSTEMS
 
 
 # ─────────────────────────────────────────────────────────────────────────────

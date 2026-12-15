@@ -63,10 +63,15 @@
    "catalog_bike": "Ducati 1098 (2007-2008)",
    "parts_applied": [
     "BMC-RACE",
-    "DJ-PCVI-S1",
     "TERM-TI-FS"
    ],
-   "parts_skipped": [],
+   "parts_skipped": [
+    {
+     "part_number": "DJ-PCVI-S1",
+     "reason": "slot_taken",
+     "detail": "Dynojet Power Commander PCVI Stage 1 Universal was not fitted: Termignoni Titanium Full System already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Termignoni Titanium Full System's power figure already includes an ECU map)."
+    }
+   ],
    "sim_stock": {
     "et_s": 10.2887,
     "trap_mph": 140.86,
@@ -74,10 +79,10 @@
     "wheel_hp": 143.53
    },
    "sim_build": {
-    "et_s": 10.0821,
-    "trap_mph": 146.36,
+    "et_s": 10.1773,
+    "trap_mph": 143.81,
     "sixty_ft_s": 1.7726,
-    "wheel_hp": 160.18
+    "wheel_hp": 152.29
    },
    "headline_stock": {
     "row": "Sport Rider 7/07, 1098 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
@@ -87,7 +92,7 @@
     "err_et_s": 0.0619,
     "err_trap_mph": -1.18
    },
-   "sim_wheel_gain_pct": 11.6,
+   "sim_wheel_gain_pct": 6.1,
    "passes": [
     {
      "et_s": 9.84,
@@ -101,8 +106,8 @@
    "build": {
     "et_s": 9.815,
     "trap_mph": 146.38,
-    "err_et_s": 0.2671,
-    "err_trap_mph": -0.02
+    "err_et_s": 0.3623,
+    "err_trap_mph": -2.57
    },
    "sim_measured_bike": {
     "et_s": 10.1916,
@@ -118,9 +123,9 @@
    },
    "build_wheel_hp": {
     "sim_stock": 143.53,
-    "sim_build": 160.18,
+    "sim_build": 152.29,
     "measured_build": 149.97,
-    "err_pct": 6.81
+    "err_pct": 1.55
    }
   },
   {

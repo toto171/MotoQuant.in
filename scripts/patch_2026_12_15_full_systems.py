@@ -19,6 +19,13 @@ engine layout:
   tables measured with the ECU map the maker requires, +2.1 to +6.3 %; report
   section 17). Ten of them were in the inline-four list before.
 
+* the one that fits only Ducatis outside those classes (the Termignoni
+  system, +10 hp): +4.6 % with the engine-map slot (7 Ducatis, the gain at
+  maximum power Ducati Performance and Termignoni print with the map supplied;
+  report section 20);
+* the SC-Project V-Strom 650 system: the bike's own Akrapovič table, +6.9 %
+  (section 20).
+
 Other V-twins, V-fours and boxers were not tested and keep their values. A
 mass change a row carries is kept. The values live in
 motoquant/database/seed_catalogs/full_systems.py, which the seed also applies
@@ -39,9 +46,11 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 from motoquant.database.seed_catalogs.full_systems import (  # noqa: E402
+    DUCATI_FULL_GAIN,
     FULL_I4_GAIN,
     LITRE_SUPERBIKE_FULL_GAIN,
     TWIN_TRIPLE_FULL_GAIN,
+    VSTROM_650_FULL_GAIN,
     apply_full_system_gain,
 )
 
@@ -67,6 +76,16 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
             "changed": len(res["litre_superbike"]["changed"]),
             "unchanged": len(res["litre_superbike"]["unchanged"]),
             "gain": LITRE_SUPERBIKE_FULL_GAIN,
+        },
+        "ducati": {
+            "changed": len(res["ducati"]["changed"]),
+            "unchanged": len(res["ducati"]["unchanged"]),
+            "gain": DUCATI_FULL_GAIN,
+        },
+        "same_bike": {
+            "changed": len(res["same_bike"]["changed"]),
+            "unchanged": len(res["same_bike"]["unchanged"]),
+            "gain": VSTROM_650_FULL_GAIN,
         },
     }
 
