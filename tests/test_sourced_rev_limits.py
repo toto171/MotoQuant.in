@@ -10,8 +10,11 @@ from manufacturer documents and magazine tests.
   rated peak-power rpm.
 * The production path (``spec_to_bike_config``) really uses the figure,
   and so does the shipped database (a missed reseed fails here).
-* The importer's derived factor for singles and twins under 700 cc stays
-  at the median of the sourced figures of its class.
+* The importer's derived factors (singles and twins under 700 cc; road and
+  sport bikes from 700 cc; cruisers and tourers from 700 and 1,200 cc) stay
+  at the median of the sourced figures of their class.
+* A same-platform entry carries the figure of a catalog bike with the same
+  engine that has its own source, and is left out of the class medians.
 * The three pinned reference bikes are never touched.
 """
 
@@ -28,6 +31,8 @@ from pathlib import Path
 import pytest
 
 from motoquant.scraper.importer import (
+    BIG_CRUISER_REDLINE_FACTOR,
+    LARGE_4T_REDLINE_FACTOR,
     MID_TWIN_REDLINE_FACTOR,
     SMALL_4T_REDLINE_FACTOR,
     spec_to_bike_config,
@@ -44,12 +49,24 @@ warnings.filterwarnings("ignore")
 logging.getLogger("motoquant").setLevel(logging.ERROR)
 
 KINDS = {"rev_limiter", "redline", "red_zone", "max_engine_speed", "revs_to"}
-EVIDENCE = {"two_sources", "oem_document", "magazine"}
+EVIDENCE = {"two_sources", "oem_document", "magazine", "same_platform"}
+# The pinned reference bikes are presets (``defaults.py``), not catalog
+# entries, but no entry may touch the catalog bike of the same generation
+# either. ``None`` bars every year of the model; the catalog's YZF-R1 of
+# 2007-2008 is the 4C8, its other generations are ordinary bikes.
 REFERENCE_BIKES = {
-    ("suzuki", "gsx-r1000 k5"),
-    ("yamaha", "yzf-r1"),
-    ("suzuki", "hayabusa"),
+    ("suzuki", "gsx-r1000 k5", None),
+    ("yamaha", "yzf-r1", 2007),
+    ("suzuki", "hayabusa", None),
 }
+
+
+def _is_reference(mfr: str, model: str, year: int) -> bool:
+    return any(
+        (mfr.lower(), model.lower()) == (rm, rmodel) and ry in (None, year)
+        for rm, rmodel, ry in REFERENCE_BIKES
+    )
+
 
 _CATALOG: dict[tuple, list] = {}
 for _s in ALL_KNOWN_BIKES:
@@ -77,7 +94,7 @@ def test_entry_binds_to_exactly_one_catalog_bike_per_key(entry):
     for mfr, model, year in entry["bikes"]:
         hits = _CATALOG.get(_key(mfr, model, year), [])
         assert len(hits) == 1, f"{(mfr, model, year)} matches {len(hits)} catalog bikes"
-        assert (mfr.lower(), model.lower()) not in REFERENCE_BIKES
+        assert not _is_reference(mfr, model, year)
 
 
 @pytest.mark.parametrize("entry", SOURCED_REV_LIMITS, ids=_IDS)
@@ -90,6 +107,33 @@ def test_entry_is_cited_and_quotes_its_figure(entry):
     if entry["evidence"] == "two_sources":
         assert entry["second_url"].startswith("https://")
         assert entry["rpm"] in _printed_rpm(entry["second_quote"])
+
+
+_SAME_PLATFORM = [e for e in SOURCED_REV_LIMITS if e["evidence"] == "same_platform"]
+
+
+@pytest.mark.parametrize(
+    "entry", _SAME_PLATFORM, ids=[f"{e['bikes'][0][1]}" for e in _SAME_PLATFORM]
+)
+def test_same_platform_entry_carries_a_sourced_sibling_figure(entry):
+    """A bike whose own document could not be read may take the printed
+    figure of a catalog bike with the same engine, labelled so: the sibling
+    has its own (not same-platform) entry at the same rpm, the same maker,
+    bore, stroke and cylinder count, and a rated power within 2 %."""
+    donor_key = _key(*entry["platform_of"])
+    (donor,) = _CATALOG[donor_key]
+    donor_entry = next(
+        e for e in SOURCED_REV_LIMITS if any(_key(*b) == donor_key for b in e["bikes"])
+    )
+    assert donor_entry["evidence"] != "same_platform"
+    assert donor_entry["rpm"] == entry["rpm"]
+    for mfr, model, year in entry["bikes"]:
+        (spec,) = _CATALOG[_key(mfr, model, year)]
+        assert spec.manufacturer == donor.manufacturer
+        assert spec.cylinders == donor.cylinders
+        assert spec.bore_mm and spec.bore_mm == donor.bore_mm
+        assert spec.stroke_mm and spec.stroke_mm == donor.stroke_mm
+        assert spec.peak_power_hp == pytest.approx(donor.peak_power_hp, rel=0.02)
 
 
 @pytest.mark.parametrize("entry", SOURCED_REV_LIMITS, ids=_IDS)
@@ -108,7 +152,14 @@ def test_the_importer_uses_the_sourced_rev_limit(entry):
         assert sourced_rev_limit_for(mfr, model, year) == entry["rpm"]
         cfg = spec_to_bike_config(spec)
         assert cfg.engine.redline_rpm == entry["rpm"]
-        assert cfg.engine.dyno_curve.rpm[-1] == pytest.approx(entry["rpm"], rel=0.02)
+        curve = cfg.engine.dyno_curve
+        if curve.is_at_wheel:
+            # A measured wheel-dyno curve ends where the dyno run stopped,
+            # which may be short of the limit (reports/rev_limits_big_bikes_
+            # 2026_12.md); it must not run past it.
+            assert curve.rpm[-1] <= entry["rpm"] * 1.02
+        else:
+            assert curve.rpm[-1] == pytest.approx(entry["rpm"], rel=0.02)
 
 
 def test_held_figures_are_not_applied_and_say_why():
@@ -164,31 +215,52 @@ def test_the_shipped_database_carries_the_sourced_rev_limit(entry):
         conn.close()
 
 
-def _class_ratios(lo_cc: float, hi_cc: float) -> list[float]:
+_CRUISER = ("cruiser", "touring", "muscle")
+
+
+def _class_ratios(lo_cc: float, hi_cc: float, kind: str = "small") -> list[float]:
     """Sourced limit / rated peak-power rpm of each entry whose bike is a
-    four-stroke single or twin of ``lo_cc`` <= cc < ``hi_cc`` (one figure
-    per entry: entries that bind sibling bikes count once)."""
+    four-stroke of ``lo_cc`` <= cc < ``hi_cc`` in the importer's class:
+    ``small`` singles and twins, ``road`` any layout outside the cruiser,
+    touring and muscle categories, ``cruiser`` those categories. One figure
+    per entry (entries that bind sibling bikes count once); same-platform
+    entries repeat a sibling's figure and are left out."""
     out = []
     for entry in SOURCED_REV_LIMITS:
+        if entry["evidence"] == "same_platform":
+            continue
         (spec,) = _CATALOG[_key(*entry["bikes"][0])]
         cc = spec.displacement_cc or 0
-        if spec.stroke_type == 2 or (spec.cylinders or 4) > 2:
+        if spec.stroke_type == 2 or not lo_cc <= cc < hi_cc:
             continue
-        if lo_cc <= cc < hi_cc:
-            out.append(entry["rpm"] / spec.peak_power_rpm)
+        if kind == "small" and (spec.cylinders or 4) > 2:
+            continue
+        if kind == "road" and spec.category in _CRUISER:
+            continue
+        if kind == "cruiser" and spec.category not in _CRUISER:
+            continue
+        out.append(entry["rpm"] / spec.peak_power_rpm)
     return out
 
 
 @pytest.mark.parametrize(
-    "lo_cc, hi_cc, factor",
-    [(0, 500, SMALL_4T_REDLINE_FACTOR), (500, 700, MID_TWIN_REDLINE_FACTOR)],
+    "lo_cc, hi_cc, kind, factor",
+    [
+        (0, 500, "small", SMALL_4T_REDLINE_FACTOR),
+        (500, 700, "small", MID_TWIN_REDLINE_FACTOR),
+        (700, 1e9, "road", LARGE_4T_REDLINE_FACTOR),
+        (700, 1200, "cruiser", LARGE_4T_REDLINE_FACTOR),
+        (1200, 1e9, "cruiser", BIG_CRUISER_REDLINE_FACTOR),
+    ],
 )
-def test_derived_factor_sits_at_the_median_of_its_sourced_class(lo_cc, hi_cc, factor):
+def test_derived_factor_sits_at_the_median_of_its_sourced_class(
+    lo_cc, hi_cc, kind, factor
+):
     """The importer derives an unsourced bike's redline as factor x rated
     peak-power rpm. The factor was calibrated (2026-12-15) as the median of
     the sourced figures of its class; it must not drift from them as
     entries are added (re-fit it, then re-run the accuracy sweep)."""
-    ratios = _class_ratios(lo_cc, hi_cc)
+    ratios = _class_ratios(lo_cc, hi_cc, kind)
     assert len(ratios) >= 4, ratios
     assert factor == pytest.approx(statistics.median(ratios), abs=0.03), sorted(
         round(r, 3) for r in ratios
