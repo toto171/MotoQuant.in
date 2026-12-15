@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.54, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_54.npz` | v2.54 training dataset (9,058 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.55, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_55.npz` | v2.55 training dataset (9,058 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,22 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.55 (December 15, 2026)
+
+Regen trigger: the XSR155 takes the gearbox and the 11,000 rpm red zone of
+Yamaha's 2019 owner's manual (B1V-F8199-E0) in place of an unsourced box and
+a 10,500 rpm limiter remark (reports/entry_150_200_diagnosis_2026_12.md).
+One stock config moves; the pinned references do not. Same recipe as v2.54:
+537 bikes → 9,058 tasks, 9,058 valid rows; hidden 128,64, 600 epochs, 3
+restarts.
+
+| Metric (ET) | v2.54 | v2.55 |
+|---|---|---|
+| Holdout MAE | 49.0 ms (n=1,351) | 51.3 ms (n=1,351) |
+| Holdout RMSE | 77.6 ms | 83.7 ms |
+| Holdout R² | 0.9994 | 0.9993 |
+| Trap MAE | 0.86 km/h | 0.88 km/h |
 
 ## v2.54 (December 15, 2026)
 

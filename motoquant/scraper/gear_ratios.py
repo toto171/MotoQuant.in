@@ -238,8 +238,10 @@ _DB: list[dict] = [
         "mfr": "yamaha",
         "model": "xsr155",
         "year": (2019, 2026),
-        # Same R155 VVA engine as the R15 V3.
-        "ratios": [2.833, 1.875, 1.429, 1.160, 0.963, 0.840],
+        # Same R155 VVA engine and box as the R15 V3: Yamaha owner's manual
+        # B1V-F8199-E0 (July 2019) prints these six ratios. It prints no
+        # primary or secondary reduction; 14/42 is not from a document.
+        "ratios": [2.833, 1.875, 1.364, 1.143, 0.957, 0.840],
         "front": 14,
         "rear": 42,
         "primary": 3.042,
