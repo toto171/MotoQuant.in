@@ -5,34 +5,34 @@
   "R1": 10.138,
   "Hayabusa": 10.1133
  },
- "n_matched": 284,
- "n_stated_conditions": 175,
+ "n_matched": 286,
+ "n_stated_conditions": 177,
  "overall": {
-  "n": 284,
-  "w_mean_abs": 0.2268,
-  "w_bias": -0.0116,
-  "raw_mean_abs": 0.2453
+  "n": 286,
+  "w_mean_abs": 0.2312,
+  "w_bias": -0.0183,
+  "raw_mean_abs": 0.2484
  },
  "distribution": {
   "within_0_05": 47,
   "within_0_10": 86,
   "within_0_20": 153,
   "within_0_50": 253,
-  "within_1_00": 275
+  "within_1_00": 277
  },
  "clusters": {
   "litre-sport-600-1000": {
-   "n": 80,
-   "w_mean_abs": 0.1725,
-   "w_bias": 0.0395,
-   "raw_mean_abs": 0.1738,
+   "n": 81,
+   "w_mean_abs": 0.1784,
+   "w_bias": 0.0308,
+   "raw_mean_abs": 0.1792,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 51,
-   "w_mean_abs": 0.1735,
-   "w_bias": -0.0098,
-   "raw_mean_abs": 0.1726,
+   "w_mean_abs": 0.1813,
+   "w_bias": -0.02,
+   "raw_mean_abs": 0.1811,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -49,19 +49,19 @@
    "raw_mean_abs": 0.3712,
    "label": "Singles (300-500cc)"
   },
+  "adventure": {
+   "n": 16,
+   "w_mean_abs": 0.2505,
+   "w_bias": -0.1779,
+   "raw_mean_abs": 0.225,
+   "label": "Adventure (700cc+)"
+  },
   "entry-200-300": {
    "n": 15,
-   "w_mean_abs": 0.2238,
-   "w_bias": 0.0601,
-   "raw_mean_abs": 0.3733,
+   "w_mean_abs": 0.2561,
+   "w_bias": 0.0035,
+   "raw_mean_abs": 0.3916,
    "label": "Entry (200-300cc)"
-  },
-  "adventure": {
-   "n": 15,
-   "w_mean_abs": 0.2522,
-   "w_bias": -0.179,
-   "raw_mean_abs": 0.2374,
-   "label": "Adventure (700cc+)"
   },
   "mid-twin-300-500": {
    "n": 12,
@@ -821,27 +821,6 @@
    "tests": null
   },
   {
-   "make": "Kawasaki",
-   "model": "Z 650",
-   "year": 2017,
-   "disp_cc": 649,
-   "real_et": 12.4,
-   "sim_et": 12.4278,
-   "delta": 0.0278,
-   "abs_delta": 0.0278,
-   "real_trap": 177.0,
-   "sim_trap": 170.0,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz 2017",
-   "weight": 0.5,
-   "quality": "aggregator",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Honda",
    "model": "CB150R StreetFire (Indonesia)",
    "year": 2017,
@@ -1168,6 +1147,27 @@
    "source": "MotoStatz (Dragy, stock 636 test with 2021 photos, not a 2024 bike; platform: same engine)",
    "weight": 0.5,
    "quality": "platform_substitution",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Triumph",
+   "model": "Tiger 900 GT Pro (2024-2026)",
+   "year": 2024,
+   "disp_cc": 888.0,
+   "real_et": 11.6,
+   "sim_et": 11.5609,
+   "delta": -0.0391,
+   "abs_delta": 0.0391,
+   "real_trap": 202,
+   "sim_trap": 188.5,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
+   "weight": 0.1,
+   "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -5373,27 +5373,6 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "Gixxer SF 250",
-   "year": 2019,
-   "disp_cc": 249.0,
-   "real_et": 16.1,
-   "sim_et": 15.8048,
-   "delta": -0.2952,
-   "abs_delta": 0.2952,
-   "real_trap": 126,
-   "sim_trap": 132.5,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
-   "quality": "derived",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Ducati",
    "model": "Multistrada V4",
    "year": 2021,
@@ -6634,6 +6613,27 @@
    ]
   },
   {
+   "make": "Kawasaki",
+   "model": "Z 650",
+   "year": 2017,
+   "disp_cc": 649,
+   "real_et": 13.1,
+   "sim_et": 12.6355,
+   "delta": -0.4645,
+   "abs_delta": 0.4645,
+   "real_trap": 165.6,
+   "sim_trap": 170.9,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 9/2017)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 12.7093,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "KTM",
    "model": "390 Duke Gen 3",
    "year": 2024,
@@ -6883,6 +6883,27 @@
   },
   {
    "make": "Suzuki",
+   "model": "Gixxer SF 250",
+   "year": 2019,
+   "disp_cc": 249.0,
+   "real_et": 16.7,
+   "sim_et": 16.1304,
+   "delta": -0.5696,
+   "abs_delta": 0.5696,
+   "real_trap": 124.6,
+   "sim_trap": 132.5,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 5/2022)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Suzuki",
    "model": "GSX-8S",
    "year": 2023,
    "disp_cc": 776,
@@ -6941,6 +6962,27 @@
    "quality": "instrumented",
    "conditions": "row",
    "sim_et_generic": 18.5778,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CB650F",
+   "year": 2014,
+   "disp_cc": 649,
+   "real_et": 12.5,
+   "sim_et": 11.8871,
+   "delta": -0.6129,
+   "abs_delta": 0.6129,
+   "real_trap": 177.5,
+   "sim_trap": 190.8,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Otomotif instrumented 402m test, Racelogic method (Indonesia, 11/2015)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 11.953,
    "n_tests": 1,
    "tests": null
   },

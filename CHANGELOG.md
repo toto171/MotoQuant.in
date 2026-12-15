@@ -10,6 +10,47 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Indonesian test rides, batch 2 (2026-12-15)
+- New rows, each figure read twice and the second read blind:
+  - Otomotif's Z650 (13.1 s), which replaces an aggregator row as the
+    Z650's scored test.
+  - Otomotif's CB650F (12.5 s), its first test.
+  - GridOto's Gixxer SF 250 (16.7 s), which replaces a derived estimate.
+- The testers' stated weights (63 and 65 kg) are row conditions.
+- The simulation is 0.46 to 0.61 s quick of all three, and its speed at
+  402 m is 5 to 14 km/h above the printed one. No article states its weather.
+- The two new reference rows move the benchmark reviewer's fit, which
+  releases the derived Tiger 900 GT Pro row (3.49 spreads against a 3.5
+  limit). It now scores at weight 0.1, 0.04 s from the simulation.
+  `scripts/benchmark_holds.json` was regenerated: 19 held.
+- Headline 0.2268 s over 284 -> 0.2312 s over 286. This was recorded with
+  ALLOW_REGRESSION because the new rows are truthful measured tests.
+- Class changes:
+  - entry 200-300: 0.224 -> 0.256 s
+  - 600-1000 sport: 0.173 -> 0.178 s
+  - sport twins: 0.174 -> 0.181 s
+  - adventure: 0.252 -> 0.251 s over 16
+- Racebox-timed tests from 2022 on (CRF250L, Hunter 350) wait until the
+  device's rollout default is known.
+- Report: `reports/acc_final_2026_12_15_otomotif_batch2.json`.
+
+### Added — Whole builds checked against Cycle World's tests of modified bikes (2026-12-15)
+- `scripts/build_validation.py` fits the catalog's nearest parts to four
+  builds Cycle World measured (a 2011 ZX-10R drag build timed stock and built
+  on the same day, the Ducati Corse kit on a 1098S, a Graves full system on a
+  2009 GSX-R1000, slip-ons and a filter on a 2006 ZX-10R; every figure read
+  twice, `scripts/build_tests.json`) and runs them under the stated
+  conditions next to the stock error. Stacked power parts run high: +10.7 %
+  catalog against +4.4 % measured for the full system and tuner, +2.2 %
+  against +1.4 % for slip-ons and filter, 160 hp against 150 hp for the 1098S
+  kit. The drag build gained 10.1 mph of trap against the catalog's 3.2 mph,
+  because its biggest gains (throttle plates and exhaust valve removed, race
+  fuel) have no catalog part, and it launched 0.15 s quicker to 60 ft than
+  the sim gives it. A validation set only: no value changes and the headline
+  does not see it (`reports/build_validation_2026_12.json`,
+  `reports/mod_audit_2026_12.md` section 15, guard
+  `tests/test_build_validation.py`).
+
 ### Added — Engine platforms that share an error, and three engines' data fixed (2026-12-15)
 - `accuracy_tracker.platform_breakdown` groups the measured tests by engine
   platform (the outlier review's signature), takes each source family's own

@@ -1098,6 +1098,49 @@
    ]
   },
   {
+   "manufacturer": "Kawasaki",
+   "model": "Z 650",
+   "year": 2017,
+   "test_id": "otomotif",
+   "profile": null,
+   "test": "Otomotif, 2017 test ride",
+   "set": {
+    "rider_body_mass_kg": 63.0
+   },
+   "evidence": [
+    {
+     "source": "Otomotif, 'Kali Aja Bosen Maen Dua Setengahan, Nabung Deh Buat Nebus Kawasaki Z650, Ini Hasil Tesnya' (27 March 2018, the same test as 12 September 2017)",
+     "url": "https://otomotifnet.gridoto.com/read/231157041/kali-aja-bosen-maen-dua-setengahan-nabung-deh-buat-nebus-kawasaki-z650-ini-hasil-tesnya?page=all",
+     "quotes": [
+      "Pantas jika Tester OTOMOTIF yang berpostur 173 cm 63 kg, saat duduk lututnya sampai menekuk."
+     ],
+     "reads": 2,
+     "note": "The sentence is about seat fit; it names the magazine's tester, read as the rider of the timed runs as for the 2015 MT-25 test. Gear is not mentioned; taken as body weight."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CB650F",
+   "year": 2015,
+   "profile": null,
+   "test": "Otomotif, 2015 test ride",
+   "set": {
+    "rider_body_mass_kg": 65.0
+   },
+   "evidence": [
+    {
+     "source": "Otomotif, 'Test Ride Honda CB650F, Power Delivery Enak Sejak RPM Rendah Sampai Atas' (16 November 2015)",
+     "url": "https://otomotifnet.gridoto.com/read/231118660/test-ride-honda-cb650f-power-delivery-enak-sejak-rpm-rendah-sampai-atas",
+     "quotes": [
+      "Pengetesan dilakukan tester berpostur 173 cm 65 kg."
+     ],
+     "reads": 2,
+     "note": "The sentence closes the fuel-consumption paragraph and names the tester of the test ride. Gear is not mentioned; taken as body weight."
+    }
+   ]
+  },
+  {
    "manufacturer": "Aprilia",
    "model": "RSV Mille",
    "year": 2001,

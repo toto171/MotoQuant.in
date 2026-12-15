@@ -16,7 +16,9 @@ parts that change the bike carry at least one) and fixes an exhaust that
 fitted no bike. Section 12 withdraws the one kind of value physics does not
 allow (the chain efficiency gains) and applies the same test to nitrous,
 wheelie bars, batteries and clutches, which keep their values. Section 14
-arms a nitrous shot only inside the window the kit makers' instructions give.
+arms a nitrous shot only inside the window the kit makers' instructions give,
+and section 15 runs four builds that Cycle World tested, whole, against what
+the magazine measured (a validation set, kept out of the headline).
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -934,3 +936,113 @@ since their last regeneration. Guard:
 `tests/test_nitrous_window.py` (window, instant shot, controller ramp, catalog
 kits, two reads of every source, the traction check on the three reference
 bikes).
+
+## 15. Whole builds against published tests
+
+Every check so far looked at one part. This one takes builds a magazine put
+together and measured, fits the catalog's nearest parts to the catalog bike
+the way the app does (`plan_build`, then `apply_part_to_config` in the planned
+order), runs the result under the conditions the source states, and puts the
+error next to the same bike's stock error. Where the source printed a stock
+pass or a stock dyno peak from the same session, that is the stock error;
+otherwise it is the headline's own bound row for the bike, under that row's
+conditions.
+
+**Tests.** Four Cycle World articles met the rule (scripts/build_tests.json;
+each figure read twice, the second time by a reader that had only the url;
+both reads agree on every scored figure):
+
+* **Kawasaki ZX-10R 2011, "Kryptonite Express" (May 2011).** One stock and
+  one built bike at Speedworld Raceway Park, Arizona, 1,300 ft, timed
+  uncorrected on the same day: stock 9.93 s at 144.14 mph, built 9.40 s at
+  154.22 mph (Rickey Gadson, 60 ft 1.62 s). The build: LeoVince
+  GP Pro slip-on and a link pipe that drops the exhaust valve, Bazzaz Z-Fi,
+  quick shifter and self-mapping module, secondary throttle plates removed,
+  16/41 sprockets (stock 17/39), Brock's front lowering kit, a Roaring Toyz
+  rear lowering link, fork tubes raised 1.25 in, the axle moved back, clutch
+  springs and VP MR 12 race fuel. With the throttle plates out and nothing
+  else changed, the trap rose to 145.21 mph.
+* **Ducati 1098S with the Ducati Corse kit (June and August 2007).** Termignoni
+  exhaust, kit air filter and ECU chip; 149.97 hp at the rear wheel and
+  434 lb with a full tank (spec panel), 9.84 s at 145.64 mph and, in a later
+  comparison, 9.79 s at 147.12 mph. No stock 1098 was run. Venue and weather
+  are not stated.
+* **Suzuki GSX-R1000 2009, Graves full system (May 2010).** Stainless Graves
+  system tuned with a Dynojet Auto Tune: 158 hp at 11,600 rpm stock, 165 hp at
+  12,500 rpm built. The system weighs 9.6 lb against the stock 29.4 lb.
+* **Kawasaki ZX-10R 2006, "Quick Fix" (July 2007).** Stock ECU, LeoVince
+  slip-ons and a Uni foam filter: 162.8 hp stock, 165.0 hp built.
+
+Parts with a catalog counterpart are matched exactly where the product is in
+the catalog (Bazzaz Z-Fi, Dynojet Auto Tune, Brock's radial lowering kit, the
+sprockets) and otherwise by a part of the same kind, which carries its class
+value; what has no counterpart is listed as not modelled.
+
+**Results** (`reports/build_validation_2026_12.json`; err = sim - measured):
+
+| Build | Stock error | Build error | Measured change | Sim change |
+|---|---|---|---|---|
+| ZX-10R 2011 drag build, same session | +0.255 s, -0.17 mph | +0.617 s, -7.08 mph | -0.530 s, +10.08 mph | -0.168 s, +3.17 mph |
+| 1098S kit, mean of two passes | +0.062 s, -1.18 mph (Sport Rider's stock 1098) | +0.267 s, -0.02 mph | (no stock pass) | |
+| 1098S at its measured 150 hp and 434 lb | | +0.377 s, -2.87 mph | | |
+
+| Build | Measured gain at the dyno | Catalog gain | Difference |
+|---|---|---|---|
+| GSX-R1000 2009, full system + Auto Tune | +4.43 % | +10.65 % (1.066 x 1.038) | +6.2 points |
+| ZX-10R 2006, slip-ons + filter | +1.35 % | +2.21 % (1.007 x 1.015) | +0.9 points |
+| 1098S kit (peak, against the build's 149.97 hp) | | catalog build 160.2 hp | +6.8 % |
+
+**What it shows.**
+
+* *Power parts stacked together run high.* Both dyno builds gained less than
+  the catalog's factors multiplied together. On the GSX-R1000 the full system
+  and the tuner together made +4.4 %; the catalog's full-system factor alone is
+  +6.6 % and the map device adds 3.8 % on top. The 1098S kit's catalog parts
+  (a +10 hp Termignoni system and a +2.2 hp filter, both unsourced, and a map
+  device) give the bike 160 hp at the wheel; Cycle World measured 150.
+* *The drag build gained far more than its catalog parts, because its biggest
+  gains have no catalog part.* The stock ZX-10R ran within 0.17 mph of the
+  sim's trap at this session, so the catalog's stock power is right for it.
+  The build trapped 10.1 mph faster; the catalog build gives 3.2 mph. To trap
+  154.2 mph the sim needs about 207 hp at the wheel on its sea-level day
+  (197 hp at 1,300 ft), 26 % more than the stock bike's 163.7 hp and 21 % more
+  than the catalog build's 171.2 hp. The article names where it came from: the
+  stock ECU's throttle and exhaust-valve control "substantially limits
+  top-end horsepower", and the build removed the secondary throttle plates and
+  the exhaust valve and ran race fuel. Those are lifts of one model's own
+  restrictions, which section 5 already keeps out of the map-device factor.
+* *The drag set-up launches better than the sim gives it.* Even with the trap
+  matched, the sim runs the build in 9.78 s, 0.38 s slower than the 9.40 s
+  pass, and its 60 ft is 1.77 s against Gadson's 1.62 s. The sim's 60 ft
+  moves only from 1.784 s stock to 1.769 s built: the catalog holds one
+  lowering part per bike (front kit fitted, rear link not), and the moved axle
+  and raised forks have no part.
+* *The measured 1098S runs slow in the sim.* At the measured 150 hp and
+  434 lb the sim traps 2.9 mph low and runs 0.38 s slow. The catalog build
+  matches the trap only because it carries 10 hp more than the bike had. The
+  pass's venue and weather are not stated, so part of this may be the day.
+
+**Not changed.** Every finding rests on one test, and two of the four builds
+include a tuner, which the class rules leave out. No value moves here. The
+leads, for a later pass:
+
+1. *Stacking:* find same-dyno tests of an exhaust plus a map device against
+   stock, to decide whether a map device adds its full 3.8 % on top of an
+   exhaust (section 5's tests measured devices on otherwise stock or already
+   piped bikes).
+2. *Restriction parts:* throttle-plate removal, exhaust-valve eliminators and
+   link pipes, and flashes that lift a model's own limit (the catalog's servo
+   eliminators are mass-only rows).
+3. *Drag chassis set-up:* front and rear lowering share one slot; axle
+   position and fork height have no part.
+4. *Exhaust mass:* the Graves system is 8.98 kg lighter than the 2009
+   GSX-R1000's stock system; the catalog's 1000 cc full systems carry
+   -4.7 to -6.6 kg (unsourced). The catalog has no Graves part, so nothing is
+   set from it.
+
+Guard: `tests/test_build_validation.py` (every scored figure equals both reads;
+the 1098S weight and power are the spec panel read twice; every named part
+fits and is applied; no benchmark row is one of these tests and the headline's
+scripts never read them; the committed results are what a fresh run gives).
+Regenerate with `python scripts/build_validation.py --write`. Stock times and
+the headline do not move: nothing here is scored or fitted.
