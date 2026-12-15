@@ -330,9 +330,12 @@ class TestPatchAndSeed:
                 )
             c.commit()
             bikes = _bikes(c)
+            # DROPPED records the evidence of its day; a bike removed from the
+            # catalog since (the Scram 450, 2026-12-15) cannot be fitted.
+            present = {b["model_name"] for b in bikes}
             widened = {r["part_number"]: r for r in _rows(c)}
             for pn in NAMED_FITMENT:
-                assert DROPPED[pn] <= set(_fits(widened[pn], bikes)), pn
+                assert DROPPED[pn] & present <= set(_fits(widened[pn], bikes)), pn
             c.close()
             assert patch.apply(old) == {"changed": len(NAMED_FITMENT), "missing": []}
             c = sqlite3.connect(old)

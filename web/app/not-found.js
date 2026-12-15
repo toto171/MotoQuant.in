@@ -25,7 +25,7 @@ export default function NotFound() {
               Open the simulator
             </Link>
             <Link href="/bikes" className="btn-ghost">
-              Browse 539 bikes
+              Browse 537 bikes
             </Link>
             <Link href="/" className="btn-ghost">
               Home
