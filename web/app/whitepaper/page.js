@@ -82,7 +82,7 @@ const SECTIONS = [
     n: '4',
     title: 'Validation methodology',
     body: [
-      'The 15 December 2026 sweep benchmarks against 264 published standing-start elapsed times (252 matched to a catalog bike) where the bike, year range, and venue conditions are unambiguous. Most are quarter-mile times; inSella's Italian road tests time a standing 400 m from rest, and the sim is scored over the same 400 m from first motion. An automated review holds 19 further matches: estimates and owner runs whose time or finish-line speed is more than 3.5 robust standard deviations from what the measured tests show for that power-to-weight ratio. Each source is graded by quality and weighted by grade:',
+      'The 15 December 2026 sweep benchmarks against 264 published standing-start elapsed times (252 matched to a catalog bike) where the bike, year range, and venue conditions are unambiguous. Most are quarter-mile times; inSella\'s Italian road tests time a standing 400 m from rest, and the sim is scored over the same 400 m from first motion. An automated review holds 19 further matches: estimates and owner runs whose time or finish-line speed is more than 3.5 robust standard deviations from what the measured tests show for that power-to-weight ratio. Each source is graded by quality and weighted by grade:',
     ],
     list: {
       title: 'Source-quality weights',
