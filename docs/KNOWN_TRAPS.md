@@ -284,9 +284,14 @@ their ratio against the rows measured by an instrument or a magazine, and
 `make benchmark-review` (in `make check` and CI) fails until an estimate or
 owner run that contradicts them is held in `scripts/benchmark_holds.json`.
 A held bike has no benchmark; it is not a bike the sim gets right. Never
-hold a measured row, and never edit the holds file by hand: rewrite it with
-`python scripts/check_benchmark_review.py --write`, then run `make accuracy`
-(`reports/benchmark_review_2026_12.md`).
+hold a measured row by hand, and never edit the holds file by hand: rewrite
+it with `python scripts/check_benchmark_review.py --write`, then run
+`make accuracy` (`reports/benchmark_review_2026_12.md`). The one way a
+measured test is held is `scripts/outlier_review.py`: where an engine has
+three or more measured tests across its bikes, a test more than 5 group
+spreads from the median of the others (simulated, so each bike's own mass
+and gearing are taken out) is listed under `outliers` and left out, and the
+bike keeps its other tests (`reports/platform_outliers_2026_12.md`).
 
 ### T31: A benchmark row that names a magazine is not always that magazine's test
 Fourteen rows labelled "Sport Rider" and a year were rounded approximations

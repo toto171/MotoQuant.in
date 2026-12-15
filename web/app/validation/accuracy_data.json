@@ -5,13 +5,13 @@
   "R1": 10.138,
   "Hayabusa": 10.1133
  },
- "n_matched": 284,
+ "n_matched": 283,
  "n_stated_conditions": 175,
  "overall": {
-  "n": 284,
-  "w_mean_abs": 0.2336,
-  "w_bias": -0.0178,
-  "raw_mean_abs": 0.2509
+  "n": 283,
+  "w_mean_abs": 0.2287,
+  "w_bias": -0.012,
+  "raw_mean_abs": 0.2469
  },
  "distribution": {
   "within_0_05": 47,
@@ -63,19 +63,19 @@
    "raw_mean_abs": 0.24,
    "label": "Adventure (700cc+)"
   },
-  "entry-150-200": {
-   "n": 12,
-   "w_mean_abs": 0.4791,
-   "w_bias": -0.055,
-   "raw_mean_abs": 0.6098,
-   "label": "Entry (150-200cc)"
-  },
   "mid-twin-300-500": {
    "n": 12,
    "w_mean_abs": 0.3127,
    "w_bias": -0.1566,
    "raw_mean_abs": 0.2753,
    "label": "Mid twins (300-500cc)"
+  },
+  "entry-150-200": {
+   "n": 11,
+   "w_mean_abs": 0.3696,
+   "w_bias": 0.1056,
+   "raw_mean_abs": 0.5391,
+   "label": "Entry (150-200cc)"
   },
   "cruiser-700-1300": {
    "n": 10,
@@ -7325,27 +7325,6 @@
    "source": "DERIVED (0-100 ~9.7-10s x1.6, ZigWheels/TopSpeedIndia)",
    "weight": 0.1,
    "quality": "derived",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "MT-15 V1",
-   "year": 2019,
-   "disp_cc": 155.09,
-   "real_et": 19.6,
-   "sim_et": 18.2118,
-   "delta": -1.3882,
-   "abs_delta": 1.3882,
-   "real_trap": 0.0,
-   "sim_trap": 114.0,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia)",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,

@@ -32,11 +32,13 @@ Accuracy against published runs is tracked the same way (I10): after any
 change to the physics, the specs or the benchmarks, run `make accuracy`. If
 it reports a change, record it with `make accuracy-update NOTE="what
 changed"` and commit `reports/accuracy/`; the `Accuracy` CI workflow fails on
-a regression or an unrecorded change. Benchmark rows are reviewed without a
-simulation by `make benchmark-review`: an estimate or owner run that
-contradicts the measured tests is held in `scripts/benchmark_holds.json` and
-not scored. A change to a benchmark row, or to a benchmarked bike's power or
-mass, can move a row across the cut; rewrite the file with
+a regression or an unrecorded change. Benchmark rows are reviewed by
+`make benchmark-review`: an estimate or owner run that contradicts the
+measured tests is held in `scripts/benchmark_holds.json` and not scored, and
+so is a measured test far from the other measured tests of the same engine
+(`scripts/outlier_review.py`, which simulates those bikes). A change to a
+benchmark row, or to a benchmarked bike's power, mass, gearing or drag, can
+move a row across either cut; rewrite the file with
 `python scripts/check_benchmark_review.py --write` and record the accuracy.
 A row carries what its source printed, not a rounded version of it: a row
 that names Sport Rider must equal its entry in

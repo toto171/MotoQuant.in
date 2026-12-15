@@ -82,6 +82,7 @@ from scripts.sweep_lib import (
     TRAP_STRIP_66FT,
     bind_benchmark_for_record,
     build_bench_map,
+    held_rows,
     rollout_m_for_source,
     sim_et_key,
     sim_trap_for_convention,
@@ -178,7 +179,9 @@ def tests_for(rec, bm, rules=HEADLINE_RULES, average=True):
     group and the ``SECOND_TESTS`` written to that group, one per separately
     timed pass, the bound row first when it is one of them. A bike with no
     such test keeps its bound row alone, and so do out-of-range fallbacks,
-    the legacy rules and ``average=False``, which reproduce older reports."""
+    the legacy rules and ``average=False``, which reproduce older reports.
+    A test held as an engine-family outlier (``sweep_lib.held_rows``,
+    ``scripts/outlier_review.py``) is left out."""
     policy, wfn = RULES[rules]
     hit = bind_benchmark_for_record(
         rec["manufacturer"],
@@ -211,9 +214,12 @@ def tests_for(rec, bm, rules=HEADLINE_RULES, average=True):
             if (m.lower(), mo.lower()) == (bmfr, bmodel) and yf <= y <= yt
         ]
     )
+    held = held_rows()
     tests = []
     for t in candidates:
         if t[3] < AVERAGE_MIN_WEIGHT:
+            continue
+        if held and f"{t[4]} @ {float(t[0]):.2f}" in held:
             continue
         if any(_same_pass((t[0], t[1]), (u[0], u[1])) for u in tests):
             continue

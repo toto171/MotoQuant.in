@@ -54,7 +54,9 @@ advisory, so it is left out of the reference set and of the review.
 
 The reviewer uses peak power only, so it is a blunt instrument: it cannot
 tell a peaky two-stroke from a flat single. That is why the cut is wide and
-why it never overrides a measurement.
+why it never overrides a measurement. Measured tests are judged against
+each other instead, engine by engine and with the bikes simulated, by
+``scripts/outlier_review.py``.
 
 ``scripts/check_benchmark_review.py`` is the gate that keeps the holds file
 equal to what this module computes.

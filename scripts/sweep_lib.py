@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import re
+from contextlib import contextmanager
 from pathlib import Path
 
 __all__ = [
@@ -244,6 +245,53 @@ def binding_key(manufacturer, model, year_from) -> str:
     return f"{(manufacturer or '').lower()}|{(model or '').lower()}|{year_from or 0}"
 
 
+#: Measured tests held as outliers of their engine family by the platform
+#: review (``scripts/outlier_review.py``), read from the ``outliers`` part of
+#: ``HOLDS_PATH``. Unlike a held binding, which leaves the bike without a
+#: benchmark, a held test is one row: the bike keeps its other tests.
+_HELD_ROWS: frozenset | None = None
+_ROW_HOLDS_SUSPENDED = 0
+
+
+def row_id(manufacturer, model, year, et, test_id=None) -> str:
+    """Identity of one test in the holds file: the row's
+    ``benchmark_conditions.row_key`` and its time, since two rows of one
+    model year can stand in ``BENCHMARKS``
+    (``"yamaha|mt-15|2019 @ 19.60"``)."""
+    key = f"{(manufacturer or '').lower()}|{(model or '').lower()}|{int(year or 0)}"
+    if test_id:
+        key = f"{key}|{test_id}"
+    return f"{key} @ {float(et):.2f}"
+
+
+def held_rows() -> frozenset:
+    """``row_id`` of every test held as an engine-family outlier; empty
+    inside ``row_holds_suspended``, where the platform review must see
+    every test."""
+    global _HELD_ROWS
+    if _ROW_HOLDS_SUSPENDED:
+        return frozenset()
+    if _HELD_ROWS is None:
+        try:
+            data = json.loads(HOLDS_PATH.read_text(encoding="utf-8"))
+            _HELD_ROWS = frozenset(data.get("outliers", {}))
+        except FileNotFoundError:
+            _HELD_ROWS = frozenset()
+    return _HELD_ROWS
+
+
+@contextmanager
+def row_holds_suspended():
+    """Bind and score with no test held as an outlier (for the platform
+    review itself, which judges every test against the others)."""
+    global _ROW_HOLDS_SUSPENDED
+    _ROW_HOLDS_SUSPENDED += 1
+    try:
+        yield
+    finally:
+        _ROW_HOLDS_SUSPENDED -= 1
+
+
 def bind_benchmark_for_record(
     manufacturer,
     model,
@@ -271,8 +319,9 @@ def bind_benchmark_for_record(
     year identifies the row (``scripts/benchmark_conditions.row_key``).
 
     Under the epoch policy a bike whose binding is held by the benchmark
-    review (``held_bindings``) returns ``None``; ``apply_holds=False`` is
-    for the review itself, which must see every row.
+    review (``held_bindings``) returns ``None``, and a test held as an
+    engine-family outlier (``held_rows``) is never picked; ``apply_holds=False``
+    is for the review itself, which must see every row.
     """
     if policy not in ("epoch", "legacy"):
         raise ValueError(f"unknown binding policy {policy!r}")
@@ -293,6 +342,7 @@ def bind_benchmark_for_record(
         (m_lo, _stripped, yf)
     ) or SAME_PLATFORM_FALLBACKS.get((m_lo, _stripped), frozenset())
     not_same = NOT_SAME_MACHINE.get((m_lo, _stripped), frozenset())
+    held_tests = held_rows() if apply_holds and policy == "epoch" else frozenset()
 
     best_match = None
     best_score = -1
@@ -302,6 +352,12 @@ def bind_benchmark_for_record(
             continue
         if bmod in not_same:
             continue
+        if held_tests:
+            entries = [
+                e for e in entries if row_id(bm, bmod, e[0], e[1]) not in held_tests
+            ]
+            if not entries:
+                continue
         in_range = [e for e in entries if yf <= e[0] <= yt or (not yt and yf == e[0])]
         if in_range:
             if policy == "legacy":

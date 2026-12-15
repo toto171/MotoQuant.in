@@ -10,6 +10,24 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Engine-family outlier review of the measured tests (2026-12-15)
+- `scripts/outlier_review.py` groups bikes by engine (manufacturer, bore and
+  stroke to the millimetre, cylinders, stroke type), simulates each bike the
+  way the sweep does, and compares each measured test's error with the median
+  error of the other measured tests of the same engine. Where an engine has
+  three or more, a test more than 5 group spreads away (1.18 s today) is held
+  under `outliers` in `scripts/benchmark_holds.json` with the evidence;
+  `sweep_lib` leaves that one row out, and the bike keeps its other tests.
+  `scripts/check_benchmark_review.py` (in `make check`) recomputes it.
+- The cut was chosen on the whole corpus before it was enabled
+  (`reports/platform_outliers_2026_12.md`): at 4 to 5 times the pass noise it
+  also held Otomotif's MT-15 and inSella's Rebel 500, which nothing else
+  contradicts. At 5 group spreads it holds one test, OtoRider's 19.6 s MT-15,
+  1.51 s from the five other tests of the 155 cc VVA engine; the same
+  article's 0-100 km/h and its XSR155 run are slow too.
+- Headline 0.2336 s over 284 -> 0.2287 s over 283 (the 2019-20 MT-15 has no
+  other test; recorded with ALLOW_REGRESSION); entry 150-200 0.479 s over 12
+  -> 0.370 s over 11. Report `reports/acc_final_2026_12_15_outliers.json`.
 ### Fixed — Three battery rows follow their maker data (2026-12-15)
 - A battery cannot take off more than the battery it replaces weighs. The
   Antigravity "M1000RR" battery (-2.2 kg) now fits only the M 1000 RR, whose
