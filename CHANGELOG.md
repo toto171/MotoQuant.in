@@ -10,6 +10,29 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — Nitrous is armed only where the kit makers allow (2026-12-15)
+- A nitrous shot now runs only from 3,000 rpm up to redline
+  (`constants.N2O_MIN_RPM`; Nitrous Express: "Never engage the system below
+  3,000 RPM's", NOS: "above 3000 RPM"; ZEX and NX: never with the rev limiter
+  engaged), and is fully on once armed: `n2o_ramp_duration_s` defaults to
+  0 s, because no catalog kit includes a progressive controller (NX sells
+  them as separate parts). It used to run from 1,000 rpm, through the
+  limiter, ramped in over an unsourced 1.5 s. A shift already cut it.
+- Same rule in the Rust core; browser engine and parity fixtures rebuilt
+  (`make wasm`); Python and Rust bit-identical.
+- Stored configs spelled out the old 1.5 s ramp, which is what a nitrous
+  part meets on a catalog bike: `scripts/patch_2026_12_15_nitrous_ramp.py`
+  (last in `RESEED_CHAIN`) rewrites that key to 0 in all 547 rows.
+- Builds: median change 0.000 s over 328 kit and bike pairs, from 0.19 s
+  quicker (small bikes and Harleys the ramp held back at the launch) to
+  0.044 s slower (shot now cut on the limiter in top gear). Traction check: on the K5, R1 and Hayabusa a
+  25-100 hp shot leaves the 60 ft time unchanged and buys almost nothing in
+  first gear, which is wheelie-limited; the gain comes in later gears.
+- Each source read twice (`scripts/mod_evidence_2026_12.json`,
+  "nitrous_window"); write-up `reports/mod_audit_2026_12.md` section 14;
+  guard `tests/test_nitrous_window.py`. No stock bike moves: pins
+  bit-identical, accuracy unchanged.
+
 ### Added — Engine-family outlier review of the measured tests (2026-12-15)
 - `scripts/outlier_review.py` groups bikes by engine (manufacturer, bore and
   stroke to the millimetre, cylinders, stroke type), simulates each bike the

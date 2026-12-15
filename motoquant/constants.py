@@ -51,6 +51,19 @@ ROLLOUT_M = 0.3048  # 1 ft
 REV_LIMITER_CUT_FACTOR = 1.04
 
 # ═══════════════════════════════════════════
+# NITROUS ARMING WINDOW (2026-12-15, mod audit)
+# ═══════════════════════════════════════════
+# The shot is armed only where the makers' instructions allow it (read twice,
+# scripts/mod_evidence_2026_12.json "nitrous_window"; reports/mod_audit_2026_12.md
+# section 14): at or above N2O_MIN_RPM ("Never engage the system below 3,000
+# RPM's", Nitrous Express Power Sports sheet; "only at wide-open throttle and at
+# engine speeds above 3000 RPM", NOS), and never with the rev limiter engaged
+# (ZEX 82080, NX 62110), i.e. not above redline, where the soft cut begins.
+# A shift already cuts it (T_e = 0 while shifting) and every run is at wide-open
+# throttle, where the kits' throttle switches arm.
+N2O_MIN_RPM = 3000.0
+
+# ═══════════════════════════════════════════
 # RIDER ANTHROPOMETRY (2026-10 physics epoch, round 2)
 # ═══════════════════════════════════════════
 # The wheelie limit and the load transfer act at the COMBINED bike + rider

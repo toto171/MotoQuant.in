@@ -1822,5 +1822,81 @@
    }
   ],
   "not_found": "kit or installed weights for nitrous kits; what the inch figure of a wheelie bar measures; OEM battery type or weight per catalog bike"
+ },
+ "nitrous_window": {
+  "_about": "Section 14 of reports/mod_audit_2026_12.md: when a nitrous shot is armed. Every figure read twice (first read by the audit, second by a fresh agent given only the urls). Sets constants.N2O_MIN_RPM, the limiter cut and the 0 s default ramp in submodels/forced_induction.py and the Rust core.",
+  "rule": "the shot is armed only inside the window the makers' instructions give: at wide-open throttle, at or above 3,000 rpm, never with the rev limiter engaged; no catalog kit includes a progressive controller, so the shot is fully on once armed",
+  "reads": [
+   {
+    "source": "https://www.nitrousexpress.com/images/mcistructions20099.pdf",
+    "what": "Nitrous Express 'NX Power Sports' installation sheet (motorcycles and ATVs; TPS chart names 2004 R1, Hayabusa, GSX-R1000, ZX-14, Street/Road Glide)",
+    "figures": "'Never engage the system below 3,000 RPM's.'; 'The triggering mechanism for NX Power Sports systems is a mechanical wide-open throttle micro-switch'; the optional TPS module activates the relay 'when the throttle opens to 90% or more'; 'If traction is a problem a progressive controller (PN15957P or PN15835P) may be used to reduce tire spin off the line'; rev limiter and shifting not stated",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "the 3,000 rpm floor; arming at wide-open throttle; the progressive controller is a separate part, so the kits get no ramp"
+   },
+   {
+    "source": "https://cdn.vividracing.com/file/vr/37/2023/60002-00P-install-manual.pdf",
+    "what": "the same NX Power Sports sheet, as a retailer reprint filed under 60002-00P (the kit number does not appear in the text)",
+    "figures": "'Never engage the system below 3,000 RPM's.'; 'Using third gear at or above 3,000 RPM, go to wide-open throttle, while system is armed.'; TPS module at '90% or more'; progressive controller PN15957P or PN15835P 'to reduce tire spin off the line'",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "corroborates the NX sheet above"
+   },
+   {
+    "source": "https://nitrousexpress.com/images/62110-instrr.pdf",
+    "what": "Nitrous Express Harley Soft-Tail kit P#62110-2.5P instructions (catalog part NX-62110-2.5P)",
+    "figures": "'aftermarket RPM window switch (NX PN#18959) should be used to disengage the N2O system 200 RPM's before the rev-limiter activates'; 'If the rev-limiter is engaged with the N2O system on, serious engine damage could result.'; the solenoid should 'Click' as you go above 90% throttle; jet chart HP 10/20/30/40/50 = N2O jet 14/21/26/31/36; minimum rpm and progressive controller not stated",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "no shot with the limiter engaged; the 200 rpm margin needs a separately sold window switch, so it is a lead, not the default"
+   },
+   {
+    "source": "https://nitrousexpress.com/images/efi_power_boosted1.pdf",
+    "what": "Nitrous Express 'NX EFI Power Booster' instructions (factory-EFI power sports vehicles; Hayabusa wiring diagram)",
+    "figures": "recommends an RPM 'Window Switch', if available, to 'avoid low RPM engagement and or accidental Rev-Limiter engagement'; no minimum rpm number; no controller in the parts list",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "corroborates: no shot at low rpm or on the limiter"
+   },
+   {
+    "source": "https://jegs.com/InstallationInstructions/700/741/741-05000_i.pdf",
+    "what": "NOS Powershot wet kit instructions (05001NOS-05011NOS; domestic V6/V8 cars: NOS's own general rule, no NOS motorcycle sheet found)",
+    "figures": "'Use your NOS nitrous system only at wide-open throttle and at engine speeds above 3000 RPM.'; throttle microswitch set to trigger at wide-open throttle; rev limiter, shifting and progressive controller not stated",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "the NOS rows follow NOS's own 3,000 rpm and wide-open-throttle rule"
+   },
+   {
+    "source": "https://www.andysautosport.com/additional_info/zex166.pdf",
+    "what": "ZEX EFI Sportbike Dry Nitrous System 82080 instructions (EFI motorcycles)",
+    "figures": "'is activated at wide open throttle with advanced electronics that monitor your throttle position sensor (TPS)'; 'Don't activate or have the system activated when you hit the stock rev limiter.'; adjustable 30-60 hp (jets .028/.032/.036 at 900 psi); minimum rpm and progressive controller not stated",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "the limiter cut; arming at wide-open throttle; dry"
+   },
+   {
+    "source": "https://images.carid.com/zex/items/pdf/82065-installation-instructions.pdf",
+    "what": "ZEX Dual Stage EFI Nitrous System 82065 instructions (cars)",
+    "figures": "'Do not engage your nitrous system below 2500 rpm'; 'Don't activate or have the system activated when you hit the rev limiter.'; activated at wide open throttle via the TPS",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "not used for the floor: a car kit, and ZEX's motorcycle sheet states none; the 3,000 rpm floor is the stricter of the two"
+   },
+   {
+    "source": "https://frsport.com/products/zex-nitrous-system-sport-bike-efi-82239",
+    "what": "ZEX Sport Bike EFI 82239 retailer page ('Fits all 4 cyl. EFI-equipped sportbikes')",
+    "figures": "'our patented electronic TPS activation reliably and precisely activates at wide open throttle'; kit: 2 lb bottle, nitrous and fuel solenoids, four nozzles, electronic TPS activation switch, braided lines; no controller listed",
+    "read_1": "as quoted",
+    "read_2": "as quoted",
+    "use": "ZEX motorcycle kits arm at wide-open throttle and ship without a controller"
+   }
+  ],
+  "not_found": [
+   "a NOS motorcycle kit sheet: Holley's NOS support page carries only a motorcycle fogger jet chart and plumbing notes (no rpm, throttle or limiter rule), and its FAQ says motorcycle kits are in a separate catalog",
+   "DynoTune instructions (catalog rows DT-HD-EFI-1B, DT-HD-EFI-2B): DynoTune sells generic motorcycle nitrous kits through eBay listings, and none found gives an rpm, throttle or limiter rule; the rows get the NX/NOS rule",
+   "a Schnitz Racing nitrous kit for the Indian market (SCHNITZ-NX-50-INDIA) and a Holley 'Sniper 75-Shot Hayabusa Direct' kit (HOLLEY-SNIPER-75-GSXR): neither found (Holley's Sniper nitrous line is carbureted plate kits for cars); the rows get the NX/NOS rule",
+   "any maker rule on which gear to use the shot in: none of the eight documents restricts first gear; NX offers a progressive controller 'if traction is a problem'"
+  ]
  }
 }

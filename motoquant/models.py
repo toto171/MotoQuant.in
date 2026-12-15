@@ -343,7 +343,12 @@ class ForcedInductionParams:
     n2o_hp_per_stage: float = 0.0  # NOS equivalent HP
     n2o_stages: int = 0  # Number of stages
     n2o_ramp_type: str = "time"  # time / rpm / tps
-    n2o_ramp_duration_s: float = 1.5  # Ramp time
+    # Progressive-controller ramp from the start of the run (s). 0 = no
+    # controller: the solenoid opens fully as soon as the shot is armed, which
+    # is how every catalog kit ships (Nitrous Express sells its progressive
+    # controllers, PN 15957P / 15835P, as separate parts). Was 1.5 s, an
+    # unsourced default, until 2026-12-15.
+    n2o_ramp_duration_s: float = 0.0
     injector_size_cc: float = 0.0  # Injector capacity
     injector_duty_limit: float = 0.85  # Max duty cycle
 
