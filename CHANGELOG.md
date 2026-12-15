@@ -10,6 +10,27 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — rev limits printed in the small-bike tests themselves, and a second CBR250RR test (2026-12-15)
+- The tests that score the small bikes were read again for a limiter.
+  GridOto's XSR155 test (10,500 rpm), Otomotif's 2021 CB150R StreetFire
+  test (10,800, the figure the held row lacked) and GridOto's Gixxer SF 250
+  test (9,800, also used for the naked Gixxer 250, same engine) go into
+  `sourced_rev_limits.py`. Held: Otomotif's Himalayan 411 redline (6,500
+  rpm, its rated peak-power rpm) and its 2013 Duke 200 tachometer redline
+  (a 2013 bike for an entry that runs into the second generation). The
+  Pulsar 200NS row keeps the 2015 limiter article's 10,700 rpm, with the
+  2013 comparison's 11,000 in its note. The median of the 15 entries under
+  500 cc is x1.144, inside the check's band, so the x1.15 factor stays.
+- MotoStatz's Dragy run of the 2017 CBR250RR (14.55 s @ 92 mph) is a second
+  test of the 2017-2019 entry; the simulation lands within 0.003 s of it.
+- Headline 0.2243 s to 0.2238 s (286 runs): commuters 0.226 to 0.218 s,
+  entry 200-300 0.230 to 0.214 s, entry 150-200 0.375 to 0.390 s (the
+  XSR155, on its own lower limiter, goes from 0.02 s quick to 0.14 s
+  slow). `reports/rev_limits_small_bikes_2026_12.md` section 7.
+- The Gixxer 250's 151 km/h top-speed row is removed: it is a speedometer
+  figure (GridOto prints the same 151 on the speedometer and 137.6 km/h on
+  its GPS). Top speed over 82 rows: 9.7 km/h mean error.
+
 ### Fixed — Yamaha's 890 cc triple revs to its owner's-manual red zone (2026-12-15)
 - The importer gave every 890 cc CP3 bike 11,000 rpm (1.10 x the rated
   10,000). Yamaha's owner's manuals start the red zone at 10,600 rpm on the

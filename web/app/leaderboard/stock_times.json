@@ -4490,17 +4490,6 @@
    "trap_kmh": 128.6
   },
   {
-   "id": 157,
-   "manufacturer": "Suzuki",
-   "model": "Gixxer SF 250 (2019-2025)",
-   "year_from": 2019,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 16.267,
-   "trap_kmh": 129.2
-  },
-  {
    "id": 84,
    "manufacturer": "Honda",
    "model": "CBR 250R (2011-2019)",
@@ -4523,6 +4512,17 @@
    "trap_kmh": 124.6
   },
   {
+   "id": 157,
+   "manufacturer": "Suzuki",
+   "model": "Gixxer SF 250 (2019-2025)",
+   "year_from": 2019,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 16.381,
+   "trap_kmh": 128.6
+  },
+  {
    "id": 176,
    "manufacturer": "Jawa",
    "model": "Perak (2020-2026)",
@@ -4532,17 +4532,6 @@
    "displacement_cc": 334.0,
    "et_s": 16.43,
    "trap_kmh": 123.6
-  },
-  {
-   "id": 158,
-   "manufacturer": "Suzuki",
-   "model": "Gixxer 250 (2019-2025)",
-   "year_from": 2019,
-   "year_to": 2025,
-   "category": "naked",
-   "displacement_cc": 249.0,
-   "et_s": 16.455,
-   "trap_kmh": 124.2
   },
   {
    "id": 3607,
@@ -4609,6 +4598,17 @@
    "displacement_cc": 248.8,
    "et_s": 16.57,
    "trap_kmh": 125.4
+  },
+  {
+   "id": 158,
+   "manufacturer": "Suzuki",
+   "model": "Gixxer 250 (2019-2025)",
+   "year_from": 2019,
+   "year_to": 2025,
+   "category": "naked",
+   "displacement_cc": 249.0,
+   "et_s": 16.577,
+   "trap_kmh": 123.4
   },
   {
    "id": 755,
@@ -4926,8 +4926,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 155.0,
-   "et_s": 17.738,
-   "trap_kmh": 118.1
+   "et_s": 17.888,
+   "trap_kmh": 116.6
   },
   {
    "id": 697,
@@ -5392,6 +5392,17 @@
    "trap_kmh": 107.1
   },
   {
+   "id": 260,
+   "manufacturer": "Honda",
+   "model": "CB150R StreetFire (Indonesia) (2017-2024)",
+   "year_from": 2017,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 149.16,
+   "et_s": 18.938,
+   "trap_kmh": 109.1
+  },
+  {
    "id": 257,
    "manufacturer": "Honda",
    "model": "Winner X (Vietnam) (2019-2026)",
@@ -5401,17 +5412,6 @@
    "displacement_cc": 149.16,
    "et_s": 18.994,
    "trap_kmh": 109.1
-  },
-  {
-   "id": 260,
-   "manufacturer": "Honda",
-   "model": "CB150R StreetFire (Indonesia) (2017-2024)",
-   "year_from": 2017,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 149.16,
-   "et_s": 19.008,
-   "trap_kmh": 108.8
   },
   {
    "id": 759,

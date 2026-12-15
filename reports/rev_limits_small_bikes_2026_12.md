@@ -50,7 +50,9 @@ same as the first time.
 | Yamaha Tenere 700 | 9,400 | red zone | manuals 2022 and 2024 | 1.044 | row |
 | Suzuki SV650 / SV650X | 10,000 | max engine speed | owner's manual | 1.176 | rows |
 | Royal Enfield INT650 / Continental GT | 7,500 | redline | Rider Magazine 2018 | 1.034 | rows |
-| Honda CB150R (2015) | 10,800 | limiter | Otomotif dyno 2016 | 1.200 | held: catalog scores the 2021 bike |
+| Honda CB150R (2015 and 2021) | 10,800 | limiter | Otomotif dyno 2016, test 2021 | 1.200 | row (section 7) |
+| Yamaha XSR155 | 10,500 | limiter | GridOto test 2020 | 1.050 | row (section 7) |
+| Suzuki Gixxer SF 250 / Gixxer 250 | 9,800 | limiter | GridOto test 2022 | 1.054 | rows (section 7) |
 | Yamaha R15 V3 (Indonesia/Malaysia) | 11,200 / 11,500 | limiter / high-rpm zone | Otomotif 2017, manual 2018 | 1.12 / 1.15 | held: catalog V3 is Indian |
 | Yamaha MT-15 (Malaysia) | 11,500 | high-rpm zone | manual 2020 | 1.150 | held: catalog MT-15 V2 is Indian |
 | Yamaha YZF-R3 | 12,500 / 12,000 | red zone | Thai manual 2017 / EU manual 2021 | 1.163 / 1.116 | held: the two manuals disagree |
@@ -58,6 +60,8 @@ same as the first time.
 | Kawasaki Z650 / Ninja 650 (2017) | 10,500 / 9,500 | limiter / redline | Otomotif 2017 / Rider Magazine 2017 | 1.31 / 1.19 | held: the two disagree by 1,000 rpm |
 | TVS Apache RR 310 (2026 manual) | 10,800 | track-mode limit | owner's manual | - | held: newer bike, other rating |
 | Honda CBR250R (2014 facelift) | 10,500 | limiter | Otomotif dyno 2014 | - | held: paraphrase only, 2014 bike |
+| Royal Enfield Himalayan 411 | 6,500 | redline | Otomotif test 2020 | 1.000 | held: not above rated peak rpm (section 7) |
+| KTM Duke 200 (2013) | 10,500 | tachometer redline | Otomotif comparison 2013 | 1.050 | held: 2013 bike, entry runs into the second generation (section 7) |
 
 Two kinds of figure are mixed: a limiter read on a dyno or a road test,
 and a red-zone or maximum-speed figure printed by the maker. Where one
@@ -158,3 +162,68 @@ elsewhere (section 6).
   2015 manual would settle the catalog's row.
 * **Big fours:** Yamaha's MT-09 (2021) red zone is 10,600 at a 10,000 rated
   peak, XSR900 GP and Tracer 9 GT+ 10,500: the top-end lane takes these.
+
+## 7. Second batch: limits printed in the scored tests themselves
+
+The tests that score the small bikes were read again for a limiter. Three
+print one for the bike they test, and the figures go in as rows (each read
+twice, the second time blind; all read the same):
+
+* **Honda CB150R StreetFire (2021):** Otomotif's 21 May 2021 comparison with
+  the MT-15, the test the entry is scored on: limiter at 10,800 rpm. The
+  row was held because only the 2015 bike's figure (also 10,800) was known.
+* **Yamaha XSR155:** GridOto's 30 March 2020 test, the test the entry is
+  scored on: limiter at 10,500 rpm (x1.05). Lower than the R15 V3's and the
+  MT-15's figures on the same 155 cc engine (both held, section 2), so it
+  is used for the XSR155 only.
+* **Suzuki Gixxer SF 250 / Gixxer 250:** GridOto's 31 May 2022 test of the
+  SF: limiter at 9,800 rpm (x1.054); the naked bike has the same engine
+  and rating.
+
+Held: Otomotif's 2020 Himalayan 411 test gives a 6,500 rpm redline, the
+rated peak-power rpm itself, so it cannot be the limit; and its 2013 Duke
+200 comparison reads the tachometer's red line at 10,500 rpm on a 2013 bike,
+where the catalog entry runs 2017-2023 into the second generation. The
+same 2013 comparison gives the Pulsar 200NS limiter as 11,000 rpm, without
+saying how it was read; the 2015 article about the limiter itself (10,700)
+stays, with the other figure in its note.
+
+With 15 entries under 500 cc the median ratio moves from x1.150 to
+x1.144, inside the check's 0.03 band, so the factor stays at x1.15 and no
+other bike moves.
+
+**A second CBR250RR test.** MotoStatz timed "the new 2017 CBR250RR" at
+14.55 s @ 92 mph (148.1 km/h) over the quarter mile (27 August 2022; Dragy,
+1 ft rollout). It is added as a second test of the 2017-2019 entry, which
+Otomotif's 2016 Racelogic test (14.7 s, first motion) was the only test of.
+The simulation lands within 0.003 s of MotoStatz and 0.16 s slow of
+Otomotif, so the bike is now scored 0.08 s slow on the mean of the two.
+
+**A speedometer top speed.** On its 9,800 rpm limiter the Gixxer 250
+tops out at 140 km/h in the simulation, against the 151 km/h top-speed
+row (IndianAutosBlog, relaying a YouTuber's video with no method). That
+figure is the speedometer's: GridOto's Gixxer SF 250 test prints "Top
+speed di spidometer: 151 km/jam" next to "Top speed di Racelogic: 137,6
+km/jam" (GPS). The row is removed from `scripts/topspeed_sweep.py`, as the
+G 310 R's speedometer "160" was before it; 82 top-speed rows are scored,
+mean error 9.6 to 9.7 km/h (the removed row had matched to 0.1 km/h).
+
+Full sweep (on main after PR 275, 286 runs):
+
+| | Before | After |
+|---|---|---|
+| Headline wMAE | 0.2243 s | 0.2238 s |
+| Commuter under 150 cc | 0.226 (-0.172) | 0.218 (-0.181) |
+| Entry 150-200 | 0.375 (+0.166) | 0.390 (+0.184) |
+| Entry 200-300 | 0.230 (+0.071) | 0.214 (+0.075) |
+
+Per bike: CB150R +0.14 to +0.08 s, CBR250RR +0.16 to +0.08 s (two tests),
+Gixxer SF 250 -0.48 to -0.37 s, Gixxer 250 (derived row) 0.00 to +0.12 s,
+XSR155 -0.02 to +0.14 s. The XSR155 now runs slow with its speed at 402 m
+7 km/h above GridOto's printed figure, the pattern of the other
+Indonesian road tests.
+
+Not found: the Indian R15 V3, R15 V4, MT-15 V2 and FZ owner's manuals,
+which would settle the held 155 cc rows, are on a host the workspace cannot
+reach; the MT-15's own Otomotif test, the R15M/CBR150R GridOto test, the
+Meteor 350 and Rebel 500 tests print no limiter figure.
