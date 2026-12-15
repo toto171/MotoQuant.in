@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31 and 33 to 37) found catalog rows that name a product its maker does not sell.
+to 29, 31 and 33 to 38) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -211,6 +211,14 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "Tyga expansion chambers, Honda NS400R",
         "Tyga sells only silencers for the NS400R (EXPS-0169), and no chamber "
         "for the bike was found from any maker",
+    ),
+    # section 38: the last pod-filter row, under the universal-part rule
+    "KOSO-CONE-SEA": (
+        "KOSO cone intake filter for 'SE Asia 150' bikes (fit every catalog bike "
+        "up to 165 cc on a 428 chain: 58 bikes)",
+        "KOSO sells no cone filter for 125-165 cc motorcycles; its universal pod is "
+        "a 35 mm angled scooter pod for 12-21 mm carbs, a size for no fitted bike, "
+        "and most fitted bikes are injected",
     ),
 }
 

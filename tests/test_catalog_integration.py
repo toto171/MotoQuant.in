@@ -193,14 +193,19 @@ class TestCoverage:
         )
 
     def test_minimum_parts_per_bike(self, seeded_db):
-        """Every bike should match at least 19 parts across all categories
+        """Every bike should match at least 18 parts across all categories
         (lower-bound for small-cc bikes; most get 50-150+).
 
         Floor 20 -> 19 on 2026-07-06: the catalog-integrity pass removed
         PHANTOM fitments from sub-140cc commuters (a '150cc FI' piggyback
         matching the 97cc carbureted Splendor, etc.), which legitimately
         drops the smallest bikes (Splendor Plus / 125 Duke / GSX-S125 /
-        Svartpilen 125 / NTorq 125) from 20 to 19 real parts."""
+        Svartpilen 125 / NTorq 125) from 20 to 19 real parts.
+
+        Floor 19 -> 18 on 2026-12-15: mod audit section 38 removed the KOSO
+        "Cone Intake Filter SE Asia 150", a product KOSO does not sell, which
+        fit every bike up to 165 cc on a 428 chain; the Splendor Plus, GSX-S125
+        and Svartpilen 125 now match 18 real parts."""
         parts = [
             dict(r)
             for r in seeded_db._conn.execute(
@@ -220,9 +225,9 @@ class TestCoverage:
             if d["model_name"] in KNOWN_LOW_PART_COUNT:
                 assert n > 0, d["model_name"]  # documented gap, not empty
                 continue
-            if n < 19:
+            if n < 18:
                 low.append((d["model_name"], n))
-        assert not low, f"Bikes with <19 parts: {low[:5]}"
+        assert not low, f"Bikes with <18 parts: {low[:5]}"
 
     def test_catalog_size(self, seeded_db):
         """Total parts catalog must be at least 400 after expansion."""
