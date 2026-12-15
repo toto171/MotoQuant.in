@@ -1452,15 +1452,24 @@
   ]
  },
  "full_systems": {
-  "rule": "Full systems (exclusive_slot 'exhaust', specification type full / full_system / full-system, not in MAKER_DYNO) carry, by engine layout, the median over bikes of Akrapovic's stock-vs-system tables for full systems whose page says no remap is needed or says nothing about one (seed_catalogs/full_systems.py). Class 'i4': every bike the row fits is an inline four of at least 94.0 hp (catalog; Honda CB650R is the smallest tested). Class 'twin_triple': every bike is a parallel twin or inline triple of at least 72.4 hp (Yamaha YZF-R7). V-twins, V-fours, boxers and rows for bikes the catalog codes with the wrong layout (VMAX, BMW R GS) keep their values. A table whose page says the system needs, or ships with, a remap is not used.",
+  "rule": "Full systems (exclusive_slot 'exhaust', specification type full / full_system / full-system, not in MAKER_DYNO) carry, by engine layout, the median over bikes of Akrapovic's stock-vs-system tables for full systems whose page says no remap is needed or says nothing about one (seed_catalogs/full_systems.py). Class 'i4': every bike the row fits is an inline four of at least 94.0 hp (catalog; Honda CB650R is the smallest tested). Class 'twin_triple': every bike is a parallel twin or inline triple of at least 68.0 hp (Kawasaki Ninja 650 and Versys 650; 72.4 hp, the Yamaha YZF-R7, until the two Kawasaki tables were added on 2026-12-15). V-twins, V-fours, boxers and rows for bikes the catalog codes with the wrong layout (VMAX, BMW R GS, Suzuki V-Strom 650) keep their values. A table whose page says the system needs, or ships with, a remap is not used.",
   "readers": "read_1: a research reader that searched for the tables; read_2_blind: a fresh reader given only the urls. Hayabusa table: see 'sourced' (read twice for PR 219).",
   "median_by_bike": {
    "i4": 1.066,
-   "twin_triple": 1.018
+   "twin_triple": 1.033
   },
   "sensitivity": {
-   "all_layouts_together": 1.044,
-   "twin_triple_with_yamaha_cp3_as_one_engine": 1.033
+   "all_layouts_together": 1.05,
+   "twin_triple_with_yamaha_cp3_as_one_engine": 1.046,
+   "twin_triple_leave_one_bike_out": [
+    1.025,
+    1.039
+   ],
+   "twin_triple_without_the_two_kawasaki_tables": 1.018,
+   "before_2026_12_15_kawasaki_tables": {
+    "all_layouts_together": 1.044,
+    "twin_triple_with_yamaha_cp3_as_one_engine": 1.033
+   }
   },
   "independent_tests": "none met the rule; the two closest (MCN YZF-R6 +6.1 %, Bennetts YZF-R1M +3.9 %) are listed under not_used",
   "used": [
@@ -1619,6 +1628,34 @@
     "read_2_blind": "YZF-R7 (2021 -); stock 51.8 kW / 70.4 HP(m) @8600; Akrapovic 52.7 kW / 71.7 @8700; weights 7.59 -> 6.88 kg; no remapping sentence (checked twice)"
    },
    {
+    "code": "S-K6R10-HEGEHT",
+    "bike": "Kawasaki Versys 650 (2020 on)",
+    "layout": "I2",
+    "class": "twin_triple",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k6r10-hegeht-kawasaki-versys-650-2020-exhaust-system-racing-line-titanium",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 45.7,
+    "system_kw": 48.3,
+    "ratio": 1.0569,
+    "remap": "a simple plug-and-play system that needs no remapping",
+    "read_1": "Racing Line full system, KLE650 Versys 2020 on; max power 45.7 kW / 8700 rpm (62.2 HP(m)) -> 48.3 kW / 8750 (65.7); gain +2.6 kW / 8750; torque 58.7 Nm / 7400 -> 59.9 / 7400; weight 8.16 -> 5.88 kg (-2.3 kg); 'a simple plug-and-play system that needs no remapping'",
+    "read_2_blind": "S-K6R10-HEGEHT, Racing Line, full system, KLE650 Versys 2020 -; stock 45.7 kW / 8700 rpm, Akrapovic 48.3 kW / 8750, +2.6 kW / 8750; HP(m) 62.2 -> 65.7; torque 58.7 Nm / 7400 -> 59.9 / 7400; weight 8.16 -> 5.88 kg (-2.3 kg, -27.9 %); plug-and-play, no remapping needed; EC approval valid only with the catalytic converter installed"
+   },
+   {
+    "code": "S-K6R13-AFCRT",
+    "bike": "Kawasaki Ninja 650 / Z650 (2017 on)",
+    "layout": "I2",
+    "class": "twin_triple",
+    "url": "https://www.accessoryinternational.com/product/akrapovic-s-k6r13-afcrt-racing-line-full-exhaust.html",
+    "source": "Akrapovic table reprinted by a dealer",
+    "stock_kw": 45.7,
+    "system_kw": 48.2,
+    "ratio": 1.0547,
+    "remap": "The simple plug-and-play installation requires no remapping.",
+    "read_1": "Racing Line full system, Ninja 650 and Z650 2017 on; max power 45.7 kW / 8450 rpm (62.1 HP(m)) -> 48.2 kW / 8500 (65.5); gain +2.5 kW / 8500; torque 58.8 Nm / 6950 -> 61.6 / 5800; weight 8.4 -> 4.1-4.3 kg; 'requires no remapping'",
+    "read_2_blind": "S-K6R13-AFCRT, Racing Line, Full System, Ninja 650 and Z650 2017-current; stock 45.7 kW / 8450 rpm, Akrapovic 48.2 kW / 8500, +2.5 kW / 8500; HP(m) 62.1 -> 65.5; torque 58.8 Nm / 6950 -> 61.6 / 5800; weight 8.4 -> 4.1-4.3 kg (printed -4.3 kg); 'The simple plug-and-play installation requires no remapping.'"
+   },
+   {
     "code": "S-S13R1-APLT",
     "bike": "Suzuki Hayabusa (2025 on)",
     "layout": "I4",
@@ -1702,6 +1739,12 @@
     "label": "Motorcycle.com MO Tested, Trident 660 Akrapovic; Cycle World, 2006 ZX-6R Akrapovic Racing",
     "source": "Motorcycle.com 2022; Cycle World Aug 2007",
     "reason": "only a gain is printed, no peak"
+   },
+   {
+    "label": "Kawasaki Z650 / Ninja 650, Akrapovic S-K6R14-HEGEHT/1 (EC-approved system with catalyst)",
+    "url": "https://www.wrs.it/en/complete-exhaust-system/377539-akrapovic-steel-titanium-approved-complete-exhaust-system-kawasaki-z-650-2017-2024.html",
+    "source": "wrs.it product page",
+    "reason": "prints only a gain ('Power + 1.5 Kw', 'Torque +2.0 Nm', 'Weight - 2.7 Kg') and no peak; read once. Against the 45.7 kW stock of the Racing Line page it would be 1.033, below the racing system's 1.055."
    }
   ]
  },

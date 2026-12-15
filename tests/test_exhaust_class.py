@@ -311,7 +311,7 @@ class TestShippedRows:
             if "full-system dyno tables"
             in json.loads(r["specifications"]).get("power_source", "")
         ]
-        assert len(fixed) >= 15 and len(by_layout) == 27
+        assert len(fixed) >= 15 and len(by_layout) == 28
         assert len(fixed) + len(by_layout) == len(fulls)
 
 
