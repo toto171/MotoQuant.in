@@ -5,8 +5,9 @@ quarter mile only through what the real part changes (power, mass, gearing,
 shift time, grip, geometry), and do the values have a source? Part 1 covers the
 map of how mods are modelled, a run of every part on every bike it fits, and
 the fixes that needed no new number (sections 1-3). Part 2 (section 4) sets
-thirteen Akrapovič exhausts from Akrapovič's own dyno tables. Part 3 (shift,
-launch and traction evidence) follows in a later change.
+thirteen Akrapovič exhausts from Akrapovič's own dyno tables. Part 3
+(section 5) gives every engine-map device the measured gain of a map; shift,
+launch and traction evidence follows in a later change.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
 three pinned reference times are bit-identical and `make accuracy` matches the
@@ -32,7 +33,7 @@ committed baseline.
   aspirated parts first, then boost; cheapest first; then id).
 * `recommendations.SYNERGIES` (for example "exhaust + ECU x1.10") is shown to
   users as a combined-effect label but never applied to a time. It has no
-  source (see section 5).
+  source (see section 6).
 
 ## 2. Every part on every bike
 
@@ -165,10 +166,42 @@ lakh, two profiles: 96 builds), the optimizer paired the map exhaust with
 Dynojet's PCVI Stage 2 in 34 builds before the rule and in none after. Those
 34 builds now take a plain exhaust with the same PCVI. The joint-sim ETs
 move by -0.045 to +0.151 s (the Africa Twin builds lose the most). The PCVI
-Stage 2's fixed +10 hp is itself unsourced (section 5), so it is the next
-value to check. Guard: `tests/test_map_exhaust_slot.py` covers every
+Stage 2's fixed +10 hp was itself unsourced; section 5 replaces it with
+the measured gain of a map. Guard: `tests/test_map_exhaust_slot.py` covers every
 surface, including the knapsack against brute force on 300 random
 instances.
+
+**Fitment, fixed.** Six of these rows had a family rule (maker, engine,
+displacement) that also reached generations the product was never made for.
+The Hayabusa system measured on the 2021-on bike was fitted to the 1999 and
+2008 Hayabusas with that bike's ratio and weight saving. Each row now fits
+the model years that two dealer pages list for its maker code
+(`maker_dyno.MAKER_FITMENT`). Each page was read twice, the second time by a
+reader given only the url (`scripts/mod_evidence_2026_12.json`, "fitment").
+
+| Part | Maker code | Fitted before | Fits now |
+|---|---|---|---|
+| AK-HAYA-FS-TI | S-S13R1-APLT | Hayabusa 1999, 2008, 2021, 2024 25th | 2021-2024 and 25th Anniversary |
+| AK-HAYA-SLIP | S-S13SO4-HRAATBL | the same four | the same two |
+| AK-CBR1K-FULL | S-H10E3-APLT | CBR1000RR 2004, 2008, 2017 SP, RR-R 2020, RR-R 2024 | RR-R 2020-2023 and 2024-2025 |
+| AK-RSV4-FULL | S-A10E9-RC | RSV4 1000 2009, Factory 2021, 1100 Factory 2025 | Factory 2021-2024 |
+| AK-PANIGALE-FS | 96480761B | 1199 and 1299 Panigale | 1299 Panigale |
+| AK-R12GS-SLIP-TI | S-B12SO23-HAAT | R 1200 GS 2013 and R 1250 GS 2019 | R 1250 GS |
+
+* **RSV4:** no page lists S-A10E9-RC for the 2025 update. RevZilla's
+  2021-2026 range is for its titanium sibling, S-A10E10-RT.
+* **Panigale:** the pages list the 959 and the 1299 for the Panigale code,
+  but its table is the 1299's, so the row is not opened to the 959.
+* **Older bikes:** they keep the class-wide and other-brand exhausts.
+* **Gen2 Hayabusa candidate:** Akrapovič's system for it (S-S13R2-RC,
+  132 → 138.9 kW, -15.9 kg, read twice) is in the evidence file as a
+  candidate row for the 2008 Hayabusa. It needs a price source first.
+* **Tests:** four tests fitted the 2021 system to the 1999 or 2008 Hayabusa.
+  They now use the 2021 bike.
+
+Guard: `tests/test_maker_fitment.py`. Data:
+`scripts/patch_2026_12_15_maker_fitment.py`; the seed applies the same
+rules.
 
 **No table found, values unchanged and unsourced:**
 
@@ -177,7 +210,7 @@ instances.
 * AKR-SO-AEROX (Aerox 155), AKR-RE650-SLP (Royal Enfield 650 twins),
   AKR-CB350-FULL (CB350 H'ness): no Akrapovič product found for these bikes;
   searches return other brands and unbranded copies sold as "Akrapovic". The
-  CB350 row is the one giving +18 % in section 5.
+  CB350 row is the one giving +18 % in section 6.
 * AK-TIGER1200-FS-TI: a Racing full system for the 2022-on Tiger 1200, which
   Akrapovič does not list; its only product for that bike is a slip-on
   (S-T12SO6-HJA, +0.3 %, -1.4 kg, read twice).
@@ -191,18 +224,105 @@ peak power by exactly the printed ratio and mass by exactly the printed
 weight change). Data: `scripts/patch_2026_12_15_maker_dyno.py`; the seed
 applies the same values from `motoquant/database/seed_catalogs/maker_dyno.py`.
 
-## 5. Not changed: values with no source (part 3 and later)
+## 5. Part 3: engine-map devices from back-to-back dyno tests
 
-* **Power figures of every exhaust, ECU flash/piggyback, air filter, jet kit
-  and two-stroke part.** Fixed-hp universal parts give implausible percentage
-  gains on small bikes: Power Commander PCVI Stage 2 Universal +10 hp is up to
-  +41 % (bikes from 400 cc); Race Dynamics ECU Flash for Indian bikes +5 hp up
-  to +29 %; RD NS200 tune +16.5 % (-1.04 s); universal air filters up to
-  +16 %; Daytona full system for SE Asia 150s +11-28 %; Akrapovič CB350
-  +18 %; two-stroke chambers +11-36 %. Litre-bike exhausts sit at 3-7 %.
-  Part 2 (section 4) sourced the thirteen bike-specific Akrapovič exhausts
-  that have a published table; every other exhaust, ECU, intake and
-  two-stroke power figure is still unsourced. Seven of Akrapovič's eight
+The 46 parts that hold the engine-map slot (ECU flashes, replacement ECUs,
+piggyback fuel controllers, fuel-management units) carried hand-picked power
+figures: 35 a fixed +1.5 to +14 hp, 11 a factor of 1.01 to 1.05. A fixed
+figure gives the same horsepower to a 15 hp single and a 200 hp four, so run
+on every bike they fit (4,799 part-bike pairs) the devices gave:
+
+| Bike peak power | Pairs | Gain before, median (max) | ET gain before, median (max) | ET gain now, median (max) |
+|---|---|---|---|---|
+| under 30 hp | 270 | +9.9 % (+41.2 %) | 0.62 s (2.12 s) | 0.25 s (0.31 s) |
+| 30-60 hp | 537 | +5.3 % (+25.0 %) | 0.27 s (1.29 s) | 0.20 s (0.25 s) |
+| 60-120 hp | 1,656 | +3.2 % (+16.4 %) | 0.10 s (0.76 s) | 0.11 s (0.26 s) |
+| 120-170 hp | 1,270 | +2.2 % (+8.7 %) | 0.05 s (0.33 s) | 0.08 s (0.17 s) |
+| over 170 hp | 1,066 | +1.8 % (+7.2 %) | 0.03 s (0.15 s) | 0.05 s (0.10 s) |
+
+The largest were Power Commander PCVI Stage 2 Universal (+10 hp, +41 % on a
+25 hp bike), the Race Dynamics flash for Indian bikes (+5 hp, median
++18.5 %), the RD NS200 and Duke 390 tunes (+16.5 % and +11.4 %) and the
+Aracer RC Mini X (+11.4 %). In 180 optimizer builds (60 bikes from 12 to
+306 hp, budgets of ₹50,000, ₹1.5 lakh and ₹4 lakh), PCVI Stage 2 was in 110.
+
+**Evidence.** Published tests that run the same bike on the same dyno with and
+without the device, everything else unchanged, both peak figures printed, on a
+bike not sold with a restricted map:
+
+| Test | Device | Before | After | Ratio |
+|---|---|---|---|---|
+| Yamaha YZF-R25 (OTOMOTIF 2015) | Daytona Pro ECU | 29.6 PS | 31.2 PS | 1.054 |
+| Honda CBR250R 2011 (OTOMOTIF / MOTOR Plus 2012) | Vortex ECU | 23.94 hp | 24.47 hp | 1.022 |
+| Yamaha V-Ixion 2013 (OTOMOTIF 2014) | aRacer RC Mini | 14.07 PS | 14.83 PS | 1.054 |
+| Honda CB150R, cam, coil, pipe (OTOMOTIF 2013) | aRacer SpeedTek | 17.77 hp | 18.47 hp | 1.039 |
+| Ducati Streetfighter V4 (Motorcycle.com 2021) | Stage 1 flash | 182 hp | 189 hp | 1.038 |
+| Kawasaki ZX-10R 2006, slip-on, filter (Cycle World 2007) | race-kit ECU | 165.0 hp | 163.8 hp | 0.993 |
+| H-D Low Rider S 2016, Bassani (Ultimate Motorcycling 2016) | Power Vision | 93.5 hp | 93.5 hp | 1.000 |
+
+Median 1.038, range 0.993 to 1.054. Each test was read twice, the second time
+by a reader that had only the url; both reads agree on every figure
+(`scripts/mod_evidence_2026_12.json`, "map_devices", which also quotes the
+torque and rpm). Peak torque moved by +0.5 to +5.7 % in the same tests.
+
+Left out, with the reason recorded in the evidence file:
+
+* **A device on top of a device:** a Yamaha R25 whose baseline already ran a
+  tuned Power Commander V (GET ECU, +7.9 %).
+* **Not shown to be the same bike or dyno:** KTM 390 Duke with Race Dynamics
+  PowerTRONIC (+2.4 %, maker's dyno, page does not say the runs share a
+  bike); Yamaha R1M flash (+3.2 %, runs not tied to one dyno); Kawasaki
+  Ninja 250 2018 Woolich reflash; Ninja 250 2008-12 Power Commander (exhaust
+  not stated, chain fault); Road Glide Power Commander III (exhaust not
+  stated, O2 eliminators fitted with it).
+* **A flash that lifts a restriction built into one market's map:**
+  Panigale V4R 2024 (+7.5 %, top-end limiter removed), US ZX-4RR (+20 %),
+  2025 CBR1000RR-R SP (+9.5 %), Tiger 1200 2022 (+18 %). Catalog bikes carry
+  their unrestricted claimed power, so that gain is not theirs to add.
+
+**Change.** Every engine-map device now carries 1.038 as its peak-power factor
+(and the same factor on the display-only torque), as a whole-curve multiplier
+like the exhausts in section 4. Hp and torque deltas go; any other value a row
+carries stays (the Woolich flashes keep their rev limit and launch control,
+Rapid Bike EVO its launch control). Stage 1 and Stage 2 flashes now carry the
+same factor: the tests measure what a map adds to the hardware it runs on,
+and what a Stage 2 map is written for (a full exhaust) is the exhaust part's
+gain. Run on every bike again, every pair gains exactly +3.8 %; the median
+quarter-mile gain is 0.094 s (0.067 s before) and the largest 0.31 s (2.12 s
+before). Bikes over 120 hp gain a little more than before, small bikes far
+less. In the same 180 optimizer builds, 147 still take a map device (159
+before), now the cheapest one that fits (PCVI Stage 1 in 76). The optimized
+times rise by a median 0.10 s: 0.27 s on bikes under 30 hp, 0.02 s over
+120 hp, at most 1.33 s (a Bullet 500 that had taken +37 % from PCVI Stage 2).
+
+**Limits.** Seven tests, four of them on 150-250 cc bikes from one
+Indonesian magazine group, mostly on a dealer's or tuner's dyno, and two on
+bikes over 150 hp. The median is a class figure, not a per-device one: a
+device that adds nothing (the race-kit ECU) and one that adds 5 % get the same
+factor. A per-device or per-engine figure needs isolated tests of that
+device. Of the catalog's device brands only aRacer appears in a used test
+(RC Mini, SpeedTek); the one Race Dynamics test was left out.
+
+Guard: `tests/test_map_devices.py` (the tests in the module are the evidence
+file's and both reads print their figures, the factor is their median, every
+engine-map row in the catalog carries it and no fixed hp figure and keeps its
+other values, through the simulator a device raises peak power by exactly the
+factor on bikes from under 25 hp to over 150 hp, the patch is idempotent and
+fixes an unpatched copy, a fresh seed carries the same values). Data:
+`scripts/patch_2026_12_15_map_devices.py`; the seed applies the same values
+from `motoquant/database/seed_catalogs/map_devices.py`.
+
+## 6. Not changed: values with no source (part 3 and later)
+
+* **Power figures of every exhaust, air filter, jet kit and two-stroke
+  part.** Fixed-hp universal parts give implausible percentage gains on small
+  bikes: universal air filters up to +16 %; Daytona full system for SE Asia
+  150s +11-28 %; Akrapovič CB350 +18 %; two-stroke chambers +11-36 %.
+  Litre-bike exhausts sit at 3-7 %. Part 2 (section 4) sourced the thirteen
+  bike-specific Akrapovič exhausts that have a published table, and section 5
+  the engine-map devices as a class; every other exhaust, intake and
+  two-stroke power figure is still unsourced. The rev limits the Woolich
+  flashes set are unsourced too. Seven of Akrapovič's eight
   slip-on tables came in far below the catalog's +4-7 %, which suggests
   other slip-on rows are high too, but no other maker's table was read.
 * **Exhaust + ECU synergy x1.10** and the other display-only synergy labels.
@@ -220,7 +340,7 @@ applies the same values from `motoquant/database/seed_catalogs/maker_dyno.py`.
   "Wet System 20-Shot Commuter Kit", Schnitz "NX 50-Shot Indian Market Kit",
   the steering dampers' "launch_assist" feature list.
 
-## 6. Stock-side leads seen on the way (other lanes)
+## 7. Stock-side leads seen on the way (other lanes)
 
 * Benda LFC 700: stock 15.03 s, 13.21 s with any front sprocket fitted (the
   stock gearing looks wrong).

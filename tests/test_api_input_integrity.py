@@ -255,24 +255,34 @@ class TestDuplicatePartIdsAreNotStacked(unittest.TestCase):
         return r.json()
 
     def _first_real_part_id(self):
-        """A part that actually changes ET; skip rather than pass on no data."""
+        """A power part that fits the preset bike and changes its ET; skip
+        rather than pass on no data.
+
+        The first power part by id used to be enough, until the engine-map
+        devices that led the list became factors (Dec 2026 mod audit) and the
+        first fixed-hp part was a Hayabusa exhaust the K5 does not take: both
+        tests then passed on a part that was never applied.
+        """
         import sqlite3
 
         if self._catalog_copy is None:
             self.skipTest("no seeded catalog available")
         conn = sqlite3.connect(self._catalog_copy)
         try:
-            row = conn.execute(
+            rows = conn.execute(
                 "SELECT id FROM parts WHERE param_deltas LIKE '%peak_power_hp%' "
-                "ORDER BY id LIMIT 1"
-            ).fetchone()
+                "OR param_multipliers LIKE '%peak_power_hp%' ORDER BY id LIMIT 60"
+            ).fetchall()
         except sqlite3.Error:
             self.skipTest("no parts table")
         finally:
             conn.close()
-        if not row:
-            self.skipTest("no power-adding part in the catalog")
-        return int(row[0])
+        stock = self._quick([])["et_quarter_s"]
+        for (pid,) in rows:
+            r = self._quick([int(pid)])
+            if len(r.get("parts_applied") or []) == 1 and r["et_quarter_s"] < stock:
+                return int(pid)
+        self.skipTest("no power-adding part fits the preset bike")
 
     def test_repeated_id_matches_single_id(self):
         pid = self._first_real_part_id()

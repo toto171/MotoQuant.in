@@ -1,5 +1,5 @@
 {
- "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited.",
+ "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited. 'fitment' (added the same day): the model years each maker code fits, for the six rows whose family fitment rule reached other generations; two dealer pages per code, each read twice (read_2_blind by a reader given only the urls). 'map_devices': back-to-back dyno tests of engine-map devices (flashes, replacement ECUs, piggybacks) behind seed_catalogs/map_devices.py.",
  "rule": "power multiplier = system max power / stock max power (printed maxima, whole-curve factor); mass delta = printed weight change; the max-gain column is recorded, not used.",
  "sourced": [
   {
@@ -571,5 +571,367 @@
    "part_number": "AK-600-FS-TI / AK-SLIP-TI-S / AK-1K-FS-TI / AK-600-EVO-FS",
    "why": "Class-wide rows (any 600 / 1000 I4 sport bike, generic slip-on): no single product, so no single table."
   }
- ]
+ ],
+ "fitment": [
+  {
+   "part_number": "AK-HAYA-FS-TI",
+   "part_id": 56,
+   "maker_code": "S-S13R1-APLT",
+   "fits": "Suzuki Hayabusa, third generation (2021 on)",
+   "rule": {
+    "year_min": 2021
+   },
+   "catalog_bikes_before": [
+    "Hayabusa GSX1300R Gen1",
+    "Hayabusa (2008-2012)",
+    "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)"
+   ],
+   "catalog_bikes_after": [
+    "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wrs.it/en/complete-exhaust-system/338466-akrapovic-titanium-racing-complete-exhaust-system-suzuki-gsx-1300-r-hayabusa-2021-2024-3831113538954.html",
+     "read_1": "S-S13R1-APLT; Suzuki GSX 1300 R Hayabusa 2021-2024 in the compatibility line, 2021-2025 in the title; not compatible with Euro5+ vehicles",
+     "read_2_blind": "S-S13R1-APLT; Hayabusa 2021-2025 in title, meta, H1 and breadcrumb; 2021-2024 in the 'Compatible with' line; not compatible with Euro5+ vehicles"
+    },
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-s13r1-aplt-suzuki-gsx-1300r-hayabusa-2025-exhaust-system-racing-line-titanium",
+     "read_1": "S-S13R1-APLT; application Suzuki GSX-1300R Hayabusa (2025 - ); no other years",
+     "read_2_blind": "S-S13R1-APLT; application Hayabusa (2025 - ), title 2025+; no exclusions"
+    }
+   ]
+  },
+  {
+   "part_number": "AK-HAYA-SLIP",
+   "part_id": 189,
+   "maker_code": "S-S13SO4-HRAATBL",
+   "fits": "Suzuki Hayabusa, third generation (2021 on)",
+   "rule": {
+    "year_min": 2021
+   },
+   "catalog_bikes_before": [
+    "Hayabusa GSX1300R Gen1",
+    "Hayabusa (2008-2012)",
+    "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)"
+   ],
+   "catalog_bikes_after": [
+    "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wrs.it/en/silencers/338465-akrapovic-slip-on-black-titanium-silencer-suzuki-gsx-1300-r-hayabusa-2021-2024-3831113538954.html",
+     "read_1": "S-S13SO4-HRAATBL; Suzuki GSX 1300 R Hayabusa 2021-2024",
+     "read_2_blind": "S-S13SO4-HRAATBL; Hayabusa 2021-2024 everywhere on the page; 2025 not mentioned"
+    },
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-s13so4-hraatbl-suzuki-gsx1300r-hayabusa-2024-slip-on-exhaust-titanium",
+     "read_1": "S-S13SO4-HRAATBL; application Suzuki GSX1300R Hayabusa (2024 - )",
+     "read_2_blind": "S-S13SO4-HRAATBL; application 2024 -, title 2024+"
+    }
+   ]
+  },
+  {
+   "part_number": "AK-CBR1K-FULL",
+   "part_id": 191,
+   "maker_code": "S-H10E3-APLT",
+   "fits": "Honda CBR1000RR-R Fireblade / SP (2020 on)",
+   "rule": {
+    "year_min": 2020
+   },
+   "catalog_bikes_before": [
+    "CBR 1000RR Fireblade (2004-2007)",
+    "CBR1000RR (2008-2012)",
+    "CBR 1000RR Fireblade SP (2017-2019)",
+    "CBR1000RR-R Fireblade SP (2020-2023)",
+    "CBR1000RR-R Fireblade SP (2024-2025)"
+   ],
+   "catalog_bikes_after": [
+    "CBR1000RR-R Fireblade SP (2020-2023)",
+    "CBR1000RR-R Fireblade SP (2024-2025)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wrs.it/en/complete-exhaust-system/303717-akrapovic-complete-exhaust-evolution-line-honda-cbr-1000-rr-r-sp-2020-2024-3831113555050.html",
+     "read_1": "S-H10E3-APLT; Honda CBR 1000 RR-R / SP 2020-2023",
+     "read_2_blind": "S-H10E3-APLT; Honda CBR 1000 RR-R / SP 2020-2023 (the url slug says 2024, the page text does not)"
+    },
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-h10e3-aplt-honda-cbr1000rr-r-fireblade-sp-2023-full-exhaust-system-evolution-line-titanium",
+     "read_1": "S-H10E3-APLT; application Honda CBR1000RR-R Fireblade / SP (2023 - )",
+     "read_2_blind": "S-H10E3-APLT; application 2023 -, title 2023+"
+    }
+   ]
+  },
+  {
+   "part_number": "AK-RSV4-FULL",
+   "part_id": 196,
+   "maker_code": "S-A10E9-RC",
+   "fits": "Aprilia RSV4 1100 / Factory (2021-2024)",
+   "rule": {
+    "year_min": 2021,
+    "year_max": 2024
+   },
+   "catalog_bikes_before": [
+    "RSV4 1000 (2009-2014)",
+    "RSV4 Factory (2021-2024)",
+    "RSV4 1100 Factory FW1A (2025-2026)"
+   ],
+   "catalog_bikes_after": [
+    "RSV4 Factory (2021-2024)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.accessoryinternational.com/product/akrapovic-s-a10e9-rc-evolution-line-full-exhaust.html",
+     "read_1": "S-A10E9-RC; fits Tuono V4 2022-2024, Tuono V4 Factory 2022-2024, RSV4 1100 Factory 2021-2024, RSV4 1100 2021-2024, Tuono V4 1100 RR 2021-2023, Tuono V4 1100 Factory 2021",
+     "read_2_blind": "S-A10E9-RC; same six models and years in the 'Fits Aprilia' list"
+    },
+    {
+     "url": "https://mxlocker.com/product/akrapovic-evolution-line-exhaust-system/S-A10E9-RC",
+     "read_1": "S-A10E9-RC; Aprilia RSV4 / Tuono V4 2021-2024",
+     "read_2_blind": "S-A10E9-RC; Aprilia RSV4 / Tuono V4 2021-2024 in title, H1 and meta"
+    }
+   ],
+   "note": "RevZilla lists 2021-2026 for the titanium sibling S-A10E10-RT, not for this code; no page lists S-A10E9-RC for the 2025 RSV4."
+  },
+  {
+   "part_number": "AK-PANIGALE-FS",
+   "part_id": 178,
+   "maker_code": "96480761B",
+   "fits": "Ducati 1299 Panigale / S (2015-2018); not the 1199",
+   "rule": {
+    "year_min": 2015,
+    "year_max": 2018
+   },
+   "catalog_bikes_before": [
+    "1199 Panigale (2012-2014)",
+    "1299 Panigale (2015-2017)"
+   ],
+   "catalog_bikes_after": [
+    "1299 Panigale (2015-2017)"
+   ],
+   "sources": [
+    {
+     "url": "https://www.kfm-motorraeder.de/en/item/ducati-96480761B",
+     "read_1": "96480761B; 959 Panigale ABS 2016-2019, 1299 Panigale ABS 2015-2017, 1299 Panigale S ABS 2015-2017; no 1199",
+     "read_2_blind": "96480761B (replaces 96480761A); same three models and years; no 1199"
+    },
+    {
+     "url": "https://www.wrs.it/en/complete-exhaust-system/377440-akrapovic-titanium-complete-exhaust-upmap-ducati-panigale-1299-s-2015-2018.html",
+     "read_1": "96480761B; Ducati Panigale 1299 / S 2015-2018; no 1199",
+     "read_2_blind": "96480761B; Panigale 1299 / S 2015-2018; 959 not mentioned"
+    }
+   ],
+   "note": "The table is for the 1299 only, so the row is not opened to the 959."
+  },
+  {
+   "part_number": "AK-R12GS-SLIP-TI",
+   "part_id": 303,
+   "maker_code": "S-B12SO23-HAAT",
+   "fits": "BMW R 1250 GS / Adventure (2019 on); not the R 1200 GS",
+   "rule": {
+    "year_min": 2019
+   },
+   "catalog_bikes_before": [
+    "R 1250 GS (2019-2025)",
+    "R1200GS (2013-2018)"
+   ],
+   "catalog_bikes_after": [
+    "R 1250 GS (2019-2025)"
+   ],
+   "sources": [
+    {
+     "url": "https://accessoryinternational.com/product/akrapovic-s-b12so23-haat-slip-on-line-exhaust.html",
+     "read_1": "S-B12SO23-HAAT; BMW R1250GS / Adventure 2019-2024 (breadcrumb 2019-2023); R1200GS not listed",
+     "read_2_blind": "S-B12SO23-HAAT; R1250GS 2019-2024 in title and description, breadcrumb 2019-2023"
+    },
+    {
+     "url": "https://2wheelshero.com/products/akrapovic-s-b12so23-haat-bmw-r1250gs-adventure-2023-slip-on-exhaust-titanium",
+     "read_1": "S-B12SO23-HAAT; BMW R1250GS / Adventure (2019 - ); url slug 2023",
+     "read_2_blind": "S-B12SO23-HAAT; application 2019 -, 2023+ in meta and slug"
+    }
+   ]
+  }
+ ],
+ "map_devices": {
+  "rule": "Every part in the engine-map slot (analysis.roi.exclusive_slot == 'ecu') carries the median ratio of the used tests as its peak-power factor (seed_catalogs/map_devices.MAP_DEVICE_GAIN). A test is used when the same bike on the same hardware is run with and without the device, both peak figures are printed, and the page does not describe the stock map as restricted.",
+  "readers": "read_1: a research reader that searched for the tests; read_2_blind: a fresh reader given only the urls.",
+  "median_ratio": 1.038,
+  "used": [
+   {
+    "label": "Yamaha YZF-R25, Daytona Pro ECU",
+    "url": "https://otomotifnet.gridoto.com/read/231118778/tes-pro-ecu-daytona-yamaha-r25-plug-and-play-power-naik",
+    "source": "OTOMOTIF (Indonesia), 29 Oct 2015",
+    "device": "Daytona Pro ECU (plug-and-play replacement ECU, Daytona map)",
+    "hardware": "stock bike in both runs (a third run adds a Daytona full system, not used)",
+    "before": 29.6,
+    "after": 31.2,
+    "unit": "PS (dk)",
+    "read_1": "stock 29.6 dk @ 10,544 rpm, 20.4 Nm; Pro ECU only 31.2 dk @ 12,032 rpm, 20.7 Nm; ECU + full exhaust 32.3 dk; Dynostar at Daytona's facility",
+    "read_2_blind": "stock 29,6 dk @ 10.544, 20,4 Nm @ 9.981; Pro ECU 31,2 dk @ 12.032, 20,7 Nm @ 9.972; ECU + full system 32,3 dk @ 12.210; Dynostar at Daytona HQ, best of several runs",
+    "note": "vendor's dyno; the ECU can move the limiter (peak moved ~1,500 rpm)",
+    "ratio": 1.0541
+   },
+   {
+    "label": "Honda CBR250R 2011, Vortex ECU",
+    "url": "https://otomotifnet.gridoto.com/read/231043477/test-ecu-vortex-di-honda-cbr-250r-naikan-power",
+    "source": "OTOMOTIF / MOTOR Plus, 14 May 2012",
+    "device": "Vortex replacement ECU, tuned on the dyno",
+    "hardware": "stock exhaust and engine in both runs",
+    "before": 23.94,
+    "after": 24.47,
+    "unit": "HP",
+    "read_1": "stock 23.94 HP, 14.98 lb-ft; Vortex 24.47 HP, 15.53 lb-ft; Dynojet 250i at AeroSpeed, Jakarta",
+    "read_2_blind": "stock 23,94 HP, 14,98 ft.lbs (AFR ~14); Vortex 24,47 HP, 15,53 ft.lbs (AFR ~12); Dynojet 250i at AeroSpeed",
+    "note": "limiter 10,500 -> 12,300 rpm; mixture richened",
+    "ratio": 1.0221
+   },
+   {
+    "label": "Yamaha New V-Ixion 2013, aRacer RC Mini",
+    "url": "https://otomotifnet.gridoto.com/read/231044117/pasang-ecu-aracer-rc-mini-di-yamaha-new-v-ixion-tenaga-langsung-naik",
+    "source": "OTOMOTIF, 29 May 2014",
+    "device": "aRacer RC Mini replacement ECU, map 4",
+    "hardware": "stock bike in both runs",
+    "before": 14.07,
+    "after": 14.83,
+    "unit": "PS (dk)",
+    "read_1": "stock 14.07 dk @ 9,000, 12.21 Nm @ 7,400; aRacer 14.83 dk @ 9,100, 12.75 Nm @ 7,300; USR DYNOmite dyno",
+    "read_2_blind": "stock 14,07 dk / 9.000, 12,21 Nm / 7.400; aRacer map 4 14,83 dk / 9.100, 12,75 Nm / 7.300; DYNOmite of USR",
+    "note": "dealer's dyno; limiter 10,500 -> 10,700 rpm",
+    "ratio": 1.054
+   },
+   {
+    "label": "Honda CB150R (cam, coil, pipe), aRacer SpeedTek",
+    "url": "https://otomotifnet.gridoto.com/read/231043365/tes-ecu-aracer-speedtek-di-honda-cb150r-ikuti-keinginan-mesin",
+    "source": "OTOMOTIF (data from motorplus-online), 13 Aug 2013",
+    "device": "aRacer SpeedTek replacement ECU, ignition retuned",
+    "hardware": "cam timing advanced, Ultraspeed coil, racing exhaust in both runs",
+    "before": 17.77,
+    "after": 18.47,
+    "unit": "hp",
+    "read_1": "before 17.77 hp @ 10,048, 13.29 Nm @ 8,358; after 18.47 hp @ 10,187, 13.53 Nm @ 8,333 (table and text differ slightly)",
+    "read_2_blind": "text: upgrade 17,77 hp @ 10.048, 13,29 Nm; + aRacer 18,47 hp @ 10.187, 13,53 Nm; tables: 17,77 and 18,44 @ 10.000",
+    "note": "text figures used; the table gives 18.44 (ratio 1.0377 instead of 1.0394)",
+    "ratio": 1.0394
+   },
+   {
+    "label": "Ducati Streetfighter V4, flash",
+    "url": "https://www.motorcycle.com/features/ecu-flash-tuning-what-is-it.html",
+    "source": "Motorcycle.com, 20 Apr 2021",
+    "device": "Open Flash Performance Stage 1 flash",
+    "hardware": "stock exhaust in both runs (Stage 2 adds an Arrow slip-on, not used)",
+    "before": 182.0,
+    "after": 189.0,
+    "unit": "hp (rear wheel)",
+    "read_1": "stock 182 hp, 81 lb-ft; flash only 189 hp, 83.1 lb-ft; slip-on + flash 195 hp, 83.3 lb-ft; rear wheel, 91 octane",
+    "read_2_blind": "stock 182 hp, 81 lb-ft; Stage 1 flash 189 hp, 83.1 lb-ft; Stage 2 flash + Arrow slip-on 195 hp, 83.3 lb-ft; rear wheel; 91 octane",
+    "note": "the tuner's own bike",
+    "ratio": 1.0385
+   },
+   {
+    "label": "Kawasaki ZX-10R 2006 (slip-on, filter), race-kit ECU",
+    "url": "https://issues.cycleworld.com/article/2007/7/1/quick-fix",
+    "source": "Cycle World, July 2007",
+    "device": "Kawasaki race-kit ECU, dyno-tuned",
+    "hardware": "LeoVince slip-on and Uni filter in both runs",
+    "before": 165.0,
+    "after": 163.8,
+    "unit": "hp",
+    "read_1": "stock 162.8 hp @ 12,150; stock ECU + LeoVince + Uni 165.0 hp, 80.1 lb-ft; kit ECU + same 163.8 hp, 80.5 lb-ft",
+    "read_2_blind": "stock 162.8 hp @ 12,150, 79.4 ft-lb; kit ECU + Uni + LeoVince 163.8 hp, 80.5 ft-lb; stock ECU + Uni + LeoVince 165.0 hp, 80.1 ft-lb",
+    "note": "a replacement race ECU, not a reflash; +5.2 hp at 7,000 rpm against the stock bike",
+    "ratio": 0.9927
+   },
+   {
+    "label": "Harley-Davidson Low Rider S 2016 (Bassani), Power Vision",
+    "url": "https://ultimatemotorcycling.com/?p=190763",
+    "source": "Ultimate Motorcycling, 9 Jun 2016",
+    "device": "Dynojet Power Vision with AutoTune",
+    "hardware": "Bassani Road Rage 3 exhaust in both runs",
+    "before": 93.5,
+    "after": 93.5,
+    "unit": "hp",
+    "read_1": "stock 83 hp; Bassani on stock map 93.5 hp @ 5,210, 111.6 lb-ft; + Power Vision 93.5 hp, 118 lb-ft @ 3,160; Jett Tuning dyno",
+    "read_2_blind": "stock 83 hp, 106 ft/lbs; Bassani stock map 93.5 hp @ 5,210, 111.6 ft/lbs; + Power Vision 93.5 hp, 118 ft/lbs @ 3,160; Jett Tuning",
+    "note": "peak unchanged, torque +5.7 %",
+    "ratio": 1.0
+   }
+  ],
+  "not_used": [
+   {
+    "label": "Yamaha YZF-R25 (ported, stacks, pipe, PC V), GET ECU",
+    "url": "https://otomotifnet.gridoto.com/read/231132758/tes-ecu-get-di-yamaha-yzf-r25-atasnya-gahar",
+    "before": 33.87,
+    "after": 36.54,
+    "reason": "baseline already ran a tuned Power Commander V, which stays fitted and is retuned: a second device on top of a first, not a device against the stock map (read twice)"
+   },
+   {
+    "label": "KTM 390 Duke, Race Dynamics PowerTRONIC",
+    "url": "https://www.motorbeam.com/?p=101923",
+    "before": 35.22,
+    "after": 36.08,
+    "reason": "page does not say the stock and tuned runs are the same bike; the device maker's dyno (read twice)"
+   },
+   {
+    "label": "Ducati Panigale V4R 2024 (slip-on), BT Moto flash",
+    "url": "https://bt-moto.com/blog/2024-ducati-panigale-v4r-dyno-results-horsepower-gains-from-ecu-flashing-and-race-gas-tuning",
+    "before": 200.0,
+    "after": 215.0,
+    "reason": "page says the stock map has a top-end limiter effect the flash removes; the flash seller's test (read twice)"
+   },
+   {
+    "label": "Yamaha R1M 2017 (Austin exhaust), FTECU flash",
+    "url": "https://bennetts.co.uk/bikesocial/reviews/bikes/yamaha/yamaha-yzf---r1m-update-1-review",
+    "before": 188.0,
+    "after": 194.0,
+    "reason": "page says Yamaha's standard map is restricted; the 188 bhp run is not tied to the flash run's dyno (read twice)"
+   },
+   {
+    "label": "Kawasaki ZX-4RR 2023, flash",
+    "url": "https://tstindustries.com/blogs/news/removing-the-leash-kawasakis-ninja-zx-4rr-tune-reveals-massive-power-gains",
+    "before": 58.56,
+    "after": 70.39,
+    "reason": "US map restricted for noise; seller's dyno (single read)"
+   },
+   {
+    "label": "Honda CBR1000RR-R SP 2025, BT Moto flash",
+    "url": "https://bt-moto.com/blog/2025-honda-cbr1000rr-r-sp-review-bt-moto-tuning-and-velocity-stacks",
+    "before": 179.0,
+    "after": 196.0,
+    "reason": "flash seller's test; restriction lift (single read)"
+   },
+   {
+    "label": "Triumph Tiger 1200 2022, BT Moto flash",
+    "url": "https://ultimatemotorcycling.com/2026/06/27/bt-moto-stage-1-ecu-flash-and-flasher-tuner-review/",
+    "before": 128.0,
+    "after": 151.0,
+    "reason": "rev limit raised, restriction lift (single read)"
+   },
+   {
+    "label": "Kawasaki Ninja 250 2008-12, Power Commander + O2 eliminator",
+    "url": "https://bsd.uk.com/?p=3284",
+    "before": 25.0,
+    "after": 28.5,
+    "reason": "exhaust and filter not stated; the bike arrived with a chain fault (single read)"
+   },
+   {
+    "label": "Kawasaki Ninja 250 2018 (slip-on), Woolich reflash",
+    "url": "https://otomotifnet.gridoto.com/read/231662750/kawasaki-new-ninja-250r-dicuci-otak-bisa-teriak-tinggi-padahal-standaran?page=all",
+    "before": 31.0,
+    "after": 34.0,
+    "reason": "baseline not shown to be the same bike with the same slip-on (single read)"
+   },
+   {
+    "label": "Harley-Davidson Road Glide 2007, Power Commander III",
+    "url": "https://ridermagazine.com/plug-in-power/",
+    "before": 69.0,
+    "after": 73.0,
+    "reason": "exhaust on the test bike not stated; O2 eliminators fitted with the device (single read)"
+   }
+  ]
+ }
 }
