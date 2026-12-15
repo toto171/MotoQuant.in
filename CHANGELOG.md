@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Engine-map devices carry the measured gain of a map (2026-12-15)
+- The 46 parts that hold the engine-map slot (ECU flashes, replacement ECUs,
+  piggyback fuel controllers) carried hand-picked power figures, mostly a
+  fixed +1.5 to +14 hp: up to +41 % on a small single, and PCVI Stage 2 was
+  in 110 of 180 optimizer builds. Each now carries +3.8 %, the median of
+  seven published back-to-back dyno tests that change only the map device
+  (range -0.7 to +5.4 %), as a whole-curve factor. Each test was read twice
+  (`scripts/mod_evidence_2026_12.json`, "map_devices", which also lists the
+  tests left out and why); rev limits and launch control the rows carry are
+  kept (`scripts/patch_2026_12_15_map_devices.py`, also applied by the seed).
+  Optimized builds on small bikes lose up to 1.3 s of device gain. Stock
+  times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 5.
+
 ### Fixed — Akrapovič exhausts fit only the generation they are made for (2026-12-15)
 - Six bike-specific Akrapovič exhausts had a fitment rule (maker, engine,
   displacement) that also reached other generations: the 2021-on Hayabusa

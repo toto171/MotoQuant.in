@@ -381,4 +381,9 @@ gain on top. Compare slots with `roi.slot_atoms` / `groups_overlap`, never
 with `==`. A bike-specific part (one maker code) fits only the model years its
 maker lists: a family rule on maker, engine and displacement alone also
 reaches other generations (`year_min` / `year_max`;
-`seed_catalogs/maker_dyno.MAKER_FITMENT`).
+`seed_catalogs/maker_dyno.MAKER_FITMENT`). A power part for many bikes is a
+factor, not a fixed hp figure: +10 hp from a fuel controller was +5 % on a
+superbike and +41 % on a small single. Engine-map devices carry the measured
+median of isolated device tests (`seed_catalogs/map_devices.MAP_DEVICE_GAIN`);
+a new one gets it from the seed, and `tests/test_map_devices.py` fails on a
+device row with an hp delta.
