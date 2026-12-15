@@ -137,6 +137,7 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 # expansion chamber) whose fitting bikes all lie at or under SMALL_MAX_HP.
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
+        "AU-250-RACE",
         "FMF-300-FULL",
         "AR-RE650-FS",
         "RB-SHORTY-IN",
