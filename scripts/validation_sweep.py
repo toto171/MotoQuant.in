@@ -3917,6 +3917,35 @@ BENCHMARKS.extend(
             125.7,
             "Otomotif Racelogic instrumented 402m comparo vs 390 Adventure and Himalayan (Indonesia, 11/2020)",
         ),
+        # Otomotif, "Test Ride Honda CB650F, Power Delivery Enak Sejak RPM
+        # Rendah Sampai Atas" (16 November 2015): "0-402 m: 12,5 detik
+        # (177,5 km/j)". The page names no device; Otomotif's stated method
+        # times its tests with a Racelogic Performance Box (list of 28 June
+        # 2016, 231127203), and the 201-402 m interval fits the printed
+        # speeds. The tester's weight (65 kg) is a row condition.
+        # URL: https://otomotifnet.gridoto.com/read/231118660/test-ride-honda-cb650f-power-delivery-enak-sejak-rpm-rendah-sampai-atas
+        (
+            "Honda",
+            "CB650F",
+            2015,
+            12.50,
+            177.5,
+            "Otomotif instrumented 402m test, Racelogic method (Indonesia, 11/2015)",
+        ),
+        # GridOto, "Gak Kencang tapi Bikin Betah, Suzuki Gixxer SF 250
+        # Ternyata Irit Banget" (31 May 2022; on sale in Indonesia from late
+        # 2021, imported from India): "0-402 m: 16,7 detik (@124,6 km/jam)".
+        # GridOto names its GPS Racelogic for the top speed (137.6 km/h) and
+        # times its tests with it. The naked Gixxer 250 keeps its own row.
+        # URL: https://www.gridoto.com/read/223304900/gak-kencang-tapi-bikin-betah-suzuki-gixxer-sf-250-ternyata-irit-banget-cbr250rr-kalah-jauh?page=all
+        (
+            "Suzuki",
+            "Gixxer SF 250",
+            2022,
+            16.70,
+            124.6,
+            "GridOto Racelogic instrumented 402m test (Indonesia, 5/2022)",
+        ),
     ]
 )
 
@@ -4791,6 +4820,23 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         17.70,
         121.0,
         "Otomotif Racelogic instrumented 402m test (Indonesia, 10/2020)",
+        "otomotif",
+    ),
+    # Otomotif, "Seperti Ini Hasil Test Akselerasi Kawasaki Z650 oleh Tim
+    # OTOMOTIF" (12 September 2017; the March 2018 and November 2021 test
+    # rides reprint the same table, so it is one session), "catatan
+    # akselerasi waktu Racelogic": "0-402 m: 13,1 detik (@165,6 km/j)". The
+    # bound row is MotoStatz's (aggregator weight), so this measured test is
+    # the one the bike is scored against. The tester's weight (63 kg) is a
+    # row condition (scripts/benchmark_conditions.json).
+    # URL: https://otomotifnet.gridoto.com/read/231147999/seperti-ini-hasil-test-akselerasi-kawasaki-z650-oleh-tim-otomotif-lebih-galak-dari-er-6n
+    (
+        "Kawasaki",
+        "Z 650",
+        2017,
+        13.10,
+        165.6,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, 9/2017)",
         "otomotif",
     ),
     # inSella 0-400 m tests of bikes already scored against another test
