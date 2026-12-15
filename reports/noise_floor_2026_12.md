@@ -355,3 +355,107 @@ found (the list alone gives no year of the test).
 (the XSR155 is 0.12 s quick; the MT-15 article is still most of the class
 error), commuter under 150 0.212 -> 0.175 s (CB150R 0.02 s slow, R15 V2
 0.28 s quick).
+
+## 11. The floor with a source-period term (15 December)
+
+Sport Rider's 2015-16 sessions and Cycle World's sessions from 2017 read
+slow as groups, but no reviewer can pick their rows out one by one
+(reports/quick_classes_split_2026_12.md, section 6). So the group effect
+goes into the target instead: `make accuracy` now gives each class a second
+floor that also allows for the source and era a test comes from. The
+simulation, the scored rows and the headline (0.2185 s over 282 runs) are
+unchanged.
+
+**How the term is estimated** (`accuracy_tracker.source_period_term`):
+
+- A source-period is the publisher family of the headline-by-source table,
+  split where a publisher's method or venue changed or its sessions were
+  found to differ: Sport Rider to 2010 (the 2,000 ft strip, corrected),
+  2011-14 and from 2015 (Fontana and Buttonwillow, uncorrected), and Cycle
+  World to 2016 and from 2017.
+- Only bikes with measured tests in more than one source-period count, and
+  only the differences between one bike's tests. Each test is simulated
+  under its own stated conditions, so the simulator's error on the bike is
+  common to its tests and cancels. No offset comes from how the simulator
+  scores a source's bikes.
+- A period is a candidate when at least four bikes share it with another
+  period. Fitted alone against the pooled rest, it keeps a term only if the
+  term lowers the disagreement of its cross-period pairs with each bike
+  left out of the fit in turn.
+
+Offsets are in simulated minus published time: a negative one means that
+period's published times are slower than the same bikes' other tests.
+
+| Source-period | Bikes shared | Offset alone (s) | Cross pairs | Held out, no term (s) | Held out, with term (s) | Kept |
+|---|---|---|---|---|---|---|
+| Sport Rider to 2010 | 25 | +0.022 | 56 | 0.158 | 0.162 | no |
+| Motorcyclist | 16 | -0.023 | 31 | 0.154 | 0.163 | no |
+| Sport Rider 2011-14 | 13 | +0.032 | 30 | 0.207 | 0.222 | no |
+| inSella | 11 | -0.194 | 11 | 0.280 | 0.269 | yes |
+| Cycle World to 2016 | 10 | +0.133 | 17 | 0.183 | 0.178 | yes |
+| MotoStatz and other Dragy runs | 9 | +0.006 | 13 | 0.199 | 0.220 | no |
+| Indonesian press | 6 | +0.193 | 6 | 0.266 | 0.274 | no |
+| Sport Rider 2015+ | 4 | -0.292 | 7 | 0.341 | 0.297 | yes |
+
+Cycle World from 2017 shares only two bikes with another period, and they
+point opposite ways: its Nightster test sits 0.77 s slower than inSella's,
+its Rocket 3 R test 0.46 s quicker. It gets no term. Motorcycle Consumer
+News (3 bikes) and MCN (1) have none either.
+
+Fitted together, the three kept terms are Cycle World to 2016 +0.10 s,
+Sport Rider 2015+ -0.26 s and inSella -0.19 s against the pooled rest. Net
+of them, with each pair's bike left out of the fit, the noise of one pass is
+0.1748 s over the same 138 pairs (0.1795 s without the term).
+
+**What did not hold.** A term for all eight candidates together makes the
+held-out disagreement worse (0.1795 -> 0.1824 s). One variant looked
+better, 0.1722 s: every candidate fitted at once with the tests of the
+periods that have too few shared bikes left out. Its verdict turns on one
+bike (the Nightster, whose two tests are 0.77 s apart), and it puts the
+Dragy and road-logger sources 0.23-0.54 s from the US magazines. Inside
+each class the simulator's errors by source differ by about 0.1 s (sport
+twins: Sport Rider to 2010 +0.02 s, MotoStatz +0.01 s, inSella -0.04 s). A
+floor built on those offsets came out above the simulator's own error in
+four classes (sport twins 0.213 s against 0.170 s, 600-1000 sport 0.174
+against 0.171, touring 0.210 against 0.181, cruiser 1300+ 0.224 against
+0.209). A floor the simulator already beats is not a floor, so that fit is
+not used.
+
+**The floor with the term.** Each measured test carries its period's offset
+(fitted without that bike when the bike is one the term comes from) and the
+pass noise net of the term. Offsets only say how sources sit apart, so each
+class is taken at the one level that gives it the lowest floor: the best
+any single simulator could do on its rows. A class tested in one
+source-period keeps the plain floor; a class whose rows come from periods
+that disagree gets the spread no single simulator can fit. Error is the
+measured rows' weighted |error|, as before.
+
+| Class | Measured rows | Error (s) | Floor (s) | Gap (s) | Floor with term (s) | Gap with term (s) |
+|---|---|---|---|---|---|---|
+| Mid twins 500-700 | 7 | 0.404 | 0.127 | +0.278 | 0.129 | +0.276 |
+| Singles 300-500 | 15 | 0.354 | 0.140 | +0.214 | 0.155 | +0.199 |
+| Mid twins 300-500 | 8 | 0.279 | 0.128 | +0.151 | 0.135 | +0.144 |
+| Commuter under 150 | 7 | 0.257 | 0.137 | +0.120 | 0.134 | +0.123 |
+| Two-stroke | 6 | 0.268 | 0.143 | +0.125 | 0.145 | +0.123 |
+| Adventure 700+ | 12 | 0.270 | 0.140 | +0.130 | 0.148 | +0.122 |
+| Litre hyper-sport 195 hp+ | 16 | 0.252 | 0.131 | +0.121 | 0.149 | +0.103 |
+| Cruiser 700-1300 | 8 | 0.227 | 0.129 | +0.098 | 0.141 | +0.086 |
+| Entry 150-200 | 8 | 0.223 | 0.143 | +0.080 | 0.140 | +0.083 |
+| Big-bore road 1100+ | 8 | 0.187 | 0.110 | +0.077 | 0.111 | +0.077 |
+| Cruiser 1300+ | 4 | 0.209 | 0.134 | +0.075 | 0.159 | +0.051 |
+| Entry 200-300 | 11 | 0.181 | 0.125 | +0.056 | 0.134 | +0.048 |
+| 600-1000 sport | 70 | 0.171 | 0.120 | +0.051 | 0.130 | +0.041 |
+| Touring | 5 | 0.181 | 0.128 | +0.053 | 0.144 | +0.038 |
+| Sport twins 600-1300 | 42 | 0.170 | 0.136 | +0.034 | 0.154 | +0.016 |
+
+No class's floor is above its error. The term moves the floors by -0.004
+to +0.025 s. It adds most where a class mixes inSella or Sport Rider's
+2015-16 tests with others: cruiser 1300+ +0.025 s, the 195 hp class
++0.018 s, sport twins +0.017 s. Classes whose rows carry no kept term
+(commuter, entry 150-200) fall slightly, at the lower pass noise.
+
+**Re-ranked.** By gap with the term, the big-bike classes run adventure
++0.122 s, 195 hp+ +0.103 s, cruiser 700-1300 +0.086 s, big-bore road
++0.077 s, cruiser 1300+ +0.051 s, 600-1000 sport +0.041 s, touring
++0.038 s and sport twins +0.016 s. Adventure has the largest big-bike gap
+both ways, so it is the next class audited row by row.
