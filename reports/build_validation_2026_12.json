@@ -1,0 +1,206 @@
+{
+ "_about": "Catalog builds against published tests of modified bikes (scripts/build_validation.py, data scripts/build_tests.json). Not part of the accuracy headline. err = sim - measured.",
+ "tests": [
+  {
+   "id": "cw-2011-05-zx10r-kryptonite-express",
+   "kind": "quarter_mile_same_session",
+   "catalog_bike": "Kawasaki Ninja ZX-10R (2011-2015)",
+   "parts_applied": [
+    "DR-520-F-16",
+    "DR-520-R-41",
+    "DJ-PCQS",
+    "BZ-ZFI",
+    "BP-STRAP-RADIAL",
+    "LV-1K-SLIP"
+   ],
+   "parts_skipped": [],
+   "sim_stock": {
+    "et_s": 10.1853,
+    "trap_mph": 143.97,
+    "sixty_ft_s": 1.7837,
+    "wheel_hp": 156.08
+   },
+   "sim_build": {
+    "et_s": 10.0172,
+    "trap_mph": 147.14,
+    "sixty_ft_s": 1.7688,
+    "wheel_hp": 163.14
+   },
+   "headline_stock": {
+    "row": "Sport Rider 7/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+    "conditions": "sport-rider-fontana-buttonwillow",
+    "et_s": 10.08,
+    "trap_mph": 146.08,
+    "err_et_s": 0.1183,
+    "err_trap_mph": -2.7
+   },
+   "sim_wheel_gain_pct": 4.52,
+   "stock": {
+    "et_s": 9.93,
+    "trap_mph": 144.14,
+    "err_et_s": 0.2553,
+    "err_trap_mph": -0.17
+   },
+   "build": {
+    "et_s": 9.4,
+    "trap_mph": 154.22,
+    "err_et_s": 0.6172,
+    "err_trap_mph": -7.08,
+    "sixty_ft_s": 1.62
+   },
+   "change": {
+    "sim_et_s": -0.1681,
+    "measured_et_s": -0.53,
+    "sim_trap_mph": 3.17,
+    "measured_trap_mph": 10.08,
+    "err_et_s": 0.3619,
+    "err_trap_mph": -6.91
+   }
+  },
+  {
+   "id": "cw-2007-06-1098s-ducati-corse-kit",
+   "kind": "quarter_mile_measured_build",
+   "catalog_bike": "Ducati 1098 (2007-2008)",
+   "parts_applied": [
+    "BMC-RACE",
+    "DJ-PCVI-S1",
+    "TERM-TI-FS"
+   ],
+   "parts_skipped": [],
+   "sim_stock": {
+    "et_s": 10.2887,
+    "trap_mph": 140.86,
+    "sixty_ft_s": 1.7727,
+    "wheel_hp": 143.53
+   },
+   "sim_build": {
+    "et_s": 10.0821,
+    "trap_mph": 146.36,
+    "sixty_ft_s": 1.7726,
+    "wheel_hp": 160.18
+   },
+   "headline_stock": {
+    "row": "Sport Rider 7/07, 1098 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+    "conditions": "sport-rider-hpcc",
+    "et_s": 10.178,
+    "trap_mph": 139.93,
+    "err_et_s": 0.0619,
+    "err_trap_mph": -1.18
+   },
+   "sim_wheel_gain_pct": 11.6,
+   "passes": [
+    {
+     "et_s": 9.84,
+     "trap_mph": 145.64
+    },
+    {
+     "et_s": 9.79,
+     "trap_mph": 147.12
+    }
+   ],
+   "build": {
+    "et_s": 9.815,
+    "trap_mph": 146.38,
+    "err_et_s": 0.2671,
+    "err_trap_mph": -0.02
+   },
+   "sim_measured_bike": {
+    "et_s": 10.1916,
+    "trap_mph": 143.51,
+    "sixty_ft_s": 1.7748,
+    "wheel_hp": 149.97
+   },
+   "measured_bike": {
+    "et_s": 9.815,
+    "trap_mph": 146.38,
+    "err_et_s": 0.3766,
+    "err_trap_mph": -2.87
+   },
+   "build_wheel_hp": {
+    "sim_stock": 143.53,
+    "sim_build": 160.18,
+    "measured_build": 149.97,
+    "err_pct": 6.81
+   }
+  },
+  {
+   "id": "cw-2010-05-gsxr1000-graves-full-system",
+   "kind": "dyno_same_article",
+   "catalog_bike": "Suzuki GSX-R 1000 (2009-2011)",
+   "parts_applied": [
+    "HT-IO-GSXR1K",
+    "DJ-AUTOTUNE",
+    "YO-R77-1K-SS"
+   ],
+   "parts_skipped": [],
+   "sim_stock": {
+    "et_s": 10.0554,
+    "trap_mph": 147.31,
+    "sixty_ft_s": 1.7842,
+    "wheel_hp": 171.19
+   },
+   "sim_build": {
+    "et_s": 9.918,
+    "trap_mph": 152.69,
+    "sixty_ft_s": 1.7867,
+    "wheel_hp": 189.42
+   },
+   "headline_stock": {
+    "row": "Sport Rider 8/09 (Cycle World sportbike-performance-numbers, timing-strip)",
+    "conditions": "sport-rider-hpcc",
+    "et_s": 9.77,
+    "trap_mph": 148.01,
+    "err_et_s": 0.2803,
+    "err_trap_mph": -3.82
+   },
+   "sim_wheel_gain_pct": 10.65,
+   "dyno": {
+    "stock_hp": 158,
+    "build_hp": 165,
+    "measured_gain_pct": 4.43,
+    "sim_gain_pct": 10.65,
+    "err_pp": 6.22
+   },
+   "sim_et_change_s": -0.1374
+  },
+  {
+   "id": "cw-2007-07-zx10r-quick-fix",
+   "kind": "dyno_same_article",
+   "catalog_bike": "Kawasaki Ninja ZX-10R (2006-2007)",
+   "parts_applied": [
+    "KAN-ZX10R-AF",
+    "LV-1K-SLIP"
+   ],
+   "parts_skipped": [],
+   "sim_stock": {
+    "et_s": 10.1566,
+    "trap_mph": 145.54,
+    "sixty_ft_s": 1.7896,
+    "wheel_hp": 162.2
+   },
+   "sim_build": {
+    "et_s": 10.1255,
+    "trap_mph": 146.61,
+    "sixty_ft_s": 1.7897,
+    "wheel_hp": 165.78
+   },
+   "headline_stock": {
+    "row": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2006 C1)",
+    "conditions": "sport-rider-hpcc",
+    "et_s": 9.764,
+    "trap_mph": 149.13,
+    "err_et_s": 0.205,
+    "err_trap_mph": -2.52
+   },
+   "sim_wheel_gain_pct": 2.21,
+   "dyno": {
+    "stock_hp": 162.8,
+    "build_hp": 165.0,
+    "measured_gain_pct": 1.35,
+    "sim_gain_pct": 2.21,
+    "err_pp": 0.86
+   },
+   "sim_et_change_s": -0.0311
+  }
+ ]
+}
