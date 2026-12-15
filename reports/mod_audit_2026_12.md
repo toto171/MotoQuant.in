@@ -23,7 +23,8 @@ section 16 adds two Akrapovič tables for 62 hp parallel twins to the twin and
 triple full-system class. Section 17 tests whether stacked power parts gain
 the product of their factors: they do on nine published packages, except
 full systems on litre superbikes, which their makers measure with a map and
-which now carry that combined figure.
+which now carry that combined figure. Section 18 removes the recommender's
+two breathing "synergy" labels, which the same packages contradict.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -51,7 +52,7 @@ committed baseline.
   aspirated parts first, then boost; cheapest first; then id).
 * `recommendations.SYNERGIES` (for example "exhaust + ECU x1.10") is shown to
   users as a combined-effect label but never applied to a time. It has no
-  source (see section 10).
+  source (see section 10); the two breathing pairs are removed in section 18.
 
 ## 2. Every part on every bike
 
@@ -662,7 +663,8 @@ fresh seed carries the same factors). Data:
   row outside section 4. The rev limits the Woolich
   flashes set are unsourced too. Leads for big-bike full systems are in the
   evidence file ("exhaust_classes", leads).
-* **Exhaust + ECU synergy x1.10** and the other display-only synergy labels.
+* **Exhaust + ECU synergy x1.10** and the other display-only synergy labels
+  (the exhaust + ECU and exhaust + filter labels are removed in section 18).
 * **Chains** (withdrawn in section 12): `chain_efficiency` x1.01-1.03 gave
   0.08 s on a 520 chain swap and 0.17-0.21 s for the EK 428 drag chain on
   8-20 hp singles, and did nothing on bikes with a wheel-dyno curve (the
@@ -1209,8 +1211,8 @@ flash unlocks ~10% more power than either alone" (x1.10) and exhaust plus
 high-flow filter (x1.05). They never touch a time, but they tell users that
 the parts gain more together than apart. The packages say otherwise: `d` is
 0.99, not above 1, and the K&N filter on the GSX-R600's piped and tuned
-engine gained +1.35 %, about what a filter gains on a stock one. Their
-wording and multipliers are for a separate change.
+engine gained +1.35 %, about what a filter gains on a stock one. Section 18
+removes them.
 
 **Lead (not changed).** On the two 600 supersports the full system plus a
 map measured about the inline-four factor alone (R6 2025 +6.8 %, GSX-R600
@@ -1260,3 +1262,35 @@ skip). The shipped catalog was patched with the existing
 V4 and RSV4 systems' power is no longer marked unsourced: 325 parts marked,
 73 for power). No stock bike moves: the reference times are bit-identical and
 `make accuracy` matches the committed baseline.
+
+## 18. Breathing "synergy" labels removed
+
+The build recommender lists "Parts that work well together" under a build
+(the optimizer page, the chat's build card and the CLI), with a tooltip
+"Combined effect" and a multiplier. Two of its pairs were breathing parts:
+
+* exhaust + ECU, x1.10: "Full exhaust + ECU flash unlocks ~10% more power
+  than either alone";
+* exhaust + air filter, x1.05: "Better breathing: exhaust + high-flow filter
+  complement each other".
+
+Neither had a source (section 10), and section 17's packages contradict both.
+Measured exhaust, filter and map packages gain the product of what each part
+gains alone: the fitted factor on parts after the first is 0.99, not above 1.
+A filter added to the GSX-R600's piped and tuned engine gained +1.35 %, about
+what filters gain on stock engines (+1.5 %, section 6). On litre superbikes
+the exhaust and map together gain less than the exhaust's own class value
+(section 17). The app already multiplies the parts' gains, which is what the
+packages measured, so a "synergy" note on top told users something the data
+does not show. Both pairs are removed from `recommendations.SYNERGIES`. No time
+changes: the labels never touched one.
+
+The other pairs (boost kit + fuel system, boost kit + clutch, sprocket +
+chain, wheelie bar + swingarm extension, nitrous + fuel system) stay, still
+without a source. They read as advice that the parts belong together rather
+than as a power claim, and no published test was found for any of them.
+
+Guard: `tests/test_package_combination.py` (no pair of exhaust, filter and
+engine-map parts is listed while the packages' fitted factor is at most 1)
+and `tests/test_recommendations.py` (an exhaust, a filter and an ECU flash
+together show no synergy).
