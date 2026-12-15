@@ -374,4 +374,8 @@ part changes. A steering damper that set the launch rpm, a shock that raised
 tyre grip, a fuel pump that added horsepower all looked plausible as single
 rows. Every surface that fits parts goes through `parts/build.plan_build`
 (one part per slot, one order), so the optimizer, the simulator, the chat and
-the CLI build the same bike (`reports/mod_audit_2026_12.md`).
+the CLI build the same bike (`reports/mod_audit_2026_12.md`). A part can hold
+two slots: an exhaust whose maker figure includes its own ECU map
+(`includes_ecu_map`) holds `exhaust+ecu`, so a flash cannot add a second map's
+gain on top. Compare slots with `roi.slot_atoms` / `groups_overlap`, never
+with `==`.

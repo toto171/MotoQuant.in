@@ -30,7 +30,7 @@ import { instantBlocker, venueSurface } from '../../lib/instantEstimate';
 import { saveRun as storeRun, timeslipQuery, timeslipRequest } from '../../lib/runs';
 import { track, trackSimRun, installErrorHandlers } from '../../lib/telemetry';
 import {
-  DEFAULTS, MODE_KEY, bikeName, partSlot, makeKey, normalizeFull,
+  DEFAULTS, MODE_KEY, bikeName, partSlot, slotsOverlap, makeKey, normalizeFull,
   pickDefaultBikeForVariant, resolveBikeSlug, resolveVenueSlug, tyreFitsWheel,
 } from './format';
 
@@ -593,8 +593,10 @@ export default function useSimulatorState(searchParams) {
     setSelectedParts((prev) => {
       if (prev.some((p) => p.id === part.id)) return prev.filter((p) => p.id !== part.id);
       const grp = partSlot(part, catNameRef.current[part.category_id]);
+      // A part holding two slots (an exhaust with its own ECU map) replaces
+      // whatever holds either of them.
       const kept = grp
-        ? prev.filter((p) => partSlot(p, catNameRef.current[p.category_id]) !== grp)
+        ? prev.filter((p) => !slotsOverlap(partSlot(p, catNameRef.current[p.category_id]), grp))
         : prev;
       return [...kept, part];
     });

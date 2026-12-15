@@ -12,7 +12,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronRight, Search } from 'lucide-react';
 import { partLabel } from '../../lib/api';
 import { ErrorTile, PartChip } from './controls';
-import { partSlot, inr } from './format';
+import { partSlot, slotAtoms, inr } from './format';
 
 const humanKey = (k) => k.split('.').pop().replace(/_/g, ' ');
 
@@ -111,15 +111,25 @@ const PartsCatalog = memo(function PartsCatalog({
   }, [categories, byCat, needle]);
 
   const selectedIds = useMemo(() => new Set(selectedParts.map((p) => p.id)), [selectedParts]);
-  // exclusivity group -> selected part label (for the "Replaces …" hint)
+  // slot -> selected part label (for the "Replaces …" hint). A part holding
+  // two slots (an exhaust with its own ECU map) takes both.
   const takenGroups = useMemo(() => {
     const m = new Map();
     for (const p of selectedParts) {
-      const g = partSlot(p, categoryNameById[p.category_id]);
-      if (g) m.set(g, { id: p.id, label: partLabel(p.brand, p.model_name) });
+      for (const g of slotAtoms(partSlot(p, categoryNameById[p.category_id]))) {
+        m.set(g, { id: p.id, label: partLabel(p.brand, p.model_name) });
+      }
     }
     return m;
   }, [selectedParts, categoryNameById]);
+  const replacedBy = (part, catName) => {
+    const labels = [];
+    for (const g of slotAtoms(partSlot(part, catName))) {
+      const t = takenGroups.get(g);
+      if (t && t.id !== part.id && !labels.includes(t.label)) labels.push(t.label);
+    }
+    return labels.length ? labels.join(' and ') : null;
+  };
 
   return (
     <section ref={rootRef} id="sim-parts" className="card card-pad" aria-label="Parts and mods">
@@ -200,7 +210,7 @@ const PartsCatalog = memo(function PartsCatalog({
                             key={part.id}
                             part={part}
                             selected={selectedIds.has(part.id)}
-                            replaces={(() => { const g = partSlot(part, cat.name); return g && takenGroups.has(g) && takenGroups.get(g).id !== part.id ? takenGroups.get(g).label : null; })()}
+                            replaces={replacedBy(part, cat.name)}
                             onToggle={onToggle}
                           />
                         ))
