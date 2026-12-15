@@ -8693,27 +8693,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     )
 
     # ─── AIR FILTER for 150cc SE Asia underbones (chain_pitch=428) ───
-    seg_parts.extend(
-        [
-            {
-                "category": "air_filter",
-                "brand": "KOSO",
-                "model_name": "Cone Intake Filter SE Asia 150",
-                "part_number": "KOSO-CONE-SEA",
-                "specs": {"type": "cone"},
-                "param_deltas": {"engine.peak_power_hp": 0.8},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {"chain_pitch": "428", "displacement_max_cc": 165},
-                    "description": "KOSO cone filter for SE Asia 150cc underbones",
-                },
-                "price_inr": 2800,
-                "availability": "order",
-                "retailer": "KOSO Thailand",
-                "delivery_days": 21,
-            },
-        ]
-    )
+    # KOSO-CONE-SEA removed 2026-12-15 (mod audit section 38):
+    # KOSO sells no cone filter for 125-165 cc motorcycles; its universal pod is
+    # a 35 mm scooter pod for 12-21 mm carbs, and the row fit 58 bikes, most injected.
+    # Listed in seed_catalogs/phantom_parts.py.
 
     # ─── BODYWORK / WEIGHT-REDUCTION for Indian small-cc ───
     seg_parts.extend(
