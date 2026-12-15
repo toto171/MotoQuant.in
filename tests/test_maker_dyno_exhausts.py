@@ -42,6 +42,7 @@ from motoquant.database.seed_catalogs.maker_dyno import (
     sourced_params,
     sourced_specs,
 )
+from motoquant.database.seed_catalogs.phantom_parts import REMOVED_PARTS
 from motoquant.parts import is_compatible
 
 _REPO = Path(__file__).resolve().parent.parent
@@ -245,12 +246,13 @@ class TestThroughTheSimulator:
 
 class TestUnsourcedStayOut:
     def test_listed_unsourced_rows_exist_and_have_no_table(self, conn, evidence):
+        # rows removed as products no maker sells (section 27) are skipped
         singles = [
             u["part_number"]
             for u in evidence["unsourced"]
-            if "/" not in u["part_number"]
+            if "/" not in u["part_number"] and u["part_number"] not in REMOVED_PARTS
         ]
-        assert len(singles) >= 5
+        assert len(singles) >= 3
         for pn in singles:
             assert _row(conn, pn) is not None, f"{pn} is not in the catalog"
             assert pn not in MAKER_DYNO
