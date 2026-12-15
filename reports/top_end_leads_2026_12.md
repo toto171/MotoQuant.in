@@ -246,6 +246,181 @@ as recorded in [noise_floor_2026_12.md](noise_floor_2026_12.md). The only
 lever would be a statement from Sport Rider of how its HPCC runs were timed
 and how long the course was.
 
+## 7. Residuals with power and mass pinned (15 December, round 4)
+
+Measured on PR 224's tree (0.2203 s over 255 runs). The sibling lane's PRs
+215, 218, 221 and 223 added about 90 measured rows, so this is the first pass
+with enough tests that carry the test bike's own dyno power and scale weight
+to separate launch, shifting, drag and timing. The data: every test of weight
+0.7 or more that a scored bike is averaged over, 269 tests in all, each
+re-simulated under its stated conditions (bit-identical to the sweep). 138 of
+them pin power and mass: 83 Sport Rider at the 2,000 ft site (to 2010), 36
+Sport Rider at Fontana/Buttonwillow (2011+) and 19 Cycle World print rows.
+Nothing was changed; this section records why.
+
+**What is left at pinned power and mass.** ET error still follows trap error,
+-0.077 s per 1 % of trap (t = -10.6), the top-end part. By source, at the
+shipped launch constant:
+
+| Source | Tests | ET error | Trap error |
+|---|---|---|---|
+| Sport Rider 2,000 ft, measured power | 83 | +0.112 s | -0.99 % |
+| Sport Rider 2011+, measured power | 36 | -0.019 s | -0.02 % |
+| Cycle World print, measured power | 19 | -0.031 s | -0.45 % |
+| MotoStatz (Dragy) | 42 | +0.027 s | -0.25 % |
+| Motorcyclist | 17 | +0.025 s | +0.27 % |
+| inSella (logger, first motion, 400 m) | 16 | -0.003 s | none printed |
+
+Only Sport Rider's 2,000 ft era sits off centre.
+
+**Launch constant (0.80).** One step of +0.10 makes the sim 0.25 s quicker at
+Sport Rider's 2,000 ft site and 0.05 s quicker on the inSella bikes. The
+effect grows with power to weight: 0.03 s below 0.4 hp/kg, 0.32 s above 0.7.
+The value that fits best:
+
+- All 269 tests, with no source offsets: 0.83.
+- The same tests without the 2,000 ft rows: 0.80.
+- Within each source, with its offset removed:
+  - Sport Rider 2,000 ft: 0.90.
+  - Sport Rider 2011+: 0.75.
+  - Cycle World: 0.70.
+  - MotoStatz: 0.76.
+  - Motorcyclist: 0.70.
+  - All sources together: 0.78.
+
+The held-out test fits the constant on two thirds of the bikes and scores
+the other third, over 300 random splits:
+
+| Fit | Constant chosen | Held-out ET gain | Splits that gain | Held-out trap gain |
+|---|---|---|---|---|
+| All tests, no offsets | 0.83 | +0.006 s | 85 % | +0.03 km/h |
+| Without the 2,000 ft rows, no offsets | 0.80 | -0.003 s | 0 % | -0.00 km/h |
+| All tests, source offsets | 0.78 | -0.002 s | 41 % | -0.03 km/h |
+| Measured power and mass only, source offsets | 0.87 | -0.005 s | 20 % | +0.07 km/h |
+
+The one split fixed in advance (seed 20261215) agrees. With no offsets the
+constant goes to 0.82 and the held-out ET improves (0.2069 -> 0.1971 s).
+With source offsets it goes to 0.74 and the held-out ET gets worse
+(0.1977 -> 0.2060 s), as does the trap (3.85 -> 4.01 km/h).
+
+The only gain comes from absorbing the 2,000 ft offset. Without those rows,
+0.80 is already the best value. The 0.87-0.90 that the 2000s strip rows
+seemed to call for is that venue, not the launch.
+
+**Shift time.** Each 10 % of shift time is worth only 0.010-0.015 s. The two
+fits run to opposite ends of the 0.7-1.3x grid: 0.70x with no offsets and
+1.30x with them. Their held-out gains are +0.003 and +0.0015 s. Shift time
+is not identified, so it stays.
+
+**Drivetrain, wheelbase, tyre.** Each was tested alone, on the pinned tests,
+with the trap term and source offsets:
+
+| Term | Effect | t | Note |
+|---|---|---|---|
+| Shaft drive | -0.24 s | -2.0 | three bikes |
+| Belt | -0.11 s | -0.9 | |
+| Wheelbase | -1.13 s per m | -2.4 | +0.06 s (t +0.2) on the 100 tests without measured power |
+| Rear tyre width | -0.28 s per 100 mm | -1.7 | |
+| Triple | +0.12 s | +3.8 | the Daytona 675 alone |
+| Gear count | | -1.9 | |
+| Shift time | | -0.8 | |
+
+Thirteen terms were tried, so one or two near |t| = 2 is chance. A
+measured-power test is also no slower for a bike whose dyno peak sits above
+or below the catalog's peak rpm: 119 Sport Rider tests, ET t = -0.35, trap
+t = +0.86. The pattern under the 190-section and long-wheelbase splits is
+litre bikes slightly quick against 600s slightly slow. That is the hp/kg
+term the brief rules out, and the launch constant does not fix it out of
+sample.
+
+**Daytona 675 (2013), +0.47 s.** Its Sport Rider 7/13 run (10.32 s @
+136.0 mph, 115.4 hp at the wheel, 418 lb) beats Sport Rider's own 675R test a
+month later (8/13: 10.54 s @ 132.1 mph, 113.0 hp, 420 lb) by 0.22 s and
+3.9 mph. The 675R has the same engine and nearly the same power and weight.
+
+- Under the 675R test's conditions, the sim is +0.29 s with the trap 1.8 %
+  low.
+- Its gearing is the owner's handbook's.
+- Its CdA (0.292 m^2) sits with the other 600 supersports (0.27-0.29).
+- Its curve is synthetic. It peaks at 12,600 rpm and falls 37 % by the
+  derived 14,249 rpm limit. Sport Rider's dyno found the peak at 13,200.
+
+The peak-rpm check above says a dyno's peak rpm does not predict the error
+in general, so the curve stays until a published dyno curve for this bike is
+found. The older 675 triple (Street Triple 2007-12) scores +0.015 s.
+
+**195 hp+ class, -0.083 s.** Split by test session:
+
+| Session | Tests | ET error |
+|---|---|---|
+| Cycle World 2017-22 print | 5 | -0.445 s |
+| Sport Rider 2015-16 | 4 | -0.226 s |
+| Unverified Cycle World rows | 6 | -0.100 s |
+| Everything else | 16 | +0.120 s |
+
+"Everything else" is slow mostly on the hyperbikes: the H2 with no boost
+model, the ZX-14R and the Hayabusa.
+
+The same sessions read slow for small bikes too:
+
+- Sport Rider 2015-16: YZF-R3 -0.35 s, GSX-S750 -0.28 s.
+- Cycle World 2020-22: Nightster -0.44 s, Katana -0.31 s.
+
+At matched trap, Sport Rider's 2011-14 tests sit at +0.058 s (26 tests),
+and its 2015-16 tests at -0.225 s (10). Cycle World's measured-power rows
+sit at +0.068 s before 2015 (7) and at -0.144 s from 2015 (12).
+
+So the class's lean is two test sessions, the Cycle World 2019-22 and Sport
+Rider 2011+ offsets that the brief rules out tuning for. It is not
+superbike physics. Rider aids do not explain it, since the R3 and Nightster
+have none.
+
+**Drag area from Sport Rider's top speeds.** Sport Rider printed top speeds
+only up to 2010, so all of them are 2,000 ft era. 47 tests of 37 bikes carry
+one, each simulated at the test bike's power, weight and venue:
+
+| What limits the top speed | Tests |
+|---|---|
+| Sim drag-limited in top gear, below 285 km/h | 22 |
+| 285 km/h or more (the 299 km/h limiter zone) | 17 |
+| Above the sim's top-gear limit (gearing) | 3 |
+| Sim's terminal below top gear | 3 |
+| Printed as limited | 2 |
+
+Ten tests of eight bikes disagree by more than 10 km/h: CBR600RR (two),
+YZF-R6 5SL, YZF-R6 13S (two), GSX-R600 2008-10, CBR900RR 1998, CBR954RR,
+Daytona 955i and Street Triple 675. In all ten the sim is the faster one.
+
+The drag area each test's top speed implies can be set against the one its
+own trap implies. Over 25 drag-limited tests the top speed asks for 17.5 %
+more than the catalog (median) and the trap asks for 7 % less. The two
+correlate at only 0.46. Sport Rider's top speeds therefore run low against
+its own traps, as its "gearing limited" notes suggest.
+
+Giving each of the eight bikes the drag area its top speed asks for (x1.18
+to x1.51) makes their quarter miles worse: ET on 24 of 29 tests, trap on 22
+of 29.
+
+Only the Daytona 955i comes close, with both of its tests, Sport Rider's and
+Motorcyclist's, trapping 4.6-4.9 km/h high. Its top speed asks for x1.13
+after the Sport Rider offset. That would halve both trap errors, but it
+would leave ET where it is (0.028 -> 0.021 s weighted), on an offset fitted
+from the same rows. That is not held-out support, so it stays.
+
+**Verdict.** None of the three questions yields a change with held-out
+support:
+
+- The launch constant, 0.80, is right on every source except Sport Rider's
+  2,000 ft era.
+- Shift time is not identified.
+- Drivetrain, wheelbase and tyre carry no signal beyond chance.
+- The Daytona 675 and the 195 hp+ lean are test sessions.
+- Sport Rider's top speeds do not pin drag area.
+
+Nothing is tuned. A lever needs data the lane does not have: a published
+dyno curve for the 2013 Daytona 675, a second top speed for the Daytona
+955i, or Sport Rider's account of its 2,000 ft runs.
+
 ## Leads, in order
 
 1. ~~Settle the eleven "Cycle World YYYY" rows that are not in print~~: done in
@@ -259,3 +434,6 @@ and how long the course was.
    speeds are out of the sim's reach.
 7. A second measured top speed, or a drag figure, for the CBR900RR, Daytona
    955i, 1125R, Tracer 9 GT and VMAX 1700 before changing their drag areas.
+   It must not be a Sport Rider 2000s top speed: those read low against the
+   same tests' traps (section 7).
+8. A published dyno curve for the 2013-17 Daytona 675 (section 7).
