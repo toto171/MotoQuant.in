@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Docs — the two quick magazine sessions checked; VMAX 1700 drag area labelled unverified (2026-12-15)
+- `reports/quick_classes_split_2026_12.md` section 6 checks the two sets of
+  magazine tests that make litre sport bikes look quick: Cycle World
+  2017-22 and Sport Rider 2015-16. Both run under the conditions their
+  sources state, and no correction is applied twice or missed. The gap to
+  the magazine opens before 60 mph (Cycle World's 2018 H2 SX splits). Each
+  magazine has its own slower sessions at the same trap speed: Sport
+  Rider's 2015 Ninja 300 ran 0.7 to 0.9 s slower than its 2013 tests of
+  the same bike, and Cycle World's 2019-22 superbikes ran 0.5 to 0.6 s
+  slower than its 2015 YZF-R1. No document says how those sessions were
+  run, so nothing is applied. They are reported per source.
+- The VMAX 1700's drag figure cited "Yamaha press kit + MCN tunnel", and
+  neither could be traced. The catalog now labels it unverified and keeps
+  the value. No simulated time moves.
+
 ### Fixed — six Cycle World tests use the test bike's printed dyno power (2026-12-15)
 - These six rows' panels print a dyno figure, but their weight cannot be
   used: a dry weight with no fuel capacity, or an unlabelled line. The rows
