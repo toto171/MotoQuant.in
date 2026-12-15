@@ -28,6 +28,19 @@ wheel-dyno power change re-pins them again.
   and the Nightster (±0.015 → ±0.012 s). Write-up
   `reports/insella_tests_batch2_2026_12.md`.
 
+### Fixed — Drop-in air filters carry the measured gain of a filter (2026-12-15)
+- The 19 replacement air filter elements (the ones that go in the stock
+  airbox) carried a fixed +0.5 to +3.8 hp, up to +16 % on a small single.
+  Each now carries +1.5 %, the median over six bikes of published
+  back-to-back dyno tests that change only the filter element (range -0.4 to
+  +4.7 %), as a whole-curve factor. Each test was read twice
+  (`scripts/mod_evidence_2026_12.json`, "drop_in_filters", with the tests
+  left out and why; `scripts/patch_2026_12_15_drop_in_filters.py`, also
+  applied by the seed). Pods, cones, full intakes and reed valves keep their
+  unsourced values. A drop-in now takes at most 0.14 s off a quarter mile
+  (1.30 s before). Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 6.
+
 ### Fixed — Engine-map devices carry the measured gain of a map (2026-12-15)
 - The 46 parts that hold the engine-map slot (ECU flashes, replacement ECUs,
   piggyback fuel controllers) carried hand-picked power figures, mostly a
