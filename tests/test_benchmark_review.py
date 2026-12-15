@@ -290,7 +290,9 @@ def test_worklist_report_lists_held_and_advisory_rows(tmp_path, shipped):
 
 # ── unverified citations and repeated figures (2026-12-15) ─────────────────
 
-_UNVERIFIED = "; unverified: not in Cycle World's print archive and no readable web copy"
+_UNVERIFIED = (
+    "; unverified: not in Cycle World's print archive and no readable web copy"
+)
 
 
 def test_an_unverified_citation_weighs_below_a_measured_row():

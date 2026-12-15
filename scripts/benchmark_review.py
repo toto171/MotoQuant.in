@@ -202,9 +202,7 @@ def duplicate_rows(rows=None) -> dict:
         from scripts.validation_sweep import BENCHMARKS, SECOND_TESTS
 
         rows = list(BENCHMARKS) + list(SECOND_TESTS)
-    live = [
-        r for r in rows if source_quality(r[5])[1] not in DUPLICATE_EXEMPT_LABELS
-    ]
+    live = [r for r in rows if source_quality(r[5])[1] not in DUPLICATE_EXEMPT_LABELS]
     out: dict = {}
     for i, a in enumerate(live):
         for b in live[i + 1 :]:
