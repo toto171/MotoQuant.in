@@ -3,12 +3,12 @@ import { OG_IMAGE } from '../../StructuredData';
 
 export const metadata = {
   title: 'Validation data',
-  description: '315 published tests (288 matched). Weighted bias -0.0199s, weighted mean absolute error 0.23s, top-10 mean error ±0.011s, and where small bikes still miss.',
+  description: '315 published tests (286 matched). Weighted bias -0.0204s, weighted mean absolute error 0.23s, top-10 mean error ±0.011s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '315 published tests (288 matched). Weighted bias -0.0199s, weighted mean absolute error 0.23s, top-10 mean error ±0.011s, and where small bikes still miss.',
+      '315 published tests (286 matched). Weighted bias -0.0204s, weighted mean absolute error 0.23s, top-10 mean error ±0.011s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -100,7 +100,7 @@ export default function ValidationPage() {
           {[
             { num: '0.23s', label: 'Weighted |Δ|' },
             { num: '0.178s', label: 'Median |Δ|' },
-            { num: '-0.0199s', label: 'Weighted bias (sim − real)' },
+            { num: '-0.0204s', label: 'Weighted bias (sim − real)' },
             { num: '±0.011s', label: 'Top-10 mean error' },
           ].map((s, i) => (
             <div key={i} className="card p-4 border-brand-orange/20 text-center">

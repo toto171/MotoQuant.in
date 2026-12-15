@@ -679,6 +679,7 @@ about 0.1 s slow, closer than the class average: sport twins go from
 derived Tiger 900 GT Pro row (11.60 s at 202 km/h, weight 0.1) now sits
 at +3.6 spreads on trap speed for its time, past the 3.5 cut, so it is held
 (`scripts/benchmark_holds.json`): adventure 0.2505 -> 0.2522 s over 15.
-All matches 0.2276 -> 0.2282 s over 286 (was 288; bias -0.0192 ->
--0.0197). The Scram 450 had no test. The reference times are
+All matches 0.2283 -> 0.2289 s over 286 (was 288; bias -0.0199 ->
+-0.0204), measured on top of the Supra GTR 150 and Sonic 150R gearing
+(PR 265). The Scram 450 had no test. The reference times are
 bit-identical.

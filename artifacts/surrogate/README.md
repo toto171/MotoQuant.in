@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.48, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_48.npz` | v2.48 training dataset (9,084 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.49, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_49.npz` | v2.49 training dataset (9,058 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,21 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.49 (December 15, 2026)
+
+Regen trigger: the Yamaha MT-07 SP and Royal Enfield Scram 450, catalog
+entries with no real bike behind them, are removed
+(reports/platform_errors_2026_12.md section 12). No other bike moves; the
+pinned references do not move. Same recipe as v2.48: 537 bikes → 9,058
+tasks, 9,058 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.48 | v2.49 |
+|---|---|---|
+| Holdout MAE | 50.6 ms (n=1,355) | 52.9 ms (n=1,351) |
+| Holdout RMSE | 78.8 ms | 83.7 ms |
+| Holdout R² | 0.9994 | 0.9992 |
+| Trap MAE | 0.78 km/h | 0.87 km/h |
 
 ## v2.48 (December 15, 2026)
 

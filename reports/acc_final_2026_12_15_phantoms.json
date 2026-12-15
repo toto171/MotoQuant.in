@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T17:20:25Z",
+ "generated_at": "2026-12-15T17:43:00Z",
  "references": {
   "K5": 10.0941,
   "R1": 10.138,
@@ -26,9 +26,9 @@
   "commuter-sub150": {
    "n": 8,
    "w_sum": 7.3,
-   "w_mean_abs": 0.258,
-   "w_bias": -0.2509,
-   "raw_mean_abs": 0.2774
+   "w_mean_abs": 0.281,
+   "w_bias": -0.2744,
+   "raw_mean_abs": 0.2983
   },
   "cruiser-1300+": {
    "n": 4,
@@ -47,7 +47,7 @@
   "entry-150-200": {
    "n": 11,
    "w_sum": 8.3,
-   "w_mean_abs": 0.3696,
+   "w_mean_abs": 0.3697,
    "w_bias": 0.1056,
    "raw_mean_abs": 0.5391
   },
@@ -125,9 +125,9 @@
  "overall": {
   "n": 286,
   "w_sum": 240.8,
-  "w_mean_abs": 0.2282,
-  "w_bias": -0.0197,
-  "raw_mean_abs": 0.2478
+  "w_mean_abs": 0.2289,
+  "w_bias": -0.0204,
+  "raw_mean_abs": 0.2484
  },
  "trap_clusters": {
   "adventure": {
@@ -144,9 +144,9 @@
   },
   "commuter-sub150": {
    "n": 4,
-   "w_mean_abs_kmh": 5.03,
-   "w_bias_kmh": 5.03,
-   "raw_mean_abs_kmh": 5.59
+   "w_mean_abs_kmh": 4.94,
+   "w_bias_kmh": 4.94,
+   "raw_mean_abs_kmh": 5.51
   },
   "cruiser-1300+": {
    "n": 2,
@@ -230,8 +230,8 @@
  "trap_overall": {
   "n": 220,
   "w_mean_abs_kmh": 3.8,
-  "w_bias_kmh": -0.15,
-  "raw_mean_abs_kmh": 4.06
+  "w_bias_kmh": -0.16,
+  "raw_mean_abs_kmh": 4.05
  },
  "by_rules": {
   "epoch": {
@@ -258,9 +258,9 @@
     "commuter-sub150": {
      "n": 8,
      "w_sum": 7.3,
-     "w_mean_abs": 0.258,
-     "w_bias": -0.2509,
-     "raw_mean_abs": 0.2774
+     "w_mean_abs": 0.281,
+     "w_bias": -0.2744,
+     "raw_mean_abs": 0.2983
     },
     "cruiser-1300+": {
      "n": 4,
@@ -279,7 +279,7 @@
     "entry-150-200": {
      "n": 11,
      "w_sum": 8.3,
-     "w_mean_abs": 0.3696,
+     "w_mean_abs": 0.3697,
      "w_bias": 0.1056,
      "raw_mean_abs": 0.5391
     },
@@ -357,9 +357,9 @@
    "overall": {
     "n": 286,
     "w_sum": 240.8,
-    "w_mean_abs": 0.2282,
-    "w_bias": -0.0197,
-    "raw_mean_abs": 0.2478
+    "w_mean_abs": 0.2289,
+    "w_bias": -0.0204,
+    "raw_mean_abs": 0.2484
    },
    "trap_clusters": {
     "adventure": {
@@ -376,9 +376,9 @@
     },
     "commuter-sub150": {
      "n": 4,
-     "w_mean_abs_kmh": 5.03,
-     "w_bias_kmh": 5.03,
-     "raw_mean_abs_kmh": 5.59
+     "w_mean_abs_kmh": 4.94,
+     "w_bias_kmh": 4.94,
+     "raw_mean_abs_kmh": 5.51
     },
     "cruiser-1300+": {
      "n": 2,
@@ -462,8 +462,8 @@
    "trap_overall": {
     "n": 220,
     "w_mean_abs_kmh": 3.8,
-    "w_bias_kmh": -0.15,
-    "raw_mean_abs_kmh": 4.06
+    "w_bias_kmh": -0.16,
+    "raw_mean_abs_kmh": 4.05
    }
   },
   "legacy": {
@@ -490,9 +490,9 @@
     "commuter-sub150": {
      "n": 9,
      "w_sum": 8.3,
-     "w_mean_abs": 0.4475,
-     "w_bias": -0.3632,
-     "raw_mean_abs": 0.45
+     "w_mean_abs": 0.456,
+     "w_bias": -0.3842,
+     "raw_mean_abs": 0.4578
     },
     "cruiser-1300+": {
      "n": 6,
@@ -511,7 +511,7 @@
     "entry-150-200": {
      "n": 14,
      "w_sum": 9.5,
-     "w_mean_abs": 0.5277,
+     "w_mean_abs": 0.5278,
      "w_bias": -0.0756,
      "raw_mean_abs": 1.0265
     },
@@ -589,9 +589,9 @@
    "overall": {
     "n": 323,
     "w_sum": 254.7,
-    "w_mean_abs": 0.2766,
-    "w_bias": -0.0336,
-    "raw_mean_abs": 0.3605
+    "w_mean_abs": 0.2769,
+    "w_bias": -0.0343,
+    "raw_mean_abs": 0.3607
    },
    "trap_clusters": {
     "adventure": {
@@ -608,9 +608,9 @@
     },
     "commuter-sub150": {
      "n": 4,
-     "w_mean_abs_kmh": 4.45,
-     "w_bias_kmh": 4.45,
-     "raw_mean_abs_kmh": 5.19
+     "w_mean_abs_kmh": 4.44,
+     "w_bias_kmh": 4.44,
+     "raw_mean_abs_kmh": 5.18
     },
     "cruiser-1300+": {
      "n": 4,
@@ -723,9 +723,9 @@
    "commuter-sub150": {
     "n": 8,
     "w_sum": 7.3,
-    "w_mean_abs": 0.6392,
-    "w_bias": -0.6392,
-    "raw_mean_abs": 0.6252
+    "w_mean_abs": 0.6573,
+    "w_bias": -0.6573,
+    "raw_mean_abs": 0.6417
    },
    "cruiser-1300+": {
     "n": 4,
@@ -744,7 +744,7 @@
    "entry-150-200": {
     "n": 11,
     "w_sum": 8.3,
-    "w_mean_abs": 0.3923,
+    "w_mean_abs": 0.3924,
     "w_bias": -0.0403,
     "raw_mean_abs": 0.5562
    },
@@ -822,9 +822,9 @@
   "overall": {
    "n": 286,
    "w_sum": 236.3,
-   "w_mean_abs": 0.2974,
-   "w_bias": -0.1053,
-   "raw_mean_abs": 0.3062
+   "w_mean_abs": 0.2979,
+   "w_bias": -0.1059,
+   "raw_mean_abs": 0.3067
   },
   "trap_clusters": {
    "adventure": {
@@ -841,9 +841,9 @@
    },
    "commuter-sub150": {
     "n": 4,
-    "w_mean_abs_kmh": 4.45,
-    "w_bias_kmh": 4.45,
-    "raw_mean_abs_kmh": 5.19
+    "w_mean_abs_kmh": 4.44,
+    "w_bias_kmh": 4.44,
+    "raw_mean_abs_kmh": 5.18
    },
    "cruiser-1300+": {
     "n": 2,
@@ -955,9 +955,9 @@
    "commuter-sub150": {
     "n": 8,
     "w_sum": 7.3,
-    "w_mean_abs": 0.395,
-    "w_bias": -0.2991,
-    "raw_mean_abs": 0.4024
+    "w_mean_abs": 0.4045,
+    "w_bias": -0.3229,
+    "raw_mean_abs": 0.4111
    },
    "cruiser-1300+": {
     "n": 4,
@@ -976,8 +976,8 @@
    "entry-150-200": {
     "n": 11,
     "w_sum": 8.3,
-    "w_mean_abs": 0.3498,
-    "w_bias": 0.1677,
+    "w_mean_abs": 0.3499,
+    "w_bias": 0.1676,
     "raw_mean_abs": 0.5242
    },
    "entry-200-300": {
@@ -1054,9 +1054,9 @@
   "overall": {
    "n": 286,
    "w_sum": 236.3,
-   "w_mean_abs": 0.2528,
-   "w_bias": -0.0174,
-   "raw_mean_abs": 0.2693
+   "w_mean_abs": 0.2531,
+   "w_bias": -0.0182,
+   "raw_mean_abs": 0.2696
   },
   "trap_clusters": {
    "adventure": {
@@ -1073,9 +1073,9 @@
    },
    "commuter-sub150": {
     "n": 4,
-    "w_mean_abs_kmh": 4.45,
-    "w_bias_kmh": 4.45,
-    "raw_mean_abs_kmh": 5.19
+    "w_mean_abs_kmh": 4.44,
+    "w_bias_kmh": 4.44,
+    "raw_mean_abs_kmh": 5.18
    },
    "cruiser-1300+": {
     "n": 2,
@@ -1168,22 +1168,22 @@
    "stated": {
     "n": 178,
     "w_sum": 172.4,
-    "w_mean_abs": 0.2004,
-    "w_bias": 0.04,
-    "raw_mean_abs": 0.2026,
+    "w_mean_abs": 0.2008,
+    "w_bias": 0.0397,
+    "raw_mean_abs": 0.2029,
     "trap": {
      "n": 173,
      "w_mean_abs_kmh": 3.84,
-     "w_bias_kmh": -0.94,
+     "w_bias_kmh": -0.95,
      "raw_mean_abs_kmh": 3.87
     }
    },
    "test_day": {
     "n": 178,
     "w_sum": 172.4,
-    "w_mean_abs": 0.2139,
-    "w_bias": -0.034,
-    "raw_mean_abs": 0.2162,
+    "w_mean_abs": 0.2136,
+    "w_bias": -0.0343,
+    "raw_mean_abs": 0.216,
     "trap": {
      "n": 173,
      "w_mean_abs_kmh": 4.48,
@@ -1194,9 +1194,9 @@
    "generic": {
     "n": 178,
     "w_sum": 172.4,
-    "w_mean_abs": 0.2413,
-    "w_bias": 0.0393,
-    "raw_mean_abs": 0.2434,
+    "w_mean_abs": 0.241,
+    "w_bias": 0.0389,
+    "raw_mean_abs": 0.2431,
     "trap": {
      "n": 173,
      "w_mean_abs_kmh": 4.83,
@@ -1332,40 +1332,40 @@
    "stated": {
     "n": 35,
     "w_sum": 30.5,
-    "w_mean_abs": 0.2524,
-    "w_bias": -0.0621,
-    "raw_mean_abs": 0.2564,
+    "w_mean_abs": 0.2544,
+    "w_bias": -0.0641,
+    "raw_mean_abs": 0.2581,
     "trap": {
      "n": 30,
-     "w_mean_abs_kmh": 4.2,
-     "w_bias_kmh": 0.94,
-     "raw_mean_abs_kmh": 4.21
+     "w_mean_abs_kmh": 4.19,
+     "w_bias_kmh": 0.93,
+     "raw_mean_abs_kmh": 4.2
     }
    },
    "test_day": {
     "n": 35,
     "w_sum": 30.5,
-    "w_mean_abs": 0.3217,
-    "w_bias": -0.1854,
-    "raw_mean_abs": 0.3206,
+    "w_mean_abs": 0.3204,
+    "w_bias": -0.1875,
+    "raw_mean_abs": 0.3195,
     "trap": {
      "n": 30,
-     "w_mean_abs_kmh": 5.39,
-     "w_bias_kmh": 3.56,
+     "w_mean_abs_kmh": 5.38,
+     "w_bias_kmh": 3.55,
      "raw_mean_abs_kmh": 5.56
     }
    },
    "generic": {
     "n": 35,
     "w_sum": 30.5,
-    "w_mean_abs": 0.3047,
-    "w_bias": -0.1347,
-    "raw_mean_abs": 0.3084,
+    "w_mean_abs": 0.3034,
+    "w_bias": -0.1369,
+    "raw_mean_abs": 0.3073,
     "trap": {
      "n": 30,
      "w_mean_abs_kmh": 5.07,
      "w_bias_kmh": 3.67,
-     "raw_mean_abs_kmh": 5.27
+     "raw_mean_abs_kmh": 5.26
     }
    }
   },

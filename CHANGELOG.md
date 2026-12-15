@@ -21,10 +21,11 @@ wheel-dyno power change re-pins them again.
   (`reports/platform_errors_2026_12.md` section 12).
 - The site's bike count goes from 539 to 537. With one reference row
   fewer, the benchmark reviewer now holds the derived Tiger 900 GT Pro row
-  (11.60 s at 202 km/h, +3.6 spreads against a 3.5 cut). All matches 0.2276 s -> 0.2282 s over 286
-  (was 288): the copied MT-07 row simulated closer than the sport-twin
-  average (0.1806 -> 0.1823 s over 50), adventure 0.2505 -> 0.2522 s over
-  15. Reference times unchanged. Surrogate v2.48.
+  (11.60 s at 202 km/h, +3.6 spreads against a 3.5 cut). All matches
+  0.2283 s -> 0.2289 s over 286 (was 288): the copied MT-07 row simulated
+  closer than the sport-twin average (0.1806 -> 0.1823 s over 50),
+  adventure 0.2505 -> 0.2522 s over 15. Reference times unchanged.
+  Surrogate v2.49.
 
 ### Fixed — the Supra GTR 150 and Sonic 150R on Astra Honda's parts catalogues (2026-12-15)
 - Honda Supra GTR 150 (Indonesia): gears, primary (75/23), 15/44 sprockets,

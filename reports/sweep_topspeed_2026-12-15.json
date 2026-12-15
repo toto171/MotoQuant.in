@@ -2,10 +2,10 @@
   "summary": {
     "date": "2026-12-15",
     "engine": "NativeEngine",
-    "n_bikes_simmed": 536,
+    "n_bikes_simmed": 534,
     "n_fails": 0,
-    "plateau_count": 536,
-    "wall_time_s": 6.6,
+    "plateau_count": 534,
+    "wall_time_s": 6.1,
     "benchmarks_matched": 83,
     "mean_abs_delta_kmh": 10.3,
     "median_abs_delta_kmh": 9.2,
@@ -6512,22 +6512,6 @@
       "reached_plateau": true
     },
     {
-      "manufacturer": "Yamaha",
-      "model": "MT-07 SP",
-      "year": 2021,
-      "disp_cc": 689,
-      "power_hp": 73.4,
-      "mass_kg": 175.0,
-      "stroke_type": 4,
-      "v_max_kmh": 208.0,
-      "time_to_term_s": 35.61,
-      "dist_to_term_m": 1672.0,
-      "gear_at_term": 6,
-      "rpm_at_term": 10480.0,
-      "power_at_term_kw": 47.0,
-      "reached_plateau": true
-    },
-    {
       "manufacturer": "Suzuki",
       "model": "GSX-S125",
       "year": 2017,
@@ -7341,22 +7325,6 @@
       "gear_at_term": 6,
       "rpm_at_term": 9499.0,
       "power_at_term_kw": 43.3,
-      "reached_plateau": true
-    },
-    {
-      "manufacturer": "Royal Enfield",
-      "model": "Scram 450",
-      "year": 2024,
-      "disp_cc": 452.0,
-      "power_hp": 40.0,
-      "mass_kg": 178.0,
-      "stroke_type": 4,
-      "v_max_kmh": 159.4,
-      "time_to_term_s": 35.82,
-      "dist_to_term_m": 1282.0,
-      "gear_at_term": 6,
-      "rpm_at_term": 7589.0,
-      "power_at_term_kw": 26.0,
       "reached_plateau": true
     },
     {
