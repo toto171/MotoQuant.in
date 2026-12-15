@@ -3964,6 +3964,170 @@ BENCHMARKS.extend(
             0.0,
             "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
         ),
+        # Second batch (2026-12-15): cruisers, mid twins, singles, touring bikes
+        # and the ZX-4RR, each read twice (scripts/insella_tests.json, which
+        # lists the pages left out: reprints, blank tables, variants, and the
+        # Bear 650 page that prints the 2019 Interceptor's table).
+        # inSella, "Royal Enfield Super Meteor 650 2023": "0-400 m" 15,0 s
+        # The bound row was DERIVED (0-100 km/h x 1.6).
+        # URL: https://www.insella.it/prova/royal-enfield-super-meteor-650-2023
+        (
+            "Royal Enfield",
+            "Super Meteor 650",
+            2023,
+            15.00,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+        ),
+        # inSella, "Royal Enfield Interceptor 2019": "0-400 m" 14,7 s
+        # The bound row was DERIVED (0-100 km/h x 1.6).
+        # URL: https://www.insella.it/prova/royal-enfield-interceptor-2019
+        (
+            "Royal Enfield",
+            "Interceptor 650",
+            2019,
+            14.70,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+        ),
+        # inSella, "Indian Motorcycle Challenger Dark Limited 2021": "0-400 m" 12,5 s
+        # Dark Limited is a trim of the Challenger.
+        # URL: https://www.insella.it/prova/indian-challenger-limited-2021
+        (
+            "Indian",
+            "Challenger",
+            2021,
+            12.50,
+            0.0,
+            "inSella instrumented 0-400 m test of the Challenger Dark Limited, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+        ),
+        # inSella, "Royal Enfield Scram 411 2022": "0-400 m" 17,7 s
+        # URL: https://www.insella.it/prova/royal-enfield-scram-411-2022
+        (
+            "Royal Enfield",
+            "Scram 411",
+            2022,
+            17.70,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+        ),
+        # inSella, "Honda CMX 500 Rebel 2017": "0-400 m" 15,2 s
+        # URL: https://www.insella.it/prova/honda-cmx-500-rebel-2017
+        (
+            "Honda",
+            "CMX500 Rebel",
+            2017,
+            15.20,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2017 bike)",
+        ),
+        # inSella, "Honda CL500 2023": "0-400 m" 14,3 s
+        # URL: https://www.insella.it/prova/honda-cl500-2023
+        (
+            "Honda",
+            "CL500",
+            2023,
+            14.30,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+        ),
+        # inSella, "Ducati Diavel 1260 S 2020": "0-400 m" 10,6 s
+        # URL: https://www.insella.it/prova/ducati-diavel-1260-s-2020
+        (
+            "Ducati",
+            "Diavel 1260 S",
+            2020,
+            10.60,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+        ),
+        # inSella, "Benelli Leoncino 2018": "0-400 m" 15,05 s
+        # URL: https://www.insella.it/prova/benelli-leoncino-2018
+        (
+            "Benelli",
+            "Leoncino 500",
+            2018,
+            15.05,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+        ),
+        # inSella, "Benelli 502 C 2020": "0-400 m" 15,2 s
+        # URL: https://www.insella.it/prova/benelli-502c-2020
+        (
+            "Benelli",
+            "502C",
+            2020,
+            15.20,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+        ),
+        # inSella's Benelli TRK 502 2017 test is not used: its printed 0-400 m
+        # (14,4 s) does not fit its own 0-100 km/h and 0-1000 m (see
+        # scripts/insella_tests.json and test_insella_tests.py).
+        # inSella, "Honda X-ADV DCT 2025": "0-400 m" 14,0 s
+        # URL: https://www.insella.it/prova/honda-x-adv-dct-2025
+        (
+            "Honda",
+            "X-ADV 750",
+            2025,
+            14.00,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+        ),
+        # inSella, "Honda GB350S 2025": "0-400 m" 17,9 s
+        # The GB350S is the CB350RS under its Japanese and European name.
+        # URL: https://www.insella.it/prova/honda-gb350s-2025
+        (
+            "Honda",
+            "CB350RS",
+            2025,
+            17.90,
+            0.0,
+            "inSella instrumented 0-400 m test of the GB350S, Leane-Suchy GPS (Italy, 2025 bike)",
+        ),
+        # inSella, "BMW Serie F GS F 850 GS Rallye 2020": "0-400 m" 12,6 s
+        # Rallye is a trim of the F 850 GS.
+        # URL: https://www.insella.it/prova/bmw-serie-f-gs-f-850-gs-rallye-2020
+        (
+            "BMW",
+            "F850GS",
+            2020,
+            12.60,
+            0.0,
+            "inSella instrumented 0-400 m test of the F 850 GS Rallye, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+        ),
+        # inSella, "BMW R 1250 RT 2022": "0-400 m" 11,4 s
+        # URL: https://www.insella.it/prova/bmw-r-1250-rt-2022
+        (
+            "BMW",
+            "R 1250 RT",
+            2022,
+            11.40,
+            0.0,
+            "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+        ),
+        # inSella, "CFMoto 450MT 2024": "0-400 m" 14,1 s
+        # URL: https://www.insella.it/prova/cfmoto-450mt-2024
+        (
+            "CFMoto",
+            "450MT",
+            2024,
+            14.10,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)",
+        ),
+        # inSella, "Kawasaki Ninja ZX-4RR (article 'quanto è veloce')": "0-400 m" 12,7 s
+        # An article of inSella test-centre figures (no prova page found); no
+        # model year or logger named, so the row year is the 2026 publication.
+        # URL: https://www.insella.it/da-sapere/vivere-moto/kawasaki-ninja-zx-4rr-quanto-veloce-monella-giapponese-76399
+        (
+            "Kawasaki",
+            "Ninja ZX-4RR",
+            2026,
+            12.70,
+            0.0,
+            "inSella instrumented 0-400 m test, logger not named (Italy, 2026 article)",
+        ),
     ]
 )
 
@@ -4297,6 +4461,79 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         12.20,
         0.0,
         "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+        "insella",
+    ),
+    # inSella second batch (2026-12-15), read twice like the first.
+    # inSella, "Harley-Davidson Nightster 2023": "0-400 m" 11,9 s
+    # Second test next to Cycle World's 2022 figure.
+    # URL: https://www.insella.it/prova/harley-davidson-nightster-2023
+    (
+        "Harley-Davidson",
+        "Nightster",
+        2023,
+        11.90,
+        0.0,
+        "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+        "insella",
+    ),
+    # inSella, "Kawasaki Vulcan S 2023": "0-400 m" 13,7 s
+    # Second test next to MotoStatz's GPS test.
+    # URL: https://www.insella.it/prova/kawasaki-vulcan-s-2023
+    (
+        "Kawasaki",
+        "Vulcan S",
+        2023,
+        13.70,
+        0.0,
+        "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+        "insella",
+    ),
+    # inSella, "Triumph Rocket 3R (no model-year line)": "0-400 m" 11,1 s
+    # No model-year line; published December 2020 on the 2020 bike.
+    # URL: https://www.insella.it/prova/triumph-rocket-iii
+    (
+        "Triumph",
+        "Rocket 3 R",
+        2020,
+        11.10,
+        0.0,
+        "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+        "insella",
+    ),
+    # inSella, "Yamaha SR 400 2016": "0-400 m" 18,6 s
+    # The bound row is an aggregator figure (weight 0.5).
+    # URL: https://www.insella.it/prova/yamaha-sr-400-2016
+    (
+        "Yamaha",
+        "SR400",
+        2016,
+        18.60,
+        0.0,
+        "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2016 bike)",
+        "insella",
+    ),
+    # inSella, "Indian Motorcycle FTR 1200 S 2019": "0-400 m" 11,5 s
+    # Second test next to MotoStatz's Dragy test.
+    # URL: https://www.insella.it/prova/indian-ftr-1200-s-2019
+    (
+        "Indian",
+        "FTR 1200 S",
+        2019,
+        11.50,
+        0.0,
+        "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+        "insella",
+    ),
+    # inSella, "Suzuki V-Strom 1050 SE 2023": "0-400 m" 12,1 s
+    # The bound row is FastestLaps' (aggregator weight); SE is the road trim.
+    # URL: https://www.insella.it/prova/suzuki-v-strom-1050-se-2023
+    (
+        "Suzuki",
+        "V-Strom 1050",
+        2023,
+        12.10,
+        0.0,
+        "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
         "insella",
     ),
     # Sport Rider tests of bikes already scored against another test
