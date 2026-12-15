@@ -624,10 +624,12 @@ def seed_drag_essentials(db) -> int:
                     "msrp_usd": 680,
                     "price_estimated": True,
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 25,
-                    "chassis.dry_mass_kg": 4.0,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 25.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 4.0},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -660,10 +662,12 @@ def seed_drag_essentials(db) -> int:
                     "msrp_usd": 600,
                     "price_estimated": True,
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 30,
-                    "chassis.dry_mass_kg": 4.2,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 30.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 4.2},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -700,10 +704,12 @@ def seed_drag_essentials(db) -> int:
                     "msrp_usd": 549,
                     "price_estimated": True,
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 40,
-                    "chassis.dry_mass_kg": 4.5,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 40.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 4.5},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -737,10 +743,12 @@ def seed_drag_essentials(db) -> int:
                     "msrp_usd": 650,
                     "price_estimated": True,
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 50,
-                    "chassis.dry_mass_kg": 6.5,
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 50.0,
+                    "forced_induction.n2o_stages": 1,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 6.5},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
