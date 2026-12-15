@@ -1,5 +1,5 @@
 {
- "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited. 'fitment' (added the same day): the model years each maker code fits, for the six rows whose family fitment rule reached other generations; two dealer pages per code, each read twice (read_2_blind by a reader given only the urls). 'map_devices': back-to-back dyno tests of engine-map devices (flashes, replacement ECUs, piggybacks) behind seed_catalogs/map_devices.py. 'drop_in_filters': back-to-back dyno tests of replacement air filter elements behind seed_catalogs/drop_in_filters.py.",
+ "_about": "December 2026 mod audit, part 2: Akrapovič's own stock-vs-system dyno tables for the catalog's bike-specific Akrapovič exhausts. read_1 by the audit thread, read_2_blind by a fresh reader given only the url. Values used: motoquant/database/seed_catalogs/maker_dyno.py; guard tests/test_maker_dyno_exhausts.py. akrapovic.com refused automated reads on 2026-12-15 (robots.txt unreachable), so dealer reprints of the table are cited. 'fitment' (added the same day): the model years each maker code fits, for the six rows whose family fitment rule reached other generations; two dealer pages per code, each read twice (read_2_blind by a reader given only the urls). 'map_devices': back-to-back dyno tests of engine-map devices (flashes, replacement ECUs, piggybacks) behind seed_catalogs/map_devices.py. 'drop_in_filters': back-to-back dyno tests of replacement air filter elements behind seed_catalogs/drop_in_filters.py. 'exhaust_classes': back-to-back dyno tests of exhausts on bikes up to 50 hp and of slip-ons on bikes from 80 hp behind seed_catalogs/exhaust_class.py.",
  "rule": "power multiplier = system max power / stock max power (printed maxima, whole-curve factor); mass delta = printed weight change; the max-gain column is recorded, not used.",
  "sourced": [
   {
@@ -549,19 +549,23 @@
  "unsourced": [
   {
    "part_number": "AKR-SO-KTM390",
-   "why": "Akrapovič slip-ons for the 390 Duke/RC exist (KTM PowerParts 93505999000, 94305999000) but no page found prints the dyno table (ktmdirect.co.uk, aomc.mx: no figures; akrapovic.com refused reads)."
+   "why": "Akrapovič slip-ons for the 390 Duke/RC exist (KTM PowerParts 93505999000, 94305999000) but no page found prints the dyno table (ktmdirect.co.uk, aomc.mx: no figures; akrapovic.com refused reads).",
+   "now": "carries the small-bike exhaust class gain ('exhaust_classes')"
   },
   {
    "part_number": "AKR-SO-AEROX",
-   "why": "No Akrapovič product for the Yamaha Aerox 155 found; search results are other brands and unbranded 'Akrapovic' copies."
+   "why": "No Akrapovič product for the Yamaha Aerox 155 found; search results are other brands and unbranded 'Akrapovic' copies.",
+   "now": "carries the small-bike exhaust class gain ('exhaust_classes')"
   },
   {
    "part_number": "AKR-RE650-SLP",
-   "why": "No Akrapovič product for the Royal Enfield 650 twins found (LeoVince, S&S, SC-Project, GPR, Mistral exist)."
+   "why": "No Akrapovič product for the Royal Enfield 650 twins found (LeoVince, S&S, SC-Project, GPR, Mistral exist).",
+   "now": "carries the small-bike exhaust class gain ('exhaust_classes')"
   },
   {
    "part_number": "AKR-CB350-FULL",
-   "why": "No Akrapovič product for the Honda CB350 H'ness / CB350RS found."
+   "why": "No Akrapovič product for the Honda CB350 H'ness / CB350RS found.",
+   "now": "carries the small-bike exhaust class gain ('exhaust_classes')"
   },
   {
    "part_number": "AK-TIGER1200-FS-TI",
@@ -569,7 +573,8 @@
   },
   {
    "part_number": "AK-600-FS-TI / AK-SLIP-TI-S / AK-1K-FS-TI / AK-600-EVO-FS",
-   "why": "Class-wide rows (any 600 / 1000 I4 sport bike, generic slip-on): no single product, so no single table."
+   "why": "Class-wide rows (any 600 / 1000 I4 sport bike, generic slip-on): no single product, so no single table.",
+   "now": "AK-SLIP-TI-S carries the big-bike slip-on class gain ('exhaust_classes'); the three full systems stay unsourced"
   }
  ],
  "fitment": [
@@ -1108,6 +1113,341 @@
     "url": "https://roadracingworld.com/?p=11641",
     "reason": "similar machines with mapping changes, no figures (single read)"
    }
+  ]
+ },
+ "exhaust_classes": {
+  "rule": "Aftermarket exhausts without a maker table of their own (exclusive_slot 'exhaust', not in MAKER_DYNO, not a two-stroke expansion chamber) carry the median over bikes of the used tests' peak-power ratios as their peak-power factor, by class (seed_catalogs/exhaust_class.py; tests of one bike count once, as their mean). Class 'small': every bike the row fits is at or under 50.4 hp (catalog peak power of the largest small test bike, CFMOTO 450SR), any exhaust type. Class 'large_slip_on': a slip-on whose fitting bikes are all at or over 80.0 hp (Moto Guzzi V85 TT, the smallest large test bike). Rows that fit any bike between the two, and full systems for bikes over 80 hp, keep their values (unsourced). A test is used when the same bike on the same dyno is run with the stock exhaust and the aftermarket one, nothing else changes (ECU map, carburettor jetting, intake parts), the exhaust is fitted as sold (inserts in), and both peaks are printed, or one peak and the printed change.",
+  "readers": "read_1: a research reader that searched for the tests; read_2_blind: a fresh reader given only the urls. Akrapovic maker tables: see 'sourced' (read twice for PR 219).",
+  "median_by_bike": {
+   "small": 1.053,
+   "large_slip_on": 1.007
+  },
+  "without_maker_tables": {
+   "small": 1.061,
+   "large_slip_on": "one bike only (MOTORRAD R 1200 GS, mean 0.980)"
+  },
+  "used": [
+   {
+    "bike": "Honda Monkey",
+    "class": "small",
+    "url": "https://www.motorcycle.com/products/mo-tested-akrapovic-exhausts-for-honda-monkey",
+    "source": "Motorcycle.com, 25 Oct 2019",
+    "hardware": "stock ECU in all runs",
+    "dyno": "Dynojet, MotoGP Werks (Anaheim)",
+    "unit": "hp (rear wheel)",
+    "tests": [
+     {
+      "label": "Honda Monkey, Akrapovic slip-on",
+      "before": 7.94,
+      "after": 8.67,
+      "ratio": 1.0919
+     },
+     {
+      "label": "Honda Monkey, Akrapovic full system",
+      "before": 7.94,
+      "after": 9.02,
+      "ratio": 1.136
+     }
+    ],
+    "read_1": "stock 7.94 hp @6700; slip-on 8.67 @6700; full 9.02 @6800; Dynojet; stock ECU",
+    "read_2_blind": "25 Oct 2019; stock 7.94 horsepower at 6700 rpm; Akrapovic slip-on 8.67 also at 6700 (a 9% bump); full system 9.02 at 6800 rpm (13.6% over stock); ECU left stock; Dynojet roller, MotoGP Werks, Anaheim"
+   },
+   {
+    "bike": "Yamaha YZF-R25",
+    "class": "small",
+    "url": "https://otomotifnet.gridoto.com/read/231043200/komparasi-knalpot-yamaha-yzf-r25-rata-rata-naik-1-dk",
+    "source": "OTOMOTIF (Indonesia), 13 Nov 2014",
+    "hardware": "stock bike; the Scorpion is sold with a dB killer (run with it in)",
+    "dyno": "Land and Sea eddy-current, Ultraspeed Racing",
+    "unit": "dk",
+    "tests": [
+     {
+      "label": "Yamaha YZF-R25, Scorpion RP1GP (dB killer in)",
+      "before": 26.2,
+      "after": 27.71,
+      "ratio": 1.0576
+     },
+     {
+      "label": "Yamaha YZF-R25, CLD Competition",
+      "before": 26.2,
+      "after": 27.6,
+      "ratio": 1.0534
+     },
+     {
+      "label": "Yamaha YZF-R25, CLD Monster",
+      "before": 26.2,
+      "after": 27.08,
+      "ratio": 1.0336
+     },
+     {
+      "label": "Yamaha YZF-R25, AR1",
+      "before": 26.2,
+      "after": 27.04,
+      "ratio": 1.0321
+     }
+    ],
+    "read_1": "stock 26,20; Scorpion dB in 27,71; dB out 26,58; Sportisi 27,71 (suspect); AR1 27,04; CLD Comp 27.60; CLD Monster 27,08",
+    "read_2_blind": "13 Nov 2014; standar 26,20dk/12.300rpm, 17Nm; Scorpion RP1GP 27,71dk/13.150rpm with db killer (without: 26,58 dk); Sportisi VR 27,71dk/13.150rpm (identical to Scorpion); CLD Competition 27.60dk/12.800rpm; CLD Monster 27,08dk/12.900rpm; AR1 27,04dk/13.150rpm; Land and Sea eddy-current dyno, Ultraspeed Racing"
+   },
+   {
+    "bike": "Suzuki Satria F150",
+    "class": "small",
+    "url": "https://otomotifnet.gridoto.com/read/231132592/tes-knalpot-over-racing-di-all-new-suzuki-satria-f150-instan-dongkrak-1-dk",
+    "source": "OTOMOTIF (Indonesia), 28 Sep 2016",
+    "hardware": "fuel-injected; 'tanpa ubahan apa pun' (no other change)",
+    "dyno": "Mainline Dynolog, Farm Tuning",
+    "unit": "dk (printed as whole numbers)",
+    "tests": [
+     {
+      "label": "Suzuki Satria F150 FI, Over Racing",
+      "before": 13.0,
+      "after": 14.0,
+      "ratio": 1.0769
+     }
+    ],
+    "read_1": "Over Racing: 13 dk -> 14 dk",
+    "read_2_blind": "28 Sep 2016; standar 13 dk @ 9.974 rpm, 9,8 Nm; Over Racing 14 dk @ 10.226 rpm, 10,3 Nm; 'kenaikan tenaga 1 dk'; 'tanpa ubahan apa pun'; Mainline Dynolog, Farm Tuning",
+    "note": "whole-number figures: the ratio is good to about +-0.04"
+   },
+   {
+    "bike": "Kawasaki Ninja RR Mono",
+    "class": "small",
+    "url": "https://otomotifnet.gridoto.com/read/231043238/komparasi-knalpot-aftermarket-kawasaki-ninja-rr-mono",
+    "source": "OTOMOTIF (Indonesia), 7 Jul 2014",
+    "hardware": "'tanpa melakukan seting atau penambahan part racing lainnya. Hanya knalpot saja.'",
+    "dyno": "Dynamite, Ultraspeed Racing (best of five runs)",
+    "unit": "dk",
+    "tests": [
+     {
+      "label": "Kawasaki Ninja RR Mono, CLD",
+      "before": 26.0,
+      "after": 28.68,
+      "ratio": 1.1031
+     },
+     {
+      "label": "Kawasaki Ninja RR Mono, Over Racing",
+      "before": 26.0,
+      "after": 27.61,
+      "ratio": 1.0619
+     },
+     {
+      "label": "Kawasaki Ninja RR Mono, WRX",
+      "before": 26.0,
+      "after": 28.45,
+      "ratio": 1.0942
+     },
+     {
+      "label": "Kawasaki Ninja RR Mono, RX8",
+      "before": 26.0,
+      "after": 28.26,
+      "ratio": 1.0869
+     }
+    ],
+    "read_1": "26 -> CLD 28,68; Over 27,61; RX8 28,26; WRX 28,45",
+    "read_2_blind": "7 Jul 2014; standar 26 dk/9.924 rpm, 20 Nm; CLD 28,68 dk (+2,68); Over Racing 27,61 dk (+1,61); WRX 28,45 dk (+2,45); RX8 28,26 dk (+2,26); no setting or other racing parts, exhaust only; Ultraspeed Racing"
+   },
+   {
+    "bike": "Kawasaki D-Tracker 150",
+    "class": "small",
+    "url": "https://otomotifnet.gridoto.com/read/231043374/test-knalpot-prospeed-tx-di-d-tracker-150-tiga-step-power",
+    "source": "OTOMOTIF (Indonesia), 6 Jun 2013",
+    "hardware": "2011 bike, engine stock, carburettor setting unchanged ('termasuk seting karburator'); silencer run with its dB killer and plug in",
+    "dyno": "Dynojet, Aerospeed 74",
+    "unit": "dk",
+    "tests": [
+     {
+      "label": "Kawasaki D-Tracker 150 (2011), Prospeed TX (dB killer and plug in)",
+      "before": 9.11,
+      "after": 9.22,
+      "ratio": 1.0121
+     }
+    ],
+    "read_1": "9,11 -> 9,22 (dB+plug) / 9,41 (plug out) / 9,50 (free flow)",
+    "read_2_blind": "6 Jun 2013; standard 9,11 dk @ 7.300 rpm; Prospeed TX with dB killer and plug 9,22 dk @ 7.500; dB killer only 9,41 dk; free flow 9,50 dk; no change including carburettor setting; Dynojet, Aerospeed 74"
+   },
+   {
+    "bike": "Kawasaki Ninja ZX-25R",
+    "class": "small",
+    "url": "https://otomotifnet.gridoto.com/read/232299435/ninja-zx-25r-pakai-akrapovic-knalpot-hampir-rp-20-juta-tenaga-bawah-kuat?page=all",
+    "source": "OTOMOTIF (Indonesia), 20 Aug 2020",
+    "hardware": "ECU not mentioned; RON 92 fuel",
+    "dyno": "Dynojet 250i, Sportisi Motorsport",
+    "unit": "dk",
+    "tests": [
+     {
+      "label": "Kawasaki Ninja ZX-25R, Akrapovic full system",
+      "before": 41.62,
+      "after": 42.74,
+      "ratio": 1.0269
+     }
+    ],
+    "read_1": "ZX-25R Akrapovic full: 41,62 -> 42,74 dk (ECU unstated)",
+    "read_2_blind": "20 Aug 2020; standar 41,62 dk @ 15.840 rpm, 19,24 Nm; Akrapovic full system 42,74 dk @ 15.770 rpm, 19,72 Nm; 'hanya 1,1 dk'; RON 92; Dynojet 250i, Sportisi Motorsport",
+    "note": "the printed gain (1,1 dk) matches the figures; no map change is mentioned"
+   },
+   {
+    "bike": "Kawasaki Ninja 400 (2024 on)",
+    "class": "small",
+    "maker_table": "AKR-SO-N400",
+    "see": "sourced[AKR-SO-N400] (two reads)"
+   },
+   {
+    "bike": "CFMOTO 450SR / 450NK (2024 on)",
+    "class": "small",
+    "maker_table": "AK-CF450-SO-C",
+    "see": "sourced[AK-CF450-SO-C] (two reads)"
+   },
+   {
+    "bike": "Suzuki Hayabusa (2024 on)",
+    "class": "large_slip_on",
+    "maker_table": "AK-HAYA-SLIP",
+    "see": "sourced[AK-HAYA-SLIP] (two reads)"
+   },
+   {
+    "bike": "Suzuki V-Strom 1050 (2025 on)",
+    "class": "large_slip_on",
+    "maker_table": "AK-VS1050-SLIP-TI",
+    "see": "sourced[AK-VS1050-SLIP-TI] (two reads)"
+   },
+   {
+    "bike": "BMW R1250GS (2019 on)",
+    "class": "large_slip_on",
+    "maker_table": "AK-R12GS-SLIP-TI",
+    "see": "sourced[AK-R12GS-SLIP-TI] (two reads)"
+   },
+   {
+    "bike": "Triumph Tiger 850/900 (2020 on)",
+    "class": "large_slip_on",
+    "maker_table": "AK-TIGER900-SLIP-TI",
+    "see": "sourced[AK-TIGER900-SLIP-TI] (two reads)"
+   },
+   {
+    "bike": "Yamaha XT1200Z Super Tenere",
+    "class": "large_slip_on",
+    "maker_table": "AK-TENERE1200-SLIP-TI",
+    "see": "sourced[AK-TENERE1200-SLIP-TI] (two reads)"
+   },
+   {
+    "bike": "Moto Guzzi V85 TT (2019-2020)",
+    "class": "large_slip_on",
+    "maker_table": "S-MG8SO1-HFTT",
+    "see": "sourced[S-MG8SO1-HFTT] (two reads)"
+   },
+   {
+    "bike": "BMW R 1200 GS (2010 on)",
+    "class": "large_slip_on",
+    "url": "https://www.motorradonline.de/motorradzubehoer/12-schalldaempfer-fuer-die-bmw-r-1200-gs-im-test.469844.html",
+    "source": "MOTORRAD (Germany), 13 Aug 2013",
+    "hardware": "stock bike, 13 road-legal slip-on silencers against the BMW original",
+    "dyno": "MOTORRAD's roller dyno (type not printed)",
+    "unit": "per cent of stock peak power (stock 79,7 kW / 108 PS)",
+    "stock_kw": 79.7,
+    "tests": [
+     {
+      "label": "BMW R 1200 GS (2010 on), AC Schnitzer Stealth",
+      "pct": -0.4
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), Akrapovic Slip-on",
+      "pct": 0.1
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), Arrow Race-Tech",
+      "pct": -3.4
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), BOS GP-2",
+      "pct": -2.9
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), GPR Furore Nero Italia",
+      "pct": -7.8
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), Hattech Dark Style",
+      "pct": -0.3
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), Hurric Short Rac1",
+      "pct": -3.2
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), Laser Hotcam Dual Sound",
+      "pct": -5.4
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), SC Project SC-1",
+      "pct": 2.0
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), Shark Competition DSX-5",
+      "pct": -2.5
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), SR Racing",
+      "pct": 1.5
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), Termignoni Slip-on",
+      "pct": -3.4
+     },
+     {
+      "label": "BMW R 1200 GS (2010 on), Zard Slip-on",
+      "pct": -0.5
+     }
+    ],
+    "read_1": "R 1200 GS (2013) 13 slip-ons vs stock 79,7 kW: -0.4 ACS, +0.1 Akra, -3.4 Arrow, -2.9 BOS, -7.8 GPR, -0.3 Hattech, -3.2 Hurric, -5.4 Laser, +2.0 SC, -2.5 Shark, +1.5 SR, -3.4 Termi, -0.5 Zard (%)",
+    "read_2_blind": "13.08.2013; BMW Original Leistung 79,7 kW/108 PS; AC Schnitzer Stealth minus 0,4 %; Akrapovic plus 0,1 %; Arrow Race-Tech minus 3,4 %; BOS GP-2 minus 2,9 %; GPR Furore Nero Italia minus 7,8 %; Hattech Dark Style minus 0,3 %; Hurric Short Rac1 minus 3,2 %; Laser Hotcam Dual Sound minus 5,4 %; SC Project SC-1 plus 2,0 %; Shark Competition DSX-5 minus 2,5 %; SR Racing plus 1,5 %; Termignoni minus 3,4 %; Zard minus 0,5 %; Kesstech short test 'Plus von sechs Prozent' (no Leistung line)",
+    "note": "the page counts 12, 13 and 14 silencers in different places; the 13 with a printed power line are used, and count as one bike (their mean, -2.0 %)"
+   }
+  ],
+  "not_used": [
+   {
+    "label": "Yamaha YZF-R25, Sportisi VR",
+    "url": "https://otomotifnet.gridoto.com/read/231043200/komparasi-knalpot-yamaha-yzf-r25-rata-rata-naik-1-dk",
+    "reason": "every printed figure (27,71 dk/13.150 rpm, 17,4 Nm/10.600 rpm) is identical to the Scorpion row: likely a copy error (both reads)"
+   },
+   {
+    "label": "Yamaha YZF-R25, Scorpion RP1GP without its dB killer (26,58 dk)",
+    "url": "https://otomotifnet.gridoto.com/read/231043200/komparasi-knalpot-yamaha-yzf-r25-rata-rata-naik-1-dk",
+    "reason": "the silencer is sold with the dB killer; each exhaust is taken as fitted when bought (inserts in)"
+   },
+   {
+    "label": "Kawasaki D-Tracker 150, Prospeed TX without plug (9,41 dk) or free flow (9,50 dk)",
+    "url": "https://otomotifnet.gridoto.com/read/231043374/test-knalpot-prospeed-tx-di-d-tracker-150-tiga-step-power",
+    "reason": "inserts taken out; each exhaust is taken as fitted when bought (inserts in)"
+   },
+   {
+    "label": "Yamaha NMAX 2020, Rob1 Racing",
+    "url": "https://www.gridoto.com/read/222575993/cuma-ganti-knalpot-racing-tenaga-yamaha-nmax-2020-naik-jadi-segini?page=all",
+    "reason": "the printed gain ('sekitar 1,7 dk') contradicts the printed peaks (11,04 -> 12,11 dk, +1,07) (both reads)"
+   },
+   {
+    "label": "Yamaha Mio (2008), F4 / Silent",
+    "url": "https://otomotifnet.gridoto.com/read/231043467/komparasi-knalpot-tipe-silent-vs-free-flow-di-mesin-standar",
+    "reason": "carburetted and the jetting is not stated; read once only"
+   },
+   {
+    "label": "Kawasaki ZX-4RR, Sportisi SRX full system (67,66 -> 68,14 hp)",
+    "url": "https://www.autofun.co.id/berita-motor/kawasaki-ninja-zx4rr-makin-enak-untuk-harian-ganti-knalpot-ini-tembus-6813-hp-75989",
+    "reason": "a full system on a bike in the untested 50-80 hp band, run on the maker's own dyno, ECU not stated; read once; kept as a lead for full systems"
+   },
+   {
+    "label": "Suzuki Hayabusa 2025, Akrapovic Racing full system (maker table, +4.3 %)",
+    "see": "sourced[AK-HAYA-FS-TI]",
+    "reason": "a full system: with the ZX-4RR it is one of two tests for full systems on bikes over 50 hp, too few for a class; the row keeps its own maker value"
+   },
+   {
+    "label": "BMW R 1200 GS, Kesstech High Performance",
+    "url": "https://www.motorradonline.de/motorradzubehoer/12-schalldaempfer-fuer-die-bmw-r-1200-gs-im-test.469844.html",
+    "reason": "electronically switched valve wired into the bike, short test with no power line ('ein sattes Plus von sechs Prozent')"
+   }
+  ],
+  "leads": [
+   "Cycle World archive: Samson Stealth 2006/9, National Cycle Peacemakers 2007/4, Yoshimura Zyclone 1993/5, Graves 2010/5, Vance & Hines Monster Ovals 2009/3",
+   "otomotifnet CBR250R exhaust test 231043533",
+   "advpulse Scorpion on KTM 1090",
+   "motorradonline silencer tests for Z750, Z1000, Z800, Bandit 1250"
   ]
  }
 }

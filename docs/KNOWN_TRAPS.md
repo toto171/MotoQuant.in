@@ -387,4 +387,9 @@ superbike and +41 % on a small single. Engine-map devices and drop-in air
 filters carry the measured median of isolated tests of their class
 (`seed_catalogs/map_devices.py`, `drop_in_filters.py`); a new one gets it from
 the seed, and `tests/test_map_devices.py` / `test_drop_in_filters.py` fail on
-a row of the class with an hp delta.
+a row of the class with an hp delta. Exhausts split by bike size: a small
+bike's stock exhaust is a bigger share of its restriction (+5.3 % up to
+50.4 hp, any type; +0.7 % for slip-ons from 80 hp,
+`seed_catalogs/exhaust_class.py`). Those classes are lists of part numbers; a
+new exhaust row, or a fitment change that moves a row across a bound, fails
+`tests/test_exhaust_class.py` until the lists are updated.
