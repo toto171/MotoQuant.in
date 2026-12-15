@@ -10,6 +10,34 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — two-stroke curve no longer makes more power than the claim (2026-12-15)
+- `defaults._synthetic_2stroke_torque_curve` multiplied torque by 1.10
+  (under 50 hp) or 1.07 (50-80 hp), set in April 2026 on elapsed time alone.
+  With the 1.08 crank recalibration on top, the RD350 made 43 hp at the
+  wheel from a 39 hp crank claim and trapped 156 km/h against Cycle World's
+  144.6. The factor is gone; the 1.08 recalibration and the band shapes stay
+  (`reports/two_stroke_power_2026_12.md`, section 5 says why).
+- Two-stroke class: 0.290 s -> 0.308 s (bias -0.031 -> +0.199 s), trap
+  error 8.6 -> 5.8 km/h. Recorded as an allowed regression: the factor
+  matched the RD400 and NS400R times only by running them 5 mph fast through
+  the trap. Cycle World's March 1978 RD350 test, which nothing was fitted
+  to, goes from 0.63 s quick to 0.20 s quick. All matches 0.2273 s ->
+  0.2276 s over the same 288. Reference times unchanged.
+- `tests/test_epoch_physics_power_cap.py` checks that no catalog two-stroke
+  crank curve peaks above its claim times the recalibration. Surrogate v2.47.
+
+### Fixed — two-stroke expansion chambers held inside the largest measured gain (2026-12-15)
+- Cycle World's 1978 RD350 test (chambers plus jetting, stock and piped on
+  the same day) gives a power ratio of 1.221 from its trap speeds and 1.209
+  from its times. Four chamber rows gave their smallest bike more than that.
+  They now take the largest gain inside it: the RX100 row goes from +4 to
+  +2.43 hp (x1.36 to x1.22, 1.92 to 1.31 s on the RX100), the Tyga RD500 /
+  RZV500R row from +22 to +14.2 hp, the Yezdi row from +4 to +2.87 hp on
+  the 13 hp single, and the JL RD350 row from +9 to +8.63 hp. Every other chamber test found (a Ninja 150 RR
+  with four chambers, Motocross Action's FMF pipes) sits inside the bound.
+  The values stay marked unsourced; the old figures are kept for
+  `restore_bounded` (`reports/mod_audit_2026_12.md` section 23).
+
 ### Fixed — wheel radius from two-digit, inch and slick tyre sizes; the Y15ZR and CBR150R on maker documents (2026-12-15)
 - The importer read a rear rolling radius only from three-digit metric tyre
   sizes, so 21 bikes on 80/90-17, 80/100-18, inch (3.50-18, 4.00-18,

@@ -227,13 +227,13 @@
     "wheel_hp": 37.24
    },
    "sim_build": {
-    "et_s": 13.8121,
-    "trap_mph": 98.23,
-    "sixty_ft_s": 1.9222,
-    "wheel_hp": 45.96
+    "et_s": 13.8389,
+    "trap_mph": 98.09,
+    "sixty_ft_s": 1.9224,
+    "wheel_hp": 45.6
    },
    "headline_stock": null,
-   "sim_wheel_gain_pct": 23.42,
+   "sim_wheel_gain_pct": 22.45,
    "stock": {
     "et_s": 14.82,
     "trap_mph": 86.35,
@@ -243,17 +243,17 @@
    "build": {
     "et_s": 13.91,
     "trap_mph": 92.3,
-    "err_et_s": -0.0979,
-    "err_trap_mph": 5.93,
+    "err_et_s": -0.0711,
+    "err_trap_mph": 5.79,
     "sixty_ft_s": null
    },
    "change": {
-    "sim_et_s": -0.8073,
+    "sim_et_s": -0.7805,
     "measured_et_s": -0.91,
-    "sim_trap_mph": 5.69,
+    "sim_trap_mph": 5.55,
     "measured_trap_mph": 5.95,
-    "err_et_s": 0.1027,
-    "err_trap_mph": -0.26
+    "err_et_s": 0.1295,
+    "err_trap_mph": -0.4
    }
   },
   {

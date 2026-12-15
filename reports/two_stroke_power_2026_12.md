@@ -82,9 +82,10 @@ before it the class time error went from 0.294 to 0.289 s.
 The 1978 RD350 test is an independent check: nothing was fitted to it.
 Without the factor the stock bike's error goes from -0.63 s and +9.3 mph to
 -0.20 s and +6.2 mph, and the bike with Cycle World's expansion chambers
-from -0.47 s to -0.10 s. The chambers' change in the simulation moves from
--0.75 s and +4.0 mph to -0.81 s and +5.7 mph, against a measured -0.91 s and
-+5.95 mph.
+from -0.44 s to -0.07 s. The chambers' change in the simulation moves from
+-0.73 s and +3.9 mph to -0.78 s and +5.6 mph, against a measured -0.91 s and
++5.95 mph. These figures carry the chamber cap of
+`reports/mod_audit_2026_12.md` section 23 (+8.63 hp instead of +9).
 
 ## 3. Where the time goes
 

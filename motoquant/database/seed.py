@@ -9213,6 +9213,7 @@ def seed_all(db: MotoQuantDB, overwrite_existing: bool = False) -> dict:
 def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.adv_cruiser_exhausts import seed_adv_cruiser_exhausts
     from .seed_catalogs.battery_rows import apply_battery_rows
+    from .seed_catalogs.chamber_bound import apply_chamber_bound
     from .seed_catalogs.drag_essentials import seed_drag_essentials
     from .seed_catalogs.drag_prep_specialty import seed_drag_prep_specialty
     from .seed_catalogs.drag_specific import seed_drag_specific
@@ -9300,6 +9301,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # (seed_catalogs/withdrawn_values.py; scripts/patch_2026_12_15_
     # chain_efficiency.py and patch_2026_12_15_batteries.py for existing rows).
     apply_withdrawals(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Two-stroke expansion chambers gain no more than the largest measured
+    # chamber gain (Cycle World's RD350, 1978) on the smallest bike they fit
+    # (seed_catalogs/chamber_bound.py;
+    # scripts/patch_2026_12_15_chamber_bound.py for existing rows).
+    apply_chamber_bound(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Last over the parts: every row lists, in specifications["unsourced"],
     # the values it writes that are neither the product itself nor covered by
     # a source mark (seed_catalogs/value_sources.py;

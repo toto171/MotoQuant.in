@@ -261,7 +261,7 @@
     "Main jets 105 to 110, needle one notch richer, timing 2.2 mm BTDC"
    ],
    "catalog_build": [
-    {"part_number": "JL-RD-350-400", "match": "stand-in", "for": "DG road expansion chambers (catalog: JL chambers for the air-cooled RD350 / RD400, +9 hp, unsourced)"}
+    {"part_number": "JL-RD-350-400", "match": "stand-in", "for": "DG road expansion chambers (catalog: JL chambers for the air-cooled RD350 / RD400, +9 hp held to +8.63 hp by section 23, unsourced)"}
    ],
    "not_modelled": [
     "Rejetting and timing (no catalog part; the chambers' figure stands for the pipes as fitted)"
