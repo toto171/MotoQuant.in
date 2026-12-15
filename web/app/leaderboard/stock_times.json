@@ -2873,6 +2873,17 @@
    "trap_kmh": 178.7
   },
   {
+   "id": 110,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R7 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 689.0,
+   "et_s": 12.246,
+   "trap_kmh": 177.0
+  },
+  {
    "id": 104,
    "manufacturer": "Indian",
    "model": "Scout (2015-2024)",
@@ -2893,17 +2904,6 @@
    "displacement_cc": 1670.0,
    "et_s": 12.287,
    "trap_kmh": 172.5
-  },
-  {
-   "id": 110,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R7 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 689.0,
-   "et_s": 12.3,
-   "trap_kmh": 176.3
   },
   {
    "id": 713,
@@ -2994,17 +2994,6 @@
    "trap_kmh": 171.8
   },
   {
-   "id": 694,
-   "manufacturer": "Yamaha",
-   "model": "XSR700 (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 689.0,
-   "et_s": 12.447,
-   "trap_kmh": 170.3
-  },
-  {
    "id": 780,
    "manufacturer": "Yamaha",
    "model": "Tracer 7 (2020-2026)",
@@ -3012,8 +3001,19 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 689.0,
-   "et_s": 12.458,
-   "trap_kmh": 172.0
+   "et_s": 12.406,
+   "trap_kmh": 172.5
+  },
+  {
+   "id": 694,
+   "manufacturer": "Yamaha",
+   "model": "XSR700 (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 689.0,
+   "et_s": 12.413,
+   "trap_kmh": 171.7
   },
   {
    "id": 4598,
@@ -3324,17 +3324,6 @@
    "trap_kmh": 160.6
   },
   {
-   "id": 4596,
-   "manufacturer": "Yamaha",
-   "model": "Tenere 700 World Raid (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 689.0,
-   "et_s": 13.105,
-   "trap_kmh": 163.1
-  },
-  {
    "id": 220,
    "manufacturer": "Suzuki",
    "model": "V-Strom 650 (DL650) (2012-2023)",
@@ -3344,6 +3333,17 @@
    "displacement_cc": 645.0,
    "et_s": 13.125,
    "trap_kmh": 161.6
+  },
+  {
+   "id": 4596,
+   "manufacturer": "Yamaha",
+   "model": "Tenere 700 World Raid (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 689.0,
+   "et_s": 13.128,
+   "trap_kmh": 162.9
   },
   {
    "id": 4624,
