@@ -154,7 +154,9 @@ def build_config(conn, test: dict):
     spec, cfg = stock_config(test)
     fit_row = catalog_bike(conn, spec)
     numbers = [p["part_number"] for p in test["catalog_build"]]
-    plan = plan_build(conn, part_ids(conn, numbers), fit_row)
+    ids = part_ids(conn, numbers)
+    number_of = dict(zip(ids, numbers))
+    plan = plan_build(conn, ids, fit_row)
     applied = []
     for part in plan.parts:
         part = dict(part)
@@ -162,7 +164,11 @@ def build_config(conn, test: dict):
         cfg = apply_part_to_config(cfg, part)
         applied.append(part["part_number"])
     skipped = [
-        {"id": d["id"], "reason": d["reason"], "detail": d["detail"]}
+        {
+            "part_number": number_of.get(d["id"]),
+            "reason": d["reason"],
+            "detail": d["detail"],
+        }
         for d in plan.skipped
     ]
     return cfg, applied, skipped

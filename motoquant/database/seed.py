@@ -9278,8 +9278,10 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # scripts/patch_2026_12_15_stroke_fitment.py for existing rows).
     apply_four_stroke_fitment(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Full systems for inline fours from 94 hp, and for parallel twins and
-    # triples from 72 hp, carry the median of Akrapovic's no-remap full-system
-    # tables for that layout (seed_catalogs/full_systems.py;
+    # triples from 68 hp, carry the median of Akrapovic's no-remap full-system
+    # tables for that layout; those for litre superbikes carry the median of
+    # its tables measured with the required map, and hold the engine-map slot
+    # (seed_catalogs/full_systems.py;
     # scripts/patch_2026_12_15_full_systems.py for existing rows).
     apply_full_system_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Three battery rows fit the bikes their maker data names and carry the

@@ -43,6 +43,23 @@ wheel-dyno power change re-pins them again.
   (ALLOW_REGRESSION). `scripts/benchmark_holds.json` regenerated: 19 held.
   Surrogate v2.43. Write-up `reports/platform_errors_2026_12.md` section 10.
 
+### Changed — Litre-superbike full systems carry their measured gain with the map (2026-12-15)
+- Nine published packages of exhausts, filters and map devices (each read
+  twice) gain the product of the catalog's class factors: median residual
+  -0.05 %, and a fitted diminishing factor (0.99) predicts no better held
+  out, so parts still multiply (`scripts/package_combination.py`).
+- Litre superbikes are the exception: their makers sell full systems with a
+  map, and Akrapovič's six tables that require one gain +2.1 to +6.3 %,
+  median +3.4 %, against +10.7 % from the inline-four factor times a map
+  device. Twelve full systems that fit only sport-category inline fours and
+  V4s of 990 to 1,110 cc now carry 1.034 and hold the engine-map slot, so a
+  map device next to one is skipped. Ten left the inline-four class; the
+  Arrow Panigale V4 and LeoVince RSV4 systems lose an unsourced hp figure.
+- Cycle World's Graves GSX-R1000 build now gains +3.4 % against the
+  measured +4.4 % (was +10.7 %). No stock time moves
+  (`reports/mod_audit_2026_12.md` section 17, guards
+  `tests/test_package_combination.py`, `tests/test_full_systems.py`).
+
 ### Added — Otomotif's Meteor 350 test, and where the sim gains on Racelogic tests (2026-12-15)
 - New row: Otomotif's Meteor 350 (19.1 s at 110.1 km/h, Racelogic), read
   twice with the second read blind. It is the 2020-2026 Meteor 350's first

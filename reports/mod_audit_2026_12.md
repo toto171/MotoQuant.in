@@ -20,7 +20,10 @@ arms a nitrous shot only inside the window the kit makers' instructions give,
 section 15 runs four builds that Cycle World tested, whole, against what
 the magazine measured (a validation set, kept out of the headline), and
 section 16 adds two Akrapovič tables for 62 hp parallel twins to the twin and
-triple full-system class.
+triple full-system class. Section 17 tests whether stacked power parts gain
+the product of their factors: they do on nine published packages, except
+full systems on litre superbikes, which their makers measure with a map and
+which now carry that combined figure.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1044,7 +1047,8 @@ leads, for a later pass:
 
 Guard: `tests/test_build_validation.py` (every scored figure equals both reads;
 the 1098S weight and power are the spec panel read twice; every named part
-fits and is applied; no benchmark row is one of these tests and the headline's
+fits and is applied, or is skipped for the reason the test file states
+(section 17); no benchmark row is one of these tests and the headline's
 scripts never read them; the committed results are what a fresh run gives).
 Regenerate with `python scripts/build_validation.py --write`. Stock times and
 the headline do not move: nothing here is scored or fitted.
@@ -1106,3 +1110,153 @@ carries 1.033). The shipped catalog was patched with the existing
 system's power is no longer marked unsourced: 325 parts marked, 75 for power).
 No stock bike moves: the reference times are bit-identical and `make accuracy`
 matches the committed baseline.
+
+## 17. Stacked power parts: the product holds, except on litre superbikes
+
+Section 15 found stacked power parts too high: Cycle World's GSX-R1000 gained
++4.4 % from a full system and a tuner, and the catalog gave +10.7 %
+(1.066 x 1.038). The app applies parts one after the other, so a build gains
+the product of its parts' factors. This section tests that product on every
+published package of breathing and fuelling parts found where the same bike
+on the same dyno is measured before and after, and both peaks are printed
+(`scripts/mod_evidence_2026_12.json`, "breathing_packages"; each figure read
+twice, the second time by a reader that had only the url, and both reads agree
+on every figure used).
+
+**Packages against the product of the current class factors**
+(`scripts/package_combination.py`; residual = ln(measured / product)):
+
+| Package (dyno) | Parts added (class factors) | Measured | Product | Residual |
+|---|---|---|---|---|
+| Kawasaki Z800, stock (Dynojet 250i) | slip-on 1.007, filter 1.015, map device 1.038 | 1.0604 | 1.0609 | -0.05 % |
+| Kawasaki Ninja RR Mono, stock (Dynojet 250i) | exhaust 1.053, map device 1.038 | 1.1273 | 1.0930 | +3.09 % |
+| Yamaha MT-09 on an Akrapovič slip-on (Dynojet 250i) | filter, map device | 1.0672 | 1.0536 | +1.29 % |
+| H-D Low Rider S 2016 on a Bassani system | map device | 1.0000 | 1.0380 | -3.73 % |
+| Yamaha Super Ténéré 2014, stock "about 85 hp" | slip-on + mid pipe (full system 1.033), ECU map | 1.2118 | 1.0723 | +12.23 % |
+| Suzuki GSX-R600 2014, stock (K&N's DynoJet) | Akrapovič full system 1.066, Bazzaz with auto-tune | 1.0725 | 1.1065 | -3.12 % |
+| Suzuki GSX-R600 2014 on that build | K&N Hi-Flow 1.015 | 1.0135 | 1.0150 | -0.15 % |
+| Yamaha YZF-R6 2025, Akrapovič table with the required Dynojet map | full system, map | 1.0677 | 1.1065 | -3.57 % |
+| Honda Africa Twin 2025, Akrapovič table with the mandatory map | full system 1.033, map | 1.0954 | 1.0723 | +2.14 % |
+
+The median residual is -0.05 % (mean +0.90 %). A diminishing factor `d` on
+every part after the first (`r = f1 x prod(1 + d (f_i - 1))`), fitted to the
+nine packages, comes out at **0.99**, and left out one package at a time it
+predicts no better than the plain product (median absolute error 3.13 %
+against 3.09 %; mean 3.75 % against 3.26 %). Without the Super Ténéré, whose
+stock figure is approximate, `d` is again 0.99 (2.63 % against 2.62 %). A cap
+on the total would only hurt: the largest measured gain, +21 %, is also the
+one the product misses most from below. So **outside litre superbikes the
+product stays**: these tests do not support a combination rule.
+
+**Litre superbikes are different.** Their makers sell full systems with a map.
+Of the Akrapovič tables found for sport-category four-cylinder bikes of 990
+to 1,110 cc, six say the ECU "must be remapped", that remapping "is required"
+or "mandatory", or that a special map "has to be used", and three only
+recommend a remap. The six that require it measure the system and its map
+together:
+
+| Bike (Akrapovič code) | Stock | System + map | Ratio |
+|---|---|---|---|
+| Honda CBR1000RR 2019 (S-H10R8-APLT) | 130.3 kW | 133.0 kW | 1.0207 |
+| Suzuki GSX-R1000 2024 (S-S10R11-APLT) | 134.6 kW | 137.4 kW | 1.0208 |
+| Aprilia RSV4 1100 2021 (S-A10E9-RC, section 4) | 149.7 kW | 154.3 kW | 1.0307 |
+| Kawasaki ZX-10R/RR 2021 (S-K10R10-RC) | 137.8 kW | 142.9 kW | 1.0370 |
+| Kawasaki ZX-10R 2020 (S-K10R9-ZC) | 136.2 kW | 143.5 kW | 1.0536 |
+| Honda CBR1000RR-R 2023 (S-H10E3-APLT, section 4) | 143.8 kW | 152.8 kW | 1.0626 |
+
+Median **1.034**. Every one is below the 1.1065 the app gave a 1000 cc
+full system with a map device, and below even the inline-four factor alone
+(1.066). Left out one bike at a time, the median of the other five misses by
+1.58 % (at most 3.04 %); the old product misses by 6.79 %. The three tables
+that only recommend a remap (YZF-R1 2025, 139.9 to 143.0 kW; S1000RR 2021,
+148.5 to 149.3 kW; the S1000R/RR Evolution system, 166.1 to 168.7 hp) are
+left out, since their figures may be without one; with them the median would
+be about +2.2 %.
+The GSX-R1000 2024 and YZF-R6 2025 pages print the same "max gain" line
+(+7.8 kW): it is the largest gain on the curve, not the peak difference, and
+only the peaks are used.
+
+**Change.** A third full-system class, *litre superbike*: a full system with
+no maker table of its own whose fitting bikes are all sport-category inline
+fours or V4s from 990 to 1,110 cc (tested bikes run from 998 to 1,099 cc;
+the 1,103 cc Panigale V4 is inside) carries **1.034** and
+`includes_ecu_map`, so it holds the engine-map slot as Akrapovič's maker rows
+do (section 4, part 2). Twelve rows join
+(`seed_catalogs/full_systems.LITRE_SUPERBIKE_FULL_SYSTEMS`): the ten 1000 cc
+inline-four systems that carried the inline-four factor (generic 1000 cc
+systems from Yoshimura, M4, Two Brothers, SC-Project and Akrapovič, and the
+R1, S1000RR, GSX-R1000 and ZX-10R systems), and the Arrow Panigale V4 and
+LeoVince RSV4 systems, whose +9.2 / +8.8 hp were unsourced. Their mass changes
+stay. The inline-four class keeps 1.066 for the other eleven rows (600s,
+nakeds, Hayabusa).
+
+What the user sees: a map device after one of these systems is skipped with
+the reason "the exhaust's power figure already includes an ECU map" (the
+planner's wording for every map-holding exhaust now). As before, the first
+part requested in a slot wins: asked for in the other order, the map device is
+fitted and the system is skipped.
+
+**Effect.** Run on every bike they fit (273 pairs), the twelve systems take a
+median 0.054 s off the quarter mile (at most 0.107 s), against 0.097 s before
+on their own and 0.148 s with a map device stacked. The whole-build check now
+gives the Graves GSX-R1000 build +3.40 % at the dyno against Cycle World's
++4.43 % (was +10.65 %): the Auto Tune is skipped, the system's 1.034 stands
+for both. The other three builds do not change.
+
+**Synergy labels (next change).** The build recommender shows two breathing
+"synergies" (`recommendations.SYNERGIES`, section 10): "Full exhaust + ECU
+flash unlocks ~10% more power than either alone" (x1.10) and exhaust plus
+high-flow filter (x1.05). They never touch a time, but they tell users that
+the parts gain more together than apart. The packages say otherwise: `d` is
+0.99, not above 1, and the K&N filter on the GSX-R600's piped and tuned
+engine gained +1.35 %, about what a filter gains on a stock one. Their
+wording and multipliers are for a separate change.
+
+**Lead (not changed).** On the two 600 supersports the full system plus a
+map measured about the inline-four factor alone (R6 2025 +6.8 %, GSX-R600
++7.3 %, against 1.066), so a map device on a 600 with a full system may add
+little. Two packages are not enough to change the 600s' rule.
+
+**Fitment lead.** The six generic "1000cc" full systems fit nine bikes no
+1000 cc sportbike exhaust fits in practice: the supercharged H2, H2R, H2 SX,
+Z H2 and Tesi H2, the Ninja 1000 / 1000SX sport tourers, the carburetted
+FZR1000 EXUP and the M 1000 XR. They carried the inline-four factor there
+before and carry the litre factor now; a header pattern is specific to an
+engine, so these rows should fit by model, which needs the makers' fitment
+lists.
+
+**Effects the build set shows the sim lacks** (candidate parts, none added
+here):
+
+| Effect | Seen in | What a part needs before it carries a value |
+|---|---|---|
+| Restriction removal: secondary throttle plates out, exhaust valve deleted or held open | Kryptonite ZX-10R (trap 144.1 to 145.2 mph with the plates out alone) | same-bike, same-dyno or same-strip tests with only that change, per model (a model's own restriction is not a class); the catalog's servo eliminators stay mass-only until then |
+| Derestriction flash (lifting a model's own rpm, gear or throttle limit) | Kryptonite ZX-10R ("substantially limits top-end horsepower") | the model's limit and a before/after dyno of the flash on that model; a value per model, not the map-device class (section 5 keeps such tests out) |
+| Race fuel (VP MR 12 and similar) | Kryptonite ZX-10R | same-bike dyno or strip tests on pump and race fuel with the map unchanged; the sim also needs fuel as a run condition, since a race-fuel gain depends on compression and timing |
+| Drag chassis set-up: rear lowering link together with a front kit, axle position, fork height | Kryptonite ZX-10R (60 ft 1.62 s against the sim's 1.77 s) | a slot rule that lets front and rear lowering be fitted together, and wheelbase / centre-of-mass values per part from the maker's geometry, checked against a 60 ft split |
+| Exhaust mass from the maker | Graves GSX-R1000 (8.98 kg lighter, catalog stand-in 4.7 kg) | the system's and the stock system's printed masses per model |
+
+**Not used** (in the evidence file with reasons): the Vulcan S package
+(Termignoni slip-on and Power Commander, 52.88 to 53.35 dk; no exhaust class
+covers a 61 hp bike), Bennetts' Fireblade figure (it is Akrapovič's printed
+max-gain line), and packages with coils, CVT parts, engine internals,
+non-drop-in intakes or no printed peaks.
+
+Guards: `tests/test_package_combination.py` (every package figure read twice;
+the class factors are the catalog's; the fit block is a fresh run; the product
+is unbiased outside litre superbikes and no `d` beats it held out; the
+litre-superbike median beats the old product held out by more than three
+times), `tests/test_full_systems.py` (the litre tables equal the evidence file
+and both reads; each requires its map, the two left out only recommend one;
+the factor is the median over six bikes; the tested bikes lie inside the
+bounds; the class list is what fitment gives;
+every class row carries 1.034 and holds the engine-map slot; a map device
+after one is skipped), `tests/test_map_exhaust_slot.py` (the map-holding
+exhausts are the maker rows plus this class), and
+`tests/test_build_validation.py` (the Graves Auto Tune is the one expected
+skip). The shipped catalog was patched with the existing
+`scripts/patch_2026_12_15_full_systems.py` and
+`scripts/patch_2026_12_15_value_sources.py` (twelve rows change; the Panigale
+V4 and RSV4 systems' power is no longer marked unsourced: 325 parts marked,
+73 for power). No stock bike moves: the reference times are bit-identical and
+`make accuracy` matches the committed baseline.

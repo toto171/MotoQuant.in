@@ -139,7 +139,9 @@ class TestShippedMarks:
         power = [r for r in marked if _HP in _mark(r)]
         assert len(writing) == 513
         assert len(marked) == 325
-        assert len(power) == 75
+        # 73 since the two V4 superbike systems joined a measured class
+        # (report section 17)
+        assert len(power) == 73
 
     def test_class_gains_and_maker_tables_are_not_marked_for_power(self, conn):
         for row in _rows(conn):

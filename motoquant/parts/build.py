@@ -14,8 +14,8 @@ One rule for every surface that turns a list of part ids into a bike
    a later one in the same slot is skipped. Two exhausts, a nitrous kit next
    to a turbo, or a fuel controller next to a Power Commander used to be
    applied one after the other, the later part erasing or stacking on the
-   earlier (December 2026 mod audit). An exhaust whose figure is measured
-   with its own ECU map holds the engine-map slot too (``roi.slot_atoms``);
+   earlier (December 2026 mod audit). An exhaust whose figure already
+   includes an ECU map holds the engine-map slot too (``roi.slot_atoms``);
 5. the fitted parts are applied in the optimizer's canonical order
    (``roi._apply_order``: naturally aspirated parts before boost, then the
    cheapest first, then by id), so the same build gives the same time
@@ -141,8 +141,8 @@ def plan_build(conn, part_ids, fit_row: dict | None) -> PlannedBuild:
             if clash == "ecu" and (includes_ecu_map(part) or includes_ecu_map(holder)):
                 mapped = part if includes_ecu_map(part) else holder
                 detail += (
-                    f" ({_label(mapped) or 'the exhaust'}'s figure is measured "
-                    "with its own ECU map)"
+                    f" ({_label(mapped) or 'the exhaust'}'s power figure already "
+                    "includes an ECU map)"
                 )
             out.skipped.append(
                 {"id": pid, "reason": SKIP_SLOT_TAKEN, "detail": detail + "."}

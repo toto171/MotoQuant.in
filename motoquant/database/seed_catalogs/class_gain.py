@@ -76,12 +76,14 @@ def apply_class_gain(
     is_member: Callable[[dict], bool],
     gain: float,
     power_source: str,
+    extra_specs: dict | None = None,
     min_id: int = 0,
     dry_run: bool = False,
 ) -> dict:
     """Write ``gain`` to every parts row ``is_member`` accepts.
 
-    ``is_member`` gets the row as a dict with ``category_name``. Only rows
+    ``extra_specs`` are merged into the row's specifications with the power
+    source. ``is_member`` gets the row as a dict with ``category_name``. Only rows
     with ``id > min_id`` are touched (a seed on a populated catalog passes its
     protected-id ceiling). Idempotent. Returns ``{"changed", "unchanged"}``
     (part ids).
@@ -99,7 +101,11 @@ def apply_class_gain(
         before = {k: _loads(row[k]) for k in _PARAMS}
         after = sourced_params(before, gain)
         specs_before = _loads(row["specifications"]) or {}
-        specs_after = {**specs_before, "power_source": power_source}
+        specs_after = {
+            **specs_before,
+            "power_source": power_source,
+            **(extra_specs or {}),
+        }
         if after == before and specs_after == specs_before:
             unchanged.append(row["id"])
             continue

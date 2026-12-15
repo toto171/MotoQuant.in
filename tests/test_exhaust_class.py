@@ -311,7 +311,9 @@ class TestShippedRows:
             if "full-system dyno tables"
             in json.loads(r["specifications"]).get("power_source", "")
         ]
-        assert len(fixed) >= 15 and len(by_layout) == 28
+        # 18: the litre-superbike systems hold the 'exhaust+ecu' slot and
+        # are pinned in tests/test_full_systems.py (report section 17)
+        assert len(fixed) >= 15 and len(by_layout) == 18
         assert len(fixed) + len(by_layout) == len(fulls)
 
 
