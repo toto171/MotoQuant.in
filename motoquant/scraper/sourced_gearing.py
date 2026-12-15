@@ -3958,6 +3958,32 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "other_market",
         "note": "Same MC51 update as Astra Honda's September 2022 CBR250RR SP, whose launch reports say the gear ratios changed (Otomotif 19 September 2022) but print none; from Honda Motor Co.'s Japanese sheet. The PDF's text layer prints labels apart from values, so the figures were matched to their rows by position on both reads. Final 3.000 is 42/14, inferred from the ratio and not checked against an Indonesian rear sprocket. An Indonesian document would supersede it. Read twice, the second read blind.",
     },
+    {
+        "bikes": [
+            ("Yamaha", "Y15ZR (Malaysia)", 2015),
+        ],
+        "primary": 3.0417,
+        "ratios": [2.8333, 1.875, 1.4286, 1.1429, 0.9565],
+        "front": 14,
+        "rear": 42,
+        "source": "Yamaha owner's manual T150 (B17-F8199-30), 1st edition July 2015, printed in Malaysia, served by Hong Leong Yamaha Motor as the Y15ZR manual: bore x stroke 57.0 x 58.7 mm, primary reduction ratio 3.042 (73/24), secondary reduction ratio 3.000 (42/14), constant mesh 5-speed, 1st 2.833 (34/12), 2nd 1.875 (30/16), 3rd 1.429 (30/21), 4th 1.143 (24/21), 5th 0.957 (22/23), curb weight 115 kg, tyres 70/90-17M/C front, 120/70-17M/C rear",
+        "url": "https://www.yamaha-motor.com.my/wp-content/uploads/2019/01/B17-Y15ZR-EN.pdf",
+        "evidence": "oem_document",
+        "note": "Ratios entered from the printed tooth counts. The catalog row carried a placeholder cassette (1.882, 1.400, 1.133, 0.956 against the manual's 1.875, 1.429, 1.143, 0.957) and no primary, so it ran the 3.26 band median. Yamaha Thailand's T150 Exciter manual (B15-F8199-E1, July 2017) and the March 2019 Y15ZR manual (B17-F8199-31) print the same gearbox. Read twice, the second read blind.",
+    },
+    {
+        "bikes": [
+            ("Honda", "CBR150R (Indonesia)", 2021),
+        ],
+        "primary": 3.260,
+        "ratios": [3.083, 1.941, 1.500, 1.227, 1.041, 0.923],
+        "front": 15,
+        "rear": 45,
+        "source": "Honda Motor Co. owner's manual, CBR150R, PH type, (c) 2016: reduction ratios (primary / final) 3.260 / 3.000, drive sprocket 15T, driven sprocket 45T, 1st 3.083, 2nd 1.941, 3rd 1.500, 4th 1.227, 5th 1.041, 6th 0.923, bore x stroke 57.300 x 57.843 mm, curb weight 135 kg",
+        "url": "https://2rom-prd-data.hondamotopub.com/om/HPI/CBR150R/2018/CBR150R_32K45B000_1.pdf",
+        "evidence": "other_market",
+        "note": "The Philippine CBR150R of 2016-2020, the same K45 engine as Astra Honda's; no Astra Honda document printing the gearing was found. Honda's parts catalogue for the 2021 update (CBR150RM/CBR150RAM, Philippines, issued 1 February 2021, hosted at notice-facile.com) lists the same K56 gears where its text is readable: mainshaft 12T and countershaft first 37T (3.083), mainshaft second 17T and countershaft second 33T (1.941), primary drive 23T (3.260 is 75/23). Its 3rd to 6th gears and sprockets are not readable, so the 2021 final drive is not checked. The catalog row carried a placeholder cassette (2.833 ... 0.852) with 15/40 sprockets and no primary. An Indonesian document would supersede it. Read twice, the second read blind.",
+    },
 ]
 
 
