@@ -504,7 +504,10 @@ speed returns to where it was, now on drag rather than on the rev limiter.
 What is left of inSella's segment error (-0.83 s) is about its usual
 offset. Pinned by `tests/test_ftr1200_drag_area.py`. Reference times
 bit-identical. On main with PR 227 the headline moves 0.2203 -> 0.2199 s
-over the same 255 runs; cruiser 700-1300 0.3261 -> 0.3132 s.
+over the same 255 runs (cruiser 700-1300 0.3261 -> 0.3132 s). Recorded on
+main with PR 228: 0.2297 -> 0.2293 s over the same 267, cruiser 700-1300
+0.3016 -> 0.2903 s, no other class moving
+(`reports/acc_final_2026_12_15_ftr1200.json`).
 
 **Not changed, and why.**
 

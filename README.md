@@ -60,7 +60,7 @@ runs and unverified citations that contradict the measured tests or repeat one
 source's figure for a different bike, and does not score them
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md),
 [`reports/unverified_citations_2026_12.md`](reports/unverified_citations_2026_12.md)).
-The figures come from `reports/acc_final_2026_12_15_insella_batch2.json`, and every
+The figures come from `reports/acc_final_2026_12_15_ftr1200.json`, and every
 benchmark with its source is on
 [motoquant.in/validation](https://www.motoquant.in/validation).
 

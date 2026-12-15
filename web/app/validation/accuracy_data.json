@@ -9,14 +9,14 @@
  "n_stated_conditions": 174,
  "overall": {
   "n": 267,
-  "w_mean_abs": 0.2297,
-  "w_bias": -0.0297,
-  "raw_mean_abs": 0.2481
+  "w_mean_abs": 0.2293,
+  "w_bias": -0.0293,
+  "raw_mean_abs": 0.2477
  },
  "distribution": {
   "within_0_05": 44,
   "within_0_10": 82,
-  "within_0_20": 144,
+  "within_0_20": 145,
   "within_0_50": 239,
   "within_1_00": 257
  },
@@ -79,9 +79,9 @@
   },
   "cruiser-700-1300": {
    "n": 10,
-   "w_mean_abs": 0.3016,
-   "w_bias": 0.0334,
-   "raw_mean_abs": 0.3199,
+   "w_mean_abs": 0.2903,
+   "w_bias": 0.0447,
+   "raw_mean_abs": 0.3109,
    "label": "Cruiser (700-1300cc)"
   },
   "mid-twin-500-700": {
@@ -3420,6 +3420,44 @@
    "tests": null
   },
   {
+   "make": "Indian",
+   "model": "FTR 1200 S",
+   "year": 2019,
+   "disp_cc": 1203,
+   "real_et": 11.35,
+   "sim_et": 11.1852,
+   "delta": -0.1648,
+   "abs_delta": 0.1648,
+   "real_trap": 193,
+   "sim_trap": 193.0,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "MotoStatz (Dragy, stock instrumented FTR 1200 S)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "MotoStatz (Dragy, stock instrumented FTR 1200 S)",
+     "weight": 1.0,
+     "real_et": 11.2,
+     "sim_et": 11.0747,
+     "delta": -0.1253,
+     "conditions": null
+    },
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+     "weight": 1.0,
+     "real_et": 11.5,
+     "sim_et": 11.2957,
+     "delta": -0.2043,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "Suzuki",
    "model": "SV650X",
    "year": 2018,
@@ -4698,44 +4736,6 @@
    "sim_et_generic": 12.219,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Indian",
-   "model": "FTR 1200 S",
-   "year": 2019,
-   "disp_cc": 1203,
-   "real_et": 11.35,
-   "sim_et": 11.0958,
-   "delta": -0.2542,
-   "abs_delta": 0.2542,
-   "real_trap": 193,
-   "sim_trap": 201.0,
-   "cluster": "cruiser-700-1300",
-   "cluster_label": "Cruiser (700-1300cc)",
-   "source": "MotoStatz (Dragy, stock instrumented FTR 1200 S)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "MotoStatz (Dragy, stock instrumented FTR 1200 S)",
-     "weight": 1.0,
-     "real_et": 11.2,
-     "sim_et": 10.9855,
-     "delta": -0.2145,
-     "conditions": null
-    },
-    {
-     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
-     "weight": 1.0,
-     "real_et": 11.5,
-     "sim_et": 11.2061,
-     "delta": -0.2939,
-     "conditions": null
-    }
-   ]
   },
   {
    "make": "KTM",
