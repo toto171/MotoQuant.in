@@ -28,8 +28,11 @@ class DrivetrainModel:
         eng = self.cfg.engine
         r_w = tire.rear_rolling_radius_m
         i_total = dt_params.overall_ratio(gear)
+        # Dec 2026: the basket turns at crank speed / primary, so it enters
+        # as I_b / primary² (BikeConfig.basket_inertia_at_crank); it was
+        # added at crank speed before (reports/clutch_basket_inertia_2026_12.md).
         m_rot_engine = (
-            eng.engine_inertia_kgm2 + self.cfg.clutch.basket_inertia_kgm2
+            eng.engine_inertia_kgm2 + self.cfg.basket_inertia_at_crank()
         ) * (i_total / r_w) ** 2
         m_rot_rear = tire.rear_inertia_kgm2 / r_w**2
         # July 13, 2026 (epoch): the front wheel spins at v/r_FRONT, so its

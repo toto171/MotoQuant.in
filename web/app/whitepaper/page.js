@@ -139,9 +139,9 @@ const SECTIONS = [
     table: {
       head: ['Bike', 'Year', 'Power', 'Reference ET', 'Δ (current)'],
       rows: [
-        ['Suzuki GSX-R 1000 K5',  '2005', '178 hp', '10.0941 s', '±0.0000 s'],
-        ['Yamaha YZF-R1 4C8',     '2007', '180 hp', '10.1380 s', '±0.0000 s'],
-        ['Suzuki Hayabusa Gen1',  '1999', '197 hp', '10.1133 s', '±0.0000 s'],
+        ['Suzuki GSX-R 1000 K5',  '2005', '178 hp', '10.0798 s', '±0.0000 s'],
+        ['Yamaha YZF-R1 4C8',     '2007', '180 hp', '10.1155 s', '±0.0000 s'],
+        ['Suzuki Hayabusa Gen1',  '1999', '197 hp', '10.0834 s', '±0.0000 s'],
       ],
     },
     body2: [

@@ -201,6 +201,43 @@ def _basket_inertia_from_spec(spec: "BikeSpec") -> float:
     return max(0.0010, min(0.020, inertia))
 
 
+def _clutch_on_crankshaft(spec: "BikeSpec") -> bool:
+    """True when the clutch is bolted to the crankshaft (Dec 2026).
+
+    Every wet multi-plate motorcycle clutch sits on the gearbox input shaft
+    behind the primary reduction, so its basket turns at crank speed /
+    primary and counts as I_b / primary² at the crank
+    (``BikeConfig.basket_inertia_at_crank``). Two families put a
+    car-style single-disc dry clutch on the crankshaft instead, ahead of a
+    separate gearbox whose input stage the catalog stores as the "primary":
+
+    * BMW air/oil-cooled boxers (R nineT, R 12 nineT, R 18): BMW technical
+      data "Hydraulically operated single-disc dry clutch"
+      (bmw-motorrad.ee R nineT technical data; R 12 nineT technical data on
+      bmw-motorrad.co.uk; R 18 press kit). The plate sits between the
+      engine and the separate gearbox, which has to come off to reach it
+      (forums.bmwmoa.org thread 44302; bmwmotorcycletech.info/clutch.htm).
+      The liquid-cooled boxers moved to a wet clutch fed through a geared
+      shaft below the crank (Cycle World, January 2013, "A cooler boxer":
+      the balance shaft is the one "driven at crank speed"), so they keep
+      the referral.
+    * Moto Guzzi air-cooled small block (V85 TT): workshop manual (E4/E5
+      engine) "Clutch-crankshaft screws M8 6 38-42 Nm" and "Insert the
+      spacer plate on the crankshaft". The liquid-cooled V100 Mandello has
+      a hydraulic multi-plate wet clutch behind a 31/48 primary (press
+      kit), so it keeps the referral.
+    """
+    mfr = (spec.manufacturer or "").strip().lower()
+    cooling = (spec.cooling or "").strip().lower()
+    if (spec.cylinders or 0) != 2 or not cooling or "liquid" in cooling:
+        return False
+    if "air" not in cooling and "oil" not in cooling:
+        return False
+    if mfr == "bmw":
+        return (spec.model_name or "").strip().upper().startswith("R")
+    return mfr == "moto guzzi"
+
+
 # ────────────────────────────────────────────────────────
 # Cylinder-config inference for parts-compatibility fitment
 # ────────────────────────────────────────────────────────
@@ -1460,6 +1497,7 @@ def spec_to_bike_config(spec: BikeSpec) -> BikeConfig:
     # values and are unaffected.
     clutch = copy.deepcopy(base_config.clutch)
     clutch.basket_inertia_kgm2 = _basket_inertia_from_spec(spec)
+    clutch.basket_on_crankshaft = _clutch_on_crankshaft(spec)
 
     # Compose model name
     year_tag = ""

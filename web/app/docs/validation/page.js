@@ -132,7 +132,7 @@ export default function ValidationPage() {
           CI holds them to four decimals: a code change that moves any of them by 0.0001 s fails, unless it is a
           deliberate accuracy pass backed by a full sweep. They are simulated at sea level, 25 °C and 50 % humidity.
           The targets are the magazines' own tests: Sport Rider of May 2005 for the K5, Sport Rider of March 2007
-          for the R1 and Cycle World of June 1999 for the Hayabusa. The simulation runs 0.25 to 0.30 s slower than
+          for the R1 and Cycle World of June 1999 for the Hayabusa. The simulation runs 0.22 to 0.29 s slower than
           each of them.
         </p>
         <div className="card border-brand-orange/20 overflow-x-auto">
@@ -144,9 +144,9 @@ export default function ValidationPage() {
             <div className="text-right">Δ</div>
           </div>
           {[
-            { name: 'GSX-R 1000 K5 (2005)', target: 9.790, sim: 10.094, delta: +0.304 },
-            { name: 'YZF-R1 4C8 (2007)', target: 9.860, sim: 10.138, delta: +0.278 },
-            { name: 'Hayabusa Gen1 (1999)', target: 9.860, sim: 10.113, delta: +0.253 },
+            { name: 'GSX-R 1000 K5 (2005)', target: 9.790, sim: 10.080, delta: +0.290 },
+            { name: 'YZF-R1 4C8 (2007)', target: 9.860, sim: 10.115, delta: +0.255 },
+            { name: 'Hayabusa Gen1 (1999)', target: 9.860, sim: 10.083, delta: +0.223 },
           ].map((b, i) => (
             <div key={i} className="grid grid-cols-[1fr_90px_90px_90px] gap-4 px-5 py-3 border-b border-white/[0.04] last:border-0">
               <div className="font-display font-semibold text-white text-sm">{b.name}</div>

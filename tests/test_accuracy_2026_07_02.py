@@ -114,9 +114,9 @@ class TestReferenceBaselinesUntouched:
         from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 
         for fn, target in [
-            (gsxr1000_k5, 10.0941),
-            (yzfr1_4c8, 10.1380),
-            (hayabusa_gen1, 10.1133),
+            (gsxr1000_k5, 10.0798),
+            (yzfr1_4c8, 10.1155),
+            (hayabusa_gen1, 10.0834),
         ]:
             r = motoquant.MotoQuantEngine(fn()).run()
             assert r.time_quarter == pytest.approx(target, abs=0.02)

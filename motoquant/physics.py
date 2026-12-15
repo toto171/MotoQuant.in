@@ -880,8 +880,11 @@ class MotoQuantEngine:
                     # GATED on peak_power_hp < 60 so K5/R1/Hayabusa baselines
                     # (178/180/197 hp) are unaffected — they keep the legacy
                     # min(T_e_crank, T_clutch_max) behaviour.
+                    # Dec 2026: the basket is on the engine side of the
+                    # slipping plates but turns at crank speed / primary,
+                    # so it counts as I_b / primary² here too.
                     I_e_local = (
-                        cfg.engine.engine_inertia_kgm2 + cfg.clutch.basket_inertia_kgm2
+                        cfg.engine.engine_inertia_kgm2 + cfg.basket_inertia_at_crank()
                     )
                     # Category-flavoured over-clutching dispatch.
                     # Reads tier knobs from self._profile (set in _precompute).

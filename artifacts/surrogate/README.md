@@ -555,7 +555,7 @@ delivers its own power, launch clutch heat follows the torque the clutch
 passes, and a library wheel curve may not peak above the rated crank power;
 reports/wheel_dyno_power_2026_12.md). 35 catalog bikes' simulated times
 moved, and the pinned references with them (10.1687 / 10.2077 / 10.1824 →
-10.0941 / 10.1380 / 10.1133 s). Same recipe as v2.26: 537 bikes → 9,058
+10.0798 / 10.1155 / 10.0834 s). Same recipe as v2.26: 537 bikes → 9,058
 tasks, 9,057 valid rows; hidden 128,64, 600 epochs, 3 restarts.
 
 | Metric (ET) | v2.26 | v2.27 |

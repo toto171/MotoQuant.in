@@ -31,20 +31,25 @@ How the pins were calibrated (measured, not guessed)
 ----------------------------------------------------
 The refinement count was varied in a scratch copy of the package (never in
 the repo tree) and the wet K5 re-simulated at each setting. Re-measured
-2026-12-02 after the wheel-dyno power change (a wheel curve delivers its own
-power; launch clutch heat follows the torque the clutch passes); the
+2026-12-15 after the clutch-basket referral (the basket counts as
+I_b / primary² at the crank, reports/clutch_basket_inertia_2026_12.md); the
 earlier numbers are kept below for history:
 
     passes | wet K5 ET | wet-minus-dry | mean |ΔN_rear| on clipped steps t<1 s
     -------+-----------+---------------+----------------------------------------
-       0   | 11.921677 |    1.827556   |  284.50 N   (no refinement at all)
-       1   | 12.740624 |    2.646503   |   92.35 N
-    >> 2 <<| 13.034543 |    2.940422   |   30.74 N   <- shipped
-       3   | 13.129042 |    3.034920   |   10.65 N
-       4   | 13.158561 |    3.064440   |    4.06 N
+       0   | 11.889697 |    1.809935   |  284.5 N   (no refinement at all)
+       1   | 12.700532 |    2.620770   |   92.3 N
+    >> 2 <<| 12.993881 |    2.914119   |   30.7 N   <- shipped
+       3   | 13.088885 |    3.009123   |   10.6 N
+       4   | 13.118724 |    3.038962   |    4.1 N
+
+    (2026-12-02 wheel-dyno power: 11.921677 / 12.740624 / 13.034543 /
+    13.129042 / 13.158561 s; penalties 1.828 / 2.647 / 2.940 / 3.035 /
+    3.064 s; residuals 284.5 / 92.4 / 30.7 / 10.7 / 4.1 N.)
 
     The wet K5 is traction-limited on 98 % of its steps, so its time barely
-    depends on power (13.036 s at 0.90 of the curve, 13.034 s at 1.04). Until
+    depends on power (13.036 s at 0.90 of the curve, 13.034 s at 1.04,
+    measured 2026-12-02). Until
     2026-12-02 it did: the clutch heat was charged at the engine's full
     torque, the wet launch took the clutch to 715 C, and the faded clutch
     passed less torque to a spinning tyre, which made the run 0.05 s
@@ -71,7 +76,7 @@ doubling the refinement fails, loose enough to survive platform float noise
 The dry path is re-checked here too. Pre-epoch the fix was not dry-neutral
 (dry K5 read 9.9053 at one pass, 9.9460 at three). Since the 2026-10/11 epoch
 the dry K5 launch is wheelie-limited rather than traction-limited, and the
-dry ET is identical (10.094122 s) at every pass count 0-4 — the wet pins
+dry ET is identical (10.079762 s) at every pass count 0-4 — the wet pins
 carry this fix's evidence alone.
 """
 
@@ -86,13 +91,14 @@ from motoquant.defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 from motoquant.physics import G
 
 # ── Measured on the shipped two-pass engine ──────────────────────────────
-WET_K5_ET_S = 13.034543270997387  # re-measured 2026-12-02 (was 12.9842933582)
+WET_K5_ET_S = 12.993880842191636  # re-measured 2026-12-15 (was 13.0345432710)
 WET_K5_ET_TOL_S = 0.01  # nearest neighbouring pass-count is 0.094 s away
 
-DRY_K5_ET_S = 10.094121589323242  # == scripts/check_baselines.py
+DRY_K5_ET_S = 10.079762065635517  # == scripts/check_baselines.py
 
-# wet-minus-dry penalty band: 0/1/3-pass values are 1.828 / 2.647 / 3.035 s
-# (2-pass 2.940; 2026-12-02 — the 2026-12-01 band was 2.72-2.87 around 2.816,
+# wet-minus-dry penalty band: 0/1/3-pass values are 1.810 / 2.621 / 3.009 s
+# (2-pass 2.914; 2026-12-15 — on 2026-12-02 1.828 / 2.647 / 3.035 around 2.940
+# in the same band; the 2026-12-01 band was 2.72-2.87 around 2.816,
 # the 2026-11-05 band 2.70-2.85 around 2.793, the July-13 band 4.70-4.95)
 WET_PENALTY_MIN_S = 2.85
 WET_PENALTY_MAX_S = 2.99
@@ -128,9 +134,9 @@ class TestTractionCapConverged(unittest.TestCase):
     def test_wet_k5_et_pinned_to_converged_cap(self):
         """The wet K5 ET admits only the two-pass cap.
 
-        Reverting the refinement loop to a single pass reads 12.7406 s (29x
-        the tolerance low); deleting it entirely reads 11.9217 s (111x low);
-        a third pass reads 13.1290 s (9x high). (Measured 2026-12-02.)"""
+        Reverting the refinement loop to a single pass reads 12.7005 s (29x
+        the tolerance low); deleting it entirely reads 11.8897 s (110x low);
+        a third pass reads 13.0889 s (9.5x high). (Measured 2026-12-15.)"""
         self.assertAlmostEqual(
             self.wet.time_quarter,
             WET_K5_ET_S,
@@ -147,8 +153,9 @@ class TestTractionCapConverged(unittest.TestCase):
         """Same bike, same everything but ``track_surface``.
 
         The single-pass cap under-penalised low grip, so the wet-minus-dry
-        penalty is only 2.647 s at one pass (1.828 s with no refinement at
-        all); two passes cost 2.940 s (2026-12-02 physics; 2026-12-01: 2.538 /
+        penalty is only 2.621 s at one pass (1.810 s with no refinement at
+        all); two passes cost 2.914 s (2026-12-15 physics; 2026-12-02: 2.647 /
+        1.828 / 2.940 s; 2026-12-01: 2.538 /
         1.766 / 2.816 s; 2026-11-05: 2.491 / 1.676 / 2.793 s; July 13: 4.461 /
         2.956 / 4.904 s). This is the band the audit's '46 % of static
         rear load' finding shows up in, expressed as time."""
@@ -234,8 +241,8 @@ class TestTractionCapConverged(unittest.TestCase):
         change here may move them."""
         for factory, target in (
             (gsxr1000_k5, DRY_K5_ET_S),
-            (yzfr1_4c8, 10.137955614988126),
-            (hayabusa_gen1, 10.113310025243408),
+            (yzfr1_4c8, 10.115493018501953),
+            (hayabusa_gen1, 10.083353231672776),
         ):
             et = motoquant.MotoQuantEngine(factory()).run().time_quarter
             self.assertAlmostEqual(

@@ -34,8 +34,8 @@ from motoquant.physics import QUARTER_MILE_M, G, MotoQuantEngine
 #
 # Until the 2026-12 wheel-dyno power fix these bands were centred on 9.97,
 # 10.30 and 10.40 s, figures that no magazine named had printed. The sim runs
-# 0.25 to 0.30 s slower than the real tests, with the finish-line speed 1 to
-# 5 km/h low: the gap is in the first half of the run. The bands below are
+# 0.22 to 0.29 s slower than the real tests, with the finish-line speed 0.4
+# to 4.5 km/h low: the gap is in the first half of the run. The bands below are
 # that documented residual, not a target, and each is tighter on the slow
 # side than the band it replaces. The bit-identical drift pin lives in
 # scripts/check_baselines.py.
@@ -51,7 +51,7 @@ class TestQuarterMileValidation:
     def test_k5_quarter_mile_et(self):
         """K5 ET within 0.35 s of the published 9.79 s (Sport Rider 5/05)."""
         r = self._run(gsxr1000_k5())
-        # The K5 sims 10.094 s, 0.30 s slower than Sport Rider's test. Until
+        # The K5 sims 10.080 s, 0.29 s slower than Sport Rider's test. Until
         # the 2026-12 physics core the reference profile carried its own
         # launch margin, fitted to a 9.97 s figure nobody printed. That
         # fitted number is gone: the references run on the same universal
@@ -72,7 +72,7 @@ class TestQuarterMileValidation:
     def test_r1_quarter_mile_et(self):
         """R1 ET within 0.35 s of the published 9.86 s (Sport Rider 3/07)."""
         r = self._run(yzfr1_4c8())
-        # The R1 sims 10.138 s, 0.28 s slower than Sport Rider's test. The
+        # The R1 sims 10.115 s, 0.26 s slower than Sport Rider's test. The
         # band used to be 10.10 to 10.50 s around a 10.3 s figure the
         # magazine did not print; its slow edge is now 10.21 s.
         assert abs(r.time_quarter - 9.86) < 0.35, (
@@ -83,7 +83,7 @@ class TestQuarterMileValidation:
         """R1 trap speed within 10 km/h of the published 236.6 km/h (147.0 mph)."""
         r = self._run(yzfr1_4c8())
         trap_kmh = r.speed_quarter * 3.6
-        # 231.5 km/h: 5 km/h low, the largest finish-line miss of the three.
+        # 232.1 km/h: 4.5 km/h low, the largest finish-line miss of the three.
         assert abs(trap_kmh - 236.6) < 10.0, (
             f"R1 trap {trap_kmh:.1f} km/h deviates >10 km/h from 236.6"
         )
@@ -91,7 +91,7 @@ class TestQuarterMileValidation:
     def test_busa_quarter_mile_et(self):
         """Busa ET within 0.35 s of the published 9.86 s (Cycle World 6/99)."""
         r = self._run(hayabusa_gen1())
-        # The Hayabusa sims 10.113 s, 0.25 s slower than Cycle World's test.
+        # The Hayabusa sims 10.083 s, 0.22 s slower than Cycle World's test.
         # The band used to be 10.1 to 10.7 s, an owner range around 10.4 s;
         # its slow edge is now 10.21 s.
         assert abs(r.time_quarter - 9.86) < 0.35, (
@@ -145,8 +145,8 @@ class TestQuarterMileValidation:
         """The K5 is the quickest of the three references (stock launch).
 
         Until the 2026-12 physics core this also asserted R1 < Hayabusa. The
-        two were 0.8 ms apart then (10.1092 vs 10.1100 s) and are 25 ms apart
-        the other way now (R1 10.138 s, Hayabusa 10.113 s). Their published
+        two were 0.8 ms apart then (10.1092 vs 10.1100 s) and are 32 ms apart
+        the other way now (R1 10.115 s, Hayabusa 10.083 s). Their published
         tests are a tie (9.86 s each, with the K5 at 9.79 s): the model does
         not resolve their order. What it must keep is the K5 ahead of both
         and the other two close together.

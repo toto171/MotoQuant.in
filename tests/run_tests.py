@@ -61,7 +61,7 @@ class TestQuarterMileValidation(unittest.TestCase):
         """R1 within 0.35 s of the published 9.86 s (Sport Rider 3/07).
 
         Same band as tests/test_validation.py::test_r1_quarter_mile_et. The
-        R1 sims 10.138 s. The bit-identical pin is scripts/check_baselines.py.
+        R1 sims 10.115 s. The bit-identical pin is scripts/check_baselines.py.
         """
         r = _run(yzfr1_4c8())
         self.assertAlmostEqual(

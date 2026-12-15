@@ -135,7 +135,7 @@ deltas.
 ### "Is a Hayabusa faster than a K5 GSX-R?"
 
 `compare_bikes(a_bike_preset="gsxr1000_k5", b_bike_preset="hayabusa_gen1")`
-→ 10.094 s vs 10.113 s; the K5 wins by 0.02 s despite giving away
+→ 10.080 s vs 10.083 s; the K5 wins by a few thousandths despite giving away
 displacement, because it is about 50 kg lighter. Mention the conditions: both ran
 at the same venue and rider mass, which is what makes the comparison mean something.
 
