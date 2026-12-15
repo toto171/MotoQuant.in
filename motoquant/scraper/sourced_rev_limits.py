@@ -385,7 +385,10 @@ SOURCED_REV_LIMITS: list[dict] = [
         "note": "Read on the 2023 bike, inside the catalog entry's 2022-2026 span with the same Milwaukee-Eight 117.",
     },
     {
-        "bikes": [("Indian", "Scout Bobber", 2025), ("Indian", "101 Scout (2025-2026)", 2025)],
+        "bikes": [
+            ("Indian", "Scout Bobber", 2025),
+            ("Indian", "101 Scout (2025-2026)", 2025),
+        ],
         "rpm": 8500,
         "kind": "rev_limiter",
         "source": "Rider Magazine, 2025 Indian Scout first ride (Bobber, Classic, Super Scout, Sport Scout and 101 Scout, all SpeedPlus 1250)",

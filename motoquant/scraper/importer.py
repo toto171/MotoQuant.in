@@ -710,7 +710,7 @@ MID_TWIN_REDLINE_FACTOR = 1.08  # singles / twins 500-700 cc
 # The same rule from 700 cc (checked 2026-12-15 on 23 sourced road and sport
 # bikes and 11 cruisers and tourers, reports/rev_limits_big_bikes_2026_12.md):
 # road and sport engines of every layout sit at a median x1.09 of their rated
-# peak-power rpm (inline fours x1.10 over 12 bikes, from x1.03 for a modern
+# peak-power rpm (inline fours x1.09 over 13 bikes, from x1.03 for a modern
 # superbike to x1.27 for a midrange-tuned Bandit), so x1.10 stays. Cruisers
 # and tourers from 1,200 cc sit at x1.16 (x1.09-x1.27, 7 bikes), where the
 # rule gave x1.22 (1,200-1,400 cc) and x1.30 (from 1,400 cc); under 1,200 cc

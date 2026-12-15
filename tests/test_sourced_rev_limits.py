@@ -67,6 +67,7 @@ def _is_reference(mfr: str, model: str, year: int) -> bool:
         for rm, rmodel, ry in REFERENCE_BIKES
     )
 
+
 _CATALOG: dict[tuple, list] = {}
 for _s in ALL_KNOWN_BIKES:
     _CATALOG.setdefault(_key(_s.manufacturer, _s.model_name, _s.year_from), []).append(
@@ -122,9 +123,7 @@ def test_same_platform_entry_carries_a_sourced_sibling_figure(entry):
     donor_key = _key(*entry["platform_of"])
     (donor,) = _CATALOG[donor_key]
     donor_entry = next(
-        e
-        for e in SOURCED_REV_LIMITS
-        if any(_key(*b) == donor_key for b in e["bikes"])
+        e for e in SOURCED_REV_LIMITS if any(_key(*b) == donor_key for b in e["bikes"])
     )
     assert donor_entry["evidence"] != "same_platform"
     assert donor_entry["rpm"] == entry["rpm"]
