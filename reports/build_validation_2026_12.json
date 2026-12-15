@@ -211,6 +211,81 @@
     "err_pp": 0.86
    },
    "sim_et_change_s": -0.0311
+  },
+  {
+   "id": "cw-1978-03-rd350-dg-chambers",
+   "kind": "quarter_mile_same_session",
+   "catalog_bike": "Yamaha RD350 (1973-1975)",
+   "parts_applied": [
+    "JL-RD-350-400"
+   ],
+   "parts_skipped": [],
+   "sim_stock": {
+    "et_s": 14.1939,
+    "trap_mph": 95.68,
+    "sixty_ft_s": 1.9233,
+    "wheel_hp": 40.99
+   },
+   "sim_build": {
+    "et_s": 13.4442,
+    "trap_mph": 99.7,
+    "sixty_ft_s": 1.9204,
+    "wheel_hp": 50.58
+   },
+   "headline_stock": null,
+   "sim_wheel_gain_pct": 23.4,
+   "stock": {
+    "et_s": 14.82,
+    "trap_mph": 86.35,
+    "err_et_s": -0.6261,
+    "err_trap_mph": 9.33
+   },
+   "build": {
+    "et_s": 13.91,
+    "trap_mph": 92.3,
+    "err_et_s": -0.4658,
+    "err_trap_mph": 7.4,
+    "sixty_ft_s": null
+   },
+   "change": {
+    "sim_et_s": -0.7497,
+    "measured_et_s": -0.91,
+    "sim_trap_mph": 4.02,
+    "measured_trap_mph": 5.95,
+    "err_et_s": 0.1603,
+    "err_trap_mph": -1.93
+   }
+  },
+  {
+   "id": "mxa-2023-tc250-fmf-pipe-silencer",
+   "kind": "dyno_same_article",
+   "catalog_bike": "KTM 250 SX (2020-2024)",
+   "parts_applied": [
+    "FMF-GNARLY-KTM-300"
+   ],
+   "parts_skipped": [],
+   "sim_stock": {
+    "et_s": 13.9459,
+    "trap_mph": 78.37,
+    "sixty_ft_s": 1.8543,
+    "wheel_hp": 51.22
+   },
+   "sim_build": {
+    "et_s": 13.8733,
+    "trap_mph": 78.48,
+    "sixty_ft_s": 1.8564,
+    "wheel_hp": 54.5
+   },
+   "headline_stock": null,
+   "sim_wheel_gain_pct": 6.4,
+   "dyno": {
+    "stock_hp": 52.12,
+    "build_hp": 53.38,
+    "measured_gain_pct": 2.42,
+    "sim_gain_pct": 6.4,
+    "err_pp": 3.99
+   },
+   "sim_et_change_s": -0.0726
   }
  ]
 }
