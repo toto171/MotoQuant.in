@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.53, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_53.npz` | v2.53 training dataset (9,058 rows × 26 features) | 645 KB |
+| `surrogate_numpy.npz` | **v2.54, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_54.npz` | v2.54 training dataset (9,058 rows × 26 features) | 645 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,22 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.54 (December 15, 2026)
+
+Regen trigger: three more sourced rev limits for small singles, read in the
+tests that score them (XSR155 10,500 rpm, CB150R StreetFire 2021 10,800,
+Gixxer SF 250 and Gixxer 250 9,800; reports/rev_limits_small_bikes_2026_12.md
+section 7). Four stock configs move; the pinned references do not. Same
+recipe as v2.53: 537 bikes → 9,058 tasks, 9,058 valid rows; hidden 128,64,
+600 epochs, 3 restarts.
+
+| Metric (ET) | v2.53 | v2.54 |
+|---|---|---|
+| Holdout MAE | 52.9 ms (n=1,351) | 49.0 ms (n=1,351) |
+| Holdout RMSE | 88.9 ms | 77.6 ms |
+| Holdout R² | 0.9992 | 0.9994 |
+| Trap MAE | 0.87 km/h | 0.86 km/h |
 
 ## v2.53 (December 15, 2026)
 

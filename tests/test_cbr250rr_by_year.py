@@ -102,8 +102,9 @@ def _tests(model, year_from):
 
 
 def test_each_test_scores_only_its_own_years():
-    # December 2016 test of the launch bike
-    assert _tests("CBR250RR (Indonesia)", 2017) == [(14.70, 144)]
+    # December 2016 test of the launch bike, and MotoStatz's Dragy run of a
+    # 2017 bike (a second test, 2026-12-15)
+    assert _tests("CBR250RR (Indonesia)", 2017) == [(14.55, 148.1), (14.70, 144)]
     # September 2020 test of the SP Quick Shifter
     assert _tests("CBR250RR SP (Indonesia)", 2020) == [(14.50, 145.6)]
     # the 2023 SP has another gearbox and no test of its own
