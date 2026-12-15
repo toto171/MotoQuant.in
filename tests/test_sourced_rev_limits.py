@@ -15,6 +15,8 @@ from manufacturer documents and magazine tests.
   at the median of the sourced figures of their class.
 * A same-platform entry carries the figure of a catalog bike with the same
   engine that has its own source, and is left out of the class medians.
+* A sibling entry has its own document but the engine and figure of the
+  entry it names, so the class medians count that engine once.
 * The three pinned reference bikes are never touched.
 """
 
@@ -136,6 +138,36 @@ def test_same_platform_entry_carries_a_sourced_sibling_figure(entry):
         assert spec.peak_power_hp == pytest.approx(donor.peak_power_hp, rel=0.02)
 
 
+_SIBLINGS = [e for e in SOURCED_REV_LIMITS if "sibling_of" in e]
+
+
+@pytest.mark.parametrize(
+    "entry", _SIBLINGS, ids=[f"{e['bikes'][0][1]}" for e in _SIBLINGS]
+)
+def test_sibling_entry_shares_the_engine_and_figure_it_names(entry):
+    """An entry with its own document that names a ``sibling_of`` is the
+    same engine at the same printed figure as that entry, which is itself
+    an independent entry: the class median counts the engine once, not once
+    per model the maker builds around it."""
+    assert entry["evidence"] in ("two_sources", "oem_document", "magazine")
+    donor_key = _key(*entry["sibling_of"])
+    (donor,) = _CATALOG[donor_key]
+    donor_entry = next(
+        e for e in SOURCED_REV_LIMITS if any(_key(*b) == donor_key for b in e["bikes"])
+    )
+    assert donor_entry is not entry
+    assert (
+        "sibling_of" not in donor_entry and donor_entry["evidence"] != "same_platform"
+    )
+    assert donor_entry["rpm"] == entry["rpm"]
+    for mfr, model, year in entry["bikes"]:
+        (spec,) = _CATALOG[_key(mfr, model, year)]
+        assert spec.manufacturer == donor.manufacturer
+        assert spec.cylinders == donor.cylinders
+        assert spec.bore_mm and spec.bore_mm == donor.bore_mm
+        assert spec.stroke_mm and spec.stroke_mm == donor.stroke_mm
+
+
 @pytest.mark.parametrize("entry", SOURCED_REV_LIMITS, ids=_IDS)
 def test_rev_limit_sits_above_rated_peak_power(entry):
     for mfr, model, year in entry["bikes"]:
@@ -224,10 +256,11 @@ def _class_ratios(lo_cc: float, hi_cc: float, kind: str = "small") -> list[float
     ``small`` singles and twins, ``road`` any layout outside the cruiser,
     touring and muscle categories, ``cruiser`` those categories. One figure
     per entry (entries that bind sibling bikes count once); same-platform
-    entries repeat a sibling's figure and are left out."""
+    entries repeat a sibling's figure and sibling entries repeat its engine
+    and figure, so both are left out."""
     out = []
     for entry in SOURCED_REV_LIMITS:
-        if entry["evidence"] == "same_platform":
+        if entry["evidence"] == "same_platform" or "sibling_of" in entry:
             continue
         (spec,) = _CATALOG[_key(*entry["bikes"][0])]
         cc = spec.displacement_cc or 0

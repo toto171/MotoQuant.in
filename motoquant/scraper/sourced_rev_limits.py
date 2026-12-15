@@ -44,6 +44,9 @@ evidence "two_sources"   — two independent documents print the figure
                            within 2 %); used when the bike's own document
                            could not be read
 platform_of  (same_platform only) the catalog key the figure belongs to
+sibling_of   (optional) the catalog key of an entry whose engine and
+             printed figure this bike shares although it has its own
+             document; the class median counts that engine once
 note     caveats (optional)
 
 Every figure was read three times: once when found, once blind by a
@@ -534,13 +537,60 @@ SOURCED_REV_LIMITS: list[dict] = [
         "bikes": [("Yamaha", "Tenere 700", 2019)],
         "rpm": 9400,
         "kind": "red_zone",
-        "source": "Yamaha Tenere 700 owner's manual BAG-F8199-E0, 1st edition April 2022 (Europe); second source BYC-F8199-30, 1st edition January 2024 (Malaysia)",
+        "source": "Yamaha XTZ690 (Tenere 700) owner's manual BYC-F8199-30, 1st edition January 2024 (Malaysia)",
+        "url": "https://www.yamaha-motor.com.my/wp-content/uploads/2020/11/BYC_T700_EN.pdf",
+        "quote": "Red zone: 9400 r/min and above",
+        "evidence": "oem_document",
+        "note": "The catalog's tests are of 2022 and 2023 bikes (inSella). The World Raid's 2022 manual prints the same 9,400 (entry below). The European 2019 manual BW3-F8199-E0 (July 2019, https://www.parts-yamaha.com.ua/thumbs/y/pdf/pbw3f8199e0e.pdf) prints 'High-r/min zone: 10000 r/min and above', so the figure changed after the first model year; the entry follows the tested bikes. Until December 2026 this entry cited the World Raid's manual (XTZ690D, 23 L in two tanks) as the standard bike's.",
+    },
+    # The other 689 cc CP2 bikes (Dec 2026, reports/rev_limits_big_bikes_
+    # 2026_12.md section 9). Each has its own document, but its engine and
+    # printed figure are those of the MT-07 or Tenere 700 entry it names in
+    # ``sibling_of``, so the class median counts that engine once.
+    {
+        "bikes": [("Yamaha", "YZF-R7", 2022)],
+        "rpm": 10000,
+        "kind": "red_zone",
+        "source": "Yamaha YZF660N / YZF690N (YZF-R7) owner's manual BEB-28199-20, 1st edition September 2021 (Australia)",
+        "url": "https://www.yamahacity.com.au/pub/4a02c700/editor-uploaded-file/BEB-28199-20.pdf",
+        "quote": "Red zone: 10000 r/min and above",
+        "evidence": "oem_document",
+        "sibling_of": ("Yamaha", "MT-07", 2018),
+    },
+    {
+        "bikes": [("Yamaha", "XSR700", 2018)],
+        "rpm": 10000,
+        "kind": "red_zone",
+        "source": "Yamaha XSR700M / XSR700MC owner's manual B2G-28199-13, 1st edition July 2020 (US 2021 model); second source MTM690 owner's manual B34-F8199-E1, 1st edition July 2015 (Europe)",
+        "url": "https://maintenanceschedule.com/wp-content/uploads/2023/01/2021-Yamaha-XSR700-manual-US.pdf",
+        "quote": "High-r/min zone: 10000 r/min and above",
+        "second_url": "https://www.bike-parts-yam.com/thumbs/y/pdf/pb34f8199e1e_1.pdf",
+        "second_quote": "Red zone: 10000 r/min and above",
+        "evidence": "two_sources",
+        "sibling_of": ("Yamaha", "MT-07", 2018),
+        "note": "The US manual is a copy on a third-party site; the European one (MTM690 is the XSR700's model name) is a parts dealer's copy of Yamaha's file. Not used: the Australian BEE-28199-20, which is the 655 cc MTM660N.",
+    },
+    {
+        "bikes": [("Yamaha", "Tracer 7", 2020)],
+        "rpm": 10000,
+        "kind": "red_zone",
+        "source": "Yamaha MTT690 (TRACER 700) owner's manual B4T-F8199-E1, 1st edition March 2020 (Europe); second source MTT690 (TRACER 7) owner's manual B4T-F8199-EA, 1st edition November 2021",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PB4TF8199E1E.pdf",
+        "quote": "Red zone: 10000 r/min and above",
+        "second_url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PB4TF8199EAE.pdf",
+        "second_quote": "Red zone: 10000 r/min and above",
+        "evidence": "two_sources",
+        "sibling_of": ("Yamaha", "MT-07", 2018),
+    },
+    {
+        "bikes": [("Yamaha", "Tenere 700 World Raid (2022-2026)", 2022)],
+        "rpm": 9400,
+        "kind": "red_zone",
+        "source": "Yamaha XTZ690D (TENERE 700, World Raid: 23 L in left and right tanks, Raid display theme) owner's manual BAG-F8199-E0, 1st edition April 2022 (Europe)",
         "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/BAG-F8199-E0.pdf",
         "quote": "Red zone: 9400 r/min and above",
-        "second_url": "https://www.yamaha-motor.com.my/wp-content/uploads/2020/11/BYC_T700_EN.pdf",
-        "second_quote": "Red zone: 9400 r/min and above",
-        "evidence": "two_sources",
-        "note": "No 2019 manual was read; the 2022 and 2024 manuals agree and the engine is unchanged over the catalog's 2019-2026 entry.",
+        "evidence": "oem_document",
+        "sibling_of": ("Yamaha", "Tenere 700", 2019),
     },
     {
         "bikes": [("KTM", "Duke 390", 2017)],
@@ -649,6 +699,11 @@ SOURCED_REV_LIMITS: list[dict] = [
 
 # Found and not used.
 HELD: list[dict] = [
+    {
+        "bike": ("Yamaha", "MT-07 (2025-2026)", 2025),
+        "found": "No figure: its owner's manual (MTN690, BLW-28199-E0, September 2024) did not load from Yamaha Motor Europe, and only its cover is on manuals.dk",
+        "why": "The 689 cc twin's printed red zone changed between model years (Tenere 700: 10,000 in 2019, 9,400 from 2022), so the new-frame, ride-by-wire 2025 bike does not take a sibling's figure.",
+    },
     {
         "bike": ("Suzuki", "B-King", 2008),
         "found": "Cycle World 2/2008: an '11,000-rpm rev range' and a gear-dependent limiter (9,300 rpm in fifth, 8,600 in sixth)",
