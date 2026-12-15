@@ -235,12 +235,12 @@ ground truth and will over-claim on your behalf.
 ## Limits
 
 * Accuracy is **weighted mean |error| ≈ 0.22 s over 286 matched benchmarks**
-  (`reports/acc_final_2026_12_15_clutch_basket.json`). That is good enough to rank builds
+  (`reports/acc_final_2026_12_15_cw_dyno_power.json`). That is good enough to rank builds
   and answer what-if questions. It does not promise that a given bike will
   run an exact ET.
 * Top-speed predictions are weaker than ET: over 82 matched top-speed
   benchmarks the mean |error| is ~10 km/h with a ~+3 km/h (sim fast) bias
-  (`reports/acc_final_2026_12_15_clutch_basket.json` `topspeed`).
+  (`reports/acc_final_2026_12_15_cw_dyno_power.json` `topspeed`).
 * The parts catalog is Indian-market priced (INR) and does not cover engine
   internals (cams, big-bore). "Stage 3" is approximated with bolt-on power
   adders.

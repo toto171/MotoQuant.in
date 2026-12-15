@@ -176,7 +176,15 @@ def zrx():
 
 def test_every_test_is_run_under_its_own_conditions(zrx):
     by_row = zrx["conditions_by_row"]
-    assert set(by_row) == {"kawasaki|zrx1200r|2001|motorcyclist"}
+    assert set(by_row) == {
+        "kawasaki|zrx1200r|2001",
+        "kawasaki|zrx1200r|2001|motorcyclist",
+    }
+    # Cycle World 6/01 states no venue, but its panel prints the test bike's
+    # dyno power (2026-12-15): the row is run on that power
+    cw = by_row["kawasaki|zrx1200r|2001"]
+    assert cw["conditions"] == "row"
+    assert cw["sim_et_conditions"] != pytest.approx(cw["sim_et_test_day"])
     run = by_row["kawasaki|zrx1200r|2001|motorcyclist"]
     assert run["conditions"] == "motorcyclist-lacr"
     # the tester weighed the bike, so the catalog's bike is also run on the
@@ -188,11 +196,12 @@ def test_the_score_is_the_weighted_mean_of_the_tests(zrx):
     s = pws.scored_deltas([zrx])[0]
     assert s["n_tests"] == 2
     t1, t2 = s["tests"]
-    # Cycle World 2001 states no conditions: the generic run; Motorcyclist's
+    # Cycle World 2001 states the test bike's dyno power only; Motorcyclist's
     # run is made at LACR and corrected the way the magazine printed it
-    assert t1["conditions"] is None and t2["conditions"] == "motorcyclist-lacr"
-    run = zrx["conditions_by_row"][t2["key"]]
-    assert t2["sim_et"] == run["sim_et_conditions"]
+    assert t1["conditions"] == "row" and t2["conditions"] == "motorcyclist-lacr"
+    for t in (t1, t2):
+        run = zrx["conditions_by_row"][t["key"]]
+        assert t["sim_et"] == run["sim_et_conditions"]
     w = t1["weight"] + t2["weight"]
     assert s["delta_s"] == pytest.approx(
         (t1["delta_s"] * t1["weight"] + t2["delta_s"] * t2["weight"]) / w
