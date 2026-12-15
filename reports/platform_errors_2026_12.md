@@ -340,8 +340,9 @@ documents confirmed the catalog.
     the power is not settled (the second read prints 133 kW). *Done
     (15 December):* the torque peak is at 8,500 rpm. The Nm and the power
     stay. The catalog simulation runs 0.03 s quicker (10.025 -> 9.995 s on
-    the generic day); the scored rows do not move, because their tests run
-    on the measured wheel power.
+    the generic day). The scored rows hardly move (the Honda 76 x 55 mm
+    platform +0.223 -> +0.221 s), because their tests run on the measured
+    wheel power; the headline stays 0.2277 s over 286.
 - **Kawasaki Z800, Yamaha R3, Yamaha 150 singles, Royal Enfield 650.**
   - Z800: its two tests disagree by 0.44 s (inSella -0.62, Otomotif -0.18).
   - R3: the gearing is sourced, and its two tests agree within 0.16 s.

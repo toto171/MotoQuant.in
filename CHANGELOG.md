@@ -16,7 +16,8 @@ wheel-dyno power change re-pins them again.
   mv.helsinki.fi both print 8,500 rpm. Their Nm and power differ, so those
   stay (`reports/platform_errors_2026_12.md` section 9). The catalog
   simulation runs 0.03 s quicker; the benchmark rows run on measured wheel
-  power and do not move. Reference times unchanged. Surrogate v2.50.
+  power and move by about 0.002 s (headline 0.2277 s over 286 unchanged).
+  Reference times unchanged. Surrogate v2.51.
 
 ### Fixed — measured rev limiters for four 150 cc singles (2026-12-15)
 - The importer derived a small single's redline as 1.30 x its rated
