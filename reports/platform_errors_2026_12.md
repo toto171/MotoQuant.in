@@ -330,8 +330,10 @@ documents confirmed the catalog.
     (the trap-deficit pattern in `top_end_leads_2026_12.md`); the 2012
     Fontana test is +0.14 s.
   - Speed Triple: it traps 4 % fast on both tests, the measured-power row
-    included, which points at drag. The catalog gives it 0.390 m², below the
-    naked default 0.432.
+    included. Triumph's 2005 sheet (Total Motorcycle and bikesales reprints)
+    confirms the catalog's 130 PS at 9,100 rpm and 105 Nm at 5,100 rpm, and
+    its 0.390 m² drag area sits at the median of the 202 nakeds' own values
+    (0.384), so nothing in the catalog is contradicted.
   - Side finding on the CBR: Honda Australia's 2008 launch kit prints
     130.7 kW at 12,000 rpm and 113.8 Nm at 8,500 rpm. The catalog has 178 hp
     and 112 Nm at 9,500 rpm. The torque rpm is contradicted on two reads, but
