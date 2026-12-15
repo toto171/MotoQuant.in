@@ -634,3 +634,45 @@ Headline 0.2262 -> 0.2266 s over the same 288 runs (bias -0.0219 ->
 0.2928. Both bikes were already slow in the simulation, and the corrected
 figures make them slower; nothing was tuned to win it back.
 
+
+## 12. Two entries with no bike behind them
+
+The owner's rule of 1 December 2026 removes catalog entries that describe
+no real motorcycle (`scripts/patch_2026_12_01_remove_phantoms.py`). The
+platform pass found two more.
+
+- **Yamaha MT-07 SP (2021-2026).** Yamaha's 2021 range has the MT-07 and
+  the Tracer 7, XSR700 and YZF-R7 on its engine; the SP models are the
+  MT-09 SP and MT-10 SP. moto-net wrote of "une hypothétique MT-07 SP" in
+  December 2020, when Öhlins sold an aftermarket shock for the MT-07, and
+  the kerb-weight pass found only the standard 2021 MT-07 page behind the
+  entry. Its gear set was the RS 660 Extrema entry's, from another engine
+  (section 8), with fourth to sixth gears unlike Yamaha's MT-07 document,
+  and it was scored on a copy of Motorcycle Consumer News' MT-07 test.
+- **Royal Enfield Scram 450 (2024-2026).** Not on sale: Autocar India,
+  Rushlane and BikeDekho report it for an early-2027 launch, and the Scram
+  on sale is the 440, which the catalog has. The November 2024 press release
+  and January 2025 review the entry cited could not be traced. It had no
+  bore and stroke a source prints (section 11) and an unsettled power unit
+  (section 10).
+
+Both entries carry tombstone comments in `known_bikes_extended.py`, and
+`scripts/patch_2026_12_15_remove_phantoms.py` deletes their database rows
+and everything that hangs off them (configs, dyno curves, provenance rows
+and fitments), with the 12-01 patch's function. The two drop out of the
+`KNOWN` lists of `check_power_units.py` and `check_engine_geometry.py`.
+
+The copied-figures rule loses two findings with them
+(`tests/data/intake_review_baseline.json`, 57 -> 55): the MT-07 SP's and
+the RS 660 Extrema's shared gear set. The Extrema's set is still not the
+documented RS 660 set and stays a lead (section 8); with no second entry
+carrying it, the rule can no longer see it.
+
+### Effect
+
+The MT-07 SP's copied Motorcycle Consumer News row (12.13 s) simulated
+about 0.1 s slow, closer than the class average, so the class and the
+headline get slightly worse on fewer, real tests: sport twins 0.1806 -> 0.1823 s over 50 (was 51), all
+matches 0.2276 -> 0.2281 s over 287 (was 288; bias -0.0192 -> -0.0197).
+The Scram 450 had no test. Nothing else moves; the reference times are
+bit-identical.
