@@ -17,6 +17,22 @@ wheel-dyno power change re-pins them again.
   stays as it is and stays labelled unsourced (`reports/mod_audit_2026_12.md`
   section 24, `tests/test_cruiser_exhausts.py`).
 
+### Fixed — two-stroke curve no longer makes more power than the claim (2026-12-15)
+- `defaults._synthetic_2stroke_torque_curve` multiplied torque by 1.10
+  (under 50 hp) or 1.07 (50-80 hp), set in April 2026 on elapsed time alone.
+  With the 1.08 crank recalibration on top, the RD350 made 43 hp at the
+  wheel from a 39 hp crank claim and trapped 156 km/h against Cycle World's
+  144.6. The factor is gone; the 1.08 recalibration and the band shapes stay
+  (`reports/two_stroke_power_2026_12.md`, section 5 says why).
+- Two-stroke class: 0.290 s -> 0.308 s (bias -0.031 -> +0.199 s), trap
+  error 8.6 -> 5.8 km/h. Recorded as an allowed regression: the factor
+  matched the RD400 and NS400R times only by running them 5 mph fast through
+  the trap. Cycle World's March 1978 RD350 test, which nothing was fitted
+  to, goes from 0.63 s quick to 0.20 s quick. All matches 0.2273 s ->
+  0.2276 s over the same 288. Reference times unchanged.
+- `tests/test_epoch_physics_power_cap.py` checks that no catalog two-stroke
+  crank curve peaks above its claim times the recalibration. Surrogate v2.47.
+
 ### Fixed — two-stroke expansion chambers held inside the largest measured gain (2026-12-15)
 - Cycle World's 1978 RD350 test (chambers plus jetting, stock and piped on
   the same day) gives a power ratio of 1.221 from its trap speeds and 1.209

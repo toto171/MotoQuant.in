@@ -404,18 +404,15 @@ def _synthetic_2stroke_torque_curve(
 
     torque = np.clip(torque, 0.0, peak_torque_nm * 1.10)
 
-    # Apr 27, 2026: 2T calibration factor (analogous to 4T <60hp boost).
-    # Mid-cc 2T (RD350 39hp, RD400 44hp, NSR250R 45hp, RGV250 70hp, RS250 70hp)
-    # systematic +2 to +3.5 s slow vs published ETs. Cause: synthetic Gaussian
-    # band even after S1 widening still under-represents real expansion-chamber
-    # torque overlap on multi-cyl 2T. Real RD350 dyno shows >85 % of peak from
-    # 6500-8500 rpm, sim's curve drops to ~60 %. Calibration 1.10 (low-power 2T)
-    # / 1.07 (mid 2T) closes ~70 % of remaining bias.
-    if peak_power_hp is not None:
-        if peak_power_hp < 50.0:
-            torque *= 1.10
-        elif peak_power_hp < 80.0:
-            torque *= 1.07
+    # 2026-12-15: the Apr-27 calibration that multiplied this curve by 1.10
+    # (under 50 hp) or 1.07 (50-80 hp) is gone. It was set when mid-cc 2Ts ran
+    # 2-3.5 s slow, and it paid for the band shape with peak power: with it
+    # the RD350 made 43 hp at the wheel from a 39 hp crank claim and trapped
+    # 156 km/h against Cycle World's 144.6. Without it the measured two-stroke
+    # rows trap 5.8 km/h off instead of 8.6 (time error 0.308 s instead of
+    # 0.290, the RD400 and NS400R now slow with their traps matched), and
+    # Cycle World's 1978 RD350 test, which nothing was fitted to, is 0.20 s
+    # off instead of 0.63 (reports/two_stroke_power_2026_12.md).
 
     # 2026-08-08 epoch: same crank-mode recalibration as the 4T builder —
     # restores the calibrated wheel-power level under crank semantics so the
