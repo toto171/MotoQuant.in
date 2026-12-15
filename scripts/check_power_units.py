@@ -59,7 +59,10 @@ KNOWN: dict[tuple[str, str, int], str] = {
         "19.5 kW is not Honda's: the Japanese release prints 18 kW (24 PS) at "
         "8,500 rpm; the European figure is unread."
     ),
-    ("Royal Enfield", "Scram 450", 2024): "No Royal Enfield sheet found.",
+    ("Royal Enfield", "Scram 450", 2024): (
+        "Not on sale: Royal Enfield's Scram 450 is announced for 2027 "
+        "(Autocar India, Rushlane); the entry is to be removed, not fixed."
+    ),
     ("Yamaha", "MT-15 V1", 2019): (
         "13.5 kW is the 2020 BS6 figure; Yamaha India's 2019 launch prints "
         "14.2 kW (19.3 PS). Which one the tests drove is the SE Asian lane's."
