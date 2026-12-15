@@ -660,7 +660,9 @@ Both entries carry tombstone comments in `known_bikes_extended.py`, and
 `scripts/patch_2026_12_15_remove_phantoms.py` deletes their database rows
 and everything that hangs off them (configs, dyno curves, provenance rows
 and fitments), with the 12-01 patch's function. The two drop out of the
-`KNOWN` lists of `check_power_units.py` and `check_engine_geometry.py`.
+`KNOWN` lists of `check_power_units.py` and `check_engine_geometry.py`, and
+the MT-07 SP's link to the MT-07 test leaves
+`sweep_lib.SAME_PLATFORM_FALLBACKS`.
 
 The copied-figures rule loses two findings with them
 (`tests/data/intake_review_baseline.json`, 57 -> 55): the MT-07 SP's and
