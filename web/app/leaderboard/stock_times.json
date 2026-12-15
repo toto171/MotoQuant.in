@@ -1916,17 +1916,6 @@
    "trap_kmh": 199.8
   },
   {
-   "id": 705,
-   "manufacturer": "Yamaha",
-   "model": "Tracer 9 GT (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "touring",
-   "displacement_cc": 889.0,
-   "et_s": 11.261,
-   "trap_kmh": 198.4
-  },
-  {
    "id": 763,
    "manufacturer": "Suzuki",
    "model": "GSX-S750 (2015-2021)",
@@ -2244,6 +2233,17 @@
    "displacement_cc": 1200.0,
    "et_s": 11.499,
    "trap_kmh": 192.8
+  },
+  {
+   "id": 705,
+   "manufacturer": "Yamaha",
+   "model": "Tracer 9 GT (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "touring",
+   "displacement_cc": 889.0,
+   "et_s": 11.501,
+   "trap_kmh": 187.4
   },
   {
    "id": 213,
@@ -4079,8 +4079,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 398.0,
-   "et_s": 14.626,
-   "trap_kmh": 142.1
+   "et_s": 14.676,
+   "trap_kmh": 141.5
   },
   {
    "id": 4602,
@@ -4123,8 +4123,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 398.15,
-   "et_s": 14.821,
-   "trap_kmh": 137.7
+   "et_s": 14.872,
+   "trap_kmh": 137.0
   },
   {
    "id": 145,

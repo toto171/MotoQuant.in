@@ -2007,8 +2007,11 @@ SUZUKI_GSX_S1000_2021 = spec_from_dict(
         "year_to": 2024,
         "category": "naked",
         "displacement_cc": 999,
-        "bore_mm": 76.0,
-        "stroke_mm": 55.1,
+        # 2026-12 engine-platform pass: bore and stroke were the GSX-R1000 L7's (76.0 x 55.1).
+        # Suzuki prints 73.4 x 59.0 mm (suzukicycles.com 2025 GSX-S1000 spec page; globalsuzuki
+        # digital archive lists the 2021 GSX-S1000 at 73.4 x 59.0). Read twice.
+        "bore_mm": 73.4,
+        "stroke_mm": 59.0,
         "compression_ratio": 12.0,
         "cylinders": 4,
         "peak_power_hp": 152.0,
@@ -4255,8 +4258,10 @@ KAWASAKI_NINJA_400_2018 = spec_from_dict(
         "year_to": 2024,
         "category": "sport",
         "displacement_cc": 399,
-        "bore_mm": 71.0,
-        "stroke_mm": 80.0,
+        # 2026-12 engine-platform pass: was 71.0 x 80.0. Kawasaki prints 70.0 x 51.8 mm
+        # (kawasaki.co.th Ninja 400 page; Kawasaki USA 2021 Ninja 400 ABS spec sheet). Read twice.
+        "bore_mm": 70.0,
+        "stroke_mm": 51.8,
         "compression_ratio": 10.8,
         "cylinders": 2,
         # 2026-10 epoch round 2: catalog power is the RATED (crank) figure —
@@ -4355,11 +4360,14 @@ TRIUMPH_SPEED_400_2023 = spec_from_dict(
         "year_to": 2024,
         "category": "naked",
         "displacement_cc": 398,
-        "bore_mm": 90.0,
-        "stroke_mm": 62.0,
+        # 2026-12 engine-platform pass: bore and stroke were 90.0 x 62.0 and power 40.0 (the PS
+        # figure). Triumph prints 89.0 x 64.0 mm and EC 40 PS / 39.5 bhp @ 8,000 rpm
+        # (triumphmotorcycles.co.uk and .com.au Speed 400 specification pages). Read twice.
+        "bore_mm": 89.0,
+        "stroke_mm": 64.0,
         "compression_ratio": 11.0,
         "cylinders": 1,
-        "peak_power_hp": 40.0,
+        "peak_power_hp": 39.5,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 37.5,
         "peak_torque_rpm": 6500,
@@ -7924,7 +7932,9 @@ TRIUMPH_SCRAMBLER_400X_2023 = spec_from_dict(
         "stroke_mm": 64.0,
         "compression_ratio": 12.0,
         "cylinders": 1,
-        "peak_power_hp": 40.0,
+        # 2026-12 engine-platform pass: power was 40.0 (the PS figure). Triumph prints EC 40 PS /
+        # 39.5 bhp @ 8,000 rpm (triumphmotorcycles.co.uk and .com.au Scrambler 400 X pages). Read twice.
+        "peak_power_hp": 39.5,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 37.5,
         "peak_torque_rpm": 6500,
@@ -12002,7 +12012,9 @@ YAMAHA_YZF_R9_2025 = spec_from_dict(
         "category": "sport",
         "displacement_cc": 889,
         "bore_mm": 78.0,
-        "stroke_mm": 58.6,
+        # 2026-12 engine-platform pass: stroke was 58.6 (the 847 cc CP3's is 59.0). Yamaha prints
+        # 78.0 x 62.1 mm (yamahamotorsports.com 25 YZF-R9 specs; young-machine.com JP sheet 78.0 x 62.0).
+        "stroke_mm": 62.1,
         "compression_ratio": 13.2,
         "cylinders": 3,
         "peak_power_hp": 117.4,
@@ -12422,8 +12434,11 @@ HUSQVARNA_NORDEN_901_EXPEDITION_2025 = spec_from_dict(
         "year_to": 2025,
         "category": "adventure",
         "displacement_cc": 889,
-        "bore_mm": 88.0,
-        "stroke_mm": 91.3,
+        # 2026-12 engine-platform pass: was 88.0 x 91.3. Husqvarna prints 90.7 x 68.8 mm
+        # (husqvarna-motorcycles.com NZ 2024 Norden 901 Expedition technical details; 1000PS model
+        # page). Read twice.
+        "bore_mm": 90.7,
+        "stroke_mm": 68.8,
         "compression_ratio": 10.5,
         "cylinders": 2,
         "peak_power_hp": 105.0,
