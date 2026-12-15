@@ -4092,5 +4092,293 @@
    "One road-bike chamber test sets the bound, and it includes the jetting and timing the pipes need.",
    "The RZV500R is the 64 hp Japanese-market model; capping the Tyga row on it also holds the RD500LC (87 hp) to 1.163."
   ]
+ },
+ "cruiser_v_twin_exhausts": {
+  "_about": "Section 24. Harley-Davidson and Indian cruiser exhausts (S&S, Vance & Hines, Rinehart, Cobra): published dyno tests searched for a same-bike, same-dyno pair with only the exhaust changed (or the exhaust plus its fuel tune, which would go in the engine-map slot as in section 20). No value changes. read_1: the researcher's fetch; read_2: a fresh reader given only the urls (sonnet). Both reads are WebFetch summaries of the page text.",
+  "rows": [
+   {
+    "part_number": "SS-GN-CRUISE",
+    "type": "full",
+    "power_delta_hp": 4.0,
+    "bikes_fitted": 19,
+    "power_ratio_min": [
+     1.033,
+     "Challenger (2020-2026)"
+    ],
+    "power_ratio_max": [
+     1.075,
+     "Iron 883 (2016-2022)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "VH-HO-2IN1",
+    "type": "full",
+    "power_delta_hp": 3.5,
+    "bikes_fitted": 19,
+    "power_ratio_min": [
+     1.029,
+     "Challenger (2020-2026)"
+    ],
+    "power_ratio_max": [
+     1.066,
+     "Iron 883 (2016-2022)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "SS-SCOUT-GN",
+    "type": "full_system",
+    "power_delta_hp": 6.5,
+    "bikes_fitted": 1,
+    "power_ratio_min": [
+     1.065,
+     "Scout (2015-2024)"
+    ],
+    "power_ratio_max": [
+     1.065,
+     "Scout (2015-2024)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "VAH-SCOUT-HIO",
+    "type": "full_system",
+    "power_delta_hp": 3.5,
+    "bikes_fitted": 1,
+    "power_ratio_min": [
+     1.035,
+     "Scout (2015-2024)"
+    ],
+    "power_ratio_max": [
+     1.035,
+     "Scout (2015-2024)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "VH-FTR1200-2IN1",
+    "type": "full_system",
+    "power_delta_hp": 5.8,
+    "bikes_fitted": 1,
+    "power_ratio_min": [
+     1.047,
+     "FTR 1200 S (2019-2024)"
+    ],
+    "power_ratio_max": [
+     1.047,
+     "FTR 1200 S (2019-2024)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "SS-CHIEF-GN-TRACE",
+    "type": "full_system",
+    "power_delta_hp": 8.5,
+    "bikes_fitted": 3,
+    "power_ratio_min": [
+     1.07,
+     "Sport Chief (2023-2026)"
+    ],
+    "power_ratio_max": [
+     1.108,
+     "Chief Bobber Dark Horse (2022-2026)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "RH-CHIEF-FS",
+    "type": "full_system",
+    "power_delta_hp": 7.8,
+    "bikes_fitted": 3,
+    "power_ratio_min": [
+     1.064,
+     "Sport Chief (2023-2026)"
+    ],
+    "power_ratio_max": [
+     1.099,
+     "Chief Bobber Dark Horse (2022-2026)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "SS-GN-RE",
+    "type": "slip_on",
+    "power_delta_hp": 3.5,
+    "bikes_fitted": 23,
+    "power_ratio_min": [
+     1.023,
+     "Pan America 1250 (2021-2026)"
+    ],
+    "power_ratio_max": [
+     1.066,
+     "Iron 883 (2016-2022)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "VH-PD-2IN1",
+    "type": "slip_on",
+    "power_delta_hp": 2.8,
+    "bikes_fitted": 23,
+    "power_ratio_min": [
+     1.019,
+     "Pan America 1250 (2021-2026)"
+    ],
+    "power_ratio_max": [
+     1.053,
+     "Iron 883 (2016-2022)"
+    ],
+    "power_unsourced": true
+   },
+   {
+    "part_number": "SAS-LRST-SLP",
+    "type": "slip_on",
+    "power_multiplier": 1.007,
+    "bikes_fitted": 3,
+    "power_ratio_min": [
+     1.007,
+     "Breakout 117 (2023-2026)"
+    ],
+    "power_ratio_max": [
+     1.007,
+     "Low Rider ST (2022-2026)"
+    ],
+    "power_unsourced": false
+   },
+   {
+    "part_number": "COBRA-SCOUT-SLIP",
+    "type": "slip_on",
+    "power_multiplier": 1.007,
+    "bikes_fitted": 1,
+    "power_ratio_min": [
+     1.007,
+     "Scout (2015-2024)"
+    ],
+    "power_ratio_max": [
+     1.007,
+     "Scout (2015-2024)"
+    ],
+    "power_unsourced": false
+   },
+   {
+    "part_number": "SS-FTR1200-SLIP",
+    "type": "slip_on",
+    "power_multiplier": 1.007,
+    "bikes_fitted": 1,
+    "power_ratio_min": [
+     1.007,
+     "FTR 1200 S (2019-2024)"
+    ],
+    "power_ratio_max": [
+     1.007,
+     "FTR 1200 S (2019-2024)"
+    ],
+    "power_unsourced": false
+   }
+  ],
+  "usable": [
+   {
+    "id": "cw-2006-09-samson-stealth-road-king",
+    "url": "https://issues.cycleworld.com/article/2006/9/1/samson-stealth-mufflers",
+    "source": "Cycle World, September 2006, CW Evaluation",
+    "bike": "2006 Harley-Davidson Road King Classic, fuel-injected, 'bonestock'",
+    "exhaust": "Samson Stealth slip-on mufflers (FL touring and Road King, 1995 on)",
+    "fuel": "no change stated; bike described as bone stock",
+    "read_1": "'the Stealths allowed the Road King to gain almost 3 hp and slightly more than 6 ft.-lbs.' Absolute stock and modified figures not printed.",
+    "read_2": "'the Stealths allowed the Road King to gain almost 3 hp and slightly more than 6 ft.-lbs. of torque'. Absolute figures not printed; dyno operator and type not printed.",
+    "gain": {
+     "peak_hp": "almost 3 hp",
+     "peak_torque": "slightly more than 6 ft-lb"
+    },
+    "ratio": null,
+    "note": "gain only; the stock peak is not printed, so no power ratio is computed"
+   },
+   {
+    "id": "cw-2009-03-vh-monster-ovals-ultra-classic",
+    "url": "https://issues.cycleworld.com/article/2009/3/1/vance-hines-monster-ovals",
+    "source": "Cycle World, March 2009, CW Evaluation",
+    "bike": "2009 Harley-Davidson Ultra Classic, 'bonestock, including EFI mapping!'",
+    "exhaust": "Vance & Hines Monster Ovals slip-on mufflers (FL touring)",
+    "fuel": "none: stock EFI mapping",
+    "read_1": "before-and-after runs on the Cycle World dyno: 'Peak hp went up almost 5 percent and peak torque more than 9 percent.' No absolute figures.",
+    "read_2": "'Peak hp went up almost 5 percent and peak torque more than 9 percent.' Absolute stock and modified figures not printed.",
+    "gain": {
+     "peak_hp": "almost 5 %",
+     "peak_torque": "more than 9 %"
+    },
+    "ratio": "about 1.05 (printed as 'almost 5 percent')"
+   }
+  ],
+  "not_used": [
+   {
+    "label": "Hot Bike 2009, '09 Street Glide, Vance & Hines Power Duals with Monster Ovals and FuelPak",
+    "url": "https://hotbike.com/?p=2533",
+    "read_1": "stock 67.4 hp / 78.3 lb-ft; with Power Duals (header, shields, Monster Oval mufflers) and FuelPak 76.7 hp / 88.1 lb-ft (x1.138)",
+    "read_2": "same figures; printed gains 9.3 hp and 9.8 lb-ft; a Drak air filter kit was fitted in the same session",
+    "reason": "the air filter changed with the exhaust and fuel module (a package, section 17); the second read found it"
+   },
+   {
+    "label": "Hot Bike 2011, '96 Road King, Rinehart 2-into-1",
+    "url": "https://hotbike.com/?p=953",
+    "read_1": "68 hp / 83 lb-ft with the duals, 75 hp / 83 lb-ft with the Rinehart 2-into-1",
+    "read_2": "same figures; the baseline was the 'existing dual (un-muffled) exhaust'; new heads, pistons and cams in the same build",
+    "reason": "baseline is open un-muffled duals, not stock; carburetted Evolution engine rebuilt in the same story"
+   },
+   {
+    "label": "Ultimate Motorcycling 2016, Low Rider S 110, Bassani Road Rage 3 2-into-1 and Power Vision",
+    "url": "https://ultimatemotorcycling.com/2016/06/09/bassani-exhaust-dynojet-power-vision-harley-dyna-review-why-tuners-are-important/",
+    "read_1": "stock 'produces 83 horsepower and 106 ft/lbs'; exhaust on the stock map 93.5 hp @ 5,210 / 111.6 ft-lb @ 3,910; with the Power Vision tune 93.5 hp / 118 ft-lb @ 3,160 (Jett Tuning dyno)",
+    "read_2": "same figures; not stated that the stock run was on the same dyno",
+    "reason": "the stock figure's source is not stated, so the pair is not shown to be same bike, same dyno; x1.127 would be the largest gain found"
+   },
+   {
+    "label": "Common Tread, Milwaukee-Eight Softail 2-into-1 shootout (2019 Fat Bob)",
+    "url": "https://www.jpcycles.com/common-tread/milwaukee-8-softail-2-into-1-exhaust-shootout",
+    "reason": "install videos and product notes; no dyno runs (one maker claim, S&S SuperStreet 86 hp '+15%')"
+   },
+   {
+    "label": "Fuel Moto University, muffler effects on a 2018 Ultra Limited; M8 cam test with exhaust swap",
+    "url": "https://university.fuelmotousa.com/article/performance-dyno-effects-between-mufflers-on-v-twin-engines/",
+    "reason": "dyno results are chart images with no figures in the text; every run has a Stage 1 air cleaner and a full Power Vision tune; mufflers unnamed"
+   },
+   {
+    "label": "Motorcycle Cruiser, 2016 Breakout, Vance & Hines Hi-Output Short 2-into-1 with FP3",
+    "url": "https://www.motorcyclecruiser.com/2016-harley-davidson-breakout-build-vance-hines-exhaust-swap",
+    "reason": "compared against Screamin' Eagle mufflers, not stock; no figures printed"
+   },
+   {
+    "label": "Hot Bike Stage I Street Glide Special (2019); Road Glide S&S hop-up and Indian Chieftain hop-up (2018); '11 Street Bob with SuperTrapp, Wimmer and Twin Tec",
+    "url": "https://hotbike.com/?p=7216",
+    "reason": "exhaust, air cleaner, tune and (in the hop-ups) cams changed together"
+   },
+   {
+    "label": "Motorcycle.com, Screamin' Eagle kits for the Milwaukee-Eight; Thunder Stroke 111 factory hop-up",
+    "url": "https://www.motorcycle.com/products/testing-harley-davidson-screamin-eagle-upgrade-kits-for-milwaukee-eights",
+    "reason": "packages; no peaks printed, or the stock figure from another bike"
+   },
+   {
+    "label": "Cycle World 2007, National Cycle Peacemakers on a 95 ci Deuce",
+    "url": "https://issues.cycleworld.com/article/2007/4/1/national-cycle-peacemakers",
+    "reason": "big-bore, cammed engine; compared valves closed against open, no stock run"
+   },
+   {
+    "label": "Cycle World, Indian Scout FTR1200 custom with S&S exhaust",
+    "url": "https://www.cycleworld.com/indian-scout-ftr1200-custom-dyno",
+    "reason": "modified bike only (98.83 hp); no stock run"
+   },
+   {
+    "label": "Maker average gains: Sawicki (+10 hp, M8), Trask (8-10 hp), Samson PowerFlow ('up to 20 percent')",
+    "url": "https://hotbike.com/sawicki-speed-intimidator-series-exhaust-review-cad-designed-performance-for-harley-davidson-m8-models/",
+    "reason": "average or 'up to' gains, not two peaks"
+   }
+  ],
+  "reading": "The two exhaust-only tests on fuel-injected Harley big twins (Twin Cam tourers, 2006 and 2009, stock EFI, slip-ons) gain about 5 % peak power. The flat-delta Harley/Indian slip-on rows (SS-GN-RE, VH-PD-2IN1: x1.019 to x1.066 on their bikes) sit around that. No exhaust-only test was found on the catalog's engines (Milwaukee-Eight, Revolution Max, Evolution Sportster, Thunder Stroke, PowerPlus, Scout), nor any clean 2-into-1 test on any Harley or Indian, so the full-system rows (x1.029 to x1.108) keep their labelled values. The packages and the unconfirmed Bassani pair that include a 2-into-1 gain 1.10 to 1.14.",
+  "leads": [
+   "The big slip-on class (x1.007, from sport and adventure bikes: Hayabusa, Super Tenere, V-Strom 1050, R GS boxers) reaches three Harley/Indian slip-ons (SAS-LRST-SLP, COBRA-SCOUT-SLIP, SS-FTR1200-SLIP). Cycle World measured about +5 % for slip-ons on two stock-EFI Harley tourers: the class may not transfer to cruisers with tight stock mufflers. Pre-Milwaukee-Eight engines only; not applied.",
+   "Cycle World print archive (issues.cycleworld.com stored copies, readable with WebFetch) holds more CW Evaluations of cruiser exhausts.",
+   "Fuel Moto University dyno charts are images: readable only with a browser.",
+   "hotbike.com's WordPress search API (wp-json/wp/v2/posts?search=...) lists its install-and-dyno stories."
+  ]
  }
 }
