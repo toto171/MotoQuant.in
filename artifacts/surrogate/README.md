@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.42, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_42.npz` | v2.42 training dataset (9,058 rows × 26 features) | 642 KB |
+| `surrogate_numpy.npz` | **v2.43, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_43.npz` | v2.43 training dataset (9,058 rows × 26 features) | 642 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,23 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.43 (December 15, 2026)
+
+Regen trigger: 24 catalog bikes whose rated power was a PS, CV or kW x 1.36
+figure stored as hp, now converted to hp; 13 bikes whose drag area
+contradicted their bodywork, now their class default or a same-body sibling's
+values; the Duke 200 and Duke 250 bore and stroke
+(reports/platform_errors_2026_12.md section 10). The pinned references do not
+move. Same recipe as v2.42: 537 bikes → 9,058 tasks, 9,058 valid rows; hidden
+128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.42 | v2.43 |
+|---|---|---|
+| Holdout MAE | 52.2 ms (n=1,351) | 52.8 ms (n=1,351) |
+| Holdout RMSE | 86.0 ms | 79.4 ms |
+| Holdout R² | 0.9992 | 0.9993 |
+| Trap MAE | 0.84 km/h | 0.81 km/h |
 
 ## v2.42 (December 15, 2026)
 

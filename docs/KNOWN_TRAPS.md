@@ -433,3 +433,18 @@ bike of a different bore and stroke carries (`*-of-another-engine`,
 one. Makers do share gearboxes, so a finding is a question for the documents:
 source the gearing (`sourced_gearing.py`) or the bore and stroke, then
 rewrite the baseline (`reports/platform_errors_2026_12.md` sections 8-9).
+
+### T38: Metric power reads as hp, and drag area reads as plausible
+Makers print kW with PS, CV, or a "hp" that is really PS: BMW's "100 kW
+(136 hp)", Ducati's "158.9 kW (216 hp)". Stored as `peak_power_hp` the PS
+figure overstates power by 1.4 %, on every such bike in the same direction,
+and passes every range check. `scripts/check_power_units.py` compares each
+entry's power with the PS and kW figures in its comments: record the maker's
+kW figure there, and convert with 1.341 hp/kW.
+A per-bike Cd and frontal area pass a range check too, but can contradict
+the body. The Tracer 9 GT sat below the naked MT-09 on its engine until its
+trap showed the touring default was right. `scripts/check_drag_order.py`
+holds touring and adventure bikes above their naked and sport siblings and
+above the median sport bike, and every Cd at or above 0.50. A bike without a
+measured test takes its class default or a same-body sibling's values
+(`reports/platform_errors_2026_12.md` section 10).
