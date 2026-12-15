@@ -964,7 +964,7 @@ def _build_chassis_from_spec(spec: BikeSpec) -> ChassisParams:
 # when the two drift apart. Keys: (stroke, cylinder group 1/2/3+, displacement
 # upper edge in cc, 9999 = no edge).
 _SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
-    (4, 1, 200): 3.2614,
+    (4, 1, 200): 3.255,
     (4, 1, 300): 2.808,
     (4, 1, 500): 2.6061,
     (4, 1, 800): 2.1944,
@@ -977,7 +977,7 @@ _SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
 }
 _SOURCED_PRIMARY_BY_STROKE_CC: dict[tuple[int, int], float] = {
     (2, 300): 2.6864,
-    (4, 200): 3.2614,
+    (4, 200): 3.255,
     (4, 300): 2.808,
     (4, 500): 2.312,
     (4, 800): 1.955,
@@ -1133,6 +1133,49 @@ def _build_drivetrain_from_spec(
     )
 
 
+def tire_rolling_radius_m(size: str | None) -> float | None:
+    """Static rolling radius (m) of a tyre from its size designation, or None.
+
+    Rim radius plus section height. Metric sizes give the height as width ×
+    aspect: "190/50ZR17", "150/80R16", "120/70-17", and two-digit widths such
+    as the underbone "80/90-17" or the commuter "80/100-18". Slick sizes
+    print the overall diameter instead ("190/650R17": 650 mm). Inch sizes
+    ("3.50-18", "2.75-18", "4.10-18") are the full-profile series, whose
+    section height equals the section width. Before 15 December 2026 the
+    parser read only three-digit metric widths, so 21 catalog bikes on
+    two-digit or inch sizes (Indonesian and Malaysian 150 cc underbones,
+    Indian commuters, 1970s two-strokes, a 12-inch scooter) ran the 0.302 m
+    default of a 190/50-17 superbike tyre whatever their wheels, and the
+    Ninja H2R's 190/650R17 slick was read as a 65 % sidewall.
+    """
+    if not size:
+        return None
+    import re
+
+    m = re.match(r"\s*(\d{2,3})/(\d{2,3})", size)
+    if m and int(m.group(2)) >= 300:
+        # Slick notation: width / overall diameter in mm ("190/650R17").
+        return int(m.group(2)) / 2000.0
+    if m:
+        sidewall = float(m.group(1)) * float(m.group(2)) / 100.0
+    else:
+        m = re.match(r"\s*(\d{1,2}\.\d{1,2})\s*-", size)
+        if not m:
+            return None
+        sidewall = float(m.group(1)) * 25.4
+    # Rim diameter: "ZR17", a single-letter radial/bias code ("R16", "B16"),
+    # or a hyphen ("-17"). 2026-07-02: the old [ZRB]R pattern required TWO
+    # letters, so 32 bikes on non-17" rims (Sportster S 16", Rocket 3 16",
+    # Boulevard M109R 18", ...) silently fell to the 17" default.
+    rim_m = re.search(r"[ZRB]R(\d{2})\b", size, re.IGNORECASE)
+    if not rim_m:
+        rim_m = re.search(r"[RB](\d{2})\b", size, re.IGNORECASE)
+    if not rim_m:
+        rim_m = re.search(r"-(\d{2})\b", size)
+    rim_half = (int(rim_m.group(1)) * 25.4 / 2) if rim_m else 215.9
+    return (rim_half + sidewall) / 1000.0
+
+
 def _build_tires_from_spec(spec: BikeSpec) -> TireParams:
     """Build basic TireParams from tire size strings.
 
@@ -1205,28 +1248,9 @@ def _build_tires_from_spec(spec: BikeSpec) -> TireParams:
     )
 
     # Estimate rolling radius from rear tire size
-    if spec.rear_tire_size:
-        import re
-
-        m = re.match(r"(\d{3})/(\d{2})", spec.rear_tire_size)
-        if m:
-            width_mm = float(m.group(1))
-            aspect = float(m.group(2)) / 100.0
-            sidewall = width_mm * aspect
-            # Rim diameter: last 2 digits × 25.4 / 2
-            # Match rim diameter: e.g. "ZR17", plain "R17"/"B16"
-            # (150/80R16, 240/40R18 -- the single-letter radial/bias code
-            # used across the cruiser catalog), or hyphenated "-17".
-            # 2026-07-02: the old [ZRB]R pattern required TWO letters, so
-            # 32 bikes on non-17" rims (Sportster S 16", Rocket 3 16",
-            # Boulevard M109R 18", ...) silently fell to the 17" default.
-            rim_m = re.search(r"[ZRB]R(\d{2})\b", spec.rear_tire_size, re.IGNORECASE)
-            if not rim_m:
-                rim_m = re.search(r"[RB](\d{2})\b", spec.rear_tire_size, re.IGNORECASE)
-            if not rim_m:
-                rim_m = re.search(r"-(\d{2})\b", spec.rear_tire_size)
-            rim_half = (int(rim_m.group(1)) * 25.4 / 2) if rim_m else 215.9
-            result.rear_rolling_radius_m = (rim_half + sidewall) / 1000.0
+    radius = tire_rolling_radius_m(spec.rear_tire_size)
+    if radius is not None:
+        result.rear_rolling_radius_m = radius
 
     return result
 

@@ -2744,16 +2744,137 @@
       "read_2_by": "fresh agent given only the urls"
      }
     ]
+   },
+   {
+    "part_number": "BMC-RFD180-GSXR",
+    "fits": "BMC FM529/04RACE: Suzuki Hayabusa 1300, 2008-2020 (BMC sells FM204/11 for 1999-2007, FM01131RACE for 2021 on, FM530/04 for the B-King)",
+    "rule_adds": {
+     "models": [
+      "Hayabusa (2008-2012)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Hayabusa GSX1300R Gen1",
+     "Hayabusa (2008-2012)",
+     "Hayabusa (2021-2024)",
+     "B-King (2008-2012)",
+     "Hayabusa 25th Anniversary (2024)"
+    ],
+    "catalog_bikes_after": [
+     "Hayabusa (2008-2012)"
+    ],
+    "dropped": [
+     "Hayabusa GSX1300R Gen1",
+     "Hayabusa (2021-2024)",
+     "B-King (2008-2012)",
+     "Hayabusa 25th Anniversary (2024)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.bmcairfilters.com/en/esp/race-bike-filters/fm529-04race/708/art",
+      "read_1": "FM529/04RACE; the only application entry: SUZUKI, HAYABUSA 1300 / GSX R / Z, 2008 > 2020. B-King, Hayabusa 1999-2007 and Hayabusa 2021 on not listed.",
+      "read_2": "FM529/04RACE (OEM 1378015H00); Suzuki HAYABUSA 1300 / GSX R / Z 2008>2020, the only entry; B-King, 1999-2007 and 2021 on not listed.",
+      "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
+     },
+     {
+      "url": "https://fidanza.com/bmc-07-12-suzuki-b-king-1300-replacement-air-filter-fm530-04",
+      "read_1": "BMC FM204/11 and FM204/11RACE: 99-07 Suzuki Hayabusa 1300 R; FM01131RACE: 21+ Suzuki Hayabusa 1300 R. The B-King number is in the url only.",
+      "read_2": "FM204/11 and FM204/11RACE: 99-07 Hayabusa 1300 R; FM01131RACE: 21+ Hayabusa 1300 R; FM530-04 in the url only.",
+      "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
+     },
+     {
+      "url": "https://www.mpartz.com/airfilter-bmc-suzuki-king-08-p-19082",
+      "read_1": "MPN FM530/04; Suzuki GSX1300 B-King, year 2008, 2009, 2010, 2011.",
+      "read_2": "BMC FM530/04; Suzuki GSX1300 B-King 2008, 2009, 2010, 2011.",
+      "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
+     }
+    ]
+   },
+   {
+    "part_number": "PCV-RE650",
+    "fits": "Dynojet 27-003 Power Commander V: Royal Enfield Interceptor 650 and Continental GT 650",
+    "rule_adds": {
+     "models": [
+      "Interceptor 650 (2018-2024)",
+      "Continental GT 650 (2018-2024)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Continental GT 650 (2018-2024)",
+     "Interceptor 650 (2018-2024)",
+     "Shotgun 650 (2024-2026)",
+     "Bear 650 (2024-2025)",
+     "Classic 650 (2025-2026)",
+     "Super Meteor 650 (2023-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Continental GT 650 (2018-2024)",
+     "Interceptor 650 (2018-2024)"
+    ],
+    "dropped": [
+     "Shotgun 650 (2024-2026)",
+     "Bear 650 (2024-2025)",
+     "Classic 650 (2025-2026)",
+     "Super Meteor 650 (2023-2026)"
+    ],
+    "sources": [
+     {
+      "url": "https://royalenfield.arhcustom.co.uk/product/dynojet-power-commander-v-for-2019-royal-enfield-650-twins-27-003",
+      "read_1": "Dynojet 27-003; fitment: CONTINENTAL GT 650 EFI ABS 2019, INTERCEPTOR 650 2019, INTERCEPTOR 650 ABS 2019. Super Meteor, Shotgun, Bear, Classic 650 not named.",
+      "read_2": "Continental GT 650 EFI ABS 2019, Interceptor 650 2019, Interceptor 650 ABS 2019; Super Meteor, Shotgun, Bear, Classic 650 not named.",
+      "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
+     },
+     {
+      "url": "https://www.happy-trail.com/power-commander-6-pc6-27003.html",
+      "read_1": "PC6 27-003 fitment table: 2019-2020 Royal Enfield Continental GT 650 (the only entry).",
+      "read_2": "PC6-27003: Royal Enfield Continental GT 650 2019-2020.",
+      "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
+     }
+    ]
+   },
+   {
+    "part_number": "KAN-RE650-RF",
+    "fits": "K&N RO-6518: Royal Enfield Interceptor 650, Continental GT 650 and Bear 650",
+    "rule_adds": {
+     "models": [
+      "Interceptor 650 (2018-2024)",
+      "Continental GT 650 (2018-2024)",
+      "Bear 650 (2024-2025)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Continental GT 650 (2018-2024)",
+     "Interceptor 650 (2018-2024)",
+     "Shotgun 650 (2024-2026)",
+     "Bear 650 (2024-2025)",
+     "Classic 650 (2025-2026)",
+     "Super Meteor 650 (2023-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Continental GT 650 (2018-2024)",
+     "Interceptor 650 (2018-2024)",
+     "Bear 650 (2024-2025)"
+    ],
+    "dropped": [
+     "Shotgun 650 (2024-2026)",
+     "Classic 650 (2025-2026)",
+     "Super Meteor 650 (2023-2026)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.cyclegear.com/parts/kn-air-filter-ro-6518",
+      "read_1": "K&N RO-6518, Royal Enfield entries (alphabetical): Bear 650 2025-2026, Bullet 650 2026, Continental GT 650 2019-2026, Interceptor 650 2019-2026; the list then moves to other makes. No Shotgun 650, Super Meteor 650 or Classic 650.",
+      "read_2": "Bear 650 2025, 2026; Bullet 650 2026; Continental GT 650 2019-2026; Interceptor 650 2019-2026; Shotgun, Super Meteor, Classic 650 not listed; the last Royal Enfield entry before the next make (Aprilia) is the Interceptor 650.",
+      "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
+     }
+    ]
    }
   ],
   "leads": {
-   "HPC-M1KRR-SLP, RBE-M1KRR-EASY, TRG-M1KRR-QS, RAD-M1KRR-REG, GLF-M1KRR-280": "named for the M 1000 RR, also fit the 2015-18 S 1000 RR, HP4 Race and M 1000 XR; no maker list found (Rapid Bike lists its EVO2, not the Easy, for the M 1000 RR 2020-24 and S 1000 RR 2019 on; the DNA list shows the 2019 S 1000 RR shares the M 1000 RR's intake)",
+   "HPC-M1KRR-SLP, RBE-M1KRR-EASY, TRG-M1KRR-QS, RAD-M1KRR-REG, GLF-M1KRR-280": "named for the M 1000 RR, also fit the 2015-18 S 1000 RR, HP4 Race and M 1000 XR; no maker list found (Rapid Bike lists its EVO2, not the Easy, for the M 1000 RR 2020-24 and S 1000 RR 2019 on; the DNA list shows the 2019 S 1000 RR shares the M 1000 RR's intake); Rapid Bike Easy KRBEA2-017 is listed for the S 1000 RR 2015-18 only, and no Easy part number for the M 1000 RR was found, so the row's reach is not stated; Translogic lists its QSXi DCS for 'S 1000 RR / R / HP4 2008-2022' (wrs.it), which fits the row's whole reach",
    "TTS-SC-S1000RR": "TTS supercharger kit: no maker page for an S 1000 RR kit found",
    "VT-STAGE1-GSXR": "Velocity Stage 1 Hayabusa turbo: the one page found prints no years and does not name the B-King",
-   "BMC-RFD180-GSXR": "BMC Hayabusa filter (Cyclegear P177962, Hayabusa GSX1300R 2008-2021): the B-King was not on the part of the list read; a B-King filter FM530/04 is named only in a url",
-   "AKR-RE650-SLP": "no Akrapovic Interceptor 650 page found (Leo Vince lists its RE 650 slip-on for the Continental GT 650 and Interceptor 650 2019-2026)",
-   "KAN-RE650-RF": "K&N RO-6518 is tied to the Interceptor 650 and Continental GT 650; its application list was empty, so the other RE 650s are not stated",
-   "PCV-RE650": "Dynojet 27-003 is sold for 'Royal Enfield 650 Twins' with no model list",
+   "AKR-RE650-SLP": "no Akrapovic Interceptor 650 page found (Leo Vince lists its RE 650 slip-on for the Continental GT 650 and Interceptor 650 2019-2026); a second search (December 2026) found no Akrapovic product for any Royal Enfield 650, so the row may describe a part that does not exist",
    "VH-HO-2IN1 Indian": "Vance & Hines titles name Harley only; Indian kept because the row's rule text names it and no list was readable"
   }
  },
@@ -3350,5 +3471,118 @@
    "Cycle News 1984 archive (behind a login)",
    "yammyhundred RXS dyno thread (one run, no pipe)"
   ]
+ },
+ "generic_litre_full_systems": {
+  "_about": "Section 22. The six generic '1000cc' full-system rows (no part number, no model) fit every sport-category inline four of 990-1050 cc, which includes the supercharged H2 family, the Ninja 1000 / 1000SX sport tourers, the FZR1000 EXUP and the M 1000 XR. Question: is that a phantom fit, and does the litre-superbike factor (1.034 with the map slot, section 17) have support on those bikes? Each page read twice (read_2 by a fresh agent with only the urls).",
+  "rows": [
+   "YO-R77-1K-SS",
+   "M4-GP-1K-TI",
+   "TBR-M2-1K-FS",
+   "SCP-CRM-1K",
+   "AK-1K-FS-TI",
+   "SCP-1K-GP-C"
+  ],
+  "bikes_in_question": [
+   "Ninja H2 (2015-2023)",
+   "Ninja H2R (2015-2026)",
+   "Ninja H2 SX (2018-2023)",
+   "Z H2 SE (2024-2025)",
+   "Tesi H2 (2021-2026)",
+   "Ninja 1000 (Z1000SX) (2011-2019)",
+   "Ninja 1000SX (2020-2026)",
+   "FZR1000 EXUP (1989-1995)",
+   "M 1000 XR (2024-2026)"
+  ],
+  "sources": [
+   {
+    "bike": "Ninja H2 / H2R 2015-2020",
+    "product": "Akrapovic Evolution Line (Carbon) full system S-K10E3-HX2C",
+    "url": "https://motostarz.ca/products/akrapovic-evolution-line-carbon-full-exhaust-system-15-20-kawasaki-ninja-h2-h2r",
+    "read_1": "Full system for the Ninja H2 and H2R '15-'20; '+2.6kW at 7100 rpm', '+4.0Nm at 7100 rpm', '-9.8kg' (over 63 % lighter); plug and play, no remapping needed. No stock or system peak figures.",
+    "read_2": "S-K10E3-HX2C, full system, Ninja H2 and H2R 2015-2020; only '+2.6 kW at 7100 rpm' and '+4.0 Nm at 7100 rpm'; cuts 9.8 kg, over 63 %; plug-and-play, needs no remapping. No stock or system figures.",
+    "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15",
+    "kind": "full_system",
+    "usable": false,
+    "why": "gain at 7,100 rpm only, not peak to peak (the H2's peak is near 11,000 rpm)"
+   },
+   {
+    "bike": "Z H2",
+    "product": "Akrapovic Optional Header (SS) E-K10R8 W/O",
+    "url": "https://etzisbikeshop.com/mediafiles/PDF/E-K10R8/Akrapovic_product_fact_sheet_for_Kawasaki-Z_H2.pdf",
+    "read_1": "Optional header, Kawasaki Z H2. Max power 131.8 kW / 10750 stock, 138.9 kW / 11200 Akrapovic, +8.0 / 11200; torque 126.7 Nm / 6800 -> 129.3 Nm / 10150; weight 6.7 -> 4.0 kg (-2.7). 'For perfect performance, throttle response and durability, ECU remapping is recommended.' No test conditions; not stated whether the stock or the Akrapovic silencer was fitted.",
+    "read_2": "Optional Header (SS) E-K10R8 W/O, an add-on to the Akrapovic slip-on, Z H2. 131.8 kW @ 10750 -> 138.9 kW @ 11200, +8.0 kW @ 11200; 126.7 Nm @ 6800 -> 129.3 Nm @ 10150; 6.7 kg -> 4.0 kg, -2.7 kg. 'ECU remapping is recommended'. No test conditions.",
+    "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15",
+    "kind": "header",
+    "stock_kw": 131.8,
+    "product_kw": 138.9,
+    "ratio": 1.0539,
+    "usable": false,
+    "why": "a header whose table does not say which silencer was fitted or whether the map was changed; the remap is recommended"
+   },
+   {
+    "bike": "Ninja 1000 (Z1000SX) 2011",
+    "product": "Akrapovic Racing Line full system S-K10R6-ZC / S-K10R6-ZT",
+    "url": "https://www.mecadata.com/pdf/akrapovic/Akrapovic_Kawasaki_Z_1000_SX_11-12.pdf",
+    "read_1": "Complete exhaust system, Racing Line, open, Z1000 / Z1000SX. Stock 125 HP at 10000 rpm, Akrapovic 140.3 HP at 10470 rpm, max gain 16.2 HP at 10400 rpm; 14.85 kg -> 5.0 kg. SuperFlow dyno, measured 'without muffler insert'. Not street legal. No remap text.",
+    "read_2": "Complete exhaust system / RACING LINE / OPEN, S-K10R6-ZC and -ZT, Z1000 and Z1000SX. 125 HP @ 10000 -> 140.3 HP @ 10470, 'max. power increase of 16.2 HP at 10400 rpm'; 14.85 kg -> 5.0 kg; SuperFlow dyno, 'without muffler insert'. Nothing on the ECU.",
+    "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15",
+    "kind": "full_system",
+    "stock_hp": 125.0,
+    "product_hp": 140.3,
+    "ratio": 1.1224,
+    "usable": false,
+    "why": "measured without the muffler insert (the inclusion rule takes an exhaust as sold, inserts in)"
+   },
+   {
+    "bike": "Ninja 1000 (Z1000SX) 2011",
+    "product": "Akrapovic Racing Line (Titanium) S-K10R6-ZT/3",
+    "url": "https://www.mecadata.com/pdf/akrapovic/Akrapovic_Kawasaki_Z_1000_SX_11-12_3.pdf",
+    "read_1": "Racing Line (Titanium) S-K10R6-ZT/3 (carbon S-K10R6-ZC/3), Z1000SX. 91.9 kW at 10000 -> 103.2 kW at 10470, +11.9 kW at 10400; 125 -> 140.3 HP(m); torque 100.6 -> 108.2 Nm at 8080. SuperFlow WinDyn V2.4, 10/04/10; test bike Z1000SX 2011. No remap text.",
+    "read_2": "S-K10R6-ZT/3 and -ZC/3, Z1000 / Z1000SX; 91.9 kW @ 10000 -> 103.2 kW @ 10470, +11.9 kW @ 10400; 125 -> 140.3 HP(m); 100.6 Nm -> 108.2 Nm @ 8080; SuperFlow WinDyn V2.4, test bike Z1000SX 2011, stock exhaust vs complete exhaust. Nothing on the ECU.",
+    "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15",
+    "kind": "full_system",
+    "stock_kw": 91.9,
+    "product_kw": 103.2,
+    "ratio": 1.123,
+    "usable": false,
+    "why": "the same dyno run as the sheet above, which states it was measured without the muffler insert"
+   },
+   {
+    "bike": "Ninja 1000 / Z1000 2014-2019",
+    "product": "Akrapovic Racing Line complete system",
+    "url": "https://www.bikebiz.com.au/akrapovic-kawasaki-z1000-ninja-1000-14-19-complete-exhaust-system",
+    "read_1": "Complete exhaust system, Z1000 / Ninja 1000 14-19; 'Power: 8.0kW @ 10500rpm', 'Torque: 6.1Nm @ 8600rpm', 'Weight: -9.6kg'; no stock figures, no part number, nothing on the ECU.",
+    "read_2": "Complete (full) system, Racing Line, Z1000 / Ninja 1000 2014-2019; only '8.0 kW @ 10500 rpm' and '6.1 Nm @ 8600 rpm', no stock figure; -9.6 kg; nothing on the ECU.",
+    "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15",
+    "kind": "full_system",
+    "usable": false,
+    "why": "gain figures only, no stock or system peak"
+   },
+   {
+    "bike": "Ninja H2 SX",
+    "product": "Akrapovic Slip-On Line (Titanium) S-K10SO30-HGIT",
+    "url": "https://etzisbikeshop.com/mediafiles/PDF/S-K10SO30-HGIT/Akrapovic_product_fact_sheet_for_Kawasaki-Ninja_H2_SX.pdf",
+    "read_1": "Slip-on, EC/ECE, Ninja H2 SX. 135.3 kW / 11000 stock -> 136.2 kW / 11000, max gain +1.4 kW / 10100; torque 125.8 -> 127.0 Nm; 7.7 -> 5.5 kg (-2.2). Plug and play, no need for remapping. In-house dyno against a Ninja H2 SX with the stock exhaust.",
+    "read_2": "Slip-On Line (Titanium) S-K10SO30-HGIT, EC, ECE, Ninja H2 SX. 135.3 kW @ 11000 -> 136.2 kW @ 11000, +1.4 kW @ 10100; 125.8 Nm -> 127.0 Nm; 7.7 kg -> 5.5 kg (2.2 kg); 'no need for remapping', 'plug and play installation'; 'on the in-house dyno against a Ninja H2 SX with a standard stock exhaust'.",
+    "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15",
+    "kind": "slip_on",
+    "stock_kw": 135.3,
+    "product_kw": 136.2,
+    "ratio": 1.0067,
+    "usable": true,
+    "why": "same bike, same dyno, both peaks, homologated (insert in), no remap: checks the big slip-on class (1.007) on a supercharged four"
+   }
+  ],
+  "decision": "Fitment stays. Akrapovic sells model-specific full systems for the H2 / H2R and the Ninja 1000 / Z1000, so a generic 1000 cc full system reaching them is not a phantom fit; the generic rows carry no part number, so no maker list can narrow them. Whether Yoshimura, M4, Two Brothers and SC-Project each sell one for these bikes was not checked, nor were the FZR1000 EXUP and the M 1000 XR. The litre factor on these bikes stays unsourced: none of the five full-system or header figures meets the inclusion rule.",
+  "leads": [
+   "Both printed system figures on these bikes sit above the litre factor (Z H2 header 1.054, map recommended; Z1000SX full system 1.123 with the insert out). A peak-to-peak table with the insert in on the H2 or Ninja 1000 would likely move these bikes out of the litre class.",
+   "Akrapovic's full systems save 9.8 kg on the H2 / H2R and 9.85 kg on the Z1000SX, more than any generic row carries (4.7 to 6.6 kg), so the mass part of these rows runs light on those bikes."
+  ],
+  "corroboration": {
+   "class": "big slip-ons (exhaust_class, bikes all >= 80 hp, x1.007)",
+   "bike": "Ninja H2 SX",
+   "ratio": 1.0067,
+   "note": "the generic 1000 cc slip-ons that reach the H2 SX carry 1.007; Akrapovic's own slip-on measured 1.0067"
+  }
  }
 }

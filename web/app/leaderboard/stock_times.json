@@ -20,8 +20,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 998.0,
-   "et_s": 9.57,
-   "trap_kmh": 269.9
+   "et_s": 9.572,
+   "trap_kmh": 267.8
   },
   {
    "id": 122,
@@ -2631,6 +2631,17 @@
    "trap_kmh": 179.8
   },
   {
+   "id": 283,
+   "manufacturer": "Kawasaki",
+   "model": "750 H2 Mach IV (1972-1975)",
+   "year_from": 1972,
+   "year_to": 1975,
+   "category": "sport",
+   "displacement_cc": 748.0,
+   "et_s": 11.918,
+   "trap_kmh": 180.8
+  },
+  {
    "id": 304,
    "manufacturer": "Husqvarna",
    "model": "Norden 901 Expedition (2025)",
@@ -2651,17 +2662,6 @@
    "displacement_cc": 699.0,
    "et_s": 11.923,
    "trap_kmh": 184.7
-  },
-  {
-   "id": 283,
-   "manufacturer": "Kawasaki",
-   "model": "750 H2 Mach IV (1972-1975)",
-   "year_from": 1972,
-   "year_to": 1975,
-   "category": "sport",
-   "displacement_cc": 748.0,
-   "et_s": 11.941,
-   "trap_kmh": 182.3
   },
   {
    "id": 113,
@@ -3027,6 +3027,17 @@
    "trap_kmh": 171.8
   },
   {
+   "id": 281,
+   "manufacturer": "Suzuki",
+   "model": "GT750 'Water Buffalo' (1971-1977)",
+   "year_from": 1971,
+   "year_to": 1977,
+   "category": "sport",
+   "displacement_cc": 738.0,
+   "et_s": 12.412,
+   "trap_kmh": 171.3
+  },
+  {
    "id": 771,
    "manufacturer": "Yamaha",
    "model": "MT-07 SP (2021-2026)",
@@ -3124,17 +3135,6 @@
    "displacement_cc": 1868.0,
    "et_s": 12.524,
    "trap_kmh": 169.5
-  },
-  {
-   "id": 281,
-   "manufacturer": "Suzuki",
-   "model": "GT750 'Water Buffalo' (1971-1977)",
-   "year_from": 1971,
-   "year_to": 1977,
-   "category": "sport",
-   "displacement_cc": 738.0,
-   "et_s": 12.53,
-   "trap_kmh": 162.0
   },
   {
    "id": 273,
@@ -3863,17 +3863,6 @@
    "trap_kmh": 146.9
   },
   {
-   "id": 272,
-   "manufacturer": "Yamaha",
-   "model": "RD400 Daytona (1976-1979)",
-   "year_from": 1976,
-   "year_to": 1979,
-   "category": "sport",
-   "displacement_cc": 398.0,
-   "et_s": 14.284,
-   "trap_kmh": 153.4
-  },
-  {
    "id": 153,
    "manufacturer": "Yamaha",
    "model": "MT-03 (2020-2025)",
@@ -3927,6 +3916,17 @@
    "displacement_cc": 648.0,
    "et_s": 14.351,
    "trap_kmh": 146.4
+  },
+  {
+   "id": 272,
+   "manufacturer": "Yamaha",
+   "model": "RD400 Daytona (1976-1979)",
+   "year_from": 1976,
+   "year_to": 1979,
+   "category": "sport",
+   "displacement_cc": 398.0,
+   "et_s": 14.352,
+   "trap_kmh": 151.8
   },
   {
    "id": 138,
@@ -4292,6 +4292,17 @@
    "trap_kmh": 142.3
   },
   {
+   "id": 1258,
+   "manufacturer": "Kawasaki",
+   "model": "KLX300 (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 292.0,
+   "et_s": 15.384,
+   "trap_kmh": 131.7
+  },
+  {
    "id": 318,
    "manufacturer": "BMW",
    "model": "G 310 RR (2024-2025)",
@@ -4301,17 +4312,6 @@
    "displacement_cc": 313.0,
    "et_s": 15.388,
    "trap_kmh": 140.3
-  },
-  {
-   "id": 1258,
-   "manufacturer": "Kawasaki",
-   "model": "KLX300 (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 292.0,
-   "et_s": 15.391,
-   "trap_kmh": 132.1
   },
   {
    "id": 85,
@@ -4751,7 +4751,7 @@
    "category": "naked",
    "displacement_cc": 199.5,
    "et_s": 16.811,
-   "trap_kmh": 120.6
+   "trap_kmh": 120.5
   },
   {
    "id": 144,
@@ -4827,8 +4827,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 147.3,
-   "et_s": 17.192,
-   "trap_kmh": 120.5
+   "et_s": 17.175,
+   "trap_kmh": 120.7
   },
   {
    "id": 2652,
@@ -4886,6 +4886,17 @@
    "trap_kmh": 123.5
   },
   {
+   "id": 747,
+   "manufacturer": "Kawasaki",
+   "model": "KLX 230 (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 233.0,
+   "et_s": 17.5,
+   "trap_kmh": 114.5
+  },
+  {
    "id": 172,
    "manufacturer": "Royal Enfield",
    "model": "Scram 411 (2022-2026)",
@@ -4895,17 +4906,6 @@
    "displacement_cc": 411.0,
    "et_s": 17.507,
    "trap_kmh": 117.0
-  },
-  {
-   "id": 747,
-   "manufacturer": "Kawasaki",
-   "model": "KLX 230 (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 233.0,
-   "et_s": 17.514,
-   "trap_kmh": 114.8
   },
   {
    "id": 171,
@@ -4926,7 +4926,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 155.0,
-   "et_s": 17.577,
+   "et_s": 17.578,
    "trap_kmh": 117.4
   },
   {
@@ -5036,7 +5036,7 @@
    "year_to": 2022,
    "category": "naked",
    "displacement_cc": 164.9,
-   "et_s": 17.989,
+   "et_s": 17.99,
    "trap_kmh": 115.6
   },
   {
@@ -5060,6 +5060,17 @@
    "displacement_cc": 225.9,
    "et_s": 18.032,
    "trap_kmh": 112.7
+  },
+  {
+   "id": 261,
+   "manufacturer": "Honda",
+   "model": "CBR150R (Indonesia) (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.036,
+   "trap_kmh": 115.6
   },
   {
    "id": 349,
@@ -5117,17 +5128,6 @@
    "trap_kmh": 113.1
   },
   {
-   "id": 261,
-   "manufacturer": "Honda",
-   "model": "CBR150R (Indonesia) (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.197,
-   "trap_kmh": 116.0
-  },
-  {
    "id": 259,
    "manufacturer": "Honda",
    "model": "Sonic 150R (Indonesia) (2015-2022)",
@@ -5135,7 +5135,7 @@
    "year_to": 2022,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.199,
+   "et_s": 18.165,
    "trap_kmh": 114.5
   },
   {
@@ -5179,7 +5179,7 @@
    "year_to": 2026,
    "category": "scooter",
    "displacement_cc": 155.0,
-   "et_s": 18.296,
+   "et_s": 18.297,
    "trap_kmh": 111.9
   },
   {
@@ -5190,8 +5190,19 @@
    "year_to": 2024,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.332,
-   "trap_kmh": 112.8
+   "et_s": 18.317,
+   "trap_kmh": 112.3
+  },
+  {
+   "id": 263,
+   "manufacturer": "Yamaha",
+   "model": "Y15ZR (Malaysia) (2015-2020)",
+   "year_from": 2015,
+   "year_to": 2020,
+   "category": "sport",
+   "displacement_cc": 149.7,
+   "et_s": 18.318,
+   "trap_kmh": 112.1
   },
   {
    "id": 256,
@@ -5201,8 +5212,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.333,
-   "trap_kmh": 112.6
+   "et_s": 18.32,
+   "trap_kmh": 112.7
   },
   {
    "id": 82,
@@ -5234,7 +5245,7 @@
    "year_to": 2012,
    "category": "naked",
    "displacement_cc": 199.0,
-   "et_s": 18.379,
+   "et_s": 18.38,
    "trap_kmh": 109.8
   },
   {
@@ -5278,7 +5289,7 @@
    "year_to": 2020,
    "category": "sport",
    "displacement_cc": 149.7,
-   "et_s": 18.481,
+   "et_s": 18.472,
    "trap_kmh": 111.5
   },
   {
@@ -5293,17 +5304,6 @@
    "trap_kmh": 107.9
   },
   {
-   "id": 263,
-   "manufacturer": "Yamaha",
-   "model": "Y15ZR (Malaysia) (2015-2020)",
-   "year_from": 2015,
-   "year_to": 2020,
-   "category": "sport",
-   "displacement_cc": 149.7,
-   "et_s": 18.517,
-   "trap_kmh": 111.3
-  },
-  {
    "id": 264,
    "manufacturer": "Yamaha",
    "model": "Y15ZR V2 (Malaysia) (2021-2026)",
@@ -5311,7 +5311,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.7,
-   "et_s": 18.557,
+   "et_s": 18.547,
    "trap_kmh": 111.2
   },
   {
@@ -5322,7 +5322,7 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 184.0,
-   "et_s": 18.566,
+   "et_s": 18.567,
    "trap_kmh": 110.2
   },
   {
@@ -5366,7 +5366,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 164.82,
-   "et_s": 18.646,
+   "et_s": 18.647,
    "trap_kmh": 112.6
   },
   {
@@ -5399,7 +5399,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.9,
-   "et_s": 18.759,
+   "et_s": 18.76,
    "trap_kmh": 111.4
   },
   {
@@ -5432,7 +5432,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 149.16,
-   "et_s": 18.838,
+   "et_s": 18.84,
    "trap_kmh": 110.2
   },
   {
@@ -5443,7 +5443,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 149.16,
-   "et_s": 18.856,
+   "et_s": 18.858,
    "trap_kmh": 109.2
   },
   {
@@ -5524,17 +5524,6 @@
    "trap_kmh": 111.3
   },
   {
-   "id": 276,
-   "manufacturer": "Yamaha",
-   "model": "RX135 (5-speed India) (1997-2005)",
-   "year_from": 1997,
-   "year_to": 2005,
-   "category": "naked",
-   "displacement_cc": 132.0,
-   "et_s": 19.024,
-   "trap_kmh": 109.5
-  },
-  {
    "id": 313,
    "manufacturer": "Honda",
    "model": "SP 160 (2024-2025)",
@@ -5542,8 +5531,19 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.038,
+   "et_s": 19.04,
    "trap_kmh": 110.0
+  },
+  {
+   "id": 276,
+   "manufacturer": "Yamaha",
+   "model": "RX135 (5-speed India) (1997-2005)",
+   "year_from": 1997,
+   "year_to": 2005,
+   "category": "naked",
+   "displacement_cc": 132.0,
+   "et_s": 19.047,
+   "trap_kmh": 109.2
   },
   {
    "id": 346,
@@ -5553,7 +5553,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 160.3,
-   "et_s": 19.125,
+   "et_s": 19.126,
    "trap_kmh": 107.4
   },
   {
@@ -5597,7 +5597,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 149.0,
-   "et_s": 19.234,
+   "et_s": 19.235,
    "trap_kmh": 108.1
   },
   {
@@ -5619,7 +5619,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 125.0,
-   "et_s": 19.469,
+   "et_s": 19.47,
    "trap_kmh": 105.6
   },
   {
@@ -5652,8 +5652,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 149.68,
-   "et_s": 19.6,
-   "trap_kmh": 104.9
+   "et_s": 19.602,
+   "trap_kmh": 105.0
   },
   {
    "id": 350,
@@ -5663,7 +5663,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 162.71,
-   "et_s": 19.654,
+   "et_s": 19.655,
    "trap_kmh": 103.8
   },
   {
@@ -5751,7 +5751,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 149.0,
-   "et_s": 20.272,
+   "et_s": 20.273,
    "trap_kmh": 100.6
   },
   {
@@ -5762,7 +5762,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.513,
+   "et_s": 20.515,
    "trap_kmh": 100.0
   },
   {
@@ -5784,8 +5784,8 @@
    "year_to": 1996,
    "category": "naked",
    "displacement_cc": 98.0,
-   "et_s": 20.725,
-   "trap_kmh": 101.2
+   "et_s": 20.694,
+   "trap_kmh": 100.8
   },
   {
    "id": 718,
@@ -5795,7 +5795,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.816,
+   "et_s": 20.817,
    "trap_kmh": 99.0
   },
   {
@@ -5806,7 +5806,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 123.94,
-   "et_s": 20.823,
+   "et_s": 20.841,
    "trap_kmh": 97.7
   },
   {
@@ -5817,7 +5817,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.94,
-   "et_s": 20.825,
+   "et_s": 20.846,
    "trap_kmh": 98.3
   },
   {
@@ -5828,7 +5828,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 124.7,
-   "et_s": 20.969,
+   "et_s": 20.972,
    "trap_kmh": 97.1
   },
   {
@@ -5839,7 +5839,7 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 124.4,
-   "et_s": 20.975,
+   "et_s": 20.978,
    "trap_kmh": 98.8
   },
   {
@@ -5894,19 +5894,8 @@
    "year_to": 2026,
    "category": "scooter",
    "displacement_cc": 124.8,
-   "et_s": 21.418,
-   "trap_kmh": 95.1
-  },
-  {
-   "id": 1260,
-   "manufacturer": "Hero",
-   "model": "Passion XPro 110 (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 110.0,
-   "et_s": 22.677,
-   "trap_kmh": 87.6
+   "et_s": 21.398,
+   "trap_kmh": 94.8
   },
   {
    "id": 290,
@@ -5916,8 +5905,19 @@
    "year_to": 1996,
    "category": "naked",
    "displacement_cc": 246.0,
-   "et_s": 22.759,
-   "trap_kmh": 78.9
+   "et_s": 22.548,
+   "trap_kmh": 81.0
+  },
+  {
+   "id": 1260,
+   "manufacturer": "Hero",
+   "model": "Passion XPro 110 (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 110.0,
+   "et_s": 22.698,
+   "trap_kmh": 87.6
   },
   {
    "id": 777,
@@ -5927,7 +5927,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 125.0,
-   "et_s": 23.0,
+   "et_s": 23.002,
    "trap_kmh": 89.0
   },
   {
@@ -5938,7 +5938,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 97.2,
-   "et_s": 23.153,
+   "et_s": 23.154,
    "trap_kmh": 87.6
   }
  ],

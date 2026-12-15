@@ -10,6 +10,41 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — wheel radius from two-digit, inch and slick tyre sizes; the Y15ZR and CBR150R on maker documents (2026-12-15)
+- The importer read a rear rolling radius only from three-digit metric tyre
+  sizes, so 21 bikes on 80/90-17, 80/100-18, inch (3.50-18, 4.00-18,
+  4.10-18) or 90/90-12 rears ran the 0.302 m default of a superbike tyre,
+  and the Ninja H2R's 190/650R17 slick was read as a 65 % sidewall.
+  `importer.tire_rolling_radius_m` reads every size in the catalog
+  (`tests/test_small_bike_wheels_and_gearing.py`). Reference times
+  unchanged.
+- Yamaha Y15ZR (Malaysia) 2015: gearbox, primary (3.042), kerb weight
+  (115 kg is the manual's curb weight, not dry), 120/70-17 rear and
+  wheelbase from Yamaha's T150 owner's manual served by Hong Leong Yamaha.
+  `scripts/patch_2026_12_15_y15zr_rear_tyre.py` re-picks its OEM rear tyre.
+- Honda CBR150R (Indonesia) 2021: gearing from Honda's Philippine owner's
+  manual for the same K45 engine (`other_market`), with the 2021 parts
+  catalogue's readable gears agreeing.
+- Same 288 tests: 0.2266 s -> 0.2273 s, recorded as an allowed regression:
+  the true kerb weight makes the Y15ZR 0.19 s quicker against tests it
+  already beat, and commuters go from 0.234 s to 0.258 s; two-strokes
+  improve from 0.294 s to 0.290 s, the CBR150R from +0.13 s to -0.04 s.
+  `reports/gearing_sourcing_2026_12.md`, batch 20. Surrogate v2.46.
+
+### Fixed — three more bike-named parts fit only the bikes their makers list (2026-12-15)
+- BMC's Hayabusa race filter now fits the 2008-2020 Hayabusa only (BMC sells
+  other filters for the first and third generations and the B-King). The
+  Power Commander for the Interceptor 650 fits the Interceptor and
+  Continental GT 650, and the K&N filter fits those two and the Bear 650.
+  They no longer reach the Shotgun, Classic or Super Meteor 650. Each maker
+  list was read twice.
+- The generic 1000 cc full systems keep their fit on the supercharged H2s
+  and the Ninja 1000s, because Akrapovič sells full systems for both. None
+  of Akrapovič's printed figures for those bikes can test the litre factor,
+  so it stays unsourced there; an H2 SX slip-on table agrees with the big
+  slip-on class (1.0067 against 1.007). No stock time moves
+  (`reports/mod_audit_2026_12.md` section 22).
+
 ### Fixed — bore, stroke and cylinders that do not make the displacement (2026-12-15)
 - `scripts/check_engine_geometry.py` flags a catalog entry whose bore,
   stroke and cylinder count miss its `displacement_cc` by more than 1 %

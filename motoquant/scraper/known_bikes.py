@@ -10621,9 +10621,13 @@ HONDA_CBR150R_2021 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        "gear_ratios": [2.833, 1.875, 1.400, 1.133, 0.969, 0.852],
+        # Gearing (December 2026) from Honda Motor Co.'s Philippine CBR150R
+        # owner's manual (same K45 engine), other-market evidence; see
+        # sourced_gearing.py. Was a placeholder 2.833 ... 0.852 cassette on 15/40.
+        "primary_ratio": 3.260,
+        "gear_ratios": [3.083, 1.941, 1.500, 1.227, 1.041, 0.923],
         "front_sprocket": 15,
-        "rear_sprocket": 40,
+        "rear_sprocket": 45,
         "chain_pitch": "428",
         # 2026-12 kerb-weight fix: the 136 kg previously stored as dry mass is the
         # published kerb figure. Source: Wahana Honda (official Astra Honda Motor main
@@ -10813,20 +10817,23 @@ YAMAHA_Y15ZR_2015 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "sohc",
         "gears": 5,
-        "gear_ratios": [2.833, 1.882, 1.400, 1.133, 0.956],
+        # Gearing, kerb weight and tyres (December 2026) from Yamaha's T150
+        # owner's manual (B17-F8199-30, July 2015), served by Hong Leong Yamaha
+        # Motor as the Y15ZR manual: primary 3.042 (73/24), 34/12 30/16 30/21
+        # 24/21 22/23, final 42/14, "Curb weight: 115 kg", rear 120/70-17M/C
+        # (https://www.yamaha-motor.com.my/wp-content/uploads/2019/01/B17-Y15ZR-EN.pdf).
+        # The row carried a placeholder cassette with no primary, an 80/90-17
+        # rear, and the 115 kg as a dry weight from a launch report (Bikes
+        # Republic "Dry weight 115 kg"); the maker prints it as curb weight.
+        "primary_ratio": 3.0417,
+        "gear_ratios": [2.8333, 1.875, 1.4286, 1.1429, 0.9565],
         "front_sprocket": 14,
         "rear_sprocket": 42,
         "chain_pitch": "428",
-        # 2026-12 kerb-weight fix: the stored figure is Yamaha's published dry weight
-        # for the start of this band. Source: Bikes Republic 2015 Yamaha Y15ZR launch
-        # article (spec table) "Dry weight 115 kg"
-        # (https://www.bikesrepublic.com/bm/gallery-2015-yamaha-y15zr-launched-at-berjaya-times-square-rm8000-ish-incl-gst/).
-        # 2015 launch model; the 2019 update is about 2 kg heavier.
-        "dry_mass_kg": 115.0,
-        "raw_data": {"dry_mass_label": "Dry Weight"},
-        "wheelbase_mm": 1280.0,
+        "wet_mass_kg": 115.0,
+        "wheelbase_mm": 1290.0,
         "front_tire_size": "70/90-17",
-        "rear_tire_size": "80/90-17",
+        "rear_tire_size": "120/70-17",
         "cd": 0.72,
         "frontal_area_m2": 0.44,
     },
