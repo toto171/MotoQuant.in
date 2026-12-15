@@ -10,6 +10,26 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — Cycle World citations nobody can find, and figures copied between bikes (2026-12-15)
+- Nine "Cycle World YYYY" rows that are in neither Cycle World's print
+  archive nor a readable web copy are labelled `unverified`: weight 0.5
+  (was 0.7 or 1.0) and holdable by the benchmark review. Their figures are
+  unchanged. The 2018 Ninja H2 SX row traced to a Cycle World web article,
+  read three times; its test bike's 269.4 kg and 166 hp dyno power are row
+  conditions.
+- The benchmark review flags one time and speed given for different bikes
+  in one source. This holds the "Cycle World 2020" 9.95 s @ 240 km/h figure
+  carried by both the Z H2 and the CBR1000RR-R (four bindings). The 2024
+  ZX-6R row, a copy of the 2019 MotoStatz test, is now a platform
+  substitution.
+- The "10 closest matches" tables leave out unverified citations
+  (±0.013 → ±0.015 s).
+- Accuracy 0.2164 s over 259 → 0.2203 s over 255 (allowed regression,
+  more truthful data). Write-up `reports/unverified_citations_2026_12.md`;
+  the big inline-fours' low traps on measured power are traced to Sport
+  Rider's 2,000 ft venue, not physics (`reports/top_end_leads_2026_12.md`,
+  section 6).
+
 ### Added — repeat Sport Rider tests of sport bikes (2026-12-15)
 - 42 more rows of Sport Rider's archive table as second tests of sport bikes
   that already had one measured strip test (GSX-R600/750/1000, TL1000R,

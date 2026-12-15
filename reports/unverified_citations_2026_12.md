@@ -130,13 +130,13 @@ the generation stays open. Both rows stay measured and are marked advisory.
 
 | | Weighted mean \|error\| | Runs | Bias |
 |---|---|---|---|
-| main after PR 221 | 0.2172 s | 259 | −0.0031 s |
-| this change | 0.2212 s | 255 | −0.0022 s |
+| main after PR 223 | 0.2164 s | 259 | −0.0021 s |
+| this change | 0.2203 s | 255 | −0.0011 s |
 
 This was recorded as an allowed regression from more truthful data. The
 change splits into three parts:
 
-- Holding the four bindings of the template: +0.0010 s.
+- Holding the four bindings of the template: +0.0009 s.
 - Downweighting the untraced rows: +0.0022 s. They sat close to the
   simulation (Brutale −0.007, Streetfighter V4 −0.031, ZX-10R −0.072 s).
 - Scoring the H2 SX at its measured test bike: +0.0008 s.
@@ -145,16 +145,16 @@ Changes by class:
 
 | Class | Before | After |
 |---|---|---|
-| 195 hp and up | 0.200 s over 28 | 0.219 s over 24; measured share 0.95 → 0.77 |
+| 195 hp and up | 0.195 s over 28 | 0.213 s over 24; measured share falls |
 | Touring (H2 SX SE+) | 0.237 s | 0.270 s |
-| 600-1000 sport (MT-09 rows, ZX-6R 2024) | 0.163 s | 0.166 s |
+| 600-1000 sport (MT-09 rows, ZX-6R 2024) | 0.164 s | 0.166 s |
 | Big-bore road (1290 Super Duke R) | 0.194 s | 0.197 s |
 
 Scored on the generic day instead, the change is 0.241 → 0.245 s.
 
 The site's "10 closest matches" table now leaves out unverified citations, as
 it leaves out derived rows (`scripts/audit_headline_stats.py`). The Brutale
-1000 RR row drops out, the RSV Mille comes in, and the mean is ±0.013 → ±0.014 s.
+1000 RR row drops out, the RSV Mille comes in, and the mean is ±0.013 → ±0.015 s.
 
 ## 5. Leads
 
