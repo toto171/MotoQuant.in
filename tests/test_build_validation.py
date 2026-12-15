@@ -132,7 +132,7 @@ class TestCatalogBuilds:
 
 class TestTwoStrokePipes:
     def test_rd350_chambers_change_is_near_cycle_world(self, fresh):
-        # The catalog's +9 hp chambers take 0.75 s and add 4 mph; Cycle World's
+        # The catalog's +9 hp chambers take 0.81 s and add 5.7 mph; Cycle World's
         # pipes (with the jetting they need) took 0.91 s and added 5.95 mph,
         # so the row is not too high (report section 21).
         (r,) = [x for x in fresh["tests"] if "rd350" in x["id"]]

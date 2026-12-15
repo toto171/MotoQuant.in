@@ -1520,9 +1520,10 @@ in `scripts/build_tests.json` (section 15). Two were found and read twice.
   86.35 mph. With DG road chambers and the jetting they need (mains 105 to
   110, needle one notch richer, timing 2.2 mm), and nothing else changed, it
   ran 13.91 s at 92.30 mph. The catalog's RD350 chambers (+9 hp, +23 %)
-  take 0.75 s off and add 4.0 mph in the sim. The measured change is 0.91 s
-  and 5.95 mph. The row is not too high: if anything, the measured trap
-  gain points to more.
+  take 0.81 s off and add 5.7 mph in the sim (0.75 s and 4.0 mph before the
+  two-stroke curve lost its 1.10 power factor, see below). The measured
+  change is 0.91 s and 5.95 mph. The row is not too high: if anything, the
+  measured trap gain points to more.
 * *Motocross Action, 2023.* The TC250, which shares the KTM 250 SX's engine,
   went from 52.12 to 53.38 hp (+2.4 %) with FMF's Factory Fatty pipe and
   Powercore 2.1 silencer. The catalog's FMF row (a Gnarly pipe, +3 hp) gives
@@ -1543,7 +1544,10 @@ headline's row). The two-stroke torque curve in `defaults.py` multiplies
 torque by 1.10 below 50 hp, and by 1.07 from 50 to 80 hp, to close an
 elapsed-time gap. The traps suggest the factor makes up for curve shape with
 top-end power. The 250 SX shows the same pattern: 51.2 hp at the wheel from
-a 48 hp claim.
+a 48 hp claim. *Taken up in `reports/two_stroke_power_2026_12.md`:* the
+factor is gone. The stock RD350 now runs 14.62 s at 92.5 mph with 37.2 hp at
+the wheel (error -0.20 s and +6.2 mph against the 1978 test, was -0.63 s and
++9.3 mph), and the piped build 13.81 s (error -0.10 s, was -0.47 s).
 
 Guards: `tests/test_exhaust_weights.py` (the reads agree and add up, the
 generic rows sit inside the printed ranges, and the flags hold) and
