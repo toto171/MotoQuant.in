@@ -362,3 +362,16 @@ lighter than a magazine's scale on 54 bikes, which reads as a top-end error
 one: the benchmark review's holds move when catalog weights do, so rewrite
 `scripts/benchmark_holds.json` before the sweep report and the validation
 data, or the two will disagree.
+
+### T36: A table value is not the bike's value
+The tyre table lists every tyre's grip on its own scale; a bike's stock grip
+is fitted with the rest of its config against measured tests. Writing a tyre's
+table grip straight into the config made 470 bikes change time when fitted
+with the tyre they already wear (up to 0.37 s quicker and 0.67 s slower). A
+swap is a ratio against the bike's OEM tyre (`tire_repo.swapped_rear_mu`).
+The same trap for parts: a part changes a time only through what the real
+part changes. A steering damper that set the launch rpm, a shock that raised
+tyre grip, a fuel pump that added horsepower all looked plausible as single
+rows. Every surface that fits parts goes through `parts/build.plan_build`
+(one part per slot, one order), so the optimizer, the simulator, the chat and
+the CLI build the same bike (`reports/mod_audit_2026_12.md`).

@@ -16,6 +16,7 @@ roi.py fixes (October 2026 audit), driven through the production entry points
 """
 
 import copy
+import json
 import sqlite3
 from pathlib import Path
 
@@ -31,6 +32,7 @@ from motoquant.analysis.roi import (
     PartROIResult,
     _knapsack_group_key,
     apply_order_ids,
+    exclusive_slot,
     find_best_build,
     part_slot,
     refine_build,
@@ -180,8 +182,22 @@ class TestPartSlots:
 
     def test_suspension_fallbacks(self, repo):
         assert part_slot(repo.get(105)) == "suspension:shock"  # coilover kit
-        assert part_slot(repo.get(396)) == "lowering_kit"
-        assert part_slot(repo.get(398)) == "lowering_kit"
+        # The Galfer kit and Brock's linkage are filed under lowering_kit since
+        # the December 2026 mod audit; a lowering part filed under suspension
+        # still takes the lowering slot.
+        for pid in (396, 398):
+            assert repo.get(pid)["category_name"] == "lowering_kit"
+            assert exclusive_slot(repo.get(pid)) == "lowering_kit"
+        for name, stype in (
+            ("Lowering Kit Rear", "lowering_kit"),
+            ("Lowering Link", ""),
+        ):
+            row = {
+                "category_name": "suspension",
+                "model_name": name,
+                "specifications": json.dumps({"type": stype} if stype else {}),
+            }
+            assert part_slot(row) == "lowering_kit", name
 
     def test_nitrous_shares_the_forced_induction_group(self):
         def mk(pid, cat):

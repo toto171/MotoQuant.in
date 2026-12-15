@@ -211,6 +211,11 @@ _EXCLUSIVE_CATEGORY_ALIASES: dict[str, str] = {
     "lockup_clutch": "clutch_kit",
     "air_shifter": "quickshifter",
     "nitrous": "boost_kit",
+    # A fuel controller filed under fuel_system (Bazzaz, HealTech iFlash, AEM
+    # Infinity) re-maps fuelling exactly as a Power Commander or an ECU flash
+    # in 'ecu' does: one engine map runs the engine, so their gains cannot
+    # add (December 2026 mod audit).
+    "fuel_system:controller": "ecu",
 }
 
 # Categories whose parts flip the engine to forced induction. They are
@@ -623,6 +628,30 @@ _SUSP_FALLBACK_SLOT: dict[str, str] = {
 _LOWERING_NAME_RE = re.compile(r"\blowering\b", re.IGNORECASE)
 _COILOVER_NAME_RE = re.compile(r"\bcoil[- ]?over\b", re.IGNORECASE)
 
+# Parts filed under 'ecu' that are not the engine map. Without these the
+# 'ecu' slot let a two-stroke race head block a CDI, a power-valve controller
+# block a jetting map, and a steering damper block every ECU flash (December
+# 2026 mod audit). Each has its own one-per-bike slot instead.
+_ECU_TYPE_SLOT: dict[str, str] = {
+    "stabilizer": "steering_damper",
+    "steering_damper": "steering_damper",
+    "programmable_powervalve_controller": "powervalve_controller",
+    "powervalve_controller": "powervalve_controller",
+    "cylinder_head": "cylinder_head",
+    "cylinder_head_big_bore": "cylinder_head",
+    "head_insert": "cylinder_head",
+    "cdi_ignition": "ignition",
+    "programmable_cdi": "ignition",
+    "race_stator_cdi_combo": "ignition",
+}
+_ECU_NAME_SLOTS: tuple[tuple[re.Pattern, str], ...] = (
+    (re.compile(r"\bservo\s+eliminator\b", re.IGNORECASE), "exhaust_servo"),
+    (
+        re.compile(r"\b(stabili[sz]er|steering\s+damper)\b", re.IGNORECASE),
+        "steering_damper",
+    ),
+)
+
 
 def _first_name_slot(name: str, table) -> str | None:
     for pattern, slot in table:
@@ -691,7 +720,8 @@ def part_slot(part: dict) -> str | None:
                 return "lowering_kit"
             if _COILOVER_NAME_RE.search(name):
                 return "suspension:shock"
-            return None
+            # A steering damper is a suspension part with its own mount.
+            return _ECU_TYPE_SLOT.get(stype) or _first_name_slot(name, _ECU_NAME_SLOTS)
 
         if cat == "fuel_system":
             sub = _FUEL_TYPE_SLOT.get(stype) or _first_name_slot(name, _FUEL_NAME_SLOTS)
@@ -702,8 +732,37 @@ def part_slot(part: dict) -> str | None:
         if cat == "bodywork":
             sub = _BODY_TYPE_SLOT.get(stype) or _first_name_slot(name, _BODY_NAME_SLOTS)
             return f"bodywork:{sub}" if sub else None
+
+        if cat == "ecu":
+            # None here = the engine map itself: the 'ecu' category slot.
+            return _ECU_TYPE_SLOT.get(stype) or _first_name_slot(name, _ECU_NAME_SLOTS)
     except Exception:  # noqa: BLE001 — classification must never break a build
         logging.getLogger(__name__).debug("part_slot failed", exc_info=True)
+    return None
+
+
+def exclusive_slot(part: dict) -> str | None:
+    """The one-per-bike group a part row belongs to, or None if it stacks freely.
+
+    The rule of the optimizer's knapsack (``_knapsack_group_key``) for a raw
+    part row carrying ``category_name``: its physical slot when it has one,
+    else its exclusive category, with the cross-category aliases (nitrous
+    shares the forced-induction slot, a fuel controller the engine-map slot).
+    The simulation routes, the chat agent and the parts list use it, so every
+    surface refuses the builds the optimizer can never pick. Never raises.
+    """
+    if not isinstance(part, dict):
+        return None
+    cat = str(part.get("category_name") or "").lower()
+    slot = part_slot(part)
+    if cat == "sprocket":
+        return slot if slot and slot.startswith("sprocket:") else None
+    if slot:
+        return _EXCLUSIVE_CATEGORY_ALIASES.get(slot, slot)
+    if cat in ("brakes", "suspension"):
+        return None
+    if cat in EXCLUSIVE_CATEGORIES:
+        return _EXCLUSIVE_CATEGORY_ALIASES.get(cat, cat)
     return None
 
 

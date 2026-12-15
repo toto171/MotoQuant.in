@@ -1533,10 +1533,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "adjustable",
                     "preload_mm": 35,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -5,
-                    "chassis.dry_mass_kg": 0.20,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.2},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -1564,10 +1561,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "twin_tube",
                     "preload_mm": 42,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -6,
-                    "chassis.dry_mass_kg": 0.25,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.25},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -1593,10 +1587,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "adjustable",
                     "preload_mm": 50,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -8,
-                    "chassis.dry_mass_kg": 0.35,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.35},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -1622,10 +1613,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "fully_adjustable",
                     "preload_mm": 65,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -10,
-                    "chassis.dry_mass_kg": 0.42,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.42},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -1654,10 +1642,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "fully_adjustable",
                     "preload_mm": 68,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -12,
-                    "chassis.dry_mass_kg": 0.45,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.45},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -1684,10 +1669,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "adjustable",
                     "preload_mm": 45,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -7,
-                    "chassis.dry_mass_kg": 0.22,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.22},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -1714,10 +1696,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "twin_tube",
                     "preload_mm": 62,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -11,
-                    "chassis.dry_mass_kg": 0.40,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.4},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -1745,10 +1724,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "fully_adjustable",
                     "preload_mm": 66,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -11,
-                    "chassis.dry_mass_kg": 0.38,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.38},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -1776,10 +1752,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "damper_type": "adjustable",
                     "preload_mm": 60,
                 },
-                "param_deltas": {
-                    "chassis.cog_height_mm": -10,
-                    "chassis.dry_mass_kg": 0.38,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.38},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -2563,10 +2536,11 @@ def seed_indian_retailer_depth(db) -> int:
                     "shift_time_ms": 50,
                     "data_logging": True,
                 },
-                "param_deltas": {
-                    "drivetrain.total_shift_time_ms": -60,
-                    "chassis.dry_mass_kg": 0.15,
+                "param_overrides": {
+                    "drivetrain.quickshifter": True,
+                    "drivetrain.total_shift_time_ms": 50.0,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 0.15},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -2595,10 +2569,11 @@ def seed_indian_retailer_depth(db) -> int:
                     "shift_time_ms": 55,
                     "data_logging": True,
                 },
-                "param_deltas": {
-                    "drivetrain.total_shift_time_ms": -55,
-                    "chassis.dry_mass_kg": 0.12,
+                "param_overrides": {
+                    "drivetrain.quickshifter": True,
+                    "drivetrain.total_shift_time_ms": 55.0,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 0.12},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -2625,10 +2600,11 @@ def seed_indian_retailer_depth(db) -> int:
                     "shift_time_ms": 52,
                     "data_logging": False,
                 },
-                "param_deltas": {
-                    "drivetrain.total_shift_time_ms": -58,
-                    "chassis.dry_mass_kg": 0.14,
+                "param_overrides": {
+                    "drivetrain.quickshifter": True,
+                    "drivetrain.total_shift_time_ms": 52.0,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 0.14},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -2656,10 +2632,11 @@ def seed_indian_retailer_depth(db) -> int:
                     "shift_time_ms": 54,
                     "data_logging": True,
                 },
-                "param_deltas": {
-                    "drivetrain.total_shift_time_ms": -56,
-                    "chassis.dry_mass_kg": 0.16,
+                "param_overrides": {
+                    "drivetrain.quickshifter": True,
+                    "drivetrain.total_shift_time_ms": 54.0,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 0.16},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -2687,10 +2664,11 @@ def seed_indian_retailer_depth(db) -> int:
                     "shift_time_ms": 51,
                     "data_logging": True,
                 },
-                "param_deltas": {
-                    "drivetrain.total_shift_time_ms": -59,
-                    "chassis.dry_mass_kg": 0.15,
+                "param_overrides": {
+                    "drivetrain.quickshifter": True,
+                    "drivetrain.total_shift_time_ms": 51.0,
                 },
+                "param_deltas": {"chassis.dry_mass_kg": 0.15},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -2727,10 +2705,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "flow_rate_lph": 255,
                     "pressure_bar": 4.0,
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 1.5,
-                    "chassis.dry_mass_kg": 0.25,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.25},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -2789,10 +2764,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "max_pressure_bar": 7.0,
                     "injector_capacity_cc": 1000,
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 1.5,
-                    "chassis.dry_mass_kg": 0.32,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.32},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {
@@ -2820,10 +2792,7 @@ def seed_indian_retailer_depth(db) -> int:
                     "flow_rate_lph": 255,
                     "pressure_bar": 4.0,
                 },
-                "param_deltas": {
-                    "engine.peak_power_hp": 1.5,
-                    "chassis.dry_mass_kg": 0.25,
-                },
+                "param_deltas": {"chassis.dry_mass_kg": 0.25},
                 "fitment_rules": {
                     "tier": "family",
                     "match": {

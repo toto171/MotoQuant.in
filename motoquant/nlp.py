@@ -1202,7 +1202,7 @@ class NLSimRunner:
                 if tyre is None:
                     parts_not_applied.append({"category": category, "reason": reason})
                     continue
-                config.tires.mu_peak = float(tyre["mu_peak"])
+                config.tires.mu_peak = float(tyre["swapped_mu_peak"])
                 if remaining is not None:
                     remaining -= float(tyre.get("price_inr") or 0.0)
                 applied_details.append(
@@ -1266,12 +1266,13 @@ class NLSimRunner:
         """
         import copy
 
-        from .analysis.outlaw import _best_drag_tire
+        from .analysis.outlaw import _best_drag_tire, drag_tire_mu
 
         best = _best_drag_tire(self.db.tires, bike_id)
         if best is None:
             return None, "no drag tyre is listed for this bike, so none was applied"
-        if float(best.get("mu_peak") or 0.0) <= float(config.tires.mu_peak):
+        new_mu = drag_tire_mu(self.db.tires, bike_id, float(config.tires.mu_peak), best)
+        if new_mu <= float(config.tires.mu_peak):
             return (
                 None,
                 "no listed drag tyre grips better than the tyre already fitted",
@@ -1280,14 +1281,14 @@ class NLSimRunner:
         if budget_left is not None and price > budget_left:
             return None, "the best drag tyre for this bike costs more than the budget"
         trial = copy.deepcopy(config)
-        trial.tires.mu_peak = float(best["mu_peak"])
+        trial.tires.mu_peak = new_mu
         if not memo(trial)[0] < memo(config)[0]:
             return (
                 None,
                 "the best drag tyre listed for this bike does not make it "
                 "quicker in the simulation, so it was not applied",
             )
-        return best, ""
+        return {**best, "swapped_mu_peak": new_mu}, ""
 
     # Nickname / model code -> (model_name substring, model_code) of the one
     # benchmarked bike it means; the lowest catalog id among the matches wins
