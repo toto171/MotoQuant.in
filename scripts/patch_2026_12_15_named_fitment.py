@@ -10,8 +10,10 @@ other BMW fours, Pulsar NS200 parts on the RS 200 and the 2007-12 Pulsar
 200, the Himalayan slip-on on the Scrams). Section 22 adds three: the BMC
 Hayabusa filter on the other Hayabusa generations and the B-King, and the
 Power Commander and K&N filter for the Interceptor 650 on the other Royal
-Enfield 650s. Each now fits the bikes it is named for and the bikes its
-maker's list names (seed_catalogs/named_fitment.py). The seed applies the
+Enfield 650s. Section 26 widens one: the MWR KTM 390 / Husqvarna 401
+filter, whose 375 cc floor missed every 373 cc KTM 390 and both 401s. Each
+now fits the bikes it is named for and the bikes its maker's list names
+(seed_catalogs/named_fitment.py). The seed applies the
 same (seed-source fold rule).
 
 Idempotent: a second run changes nothing. Chain position: last.

@@ -2868,6 +2868,63 @@
       "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
      }
     ]
+   },
+   {
+    "part_number": "MWR-PRO-KTM390",
+    "fits": "MWR KTM 390 filters: Duke 390 2012-2024 and RC 390 2015-2024 (MC-050-15, MC-050-17-R), and the Husqvarna 401s the row names",
+    "rule_adds": {
+     "models": [
+      "Duke 390 (2013-2016)",
+      "Duke 390 (2017-2023)",
+      "390 Duke (2023-2024)",
+      "390 Duke Gen 3 (2024-2026)",
+      "RC 390 (2022-2024)",
+      "RC 390 Gen 3 (2024-2026)",
+      "Svartpilen 401 (2020-2024)",
+      "Vitpilen 401 (2020-2024)"
+     ]
+    },
+    "rule_drops": {
+     "displacement_min_cc": 375
+    },
+    "catalog_bikes_before": [
+     "390 Duke Gen 3 (2024-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Duke 390 (2017-2023)",
+     "RC 390 (2022-2024)",
+     "Svartpilen 401 (2020-2024)",
+     "Vitpilen 401 (2020-2024)",
+     "390 Duke (2023-2024)",
+     "Duke 390 (2013-2016)",
+     "390 Duke Gen 3 (2024-2026)",
+     "RC 390 Gen 3 (2024-2026)"
+    ],
+    "dropped": [],
+    "gained": [
+     "Duke 390 (2017-2023)",
+     "RC 390 (2022-2024)",
+     "Svartpilen 401 (2020-2024)",
+     "Vitpilen 401 (2020-2024)",
+     "390 Duke (2023-2024)",
+     "Duke 390 (2013-2016)",
+     "RC 390 Gen 3 (2024-2026)"
+    ],
+    "note": "section 26: the 375 cc floor missed every 373 cc KTM 390 and both Husqvarna 401s. The rule now names the Dukes and RC 390s MWR lists and the 401s the row's name gives (they share the 2017-on Duke intake; no MWR page read names them). No MWR list names the 390 Adventure, so it stays out. 'Duke 390 2024' in MWR's table is kept on both 2024 Duke rows (the catalog carries a 373 cc 2023-24 row and the 399 cc Gen 3).",
+    "sources": [
+     {
+      "url": "https://www.motopoto.com/collections/mwr-air-filters/products/mc-050-15",
+      "read_1": "MC-050-15, 'PERFORMANCE AIR FILTER KTM DUKE 125 / 200 / 250 / 390 2015-2021'; fitment table: 125/200/250/390 DUKE 2012-2016, RC 125/200/250 2015-2019, RC 390 2015-2020; no Husqvarna or 390 Adventure",
+      "read_2": "SKU MC-050-15; table Duke 125-390 2012-2016, RC 125-250 2015-2019, RC 390 2015-2020 (title says 2015-2021)",
+      "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
+     },
+     {
+      "url": "https://moto-parts.ch/en/ktm/26714-mwr-full-race-airfilters-ktm-duke-125-200-390-2017-rc-125-250-390-2022-.html",
+      "read_1": "Reference MC-050-17-R (Full Race, 'For race use only'); table: 125 Duke 2017-2020, Duke 390 2017-2020 (6KB312, 6XA504), Duke 200 2012-2015, RC 125 2017-2020, RC 390 2017-2020 (6KB306), 125 Duke 2021-2023, Duke 390 2021-2023 (6KB354), RC 125 2021, RC 390 2021-2024 (6KB363), 125 Duke 2024, Duke 390 2024 (6KB379, 6XA855, 6XB179); no Husqvarna 401",
+      "read_2": "MC-050-17-R; same 11 rows in the same order and codes; no Husqvarna Svartpilen or Vitpilen 401; '390 Adventure' only in the next-product link url, not in the table",
+      "read_2_by": "fresh agent given only the urls, WebFetch, 2026-12-15"
+     }
+    ]
    }
   ],
   "leads": {
@@ -2875,7 +2932,8 @@
    "TTS-SC-S1000RR": "TTS supercharger kit: no maker page for an S 1000 RR kit found",
    "VT-STAGE1-GSXR": "Velocity Stage 1 Hayabusa turbo: the one page found prints no years and does not name the B-King",
    "AKR-RE650-SLP": "no Akrapovic Interceptor 650 page found (Leo Vince lists its RE 650 slip-on for the Continental GT 650 and Interceptor 650 2019-2026); a second search (December 2026) found no Akrapovic product for any Royal Enfield 650, so the row may describe a part that does not exist",
-   "VH-HO-2IN1 Indian": "Vance & Hines titles name Harley only; Indian kept because the row's rule text names it and no list was readable"
+   "VH-HO-2IN1 Indian": "Vance & Hines titles name Harley only; Indian kept because the row's rule text names it and no list was readable",
+   "MWR-PRO-KTM390 390 Adventure": "moto-parts.ch links a next MWR product whose url names 'ktm-duke-125-200-390-2017-390-adventure-2020'; not read, so the 390 Adventure stays out of the MWR filter's fit"
   }
  },
  "v_twin_full_systems": {
@@ -4471,7 +4529,7 @@
    }
   },
   "leads": [
-   "MWR-PRO-KTM390 fitment: its 375-410 cc range leaves out every 373 cc KTM 390 (Duke 2013-2023, RC 390, 390 Adventure) and both Husqvarna 401s, and fits only the 399 cc 2024 390 Duke. MWR's lists (one read each): MC-050-15 fits Duke 390 2012-2016 and RC 390 2015-2020 (motopoto); the Full Race MC-050-17-R (moto-parts.ch) lists Duke 390 2017-2024 and RC 390 2017-2024 by KTM model code, so MWR's 2017+ element may also fit the 2024 Duke; no MWR page found names a Husqvarna 401 or the 390 Adventure. A named-fitment fix needs a second read of these lists.",
+   "MWR-PRO-KTM390 fitment: fixed in section 26 (named_fitment): the 375 cc floor missed every 373 cc KTM 390 and both Husqvarna 401s.",
    "K&N RC-2910 'Power Kit' for the R1 (KN-RC2910-R1, typed race_kit, x1.025): no page found names RC-2910; K&N's RC part numbers (RC-1910, RC-2900) are universal clamp-on filters and its R1 elements are YA- numbers. Stays labelled."
   ]
  }

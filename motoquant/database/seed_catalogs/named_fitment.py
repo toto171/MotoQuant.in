@@ -54,9 +54,21 @@ Section 22 adds three rows whose lists were read later:
   650, Bear 650) also fitted the Shotgun 650, Classic 650 and Super Meteor
   650.
 
+Section 26 adds a row whose family rule missed the bikes it is named for:
+
+* **MWR KTM 390 / Husqvarna 401 filter** fitted KTM and Husqvarna singles of
+  375-410 cc, which leaves out every 373 cc KTM 390 and both Husqvarna 401s
+  and reaches only the 399 cc 2024 390 Duke. MWR lists its KTM 390 elements
+  for the Duke 390 from 2012 and the RC 390 from 2015 to 2024 (MC-050-15,
+  MC-050-17-R); the row's name adds the Svartpilen and Vitpilen 401. The
+  displacement floor goes (``drop``) and the rule names those models. No
+  MWR list names the 390 Adventure, so it stays out.
+
 ``models`` in a family rule is the exact catalog model name
-(``parts/compatibility.py``). Rows named for one bike whose maker list could
-not be read keep their rule and are listed in the report as leads.
+(``parts/compatibility.py``). ``drop`` names match keys the maker's list
+makes wrong, with the value the row was written with. Rows named for one
+bike whose maker list could not be read keep their rule and are listed in
+the report as leads.
 """
 
 from __future__ import annotations
@@ -72,8 +84,9 @@ _NS200 = [
     "Pulsar NS200 BS6 (2020-2026)",
 ]
 
-# part_number -> what the family match gains ("add"), the product's fitment
-# as the maker's list states it ("fits"), and the pages read ("urls").
+# part_number -> what the family match gains ("add"), match keys it loses with
+# the value the row was written with ("drop", optional), the product's
+# fitment as the maker's list states it ("fits"), and the pages read ("urls").
 NAMED_FITMENT: dict[str, dict] = {
     "SS-GN-CRUISE": {
         "add": {"manufacturers": _CRUISER_MAKERS},
@@ -206,6 +219,30 @@ NAMED_FITMENT: dict[str, dict] = {
         ),
         "urls": ["https://www.cyclegear.com/parts/kn-air-filter-ro-6518"],
     },
+    "MWR-PRO-KTM390": {
+        "add": {
+            "models": [
+                "Duke 390 (2013-2016)",
+                "Duke 390 (2017-2023)",
+                "390 Duke (2023-2024)",
+                "390 Duke Gen 3 (2024-2026)",
+                "RC 390 (2022-2024)",
+                "RC 390 Gen 3 (2024-2026)",
+                "Svartpilen 401 (2020-2024)",
+                "Vitpilen 401 (2020-2024)",
+            ]
+        },
+        "drop": {"displacement_min_cc": 375},
+        "fits": (
+            "MWR KTM 390 filters: Duke 390 2012-2024 and RC 390 2015-2024 "
+            "(MC-050-15, MC-050-17-R), and the Husqvarna 401s the row names"
+        ),
+        "urls": [
+            "https://www.motopoto.com/collections/mwr-air-filters/products/mc-050-15",
+            "https://moto-parts.ch/en/ktm/26714-mwr-full-race-airfilters-ktm-"
+            "duke-125-200-390-2017-rc-125-250-390-2022-.html",
+        ],
+    },
 }
 
 
@@ -218,9 +255,9 @@ def _loads(v):
 def named_fitment(part_number: str, rules: dict | None) -> dict | None:
     """The row's family rule with the maker's list applied.
 
-    The family match is kept and gains the keys in ``add``; the description
-    states the maker's fitment. A row whose rules are not a family match is
-    returned unchanged.
+    The family match is kept, gains the keys in ``add`` and loses the keys in
+    ``drop``; the description states the maker's fitment. A row whose rules
+    are not a family match is returned unchanged.
     """
     f = NAMED_FITMENT[part_number]
     if not rules or rules.get("tier") != "family":
@@ -229,6 +266,8 @@ def named_fitment(part_number: str, rules: dict | None) -> dict | None:
     match = out.setdefault("match", {})
     for key, value in f["add"].items():
         match[key] = list(value)
+    for key in f.get("drop", {}):
+        match.pop(key, None)
     out["description"] = f"{f['fits']} (the maker's fitment)"
     return out
 
