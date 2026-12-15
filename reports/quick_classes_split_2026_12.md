@@ -273,6 +273,47 @@ the validation page. A printed statement of venue and timing basis for
 either magazine's sessions would let a per-row condition be applied
 (rollout or surface).
 
+**Can a reviewer find these rows without the sim? No, not row by row.**
+The coordinator proposed an automated check: fit ET against trap speed on
+measured tests, then hold or label rows that are slow for their trap by
+more than the fit's scatter. The test used the 230 measured tests
+(weight 0.7 or more) that print a trap, leaving out the road loggers:
+
+* **Reference fit.** The fit is ln ET, quadratic in ln trap, with GPS
+  traps scaled to the strip's 66 ft convention. It uses the 129 tests from
+  sources with no corrected times and no known slow session. Sport Rider's
+  HPCC rows are left out because the NHRA altitude correction scales ET as
+  if acceleration were power-limited, which makes their ET quick for their
+  trap. Tests at the same trap scatter by 0.166 s (robust sd). That is
+  about the 0.175 s pass noise of one bike timed in separate sessions
+  (`reports/platform_outliers_2026_12.md`).
+* **Where the two sets sit.** As groups they stand out. The median
+  residual is +0.42 s for Sport Rider 2015-16 (+2.5 sd) and +0.27 s for
+  Cycle World 2017-22 (+1.6 sd). Every other source group sits within
+  ±0.17 s.
+* **Row by row they do not.** With each source group held out of its own
+  fit, here is what each cut flags:
+
+  | Cut | Reference rows flagged | Rows from the two sets flagged |
+  |---|---|---|
+  | 3 sd | 1 of 129 | 3 of 22 |
+  | 2.5 sd | 3 of 129 (all MotoStatz) | 9 of 22 |
+
+  A rule that catches half the session rows also flags ordinary Dragy
+  runs at about the same rate per row.
+* **The sim's launch residual is no better.** That is the part of the miss
+  the trap does not explain. Its spread on the same reference rows is
+  0.213 s, and no row of the two sets falls 2 sd below it.
+* **Whole sessions do better, but only one.** Grouped by magazine issue
+  with three or more tests, only Sport Rider 9/15 stands out: Ninja 300,
+  R3, 1299 Panigale S, S 1000 RR and YZF-R1, with a median of +0.42 s
+  (+4.3 standard errors). Every other issue sits within 1.2. The Cycle World
+  2017-22 tests are one or two to an issue, too few to test as a session.
+
+So the fit is too loose to separate these sessions from normal scatter at
+the level of a row. No reviewer was built and nothing is held. An
+issue-level check would catch Sport Rider 9/15 alone.
+
 ## 7. Leads
 
 * **Cycle World 2017-22 and Sport Rider 2014-16 timing.** These are the
