@@ -6,8 +6,9 @@ named for one bike fit the bikes they are named for and the bikes the maker's
 list for that product names, not every model of the same maker and engine
 size.
 
-* each row fits exactly the bikes in the evidence file, and lost only bikes
-  (no bike was added);
+* each row fits exactly the bikes in the evidence file, and lost only bikes,
+  except the MWR KTM 390 filter, whose rule missed the bikes it is named for
+  and gains only those (section 26);
 * each rule is the module rule; every source was read twice;
 * no dropped bike is one the row is named for, unless the maker sells it a
   different part;
@@ -82,6 +83,21 @@ DROPPED = {
         "Shotgun 650 (2024-2026)",
         "Classic 650 (2025-2026)",
         "Super Meteor 650 (2023-2026)",
+    },
+    "MWR-PRO-KTM390": set(),
+}
+# Bikes a row gained: the MWR filter's 375 cc floor left out every 373 cc
+# KTM 390 and both Husqvarna 401s (section 26). Each is a KTM 390 MWR lists
+# or a Husqvarna 401 the row's name gives.
+GAINED = {
+    "MWR-PRO-KTM390": {
+        "Duke 390 (2013-2016)",
+        "Duke 390 (2017-2023)",
+        "390 Duke (2023-2024)",
+        "RC 390 (2022-2024)",
+        "RC 390 Gen 3 (2024-2026)",
+        "Svartpilen 401 (2020-2024)",
+        "Vitpilen 401 (2020-2024)",
     },
 }
 OTHER_PART_FROM_MAKER = {
@@ -159,6 +175,8 @@ class TestEvidence:
             assert e["rule_adds"] == f["add"], pn
             assert [s["url"] for s in e["sources"]] == f["urls"], pn
             assert set(e["dropped"]) == DROPPED[pn], pn
+            assert set(e.get("gained", [])) == GAINED.get(pn, set()), pn
+            assert e.get("rule_drops", {}) == f.get("drop", {}), pn
 
     def test_every_source_was_read_twice(self, evidence):
         for pn, e in evidence.items():
@@ -186,13 +204,23 @@ class TestShippedRows:
             assert rules["tier"] == "family", pn
             for key, value in f["add"].items():
                 assert rules["match"][key] == value, (pn, key)
+            for key in f.get("drop", {}):
+                assert key not in rules["match"], (pn, key)
             assert rules["description"].startswith(f["fits"]), pn
 
-    def test_rows_only_lost_bikes(self, evidence):
+    def test_rows_lost_and_gained_only_the_listed_bikes(self, evidence):
         for pn, e in evidence.items():
             before, after = e["catalog_bikes_before"], e["catalog_bikes_after"]
-            assert set(after) <= set(before), pn
             assert set(before) - set(after) == DROPPED[pn], pn
+            assert set(after) - set(before) == GAINED.get(pn, set()), pn
+
+    def test_a_gained_bike_is_named_or_listed(self, shipped):
+        rows, _ = shipped
+        for pn, gained in GAINED.items():
+            models = set(NAMED_FITMENT[pn]["add"]["models"])
+            for bike in gained:
+                assert bike in models, (pn, bike)
+                assert {"390", "401"} & set(bike.split(" (")[0].split()), bike
 
     def test_named_models_exist_in_the_catalog(self, shipped):
         _, bikes = shipped
@@ -294,6 +322,7 @@ class TestPatchAndSeed:
                 rules = _j(r["fitment_rules"])
                 for key in NAMED_FITMENT[r["part_number"]]["add"]:
                     rules["match"].pop(key)
+                rules["match"].update(NAMED_FITMENT[r["part_number"]].get("drop", {}))
                 rules["description"] = "broad family rule"
                 c.execute(
                     "UPDATE parts SET fitment_rules=? WHERE id=?",

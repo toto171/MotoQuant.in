@@ -10,6 +10,13 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — the MWR KTM 390 filter fits the KTM 390s and Husqvarna 401s (2026-12-15)
+- The row named "KTM 390 / Husqvarna 401" fitted singles of 375-410 cc, so it
+  missed every 373 cc KTM 390 and both 401s and reached only the 2024 Duke.
+  It now fits the Duke 390s and RC 390s that MWR lists (MC-050-15,
+  MC-050-17-R) and the 401s it is named for: eight bikes, 0.05-0.07 s each.
+  No stock time moves (`reports/mod_audit_2026_12.md` section 26).
+
 ### Fixed — air filter rows typed as what their makers sell (2026-12-15)
 - BMC's RACE filters are panel elements for the stock airbox, so the BMC race
   filter row (152 sport bikes) and the Hayabusa row (BMC FM529/04RACE) join
