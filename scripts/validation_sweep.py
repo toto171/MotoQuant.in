@@ -3896,6 +3896,27 @@ BENCHMARKS.extend(
     ]
 )
 
+# Sport Rider tests of a catalog bike that had no benchmark (2026-12-15).
+# Figures are the cells of Sport Rider's archive table, transcribed twice
+# (scripts/sport_rider_tables.json); the test bike's scale weight and dyno
+# power are the row's conditions (scripts/benchmark_conditions.json).
+# tests/test_sport_rider_second_tests.py keeps the rows and the table in step.
+BENCHMARKS.extend(
+    [
+        # Sport Rider, "GT250R ('13)", issue cell "41377": 16.28 @ 79.1 mph.
+        # The issue cell is a spreadsheet date serial (41377 = 13 April 2013);
+        # the dyno table prints this bike's issue as 4/13.
+        (
+            "Hyosung",
+            "GT250R",
+            2013,
+            16.28,
+            127.3,
+            "Sport Rider 4/13, GT250R ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
+        ),
+    ]
+)
+
 
 # ── Second tests (2026-12-09) ──────────────────────────────────────────────
 # A bike timed by another source in a separate session is scored against the
@@ -4129,6 +4150,149 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         0.0,
         "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
         "insella",
+    ),
+    # Sport Rider tests of bikes already scored against another test
+    # (2026-12-15): every in-band row of Sport Rider's archive table
+    # (scripts/sport_rider_tables.json, transcribed twice) for the entry,
+    # mid-twin, adventure, big-road and touring bikes, where the catalog
+    # carries the same model and the pass is not already listed. The test
+    # bike's scale weight and dyno power are the row's conditions
+    # (scripts/benchmark_conditions.json). The seventh field names the issue,
+    # so two tests of one model year stay apart. Left out: the CBR1100XX
+    # ('99), RC 390 ('15), CBR500R ('13), Ninja 650 ('12, '14), FZ-07 ('15),
+    # FZ-09, SV650S ('04), DL650 V-Strom ('08) and Versys ('08), whose model
+    # years fall outside the catalog entry; the CBR650F ('14), a faired bike
+    # the catalog does not carry (its CB650F is the naked one).
+    # tests/test_sport_rider_second_tests.py keeps the rows and the table in step.
+    # Sport Rider, "R 1200 GS ('14)", 10/14: 11.33 @ 122.9 mph. Adventure; bound row is an aggregator listing.
+    (
+        "BMW",
+        "R1200GS",
+        2014,
+        11.33,
+        197.8,
+        "Sport Rider 10/14, R 1200 GS ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 10/14",
+    ),
+    # Sport Rider, "YZF-R3 ('15)", 9/15: 14.49 @ 91.07 mph. Bound row is MotoStatz's GPS test.
+    (
+        "Yamaha",
+        "R3",
+        2015,
+        14.49,
+        146.6,
+        "Sport Rider 9/15, YZF-R3 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/15",
+    ),
+    # Sport Rider, "Ninja 300", 4/13: 14.01 @ 91.5 mph. The performance cell prints no model year; the dyno table prints this issue's bike as ('13).
+    (
+        "Kawasaki",
+        "Ninja 300",
+        2013,
+        14.01,
+        147.3,
+        "Sport Rider 4/13, Ninja 300 (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 4/13",
+    ),
+    # Sport Rider, "Ninja 300 ('13)", 8/13: 14.23 @ 89.9 mph. A separate test of the 2013 bike.
+    (
+        "Kawasaki",
+        "Ninja 300",
+        2013,
+        14.23,
+        144.7,
+        "Sport Rider 8/13, Ninja 300 ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/13",
+    ),
+    # Sport Rider, "Ninja 300 ('15)", 9/15: 14.91 @ 89.77 mph. The 2015 comparison.
+    (
+        "Kawasaki",
+        "Ninja 300",
+        2015,
+        14.91,
+        144.5,
+        "Sport Rider 9/15, Ninja 300 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/15",
+    ),
+    # Sport Rider, "CBR250R ('13)", 4/13: 15.84 @ 79.2 mph. Bound row is MotorBikeCatalog's.
+    (
+        "Honda",
+        "CBR 250R",
+        2013,
+        15.84,
+        127.5,
+        "Sport Rider 4/13, CBR250R ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 4/13",
+    ),
+    # Sport Rider, "B-King ('08)", 3/08: 9.84 @ 140.4 mph. Bound row is MCN's.
+    (
+        "Suzuki",
+        "B-King",
+        2008,
+        9.84,
+        226.0,
+        "Sport Rider 3/08, B-King ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 3/08",
+    ),
+    # Sport Rider, "ZX-12R ('01)", 10/02: 9.95 @ 144.4 mph. The 2001 bike, printed in 10/02.
+    (
+        "Kawasaki",
+        "Ninja ZX-12R",
+        2001,
+        9.95,
+        232.4,
+        "Sport Rider 10/02, ZX-12R ('01) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 10/02",
+    ),
+    # Sport Rider, "ZX-12R ('05)", 10/05: 10.17 @ 141.1 mph. The 2005 bike.
+    (
+        "Kawasaki",
+        "Ninja ZX-12R",
+        2005,
+        10.17,
+        227.1,
+        "Sport Rider 10/05, ZX-12R ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 10/05",
+    ),
+    # Sport Rider, "CBR1100XX ('97)", 2/97: 10.43 @ 132.6 mph. Bound row is Cycle World's 1/97 road test.
+    (
+        "Honda",
+        "CBR1100XX",
+        1997,
+        10.43,
+        213.4,
+        "Sport Rider 2/97, CBR1100XX ('97) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 2/97",
+    ),
+    # Sport Rider, "K1300S ('09)", 9/09: 10.46 @ 137.6 mph. Bound row is MCN's.
+    (
+        "BMW",
+        "K1300S",
+        2009,
+        10.46,
+        221.4,
+        "Sport Rider 9/09, K1300S ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/09",
+    ),
+    # Sport Rider, "ZX-14R ('06)", 8/06: 9.689 @ 145.9 mph. Printed 'ZX-14R'; the 2006 bike is the ZX-14 (ZZR1400).
+    (
+        "Kawasaki",
+        "ZZR1400",
+        2006,
+        9.689,
+        234.8,
+        "Sport Rider 8/06, ZX-14R ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/06",
+    ),
+    # Sport Rider, "ZX-14 ('08)", 4/08: 9.73 @ 146.6 mph. The 2008 bike.
+    (
+        "Kawasaki",
+        "ZZR1400",
+        2008,
+        9.73,
+        235.9,
+        "Sport Rider 4/08, ZX-14 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 4/08",
     ),
 ]
 
