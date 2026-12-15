@@ -2934,5 +2934,421 @@
    ]
   },
   "unchanged": "Cruiser V-twin systems (S&S, Vance & Hines, Rinehart), the KTM 1290 Super Adventure, Moto Guzzi V85 TT, BMW R 1200 GS boxer and Yamaha VMAX systems keep their unsourced values: no table on those engines."
+ },
+ "exhaust_weights": {
+  "rule": "A part's mass change is its printed weight less the stock part's printed weight, for the same bike. Akrapovic's tables print both (stock, Akrapovic, change in kg). Changed only where the row is the product the table is for; otherwise the reads bound or corroborate the row's unsourced figure.",
+  "readers": "read_1 the auditor (WebFetch, 2026-12-15); read_2_blind a fresh agent given only the urls (WebFetch, 2026-12-15). All 23 tables agree to the printed digit; garbled cells (CB650R, Trident 660, Ninja 650) were read the same way by both (Akrapovic weight, then the change).",
+  "tables": [
+   {
+    "code": "S-H6R11-AFT",
+    "type": "full_system",
+    "fitment": "Honda CB650F/CBR650F 2014-18, CB650R/CBR650R 2019+",
+    "url": "https://www.accessoryinternational.com/product/akrapovic-s-h6r11-aft-racing-line-full-exhaust.html",
+    "read_1": {
+     "stock_kg": 10.0,
+     "akrapovic_kg": 5.4,
+     "change_kg": -4.6
+    },
+    "read_2_blind": {
+     "stock_kg": 10.0,
+     "akrapovic_kg": 5.4,
+     "change_kg": -4.6
+    }
+   },
+   {
+    "code": "S-K10R8-ZC",
+    "type": "full_system",
+    "fitment": "Kawasaki Z1000 2020+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k10r8-zc-kawasaki-z1000-2020-exhaust-system-racing-line-carbon",
+    "read_1": {
+     "stock_kg": 14.6,
+     "akrapovic_kg": 5.0,
+     "change_kg": -9.6
+    },
+    "read_2_blind": {
+     "stock_kg": 14.6,
+     "akrapovic_kg": 5.0,
+     "change_kg": -9.6
+    }
+   },
+   {
+    "code": "S-Y6E9-APT",
+    "type": "full_system",
+    "fitment": "Yamaha YZF-R6 2025+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y6e9-apt-yamaha-yzf-r6-2025-full-exhaust-system-racing-line-titanium",
+    "read_1": {
+     "stock_kg": 10.29,
+     "akrapovic_kg": 4.19,
+     "change_kg": -6.1
+    },
+    "read_2_blind": {
+     "stock_kg": 10.29,
+     "akrapovic_kg": 4.19,
+     "change_kg": -6.1
+    }
+   },
+   {
+    "code": "S-K6R11-RC/1",
+    "type": "full_system",
+    "fitment": "Kawasaki ZX-6R 2024+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k6r11-rc-1-kawasaki-ninja-zx-6r-2024-full-exhaust-system-racing-line-carbon",
+    "read_1": {
+     "stock_kg": 12.1,
+     "akrapovic_kg": 3.8,
+     "change_kg": -8.3
+    },
+    "read_2_blind": {
+     "stock_kg": 12.1,
+     "akrapovic_kg": 3.8,
+     "change_kg": -8.3
+    }
+   },
+   {
+    "code": "S-H10R8-APLT",
+    "type": "full_system",
+    "fitment": "Honda CBR1000RR 2019 (SP/SP2)",
+    "url": "https://2wheelshero.com/products/akrapovic-s-h10r8-aplt-honda-cbr1000rr-2019-exhaust-system-racing-line-titanium",
+    "read_1": {
+     "stock_kg": 7.4,
+     "akrapovic_kg": 5.9,
+     "change_kg": -1.5
+    },
+    "read_2_blind": {
+     "stock_kg": 7.4,
+     "akrapovic_kg": 5.9,
+     "change_kg": -1.5
+    }
+   },
+   {
+    "code": "S-K10R9-ZC",
+    "type": "full_system",
+    "fitment": "Kawasaki ZX-10R 2020",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k10r9-zc-kawasaki-ninja-zx-10r-2020-full-exhaust-system-racing-line-carbon",
+    "read_1": {
+     "stock_kg": 9.3,
+     "akrapovic_kg": 5.4,
+     "change_kg": -3.9
+    },
+    "read_2_blind": {
+     "stock_kg": 9.3,
+     "akrapovic_kg": 5.4,
+     "change_kg": -3.9
+    }
+   },
+   {
+    "code": "S-K10R10-RC",
+    "type": "full_system",
+    "fitment": "Kawasaki ZX-10R/RR 2021-25",
+    "url": "https://www.accessoryinternational.com/product/akrapovic-s-k10r10-rc-racing-line-full-exhaust.html",
+    "read_1": {
+     "stock_kg": 11.61,
+     "akrapovic_kg": 6.67,
+     "change_kg": -4.9
+    },
+    "read_2_blind": {
+     "stock_kg": 11.61,
+     "akrapovic_kg": 6.67,
+     "change_kg": -4.9
+    }
+   },
+   {
+    "code": "S-S10R11-APLT",
+    "type": "full_system",
+    "fitment": "Suzuki GSX-R1000 2024+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-s10r11-aplt-suzuki-gsx-r1000-2024-exhaust-system-racing-line-titanium",
+    "read_1": {
+     "stock_kg": 10.4,
+     "akrapovic_kg": 5.9,
+     "change_kg": -4.5
+    },
+    "read_2_blind": {
+     "stock_kg": 10.4,
+     "akrapovic_kg": 5.9,
+     "change_kg": -4.5
+    }
+   },
+   {
+    "code": "S-Y10R15-APLT",
+    "type": "full_system",
+    "fitment": "Yamaha YZF-R1 2025+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y10r15-aplt-yamaha-yzf-r1-2025-full-exhaust-system-racing-line-titanium",
+    "read_1": {
+     "stock_kg": 11.0,
+     "akrapovic_kg": 6.6,
+     "change_kg": -4.4
+    },
+    "read_2_blind": {
+     "stock_kg": 11.0,
+     "akrapovic_kg": 6.6,
+     "change_kg": -4.4
+    }
+   },
+   {
+    "code": "S-B10R5-APLT",
+    "type": "full_system",
+    "fitment": "BMW S1000RR/M1000RR 2021+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-b10r5-aplt-bmw-s1000rr-m1000rr-2021-exhaust-system-racing-line-titanium",
+    "read_1": {
+     "stock_kg": 10.8,
+     "akrapovic_kg": 5.7,
+     "change_kg": -5.1
+    },
+    "read_2_blind": {
+     "stock_kg": 10.8,
+     "akrapovic_kg": 5.7,
+     "change_kg": -5.1
+    }
+   },
+   {
+    "code": "S-Y9R8-HEGEHT",
+    "type": "full_system",
+    "fitment": "Yamaha MT-09 2020+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y9r8-hegeht-yamaha-mt-09-fz-09-2020-exhaust-system-racing-line-titanium-1",
+    "read_1": {
+     "stock_kg": 8.42,
+     "akrapovic_kg": 6.38,
+     "change_kg": -2.0
+    },
+    "read_2_blind": {
+     "stock_kg": 8.42,
+     "akrapovic_kg": 6.38,
+     "change_kg": -2.0
+    }
+   },
+   {
+    "code": "S-T6R1-CQTBL",
+    "type": "full_system",
+    "fitment": "Triumph Trident 660 2021+",
+    "url": "https://www.accessoryinternational.com/product/akrapovic-s-t6r1-cqtbl-racing-line-full-exhaust.html",
+    "read_1": {
+     "stock_kg": 8.0,
+     "akrapovic_kg": 4.72,
+     "change_kg": -3.3
+    },
+    "read_2_blind": {
+     "stock_kg": 8.0,
+     "akrapovic_kg": 4.72,
+     "change_kg": -3.3
+    }
+   },
+   {
+    "code": "S-S8R1-EEC",
+    "type": "full_system",
+    "fitment": "Suzuki GSX-8S/8R 2024+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-s8r1-eec-suzuki-gsx-8s-gsx-8r-2024-full-exhaust-system-racing-line-carbon",
+    "read_1": {
+     "stock_kg": 7.95,
+     "akrapovic_kg": 4.8,
+     "change_kg": -3.2
+    },
+    "read_2_blind": {
+     "stock_kg": 7.95,
+     "akrapovic_kg": 4.8,
+     "change_kg": -3.2
+    }
+   },
+   {
+    "code": "S-Y7R2-AFC",
+    "type": "full_system",
+    "fitment": "Yamaha MT-07 2021+, Tracer 700 2019+, XSR700 2016+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y7r2-afc-yamaha-mt-07-fz-07-2021-exhaust-system-racing-line-carbon",
+    "read_1": {
+     "stock_kg": 7.2,
+     "akrapovic_kg": 4.2,
+     "change_kg": -3.0
+    },
+    "read_2_blind": {
+     "stock_kg": 7.2,
+     "akrapovic_kg": 4.2,
+     "change_kg": -3.0
+    }
+   },
+   {
+    "code": "S-Y7R11-HAPT",
+    "type": "full_system",
+    "fitment": "Yamaha YZF-R7 2021+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y7r11-hapt-yamaha-yzf-r7-2021-exhaust-system-racing-line-titanium",
+    "read_1": {
+     "stock_kg": 7.59,
+     "akrapovic_kg": 6.88,
+     "change_kg": -0.7
+    },
+    "read_2_blind": {
+     "stock_kg": 7.59,
+     "akrapovic_kg": 6.88,
+     "change_kg": -0.7
+    }
+   },
+   {
+    "code": "S-K6R10-HEGEHT",
+    "type": "full_system",
+    "fitment": "Kawasaki Versys 650 2020+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k6r10-hegeht-kawasaki-versys-650-2020-exhaust-system-racing-line-titanium",
+    "read_1": {
+     "stock_kg": 8.16,
+     "akrapovic_kg": 5.88,
+     "change_kg": -2.3
+    },
+    "read_2_blind": {
+     "stock_kg": 8.16,
+     "akrapovic_kg": 5.88,
+     "change_kg": -2.3
+    }
+   },
+   {
+    "code": "S-K6R13-AFCRT",
+    "type": "full_system",
+    "fitment": "Kawasaki Ninja 650/Z650 2017+",
+    "url": "https://www.accessoryinternational.com/product/akrapovic-s-k6r13-afcrt-racing-line-full-exhaust.html",
+    "read_1": {
+     "stock_kg": 8.4,
+     "akrapovic_kg": 4.1,
+     "change_kg": -4.3
+    },
+    "read_2_blind": {
+     "stock_kg": 8.4,
+     "akrapovic_kg": 4.1,
+     "change_kg": -4.3
+    }
+   },
+   {
+    "code": "S-S6R9-WT",
+    "type": "full_system",
+    "fitment": "Suzuki V-Strom 650 2024+",
+    "url": "https://2wheelshero.com/products/akrapovic-s-s6r9-wt-suzuki-v-strom-650-2024-exhaust-system-racing-line-titanium",
+    "read_1": {
+     "stock_kg": 7.8,
+     "akrapovic_kg": 3.6,
+     "change_kg": -4.2
+    },
+    "read_2_blind": {
+     "stock_kg": 7.8,
+     "akrapovic_kg": 3.6,
+     "change_kg": -4.2
+    }
+   },
+   {
+    "code": "S-K10SO17-ASZ",
+    "type": "slip_on",
+    "fitment": "Kawasaki ZX-10R 2016+ (title 2020+)",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k10so17-asz-kawasaki-ninja-zx-10r-2020-slip-on-exhaust-titanium",
+    "read_1": {
+     "stock_kg": 2.2,
+     "akrapovic_kg": 1.1,
+     "change_kg": -1.1
+    },
+    "read_2_blind": {
+     "stock_kg": 2.2,
+     "akrapovic_kg": 1.1,
+     "change_kg": -1.1
+    }
+   },
+   {
+    "code": "S-K10SO7T-HASZ",
+    "type": "slip_on",
+    "fitment": "Kawasaki ZX-10R 2015",
+    "url": "https://2wheelshero.com/products/akrapovic-s-k10so7t-hasz-kawasaki-ninja-zx-10r-2015-slip-on-exhaust-titanium",
+    "read_1": {
+     "stock_kg": 2.4,
+     "akrapovic_kg": 1.2,
+     "change_kg": -1.2
+    },
+    "read_2_blind": {
+     "stock_kg": 2.4,
+     "akrapovic_kg": 1.2,
+     "change_kg": -1.2
+    }
+   },
+   {
+    "code": "SM-S10SO1T",
+    "type": "slip_on",
+    "fitment": "Suzuki GSX-R1000 2011+",
+    "url": "https://2wheelshero.com/products/akrapovic-sm-s10so1t-suzuki-gsx-r1000-2011-slip-on-exhaust-titanium",
+    "read_1": {
+     "stock_kg": 6.0,
+     "akrapovic_kg": 1.2,
+     "change_kg": -4.8
+    },
+    "read_2_blind": {
+     "stock_kg": 6.0,
+     "akrapovic_kg": 1.2,
+     "change_kg": -4.8
+    }
+   },
+   {
+    "code": "S-Y2SO11-AHCSS",
+    "type": "slip_on",
+    "fitment": "Yamaha MT-03 2016+, YZF-R3 2018+, R25 2021+ (SS)",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y2so11-ahcss-yamaha-mt-03-yzf-r3-2019-slip-on-exhaust-ss",
+    "read_1": {
+     "stock_kg": 2.8,
+     "akrapovic_kg": 0.9,
+     "change_kg": -1.9
+    },
+    "read_2_blind": {
+     "stock_kg": 2.8,
+     "akrapovic_kg": 0.9,
+     "change_kg": -1.9
+    }
+   },
+   {
+    "code": "S-Y3SO6-IVOSS",
+    "type": "slip_on",
+    "fitment": "Yamaha YZF-R3 2025+ (SS)",
+    "url": "https://2wheelshero.com/products/akrapovic-s-y3so6-ivoss-yamaha-r32025-slip-on-exhaust-ss",
+    "read_1": {
+     "stock_kg": 2.86,
+     "akrapovic_kg": 0.89,
+     "change_kg": -2.0
+    },
+    "read_2_blind": {
+     "stock_kg": 2.86,
+     "akrapovic_kg": 0.89,
+     "change_kg": -2.0
+    }
+   }
+  ],
+  "not_used": [
+   {
+    "code": "E-K9R2",
+    "why": "Z900 2017-19 optional stainless header: 8.15 -> 3.38 kg (-4.8) printed, but the page does not say whether the table is the header alone or the header with the slip-on (one read)."
+   },
+   {
+    "code": "S-Y9R15-HAPT/2, S-Y9R16-HDT/2, S-K10SO28-ASZTBL",
+    "why": "MT-09 2025, XSR900 2022 and ZX-10RR 2024 pages print no weight."
+   }
+  ],
+  "findings": {
+   "range": "Full systems: I4 litre sport bikes -1.5 to -5.1 kg (CBR1000RR 2019 -1.5, ZX-10R -3.9/-4.9, R1 2025 -4.4, GSX-R1000 2024 -4.5, S1000RR 2021 -5.1), Z1000 -9.6, 600s -6.1 (R6 2025) and -8.3 (ZX-6R 2024), CB650R -4.6; twins and triples -0.7 (R7) to -4.3 (Ninja 650). Big I4 slip-ons -1.1 (ZX-10R 2016 on), -1.2 (ZX-10R 2015), -4.8 (GSX-R1000 2011). R3 / MT-03 slip-ons -1.9 and -2.0.",
+   "catalog": "Generic rows sit inside these ranges: 600 full systems -4.8 / -6.2, 1000 full systems -4.7 to -6.6, big I4 slip-ons -2.0 / -2.7 / -2.9. The Akrapovic generic rows are near the medians of Akrapovic's own tables (slip-on -2.7 vs median -2.55 over ZX-10R 2015, ZX-10R 2016, GSX-R1000 2011 and Hayabusa; 600 full system -6.2 vs -6.1 over R6 2025, ZX-6R 2024 and CB650R). No value changed: the change would be a few tenths of a kilogram.",
+   "flags": [
+    "Generic big-bike slip-ons (AK-SLIP-TI-S -2.7, LV-10-TI-S -2.9) take off more than the 2.2-2.4 kg the ZX-10R 2015 on's stock silencer weighs; they fit 85 bikes, most with heavier stock silencers (GSX-R1000 2011 6.0 kg, Hayabusa 12.27 kg pair), so the figure is impossible on some fitted bikes but not on all (the PR 241 test).",
+    "TBR-S1R-R3 (-2.5 kg) against the R3 / MT-03 stock silencer's 2.8 kg implies a 0.3 kg Two Brothers silencer; Akrapovic's stainless one weighs 0.9 kg.",
+    "Akrapovic's R 1200 / 1250 GS slip-on is 4.8 kg; the Remus R 1250 GS row's -2.5 kg implies 2.7 kg: product weights differ too much between makers for one maker's saving to stand in for another's."
+   ],
+   "effect": "Removing each unsourced exhaust mass change, one bike at a time (up to six fitted bikes per row), moves its quarter-mile gain by 0.003-0.071 s (median 0.03 s): about 40 % of the gain of a big-bike slip-on, 10-15 % on small bikes."
+  }
+ },
+ "supertrapp": {
+  "row": "ST-SLIP-U, universal slip-on, flat +1.8 hp / +1.0 Nm, fits 397 four-stroke bikes from 300 cc (about 20 to 306 hp)",
+  "search": "SuperTrapp tests found are on Harley-Davidson baggers with tunable discs and fuel tuners (Hot Bike), or print no peaks. No figure for the universal slip-on.",
+  "check": "+1.8 hp is +0.6 to +2.3 % on bikes of 80 hp and more, against the measured slip-on class +0.7 %, and +3.6 to +9 % on bikes of 20-50 hp, around the small-bike exhaust class +5.3 %. Physically bounded: kept, labelled unsourced."
+ },
+ "two_stroke_pipes": {
+  "rows": "13 expansion-chamber rows carry flat gains of +3 to +22 hp (+6 to +36 %), unsourced.",
+  "rule_note": "A two-stroke pipe is always fitted with the jetting it needs, so the four-stroke inclusion rule (no rejetting) cannot apply; pipe tests are taken as fitted, jetting included, as whole builds in scripts/build_tests.json.",
+  "tests": [
+   "cw-1978-03-rd350-dg-chambers (Cycle World 3/78, RD350: 14.82 s at 86.35 mph stock, 13.91 s at 92.30 mph with DG chambers and the jetting; read twice)",
+   "mxa-2023-tc250-fmf-pipe-silencer (Motocross Action, 2023 TC250: 52.12 -> 53.38 hp with FMF Factory Fatty and Powercore 2.1; 2023 KTM 300SX 54.96 -> 58.08 hp, no catalog bike; read twice)"
+  ],
+  "searched_without_figures": [
+   "Tyga Performance product and project pages (text not readable)",
+   "Dirt Bike KTM 300 exhaust shootout (no dyno figures)",
+   "MXA 2017 FMF test (no dyno figures)",
+   "Economy Cycle JL RD/RZ350 listing (no figures)",
+   "Cycle World 7/75 DH reed spacers (a reed part, relative figures only)",
+   "Cycle News 1984 archive (behind a login)",
+   "yammyhundred RXS dyno thread (one run, no pipe)"
+  ]
  }
 }

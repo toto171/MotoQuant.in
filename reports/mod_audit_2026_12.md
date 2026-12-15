@@ -29,7 +29,9 @@ Section 19 narrows nine rows named for one bike that fitted other models of
 the same maker and engine size to the bikes their makers list. Section 20 gives
 the V-Strom 650 full system its own bike's Akrapovič table, and Termignoni's
 Ducati system the median gain Ducati Performance and Termignoni print for
-their systems with the map.
+their systems with the map. Section 21 checks exhaust weights, SuperTrapp's
+universal slip-on and two-stroke pipes against what is printed, and changes
+no value.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1452,3 +1454,99 @@ their gains and the Ducati row the map slot). The planner's skip is pinned in
 `tests/test_build_validation.py`. Data: `scripts/mod_evidence_2026_12.json`,
 "v_twin_full_systems"; values applied by
 `scripts/patch_2026_12_15_full_systems.py`.
+
+## 21. Exhaust weights, the SuperTrapp universal slip-on and two-stroke pipes
+
+Three checks closed with no catalog value changed. Each is recorded, so the
+next change to these rows starts from the evidence.
+
+**Exhaust weights.** 70 exhaust rows carry a weight saving nobody sourced.
+Akrapovič's performance tables print the stock system's weight, its own
+system's weight and the change. 23 tables were read twice, the second time
+by a fresh reader with only the urls, and both reads agree to the printed
+digit:
+
+| Kind | Printed change |
+|---|---|
+| Full systems, litre sport fours (CBR1000RR 2019, ZX-10R 2020 and 2021, R1 2025, GSX-R1000 2024, S1000RR 2021) | -1.5 to -5.1 kg |
+| Full systems, other fours (Z1000 2020, ZX-6R 2024, R6 2025, CB650R) | -9.6, -8.3, -6.1, -4.6 kg |
+| Full systems, twins and triples (MT-09, Trident 660, GSX-8S, MT-07, R7, Versys 650, Ninja 650, V-Strom 650) | -0.7 to -4.3 kg |
+| Slip-ons, litre fours (ZX-10R 2015, ZX-10R 2016 on, GSX-R1000 2011) | -1.2, -1.1, -4.8 kg |
+| Slip-ons, R3 / MT-03 (two generations) | -1.9, -2.0 kg |
+
+The generic rows sit inside these ranges. The 600 full systems carry -4.8
+and -6.2 kg, the 1000 full systems -4.7 to -6.6 kg, and the big-four slip-ons
+-2.0, -2.7 and -2.9 kg. Akrapovič's own generic rows sit at the medians of
+Akrapovič's tables: the slip-on carries -2.7 kg against -2.55, and the 600
+system -6.2 kg against -6.1. Changing them would move a few tenths of a
+kilogram. The weight is a small share of a part's effect anyway. Taking each
+row's weight saving out moves its quarter-mile gain by 0.003 to 0.071 s
+(median 0.03 s). That is about 40 % of a big-bike slip-on's gain and 10 to
+15 % on small bikes.
+
+Three flags stay flags:
+
+* The generic big-bike slip-ons (-2.7 and -2.9 kg) save more than the
+  2.2-2.4 kg that the ZX-10R's stock silencer weighs from 2015 on. Most of
+  the 85 bikes they fit have heavier silencers (the GSX-R1000 2011's is
+  6.0 kg), so the figure is impossible on some fitted bikes but not on all.
+  Section 12 withdraws a value only where physics rules it out, so this one
+  stays.
+* Two Brothers' R3 slip-on row (-2.5 kg) against the R3's 2.8 kg stock
+  silencer implies a 0.3 kg silencer. Akrapovič's stainless one weighs
+  0.9 kg.
+* Product weights differ too much between makers for one maker's saving to
+  stand in for another's. Akrapovič's R 1250 GS slip-on weighs 4.8 kg, while
+  the Remus row's -2.5 kg implies 2.7 kg. A row is sourced only by its own
+  maker's printed weight against a printed stock weight.
+
+**SuperTrapp universal slip-on.** `ST-SLIP-U` adds a flat +1.8 hp to 397
+four-stroke bikes from 300 cc, about 20 to 306 hp. The SuperTrapp tests that
+turned up are on Harley-Davidson baggers with tunable discs and fuel tuners,
+or print no peaks. Nothing was found for this product. On bikes of 80 hp
+and more, +1.8 hp is +0.6 to +2.3 %, against the measured slip-on class of
++0.7 % (section 7). On bikes of 20 to 50 hp it is +3.6 to +9 %, around the
+small-bike exhaust class of +5.3 %. The figure is physically bounded, so it
+is kept and labelled unsourced.
+
+**Two-stroke expansion chambers.** 13 chamber rows carry flat gains of +3 to
++22 hp (+6 to +36 %), unsourced. Their effect is the largest of any part
+family: up to 1.75 s on an RX100. A two-stroke pipe is always fitted with the
+jetting it needs, so the four-stroke rule against rejetting cannot apply.
+Pipe tests are therefore taken as fitted, jetting included, as whole builds
+in `scripts/build_tests.json` (section 15). Two were found and read twice.
+
+* *Cycle World, March 1978.* A 1975 RD350, basically stock, ran 14.82 s at
+  86.35 mph. With DG road chambers and the jetting they need (mains 105 to
+  110, needle one notch richer, timing 2.2 mm), and nothing else changed, it
+  ran 13.91 s at 92.30 mph. The catalog's RD350 chambers (+9 hp, +23 %)
+  take 0.75 s off and add 4.0 mph in the sim. The measured change is 0.91 s
+  and 5.95 mph. The row is not too high: if anything, the measured trap
+  gain points to more.
+* *Motocross Action, 2023.* The TC250, which shares the KTM 250 SX's engine,
+  went from 52.12 to 53.38 hp (+2.4 %) with FMF's Factory Fatty pipe and
+  Powercore 2.1 silencer. The catalog's FMF row (a Gnarly pipe, +3 hp) gives
+  +6.4 % on the 48 hp 250 SX. In the same article the KTM 300SX gained
+  +5.7 % (54.96 to 58.08 hp), but the catalog has no 300SX. One flat figure
+  cannot serve both bikes, and the measured pipe is a different FMF pipe. The
+  row is kept and labelled.
+
+The other eleven chamber rows (RX100, Yezdi, RD500, RG500, TZR250, KR-1S,
+NS400R, RS125, the 250 V-twins, H2 750, GT750) keep their values. Tyga's
+pages do not render as text, the Cycle News archive needs a login, and the
+other pipe reviews found print no figures.
+
+**Stock-side lead (not this lane).** The sim's stock RD350 runs 14.19 s at
+95.7 mph with 41.0 hp at the wheel, from a 39 hp crank claim. Cycle World
+measured 14.82 s at 86.35 mph in 1978 and 14.3 s at 89.9 mph in 1973 (the
+headline's row). The two-stroke torque curve in `defaults.py` multiplies
+torque by 1.10 below 50 hp, and by 1.07 from 50 to 80 hp, to close an
+elapsed-time gap. The traps suggest the factor makes up for curve shape with
+top-end power. The 250 SX shows the same pattern: 51.2 hp at the wheel from
+a 48 hp claim.
+
+Guards: `tests/test_exhaust_weights.py` (the reads agree and add up, the
+generic rows sit inside the printed ranges, and the flags hold) and
+`tests/test_build_validation.py` (`TestTwoStrokePipes`). Data:
+`scripts/mod_evidence_2026_12.json` ("exhaust_weights", "supertrapp",
+"two_stroke_pipes") and `reports/build_validation_2026_12.json`.

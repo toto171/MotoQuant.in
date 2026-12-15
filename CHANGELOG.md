@@ -33,6 +33,18 @@ wheel-dyno power change re-pins them again.
   slower on their makers' figures. `reports/platform_errors_2026_12.md`
   section 11.
 
+### Added — Exhaust weights, SuperTrapp and two-stroke pipes checked against printed figures (2026-12-15)
+- Akrapovič's printed stock and system weights for 23 bikes, each read twice.
+  The catalog's generic exhaust weight savings sit inside the printed ranges,
+  so no value changes. Three flags are recorded (`tests/test_exhaust_weights.py`).
+- No figure exists for SuperTrapp's universal slip-on, so it keeps its
+  labelled +1.8 hp.
+- Two pipe tests join the whole-build checks: Cycle World's 1978 RD350 with
+  chambers (0.91 s quicker; the catalog's chambers give 0.75 s) and Motocross
+  Action's 2023 TC250 with an FMF pipe (+2.4 %; the catalog's FMF row gives
+  +6.4 %). Stock times do not move (`reports/mod_audit_2026_12.md`
+  section 21).
+
 ### Fixed — the Raider R150 Fi's gearbox, and the CBR250RR split by model year (2026-12-15)
 - The Suzuki Raider R150 Fi carried a 600-class supersport cassette with a
   1.9 primary and the carburetted Raider's 43T sprocket. It now runs on the
