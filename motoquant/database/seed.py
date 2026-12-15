@@ -9214,6 +9214,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.drag_tires_cruiser import seed_drag_tires_cruiser
     from .seed_catalogs.drop_in_filters import apply_drop_in_filter_gain
     from .seed_catalogs.euro_brand_exhausts import seed_euro_brand_exhausts
+    from .seed_catalogs.exhaust_class import apply_exhaust_class_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
     from .seed_catalogs.map_devices import apply_map_device_gain
@@ -9257,6 +9258,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # back-to-back filter dyno tests (seed_catalogs/drop_in_filters.py;
     # scripts/patch_2026_12_15_drop_in_filters.py for existing rows).
     apply_drop_in_filter_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Exhausts for bikes up to 50 hp, and slip-ons for bikes from 80 hp, carry
+    # the median of published back-to-back exhaust dyno tests on bikes of that
+    # size (seed_catalogs/exhaust_class.py;
+    # scripts/patch_2026_12_15_exhaust_class.py for existing rows).
+    apply_exhaust_class_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
     n_fitments = seed_bike_tire_fitments(db, preserve_existing=preserve_existing)
     # Recommended/drag_prep fitments (Apr 27, 2026): adds upgrade-tier fitments
     # beyond OEM with on-the-fly tire creation when referenced models are missing.

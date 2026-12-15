@@ -6,8 +6,9 @@ shift time, grip, geometry), and do the values have a source? Part 1 covers the
 map of how mods are modelled, a run of every part on every bike it fits, and
 the fixes that needed no new number (sections 1-3). Part 2 (section 4) sets
 thirteen Akrapovič exhausts from Akrapovič's own dyno tables. Part 3
-(sections 5 and 6) gives every engine-map device and every drop-in air filter
-the measured gain of its class; shift,
+(sections 5 to 7) gives every engine-map device, every drop-in air filter,
+every exhaust for bikes up to 50 hp and every slip-on for bikes from 80 hp the
+measured gain of its class; shift,
 launch and traction evidence follows in a later change.
 
 Nothing here moves a stock bike: the accuracy sweep never fits a part. The
@@ -34,7 +35,7 @@ committed baseline.
   aspirated parts first, then boost; cheapest first; then id).
 * `recommendations.SYNERGIES` (for example "exhaust + ECU x1.10") is shown to
   users as a combined-effect label but never applied to a time. It has no
-  source (see section 7).
+  source (see section 8).
 
 ## 2. Every part on every bike
 
@@ -204,14 +205,15 @@ Guard: `tests/test_maker_fitment.py`. Data:
 `scripts/patch_2026_12_15_maker_fitment.py`; the seed applies the same
 rules.
 
-**No table found, values unchanged and unsourced:**
+**No table found, values unchanged and unsourced** (the first four rows have
+since taken the small-bike exhaust class gain, section 7):
 
 * AKR-SO-KTM390 (390 Duke / RC): Akrapovič slip-ons exist as KTM PowerParts
   (93505999000, 94305999000), but no page found prints the dyno table.
 * AKR-SO-AEROX (Aerox 155), AKR-RE650-SLP (Royal Enfield 650 twins),
   AKR-CB350-FULL (CB350 H'ness): no Akrapovič product found for these bikes;
   searches return other brands and unbranded copies sold as "Akrapovic". The
-  CB350 row is the one giving +18 % in section 7.
+  CB350 row gave +18 %.
 * AK-TIGER1200-FS-TI: a Racing full system for the 2022-on Tiger 1200, which
   Akrapovič does not list; its only product for that bike is a slip-on
   (S-T12SO6-HJA, +0.3 %, -1.4 kg, read twice).
@@ -382,23 +384,129 @@ seed carries the same values). Data:
 values from `motoquant/database/seed_catalogs/drop_in_filters.py`, and both
 classes share `class_gain.py`.
 
-## 7. Not changed: values with no source (part 3 and later)
+## 7. Part 3: exhausts by bike size from back-to-back dyno tests
 
-* **Power figures of every exhaust, pod or cone filter, full intake, jet kit
-  and two-stroke part.** Fixed-hp universal parts give implausible percentage
-  gains on small bikes: Daytona full system for SE Asia 150s +11-28 %;
-  Akrapovič CB350 +18 %; two-stroke chambers +11-36 %. Litre-bike exhausts
-  sit at 3-7 %. Part 2 (section 4) sourced the thirteen bike-specific
-  Akrapovič exhausts that have a published table, sections 5 and 6 the
-  engine-map devices and drop-in filters as classes; every other exhaust,
-  intake and two-stroke power figure is still unsourced. That includes the
+The aftermarket exhausts without a maker table of their own (every exhaust
+row except the thirteen of section 4, the ones that carry their own ECU map
+and the two-stroke expansion chambers) carried a fixed +1.2 to +13 hp, a far
+bigger share of a small bike's power than of a big one's. Run on every bike
+they fit, the two classes below (734 part-bike pairs):
+
+| Class and bike peak power | Pairs | Gain before, median (max) | ET gain before, median (max) | ET gain now, median (max) |
+|---|---|---|---|---|
+| small, under 20 hp | 100 | +12.9 % (+27.8 %) | 0.89 s (2.22 s) | 0.43 s (0.57 s) |
+| small, 20-35 hp | 82 | +7.4 % (+18.3 %) | 0.47 s (1.14 s) | 0.36 s (0.44 s) |
+| small, 35-50.4 hp | 54 | +5.9 % (+7.6 %) | 0.28 s (0.44 s) | 0.28 s (0.39 s) |
+| big slip-on, 80-120 hp | 62 | +3.1 % (+5.1 %) | 0.11 s (0.23 s) | 0.03 s (0.07 s) |
+| big slip-on, 120-170 hp | 171 | +2.4 % (+5.3 %) | 0.05 s (0.16 s) | 0.02 s (0.07 s) |
+| big slip-on, over 170 hp | 265 | +1.9 % (+4.7 %) | 0.03 s (0.09 s) | 0.01 s (0.04 s) |
+
+**Evidence.** Published tests that run the same bike on the same dyno with the
+stock exhaust and then the aftermarket one, nothing else changed (ECU map,
+carburettor jetting, intake parts), the exhaust fitted as sold (inserts in),
+with both peaks printed, or one peak and the printed change. They fall into
+two groups by bike size, with no test bike between 50.4 and 80 hp (catalog
+peak power):
+
+| Bike (source) | Exhausts | Stock | Ratio per bike |
+|---|---|---|---|
+| Honda Monkey (Motorcycle.com 2019, stock ECU) | Akrapovič slip-on, full system | 7.94 hp | 1.114 (1.092, 1.136) |
+| Kawasaki D-Tracker 150, 2011 (OTOMOTIF 2013, carburettor untouched) | Prospeed TX, dB killer and plug in | 9.11 dk | 1.012 |
+| Suzuki Satria F150 FI (OTOMOTIF 2016) | Over Racing | 13 dk | 1.077 |
+| Kawasaki Ninja RR Mono (OTOMOTIF 2014) | CLD, Over Racing, WRX, RX8 | 26 dk | 1.087 (1.062 to 1.103) |
+| Yamaha YZF-R25 (OTOMOTIF 2014) | Scorpion (dB killer in), CLD Competition, CLD Monster, AR1 | 26.20 dk | 1.044 (1.032 to 1.058) |
+| Kawasaki Ninja ZX-25R (OTOMOTIF 2020) | Akrapovič full system | 41.62 dk | 1.027 |
+| Kawasaki Ninja 400, 2024 on (Akrapovič's table) | Akrapovič slip-on | 32.6 kW | 1.034 |
+| CFMOTO 450SR / 450NK (Akrapovič's table) | Akrapovič slip-on | 33.7 kW | 1.062 |
+| Moto Guzzi V85 TT (Akrapovič's table) | Akrapovič slip-on | 53.4 kW | 1.009 |
+| Triumph Tiger 850 / 900 (Akrapovič's table) | Akrapovič slip-on | 69.6 kW | 1.004 |
+| Yamaha XT1200Z Super Ténéré (Akrapovič's table) | Akrapovič slip-on | 75.4 kW | 1.007 |
+| Suzuki V-Strom 1050 (Akrapovič's table) | Akrapovič slip-on | 76.3 kW | 1.004 |
+| BMW R 1200 GS, 2010 on (MOTORRAD 2013) | 13 slip-ons from 13 makers | 79.7 kW | 0.980 (0.922 to 1.020) |
+| BMW R1250GS (Akrapovič's table) | Akrapovič slip-on | 90.7 kW | 1.026 |
+| Suzuki Hayabusa, 2024 on (Akrapovič's table) | Akrapovič slip-on | 136.2 kW | 1.007 |
+
+Several exhausts on one bike count once, as their mean. For the eight bikes
+whose catalog power is at most 50.4 hp (the CFMOTO 450SR is the largest) the
+median is **1.053**, range 1.012 to 1.114; leave any one bike out and it stays
+between 1.044 and 1.062; without Akrapovič's two tables it is 1.061. For slip-ons
+on the seven bikes from 80 hp (the V85 TT is the smallest) the median is
+**1.007**, range 0.980 to 1.026, and 1.005 to 1.007 leaving one out. Six of
+those seven are Akrapovič's own tables; the one independent test, MOTORRAD's
+thirteen road-legal silencers on one R 1200 GS, averages a 2.0 % loss, and only
+three of the thirteen beat the stock silencer. So +0.7 % is if anything high.
+Each page was read twice, the second time by a reader that had only the url;
+both reads agree on every figure used (`scripts/mod_evidence_2026_12.json`,
+"exhaust_classes"; the Akrapovič tables were read twice for section 4).
+
+Left out, with the reason in the evidence file: a second R25 exhaust whose
+every figure repeats the first's (a copy error), the R25 and D-Tracker
+silencers with their inserts taken out, an NMAX test whose printed gain does
+not match its own peaks, a carburetted Mio test whose jetting is not stated,
+a ZX-4RR full system on the maker's own dyno (in the untested band, read
+once), and an electronically switched R 1200 GS silencer with no power line.
+
+**Change.** The 23 exhausts of any type whose fitting bikes all have at most
+50.4 hp carry 1.053 as their peak-power factor; the 30 slip-ons whose fitting
+bikes all have at least 80 hp carry 1.007 (and the same factor on the
+display-only torque). Which rows those are is fixed by part number in
+`seed_catalogs/exhaust_class.py`, so a fresh seed and the patch agree; the
+guard test recomputes the lists from the catalog's fitment. The mass changes
+35 of the rows carry (-1.5 to -8 kg) are kept, unsourced. Under 20 hp the
+median quarter-mile gain halves (0.89 s to 0.43 s; the largest was 2.22 s,
+the Daytona SE Asia system on a Splendor Plus, and no small-bike exhaust now
+takes off more than 0.57 s); from 35 hp it is unchanged at 0.28 s, and a few
+rows that gained under 5 % there now gain a little more. Big-bike slip-ons
+now take a median 0.01 to 0.03 s off (at most 0.07 s), about a third of
+before.
+
+**Not changed.** Sixteen rows fit at least one bike between 50.4 and 80 hp
+(the V-Strom 650, Versys 650 and Vulcan S systems, the cruiser-wide S&S
+and Vance & Hines systems, the two Indian Chief systems, a Termignoni full
+system, the universal SuperTrapp, and generic small-bike silencers that also
+fit a 51 hp KTM 450 Rally or a 70 hp bike) and keep their values. So do the 37 full systems for bikes over 80 hp: only two tests
+of a full system on a big bike were found (Akrapovič's 2025 Hayabusa table,
++4.3 %, and the ZX-4RR above), too few for a class. Four of the small rows,
+and four of the untested ones, also fit two-stroke bikes, which a four-stroke
+exhaust cannot; that is a fitment fault, taken up separately.
+
+**Limits.** The small class spans 1.2 % to 11.4 % over eight bikes, so its
+factor is good to a few per cent; the slip-on class rests on one maker's
+tables plus one independent test. The tests are road-legal products with
+their inserts in; race silencers without inserts were not tested separately
+and get the same factor. Bike size is measured by catalog peak power, the
+same scale as the bounds.
+
+Guard: `tests/test_exhaust_class.py` (the module's tests are the evidence
+file's, both reads print their figures and the borrowed Akrapovič tables were
+read twice and need no map; each factor is the median over bikes; the class
+lists are what the catalog's fitment gives at the bounds, and the bounds are
+the catalog power of the 450SR and the V85 TT; every class row carries its
+factor and no fixed hp figure and keeps its mass change, and the other
+exhausts keep their values; through the simulator the factor holds on the
+smallest and largest bike each row fits; the patch is idempotent and fixes an
+unpatched copy; a fresh seed carries the same values). Data:
+`scripts/patch_2026_12_15_exhaust_class.py`; the seed applies the same values
+from `motoquant/database/seed_catalogs/exhaust_class.py`.
+
+## 8. Not changed: values with no source (part 3 and later)
+
+* **Power figures of full systems for big bikes, of exhausts that fit bikes
+  between 50 and 80 hp, and of every pod or cone filter, full intake, jet
+  kit and two-stroke part.** Two-stroke chambers give +11-36 %; litre-bike
+  full systems sit at 3-7 %. Part 2 (section 4) sourced the thirteen
+  bike-specific Akrapovič exhausts that have a published table, sections 5
+  to 7 the engine-map devices, drop-in filters, small-bike exhausts and
+  big-bike slip-ons as classes; the 37 big-bike full systems, the 16
+  exhausts that fit a bike between 50.4 and 80 hp, and every intake and
+  two-stroke power figure are still unsourced. That includes the
   BMC Race Air Filter (a "race kit" the row does not describe), the K&N,
   BMC, DNA, Sprint and KOSO pods and cones, the ProRam Hayabusa intake, the
   S&S Stealth air cleaner and the two-stroke reed valves, and the 0.15 to
-  0.45 kg the filter rows take off. The rev limits the Woolich
-  flashes set are unsourced too. Seven of Akrapovič's eight
-  slip-on tables came in far below the catalog's +4-7 %, which suggests
-  other slip-on rows are high too, but no other maker's table was read.
+  0.35 kg the filter rows take off, and the mass changes of every exhaust
+  row outside section 4. The rev limits the Woolich
+  flashes set are unsourced too. Leads for big-bike full systems are in the
+  evidence file ("exhaust_classes", leads).
 * **Exhaust + ECU synergy x1.10** and the other display-only synergy labels.
 * **Chains**: `chain_efficiency` x1.01-1.03 gives 0.08 s on a 520 chain swap
   and 0.17 s for the EK 428 drag chain, and does nothing on bikes with a
@@ -414,7 +522,7 @@ classes share `class_gain.py`.
   "Wet System 20-Shot Commuter Kit", Schnitz "NX 50-Shot Indian Market Kit",
   the steering dampers' "launch_assist" feature list.
 
-## 8. Stock-side leads seen on the way (other lanes)
+## 9. Stock-side leads seen on the way (other lanes)
 
 * Benda LFC 700: stock 15.03 s, 13.21 s with any front sprocket fitted (the
   stock gearing looks wrong).

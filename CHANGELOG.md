@@ -24,6 +24,20 @@ wheel-dyno power change re-pins them again.
   0.2293 s over 267, and removing the mean offset alone would give
   0.2255 s. Write-up `reports/insella_method_2026_12.md`.
 
+### Fixed — Exhausts carry the measured gain for the bike's size (2026-12-15)
+- The aftermarket exhausts without a maker table of their own carried a fixed
+  +1.2 to +13 hp, up to +28 % on a 100 cc commuter. The 23 exhausts that fit
+  only bikes up to 50.4 hp now carry +5.3 %, the median over eight bikes of
+  published back-to-back exhaust dyno tests (range +1.2 to +11.4 %); the 30
+  slip-ons that fit only bikes from 80 hp carry +0.7 %, the median over seven
+  bikes (range -2.0 to +2.6 %; six are Akrapovič's tables, the independent
+  MOTORRAD test of 13 silencers averages -2.0 %). Whole-curve factors; mass
+  changes kept. Each test was read twice (`scripts/mod_evidence_2026_12.json`,
+  "exhaust_classes"; `scripts/patch_2026_12_15_exhaust_class.py`, also
+  applied by the seed). Full systems for big bikes and rows that fit a bike
+  between 50.4 and 80 hp keep their unsourced values. Stock times, pins and
+  accuracy are unchanged. Write-up: `reports/mod_audit_2026_12.md`, section 7.
+
 ### Fixed — The FTR 1200 S's tyres and drag area; inSella's 400-1000 m segment is a source offset (2026-12-15)
 - inSella's 400-1000 m segment and top speeds read about 1.38 times the drag
   that other sources' quarter-mile traps read for the same seven bikes, and
