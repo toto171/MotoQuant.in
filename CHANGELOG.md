@@ -31,6 +31,20 @@ wheel-dyno power change re-pins them again.
   figure (GridOto prints the same 151 on the speedometer and 137.6 km/h on
   its GPS). Top speed over 82 rows: 9.7 km/h mean error.
 
+### Removed — three SC-Project rows with no real product; two renamed (2026-12-15)
+- Every SC-Project row was checked against SC-Project's own shop and dealer
+  sites. Three name products SC-Project does not make and are removed like
+  the rows of section 27: the SC1-R slip-on for KTM 390 / 250 and Bajaj
+  bikes (it took 0.21-0.42 s off 21 bikes' quarter miles), and the "CR-M"
+  and "GP" full systems for generic 1000 cc superbikes. Each is tombstoned
+  in the seed source and listed in `seed_catalogs/phantom_parts.py`.
+- The "CR-M Full" YZF-R1 row is SC-Project's Oval slip-on pair for the
+  2009-2014 R1. It now carries the big slip-on gain (0.064 → 0.021 s) and
+  no longer fits earlier R1s, for which SC-Project sells nothing. The
+  Dragster 800 "CR-T Carbon" row is the titanium CR-T M08D-LT36T.
+- The parts count on the site and in the docs now says 527.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 31).
+
 ### Fixed — Yamaha's 890 cc triple revs to its owner's-manual red zone (2026-12-15)
 - The importer gave every 890 cc CP3 bike 11,000 rpm (1.10 x the rated
   10,000). Yamaha's owner's manuals start the red zone at 10,600 rpm on the

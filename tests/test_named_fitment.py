@@ -47,7 +47,14 @@ _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 DROPPED = {
     "SS-GN-CRUISE": {"Diavel 1260 S (2019-2022)", "V100 Mandello S (2022-2026)"},
     "VH-HO-2IN1": {"Diavel 1260 S (2019-2022)", "V100 Mandello S (2022-2026)"},
-    "SCP-R1-FULL": {"FZ1 Fazer (2006-2015)"},
+    # section 31: the row is SC-Project's 2009-2014 Oval pair
+    "SCP-R1-FULL": {
+        "FZ1 Fazer (2006-2015)",
+        "YZF-R1 4C8",
+        "YZF-R1 (2002-2003)",
+        "YZF-R1 (2004-2006)",
+        "YZF-R1 (2007-2008)",
+    },
     "REM-R1250GS-SLP": {"R 1250 RT (2021-2024)"},
     "DNA-M1KRR-AF": {
         "S 1000 RR (2015-2018)",
@@ -100,6 +107,9 @@ GAINED = {
         "Vitpilen 401 (2020-2024)",
     },
 }
+# A row whose name names one generation of a model (section 31).
+NAMED_GENERATION = {"SCP-R1-FULL": "(2009-2014)"}
+
 OTHER_PART_FROM_MAKER = {
     ("DNA-M1KRR-AF", "M 1000 RR (2025)"),
     # BMC sells FM01131RACE for the 2021-on Hayabusa (section 22)
@@ -240,12 +250,15 @@ class TestShippedRows:
         # only the 2025 update, which DNA lists under another filter, and the
         # Hayabusa filter loses the 2021-on Hayabusa, which BMC lists under
         # another filter
+        # (the R1 Oval pair names one generation, the 2009-2014 R1: section 31)
         rows, _ = shipped
         for pn, dropped in DROPPED.items():
             row_name = rows[pn]["model_name"].replace(" ", "").lower()
             for bike in dropped:
                 name = bike.split(" (")[0].replace(" ", "").lower()
                 named = name in row_name
+                if pn in NAMED_GENERATION:
+                    named = named and bike.endswith(NAMED_GENERATION[pn])
                 assert named == ((pn, bike) in OTHER_PART_FROM_MAKER), (pn, bike)
 
 

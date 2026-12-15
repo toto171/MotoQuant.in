@@ -487,17 +487,15 @@ LITRE_SUPERBIKE_FULL_SYSTEMS: frozenset[str] = frozenset(
         "YO-R77-1K-SS",
         "M4-GP-1K-TI",
         "TBR-M2-1K-FS",
-        "SCP-CRM-1K",
         "AK-1K-FS-TI",
-        "SCP-1K-GP-C",
         "YO-R1-R77",
         "AR-S1KRR-PR",
         "YSM-GSXR1K-RACE",
         "TRM-ZX10R-FULL",
         "ARR-PANI-V4R-FULL",
         "LEO-RSV4-LVONE",
-        # fits only YZF-R1s since its FZ1 Fazer fit went (named_fitment.py)
-        "SCP-R1-FULL",
+        # (SC-Project's two generic 1000 cc systems were removed and its R1
+        # row is a pair of slip-ons since section 31)
     }
 )
 

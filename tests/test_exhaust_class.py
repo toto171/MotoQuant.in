@@ -268,11 +268,14 @@ class TestShippedRows:
             # (section 27)
             # 22 after section 28 removed the H'ness CB350 row; 21 after
             # section 29 removed FMF's Benelli 502C slip-on
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 21),
+            # 20 since the KTM 390 SC1-R row was removed (section 31)
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 20),
             # 28 since section 29 removed the Toce Rocket 3 and Cobra Scout
             # slip-ons; 33 since five rows catalogued as full systems are
             # their makers' slip-ons (section 30)
-            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 33),
+            # 34 since the R1 row became SC-Project's Oval slip-on pair
+            # (section 31)
+            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 34),
         ],
     )
     def test_every_class_row_carries_its_gain(
