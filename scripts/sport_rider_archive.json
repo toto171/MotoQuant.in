@@ -470,6 +470,16 @@
    "issue": "12/05",
    "et_s": 11.01,
    "trap_mph": 122.7
+  },
+  {
+   "manufacturer": "Hyosung",
+   "model": "GT250R",
+   "year": 2013,
+   "printed": "GT250R ('13)",
+   "issue": "41377",
+   "et_s": 16.28,
+   "trap_mph": 79.1,
+   "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree). The issue cell prints 41377, a spreadsheet date serial for 13 April 2013; the dyno table prints this bike's issue as 4/13."
   }
  ]
 }

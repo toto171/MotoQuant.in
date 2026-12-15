@@ -94,8 +94,15 @@ def test_no_sport_rider_test_is_dated_after_the_magazine_closed():
     for entry in _archive().values():
         # the first issue listed is month/two-digit year
         first = entry["issue"].split(",")[0].strip()
-        yy = int(first.split("/")[1])
-        year = 1900 + yy if yy >= 90 else 2000 + yy
+        if first.isdigit():
+            # one cell is printed as a spreadsheet date serial (41377 is
+            # 13 April 2013, the GT250R's 4/13 issue)
+            import datetime as _dt
+
+            year = (_dt.date(1899, 12, 30) + _dt.timedelta(days=int(first))).year
+        else:
+            yy = int(first.split("/")[1])
+            year = 1900 + yy if yy >= 90 else 2000 + yy
         assert 1996 <= year <= 2017, entry
 
 

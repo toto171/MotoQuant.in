@@ -1822,6 +1822,229 @@
    "set": {
     "bike_wet_mass_kg": 283.0
    }
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "R1200GS",
+   "year": 2014,
+   "test_id": "sport rider 10/14",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 10/14",
+   "measured_bike": {
+    "printed": "R 1200 GS ('14)",
+    "issue": "10/14"
+   },
+   "set": {
+    "bike_wet_mass_kg": 264.0,
+    "wheel_power_hp": 111.9
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "R3",
+   "year": 2015,
+   "test_id": "sport rider 9/15",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/15",
+   "measured_bike": {
+    "printed": "YZF-R3 ('15)",
+    "issue": "9/15"
+   },
+   "set": {
+    "bike_wet_mass_kg": 167.8,
+    "wheel_power_hp": 36.9
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 300",
+   "year": 2013,
+   "test_id": "sport rider 4/13",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 4/13",
+   "measured_bike": {
+    "printed": "Ninja 300 ('13)",
+    "issue": "4/13"
+   },
+   "set": {
+    "bike_wet_mass_kg": 175.1,
+    "wheel_power_hp": 34.3
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 300",
+   "year": 2013,
+   "test_id": "sport rider 8/13",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/13",
+   "measured_bike": {
+    "printed": "Ninja 300 ('13)",
+    "issue": "8/13"
+   },
+   "set": {
+    "bike_wet_mass_kg": 175.1,
+    "wheel_power_hp": 34.3
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 300",
+   "year": 2015,
+   "test_id": "sport rider 9/15",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/15",
+   "measured_bike": {
+    "printed": "Ninja 300 ('15)",
+    "issue": "9/15"
+   },
+   "set": {
+    "bike_wet_mass_kg": 172.8,
+    "wheel_power_hp": 33.4
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 250R",
+   "year": 2013,
+   "test_id": "sport rider 4/13",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 4/13",
+   "measured_bike": {
+    "printed": "CBR250R ('13)",
+    "issue": "4/13"
+   },
+   "set": {
+    "bike_wet_mass_kg": 161.5,
+    "wheel_power_hp": 22.5
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "B-King",
+   "year": 2008,
+   "test_id": "sport rider 3/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 3/08",
+   "measured_bike": {
+    "printed": "B-King ('08)",
+    "issue": "3/08"
+   },
+   "set": {
+    "bike_wet_mass_kg": 262.2,
+    "wheel_power_hp": 161.4
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-12R",
+   "year": 2001,
+   "test_id": "sport rider 10/02",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 10/02",
+   "measured_bike": {
+    "printed": "ZX-12R ('01)",
+    "issue": "10/02"
+   },
+   "set": {
+    "bike_wet_mass_kg": 249.9,
+    "wheel_power_hp": 159.8
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-12R",
+   "year": 2005,
+   "test_id": "sport rider 10/05",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 10/05",
+   "measured_bike": {
+    "printed": "ZX-12R ('05)",
+    "issue": "10/05"
+   },
+   "set": {
+    "bike_wet_mass_kg": 249.5,
+    "wheel_power_hp": 162.5
+   }
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1100XX",
+   "year": 1997,
+   "test_id": "sport rider 2/97",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 2/97",
+   "measured_bike": {
+    "printed": "CBR1100XX ('97)",
+    "issue": "2/97"
+   },
+   "set": {
+    "bike_wet_mass_kg": 252.7,
+    "wheel_power_hp": 136.7
+   }
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "K1300S",
+   "year": 2009,
+   "test_id": "sport rider 9/09",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 9/09",
+   "measured_bike": {
+    "printed": "K1300S ('09)",
+    "issue": "9/09"
+   },
+   "set": {
+    "bike_wet_mass_kg": 258.1,
+    "wheel_power_hp": 146.8
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZZR1400",
+   "year": 2006,
+   "test_id": "sport rider 8/06",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 8/06",
+   "measured_bike": {
+    "printed": "ZX-14R ('06)",
+    "issue": "8/06"
+   },
+   "set": {
+    "bike_wet_mass_kg": 255.4,
+    "wheel_power_hp": 174.7
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZZR1400",
+   "year": 2008,
+   "test_id": "sport rider 4/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 4/08",
+   "measured_bike": {
+    "printed": "ZX-14 ('08)",
+    "issue": "4/08"
+   },
+   "set": {
+    "bike_wet_mass_kg": 257.2,
+    "wheel_power_hp": 168.9
+   }
+  },
+  {
+   "manufacturer": "Hyosung",
+   "model": "GT250R",
+   "year": 2013,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 4/13",
+   "measured_bike": {
+    "printed": "GT250R ('13)",
+    "issue": "4/13"
+   },
+   "set": {
+    "bike_wet_mass_kg": 186.0,
+    "wheel_power_hp": 25.7
+   }
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes)."

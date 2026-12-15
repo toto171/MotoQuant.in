@@ -1,29 +1,29 @@
 {
  "clusters": {
   "adventure": {
-   "floor_s": null,
-   "gap_s": null,
+   "floor_s": 0.1566,
+   "gap_s": 0.1199,
    "label": "Adventure (700cc+)",
-   "measured_n": 6,
-   "measured_share": 0.741,
-   "measured_w_mean_abs": 0.3036,
+   "measured_n": 7,
+   "measured_share": 0.814,
+   "measured_w_mean_abs": 0.2765,
    "n": 13,
-   "trap_w_mean_abs_kmh": 5.36,
-   "w_bias": -0.1545,
-   "w_mean_abs": 0.2937,
-   "w_sum": 8.1
+   "trap_w_mean_abs_kmh": 6.29,
+   "w_bias": -0.1578,
+   "w_mean_abs": 0.2643,
+   "w_sum": 8.6
   },
   "big-road-1100+": {
-   "floor_s": 0.1195,
-   "gap_s": 0.0759,
+   "floor_s": 0.124,
+   "gap_s": 0.0695,
    "label": "Big-bore road (1100cc+)",
    "measured_n": 9,
    "measured_share": 1.0,
-   "measured_w_mean_abs": 0.1954,
+   "measured_w_mean_abs": 0.1935,
    "n": 9,
-   "trap_w_mean_abs_kmh": 3.32,
-   "w_bias": 0.1433,
-   "w_mean_abs": 0.1954,
+   "trap_w_mean_abs_kmh": 3.14,
+   "w_bias": 0.1041,
+   "w_mean_abs": 0.1935,
    "w_sum": 7.5
   },
   "commuter-sub150": {
@@ -53,8 +53,8 @@
    "w_sum": 2.1
   },
   "cruiser-700-1300": {
-   "floor_s": 0.1272,
-   "gap_s": 0.1471,
+   "floor_s": 0.1515,
+   "gap_s": 0.1228,
    "label": "Cruiser (700-1300cc)",
    "measured_n": 7,
    "measured_share": 0.884,
@@ -66,8 +66,8 @@
    "w_sum": 6.9
   },
   "entry-150-200": {
-   "floor_s": 0.1315,
-   "gap_s": 0.3626,
+   "floor_s": 0.1566,
+   "gap_s": 0.3375,
    "label": "Entry (150-200cc)",
    "measured_n": 9,
    "measured_share": 0.968,
@@ -79,21 +79,21 @@
    "w_sum": 9.3
   },
   "entry-200-300": {
-   "floor_s": 0.1267,
-   "gap_s": 0.0801,
+   "floor_s": 0.1377,
+   "gap_s": 0.0585,
    "label": "Entry (200-300cc)",
-   "measured_n": 8,
-   "measured_share": 0.93,
-   "measured_w_mean_abs": 0.2068,
-   "n": 14,
-   "trap_w_mean_abs_kmh": 4.64,
-   "w_bias": 0.0375,
-   "w_mean_abs": 0.237,
-   "w_sum": 8.6
+   "measured_n": 9,
+   "measured_share": 0.938,
+   "measured_w_mean_abs": 0.1962,
+   "n": 15,
+   "trap_w_mean_abs_kmh": 3.71,
+   "w_bias": 0.0601,
+   "w_mean_abs": 0.2238,
+   "w_sum": 9.6
   },
   "litre-sport-195+": {
-   "floor_s": 0.1315,
-   "gap_s": 0.0784,
+   "floor_s": 0.1566,
+   "gap_s": 0.0533,
    "label": "Litre hyper-sport (195 hp+)",
    "measured_n": 24,
    "measured_share": 0.949,
@@ -105,8 +105,8 @@
    "w_sum": 19.6
   },
   "litre-sport-600-1000": {
-   "floor_s": 0.1251,
-   "gap_s": 0.0279,
+   "floor_s": 0.1489,
+   "gap_s": 0.0041,
    "label": "600-1000 sport (I4/triple)",
    "measured_n": 63,
    "measured_share": 0.923,
@@ -118,21 +118,21 @@
    "w_sum": 67.6
   },
   "mid-twin-300-500": {
-   "floor_s": 0.1219,
-   "gap_s": 0.1305,
+   "floor_s": 0.1337,
+   "gap_s": 0.1392,
    "label": "Mid twins (300-500cc)",
    "measured_n": 4,
    "measured_share": 0.769,
-   "measured_w_mean_abs": 0.2524,
+   "measured_w_mean_abs": 0.2729,
    "n": 8,
-   "trap_w_mean_abs_kmh": 6.38,
-   "w_bias": -0.0701,
-   "w_mean_abs": 0.2667,
+   "trap_w_mean_abs_kmh": 6.63,
+   "w_bias": -0.0859,
+   "w_mean_abs": 0.2824,
    "w_sum": 5.2
   },
   "mid-twin-500-700": {
-   "floor_s": 0.1211,
-   "gap_s": 0.2271,
+   "floor_s": 0.1442,
+   "gap_s": 0.204,
    "label": "Mid twins (500-700cc)",
    "measured_n": 4,
    "measured_share": 0.822,
@@ -144,8 +144,8 @@
    "w_sum": 4.5
   },
   "single-300-500": {
-   "floor_s": 0.1315,
-   "gap_s": 0.2277,
+   "floor_s": 0.1566,
+   "gap_s": 0.2026,
    "label": "Singles (300-500cc)",
    "measured_n": 10,
    "measured_share": 0.758,
@@ -170,8 +170,8 @@
    "w_sum": 1.1
   },
   "sport-twin-600-1300": {
-   "floor_s": 0.1302,
-   "gap_s": 0.007,
+   "floor_s": 0.155,
+   "gap_s": -0.0178,
    "label": "Sport twins (600-1300cc)",
    "measured_n": 29,
    "measured_share": 0.859,
@@ -183,21 +183,21 @@
    "w_sum": 33.4
   },
   "touring": {
-   "floor_s": 0.1211,
-   "gap_s": 0.0956,
+   "floor_s": 0.1354,
+   "gap_s": 0.1017,
    "label": "Touring",
    "measured_n": 4,
    "measured_share": 1.0,
-   "measured_w_mean_abs": 0.2167,
+   "measured_w_mean_abs": 0.2371,
    "n": 4,
-   "trap_w_mean_abs_kmh": 4.89,
-   "w_bias": 0.0524,
-   "w_mean_abs": 0.2167,
+   "trap_w_mean_abs_kmh": 4.87,
+   "w_bias": 0.0728,
+   "w_mean_abs": 0.2371,
    "w_sum": 3.7
   },
   "two-stroke": {
-   "floor_s": 0.1315,
-   "gap_s": 0.1536,
+   "floor_s": 0.1566,
+   "gap_s": 0.1285,
    "label": "Two-stroke",
    "measured_n": 6,
    "measured_share": 0.977,
@@ -211,11 +211,11 @@
  },
  "engine": "NativeEngine",
  "generic_day": {
-  "n": 252,
-  "trap_w_mean_abs_kmh": 4.6,
-  "w_bias": -0.0021,
-  "w_mean_abs": 0.242,
-  "w_sum": 196.9
+  "n": 253,
+  "trap_w_mean_abs_kmh": 4.59,
+  "w_bias": -0.0024,
+  "w_mean_abs": 0.2411,
+  "w_sum": 197.9
  },
  "metric": "weighted mean |sim ET - published ET| (s) over every catalog bike bound to a published standing quarter-mile (or standing 400 m, scored at 400 m), epoch binding and source weights (scripts/phys_weighted_sweep.py), each row timed under its own convention and simulated under the test conditions its source states, with the test bike's own measured weight and power where the tester printed them (scripts/benchmark_conditions.json; the generic day and the catalog's bike otherwise); a bike with several separately timed measured tests is scored against their source-weighted mean (phys_weighted_sweep.tests_for)",
  "metric_version": 4,
@@ -225,19 +225,19 @@
   "measured_weight": 0.7,
   "min_measured": 4,
   "min_share": 0.75,
-  "n_pairs": 23,
-  "pass_noise_sd_s": 0.1648
+  "n_pairs": 46,
+  "pass_noise_sd_s": 0.1963
  },
  "overall": {
-  "n": 252,
-  "n_stated_conditions": 100,
+  "n": 253,
+  "n_stated_conditions": 114,
   "n_timing_fallback": 0,
   "trap_w_mean_abs_kmh": 4.07,
-  "w_bias": -0.0043,
-  "w_mean_abs": 0.2188,
-  "w_sum": 198.4,
-  "within_0_10": 78,
-  "within_0_20": 136
+  "w_bias": -0.0051,
+  "w_mean_abs": 0.2179,
+  "w_sum": 199.9,
+  "within_0_10": 77,
+  "within_0_20": 138
  },
  "references": {
   "Hayabusa": 10.1133,
