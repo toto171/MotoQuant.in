@@ -2635,3 +2635,92 @@ Re-pinned:
 
 The guard `tests/test_two_stroke_renames.py` now also checks the universal
 marking and the two removals. No stock time moves.
+
+## 37. The last two-stroke chamber rows: Tyga's 250 sets, no NS400R chamber
+
+Two chamber rows were left from section 33, where neither reader could
+settle them. I read each maker's own shop this time, since small chamber
+makers are thinly indexed (the coordinator's chamber rule, section 34). Tyga's
+product pages render only a title and a price, but its shops' WooCommerce
+Store API returns each product's full record. A fresh reader given only the
+product urls read the three Tyga pages again and printed the same products,
+codes, SKUs and prices.
+
+**ARR-GP250-PIPE**, "Arrow Expansion Chambers RS250 / RGV250 / NSR250".
+- The row named one chamber set for three different bikes: the catalog's
+  RGV250 Gamma (1991-1996), NSR250R SP (1990-1993) and RS250 (1995-2002).
+- Arrow sells street silencers for these bikes (rrd-preparation.com) and no
+  chambers. Both section 33 readers and a third fresh reader found none.
+- The July 2026 scrape had noted an "Arrow part 51019SU" chamber for the
+  RGV250. Searched by that code, it turns up nowhere. The Arrow codes found
+  in that series are silencers.
+- Tyga's own shop (tygaeurope.com) sells a GP-style stainless chamber set,
+  both chambers exiting right, for each of the three bikes:
+
+| Bike | Tyga set | Price printed | Catalog row |
+|---|---|---|---|
+| Aprilia RS250 | EXCS-0008 (apr-10024) | EUR 723.57 ex VAT | the Arrow row, renamed (TYGA-EXCS-0008) |
+| Suzuki RGV250 VJ22 | EXCS-0010 (suz-10024) | EUR 723.57 ex VAT | added (TYGA-EXCS-0010) |
+| Honda NSR250 MC21 | EXCS-0006A (hon-10606) | EUR 793.04 ex VAT | added (TYGA-EXCS-0006A) |
+
+- Each set has the chambers, manifolds, flanges, springs and a silencer
+  clamp. Silencers are sold separately: the pages say to order two with
+  every set.
+- The pages name no years. VJ22 is the 1991-1996 RGV250 and MC21 the
+  1990-1993 NSR250R, the catalog's two rows. The MC21 page says the set fits
+  the MC21 only.
+- The Arrow row is now Tyga's RS250 set, fitting the RS250 only. The VJ22
+  and MC21 sets are rows of their own (`SPLIT_CHAMBERS` in
+  `chamber_makers.py`), each fitting its one bike. The chamber rule allows
+  this: put in a real chamber where a maker's page names the exact bike.
+- All three keep the Arrow row's figures: +8 hp, +4 Nm, −2.8 kg, tuned peak
+  11,200 rpm. None of these was measured, so they stay marked unsourced. On
+  each bike they sit inside the chamber bound of ×1.2213 (section 23):
+  RS250 ×1.114, RGV250 ×1.129, NSR250R SP ×1.178.
+- The pages print set weights of 4.87 kg (VJ22) and 5.02 kg (MC21). The RS250
+  record says 4.87 kg, but the fresh reader's fetch of that page read 1 kg.
+  No stock chamber weight is printed, so the mass delta stays as shipped and
+  unsourced, and no set weight is catalogued.
+- Prices are converted at the 15 December rates and landed as imports,
+  ₹1,10,079 for each EUR 723.57 set and ₹1,20,616 for the MC21 set.
+
+**TYGA-NS400R-EX**, "Tyga Expansion Chambers Honda NS400R". Removed
+(`phantom_parts.py`).
+- Both Tyga shops' product records list only silencers for the NS400R:
+  - the "Silencer stainless set, Bolt on replacement, Honda NS400R"
+    (EXPS-0169, EUR 805.79 ex VAT, 3.6 kg);
+  - single silencers EXSL-0138L/R/TR on tyga-performance.com.
+- A fresh reader given only the maker, the product and the bike found no
+  NS400R chamber from Tyga, from JL Exhausts / Jollymoto, or from anyone
+  else.
+- A silencer is not a chamber, so this is not a rename. The NS400R joins
+  `NO_CHAMBER_BIKES`, the catalog bikes with no exhaust row.
+
+Effect on the quarter mile, on each bike's stored catalog config:
+- The three 250s keep their gains, each from its own Tyga row:
+  - RS250: 0.432 s
+  - RGV250 Gamma: 0.475 s
+  - NSR250R SP: 0.874 s
+- The NS400R loses its 0.415 s option.
+
+The evidence is in `scripts/mod_evidence_2026_12.json`:
+- "chamber_makers": "renamed" and "split" for the Tyga rows;
+- "phantom_parts": the NS400R row;
+- "chamber_bound": the three rows replace the Arrow row.
+
+How the change is applied:
+- `scripts/patch_2026_12_15_chamber_makers.py` renames the Arrow row and
+  adds the two sets as copies of it. It finds rows by part number, so a
+  second run changes nothing.
+- The seed builds the same three rows from the Arrow row's dict
+  (`seed_entry` and `split_entry`).
+- The July scrape never priced either row, so its reprice lists do not
+  change.
+
+Re-pinned:
+- parts 510 (`MIN_CATALOG_PARTS`, the fresh-seed floor, the site and docs);
+- two-stroke parts at least 25;
+- chamber rows 14, pipe rows at least 14, pipe-bike pairs at least 16;
+- value_sources: 477 rows writing a value, 286 marked, 42 for power.
+
+This closes the two-stroke chamber rows of section 33. No stock time moves.

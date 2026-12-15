@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31 and 33 to 36) found catalog rows that name a product its maker does not sell.
+to 29, 31 and 33 to 37) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -205,6 +205,12 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "Mikuni VM 34 twin carbs, Yamaha RD500LC / RZV500R",
         "Mikuni's VM34 is a single universal carb listed for small engines; no "
         "VM34 set exists for the RD500 / RZV500R V4, which runs four 26 mm Mikunis",
+    ),
+    # section 37: the last chamber row with no chamber behind it
+    "TYGA-NS400R-EX": (
+        "Tyga expansion chambers, Honda NS400R",
+        "Tyga sells only silencers for the NS400R (EXPS-0169), and no chamber "
+        "for the bike was found from any maker",
     ),
 }
 
