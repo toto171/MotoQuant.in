@@ -203,3 +203,25 @@ def test_the_world_raid_is_not_scored_against_the_tenere_700():
         wr.manufacturer, wr.model_name, wr.year_from, wr.year_to, pws._bench_map()
     )
     assert hit is None or "insella" not in hit[2].lower()
+
+
+def test_the_mt07_sp_is_not_scored_on_the_2025_mt07():
+    """The 2025 MT-07 has a new frame. The MT-07 SP is built on the 2021
+    bike, and its catalog years run to 2026, so a row named "MT-07" for
+    2025 would bind it in range and push out the test of its own frame."""
+    from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+
+    bm = pws._bench_map()
+
+    def srcs(name):
+        s = next(b for b in ALL_KNOWN_BIKES if b.model_name == name)
+        rec = {
+            "manufacturer": s.manufacturer,
+            "model": s.model_name,
+            "year_from": s.year_from,
+            "year_to": s.year_to,
+        }
+        return [t[2] for t in pws.tests_for(rec, bm)]
+
+    assert all("insella" not in src.lower() for src in srcs("MT-07 SP"))
+    assert any("insella" in src.lower() for src in srcs("MT-07 (2025-2026)"))

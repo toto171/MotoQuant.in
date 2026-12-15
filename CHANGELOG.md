@@ -10,6 +10,27 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — A third batch of inSella 0-400 m tests: naked and retro twins, triples, adventure bikes (2026-12-15)
+- 18 inSella tests become benchmark rows and one a second test (Speed Twin
+  1200, 2020 and 2023). Thirteen bikes are scored for the first time (Tuono
+  457, CB750 Hornet, Daytona 660, Speed Twin 1200, F 900 R, Streetfighter
+  V2, GSX-8R, GSX-8S, Z800, Bonneville T100, 675SR-R, 800NK, MT-07 2025),
+  and five move to a measured test from an owner timeslip (S 1000 XR), a
+  DERIVED estimate (R 1300 GS, CB1000R) or an aggregator figure (Trident
+  660, W800). Nine pages are not used: luggage or an extra-cost exhaust on
+  the test bike, reprints, a bike outside its catalog years, and a GSX-S1000
+  table that shares cells with the GT's page. Every page was read twice, the
+  second time blind (`scripts/insella_tests.json`).
+- The 2025 MT-07 row is bound as "MT-07 (2025-2026)" so the MT-07 SP keeps
+  its own fallback (pinned in `tests/test_insella_tests.py`). The CB750
+  Hornet and Daytona 660 holds are released now that measured rows bind them.
+- Headline 0.2303 s over 271 -> 0.2336 s over 284 (recorded with
+  ALLOW_REGRESSION); the same 271 bikes 0.2286 s. Sport twins 0.141 s over
+  42 -> 0.173 s over 51 (still closed), 600-1000 fours and triples 0.166 ->
+  0.176 s, mid twins 300-500 0.329 -> 0.313 s, adventure 0.284 -> 0.255 s.
+  Report `reports/acc_final_2026_12_15_insella_batch3.json`, write-up
+  `reports/insella_tests_batch3_2026_12.md`.
+
 ### Added — A third measured MT-15 test and five Indonesian commuter tests (2026-12-15)
 - Otomotif's May 2021 MT-15 test (17.3 s at 114.3 km/h, Racelogic) now scores
   the 2021-24 MT-15, which had borrowed OtoRider's 2019 row (19.6 s). The
