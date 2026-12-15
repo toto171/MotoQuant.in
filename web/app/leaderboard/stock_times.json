@@ -211,6 +211,17 @@
    "trap_kmh": 233.3
   },
   {
+   "id": 27,
+   "manufacturer": "Honda",
+   "model": "CBR1000RR (2008-2012)",
+   "year_from": 2008,
+   "year_to": 2012,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 9.995,
+   "trap_kmh": 239.5
+  },
+  {
    "id": 42,
    "manufacturer": "Kawasaki",
    "model": "Ninja ZX-10RR (2021-2024)",
@@ -220,17 +231,6 @@
    "displacement_cc": 998.0,
    "et_s": 10.004,
    "trap_kmh": 238.8
-  },
-  {
-   "id": 27,
-   "manufacturer": "Honda",
-   "model": "CBR1000RR (2008-2012)",
-   "year_from": 2008,
-   "year_to": 2012,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.025,
-   "trap_kmh": 239.3
   },
   {
    "id": 56,

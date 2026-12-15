@@ -24,7 +24,7 @@
   "litre-sport-600-1000": {
    "n": 81,
    "w_mean_abs": 0.1784,
-   "w_bias": 0.0308,
+   "w_bias": 0.0307,
    "raw_mean_abs": 0.1792,
    "label": "600-1000 sport (I4/triple)"
   },
@@ -5415,6 +5415,60 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "CBR1000RR",
+   "year": 2008,
+   "disp_cc": 999,
+   "real_et": 9.875,
+   "sim_et": 10.1759,
+   "delta": 0.3009,
+   "abs_delta": 0.3009,
+   "real_trap": 237.9,
+   "sim_trap": 230.6,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 6/08 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 9.9239,
+   "n_tests": 4,
+   "tests": [
+    {
+     "source": "Sport Rider 6/08 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.73,
+     "sim_et": 10.0885,
+     "delta": 0.3585,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 8/09, CBR1000RR ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.9,
+     "sim_et": 10.1231,
+     "delta": 0.2231,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 6/10, CBR1000RR ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.67,
+     "sim_et": 10.1595,
+     "delta": 0.4895,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 9/12, CBR1000RR ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.2,
+     "sim_et": 10.3326,
+     "delta": 0.1326,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    }
+   ]
+  },
+  {
    "make": "Yamaha",
    "model": "YZF-R15M",
    "year": 2021,
@@ -5434,60 +5488,6 @@
    "sim_et_generic": 17.7921,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Honda",
-   "model": "CBR1000RR",
-   "year": 2008,
-   "disp_cc": 999,
-   "real_et": 9.875,
-   "sim_et": 10.1779,
-   "delta": 0.3029,
-   "abs_delta": 0.3029,
-   "real_trap": 237.9,
-   "sim_trap": 230.5,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 6/08 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 9.9555,
-   "n_tests": 4,
-   "tests": [
-    {
-     "source": "Sport Rider 6/08 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.73,
-     "sim_et": 10.0935,
-     "delta": 0.3635,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 8/09, CBR1000RR ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.9,
-     "sim_et": 10.1235,
-     "delta": 0.2235,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 6/10, CBR1000RR ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.67,
-     "sim_et": 10.1563,
-     "delta": 0.4863,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 9/12, CBR1000RR ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.2,
-     "sim_et": 10.3382,
-     "delta": 0.1382,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
   },
   {
    "make": "Aprilia",

@@ -337,8 +337,12 @@ documents confirmed the catalog.
   - Side finding on the CBR: Honda Australia's 2008 launch kit prints
     130.7 kW at 12,000 rpm and 113.8 Nm at 8,500 rpm. The catalog has 178 hp
     and 112 Nm at 9,500 rpm. The torque rpm is contradicted on two reads, but
-    the power is not settled (the second read prints 133 kW). This is left for
-    the next change.
+    the power is not settled (the second read prints 133 kW). *Done
+    (15 December):* the torque peak is at 8,500 rpm. The Nm and the power
+    stay. The catalog simulation runs 0.03 s quicker (10.025 -> 9.995 s on
+    the generic day). The scored rows hardly move (the Honda 76 x 55 mm
+    platform +0.223 -> +0.221 s), because their tests run on the measured
+    wheel power; the headline stays 0.2277 s over 286.
 - **Kawasaki Z800, Yamaha R3, Yamaha 150 singles, Royal Enfield 650.**
   - Z800: its two tests disagree by 0.44 s (inSella -0.62, Otomotif -0.18).
   - R3: the gearing is sourced, and its two tests agree within 0.16 s.
