@@ -10,6 +10,20 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Sport Rider tests for sport bikes without a measured row (2026-12-15)
+- 16 more rows of Sport Rider's archive table: first rows for the S 1000 RR
+  2015-18, YZF-R1M, 1098, GSX-R600 and GSX-R750 2011-2024 and 996 Biposto,
+  and second tests for the GSX-R600 and GSX-R750 2011-2024, Daytona 675 2013
+  and Street Triple 675 (both bound to aggregate figures), Hayabusa 2008-12
+  (three), YZF-R1 2015-19 (two) and ZX-14R 2012. Same recipe and guard as the
+  batch below; write-up `reports/sport_rider_sport_bikes_2026_12.md`.
+- The Daytona 675 aggregate row no longer claims Sport Rider's 7/13 run was
+  set aside: the run is a second test and the bike is scored on it.
+- Accuracy 0.2179 s over 253 bikes → 0.2172 s over 259 (allowed regression in
+  600-1000 sport: Daytona 675 0.47 s slow, GSX-R600/750 0.17-0.23 s slow).
+  The 195 hp class's bias is now −0.069 s, so it is no longer marked closed.
+  Pass noise 0.196 → 0.190 s over 58 pairs.
+
 ### Fixed — Akrapovič exhausts carry Akrapovič's own dyno table (2026-12-15)
 - Thirteen bike-specific Akrapovič exhausts lose their hand-written hp and
   kg figures for the ratio of the two printed maxima in Akrapovič's

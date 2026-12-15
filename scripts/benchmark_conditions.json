@@ -2062,6 +2062,256 @@
     "bike_wet_mass_kg": 186.0,
     "wheel_power_hp": 25.7
    }
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "S 1000 RR",
+   "year": 2015,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/15",
+   "measured_bike": {
+    "printed": "S 1000 RR ('15)",
+    "issue": "9/15"
+   },
+   "set": {
+    "bike_wet_mass_kg": 204.6,
+    "wheel_power_hp": 180.7
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1M",
+   "year": 2015,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 1/16",
+   "measured_bike": {
+    "printed": "YZF-R1M ('15)",
+    "issue": "1/16"
+   },
+   "set": {
+    "bike_wet_mass_kg": 201.4,
+    "wheel_power_hp": 170.1
+   }
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "1098",
+   "year": 2007,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 7/07",
+   "measured_bike": {
+    "printed": "1098 ('07)",
+    "issue": "7/07"
+   },
+   "set": {
+    "bike_wet_mass_kg": 200.9,
+    "wheel_power_hp": 137.9
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2011,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/11",
+   "measured_bike": {
+    "printed": "GSX-R600 ('11)",
+    "issue": "8/11"
+   },
+   "set": {
+    "bike_wet_mass_kg": 189.1,
+    "wheel_power_hp": 103.1
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year": 2011,
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/11",
+   "measured_bike": {
+    "printed": "GSX-R750 ('11)",
+    "issue": "9/11"
+   },
+   "set": {
+    "bike_wet_mass_kg": 190.1,
+    "wheel_power_hp": 122.1
+   }
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "996 Biposto",
+   "year": 1999,
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 4/99",
+   "measured_bike": {
+    "printed": "996 ('99)",
+    "issue": "4/99"
+   },
+   "set": {
+    "bike_wet_mass_kg": 216.8,
+    "wheel_power_hp": 109.8
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600",
+   "year": 2013,
+   "test_id": "sport rider 8/13",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 8/13",
+   "measured_bike": {
+    "printed": "GSX-R600 ('13)",
+    "issue": "8/13"
+   },
+   "set": {
+    "bike_wet_mass_kg": 189.6,
+    "wheel_power_hp": 104.6
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year": 2014,
+   "test_id": "sport rider 5/14",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 5/14",
+   "measured_bike": {
+    "printed": "GSX-R750 ('14)",
+    "issue": "5/14"
+   },
+   "set": {
+    "bike_wet_mass_kg": 194.1,
+    "wheel_power_hp": 127.9
+   }
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Daytona 675",
+   "year": 2013,
+   "test_id": "sport rider 7/13",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 7/13",
+   "measured_bike": {
+    "printed": "Daytona 675",
+    "issue": "7/13"
+   },
+   "set": {
+    "bike_wet_mass_kg": 189.6,
+    "wheel_power_hp": 115.4
+   }
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Street Triple 675",
+   "year": 2008,
+   "test_id": "sport rider 5/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 5/08",
+   "measured_bike": {
+    "printed": "Street Triple ('08)",
+    "issue": "5/08"
+   },
+   "set": {
+    "bike_wet_mass_kg": 191.9,
+    "wheel_power_hp": 92.8
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Hayabusa",
+   "year": 2008,
+   "test_id": "sport rider 4/08",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 4/08",
+   "measured_bike": {
+    "printed": "Hayabusa ('08)",
+    "issue": "4/08"
+   },
+   "set": {
+    "bike_wet_mass_kg": 264.4,
+    "wheel_power_hp": 170.8
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Hayabusa",
+   "year": 2009,
+   "test_id": "sport rider 9/09",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 9/09",
+   "measured_bike": {
+    "printed": "GSX1300R Hayabusa ('09)",
+    "issue": "9/09"
+   },
+   "set": {
+    "bike_wet_mass_kg": 264.4,
+    "wheel_power_hp": 164.8
+   }
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Hayabusa",
+   "year": 2012,
+   "test_id": "sport rider 6/12",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 6/12",
+   "measured_bike": {
+    "printed": "GSX1300R Hayabusa ('12)",
+    "issue": "6/12"
+   },
+   "set": {
+    "bike_wet_mass_kg": 263.5,
+    "wheel_power_hp": 166.2
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2015,
+   "test_id": "sport rider 9/15",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/15",
+   "measured_bike": {
+    "printed": "YZF-R1 ('15)",
+    "issue": "9/15"
+   },
+   "set": {
+    "bike_wet_mass_kg": 199.1,
+    "wheel_power_hp": 163.6
+   }
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2016,
+   "test_id": "sport rider 9/16",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/16",
+   "measured_bike": {
+    "printed": "YZF-R1 ('16)",
+    "issue": "9/16"
+   },
+   "set": {
+    "bike_wet_mass_kg": 200.0,
+    "wheel_power_hp": 162.4
+   }
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-14R",
+   "year": 2012,
+   "test_id": "sport rider 6/12",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 6/12",
+   "measured_bike": {
+    "printed": "ZX-14R ('12)",
+    "issue": "6/12",
+    "note": "weight not used: 562 lb wet and 547 lb tank empty differ by 6.8 kg, less than the 22 L tank holds"
+   },
+   "set": {
+    "wheel_power_hp": 183.9
+   }
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes)."
