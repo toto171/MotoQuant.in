@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.41, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_41.npz` | v2.41 training dataset (9,058 rows × 26 features) | 642 KB |
+| `surrogate_numpy.npz` | **v2.42, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_42.npz` | v2.42 training dataset (9,058 rows × 26 features) | 642 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,25 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+## v2.42 (December 15, 2026)
+
+Regen trigger: the Tracer 9 GT's drag area (0.312 m², below the naked MT-09,
+now the touring default 0.507 m²) and the Speed 400 and Scrambler 400 X power
+(40 -> 39.5 hp; 40 was Triumph's PS figure), from the copied-figures pass
+(reports/platform_errors_2026_12.md sections 8-9). The pinned references do
+not move. Same recipe as v2.41: 537 bikes → 9,058 tasks, 9,058 valid rows;
+hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.41 | v2.42 |
+|---|---|---|
+| Holdout MAE | 51.5 ms (n=1,351) | 52.2 ms (n=1,351) |
+| Holdout RMSE | 83.8 ms | 86.0 ms |
+| Holdout R² | 0.9992 | 0.9992 |
+| Trap MAE | 0.83 km/h | 0.84 km/h |
+
+Reference sanity (surrogate − physics): K5 −0.030 / R1 +0.015 / Hayabusa
+−0.076 s.
 
 ## v2.41 (December 15, 2026)
 

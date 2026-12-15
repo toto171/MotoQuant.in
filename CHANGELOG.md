@@ -10,6 +10,36 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — figures copied from another engine are caught at intake (2026-12-15)
+- `intake_review.review_spec` flags four new codes (all flags, not rejects):
+  - an undocumented gear set equal to a documented set of a different
+    engine;
+  - an undocumented gear set shared with an undocumented bike of a different
+    engine;
+  - an undocumented primary equal to another engine's (round primaries
+    ignored);
+  - rated power and torque, with their rpm, identical to a different
+    engine's.
+- "Same engine" is bore and stroke within 0.6 mm. Bikes with sourced gearing
+  are not checked.
+- The 58 remaining findings are pinned in
+  `tests/data/intake_review_baseline.json` and listed in
+  `reports/platform_errors_2026_12.md` section 8. A new copy fails CI.
+- Fixed from documents, each figure read twice:
+  - bore and stroke of the GSX-S1000 2021 and GSX-S1000GX (were the GSX-R1000
+    L7's), Ninja 400, Speed 400, YZF-R9, Trident 800 (the stroke was the
+    torque in lb-ft), 890 SMT and Norden 901 Expedition;
+  - the Speed 400 and Scrambler 400 X power, 40 -> 39.5 hp (40 was the PS
+    figure).
+- The Tracer 9 GT had 0.312 m² of drag area, below the naked MT-09. It now
+  has the touring default, 0.507 m², chosen without its test.
+- Its MotoStatz error goes from -0.36 to -0.11 s, and the CP3 890 platform
+  leaves the flagged list.
+- The other flagged engines were checked against documents
+  (`reports/platform_errors_2026_12.md` section 9). None shows a catalog
+  figure that documents contradict.
+- Headline 0.2312 -> 0.2299 s over 286; touring 0.2319 -> 0.1783 s.
+
 ### Changed — Full systems on 62 hp parallel twins join the twin and triple class (2026-12-15)
 - Akrapovič's no-remap full-system tables for the Kawasaki Versys 650
   (45.7 to 48.3 kW) and Ninja 650 / Z650 (45.7 to 48.2 kW), each read twice,
