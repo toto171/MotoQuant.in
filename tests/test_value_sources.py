@@ -137,8 +137,8 @@ class TestShippedMarks:
         writing = [r for r in rows if written_paths(r)]
         marked = [r for r in writing if _mark(r)]
         power = [r for r in marked if _HP in _mark(r)]
-        assert len(writing) == 522
-        assert len(marked) == 350
+        assert len(writing) == 516
+        assert len(marked) == 329
         assert len(power) == 76
 
     def test_class_gains_and_maker_tables_are_not_marked_for_power(self, conn):
@@ -219,7 +219,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 350
+            assert res["marks_changed"] == 329
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):

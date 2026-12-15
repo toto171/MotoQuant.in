@@ -5086,6 +5086,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "part_number": c["pn"],
                 "specs": {"pitch": c["pitch"], "links": c["links"], "type": c["type"]},
                 "param_overrides": {"drivetrain.chain_links": c["links"]},
+                # Withdrawn after seeding (seed_catalogs/withdrawn_values.py):
+                # no measured chain-swap gain; the record stays in specs.
                 "param_multipliers": {"drivetrain.chain_efficiency": c["eff"]},
                 "fitment_rules": {
                     "tier": "family",
@@ -7755,6 +7757,7 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "model_name": f"{brand} {pitch} Premium Chain",
                 "part_number": f"CHN-{brand[:2].upper()}-{pitch}",
                 "specs": {"pitch": pitch, "links": 110 + i * 5},
+                # Withdrawn after seeding (seed_catalogs/withdrawn_values.py).
                 "param_multipliers": {"drivetrain.chain_efficiency": 1.02},
                 "fitment_rules": {
                     "tier": "family",
@@ -7868,6 +7871,7 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                     "links": 132,
                     "type": "o-ring" if "O-Ring" in grade else "standard",
                 },
+                # Withdrawn after seeding (seed_catalogs/withdrawn_values.py).
                 "param_multipliers": {"drivetrain.chain_efficiency": 1.01},
                 "fitment_rules": {
                     "tier": "family",
@@ -9223,6 +9227,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
     from .seed_catalogs.value_sources import apply_unsourced_marks
+    from .seed_catalogs.withdrawn_values import apply_withdrawals
     from .seed_recommended_fitments import seed_recommended_fitments
 
     seed_reference_bikes(db)
@@ -9276,6 +9281,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # tables for that layout (seed_catalogs/full_systems.py;
     # scripts/patch_2026_12_15_full_systems.py for existing rows).
     apply_full_system_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Values physics does not allow (a chain-efficiency gain over an OEM
+    # sealed chain) are taken out of the parameters and kept in
+    # specifications["withdrawn"] (seed_catalogs/withdrawn_values.py;
+    # scripts/patch_2026_12_15_chain_efficiency.py for existing rows).
+    apply_withdrawals(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Last over the parts: every row lists, in specifications["unsourced"],
     # the values it writes that are neither the product itself nor covered by
     # a source mark (seed_catalogs/value_sources.py;

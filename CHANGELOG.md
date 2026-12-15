@@ -10,6 +10,21 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Changed — Chains no longer raise drivetrain efficiency (2026-12-15)
+- 21 aftermarket chains multiplied the chain efficiency by 1.01-1.03, a gain
+  over the OEM sealed chain that no measured test supports (x1.03 on 0.97 is
+  a lossless chain). The multiplier is withdrawn: it leaves the row's
+  parameters and is kept in `specifications["withdrawn"]`, so
+  `withdrawn_values.restore_withdrawn(conn, ["chain_efficiency"])` puts it
+  back exactly (`seed_catalogs/withdrawn_values.py`,
+  `scripts/patch_2026_12_15_chain_efficiency.py`, also applied by the seed).
+  A chain swap no longer takes 0.08 s off a 520 bike or 0.17-0.21 s off a
+  small single. Chains keep their link counts and mass changes.
+  `tests/test_withdrawn_values.py` fails on a part that writes a chain
+  efficiency. Parts with an estimate: 329 of 516 (was 350 of 522). Stock
+  times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 12.
+
 ### Added — Every part value says whether it is sourced (2026-12-15)
 - Each parts row's `specifications` now carries `unsourced`: the paths it
   writes that are neither the product itself (a tooth count, a fitted switch,

@@ -405,4 +405,8 @@ list (`LAYOUT_CODED_WRONG`). Every parts row lists its estimated values in
 that writes a new kind of path, or a sourced value that loses its mark,
 fails `tests/test_value_sources.py` until it is classified. Fit by what the
 part attaches to: an exhaust rule that also asked for a chain pitch fitted no
-bike once the catalog's chain data disagreed.
+bike once the catalog's chain data disagreed. An unsourced value that physics
+does not allow is withdrawn, not kept with a label: no part writes a chain
+efficiency (x1.03 on 0.97 was a lossless chain). The old value stays in
+`specifications["withdrawn"]` and `withdrawn_values.restore_withdrawn` puts
+it back; `tests/test_withdrawn_values.py` fails on a part that writes it.

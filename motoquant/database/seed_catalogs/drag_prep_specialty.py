@@ -48,7 +48,9 @@ Physics deltas
 - Drag chains use drivetrain.chain_efficiency multipliers above the existing
   RK 520GXW / DID VX3 baselines. Drag chains have lower drag (narrower side
   plates, tighter tolerances, lighter masterlinks) -- typically 0.5-1.0%
-  better efficiency than street chains.
+  better efficiency than street chains. (December 2026: no measured
+  chain-swap gain was found, so seed_catalogs/withdrawn_values.py withdraws
+  these multipliers after seeding and keeps them in specifications.)
 """
 
 from motoquant.database.seed_catalogs import _create_parts_batch
