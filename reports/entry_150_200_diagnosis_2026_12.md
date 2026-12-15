@@ -146,8 +146,9 @@ fast). That is the same shape as the XSR155 in section 3: the rest of the
 error is in the launch, not in power, weight or gearing.
 
 Result: MT-15 +0.996 s to +0.296 s; entry 150-200 0.381 s to 0.297 s
-(bias +0.176 to +0.091); headline 0.2229 to 0.2200 s over 286 runs
-(bias +0.0081 to +0.0052). No other class moved. The Indian V1 and V2 rows
+(bias +0.176 to +0.091); headline 0.2226 to 0.2196 s over 286 runs
+(bias +0.0078 to +0.0049), on top of the 689 cc red zones (PR 283). No
+other class moved. The Indian V1 and V2 rows
 are now unscored; the outlier hold on OtoRider's 2019 row moved with it
 (`yamaha|mt-15 (indonesia)|2019 @ 19.60`).
 
@@ -221,7 +222,7 @@ every importer-built four-stroke, held out:
 - Full weighted sweep: entry 150-200 0.297 to 0.260 s and 200-300 0.214
   to 0.205 s, but commuters 0.218 to 0.262 s (bias -0.18 to -0.26),
   adventure 0.252 to 0.275 s, headline 0.2200 to 0.2221 s, bias +0.005 to
-  -0.040 s.
+  -0.040 s (measured on top of PR 282, before the 689 cc red zones).
 
 Not applied: commuters move the wrong way, the headline gets worse, and it
 would cover only about 0.05 s of the 0.3-0.4 s. The basket referral is a

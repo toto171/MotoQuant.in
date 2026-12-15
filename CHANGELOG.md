@@ -25,7 +25,8 @@ wheel-dyno power change re-pins them again.
     the 3.042 primary is the R15's (same engine, Malaysian R15 manual).
 - The two tests now bind the new row; the Indian MT-15 V1 and V2 are unscored.
 - MT-15 +0.996 s (Indian row) to +0.296 s; entry 150-200 0.381 to 0.297 s;
-  headline 0.2229 to 0.2200 s over 286 runs. The rest of the MT-15's error
+  headline 0.2226 to 0.2196 s over 286 runs (on top of the 689 cc red
+  zones). The rest of the MT-15's error
   is in the first 100 m: the sim reaches 100 m 0.37 s late at the printed
   speed, then holds pace (`reports/entry_150_200_diagnosis_2026_12.md`
   section 7).
