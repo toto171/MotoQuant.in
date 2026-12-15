@@ -145,12 +145,30 @@ What the tables say about the catalog's habits:
 * **Weight was missing.** Nine of the thirteen rows carried no mass change;
   the Hayabusa system saves 14 kg (the catalog said 6.8).
 
-**Stacking, found but not yet changed.** A remap is part of four of these
-figures, and the engine-map slot is separate from the exhaust slot, so an
-ECU flash fitted next to one of them adds its own gain on top of a figure
-that already contains a map. The fix is a build rule (an exhaust whose
-figure includes its map also takes the engine-map slot); it changes the
-optimizer's slot model, so it comes as its own change.
+**Stacking, fixed.** A remap is part of four of these figures, and the
+engine-map slot was separate from the exhaust slot, so an ECU flash fitted
+next to one of them added its own gain on top of a figure that already
+contains a map. An exhaust whose specs carry `includes_ecu_map` now holds
+both slots: `roi.exclusive_slot` gives it `exhaust+ecu`, and
+`roi.slot_atoms` reads that as two slots.
+
+* The sim routes, the chat agent and the CLI (`parts/build.plan_build`) fit
+  the first of the two parts requested and skip the other as `slot_taken`,
+  saying the exhaust's figure is measured with its own ECU map.
+* The optimizer's knapsack folds the exhaust and engine-map groups into one
+  choice group: any single part, or any plain exhaust with any engine-map
+  part. The next-upgrade and swap passes treat a shared slot as taken.
+* The web picker's selection replaces whatever holds either slot.
+
+On the 12 bikes these four exhausts fit (4 budgets from ₹1.5 lakh to ₹50
+lakh, two profiles: 96 builds), the optimizer paired the map exhaust with
+Dynojet's PCVI Stage 2 in 34 builds before the rule and in none after. Those
+34 builds now take a plain exhaust with the same PCVI. The joint-sim ETs
+move by -0.045 to +0.151 s (the Africa Twin builds lose the most). The PCVI
+Stage 2's fixed +10 hp is itself unsourced (section 5), so it is the next
+value to check. Guard: `tests/test_map_exhaust_slot.py` covers every
+surface, including the knapsack against brute force on 300 random
+instances.
 
 **No table found, values unchanged and unsourced:**
 

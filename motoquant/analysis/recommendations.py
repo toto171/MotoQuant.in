@@ -57,6 +57,7 @@ from .roi import (
     _sprocket_positions,
     compute_parts_roi,
     find_best_build,
+    groups_overlap,
     rank_categories,
     score_build,
 )
@@ -546,7 +547,7 @@ def _find_next_upgrade(
       really help (< ``min_gain_s``) are skipped. Without it the individual
       stock-bike delta is used as an approximation (no interaction effects).
     """
-    occupied = set(occupied_groups or ())
+    occupied = list(occupied_groups or ())
     candidates = [
         r
         for r in all_roi
@@ -554,7 +555,10 @@ def _find_next_upgrade(
         and r.delta_et_s > min_gain_s
         and r.price_inr > 0
         and r.is_compatible
-        and (group_key is None or group_key(r) not in occupied)
+        and (
+            group_key is None
+            or not any(groups_overlap(group_key(r), g) for g in occupied)
+        )
     ]
 
     if not candidates:
