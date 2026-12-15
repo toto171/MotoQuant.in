@@ -11,7 +11,9 @@ stacked breathing parts gain the product of their class factors?
 * the finding the catalog rests on: outside litre superbikes the product is
   unbiased (median residual within 1 %) and no diminishing factor beats it
   held out, while on litre superbikes the product of the inline-four factor
-  and a map device misses by several times the class median's held-out error.
+  and a map device misses by several times the class median's held-out error;
+* the build recommender shows no "synergy" between breathing parts, since
+  the packages gain no more than the product (section 18).
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from pathlib import Path
 
 import pytest
 
+from motoquant.analysis.recommendations import SYNERGIES
 from motoquant.database.seed_catalogs.drop_in_filters import DROP_IN_FILTER_GAIN
 from motoquant.database.seed_catalogs.exhaust_class import (
     LARGE_SLIP_ON_GAIN,
@@ -136,3 +139,10 @@ class TestFit:
         assert lsb["max_ratio"] < lsb["old_product"]
         loo = lsb["loo_median_abs_pct"]
         assert loo["class_median"] * 3 < loo["product"]
+
+    def test_no_breathing_synergy_is_shown(self, bp):
+        # the packages' parts: exhausts, filters and engine-map devices
+        breathing = {"exhaust", "air_filter", "ecu"}
+        assert bp["fit"]["d_all"] <= 1.0
+        for cat_a, cat_b, _mult, _desc in SYNERGIES:
+            assert not {cat_a, cat_b} <= breathing, (cat_a, cat_b)

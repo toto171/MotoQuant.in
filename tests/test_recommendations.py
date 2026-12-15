@@ -170,11 +170,15 @@ class TestSynergyDetection(unittest.TestCase):
             availability="in_stock",
         )
 
-    def test_exhaust_ecu_synergy(self):
-        parts = [self._make_roi("exhaust"), self._make_roi("ecu")]
-        synergies = _detect_synergies(parts)
-        cats = [(s.category_a, s.category_b) for s in synergies]
-        self.assertIn(("exhaust", "ecu"), cats)
+    def test_no_breathing_synergy(self):
+        # an exhaust, a filter and an ECU map gain the product of their own
+        # gains, not more (mod audit section 18)
+        parts = [
+            self._make_roi("exhaust"),
+            self._make_roi("ecu"),
+            self._make_roi("air_filter"),
+        ]
+        self.assertEqual(_detect_synergies(parts), [])
 
     def test_no_synergy_for_unrelated_parts(self):
         parts = [self._make_roi("battery"), self._make_roi("brakes")]
@@ -189,19 +193,19 @@ class TestSynergyDetection(unittest.TestCase):
 
     def test_multiple_synergies(self):
         parts = [
-            self._make_roi("exhaust"),
-            self._make_roi("ecu"),
-            self._make_roi("air_filter"),
+            self._make_roi("boost_kit"),
+            self._make_roi("fuel_system"),
+            self._make_roi("clutch_kit"),
         ]
         synergies = _detect_synergies(parts)
-        # exhaust+ecu AND exhaust+air_filter
+        # boost_kit+fuel_system AND boost_kit+clutch_kit
         self.assertGreaterEqual(len(synergies), 2)
 
     def test_empty_parts(self):
         self.assertEqual(_detect_synergies([]), [])
 
     def test_synergy_note_fields(self):
-        parts = [self._make_roi("exhaust"), self._make_roi("ecu")]
+        parts = [self._make_roi("boost_kit"), self._make_roi("fuel_system")]
         synergies = _detect_synergies(parts)
         s = synergies[0]
         self.assertIsInstance(s, SynergyNote)
