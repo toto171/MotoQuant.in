@@ -27,6 +27,56 @@ wheel-dyno power change re-pins them again.
   (`reports/mod_audit_2026_12.md` section 17, guards
   `tests/test_package_combination.py`, `tests/test_full_systems.py`).
 
+### Added — Otomotif's Meteor 350 test, and where the sim gains on Racelogic tests (2026-12-15)
+- New row: Otomotif's Meteor 350 (19.1 s at 110.1 km/h, Racelogic), read
+  twice with the second read blind. It is the 2020-2026 Meteor 350's first
+  measured test. The simulation is 0.15 s quick of it.
+- The new reference row moves the benchmark reviewer's fit. The derived
+  Tiger 900 GT Pro row goes back over the limit (+3.6 spreads) and is held
+  again. `scripts/benchmark_holds.json` was regenerated: 20 held.
+- Headline 0.2299 s -> 0.2297 s over 286 (measured on top of the
+  copied-figures pass). Singles 300-500: 0.368 s over 21 -> 0.356 s over 22.
+  Adventure 700+: back to 0.252 s over 15.
+- `reports/logger_splits_2026_12.md` splits the error on 27 Otomotif and
+  GridOto tests at 100 m. The timing basis is right: these rows are timed
+  from first motion and simulated with no rollout. The launch is not the
+  gap either: the sim is +0.06 s at 100 m on average. The time is gained
+  between 100 and 402 m (-0.21 s, quick on 24 of 27), and the speed at
+  402 m is 4.6 km/h high. Segment fits point at drag at speed (CdA x1.31
+  median), as on inSella's 400-1000 m segment. No page states posture or
+  weather, so nothing is applied. Held-out family factors and the headline
+  both ways are in the write-up.
+
+### Added — figures copied from another engine are caught at intake (2026-12-15)
+- `intake_review.review_spec` flags four new codes (all flags, not rejects):
+  - an undocumented gear set equal to a documented set of a different
+    engine;
+  - an undocumented gear set shared with an undocumented bike of a different
+    engine;
+  - an undocumented primary equal to another engine's (round primaries
+    ignored);
+  - rated power and torque, with their rpm, identical to a different
+    engine's.
+- "Same engine" is bore and stroke within 0.6 mm. Bikes with sourced gearing
+  are not checked.
+- The 58 remaining findings are pinned in
+  `tests/data/intake_review_baseline.json` and listed in
+  `reports/platform_errors_2026_12.md` section 8. A new copy fails CI.
+- Fixed from documents, each figure read twice:
+  - bore and stroke of the GSX-S1000 2021 and GSX-S1000GX (were the GSX-R1000
+    L7's), Ninja 400, Speed 400, YZF-R9, Trident 800 (the stroke was the
+    torque in lb-ft), 890 SMT and Norden 901 Expedition;
+  - the Speed 400 and Scrambler 400 X power, 40 -> 39.5 hp (40 was the PS
+    figure).
+- The Tracer 9 GT had 0.312 m² of drag area, below the naked MT-09. It now
+  has the touring default, 0.507 m², chosen without its test.
+- Its MotoStatz error goes from -0.36 to -0.11 s, and the CP3 890 platform
+  leaves the flagged list.
+- The other flagged engines were checked against documents
+  (`reports/platform_errors_2026_12.md` section 9). None shows a catalog
+  figure that documents contradict.
+- Headline 0.2312 -> 0.2299 s over 286; touring 0.2319 -> 0.1783 s.
+
 ### Changed — Full systems on 62 hp parallel twins join the twin and triple class (2026-12-15)
 - Akrapovič's no-remap full-system tables for the Kawasaki Versys 650
   (45.7 to 48.3 kW) and Ninja 650 / Z650 (45.7 to 48.2 kW), each read twice,
