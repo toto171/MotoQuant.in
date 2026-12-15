@@ -270,6 +270,8 @@ def seed_euro_brand_exhausts(db) -> int:
             "category": "exhaust",
             "brand": "Akrapovic",
             "model_name": "Slip-On Line Titanium — V85 TT",
+            # power and weight: the seed replaces the figures below with
+            # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
             "part_number": "S-MG8SO1-HFTT",
             "specs": {
                 "type": "slip_on",
@@ -343,6 +345,8 @@ def seed_euro_brand_exhausts(db) -> int:
             "category": "exhaust",
             "brand": "Akrapovic",
             "model_name": "Slip-On Line Carbon — 450SR / 450NK",
+            # power and weight: the seed replaces the figures below with
+            # Akrapovic's dyno table (seed_catalogs/maker_dyno.py).
             "part_number": "AK-CF450-SO-C",
             "specs": {
                 "type": "slip_on",
