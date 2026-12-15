@@ -4489,6 +4489,438 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         "Sport Rider 6/12, ZX-14R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
         "sport rider 6/12",
     ),
+    # Second Sport Rider tests of sport bikes that already have a measured
+    # strip test (2026-12-15, third batch; same recipe as the batches above):
+    # every in-band row of the table for the same model, a separate pass from
+    # those listed, with a dyno row for its issue. Left out: variants the
+    # catalog does not carry (YZF-R1 LE, YZF-R6S, CBR600RR C-ABS, RSV Mille R
+    # and R Factory, 848 EVO Corse SE, 1199 Panigale R, Monster 1200 S, 1098S,
+    # 1098R, Daytona 675R, and the YZF-R1M on the YZF-R1); rows with no dyno
+    # row for their issue (YZF-R1 ('05) 5/06, YZF-R6 ('09) 06/09, Z 1000 ABS
+    # ('14), RC8R ('12)); the CBR954RR ('02) 6/02 row, which prints the same
+    # trap speed to 0.01 mph as the 8/02 row and whose dyno row is misprinted,
+    # so it may be the same pass; and the duplicate YZF-R1 ('07) '3/07, 7/07'
+    # cell (the 3/07 pass printed again).
+    # Sport Rider, "GSX-R600 ('07)", 5/07: 10.979 @ 126.57 mph.
+    (
+        "Suzuki",
+        "GSX-R 600",
+        2007,
+        10.979,
+        203.7,
+        "Sport Rider 5/07, GSX-R600 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 5/07",
+    ),
+    # Sport Rider, "GSX-R600 ('09)", 6/09: 10.8 @ 128.1 mph.
+    (
+        "Suzuki",
+        "GSX-R 600",
+        2009,
+        10.80,
+        206.2,
+        "Sport Rider 6/09, GSX-R600 ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/09",
+    ),
+    # Sport Rider, "GSX-R1000 ('02)", 8/02: 9.92 @ 144.96 mph.
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2002,
+        9.92,
+        233.3,
+        "Sport Rider 8/02, GSX-R1000 ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/02",
+    ),
+    # Sport Rider, "GSX-R1000 ('04)", 6/04: 9.96 @ 144.7 mph.
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2004,
+        9.96,
+        232.9,
+        "Sport Rider 6/04, GSX-R1000 ('04) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/04",
+    ),
+    # Sport Rider, "GSX-R1000 ('08)", 6/08: 9.72 @ 148.8 mph.
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2008,
+        9.72,
+        239.5,
+        "Sport Rider 6/08, GSX-R1000 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/08",
+    ),
+    # Sport Rider, "GSX-R750 ('06)", 12/06: 10.443 @ 135.6 mph.
+    (
+        "Suzuki",
+        "GSX-R750 K5",
+        2006,
+        10.443,
+        218.2,
+        "Sport Rider 12/06, GSX-R750 ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 12/06",
+    ),
+    # Sport Rider, "TL1000R ('98)", 10/98: 10.76 @ 129.14 mph.
+    (
+        "Suzuki",
+        "TL1000R",
+        1998,
+        10.76,
+        207.8,
+        "Sport Rider 10/98, TL1000R ('98) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 10/98",
+    ),
+    # Sport Rider, "YZF-R1 ('07)", 3/07: 9.86 @ 147.0 mph.
+    (
+        "Yamaha",
+        "YZF-R1",
+        2007,
+        9.86,
+        236.6,
+        "Sport Rider 3/07, YZF-R1 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 3/07",
+    ),
+    # Sport Rider, "YZF-R1 ('10)", 6/10: 9.82 @ 143.7 mph.
+    (
+        "Yamaha",
+        "YZF-R1",
+        2010,
+        9.82,
+        231.3,
+        "Sport Rider 6/10, YZF-R1 ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/10",
+    ),
+    # Sport Rider, "YZF-R1 ('12)", 9/12: 10.51 @ 136.6 mph.
+    (
+        "Yamaha",
+        "YZF-R1",
+        2012,
+        10.51,
+        219.8,
+        "Sport Rider 9/12, YZF-R1 ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/12",
+    ),
+    # Sport Rider, "YZF-R6 ('03)", 6/03, 12/03: 10.8 @ 127.8 mph.
+    (
+        "Yamaha",
+        "YZF-R6",
+        2003,
+        10.80,
+        205.7,
+        "Sport Rider 6/03, YZF-R6 ('03) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/03",
+    ),
+    # Sport Rider, "YZF-R6 ('04)", 8/04: 10.68 @ 129.3 mph.
+    (
+        "Yamaha",
+        "YZF-R6",
+        2004,
+        10.68,
+        208.1,
+        "Sport Rider 8/04, YZF-R6 ('04) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/04",
+    ),
+    # Sport Rider, "YZF-R6 ('06)", 7/06: 10.738 @ 132.94 mph.
+    (
+        "Yamaha",
+        "YZF-R6",
+        2006,
+        10.738,
+        213.9,
+        "Sport Rider 7/06, YZF-R6 ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/06",
+    ),
+    # Sport Rider, "YZF-R6 ('08)", 4/08: 10.75 @ 132.3 mph.
+    (
+        "Yamaha",
+        "YZF-R6 (13S)",
+        2008,
+        10.75,
+        212.9,
+        "Sport Rider 4/08, YZF-R6 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 4/08",
+    ),
+    # Sport Rider, "YZF-R6 ('08)", 7/08: 10.8 @ 132.72 mph.
+    (
+        "Yamaha",
+        "YZF-R6 (13S)",
+        2008,
+        10.80,
+        213.6,
+        "Sport Rider 7/08, YZF-R6 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/08",
+    ),
+    # Sport Rider, "YZF-R6 ('10)", 8/10: 10.83 @ 128.8 mph.
+    (
+        "Yamaha",
+        "YZF-R6 (13S)",
+        2010,
+        10.83,
+        207.3,
+        "Sport Rider 8/10, YZF-R6 ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/10",
+    ),
+    # Sport Rider, "YZF-R6 ('13)", 8/13: 11.21 @ 127.95 mph.
+    (
+        "Yamaha",
+        "YZF-R6 (13S)",
+        2013,
+        11.21,
+        205.9,
+        "Sport Rider 8/13, YZF-R6 ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/13",
+    ),
+    # Sport Rider, "FZ1 ('11)", 8/11: 10.87 @ 128.2 mph.
+    (
+        "Yamaha",
+        "FZ1 Fazer",
+        2011,
+        10.87,
+        206.3,
+        "Sport Rider 8/11, FZ1 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/11",
+    ),
+    # Sport Rider, "CBR1000RR ('05)", 5/05: 9.95 @ 144.1 mph.
+    (
+        "Honda",
+        "CBR 1000RR Fireblade",
+        2005,
+        9.95,
+        231.9,
+        "Sport Rider 5/05, CBR1000RR ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 5/05",
+    ),
+    # Sport Rider, "CBR1000RR ('07)", 7/07: 9.943 @ 144.82 mph.
+    (
+        "Honda",
+        "CBR 1000RR Fireblade",
+        2007,
+        9.943,
+        233.1,
+        "Sport Rider 7/07, CBR1000RR ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/07",
+    ),
+    # Sport Rider, "CBR1000RR ('09)", 8/09: 9.9 @ 146.9 mph.
+    (
+        "Honda",
+        "CBR1000RR",
+        2009,
+        9.90,
+        236.4,
+        "Sport Rider 8/09, CBR1000RR ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/09",
+    ),
+    # Sport Rider, "CBR1000RR ('10)", 6/10: 9.67 @ 150.3 mph.
+    (
+        "Honda",
+        "CBR1000RR",
+        2010,
+        9.67,
+        241.9,
+        "Sport Rider 6/10, CBR1000RR ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/10",
+    ),
+    # Sport Rider, "CBR1000RR ('12)", 9/12: 10.2 @ 140.1 mph.
+    (
+        "Honda",
+        "CBR1000RR",
+        2012,
+        10.20,
+        225.5,
+        "Sport Rider 9/12, CBR1000RR ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/12",
+    ),
+    # Sport Rider, "CBR600RR ('08)", 7/08: 10.52 @ 131.4 mph.
+    (
+        "Honda",
+        "CBR 600RR",
+        2008,
+        10.52,
+        211.5,
+        "Sport Rider 7/08, CBR600RR ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/08",
+    ),
+    # Sport Rider, "CBR600RR ('09)", 6/09: 10.8 @ 128.8 mph.
+    (
+        "Honda",
+        "CBR 600RR",
+        2009,
+        10.80,
+        207.3,
+        "Sport Rider 6/09, CBR600RR ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/09",
+    ),
+    # Sport Rider, "CBR600RR ('11)", 8/11: 10.82 @ 127.1 mph.
+    (
+        "Honda",
+        "CBR 600RR",
+        2011,
+        10.82,
+        204.5,
+        "Sport Rider 8/11, CBR600RR ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/11",
+    ),
+    # Sport Rider, "CBR600RR ('13)", 8/13: 10.96 @ 127.8 mph.
+    (
+        "Honda",
+        "CBR 600RR",
+        2013,
+        10.96,
+        205.7,
+        "Sport Rider 8/13, CBR600RR ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/13",
+    ),
+    # Sport Rider, "CBR954RR ('02)", 8/02: 10.23 @ 137.57 mph.
+    (
+        "Honda",
+        "CBR954RR Fireblade",
+        2002,
+        10.23,
+        221.4,
+        "Sport Rider 8/02, CBR954RR ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/02",
+    ),
+    # Sport Rider, "RC51 ('05)", 7/05: 10.44 @ 133.5 mph.
+    (
+        "Honda",
+        "VTR1000 SP2 (RC51)",
+        2005,
+        10.44,
+        214.8,
+        "Sport Rider 7/05, RC51 ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/05",
+    ),
+    # Sport Rider, "ZX-6R ('04)", 8/04: 10.5 @ 130.7 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-6R",
+        2004,
+        10.50,
+        210.3,
+        "Sport Rider 8/04, ZX-6R ('04) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/04",
+    ),
+    # Sport Rider, "ZX-6R ('10)", 10/10: 10.57 @ 130.5 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-6R",
+        2010,
+        10.57,
+        210.0,
+        "Sport Rider 10/10, ZX-6R ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 10/10",
+    ),
+    # Sport Rider, "ZX-6R ('11)", 8/11: 10.6 @ 131.3 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-6R",
+        2011,
+        10.60,
+        211.3,
+        "Sport Rider 8/11, ZX-6R ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/11",
+    ),
+    # Sport Rider, "ZX-9R ('97)", 10/97: 10.38 @ 134.7 mph.
+    (
+        "Kawasaki",
+        "ZX-9R Ninja",
+        1997,
+        10.38,
+        216.8,
+        "Sport Rider 10/97, ZX-9R ('97) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 10/97",
+    ),
+    # Sport Rider, "ZX-9R ('02)", 8/02: 10.19 @ 137.9 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-9R",
+        2002,
+        10.19,
+        221.9,
+        "Sport Rider 8/02, ZX-9R ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/02",
+    ),
+    # Sport Rider, "ZX-10R ('05)", 5/05: 9.78 @ 148.5 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2005,
+        9.78,
+        239.0,
+        "Sport Rider 5/05, ZX-10R ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 5/05",
+    ),
+    # Sport Rider, "ZX-10R ('07)", 7/07: 9.908 @ 148.31 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2007,
+        9.908,
+        238.7,
+        "Sport Rider 7/07, ZX-10R ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/07",
+    ),
+    # Sport Rider, "ZX-10R ('09)", 8/09: 9.72 @ 149.5 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2009,
+        9.72,
+        240.6,
+        "Sport Rider 8/09, ZX-10R ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 8/09",
+    ),
+    # Sport Rider, "ZX-10R ('10)", 6/10: 9.72 @ 150.0 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2010,
+        9.72,
+        241.4,
+        "Sport Rider 6/10, ZX-10R ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 6/10",
+    ),
+    # Sport Rider, "ZX-10R ('12)", 9/12: 10.33 @ 142.6 mph.
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2012,
+        10.33,
+        229.5,
+        "Sport Rider 9/12, ZX-10R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/12",
+    ),
+    # Sport Rider, "Ninja 1000 ('15)", 1/16: 11.0 @ 127.58 mph.
+    (
+        "Kawasaki",
+        "Ninja 1000",
+        2015,
+        11.00,
+        205.3,
+        "Sport Rider 1/16, Ninja 1000 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 1/16",
+    ),
+    # Sport Rider, "848 ('08)", 7/08: 10.71 @ 130.44 mph.
+    (
+        "Ducati",
+        "848 EVO",
+        2008,
+        10.71,
+        209.9,
+        "Sport Rider 7/08, 848 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/08",
+    ),
+    # Sport Rider, "999 ('05)", 7/05, 12/05: 10.43 @ 135.0 mph.
+    (
+        "Ducati",
+        "999",
+        2005,
+        10.43,
+        217.3,
+        "Sport Rider 7/05, 999 ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/05",
+    ),
 ]
 
 REFERENCE_BIKES: list[tuple[str, int, callable, float, float, str]] = [
