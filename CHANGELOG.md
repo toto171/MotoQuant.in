@@ -10,6 +10,17 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — the Tiger 1200 Akrapovič row is the slip-on Akrapovič sells (2026-12-15)
+- The catalog's "Racing Full System Tiger 1200" names a product Akrapovič
+  does not sell. The row is renamed to the Slip-On Line (Titanium)
+  S-T12SO6-HJA and carries its dyno table, read twice: x1.003 power and
+  -1.4 kg, in place of the twin and triple full-system gain (x1.033).
+- The H'ness CB350 Akrapovič "full system" is removed. Akrapovič's only
+  slip-on on that platform is listed for the Japanese GB350S only, which the
+  catalog does not carry.
+- The parts count on the site and in the docs now says 540.
+- No stock time moves (`reports/mod_audit_2026_12.md` section 28).
+
 ### Fixed — measured rev limiters for four 150 cc singles (2026-12-15)
 - The importer derived a small single's redline as 1.30 x its rated
   peak-power rpm. Otomotif's Dynojet tests print where the limiter cuts:

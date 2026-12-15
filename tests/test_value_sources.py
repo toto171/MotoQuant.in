@@ -137,12 +137,14 @@ class TestShippedMarks:
         writing = [r for r in rows if written_paths(r)]
         marked = [r for r in writing if _mark(r)]
         power = [r for r in marked if _HP in _mark(r)]
-        # 508 since five rows with no real product were removed (section 27)
-        assert len(writing) == 508
+        # 508 since five rows with no real product were removed (section 27);
+        # 507 after section 28 removed the H'ness CB350 row
+        assert len(writing) == 507
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
-        # lid kit left it (report section 25); 315 after section 27's removals
-        assert len(marked) == 315
+        # lid kit left it (report section 25); 315 after section 27's removals;
+        # 314 after section 28's (the CB350 row's mass delta was unsourced)
+        assert len(marked) == 314
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -228,7 +230,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 315
+            assert res["marks_changed"] == 314
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):

@@ -508,7 +508,6 @@ LITRE_SUPERBIKE_FULL_SYSTEMS: frozenset[str] = frozenset(
 TWIN_TRIPLE_FULL_SYSTEMS: frozenset[str] = frozenset(
     {
         "SCP-CRM-F850GS-FS",
-        "AK-TIGER1200-FS-TI",
         "SCP-CRM-NORDEN-FS",
         "VH-REBEL1100-HO",
         "AP-ROCKET3-FS",

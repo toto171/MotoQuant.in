@@ -150,6 +150,19 @@ MAKER_DYNO: dict[str, dict] = {
         "url": _2WH + "akrapovic-s-t9so3-hrt-triumph-tiger-850-900-2020-slip-on-"
         "exhaust-titanium",
     },
+    # The catalog row was a Racing full system Akrapovic does not sell for
+    # this bike; it is renamed to the slip-on (exhaust_identity.py).
+    "AK-TIGER1200-FS-TI": {
+        "code": "S-T12SO6-HJA",
+        "fits": "Triumph Tiger 1200 GT / Rally (2022 – )",
+        "stock_kw": 99.3,
+        "system_kw": 99.6,
+        "system_weight_kg": 2.35,
+        "weight_change_kg": -1.4,
+        "remap": "no remapping is needed",
+        "url": _2WH + "akrapovic-s-t12so6-hja-triumph-tiger-1200gt-rally-2022-"
+        "slip-on-exhaust-titanium",
+    },
     "AK-AFTATWIN-FS-TI": {
         "code": "S-H11R3-WT",
         "fits": "Honda CRF1100L Africa Twin (2025 – )",
