@@ -10,6 +10,39 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — power stored in the wrong unit, and drag areas that contradict bodywork (2026-12-15)
+- `scripts/check_power_units.py` flags a catalog entry whose `peak_power_hp`
+  is the maker's PS or CV figure, or a kW figure times 1.36, as printed in
+  the entry's own comments. 24 bikes are converted to hp (Panigale V4 2025
+  216 -> 213.1, R 1250 RT 136 -> 134.1, NT1100 102 -> 100.6, H2 SX
+  200 -> 197.3, the A1 125s 15 -> 14.75, and others). Seven stay listed
+  because documents disagree or none was found. `tests/test_power_units.py`
+  fails on a new one.
+- `scripts/check_drag_order.py` checks the simulator's drag area against
+  bodywork. On one engine, touring and adventure bikes may not sit below a
+  naked or sport sibling, and nakeds may not sit below faired sport bikes.
+  Upright bodies may not sit below the median sport bike, and no Cd may be
+  below 0.50. 13 bikes without a measured test take their class default or a
+  same-body sibling's values: Tiger Sport 660 and 800, GSX-S1000GX, V100
+  Mandello S, Multistrada V2 S, Scrambler 1200 XE, KTM 250/390 SW/890
+  Adventure, 990 Duke, Speed Twin 1200 RS, Jawa 42 Bobber, Speed Triple
+  1200 RR. Five scored bikes whose tests dispute the default are listed.
+  `tests/test_drag_order.py` fails on a new one.
+- The Duke 200 carried the 250 Duke's bore and stroke, and the 250 Duke
+  carried a wrong one. Both now match the maker's displacement. 15 more
+  entries miss their displacement by over 2 %, and the Superveloce 1000
+  stores three cylinders. They are listed for the next change.
+- Same 286 tests: 0.2297 s -> 0.2293 s (bias -0.0176 -> -0.0170).
+  Litre-sport 195+ 0.2128 -> 0.2108, mid-twin 500-700 0.4221 -> 0.4158,
+  touring 0.1783 -> 0.1733. Mid-twin 300-500 0.2879 -> 0.2932: the Tuono
+  457 on Piaggio's 35 kW.
+- The benchmark reviewer, re-run on the corrected catalog, no longer holds
+  the Africa Twin Adventure Sports owner timeslip (-3.5 spreads, now just
+  inside the limit). It is scored 0.84 s from the simulation, so the
+  headline is 0.2301 s over 287 and adventure 700+ 0.2522 -> 0.2658 over 16
+  (ALLOW_REGRESSION). `scripts/benchmark_holds.json` regenerated: 19 held.
+  Surrogate v2.43. Write-up `reports/platform_errors_2026_12.md` section 10.
+
 ### Removed — Breathing "synergy" labels in the build recommender (2026-12-15)
 - The recommender no longer shows "Full exhaust + ECU flash unlocks ~10%
   more power than either alone" (x1.10) or the exhaust + filter note

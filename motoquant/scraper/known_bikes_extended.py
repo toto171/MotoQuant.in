@@ -641,7 +641,9 @@ BAJAJ_PULSAR_NS160_2017 = spec_from_dict(
         "stroke_mm": 55.7,
         "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 15.7,  # 15.7 PS = 15.48 hp (Bajaj India spec; some regions quote 17 hp crank)
+        # 2026-12 power-unit pass: was 15.7. 15.7 was PS: 15.7 PS = 15.48 hp, as the
+        # entry's own note says.
+        "peak_power_hp": 15.48,  # 15.7 PS = 15.48 hp (Bajaj India spec; some regions quote 17 hp crank)
         "peak_power_rpm": 8750,
         "peak_torque_nm": 14.6,
         "peak_torque_rpm": 6750,
@@ -694,7 +696,9 @@ HONDA_CB_HORNET_160R_2016 = spec_from_dict(
         "stroke_mm": 57.5,
         "compression_ratio": 10.7,
         "cylinders": 1,
-        "peak_power_hp": 15.06,  # BS6: 15.06 PS = 14.85 hp
+        # 2026-12 power-unit pass: was 15.06. 15.06 was PS: 15.06 PS = 14.85 hp, as the
+        # entry's own note says.
+        "peak_power_hp": 14.85,  # BS6: 15.06 PS = 14.85 hp
         "peak_power_rpm": 8500,
         "peak_torque_nm": 14.52,
         "peak_torque_rpm": 5500,
@@ -1304,8 +1308,13 @@ SUZUKI_GSX_S1000GX_2024 = spec_from_dict(
         "wheelbase_mm": 1460.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
-        "cd": 0.58,  # upright touring + windscreen, between naked + ADV
-        "frontal_area_m2": 0.56,  # taller bars + screen + more upright rider
+        # 2026-12 drag-order pass: was cd 0.58 x 0.56 m2 = 0.325 m2. A
+        # crossover tourer had less drag area than the naked GSX-S1000 and
+        # Katana on its engine. No measured test of this bike: the touring
+        # class default, which the Tracer 9 GT's trap matched on the same
+        # layout.
+        "cd": 0.78,
+        "frontal_area_m2": 0.65,
     },
     source_name="spec_sheet",
 )
@@ -1500,8 +1509,12 @@ TRIUMPH_TIGER_SPORT_660_2022 = spec_from_dict(
         "wheelbase_mm": 1418.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
-        "cd": 0.65,  # half-fairing tourer, more enclosed than Trident
-        "frontal_area_m2": 0.55,  # upright + taller screen + panniers prep
+        # 2026-12 drag-order pass: was cd 0.65 x 0.55 m2 = 0.358 m2. A half-
+        # faired tourer had less drag area than the naked Trident 660 on its
+        # engine. No measured test of this bike: the touring class default,
+        # which the Tracer 9 GT's trap matched on the same layout.
+        "cd": 0.78,
+        "frontal_area_m2": 0.65,
     },
     source_name="spec_sheet",
 )
@@ -1838,7 +1851,9 @@ BAJAJ_PULSAR_150_2009 = spec_from_dict(
         "stroke_mm": 58.6,
         "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 14.0,  # 14 PS = 13.81 hp (BS6 final spec)
+        # 2026-12 power-unit pass: was 14. 14 was PS: 14 PS = 13.81 hp, as the entry's
+        # own note says.
+        "peak_power_hp": 13.81,  # 14 PS = 13.81 hp (BS6 final spec)
         "peak_power_rpm": 8000,
         "peak_torque_nm": 13.4,
         "peak_torque_rpm": 6000,
@@ -2099,8 +2114,12 @@ KTM_250_ADVENTURE_2020 = spec_from_dict(
         "wheelbase_mm": 1430.0,
         "front_tire_size": "100/90R19",
         "rear_tire_size": "130/80R17",
-        "cd": 0.62,  # entry-ADV: tall windscreen, upright bars
-        "frontal_area_m2": 0.58,  # 19" front + upright ADV stance
+        # 2026-12 drag-order pass: was cd 0.62 x 0.58 m2 = 0.360 m2. An
+        # adventure body had less drag area than the naked Duke on its engine.
+        # No measured test of this bike: the 390 Adventure's values, same
+        # bodywork.
+        "cd": 0.82,
+        "frontal_area_m2": 0.58,
     },
     source_name="spec_sheet",
 )
@@ -2919,8 +2938,12 @@ KTM_890_ADVENTURE_R_2021 = spec_from_dict(
         "wheelbase_mm": 1528.0,
         "front_tire_size": "90/90R21",
         "rear_tire_size": "150/70R18",
-        "cd": 0.58,  # tall ADV, big screen, adjustable
-        "frontal_area_m2": 0.65,
+        # 2026-12 drag-order pass: was cd 0.58 x 0.65 m2 = 0.377 m2. An
+        # adventure body had less drag area than the naked 890 SMT on its
+        # engine. No measured test of this bike: the 790 Adventure's values,
+        # same chassis and bodywork.
+        "cd": 0.82,
+        "frontal_area_m2": 0.56,
     },
     source_name="spec_sheet",
 )
@@ -2958,7 +2981,9 @@ YAMAHA_YZF_R125_2019 = spec_from_dict(
         "stroke_mm": 58.7,
         "compression_ratio": 11.2,
         "cylinders": 1,
-        "peak_power_hp": 15.0,
+        # 2026-12 power-unit pass: was 15. 15 was PS: 11.0 kW (A1 cap; 1000PS prints 15
+        # PS) = 14.75 hp.
+        "peak_power_hp": 14.75,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 11.5,
         "peak_torque_rpm": 8000,
@@ -3767,8 +3792,12 @@ TRIUMPH_SPEED_TRIPLE_1200_RR_2022 = spec_from_dict(
         "wheelbase_mm": 1439.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
-        "cd": 0.42,  # half-fairing sport tuck, ref Daytona 675 @ 0.45
-        "frontal_area_m2": 0.50,  # narrower than upright Speed Triple RS
+        # 2026-12 drag-order pass: was cd 0.42 x 0.50 m2 = 0.210 m2. Cd 0.42 is
+        # below a racer tucked behind a full fairing; it is the sub-500 cc
+        # faired-sport default the importer dropped. No measured test of this
+        # bike: the sport class default.
+        "cd": 0.65,
+        "frontal_area_m2": 0.45,
     },
     source_name="spec_sheet",
 )
@@ -3892,8 +3921,13 @@ DUCATI_MULTISTRADA_V2S_2022 = spec_from_dict(
         "wheelbase_mm": 1594.0,
         "front_tire_size": "120/70ZR19",  # 19" front adv-tourer
         "rear_tire_size": "170/60ZR17",
-        "cd": 0.55,  # full fairing adv-tourer, ref Multistrada V4 @ 0.52
-        "frontal_area_m2": 0.62,  # tall windscreen + wide handlebars
+        # 2026-12 drag-order pass: was cd 0.55 x 0.62 m2 = 0.341 m2. An
+        # adventure body with a screen had less drag area than the naked
+        # Monster 937 and Hypermotard 950 on its engine
+        # (scripts/check_drag_order.py). No measured test of this bike: the
+        # adventure class default.
+        "cd": 0.85,
+        "frontal_area_m2": 0.58,
     },
     source_name="spec_sheet",
 )
@@ -4235,7 +4269,9 @@ YAMAHA_XSR125_2021 = spec_from_dict(
         "stroke_mm": 58.7,
         "compression_ratio": 11.2,
         "cylinders": 1,
-        "peak_power_hp": 15.0,
+        # 2026-12 power-unit pass: was 15. 15 was PS: 11.0 kW (A1 cap; 1000PS prints 15
+        # PS) = 14.75 hp.
+        "peak_power_hp": 14.75,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 11.5,
         "peak_torque_rpm": 8000,
@@ -4301,7 +4337,9 @@ YAMAHA_MT125_2020 = spec_from_dict(
         "stroke_mm": 58.7,
         "compression_ratio": 11.2,
         "cylinders": 1,
-        "peak_power_hp": 15.0,
+        # 2026-12 power-unit pass: was 15. 15 was PS: 11.0 kW (A1 cap; 1000PS prints 15
+        # PS) = 14.75 hp.
+        "peak_power_hp": 14.75,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 11.5,
         "peak_torque_rpm": 8000,
@@ -4834,7 +4872,8 @@ KTM_RC_125_2017 = spec_from_dict(
         "stroke_mm": 47.2,
         "compression_ratio": 12.5,
         "cylinders": 1,
-        "peak_power_hp": 14.5,  # 10.7 kW per KTM EU spec
+        # 2026-12 power-unit pass: was 14.5. 14.5 was PS: 10.7 kW (KTM EU) = 14.35 hp.
+        "peak_power_hp": 14.35,  # 10.7 kW per KTM EU spec
         "peak_power_rpm": 9250,
         "peak_torque_nm": 12.0,
         "peak_torque_rpm": 8000,
@@ -5315,8 +5354,13 @@ TRIUMPH_SPEED_TWIN_1200_RS_2024 = spec_from_dict(
         "wheelbase_mm": 1413.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
-        "cd": 0.62,  # classic naked, low bar tuck position
-        "frontal_area_m2": 0.50,
+        # 2026-12 drag-order pass: was cd 0.62 x 0.50 m2 = 0.310 m2. A naked
+        # had less drag area than the Thruxton 1200 R on its engine. No
+        # measured test of this bike: the Speed Twin 1200's values, same
+        # bodywork, which both inSella tests of that bike match (-0.06 s, +0.04
+        # s).
+        "cd": 0.76,
+        "frontal_area_m2": 0.55,
     },
     source_name="spec_sheet",
 )
@@ -5374,8 +5418,11 @@ JAWA_42_BOBBER_2023 = spec_from_dict(
         "wheelbase_mm": 1430.0,
         "front_tire_size": "100/90-18",
         "rear_tire_size": "150/80-16",
-        "cd": 0.52,  # bobber-low + low bar tuck position
-        "frontal_area_m2": 0.50,
+        # 2026-12 drag-order pass: was cd 0.52 x 0.50 m2 = 0.260 m2. A bobber
+        # had less drag area than the median faired sport bike. No measured
+        # test of this bike: the Perak's values, same engine and bobber body.
+        "cd": 0.9,
+        "frontal_area_m2": 0.58,
     },
     source_name="spec_sheet",
 )
@@ -5868,7 +5915,8 @@ BAJAJ_FREEDOM_125_2024 = spec_from_dict(
         "stroke_mm": 50.6,
         "compression_ratio": 9.8,  # lowered for bi-fuel (vs Pulsar 125's 10.5)
         "cylinders": 1,
-        "peak_power_hp": 9.5,  # petrol-mode 9.5 PS @ 8000 rpm — Bajaj press kit
+        # 2026-12 power-unit pass: was 9.5. 9.5 was PS: 9.5 PS = 9.37 hp.
+        "peak_power_hp": 9.37,  # petrol-mode 9.5 PS @ 8000 rpm — Bajaj press kit
         "peak_power_rpm": 8000,
         "peak_torque_nm": 9.7,  # 9.7 Nm @ 5500 rpm — Bajaj press kit
         "peak_torque_rpm": 5500,
@@ -6102,7 +6150,10 @@ YAMAHA_TRACER_7_2020 = spec_from_dict(
         "stroke_mm": 68.6,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 74.0,  # 54.4 kW @ 8,750 rpm — Yamaha EU spec 2023
+        # 2026-12 power-unit pass: was 74. 74 was 54.4 kW x 1.36 (PS): the CP2 is 54.0
+        # kW (1000PS prints 73.4 PS; Yamaha's 72.4 hp on the MT-07 2025 and R7 rows) =
+        # 72.4 hp.
+        "peak_power_hp": 72.4,  # 54.4 kW @ 8,750 rpm — Yamaha EU spec 2023
         "peak_power_rpm": 8750,
         "peak_torque_nm": 67.0,  # 67 Nm @ 6,500 rpm — Yamaha EU spec 2023
         "peak_torque_rpm": 6500,
@@ -6822,7 +6873,9 @@ HONDA_NT1100_2022 = spec_from_dict(
         "stroke_mm": 81.4,
         "compression_ratio": 10.1,
         "cylinders": 2,
-        "peak_power_hp": 102.0,  # 75 kW @ 7500 rpm — Honda EU spec sheet 2024
+        # 2026-12 power-unit pass: was 102. 102 was PS: 75.0 kW (Honda Europe 2022 press
+        # kit; honda.co.uk spec page) = 100.6 hp.
+        "peak_power_hp": 100.6,  # 75 kW @ 7500 rpm — Honda EU spec sheet 2024
         "peak_power_rpm": 7500,
         "peak_torque_nm": 104.0,  # 104 Nm @ 6250 rpm — Honda EU spec sheet 2024
         "peak_torque_rpm": 6250,
@@ -6993,10 +7046,12 @@ TRIUMPH_SCRAMBLER_1200_XE_2023 = spec_from_dict(
         "wheelbase_mm": 1570.0,  # Triumph Scrambler 1200 XE spec sheet 2024
         "front_tire_size": "90/90R21",  # 21-inch spoked front — Metzeler Tourance Next 2 OEM
         "rear_tire_size": "150/70R17",
-        "cd": 0.62,  # upright scrambler with high bars + crash bars;
-        # ref Triumph Tiger 900 @ 0.60 — Scrambler slightly
-        # worse due to wider bars + spotlight bracket.
-        "frontal_area_m2": 0.58,  # tall ADV with handguards but no full screen
+        # 2026-12 drag-order pass: was cd 0.62 x 0.58 m2 = 0.360 m2. An
+        # adventure-class scrambler had less drag area than the T120, Speed
+        # Twin 1200 and Thruxton 1200 R on its engine. No measured test of this
+        # bike: the adventure class default.
+        "cd": 0.85,
+        "frontal_area_m2": 0.58,
     },
     source_name="spec_sheet",
 )
@@ -7126,7 +7181,9 @@ BMW_R_1250_RT_2021 = spec_from_dict(
         "stroke_mm": 76.0,
         "compression_ratio": 12.5,
         "cylinders": 2,
-        "peak_power_hp": 136.0,  # 100 kW @ 7750 rpm — BMW EU spec sheet 2024
+        # 2026-12 power-unit pass: was 136. 136 was BMW's metric hp: 100 kW (bmw-
+        # motorrad.co.uk technical data, 100 kW (136 HP) at 7,750 rpm) = 134.1 hp.
+        "peak_power_hp": 134.1,  # 100 kW @ 7750 rpm — BMW EU spec sheet 2024
         "peak_power_rpm": 7750,
         "peak_torque_nm": 143.0,  # 143 Nm @ 6250 rpm — BMW EU spec sheet 2024
         "peak_torque_rpm": 6250,
@@ -7517,7 +7574,9 @@ SUZUKI_GSXR125_2017 = spec_from_dict(
         "stroke_mm": 41.2,
         "compression_ratio": 11.0,
         "cylinders": 1,
-        "peak_power_hp": 15.0,  # 11 kW @ 10,000 rpm — A1-licence limit per
+        # 2026-12 power-unit pass: was 15. 15 was PS: 11 kW (A1 cap; 1000PS prints 15
+        # PS) = 14.75 hp.
+        "peak_power_hp": 14.75,  # 11 kW @ 10,000 rpm — A1-licence limit per
         # Suzuki EU spec sheet SH52A
         "peak_power_rpm": 10000,
         "peak_torque_nm": 11.5,  # 11.5 Nm @ 8,000 rpm — Suzuki EU spec sheet
@@ -7724,7 +7783,8 @@ HUSQVARNA_SVARTPILEN_125_2024 = spec_from_dict(
         "stroke_mm": 47.2,
         "compression_ratio": 12.6,
         "cylinders": 1,
-        "peak_power_hp": 15.0,  # 11 kW @ 9,500 rpm — A1-licence ceiling
+        # 2026-12 power-unit pass: was 15. 15 was PS: 11 kW (A1 cap) = 14.75 hp.
+        "peak_power_hp": 14.75,  # 11 kW @ 9,500 rpm — A1-licence ceiling
         # per Husqvarna EU spec sheet
         "peak_power_rpm": 9500,
         "peak_torque_nm": 12.0,  # 12 Nm @ 8,000 rpm — Husqvarna EU spec
@@ -8024,7 +8084,9 @@ BSA_GOLD_STAR_650_2022 = spec_from_dict(
         "compression_ratio": 9.8,  # low CR for unleaded fuel tolerance
         # + reliability bias
         "cylinders": 1,
-        "peak_power_hp": 45.0,  # 33 kW @ 6,500 rpm — BSA spec
+        # 2026-12 power-unit pass: was 45. 45 was PS: 33 kW (entry's BSA figure) = 44.25
+        # hp.
+        "peak_power_hp": 44.25,  # 33 kW @ 6,500 rpm — BSA spec
         "peak_power_rpm": 6500,
         "peak_torque_nm": 55.0,  # 55 Nm @ 4,000 rpm — BSA spec
         "peak_torque_rpm": 4000,
@@ -8272,13 +8334,13 @@ TRIUMPH_TIGER_SPORT_800_2025 = spec_from_dict(
         "front_tire_size": "120/70ZR19",  # 19" front cast — ADV-sport
         # fitment (Michelin Road 6 GT OEM)
         "rear_tire_size": "180/55ZR17",
-        "cd": 0.55,  # sport-tourer with tall screen +
-        # hand guards; mid-fairing exposes
-        # less than a full sportbike but
-        # taller than naked
-        "frontal_area_m2": 0.52,  # tall ADV-sport posture; taller
-        # screen than Tracer 9 but less
-        # than R 1300 GS
+        # 2026-12 drag-order pass: was cd 0.55 x 0.52 m2 = 0.286 m2. A half-
+        # faired tourer had less drag area than the naked Trident 800 on its
+        # engine and than the median faired sport bike. No measured test of
+        # this bike: the touring class default, as for the Tiger Sport 660 and
+        # Tracer 9 GT.
+        "cd": 0.78,
+        "frontal_area_m2": 0.65,
     },
     source_name="spec_sheet",
 )
@@ -8423,11 +8485,11 @@ KTM_990_DUKE_2024 = spec_from_dict(
         "wheelbase_mm": 1476.0,  # KTM spec sheet
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
-        "cd": 0.58,  # naked premium — slight fly
-        # screen + KTM's signature
-        # angular bodywork
-        "frontal_area_m2": 0.45,  # naked posture, narrow profile
-        # typical of KTM Duke chassis
+        # 2026-12 drag-order pass: was cd 0.58 x 0.45 m2 = 0.261 m2. A naked
+        # had less drag area than the faired 990 RC R on its engine. No
+        # measured test of this bike: the naked class default.
+        "cd": 0.8,
+        "frontal_area_m2": 0.54,
     },
     source_name="spec_sheet",
 )
@@ -9089,19 +9151,14 @@ MOTO_GUZZI_V100_MANDELLO_S_2022 = spec_from_dict(
         "front_tire_size": "120/70ZR17",  # 17" front sport-touring sticky
         # (Pirelli Angel GT II OEM)
         "rear_tire_size": "190/55ZR17",  # 17" rear sport-touring fitment
-        "cd": 0.46,  # sport-tourer with full fairing +
-        # active winglets that DEPLOY at
-        # speed (>110 km/h) to alter Cd*A.
-        # We use the deployed-winglet value
-        # (slightly worse than a sport
-        # 0.40); MCN tunnel test 2022
-        # showed CdA ~0.32 m² in cruise
-        # config. Consistent with project's
-        # sport-tourer cluster (FJR 0.45).
-        "frontal_area_m2": 0.55,  # full fairing + winglets deployed;
-        # consistent with K1600 GT (0.62)
-        # and FJR1300 (0.58) sport-tourer
-        # band but slightly smaller
+        # 2026-12 drag-order pass: was cd 0.46 x 0.55 m2 = 0.253 m2. A sport-
+        # tourer had less drag area than the median faired sport bike, on a Cd
+        # below a tucked racer's. The MCN tunnel CdA of 0.32 m2 this entry
+        # cited was not traced, and the stored pair did not match it. The
+        # listed 220 km/h top speed at 115 hp (motorradtest.de) implies about
+        # 0.5 m2. No measured test: the touring class default.
+        "cd": 0.78,
+        "frontal_area_m2": 0.65,
     },
     source_name="spec_sheet",
 )
@@ -9493,7 +9550,9 @@ DUCATI_STREETFIGHTER_V4_SP_2022 = spec_from_dict(
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,  # 14.0:1 — Ducati Desmosedici Stradale
         "cylinders": 4,
-        "peak_power_hp": 208.0,  # 208 hp (153 kW) @ 13000 rpm
+        # 2026-12 power-unit pass: was 208. 208 was Ducati's metric hp: 153 kW (entry's
+        # figure; Ducati's 2022 launch release prints 208 hp) = 205.2 hp.
+        "peak_power_hp": 205.2,  # 208 hp (153 kW) @ 13000 rpm
         # Ducati press kit December 2021
         "peak_power_rpm": 13000,
         "peak_torque_nm": 123.0,  # 123 Nm @ 9500 rpm — Ducati spec
@@ -9567,7 +9626,9 @@ MV_AGUSTA_BRUTALE_1000_RR_ASSEN_2024 = spec_from_dict(
         "stroke_mm": 50.9,
         "compression_ratio": 13.4,  # 13.4:1 per MV spec sheet
         "cylinders": 4,
-        "peak_power_hp": 208.0,  # 208 hp (153 kW) @ 13250 rpm
+        # 2026-12 power-unit pass: was 208. 208 was CV: 153.0 kW (MV Agusta Brutale 1000
+        # RR Assen MY24 sheet, 153.0 kW (208 hp) at 13,000 rpm) = 205.2 hp.
+        "peak_power_hp": 205.2,  # 208 hp (153 kW) @ 13250 rpm
         # MV press kit EICMA 2023
         "peak_power_rpm": 13250,
         "peak_torque_nm": 116.5,  # 116.5 Nm @ 11000 rpm — MV spec
@@ -9722,7 +9783,9 @@ APRILIA_RS660_EXTREMA_2024 = spec_from_dict(
         "stroke_mm": 63.9,
         "compression_ratio": 13.5,  # 13.5:1 per Aprilia spec sheet
         "cylinders": 2,
-        "peak_power_hp": 100.0,  # 100 hp (73.5 kW) @ 10500 rpm
+        # 2026-12 power-unit pass: was 100. 100 was CV: 73.5 kW (Aprilia RS 660 Extrema
+        # 2024 spec sheet, 100 hp (73.5 kW) at 10,500 rpm) = 98.6 hp.
+        "peak_power_hp": 98.6,  # 100 hp (73.5 kW) @ 10500 rpm
         # Aprilia press kit EICMA 2023
         "peak_power_rpm": 10500,
         "peak_torque_nm": 67.0,  # 67 Nm @ 8500 rpm — Aprilia spec
@@ -9891,7 +9954,9 @@ ROYAL_ENFIELD_SUPER_METEOR_650_2023 = spec_from_dict(
         "stroke_mm": 67.8,
         "compression_ratio": 9.5,  # 9.5:1 — RE spec sheet
         "cylinders": 2,
-        "peak_power_hp": 47.0,  # 47 hp (34.6 kW) @ 7250 rpm
+        # 2026-12 power-unit pass: was 47. 47 was PS: 34.6 kW (Royal Enfield Super
+        # Meteor 650 technical specifications, 34.6 kW (47PS) @ 7250 rpm) = 46.4 hp.
+        "peak_power_hp": 46.4,  # 47 hp (34.6 kW) @ 7250 rpm
         # RE press kit EICMA Nov 2022 + Jan 2023
         # India launch (same as INT650)
         "peak_power_rpm": 7250,
@@ -10210,7 +10275,9 @@ KAWASAKI_NINJA_H2_SX_2018 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 11.2,  # 11.2:1 — Kawasaki spec sheet 2018
         "cylinders": 4,
-        "peak_power_hp": 200.0,  # 200 PS (147 kW) @ 11000 rpm
+        # 2026-12 power-unit pass: was 200. 200 was PS: 147.1 kW (mcnews.com.au 2018
+        # launch, 147.1kW[200hp]; entry's 147 kW) = 197.3 hp.
+        "peak_power_hp": 197.3,  # 200 PS (147 kW) @ 11000 rpm
         # Kawasaki global spec sheet 2018
         "peak_power_rpm": 11000,
         "peak_torque_nm": 137.0,  # 137 Nm @ 9500 rpm — Kawasaki spec
@@ -10804,7 +10871,9 @@ APRILIA_TUONO_457_2025 = spec_from_dict(
         "compression_ratio": 13.1,  # 13.1:1 — Aprilia spec 2025
         # (premium fuel; same as RS 457)
         "cylinders": 2,  # parallel twin, 270° crank
-        "peak_power_hp": 47.6,  # 47.6 hp (35 kW) @ 9400 rpm —
+        # 2026-12 power-unit pass: was 47.6. 47.6 was CV: 35 kW (Piaggio Group release,
+        # 35 kW (47.6 hp) at 9,400 rpm) = 46.9 hp.
+        "peak_power_hp": 46.9,  # 47.6 hp (35 kW) @ 9400 rpm —
         # Aprilia 2025 spec sheet (matches
         # RS 457 — same engine internals)
         "peak_power_rpm": 9400,
@@ -11115,7 +11184,9 @@ YAMAHA_TENERE_700_WORLD_RAID_2022 = spec_from_dict(
         "cylinders": 2,  # parallel twin, 270° crank
         # (CP2 cross-plane crank — Yamaha
         # uneven firing for V-twin feel)
-        "peak_power_hp": 72.0,  # 72 hp (53 kW) @ 9000 rpm —
+        # 2026-12 power-unit pass: was 72. 72 was 53 kW x 1.36: Yamaha claims 72.4 hp
+        # (motorcycle.com 2022 World Raid table; 1000PS 73 PS) = 54 kW.
+        "peak_power_hp": 72.4,  # 72 hp (53 kW) @ 9000 rpm —
         # Yamaha 2022 spec (matches std T7;
         # World Raid uses same CP2 internals)
         "peak_power_rpm": 9000,

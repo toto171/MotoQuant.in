@@ -5,20 +5,20 @@
   "R1": 10.138,
   "Hayabusa": 10.1133
  },
- "n_matched": 286,
+ "n_matched": 287,
  "n_stated_conditions": 177,
  "overall": {
-  "n": 286,
-  "w_mean_abs": 0.2297,
-  "w_bias": -0.0176,
-  "raw_mean_abs": 0.2477
+  "n": 287,
+  "w_mean_abs": 0.2301,
+  "w_bias": -0.018,
+  "raw_mean_abs": 0.2494
  },
  "distribution": {
   "within_0_05": 47,
-  "within_0_10": 85,
-  "within_0_20": 154,
+  "within_0_10": 86,
+  "within_0_20": 153,
   "within_0_50": 253,
-  "within_1_00": 277
+  "within_1_00": 278
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -30,16 +30,16 @@
   },
   "sport-twin-600-1300": {
    "n": 51,
-   "w_mean_abs": 0.1813,
-   "w_bias": -0.02,
-   "raw_mean_abs": 0.1811,
+   "w_mean_abs": 0.1806,
+   "w_bias": -0.0193,
+   "raw_mean_abs": 0.1805,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
    "n": 24,
-   "w_mean_abs": 0.2128,
-   "w_bias": -0.0828,
-   "raw_mean_abs": 0.2068,
+   "w_mean_abs": 0.2108,
+   "w_bias": -0.0834,
+   "raw_mean_abs": 0.2049,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
@@ -49,6 +49,13 @@
    "raw_mean_abs": 0.359,
    "label": "Singles (300-500cc)"
   },
+  "adventure": {
+   "n": 16,
+   "w_mean_abs": 0.2658,
+   "w_bias": -0.1943,
+   "raw_mean_abs": 0.2751,
+   "label": "Adventure (700cc+)"
+  },
   "entry-200-300": {
    "n": 15,
    "w_mean_abs": 0.2561,
@@ -56,18 +63,11 @@
    "raw_mean_abs": 0.3916,
    "label": "Entry (200-300cc)"
   },
-  "adventure": {
-   "n": 15,
-   "w_mean_abs": 0.2522,
-   "w_bias": -0.179,
-   "raw_mean_abs": 0.2374,
-   "label": "Adventure (700cc+)"
-  },
   "mid-twin-300-500": {
    "n": 12,
-   "w_mean_abs": 0.2879,
-   "w_bias": -0.1318,
-   "raw_mean_abs": 0.2562,
+   "w_mean_abs": 0.2932,
+   "w_bias": -0.1264,
+   "raw_mean_abs": 0.2603,
    "label": "Mid twins (300-500cc)"
   },
   "entry-150-200": {
@@ -86,16 +86,16 @@
   },
   "mid-twin-500-700": {
    "n": 10,
-   "w_mean_abs": 0.4221,
-   "w_bias": -0.1053,
-   "raw_mean_abs": 0.419,
+   "w_mean_abs": 0.4158,
+   "w_bias": -0.0991,
+   "raw_mean_abs": 0.4144,
    "label": "Mid twins (500-700cc)"
   },
   "big-road-1100+": {
    "n": 9,
-   "w_mean_abs": 0.1973,
-   "w_bias": 0.1055,
-   "raw_mean_abs": 0.1844,
+   "w_mean_abs": 0.1976,
+   "w_bias": 0.1058,
+   "raw_mean_abs": 0.1847,
    "label": "Big-bore road (1100cc+)"
   },
   "commuter-sub150": {
@@ -114,9 +114,9 @@
   },
   "touring": {
    "n": 5,
-   "w_mean_abs": 0.1783,
-   "w_bias": 0.1172,
-   "raw_mean_abs": 0.1833,
+   "w_mean_abs": 0.1733,
+   "w_bias": 0.1222,
+   "raw_mean_abs": 0.1785,
    "label": "Touring"
   },
   "cruiser-1300+": {
@@ -393,6 +393,27 @@
    "quality": "instrumented",
    "conditions": "sport-rider-fontana-buttonwillow",
    "sim_et_generic": 16.2096,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "BMW",
+   "model": "R 1250 RT",
+   "year": 2021,
+   "disp_cc": 1254,
+   "real_et": 11.4,
+   "sim_et": 11.3859,
+   "delta": -0.0141,
+   "abs_delta": 0.0141,
+   "real_trap": 0.0,
+   "sim_trap": 201.5,
+   "cluster": "touring",
+   "cluster_label": "Touring",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },
@@ -842,6 +863,27 @@
    "tests": null
   },
   {
+   "make": "MV Agusta",
+   "model": "Brutale 1000 RR Assen",
+   "year": 2024,
+   "disp_cc": 998.0,
+   "real_et": 10.15,
+   "sim_et": 10.1207,
+   "delta": -0.0293,
+   "abs_delta": 0.0293,
+   "real_trap": 240,
+   "sim_trap": 236.9,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World 2019; unverified: not in Cycle World's print archive and no readable web copy",
+   "weight": 0.5,
+   "quality": "unverified",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Ducati",
    "model": "Streetfighter V4",
    "year": 2020,
@@ -1111,27 +1153,6 @@
    "tests": null
   },
   {
-   "make": "BMW",
-   "model": "R 1250 RT",
-   "year": 2021,
-   "disp_cc": 1254,
-   "real_et": 11.4,
-   "sim_et": 11.3622,
-   "delta": -0.0378,
-   "abs_delta": 0.0378,
-   "real_trap": 0.0,
-   "sim_trap": 202.2,
-   "cluster": "touring",
-   "cluster_label": "Touring",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Yamaha",
    "model": "MT-10 SP",
    "year": 2022,
@@ -1168,27 +1189,6 @@
    "source": "MotoStatz (Dragy, stock 636 test with 2021 photos, not a 2024 bike; platform: same engine)",
    "weight": 0.5,
    "quality": "platform_substitution",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "MV Agusta",
-   "model": "Brutale 1000 RR Assen",
-   "year": 2024,
-   "disp_cc": 998.0,
-   "real_et": 10.15,
-   "sim_et": 10.1097,
-   "delta": -0.0403,
-   "abs_delta": 0.0403,
-   "real_trap": 240,
-   "sim_trap": 237.6,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World 2019; unverified: not in Cycle World's print archive and no readable web copy",
-   "weight": 0.5,
-   "quality": "unverified",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -2322,6 +2322,27 @@
    "tests": null
   },
   {
+   "make": "Kawasaki",
+   "model": "Ninja H2 SX (2018-2023)",
+   "year": 2018,
+   "disp_cc": 998.0,
+   "real_et": 10.04,
+   "sim_et": 10.1356,
+   "delta": 0.0956,
+   "abs_delta": 0.0956,
+   "real_trap": 231.7,
+   "sim_trap": 224.7,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World web 12/18 (Ninja H2 SX SE, Ten Best, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 9.986,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Aprilia",
    "model": "RS 660",
    "year": 2021,
@@ -2341,68 +2362,6 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-12R (2000-2006)",
-   "year": 2000,
-   "disp_cc": 1199,
-   "real_et": 9.995,
-   "sim_et": 10.095,
-   "delta": 0.1003,
-   "abs_delta": 0.1003,
-   "real_trap": 231.4,
-   "sim_trap": 226.3,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Cycle World 6/00 (ZX-12R road test)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "row",
-   "sim_et_generic": 10.1766,
-   "n_tests": 5,
-   "tests": [
-    {
-     "source": "Cycle World 6/00 (ZX-12R road test)",
-     "weight": 0.7,
-     "real_et": 10.04,
-     "sim_et": 10.2139,
-     "delta": 0.1739,
-     "conditions": "row"
-    },
-    {
-     "source": "Motorcyclist 2002",
-     "weight": 0.7,
-     "real_et": 9.87,
-     "sim_et": 10.1766,
-     "delta": 0.3066,
-     "conditions": null
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Kawasaki ZX-12R Ninja ('03), last tested 9/02 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 9.92,
-     "sim_et": 10.0209,
-     "delta": 0.1009,
-     "conditions": "motorcyclist-lacr"
-    },
-    {
-     "source": "Sport Rider 10/02, ZX-12R ('01) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.95,
-     "sim_et": 10.0802,
-     "delta": 0.1302,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 10/05, ZX-12R ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.17,
-     "sim_et": 10.0437,
-     "delta": -0.1263,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
   },
   {
    "make": "Kawasaki",
@@ -2466,6 +2425,68 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-12R (2000-2006)",
+   "year": 2000,
+   "disp_cc": 1199,
+   "real_et": 9.995,
+   "sim_et": 10.0977,
+   "delta": 0.1029,
+   "abs_delta": 0.1029,
+   "real_trap": 231.4,
+   "sim_trap": 226.5,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Cycle World 6/00 (ZX-12R road test)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 10.1965,
+   "n_tests": 5,
+   "tests": [
+    {
+     "source": "Cycle World 6/00 (ZX-12R road test)",
+     "weight": 0.7,
+     "real_et": 10.04,
+     "sim_et": 10.206,
+     "delta": 0.166,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcyclist 2002",
+     "weight": 0.7,
+     "real_et": 9.87,
+     "sim_et": 10.1965,
+     "delta": 0.3265,
+     "conditions": null
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Kawasaki ZX-12R Ninja ('03), last tested 9/02 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 9.92,
+     "sim_et": 10.0401,
+     "delta": 0.1201,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Sport Rider 10/02, ZX-12R ('01) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.95,
+     "sim_et": 10.0721,
+     "delta": 0.1221,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 10/05, ZX-12R ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.17,
+     "sim_et": 10.0357,
+     "delta": -0.1343,
+     "conditions": "sport-rider-hpcc"
+    }
+   ]
   },
   {
    "make": "KTM",
@@ -2766,27 +2787,6 @@
    "quality": "aggregator",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja H2 SX (2018-2023)",
-   "year": 2018,
-   "disp_cc": 998.0,
-   "real_et": 10.04,
-   "sim_et": 10.1584,
-   "delta": 0.1184,
-   "abs_delta": 0.1184,
-   "real_trap": 231.7,
-   "sim_trap": 224.2,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World web 12/18 (Ninja H2 SX SE, Ten Best, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 9.9767,
    "n_tests": 1,
    "tests": null
   },
@@ -3395,6 +3395,27 @@
    ]
   },
   {
+   "make": "Aprilia",
+   "model": "RS 660 Extrema",
+   "year": 2024,
+   "disp_cc": 659.0,
+   "real_et": 11.24,
+   "sim_et": 11.0831,
+   "delta": -0.1569,
+   "abs_delta": 0.1569,
+   "real_trap": 200,
+   "sim_trap": 204.3,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "MotoStatz 2021 (Dragy, stock instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Yamaha",
    "model": "XSR900",
    "year": 2022,
@@ -3460,6 +3481,27 @@
      "conditions": "sport-rider-fontana-buttonwillow"
     }
    ]
+  },
+  {
+   "make": "Ducati",
+   "model": "Streetfighter V4 SP",
+   "year": 2022,
+   "disp_cc": 1103.0,
+   "real_et": 10.2,
+   "sim_et": 10.0387,
+   "delta": -0.1613,
+   "abs_delta": 0.1613,
+   "real_trap": 240,
+   "sim_trap": 238.9,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "MotoStatz (Dragy, Streetfighter V4 1103 platform, 149 mph trap)",
+   "weight": 0.5,
+   "quality": "platform_substitution",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
   },
   {
    "make": "Yamaha",
@@ -3749,27 +3791,6 @@
   },
   {
    "make": "Ducati",
-   "model": "Streetfighter V4 SP",
-   "year": 2022,
-   "disp_cc": 1103.0,
-   "real_et": 10.2,
-   "sim_et": 10.0271,
-   "delta": -0.1729,
-   "abs_delta": 0.1729,
-   "real_trap": 240,
-   "sim_trap": 239.8,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "MotoStatz (Dragy, Streetfighter V4 1103 platform, 149 mph trap)",
-   "weight": 0.5,
-   "quality": "platform_substitution",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Ducati",
    "model": "959 Panigale",
    "year": 2016,
    "disp_cc": 955,
@@ -3970,27 +3991,6 @@
    "tests": null
   },
   {
-   "make": "Aprilia",
-   "model": "Tuono 457 (2025-2026)",
-   "year": 2025,
-   "disp_cc": 457.3,
-   "real_et": 13.3,
-   "sim_et": 13.4805,
-   "delta": 0.1805,
-   "abs_delta": 0.1805,
-   "real_trap": 0.0,
-   "sim_trap": 160.8,
-   "cluster": "mid-twin-300-500",
-   "cluster_label": "Mid twins (300-500cc)",
-   "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "BMW",
    "model": "S 1000 RR",
    "year": 2015,
@@ -4161,27 +4161,6 @@
      "conditions": "sport-rider-hpcc"
     }
    ]
-  },
-  {
-   "make": "Aprilia",
-   "model": "RS 660 Extrema",
-   "year": 2024,
-   "disp_cc": 659.0,
-   "real_et": 11.24,
-   "sim_et": 11.0498,
-   "delta": -0.1902,
-   "abs_delta": 0.1902,
-   "real_trap": 200,
-   "sim_trap": 205.3,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz 2021 (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
   },
   {
    "make": "Yamaha",
@@ -4763,6 +4742,27 @@
    "tests": null
   },
   {
+   "make": "Aprilia",
+   "model": "Tuono 457 (2025-2026)",
+   "year": 2025,
+   "disp_cc": 457.3,
+   "real_et": 13.3,
+   "sim_et": 13.5295,
+   "delta": 0.2295,
+   "abs_delta": 0.2295,
+   "real_trap": 0.0,
+   "sim_trap": 160.0,
+   "cluster": "mid-twin-300-500",
+   "cluster_label": "Mid twins (300-500cc)",
+   "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Suzuki",
    "model": "GSX-R 600 (2011-2024)",
    "year": 2011,
@@ -5045,6 +5045,27 @@
    "quality": "magazine",
    "conditions": "row",
    "sim_et_generic": 11.1666,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Royal Enfield",
+   "model": "Super Meteor 650",
+   "year": 2023,
+   "disp_cc": 648.0,
+   "real_et": 15.0,
+   "sim_et": 14.738,
+   "delta": -0.262,
+   "abs_delta": 0.262,
+   "real_trap": 0.0,
+   "sim_trap": 145.2,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },
@@ -5606,27 +5627,6 @@
      "conditions": "sport-rider-fontana-buttonwillow"
     }
    ]
-  },
-  {
-   "make": "Royal Enfield",
-   "model": "Super Meteor 650",
-   "year": 2023,
-   "disp_cc": 648.0,
-   "real_et": 15.0,
-   "sim_et": 14.6917,
-   "delta": -0.3083,
-   "abs_delta": 0.3083,
-   "real_trap": 0.0,
-   "sim_trap": 145.8,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
   },
   {
    "make": "Royal Enfield",
@@ -7225,6 +7225,27 @@
    "source": "FastestLaps period road-test figure (no trap published)",
    "weight": 0.5,
    "quality": "aggregator",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CRF1100L Africa Twin Adventure Sports",
+   "year": 2020,
+   "disp_cc": 1084,
+   "real_et": 12.7,
+   "sim_et": 11.8581,
+   "delta": -0.8419,
+   "abs_delta": 0.8419,
+   "real_trap": 166,
+   "sim_trap": 179.7,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
+   "weight": 0.3,
+   "quality": "forum_or_timeslip",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
