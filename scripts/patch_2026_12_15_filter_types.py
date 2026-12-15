@@ -3,7 +3,9 @@
 
 Part of the December 2026 mod audit (reports/mod_audit_2026_12.md, section
 25). BMC's RACE filters are panel elements for the stock airbox, so the two
-BMC race rows join the drop-in filter class (x1.015). DNA's Stage 2 kit
+BMC race rows join the drop-in filter class (x1.015), as do Sprint's P08 for
+the Panigale V4 and MWR's KTM 390 filter, both sold as replacements for the
+original element. DNA's Stage 2 kit
 replaces the airbox intake cover and snorkel as well as the filter, so the
 DNA Stage 2 row leaves the drop-in class: it keeps x1.015 as a stand-in,
 marked unsourced like the other lid kits. The values live in

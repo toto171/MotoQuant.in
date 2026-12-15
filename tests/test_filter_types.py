@@ -5,12 +5,13 @@ December 2026 mod audit (reports/mod_audit_2026_12.md, section 25): air
 filter rows are typed as the product their maker sells, and the drop-in
 filter class follows the type.
 
-* BMC's two race rows are drop-in elements and carry the drop-in class gain;
+* BMC's two race rows, Sprint's P08 for the Panigale V4 and MWR's KTM 390
+  filter are drop-in elements and carry the drop-in class gain;
 * DNA's Stage 2 rows are airbox-lid kits outside the class: ``DNA-S2`` keeps
   the class factor as a stand-in, marked unsourced, and ``DNA-STAGE2-I4``
   keeps its labelled value;
 * the old type is kept, and the evidence was read twice and names the type;
-* only those four rows differ from the catalog before the change; the patch is
+* only those six rows differ from the catalog before the change; the patch is
   idempotent and fixes an unpatched copy; a fresh seed carries the same rows.
 """
 
@@ -103,7 +104,7 @@ def shipped(db_path):
         c.close()
 
 
-# The four rows as the catalog carried them before this change:
+# The six rows as the catalog carried them before this change:
 # (model_name, fitment_notes, specifications, param_deltas, param_multipliers)
 _BEFORE: dict[str, tuple] = {
     "BMC-RACE": (
@@ -147,11 +148,40 @@ _BEFORE: dict[str, tuple] = {
         None,
         {_HP: 1.032},
     ),
+    "SPRINT-P08-PANI": (
+        "P08 Ducati V4 Panigale",
+        "Sprint Filter P08 for Ducati Panigale V4; +3.0% power, drag-track compatible",
+        {
+            "type": "race_cone",
+            "material": "polyurethane",
+            "diameter_mm": 145,
+            "flow_improvement": 0.03,
+            "unsourced": [_HP],
+        },
+        None,
+        {_HP: 1.03},
+    ),
+    "MWR-PRO-KTM390": (
+        "KTM 390 / Husqvarna 401",
+        "MWR Pro cone for KTM 390 / Husqvarna 401; +2.0% peak power, "
+        "small-cc drag legal",
+        {
+            "type": "cone",
+            "material": "cotton_paper",
+            "diameter_mm": 120,
+            "flow_improvement": 0.02,
+            "unsourced": [_HP],
+        },
+        None,
+        {_HP: 1.02},
+    ),
 }
+
+_DROP_IN_ROWS = ("BMC-RACE", "BMC-RFD180-GSXR", "SPRINT-P08-PANI", "MWR-PRO-KTM390")
 
 
 def _unpatch(conn) -> None:
-    """Put the four rows back as they were before this change."""
+    """Put the six rows back as they were before this change."""
     for pn, (name, notes, specs, deltas, mults) in _BEFORE.items():
         conn.execute(
             "UPDATE parts SET model_name=?, fitment_notes=?, specifications=?, "
@@ -169,8 +199,8 @@ def _unpatch(conn) -> None:
 
 
 class TestShippedRows:
-    def test_bmc_race_filters_are_drop_in_elements(self, shipped):
-        for pn in ("BMC-RACE", "BMC-RFD180-GSXR"):
+    def test_drop_in_elements_carry_the_class_gain(self, shipped):
+        for pn in _DROP_IN_ROWS:
             row = shipped[pn]
             specs = _j(row["specifications"])
             assert specs["type"] == DROP_IN, pn
@@ -241,10 +271,10 @@ class TestPatchAndSeed:
             c.close()
             res = patch.apply(old)
             assert sorted(res["types_changed"]) == sorted(FILTER_TYPES)
-            # BMC's race filters take the class gain; the marks change on the
-            # two BMC rows (sourced now) and DNA-S2 (unsourced now)
-            assert res["drop_in_changed"] == 2
-            assert res["marks_changed"] == 3
+            # the four drop-in rows take the class gain; the marks change on
+            # those four (sourced now) and DNA-S2 (unsourced now)
+            assert res["drop_in_changed"] == 4
+            assert res["marks_changed"] == 5
             c = sqlite3.connect(old)
             fixed = _rows(c)
             c.close()

@@ -4382,7 +4382,7 @@
   ]
  },
  "filter_types": {
-  "_about": "Section 25. Whether an air filter row carries the drop-in filter class (x1.015, section 6) follows its specification type. Four rows were typed as products their makers do not sell. read_1: the auditor's WebFetch; read_2: a fresh reader given only the urls (sonnet). Both are WebFetch summaries of the page text.",
+  "_about": "Section 25. Whether an air filter row carries the drop-in filter class (x1.015, section 6) follows its specification type. Six rows were typed as products their makers do not sell. read_1: the auditor's WebFetch; read_2: a fresh reader given only the urls (sonnet). Dealer pages stand in where the maker's own page does not load. Both are WebFetch summaries of the page text.",
   "sources": {
    "bmc_fm529_04race": {
     "url": "https://www.bmcairfilters.com/products/engine-filter/bike/panel/fm529-04race",
@@ -4403,6 +4403,21 @@
     "url": "https://www.cyclegear.com/parts/dna-stage-2-air-filter-yamaha-mt-07-2025-2026",
     "read_1": "'eliminating the restrictive OEM intake snorkel and replacing both the stock filter and airbox intake cover'; airflow 137.0 CFM against the OEM filter's 94.7 CFM (+44.67 %); no power figure",
     "read_2": "'replacing both the stock filter and airbox intake cover'; 'Stage 2 intake system replaces OEM air filter and intake snorkel'; +44.67 % airflow (137.0 vs 94.7 CFM); 'Designed for race use only'; MT-07 / R7 2025-2026; no power figure"
+   },
+   "sprint_p08_ducatiomaha": {
+    "url": "https://www.ducatiomaha.com/products/sprint-air-filter-p08-ducati-v4",
+    "read_1": "title 'Sprint Air Filter P08 Ducati V4'; 'OEM replacement air filter for Ducati Panigale V4'; 'Direct OEM replacement'; fits Panigale V4 / S / Speciale (18-24), Streetfighter V4 / S (20-24), Superleggera V4 (2020), Multistrada V4 (21-25), Diavel V4 (23-24), XDiavel V4 (2025); 'an extra 2.5 HP halfway through the power curve' from a dyno test of a 4-cylinder 1,000 cc bike without remapping",
+    "read_2": "title 'Sprint Air Filter P08 Ducati V4'; 'OEM replacement air filter for Ducati Panigale V4' and 'Direct OEM replacement'; no cone, pod, airbox or kit wording; same fitment list; 'Dyno testing of a 4-cylinder 1,000cc bike without control unit remapping, revealed an extra 2.5 HP' (no bike named); airflow 5,050 l/m2/sec"
+   },
+   "mwr_mc050_15_motopoto": {
+    "url": "https://www.motopoto.com/collections/mwr-air-filters/products/mc-050-15",
+    "read_1": "title 'MC-050-15 | MWR | PERFORMANCE AIR FILTER KTM DUKE 125 / 200 / 250 / 390 2015-2021'; fitment table Duke 125/200/250/390 2012-2016, RC 125/200/250 2015-2019, RC 390 2015-2020; 'This filter is perfectly interchangeable with the original, does not require modifications for correct assembly.'; 'Filter model : Performance'; no power figure",
+    "read_2": "SKU MC-050-15; table Duke 125-390 2012-2016, RC 125-250 2015-2019, RC 390 2015-2020 (title says 2015-2021); 'This filter is perfectly interchangeable with the original, does not require modifications for correct assembly.'; no cone, pod or kit wording; no power figure"
+   },
+   "mwr_mc050_17_hhr": {
+    "url": "https://hhrperformance.com/i-31643622-mwr-performance-filter-for-ktm-125-200-250-390-duke-2017.html",
+    "read_1": "title 'MWR Performance Filter For KTM 125/200/250/390 Duke (2017+)'; SKU MC-050-17; 'This filter is a direct performance upgrade from your bikes standard filter.'; 'more than 50% more airflow'; fitment table not in the page text; no power figure",
+    "read_2": "title 'MWR Performance Filter For KTM 125/200/250/390 Duke (2017+)'; SKU MC-050-17; 'This filter is a direct performance upgrade from your bikes standard filter.'; no cone, pod, airbox or intake kit wording; no Husqvarna 401 or RC 390 mention; no power figure"
    }
   },
   "rows": {
@@ -4437,12 +4452,27 @@
     "before": "x1.032, unsourced",
     "after": "x1.032, unsourced (unchanged)",
     "note": "renamed from 'Stage 2 Sport Cone Filter'"
+   },
+   "SPRINT-P08-PANI": {
+    "type_was": "race_cone",
+    "type": "drop_in",
+    "source": "sprint_p08_ducatiomaha",
+    "before": "x1.03, unsourced",
+    "after": "x1.015 (drop-in class)",
+    "note": "the dealer's '2.5 HP' is a bench test on an unnamed 1,000 cc four 'halfway through the power curve': not a peak and not this bike, so not used"
+   },
+   "MWR-PRO-KTM390": {
+    "type_was": "cone",
+    "type": "drop_in",
+    "source": "mwr_mc050_15_motopoto",
+    "before": "x1.02, unsourced",
+    "after": "x1.015 (drop-in class)",
+    "note": "the row's own retailer page; MWR's 2017+ Duke filter (MC-050-17, HHR) is sold as 'a direct performance upgrade from your bikes standard filter' (mwr_mc050_17_hhr). Both MWR KTM filters are replacement elements"
    }
   },
   "leads": [
-   "Sprint Filter P08 for the Panigale V4 (SPRINT-P08-PANI, typed race_cone, x1.03): code SF-PM160S; dealer pages do not say whether it is a panel; motostorm prints a bench test on a 1000 cc four without remapping, '2.5 HP more in the middle of the power curve' (not a peak).",
-   "MWR filter for the KTM 390 (MWR-PRO-KTM390, typed cone, x1.02): HHR's page calls MWR's Performance Filter 'a direct performance upgrade from your bikes standard filter' (likely a panel; not stated).",
-   "K&N RC-2910 'Power Kit' for the R1 (KN-RC2910-R1, typed race_kit, x1.025): K&N's RC part numbers are its universal clamp-on range (a pod; not read here); stays labelled."
+   "MWR-PRO-KTM390 fitment: its 375-410 cc range leaves out every 373 cc KTM 390 (Duke 2013-2023, RC 390, 390 Adventure) and both Husqvarna 401s, and fits only the 399 cc 2024 390 Duke. MWR's lists (one read each): MC-050-15 fits Duke 390 2012-2016 and RC 390 2015-2020 (motopoto); the Full Race MC-050-17-R (moto-parts.ch) lists Duke 390 2017-2024 and RC 390 2017-2024 by KTM model code, so MWR's 2017+ element may also fit the 2024 Duke; no MWR page found names a Husqvarna 401 or the 390 Adventure. A named-fitment fix needs a second read of these lists.",
+   "K&N RC-2910 'Power Kit' for the R1 (KN-RC2910-R1, typed race_kit, x1.025): no page found names RC-2910; K&N's RC part numbers (RC-1910, RC-2900) are universal clamp-on filters and its R1 elements are YA- numbers. Stays labelled."
   ]
  }
 }

@@ -7,9 +7,9 @@ Whether an air filter row carries the measured drop-in filter gain
 element that sits in the stock airbox is ``drop_in``; pods, cones,
 airbox-lid kits and full intakes are a different change and keep their
 labelled values. The December 2026 mod audit
-(``reports/mod_audit_2026_12.md``, section 25) found four rows typed as
-something their makers do not sell. Each maker page was read twice
-(``scripts/mod_evidence_2026_12.json``, "filter_types").
+(``reports/mod_audit_2026_12.md``, section 25) found six rows typed as
+something their makers do not sell. Each maker or dealer page was read
+twice (``scripts/mod_evidence_2026_12.json``, "filter_types").
 
 * **BMC race filters** (``BMC-RACE``, and ``BMC-RFD180-GSXR``, which is
   BMC's FM529/04RACE for the 2008-2020 Hayabusa; section 22). BMC files its
@@ -18,6 +18,12 @@ something their makers do not sell. Each maker page was read twice
   as a race kit and a 180 mm cone; they are drop-in elements, and carry the
   drop-in class gain. K&N's Race-Spec element on the GSX-R600 is one of that
   class's tests.
+* **Sprint Filter P08 for the Panigale V4** (``SPRINT-P08-PANI``), typed as a
+  race cone: the dealer page sells it as a "Direct OEM replacement" air
+  filter. **MWR's KTM 390 filter** (``MWR-PRO-KTM390``), typed as a cone: the
+  row's own retailer page (MWR MC-050-15) says it "is perfectly
+  interchangeable with the original, does not require modifications". Both
+  are drop-in elements and carry the drop-in class gain.
 * **DNA Stage 2** (``DNA-S2``, ``DNA-STAGE2-I4``). DNA's Stage 2 kit is
   "designed to replace the stock air filter and the stock plastic air box
   intake cover" and "eliminates the O.E.M. intake snorkel": an airbox-lid
@@ -49,6 +55,8 @@ FILTER_TYPES: dict[str, tuple[str, str]] = {
     "BMC-RFD180-GSXR": ("race_cone", DROP_IN),
     "DNA-S2": (DROP_IN, AIRBOX_KIT),
     "DNA-STAGE2-I4": ("cone", AIRBOX_KIT),
+    "SPRINT-P08-PANI": ("race_cone", DROP_IN),
+    "MWR-PRO-KTM390": ("cone", DROP_IN),
 }
 
 # part_number -> (model_name, fitment_notes or None, specification keys that
@@ -65,6 +73,18 @@ FILTER_IDENTITY: dict[str, tuple[str, str | None, tuple[str, ...]]] = {
         "DNA Stage 2 kit: filter plus airbox intake cover, snorkel removed; "
         "+3.2% peak power, unsourced",
         ("diameter_mm",),
+    ),
+    "SPRINT-P08-PANI": (
+        "P08 Ducati V4 Panigale",
+        "Sprint Filter P08 for the Panigale V4: a direct OEM replacement "
+        "element for the stock airbox",
+        ("diameter_mm", "flow_improvement"),
+    ),
+    "MWR-PRO-KTM390": (
+        "KTM 390 / Husqvarna 401",
+        "MWR performance filter for the KTM 390 (MWR MC-050-15): "
+        "interchangeable with the original element, no modifications",
+        ("diameter_mm", "flow_improvement"),
     ),
 }
 
@@ -89,7 +109,7 @@ def _dumps(v):
 
 
 def apply_filter_types(conn, *, min_id: int = 0, dry_run: bool = False) -> dict:
-    """Type the four rows as the products they are.
+    """Type the six rows as the products they are.
 
     Run before ``apply_drop_in_filter_gain``, which then gives the class gain
     to the rows that are drop-in elements. A row that is not a drop-in

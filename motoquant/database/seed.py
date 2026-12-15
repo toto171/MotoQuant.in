@@ -9267,7 +9267,8 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # scripts/patch_2026_12_15_map_devices.py for existing rows).
     apply_map_device_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Air filter rows typed as the product their maker sells: BMC's RACE
-    # filters are drop-in panels, DNA's Stage 2 is an airbox-lid kit
+    # filters, Sprint's Panigale V4 P08 and MWR's KTM 390 filter are drop-in
+    # elements, DNA's Stage 2 is an airbox-lid kit
     # (seed_catalogs/filter_types.py; scripts/patch_2026_12_15_filter_types.py
     # for existing rows). Runs before the drop-in gain, which follows the type.
     apply_filter_types(db._conn, min_id=db.parts.protect_ids_upto or 0)

@@ -36,9 +36,9 @@ lists and checks the generic 1000 cc full systems on the supercharged H2s
 and the Ninja 1000s. Section 23 holds the two-stroke expansion chambers
 inside the largest chamber gain anyone has measured. Section 24 looks for
 dyno tests of the Harley-Davidson and Indian cruiser exhausts and changes no
-value. Section 25 types four air filter rows as what their makers sell, which
-moves BMC's race filters into the drop-in filter class and DNA's Stage 2 kit
-out of it.
+value. Section 25 types six air filter rows as what their makers sell, which
+moves BMC's race filters, Sprint's P08 for the Panigale V4 and MWR's KTM 390
+filter into the drop-in filter class and DNA's Stage 2 kit out of it.
 No published test was found for shift, launch, clutch, chain or traction
 parts.
 
@@ -1772,10 +1772,10 @@ used). Data: `scripts/mod_evidence_2026_12.json` ("cruiser_v_twin_exhausts").
 Whether an air filter row carries the drop-in filter class of section 6
 (x1.015) follows its specification type: an element that sits in the stock
 airbox is a drop-in; pods, cones, airbox-lid kits and full intakes are a
-different change and keep labelled values. Four rows were typed as products
-their makers do not sell. Each maker page was read twice, the second time by
-a reader with only the url (`scripts/mod_evidence_2026_12.json`,
-"filter_types").
+different change and keep labelled values. Six rows were typed as products
+their makers do not sell. Each maker or dealer page was read twice, the
+second time by a reader with only the url
+(`scripts/mod_evidence_2026_12.json`, "filter_types").
 
 | Row | Typed as | What the maker sells | Before | Now |
 |---|---|---|---|---|
@@ -1783,6 +1783,8 @@ a reader with only the url (`scripts/mod_evidence_2026_12.json`,
 | BMC race filter, Hayabusa 2008-2012 (was "Race Hi-Flow RFD-180") | 180 mm cone | BMC FM529/04RACE (section 22), a panel filter for the original airbox | x1.028, unsourced | x1.015, drop-in class |
 | DNA Stage 2 Filter (400 cc and up, 356 bikes) | drop-in | a kit "designed to replace the stock air filter and the stock plastic air box intake cover" that "eliminates the O.E.M. intake snorkel" | x1.015 as a measured class | x1.015 kept as a stand-in, unsourced |
 | DNA Stage 2 Sport Cone Filter I4 600+ | foam cone | the same Stage 2 kit | x1.032, unsourced | unchanged; renamed Stage 2 Intake Kit |
+| Sprint Filter P08, Panigale V4 | race cone | a "Direct OEM replacement" air filter (dealer page) | x1.03, unsourced | x1.015, drop-in class |
+| MWR filter, KTM 390 / Husqvarna 401 | cone | MWR MC-050-15, the row's own retailer page: "perfectly interchangeable with the original, does not require modifications" | x1.02, unsourced | x1.015, drop-in class |
 
 The drop-in class already covers race-grade elements: K&N's Race-Spec
 element on the GSX-R600 (x1.029) is one of its tests. A lid kit is not a
@@ -1799,19 +1801,25 @@ goes from 0.034 s to 0.031 s; 66 of the largest bikes gain a little more
 (at most +0.007 s, on the H2s and the Hayabusa). On the 2008-2012 Hayabusa
 the BMC race filter now takes 0.025 s, not 0.047 s. The 1098S kit build of
 section 15 uses the BMC race filter as its kit filter: 152.5 hp at the
-wheel against the measured 149.97 (152.3 before). No stock time moves.
+wheel against the measured 149.97 (152.3 before). Sprint's P08 now takes
+0.019 s on the Panigale V4, not 0.036 s; the MWR filter takes 0.058 s on
+the one bike it fits, not 0.076 s. The Sprint dealer's "2.5 HP" is a bench
+figure for an unnamed 1000 cc four "halfway through the power curve", not a
+peak, so it is not used. No stock time moves.
 
-**Leads.** Three more rows look mistyped, but no page says what they are:
-Sprint Filter's P08 for the Panigale V4 (typed a cone; a dealer prints
-"2.5 HP more in the middle of the power curve" on a 1000 cc four, not a
-peak), MWR's KTM 390 filter (typed a cone; "a direct performance upgrade
-from your bike's standard filter") and K&N's RC-2910 for the R1 (typed a race
-kit; K&N's RC numbers are its universal clamp-on range).
+**Leads.** The MWR row's 375-410 cc range leaves out every 373 cc KTM 390
+(Duke 2013-2023, RC 390, 390 Adventure) and both Husqvarna 401s, and fits
+only the 399 cc 2024 390 Duke. MWR lists its KTM 390 elements for the Duke
+from 2012 and the RC 390 from 2015 (one read so far), and names no
+Husqvarna 401: a fitment fix for a later change. K&N's
+RC-2910 for the R1 (typed a race kit) stays labelled: no page names it, and
+K&N's RC numbers are its universal clamp-on range while its R1 elements are
+YA- numbers.
 
-Guard: `tests/test_filter_types.py` (the four rows and their types, the class
+Guard: `tests/test_filter_types.py` (the six rows and their types, the class
 following the type, the evidence read twice, the patch idempotent and fixing
 an unpatched copy, a fresh seed carrying the same rows). Re-pinned:
-`tests/test_value_sources.py` (322 rows marked, 70 for power) and
-`tests/test_drop_in_filters.py` (20 drop-in elements). Data:
+`tests/test_value_sources.py` (320 rows marked, 68 for power) and
+`tests/test_drop_in_filters.py` (22 drop-in elements). Data:
 `motoquant/database/seed_catalogs/filter_types.py` and
 `scripts/patch_2026_12_15_filter_types.py` (last in the reseed chain).

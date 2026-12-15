@@ -14,7 +14,9 @@ wheel-dyno power change re-pins them again.
 - BMC's RACE filters are panel elements for the stock airbox, so the BMC race
   filter row (152 sport bikes) and the Hayabusa row (BMC FM529/04RACE) join
   the measured drop-in filter class (x1.015). The race filter's largest gain
-  drops from 0.39 s to 0.09 s (Apache RR 310).
+  drops from 0.39 s to 0.09 s (Apache RR 310). Sprint's P08 for the
+  Panigale V4 (a "Direct OEM replacement") and MWR's KTM 390 filter
+  ("interchangeable with the original") were typed as cones and join too.
 - DNA's Stage 2 replaces the airbox intake cover and snorkel as well as the
   filter: a lid kit, not a drop-in. The DNA Stage 2 row leaves the class and
   keeps x1.015 as a stand-in, now marked unsourced; the "Sport Cone" row is
