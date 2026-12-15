@@ -1151,12 +1151,12 @@
       "trap_ms": 60.40472
     },
     "CBR150R (Indonesia) (2021-2026)|2021": {
-      "eighth_s": 11.28581,
-      "et_s": 18.036243,
+      "eighth_s": 11.351459,
+      "et_s": 18.128333,
       "finished": true,
-      "sixty_ft_s": 2.408581,
-      "trap_kmh": 115.5519,
-      "trap_ms": 32.097755
+      "sixty_ft_s": 2.421123,
+      "trap_kmh": 115.3962,
+      "trap_ms": 32.054513
     },
     "CBR250RR (Indonesia) (2017-2019)|2017": {
       "eighth_s": 9.39179,
@@ -3519,12 +3519,12 @@
       "trap_ms": 38.990332
     },
     "Sonic 150R (Indonesia) (2015-2022)|2015": {
-      "eighth_s": 11.261803,
-      "et_s": 18.065303,
+      "eighth_s": 11.3618,
+      "et_s": 18.215191,
       "finished": true,
-      "sixty_ft_s": 2.393923,
-      "trap_kmh": 114.4641,
-      "trap_ms": 31.795583
+      "sixty_ft_s": 2.412138,
+      "trap_kmh": 113.4869,
+      "trap_ms": 31.524132
     },
     "Speed 400 (2023-2024)|2023": {
       "eighth_s": 9.167856,
@@ -3719,12 +3719,12 @@
       "trap_ms": 65.872905
     },
     "Supra GTR 150 (Indonesia) (2018-2024)|2018": {
-      "eighth_s": 11.360327,
-      "et_s": 18.265454,
+      "eighth_s": 11.444548,
+      "et_s": 18.391168,
       "finished": true,
-      "sixty_ft_s": 2.395746,
-      "trap_kmh": 112.6306,
-      "trap_ms": 31.286277
+      "sixty_ft_s": 2.413282,
+      "trap_kmh": 111.7307,
+      "trap_ms": 31.036293
     },
     "Svartpilen 125 (2024-2026)|2024": {
       "eighth_s": 12.219774,
@@ -4383,12 +4383,12 @@
       "trap_ms": 32.366437
     },
     "YZF-R15 V2 (2011-2017)|2011": {
-      "eighth_s": 11.197085,
-      "et_s": 17.94348,
+      "eighth_s": 11.26306,
+      "et_s": 18.024539,
       "finished": true,
-      "sixty_ft_s": 2.371097,
-      "trap_kmh": 115.7842,
-      "trap_ms": 32.162291
+      "sixty_ft_s": 2.386445,
+      "trap_kmh": 115.7041,
+      "trap_ms": 32.140024
     },
     "YZF-R15 V3 (2018-2021)|2018": {
       "eighth_s": 11.362199,

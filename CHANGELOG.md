@@ -10,6 +10,25 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Fixed — measured rev limiters for four 150 cc singles (2026-12-15)
+- The importer derived a small single's redline as 1.30 x its rated
+  peak-power rpm. Otomotif's Dynojet tests print where the limiter cuts:
+  Sonic 150R and Supra GTR 150 at 10,300 rpm (11,700 derived), the 2021
+  CBR150R at about 10,600 (11,700). Autocar India's review prints 10,000 for
+  the YZF-R15 V2 (11,050). They are in `sourced_rev_limits.py`, read three
+  times each. The CB150R's and the Indonesian R15 V3's printed limiters are
+  held: they were read on another generation or market. The rpm check in
+  `tests/test_sourced_rev_limits.py` now reads a dot as a thousands separator.
+- The CBR150R's top speed goes from +5.9 to -0.8 km/h against its factory
+  135 km/h. On the same 286 tests the headline goes from 0.2289 s to
+  0.2277 s and commuters from 0.281 s to 0.243 s; the MotoStatz Dragy tests
+  of the R15 V3/V4 and Duke 200 do not move. Surrogate v2.50.
+- The commuter diagnosis (`reports/commuter_bias_2026_12.md`) found the launch
+  right and the remaining quick bias (-0.22 s) above 60 km/h. The same
+  bias shows on the Racelogic road tests of bigger bikes, and the strip and
+  Dragy tests do not have it. The class is left untuned: no drag or power
+  change holds on the held-out tests.
+
 ### Removed — five parts rows that name a product no maker sells (2026-12-15)
 - Two searches each found no Akrapovič exhaust for the Royal Enfield 650
   twins or the Yamaha Aerox 155. They also found no K&N "Power Kit RC-2910"

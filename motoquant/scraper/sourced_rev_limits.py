@@ -161,6 +161,50 @@ SOURCED_REV_LIMITS: list[dict] = [
         "quote": "It's a semi-dry sump design with a 9,000-rpm redline.",
         "evidence": "magazine",
     },
+    # Indonesian and Indian 150 cc singles (commuter diagnosis, Dec 2026,
+    # reports/commuter_bias_2026_12.md). The class factor 1.30 gave these
+    # engines 11,050-11,700 rpm; the limiters measured on a chassis dyno sit
+    # 1.14-1.18 x the rated peak-power rpm. Otomotif prints "." as the
+    # thousands separator.
+    {
+        "bikes": [("Honda", "Sonic 150R (Indonesia)", 2015)],
+        "rpm": 10300,
+        "kind": "rev_limiter",
+        "source": "Otomotif, 30 June 2016, dyno comparison of the Sonic 150R, CB150R, CBR150R and Supra GTR 150 (Dynojet 250i, Sportisi Motorsport, RON 92)",
+        "url": "https://otomotifnet.gridoto.com/read/231127235/komparasi-dyno-sonic-150r-cb150r-cbr150r-dan-supra-gtr-150-beda-karakter",
+        "quote": "Limiter berada di 10.300 rpm.",
+        "evidence": "magazine",
+        "note": "Same run: 14.18 dk at the wheel at 8,600 rpm.",
+    },
+    {
+        "bikes": [("Honda", "Supra GTR 150 (Indonesia)", 2018)],
+        "rpm": 10300,
+        "kind": "rev_limiter",
+        "source": "Otomotif, 30 June 2016, dyno comparison of the Sonic 150R, CB150R, CBR150R and Supra GTR 150 (Dynojet 250i, Sportisi Motorsport, RON 92)",
+        "url": "https://otomotifnet.gridoto.com/read/231127235/komparasi-dyno-sonic-150r-cb150r-cbr150r-dan-supra-gtr-150-beda-karakter",
+        "quote": "Limiter sama dengan Sonic di 10.300 rpm.",
+        "evidence": "magazine",
+        "note": "Read on the 2016 launch bike (FS150FG), the machine the catalog's 2018 entry is built from (gearing from the same year's parts catalogue). Same run: 14.41 dk at 8,600 rpm, the wheel power already held as the Otomotif test row's condition.",
+    },
+    {
+        "bikes": [("Honda", "CBR150R (Indonesia)", 2021)],
+        "rpm": 10600,
+        "kind": "rev_limiter",
+        "source": "Otomotif, 31 January 2021, All New Honda CBR150R on the Dynojet 250i at Sportisi Motorsport",
+        "url": "https://otomotifnet.gridoto.com/read/232535641/all-new-honda-cbr150r-dites-dyno-ternyata-tenaga-on-wheel-segini",
+        "quote": "Satu lagi yang terungkap adalah limiter, yang berada di kisaran 10.600 rpm.",
+        "evidence": "magazine",
+        "note": "Printed as 'about' (kisaran) 10,600. Same run: 15.10 dk at 9,040 rpm. The previous generation read 10,800 on the same dyno in 2016.",
+    },
+    {
+        "bikes": [("Yamaha", "YZF-R15 V2", 2011)],
+        "rpm": 10000,
+        "kind": "rev_limiter",
+        "source": "Autocar India (Rishad Cooper), Yamaha R15 version 2.0 review, carried by Motorcycle.com on 1 April 2012",
+        "url": "https://www.motorcycle.com/manufacturer/yamaha/2012-yamaha-yzfr15-review-91164.htm",
+        "quote": "The bike revs cleanly to its 10,000-rpm limiter.",
+        "evidence": "magazine",
+    },
 ]
 
 # Found and not used.
@@ -174,6 +218,16 @@ HELD: list[dict] = [
         "bike": ("Yamaha", "VMAX 1200 (1985-2007)", 1985),
         "found": "2002 US owner's manual, red zone 8,500 r/min (manualowl, 2002-VMAX page 24)",
         "why": "Below the catalog's rated peak-power rpm (9,000): the manual and the catalog rating disagree, so neither is changed.",
+    },
+    {
+        "bike": ("Honda", "CB150R StreetFire (Indonesia)", 2017),
+        "found": "Otomotif 30 June 2016 dyno comparison (231127235): 'Limiter sama mentok di 10.800 rpm' on the 2015-generation All New CB150R",
+        "why": "The catalog entry runs 2017-2024 and is scored on Otomotif's 2021 test of the facelifted bike, whose limiter is not printed.",
+    },
+    {
+        "bike": ("Yamaha", "YZF-R15 V3", 2018),
+        "found": "Otomotif 14 March 2017 dyno comparison (231139701): 'Limiter ada di 11.200 rpm' on the Indonesian All New R15",
+        "why": "Read on the Indonesian-market bike; the catalog entry is the Indian 2018 V3. Not applied to a sibling market without its own source.",
     },
 ]
 
