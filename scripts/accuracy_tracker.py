@@ -199,6 +199,41 @@ def _wstats(items):
     }
 
 
+def source_breakdown(scored):
+    """The headline's tests by publisher family (``sweep_lib.source_family``):
+    per family, its tests' weighted |error| and bias (``n_tests``,
+    ``w_sum``, ``w_mean_abs``, ``w_bias``, each test at its own source
+    weight), and ``without``: the headline with that family's tests taken
+    out (a bike keeps its other tests, averaged the way ``scored_deltas``
+    averages them; a bike with no other test drops out). Reported, not
+    gated: it shows how much of a change in the headline is one source's."""
+    from scripts.sweep_lib import source_family
+
+    def tests(s):
+        return s.get("tests") or [s]
+
+    fams: dict = {}
+    for s in scored:
+        for t in tests(s):
+            fams.setdefault(source_family(t.get("src")), []).append(
+                (t["delta_s"], t["weight"])
+            )
+    out = {}
+    for fam in sorted(fams):
+        st = _wstats(fams[fam])
+        rest = []
+        for s in scored:
+            keep = [t for t in tests(s) if source_family(t.get("src")) != fam]
+            if not keep:
+                continue
+            W = sum(t["weight"] for t in keep) or 1e-9
+            rest.append(
+                (sum(t["delta_s"] * t["weight"] for t in keep) / W, keep[0]["weight"])
+            )
+        out[fam] = {"n_tests": st.pop("n"), **st, "without": _wstats(rest)}
+    return out
+
+
 def summarize(scored, n_swept, n_failed, references, engine, scored_generic=None):
     """Turn ``phys_weighted_sweep.scored_deltas`` rows into the tracked
     summary (pure function; the unit tests drive it with synthetic rows).
@@ -250,6 +285,8 @@ def summarize(scored, n_swept, n_failed, references, engine, scored_generic=None
         "overall": overall,
         "clusters": clusters,
         # the target each class is aimed at (reported, not gated)
+        # the headline's tests by publisher (reported, not gated)
+        "by_source": source_breakdown(scored),
         "noise_floor": {
             "pass_noise_sd_s": None if sd is None else round(sd, 4),
             "n_pairs": n_pairs,
@@ -417,6 +454,28 @@ def table_md(base, cur):
     return "\n".join(lines)
 
 
+def source_table_md(cur):
+    """Markdown table: the headline's tests by publisher family, and the
+    headline without each family (``by_source``)."""
+    src = cur.get("by_source")
+    if not src:
+        return ""
+    o = cur["overall"]
+    lines = [
+        "| Source | Tests | Error (s) | Bias (s) | Headline without it (s) "
+        "| Runs without it |",
+        "|---|---|---|---|---|---|",
+    ]
+    for fam, v in sorted(src.items(), key=lambda kv: -kv[1]["n_tests"]):
+        wo, bias = v["without"], v["w_bias"]
+        lines.append(
+            f"| {fam} | {v['n_tests']} | {_fmt(v['w_mean_abs'])} | "
+            f"{'—' if bias is None else f'{bias:+.4f}'} | "
+            f"{_fmt(wo['w_mean_abs'])} | {wo['n']} of {o['n']} |"
+        )
+    return "\n".join(lines)
+
+
 def _git_head():
     try:
         sha = subprocess.run(
@@ -456,6 +515,16 @@ def history_entry(summary, note, allowed=None, measured_on=None):
                 if k in v
             }
             for cl, v in summary["clusters"].items()
+        },
+        "by_source": {
+            fam: {
+                "n_tests": v["n_tests"],
+                "w_mean_abs": v["w_mean_abs"],
+                "w_bias": v["w_bias"],
+                "without_n": v["without"]["n"],
+                "without_w_mean_abs": v["without"]["w_mean_abs"],
+            }
+            for fam, v in (summary.get("by_source") or {}).items()
         },
     }
 
@@ -515,6 +584,9 @@ def cmd_check(args):
         advice = ""
     detail = [f"- REGRESSION: {r}" for r in regressions]
     detail += [f"- changed: {c}" for c in changes]
+    sources = source_table_md(cur)
+    if sources:
+        table += "\n\nBy source (reported, not gated):\n\n" + sources
     text = "\n".join([head, "", table, "", verdict, *detail, "", advice]).rstrip()
     print(text)
     if args.summary_md:
@@ -529,6 +601,8 @@ def cmd_update(args):
     if base is not None:
         regressions, changes = compare(base, cur)
         print(table_md(base, cur))
+        if cur.get("by_source"):
+            print("\nBy source (reported, not gated):\n\n" + source_table_md(cur))
         if not changes and not regressions and cur == base:
             print("Accuracy unchanged; nothing to record.")
             return 0

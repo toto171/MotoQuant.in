@@ -1,4 +1,138 @@
 {
+ "by_source": {
+  "Cycle World": {
+   "n_tests": 42,
+   "w_bias": 0.0102,
+   "w_mean_abs": 0.2118,
+   "w_sum": 31.5,
+   "without": {
+    "n": 237,
+    "w_bias": -0.0295,
+    "w_mean_abs": 0.2329,
+    "w_sum": 197.1
+   }
+  },
+  "Indonesian press": {
+   "n_tests": 17,
+   "w_bias": -0.1762,
+   "w_mean_abs": 0.3549,
+   "w_sum": 17.0,
+   "without": {
+    "n": 252,
+    "w_bias": -0.0163,
+    "w_mean_abs": 0.2184,
+    "w_sum": 201.9
+   }
+  },
+  "MCN": {
+   "n_tests": 4,
+   "w_bias": 0.2789,
+   "w_mean_abs": 0.2789,
+   "w_sum": 4.0,
+   "without": {
+    "n": 264,
+    "w_bias": -0.0343,
+    "w_mean_abs": 0.2279,
+    "w_sum": 213.9
+   }
+  },
+  "MotoStatz and other Dragy runs": {
+   "n_tests": 47,
+   "w_bias": 0.0311,
+   "w_mean_abs": 0.164,
+   "w_sum": 45.0,
+   "without": {
+    "n": 227,
+    "w_bias": -0.0438,
+    "w_mean_abs": 0.2445,
+    "w_sum": 178.9
+   }
+  },
+  "Motorcycle Consumer News": {
+   "n_tests": 8,
+   "w_bias": 0.107,
+   "w_mean_abs": 0.1302,
+   "w_sum": 7.4,
+   "without": {
+    "n": 262,
+    "w_bias": -0.0299,
+    "w_mean_abs": 0.2347,
+    "w_sum": 212.5
+   }
+  },
+  "Motorcyclist": {
+   "n_tests": 17,
+   "w_bias": 0.0199,
+   "w_mean_abs": 0.2381,
+   "w_sum": 16.7,
+   "without": {
+    "n": 267,
+    "w_bias": -0.0284,
+    "w_mean_abs": 0.2286,
+    "w_sum": 216.9
+   }
+  },
+  "Sport Rider": {
+   "n_tests": 123,
+   "w_bias": 0.0715,
+   "w_mean_abs": 0.1839,
+   "w_sum": 123.0,
+   "without": {
+    "n": 216,
+    "w_bias": -0.0537,
+    "w_mean_abs": 0.2509,
+    "w_sum": 165.9
+   }
+  },
+  "estimates and aggregators": {
+   "n_tests": 47,
+   "w_bias": -0.0994,
+   "w_mean_abs": 0.3081,
+   "w_sum": 15.3,
+   "without": {
+    "n": 220,
+    "w_bias": -0.024,
+    "w_mean_abs": 0.2233,
+    "w_sum": 201.6
+   }
+  },
+  "inSella": {
+   "n_tests": 37,
+   "w_bias": -0.1616,
+   "w_mean_abs": 0.35,
+   "w_sum": 37.0,
+   "without": {
+    "n": 236,
+    "w_bias": 0.0007,
+    "w_mean_abs": 0.2093,
+    "w_sum": 185.9
+   }
+  },
+  "other": {
+   "n_tests": 7,
+   "w_bias": -0.1157,
+   "w_mean_abs": 0.3037,
+   "w_sum": 5.2,
+   "without": {
+    "n": 260,
+    "w_bias": -0.0272,
+    "w_mean_abs": 0.2274,
+    "w_sum": 211.7
+   }
+  },
+  "owner timeslips": {
+   "n_tests": 5,
+   "w_bias": -0.2277,
+   "w_mean_abs": 0.2726,
+   "w_sum": 1.5,
+   "without": {
+    "n": 262,
+    "w_bias": -0.0279,
+    "w_mean_abs": 0.229,
+    "w_sum": 215.4
+   }
+  }
+ },
  "clusters": {
   "adventure": {
    "floor_s": 0.1366,

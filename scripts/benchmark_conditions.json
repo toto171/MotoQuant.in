@@ -2986,5 +2986,44 @@
    }
   }
  ],
- "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes)."
+ "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes).",
+ "sources_without_stated_conditions": {
+  "about": "Sources whose rows are scored but whose pages, searched for the conditions of their tests, state none beyond the instrument. Their rows keep the generic day (no row of 'rows' is theirs), and scripts/accuracy_tracker.py reports the headline by source ('by_source': each source's tests and the headline without them), so a shift that one source's unstated basis causes shows on its own line instead of being tuned into the model.",
+  "insella": {
+   "title": "inSella (insella.it, Italy): instrumented road tests, 0-400 m and 0-1000 m from a standstill",
+   "states": "Only the instruments, in three notes under every 'Rilevamenti' table: the data logger (a Corrsys-Datron DAS-1 on tests to 2023, a Leane-Suchy GPS system from 2024), the Dynojet 150 dyno that gives the wheel power, and the Longacre 7263 scale. Times run from a standstill with no start beam, so rows are scored from first motion (sweep_lib basis 'onboard_logger') over 400 m (sweep_lib.distance_for_source).",
+   "not_stated": [
+    "venue, surface or altitude",
+    "weather (temperature, pressure, wind)",
+    "the rider, the rider's weight or kit, riding posture",
+    "fuel load",
+    "how many runs, in which directions, and how they are combined",
+    "the speed or acceleration threshold that starts the clock",
+    "any correction to standard conditions"
+   ],
+   "searched": "The 77 inSella test pages read for rows in December 2026 (both reads of each), the site's test listings by brand, and two web searches for an inSella test-method page. No page has a 'how we test' section, a method link, or a caption or table note beyond the three instrument lines; the publisher line is 'Unibeta Srl'.",
+   "evidence": [
+    {
+     "source": "inSella, Royal Enfield Himalayan 450 2024 test (notes under the Rilevamenti table)",
+     "url": "https://www.insella.it/prova/royal-enfield-himalayan-450-2024",
+     "quotes": [
+      "Acquisizione dati con sistema satellitare Leane – Suchy Data System.",
+      "Banco prova Dynojet's 150 Dynamometer.",
+      "Bilancia Computer Scales Longacre 7263."
+     ],
+     "reads": 2
+    },
+    {
+     "source": "inSella, Kawasaki Ninja 400 2018 test (Rilevamenti page)",
+     "url": "https://www.insella.it/prova/kawasaki-ninja-400-2018/rilevamenti",
+     "quotes": [
+      "Acquisizione dati con CORRYS-DATRON DAS1A."
+     ],
+     "reads": 2
+    }
+   ],
+   "lead": "Two signatures point to a basis of its own, neither of which the pages explain: over 400-1000 m inSella's bikes need about 1.38 times the drag area that the same bikes' quarter-mile traps elsewhere imply (reports/top_end_leads_2026_12.md, section 8, from PR 230), and the sim runs its 0-400 m times quick on average (accuracy_tracker 'by_source'). An upright or heavier rider would produce both; so would other causes. Nothing is set until a page states it.",
+   "see": "reports/insella_method_2026_12.md"
+  }
+ }
 }

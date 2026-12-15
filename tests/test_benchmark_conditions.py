@@ -98,6 +98,29 @@ def test_every_statement_rests_on_a_passage_read_twice(where, block):
             assert item.get("role"), f"{where}: a single read with no stated role"
 
 
+def test_a_source_that_states_nothing_has_no_conditions_rows():
+    # inSella's pages state only their instruments (coordinator request
+    # 2026-12-15: record that, keep the rows, report the source apart).
+    unstated = DATA["sources_without_stated_conditions"]
+    for name, entry in unstated.items():
+        if name == "about":
+            continue
+        assert entry["not_stated"] and entry["searched"], name
+        assert any(item["reads"] >= 2 for item in entry["evidence"]), name
+        for item in entry["evidence"]:
+            assert item["url"].startswith("https://"), name
+            assert item["quotes"] and all(q.strip() for q in item["quotes"]), name
+    assert "insella" in unstated
+    labels = {bc.row_key(b[0], b[1], b[2]): b[5] for b in BENCHMARKS} | {
+        bc.row_key(t[0], t[1], t[2], t[6]): t[5] for t in SECOND_TESTS
+    }
+    for row in DATA["rows"]:
+        key = bc.row_key(
+            row["manufacturer"], row["model"], row["year"], row.get("test_id")
+        )
+        assert sweep_lib.source_family(labels[key]) != "inSella", row
+
+
 def test_a_row_with_a_profile_names_a_real_one():
     for row in DATA["rows"]:
         if row.get("profile") is not None:

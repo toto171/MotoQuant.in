@@ -323,3 +323,86 @@ def test_the_committed_baseline_carries_the_floors():
     base = at.load_baseline()
     assert base["noise_floor"]["n_pairs"] > 0
     assert base["clusters"]["litre-sport-600-1000"]["floor_s"] is not None
+
+
+# ── the headline by source (coordinator request 2026-12-15) ────────────────
+
+
+def test_source_family_names_the_publisher():
+    from scripts.sweep_lib import source_family
+
+    assert (
+        source_family(
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)"
+        )
+        == "inSella"
+    )
+    # Sport Rider's labels cite Cycle World's archive page
+    assert (
+        source_family(
+            "Sport Rider 7/07 (Cycle World sportbike-performance-numbers, timing-strip)"
+        )
+        == "Sport Rider"
+    )
+    assert source_family("Cycle World 3/08 (road test)") == "Cycle World"
+    # a figure derived from a magazine's test is an estimate, not its test
+    assert (
+        source_family("GSX-S1000 platform 10.64s (Sport Rider 1/16)")
+        == "estimates and aggregators"
+    )
+    assert source_family("DERIVED (0-100 x 1.6)") == "estimates and aggregators"
+    assert source_family("Otomotif Racelogic instrumented 402m") == "Indonesian press"
+    assert source_family("a source nobody listed") == "other"
+    assert source_family(None) == "other"
+
+
+def _test(src, delta, weight=1.0):
+    return {"src": src, "delta_s": delta, "weight": weight}
+
+
+def test_the_headline_is_also_reported_without_each_source():
+    ins = "inSella instrumented 0-400 m test"
+    cw = "Cycle World 3/08 (road test)"
+    sr = "Sport Rider 7/07 (timing-strip)"
+
+    def bike(*tests):
+        W = sum(t["weight"] for t in tests)
+        return {
+            **_row("c", sum(t["delta_s"] * t["weight"] for t in tests) / W),
+            "src": tests[0]["src"],
+            "tests": list(tests),
+        }
+
+    scored = [
+        bike(_test(ins, -0.3), _test(cw, 0.1)),
+        bike(_test(ins, -0.2)),
+        bike(_test(sr, 0.1, 0.7)),
+    ]
+    by = at.source_breakdown(scored)
+    assert by["inSella"]["n_tests"] == 2
+    assert by["inSella"]["w_bias"] == -0.25
+    # without inSella: the first bike keeps its Cycle World test, the
+    # second has no other test and drops out
+    wo = by["inSella"]["without"]
+    assert wo["n"] == 2
+    assert wo["w_mean_abs"] == 0.1 and wo["w_bias"] == 0.1
+    # without Cycle World every bike stays, the first on its inSella test
+    assert by["Cycle World"]["without"]["n"] == 3
+    s = at.summarize(scored, 3, 0, {"K5": 10.0941}, "NativeEngine")
+    assert s["by_source"] == by
+    table = at.source_table_md(s)
+    assert "| inSella | 2 |" in table and "2 of 3" in table
+    entry = at.history_entry(s, "note")
+    assert entry["by_source"]["inSella"]["without_n"] == 2
+
+
+def test_the_committed_baseline_reports_each_source():
+    base = at.load_baseline()
+    by = base["by_source"]
+    assert sum(v["n_tests"] for v in by.values()) >= base["overall"]["n"]
+    assert by["inSella"]["without"]["n"] < base["overall"]["n"]
+    last = at.read_history()[-1]
+    assert (
+        last["by_source"]["inSella"]["without_w_mean_abs"]
+        == (by["inSella"]["without"]["w_mean_abs"])
+    )
