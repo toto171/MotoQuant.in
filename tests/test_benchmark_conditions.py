@@ -303,7 +303,7 @@ def test_cycle_world_measured_bikes_are_the_printed_test():
         for r in DATA["rows"]
         if r.get("measured_bike", {}).get("source") == "cycle_world_tests.json"
     ]
-    assert len(rows) == sum("set" in t for t in tests) == 21
+    assert len(rows) == sum("set" in t for t in tests) == 27
     for row in rows:
         t = by_key[(row["manufacturer"], row["model"], row["year"])]
         assert t["action"] == "keep" and t["reads"] == 2, row

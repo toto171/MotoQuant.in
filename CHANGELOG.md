@@ -11,6 +11,25 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — six Cycle World tests use the test bike's printed dyno power (2026-12-15)
+- These six rows' panels print a dyno figure, but their weight cannot be
+  used: a dry weight with no fuel capacity, or an unlabelled line. The rows
+  had dropped the power along with the weight. They now carry the dyno
+  figure alone, as Sport Rider rows with an unusable weight already do. The
+  rows are the Hayabusa 2008, Z1000 2014, R nineT 2014, CBR954RR 2002,
+  ZRX1200R 2001 and Rocket 3 R 2020. Both reads are in
+  `scripts/cycle_world_tests.json`.
+- The trap error on these six falls from 2.8 to 1.3 km/h. Headline
+  0.2197 → 0.2193 s over 286 runs. Cruiser 1,300 cc+ goes 0.220 → 0.209 s,
+  big-bore road 0.179 → 0.175 s and sport twins 0.169 → 0.168 s. Data only:
+  the reference times do not move.
+- `reports/quick_classes_split_2026_12.md` splits the three quick classes'
+  error into launch and trap. The trap is right in litre sport 195 hp+, and
+  its quickness is Cycle World's 2017-22 and Sport Rider's 2015-16 sessions.
+  It also holds for bikes without launch or wheelie control, so rider aids
+  are not the cause. Adventure has no class-wide lever. The VMAX 1700's
+  drag area cites a source that could not be found (lead).
+
 ### Fixed — two catalog bikes carried a later year's rating; market and tune gate (2026-12-15)
 - Every scored test was checked against the market and model year of the
   catalog row it is scored on (reports/market_mismatch_2026_12.md). Two rows

@@ -40,7 +40,10 @@
     "trap_kmh": 236.6,
     "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)"
    },
-   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used."
+   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used. The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08). The catalog's claim is 197 hp at 9,500 rpm; 173.4 hp at 9,600 rpm is Cycle World's dyno. (Dec 2026)",
+   "set": {
+    "wheel_power_hp": 173.4
+   }
   },
   {
    "manufacturer": "Kawasaki",
@@ -605,7 +608,10 @@
     "trap_kmh": 203.4,
     "source": "Cycle World 2020 (Gadson 17-pass tuned at Silver Dollar Motorsport Park)"
    },
-   "note": "Matches print (prose: Rickey Gadson, best of 17 passes on a prepared strip). Panel weight unlabelled ('WEIGHT 677 lb.'): not used."
+   "note": "Matches print (prose: Rickey Gadson, best of 17 passes on a prepared strip). Panel weight unlabelled ('WEIGHT 677 lb.'): not used. The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08). The catalog's claim is 165 hp at 6,000 rpm; 134.7 hp at 5,600 rpm is Cycle World's dyno. (Dec 2026)",
+   "set": {
+    "wheel_power_hp": 134.7
+   }
   },
   {
    "manufacturer": "Yamaha",
@@ -803,7 +809,10 @@
     "trap_kmh": 209.0,
     "source": "Cycle World 8/14 (Z1000 road test, timing-strip)"
    },
-   "note": "The panel prints 129.88 mph; the prose's '127.5 mph' is the panel's horsepower figure. 'Dry weight' with no fuel capacity printed: weight not used."
+   "note": "The panel prints 129.88 mph; the prose's '127.5 mph' is the panel's horsepower figure. 'Dry weight' with no fuel capacity printed: weight not used. The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08). The catalog's claim is 142 hp at 10,000 rpm; 127.5 hp at 10,380 rpm is Cycle World's dyno. (Dec 2026)",
+   "set": {
+    "wheel_power_hp": 127.5
+   }
   },
   {
    "manufacturer": "BMW",
@@ -843,7 +852,10 @@
     "trap_kmh": 193.6,
     "source": "Cycle World 12/14 (timing-strip, retro comparison)"
    },
-   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used."
+   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used. The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08). The catalog's claim is 110 hp at 7,750 rpm; 96.5 hp at 7,740 rpm is Cycle World's dyno. (Dec 2026)",
+   "set": {
+    "wheel_power_hp": 96.5
+   }
   },
   {
    "manufacturer": "Honda",
@@ -883,7 +895,10 @@
     "trap_kmh": 222.3,
     "source": "Cycle World 6/02 (timing-strip, California Speedway)"
    },
-   "note": "Trap printed in the panel (the row had none). 'Dry weight' with no fuel capacity printed: weight not used."
+   "note": "Trap printed in the panel (the row had none). 'Dry weight' with no fuel capacity printed: weight not used. The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08). The catalog's claim is 154 hp at 11,250 rpm; 135.8 bhp at 10,950 rpm is Cycle World's dyno (Sport Rider measured 139.0 hp on its 8/02 test bike). (Dec 2026)",
+   "set": {
+    "wheel_power_hp": 135.8
+   }
   },
   {
    "manufacturer": "Suzuki",
@@ -1524,7 +1539,10 @@
     "trap_kmh": 202.3,
     "source": "Cycle World 6/01 (ZRX1200R road test)"
    },
-   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used."
+   "note": "Matches print. 'Dry weight' with no fuel capacity printed: weight not used. The weight cannot be used, so the row carries the dyno figure alone, as the Sport Rider rows whose weight cannot be used do (848 EVO 1/11, ZX-14R 6/12, YZF-R6 4/08). The catalog's claim is 122 hp at 8,500 rpm; 113.4 bhp at 8,230 rpm is Cycle World's dyno. (Dec 2026)",
+   "set": {
+    "wheel_power_hp": 113.4
+   }
   },
   {
    "manufacturer": "Kawasaki",
