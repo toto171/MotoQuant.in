@@ -1704,5 +1704,35 @@
     "reason": "only a gain is printed, no peak"
    }
   ]
+ },
+ "value_sources": {
+  "_about": "Section 11 of reports/mod_audit_2026_12.md: which part values have no source. Every parts row lists its estimated paths in specifications['unsourced'] (motoquant/database/seed_catalogs/value_sources.py). Below: what was searched for the chassis and drivetrain parts, and why nothing was used. Nothing here sets a value.",
+  "chain_efficiency": {
+   "rows": "21 chain rows with drivetrain.chain_efficiency x1.01-1.03",
+   "searched": "dyno tests of a chain swap with the gearing unchanged; bench measurements of sealed motorcycle chain losses",
+   "not_used": [
+    {
+     "source": "https://www.motorcycle.com/how-to/chain-and-sprockets-swap-75942.html",
+     "what": "Kawasaki ZX-11, worn chain replaced with a new D.I.D. 530 O-ring chain and JT sprockets at stock gearing (17/45), Dynojet 250",
+     "figures": "120 hp before, 118 hp after",
+     "why": "the author puts the drop down to barometric pressure, temperature and a leaking head gasket, so the chain is not the only change; read once"
+    },
+    {
+     "source": "https://transmoto.com.au/?p=60479",
+     "what": "ProX: X-ring chains 'approximately 40% less friction than a comparable O-ring chain'",
+     "why": "a maker's friction claim with no method and no power figure"
+    },
+    {
+     "source": "https://www.magzter.com/ja/stories/Mens-Interest/Fast-Bikes/Know-Your-Chains",
+     "what": "Fast Bikes: an O-ring chain 'saps 3-5% of the power put through it'",
+     "why": "no measurement behind it; no figure for X-ring or W-ring chains"
+    },
+    {
+     "source": "https://research-information.bris.ac.uk/en/publications/revolutionising-high-performance-chain-drive-testing-a-precision-/",
+     "what": "University of Bristol chain dynamometer",
+     "why": "bicycle chains only, no efficiency figures in the abstract"
+    }
+   ]
+  }
  }
 }

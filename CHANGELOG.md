@@ -28,6 +28,22 @@ wheel-dyno power change re-pins them again.
 - Headline 0.2336 s over 284 -> 0.2287 s over 283 (the 2019-20 MT-15 has no
   other test; recorded with ALLOW_REGRESSION); entry 150-200 0.479 s over 12
   -> 0.370 s over 11. Report `reports/acc_final_2026_12_15_outliers.json`.
+### Added — Every part value says whether it is sourced (2026-12-15)
+- Each parts row's `specifications` now carries `unsourced`: the paths it
+  writes that are neither the product itself (a tooth count, a fitted switch,
+  a labelled nitrous shot) nor covered by a source mark (`power_source` from
+  a measured class gain, `dyno_source` from a maker's dyno table). 350 of the
+  522 parts that change the bike carry at least one estimate, 76 of them an
+  estimated power figure; most estimates are mass changes
+  (`seed_catalogs/value_sources.py`, `scripts/patch_2026_12_15_value_sources.py`,
+  also applied by the seed). `tests/test_value_sources.py` fails when a part
+  writes a path that is not classified, or a row's mark no longer matches.
+- The Daytona full system for the Hero Xtreme 160R fitted no bike (its rule
+  asked for a 428 chain; the catalog's bike runs a 520). The chain-pitch key
+  is gone, the system fits its bike and carries the small-bike exhaust gain
+  (+5.3 % in place of +1.8 hp). The test now checks that every part fits at
+  least one bike. Stock times, pins and accuracy are unchanged. Write-up:
+  `reports/mod_audit_2026_12.md`, section 11.
 
 ### Added — A third batch of inSella 0-400 m tests: naked and retro twins, triples, adventure bikes (2026-12-15)
 - 18 inSella tests become benchmark rows and one a second test (Speed Twin
@@ -49,6 +65,7 @@ wheel-dyno power change re-pins them again.
   0.176 s, mid twins 300-500 0.329 -> 0.313 s, adventure 0.284 -> 0.255 s.
   Report `reports/acc_final_2026_12_15_insella_batch3.json`, write-up
   `reports/insella_tests_batch3_2026_12.md`.
+
 ### Fixed — Full exhaust systems carry the measured gain for their engine layout (2026-12-15)
 - Full systems for bikes over 70 hp without a maker table of their own
   carried a fixed +4.5 to +13 hp. Akrapovič's stock-against-system tables for
