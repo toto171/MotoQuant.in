@@ -312,7 +312,7 @@ ACCURACY_PATTERNS = [
         "overall weighted bias (blog)",
     ),
     (
-        r"num: '([+\u2212-]0\.\d{3})s', label: 'Weighted bias",
+        r"num: '([+\u2212-]0\.\d{3,4})s', label: 'Weighted bias",
         "acc_w_bias",
         "weighted bias tile",
     ),
@@ -322,7 +322,7 @@ ACCURACY_PATTERNS = [
         "landing overall bias row",
     ),
     (
-        r"seg: '([+\u2212-]?0\.\d{3})', (?:pre: '\+', )?post: 's', label: 'Weighted bias'",
+        r"seg: '([+\u2212-]?0\.\d{3,4})', (?:pre: '\+', )?post: 's', label: 'Weighted bias'",
         "acc_w_bias",
         "whitepaper bias tile",
     ),

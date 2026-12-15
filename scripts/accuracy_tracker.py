@@ -54,6 +54,7 @@ import argparse
 import json
 import logging
 import math
+import statistics
 import subprocess
 import sys
 import warnings
@@ -234,7 +235,141 @@ def source_breakdown(scored):
     return out
 
 
-def summarize(scored, n_swept, n_failed, references, engine, scored_generic=None):
+# ── Engine platforms ───────────────────────────────────────────────────────
+#: A source's own offset is taken out of its tests only when it has at least
+#: this many measured tests; a smaller family's mean is mostly its bikes.
+PLATFORM_OFFSET_MIN_TESTS = 20
+#: A platform is ranked once it has this many independent measured tests.
+PLATFORM_MIN_TESTS = 2
+#: History keeps the platforms that stand out by at least this many
+#: standard errors, at most ``PLATFORM_HISTORY_TOP`` of them.
+PLATFORM_FLAG_Z = 2.0
+PLATFORM_HISTORY_TOP = 8
+
+
+def offset_group(test):
+    """The group whose shared offset is taken out of a test before it is
+    pooled by engine: its publisher family (``sweep_lib.source_family``),
+    with Sport Rider's 2,000 ft era (to 2010, conditions ``sport-rider-hpcc``)
+    apart from its later tests."""
+    from scripts.sweep_lib import source_family
+
+    fam = source_family(test.get("src"))
+    if fam == "Sport Rider" and "hpcc" in (test.get("conditions") or ""):
+        return "Sport Rider (2,000 ft era)"
+    return fam
+
+
+def platform_breakdown(scored, platforms, noise_sd=None):
+    """Measured tests pooled by engine platform, net of source offsets.
+
+    ``platforms`` maps ``(manufacturer, model, year_from)`` of a scored bike
+    to its engine platform (``outlier_review.engine_signature``: maker, bore
+    and stroke to the millimetre, cylinders, stroke type). An error that
+    every bike of one engine shares, across tests and sources, points at
+    the catalog's engine data (rated power, curve, rev limit, gearing); an
+    error on one bike only is its chassis data or its test.
+
+    Each measured test (source weight ``MEASURED_WEIGHT`` or more) loses the
+    mean error of its ``offset_group`` when that group has
+    ``PLATFORM_OFFSET_MIN_TESTS`` tests or more (Sport Rider's 2,000 ft
+    era reads slow, inSella quick). A row scored on two bikes of one
+    platform counts once, at its mean. A platform with
+    ``PLATFORM_MIN_TESTS`` independent tests is listed with its weighted
+    bias, ``z`` (bias over its standard error, the spread of its tests
+    floored at one pass's noise ``noise_sd``), its mean trap error in %
+    where tests printed a trap, and each bike's mean. Sorted by ``|z|``.
+    Reported, not gated."""
+    tests = []
+    for s in scored:
+        plat = platforms.get(
+            (s.get("manufacturer"), s.get("model"), s.get("year_from"))
+        )
+        if plat is None:
+            continue
+        bike = f"{s.get('manufacturer')} {s.get('model')} ({s.get('year_from')})"
+        for t in s.get("tests") or [s]:
+            if t.get("weight", 0) < MEASURED_WEIGHT:
+                continue
+            tests.append((plat, bike, t))
+    groups: dict = {}
+    for _p, _b, t in tests:
+        groups.setdefault(offset_group(t), []).append((t["delta_s"], t["weight"]))
+    offsets = {}
+    for g, items in sorted(groups.items()):
+        if len(items) >= PLATFORM_OFFSET_MIN_TESTS:
+            W = sum(w for _d, w in items) or 1e-9
+            offsets[g] = round(sum(d * w for d, w in items) / W, 4)
+    rows: dict = {}
+    for plat, bike, t in tests:
+        net = t["delta_s"] - offsets.get(offset_group(t), 0.0)
+        rid = (t.get("src"), round(float(t.get("tgt_et") or 0.0), 2))
+        r = rows.setdefault(plat, {}).setdefault(
+            rid, {"net": [], "weight": t["weight"], "trap": [], "bikes": set()}
+        )
+        r["net"].append(net)
+        r["bikes"].add(bike)
+        tgt = t.get("tgt_trap_kmh")
+        if t.get("delta_trap_kmh") is not None and tgt:
+            r["trap"].append(100.0 * t["delta_trap_kmh"] / tgt)
+    floor = noise_sd or 0.0
+    out = []
+    for plat, rs in rows.items():
+        if len(rs) < PLATFORM_MIN_TESTS:
+            continue
+        nets = [(statistics.fmean(r["net"]), r["weight"]) for r in rs.values()]
+        W = sum(w for _d, w in nets)
+        bias = sum(d * w for d, w in nets) / W
+        sd = max(statistics.pstdev([d for d, _w in nets]), floor)
+        se = sd / math.sqrt(len(nets)) if sd > 0 else None
+        traps = [statistics.fmean(r["trap"]) for r in rs.values() if r["trap"]]
+        per_bike: dict = {}
+        for r in rs.values():
+            for b in r["bikes"]:
+                per_bike.setdefault(b, []).append(statistics.fmean(r["net"]))
+        bikes = {b: round(statistics.fmean(v), 3) for b, v in sorted(per_bike.items())}
+        out.append(
+            {
+                "platform": plat,
+                "n_bikes": len(bikes),
+                "n_tests": len(nets),
+                "w_bias": round(bias, 4),
+                "z": None if se is None else round(bias / se, 2),
+                "trap_pct": round(statistics.fmean(traps), 2) if traps else None,
+                "bikes_same_sign": sum(
+                    1 for v in bikes.values() if (v > 0) == (bias > 0)
+                ),
+                "bikes": bikes,
+            }
+        )
+    out.sort(key=lambda p: (-abs(p["z"] or 0.0), p["platform"]))
+    return {"offsets_s": offsets, "platforms": out}
+
+
+def platform_table_md(cur, top=10):
+    """Markdown table: the platforms that stand out (``|z|`` at least
+    ``PLATFORM_FLAG_Z``), most first."""
+    plat = (cur.get("by_platform") or {}).get("platforms") or []
+    flagged = [p for p in plat if abs(p["z"] or 0.0) >= PLATFORM_FLAG_Z][:top]
+    if not flagged:
+        return ""
+    lines = [
+        "| Engine platform | Bikes (same sign) | Tests | Bias net of sources (s) "
+        "| z | Trap (%) |",
+        "|---|---|---|---|---|---|",
+    ]
+    for p in flagged:
+        trap = "—" if p["trap_pct"] is None else f"{p['trap_pct']:+.1f}"
+        lines.append(
+            f"| {p['platform']} | {p['n_bikes']} ({p['bikes_same_sign']}) | "
+            f"{p['n_tests']} | {p['w_bias']:+.3f} | {p['z']:+.1f} | {trap} |"
+        )
+    return "\n".join(lines)
+
+
+def summarize(
+    scored, n_swept, n_failed, references, engine, scored_generic=None, platforms=None
+):
     """Turn ``phys_weighted_sweep.scored_deltas`` rows into the tracked
     summary (pure function; the unit tests drive it with synthetic rows).
     ``scored_generic`` is the same sweep scored on the generic day; when
@@ -295,6 +430,9 @@ def summarize(scored, n_swept, n_failed, references, engine, scored_generic=None
             "min_measured": FLOOR_MIN_MEASURED,
         },
     }
+    if platforms is not None:
+        # the measured tests by engine platform (reported, not gated)
+        out["by_platform"] = platform_breakdown(scored, platforms, sd)
     if scored_generic is not None:
         out["generic_day"] = block(scored_generic)
     return out
@@ -331,7 +469,31 @@ def measure(specs=None, require_native=False):
         refs[label] = round(float(r.time_quarter), 4)
     scored = scored_deltas(rows, HEADLINE_RULES)
     generic = scored_deltas(rows, HEADLINE_RULES, conditions=CONDITIONS_GENERIC)
-    return summarize(scored, len(rows), n_failed, refs, engine, generic)
+    return summarize(
+        scored, len(rows), n_failed, refs, engine, generic, platforms_of(specs)
+    )
+
+
+def platforms_of(specs):
+    """``(manufacturer, model, year_from) -> engine platform`` for the
+    catalog specs that carry bore and stroke (``platform_breakdown``)."""
+    from scripts.outlier_review import describe_signature, engine_signature
+
+    sigs = [(spec, engine_signature(spec)) for spec in specs]
+    # The signature lower-cases the maker; name the platform with the
+    # catalog's own spelling ("BMW", not "Bmw"), one spelling per maker.
+    maker = {}
+    for spec, sig in sigs:
+        if sig is not None:
+            maker.setdefault(sig[0], spec.manufacturer)
+    out = {}
+    for spec, sig in sigs:
+        if sig is not None:
+            name = describe_signature(sig)
+            out[(spec.manufacturer, spec.model_name, spec.year_from)] = (
+                maker[sig[0]] + name[len(sig[0]) :]
+            )
+    return out
 
 
 # ── Comparison ─────────────────────────────────────────────────────────────
@@ -526,6 +688,11 @@ def history_entry(summary, note, allowed=None, measured_on=None):
             }
             for fam, v in (summary.get("by_source") or {}).items()
         },
+        "by_platform": [
+            {k: p[k] for k in ("platform", "n_bikes", "n_tests", "w_bias", "z")}
+            for p in ((summary.get("by_platform") or {}).get("platforms") or [])
+            if abs(p["z"] or 0.0) >= PLATFORM_FLAG_Z
+        ][:PLATFORM_HISTORY_TOP],
     }
 
 
@@ -587,6 +754,12 @@ def cmd_check(args):
     sources = source_table_md(cur)
     if sources:
         table += "\n\nBy source (reported, not gated):\n\n" + sources
+    plat = platform_table_md(cur)
+    if plat:
+        table += (
+            "\n\nEngine platforms whose bikes share an error, net of source "
+            "offsets (reported, not gated):\n\n" + plat
+        )
     text = "\n".join([head, "", table, "", verdict, *detail, "", advice]).rstrip()
     print(text)
     if args.summary_md:
@@ -603,6 +776,12 @@ def cmd_update(args):
         print(table_md(base, cur))
         if cur.get("by_source"):
             print("\nBy source (reported, not gated):\n\n" + source_table_md(cur))
+        plat = platform_table_md(cur)
+        if plat:
+            print(
+                "\nEngine platforms whose bikes share an error, net of source "
+                "offsets (reported, not gated):\n\n" + plat
+            )
         if not changes and not regressions and cur == base:
             print("Accuracy unchanged; nothing to record.")
             return 0
