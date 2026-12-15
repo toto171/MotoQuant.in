@@ -33,7 +33,7 @@ from scripts.validation_sweep import BENCHMARKS  # noqa: E402
 
 # (manufacturer, model, year): (0-402 m s, speed at 402 m km/h or 0.0)
 ROWS = {
-    ("Yamaha", "MT-15", 2021): (17.30, 114.3),
+    ("Yamaha", "MT-15 (Indonesia)", 2021): (17.30, 114.3),
     ("Yamaha", "Y15ZR", 2015): (19.30, 0.0),
     ("Yamaha", "Y15ZR", 2016): (18.60, 0.0),
     ("Suzuki", "Raider R150 Fi", 2016): (17.50, 0.0),
@@ -71,13 +71,15 @@ def _tests(model):
 
 
 def test_each_catalog_bike_is_scored_on_its_tests():
-    assert _tests("MT-15 V2") == [(17.30, 114.3)]
-    # the 2019-20 MT-15's only test, OtoRider's 2019 row, is held as an
-    # engine-family outlier (scripts/outlier_review.py); the 2021 test is out
-    # of its years, so the bike is unscored. Without the hold it is the row.
-    assert _tests("MT-15 V1") == []
+    # Both MT-15 tests are of the Indonesian bike, so they bind the
+    # Indonesian/Malaysian catalog MT-15, not the Indian V1 and V2 (since
+    # 2026-12-15). OtoRider's 2019 row is held as an engine-family outlier
+    # (scripts/outlier_review.py); without the hold the bike carries both.
+    assert _tests("MT-15 (Indonesia)") == [(17.30, 114.3)]
     with row_holds_suspended():
-        assert _tests("MT-15 V1") == [(19.60, 0.0)]
+        assert _tests("MT-15 (Indonesia)") == [(17.30, 114.3), (19.60, 0.0)]
+    assert _tests("MT-15 V2") == []
+    assert _tests("MT-15 V1") == []
     assert _tests("Y15ZR (Malaysia)") == [(18.60, 0.0), (19.30, 0.0)]
     assert _tests("Raider R150 Fi (2017-2026)") == [(17.50, 0.0)]
     assert _tests("Sonic 150R (Indonesia)") == [(18.40, 0.0)]

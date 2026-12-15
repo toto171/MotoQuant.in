@@ -678,9 +678,12 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # the outliers part of scripts/benchmark_holds.json): 1.51 s from the
     # median of the five other measured tests of the 155 cc VVA engine. The
     # row stays as printed; reports/platform_outliers_2026_12.md.
+    # 2026-12-15: binds the Indonesian/Malaysian catalog MT-15 (19.0 hp,
+    # 133 kg) instead of the Indian MT-15 V1; reports/entry_150_200_
+    # diagnosis_2026_12.md.
     (
         "Yamaha",
-        "MT-15",
+        "MT-15 (Indonesia)",
         2019,
         19.60,
         0.0,
@@ -3818,14 +3821,15 @@ BENCHMARKS.extend(
         # 17,3 detik (@114,3 km/jam)", 0-100 m 6.7 s (@82.7), 0-201 m
         # 10.6 s (@99.6), Racelogic. The article does not say when the MT-15
         # was timed or which model year it was (the CB150R half is the
-        # 27 May 2021 test above), so the row carries the article's year and
-        # binds the 2021-24 catalog MT-15. No rider weight, venue or dyno for
-        # the MT-15. It contradicts the OtoRider 19.6 s row above by 2.3 s;
-        # the sim sits between the two, and both stay.
+        # 27 May 2021 test above), so the row carries the article's year. It
+        # binds the Indonesian/Malaysian catalog MT-15 (since 2026-12-15; it
+        # bound the Indian MT-15 V2 before: 18.1 hp, 141 kg). No rider weight,
+        # venue or dyno for the MT-15. It contradicts the OtoRider 19.6 s row
+        # above by 2.3 s; the sim sits between the two, and both stay.
         # URL: https://otomotifnet.gridoto.com/read/232703667/adu-akselerasi-dan-top-speed-all-new-cb150r-dan-mt-15-menang-mana?page=all
         (
             "Yamaha",
-            "MT-15",
+            "MT-15 (Indonesia)",
             2021,
             17.30,
             114.3,
