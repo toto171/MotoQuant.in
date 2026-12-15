@@ -230,6 +230,9 @@ pub struct Engine<'a> {
 
 /// constants.REV_LIMITER_CUT_FACTOR — full ignition cut at this × redline.
 pub const REV_LIMITER_CUT_FACTOR: f64 = 1.04;
+/// constants.N2O_MIN_RPM — the lowest rpm at which a nitrous shot is armed
+/// (the makers' "never below 3,000 rpm", 2026-12-15 mod audit).
+pub const N2O_MIN_RPM: f64 = 3000.0;
 
 // constants.py TYRE HEAT BALANCE — McAdams forced convection
 // h = max(5.7, 7.2 |v|^0.78) W/(m² K) (2026-10 epoch round 2).
@@ -397,14 +400,22 @@ impl<'a> Engine<'a> {
                 1.0 + p_boost / p_atm
             }
             BoostType::N2o => {
-                let ramp = py_min(1.0, t / py_max(0.1, fi.n2o_ramp_duration_s));
+                // Armed only inside the makers' window (constants.N2O_MIN_RPM,
+                // 2026-12-15): from 3,000 rpm up to redline, never on the
+                // limiter; 0 s ramp = no progressive controller (instant on).
+                if rpm < N2O_MIN_RPM || rpm > self.c.engine.redline_rpm {
+                    return 1.0;
+                }
+                let ramp = if fi.n2o_ramp_duration_s > 0.0 {
+                    py_min(1.0, t / py_max(0.1, fi.n2o_ramp_duration_s))
+                } else {
+                    1.0
+                };
                 let hp_add = fi.n2o_hp_per_stage * fi.n2o_stages * ramp;
-                if rpm > 1000.0 {
-                    let t_base = self.get_torque(rpm);
-                    if t_base > 0.0 {
-                        let t_add = hp_add * 745.7 / (rpm * self.rpm_to_rads);
-                        return 1.0 + t_add / t_base;
-                    }
+                let t_base = self.get_torque(rpm);
+                if t_base > 0.0 {
+                    let t_add = hp_add * 745.7 / (rpm * self.rpm_to_rads);
+                    return 1.0 + t_add / t_base;
                 }
                 1.0
             }
