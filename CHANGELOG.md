@@ -10,6 +10,19 @@ bit-identical through the December data audit, which moves catalog bikes'
 simulated times; the physics-core change below re-pins them, and the
 wheel-dyno power change re-pins them again.
 
+### Added — Sport Rider tests for entry, mid-twin, adventure, big-road and touring bikes (2026-12-15)
+- 14 rows of Sport Rider's archive table (`scripts/sport_rider_tables.json`,
+  transcribed twice) that no benchmark used: 13 second tests (R 1200 GS,
+  YZF-R3, Ninja 300 x3, CBR250R, B-King, ZX-12R x2, CBR1100XX, K1300S,
+  ZX-14 x2) and a new Hyosung GT250R row. Each is simulated at the test
+  bike's scale weight and dyno power under the existing Sport Rider venue
+  profiles. Guard `tests/test_sport_rider_second_tests.py`; write-up
+  `reports/sport_rider_second_tests_2026_12.md`.
+- Accuracy 0.2188 s over 252 bikes → 0.2179 s over 253 (allowed regression
+  in mid twins 300-500 and touring, which gained measured tests the sim
+  misses). Adventure now has a noise floor. Pass noise 0.165 → 0.196 s over
+  46 same-bike pairs, which raises every class floor by 0.01-0.03 s.
+
 ### Changed — real rev limits for big-bore road and cruiser bikes (2026-12-15)
 - Twelve benchmarked big-bore road and cruiser bikes rev to the limit their
   owner's manual, press kit or a magazine road test prints, instead of the
