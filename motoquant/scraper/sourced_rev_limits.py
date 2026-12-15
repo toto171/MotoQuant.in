@@ -7,7 +7,9 @@ was wrong.
 
 Without an entry the importer derives the redline from the rated
 peak-power rpm and a factor per engine class (``importer._build_engine_
-from_spec``: 1.10 for big four-strokes, 1.22 or 1.30 for big cruisers).
+from_spec``: 1.10 for big four-strokes, 1.22 or 1.30 for big cruisers,
+1.15 and 1.08 for singles and twins under 500 and 700 cc, the last two
+calibrated on the entries below).
 That factor is a class average. Big-bore road and cruiser engines spread
 far around it: the Bandit 1250 makes its rated power at 7,500 rpm and
 revs to 9,500 (factor 1.27), the V-Rod Muscle peaks at 8,250 and stops at
@@ -205,6 +207,131 @@ SOURCED_REV_LIMITS: list[dict] = [
         "quote": "The bike revs cleanly to its 10,000-rpm limiter.",
         "evidence": "magazine",
     },
+    # 2026-12-15 survey of 150-700 cc singles and twins (the figures that
+    # recalibrated importer.SMALL_4T_REDLINE_FACTOR / MID_TWIN_REDLINE_FACTOR;
+    # reports/rev_limits_small_bikes_2026_12.md). Each read blind a second time.
+    {
+        "bikes": [("Honda", "CBR250RR (Indonesia)", 2017)],
+        "rpm": 14100,
+        "kind": "rev_limiter",
+        "source": "Otomotif (Indonesia), dyno test of the All New CBR250RR, 19 November 2016 (Dynojet 250i, Sportisi Motorsport)",
+        "url": "https://otomotifnet.gridoto.com/read/231133980/hasil-dyno-cbr250rr-versi-otomotif-edan-tembus-31-dk-",
+        "quote": "di mesin dyno asal Amerika ini tercatat 14.100 rpm.",
+        "evidence": "magazine",
+        "note": "The limiter read at wide-open throttle on the dyno ('ternyata enggak 14.000 rpm'); peak power on the same runs at 12,800-13,300 rpm.",
+    },
+    {
+        "bikes": [("Kawasaki", "Ninja RR Mono 250 (Indonesia)", 2014)],
+        "rpm": 10500,
+        "kind": "rev_limiter",
+        "source": "Otomotif (Indonesia), Ninja RR Mono test ride, 16 February 2014",
+        "url": "https://otomotifnet.gridoto.com/read/231043302/test-ride-kawasaki-ninja-rr-mono-dimanja-akselerasi",
+        "quote": "jangan sampai kebablasan karena limiter di set di 10.500 rpm.",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("Yamaha", "YZF-R25 (Indonesia)", 2014)],
+        "rpm": 14000,
+        "kind": "red_zone",
+        "source": "Yamaha YZF-R25 owner's manual, 1st edition March 2015 (Yamaha Motor Malaysia download)",
+        "url": "https://www.yamaha-motor.com.my/wp-content/uploads/2019/01/2YD-R25-EN.pdf",
+        "quote": "Red zone: 14000 r/min and above",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Yamaha", "Y15ZR (Malaysia)", 2015)],
+        "rpm": 10000,
+        "kind": "red_zone",
+        "source": "Yamaha T150 (Y15ZR) owner's manual B17-F8199-30, 1st edition July 2015",
+        "url": "https://www.yamaha-motor.com.my/wp-content/uploads/2019/01/B17-Y15ZR-FULL.pdf",
+        "quote": "Red zone: 10000 r/min and above",
+        "evidence": "oem_document",
+    },
+    {
+        "bikes": [("Yamaha", "MT-07", 2018)],
+        "rpm": 10000,
+        "kind": "red_zone",
+        "source": "Yamaha MT-07 owner's manual B7S-F8199-30, 1st edition November 2017 (Malaysia); second source MT-07 owner's manual 1WS-28199-E2, 1st edition September 2014 (Europe)",
+        "url": "https://www.yamaha-motor.com.my/wp-content/uploads/2019/01/B7S-MT07-EN.pdf",
+        "quote": "Red zone: 10000 r/min and above",
+        "second_url": "https://cdn.yamaha-motor.eu/owner-manuals/Motorcycles/P1WS28199E2E.PDF",
+        "second_quote": "Red zone: 10000 r/min and above",
+        "evidence": "two_sources",
+    },
+    {
+        "bikes": [("Yamaha", "Tenere 700", 2019)],
+        "rpm": 9400,
+        "kind": "red_zone",
+        "source": "Yamaha Tenere 700 owner's manual BAG-F8199-E0, 1st edition April 2022 (Europe); second source BYC-F8199-30, 1st edition January 2024 (Malaysia)",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/BAG-F8199-E0.pdf",
+        "quote": "Red zone: 9400 r/min and above",
+        "second_url": "https://www.yamaha-motor.com.my/wp-content/uploads/2020/11/BYC_T700_EN.pdf",
+        "second_quote": "Red zone: 9400 r/min and above",
+        "evidence": "two_sources",
+        "note": "No 2019 manual was read; the 2022 and 2024 manuals agree and the engine is unchanged over the catalog's 2019-2026 entry.",
+    },
+    {
+        "bikes": [("KTM", "Duke 390", 2017)],
+        "rpm": 10400,
+        "kind": "rev_limiter",
+        "source": "Otomotif (Indonesia), KTM Duke 390 dyno test, 2 October 2017 (Dynojet 250i, Sportisi Motorsport)",
+        "url": "https://otomotifnet.gridoto.com/read/231148236/ktm-duke-390-dites-dyno-tenaga-dan-torsinya-gokil",
+        "quote": "Dari hasil dyno juga terlihat jika putaran mesin dibatasi mendekati 10.400 rpm saja.",
+        "evidence": "magazine",
+        "note": "The page prints KTM's claim as 42.85 dk at 9,000 rpm; the catalog rates this entry's peak at 8,000 rpm (a lead for the catalog, not changed here).",
+    },
+    {
+        "bikes": [("KTM", "Duke 250", 2017)],
+        "rpm": 10400,
+        "kind": "rev_limiter",
+        "source": "Otomotif (Indonesia), New KTM Duke 250 test, 26 November 2021",
+        "url": "https://otomotifnet.gridoto.com/read/233015152/segini-konsumsi-bensin-new-ktm-duke-250-lari-0-100-kmjam-cuma-86-detik?page=all",
+        "quote": "Tenaga pun terus mengisi hingga menyentuh limiter pada 10.400 rpm.",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("Bajaj", "Pulsar NS200", 2012)],
+        "rpm": 10700,
+        "kind": "rev_limiter",
+        "source": "Otomotif (Indonesia), Kawasaki Pulsar 200NS CDI test, 23 April 2015 (the Bajaj-built bike sold under Kawasaki's name in Indonesia)",
+        "url": "https://otomotifnet.gridoto.com/read/231043762/aplikasi-2-cdi-di-kawasaki-pulsar-200ns-sukses-buka-limiter-mesin",
+        "quote": "Putaran mesin Kawasaki Pulsar 200NS di-limiter di sekitar 10.700 rpm.",
+        "evidence": "magazine",
+    },
+    {
+        "bikes": [("BMW", "G310R", 2017), ("BMW", "G310GS", 2017)],
+        "rpm": 10800,
+        "kind": "max_engine_speed",
+        "source": "BMW Motorrad G 310 R rider's manual, Technical data and Riding; second source G 310 GS rider's manual (US model)",
+        "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/G_0G01_RM_1016_01.pdf",
+        "quote": "Maximum engine speed max 10800 min-1",
+        "second_url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/G_0G33_RM_0320_07.pdf",
+        "second_quote": "Maximum engine speed max 10800 min-1",
+        "evidence": "two_sources",
+        "note": "Both manuals light the rpm warning above 10,000. The US G 310 GS manual rates 25 kW at 9,250 rpm, the G 310 R manual at 9,500.",
+    },
+    {
+        "bikes": [("Suzuki", "SV650", 2016), ("Suzuki", "SV650X", 2018)],
+        "rpm": 10000,
+        "kind": "max_engine_speed",
+        "source": "Suzuki SV650/SV650X owner's manual 99011-18K55-01A (Europe and Oceania), maximum engine speed recommendation",
+        "url": "https://suzukimotorcycles.com.au/wp-content/uploads/2021/11/99011-18K55-01A_SV650M2.pdf",
+        "quote": "Over 1600 km (1000 miles) Below 10000 r/min",
+        "evidence": "oem_document",
+        "note": "The last row of the break-in table, the permanent limit; the manual prints no red-zone figure.",
+    },
+    {
+        "bikes": [
+            ("Royal Enfield", "Interceptor 650", 2018),
+            ("Royal Enfield", "Continental GT 650", 2018),
+        ],
+        "rpm": 7500,
+        "kind": "redline",
+        "source": "Rider Magazine (Greg Drevenstedt), 2019 Royal Enfield INT650 and Continental GT road test, 5 October 2018",
+        "url": "https://ridermagazine.com/2018/10/05/2019-royal-enfield-interceptor-650-and-continental-gt-road-test-review/",
+        "quote": "Claimed output is 47 horsepower at 7,250 rpm (redline is 7,500)",
+        "evidence": "magazine",
+    },
 ]
 
 # Found and not used.
@@ -226,8 +353,43 @@ HELD: list[dict] = [
     },
     {
         "bike": ("Yamaha", "YZF-R15 V3", 2018),
-        "found": "Otomotif 14 March 2017 dyno comparison (231139701): 'Limiter ada di 11.200 rpm' on the Indonesian All New R15",
+        "found": "Otomotif 14 March 2017 dyno comparison (231139701): 'Limiter ada di 11.200 rpm' on the Indonesian All New R15; Malaysian YZF155 owner's manual B2S-F8199-30 (June 2018): 'High-r/min zone: 11500 r/min and above'",
         "why": "Read on the Indonesian-market bike; the catalog entry is the Indian 2018 V3. Not applied to a sibling market without its own source.",
+    },
+    {
+        "bike": ("Yamaha", "YZF-R3", 2015),
+        "found": "Yamaha R3 owner's manual B02-F8199-EY, July 2017 (Thailand download): 'Red zone: 12500 r/min and above'; YZF320-A manual B2X-F8199-E0, December 2021 (Europe): 'Red zone: 12000 r/min and above'",
+        "why": "Two Yamaha manuals for the catalog's one 2015-2022 entry disagree by 500 rpm; neither is applied and the class factor (x1.15, 12,362 rpm) sits between them.",
+    },
+    {
+        "bike": ("Yamaha", "MT-25", 2014),
+        "found": "Yamaha YZF-R25 owner's manual, March 2015: 'Red zone: 14000 r/min and above'",
+        "why": "The manual is the YZF-R25's; the MT-25 shares the engine but no MT-25 document was read.",
+    },
+    {
+        "bike": ("Yamaha", "MT-15 V2", 2021),
+        "found": "Yamaha MTN155 owner's manual BHM-F8199-30-DI, June 2020 (Malaysia): 'High-r/min zone: 11500 r/min and above'",
+        "why": "Malaysian-market bike; the catalog entry is the Indian MT-15 V2. Not applied to a sibling market without its own source.",
+    },
+    {
+        "bike": ("TVS", "Apache RR 310", 2018),
+        "found": "TVS Apache RR 310 owner's manual, Rev 2 (30 September 2026 onwards): 'Engine speed is limited to 10800 rpm' (Track mode); red band from 10,500 rpm with the engine warm",
+        "why": "The manual is for the current bike; the catalog entry is the 2018 bike with a different power rating.",
+    },
+    {
+        "bike": ("Honda", "CBR 250R", 2011),
+        "found": "Otomotif 26 May 2014 dyno test of the All New CBR250R (231043255): more power than the old model from 7,700 rpm up to a 10,500 rpm limiter (read as a paraphrase only)",
+        "why": "Read on the 2014 facelift, not the 2011 bike the catalog entry starts with, and no quotable sentence was recorded.",
+    },
+    {
+        "bike": ("Kawasaki", "Z 650", 2017),
+        "found": "Otomotif 12 September 2017 Z650 test ride (02196287): 'akan kena limiter di 10.500 rpm'; Rider Magazine 28 January 2017, 2017 Ninja 650 first ride (same engine): 'redline has been lowered from 10,500 rpm to 9,500 rpm'",
+        "why": "Two sources for the 2017 engine disagree by 1,000 rpm (a limiter of 10,500 against a redline lowered to 9,500); neither is applied.",
+    },
+    {
+        "bike": ("Kawasaki", "Ninja 650", 2020),
+        "found": "Rider Magazine 28 January 2017, 2017 Ninja 650 first ride: redline 9,500 rpm; Otomotif read the Z650's limiter at 10,500 rpm",
+        "why": "Read on the 2017 bike, not the 2020 update the catalog entry is, and the two figures for the engine disagree (see the Z 650 row).",
     },
 ]
 

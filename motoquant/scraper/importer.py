@@ -690,6 +690,24 @@ def _library_curve_plausible(curve, spec: "BikeSpec") -> bool:
     return True
 
 
+# Rev limit of a four-stroke single or twin under 700 cc, as a multiple of
+# its rated peak-power rpm, for bikes with no limit in sourced_rev_limits.py.
+# Calibrated (2026-12-15) as the median of the sourced limits in
+# sourced_rev_limits.py: rev limiters read on Otomotif dynos, Yamaha
+# owner's-manual red zones, BMW and Suzuki maximum engine speeds and a
+# magazine redline. Under 500 cc, 12 engines: median x1.15 (x1.08-x1.18,
+# the Duke 390 x1.30 on the catalog's own peak rpm). From 500 cc, 4 twins:
+# median x1.08 (RE 650 x1.03, Tenere 700 x1.04, MT-07 x1.11, SV650 x1.18):
+# the spread is wide (the held Z650 limiter would be x1.31), so a sourced
+# entry matters more here than the factor does.
+# The previous x1.30 / x1.32 put the limit 13-28 % too high, so the
+# synthetic curve ran on past the real cut and simulated top speeds were
+# 10 km/h fast. tests/test_sourced_rev_limits.py keeps each factor within
+# 0.03 of its class median. See reports/rev_limits_small_bikes_2026_12.md.
+SMALL_4T_REDLINE_FACTOR = 1.15  # singles / twins under 500 cc
+MID_TWIN_REDLINE_FACTOR = 1.08  # singles / twins 500-700 cc
+
+
 def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
     """
     Build an EngineParams from a BikeSpec.
@@ -744,16 +762,14 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
 
     if spec.peak_power_rpm:
         # Peak power RPM is not the redline; engines continue to rev above it.
-        # The headroom varies strongly with engine type:
-        #   Large inline-4 / V4 / L-twin (1000cc+): peak at ~93% of redline → ×1.08
-        #   600cc inline-4 (R6, CBR600, ZX-6R): peak at ~88% → ×1.14
-        #   Mid-size parallel twin (<700cc, 2-cyl): peak at ~82% → ×1.22
-        #   Small parallel twin / single (<500cc, ≤2-cyl): peak at ~77% → ×1.30
-        #   Two-stroke: peak at ~90–92% of redline → ×1.10 (narrow band; over-rev
-        #     kills power fast once out of expansion-chamber resonance)
-        # This replaces the previous flat 1.08 factor which caused severe redline
-        # under-estimation for small-displacement bikes (e.g. Ninja 400 → 10 800 rpm
-        # instead of the real ~13 000 rpm, trapping at 119 km/h instead of 150+ km/h).
+        # The headroom varies with engine type:
+        #   Large inline-4 / V4 / L-twin (1000cc+): ×1.10
+        #   600cc inline-4 (R6, CBR600, ZX-6R): ×1.14
+        #   Single / twin under 700 cc: SMALL_4T_REDLINE_FACTOR (×1.15) under
+        #     500 cc, MID_TWIN_REDLINE_FACTOR (×1.08) from 500 cc, both
+        #     calibrated on printed and measured limits (see the constants)
+        #   Two-stroke: ×1.18-1.26 (narrow band; over-rev kills power fast
+        #     once out of expansion-chamber resonance)
         if is_two_stroke:
             # 2T over-rev varies strongly with powervalve presence. Power-
             # valved bikes (YPVS/RAVE/HPP/KIPS) have more usable band above
@@ -762,16 +778,13 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
             # power-wise falls into noise by 8500). We split the difference.
             redline_factor = 1.26 if (spec.powervalve) else 1.18
         elif cc < 500 and cyls <= 2:
-            redline_factor = 1.30  # small singles / parallel twins
+            redline_factor = SMALL_4T_REDLINE_FACTOR  # small singles / twins
         elif cc < 700 and cyls <= 2:
-            # April 22, 2026: raised 1.22 → 1.32 to close systematic slowness
-            # bias on 500-700cc parallel twins (SV650, Z650, Ninja 650, MT-07,
-            # CB650R, Trident 660, YZF-R7, RS 457, TNT 600i). Real redlines on
-            # this class sit at 10 500 – 11 000 rpm with peak power at 8 000–
-            # 8 500 rpm, giving a ratio of ~1.30–1.35. The old 1.22 under-
-            # estimated top-gear pull and forced premature upshifts that
-            # truncated trap-speed and pushed validation deltas +0.5 to +1.25 s.
-            redline_factor = 1.32  # mid-size twins (MT-07, Z650, Dominar 400)
+            # 2026-12-15: 1.32 -> 1.08. The April 2026 raise from 1.22 assumed
+            # 10,500-11,000 rpm limits at 8,000-8,500 rpm peaks; the printed
+            # ones are lower (MT-07 red zone 10,000 at 9,000, Tenere 700
+            # 9,400, SV650 10,000 at 8,500, RE 650 redline 7,500 at 7,250).
+            redline_factor = MID_TWIN_REDLINE_FACTOR  # MT-07, SV650, RE 650
         elif cc < 700:
             redline_factor = 1.14  # 600cc-class inline-4 (R6, CBR600RR, ZX-6R)
         elif spec.category in ("cruiser", "touring", "muscle"):

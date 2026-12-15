@@ -24,6 +24,29 @@ wheel-dyno power change re-pins them again.
 - The parts count on the site and in the docs now says 527.
 - No stock time moves (`reports/mod_audit_2026_12.md` section 31).
 
+### Fixed — rev limits of singles and twins under 700 cc (2026-12-15)
+- Without a sourced limit the importer put a four-stroke single's or twin's
+  rev limit at x1.30 its rated peak-power rpm (x1.32 from 500 cc). The
+  printed and measured limits of these engines sit lower: Otomotif dyno and
+  road-test limiters, Yamaha owner's-manual red zones, BMW and Suzuki
+  maximum engine speeds and a Rider Magazine redline give medians of x1.15
+  under 500 cc and x1.08 from 500 cc. The two factors move to those medians
+  (`importer.SMALL_4T_REDLINE_FACTOR`, `MID_TWIN_REDLINE_FACTOR`).
+- 12 new entries in `sourced_rev_limits.py` (15 catalog bikes): CBR250RR,
+  Ninja RR Mono, YZF-R25, Y15ZR, MT-07, Tenere 700, Duke 250 and 390,
+  Pulsar NS200 (2012), G 310 R/GS, SV650/SV650X, INT650 and Continental GT.
+  Held, with reasons: YZF-R3 (two Yamaha manuals disagree), Z650 and Ninja
+  650 (limiter and redline disagree), MT-25, MT-15 V2, Apache RR 310 and
+  CBR 250R. Every figure was read blind a second time.
+- New checks: every sourced limit must reach the shipped database, and each
+  factor must stay within 0.03 of the median of its class's sourced limits.
+- Headline 0.2277 s to 0.2244 s over the same 286 runs, bias -0.019 s to
+  +0.006 s. On the 77 bikes of these classes with no sourced limit, 0.310 s
+  to 0.301 s; simulated top speeds 9.7 km/h fast to 5.1 km/h. Entry
+  150-200 and 200-300 get worse through Indian 200 cc bikes that were
+  already slow. Reference times unchanged. Surrogate v2.52.
+  `reports/rev_limits_small_bikes_2026_12.md`.
+
 ### Fixed — ten adventure and cruiser exhaust rows renamed to the products their makers sell (2026-12-15)
 - Six "full systems" are their makers' slip-ons: SC-Project's Norden 901
   and KTM 1290 Super Adventure rows, Remus's R 1200 GS row, Agostini's
