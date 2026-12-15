@@ -22,9 +22,10 @@ wheel-dyno power change re-pins them again.
 - These entries name the MT-07 or Ténéré 700 entry as `sibling_of`, so the
   500-700 cc class median counts the engine once (new guard test). The
   x1.08 factor is unchanged, checked again on 20 held-out bikes.
-- Headline 0.2228 s over 286 runs (from 0.2232, bias +0.0080 s); sport
+- Headline 0.2229 -> 0.2226 s over 286 runs (bias +0.0078 s); sport
   twins 0.175 -> 0.173 s; XSR700 on its MotoStatz test within 0.01 s, R7
-  0.40 s slow. See `reports/rev_limits_big_bikes_2026_12.md` section 9.
+  0.40 s slow. Surrogate v2.57. See
+  `reports/rev_limits_big_bikes_2026_12.md` section 9.
 
 ### Fixed — the XSR155's gearbox and red zone from Yamaha's owner's manual (2026-12-15)
 - Yamaha's 2019 owner's manual for the XSR155 (B1V-F8199-E0, Thailand) prints the

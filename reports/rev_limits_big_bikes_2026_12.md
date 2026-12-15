@@ -241,8 +241,9 @@ sourced limit (CP2 excluded):
 
 x1.08 stays.
 
-**Effect** (286 runs, on main 6833a87): headline 0.2232 -> 0.2228 s (bias
-+0.0084 -> +0.0080 s); sport twins 600-1300 0.1753 -> 0.1734. XSR700 +0.034
+**Effect** (286 runs, on main 4b8a8c2, after the XSR155 PR): headline
+0.2229 -> 0.2226 s (bias +0.0081 -> +0.0078 s); sport twins 600-1300 0.1753
+-> 0.1734. XSR700 +0.034
 -> -0.001 s on MotoStatz's test, YZF-R7 +0.457 -> +0.403 s (trap 179.7 ->
 180.3 vs 187 km/h measured). Tracer 7 (derived row, weight 0.1) and World
 Raid (no test) move 0.05 and 0.02 s. Top speed: 82 matched, mean 9.6 -> 9.7
