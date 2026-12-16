@@ -1,0 +1,374 @@
+"""
+tests/test_maker_lines.py
+=========================
+December 2026 mod audit (reports/mod_audit_2026_12.md, section 42): exhaust
+rows that stand for a maker's line of bike-specific parts fit the bikes the
+maker's or a dealer's listings name (seed_catalogs/maker_lines.py).
+
+* every fitted bike of the old window is listed, unverified or removed, once,
+  and every kept bike says which listing names it or why it is unverified;
+* on the shipped catalog each row fits exactly its kept bikes, carries the
+  mark, the new name and the fit-check mark, and a fresh seed writes the same;
+* the rows keep their power class and the kept bikes are in it; every bike
+  that loses a fit keeps an exhaust row;
+* the evidence file holds the same lists and the gain each removed fit gave;
+* the patch is idempotent, rebuilds the rows as main had them, leaves
+  protected rows alone and runs after the passes it reruns.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import logging
+import os
+import shutil
+import sqlite3
+import tempfile
+from pathlib import Path
+
+import pytest
+
+from motoquant.database.parts_repo import enrich_bike_row_for_fitment
+from motoquant.database.seed_catalogs.exhaust_class import LARGE_SLIP_ONS
+from motoquant.database.seed_catalogs.fit_checks import FIT_CHECKS, fit_check
+from motoquant.database.seed_catalogs.full_systems import FULL_I4_SYSTEMS
+from motoquant.database.seed_catalogs.maker_lines import (
+    KEY,
+    MAKER_LINES,
+    SECTION,
+    apply_maker_lines,
+    description,
+    kept,
+)
+from motoquant.parts import is_compatible
+
+_REPO = Path(__file__).resolve().parent.parent
+_SHIPPED_DB = _REPO / "motoquant.db"
+_PATCH = _REPO / "scripts" / "patch_2026_12_16_maker_lines.py"
+_EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
+_MAKEFILE = _REPO / "Makefile"
+_HP = "engine.peak_power_hp"
+_SLIP = "LV-R6-SLIP"
+_FULLS = sorted(set(MAKER_LINES) - {_SLIP})
+
+# the rows' family rules before section 42
+_WINDOWS = {
+    "YO-R77-600-SS": 750,
+    "AK-600-FS-TI": 750,
+    "AK-600-EVO-FS": 650,
+    "TBR-M2-CBR600": 650,
+    "LV-R6-SLIP": 650,
+}
+_WAS = {
+    "YO-R77-600-SS": "R-77 600cc Full Stainless",
+    "AK-600-FS-TI": "Racing 600cc Full Titanium",
+    "AK-600-EVO-FS": "600cc Evolution Full System",
+    "TBR-M2-CBR600": "M-2 Full System 600 Supersport",
+    "LV-R6-SLIP": "LV-10 Slip-On 600 Supersport",
+}
+
+
+def _load_patch():
+    spec = importlib.util.spec_from_file_location("patch_maker_lines", _PATCH)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _row(conn, pn):
+    conn.row_factory = sqlite3.Row
+    r = conn.execute("SELECT * FROM parts WHERE part_number=?", (pn,)).fetchone()
+    return dict(r) if r else None
+
+
+def _j(v):
+    return json.loads(v) if v else {}
+
+
+def _bikes(conn):
+    conn.row_factory = sqlite3.Row
+    return [
+        enrich_bike_row_for_fitment(conn, dict(r))
+        for r in conn.execute("SELECT * FROM bike_models ORDER BY id")
+    ]
+
+
+def _fitted(bikes, part: dict) -> list[str]:
+    return sorted({b["model_name"] for b in bikes if is_compatible(part, b)[0]})
+
+
+def _old_rules(pn: str, rules: dict) -> dict:
+    """The row's family rule as main had it before section 42."""
+    old = json.loads(json.dumps(rules))
+    old["match"].pop("models")
+    old["match"]["displacement_max_cc"] = _WINDOWS[pn]
+    old["description"] = "600cc supersport I4 exhausts"
+    return old
+
+
+@pytest.fixture(scope="module")
+def evidence():
+    return json.loads(_EVIDENCE.read_text(encoding="utf-8"))["maker_lines"]
+
+
+@pytest.fixture(scope="module")
+def db_path():
+    tmp = tempfile.mkdtemp(prefix="mq_maker_lines_")
+    path = os.path.join(tmp, "motoquant.db")
+    shutil.copyfile(_SHIPPED_DB, path)
+    yield path
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
+@pytest.fixture(scope="module")
+def shipped(db_path):
+    c = sqlite3.connect(db_path)
+    try:
+        bikes = _bikes(c)
+        rows = {pn: _row(c, pn) for pn in MAKER_LINES}
+        fits = {pn: _fitted(bikes, rows[pn]) for pn in MAKER_LINES}
+        old_fits = {
+            pn: _fitted(
+                bikes,
+                {
+                    **rows[pn],
+                    "fitment_rules": json.dumps(
+                        _old_rules(pn, _j(rows[pn]["fitment_rules"]))
+                    ),
+                },
+            )
+            for pn in MAKER_LINES
+        }
+        exhausts = [
+            dict(r)
+            for r in c.execute(
+                "SELECT p.* FROM parts p JOIN parts_categories pc "
+                "ON pc.id = p.category_id WHERE pc.name = 'exhaust'"
+            )
+        ]
+        removed = set()
+        for e in MAKER_LINES.values():
+            removed |= set(e["removed"])
+        no_exhaust = sorted(
+            b["model_name"]
+            for b in bikes
+            if b["model_name"] in removed
+            and not any(is_compatible(p, b)[0] for p in exhausts)
+        )
+    finally:
+        c.close()
+    return rows, fits, old_fits, no_exhaust
+
+
+@pytest.fixture(scope="module")
+def fresh():
+    from motoquant.database.connection import MotoQuantDB
+    from motoquant.database.seed import seed_all
+
+    logging.disable(logging.CRITICAL)
+    try:
+        db = MotoQuantDB(":memory:")
+        db.initialize()
+        seed_all(db)
+        rows = {pn: _row(db.conn, pn) for pn in MAKER_LINES}
+        db.close()
+    finally:
+        logging.disable(logging.NOTSET)
+    return rows
+
+
+class TestModule:
+    def test_each_bike_is_settled_once(self):
+        for pn, e in MAKER_LINES.items():
+            sets = [set(e["listed"]), set(e["unverified"]), set(e["removed"])]
+            for i, a in enumerate(sets):
+                for b in sets[i + 1 :]:
+                    assert not a & b, pn
+            assert e["listed"], pn
+            assert all(e["listed"].values()), pn
+            assert all(e["unverified"].values()), pn
+            assert all(e["removed"].values()), pn
+            assert kept(pn) == sorted(set(e["listed"]) | set(e["unverified"]))
+
+    def test_every_row_cites_pages(self):
+        for pn, e in MAKER_LINES.items():
+            assert len(e["urls"]) >= 5, pn
+            assert all(u.startswith("https://") for u in e["urls"]), pn
+            assert len(set(e["urls"])) == len(e["urls"]), pn
+
+    def test_fit_checks_come_from_the_module(self):
+        for pn, e in MAKER_LINES.items():
+            assert set(FIT_CHECKS[pn]["checked"]) == set(e["listed"])
+            assert set(FIT_CHECKS[pn]["unverified"]) == set(e["unverified"])
+            assert SECTION in FIT_CHECKS[pn]["basis"]
+            for bike in e["unverified"]:
+                assert bike in FIT_CHECKS[pn]["unverified_why"], (pn, bike)
+
+    def test_rows_renamed_for_the_kind_name_its_lines(self):
+        assert "R55" in MAKER_LINES["YO-R77-600-SS"]["model_name"]
+        assert "S1R" in MAKER_LINES["TBR-M2-CBR600"]["model_name"]
+        assert "LV Corsa" in MAKER_LINES[_SLIP]["model_name"]
+        # Akrapovic's names already say Racing / Evolution
+        assert MAKER_LINES["AK-600-FS-TI"]["model_name"] is None
+        assert MAKER_LINES["AK-600-EVO-FS"]["model_name"] is None
+
+
+class TestShipped:
+    @pytest.mark.parametrize("pn", sorted(MAKER_LINES))
+    def test_row_fits_exactly_the_kept_bikes(self, shipped, pn):
+        rows, fits, old_fits, _ = shipped
+        e = MAKER_LINES[pn]
+        assert fits[pn] == kept(pn)
+        # the old window held exactly the bikes the module settles
+        settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
+        assert set(old_fits[pn]) == settled, pn
+        rules = _j(rows[pn]["fitment_rules"])
+        assert rules["match"]["models"] == kept(pn)
+        assert rules["description"] == description(pn)
+        assert rows[pn]["fitment_notes"] == description(pn)
+
+    @pytest.mark.parametrize("pn", sorted(MAKER_LINES))
+    def test_row_carries_the_marks_and_name(self, shipped, pn):
+        rows, _, _, _ = shipped
+        e = MAKER_LINES[pn]
+        specs = _j(rows[pn]["specifications"])
+        assert specs["fit_check"] == fit_check(pn)
+        mark = specs[KEY]
+        assert mark["kind"] == e["kind"] and mark["audit"] == SECTION
+        assert mark["not_listed"] == sorted(e["removed"])
+        if e["model_name"]:
+            assert rows[pn]["model_name"] == e["model_name"]
+            assert mark["model_name_was"] == _WAS[pn]
+        else:
+            assert rows[pn]["model_name"] == _WAS[pn]
+            assert "model_name_was" not in mark
+
+    @pytest.mark.parametrize("pn", sorted(MAKER_LINES))
+    def test_fresh_seed_writes_the_same(self, shipped, fresh, pn):
+        rows = shipped[0]
+        assert fresh[pn] is not None, pn
+        for k in ("model_name", "fitment_notes"):
+            assert fresh[pn][k] == rows[pn][k], (pn, k)
+        # (the June 2026 mass deltas of two rows differ between a fresh seed
+        # and the shipped catalog already; section 42 writes no parameter)
+        for k in ("fitment_rules", "param_multipliers"):
+            assert _j(fresh[pn][k]) == _j(rows[pn][k]), (pn, k)
+        fs, ss = _j(fresh[pn]["specifications"]), _j(rows[pn]["specifications"])
+        assert fs[KEY] == ss[KEY] and fs["fit_check"] == ss["fit_check"]
+
+    def test_power_class_is_kept(self, shipped):
+        rows = shipped[0]
+        for pn in _FULLS:
+            assert pn in FULL_I4_SYSTEMS, pn
+        assert _SLIP in LARGE_SLIP_ONS
+        assert _j(rows[_SLIP]["param_multipliers"])[_HP] == 1.007
+        for pn in MAKER_LINES:
+            assert _HP not in _j(rows[pn]["param_deltas"]), pn
+
+    def test_no_bike_that_loses_a_fit_is_left_without_an_exhaust(self, shipped):
+        assert shipped[3] == []
+
+
+class TestEvidence:
+    def test_evidence_holds_the_module(self, evidence):
+        assert set(evidence["rows"]) == set(MAKER_LINES)
+        for pn, e in MAKER_LINES.items():
+            ev = evidence["rows"][pn]
+            assert ev["listed"] == e["listed"], pn
+            assert ev["unverified"] == e["unverified"], pn
+            assert ev["removed"] == e["removed"], pn
+            assert ev["urls"] == e["urls"], pn
+            assert ev["model_name_was"] == _WAS[pn]
+            assert set(ev["removed_fit_gain_s"]) == set(e["removed"]), pn
+            assert ev["removed_fit_gain_summary_s"]["bikes"] == len(e["removed"])
+
+    def test_evidence_fit_checks_match(self, evidence):
+        for pn in MAKER_LINES:
+            assert evidence["fit_checks"][pn] == {
+                "checked": sorted(MAKER_LINES[pn]["listed"]),
+                "unverified": sorted(MAKER_LINES[pn]["unverified"]),
+            }
+
+
+class TestPatch:
+    def test_patch_runs_after_the_passes_it_reruns(self):
+        text = _MAKEFILE.read_text()
+        chain = text.split("RESEED_CHAIN", 1)[1].split("\n\n", 1)[0]
+        names = [w.strip(" \\=:") for w in chain.split() if w.startswith("patch_")]
+        at = names.index("patch_2026_12_16_maker_lines")
+        for earlier in (
+            "patch_2026_07_06_catalog_integrity",
+            "patch_2026_12_15_named_fitment",
+            "patch_2026_12_15_full_systems",
+            "patch_2026_12_15_exhaust_class",
+            "patch_2026_12_15_value_sources",
+            "patch_2026_12_15_sc_project_fitment",
+            "patch_2026_12_15_small_twin_exhausts",
+        ):
+            assert names.index(earlier) < at, earlier
+
+    def test_patch_is_idempotent_and_rebuilds_main_rows(self, db_path):
+        patch = _load_patch()
+        assert patch.apply(db_path) == {
+            "narrowed": [],
+            "fit_checks_changed": [],
+            "missing": [],
+            "marks_changed": [],
+        }
+        tmp = tempfile.mkdtemp(prefix="mq_maker_lines_old_")
+        try:
+            old = os.path.join(tmp, "old.db")
+            shutil.copyfile(db_path, old)
+            c = sqlite3.connect(old)
+            for pn in MAKER_LINES:
+                r = _row(c, pn)
+                specs = _j(r["specifications"])
+                specs.pop(KEY)
+                specs.pop("fit_check")
+                c.execute(
+                    "UPDATE parts SET model_name=?, fitment_notes=NULL, "
+                    "fitment_rules=?, specifications=? WHERE id=?",
+                    (
+                        _WAS[pn],
+                        json.dumps(_old_rules(pn, _j(r["fitment_rules"]))),
+                        json.dumps(specs),
+                        r["id"],
+                    ),
+                )
+            c.commit()
+            c.close()
+            res = patch.apply(old)
+            assert res["narrowed"] == list(MAKER_LINES)
+            assert res["fit_checks_changed"] == list(MAKER_LINES)
+            assert res["missing"] == []
+            a, b = sqlite3.connect(db_path), sqlite3.connect(old)
+            for pn in MAKER_LINES:
+                ra, rb = _row(a, pn), _row(b, pn)
+                for k in ("model_name", "fitment_notes"):
+                    assert ra[k] == rb[k], (pn, k)
+                for k in ("fitment_rules", "specifications", "param_multipliers"):
+                    assert _j(ra[k]) == _j(rb[k]), (pn, k)
+            a.close()
+            b.close()
+            assert patch.apply(old)["narrowed"] == []
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_protected_rows_are_left_alone(self, db_path):
+        c = sqlite3.connect(db_path)
+        try:
+            top = c.execute("SELECT MAX(id) FROM parts").fetchone()[0]
+            res = apply_maker_lines(c, min_id=top, dry_run=True)
+            assert res["changed"] == [] and res["unchanged"] == []
+        finally:
+            c.close()
+
+    def test_dry_run_changes_nothing(self, db_path):
+        c = sqlite3.connect(db_path)
+        before = {pn: _row(c, pn) for pn in MAKER_LINES}
+        c.close()
+        _load_patch().apply(db_path, dry_run=True)
+        c = sqlite3.connect(db_path)
+        assert {pn: _row(c, pn) for pn in MAKER_LINES} == before
+        c.close()

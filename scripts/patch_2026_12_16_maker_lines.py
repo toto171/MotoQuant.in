@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""patch_2026_12_16_maker_lines.py -- 600 cc maker-line exhaust rows fit what their makers list.
+
+Part of the December 2026 mod audit (reports/mod_audit_2026_12.md, section
+42). Five exhaust rows stand for a maker's line of bike-specific parts
+(Yoshimura and Two Brothers full systems, Akrapovič's Racing and Evolution
+full systems, LeoVince slip-ons) but fitted every sport inline four of
+550-750 or 550-650 cc. Each now fits the bikes the maker's or a dealer's
+listings name, and records which of them no page names exactly
+(seed_catalogs/maker_lines.py, seed_catalogs/fit_checks.py). Three rows are
+renamed for the kind they stand for. The unsourced marks are applied again.
+The seed applies the same.
+
+Idempotent: a second run changes nothing. Chain position: last.
+
+Usage:
+    MOTOQUANT_DB=<db> python scripts/patch_2026_12_16_maker_lines.py [--dry-run]
+"""
+
+from __future__ import annotations
+
+import os
+import sqlite3
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from motoquant.database.seed_catalogs.fit_checks import (  # noqa: E402
+    apply_fit_checks,
+)
+from motoquant.database.seed_catalogs.maker_lines import (  # noqa: E402
+    apply_maker_lines,
+)
+from motoquant.database.seed_catalogs.value_sources import (  # noqa: E402
+    apply_unsourced_marks,
+)
+
+
+def apply(db_path: str, dry_run: bool = False) -> dict:
+    conn = sqlite3.connect(db_path)
+    try:
+        lines = apply_maker_lines(conn, dry_run=dry_run)
+        checks = apply_fit_checks(conn, dry_run=dry_run)
+        marks = apply_unsourced_marks(conn, dry_run=dry_run)
+    finally:
+        conn.close()
+    return {
+        "narrowed": lines["changed"],
+        "fit_checks_changed": checks["changed"],
+        "missing": lines["missing"] + checks["missing"],
+        "marks_changed": marks["changed"],
+    }
+
+
+if __name__ == "__main__":
+    db = os.environ.get("MOTOQUANT_DB", "motoquant.db")
+    dry = "--dry-run" in sys.argv
+    print(f"maker lines patch on {db}{' (dry run)' if dry else ''}:")
+    print(f"  {apply(db, dry_run=dry)}")

@@ -567,15 +567,22 @@ RULE_FIXES: list[dict] = [
         "name": "Grand National RE Twin",
         "rename": "Grand National Slip-On (HD/Indian V-Twin)",
     },
+    # renamed_later: the December 2026 mod audit renamed the row again for
+    # the maker's line it stands for (section 42, seed_catalogs/
+    # maker_lines.py); a row found under that name is already done.
     {
         "brand": "Two Brothers",
         "name": "M-2 Full CBR600",
         "rename": "M-2 Full System 600 Supersport",
+        "renamed_later": "Full System 600 Supersport (M-2, S1R or Tarmac, by bike)",
     },
     {
         "brand": "Leo Vince",
         "name": "LV-10 YZF-R6 Slip-On",
         "rename": "LV-10 Slip-On 600 Supersport",
+        "renamed_later": (
+            "Slip-On 600 Supersport (LV-10, LV Corsa, LV One or GP, by bike)"
+        ),
     },
     {
         "brand": "JT Sprockets",
@@ -649,6 +656,10 @@ def _apply_rule_fixes(conn) -> tuple[int, int, list[str]]:
         if row is None and "rename" in fix:
             # Maybe already renamed by a prior run
             row = _find_part(conn, fix["brand"], fix["rename"])
+        if row is None and "renamed_later" in fix:
+            if _find_part(conn, fix["brand"], fix["renamed_later"]) is not None:
+                noop += 1
+                continue
         if row is None:
             problems.append(f"part not found: {fix['brand']} / {fix['name']}")
             continue
