@@ -472,5 +472,8 @@ was a V-twin. The layout reaches parts fitment through
 (`scripts/engine_layouts.json`), to what the name says and to same-engine
 siblings. Some parts rules use the layout as a stand-in for a kind of bike
 (an "I4" fork kit), so a correction can drop parts that have nothing to do
-with the engine: list the fits that move before applying it
-(`reports/engine_layouts_2026_12.md`).
+with the engine: list the fits that move before applying it, and have the
+rule name the bikes its maker lists (`also_models`) first
+(`reports/engine_layouts_2026_12.md`, `seed_catalogs/layout_proxies.py`).
+Layout values: I1/I2/I3/I4/I6, V2/V3/V4, `flat_2` (BMW R twins), `flat_6`
+(Gold Wing), `square_4` (RG500).

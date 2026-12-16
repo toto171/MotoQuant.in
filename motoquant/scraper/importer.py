@@ -293,6 +293,11 @@ _V_TWIN_MODEL_TOKENS = {
     "Tesi 1D",  # Bimota: Ducati 851 90-degree V-twin
     "1250TR-G",  # CFMoto: 75-degree V-twin
     "Chinchilla",  # Benda Chinchilla 500: V-twin
+    # Two-stroke 250 V-twins, held until the parts rules that used "I2" for a
+    # small bike named their bikes (mod audit section 47).
+    "RGV250",  # Suzuki RGV250 Gamma: 90-degree V-twin
+    "NSR250",  # Honda NSR250R: 90-degree V-twin
+    "RS250",  # Aprilia RS250: the RGV250's Suzuki V-twin
 }
 
 # 4-cylinder V4 models (rest are assumed I4).
@@ -317,7 +322,23 @@ _V4_MODEL_TOKENS = {
     # importer stamped I4.
     "V4SV",  # Norton V4SV: 72-degree V4
     "VMAX",  # Yamaha VMAX 1200 (70-degree) and VMAX 1700 (65-degree) V4s
+    # Held until the parts rules that used "I4" for a sport bike named their
+    # bikes (mod audit section 47, layout_proxies.py).
+    "VFR750",  # Honda RC30 (VFR750R): 90-degree V4
+    "RC30",
 }
+
+# 4-cylinder square fours (two crankshafts, cylinders in a square).
+# December 16, 2026 (layout audit): Suzuki's RG500 Gamma is a square-four
+# two-stroke, from the RG500 GP bike.
+_SQUARE_4_MODEL_TOKENS = {
+    "RG500",
+}
+
+# 2-cylinder flat twins: BMW's R models are its boxer twins, from the R 32
+# to the R 1300 and R 12; its F twins are parallel twins (December 16, 2026
+# layout audit, scripts/engine_layouts.json).
+_BMW_BOXER_PREFIX = "R"
 
 # 3-cylinder V3 models (rest are assumed I3). December 16, 2026 (layout
 # audit): Honda's NS400R is a 90-degree V3 two-stroke.
@@ -328,7 +349,8 @@ _V3_MODEL_TOKENS = {
 
 def _infer_cylinder_config(spec: "BikeSpec") -> str | None:
     """
-    Infer the cylinder configuration (I4/V4/V2/I2/I1/I3/V3/I6) from a BikeSpec.
+    Infer the cylinder configuration (I1/I2/I3/I4/I6, V2/V3/V4, flat_2,
+    flat_6, square_4) from a BikeSpec.
 
     Used to populate EngineParams.cylinder_config at import time so the
     parts-compatibility engine can filter fitment by engine family.
@@ -345,7 +367,9 @@ def _infer_cylinder_config(spec: "BikeSpec") -> str | None:
     if cyls == 1:
         return "I1"
     if cyls == 2:
-        # V-twin vs parallel twin discrimination
+        # V-twin vs flat twin vs parallel twin discrimination
+        if make == "BMW" and model.startswith(_BMW_BOXER_PREFIX):
+            return "flat_2"
         if make in _V_TWIN_2CYL_MAKES:
             return "V2"
         for tok in _V_TWIN_MODEL_TOKENS:
@@ -358,6 +382,9 @@ def _infer_cylinder_config(spec: "BikeSpec") -> str | None:
                 return "V3"
         return "I3"
     if cyls == 4:
+        for tok in _SQUARE_4_MODEL_TOKENS:
+            if tok in model:
+                return "square_4"
         for tok in _V4_MODEL_TOKENS:
             if tok in model:
                 return "V4"
