@@ -172,6 +172,10 @@ KNOWN_EXHAUST_GAPS = {
         for maker, model in NO_EXHAUST_BIKES
         if (maker, model) not in COVERED_BIKES
     ),
+    # Split off the 2019-2024 Supra GTR 150 by Astra Honda's rating on 16 Dec
+    # 2026 (reports/supra_gtr_split_2026_12_16.md): the same machine, which
+    # section 46 left with no exhaust.
+    "Honda Supra GTR 150 (Indonesia) (2016-2018)",
 }
 KNOWN_LOW_PART_COUNT = {
     "Grom MSX125 (2022-2026)",
