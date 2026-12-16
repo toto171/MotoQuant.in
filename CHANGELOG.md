@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — Vance & Hines's Hi-Output 2-into-1 and Power Duals fit what Vance & Hines lists (2026-12-16)
+- Vance & Hines's "Hi-Output 2-into-1 Cruiser" fitted 19 Harley-Davidson and
+  Indian cruisers and tourers. Its only Hi-Output 2-into-1 is now the
+  Stainless 2-1 for the Milwaukee-Eight Softail, so the row fits the Fat Bob
+  114, Street Bob 114, Low Rider S 117, Low Rider ST and Breakout 117; the
+  Breakout, which a dealer's list excludes, is marked unverified.
+- The "PowerDual 2-into-1" slip-on is Vance & Hines's Power Duals, a head
+  pipe for Harley-Davidson Touring sold without mufflers. The row is renamed
+  to it and fits the Road Glide only (23 bikes before). Fits 37,763 → 37,727;
+  values and stock times unchanged (report section 57).
 ### Changed — S&S's Grand National full system fits the M8 Softails S&S lists (2026-12-16)
 - S&S's "Grand National Cruiser Full System" fitted every Harley-Davidson and
   Indian cruiser and tourer from 800 cc (19 bikes). S&S's Grand National
