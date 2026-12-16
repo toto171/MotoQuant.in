@@ -202,8 +202,10 @@ class TestBands:
             # crossed into the middle band (reports/engine_ratings_2026_12.md);
             # the bound followed the V85 TT to its own 59 kW = 79.1 hp the
             # same day (reports/adventure_audit_2026_12.md), so it is back
-            # in the large band, at the bound, as it was at 80.
-            "ST-SLIP-U": 278,
+            # in the large band, at the bound, as it was at 80. The V-Strom
+            # 1050 split at 2023 (reports/adventure_audit_2026_12.md,
+            # section 6) adds one large-band bike.
+            "ST-SLIP-U": 279,
             "ST-SLIP-U-S": 80,
             "ST-SLIP-U-MID": 38,
         }

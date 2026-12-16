@@ -10,8 +10,8 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "539 bikes" / "508 parts" / "254 tires" /
- * "20 venues" / "312 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * (`num: N, label: 'BIKES'`), the "540 bikes" / "508 parts" / "254 tires" /
+ * "20 venues" / "313 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -28,7 +28,7 @@ import StructuredData, { FAQ_ITEMS, faqSchema, SITE_URL, OG_IMAGE } from './Stru
 
 const HOME_TITLE = 'Motorcycle quarter-mile and drag race simulator | MotoQuant';
 const HOME_DESCRIPTION =
-  "Free quarter-mile simulator for 539 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
+  "Free quarter-mile simulator for 540 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
 
 export const metadata = {
   title: { absolute: HOME_TITLE },
@@ -68,7 +68,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.1125, mae: 0.228, n: 24 },
   { name: 'Sport bikes, 600–1000 cc', bias: -0.0009, mae: 0.1752, n: 81 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0323, mae: 0.1720, n: 48 },
-  { name: 'All bikes, weighted overall', bias: -0.0407, mae: 0.2198, n: 282 },
+  { name: 'All bikes, weighted overall', bias: -0.0399, mae: 0.2196, n: 283 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -89,7 +89,7 @@ const TOP10 = [
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
-  { num: 539, label: 'BIKES' },
+  { num: 540, label: 'BIKES' },
   { num: 508, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
@@ -134,7 +134,7 @@ const TASKS = [
 const STEPS = [
   {
     title: 'Pick your bike',
-    body: 'Choose from 539 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
+    body: 'Choose from 540 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
   },
   {
     title: 'Say where you are racing',
@@ -199,7 +199,7 @@ export default function HomePage() {
                   Open the simulator
                 </Link>
                 <Link href="/bikes" className="btn-ghost">
-                  Browse 539 bikes
+                  Browse 540 bikes
                 </Link>
               </div>
 

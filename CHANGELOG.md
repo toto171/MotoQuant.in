@@ -11,6 +11,24 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the V-Strom 1050 split at its 2023 gearbox (2026-12-16)
+- The 2020-2026 row is now 2020-2022 and 2023-2026. Suzuki changed 1st and
+  6th gear and the final drive (17/41 to 17/45) for 2023; each row carries
+  its own set from MCNews' new-vs-previous table, read in two sources
+  (`motoquant/scraper/sourced_gearing.py`). The old row carried a set that
+  matches neither.
+- Both are rated 79 kW (105.9 hp; the row carried 107 PS). The 2023 bike
+  is at Suzuki's 242 kg kerb; the 2020-2022 row keeps 247 kg.
+- inSella's 2023 SE test is the 2023-2026 row's bound test; FastestLaps'
+  aggregator row (weight 0.5) now scores the 2020-2022 row. Catalog 540
+  bikes, 313 benchmark rows.
+- The two sourced gearboxes move the big-twin band median primary
+  (`importer._SOURCED_PRIMARY_BANDS`, 800 cc and up) from 1.77 to 1.7878;
+  twelve bikes with no gearing document use it, and the four scored ones run
+  0.002-0.006 s slower. The reference times do not move.
+- Headline 0.2198 → 0.2196 s, 282 → 283 scored bikes; adventure 0.2681 →
+  0.2623 s (reports/adventure_audit_2026_12.md, section 6).
+
 ### Docs — the Benelli 500 twins and Royal Enfield 452 singles checked; no catalog change (2026-12-16)
 - The two engine pairs that miss together on inSella (Benelli 500 twins
   quick, RE 452 singles slow) checked against maker and test documents.

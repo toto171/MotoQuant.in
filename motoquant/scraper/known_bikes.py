@@ -9136,14 +9136,17 @@ SUZUKI_VSTROM_1050_2020 = spec_from_dict(
         "model_name": "V-Strom 1050",
         "model_code": "AE",
         "year_from": 2020,
-        "year_to": 2026,
+        "year_to": 2022,
         "category": "adventure",
         "displacement_cc": 1037.0,
         "bore_mm": 100.0,
         "stroke_mm": 66.0,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 107.0,
+        # Rating: Suzuki Hungary V-Strom 1050 product information "79.0kW /
+        # 8,500rpm"; moto-data.net dl-1050-v-strom-2023 "107.4 hp / 79 kW @ 8500
+        # rpm". 79 kW x 1.341 = 105.9 hp (107 is PS).
+        "peak_power_hp": 105.9,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 100.0,
         "peak_torque_rpm": 6000,
@@ -9151,7 +9154,10 @@ SUZUKI_VSTROM_1050_2020 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        "gear_ratios": [2.687, 1.900, 1.434, 1.158, 0.956, 0.823],
+        # Gearbox and final drive as Suzuki printed them for the 2020-2022 bike:
+        # see sourced_gearing.py. The row used to carry an unsourced set
+        # (2.687 ... 0.823) that matches neither of Suzuki's.
+        "gear_ratios": [3.000, 1.933, 1.500, 1.227, 1.086, 1.000],
         "front_sprocket": 17,
         "rear_sprocket": 41,
         "chain_pitch": "525",
@@ -9159,6 +9165,53 @@ SUZUKI_VSTROM_1050_2020 = spec_from_dict(
         # published kerb (wet, full tank) figure. Source:
         # Suzuki "Curb Weight 247 kg" (suzukicycles.org V-Strom 1050XT 2020-2022).
         "wet_mass_kg": 247.0,
+        "wheelbase_mm": 1555.0,
+        "front_tire_size": "110/80R19",
+        "rear_tire_size": "150/70R17",
+        "cd": 0.82,
+        "frontal_area_m2": 0.58,
+    },
+    source_name="spec_sheet",
+)
+
+# Suzuki V-Strom 1050 (2023-2026): the 2023 update kept the engine and changed
+# the gearbox (taller 1st and 6th) and the final drive (17/41 to 17/45), so the
+# 2020-2026 entry was split at 2023 (reports/adventure_audit_2026_12.md).
+SUZUKI_VSTROM_1050_2023 = spec_from_dict(
+    {
+        "manufacturer": "Suzuki",
+        "model_name": "V-Strom 1050",
+        "model_code": "AE",
+        "year_from": 2023,
+        "year_to": 2026,
+        "category": "adventure",
+        "displacement_cc": 1037.0,
+        "bore_mm": 100.0,
+        "stroke_mm": 66.0,
+        "compression_ratio": 11.5,
+        "cylinders": 2,
+        # Rating: MCNews.com.au 2023 V-Strom 1050DE review, spec table "Power
+        # 106 hp / 79 kW at 8500 rpm" (same for 2023 and the earlier bike);
+        # moto-data.net dl-1050-v-strom-2023 "107.4 hp / 79 kW @ 8500 rpm".
+        # 79 kW x 1.341 = 105.9 hp (107 is PS).
+        "peak_power_hp": 105.9,
+        "peak_power_rpm": 8500,
+        "peak_torque_nm": 100.0,
+        "peak_torque_rpm": 6000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        # Gearbox and final drive: see sourced_gearing.py (2023 set).
+        "gear_ratios": [2.666, 1.933, 1.500, 1.227, 1.086, 0.913],
+        "front_sprocket": 17,
+        "rear_sprocket": 45,
+        "chain_pitch": "525",
+        # Kerb weight: Suzuki product information 99999-A0025-221 (Sep 2022,
+        # V-STROM 1050 / 1050DE, suzuki.co.nz) "Curb mass 242kg (534lbs)" for the
+        # V-Strom 1050; MCNews.com.au "Kerb mass 242 kg with full tank". inSella's
+        # 2023 SE quotes 242 kg declared.
+        "wet_mass_kg": 242.0,
         "wheelbase_mm": 1555.0,
         "front_tire_size": "110/80R19",
         "rear_tire_size": "150/70R17",
@@ -13823,6 +13876,7 @@ ALL_KNOWN_BIKES = [
     SUZUKI_BANDIT_1250_2007,
     SUZUKI_VSTROM_650_2012,
     SUZUKI_VSTROM_1050_2020,
+    SUZUKI_VSTROM_1050_2023,
     SUZUKI_BKING_2008,
     SUZUKI_GSXR750_K5,
     # BMW (worldwide)

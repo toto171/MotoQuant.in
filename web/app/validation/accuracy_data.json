@@ -5,20 +5,20 @@
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 282,
+ "n_matched": 283,
  "n_stated_conditions": 181,
  "overall": {
-  "n": 282,
-  "w_mean_abs": 0.2198,
-  "w_bias": -0.0407,
-  "raw_mean_abs": 0.2436
+  "n": 283,
+  "w_mean_abs": 0.2196,
+  "w_bias": -0.0399,
+  "raw_mean_abs": 0.2433
  },
  "distribution": {
-  "within_0_05": 49,
+  "within_0_05": 50,
   "within_0_10": 89,
   "within_0_20": 155,
-  "within_0_50": 253,
-  "within_1_00": 274
+  "within_0_50": 254,
+  "within_1_00": 275
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -31,8 +31,8 @@
   "sport-twin-600-1300": {
    "n": 48,
    "w_mean_abs": 0.172,
-   "w_bias": -0.0323,
-   "raw_mean_abs": 0.1758,
+   "w_bias": -0.0322,
+   "raw_mean_abs": 0.1757,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -57,10 +57,10 @@
    "label": "Entry (200-300cc)"
   },
   "adventure": {
-   "n": 14,
-   "w_mean_abs": 0.2681,
-   "w_bias": -0.2164,
-   "raw_mean_abs": 0.251,
+   "n": 15,
+   "w_mean_abs": 0.2623,
+   "w_bias": -0.1954,
+   "raw_mean_abs": 0.2457,
    "label": "Adventure (700cc+)"
   },
   "mid-twin-300-500": {
@@ -79,9 +79,9 @@
   },
   "cruiser-700-1300": {
    "n": 10,
-   "w_mean_abs": 0.279,
-   "w_bias": 0.0059,
-   "raw_mean_abs": 0.3053,
+   "w_mean_abs": 0.2785,
+   "w_bias": 0.0065,
+   "raw_mean_abs": 0.3047,
    "label": "Cruiser (700-1300cc)"
   },
   "mid-twin-500-700": {
@@ -114,9 +114,9 @@
   },
   "touring": {
    "n": 5,
-   "w_mean_abs": 0.1814,
-   "w_bias": 0.103,
-   "raw_mean_abs": 0.188,
+   "w_mean_abs": 0.1803,
+   "w_bias": 0.1041,
+   "raw_mean_abs": 0.187,
    "label": "Touring"
   },
   "cruiser-1300+": {
@@ -1068,6 +1068,44 @@
    "tests": null
   },
   {
+   "make": "Harley-Davidson",
+   "model": "Nightster",
+   "year": 2022,
+   "disp_cc": 975,
+   "real_et": 12.155,
+   "sim_et": 12.1156,
+   "delta": -0.0396,
+   "abs_delta": 0.0396,
+   "real_trap": 175.9,
+   "sim_trap": 179.1,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "Cycle World Issue 3 2022 (Nightster comparison)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 11.9657,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World Issue 3 2022 (Nightster comparison)",
+     "weight": 0.7,
+     "real_et": 12.52,
+     "sim_et": 12.0297,
+     "delta": -0.4903,
+     "conditions": "row"
+    },
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+     "weight": 1.0,
+     "real_et": 11.9,
+     "sim_et": 12.1758,
+     "delta": 0.2758,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "MV Agusta",
    "model": "Brutale 1000 RR",
    "year": 2019,
@@ -1270,44 +1308,6 @@
    ]
   },
   {
-   "make": "Harley-Davidson",
-   "model": "Nightster",
-   "year": 2022,
-   "disp_cc": 975,
-   "real_et": 12.155,
-   "sim_et": 12.1094,
-   "delta": -0.0459,
-   "abs_delta": 0.0459,
-   "real_trap": 175.9,
-   "sim_trap": 179.0,
-   "cluster": "cruiser-700-1300",
-   "cluster_label": "Cruiser (700-1300cc)",
-   "source": "Cycle World Issue 3 2022 (Nightster comparison)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "row",
-   "sim_et_generic": 11.9596,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World Issue 3 2022 (Nightster comparison)",
-     "weight": 0.7,
-     "real_et": 12.52,
-     "sim_et": 12.0233,
-     "delta": -0.4967,
-     "conditions": "row"
-    },
-    {
-     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
-     "weight": 1.0,
-     "real_et": 11.9,
-     "sim_et": 12.1696,
-     "delta": 0.2696,
-     "conditions": null
-    }
-   ]
-  },
-  {
    "make": "Suzuki",
    "model": "Gixxer 250",
    "year": 2019,
@@ -1338,33 +1338,54 @@
    "delta": -0.0478,
    "abs_delta": 0.0478,
    "real_trap": 209.6,
-   "sim_trap": 205.8,
+   "sim_trap": 206.0,
    "cluster": "sport-twin-600-1300",
    "cluster_label": "Sport twins (600-1300cc)",
    "source": "Sport Rider 12/98 (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.6915,
+   "sim_et_generic": 10.6913,
    "n_tests": 2,
    "tests": [
     {
      "source": "Sport Rider 12/98 (Cycle World sportbike-performance-numbers, timing-strip)",
      "weight": 1.0,
      "real_et": 10.75,
-     "sim_et": 10.7638,
-     "delta": 0.0138,
+     "sim_et": 10.7642,
+     "delta": 0.0142,
      "conditions": "sport-rider-hpcc"
     },
     {
      "source": "Sport Rider 10/98, TL1000R ('98) (Cycle World sportbike-performance-numbers, timing-strip)",
      "weight": 1.0,
      "real_et": 10.76,
-     "sim_et": 10.6506,
-     "delta": -0.1094,
+     "sim_et": 10.6502,
+     "delta": -0.1098,
      "conditions": "sport-rider-hpcc"
     }
    ]
+  },
+  {
+   "make": "BMW",
+   "model": "R 1250 RT",
+   "year": 2021,
+   "disp_cc": 1254,
+   "real_et": 11.4,
+   "sim_et": 11.3516,
+   "delta": -0.0484,
+   "abs_delta": 0.0484,
+   "real_trap": 0.0,
+   "sim_trap": 202.1,
+   "cluster": "touring",
+   "cluster_label": "Touring",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
   },
   {
    "make": "Yamaha",
@@ -1401,27 +1422,6 @@
    "cluster": "single-300-500",
    "cluster_label": "Singles (300-500cc)",
    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2024 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "BMW",
-   "model": "R 1250 RT",
-   "year": 2021,
-   "disp_cc": 1254,
-   "real_et": 11.4,
-   "sim_et": 11.3465,
-   "delta": -0.0535,
-   "abs_delta": 0.0535,
-   "real_trap": 0.0,
-   "sim_trap": 202.0,
-   "cluster": "touring",
-   "cluster_label": "Touring",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
@@ -3353,6 +3353,27 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "V-Strom 1050",
+   "year": 2023,
+   "disp_cc": 1037.0,
+   "real_et": 12.1,
+   "sim_et": 11.9486,
+   "delta": -0.1514,
+   "abs_delta": 0.1514,
+   "real_trap": 0.0,
+   "sim_trap": 184.3,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Honda",
    "model": "CBR250RR SP (Indonesia)",
    "year": 2020,
@@ -4293,27 +4314,6 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "V-Strom 1050",
-   "year": 2020,
-   "disp_cc": 1037.0,
-   "real_et": 12.1,
-   "sim_et": 11.9,
-   "delta": -0.2,
-   "abs_delta": 0.2,
-   "real_trap": 0.0,
-   "sim_trap": 183.1,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Yamaha",
    "model": "FZR1000 EXUP",
    "year": 1989,
@@ -4688,6 +4688,27 @@
    "quality": "instrumented",
    "conditions": "row",
    "sim_et_generic": 12.182,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Suzuki",
+   "model": "V-Strom 1050",
+   "year": 2020,
+   "disp_cc": 1037.0,
+   "real_et": 11.56,
+   "sim_et": 11.7794,
+   "delta": 0.2194,
+   "abs_delta": 0.2194,
+   "real_trap": 184,
+   "sim_trap": 184.4,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "FastestLaps/zeroto60 (11.56s @ 114.1mph, 0-60 3.61s)",
+   "weight": 0.5,
+   "quality": "aggregator",
+   "conditions": null,
+   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },
@@ -6021,11 +6042,11 @@
    "year": 2025,
    "disp_cc": 947,
    "real_et": 11.2,
-   "sim_et": 10.8472,
-   "delta": -0.3528,
-   "abs_delta": 0.3528,
+   "sim_et": 10.8504,
+   "delta": -0.3496,
+   "abs_delta": 0.3496,
    "real_trap": 0.0,
-   "sim_trap": 205.0,
+   "sim_trap": 205.1,
    "cluster": "sport-twin-600-1300",
    "cluster_label": "Sport twins (600-1300cc)",
    "source": "Corner Speed Blog road test (magazine tier; no trap published)",
@@ -6954,6 +6975,27 @@
    ]
   },
   {
+   "make": "Triumph",
+   "model": "Thruxton 1200 R",
+   "year": 2016,
+   "disp_cc": 1200.0,
+   "real_et": 12.22,
+   "sim_et": 11.6141,
+   "delta": -0.6059,
+   "abs_delta": 0.6059,
+   "real_trap": 178.0,
+   "sim_trap": 184.3,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "TriumphRat owner forum timeslip",
+   "weight": 0.3,
+   "quality": "forum_or_timeslip",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "KTM",
    "model": "RC 390",
    "year": 2022,
@@ -6969,27 +7011,6 @@
    "source": "MotoStatz (Dragy, RC 390 373cc, 99 mph trap)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Triumph",
-   "model": "Thruxton 1200 R",
-   "year": 2016,
-   "disp_cc": 1200.0,
-   "real_et": 12.22,
-   "sim_et": 11.6121,
-   "delta": -0.6079,
-   "abs_delta": 0.6079,
-   "real_trap": 178.0,
-   "sim_trap": 184.2,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "TriumphRat owner forum timeslip",
-   "weight": 0.3,
-   "quality": "forum_or_timeslip",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,

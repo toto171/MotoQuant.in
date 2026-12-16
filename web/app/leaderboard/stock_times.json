@@ -1362,8 +1362,8 @@
    "year_to": 2003,
    "category": "sport",
    "displacement_cc": 996.0,
-   "et_s": 10.844,
-   "trap_kmh": 207.4
+   "et_s": 10.843,
+   "trap_kmh": 207.6
   },
   {
    "id": 46,
@@ -1608,17 +1608,6 @@
    "trap_kmh": 204.6
   },
   {
-   "id": 297,
-   "manufacturer": "KTM",
-   "model": "990 RC R (2025)",
-   "year_from": 2025,
-   "year_to": 2025,
-   "category": "naked",
-   "displacement_cc": 947.0,
-   "et_s": 10.983,
-   "trap_kmh": 201.7
-  },
-  {
    "id": 107,
    "manufacturer": "KTM",
    "model": "890 Duke R (2020-2024)",
@@ -1639,6 +1628,17 @@
    "displacement_cc": 599.0,
    "et_s": 10.987,
    "trap_kmh": 206.8
+  },
+  {
+   "id": 297,
+   "manufacturer": "KTM",
+   "model": "990 RC R (2025)",
+   "year_from": 2025,
+   "year_to": 2025,
+   "category": "naked",
+   "displacement_cc": 947.0,
+   "et_s": 10.988,
+   "trap_kmh": 201.8
   },
   {
    "id": 4630,
@@ -1945,8 +1945,8 @@
    "year_to": 2024,
    "category": "touring",
    "displacement_cc": 1254.0,
-   "et_s": 11.286,
-   "trap_kmh": 198.5
+   "et_s": 11.29,
+   "trap_kmh": 198.6
   },
   {
    "id": 128,
@@ -2044,8 +2044,8 @@
    "year_to": 1995,
    "category": "sport",
    "displacement_cc": 851.0,
-   "et_s": 11.361,
-   "trap_kmh": 194.7
+   "et_s": 11.363,
+   "trap_kmh": 194.9
   },
   {
    "id": 798,
@@ -2154,8 +2154,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 889.0,
-   "et_s": 11.44,
-   "trap_kmh": 187.1
+   "et_s": 11.444,
+   "trap_kmh": 187.3
   },
   {
    "id": 4607,
@@ -2418,8 +2418,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 895.0,
-   "et_s": 11.658,
-   "trap_kmh": 185.0
+   "et_s": 11.661,
+   "trap_kmh": 185.3
   },
   {
    "id": 131,
@@ -2495,8 +2495,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 889.0,
-   "et_s": 11.73,
-   "trap_kmh": 184.3
+   "et_s": 11.731,
+   "trap_kmh": 184.2
   },
   {
    "id": 3604,
@@ -2551,7 +2551,7 @@
    "category": "sport",
    "displacement_cc": 1200.0,
    "et_s": 11.793,
-   "trap_kmh": 182.2
+   "trap_kmh": 182.3
   },
   {
    "id": 802,
@@ -2587,26 +2587,15 @@
    "trap_kmh": 182.2
   },
   {
-   "id": 221,
+   "id": 4652,
    "manufacturer": "Suzuki",
-   "model": "V-Strom 1050 (2020-2026)",
-   "year_from": 2020,
+   "model": "V-Strom 1050 (2023-2026)",
+   "year_from": 2023,
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 1037.0,
-   "et_s": 11.825,
-   "trap_kmh": 180.6
-  },
-  {
-   "id": 304,
-   "manufacturer": "Husqvarna",
-   "model": "Norden 901 Expedition (2025)",
-   "year_from": 2025,
-   "year_to": 2025,
-   "category": "adventure",
-   "displacement_cc": 889.0,
-   "et_s": 11.871,
-   "trap_kmh": 182.1
+   "et_s": 11.863,
+   "trap_kmh": 181.6
   },
   {
    "id": 202,
@@ -2629,6 +2618,17 @@
    "displacement_cc": 888.0,
    "et_s": 11.873,
    "trap_kmh": 179.6
+  },
+  {
+   "id": 304,
+   "manufacturer": "Husqvarna",
+   "model": "Norden 901 Expedition (2025)",
+   "year_from": 2025,
+   "year_to": 2025,
+   "category": "adventure",
+   "displacement_cc": 889.0,
+   "et_s": 11.874,
+   "trap_kmh": 182.1
   },
   {
    "id": 4635,
@@ -2684,6 +2684,17 @@
    "displacement_cc": 649.0,
    "et_s": 11.927,
    "trap_kmh": 186.0
+  },
+  {
+   "id": 221,
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 1050 (2020-2022)",
+   "year_from": 2020,
+   "year_to": 2022,
+   "category": "adventure",
+   "displacement_cc": 1037.0,
+   "et_s": 11.932,
+   "trap_kmh": 181.3
   },
   {
    "id": 766,
@@ -2847,8 +2858,8 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 975.0,
-   "et_s": 12.121,
-   "trap_kmh": 177.4
+   "et_s": 12.128,
+   "trap_kmh": 177.6
   },
   {
    "id": 4638,
@@ -2990,8 +3001,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 1200.0,
-   "et_s": 12.334,
-   "trap_kmh": 172.2
+   "et_s": 12.342,
+   "trap_kmh": 172.3
   },
   {
    "id": 780,
@@ -3357,6 +3368,17 @@
    "trap_kmh": 162.0
   },
   {
+   "id": 1261,
+   "manufacturer": "Norton",
+   "model": "Commando 961 SP (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 961.0,
+   "et_s": 13.126,
+   "trap_kmh": 171.6
+  },
+  {
    "id": 4624,
    "manufacturer": "Kove",
    "model": "450RR (2023-2026)",
@@ -3366,17 +3388,6 @@
    "displacement_cc": 443.0,
    "et_s": 13.126,
    "trap_kmh": 174.9
-  },
-  {
-   "id": 1261,
-   "manufacturer": "Norton",
-   "model": "Commando 961 SP (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 961.0,
-   "et_s": 13.154,
-   "trap_kmh": 171.4
   },
   {
    "id": 4606,
