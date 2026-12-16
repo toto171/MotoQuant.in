@@ -147,6 +147,18 @@ that bike exists. The FastestLaps row, filed as 2020, now binds the
 2020-2022 bike, which no measured test covers, so it is scored on that
 aggregator figure alone.
 
+The two sourced gearboxes are also two votes in the big-twin band of
+`importer._SOURCED_PRIMARY_BANDS` (four-strokes, two cylinders, 800 cc and
+up), the primary given to bikes with no gearing document. The band has 68
+votes and its middle pair straddles a gap (1.77, 1.8056), so its median moves
+from 1.77 to 1.7878, as `tests/test_band_primary.py` requires when a sourced
+gearbox is added. Twelve bikes take it (TL1000R, Thruxton 1200 R, Norden 901
+and Expedition, 990 RC R, Tesi 1D, Nightster, 890 SMT, Scrambler 1200 XE,
+R 1250 RT, Commando 961 SP, F 900 GS); the four that are scored each run
+0.002-0.006 s slower, all from the quick side (Nightster −0.046 → −0.040,
+R 1250 RT −0.054 → −0.048, 990 RC R −0.353 → −0.350, Thruxton 1200 R
+−0.608 → −0.606). The reference times do not move.
+
 Effect: headline 0.2198 s over 282 → 0.2196 s over 283, bias −0.0407 →
 −0.0399 s. Adventure 0.2681 → 0.2623 s over 15, bias −0.216 → −0.195 s; its
 gap to the noise floor 0.126 s (0.118 s allowing for the source of each
@@ -155,7 +167,10 @@ test). Top speed unchanged (82 matched, mean 9.4 km/h). Report
 
 What moved with it: the gearing plausibility check no longer flags the
 V-Strom 1050 (the old set's terminal speed came in 5th; on Suzuki's sets
-both bikes reach about 220 km/h in 6th), so 22 → 21 flagged; the inSella row
+both bikes reach about 220 km/h in 6th), so 22 → 21 flagged, and the twelve
+band bikes' cached terminal speeds were re-simulated (0.5-1.6 km/h lower,
+none newly flagged); one more bike is in the large band of the universal
+slip-on (278 → 279); the inSella row
 is listed with the on-board logger rows (`tests/test_epoch2_data_timing.py`)
 and as a benchmark in `scripts/insella_tests.json`; the catalog has 540 bikes
 and 313 benchmark rows.
@@ -180,8 +195,12 @@ and 313 benchmark rows.
   base bike (245 kg full); the row's 240 kg is the 2021 kerb figure at 90 %
   fuel.
 - V-Strom 1050: both bikes reach about 220 km/h in the simulation; inSella
-  measured 199.5 km/h on the 2023 SE. At the rated 79 kW that points at the
-  uncited CdA (0.82 × 0.58 = 0.476), as on the X-ADV. inSella also prints
+  measured 199.5 km/h on the 2023 SE, 10 % lower. That is about the margin by
+  which the simulation tops inSella's top speeds in general (its 400-1000 m
+  segments and top speeds ask a CdA × 1.28, about 8-9 % in speed,
+  `reports/top_end_leads_2026_12.md` section 8), so unlike the X-ADV's 20 % it
+  does not single out this bike's uncited CdA (0.82 × 0.58 = 0.476). inSella
+  top speeds are not used for CdA (same section). inSella also prints
   233 kg against Suzuki's declared 242; inSella states no test conditions
   (fuel included), so the row keeps Suzuki's kerb figure.
 - V-Strom 1050 (2020-2022): the row keeps the 1050XT's 247 kg; the base

@@ -22,6 +22,10 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - inSella's 2023 SE test is the 2023-2026 row's bound test; FastestLaps'
   aggregator row (weight 0.5) now scores the 2020-2022 row. Catalog 540
   bikes, 313 benchmark rows.
+- The two sourced gearboxes move the big-twin band median primary
+  (`importer._SOURCED_PRIMARY_BANDS`, 800 cc and up) from 1.77 to 1.7878;
+  twelve bikes with no gearing document use it, and the four scored ones run
+  0.002-0.006 s slower. The reference times do not move.
 - Headline 0.2198 → 0.2196 s, 282 → 283 scored bikes; adventure 0.2681 →
   0.2623 s (reports/adventure_audit_2026_12.md, section 6).
 
