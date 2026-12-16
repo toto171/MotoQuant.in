@@ -5,21 +5,21 @@
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 284,
+ "n_matched": 289,
  "n_benchmarks": 315,
  "n_stated_conditions": 186,
  "overall": {
-  "n": 284,
-  "w_mean_abs": 0.2213,
-  "w_bias": -0.0415,
-  "raw_mean_abs": 0.2465
+  "n": 289,
+  "w_mean_abs": 0.221,
+  "w_bias": -0.0411,
+  "raw_mean_abs": 0.2537
  },
  "distribution": {
   "within_0_05": 43,
-  "within_0_10": 92,
-  "within_0_20": 157,
-  "within_0_50": 253,
-  "within_1_00": 276
+  "within_0_10": 93,
+  "within_0_20": 159,
+  "within_0_50": 255,
+  "within_1_00": 280
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -50,19 +50,19 @@
    "raw_mean_abs": 0.345,
    "label": "Singles (300-500cc)"
   },
-  "entry-200-300": {
-   "n": 16,
-   "w_mean_abs": 0.1724,
-   "w_bias": -0.0315,
-   "raw_mean_abs": 0.3275,
-   "label": "Entry (200-300cc)"
-  },
   "adventure": {
-   "n": 16,
-   "w_mean_abs": 0.2767,
-   "w_bias": -0.2113,
-   "raw_mean_abs": 0.2855,
+   "n": 18,
+   "w_mean_abs": 0.2715,
+   "w_bias": -0.2059,
+   "raw_mean_abs": 0.3133,
    "label": "Adventure (700cc+)"
+  },
+  "entry-200-300": {
+   "n": 17,
+   "w_mean_abs": 0.1724,
+   "w_bias": -0.0316,
+   "raw_mean_abs": 0.3961,
+   "label": "Entry (200-300cc)"
   },
   "mid-twin-300-500": {
    "n": 12,
@@ -99,19 +99,19 @@
    "raw_mean_abs": 0.1596,
    "label": "Big-bore road (1100cc+)"
   },
+  "two-stroke": {
+   "n": 9,
+   "w_mean_abs": 0.2885,
+   "w_bias": 0.1589,
+   "raw_mean_abs": 0.3803,
+   "label": "Two-stroke"
+  },
   "commuter-sub150": {
    "n": 8,
    "w_mean_abs": 0.2962,
    "w_bias": -0.2669,
    "raw_mean_abs": 0.3034,
    "label": "Commuter (under 150cc)"
-  },
-  "two-stroke": {
-   "n": 7,
-   "w_mean_abs": 0.2861,
-   "w_bias": 0.1542,
-   "raw_mean_abs": 0.3808,
-   "label": "Two-stroke"
   },
   "touring": {
    "n": 5,
@@ -2460,6 +2460,27 @@
    "tests": null
   },
   {
+   "make": "Triumph",
+   "model": "Tiger 900 GT Pro (2024-2026)",
+   "year": 2024,
+   "disp_cc": 888.0,
+   "real_et": 11.6,
+   "sim_et": 11.509,
+   "delta": -0.091,
+   "abs_delta": 0.091,
+   "real_trap": 202,
+   "sim_trap": 189.0,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
+   "weight": 0.046000000000000006,
+   "quality": "derived",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Yamaha",
    "model": "FZ6 Fazer",
    "year": 2004,
@@ -3884,6 +3905,27 @@
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
    "sim_et_generic": 10.4119,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Aprilia",
+   "model": "RS250",
+   "year": 1995,
+   "disp_cc": 249.0,
+   "real_et": 13.4,
+   "sim_et": 13.5727,
+   "delta": 0.1727,
+   "abs_delta": 0.1727,
+   "real_trap": 160,
+   "sim_trap": 170.1,
+   "cluster": "two-stroke",
+   "cluster_label": "Two-stroke",
+   "source": "MotorBikeCatalog 1998 (estimated)",
+   "weight": 0.028999999999999998,
+   "quality": "estimate",
+   "conditions": null,
+   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },
@@ -6964,6 +7006,27 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "RGV250 Gamma",
+   "year": 1991,
+   "disp_cc": 249.0,
+   "real_et": 12.8,
+   "sim_et": 13.3844,
+   "delta": 0.5844,
+   "abs_delta": 0.5844,
+   "real_trap": 160,
+   "sim_trap": 169.4,
+   "cluster": "two-stroke",
+   "cluster_label": "Two-stroke",
+   "source": "DERIVED (0-60mph 3.7s FastestLaps; 62hp 2T V-twin, NSR250/RS250 cluster)",
+   "weight": 0.046000000000000006,
+   "quality": "derived",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Harley-Davidson",
    "model": "VRSCA V-Rod",
    "year": 2002,
@@ -7343,7 +7406,28 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
-   "weight": 0.3,
+   "weight": 0.153,
+   "quality": "forum_or_timeslip",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CRF1100L Africa Twin",
+   "year": 2020,
+   "disp_cc": 1084.0,
+   "real_et": 12.7,
+   "sim_et": 11.7209,
+   "delta": -0.9791,
+   "abs_delta": 0.9791,
+   "real_trap": 166,
+   "sim_trap": 181.9,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
+   "weight": 0.045,
    "quality": "forum_or_timeslip",
    "conditions": null,
    "sim_et_generic": null,
@@ -7427,7 +7511,7 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
+   "weight": 0.097,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7448,7 +7532,7 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (293cc CB300R platform, ~15.2s)",
-   "weight": 0.1,
+   "weight": 0.08900000000000001,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7490,7 +7574,7 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
+   "weight": 0.08700000000000001,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7533,6 +7617,27 @@
    "cluster_label": "Entry (150-200cc)",
    "source": "DERIVED (0-100 ~9.7-10s x1.6, ZigWheels/TopSpeedIndia)",
    "weight": 0.1,
+   "quality": "derived",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Bajaj",
+   "model": "Pulsar F250",
+   "year": 2021,
+   "disp_cc": 249.07,
+   "real_et": 15.0,
+   "sim_et": 16.495,
+   "delta": 1.495,
+   "abs_delta": 1.495,
+   "real_trap": 130,
+   "sim_trap": 124.4,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "DERIVED (faired N250 sibling, ~0.9s quicker than N250; CarBlogIndia)",
+   "weight": 0.021,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,

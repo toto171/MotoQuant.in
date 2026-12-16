@@ -29,13 +29,31 @@ weakest of them, and the reverse at the strong end.
 What a flag does depends on what the row is:
 
 * an **estimate, an owner's run or an unverified citation** (source labels
-  ``derived``, ``estimate``, ``forum_or_timeslip`` and ``unverified``) that
-  fails is *held*: the bike is
-  left without a benchmark until a measured test replaces the row. Held
-  bindings live in ``scripts/benchmark_holds.json`` and
+  ``derived``, ``estimate``, ``forum_or_timeslip`` and ``unverified``) is
+  weighed by how surely it fails (below). One that surely fails is *held*:
+  the bike is left without a benchmark until a measured test replaces the
+  row. Held bindings live in ``scripts/benchmark_holds.json`` and
   ``sweep_lib.bind_benchmark_for_record`` skips them;
 * a **measured row** that fails is *advisory*: the measurement stands and
   the catalog entry (power, mass) is the thing to check.
+
+How surely a row fails comes from the fit itself (December 2026). The
+reference fit is an estimate: its curve and its spread carry sampling
+error, so a row's z-score is uncertain by an amount the fit states (the
+prediction variance of the least-squares curve at the row's
+power-to-weight, and the variance of the MAD spread, about 1.36 sigma^2 /
+n for normal residuals). A row whose score sits within that uncertainty of
+the cut cannot be called either way by the data, and a hard cut made such
+rows flip whenever unrelated bikes' ratings were corrected and moved the
+fit (three in two rating passes, each within 0.1 of the cut while the fit's
+own uncertainty there was about 0.35). So a holdable row keeps
+``Phi((Z_LIMIT - s) / sd)`` of its source weight, the probability under
+that uncertainty that its decisive check is inside the cut: about half at
+the cut, all of it well inside, nothing well beyond. The cut itself is
+unchanged; below ``HOLD_BELOW_WEIGHT`` the row is held, at or above
+``FULL_WEIGHT_FROM`` it scores in full, and between the two it is
+*weighted* (the ``weighted`` part of the holds file, read by
+``sweep_lib.review_weights``).
 
 A fourth check needs no fit. A row whose time and speed another bike's
 row from the same publisher repeats exactly (``duplicate``) cannot be two
@@ -44,8 +62,9 @@ the same speed to the tenth in one magazine's pages, and the rows that did
 (the bare "Cycle World 2017/2020" rows at 9.95 s @ 240 km/h for a
 GSX-R1000, a Z H2 and a CBR1000RR-R) turned out to be templated, not
 printed. Declared platform substitutions repeat a sibling's run on purpose
-and are exempt. A duplicate is held or advisory by the same rule as the
-other checks.
+and are exempt. A duplicate is not a matter of degree: a holdable row
+that repeats another bike's figures is held outright, a measured one is
+advisory.
 
 Only quarter-mile rows are reviewed: the fits are quarter-mile fits. A row
 timed over another distance (inSella's standing 400 m,
@@ -68,6 +87,7 @@ import math
 import re
 import sys
 from pathlib import Path
+from statistics import NormalDist
 
 import numpy as np
 
@@ -84,12 +104,30 @@ QUARTER_MILE_M = 402.336
 Z_LIMIT = 3.5
 
 #: Rows at or above this source weight are measurements and form the
-#: reference set (instrumented 1.0, magazine 0.7).
+#: reference set (instrumented 1.0, magazine 0.7). Every row the review can
+#: hold weighs less (unverified 0.5, owner run 0.3, estimate 0.1), so the
+#: rows being judged never shape the reference.
 REFERENCE_MIN_WEIGHT = 0.7
 
+#: A holdable row that keeps less than this share of its source weight is
+#: held, and one that keeps at least ``FULL_WEIGHT_FROM`` scores in full.
+#: Both are the ends of the probability scale, not tuned: a row 3 fit
+#: uncertainties past the cut keeps 0.1 %, one 3 inside keeps 99.9 %.
+HOLD_BELOW_WEIGHT = 0.01
+FULL_WEIGHT_FROM = 0.99
+
+#: Large-sample variance of the MAD spread estimate, relative to sigma^2 and
+#: per reference row, for normal residuals (1 / (2 x 0.3675), the MAD's
+#: efficiency being 36.75 %).
+MAD_REL_VAR = 1.36
+
+_NORMAL = NormalDist()
+
 #: Source labels (``sweep_lib.source_quality``) that are not measurements
-#: of the bike under controlled conditions. A flagged row with one of
-#: these labels is held. ``unverified`` is a row whose cited test could not
+#: of the bike under controlled conditions. A row with one of these
+#: labels keeps the share of its source weight that ``keep_share`` gives
+#: it, and is held when that is almost none. ``unverified`` is a row whose
+#: cited test could not
 #: be found or read: a citation nobody can check is not a measurement.
 HOLDABLE_LABELS = frozenset({"derived", "estimate", "forum_or_timeslip", "unverified"})
 
@@ -263,56 +301,98 @@ def fit_reference(pairs: list[dict]) -> dict | None:
         y = np.array([v[name] for v, m in zip(vals, mask) if m])
         design = np.vander(x[mask], 3)
         coef = np.linalg.lstsq(design, y, rcond=None)[0]
-        sigma = _robust_sigma(y - design @ coef)
+        resid = y - design @ coef
+        sigma = _robust_sigma(resid)
         if not sigma > 0.0:
             return None
+        # Covariance of the fitted coefficients (ordinary least squares).
+        s2 = float(resid @ resid) / (len(y) - 3)
+        cov = np.linalg.inv(design.T @ design) * s2
         model["checks"][name] = {
             "coef": [float(c) for c in coef],
             "sigma": sigma,
             "n": int(mask.sum()),
+            "cov": [[float(v) for v in row] for row in cov],
         }
     return model
+
+
+def score_spread(chk: dict, x_eval: float, z: float) -> float:
+    """How uncertain a z-score is because the reference fit is an estimate.
+
+    Two parts, in spreads: the curve's own prediction error at ``x_eval``
+    (``v' C v / sigma^2``, ``C`` the coefficient covariance, ``v`` =
+    ``(x^2, x, 1)``) and the spread's (``z^2 x MAD_REL_VAR / n``). It is
+    computed, not resampled, so the review stays deterministic."""
+    v = np.array([x_eval * x_eval, x_eval, 1.0])
+    curve = float(v @ np.array(chk["cov"]) @ v) / (chk["sigma"] ** 2)
+    spread = z * z * MAD_REL_VAR / chk["n"]
+    return math.sqrt(curve + spread)
+
+
+def keep_share(score: float, sd: float) -> float:
+    """Share of its source weight a holdable row keeps when its decisive
+    score is ``score`` spreads (in the direction that counts) and the score
+    is uncertain by ``sd``: the probability that it is inside the cut."""
+    if sd <= 0.0:
+        return 1.0 if score <= Z_LIMIT else 0.0
+    return _NORMAL.cdf((Z_LIMIT - score) / sd)
 
 
 def review_pair(pair: dict, model: dict) -> dict:
     """Score one pair against the reference fits.
 
-    Returns ``z`` (per check, None without a trap), ``failed`` (the checks
-    beyond ``Z_LIMIT`` in a direction that counts), ``in_range`` and
-    ``status``: ``ok``, ``held`` or ``advisory``.
+    Returns ``z`` and ``sd`` (per check, None without a trap; ``sd`` is
+    ``score_spread``), ``failed`` (the checks beyond ``Z_LIMIT`` in a
+    direction that counts), ``in_range``, ``decisive`` (the check the row
+    is least sure to pass), ``weight_factor`` (the share of its source
+    weight the row keeps: ``keep_share`` of the decisive check for a
+    holdable row, 1 for a measured one) and ``status``: ``ok``,
+    ``weighted``, ``held`` or ``advisory``.
     """
     x = math.log(pair["power_hp"] / pair["mass_kg"])
     x_eval = min(max(x, model["x_min"]), model["x_max"])
     below, above = x < model["x_min"], x > model["x_max"]
     vals = _values(pair)
-    z, failed = {}, []
+    z, sd, failed = {}, {}, []
+    decisive, share = None, 1.0
     for name in CHECKS:
         if vals[name] is None:
-            z[name] = None
+            z[name] = sd[name] = None
             continue
         chk = model["checks"][name]
         a, b, c = chk["coef"]
         pred = a * x_eval * x_eval + b * x_eval + c
         zi = (vals[name] - pred) / chk["sigma"]
         z[name] = zi
+        sd[name] = score_spread(chk, x_eval, zi)
         if below:
-            bad = zi * _BELOW_RANGE_SIGN[name] > Z_LIMIT
+            score = zi * _BELOW_RANGE_SIGN[name]
         elif above:
-            bad = zi * _ABOVE_RANGE_SIGN[name] > Z_LIMIT
+            score = zi * _ABOVE_RANGE_SIGN[name]
         else:
-            bad = abs(zi) > Z_LIMIT
-        if bad:
+            score = abs(zi)
+        if score > Z_LIMIT:
             failed.append(name)
-    if not failed:
-        status = "ok"
-    elif pair["label"] in HOLDABLE_LABELS:
+        keep = keep_share(score, sd[name])
+        if decisive is None or keep < share:
+            decisive, share = name, keep
+    if pair["label"] not in HOLDABLE_LABELS:
+        share = 1.0
+        status = "advisory" if failed else "ok"
+    elif share < HOLD_BELOW_WEIGHT:
         status = "held"
+    elif share < FULL_WEIGHT_FROM:
+        status = "weighted"
     else:
-        status = "advisory"
+        status = "ok"
     return {
         "z": z,
+        "sd": sd,
         "failed": failed,
         "in_range": not (below or above),
+        "decisive": decisive,
+        "weight_factor": share,
         "status": status,
     }
 
@@ -328,9 +408,12 @@ _WORDS = {
 
 
 def reason(pair: dict, result: dict) -> str:
-    """One plain sentence saying which checks failed and by how much."""
+    """One plain sentence saying which checks failed and by how much; for a
+    weighted row, the decisive check, its uncertainty and the share kept."""
     parts = []
-    for name in result["failed"]:
+    weighted = result["status"] == "weighted"
+    names = result["failed"] or ([result["decisive"]] if weighted else [])
+    for name in names:
         if name == "duplicate":
             parts.append(
                 "the same time and speed appear for different bikes in the "
@@ -342,9 +425,18 @@ def reason(pair: dict, result: dict) -> str:
         text = hi if zi > 0 else lo
         if name != "ratio":
             text += " than measured bikes of this power-to-weight ratio show"
-        parts.append(f"{text} ({zi:+.1f} spreads)")
+        if weighted:
+            text += f" ({zi:+.2f} spreads, uncertain by {result['sd'][name]:.2f})"
+        else:
+            text += f" ({zi:+.1f} spreads)"
+        parts.append(text)
     trap = f" at {pair['trap_kmh']:.0f} km/h" if pair.get("trap_kmh") else ""
-    return f"{pair['et_s']:.2f} s{trap}: " + "; ".join(parts)
+    tail = (
+        f"; scored at {result['weight_factor']:.2f} of its source weight"
+        if weighted
+        else ""
+    )
+    return f"{pair['et_s']:.2f} s{trap}: " + "; ".join(parts) + tail
 
 
 def review(pairs: list[dict] | None = None, rows=None) -> dict:
@@ -355,15 +447,23 @@ def review(pairs: list[dict] | None = None, rows=None) -> dict:
 
     Returns ``model`` (None when the corpus is too small to review),
     ``results`` (``key`` -> pair fields plus the review fields and a
-    ``reason`` for flagged rows), and the two flagged maps ``held`` and
-    ``advisory`` (``key`` -> reason).
+    ``reason`` for flagged rows), the flagged maps ``held`` and
+    ``advisory`` (``key`` -> reason), and ``weighted`` (``key`` ->
+    ``{"factor", "reason"}``, the factor rounded to 0.01).
     """
     if pairs is None:
         pairs = bound_pairs()
     model = fit_reference(pairs)
-    results, held, advisory = {}, {}, {}
+    results, held, advisory, weighted = {}, {}, {}, {}
+    out = {
+        "model": model,
+        "results": results,
+        "held": held,
+        "advisory": advisory,
+        "weighted": weighted,
+    }
     if model is None:
-        return {"model": None, "results": results, "held": held, "advisory": advisory}
+        return out
     dups = duplicate_rows(rows)
     for pair in pairs:
         res = review_pair(pair, model)
@@ -371,12 +471,21 @@ def review(pairs: list[dict] | None = None, rows=None) -> dict:
         if others and pair["label"] not in DUPLICATE_EXEMPT_LABELS:
             res["failed"].append("duplicate")
             res["duplicate_of"] = others
-            res["status"] = "held" if pair["label"] in HOLDABLE_LABELS else "advisory"
+            if pair["label"] in HOLDABLE_LABELS:
+                res["status"], res["weight_factor"] = "held", 0.0
+            else:
+                res["status"] = "advisory"
         entry = {**pair, **res}
         if res["status"] != "ok":
             entry["reason"] = reason(pair, res)
-            (held if res["status"] == "held" else advisory)[pair["key"]] = entry[
-                "reason"
-            ]
+            if res["status"] == "weighted":
+                weighted[pair["key"]] = {
+                    "factor": round(res["weight_factor"], 2),
+                    "reason": entry["reason"],
+                }
+            else:
+                (held if res["status"] == "held" else advisory)[pair["key"]] = entry[
+                    "reason"
+                ]
         results[pair["key"]] = entry
-    return {"model": model, "results": results, "held": held, "advisory": advisory}
+    return out

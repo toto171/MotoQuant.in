@@ -278,6 +278,10 @@ def bind_rows(policy: str, benchmarks, head_members: dict | None = None) -> list
     cp = CTX["cp"]
     wfn = TE.weight_fn(policy)
     bench_map = RULES.build_bench_map(benchmarks)
+    # Under the epoch rules a row near the benchmark review's cut counts at
+    # the share of its weight the review gives it (2026-12-16), as in
+    # phys_weighted_sweep.bind.
+    shares = RULES.review_weights() if policy == "epoch" else {}
     rows = []
     for i, spec in enumerate(CTX["specs"]):
         hit = RULES.bind_benchmark_for_record(
@@ -315,7 +319,13 @@ def bind_rows(policy: str, benchmarks, head_members: dict | None = None) -> list
                 "head_cluster": (head_members or {}).get(hk),
                 "target_et": float(te),
                 "target_trap": float(tt) if tt else None,
-                "weight": float(wfn(src)),
+                "weight": float(wfn(src))
+                * shares.get(
+                    RULES.binding_key(
+                        spec.manufacturer, spec.model_name, spec.year_from
+                    ),
+                    1.0,
+                ),
                 "source": src,
                 "bench_key": f"{spec.manufacturer.lower()}|{byear}|{te}|{tt}|{src}",
                 "bench_year": byear,

@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — Benchmark review weighs rows near its cut instead of flipping them (2026-12-16)
+- An estimate, owner run or unverified citation whose review score sits
+  within the reference fit's own uncertainty of the 3.5 cut now scores at
+  the probability that it passes, `Phi((3.5 - s) / sd)`, as a share of its
+  source weight; `sd` is the fit's prediction error plus the MAD spread's
+  error, computed. Two rating passes had flipped three such rows (the
+  Africa Twin Adventure Sports timeslip, the RGV250 Gamma and Tiger 900 GT
+  Pro estimates) by moves under 0.1 spreads against an uncertainty of
+  about 0.35. 14 rows held (19 before), 9 weighted (`weighted` in
+  `scripts/benchmark_holds.json`, applied by `phys_weighted_sweep`); the
+  gate fails when a share differs from the file by more than 0.1. Metric
+  version 5. Headline 0.2213 s over 284 runs to 0.2210 s over 289; on fixed
+  simulations the swing the review puts into the headline across the two
+  passes falls from 0.0010 to 0.0002
+  (reports/benchmark_review_stability_2026_12.md).
 ### Changed — Royal Enfield 350 slip-ons fit what their makers list (2026-12-16)
 - Zard's "Conical" slip-on is its 2006-2009 Bullet 350 / 500 part, so it
   now fits the Bullet 500 (2008-2020) instead of every Royal Enfield 350.
