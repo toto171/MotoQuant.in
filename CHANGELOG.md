@@ -25,6 +25,20 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   result turns on each source's level (inSella reads 4 % above Cycle World),
   not on agreement (reports/wheel_power_survey_2026_12.md).
 
+### Changed — the generic sport slip-ons fit the bikes their makers list (2026-12-16)
+- Three slip-on rows (Akrapovič, Two Brothers, LeoVince) fitted every sport
+  or naked inline four of 600-1050 cc, 87 bikes. Each now fits the bikes its
+  maker or a dealer lists a slip-on for, read twice: Akrapovič 57, Two
+  Brothers 18, LeoVince 22. Four kept fits are marked unverified. Bikes
+  whose Two Brothers or LeoVince slip-on is already a litre or 600 cc
+  maker-line row leave the generic row (50 fits). All three are renamed for
+  the kind ("M-1" and "Slip-On Sport" are not maker names). Values and
+  class lists are unchanged; a removed fit gave 0.003-0.072 s.
+- Fifteen bikes (the 650 cc Hondas but the CBR650R, older fours, MV Agusta
+  F4s, Tesi H2, Benelli and QJ) now keep only SuperTrapp's universal.
+  Section 42's note on LeoVince's CB650R LV Pro is corrected (a full
+  system). `seed_catalogs/maker_lines_slipons.py`, report section 44.
+
 ### Fixed — the V-Strom 1050 split at its 2023 gearbox (2026-12-16)
 - The 2020-2026 row is now 2020-2022 and 2023-2026. Suzuki changed 1st and
   6th gear and the final drive (17/41 to 17/45) for 2023; each row carries

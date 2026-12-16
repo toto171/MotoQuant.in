@@ -145,8 +145,10 @@ class TestGuard:
         # three band rows added); 54 after section 41 removed five generic
         # exhaust rows; 49 after section 42 named the bikes of five 600 cc
         # maker-line rows (seed_catalogs/maker_lines.py); 42 after section 43
-        # named those of seven litre rows (seed_catalogs/maker_lines_litre.py)
-        assert len(generic) >= 42
+        # named those of seven litre rows (seed_catalogs/maker_lines_litre.py);
+        # 39 after section 44 named those of the three sport slip-on rows
+        # (seed_catalogs/maker_lines_slipons.py)
+        assert len(generic) >= 39
         assert all(fits[r["part_number"]] for r in generic)
 
     def test_no_generic_row_writes_a_fixed_horsepower(self, catalog):

@@ -1,13 +1,15 @@
 """
 tests/test_maker_lines.py
 =========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, sections 42 and 43):
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 42 to 44):
 exhaust rows that stand for a maker's line of bike-specific parts fit the
 bikes the maker's or a dealer's listings name (seed_catalogs/maker_lines.py,
-seed_catalogs/maker_lines_litre.py).
+seed_catalogs/maker_lines_litre.py, seed_catalogs/maker_lines_slipons.py).
 
 * every fitted bike of the old window is listed, unverified or removed, once,
   and every kept bike says which listing names it or why it is unverified;
+  a bike removed because another row stands for the same maker's part is
+  kept by that row;
 * on the shipped catalog each row fits exactly its kept bikes, carries the
   mark, the new name and the fit-check mark, and a fresh seed writes the same;
 * the rows keep their power class and the kept bikes are in it; every bike
@@ -23,6 +25,7 @@ import importlib.util
 import json
 import logging
 import os
+import re
 import shutil
 import sqlite3
 import tempfile
@@ -46,6 +49,7 @@ from motoquant.database.seed_catalogs.maker_lines import (
     section,
 )
 from motoquant.database.seed_catalogs.maker_lines_litre import LITRE_BIKES
+from motoquant.database.seed_catalogs.maker_lines_slipons import SLIPON_BIKES
 from motoquant.parts import is_compatible
 
 _REPO = Path(__file__).resolve().parent.parent
@@ -54,12 +58,21 @@ _PATCH = _REPO / "scripts" / "patch_2026_12_16_maker_lines.py"
 _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 _MAKEFILE = _REPO / "Makefile"
 _HP = "engine.peak_power_hp"
-_SLIPS = {"LV-R6-SLIP", "AR-SLIP-1K-TI", "TBR-M2-1K-SO", "LV-1K-SLIP"}
+_SLIPS = {
+    "LV-R6-SLIP",
+    "AR-SLIP-1K-TI",
+    "TBR-M2-1K-SO",
+    "LV-1K-SLIP",
+    "AK-SLIP-TI-S",
+    "TBR-M1-SS",
+    "LV-10-TI-S",
+}
 _FULLS = sorted(set(MAKER_LINES) - _SLIPS)
 # the evidence file's key for each section
 _SECTIONS = {
     "mod audit section 42": "maker_lines",
     "mod audit section 43": "litre_maker_lines",
+    "mod audit section 44": "slipon_maker_lines",
 }
 
 # the rows' family rules before the audit: the top of the window and the
@@ -67,6 +80,7 @@ _SECTIONS = {
 _I4_1000 = "Fits inline-4 1000cc sportbikes (R1, GSX-R, CBR1000RR, etc.)"
 _GENERIC_1000 = "Generic 1000cc I4 sportbike exhausts"
 _SUPERSPORT = "600cc supersport I4 exhausts"
+_SPORT_SLIP = "Generic sport slip-on for 600-1050cc inline-4 sport/naked bikes"
 _WINDOWS = {
     "YO-R77-600-SS": (750, _SUPERSPORT),
     "AK-600-FS-TI": (750, _SUPERSPORT),
@@ -80,6 +94,9 @@ _WINDOWS = {
     "AR-SLIP-1K-TI": (1050, _GENERIC_1000),
     "TBR-M2-1K-SO": (1050, _GENERIC_1000),
     "LV-1K-SLIP": (1050, _GENERIC_1000),
+    "AK-SLIP-TI-S": (1050, _SPORT_SLIP),
+    "TBR-M1-SS": (1050, _SPORT_SLIP),
+    "LV-10-TI-S": (1050, _SPORT_SLIP),
 }
 _WAS = {
     "YO-R77-600-SS": "R-77 600cc Full Stainless",
@@ -94,6 +111,9 @@ _WAS = {
     "AR-SLIP-1K-TI": "Slip-On 1000cc Ti",
     "TBR-M2-1K-SO": "M-2 1000cc Slip-On",
     "LV-1K-SLIP": "LV-10 1000cc Slip-On",
+    "AK-SLIP-TI-S": "Slip-On Sport Titanium",
+    "TBR-M1-SS": "M-1 Slip-On Stainless",
+    "LV-10-TI-S": "LV-10 Slip-On Titanium",
 }
 
 
@@ -247,6 +267,12 @@ class TestModule:
         assert "Pro-Race" in MAKER_LINES["AR-SLIP-1K-TI"]["model_name"]
         assert "S1R" in MAKER_LINES["TBR-M2-1K-SO"]["model_name"]
         assert "LV Corsa" in MAKER_LINES["LV-1K-SLIP"]["model_name"]
+        # the sport slip-on rows: Akrapovic sells no "Slip-On Sport" and Two
+        # Brothers has no "M-1" line
+        assert "Slip-On Line" in MAKER_LINES["AK-SLIP-TI-S"]["model_name"]
+        assert "Hurricane" in MAKER_LINES["TBR-M1-SS"]["model_name"]
+        assert "M-1" not in MAKER_LINES["TBR-M1-SS"]["model_name"]
+        assert "LV One" in MAKER_LINES["LV-10-TI-S"]["model_name"]
         for pn in _WAS:
             assert MAKER_LINES[pn]["model_name"] != _WAS[pn], pn
 
@@ -261,6 +287,34 @@ class TestModule:
             e = MAKER_LINES[pn]
             settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
             assert settled == set(LITRE_BIKES), pn
+
+    def test_slipon_rows_settle_the_87_bikes(self):
+        rows = [pn for pn in MAKER_LINES if section(pn) == "mod audit section 44"]
+        assert sorted(rows) == ["AK-SLIP-TI-S", "LV-10-TI-S", "TBR-M1-SS"]
+        assert len(SLIPON_BIKES) == len(set(SLIPON_BIKES)) == 87
+        # the 42 litre bikes are among them
+        assert set(LITRE_BIKES) <= set(SLIPON_BIKES)
+        for pn in rows:
+            e = MAKER_LINES[pn]
+            settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
+            assert settled == set(SLIPON_BIKES), pn
+
+    def test_a_bike_covered_by_another_row_is_kept_there(self):
+        # "LeoVince's slip-on for it is row LV-1K-SLIP" (listed there),
+        # "row LV-1K-SLIP holds it as unverified" (unverified there)
+        n = 0
+        for pn, e in MAKER_LINES.items():
+            for bike, why in e["removed"].items():
+                m = re.search(r"\brow ([A-Z0-9-]+) ", why)
+                if not m:
+                    continue
+                o = MAKER_LINES[m.group(1)]
+                other = m.group(1)
+                assert o["kind"] == e["kind"], (pn, bike)
+                held = o["unverified"] if "unverified" in why else o["listed"]
+                assert bike in held, (pn, bike, other)
+                n += 1
+        assert n == 50
 
     def test_litre_fits_the_magazine_builds_need_are_kept(self):
         # scripts/build_tests.json: Cycle World's ZX-10R builds on LeoVince
