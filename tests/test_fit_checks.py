@@ -13,7 +13,10 @@ list was read for, and marks every other fitted bike unverified
   F3 RR, not the Dragsters, and is renamed; the Africa Twin row is the Rally
   Raid titanium; both carry the printed weight change;
 * the patch is idempotent, rebuilds the rows as main had them, leaves
-  protected rows alone and is last in the reseed chain.
+  protected rows alone and runs after the passes it reruns.
+
+Section 42's maker-line rows (seed_catalogs/maker_lines.py) carry the same
+mark; tests/test_maker_lines.py covers what is particular to them.
 """
 
 from __future__ import annotations
@@ -86,7 +89,17 @@ def _fitted(conn, part: dict) -> list[str]:
 
 @pytest.fixture(scope="module")
 def evidence():
-    return json.loads(_EVIDENCE.read_text(encoding="utf-8"))["sc_project_fitment"]
+    """Section 40's evidence, with the fit checks of every section that
+    records some (section 42's maker lines too)."""
+    data = json.loads(_EVIDENCE.read_text(encoding="utf-8"))
+    out = dict(data["sc_project_fitment"])
+    checks = {}
+    for section in data.values():
+        if isinstance(section, dict) and "fit_checks" in section:
+            assert not set(checks) & set(section["fit_checks"])
+            checks.update(section["fit_checks"])
+    out["fit_checks"] = checks
+    return out
 
 
 @pytest.fixture(scope="module")
@@ -301,7 +314,8 @@ class TestPatch:
             assert res["renamed"] == [_SC1R, _AT]
             assert res["fitment_changed"] == [_SC1R, _DRAG]
             assert res["weights_changed"] == [_SC1R, _AT]
-            assert sorted(res["fit_checks_changed"]) == sorted(FIT_CHECKS)
+            # section 42's rows were not rolled back, so stay as they are
+            assert sorted(res["fit_checks_changed"]) == sorted([_SC1R, _AT, _DRAG])
             assert res["missing"] == [] and res["marks_changed"] == 1
             a, b = sqlite3.connect(db_path), sqlite3.connect(old)
             for pn in FIT_CHECKS:

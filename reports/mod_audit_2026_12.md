@@ -3115,3 +3115,81 @@ Still to do under the same ruling:
   catalogue;
 - the generic air filter rows (K&N, BMC, DNA, Sprint, Green);
 - the generic ECU and fuel device rows.
+
+## 42. The 600 cc maker lines: each fits the bikes its maker lists
+
+Five exhaust rows stand for a maker's line of bike-specific 600 cc parts.
+Two fitted every sport inline four of 550-750 cc (22 catalog bikes, from the
+1985 GSX-R750 to the 2026 CBR600RR), three every one of 550-650 cc (16).
+Under the ruling quoted in section 41, each row now fits the bikes for which
+its maker, or a dealer selling the maker's part, lists that kind of part,
+current or closeout. Every maker sells the kind for most of the bikes, so no
+row is removed.
+
+Every fitted bike was read, none extrapolated. The audit read Yoshimura's
+shop search and dealer listings (RevZilla, Cycle Gear, J&P Cycles and
+others) and Akrapovič's fitting sheets. A fresh reader was then given only
+the maker, the kind and the bike list. It found discontinued systems the
+first read had missed, because Yoshimura's shop shows only its current
+catalogue: the R55 for the GSX-R600/750, the TRC for the 2009-12 ZX-6R, the
+RS-5 race system for the 2007-08 CBR600RR, and Akrapovič's 2006-07 GSX-R
+sheets. A bike goes when neither read found a listing of the kind. On
+16 December a page naming each kept bike was found again and is cited in
+the evidence. Two kept bikes are marked unverified (`fit_checks.py`):
+
+- the CBR650R E-Clutch keeps Two Brothers' Tarmac system, whose listing
+  names the CBR650R without model years and not the E-Clutch;
+- the 2011-24 GSX-R600 keeps the LeoVince slip-on. One read reported a
+  LeoVince Factory S for the 2011-17 GSX-R600, but no page naming it was
+  found again; LeoVince does sell a Factory S for the 2013-17 ZX-6R, which
+  the read may have confused with it.
+
+| Row | Was | Keeps | Loses | Gain lost (min / median / max) |
+|---|---|---|---|---|
+| YO-R77-600-SS, renamed "Full System 600 Supersport (R-77, R55, AT2, RS-5, TRC or Cyclone, by bike)" | "R-77 600cc Full Stainless", 22 bikes | 13: GSX-R600 2006-24 (R55, R77), GSX-R750 1985-87 (Cyclone), 2008-10 (R55) and 2011-24 (R77), R6 2006-22 (AT2), CBR600RR 2007-26 (RS-5), ZX-6R 2009-12 (TRC) | 9: CBR650R and E-Clutch (no Yoshimura exhaust), ZX-6R 2003-04 and ZX-7R (RS-3 slip-ons only), ZX-6R 2019-on (an AT2 3/4 system, no headers), R6 2003-05, GSX-R750 2005-06, RC30 | 0.136 / 0.163 / 0.352 s |
+| AK-600-FS-TI, Akrapovič Racing Line | 22 bikes | 11: GSX-R600 2006-10, GSX-R750 2008-10, R6 2006-22, CBR650R and E-Clutch, ZX-6R 2009-on | 11: every CBR600RR (Evolution only), GSX-R600/750 2011-24 (slip-ons only), ZX-6R 2003-04, R6 2003-05, ZX-7R, GSX-R750 1985-87 and 2005-06, RC30 | 0.138 / 0.159 / 0.267 s |
+| AK-600-EVO-FS, Akrapovič Evolution Line | 16 bikes | 9: GSX-R600 2006-10, R6 2006-22, CBR600RR 2007-26, ZX-6R 2009-12 | 7: CBR650R and E-Clutch, ZX-6R 2019-on (Racing Line only), GSX-R600 2011-24 (slip-ons only), ZX-6R 2003-04, R6 2003-05 | 0.129 / 0.137 / 0.289 s |
+| TBR-M2-CBR600, renamed "Full System 600 Supersport (M-2, S1R or Tarmac, by bike)" | "M-2 Full System 600 Supersport", 16 bikes | 14: GSX-R600 2006-24, CBR600RR 2007-26, R6 2006-22 (M-2, S1R to 2020), ZX-6R 2009-on (S1R), CBR650R (Tarmac), E-Clutch unverified | 2: ZX-6R 2003-04 and R6 2003-05 (only slip-ons found) | 0.129 / 0.131 / 0.133 s |
+| LV-R6-SLIP, renamed "Slip-On 600 Supersport (LV-10, LV Corsa, LV One or GP, by bike)" | "LV-10 Slip-On 600 Supersport", 16 bikes | 12: ZX-6R 2009-on (LV-10), R6 2006-22 (LV Corsa), CBR600RR 2007-26 (LV One), GSX-R600 2006-10 (GP Style, GP Pro), GSX-R600 2011-24 unverified | 4: CBR650R and E-Clutch (LeoVince lists the LV-14 R full system; its LV Pro slip-on is listed for the CB650R only), ZX-6R 2003-04, R6 2003-05 | 0.013 / 0.024 / 0.032 s |
+
+The gain lost is what the row gave each removed bike on its stored config.
+The CBR650R keeps Akrapovič's Racing Line and Two Brothers' Tarmac. A full
+system gives it 0.29-0.35 s against 0.12-0.16 s on the 600s from the same
+class factor; why was not examined here (a lead).
+
+**Values.** No value changes. The four full systems stay in
+`FULL_I4_SYSTEMS` (×1.066 with no remap) and the slip-on in
+`LARGE_SLIP_ONS` (×1.007); every bike they keep makes 95 hp or more (the
+classes start at 94 and 80 hp), so no class list changes. Three rows are
+renamed because they stand for several product lines; Akrapovič's names
+already say Racing or Evolution.
+
+**Bikes left without a full system.** The 2003-05 R6, 2003-04 ZX-6R,
+ZX-7R, 2005-06 GSX-R750 and RC30 keep only slip-ons: the generic 600-1000
+cc slip-on rows (Akrapovič, Two Brothers, LeoVince, to be read in the next
+part) and SuperTrapp's universal. The 2003-05 R6 keeps only SuperTrapp's.
+
+Code:
+- `seed_catalogs/maker_lines.py` (`MAKER_LINES`: per row the kind, the new
+  name, the listing for each kept bike, the unverified bikes and why, the
+  removed bikes and what was found, the pages), with a seed hook after the
+  named fitment and `scripts/patch_2026_12_16_maker_lines.py`, last in
+  `RESEED_CHAIN`; each row's rule gains `models`, and
+  `specifications["maker_line"]` records the kind, the bikes not listed and
+  the old name;
+- `fit_checks.py` takes the rows' checked and unverified bikes from it;
+  `tests/test_fit_checks.py` reads the fit checks of every evidence section;
+- the July 6 catalog patch, which renamed the Two Brothers and LeoVince rows
+  in 2026, skips them under their new names instead of warning.
+
+Re-pinned: generic power rows ≥ 49 (the five rows now name their bikes).
+
+No stock time moves; the baselines are bit-identical and accuracy matches
+the committed baseline. The evidence is in `scripts/mod_evidence_2026_12.json`
+under "maker_lines"; the guard is `tests/test_maker_lines.py`.
+
+Still to do under the same ruling: the litre maker lines (Yoshimura, M4,
+Two Brothers, Akrapovič, Arrow and LeoVince rows on 42 sport fours of
+990-1050 cc, three slip-on rows on 87 bikes of 600-1000 cc, Yoshimura's
+1200 Alpha), Daytona's 150 cc full system, the generic air filter rows and
+the generic ECU and fuel device rows.
