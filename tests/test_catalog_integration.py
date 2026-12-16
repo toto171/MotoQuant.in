@@ -21,6 +21,7 @@ from motoquant.database.parts_repo import _enrich_bike_row_for_fitment
 from motoquant.database.seed import seed_all
 from motoquant.database.seed_catalogs.chamber_makers import NO_CHAMBER_BIKES
 from motoquant.database.seed_catalogs.maker_lines_daytona import NO_EXHAUST_BIKES
+from motoquant.database.seed_catalogs.small_single_exhausts import COVERED_BIKES
 from motoquant.parts.compatibility import is_compatible
 from motoquant.scraper.importer import (
     _infer_chain_pitch,
@@ -163,10 +164,14 @@ KNOWN_EXHAUST_GAPS = {
     # Their only exhaust row was Daytona's "TPS Full System SE Asia 150", a
     # product Daytona does not sell; Daytona's GP Taper exhausts are listed
     # for Indonesian Yamaha 150s only (mod audit section 46,
-    # seed_catalogs/maker_lines_daytona.py). Real exhausts exist for several
-    # of them (Akrapovic for the YZF-R125, Yoshimura for the GSX-R125): add
-    # those rows and drop the bike from this set.
-    *(f"{maker} {model}" for maker, model in NO_EXHAUST_BIKES),
+    # seed_catalogs/maker_lines_daytona.py). Bikes that have since got the
+    # exhaust their maker or a dealer lists for them leave the set (section
+    # 48, seed_catalogs/small_single_exhausts.py).
+    *(
+        f"{maker} {model}"
+        for maker, model in NO_EXHAUST_BIKES
+        if (maker, model) not in COVERED_BIKES
+    ),
 }
 KNOWN_LOW_PART_COUNT = {
     "Grom MSX125 (2022-2026)",
@@ -178,12 +183,12 @@ KNOWN_LOW_PART_COUNT = {
     # 18 since its chamber row, from a maker that sells none for it, was
     # fitted to the RX-Z 135 only (mod audit section 34)
     "RX100 (1985-1996)",
-    # 17 since their only exhaust row, Daytona's "TPS Full System SE Asia
+    # 17 since its only exhaust row, Daytona's "TPS Full System SE Asia
     # 150" (a product Daytona does not sell), was removed (mod audit
-    # section 46); the KOSO cone filter's removal had taken them to 18
+    # section 46); the KOSO cone filter's removal had taken it to 18. The
+    # GSX-S125 and Svartpilen 125 are back at 18 with the Mivv and GPR
+    # exhausts listed for them (section 48).
     "Splendor Plus (2020-2026)",
-    "GSX-S125 (2017-2026)",
-    "Svartpilen 125 (2024-2026)",
 }
 
 

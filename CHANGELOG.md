@@ -11,6 +11,15 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — real exhausts for seven 125 cc singles (2026-12-16)
+- The seven European 125s that lost their only exhaust row with Daytona's
+  phantom "TPS" system (section 46) get the exhaust their maker or a dealer
+  lists for them: Mivv full systems for the YZF-R125 and MT-125, XSR125,
+  GSX-R125 and GSX-S125, and CB125R, and GPR's M3 slip-on for the 2024
+  Svartpilen 125. Each carries the small-bike exhaust class (x1.053) and,
+  where Mivv prints it, its weight saving (1.0-2.8 kg).
+  `seed_catalogs/small_single_exhausts.py`, report section 48.
+
 ### Fixed — the 13 held engine layouts stored as documented (2026-12-16)
 - With the parts rules that used the layout as a stand-in now naming their
   bikes (entry below), the importer stores the RC30 as a V4, the RG500 Gamma
