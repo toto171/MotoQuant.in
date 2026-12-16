@@ -8802,5 +8802,101 @@
    "kept_by_rule_fix": 4,
    "dropped": 24
   }
+ },
+ "small_single_exhausts": {
+  "_about": "Mod audit section 48 (16 Dec 2026). Narrowing Daytona's 'TPS' row (section 46) left 32 small four-strokes with no exhaust row (maker_lines_daytona.NO_EXHAUST_BIKES). Each gets the exhaust its maker or a dealer lists for it by name, one row per real product (seed_catalogs/small_single_exhausts.py). Batch 48a: the seven European 125s. read_1 by the audit, read_2 by a fresh reader given only the urls. Power: the small-bike exhaust class (x1.053), as every exhaust on a bike up to 50.4 hp; Mivv's own bench figures are recorded here, not used. Mass: only where the maker prints a saving. Mivv calls each system both 'FULL SYSTEM' (its Line/Category field) and a slip-on (its description); each needs Mivv's separate catalyst for road approval, so it replaces the header: full system here. Mivv's own pages print prices before VAT, three without a currency symbol, so the price is the dealer's (WRS, EUR incl. VAT) where one was read.",
+  "batches": {
+   "48a": [
+    "YZF-R125 (2019-2024)",
+    "MT-125 (2020-2026)",
+    "XSR125 (2021-2026)",
+    "GSX-R125 (2017-2026)",
+    "GSX-S125 (2017-2026)",
+    "CB125R (2018-2026)",
+    "Svartpilen 125 (2024-2026)"
+   ]
+  },
+  "rows": {
+   "MIVV-Y067LXBP": {
+    "bikes": {
+     "YZF-R125 (2019-2024)": "listed",
+     "MT-125 (2020-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: mivv.com/en/?p=125948: GP PRO black stainless steel, code Y.067.LXBP, YAMAHA YZF R125 2019 > 2024 (vehicle types RE39, RE40), Line FULL SYSTEM, price before VAT 492,00 (no currency symbol), 'Weight -2,80 kg', bench table stock 5,10 kg / Mivv 2,30 kg, 12,60 HP / 13,10 HP; Euro 4 - Euro 5 approved only with catalyst ACC.076.A1. WRS 377944: Y.067.LXBP for the YZF R125 2019-2024, EUR 462.18 incl. VAT (was 600.24), 'Weight -2,80kg'. WRS 340168: Y.067.LXBP for the MT-125 2020-2024 (url slug 2020-2021), EUR 462.18 incl. VAT, 'Weight -2,80kg'.",
+    "read_2": "a fresh reader, 16 Dec 2026: the same three pages: same code, bikes and years, prices, the 2.80 kg saving and the 5.10/2.30 kg table; Mivv's page names the YZF-R125 only, so the MT-125 fit rests on WRS's listing of the same code.",
+    "price": "EUR 462.18 (WRS, incl. VAT)",
+    "mass_change_kg": -2.8,
+    "maker_bench": "stock 12.60 hp, Mivv 13.10 hp (+0.50 hp)",
+    "quarter_mile_gain_s": {
+     "YZF-R125 (2019-2024)": 0.458,
+     "MT-125 (2020-2026)": 0.4463
+    }
+   },
+   "MIVV-Y075L2SC": {
+    "bikes": {
+     "XSR125 (2021-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: mivv.com/en/product/y-075-l2sc-yamaha-xsr-125-2022-2024/: GP, carbon with carbon end cap, code Y.075.L2SC, YAMAHA XSR 125 2022 > 2024 (vehicle type RE044), Category FULL SYSTEM, 'Price (VAT excluded) 551,00 €', approved only with catalyst ACC.076.A1; no weight, 'Dyno measurements: Technical data not available'.",
+    "read_2": "a fresh reader, 16 Dec 2026: the same page: same code, bike, years and price; no weight or bench figure.",
+    "price": "EUR 551.00 (Mivv, VAT excluded)",
+    "mass_change_kg": null,
+    "maker_bench": null,
+    "quarter_mile_gain_s": {
+     "XSR125 (2021-2026)": 0.3872
+    }
+   },
+   "MIVV-S055LXBP": {
+    "bikes": {
+     "GSX-R125 (2017-2026)": "listed",
+     "GSX-S125 (2017-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: mivv.com/en/exhaust/s-055-lxbp-suzuki-gsx-s-125-2017/: GP PRO black stainless steel, code S.055.LXBP, SUZUKI GSX-S 125 (no years printed), Line FULL SYSTEM, price before VAT 477,00 (no currency symbol), 'Weight -1,60 kg', table stock 4,70 kg / Mivv 3,10 kg, 11,70 HP / 13,60 HP. WRS 244227: S.055.LXBP for the GSX-R 125 2017-2020, EUR 401.54 incl. VAT (was 581.94), catalyst ACC.044.A1. WRS 378016: S.055.LXBP for the GSX-S 125 2017-2020, same price and the same EAN in the url.",
+    "read_2": "a fresh reader, 16 Dec 2026: the same three pages: same code, bikes, prices, the 1.60 kg saving and the 4.70/3.10 kg table; Mivv's page names the GSX-S 125 only, so the GSX-R125 fit and its mass change rest on WRS's listing of the same code.",
+    "price": "EUR 401.54 (WRS, incl. VAT)",
+    "mass_change_kg": -1.6,
+    "maker_bench": "stock 11.70 hp, Mivv 13.60 hp (+1.90 hp), GSX-S 125",
+    "quarter_mile_gain_s": {
+     "GSX-R125 (2017-2026)": 0.4118,
+     "GSX-S125 (2017-2026)": 0.4229
+    }
+   },
+   "MIVV-H077L2P": {
+    "bikes": {
+     "CB125R (2018-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: mivv.com/en/exhaust/h-077-l2p-honda-cb-125-r-2021/: GP PRO carbon, code H.077.L2P, HONDA CB 125 R 2021 > 2024 (vehicle type JC91), Line FULL SYSTEM, price before VAT 536,00 (no currency symbol), 'Weight -1,00 kg', table stock 4,00 kg / Mivv 3,00 kg, 12,00 HP / 13,80 HP, Euro 5 approved only with catalyst ACC.073.A1. WRS 340130: H.077.L2P for the CB 125 R 2021-2024 (url slug 2021-2023), EUR 451.20 incl. VAT (was 653.92). The catalog row's 14.7 hp is the 2021 engine (the 2018-20 made about 13 hp).",
+    "read_2": "a fresh reader, 16 Dec 2026: the same two pages: same code, bike, years, prices, the 1.00 kg saving and the 4.00/3.00 kg table.",
+    "price": "EUR 451.20 (WRS, incl. VAT)",
+    "mass_change_kg": -1.0,
+    "maker_bench": "stock 12.00 hp, Mivv 13.80 hp (+1.80 hp)",
+    "quarter_mile_gain_s": {
+     "CB125R (2018-2026)": 0.392
+    }
+   },
+   "GPR-HU59M3INOX": {
+    "bikes": {
+     "Svartpilen 125 (2024-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: gprexhaustsdirect.com/products/husqvarna-svartpilen-125-2024-2025-exhaust-gpr-m3-inox-slip-on: 'Husqvarna Svartpilen 125 2024-2025 Exhaust GPR M3 Inox Slip-On', SKU HU.59.M3.INOX, USD 445.00, slip-on with link pipe, homologated for noise, no catalyst; weight 1.5 kg, weight saving and power gain fields '-'.",
+    "read_2": "a fresh reader, 16 Dec 2026: the same page: same title, SKU, price, years and 1.5 kg part weight; no stock weight or saving.",
+    "price": "USD 445.00 (GPR Exhausts Direct)",
+    "mass_change_kg": null,
+    "maker_bench": null,
+    "quarter_mile_gain_s": {
+     "Svartpilen 125 (2024-2026)": 0.3813
+    }
+   }
+  },
+  "not_used": [
+   "LeoVince LV One Evo 14365EK, MT-125 2021-2024 (leovince.com en-qa): price printed without a currency; 3.30 kg, '-1.78 kg vs the OEM'",
+   "LeoVince LV-10 15246, CB125R 2021-2023: discontinued, not road-approved",
+   "Mivv X-M1 HU.005.LC4B (brixiamoto): Svartpilen 125 2021-2023, the earlier bike, not the catalog's 2024 row"
+  ],
+  "fits": {
+   "before": 37759,
+   "after": 37766,
+   "gained": 7,
+   "lost": 0
+  }
  }
 }

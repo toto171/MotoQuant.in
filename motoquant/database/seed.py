@@ -9114,6 +9114,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.named_fitment import apply_named_fitment
     from .seed_catalogs.premium_universal import seed_premium_universal
     from .seed_catalogs.printed_weights import apply_printed_weights
+    from .seed_catalogs.small_single_exhausts import apply_small_single_exhausts
     from .seed_catalogs.small_twin_exhausts import apply_small_twin_exhausts
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
@@ -9184,6 +9185,14 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # scripts/patch_2026_12_15_small_twin_exhausts.py for existing rows).
     twins = apply_small_twin_exhausts(db._conn, min_id=db.parts.protect_ids_upto or 0)
     n_parts += len(twins["added"])
+    # The small singles whose only exhaust row was Daytona's "TPS" phantom
+    # get the exhaust their maker or a dealer lists for them by name
+    # (seed_catalogs/small_single_exhausts.py;
+    # scripts/patch_2026_12_16_small_single_exhausts.py for existing rows).
+    singles = apply_small_single_exhausts(
+        db._conn, min_id=db.parts.protect_ids_upto or 0
+    )
+    n_parts += len(singles["added"])
     # Exhausts for bikes up to 50 hp, and slip-ons for bikes from 80 hp, carry
     # the median of published back-to-back exhaust dyno tests on bikes of that
     # size (seed_catalogs/exhaust_class.py;

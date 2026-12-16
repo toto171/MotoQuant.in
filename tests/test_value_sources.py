@@ -148,8 +148,8 @@ class TestShippedMarks:
         # 477 after section 39 removed the Austin and Arrow rows and split FMF's
         # and SuperTrapp's universal slip-ons into five power-band rows; 475
         # after section 41 removed five generic exhaust rows and added three
-        # slip-ons
-        assert len(writing) == 475
+        # slip-ons; 480 with section 48's five exhausts for 125 cc singles
+        assert len(writing) == 480
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
