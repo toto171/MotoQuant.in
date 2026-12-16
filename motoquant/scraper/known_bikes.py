@@ -10817,6 +10817,13 @@ HONDA_SUPRA_GTR150_2016 = spec_from_dict(
         "stroke_mm": 57.8,
         "compression_ratio": 11.3,
         "cylinders": 1,
+        "rated_power": {
+            "kw": 11.6,
+            "reads": [
+                "detik oto, 24 May 2016 (d-3216364): 'hingga 11,6 kW (15,9 PS) / 9.000 rpm'",
+                "Otomotif, 24 May 2016 (231126411): 'Power maksimalnya tembus 15,74 dk @ 9.000 rpm'",
+            ],
+        },
         # Launch rating: detik oto 24 May 2016 "hingga 11,6 kW (15,9 PS) / 9.000
         # rpm"; Otomotif 24 May 2016 (231126411) "15,74 dk @ 9.000 rpm" and
         # "torsinya sama-sama 13,5 Nm @ 6.500 rpm"; paultan.org 31 May 2016
@@ -10869,6 +10876,13 @@ HONDA_SUPRA_GTR150_2019 = spec_from_dict(
         "stroke_mm": 57.8,
         "compression_ratio": 11.3,
         "cylinders": 1,
+        "rated_power": {
+            "kw": 12.0,
+            "reads": [
+                "Otomotif, 23 September 2019 (231861274): 'tenaga yang berlimpah hingga 12,0 kW (16,3 PS)/9.000 rpm'",
+                "Wahana Honda (Astra Honda main dealer) spec page: 'Daya Maksimum 12,0 kW (16,3 PS) / 9.000 rpm'",
+            ],
+        },
         # September 2019 refresh: Otomotif 23 Sep 2019 (231861274) and detik oto
         # d-4717822 "12,0 kW (16,3 PS)/9.000 rpm"; Wahana Honda (Astra Honda main
         # dealer) spec page "12,0 kW (16,3 PS) / 9.000 rpm", "14,2 Nm (1,45 kgf.m)

@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — the Supra GTR 150 split by Astra Honda's two ratings; a second test (2026-12-16)
+- The Supra GTR 150 (Indonesia) entry, 2018-2024 at 15.8 hp and 13.8 Nm
+  (neither Astra Honda's), is now two: 2016-2018 at the launch rating,
+  11.6 kW (15.6 hp) and 13.5 Nm, and 2019-2024 at the refresh's 12.0 kW
+  (16.1 hp) and 14.2 Nm, each with the `rated_power` field and two reads.
+  `scripts/patch_2026_12_16_supra_gtr_split.py` renames the old row in place
+  and imports the 2016 bike (540 to 541 bikes).
+- Otomotif's June 2016 test scores the 2016 entry in range, and the
+  same-platform fallback is gone. GridOto's 29 February 2020 Racelogic test
+  of the refreshed bike (402 m in 18.3 s at 107.5 km/h) scores the 2019
+  entry: the sim is 0.23 s quick on it.
+- Every page was read twice, the second read blind. Headline 0.2204 over
+  283 runs to 0.2203 over 284; commuter class 0.296 to 0.286 s
+  (reports/supra_gtr_split_2026_12_16.md).
+
 ### Added — rated power as a sourced field, held by CI (2026-12-16)
 - A catalog row records its maker's kW as its own field (`rated_power`: the
   figure and two reads), `spec_from_dict` derives `peak_power_hp` from it

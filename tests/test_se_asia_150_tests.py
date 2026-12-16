@@ -4,8 +4,10 @@ Six Otomotif rows, each read twice (reports/se_asia_150_tests_2026_12.md):
 the third measured MT-15 test and five tests of four 150 cc commuters. The
 rows must keep the printed figures, and each must score the catalog bike
 the write-up names: the MT-15 test the 2021-24 MT-15 only, both MX King 150
-tests the Y15ZR, and the 2016 Satria F150 FI and Supra GTR 150 tests their
-later catalog entries through the same-platform fallback list.
+tests the Y15ZR, and the 2016 Satria F150 FI test its later catalog entry
+through the same-platform fallback list. The 2016 Supra GTR 150 test scores
+the 2016-2018 Supra entry in range since that entry was split off on 16
+December 2026 (tests/test_supra_gtr_split.py).
 """
 
 from __future__ import annotations
