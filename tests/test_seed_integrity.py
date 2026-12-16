@@ -75,7 +75,9 @@ NESTED_CONSTRAINT_KEYS = {
 # band and removed two rows.
 # 510 -> 508 on 2026-12-16: five generic exhaust rows removed, three real
 # slip-ons added for the small twins they left without one (section 41).
-MIN_CATALOG_PARTS = 508
+# 508 -> 513 the same day: five real exhausts for the 125 cc singles Daytona's
+# row left without one (section 48).
+MIN_CATALOG_PARTS = 513
 
 
 @pytest.fixture(scope="module")

@@ -3620,3 +3620,76 @@ Vesrah, EBC, HEL, Race Tech, Shorai, Antigravity, Woodcraft, Rizoma,
 Moto-Master, Wilbers) are generic rows whose whole fit is still a stand-in
 window; only the 13 bikes above were read. They carry no power and change no
 time, so they rank below the power rows.
+
+## 48. Real exhausts for the small singles Daytona's row left without one
+
+Section 46 narrowed Daytona's "TPS Full System SE Asia 150", a product
+Daytona does not sell, to the Indonesian Yamahas its GP Taper exhausts are
+listed for, and 32 small four-strokes were left with no exhaust row
+(`maker_lines_daytona.NO_EXHAUST_BIKES`, a documented gap in
+`tests/test_catalog_integration.py`). This section gives each of them the
+exhaust its maker or a dealer lists for it by name, one row per real
+product. Batch 48a covers the seven European 125s; the SE Asian 150s and the
+Indian commuters follow.
+
+| Bike(s) | Product | Price read | Mass change | Quarter-mile gain |
+|---|---|---|---|---|
+| YZF-R125 2019-24, MT-125 | Mivv GP Pro black stainless full system Y.067.LXBP | EUR 462.18 incl. VAT (WRS) | -2.80 kg (Mivv: stock 5.10, Mivv 2.30 kg) | 0.458 s, 0.446 s |
+| XSR125 | Mivv GP carbon full system Y.075.L2SC | EUR 551.00 before VAT (Mivv) | none printed | 0.387 s |
+| GSX-R125, GSX-S125 | Mivv GP Pro black stainless full system S.055.LXBP | EUR 401.54 incl. VAT (WRS) | -1.60 kg (Mivv: stock 4.70, Mivv 3.10 kg) | 0.412 s, 0.423 s |
+| CB125R | Mivv GP Pro carbon full system H.077.L2P | EUR 451.20 incl. VAT (WRS) | -1.00 kg (Mivv: stock 4.00, Mivv 3.00 kg) | 0.392 s |
+| Svartpilen 125 (2024-) | GPR M3 Inox slip-on HU.59.M3.INOX | USD 445.00 (GPR Exhausts Direct) | none (GPR prints the part's 1.5 kg only) | 0.381 s |
+
+How the fits were read. Mivv's own pages name the YZF-R125 2019-2024, the
+XSR 125 2022-2024, the GSX-S 125 and the CB 125 R 2021-2024. WRS, an Italian
+dealer, lists the same Y.067.LXBP for the MT-125 2020-2024 and the same
+S.055.LXBP (same EAN) for the GSX-R 125 2017-2020, so those two fits rest on
+the dealer's listing. Every catalog row overlaps the listed years (the
+section 44 overlap rule). The CB125R row's 14.7 hp is the 2021 engine, the
+one H.077.L2P is listed for. The Svartpilen 125 row is the 2024 bike: Mivv's
+X-M1 HU.005.LC4B is listed for the 2021-2023 Svartpilen 125 only, so it was
+not used. A fresh reader given only the ten urls read the same codes, bikes,
+years, prices and weights.
+
+Kind. Mivv calls each of its systems both a "full system" (its line field)
+and a slip-on (its description). Each needs Mivv's separate catalyst for road
+approval, so it replaces the header: full system here. The class does not
+depend on it: every bike makes about 15 hp, so each row carries the
+small-bike exhaust class (x1.053, section 7), as every exhaust on a bike up
+to 50.4 hp does.
+
+Price. Mivv's own pages print prices before VAT, three of them without a
+currency symbol, so the price is the dealer's (EUR incl. VAT) wherever WRS
+lists the code; the XSR125's is Mivv's list price, which prints the euro.
+
+**Values.** The power gain is the class median, not Mivv's bench figures:
++0.50 hp on the YZF-R125 (+4.0 %), +1.90 hp on the GSX-S 125 (+16.2 %) and
++1.80 hp on the CB 125 R (+15.0 %). Two of the three are above the largest
+independent back-to-back test in the class (+11.4 %); they are kept in the
+evidence as a lead. A mass change is written only where Mivv prints one.
+
+Not used: LeoVince LV One Evo 14365EK for the MT-125 (price printed without a
+currency; it prints -1.78 kg), LeoVince LV-10 15246 for the CB125R
+(discontinued, not road-approved).
+
+Code:
+- `seed_catalogs/small_single_exhausts.py` (`SMALL_SINGLE_EXHAUSTS`,
+  `COVERED_BIKES`); the seed hook after the small-twin slip-ons and
+  `scripts/patch_2026_12_16_small_single_exhausts.py`, last in
+  `RESEED_CHAIN`;
+- the five part numbers join `exhaust_class.SMALL_EXHAUSTS`;
+- the covered bikes leave `KNOWN_EXHAUST_GAPS`, and the GSX-S125 and
+  Svartpilen 125 (back at 18 parts) leave `KNOWN_LOW_PART_COUNT`;
+- `tests/test_small_single_exhausts.py`.
+
+DB: five parts rows added (ids 603-607); nothing else. Fits 37,783 to 37,790:
+the seven bikes gain one exhaust each and no other fit moves. No stock time
+moves; the baselines are bit-identical and accuracy matches its baseline.
+The evidence is in `scripts/mod_evidence_2026_12.json` under
+"small_single_exhausts".
+
+Left (25 bikes): the SE Asian 150s (CBR150R, CB150R StreetFire, Sonic 150R,
+Supra GTR 150, RS150R, Winner X, Y15ZR V2, YZF-R15 V1, Raider R150 Fi), the
+FZ-X and FZ-S FI V3, and the Indian commuters (Pulsar 150, P150, N150, N125,
+NS125, 125 Neon, Shine 125, SP 125, Splendor Plus, Glamour 125, Passion XPro
+110, Xtreme 125R, Raider 125, Freedom 125).

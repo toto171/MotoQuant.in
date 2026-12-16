@@ -172,6 +172,13 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "LV-15205BU",
         "YOSH-14360BJ520",
         "TBR-005-2160405V-S",
+        # real exhausts for the small singles whose only exhaust row was
+        # Daytona's "TPS" phantom (section 48, small_single_exhausts.py)
+        "MIVV-Y067LXBP",
+        "MIVV-Y075L2SC",
+        "MIVV-S055LXBP",
+        "MIVV-H077L2P",
+        "GPR-HU59M3INOX",
     }
 )
 

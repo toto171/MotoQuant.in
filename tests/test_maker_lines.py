@@ -63,6 +63,7 @@ from motoquant.database.seed_catalogs.maker_lines_daytona import (
 )
 from motoquant.database.seed_catalogs.maker_lines_litre import LITRE_BIKES
 from motoquant.database.seed_catalogs.maker_lines_slipons import SLIPON_BIKES
+from motoquant.database.seed_catalogs.small_single_exhausts import COVERED_BIKES
 from motoquant.parts import is_compatible
 
 _REPO = Path(__file__).resolve().parent.parent
@@ -450,8 +451,12 @@ class TestShipped:
 
     def test_no_bike_that_loses_a_fit_is_left_without_an_exhaust(self, shipped):
         # but for the 32 bikes the Daytona row was the only exhaust of: a
-        # documented gap (tests/test_catalog_integration.py)
-        assert shipped[3] == sorted(m for _, m in NO_EXHAUST_BIKES)
+        # documented gap (tests/test_catalog_integration.py), less those that
+        # have since got the exhaust their maker or a dealer lists for them
+        # (section 48, small_single_exhausts.py)
+        assert shipped[3] == sorted(
+            m for mk, m in NO_EXHAUST_BIKES if (mk, m) not in COVERED_BIKES
+        )
 
 
 class TestEvidence:

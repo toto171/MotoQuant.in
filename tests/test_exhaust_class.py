@@ -272,8 +272,9 @@ class TestShippedRows:
             # the FMF and SuperTrapp universal slip-ons' small-band rows joined
             # (section 39); 23 since section 41 removed Austin's 250 cc and
             # FMF's 300 cc rows and added the Ninja 300, Versys-X 300 and
-            # GT250R slip-ons
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 23),
+            # GT250R slip-ons; 28 with the Mivv and GPR exhausts for five
+            # 125 cc singles Daytona's row left without one (section 48)
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 28),
             # 28 since section 29 removed the Toce Rocket 3 and Cobra Scout
             # slip-ons; 33 since five rows catalogued as full systems are
             # their makers' slip-ons (section 30)
@@ -307,8 +308,9 @@ class TestShippedRows:
         # 36 with FMF's small-band universal slip-on (section 39); 37 since
         # the Africa Twin's Rally Raid slip-on carries its printed weight
         # change (section 40); 38 with Yoshimura's Versys-X 300 slip-on and
-        # its printed saving (section 41)
-        assert len(with_mass) == 38
+        # its printed saving (section 41); 41 with Mivv's printed savings on
+        # the YZF-R125/MT-125, GSX-R125/GSX-S125 and CB125R systems (section 48)
+        assert len(with_mass) == 41
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 
