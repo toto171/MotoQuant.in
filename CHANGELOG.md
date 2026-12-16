@@ -11,6 +11,17 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — Racebox-timed tests recorded, not scored (2026-12-16)
+- Racebox's manual says its drag meter can time with or without a 1 ft
+  rollout but gives no default, and the three Indonesian Racebox tests of
+  catalog bikes (GridOto Super Meteor 650 15.24 s, Otomotif Hunter 350
+  18.71 s, GridOto CRF250L 16.55 s) do not state the setting. They are
+  recorded in `scripts/racebox_tests.json`, read twice (the second read
+  blind), and left out of scoring: the two conventions differ by 0.31 to
+  0.37 s on these bikes. `tests/test_racebox_tests.py` admits a Racebox row
+  to the benchmark tables only if its label states the rollout. No scored
+  time changes (reports/racebox_rollout_2026_12_16.md).
+
 ### Changed — the YZF-R15 V3 entry starts in 2017 (2026-12-16)
 - Yamaha launched the third-generation YZF-R15 in Indonesia in April 2017
   (Yamaha Motor release, 31 March 2017); the catalog entry started in 2018.
