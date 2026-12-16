@@ -501,7 +501,14 @@ HONDA_CBR600RR_2024 = spec_from_dict(
         "stroke_mm": 42.5,
         "compression_ratio": 12.2,
         "cylinders": 4,
-        "peak_power_hp": 119.0,  # 89 kW @ 14,250 rpm — EU/JDM spec
+        "rated_power": {
+            "kw": 89.0,
+            "reads": [
+                "Honda Motor Europe 24YM CBR600RR press kit: 'Max. Power Output 89kW @ 14,250rpm'",
+                "motorcyclespecs CBR600RR 2024: '119 hp / 89 kW @ 14250 rpm'",
+            ],
+        },
+        "peak_power_hp": 119.3,  # 89 kW @ 14,250 rpm — EU/JDM spec
         # (US 2024 carb-map makes slightly less)
         "peak_power_rpm": 14250,
         "peak_torque_nm": 63.0,  # 63 Nm @ 11,500 rpm

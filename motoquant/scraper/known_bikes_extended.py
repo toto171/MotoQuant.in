@@ -209,6 +209,13 @@ HONDA_RC213V_S_2015 = spec_from_dict(
         "stroke_mm": 48.5,
         "compression_ratio": 13.0,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 117.0,
+            "reads": [
+                "Honda global news 11 Jun 2015, RC213V-S: Europe (Germany) and Australia '117[159]/11,000' kW[PS]/rpm (France and US 75 kW, Japan 51 kW; Sports Kit over 158 kW)",
+                "motorradonline RC 213 V-S technische Daten: 'Leistung 159.1 PS' (= 117.0 kW)",
+            ],
+        },
         # 2026-10 epoch: was 159 hp @ 14,000 / 118 Nm @ 11,500 — the street
         # power paired with the Sports-Kit torque (118 Nm @ 11,500 = 191 hp,
         # 1.20x rated). European/Australian stock trim: 159 PS (156.8 hp) @
@@ -216,7 +223,7 @@ HONDA_RC213V_S_2015 = spec_from_dict(
         # RC213V-S launch reports; evoindia "156.8hp @ 11,000, 102Nm @
         # 10,500"). Sports Kit: >215 PS @ 13,000 / >118 Nm @ 10,500 (not
         # modelled — track-only).
-        "peak_power_hp": 156.8,
+        "peak_power_hp": 156.9,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 102.0,
         "peak_torque_rpm": 10500,
@@ -2613,7 +2620,14 @@ TRIUMPH_STREET_TRIPLE_765R_2023 = spec_from_dict(
         "stroke_mm": 53.4,
         "compression_ratio": 12.65,
         "cylinders": 3,
-        "peak_power_hp": 118.0,
+        "rated_power": {
+            "kw": 88.3,
+            "reads": [
+                "Triumph media kit 2023 Street Triple range: Street Triple R '120 PS / 118.4 bhp (88.3 kW) @ 11,500 rpm'",
+                "Motorrad & Reisen Street Triple 765 R 2023: '120 PS ( 88 kW ) bei 11.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 118.4,
         "peak_power_rpm": 11500,
         "peak_torque_nm": 80.0,
         "peak_torque_rpm": 9500,
@@ -5425,7 +5439,14 @@ HONDA_CB1000_HORNET_2025 = spec_from_dict(
         "stroke_mm": 55.1,
         "compression_ratio": 11.7,
         "cylinders": 4,
-        "peak_power_hp": 152.0,  # 152 hp @ 11,000 rpm — Honda EU press kit 2024
+        "rated_power": {
+            "kw": 112.0,
+            "reads": [
+                "Honda UK CB1000 Hornet overview: '112kW power @ 11,000rpm and 104Nm torque @ 9,000rpm'",
+                "motorcyclespecs CB1000 2025: '150.9 hp / 111kW @ 11000rpm' (within 0.9 %)",
+            ],
+        },
+        "peak_power_hp": 150.2,  # 152 hp @ 11,000 rpm — Honda EU press kit 2024
         "peak_power_rpm": 11000,
         "peak_torque_nm": 104.0,  # 104 Nm @ 9,000 rpm — Honda EU press kit 2024
         "peak_torque_rpm": 9000,
@@ -6680,6 +6701,13 @@ HONDA_CB650F_2014 = spec_from_dict(
         "stroke_mm": 46.0,
         "compression_ratio": 11.4,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 64.0,
+            "reads": [
+                "Honda Motor Europe 2014 CB650F press pack: 'Max. Power Output 64kW @ 11,000min-1 (95/1/EC)' (scripts/maker_ratings.json)",
+                "Motorrad & Reisen CB650F 2014: '87 PS ( 64 kW ) bei 11.000 U/min'",
+            ],
+        },
         "peak_power_hp": 85.83,  # 64 kW = 85.83 hp @ 11,000 rpm — Honda EU 2014/16YM
         "peak_power_rpm": 11000,
         "peak_torque_nm": 63.0,  # 63 Nm @ 8,000 rpm — Honda EU 2014/16YM
@@ -6725,6 +6753,13 @@ HONDA_CB650F_2017 = spec_from_dict(
         "stroke_mm": 46.0,
         "compression_ratio": 11.4,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 66.0,
+            "reads": [
+                "Honda Austria CB650F brochure 03/2017: 'Max. Leistung 66 kW (90 PS) / 11.000 min-1 (95/1/EC)' (scripts/maker_ratings.json)",
+                "Motorrad & Reisen CB650F 2017: '90 PS ( 66 kW ) bei 11.000 U/min'",
+            ],
+        },
         "peak_power_hp": 88.51,  # 66 kW = 88.51 hp @ 11,000 rpm — Honda 2017 brochure
         "peak_power_rpm": 11000,
         "peak_torque_nm": 64.0,  # 64 Nm @ 8,000 rpm — Honda 2017 brochure
@@ -9608,7 +9643,14 @@ HONDA_CBR650R_E_CLUTCH_2024 = spec_from_dict(
         "stroke_mm": 46.0,
         "compression_ratio": 11.6,  # 11.6:1 — unchanged from prior CBR650R
         "cylinders": 4,
-        "peak_power_hp": 95.18,  # 95.18 hp (71 kW) @ 12000 rpm
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "Honda Motor Europe 24YM CBR650R press kit: 'Max Power Output 70kW/12,000rpm' (one power line for the manual and E-Clutch versions)",
+                "Motorrad & Reisen CBR650R 2024: '95,2 PS ( 70,1 kW ) bei 12.000 U/min' (within 0.2 %)",
+            ],
+        },
+        "peak_power_hp": 93.9,  # 95.18 hp (71 kW) @ 12000 rpm
         # Honda press kit October 2023
         # (+1.2 hp vs 2019-2023 from intake/
         # exhaust revisions for Euro5+)
@@ -10480,6 +10522,13 @@ HONDA_CBR600RR_PC40B_2013 = spec_from_dict(
         "stroke_mm": 42.5,
         "compression_ratio": 13.1,  # 13.1:1 — Honda spec sheet 2013
         "cylinders": 4,
+        "rated_power": {
+            "kw": 88.0,
+            "reads": [
+                "Honda Motor Europe 2013 CBR600RR press pack: 'Max. Power Output: 88kW/13,500rpm'",
+                "1000PS CBR600RR 2013: 'Engine power 120 HP' at '13500 rpm' (1000PS prints PS as HP; 120 PS = 88.3 kW)",
+            ],
+        },
         "peak_power_hp": 118.0,  # 118 hp (86.5 kW) @ 13000 rpm
         # Honda global spec sheet 2013 +
         # Cycle World Feb 2013
@@ -10637,7 +10686,14 @@ HONDA_CB1000_HORNET_SP_2025 = spec_from_dict(
         # (lowered from SC82's 13.0:1 for
         # broader mid-range torque on naked)
         "cylinders": 4,
-        "peak_power_hp": 152.0,  # 152 hp (111 kW) @ 11000 rpm
+        "rated_power": {
+            "kw": 116.0,
+            "reads": [
+                "Honda Australia CB1000 Hornet SP page: '116kW at 11,000rpm'",
+                "motorcyclespecs CB1000 SP 2025: '157.2 hp / 115.6kW @ 11000rpm'",
+            ],
+        },
+        "peak_power_hp": 155.6,  # 152 hp (111 kW) @ 11000 rpm
         # Honda EU press kit 2024
         "peak_power_rpm": 11000,
         "peak_torque_nm": 104.0,  # 104 Nm @ 9000 rpm — Honda spec

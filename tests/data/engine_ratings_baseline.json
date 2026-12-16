@@ -72,6 +72,11 @@
    "detail": "16 hp @ 9000, 13.8 Nm @ 7000 vs Honda RS150R (Malaysia) (2017-2026) 16.1 hp @ 9000, 13.8 Nm @ 7500: same engine and figures, different rpm"
   },
   {
+   "key": "Honda|CB650R|2021|engine-family-rpm",
+   "why": "Different model years, both read: Honda Motor Europe's 24YM CBR650R press kit prints 63 Nm at 9,500 rpm for the 2024 engine; motorcyclespecs prints 63 Nm at 8,500 rpm for the 2021 CB650R (the 2019 CBR650R press kit: 64 Nm at 8,500 rpm).",
+   "detail": "93.9 hp @ 12000, 63 Nm @ 8500 vs Honda CBR650R E-Clutch (2024-2026) 93.9 hp @ 12000, 63 Nm @ 9500: same engine and figures, different rpm"
+  },
+  {
    "key": "Honda|CBR1000RR-R Fireblade SP|2020|engine-family-rpm",
    "why": "Real: the 2024 update moved both peaks 500 rpm down (160 kW @ 14,500 / 113 Nm @ 12,500 in 2020-2023, 160 kW @ 14,000 / 113 Nm @ 12,000 from 2024; MCNews ?p=453506, Honda UK).",
    "detail": "214.6 hp @ 14500, 113 Nm @ 12500 vs Honda CBR1000RR-R Fireblade SP (2024-2025) 214.6 hp @ 14000, 113 Nm @ 12000: same engine and figures, different rpm"
@@ -82,14 +87,19 @@
    "detail": "214.6 hp @ 14000, 113 Nm @ 12000 vs Honda CBR1000RR-R Fireblade SP (2020-2023) 214.6 hp @ 14500, 113 Nm @ 12500: same engine and figures, different rpm"
   },
   {
+   "key": "Honda|CBR650R E-Clutch|2024|engine-family-rpm",
+   "why": "Different model years, both read: Honda Motor Europe's 24YM CBR650R press kit prints 63 Nm at 9,500 rpm for the 2024 engine; motorcyclespecs prints 63 Nm at 8,500 rpm for the 2021 CB650R (the 2019 CBR650R press kit: 64 Nm at 8,500 rpm).",
+   "detail": "93.9 hp @ 12000, 63 Nm @ 9500 vs Honda CB650R (2021-2025) 93.9 hp @ 12000, 63 Nm @ 8500: same engine and figures, different rpm"
+  },
+  {
    "key": "Honda|CBR900RR|1998|power-at-torque-peak-above-peak-power",
    "why": "Not settled by a maker document yet.",
-   "detail": "130 hp @ 11500, 99 Nm @ 9500: 132.1 hp at the torque peak, 1.016 x peak power"
+   "detail": "126.2 hp @ 11500, 99 Nm @ 9500: 132.1 hp at the torque peak, 1.047 x peak power"
   },
   {
    "key": "Honda|CBR900RR|1998|torque-fraction-below-verified",
    "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
-   "detail": "130 hp @ 11500, 99 Nm @ 9500: torque at the power peak 0.813 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
+   "detail": "126.2 hp @ 11500, 99 Nm @ 9500: torque at the power peak 0.789 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
    "key": "Honda|RS150R (Malaysia)|2017|engine-family-rpm",

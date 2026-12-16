@@ -46,7 +46,8 @@ def test_no_physically_inconsistent_catalog_specs():
     [
         # 87.5 kW x 1.341 (rated_power field, December 2026); was 117.4.
         ("Yamaha", "YZF-R9", 117.3, 10000, 93.0, 7000),
-        ("Honda", "RC213V-S", 156.8, 11000, 102.0, 10500),
+        # 117 kW x 1.341 (rated_power field, December 2026); was 156.8.
+        ("Honda", "RC213V-S", 156.9, 11000, 102.0, 10500),
         ("Triumph", "Daytona 955i", 147.0, 10700, 100.0, 8200),
         ("Bimota", "Tesi 1D", 102.0, 9500, 83.0, 8500),
         ("KTM", "890 Duke", 115.0, 9000, 92.0, 8000),
