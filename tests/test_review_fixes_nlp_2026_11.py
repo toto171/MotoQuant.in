@@ -281,7 +281,7 @@ BIKE_CASES = [
     ("my busa", "Hayabusa"),
     ("what ET does my Hayabusa run with a turbo at Pomona", "Hayabusa"),
     ("a 2019 Duke 390", "Duke 390"),
-    ("my 390 duke", "390 Duke"),
+    ("my 390 duke", "Duke 390"),
     ("Yamaha R15 V4", "R15 V4"),
     ("yamaha yzf-r15 v4 at 30c", "R15 V4"),
     ("R15", "R15"),

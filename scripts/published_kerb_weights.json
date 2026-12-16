@@ -2199,29 +2199,6 @@
   },
   {
    "manufacturer": "KTM",
-   "model": "390 Duke",
-   "year_from": 2023,
-   "figure": "359 lb",
-   "label": "Wet Weight",
-   "fuel_state": "unspecified_wet",
-   "tank_l": 13.4,
-   "added_fuel_kg": null,
-   "kerb_kg": 162.8,
-   "replaced_dry_kg": 149.0,
-   "source": "Rider Magazine, 2018 KTM 390 Duke road test spec box",
-   "url": "https://ridermagazine.com/2018/09/18/2018-ktm-390-duke-road-test-review/",
-   "quote": "Wet Weight: 359 lbs.",
-   "second_read": {
-    "url": "https://ridermagazine.com/2018/09/18/2018-ktm-390-duke-road-test-review/",
-    "quote": "Wet Weight: 359 lbs.",
-    "footnote": null,
-    "figure": "359 lb"
-   },
-   "reads": 2,
-   "note": "Rider Magazine's 2018 road test; the 2023-2024 entry is the same generation."
-  },
-  {
-   "manufacturer": "KTM",
    "model": "390 Duke Gen 3",
    "year_from": 2024,
    "figure": "165 kg",

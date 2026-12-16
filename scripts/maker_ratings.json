@@ -1,6 +1,6 @@
 {
   "about": "Catalog ratings read from a maker document (or a magazine printing the maker's launch data, where the maker's own page prints no rpm). Each entry is one catalog row (manufacturer, model_name, year_from) and the figures the document prints: power with its unit (kW, PS, CV, bhp or hp) and rpm, torque in Nm (or lb-ft) and its rpm or printed rpm range. scripts/check_engine_ratings.py fails when the catalog row drifts from its document (power more than 1 % off after unit conversion, a different rpm, torque more than 1 % off), and takes the plausible band of torque at the power peak over peak torque for each engine type from these rows. A row goes in only when the document's model year falls inside the row's years. Power printed with and without ram air: the static figure, since the simulator adds ram air itself (motoquant/submodels/aero.py). reports/engine_ratings_2026_12.md.",
-  "read": "2026-12-15",
+  "read": "2026-12-16",
   "rows": [
     {
       "manufacturer": "Yamaha",
@@ -394,6 +394,32 @@
       "source": "Motorrad & Reisen Motorraddatenbank, KTM 1290 Super Duke R, Baujahr 2021-2022 (maker data)",
       "url": "https://www.motorradundreisen.de/motorraddatenbank/ktm/1290-super-duke-r-2021-2022-3406.html",
       "quote": "180 PS ( 132 kW ) bei 9.500 U/min; 140 Nm bei 8.000 U/min"
+    },
+    {
+      "manufacturer": "Ducati",
+      "model_name": "848",
+      "year_from": 2008,
+      "power": 98.5,
+      "power_unit": "kW",
+      "power_rpm": 10000,
+      "torque_nm": 96.0,
+      "torque_rpm": 8250,
+      "source": "Ducati Superbike 2008 range copy (848, 1098, 1098 S, 1098 R; header 'DUCATI SUPERBIKE', issuer not printed), hosted by motorrad-news.com; Motorrad & Reisen Motorraddatenbank, Ducati 848, 2010: '134 PS ( 99 kW ) bei 10.000 U/min', '96 Nm bei 8.250 U/min'",
+      "url": "https://www.motorrad-news.com/wp-content/uploads/2007/11/ducati-848-1098-press.pdf",
+      "quote": "134hp (98.5kW) at 10,000 rpm; 9.8kgm (96Nm) at 8250 rpm"
+    },
+    {
+      "manufacturer": "Ducati",
+      "model_name": "848 EVO",
+      "year_from": 2011,
+      "power": 103.0,
+      "power_unit": "kW",
+      "power_rpm": 10500,
+      "torque_nm": 98.0,
+      "torque_rpm": 9750,
+      "source": "Total Motorcycle, 2012 Ducati 848 EVO specifications (North American and European tables; not attributed to Ducati); Motorrad & Reisen Motorraddatenbank, Superbike 848 Evo 2011-2013: '98 Nm bei 9.750 U/min'; bikesales.com.au, 21 Jul 2010: Ducati claims '140hp at 10,500rpm' and '98Nm at 9750rpm'",
+      "url": "https://www.totalmotorcycle.com/motorcycles/2012models/2012-Ducati-848EVO",
+      "quote": "140hp (103kw) @ 10,500rpm; 72.3lb-ft (98Nm) @ 9,750rpm"
     }
   ]
 }

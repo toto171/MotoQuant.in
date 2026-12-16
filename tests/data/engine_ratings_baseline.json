@@ -57,16 +57,6 @@
    "detail": "24.2 hp @ 9000, 18.3 Nm @ 6500: 19.1 Nm at the power peak, 1.046 x peak torque"
   },
   {
-   "key": "Ducati|848 EVO|2008|overlapping-rows-conflict",
-   "why": "The 2008-2013 \"848 EVO\" row is the pre-EVO 848 under the EVO name (its own comment says so); splitting it needs a catalog rename; resolved separately.",
-   "detail": "140 hp @ 10500, 98 Nm @ 9750 vs Ducati 848 EVO (2011-2013) 140 hp @ 10500, 97 Nm @ 9500: same model, overlapping years, different rating"
-  },
-  {
-   "key": "Ducati|848 EVO|2011|overlapping-rows-conflict",
-   "why": "The 2008-2013 \"848 EVO\" row is the pre-EVO 848 under the EVO name (its own comment says so); splitting it needs a catalog rename; resolved separately.",
-   "detail": "140 hp @ 10500, 97 Nm @ 9500 vs Ducati 848 EVO (2008-2013) 140 hp @ 10500, 98 Nm @ 9750: same model, overlapping years, different rating"
-  },
-  {
    "key": "Ducati|Hypermotard 950|2019|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "114 hp @ 9000, 96 Nm @ 7250 vs Ducati Multistrada V2 S (2022-2026) 113 hp @ 9000, 96 Nm @ 7750: same engine and figures, different rpm"
@@ -129,22 +119,12 @@
   {
    "key": "Indian|Chief Bobber Dark Horse (2022-2026)|2022|torque-fraction-below-verified",
    "why": "Not settled by a maker document yet.",
-   "detail": "79 hp @ 4500, 162.7 Nm @ 2900: torque at the power peak 0.768 x peak torque, below 0.771, the lowest of 11 documented 4T-2cyl ratings"
+   "detail": "79 hp @ 4500, 162.7 Nm @ 2900: torque at the power peak 0.768 x peak torque, below 0.771, the lowest of 13 documented 4T-2cyl ratings"
   },
   {
    "key": "Jawa|Jawa 42|2018|torque-at-power-peak-above-peak-torque",
    "why": "Not settled by a maker document yet.",
    "detail": "26.96 hp @ 6800, 27.02 Nm @ 5000: 28.2 Nm at the power peak, 1.045 x peak torque"
-  },
-  {
-   "key": "KTM|390 Duke|2023|overlapping-rows-conflict",
-   "why": "The 390 Duke (2023-2024) row duplicates the Duke 390 (2017-2023) and Gen 3 rows with a 46 hp figure no KTM document prints; resolved separately.",
-   "detail": "46 hp @ 9000, 37 Nm @ 7000 vs KTM Duke 390 (2017-2023) 42.9 hp @ 9000, 37 Nm @ 7000: same model, overlapping years, different rating"
-  },
-  {
-   "key": "KTM|Duke 390|2017|overlapping-rows-conflict",
-   "why": "The 390 Duke (2023-2024) row duplicates the Duke 390 (2017-2023) and Gen 3 rows with a 46 hp figure no KTM document prints; resolved separately.",
-   "detail": "42.9 hp @ 9000, 37 Nm @ 7000 vs KTM 390 Duke (2023-2024) 46 hp @ 9000, 37 Nm @ 7000: same model, overlapping years, different rating"
   },
   {
    "key": "Kawasaki|KLR 650 (2022-2024)|2022|torque-at-power-peak-above-peak-torque",
@@ -234,7 +214,7 @@
   {
    "key": "Triumph|Speed Twin 900|2019|torque-fraction-below-verified",
    "why": "Not settled by a maker document yet.",
-   "detail": "64.8 hp @ 7700, 80 Nm @ 5900: torque at the power peak 0.749 x peak torque, below 0.771, the lowest of 11 documented 4T-2cyl ratings"
+   "detail": "64.8 hp @ 7700, 80 Nm @ 5900: torque at the power peak 0.749 x peak torque, below 0.771, the lowest of 13 documented 4T-2cyl ratings"
   },
   {
    "key": "Yamaha|RD350|1973|torque-at-power-peak-above-peak-torque",

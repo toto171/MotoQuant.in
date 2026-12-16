@@ -1404,9 +1404,9 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # plausible for an experienced tester. The Sport Rider archive note "4.40 /
     # 5.27" for the 60-100 / 80-120 mph roll-on splits is consistent with the
     # 848's narrow torque band — wide roll-on gap is the classic L-twin
-    # signature. Catalog entry DUCATI_848_EVO covers 2008-2013 AND 2011-2013;
-    # year_hint=2011 binds to the 2008-2013 entry via iteration order (both
-    # entries carry identical specs — 849cc/140hp — so the choice is benign).
+    # signature. Since 2026-12-16 the 848 EVO (2011-2013) is the only entry
+    # of that name: the 2008-2013 one was the plain 848 and is now "848",
+    # 2008-2010 (reports/engine_ratings_2026_12.md, section 10).
     # URL: https://www.cycleworld.com/sport-rider/tech/sportbike-performance-numbers/
     (
         "Ducati",
@@ -1415,6 +1415,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         10.75,
         210,
         "Sport Rider 1/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
+    # Ducati 848 (2008-2010) — Sport Rider, "848 ('08)", 7/08: 10.71 @
+    # 130.44 mph. Until 2026-12-16 the plain 848's catalog entry was named
+    # "848 EVO" (2008-2013), so this row was a second test of the 848 EVO
+    # group and the 848 was also scored on the EVO's 1/11 test. The entry is
+    # now "848", 2008-2010, and this row is its own test
+    # (reports/engine_ratings_2026_12.md, section 10).
+    (
+        "Ducati",
+        "848",
+        2008,
+        10.71,
+        209.9,
+        "Sport Rider 7/08, 848 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
     # MV Agusta F4 1000 R (998 cc I4 sport, 2010-2018) — Sport Rider September
     # 2010 issue (9/10) timing-strip 10.21s @ 149.38 mph (~240 km/h). The 2010
@@ -5677,16 +5691,6 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         205.3,
         "Sport Rider 1/16, Ninja 1000 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
         "sport rider 1/16",
-    ),
-    # Sport Rider, "848 ('08)", 7/08: 10.71 @ 130.44 mph.
-    (
-        "Ducati",
-        "848 EVO",
-        2008,
-        10.71,
-        209.9,
-        "Sport Rider 7/08, 848 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
-        "sport rider 7/08",
     ),
     # Sport Rider, "999 ('05)", 7/05, 12/05: 10.43 @ 135.0 mph.
     (

@@ -211,6 +211,16 @@
    "trap_mph": 130.77
   },
   {
+   "manufacturer": "Ducati",
+   "model": "848",
+   "year": 2008,
+   "printed": "848 ('08)",
+   "issue": "7/08",
+   "et_s": 10.71,
+   "trap_mph": 130.44,
+   "note": "Added 2026-12-16 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree). Until then a second test of the entry named 848 EVO; it became a bound row when that entry was renamed 848 (2008-2010)."
+  },
+  {
    "manufacturer": "MV Agusta",
    "model": "F4 1000 R",
    "year": 2010,

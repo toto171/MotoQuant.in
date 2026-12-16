@@ -1031,7 +1031,7 @@ def _build_chassis_from_spec(spec: BikeSpec) -> ChassisParams:
 _SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
     (4, 1, 200): 3.2604,
     (4, 1, 300): 2.808,
-    (4, 1, 500): 2.6061,
+    (4, 1, 500): 2.5865,
     (4, 1, 800): 2.1944,
     (4, 2, 300): 2.9123,
     (4, 2, 500): 2.0587,

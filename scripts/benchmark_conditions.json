@@ -3103,9 +3103,8 @@
   },
   {
    "manufacturer": "Ducati",
-   "model": "848 EVO",
+   "model": "848",
    "year": 2008,
-   "test_id": "sport rider 7/08",
    "profile": "sport-rider-hpcc",
    "test": "Sport Rider 7/08",
    "measured_bike": {
