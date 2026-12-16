@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41 and 49) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 49 and 50) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -283,6 +283,37 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "the nearest names are Baron Custom Accessories (US cruiser parts), "
         "Red Rooster Performance and Barrel Exhaust, none of which sells this "
         "product",
+    ),
+    # section 50: the small-bike exhausts of the Indian retailer catalog
+    # (indian_retailer_depth.py)
+    "RRP-EX-R15V4-SLP": (
+        "Red Rooster Performance slip-on, Yamaha R15 V4 (fitted the R15 V3, "
+        "R15 V4, R15M and Exciter 155), Rs 17,500",
+        "Red Rooster Performance is real, but its catalogue (230 items) lists "
+        "no exhaust for any R15, R15M, MT-15 or Exciter; its only Yamaha "
+        "product is the Aerox 155 'Luna'",
+    ),
+    "KH-EX-NS200-FULL": (
+        "KustomHub full system, Bajaj Pulsar NS 200 / RS 200, Rs 22,500",
+        "no maker, brand or shop called KustomHub (or Kustom Hub) sells an "
+        "exhaust; the NS 200 / RS 200 system its fit was sourced on (section "
+        "19) is Barrel Exhaust's 'Rogue', sold by LRL Motors",
+    ),
+    "TFC-APACHE310-FULL": (
+        "TFC full system, TVS Apache RR 310, Rs 24,500",
+        "no exhaust maker called TFC found; the RR 310's only listed "
+        "aftermarket system is Akrapovic's Racing Line (2018 press, Rs 55,000)",
+    ),
+    "DYS-XTREME160-FULL": (
+        "'Daytona Sports' full system, Hero Xtreme 160R, Rs 9,500",
+        "no maker called Daytona Sports found; Daytona (Japan) sells no exhaust "
+        "for the Xtreme 160R, and no real maker's exhaust for it was found",
+    ),
+    "TSL-CB300R-SLP": (
+        "Trishul slip-on, Honda CB300R, Rs 16,500",
+        "no exhaust maker called Trishul found (trishul.in is a construction "
+        "machinery dealer); CB300R slip-ons are sold by Two Brothers, "
+        "Akrapovic, Yoshimura and Scorpion",
     ),
 }
 

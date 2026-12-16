@@ -38,6 +38,7 @@ from motoquant.database.seed_catalogs.exhaust_class import (
     SMALL_EXHAUST_GAIN,
     SMALL_EXHAUSTS,
 )
+from motoquant.database.seed_catalogs.phantom_parts import REMOVED_PARTS
 from motoquant.database.seed_catalogs.value_sources import (
     ESTIMATE_PATHS,
     MARK_KEY,
@@ -55,7 +56,11 @@ _SHIPPED_DB = _REPO / "motoquant.db"
 _PATCH = _REPO / "scripts" / "patch_2026_12_15_value_sources.py"
 _HP = "engine.peak_power_hp"
 _TQ = "engine.peak_torque_nm"
+# the Xtreme 160R system whose rule this patch fixed; section 50 removed it
+# (phantom_parts.py: no maker called Daytona Sports sells it)
 _XTREME = "DYS-XTREME160-FULL"
+# a small-class exhaust the class pass rewrites
+_SMALL = "FMF-PC4-SM"
 
 
 def _load_patch():
@@ -149,8 +154,9 @@ class TestShippedMarks:
         # and SuperTrapp's universal slip-ons into five power-band rows; 475
         # after section 41 removed five generic exhaust rows and added three
         # slip-ons; 480 with section 48's five exhausts for 125 cc singles; 482
-        # after section 49 removed Red Baron's row and added three slip-ons
-        assert len(writing) == 482
+        # after section 49 removed Red Baron's row and added three slip-ons;
+        # 477 after section 50 removed five Indian small-bike exhausts
+        assert len(writing) == 477
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -169,8 +175,9 @@ class TestShippedMarks:
         # the unsourced mass change, the between-band SuperTrapp row its
         # stand-in gain); 283 since the SC1-R carbon carries its printed
         # weight change (section 40); 282 after section 49 removed Red Baron's
-        # row (its mass change was unsourced)
-        assert len(marked) == 282
+        # row (its mass change was unsourced); 277 after section 50 removed five
+        # Indian small-bike exhausts, each with an unsourced mass change
+        assert len(marked) == 277
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -199,16 +206,18 @@ class TestShippedMarks:
 
 
 class TestXtreme160RSystem:
-    def test_fits_its_bike_and_carries_the_small_bike_gain(self, conn):
-        bikes = _bikes(conn)
-        row = next(r for r in _rows(conn) if r["part_number"] == _XTREME)
-        assert "chain_pitch" not in json.loads(row["fitment_rules"])["match"]
-        fits = [b["model_name"] for b in bikes if is_compatible(row, b)[0]]
-        assert fits == ["Xtreme 160R (2020-2024)"]
-        assert _XTREME in SMALL_EXHAUSTS
-        mult = json.loads(row["param_multipliers"])
+    def test_the_phantom_row_is_gone_and_the_bike_keeps_an_exhaust(self, conn):
+        """Section 50 removed the row; the patch's fitment fix finds nothing."""
+        assert _XTREME in REMOVED_PARTS
+        assert _XTREME not in SMALL_EXHAUSTS
+        assert not any(r["part_number"] == _XTREME for r in _rows(conn))
+        bike = next(
+            b for b in _bikes(conn) if b["model_name"] == "Xtreme 160R (2020-2024)"
+        )
+        small = next(r for r in _rows(conn) if r["part_number"] == _SMALL)
+        assert is_compatible(small, bike)[0]
+        mult = json.loads(small["param_multipliers"])
         assert mult == {_HP: SMALL_EXHAUST_GAIN, _TQ: SMALL_EXHAUST_GAIN}
-        assert json.loads(row["param_deltas"]) == {"chassis.dry_mass_kg": -1.9}
 
     def test_no_part_fits_no_bike(self, conn):
         bikes = _bikes(conn)
@@ -234,7 +243,8 @@ class TestPatchAndSeed:
             shutil.copyfile(db_path, old)
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
-            # the catalog before this change: no marks, the 428 rule, +1.8 hp
+            # the catalog before this change: no marks, a small-class row with
+            # its old +1.8 hp (the Xtreme 160R row this was written for is gone)
             for r in _rows(c):
                 specs = json.loads(r["specifications"] or "{}")
                 specs.pop(MARK_KEY, None)
@@ -242,27 +252,21 @@ class TestPatchAndSeed:
                     "UPDATE parts SET specifications=? WHERE id=?",
                     (json.dumps(specs) if specs else None, r["id"]),
                 )
-            x = next(r for r in _rows(c) if r["part_number"] == _XTREME)
-            rules = json.loads(x["fitment_rules"])
-            rules["match"]["chain_pitch"] = "428"
+            x = next(r for r in _rows(c) if r["part_number"] == _SMALL)
             specs = json.loads(x["specifications"])
             specs.pop("power_source")
+            deltas = {_HP: 1.8, **json.loads(x["param_deltas"])}
             c.execute(
-                "UPDATE parts SET fitment_rules=?, specifications=?, "
+                "UPDATE parts SET specifications=?, "
                 "param_deltas=?, param_multipliers=NULL WHERE id=?",
-                (
-                    json.dumps(rules),
-                    json.dumps(specs),
-                    json.dumps({_HP: 1.8, "chassis.dry_mass_kg": -1.9}),
-                    x["id"],
-                ),
+                (json.dumps(specs), json.dumps(deltas), x["id"]),
             )
             c.commit()
             c.close()
             res = patch.apply(old)
-            assert res["xtreme_160r_fitment_fixed"] is True
+            assert res["xtreme_160r_fitment_fixed"] is False
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 282
+            assert res["marks_changed"] == 277
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):
@@ -299,9 +303,9 @@ class TestPatchAndSeed:
             logging.disable(logging.NOTSET)
         for row in rows:
             assert _mark(row) == unsourced_paths(row), row["part_number"]
-        assert sum(1 for r in rows if _mark(r)) >= 282
-        # the fresh seed holds only the reference bikes, so check the rule
-        x = next(r for r in rows if r["part_number"] == _XTREME)
-        assert "chain_pitch" not in json.loads(x["fitment_rules"])["match"]
+        assert sum(1 for r in rows if _mark(r)) >= 277
+        # the fresh seed holds only the reference bikes, so check the rows
+        assert not any(r["part_number"] == _XTREME for r in rows)
+        x = next(r for r in rows if r["part_number"] == _SMALL)
         assert json.loads(x["param_multipliers"])[_HP] == SMALL_EXHAUST_GAIN
         assert _HP not in _mark(x)
