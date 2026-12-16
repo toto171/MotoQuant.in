@@ -11,7 +11,14 @@ the maker, product and bike, and both reads print the same weights
 (``scripts/mod_evidence_2026_12.json``, "printed_weights").
 
 A row takes the printed change only when every catalog bike it fits is a
-bike the page names. The change is the product's weight minus the stock
+bike the page names, or one its year range covers without naming
+(``covered``), which the row's fit check marks unverified
+(``fit_checks.py``). Section 40 adds two SC-Project rows whose fit it
+narrowed or whose product it named: the SC1-R carbon M08B-91C on the F3 800
+(and the F3 RR, covered by the F3 800's 2017-2024 range) and the Rally Raid
+titanium on the Africa Twin. SC-Project sells the Africa Twin two Rally Raid
+codes; the row takes the 2020-2023 one's (H36A-101T, -2.7 kg; the 2024 on
+H49A-101T prints -2.8 kg against a 5.1 kg stock silencer). The change is the product's weight minus the stock
 weight, in kg, rounded to 0.1 kg; Two Brothers prints pounds. The row then
 carries ``specifications["weight_source"]``, a source mark that covers the
 mass path alone (``value_sources.SOURCE_MARKS``), and the product's printed
@@ -31,7 +38,9 @@ LB_TO_KG = 0.45359237
 
 # part number -> what the maker's page prints. "stock" and "product" are the
 # printed weights in the printed unit; "bikes" is the model name(s) the page
-# gives, each of which must begin the catalog name of every bike the row fits.
+# gives, each of which must begin the catalog name of every bike the row fits
+# unless "covered" names that bike (a bike the page's year range covers
+# without naming it, marked unverified by fit_checks.py).
 PRINTED_WEIGHTS: dict[str, dict] = {
     "SCP-M09-T68C": {
         "maker": "SC-Project",
@@ -72,6 +81,24 @@ PRINTED_WEIGHTS: dict[str, dict] = {
         "stock": 3.6,
         "product": 2.7,
         "bikes": ("Norden 901",),
+    },
+    # section 40
+    "SCP-SC1R-MV-B3": {
+        "maker": "SC-Project",
+        "code": "M08B-91C",
+        "unit": "kg",
+        "stock": 7.1,
+        "product": 4.0,
+        "bikes": ("F3 800",),
+        "covered": ("F3 RR (2024-2026)",),
+    },
+    "SCP-AFTATWIN-SLIP": {
+        "maker": "SC-Project",
+        "code": "H36A-101T",
+        "unit": "kg",
+        "stock": 5.5,
+        "product": 2.8,
+        "bikes": ("CRF1100L Africa Twin",),
     },
     "TBR-VULCAN-S-M2": {
         "maker": "Two Brothers Racing",

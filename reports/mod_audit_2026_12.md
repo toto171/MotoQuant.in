@@ -2913,3 +2913,94 @@ Leads:
   None has been checked against the first rule, that its maker sells a
   universal product of that kind.
 - On twins with two silencers, the SuperTrapp part needs two cans.
+
+## 40. SC-Project rows: the products and bikes SC-Project lists
+
+Sections 31 and 32 left three leads on SC-Project rows. Each was read on
+SC-Project's own shop (shop.sc-project.com; the dealer site mirrors it), then
+again by a fresh reader given only the maker, the product and the bike. Both
+reads agree on every figure below.
+
+| Row | Was | Is | Fit was → is | Mass change was → is | Quarter-mile gain was → is |
+|---|---|---|---|---|---|
+| SCP-SC1R-MV-B3 | "SC1-R Carbon — F3 800 / Brutale 800" | SC1-R carbon M08B-91C, Euro 4 | F3 800, F3 RR, Brutale 800 Dragster, Dragster 800 RR → F3 800, F3 RR (unverified) | -2.5 (unsourced) → -3.1 kg (printed 7.1 / 4.0 kg) | 0.023-0.025 → 0.026-0.027 s |
+| SCP-AFTATWIN-SLIP | "Slip-On Africa Twin" (titanium, 2.5 kg) | Rally Raid titanium H36A-101T / H49A-101T, racing only | Africa Twin and Adventure Sports (no change) | none → -2.7 kg (printed 5.5 / 2.8 kg) | 0.019 → 0.038 s |
+| SCP-M02-38C | CR-T titanium M08D-LT36T (section 31) | same | both Dragsters; the rule now names them; Dragster 800 RR unverified | -3.0 (unsourced, no change) | 0.026-0.027 s (no change) |
+
+**The SC1-R.** SC-Project lists the SC1-R carbon M08B-91C (Euro 4, €1,420)
+for the "F3 800 (2017 - 2024) - EAS ABS - RC" only. Its MV Agusta menu has
+nine entries. The Brutale (2016-2024) and Dragster 800 pages each list one
+CR-T and no SC1-R. So the row no longer fits the two Dragsters, which keep
+SC-Project's CR-T (SCP-M02-38C). The row's Euro 4 homologation and carbon
+body match M08B-91C, not the racing-only high-mount cans (M08B-HT91C/T,
+€880) on the same model page. A US retailer lists an SC1-R for the Brutale
+800 of 2013-2022, but SC-Project's own Brutale pages do not, and the catalog
+has no plain Brutale 800.
+
+The F3 RR stays. SC-Project has no F3 RR entry, and its F3 800 entry runs
+to 2024, when MV Agusta sold the F3 800 as the F3 RR (Arrow lists its F3
+800 system as "2022/2024"). The page does not name the RR, so that fit is
+marked unverified (below). Dropping it would have left the F3 RR with no
+exhaust but the universal SuperTrapp. The printed weight change applies to
+both bikes: `printed_weights.py` now accepts a bike the page's year range
+covers (`covered`), but only when the row marks that bike unverified.
+
+**The Africa Twin row.** SC-Project's Honda menu has "CRF1100L AFRICA TWIN
+(2020 - 2023) - ADVENTURE" and "(2024 - 2026) - ADVENTURE", and no separate
+Adventure Sports entry. So both catalog models (each 2020-2026) are the
+bikes it names. The generic row is the Rally Raid titanium slip-on (€670,
+racing only), for two reasons:
+- it is the only SC-Project titanium silencer sold under one name for both
+  generations (H36A-101T for 2020-2023, H49A-101T for 2024-2026);
+- it is the nearest to the row's 2.5 kg (2.8 and 2.3 kg).
+
+The row takes the 2020-2023 code's printed change, -2.7 kg (5.5 → 2.8 kg).
+The 2024 code prints -2.8 kg (5.1 → 2.3 kg). SC-Project's power figures are
+mid-curve (+2.5 hp at 4,200 rpm on H49A-101T, +2.7 hp at 5,000 rpm on the
+Euro 5 Adventure can), not the gain at peak power (7,500 rpm). So the row
+keeps the big slip-on class, ×1.007, as section 20 ruled.
+
+**Unverified fits.** Under the coordinator's maker-line ruling (15 Dec), a
+fit kept without the maker's list naming the bike is marked in the data.
+`seed_catalogs/fit_checks.py` writes `specifications["fit_check"]` on each
+row it covers:
+- `checked`: the bikes the maker's list was read for;
+- `unverified`: the fitted bikes it was not read for;
+- `basis`: the list read;
+- `unverified_why`: why the unverified bikes are kept.
+
+The two lists together are exactly the bikes the row fits on the shipped
+catalog. `tests/test_fit_checks.py` fails if a fit changes, or the rule
+starts to catch another bike, until that bike is listed. Section 41 uses the
+same mark for fits extrapolated from a sample of a maker's catalogue.
+
+| Row | Checked | Unverified |
+|---|---|---|
+| SCP-SC1R-MV-B3 | F3 800 (2014-2025) | F3 RR (2024-2026) |
+| SCP-M02-38C | Brutale 800 Dragster (2016-2023) | Dragster 800 RR (2018-2026): the page prints no years |
+| SCP-AFTATWIN-SLIP | CRF1100L Africa Twin, Adventure Sports | none |
+
+Code:
+- `named_fitment.py`: the SC1-R rule names the F3 800 and F3 RR; the CR-T
+  rule names its two Dragsters, so a Brutale 800 added later does not take
+  the Dragster's part (SC-Project sells the Brutale M08C-LT36T);
+- `exhaust_identity.py`: the two renames;
+- `printed_weights.py`: the two rows, and the `covered` key;
+- `fit_checks.py`, with a seed hook after the printed weights;
+- `scripts/patch_2026_12_15_sc_project_fitment.py`, last in `RESEED_CHAIN`.
+
+No class list changes: every fitted bike makes at least 80 hp, and the three
+rows stay in the big slip-on class. Re-pinned:
+- class rows with a mass change 37;
+- value_sources: 283 marked (the SC1-R mass is now sourced);
+- the universal-exhaust patch is no longer last in the chain.
+
+No stock time moves. The evidence is in `scripts/mod_evidence_2026_12.json`
+under "sc_project_fitment", "named_fitment" and "printed_weights".
+
+Leads:
+- Prices are unchanged: the SC1-R row's estimated ₹137,000 and the Africa
+  Twin row's ₹125,000. SC-Project prints €1,420 and €670.
+- A page that names the F3 RR or the Dragster 800 RR would settle those fits.
+- SC-Project's S1 for the Dragster 800 (M08D-LT41TR, 7.1 → 1.35 kg) has no
+  catalog row.

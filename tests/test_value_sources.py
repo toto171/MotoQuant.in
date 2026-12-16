@@ -164,8 +164,9 @@ class TestShippedMarks:
         # 285 after section 38 removed the KOSO cone filter row; 284 after
         # section 39 (four marked generic exhausts out; FMF's two band rows keep
         # the unsourced mass change, the between-band SuperTrapp row its
-        # stand-in gain)
-        assert len(marked) == 284
+        # stand-in gain); 283 since the SC1-R carbon carries its printed
+        # weight change (section 40)
+        assert len(marked) == 283
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -257,7 +258,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 284
+            assert res["marks_changed"] == 283
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):
@@ -294,7 +295,7 @@ class TestPatchAndSeed:
             logging.disable(logging.NOTSET)
         for row in rows:
             assert _mark(row) == unsourced_paths(row), row["part_number"]
-        assert sum(1 for r in rows if _mark(r)) >= 284
+        assert sum(1 for r in rows if _mark(r)) >= 283
         # the fresh seed holds only the reference bikes, so check the rule
         x = next(r for r in rows if r["part_number"] == _XTREME)
         assert "chain_pitch" not in json.loads(x["fitment_rules"])["match"]

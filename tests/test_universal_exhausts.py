@@ -264,11 +264,20 @@ class TestRows:
 
 
 class TestPatch:
-    def test_is_last_in_the_reseed_chain(self):
+    def test_runs_after_the_passes_it_reruns(self):
         text = _MAKEFILE.read_text()
         chain = text.split("RESEED_CHAIN :=", 1)[1].split("\n\n", 1)[0]
         names = chain.replace("\\", " ").split()
-        assert names[-1] == "patch_2026_12_15_universal_exhausts"
+        # last until section 40's SC-Project fitment patch, which touches no
+        # generic row
+        at = names.index("patch_2026_12_15_universal_exhausts")
+        for earlier in (
+            "patch_2026_12_15_exhaust_class",
+            "patch_2026_12_15_remove_phantom_parts",
+            "patch_2026_12_15_value_sources",
+            "patch_2026_12_15_two_stroke_renames",
+        ):
+            assert names.index(earlier) < at, earlier
 
     def test_rebuilds_the_rows_from_the_old_ones(self, shipped):
         rows, _, _ = shipped

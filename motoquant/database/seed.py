@@ -9116,6 +9116,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.exhaust_class import apply_exhaust_class_gain
     from .seed_catalogs.exhaust_identity import apply_exhaust_identity
     from .seed_catalogs.filter_types import apply_filter_types
+    from .seed_catalogs.fit_checks import apply_fit_checks
     from .seed_catalogs.full_systems import apply_full_system_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
@@ -9227,6 +9228,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # weight change (seed_catalogs/printed_weights.py;
     # scripts/patch_2026_12_15_printed_weights.py for existing rows).
     apply_printed_weights(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Rows whose fit was narrowed to the maker's list record which fitted
+    # bikes that list was read for, and mark the others unverified
+    # (seed_catalogs/fit_checks.py;
+    # scripts/patch_2026_12_15_sc_project_fitment.py for existing rows).
+    apply_fit_checks(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Last over the parts: every row lists, in specifications["unsourced"],
     # the values it writes that are neither the product itself nor covered by
     # a source mark (seed_catalogs/value_sources.py;

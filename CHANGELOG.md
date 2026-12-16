@@ -26,6 +26,21 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   with the term). The simulation and the headline are unchanged
   (reports/noise_floor_2026_12.md, section 11).
 
+### Fixed — SC-Project's MV Agusta and Africa Twin rows fit and weigh what SC-Project lists (2026-12-15)
+- The "SC1-R Carbon — F3 800 / Brutale 800" row is SC-Project's SC1-R
+  carbon M08B-91C, which SC-Project lists for the F3 800 (2017-2024) only.
+  It no longer fits the two Dragsters, which keep SC-Project's CR-T. It
+  carries the printed weight change, -3.1 kg (it had -2.5, unsourced).
+- The generic "Slip-On Africa Twin" is SC-Project's Rally Raid titanium
+  (H36A-101T / H49A-101T). It takes the printed change of -2.7 kg; it had
+  none.
+- Fits kept without the maker's list naming the bike are now marked in
+  the data: `specifications["fit_check"]` lists the checked and unverified
+  bikes (`seed_catalogs/fit_checks.py`). The F3 RR (SC1-R) and the Dragster
+  800 RR (CR-T) are unverified.
+- Mod audit section 40 (`reports/mod_audit_2026_12.md`). The stock
+  reference times do not move.
+
 ### Docs — an ET-versus-trap reviewer cannot separate the quick sessions (2026-12-15)
 - `reports/quick_classes_split_2026_12.md` section 6 tests a reviewer that
   would hold rows slow for their trap speed. Tests at the same trap scatter

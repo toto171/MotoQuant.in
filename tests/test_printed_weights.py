@@ -7,7 +7,8 @@ change, with a source mark that covers the mass path alone
 (seed_catalogs/printed_weights.py).
 
 * each page was read twice and both reads print the module's weights;
-* every catalog bike a row fits is one the page names;
+* every catalog bike a row fits is one the page names, or one its year range
+  covers that the row marks unverified (section 40);
 * the shipped row and a fresh seed carry the printed change and the mark,
   and no row is marked unsourced for its mass;
 * the patch is idempotent, fixes an unpatched copy and is in the reseed chain.
@@ -145,8 +146,18 @@ class TestFitment:
         )
         conn.close()
         assert fits == sorted(evidence["rows"][pn]["fitted_bikes"])
+        covered = PRINTED_WEIGHTS[pn].get("covered", ())
+        assert sorted(covered) == sorted(evidence["rows"][pn].get("covered", {}))
+        unverified = (
+            _j(part["specifications"]).get("fit_check", {}).get("unverified", [])
+        )
         for bike in fits:
-            assert bike.startswith(PRINTED_WEIGHTS[pn]["bikes"]), (pn, bike)
+            if bike in covered:
+                # a bike the page's year range covers without naming it is
+                # marked unverified on the row (fit_checks.py, section 40)
+                assert bike in unverified, (pn, bike)
+            else:
+                assert bike.startswith(PRINTED_WEIGHTS[pn]["bikes"]), (pn, bike)
 
 
 class TestShipped:

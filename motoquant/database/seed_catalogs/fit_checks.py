@@ -1,0 +1,138 @@
+"""
+MotoQuant — which fitted bikes the maker's own list was read for (Dec 2026)
+==========================================================================
+
+The December 2026 mod audit (``reports/mod_audit_2026_12.md``, section 40
+on) narrows a row's fit to the bikes its maker's catalogue lists for the
+product (``named_fitment.py``). A maker's list does not always settle every
+bike a row keeps: a page may print no model years, or a year range that
+covers a later model it does not name. Such a fit is kept and marked, so a
+later pass can tell it from a checked one.
+
+Each entry gives the catalog model names the maker's list was read for
+(``checked``), the fitted bikes it was not read for (``unverified``), the
+list that was read (``basis``), and why an unverified bike is kept
+(``unverified_why``). The row then carries ``specifications["fit_check"]``::
+
+    {"checked": [...], "unverified": [...], "basis": "...",
+     "unverified_why": "..."}
+
+Together the two lists are exactly the bikes the row fits on the shipped
+catalog. ``tests/test_fit_checks.py`` holds them to the row's fit, so a
+change to the fit, or a catalog bike the rule starts to catch, fails until
+the bike is listed as checked or unverified.
+
+* **SC-Project SC1-R carbon M08B-91C** (``SCP-SC1R-MV-B3``, section 40).
+  SC-Project lists it for the "F3 800 (2017 - 2024) - EAS ABS - RC" only.
+  It has no F3 RR entry; MV Agusta's 2022-on F3 800 is sold as the F3 RR,
+  inside that year range, so the F3 RR stays and is unverified.
+* **SC-Project CR-T titanium M08D-LT36T** (``SCP-M02-38C``, section 31,
+  marked in section 40). The page is filed under "DRAGSTER 800" with no
+  model years and names no RR, so the Dragster 800 RR is unverified.
+* **SC-Project Rally Raid titanium H36A-101T / H49A-101T**
+  (``SCP-AFTATWIN-SLIP``, section 40). SC-Project lists them for the
+  "CRF1100L AFRICA TWIN (2020 - 2023) - ADVENTURE" and "(2024 - 2026) -
+  ADVENTURE", which name both catalog models.
+"""
+
+from __future__ import annotations
+
+import json
+
+KEY = "fit_check"
+
+# part_number -> the catalog bikes the maker's list was read for, the fitted
+# bikes it was not, the list read, and why an unverified bike is kept.
+FIT_CHECKS: dict[str, dict] = {
+    "SCP-SC1R-MV-B3": {
+        "checked": ("F3 800 (2014-2025)",),
+        "unverified": ("F3 RR (2024-2026)",),
+        "basis": (
+            "SC-Project lists the SC1-R carbon M08B-91C for the F3 800 "
+            "(2017 - 2024) - EAS ABS - RC (mod audit section 40)"
+        ),
+        "unverified_why": (
+            "SC-Project has no F3 RR entry; its F3 800 entry runs to 2024, "
+            "when MV Agusta sold the F3 800 as the F3 RR, but does not name it"
+        ),
+    },
+    "SCP-M02-38C": {
+        "checked": ("Brutale 800 Dragster (2016-2023)",),
+        "unverified": ("Dragster 800 RR (2018-2026)",),
+        "basis": (
+            "SC-Project lists the CR-T titanium M08D-LT36T for the Dragster "
+            "800, with no model years (mod audit sections 31 and 40)"
+        ),
+        "unverified_why": (
+            "SC-Project's Dragster 800 page prints no model years and names no RR"
+        ),
+    },
+    "SCP-AFTATWIN-SLIP": {
+        "checked": (
+            "CRF1100L Africa Twin (2020-2026)",
+            "CRF1100L Africa Twin Adventure Sports (2020-2026)",
+        ),
+        "unverified": (),
+        "basis": (
+            "SC-Project lists the Rally Raid titanium H36A-101T for the "
+            "CRF1100L Africa Twin (2020 - 2023) - Adventure and H49A-101T for "
+            "the CRF1100L Africa Twin (2024 - 2026) - Adventure (mod audit "
+            "section 40)"
+        ),
+        "unverified_why": "",
+    },
+}
+
+
+def _loads(v):
+    if not v:
+        return {}
+    return json.loads(v) if isinstance(v, str) else dict(v)
+
+
+def fit_check(part_number: str) -> dict:
+    """The mark the row carries."""
+    e = FIT_CHECKS[part_number]
+    mark = {
+        "checked": sorted(e["checked"]),
+        "unverified": sorted(e["unverified"]),
+        "basis": e["basis"],
+    }
+    if e["unverified"]:
+        mark["unverified_why"] = e["unverified_why"]
+    return mark
+
+
+def apply_fit_checks(conn, *, min_id: int = 0, dry_run: bool = False) -> dict:
+    """Write ``specifications["fit_check"]`` on the rows in ``FIT_CHECKS``.
+
+    Only rows with ``id > min_id`` are touched. Idempotent. Returns
+    ``{"changed", "unchanged", "missing"}`` (part numbers).
+    """
+    changed, unchanged, missing = [], [], []
+    for pn in FIT_CHECKS:
+        rows = conn.execute(
+            "SELECT id, specifications FROM parts WHERE part_number = ?", (pn,)
+        ).fetchall()
+        if not rows:
+            missing.append(pn)
+            continue
+        for row_id, specs_json in rows:
+            if row_id <= min_id:
+                continue
+            specs = _loads(specs_json)
+            new_specs = dict(specs)
+            new_specs[KEY] = fit_check(pn)
+            if new_specs == specs:
+                unchanged.append(pn)
+                continue
+            changed.append(pn)
+            if not dry_run:
+                conn.execute(
+                    "UPDATE parts SET specifications=?, "
+                    "updated_at=CURRENT_TIMESTAMP WHERE id=?",
+                    (json.dumps(new_specs), row_id),
+                )
+    if not dry_run:
+        conn.commit()
+    return {"changed": changed, "unchanged": unchanged, "missing": missing}
