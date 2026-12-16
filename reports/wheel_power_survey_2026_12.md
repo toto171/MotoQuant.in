@@ -253,14 +253,81 @@ gearing data is complete, not with a row rule.
 
 ## 7. Leads
 
-- **Triumph and BMW boxers:** more dyno power than the sim, yet the sim is
-  quick on the strip. The cause is not power. Launch, gearing or weight data
-  on those rows would be the place to look.
+- **Triumph and BMW boxers:** more dyno power than the sim, yet more power
+  makes their times worse. Followed up in section 8: the quick residual is on
+  inSella's road tests only, and no sourced correction closes it.
 - **BJ500 Benelli:** a second, non-inSella wheel dyno would settle whether
   the claim (47 hp) is high.
 - **Measured-power basis:** for the retune once the gearing data is in. Mean
   measured power across all sources moves the headline 0.2196 → 0.2179 on 111
   rows, with 55 better and 55 worse.
+
+## 8. Follow-up: Triumph and BMW boxers at measured power
+
+The coordinator's next brief (16 December) asked what is left on these two
+groups once measured wheel power is applied, and where on the run it sits.
+
+**Power used.** Rows that already carry the test bike's dyno (Sport Rider,
+Cycle World) keep it. Motorcyclist rows take the mean of the bike's magazine
+dynos. inSella rows take that test's own dyno and, as a check, Cycle World's
+level: Cycle World's own figure where it dynoed the model, otherwise inSella
+× 0.96. Rows with no dyno of the bike stay at catalog power: the MotoStatz
+Street Triple 765 RS, the TriumphRat Thruxton 1200 R and the derived rows.
+
+| Rows (scored tests) | n | Bias at catalog power (s) | At measured power (s) |
+|---|---|---|---|
+| Triumph, magazine strip (SR, CW, MC) | 7 | +0.004 | +0.005 |
+| BMW boxers, magazine strip (SR R1200GS, CW R nineT) | 2 | +0.172 | +0.172 |
+| Triumph, inSella (own dyno) | 8 | −0.085 | −0.227 |
+| BMW boxers, inSella (own dyno) | 2 | +0.026 | −0.150 |
+| Other makers, inSella (own dyno) | 47 | −0.109 | −0.082 |
+| Other makers, magazine strip | 115 | +0.002 | +0.009 |
+
+On rows where the test bike's weight, power and venue are all measured,
+Triumph at measured power is unbiased. The quickness appears only on
+inSella's road tests, and inSella's published times run 0.19 s slower than
+other tests of the same bikes ([noise_floor_2026_12.md](noise_floor_2026_12.md),
+section 11). Against other makers' inSella rows the two groups are quicker
+by 0.07 s (median, own dyno) to 0.15 s (Cycle World level: group median
+−0.105 s against +0.041 s). That is 1.5-2 standard errors on 10 rows, and
+the Bonneville T100 2017 carries most of it: −0.62 s at Cycle World's
+level, quick at every split. Without it the group's mean at that level is
+−0.05 s.
+
+**Where on the run.** These are inSella's printed splits against the sim at
+each test's own dyno:
+
+| Rows | 0-100 km/h | 100 km/h to 400 m | 400 m to 1,000 m |
+|---|---|---|---|
+| Triumph (8) | −0.03 | −0.19 | −0.66 |
+| BMW boxers (2) | +0.04 | −0.19 | −0.77 |
+| Other makers (47) | −0.05 (mean) | −0.03 mean, −0.12 median | −0.55 |
+
+The launch is not where the time goes. The bikes bind on the wheelie limit
+at launch (Speed 400, Rocket 3 R, Daytona 660, Trident, Speed Twin,
+R 1250 RT), on grip (Tiger 900 Rally, R 1300 GS) or on the engine
+(Bonneville T100). Past 400 m every inSella bike is quick, which is the
+road-logger pattern of [logger_splits_2026_12.md](logger_splits_2026_12.md).
+
+**Candidates checked.** One-at-a-time changes on these ten rows give the
+400 m change in seconds.
+
+| Candidate | What the documents and data say | 400 m effect |
+|---|---|---|
+| Weight as tested | The catalog runs Triumph's and BMW's own figures plus fluids (Speed Twin 215 kg, T100 229, R 1250 RT 279, R 1300 GS 238). inSella's printed weights are mostly lighter (Daytona 660 192, Speed 400 164, R 1250 RT 260.5). Only the R 1300 GS Option 719 is heavier, by 6.6 kg. No test says the bikes carried luggage. Strip rows already use the scale weight. | +10 kg: +0.04 to +0.13 |
+| Shaft or dry-clutch launch, tall first gear | 0-100 km/h is not quick on these rows | none wanted |
+| Rev limits | Only the Rocket 3 R has a sourced limit | −500 rpm: 0.00 to +0.04 |
+| Drag of upright or screened bikes | No document for these bikes' CdA. The 400-1,000 m excess matches every inSella bike. | Cd ×1.10: +0.03 to +0.08 |
+| Triple and twin curve shape below peak | With the sim scaled to each measured peak, its wheel power at the measured peak-torque rpm is 0.977 of the measured value for Triumph (10 dyno tests: SR, MC, CW). It is 0.996 for the one boxer with torque printed (R1200GS) and 0.967 for 118 other tests. The sim's curve is not fuller than the real one. | none wanted |
+| Shift time | No document | +50 ms: +0.07 to +0.12 |
+
+**Outcome.** No single sourced correction makes measured power and measured
+times agree on these groups, so nothing is applied. The residual points at
+inSella's road tests rather than at the bikes. The catalog's ratings for
+Triumph and BMW's boxers sit about 4 % under their measured wheel power.
+That hid inSella's slower times on these bikes, while other makers' ratings
+match their dynos. The one bike that stands out, the Bonneville T100 2017
+(gearing from Triumph's handbook), has a single test and needs a second.
 
 ## Method note
 
