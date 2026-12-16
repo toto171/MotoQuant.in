@@ -1760,43 +1760,17 @@ KTM_890_DUKE_R = spec_from_dict(
     source_name="scraped_confirmed",
 )
 
-KTM_DUKE_390_2023 = spec_from_dict(
-    {
-        "manufacturer": "KTM",
-        "model_name": "390 Duke",
-        "model_code": "390D",
-        "year_from": 2023,
-        "year_to": 2024,
-        "category": "naked",
-        "displacement_cc": 373,
-        "bore_mm": 89.0,
-        "stroke_mm": 60.0,
-        "compression_ratio": 12.55,
-        "cylinders": 1,
-        "peak_power_hp": 46.0,
-        "peak_power_rpm": 9000,
-        "peak_torque_nm": 37.0,
-        "peak_torque_rpm": 7000,
-        "fuel_system": "fi",
-        "cooling": "liquid",
-        "valve_config": "dohc",
-        "gears": 6,
-        "gear_ratios": [2.833, 2.062, 1.571, 1.304, 1.111, 0.958],
-        "front_sprocket": 14,
-        "rear_sprocket": 45,
-        "chain_pitch": "520",
-        # Kerb weight: Rider Magazine, 2018 KTM 390 Duke road test spec box
-        # prints "Wet Weight: 359 lbs.". Replaces the 149 kg this entry stored
-        # as dry mass. scripts/published_kerb_weights.json.
-        "wet_mass_kg": 162.8,
-        "wheelbase_mm": 1447.0,
-        "front_tire_size": "110/70ZR17",
-        "rear_tire_size": "150/60ZR17",
-        "cd": 0.78,
-        "frontal_area_m2": 0.46,
-    },
-    source_name="scraped_confirmed",
-)
+# ── KTM 390 Duke (2023-2024) — REMOVED 2026-12-16 (duplicate) ──────────────
+# This entry was the 373 cc Duke 390 entered twice: 373 cc, 89 x 60 mm,
+# KTM's 2018 owner's manual gearing and Rider Magazine's 2018 kerb weight,
+# under the name "390 Duke" and the years 2023-2024. The 2023 bike is the
+# last year of the "Duke 390" 2017-2023 entry; the 2024 bike is the 399 cc
+# third generation ("390 Duke Gen 3", 2024-2026). It carried 46 hp, which
+# no KTM figure for the 373 cc engine prints (32 kW, 42.9 hp). The catalog
+# rating check flagged the two rows as overlapping with conflicting ratings
+# (scripts/check_engine_ratings.py). No test scored on it.
+# scripts/patch_2026_12_16_duplicate_rows.py removes the database row.
+# reports/engine_ratings_2026_12.md, section 10.
 
 # ────────────────────────────────────────────────────────
 # Triumph
@@ -2845,28 +2819,35 @@ KAWASAKI_ZX6R_2019 = spec_from_dict(
 # Sources: Wikipedia "Ducati 848" and Motorcycle.com's 2011/2013 848 EVO
 #          specification pages (849.4 cc, 94.0 x 61.2 mm, 13.2:1,
 #          140 bhp @ 10,500 rpm, 98 Nm @ 9750 rpm).
-# KNOWN, NOT FIXED HERE (renaming would re-key the bike_models row and
-# strand the existing one): this entry is really the PRE-EVO 848
-# (2008-2010) but is named "848 EVO" and spans 2008-2013, which is why it
-# overlaps the genuine 848 EVO entry at all. Splitting the two generations
-# wants its own pass with a DB migration.
+# RENAMED 2026-12-16: this entry was the pre-EVO 848 (2008-2010) under the
+# name "848 EVO" and the years 2008-2013, so it overlapped the real 848 EVO
+# entry (2011-2013) and carried the EVO's rating. It is now "848",
+# 2008-2010; scripts/patch_2026_12_16_duplicate_rows.py renames its
+# database row in place (same id). reports/engine_ratings_2026_12.md,
+# section 10.
 DUCATI_848 = spec_from_dict(
     {
         "manufacturer": "Ducati",
-        "model_name": "848 EVO",
+        "model_name": "848",
         "model_code": "848",
         "year_from": 2008,
-        "year_to": 2013,
+        "year_to": 2010,
         "category": "sport",
         "displacement_cc": 849,
         "bore_mm": 94.0,  # was 90.0
         "stroke_mm": 61.2,  # was 67.0
         "compression_ratio": 13.2,
         "cylinders": 2,
-        "peak_power_hp": 140.0,
-        "peak_power_rpm": 10500,
-        "peak_torque_nm": 98.0,  # was 96.8
-        "peak_torque_rpm": 9750,  # was 8250
+        # Rating: the 2008 Ducati Superbike range copy (header "DUCATI
+        # SUPERBIKE") prints "134hp (98.5kW) at 10,000 rpm" and "9.8kgm
+        # (96Nm) at 8250 rpm" for the 848; Motorrad & Reisen's database
+        # prints 134 PS at 10,000 and 96 Nm at 8,250 for 2010.
+        # The entry carried the 848 EVO's 140 hp at 10,500 and 98 Nm at
+        # 9,750. 98.5 kW is 132.1 hp. reports/engine_ratings_2026_12.md.
+        "peak_power_hp": 132.1,
+        "peak_power_rpm": 10000,
+        "peak_torque_nm": 96.0,
+        "peak_torque_rpm": 8250,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -9559,10 +9540,16 @@ DUCATI_848_EVO_2011 = spec_from_dict(
         "stroke_mm": 61.2,
         "compression_ratio": 13.2,
         "cylinders": 2,
-        "peak_power_hp": 140.0,
+        # Rating: Total Motorcycle's 2012 848 EVO specifications print
+        # "140hp (103kw) @ 10,500rpm" and "72.3lb-ft (98Nm) @ 9,750rpm";
+        # Ducati's claim at launch (bikesales.com.au, 21 July 2010) and
+        # Motorrad & Reisen's database (2011-2013) print the same 140 hp at
+        # 10,500 and 98 Nm at 9,750. The entry carried 97 Nm at 9,500.
+        # 103 kW is 138.1 hp. reports/engine_ratings_2026_12.md.
+        "peak_power_hp": 138.1,
         "peak_power_rpm": 10500,
-        "peak_torque_nm": 97.0,
-        "peak_torque_rpm": 9500,
+        "peak_torque_nm": 98.0,
+        "peak_torque_rpm": 9750,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -13687,7 +13674,6 @@ ALL_KNOWN_BIKES = [
     # TVS_APACHE_RR310 — removed, duplicate of TVS_APACHE_RR_310_2018
     # BAJAJ_DOMINAR_400 — removed, duplicate of BAJAJ_DOMINAR_400_2019
     # ── KTM ──────────────────────────────────────
-    KTM_DUKE_390_2023,
     KTM_890_DUKE_R,
     KTM_RC8R,
     KTM_1290_SUPERDUKE_R,

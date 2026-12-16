@@ -218,8 +218,8 @@ longer fires. Ranked by what scores on them:
 | Suzuki GSX-R 750 1985 | torque at the power peak | -0.18 |
 | Ducati Streetfighter V4 / V4S | same engine, different rpm | -0.10 / -0.11 |
 | Kawasaki Ninja H2 SX / Z H2 | same engine, different rpm | +0.09 |
-| Ducati 848 EVO 2008 / 2011 | overlapping rows | -0.10 / -0.08 |
-| KTM Duke 390 2017 / 390 Duke 2023 | overlapping rows | -0.05 |
+| Ducati 848 EVO 2008 / 2011 | overlapping rows (resolved, section 10) | -0.10 / -0.08 |
+| KTM Duke 390 2017 / 390 Duke 2023 | overlapping rows (resolved, section 10) | -0.05 |
 | Honda CBR900RR 1998 | power at the torque peak | +0.04 |
 | Kawasaki Ninja ZX-10RR 2021 | torque at the power peak | -0.03 |
 | Aprilia RS 660 Factory 2025 | torque at the power peak | +0.02 |
@@ -235,8 +235,8 @@ Three two-strokes stay open with a stated reason: the RD350, RD400 Daytona
 and Yezdi 250 Classic carry period claims, and no readable maker document
 was found (see `reports/platform_rows_2026_12.md` on two-stroke sources).
 
-The two overlapping-row pairs are duplicates. They are resolved in a
-separate change.
+The two overlapping-row pairs are duplicates. They are resolved in
+section 10, which leaves 47 open findings.
 
 ## 8. Leads
 
@@ -267,3 +267,128 @@ python scripts/check_engine_ratings.py --write-baseline  # after a reviewed fix
 A row added to `scripts/maker_ratings.json` needs the printed unit, both
 rpm, the document's name and URL, and the quoted line. The tests are in
 `tests/test_engine_ratings.py`.
+
+## 10. Duplicate rows (follow-up)
+
+The overlap rule found two pairs. Both are resolved, and their four
+baseline entries are gone.
+
+**Ducati 848.** The entry named "848 EVO", 2008-2013 (model code 848), was
+the plain 848 of 2008-2010 under the EVO's name, beside the real 848 EVO
+entry (2011-2013). It carried the EVO's rating: 140 hp at 10,500 rpm and
+98 Nm at 9,750, where its own comment showed the torque peak had once been
+8,250. The two Ducati documents:
+
+| Row | Was | Now | Document |
+|---|---|---|---|
+| 848, 2008-2010 (was "848 EVO" 2008-2013) | 140 hp @ 10,500; 98 Nm @ 9,750 | 132.1 hp (98.5 kW) @ 10,000; 96 Nm @ 8,250 | 2008 Ducati Superbike range copy ("134hp (98.5kW) at 10,000 rpm", "9.8kgm (96Nm) at 8250 rpm"); Motorrad & Reisen, 2010 |
+| 848 EVO, 2011-2013 | 140 hp; 97 Nm @ 9,500 | 138.1 hp (103 kW) @ 10,500; 98 Nm @ 9,750 | Total Motorcycle's 2012 specifications; Ducati's launch claim (bikesales.com.au, 21 Jul 2010); Motorrad & Reisen, 2011-2013 |
+
+A blind second reader re-read all five pages and agreed on every figure.
+The range copy prints no issuer beyond its "DUCATI SUPERBIKE" header, and
+Total Motorcycle does not say its table is Ducati's; the launch claim and
+Motorrad & Reisen print the same figures.
+
+The database row is renamed in place to "848 (2008-2010)", so its id and
+page stay (`scripts/patch_2026_12_16_duplicate_rows.py`, which runs before
+the reseed: the reseed matches a row to the spec with the widest year
+overlap and would otherwise give the old row the EVO's spec). Its keyed
+data follows the name: the shared gearbox entry (the 2008 and 2012-2013
+manuals print the same box), Sport Rider's scale weight and test
+conditions.
+
+Until now both entries bound the "848 EVO" group, so the 848 was scored on
+the mean of Sport Rider's 7/08 test of the 848 and its 1/11 test of the
+EVO. Sport Rider's 7/08 row is now the 848's own test, and each bike is
+scored on its own machine. Both tests carry Sport Rider's measured wheel
+power, so the rating mostly moves the curve's shape and the launch rpm.
+
+| Bike | Before | After |
+|---|---:|---:|
+| Ducati 848 (2008) | -0.039 (mean with the EVO's test) | -0.166 (7/08) |
+| Ducati 848 EVO (2011) | -0.080 | -0.104 (1/11) |
+
+**KTM "390 Duke" (2023-2024).** This entry was the 373 cc Duke 390 entered
+twice: the same 373 cc engine, KTM's 2018 owner's manual gearbox and Rider
+Magazine's 2018 kerb weight, under another name. The 2023 bike is the last
+year of "Duke 390" 2017-2023, and the 2024 bike is the 399 cc third
+generation ("390 Duke Gen 3"). It carried 46 hp, which no KTM figure for
+the 373 cc engine prints, and no test scored on it. It is removed with its
+database row, its copy of the gearbox entry and its copy of the kerb
+weight. The MWR filter row no longer names it. The chat now resolves "my
+390 duke" to the Duke 390 2017-2023.
+
+Because its gearbox entry was a copy, the median primary of documented
+300-500 cc singles had counted KTM's box twice. Without it the median goes
+from 2.6061 to 2.5865, and 14 singles of that size with no gearing document
+get a 0.75 % shorter primary. Two of them score a test, both derived rows:
+the Pulsar NS400Z (+0.474 to +0.482 s) and the Apache RTR 310 (-0.353 to
+-0.343 s).
+
+**Effect.** Held out on the full sweep, the headline goes from 0.2194 to
+0.2198 s over 282 bikes, and sport twins from 0.1699 to 0.1720 s. Both
+moves come from each 848 now being scored on its own test. Singles 300-500
+stay at 0.348 s. The reference times are bit-identical. Recorded on main
+after PR 299 (with the reason) in
+`reports/acc_final_2026_12_16_duplicate_rows.json`; top speed is unchanged.
+
+## 11. Ténéré 700 and Tuareg 660 run slow (follow-up)
+
+Both bikes are scored on inSella's instrumented 0-400 m tests (Corrsys-Datron
+DAS-1, first motion): the Tuareg 660 on the 2022 test (12.3 s) and the
+Ténéré 700 on the 2022 and 2023 tests (12.5 and 12.6 s). The sim is slow on
+all three: +0.41 s for the Tuareg and +0.46 s for the Ténéré, after the
+rating fixes of section 4. Before blaming the source, each input was checked
+against the maker's documents.
+
+| Input | Ténéré 700 | Tuareg 660 | Verdict |
+|---|---|---|---|
+| Rating | 54.0 kW @ 9,000; 68 Nm @ 6,500 (Yamaha Europe 2019 factsheet) | 59 kW @ 9,250; 70 Nm @ 6,500 (Aprilia spec sheet) | Matches since section 4 |
+| Weight | 205 kg kerb (Yamaha's table, webBikeWorld) | 203.7 kg (Motorcycle.com); Aprilia brochure 10/2021 "Peso ODM 204 kg" | Matches |
+| Gearing | Service manual BW3-F8197-E0: primary 77/40, box 37/13 ... 27/28, final 46/15 | 2021 owner's manual: primary 80/39, box 37/13 ... 23/22, final 42/15 | Matches |
+| Rev limit | Red zone 9,400 (Yamaha owner's manual BYC-F8199-30) | Derived, 9,990 (no Aprilia figure found) | Not the lever (below) |
+
+The rev limit was tested held out. Raising it moves the 400 m time by at
+most 0.08 s (Tuareg 10,500 rpm: -0.023 s, 11,000: -0.044 s; Ténéré 10,000:
+-0.050 s, 10,500: -0.077 s). The inSella 2023 Ténéré page prints 196.5 kg
+"in ordine di marcia" on its scale, against 205 kg declared. Its basis is
+not stated, and the lighter figure would be worth about 0.04 s. Weight is
+not the lever either.
+
+**Where the time goes.** inSella prints splits beside the 400 m, so the sim
+can be compared along the run:
+
+| Bike | | 0-100 km/h | 0-400 m | 0-1000 m |
+|---|---|---:|---:|---:|
+| Tuareg 660 | sim | 4.35 s | 12.71 s | 24.49 s |
+| | inSella 2022 | 3.8 s | 12.3 s | 24.1 s |
+| Ténéré 700 | sim | 4.56 s | 13.01 s | 25.14 s |
+| | inSella 2022/2023 (mean) | 4.05 s | 12.55 s | 24.7 s |
+
+The sim is about 0.5 s behind by 100 km/h and then holds the gap to
+1,000 m. The time is lost at the launch, before 100 km/h. This is the
+opposite of the logger-splits finding (`reports/logger_splits_2026_12.md`):
+there the sim matches road-logger tests to 100 m and gains time after it.
+So that finding does not explain these two bikes.
+
+The launch trace shows why. Both bikes run on the adventure grip default
+(`importer.py`: mu_peak 1.15, "knobby/trail rubber"). With that grip they
+are traction-limited from standstill to about 45 km/h, at 0.83-0.85 g,
+with the front wheel still loaded (about 390-490 N). After the clutch locks, the
+traction-limited acceleration falls to about 0.62-0.65 g. inSella's
+0-100 km/h times need an average of 0.70-0.75 g.
+
+Held out, a grip of 1.30 takes 0.31 s off the Ténéré's 400 m and 0.24 s off
+the Tuareg's (0-100 km/h 4.17 and 4.04 s). This is not a class-wide fix.
+The same change across the 22 scored adventure bikes on 1.15 hardly moves
+the slow singles (Himalayan 450 +0.47 s: -0.03 s; 390 Adventure +0.40 s:
+-0.04 s). It pushes bikes that are already quick further out: F850GS
+-0.45 s by -0.20 s, DesertX -0.23 s by -0.24 s, X-ADV -0.46 s by -0.18 s.
+No maker document gives a tyre's grip, so nothing was changed. The open
+question is a physics one: what grip the dual-purpose tyres these two ship
+on actually give on tarmac, and whether the ~0.15 s left after that is
+clutch lock-up (the drop in acceleration at lock is the engine-inertia
+lead in `reports/entry_150_200_diagnosis_2026_12.md`, section 8).
+
+**Lead.** The Moto Guzzi V85 TT is 1.01 s quick on its inSella test
+(13.90 s), the largest adventure error. It was not part of this pass.

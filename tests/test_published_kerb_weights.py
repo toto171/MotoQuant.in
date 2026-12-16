@@ -61,7 +61,10 @@ def _number_in(text: str, number: str) -> bool:
 
 
 def test_the_list_is_the_size_it_was_reviewed_at():
-    assert len(ROWS) == 137
+    # 136 when reviewed; the KTM "390 Duke (2023-2024)" duplicate's row went
+    # with the entry on 2026-12-16 (its figure stays on the Duke 390 2017),
+    # and the S 1000 XR 2020 joined from the adventure audit the same day.
+    assert len(ROWS) == 136
     assert len({_key(r) for r in ROWS}) == len(ROWS)
 
 

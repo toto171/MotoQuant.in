@@ -62,10 +62,12 @@ def _year(printed, issue):
 def test_the_batches_are_the_seventy_two_tests():
     rows = _rows()
     # 13 second tests and the GT250R (first batch); 10 second tests and six
-    # new bound rows (second batch); 42 second tests (third batch)
+    # new bound rows (second batch); 42 second tests (third batch). The 2008
+    # 848's row became a bound row when its entry was renamed "848"
+    # (2026-12-16), so 41 of the 42 stay second tests.
     assert len(rows) == 72
     assert len({bc.row_key(r[0], r[1], r[2], r[6]) for r in rows}) == 72
-    assert len([r for r in rows if r[6] is None]) == 7
+    assert len([r for r in rows if r[6] is None]) == 8
 
 
 def test_every_row_is_the_table_cell():

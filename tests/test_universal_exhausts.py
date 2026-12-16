@@ -194,7 +194,9 @@ class TestBands:
         _, fits, _ = shipped
         n = {pn: len(f) for pn, f in fits.items()}
         assert n == {
-            "FMF-PC4-SM": 115,
+            # 115 / 81 until the duplicate "390 Duke (2023-2024)" row was
+            # removed (2026-12-16, reports/engine_ratings_2026_12.md, section 10)
+            "FMF-PC4-SM": 114,
             "FMF-PC4-SM-MID": 1,
             # The Tuareg 660 took Aprilia's 59 kW (79.1 hp, it had 80) and
             # crossed into the middle band (reports/engine_ratings_2026_12.md);
@@ -202,7 +204,7 @@ class TestBands:
             # same day (reports/adventure_audit_2026_12.md), so it is back
             # in the large band, at the bound, as it was at 80.
             "ST-SLIP-U": 278,
-            "ST-SLIP-U-S": 81,
+            "ST-SLIP-U-S": 80,
             "ST-SLIP-U-MID": 38,
         }
 

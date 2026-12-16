@@ -2920,7 +2920,6 @@
      "models": [
       "Duke 390 (2013-2016)",
       "Duke 390 (2017-2023)",
-      "390 Duke (2023-2024)",
       "390 Duke Gen 3 (2024-2026)",
       "RC 390 (2022-2024)",
       "RC 390 Gen 3 (2024-2026)",
@@ -2939,7 +2938,6 @@
      "RC 390 (2022-2024)",
      "Svartpilen 401 (2020-2024)",
      "Vitpilen 401 (2020-2024)",
-     "390 Duke (2023-2024)",
      "Duke 390 (2013-2016)",
      "390 Duke Gen 3 (2024-2026)",
      "RC 390 Gen 3 (2024-2026)"
@@ -2950,11 +2948,10 @@
      "RC 390 (2022-2024)",
      "Svartpilen 401 (2020-2024)",
      "Vitpilen 401 (2020-2024)",
-     "390 Duke (2023-2024)",
      "Duke 390 (2013-2016)",
      "RC 390 Gen 3 (2024-2026)"
     ],
-    "note": "section 26: the 375 cc floor missed every 373 cc KTM 390 and both Husqvarna 401s. The rule now names the Dukes and RC 390s MWR lists and the 401s the row's name gives (they share the 2017-on Duke intake; no MWR page read names them). No MWR list names the 390 Adventure, so it stays out. 'Duke 390 2024' in MWR's table is kept on both 2024 Duke rows (the catalog carries a 373 cc 2023-24 row and the 399 cc Gen 3).",
+    "note": "section 26: the 375 cc floor missed every 373 cc KTM 390 and both Husqvarna 401s. The rule now names the Dukes and RC 390s MWR lists and the 401s the row's name gives (they share the 2017-on Duke intake; no MWR page read names them). No MWR list names the 390 Adventure, so it stays out. 'Duke 390 2024' in MWR's table is kept on the 399 cc Gen 3 row. The catalog's 373 cc '390 Duke (2023-2024)' row, which this rule also named, was a duplicate of the Duke 390 2017-2023 and was removed on 2026-12-16 (reports/engine_ratings_2026_12.md, section 10).",
     "sources": [
      {
       "url": "https://www.motopoto.com/collections/mwr-air-filters/products/mc-050-15",

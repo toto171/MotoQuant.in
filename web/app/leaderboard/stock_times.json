@@ -1065,8 +1065,8 @@
    "year_to": 2013,
    "category": "sport",
    "displacement_cc": 849.0,
-   "et_s": 10.604,
-   "trap_kmh": 217.6
+   "et_s": 10.609,
+   "trap_kmh": 217.5
   },
   {
    "id": 4587,
@@ -1078,17 +1078,6 @@
    "displacement_cc": 999.0,
    "et_s": 10.639,
    "trap_kmh": 212.8
-  },
-  {
-   "id": 53,
-   "manufacturer": "Ducati",
-   "model": "848 EVO (2008-2013)",
-   "year_from": 2008,
-   "year_to": 2013,
-   "category": "sport",
-   "displacement_cc": 849.0,
-   "et_s": 10.644,
-   "trap_kmh": 216.2
   },
   {
    "id": 230,
@@ -1221,6 +1210,17 @@
    "displacement_cc": 798.0,
    "et_s": 10.743,
    "trap_kmh": 212.8
+  },
+  {
+   "id": 53,
+   "manufacturer": "Ducati",
+   "model": "848 (2008-2010)",
+   "year_from": 2008,
+   "year_to": 2010,
+   "category": "sport",
+   "displacement_cc": 849.0,
+   "et_s": 10.747,
+   "trap_kmh": 210.4
   },
   {
    "id": 323,
@@ -3676,17 +3676,6 @@
    "trap_kmh": 152.4
   },
   {
-   "id": 106,
-   "manufacturer": "KTM",
-   "model": "390 Duke (2023-2024)",
-   "year_from": 2023,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 373.0,
-   "et_s": 13.898,
-   "trap_kmh": 150.7
-  },
-  {
    "id": 282,
    "manufacturer": "Kawasaki",
    "model": "KR-1S (1990-1992)",
@@ -3991,8 +3980,8 @@
    "year_to": 2025,
    "category": "adventure",
    "displacement_cc": 373.0,
-   "et_s": 14.492,
-   "trap_kmh": 141.6
+   "et_s": 14.488,
+   "trap_kmh": 141.7
   },
   {
    "id": 78,
@@ -4178,7 +4167,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 373.3,
-   "et_s": 14.908,
+   "et_s": 14.917,
    "trap_kmh": 139.7
   },
   {
@@ -4288,7 +4277,7 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 313.0,
-   "et_s": 15.325,
+   "et_s": 15.336,
    "trap_kmh": 141.3
   },
   {
@@ -4303,17 +4292,6 @@
    "trap_kmh": 132.0
   },
   {
-   "id": 318,
-   "manufacturer": "BMW",
-   "model": "G 310 RR (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 313.0,
-   "et_s": 15.461,
-   "trap_kmh": 139.8
-  },
-  {
    "id": 85,
    "manufacturer": "Honda",
    "model": "CB 300R (2019-2024)",
@@ -4325,6 +4303,17 @@
    "trap_kmh": 133.2
   },
   {
+   "id": 318,
+   "manufacturer": "BMW",
+   "model": "G 310 RR (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 313.0,
+   "et_s": 15.473,
+   "trap_kmh": 139.8
+  },
+  {
    "id": 190,
    "manufacturer": "BMW",
    "model": "G310RR (2021-2026)",
@@ -4332,7 +4321,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 312.2,
-   "et_s": 15.477,
+   "et_s": 15.485,
    "trap_kmh": 137.0
   },
   {
@@ -4508,7 +4497,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 398.15,
-   "et_s": 15.965,
+   "et_s": 15.967,
    "trap_kmh": 128.9
   },
   {
@@ -4596,7 +4585,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 334.0,
-   "et_s": 16.465,
+   "et_s": 16.476,
    "trap_kmh": 125.6
   },
   {
@@ -4629,8 +4618,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 334.0,
-   "et_s": 16.515,
-   "trap_kmh": 124.0
+   "et_s": 16.525,
+   "trap_kmh": 124.5
   },
   {
    "id": 755,
@@ -4640,7 +4629,7 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 334.0,
-   "et_s": 16.558,
+   "et_s": 16.565,
    "trap_kmh": 122.8
   },
   {
@@ -4662,8 +4651,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 440.0,
-   "et_s": 16.596,
-   "trap_kmh": 122.9
+   "et_s": 16.593,
+   "trap_kmh": 123.2
   },
   {
    "id": 769,
@@ -4739,7 +4728,7 @@
    "year_to": 2026,
    "category": "cruiser",
    "displacement_cc": 440.0,
-   "et_s": 16.841,
+   "et_s": 16.838,
    "trap_kmh": 119.1
   },
   {
@@ -5091,8 +5080,8 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 348.36,
-   "et_s": 18.123,
-   "trap_kmh": 110.9
+   "et_s": 18.125,
+   "trap_kmh": 111.1
   },
   {
    "id": 147,
@@ -5146,8 +5135,8 @@
    "year_to": 2025,
    "category": "cruiser",
    "displacement_cc": 348.36,
-   "et_s": 18.232,
-   "trap_kmh": 109.8
+   "et_s": 18.234,
+   "trap_kmh": 110.0
   },
   {
    "id": 344,
@@ -5377,7 +5366,7 @@
    "year_to": 2024,
    "category": "cruiser",
    "displacement_cc": 374.0,
-   "et_s": 18.744,
+   "et_s": 18.751,
    "trap_kmh": 107.5
   },
   {

@@ -108,7 +108,8 @@ GAINED = {
     "MWR-PRO-KTM390": {
         "Duke 390 (2013-2016)",
         "Duke 390 (2017-2023)",
-        "390 Duke (2023-2024)",
+        # "390 Duke (2023-2024)" too, until that duplicate row was removed
+        # (2026-12-16, reports/engine_ratings_2026_12.md section 10)
         "RC 390 (2022-2024)",
         "RC 390 Gen 3 (2024-2026)",
         "Svartpilen 401 (2020-2024)",

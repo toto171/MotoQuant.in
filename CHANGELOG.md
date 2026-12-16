@@ -32,6 +32,32 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   against inSella's 165, which points at its uncited drag figure)
   (reports/adventure_audit_2026_12.md).
 
+### Fixed — the plain 848 and a duplicate 390 Duke (2026-12-16)
+- The entry named "848 EVO" (2008-2013) was the plain 848 beside the real
+  848 EVO (2011-2013), with the EVO's rating. It is now "848", 2008-2010,
+  on Ducati's 98.5 kW (132.1 hp) at 10,000 rpm and 96 Nm at 8,250; its
+  database row is renamed in place (same id) by
+  `scripts/patch_2026_12_16_duplicate_rows.py`, which runs before the
+  reseed. The 848 EVO takes Ducati's 98 Nm at 9,750 rpm and 103 kW
+  (138.1 hp). Sport Rider's 7/08 test is now the 848's own test, so each
+  bike is scored on its own machine.
+- KTM "390 Duke" (2023-2024) was the 373 cc Duke 390 entered twice, with
+  46 hp no KTM figure prints; no test scored on it. Removed, with its
+  copies of the Duke 390's gearbox and kerb weight. Without the duplicate
+  gearbox the median primary of documented 300-500 cc singles goes from
+  2.6061 to 2.5865 (14 undocumented singles). Catalog 540 -> 539 bikes;
+  Sport Rider's 7/08 row now counts as a benchmark (311 -> 312).
+- The rating check's four overlapping-row findings are gone (47 open).
+  Accuracy 0.2194 -> 0.2198 s over 282, sport twins 0.1699 -> 0.1720
+  (recorded with the reason). Reference times unchanged.
+  `reports/engine_ratings_2026_12.md`, section 10.
+- Ténéré 700 and Tuareg 660 (+0.46 / +0.41 s on inSella): rating, kerb,
+  gearing and rev limit match the makers' documents, and a higher rev
+  limit is worth at most 0.08 s. The time is lost before 100 km/h, where
+  both bikes are traction-limited on the adventure grip default (1.15).
+  Nothing changed: a higher grip would push the class's quick bikes
+  further out, and no document gives the tyres' grip. Section 11.
+
 ### Changed — 600 cc maker-line exhausts fit the bikes their makers list (2026-12-16)
 - Five exhaust rows that stand for a maker's line of 600 cc parts
   (Yoshimura and Two Brothers full systems, Akrapovič Racing and Evolution

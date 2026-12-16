@@ -344,9 +344,10 @@ def test_shipped_db_has_no_overlapping_year_duplicates(shipped_copy):
     for r in rows:
         key = (r["mfr"].lower(), _strip_year(r["model_name"]).lower())
         families.setdefault(key, []).append(r)
-    # The plain 848 mis-named "848 EVO" (rename queued) is the one known overlap;
-    # see tests/test_catalog_no_duplicates.py::KNOWN_OVERLAPS.
-    known = {("ducati", "848 evo")}
+    # The plain 848 was the one known overlap (named "848 EVO"); it is "848"
+    # since 2026-12-16, so none is left. See
+    # tests/test_catalog_no_duplicates.py::KNOWN_OVERLAPS.
+    known: set = set()
     overlaps = [
         (key, a["year_from"], a["year_to"], b["year_from"], b["year_to"])
         for key, group in families.items()

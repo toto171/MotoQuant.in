@@ -1100,7 +1100,7 @@ SOURCED_GEARING: list[dict] = [
     },
     {
         "bikes": [
-            ("Ducati", "848 EVO", 2008),
+            ("Ducati", "848", 2008),
             ("Ducati", "848 EVO", 2011),
         ],
         "primary": 1.848,
@@ -3672,19 +3672,6 @@ SOURCED_GEARING: list[dict] = [
         "url": "https://www.manualslib.fr/manual/41650/Triumph-Bonneville-T120.html?page=157",
         "evidence": "oem_document",
         "note": "Handbook of the first water-cooled 900 T100 (2017). The 2021+ Euro 5 T100 is not covered by this document. Primary page: https://www.manualslib.fr/manual/41650/Triumph-Bonneville-T120.html?page=156",
-    },
-    {
-        "bikes": [
-            ("KTM", "390 Duke", 2023),
-        ],
-        "primary": 2.6667,
-        "ratios": [2.6667, 1.8571, 1.4211, 1.1429, 0.9565, 0.84],
-        "front": 15,
-        "rear": 45,
-        "source": "KTM 390 Duke 2018 owner's manual (EU, German edition), Technische Daten: primary 30:80; 6-speed 12:32, 14:26, 19:27, 21:24, 23:22, 25:21 (pp.226-227); secondary 15:45, 520 X-ring chain (chassis data)",
-        "url": "https://www.manualslib.de/manual/479689/Ktm-390-Duke-2018.html?page=226",
-        "evidence": "oem_document",
-        "note": "373 cc 2017-2023 generation; the catalog's 2023 is its last year. The 2024 399 cc 390 Duke is a new generation and is not covered. Gear pairs labelled by printed order. Secondary page (second copy of the same manual): https://www.manualslib.de/manual/479766/Ktm-390-Duke-2018.html?page=228",
     },
     {
         "bikes": [
