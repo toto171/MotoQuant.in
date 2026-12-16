@@ -37,7 +37,8 @@ was read twice, the second time by a reader that had only the urls
   2007-12.
 * **KustomHub Pulsar NS200 full system** also fitted the 2007-12 Pulsar 200,
   an air-cooled two-valve engine no NS200 system lists (an NS200 system is
-  sold for the RS 200 too, so that fit stays).
+  sold for the RS 200 too, so that fit stays). Section 50 removed the row:
+  no maker called KustomHub sells an exhaust (``phantom_parts.py``).
 * **GPR Himalayan 411 / 450 slip-on** also fitted the Scram 411, 440 and
   450; GPR sells the Scram 411 its own silencers and lists none for the
   Scram 440 or 450.
@@ -216,11 +217,8 @@ NAMED_FITMENT: dict[str, dict] = {
             "pulsar-ns200-bs3-bs4-as200-jl581009",
         ],
     },
-    "KH-EX-NS200-FULL": {
-        "add": {"models": [*_NS200, "Pulsar RS 200 (2015-2024)"]},
-        "fits": "Pulsar NS 200 full system: Pulsar NS 200 and RS 200",
-        "urls": ["https://lrlmotors.com/products/rogue-for-pulsar-200-ns-rs"],
-    },
+    # KH-EX-NS200-FULL (KustomHub NS200 full system) removed in section 50
+    # (phantom_parts.py); its evidence row stays, marked "removed".
     "GPR-EVO4-HIM": {
         "add": {"models": ["Himalayan 411 (2016-2023)", "Himalayan 450 (2024)"]},
         "fits": "GPR Himalayan slip-on: Himalayan 411 / 450 (Scram 411 has its own)",

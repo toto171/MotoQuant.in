@@ -157,12 +157,10 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "SS-GN-RE650-V2",
         "GPR-EVO4-HIM",
         "TBR-S1R-R3",
-        "RRP-EX-R15V4-SLP",
-        "KH-EX-NS200-FULL",
-        "TFC-APACHE310-FULL",
-        "TSL-CB300R-SLP",
+        # RRP-EX-R15V4-SLP, KH-EX-NS200-FULL, TFC-APACHE310-FULL and
+        # TSL-CB300R-SLP removed in section 50 (phantom_parts.py)
         "YOSH-19450BP520",
-        "DYS-XTREME160-FULL",
+        # DYS-XTREME160-FULL removed in section 50 (phantom_parts.py)
         # the band rows of FMF's and SuperTrapp's universal slip-ons for bikes
         # up to 50.4 hp (section 39, universal_exhausts.py)
         "FMF-PC4-SM",
