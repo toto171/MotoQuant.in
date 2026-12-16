@@ -15,8 +15,10 @@ A bike's band follows its catalog peak power (``bike_models.peak_power_hp``),
 the same figure the class bounds were read from: the largest small bike
 tested is the CFMOTO 450SR (50.4 hp), the smallest big one the Moto Guzzi
 V85 TT (79.1 hp: Moto Guzzi's 59 kW; it carried the 80 CV figure as hp until
-the 2026-12-16 adventure audit, and no catalog bike rates between 79.1 and
-80 hp, so no band changes). Both bounds belong to their tested class.
+the 2026-12-16 adventure audit). The Tuareg 660, re-rated the same day to
+Aprilia's 59 kW, sits at the bound, in the large band as it was at 80; no
+other bike rates between 79.1 and 80 hp. Both bounds belong to their tested
+class.
 """
 
 from __future__ import annotations

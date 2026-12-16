@@ -108,8 +108,10 @@ is the class's one worse row, and it is the truthful gearing. Report
 
 - The mod classes' large-bike bound (`parts/power_bands.LARGE_MIN_HP`) is
   defined as the catalog power of the smallest big bike tested, the V85 TT.
-  It follows the bike to 79.1 hp. No catalog bike rates between 79.1 and
-  80 hp, so no part changes band.
+  It follows the bike to 79.1 hp. The Tuareg 660, which the catalog rating
+  check (PR 299) moved to Aprilia's 59 kW = 79.1 hp, sits at the bound and
+  stays in the large band, as it was at 80 (it had crossed into the middle
+  band with PR 299 alone); no other bike rates between 79.1 and 80 hp.
 - The gearing plausibility check caches each bike's simulated terminal speed;
   the nine bikes' entries were re-simulated (the X-ADV's from 155 to
   198 km/h). No bike is newly flagged.
