@@ -23,7 +23,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   MX King 150 state no rollout. They are recorded unscored in
   `scripts/racebox_tests.json`.
 - Every page was read twice, the second read blind. Headline 0.2193 to
-  0.2203 over 283 runs; commuter class 0.262 to 0.296 s
+  0.2204 over 283 runs; commuter class 0.262 to 0.296 s
   (reports/commuter_second_tests_2026_12_16.md).
 
 ### Fixed — big-bike ratings at the makers' static kW (2026-12-16)

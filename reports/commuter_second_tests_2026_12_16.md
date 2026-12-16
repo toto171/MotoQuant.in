@@ -81,7 +81,7 @@ did (PR 320), so it goes in its own change.
 
 | | Before | After |
 | --- | --- | --- |
-| Headline (283 runs) | 0.2193 s, bias −0.0404 | 0.2203 s, bias −0.0406 |
+| Headline (283 runs) | 0.2193 s, bias −0.0403 | 0.2204 s, bias −0.0405 |
 | Commuter under 150 cc (8) | 0.2618 s, bias −0.2589 | 0.2962 s, bias −0.2669 |
 | Entry 150-200 cc (11) | 0.2893 s | 0.2893 s |
 | Within 0.10 s | 91 | 90 |
