@@ -1693,7 +1693,16 @@ BMW_S1000R_2021 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 13.3,
         "cylinders": 4,
-        "peak_power_hp": 165.0,
+        # BMW rates the 2026 S 1000 R at 125 kW (BMW Australia technical data); this
+        # row ends at 2024.
+        "rated_power": {
+            "kw": 121.0,
+            "reads": [
+                "Total Motorcycle 2021 S1000R, European table (BMW's): 'Max. output 121 kW (165 PS) at 11,000 rpm'",
+                "Visordown 2021 S 1000 R spec table: '121 kW/165 hp at 11000 rpm'",
+            ],
+        },
+        "peak_power_hp": 162.3,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 114.0,
         "peak_torque_rpm": 9250,
@@ -2128,7 +2137,17 @@ APRILIA_TUONO_V4_1100 = spec_from_dict(
         "stroke_mm": 52.3,
         "compression_ratio": 13.6,
         "cylinders": 4,
-        "peak_power_hp": 175.0,
+        # Rated rpm is printed as 11,000 (motofichas), 11,300 (Motorrad & Reisen) and
+        # 11,350 (motorcyclespecs, motorcycle.com); the stored 11,000 is left for the
+        # rated-rpm pass.
+        "rated_power": {
+            "kw": 128.7,
+            "reads": [
+                "motofichas Tuono V4 2021-2024: 'Potencia máxima declarada 175 CV (128,71 kW) a 11.000 rpm'",
+                "motorcyclespecs Tuono V4 1100 2021: '129 kW / 175 hp @ 11350 rpm' (within 0.3 %)",
+            ],
+        },
+        "peak_power_hp": 172.6,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 121.0,
         "peak_torque_rpm": 9000,
@@ -3482,7 +3501,15 @@ APRILIA_RSV4_2009 = spec_from_dict(
         "stroke_mm": 52.3,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 180.0,
+        "rated_power": {
+            "kw": 132.4,
+            "reads": [
+                "Le Repaire des Motards RSV4 1000 Factory 2009: '180 CV (132,4 kW) à 12 500 t/min'",
+                "motofichas RSV4 Factory 2009: '180 CV (132,39 kW) a 12.500 rpm'",
+                "motorcyclespecs RSV4 R 2010 (the Sport Rider test bike): '132 kW / 180 hp @ 12500 rpm' (within 0.5 %)",
+            ],
+        },
+        "peak_power_hp": 177.5,
         "peak_power_rpm": 12500,
         "peak_torque_nm": 115.0,
         "peak_torque_rpm": 10000,
@@ -5954,7 +5981,14 @@ MV_AGUSTA_F3_800_2014 = spec_from_dict(
         "stroke_mm": 54.3,
         "compression_ratio": 13.3,
         "cylinders": 3,
-        "peak_power_hp": 148.0,
+        "rated_power": {
+            "kw": 108.8,
+            "reads": [
+                "motorcyclespecs F3 800 2014: '108.8 kW / 148 hp @ 13000 rpm'",
+                "Motorrad & Reisen F3 800 2014: '148 PS ( 108 kW ) bei 13.000' (within 1 %)",
+            ],
+        },
+        "peak_power_hp": 145.9,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 88.0,
         "peak_torque_rpm": 10600,
@@ -6112,7 +6146,17 @@ BENELLI_TNT_600I_2014 = spec_from_dict(
         "stroke_mm": 45.2,
         "compression_ratio": 11.5,
         "cylinders": 4,
-        "peak_power_hp": 82.0,
+        # Both reads print 52 Nm at 10,500 rpm; the stored 55 Nm is the later bike's
+        # (Motorrad & Reisen 2016 and 2024: '55 Nm bei 8.000 U/min'). Left for the
+        # rated-rpm pass.
+        "rated_power": {
+            "kw": 60.0,
+            "reads": [
+                "moto.it listino BN 600i 2012-2016: '82 CV - 60 kW - 11.500 rpm'",
+                "motorcyclespecs BN 600i / TNT 600i 2015: '60 kW / 82 hp @ 11500 rpm'",
+            ],
+        },
+        "peak_power_hp": 80.5,
         "peak_power_rpm": 11500,
         "peak_torque_nm": 55.0,
         "peak_torque_rpm": 10500,
@@ -10568,7 +10612,17 @@ MV_AGUSTA_F4_1000_2010 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 13.4,
         "cylinders": 4,
-        "peak_power_hp": 186.0,
+        # The figures are the 2010 F4's (Sport Rider tested an 'F4 (10)'). All three
+        # reads print 114 Nm at 9,500 rpm; the stored 9,200 is left for the rated-rpm pass.
+        "rated_power": {
+            "kw": 137.0,
+            "reads": [
+                "MV Agusta F4 technical sheet Rev. 1, 27/10/09 (autoevolution press attachment): 'Full power version: 137 kW (186 HP) at 12900'",
+                "moto-data.net F4 2010: '137 kW / 186 hp @ 12900 rpm'",
+                "motorcyclespecs F4 2010: '137 kW / 186 hp @ 12900 rpm'",
+            ],
+        },
+        "peak_power_hp": 183.7,
         "peak_power_rpm": 12900,
         "peak_torque_nm": 114.0,
         "peak_torque_rpm": 9200,
@@ -10603,7 +10657,16 @@ MV_AGUSTA_BRUTALE_800_2016 = spec_from_dict(
         "stroke_mm": 54.3,
         "compression_ratio": 13.3,
         "cylinders": 3,
-        "peak_power_hp": 140.0,
+        # The row's power, torque and both rpms are the Dragster 800 RR's (140 CV at
+        # 13,100 rpm, 86-87 Nm at 10,100 rpm), so it carries the RR's 103 kW.
+        "rated_power": {
+            "kw": 103.0,
+            "reads": [
+                "Visordown, Dragster RR spec sheet (2014 reveal): '103 kW (140 hp) at 13.100 r.p.m.'",
+                "MV Agusta Dragster 800 RR MY2017 sheet (02/11/16): 'Max. power- r.p.m. (at the crankshaft) 103 kW (140 hp) at 13.100 r.p.m.'",
+            ],
+        },
+        "peak_power_hp": 138.1,
         "peak_power_rpm": 13100,
         "peak_torque_nm": 87.0,
         "peak_torque_rpm": 10100,

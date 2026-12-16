@@ -67,6 +67,25 @@ def test_summarize_weights_and_counts():
     assert s["metric_version"] == at.METRIC_VERSION
 
 
+def test_weighted_sums_do_not_depend_on_the_interpreter():
+    # Python 3.12 made sum() of floats compensated. These weights (the
+    # entry-200-300 class on 16 Dec 2026: reviewed shares x source weights)
+    # sum to 11.495000000000001 with plain addition (3.11, CI) and to
+    # 11.495 compensated (3.12+): 11.5 against 11.49 at two decimals, which
+    # failed the accuracy gate on CI only. The stats use math.fsum, exact on
+    # every interpreter.
+    weights = [0.19 * 0.1, 0.87 * 0.1, 0.91 * 0.1, 0.098, 0.1, 0.1] + [1.0] * 11
+    plain = 0.0
+    for w in weights:
+        plain += w
+    assert round(plain, 2) == 11.5  # what 3.11's sum() gives
+    items = [(0.1, w) for w in weights]
+    assert at._wstats(items)["w_sum"] == 11.49
+    from scripts import phys_weighted_sweep as pws
+
+    assert pws.wstats(items)["w_sum"] == 11.49
+
+
 def test_compare_identical_is_clean():
     s = _summary()
     assert at.compare(s, copy.deepcopy(s)) == ([], [])

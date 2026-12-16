@@ -29,10 +29,6 @@
    "class": "sport_twin_600_1300",
    "why": "not read yet"
   },
-  "Aprilia|RSV4 1000|2009": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Aprilia|RSV4 1100 Factory FW1A|2025": {
    "class": "litre_sport_195p",
    "why": "not read yet"
@@ -63,14 +59,6 @@
   },
   "Aprilia|Tuono 660|2021": {
    "class": "sport_twin_600_1300",
-   "why": "not read yet"
-  },
-  "Aprilia|Tuono V4 1100|2021": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Aprilia|Tuono V4 Factory (2025-2026)|2025": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "BMW|F 900 GS (2024-2026)|2024": {
@@ -155,10 +143,6 @@
   },
   "BMW|S 1000 RR|2019": {
    "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "BMW|S1000R|2021": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "BMW|S1000XR|2020": {
@@ -289,10 +273,6 @@
    "class": "mid_twin_300_500",
    "why": "not read yet"
   },
-  "Benelli|TNT 600i|2014": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Benelli|TRK 502|2017": {
    "class": "mid_twin_300_500",
    "why": "not read yet"
@@ -343,7 +323,7 @@
   },
   "CFMoto|675SR-R (2024-2026)|2024": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "maker figures differ by market: 66 kW at 11,000 rpm (Motorrad & Reisen 66,2 kW, Le Repaire des Motards 66 kW, motofichas 66,93 kW) against 70 kW at 10,250 rpm (Bennetts UK) and 70.8 kW at 11,000 rpm (motorcyclespecs); not settled"
   },
   "CFMoto|700CL-X Sport|2022": {
    "class": "sport_twin_600_1300",
@@ -1197,26 +1177,6 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "MV Agusta|Brutale 800 Dragster|2016": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "MV Agusta|Dragster 800 RR (2018-2026)|2018": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "MV Agusta|F3 800|2014": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "MV Agusta|F3 RR|2024": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "MV Agusta|F4 1000 R|2010": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "MV Agusta|F4 RC|2017": {
    "class": "litre_sport_195p",
    "why": "not read yet"
@@ -1247,14 +1207,6 @@
   },
   "QJ Motor|SRK 400|2022": {
    "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
-  "QJ Motor|SRK 800 RC (2023-2026)|2023": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "QJ Motor|SRK 921 (2025-2026)|2025": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Royal Enfield|Bear 650|2024": {

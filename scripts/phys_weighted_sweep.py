@@ -53,6 +53,7 @@ Usage:
 import dataclasses
 import json
 import logging
+import math
 import statistics
 import sys
 import time
@@ -412,15 +413,17 @@ def run_chunk(state_dir, chunk_size):
 
 
 def wstats(items):
-    """ET weighted stats over ``(delta_s, weight, ...)`` tuples."""
+    """ET weighted stats over ``(delta_s, weight, ...)`` tuples. Sums use
+    ``math.fsum`` so the figures are the same on Python 3.11 and 3.12+
+    (``accuracy_tracker._wstats``)."""
     if not items:
         return {}
-    W = sum(w for _, w, *_ in items) or 1e-9
+    W = math.fsum(w for _, w, *_ in items) or 1e-9
     return {
         "n": len(items),
         "w_sum": round(W, 2),
-        "w_mean_abs": round(sum(abs(d) * w for d, w, *_ in items) / W, 4),
-        "w_bias": round(sum(d * w for d, w, *_ in items) / W, 4),
+        "w_mean_abs": round(math.fsum(abs(d) * w for d, w, *_ in items) / W, 4),
+        "w_bias": round(math.fsum(d * w for d, w, *_ in items) / W, 4),
         "raw_mean_abs": round(statistics.mean([abs(d) for d, *_ in items]), 4),
     }
 
@@ -429,11 +432,11 @@ def trap_wstats(items):
     """Trap weighted stats (km/h) over ``(delta_kmh, weight)`` tuples."""
     if not items:
         return {}
-    W = sum(w for _, w in items) or 1e-9
+    W = math.fsum(w for _, w in items) or 1e-9
     return {
         "n": len(items),
-        "w_mean_abs_kmh": round(sum(abs(d) * w for d, w in items) / W, 2),
-        "w_bias_kmh": round(sum(d * w for d, w in items) / W, 2),
+        "w_mean_abs_kmh": round(math.fsum(abs(d) * w for d, w in items) / W, 2),
+        "w_bias_kmh": round(math.fsum(d * w for d, w in items) / W, 2),
         "raw_mean_abs_kmh": round(statistics.mean([abs(d) for d, _ in items]), 2),
     }
 

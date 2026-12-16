@@ -7822,9 +7822,9 @@ SUZUKI_GSXR125_2017 = spec_from_dict(
 # ── MV Agusta F3 RR (2024+ — refreshed 798cc triple flagship middleweight) ─
 # MV's 2024 refresh of the F3 800 platform with new airbox, revised cams,
 # Euro 5+ compliant exhaust, and updated electronics suite (6D IMU, full
-# bidirectional QS, ride-by-wire). Power bumped to 147 hp @ 13,250 rpm vs
-# F3 800 2014's 148 hp @ 13,000 (essentially same; difference is curve
-# shape, peak torque now 88 Nm @ 10,600 — unchanged from F3 800 2014).
+# bidirectional QS, ride-by-wire). MV rates it at 108 kW (147 CV) @ 13,000
+# rpm, against the F3 800 2014's 108.8 kW (148 CV) @ 13,000 (essentially
+# the same; the 13,250 rpm once stored here is the racing kit's).
 # Drivetrain: counter-rotating triple, cassette gearbox, F16/R41 525 chain.
 # Distinct from F3 800 2014: lighter (173 kg → 168 kg dry via Mg engine
 # covers + lighter wheels), tighter aero (full bellypan + winglets),
@@ -7835,8 +7835,9 @@ SUZUKI_GSXR125_2017 = spec_from_dict(
 #
 # Sources:
 #   MV Agusta press release "F3 RR 2024" 2023-11-16 (mvagusta.com/press)
-#   MV Agusta EU spec sheet F3 RR (2024-2026) — 147 hp @ 13,250 rpm,
-#     88 Nm @ 10,600 rpm, 173 kg wet (~158 kg dry per MCN weighbridge),
+#   MV Agusta EU spec sheet F3 RR (2024-2026) — 108 kW (147 CV) @ 13,000 rpm,
+#     88 Nm @ 10,100 rpm (13,250 rpm is the racing kit's 114 kW),
+#     173 kg wet (~158 kg dry per MCN weighbridge),
 #     1380 mm wheelbase, 16L fuel
 #   MCN review "MV Agusta F3 RR 2024" 2024-03-22 (motorcyclenews.com)
 #     — confirmed 168 kg fueled-not-wet per their weighbridge, identified
@@ -7858,9 +7859,19 @@ MV_AGUSTA_F3_RR_2024 = spec_from_dict(
         "stroke_mm": 54.3,
         "compression_ratio": 13.3,
         "cylinders": 3,
-        "peak_power_hp": 147.0,  # 108 kW @ 13,250 rpm — MV EU spec sheet
+        # MV rates the road bike at 108 kW at 13,000 rpm and 88 Nm at 10,100 rpm;
+        # the stored 13,250 / 10,600 rpm are left for the rated-rpm pass.
+        "rated_power": {
+            "kw": 108.0,
+            "reads": [
+                "MV Agusta F3 RR MY23 technical sheet: 'Max. power - rpm (at the crankshaft) 108 kW (147 hp) at 13.000 rpm' (114 kW at 13.250 rpm is the racing kit)",
+                "MV Agusta F3 RR MY25 technical sheet (MY 24 - 28/10/24): the same 108 kW (147 hp) at 13.000 rpm",
+                "motorcycle.com 2025 F3 RR specs: horsepower '147' at '13000' rpm, torque '88' Nm at '10100' (the sheet's 147 CV line)",
+            ],
+        },
+        "peak_power_hp": 144.8,
         "peak_power_rpm": 13250,
-        "peak_torque_nm": 88.0,  # 88 Nm @ 10,600 rpm — MV EU spec sheet
+        "peak_torque_nm": 88.0,  # 88 Nm — MV EU spec sheet (at 10,100 rpm)
         "peak_torque_rpm": 10600,
         "fuel_system": "fi",
         "cooling": "liquid",
