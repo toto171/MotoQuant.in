@@ -50,6 +50,20 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Nothing changed: a higher grip would push the class's quick bikes
   further out, and no document gives the tyres' grip. Section 11.
 
+### Changed — litre maker-line exhausts fit the bikes their makers list (2026-12-16)
+- Seven exhaust rows that stood for a maker's line of litre parts
+  (Yoshimura, M4, Two Brothers and Akrapovič full systems; Arrow, Two
+  Brothers and LeoVince slip-ons) fitted every sport inline four of
+  990-1050 cc, 42 bikes. Each now fits the bikes its maker or a dealer lists
+  the kind for, read twice: Yoshimura 11, M4 7, Two Brothers 6 (full) and
+  25 (slip-on), Akrapovič 24, Arrow 25, LeoVince 23. Eleven kept fits are
+  marked unverified. All seven are renamed for the kind. Values and class
+  lists are unchanged. A removed full system gave 0.017-0.108 s, a removed
+  slip-on 0.004-0.017 s.
+- The FZR1000, Ninja H2 SX, Tesi H2, Ninja 1000SX and three MV Agustas now
+  have no full-system row. `seed_catalogs/maker_lines_litre.py`, report
+  section 43.
+
 ### Changed — 600 cc maker-line exhausts fit the bikes their makers list (2026-12-16)
 - Five exhaust rows that stand for a maker's line of 600 cc parts
   (Yoshimura and Two Brothers full systems, Akrapovič Racing and Evolution

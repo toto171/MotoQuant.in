@@ -273,8 +273,9 @@ class TestShippedRows:
 
 class TestGenericLitreSystems:
     """Section 22: the generic 1000 cc full systems on the H2 family and the
-    Ninja 1000s. The fit stays and the litre factor stays unsourced there;
-    the one usable table (an H2 SX slip-on) checks the big slip-on class."""
+    Ninja 1000s. The litre factor stays unsourced there; the one usable table
+    (an H2 SX slip-on) checks the big slip-on class. Section 22 kept the fit;
+    section 43 narrowed each row to the bikes its maker lists."""
 
     def test_every_source_was_read_twice(self, sec):
         assert len(sec["sources"]) == 6
@@ -312,10 +313,11 @@ class TestGenericLitreSystems:
             if s["kind"] != "slip_on":
                 assert not s["usable"], s["url"]
 
-    def test_the_generic_rows_still_reach_these_bikes(self, shipped, sec):
+    def test_the_generic_rows_reach_the_bikes_their_makers_list(self, shipped, sec):
         from motoquant.database.seed_catalogs.full_systems import (
             LITRE_SUPERBIKE_FULL_GAIN,
         )
+        from motoquant.database.seed_catalogs.maker_lines import kept
 
         rows, bikes = shipped
         by_name = {b["model_name"]: b for b in bikes}
@@ -324,8 +326,10 @@ class TestGenericLitreSystems:
             assert mult["engine.peak_power_hp"] == pytest.approx(
                 LITRE_SUPERBIKE_FULL_GAIN, abs=5e-4
             ), pn
+            # (section 43, seed_catalogs/maker_lines_litre.py)
             for bike in sec["bikes_in_question"]:
-                assert is_compatible(rows[pn], by_name[bike])[0], (pn, bike)
+                fits = is_compatible(rows[pn], by_name[bike])[0]
+                assert fits == (bike in kept(pn)), (pn, bike)
 
 
 class TestPatchAndSeed:

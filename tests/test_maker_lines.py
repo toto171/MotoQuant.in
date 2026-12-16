@@ -1,9 +1,10 @@
 """
 tests/test_maker_lines.py
 =========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, section 42): exhaust
-rows that stand for a maker's line of bike-specific parts fit the bikes the
-maker's or a dealer's listings name (seed_catalogs/maker_lines.py).
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 42 and 43):
+exhaust rows that stand for a maker's line of bike-specific parts fit the
+bikes the maker's or a dealer's listings name (seed_catalogs/maker_lines.py,
+seed_catalogs/maker_lines_litre.py).
 
 * every fitted bike of the old window is listed, unverified or removed, once,
   and every kept bike says which listing names it or why it is unverified;
@@ -32,15 +33,19 @@ import pytest
 from motoquant.database.parts_repo import enrich_bike_row_for_fitment
 from motoquant.database.seed_catalogs.exhaust_class import LARGE_SLIP_ONS
 from motoquant.database.seed_catalogs.fit_checks import FIT_CHECKS, fit_check
-from motoquant.database.seed_catalogs.full_systems import FULL_I4_SYSTEMS
+from motoquant.database.seed_catalogs.full_systems import (
+    FULL_I4_SYSTEMS,
+    LITRE_SUPERBIKE_FULL_SYSTEMS,
+)
 from motoquant.database.seed_catalogs.maker_lines import (
     KEY,
     MAKER_LINES,
-    SECTION,
     apply_maker_lines,
     description,
     kept,
+    section,
 )
+from motoquant.database.seed_catalogs.maker_lines_litre import LITRE_BIKES
 from motoquant.parts import is_compatible
 
 _REPO = Path(__file__).resolve().parent.parent
@@ -49,16 +54,32 @@ _PATCH = _REPO / "scripts" / "patch_2026_12_16_maker_lines.py"
 _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 _MAKEFILE = _REPO / "Makefile"
 _HP = "engine.peak_power_hp"
-_SLIP = "LV-R6-SLIP"
-_FULLS = sorted(set(MAKER_LINES) - {_SLIP})
+_SLIPS = {"LV-R6-SLIP", "AR-SLIP-1K-TI", "TBR-M2-1K-SO", "LV-1K-SLIP"}
+_FULLS = sorted(set(MAKER_LINES) - _SLIPS)
+# the evidence file's key for each section
+_SECTIONS = {
+    "mod audit section 42": "maker_lines",
+    "mod audit section 43": "litre_maker_lines",
+}
 
-# the rows' family rules before section 42
+# the rows' family rules before the audit: the top of the window and the
+# rule's description
+_I4_1000 = "Fits inline-4 1000cc sportbikes (R1, GSX-R, CBR1000RR, etc.)"
+_GENERIC_1000 = "Generic 1000cc I4 sportbike exhausts"
+_SUPERSPORT = "600cc supersport I4 exhausts"
 _WINDOWS = {
-    "YO-R77-600-SS": 750,
-    "AK-600-FS-TI": 750,
-    "AK-600-EVO-FS": 650,
-    "TBR-M2-CBR600": 650,
-    "LV-R6-SLIP": 650,
+    "YO-R77-600-SS": (750, _SUPERSPORT),
+    "AK-600-FS-TI": (750, _SUPERSPORT),
+    "AK-600-EVO-FS": (650, _SUPERSPORT),
+    "TBR-M2-CBR600": (650, _SUPERSPORT),
+    "LV-R6-SLIP": (650, _SUPERSPORT),
+    "YO-R77-1K-SS": (1050, _I4_1000),
+    "M4-GP-1K-TI": (1050, _I4_1000),
+    "TBR-M2-1K-FS": (1050, _I4_1000),
+    "AK-1K-FS-TI": (1050, _GENERIC_1000),
+    "AR-SLIP-1K-TI": (1050, _GENERIC_1000),
+    "TBR-M2-1K-SO": (1050, _GENERIC_1000),
+    "LV-1K-SLIP": (1050, _GENERIC_1000),
 }
 _WAS = {
     "YO-R77-600-SS": "R-77 600cc Full Stainless",
@@ -66,6 +87,13 @@ _WAS = {
     "AK-600-EVO-FS": "600cc Evolution Full System",
     "TBR-M2-CBR600": "M-2 Full System 600 Supersport",
     "LV-R6-SLIP": "LV-10 Slip-On 600 Supersport",
+    "YO-R77-1K-SS": "R-77 1000cc Full Stainless",
+    "M4-GP-1K-TI": "GP-M4 Full Titanium 1000cc",
+    "TBR-M2-1K-FS": "M-2 Full System 1000cc",
+    "AK-1K-FS-TI": "1000cc Full System Titanium",
+    "AR-SLIP-1K-TI": "Slip-On 1000cc Ti",
+    "TBR-M2-1K-SO": "M-2 1000cc Slip-On",
+    "LV-1K-SLIP": "LV-10 1000cc Slip-On",
 }
 
 
@@ -99,17 +127,17 @@ def _fitted(bikes, part: dict) -> list[str]:
 
 
 def _old_rules(pn: str, rules: dict) -> dict:
-    """The row's family rule as main had it before section 42."""
+    """The row's family rule as main had it before the audit."""
     old = json.loads(json.dumps(rules))
     old["match"].pop("models")
-    old["match"]["displacement_max_cc"] = _WINDOWS[pn]
-    old["description"] = "600cc supersport I4 exhausts"
+    old["match"]["displacement_max_cc"], old["description"] = _WINDOWS[pn]
     return old
 
 
 @pytest.fixture(scope="module")
 def evidence():
-    return json.loads(_EVIDENCE.read_text(encoding="utf-8"))["maker_lines"]
+    data = json.loads(_EVIDENCE.read_text(encoding="utf-8"))
+    return {sec: data[key] for sec, key in _SECTIONS.items()}
 
 
 @pytest.fixture(scope="module")
@@ -201,17 +229,45 @@ class TestModule:
         for pn, e in MAKER_LINES.items():
             assert set(FIT_CHECKS[pn]["checked"]) == set(e["listed"])
             assert set(FIT_CHECKS[pn]["unverified"]) == set(e["unverified"])
-            assert SECTION in FIT_CHECKS[pn]["basis"]
+            assert section(pn) in FIT_CHECKS[pn]["basis"]
             for bike in e["unverified"]:
                 assert bike in FIT_CHECKS[pn]["unverified_why"], (pn, bike)
 
     def test_rows_renamed_for_the_kind_name_its_lines(self):
         assert "R55" in MAKER_LINES["YO-R77-600-SS"]["model_name"]
         assert "S1R" in MAKER_LINES["TBR-M2-CBR600"]["model_name"]
-        assert "LV Corsa" in MAKER_LINES[_SLIP]["model_name"]
-        # Akrapovic's names already say Racing / Evolution
+        assert "LV Corsa" in MAKER_LINES["LV-R6-SLIP"]["model_name"]
+        # Akrapovic's 600 cc names already say Racing / Evolution
         assert MAKER_LINES["AK-600-FS-TI"]["model_name"] is None
         assert MAKER_LINES["AK-600-EVO-FS"]["model_name"] is None
+        # the litre rows name the kind, not one product
+        assert "Alpha" in MAKER_LINES["YO-R77-1K-SS"]["model_name"]
+        assert "Evolution" in MAKER_LINES["AK-1K-FS-TI"]["model_name"]
+        assert "V.A.L.E." in MAKER_LINES["TBR-M2-1K-FS"]["model_name"]
+        assert "Pro-Race" in MAKER_LINES["AR-SLIP-1K-TI"]["model_name"]
+        assert "S1R" in MAKER_LINES["TBR-M2-1K-SO"]["model_name"]
+        assert "LV Corsa" in MAKER_LINES["LV-1K-SLIP"]["model_name"]
+        for pn in _WAS:
+            assert MAKER_LINES[pn]["model_name"] != _WAS[pn], pn
+
+    def test_every_row_has_a_known_section(self):
+        assert {section(pn) for pn in MAKER_LINES} == set(_SECTIONS)
+        assert set(_WAS) == set(_WINDOWS) == set(MAKER_LINES)
+
+    def test_litre_rows_settle_the_42_bikes(self):
+        litre = [pn for pn in MAKER_LINES if section(pn) == "mod audit section 43"]
+        assert len(litre) == 7 and len(set(LITRE_BIKES)) == 42
+        for pn in litre:
+            e = MAKER_LINES[pn]
+            settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
+            assert settled == set(LITRE_BIKES), pn
+
+    def test_litre_fits_the_magazine_builds_need_are_kept(self):
+        # scripts/build_tests.json: Cycle World's ZX-10R builds on LeoVince
+        # slip-ons (2006 and 2011) and the GSX-R1000 Graves build (2009)
+        assert "Ninja ZX-10R (2006-2007)" in MAKER_LINES["LV-1K-SLIP"]["listed"]
+        assert "Ninja ZX-10R (2011-2015)" in MAKER_LINES["LV-1K-SLIP"]["listed"]
+        assert "GSX-R 1000 (2009-2011)" in MAKER_LINES["YO-R77-1K-SS"]["listed"]
 
 
 class TestShipped:
@@ -235,7 +291,7 @@ class TestShipped:
         specs = _j(rows[pn]["specifications"])
         assert specs["fit_check"] == fit_check(pn)
         mark = specs[KEY]
-        assert mark["kind"] == e["kind"] and mark["audit"] == SECTION
+        assert mark["kind"] == e["kind"] and mark["audit"] == section(pn)
         assert mark["not_listed"] == sorted(e["removed"])
         if e["model_name"]:
             assert rows[pn]["model_name"] == e["model_name"]
@@ -250,8 +306,8 @@ class TestShipped:
         assert fresh[pn] is not None, pn
         for k in ("model_name", "fitment_notes"):
             assert fresh[pn][k] == rows[pn][k], (pn, k)
-        # (the June 2026 mass deltas of two rows differ between a fresh seed
-        # and the shipped catalog already; section 42 writes no parameter)
+        # (the June 2026 mass deltas of some rows differ between a fresh seed
+        # and the shipped catalog already; the audit writes no parameter)
         for k in ("fitment_rules", "param_multipliers"):
             assert _j(fresh[pn][k]) == _j(rows[pn][k]), (pn, k)
         fs, ss = _j(fresh[pn]["specifications"]), _j(rows[pn]["specifications"])
@@ -259,10 +315,18 @@ class TestShipped:
 
     def test_power_class_is_kept(self, shipped):
         rows = shipped[0]
+        # 600 cc full systems sit in the I4 class (x1.066), litre ones in the
+        # litre-superbike class (x1.034, measured with the maker's map)
         for pn in _FULLS:
-            assert pn in FULL_I4_SYSTEMS, pn
-        assert _SLIP in LARGE_SLIP_ONS
-        assert _j(rows[_SLIP]["param_multipliers"])[_HP] == 1.007
+            cls = (
+                LITRE_SUPERBIKE_FULL_SYSTEMS
+                if section(pn) == "mod audit section 43"
+                else FULL_I4_SYSTEMS
+            )
+            assert pn in cls, pn
+        for pn in _SLIPS:
+            assert pn in LARGE_SLIP_ONS, pn
+            assert _j(rows[pn]["param_multipliers"])[_HP] == 1.007, pn
         for pn in MAKER_LINES:
             assert _HP not in _j(rows[pn]["param_deltas"]), pn
 
@@ -272,9 +336,11 @@ class TestShipped:
 
 class TestEvidence:
     def test_evidence_holds_the_module(self, evidence):
-        assert set(evidence["rows"]) == set(MAKER_LINES)
+        for sec, ev_sec in evidence.items():
+            rows = {pn for pn in MAKER_LINES if section(pn) == sec}
+            assert set(ev_sec["rows"]) == rows, sec
         for pn, e in MAKER_LINES.items():
-            ev = evidence["rows"][pn]
+            ev = evidence[section(pn)]["rows"][pn]
             assert ev["listed"] == e["listed"], pn
             assert ev["unverified"] == e["unverified"], pn
             assert ev["removed"] == e["removed"], pn
@@ -285,7 +351,7 @@ class TestEvidence:
 
     def test_evidence_fit_checks_match(self, evidence):
         for pn in MAKER_LINES:
-            assert evidence["fit_checks"][pn] == {
+            assert evidence[section(pn)]["fit_checks"][pn] == {
                 "checked": sorted(MAKER_LINES[pn]["listed"]),
                 "unverified": sorted(MAKER_LINES[pn]["unverified"]),
             }
