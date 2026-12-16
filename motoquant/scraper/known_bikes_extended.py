@@ -2543,7 +2543,14 @@ KAWASAKI_Z900RS_2018 = spec_from_dict(
         "stroke_mm": 56.0,
         "compression_ratio": 10.8,
         "cylinders": 4,
-        "peak_power_hp": 111.0,
+        "rated_power": {
+            "kw": 82.0,
+            "reads": [
+                "motorcyclespecs Z900RS 2018: '110 hp / 82 kW @ 8500rpm'",
+                "Motorrad & Reisen Z900RS 2018: '111 PS ( 82 kW ) bei 8.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 110.0,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 98.5,
         "peak_torque_rpm": 6500,
@@ -4609,6 +4616,13 @@ YAMAHA_XSR900_GP_2024 = spec_from_dict(
         "stroke_mm": 62.1,
         "compression_ratio": 11.5,
         "cylinders": 3,
+        "rated_power": {
+            "kw": 87.5,
+            "reads": [
+                "motorcyclespecs XSR900 GP 2024: '117.4 hp / 87.5 kW @ 10000 rpm'",
+                "1000PS XSR900 GP 2024: 'Engine power 119 HP' at '10,000 rpm' (PS; 119 PS = 87.5 kW)",
+            ],
+        },
         "peak_power_hp": 117.3,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 93.0,
@@ -5228,7 +5242,14 @@ YAMAHA_MT09_SP_2021 = spec_from_dict(
         "stroke_mm": 62.1,
         "compression_ratio": 11.5,
         "cylinders": 3,
-        "peak_power_hp": 119.0,  # 119 hp @ 10,000 rpm — Yamaha EU press kit 2021
+        "rated_power": {
+            "kw": 87.5,
+            "reads": [
+                "Motorrad & Reisen MT-09 SP 2021: '119 PS ( 88 kW ) bei 10.000 U/min' (119 PS = 87.5 kW)",
+                "1000PS MT-09 SP 2021: 'Engine power 119 HP' at '10,000 rpm' (1000PS prints PS as HP)",
+            ],
+        },
+        "peak_power_hp": 117.3,  # 119 hp @ 10,000 rpm — Yamaha EU press kit 2021
         "peak_power_rpm": 10000,
         "peak_torque_nm": 93.0,  # 93 Nm @ 7,000 rpm — Yamaha EU press kit 2021
         "peak_torque_rpm": 7000,
@@ -6171,7 +6192,14 @@ KAWASAKI_NINJA_1000SX_2020 = spec_from_dict(
         "stroke_mm": 56.0,
         "compression_ratio": 11.8,
         "cylinders": 4,
-        "peak_power_hp": 140.0,  # 140 hp @ 10,000 rpm — Kawasaki spec sheet 2022
+        "rated_power": {
+            "kw": 104.5,
+            "reads": [
+                "moto-data Ninja 1000SX 2020: '104.5 kW / 140 hp @ 10000 rpm'",
+                "Motorrad & Reisen Ninja 1000SX 2021: '142 PS ( 105 kW ) bei 10.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 140.1,  # 140 hp @ 10,000 rpm — Kawasaki spec sheet 2022
         "peak_power_rpm": 10000,
         "peak_torque_nm": 111.0,  # 111 Nm @ 7,300 rpm — Kawasaki spec sheet 2022
         "peak_torque_rpm": 7300,
@@ -7375,7 +7403,14 @@ YAMAHA_MT10_SP_2022 = spec_from_dict(
         "stroke_mm": 50.9,
         "compression_ratio": 12.0,
         "cylinders": 4,
-        "peak_power_hp": 165.0,  # 121 kW @ 11,500 rpm — Yamaha EU spec sheet
+        "rated_power": {
+            "kw": 122.0,
+            "reads": [
+                "motorcyclespecs MT-10 SP 2022: '122.0 kW / 165.8 hp @ 11500 rpm'",
+                "1000PS MT-10 SP 2022: 'Engine power 166 HP' at '11,500 rpm' (PS; 166 PS = 122.1 kW)",
+            ],
+        },
+        "peak_power_hp": 163.6,  # 121 kW @ 11,500 rpm — Yamaha EU spec sheet
         "peak_power_rpm": 11500,
         "peak_torque_nm": 112.0,  # 112 Nm @ 9,000 rpm — Yamaha EU spec sheet
         "peak_torque_rpm": 9000,
@@ -8073,7 +8108,14 @@ SUZUKI_GSXS1000GT_2022 = spec_from_dict(
         "stroke_mm": 59.0,
         "compression_ratio": 12.2,
         "cylinders": 4,
-        "peak_power_hp": 152.0,  # 112 kW @ 11,000 rpm — Suzuki EU spec
+        "rated_power": {
+            "kw": 112.0,
+            "reads": [
+                "Suzuki global news 22 Sep 2021, GSX-S1000GT European spec: 'Maximum Output 112kW/11,000rpm'",
+                "Motorrad & Reisen GSX-S1000GT 2022: '152 PS ( 112 kW ) bei 11.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 150.2,  # 112 kW @ 11,000 rpm — Suzuki EU spec
         # sheet (Euro 5 detuned from GSX-R1000's
         # ~199 hp)
         "peak_power_rpm": 11000,
@@ -10241,7 +10283,14 @@ SUZUKI_GSX_R600_K8_2008 = spec_from_dict(
         "stroke_mm": 42.5,
         "compression_ratio": 13.3,  # 13.3:1 — Suzuki spec sheet 2008
         "cylinders": 4,
-        "peak_power_hp": 125.0,  # 125 hp (92.2 kW) @ 13500 rpm
+        "rated_power": {
+            "kw": 92.0,
+            "reads": [
+                "Suzuki digital archive GSX-R600 2008: 'Maximum power 92kW(125PS) / 13,500rpm'",
+                "Motorrad & Reisen GSX-R600 2008: '125 PS ( 92 kW ) bei 13.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 123.4,  # 125 hp (92.2 kW) @ 13500 rpm
         # Cycle World measured test Jan 2008
         # (+2 hp vs K6 from revised intake +
         # lighter pistons)
@@ -10667,7 +10716,14 @@ YAMAHA_MT09_Y_AMT_2024 = spec_from_dict(
         "compression_ratio": 11.5,  # 11.5:1 — Yamaha spec (same as RN82
         # manual MT-09; unchanged for Y-AMT)
         "cylinders": 3,  # inline triple (CP3 crossplane)
-        "peak_power_hp": 117.0,  # 117 hp (87 kW) @ 10000 rpm
+        "rated_power": {
+            "kw": 87.5,
+            "reads": [
+                "Motorrad & Reisen MT-09 Y-AMT 2024: '119 PS ( 88 kW ) bei 10.000 U/min' (119 PS = 87.5 kW)",
+                "autoevolution MT-09 Y-AMT 2024: '88 KW' / '119 HP' (within 1 %)",
+            ],
+        },
+        "peak_power_hp": 117.3,  # 117 hp (87 kW) @ 10000 rpm
         # Yamaha global spec (unchanged from
         # manual MT-09 — same engine)
         "peak_power_rpm": 10000,
@@ -11209,7 +11265,14 @@ SUZUKI_GSX_S950_2022 = spec_from_dict(
         # as GSX-S1000 but A2-restricted
         # via ECU map)
         "cylinders": 4,
-        "peak_power_hp": 95.0,  # 95 hp (70 kW) @ 9250 rpm —
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "Motorrad & Reisen GSX-S950 2022: '95 PS ( 70 kW )'",
+                "motorradonline GSX-S 950: 'die 95-PS-Version' (full-power version; A2 version 48 PS)",
+            ],
+        },
+        "peak_power_hp": 93.9,  # 95 hp (70 kW) @ 9250 rpm —
         # A2-restricted from GSX-S1000's
         # 152 hp; ECU + intake snorkel
         # (Suzuki 2022 EU spec)

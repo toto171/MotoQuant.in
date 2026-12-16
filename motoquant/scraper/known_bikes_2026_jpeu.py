@@ -208,7 +208,14 @@ SUZUKI_GSXR600_L1_2011 = spec_from_dict(
         "stroke_mm": 42.5,
         "compression_ratio": 12.9,
         "cylinders": 4,
-        "peak_power_hp": 125.0,  # 92.4 kW @ 13,500 rpm
+        "rated_power": {
+            "kw": 92.5,
+            "reads": [
+                "Suzuki digital archive GSX-R600 2011: 'Maximum power 92.5kW(125.8PS) / 13,500rpm'",
+                "bikesales 2011 GSX-R600/750 launch: 'Claimed maximum power: 124hp (92.5kW) at 13,500rpm'",
+            ],
+        },
+        "peak_power_hp": 124.0,  # 92.4 kW @ 13,500 rpm
         "peak_power_rpm": 13500,
         "peak_torque_nm": 69.6,
         "peak_torque_rpm": 11500,
@@ -266,7 +273,14 @@ SUZUKI_GSXR750_L1_2011 = spec_from_dict(
         "stroke_mm": 48.7,
         "compression_ratio": 12.5,
         "cylinders": 4,
-        "peak_power_hp": 148.0,
+        "rated_power": {
+            "kw": 110.3,
+            "reads": [
+                "Suzuki digital archive GSX-R750 2011: 'Maximum power 110.3kW(150PS) / 13,200rpm'",
+                "bikesales 2011 GSX-R600/750 launch: '147.9hp (110.3kW) at 13,200rpm'",
+            ],
+        },
+        "peak_power_hp": 147.9,
         "peak_power_rpm": 12800,
         "peak_torque_nm": 86.0,
         "peak_torque_rpm": 11200,
