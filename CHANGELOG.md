@@ -24,6 +24,14 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Seven bikes now keep only SuperTrapp's universal.
   `seed_catalogs/maker_lines_big_fours.py`, report section 45.
 
+### Docs — Triumph and BMW boxers at measured wheel power; no change (2026-12-16)
+- At measured power, Triumph's magazine strip rows (test bike's own weight,
+  dyno and venue) are unbiased (+0.005 s over 7). The quick residual sits
+  only on inSella's road tests, after 100 km/h, and mostly on the
+  Bonneville T100 2017. Weight, launch, rev limit, drag, shift and curve
+  shape were checked; none has a document that closes it, so nothing is
+  applied (reports/wheel_power_survey_2026_12.md, section 8).
+
 ### Docs — measured wheel power against the sim's, by group; no catalog change (2026-12-16)
 - Every published wheel dyno that maps to a catalog bike (239 readings of
   157 bikes, plus 17 Cycle World web dyno tests read twice) compared with
