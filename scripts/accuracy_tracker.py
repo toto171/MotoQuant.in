@@ -45,7 +45,10 @@ Each class is aimed at its own noise floor, not a flat 0.1 s (owner
 decision 2026-12-10): the error a perfect simulator would still score
 against the same published rows, because one magazine pass carries noise of
 its own (``noise_floor``; reports/noise_floor_2026_12.md). The floor is
-reported beside each class, not gated.
+reported beside each class, not gated. A second floor (``floor_term_s``)
+adds the offsets between source-periods that the bikes tested by more than
+one of them show and that hold up with each bike left out in turn
+(``source_period_term``; reports/noise_floor_2026_12.md, section 11).
 """
 
 from __future__ import annotations
@@ -179,6 +182,248 @@ def class_floor(rows, sd):
         floor = sum(f * r["weight"] for r, f in meas) / Wm
         out["floor_s"] = round(floor, 4)
         out["gap_s"] = round(out["measured_w_mean_abs"] - floor, 4)
+    return out
+
+
+# ── The floor with a source-period term (coordinator request 2026-12-15) ───
+#: A publisher's eras, by the first test year of each later era. Sport Rider
+#: moved from its 2,000 ft strip to Fontana and Buttonwillow in 2011
+#: (scripts/benchmark_conditions.json); its 2015-16 sessions and Cycle
+#: World's from 2017 read slow on the same bikes
+#: (reports/quick_classes_split_2026_12.md, section 6).
+SOURCE_ERAS = {"Sport Rider": (2011, 2015), "Cycle World": (2017,)}
+#: A source-period can have a term of its own only when this many bikes have
+#: a measured test in it and one in another period.
+TERM_MIN_SHARED = 4
+
+
+def test_year(src):
+    """The year a benchmark row's source label dates its test to ("Sport
+    Rider 6/04", "Cycle World May 1994", "MotoStatz 2025"), or ``None``."""
+    import re
+
+    s = src or ""
+    m = re.search(r"\b(\d{1,2})/(\d{2})\b", s)
+    if m:
+        y = int(m.group(2))
+        return y + 2000 if y < 50 else y + 1900
+    m = re.search(r"\b(19[5-9]\d|20[0-4]\d)\b", s)
+    return int(m.group(1)) if m else None
+
+
+def source_period(test):
+    """The publisher family of a test (``sweep_lib.source_family``) and, for
+    a family with eras (``SOURCE_ERAS``), the era its test year falls in."""
+    from scripts.sweep_lib import source_family
+
+    fam = source_family(test.get("src"))
+    bounds = SOURCE_ERAS.get(fam)
+    if not bounds:
+        return fam
+    y = test_year(test.get("src"))
+    if y is None:
+        return f"{fam} (undated)"
+    if y < bounds[0]:
+        return f"{fam} to {bounds[0] - 1}"
+    for lo, hi in zip(bounds, bounds[1:]):
+        if lo <= y < hi:
+            return f"{fam} {lo}-{str(hi - 1)[2:]}"
+    return f"{fam} {bounds[-1]}+"
+
+
+def _multi_period_bikes(scored):
+    """``[(index, [(period, delta_s), ...])]`` for each bike scored against
+    two or more measured tests."""
+    out = []
+    for i, s in enumerate(scored):
+        tests = [
+            (source_period(t), t["delta_s"])
+            for t in s.get("tests", [])
+            if t["weight"] >= MEASURED_WEIGHT
+        ]
+        if len(tests) >= 2:
+            out.append((i, tests))
+    return out
+
+
+def _shared_bikes(bikes, free, skip=None):
+    """Per group (each period in ``free``, ``None`` for the pooled rest), the
+    bikes with a measured test in it and one in another group."""
+    count = {}
+    for i, tests in bikes:
+        if i == skip:
+            continue
+        groups = {p if p in free else None for p, _ in tests}
+        if len(groups) >= 2:
+            for g in groups:
+                count[g] = count.get(g, 0) + 1
+    return count
+
+
+def _period_offsets(bikes, free, skip=None):
+    """Least-squares offsets of the periods in ``free`` against the pooled
+    rest (offset 0), from the differences between one bike's tests only:
+    each bike's own mean error, the simulator's error on it, is removed
+    first, so no offset comes from how the simulator scores a source's
+    bikes. ``skip`` leaves one bike out; a period none of the remaining
+    bikes shares gets 0."""
+    import numpy as np
+
+    free = sorted(free)
+    if not free:
+        return {}
+    col = {p: k for k, p in enumerate(free)}
+    X, y = [], []
+    for i, tests in bikes:
+        if i == skip:
+            continue
+        rows = []
+        for p, _ in tests:
+            x = [0.0] * len(free)
+            if p in col:
+                x[col[p]] = 1.0
+            rows.append(x)
+        xm = [sum(c) / len(rows) for c in zip(*rows)]
+        dm = sum(d for _, d in tests) / len(tests)
+        for x, (_, d) in zip(rows, tests):
+            X.append([a - b for a, b in zip(x, xm)])
+            y.append(d - dm)
+    if not X:
+        return dict.fromkeys(free, 0.0)
+    b, *_ = np.linalg.lstsq(np.array(X), np.array(y), rcond=None)
+    return {p: float(b[col[p]]) for p in free}
+
+
+def _held_out_pairs(bikes, free, only=None):
+    """``(raw, adjusted)`` differences between each pair of one bike's
+    tests, the adjusted one net of offsets fitted without that bike; with
+    ``only``, just the pairs that cross into that period."""
+    raw, adj = [], []
+    for i, tests in bikes:
+        off = _period_offsets(bikes, free, skip=i)
+        for a in range(len(tests)):
+            for b in range(a + 1, len(tests)):
+                (pa, da), (pb, db) = tests[a], tests[b]
+                if only is not None and (pa == pb or only not in (pa, pb)):
+                    continue
+                raw.append(da - db)
+                adj.append(da - db - (off.get(pa, 0.0) - off.get(pb, 0.0)))
+    return raw, adj
+
+
+def _pair_sd(diffs):
+    return math.sqrt(sum(d * d for d in diffs) / len(diffs) / 2.0) if diffs else None
+
+
+def source_period_term(scored):
+    """The between-source part of the floor: an offset for each source-period
+    (``source_period``) whose tests sit apart from the other periods' tests
+    of the same bikes. A period is a candidate when ``TERM_MIN_SHARED``
+    bikes share it with another period; fitted alone against the pooled
+    rest, it keeps its term only if that lowers the disagreement of its
+    cross-period pairs with each bike left out of the fit in turn. The kept
+    terms are then fitted together, and the pass noise is measured again on
+    every pair net of offsets fitted without that pair's bike.
+
+    Only the offsets' differences mean anything (they are read against the
+    pooled rest, and their level is arbitrary when nothing is pooled); the
+    class floor takes each class at its own level.
+
+    Returns ``(summary, offsets_of)``: ``summary`` for the baseline, and
+    ``offsets_of(i)``, the offsets that scored bike ``i``'s floor uses (fitted
+    without it when it is one of the bikes the fit comes from)."""
+    bikes = _multi_period_bikes(scored)
+    periods = sorted({p for _, tests in bikes for p, _ in tests})
+    cand = {}
+    for p in periods:
+        shared = _shared_bikes(bikes, {p}).get(p, 0)
+        if shared < TERM_MIN_SHARED:
+            continue
+        raw, adj = _held_out_pairs(bikes, {p}, only=p)
+        cand[p] = {
+            "shared_bikes": shared,
+            "offset_alone_s": round(_period_offsets(bikes, {p})[p], 4),
+            "cross_pairs": len(raw),
+            "held_out_without_s": round(_pair_sd(raw), 4),
+            "held_out_with_s": round(_pair_sd(adj), 4),
+        }
+        cand[p]["kept"] = cand[p]["held_out_with_s"] < cand[p]["held_out_without_s"]
+    kept = {p for p, c in cand.items() if c["kept"]}
+    offsets = _period_offsets(bikes, kept)
+    raw, adj = _held_out_pairs(bikes, kept)
+    own = {i: _period_offsets(bikes, kept, skip=i) for i, _ in bikes}
+    summary = {
+        "min_shared_bikes": TERM_MIN_SHARED,
+        "eras": {f: list(b) for f, b in SOURCE_ERAS.items()},
+        "candidates": cand,
+        "offsets_s": {p: round(o, 4) for p, o in sorted(offsets.items())},
+        "pass_noise_sd_s": None if not adj else round(_pair_sd(adj), 4),
+        "n_pairs": len(adj),
+    }
+    return summary, lambda i: own.get(i, offsets)
+
+
+def _mean_abs_normal(mu, sd):
+    """E|x| for x ~ N(mu, sd^2)."""
+    if sd <= 0:
+        return abs(mu)
+    z = mu / sd
+    return sd * _MEAN_ABS_PER_SD * math.exp(-z * z / 2) + mu * math.erf(
+        z / math.sqrt(2)
+    )
+
+
+def class_floor_with_term(rows, sd, offsets):
+    """``floor_term_s`` and ``gap_term_s`` of one class: its floor when each
+    measured test also carries its source-period's offset (``offsets[i]``
+    for the bike at ``rows[i]``, as ``source_period_term`` gives them). Offsets only say how sources sit apart, so
+    the class is taken at the one level that gives it the lowest floor, the
+    best any simulator could do on its rows; a class of one source-period
+    keeps the plain floor at that period's noise. Same rule for which classes
+    have a floor as ``class_floor``."""
+    W = sum(r["weight"] for r in rows) or 1e-9
+    items = []
+    for r, off in zip(rows, offsets):
+        tests = r.get("tests") or [r]
+        if sd is None or any(t["weight"] < MEASURED_WEIGHT for t in tests):
+            continue
+        Wt = sum(t["weight"] for t in tests)
+        items.append(
+            (
+                r,
+                [(t["weight"], off.get(source_period(t), 0.0)) for t in tests],
+                Wt,
+                sd * math.sqrt(sum(t["weight"] ** 2 for t in tests)) / Wt,
+            )
+        )
+    Wm = sum(r["weight"] for r, *_ in items)
+    out = {"floor_term_s": None, "gap_term_s": None}
+    if len(items) < FLOOR_MIN_MEASURED or Wm / W < FLOOR_MIN_SHARE:
+        return out
+
+    def floor(level):
+        return (
+            sum(
+                r["weight"]
+                * _mean_abs_normal(sum(w * (o - level) for w, o in ts) / Wt, s)
+                for r, ts, Wt, s in items
+            )
+            / Wm
+        )
+
+    # the floor is convex in the level: ternary search between the offsets
+    lo = min(o for _, ts, *_ in items for _, o in ts) - 0.01
+    hi = max(o for _, ts, *_ in items for _, o in ts) + 0.01
+    for _ in range(100):
+        a, b = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        if floor(a) <= floor(b):
+            hi = b
+        else:
+            lo = a
+    f = floor((lo + hi) / 2)
+    err = sum(abs(r["delta_s"]) * r["weight"] for r, *_ in items) / Wm
+    out["floor_term_s"] = round(f, 4)
+    out["gap_term_s"] = round(err - f, 4)
     return out
 
 
@@ -403,12 +648,19 @@ def summarize(
         1 for s in scored for t in s.get("tests", [s]) if t.get("conditions")
     )
     sd, n_pairs = pass_noise(scored)
+    term, offsets_of = source_period_term(scored)
+    offsets = {}
+    for i, s in enumerate(scored):
+        offsets.setdefault(s["cluster"], []).append(offsets_of(i))
     clusters = {}
     for cl in sorted(by_cluster):
         clusters[cl] = {
             "label": CLUSTER_LABELS.get(cl, cl),
             **block(by_cluster[cl]),
             **class_floor(by_cluster[cl], sd),
+            **class_floor_with_term(
+                by_cluster[cl], term["pass_noise_sd_s"], offsets[cl]
+            ),
         }
     out = {
         "metric": METRIC,
@@ -428,6 +680,8 @@ def summarize(
             "measured_weight": MEASURED_WEIGHT,
             "min_share": FLOOR_MIN_SHARE,
             "min_measured": FLOOR_MIN_MEASURED,
+            # the same floor with the source-period term
+            "source_period": term,
         },
     }
     if platforms is not None:
@@ -585,8 +839,8 @@ def table_md(base, cur):
     """Markdown table: overall + every class, baseline vs now."""
     lines = [
         "| Class | Runs | Baseline error (s) | Now (s) | Change (s) | Bias now (s) "
-        "| Noise floor (s) | Gap (s) |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Noise floor (s) | Gap (s) | Floor, source term (s) | Gap, source term (s) |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
 
     def row(name, b, c):
@@ -597,10 +851,13 @@ def table_md(base, cur):
         bias = c.get("w_bias") if c else None
         floor = c.get("floor_s") if c else None
         gap = c.get("gap_s") if c else None
+        floor_t = c.get("floor_term_s") if c else None
+        gap_t = c.get("gap_term_s") if c else None
         return (
             f"| {name} | {n} | {_fmt(bn)} | {_fmt(cn)} | {ch} | "
             f"{'—' if bias is None else f'{bias:+.4f}'} | {_fmt(floor)} | "
-            f"{'—' if gap is None else f'{gap:+.4f}'} |"
+            f"{'—' if gap is None else f'{gap:+.4f}'} | {_fmt(floor_t)} | "
+            f"{'—' if gap_t is None else f'{gap_t:+.4f}'} |"
         )
 
     lines.append(row("**All matched runs**", base["overall"], cur["overall"]))
@@ -673,7 +930,15 @@ def history_entry(summary, note, allowed=None, measured_on=None):
         "clusters": {
             cl: {
                 k: v.get(k)
-                for k in ("n", "w_mean_abs", "w_bias", "floor_s", "gap_s")
+                for k in (
+                    "n",
+                    "w_mean_abs",
+                    "w_bias",
+                    "floor_s",
+                    "gap_s",
+                    "floor_term_s",
+                    "gap_term_s",
+                )
                 if k in v
             }
             for cl, v in summary["clusters"].items()

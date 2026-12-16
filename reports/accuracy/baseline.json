@@ -1083,7 +1083,9 @@
  "clusters": {
   "adventure": {
    "floor_s": 0.1397,
+   "floor_term_s": 0.1479,
    "gap_s": 0.1301,
+   "gap_term_s": 0.1219,
    "label": "Adventure (700cc+)",
    "measured_n": 12,
    "measured_share": 0.984,
@@ -1096,7 +1098,9 @@
   },
   "big-road-1100+": {
    "floor_s": 0.1103,
+   "floor_term_s": 0.1105,
    "gap_s": 0.0768,
+   "gap_term_s": 0.0766,
    "label": "Big-bore road (1100cc+)",
    "measured_n": 8,
    "measured_share": 0.932,
@@ -1109,7 +1113,9 @@
   },
   "commuter-sub150": {
    "floor_s": 0.1372,
+   "floor_term_s": 0.1336,
    "gap_s": 0.1196,
+   "gap_term_s": 0.1232,
    "label": "Commuter (under 150cc)",
    "measured_n": 7,
    "measured_share": 0.959,
@@ -1122,7 +1128,9 @@
   },
   "cruiser-1300+": {
    "floor_s": 0.1341,
+   "floor_term_s": 0.1587,
    "gap_s": 0.0752,
+   "gap_term_s": 0.0507,
    "label": "Cruiser (1300cc+)",
    "measured_n": 4,
    "measured_share": 1.0,
@@ -1135,7 +1143,9 @@
   },
   "cruiser-700-1300": {
    "floor_s": 0.1293,
+   "floor_term_s": 0.1412,
    "gap_s": 0.0978,
+   "gap_term_s": 0.0859,
    "label": "Cruiser (700-1300cc)",
    "measured_n": 8,
    "measured_share": 0.899,
@@ -1148,7 +1158,9 @@
   },
   "entry-150-200": {
    "floor_s": 0.1432,
+   "floor_term_s": 0.1395,
    "gap_s": 0.08,
+   "gap_term_s": 0.0838,
    "label": "Entry (150-200cc)",
    "measured_n": 8,
    "measured_share": 0.964,
@@ -1161,7 +1173,9 @@
   },
   "entry-200-300": {
    "floor_s": 0.1253,
+   "floor_term_s": 0.1335,
    "gap_s": 0.048,
+   "gap_term_s": 0.0397,
    "label": "Entry (200-300cc)",
    "measured_n": 11,
    "measured_share": 0.957,
@@ -1174,7 +1188,9 @@
   },
   "litre-sport-195+": {
    "floor_s": 0.1313,
+   "floor_term_s": 0.1494,
    "gap_s": 0.1207,
+   "gap_term_s": 0.1025,
    "label": "Litre hyper-sport (195 hp+)",
    "measured_n": 16,
    "measured_share": 0.773,
@@ -1187,7 +1203,9 @@
   },
   "litre-sport-600-1000": {
    "floor_s": 0.1195,
+   "floor_term_s": 0.1299,
    "gap_s": 0.0514,
+   "gap_term_s": 0.041,
    "label": "600-1000 sport (I4/triple)",
    "measured_n": 70,
    "measured_share": 0.937,
@@ -1200,7 +1218,9 @@
   },
   "mid-twin-300-500": {
    "floor_s": 0.1275,
+   "floor_term_s": 0.1347,
    "gap_s": 0.1511,
+   "gap_term_s": 0.1439,
    "label": "Mid twins (300-500cc)",
    "measured_n": 8,
    "measured_share": 0.87,
@@ -1213,7 +1233,9 @@
   },
   "mid-twin-500-700": {
    "floor_s": 0.1265,
+   "floor_term_s": 0.1286,
    "gap_s": 0.2825,
+   "gap_term_s": 0.2804,
    "label": "Mid twins (500-700cc)",
    "measured_n": 7,
    "measured_share": 0.905,
@@ -1226,7 +1248,9 @@
   },
   "single-300-500": {
    "floor_s": 0.1404,
+   "floor_term_s": 0.1549,
    "gap_s": 0.2189,
+   "gap_term_s": 0.2044,
    "label": "Singles (300-500cc)",
    "measured_n": 15,
    "measured_share": 0.872,
@@ -1239,7 +1263,9 @@
   },
   "small-i4-screamer": {
    "floor_s": null,
+   "floor_term_s": null,
    "gap_s": null,
+   "gap_term_s": null,
    "label": "Small-cc I4 screamers",
    "measured_n": 2,
    "measured_share": 1.0,
@@ -1252,7 +1278,9 @@
   },
   "sport-twin-600-1300": {
    "floor_s": 0.1362,
+   "floor_term_s": 0.1536,
    "gap_s": 0.0336,
+   "gap_term_s": 0.0162,
    "label": "Sport twins (600-1300cc)",
    "measured_n": 42,
    "measured_share": 0.941,
@@ -1265,7 +1293,9 @@
   },
   "touring": {
    "floor_s": 0.128,
+   "floor_term_s": 0.1439,
    "gap_s": 0.0534,
+   "gap_term_s": 0.0375,
    "label": "Touring",
    "measured_n": 5,
    "measured_share": 1.0,
@@ -1278,7 +1308,9 @@
   },
   "two-stroke": {
    "floor_s": 0.1432,
+   "floor_term_s": 0.1448,
    "gap_s": 0.1245,
+   "gap_term_s": 0.1229,
    "label": "Two-stroke",
    "measured_n": 6,
    "measured_share": 0.977,
@@ -1307,7 +1339,92 @@
   "min_measured": 4,
   "min_share": 0.75,
   "n_pairs": 138,
-  "pass_noise_sd_s": 0.1795
+  "pass_noise_sd_s": 0.1795,
+  "source_period": {
+   "candidates": {
+    "Cycle World to 2016": {
+     "cross_pairs": 17,
+     "held_out_with_s": 0.178,
+     "held_out_without_s": 0.1826,
+     "kept": true,
+     "offset_alone_s": 0.1327,
+     "shared_bikes": 10
+    },
+    "Indonesian press": {
+     "cross_pairs": 6,
+     "held_out_with_s": 0.2728,
+     "held_out_without_s": 0.2654,
+     "kept": false,
+     "offset_alone_s": 0.1938,
+     "shared_bikes": 6
+    },
+    "MotoStatz and other Dragy runs": {
+     "cross_pairs": 13,
+     "held_out_with_s": 0.2201,
+     "held_out_without_s": 0.1994,
+     "kept": false,
+     "offset_alone_s": 0.006,
+     "shared_bikes": 9
+    },
+    "Motorcyclist": {
+     "cross_pairs": 31,
+     "held_out_with_s": 0.1633,
+     "held_out_without_s": 0.1543,
+     "kept": false,
+     "offset_alone_s": -0.0229,
+     "shared_bikes": 16
+    },
+    "Sport Rider 2011-14": {
+     "cross_pairs": 30,
+     "held_out_with_s": 0.222,
+     "held_out_without_s": 0.2066,
+     "kept": false,
+     "offset_alone_s": 0.0317,
+     "shared_bikes": 13
+    },
+    "Sport Rider 2015+": {
+     "cross_pairs": 7,
+     "held_out_with_s": 0.2974,
+     "held_out_without_s": 0.3415,
+     "kept": true,
+     "offset_alone_s": -0.2923,
+     "shared_bikes": 4
+    },
+    "Sport Rider to 2010": {
+     "cross_pairs": 56,
+     "held_out_with_s": 0.1624,
+     "held_out_without_s": 0.1581,
+     "kept": false,
+     "offset_alone_s": 0.0217,
+     "shared_bikes": 25
+    },
+    "inSella": {
+     "cross_pairs": 11,
+     "held_out_with_s": 0.2691,
+     "held_out_without_s": 0.2803,
+     "kept": true,
+     "offset_alone_s": -0.1936,
+     "shared_bikes": 11
+    }
+   },
+   "eras": {
+    "Cycle World": [
+     2017
+    ],
+    "Sport Rider": [
+     2011,
+     2015
+    ]
+   },
+   "min_shared_bikes": 4,
+   "n_pairs": 138,
+   "offsets_s": {
+    "Cycle World to 2016": 0.1028,
+    "Sport Rider 2015+": -0.264,
+    "inSella": -0.1936
+   },
+   "pass_noise_sd_s": 0.1748
+  }
  },
  "overall": {
   "n": 282,
