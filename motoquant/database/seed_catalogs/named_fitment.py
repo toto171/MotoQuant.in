@@ -76,6 +76,16 @@ SC-Project's own shop:
   names them, so a Brutale 800 added to the catalog does not take it
   (SC-Project sells the Brutale its own CR-T, M08C-LT36T).
 
+Section 53 adds a Zard row read on Zard's own Royal Enfield list:
+
+* **Zard "Conical" slip-on** (ZRE533S10SSR) fitted every Royal Enfield
+  single of 340-400 cc. Zard lists the Conical for the Bullet 350 / 500 of
+  2006-2009 only, and sells the Meteor 350 and HNTR 350 their own slip-ons
+  (``small_single_exhausts.py``); it lists nothing for the Classic 350,
+  Thunderbird 350, Goan Classic 350, Classic 350 Halcyon or the 2023 Bullet
+  350. The rule names the catalog's Bullet 500 (2008-2020), whose years
+  overlap Zard's, and the displacement window goes.
+
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). ``drop`` names match keys the maker's list
 makes wrong, with the value the row was written with. Rows named for one
@@ -263,6 +273,20 @@ NAMED_FITMENT: dict[str, dict] = {
             "and Bear 650"
         ),
         "urls": ["https://www.cyclegear.com/parts/kn-air-filter-ro-6518"],
+    },
+    "ZRD-CONICAL-RE": {
+        "add": {"models": ["Bullet 500 (2008-2020)"]},
+        "drop": {"displacement_min_cc": 340, "displacement_max_cc": 400},
+        "fits": (
+            "Zard 'Conical' slip-on ZRE533S10SSR: Royal Enfield Bullet 350 / 500 "
+            "2006-2009 (the catalog's Bullet 500 2008-2020 overlaps; Zard sells "
+            "the Meteor 350 and HNTR 350 their own slip-ons)"
+        ),
+        "urls": [
+            "https://officineitalianezard.it/en/bullet-350-500/147-bullet-350-500-"
+            "exhaust-slip-on-2006-2009.html",
+            "https://officineitalianezard.it/en/99-royal-enfield",
+        ],
     },
     "MWR-PRO-KTM390": {
         "add": {

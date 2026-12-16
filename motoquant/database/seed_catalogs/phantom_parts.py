@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41 and 50) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50 and 53) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -35,6 +35,11 @@ back unverified (Two Brothers' VMAX 1700 system, Moto Tassinari's RGV250 /
 NSR250 reed cage, Barikit's and RD Stuff's RX parts); two come back as the
 real product their maker sells (HPI's RS 125 ignition kit, Zeeltronic's
 NSR250 ignition and power-valve unit).
+
+Section 53 removes HP Corse's "Hydroform RE 350 Series": HP Corse's own
+Royal Enfield list (its model menu) and its dealers name the Himalayan 410
+and 450 and the Guerrilla 450 only, and its Hydroform silencers are sold for
+other makers' bikes.
 """
 
 from __future__ import annotations
@@ -276,6 +281,15 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "for any R15, R15M, MT-15 or Exciter; its only Yamaha product is the "
         "Aerox 155 'Luna' (a 2013 article on its R15 V1/V2 turbo kit project "
         "mentions a custom exhaust; the row fitted the R15 V3 and later)",
+    ),
+    # section 53: the Royal Enfield 350 slip-ons of seed.py
+    "HPC-HYDRO-RE350": (
+        "HP Corse 'Hydroform RE 350 Series' slip-on (fitted the Classic 350, "
+        "Meteor 350, Hunter 350, Thunderbird 350, Bullet 350, Goan Classic 350 "
+        "and Classic 350 Halcyon), Rs 28,500",
+        "HP Corse's own Royal Enfield list names the Himalayan 410, Himalayan "
+        "450 and Guerrilla 450 only; its dealers (WRS, Sixrace) list the same; "
+        "HP Corse's Hydroform silencers are for other makers' bikes",
     ),
 }
 

@@ -8273,31 +8273,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "availability": "in_stock",
                 "retailer": "Zard India",
             },
-            {
-                "category": "exhaust",
-                "brand": "HP Corse",
-                "model_name": "Hydroform RE 350 Series",
-                "part_number": "HPC-HYDRO-RE350",
-                "specs": {"type": "slip-on", "material": "SS/titanium"},
-                "param_deltas": {
-                    "engine.peak_power_hp": 1.4,
-                    "chassis.dry_mass_kg": -2.8,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Royal Enfield"],
-                        "displacement_min_cc": 340,
-                        "displacement_max_cc": 360,
-                        "engine_configs": ["I1"],
-                    },
-                    "description": "HP Corse Hydroform for RE Classic/Meteor/Hunter 350",
-                },
-                "price_inr": 28500,
-                "availability": "order",
-                "retailer": "HP Corse EU",
-                "delivery_days": 21,
-            },
+            # HPC-HYDRO-RE350 removed 2026-12-16 (mod audit section 53): HP
+            # Corse lists exhausts for the Royal Enfield Himalayan 410 / 450 and
+            # Guerrilla 450 only. Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "exhaust",
                 "brand": "Vance & Hines",

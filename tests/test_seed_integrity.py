@@ -83,8 +83,10 @@ NESTED_CONSTRAINT_KEYS = {
 # 50). 510 -> 515: section 51 restored Red Baron's slip-on and four of the
 # five, marked unverified (their sellers' channels could not be read).
 # 515 -> 521: section 52 restored six rows of sections 29 and 33 (four
-# unverified, two as the product the maker lists).
-MIN_CATALOG_PARTS = 521
+# unverified, two as the product the maker lists). 521 -> 522: section 53
+# removed HP Corse's Royal Enfield 350 slip-on and added Zard's Meteor 350
+# and HNTR 350 slip-ons.
+MIN_CATALOG_PARTS = 522
 
 
 @pytest.fixture(scope="module")

@@ -49,7 +49,12 @@ systems here. Every bike makes about 15 hp, so each row carries the measured
 small-bike exhaust gain (``exhaust_class.SMALL_EXHAUST_GAIN``, x1.053), as
 every other exhaust on a bike up to 50.4 hp does; Mivv's own bench figures
 (+0.5 hp on the YZF-R125, +1.9 hp on the GSX-S 125, +1.8 hp on the CB 125 R)
-are kept in the report, not in the rows. A row writes a mass change only
+are kept in the report, not in the rows. Section 53 adds Zard's own racing
+slip-ons for the Royal Enfield Meteor 350 (ZRE010S10SSR-B) and HNTR 350
+(ZRE004S10SSR-B), EUR 342 each on Zard's shop, which prints a 1.5 kg saving
+for each (+0.4 hp claimed, kept in the report). Zard's "Conical" row, which
+fitted every Royal Enfield 350, now fits the Bullet 500 its page names
+(``named_fitment.py``). A row writes a mass change only
 where its maker prints one. Each row fits the bikes named (fitment key
 ``models``). ``tests/test_small_single_exhausts.py`` holds the rows.
 """
@@ -76,6 +81,11 @@ ADDED_REASONS: dict[int, str] = {
         "the bike's only exhaust row was Red Baron's 'Shorty Slip-On Indian "
         "150-250', a product neither search found (section 49; restored as "
         "unverified in section 51)"
+    ),
+    53: (
+        "Zard's 'Conical' slip-on row fitted every Royal Enfield 350 by a "
+        "displacement window; the Conical is Zard's 2006-09 Bullet slip-on, and "
+        "Zard sells this bike its own (section 53)"
     ),
 }
 
@@ -322,6 +332,66 @@ SMALL_SINGLE_EXHAUSTS: dict[str, dict] = {
         "specs": {"material": "stainless_steel", "mount": "bolt-on silencer"},
         "mass_delta_kg": None,
         "weight_source": None,
+    },
+    "ZRD-ZRE010S10SSRB": {
+        "brand": "Zard",
+        "section": 53,
+        "model_name": "Racing Slip-On — Meteor 350",
+        "code": "ZRE010S10SSR-B",
+        "type": "slip_on",
+        "manufacturer": "Royal Enfield",
+        "models": ("Meteor 350 (2020-2026)",),
+        "fits": (
+            "Zard racing slip-on ZRE010S10SSR-B: Royal Enfield Meteor 350 "
+            "2021-2024 (Zard's own page)"
+        ),
+        "price": (342.00, "EUR", "Zard's own shop, VAT not stated, 16 Dec 2026"),
+        "availability": "import_only",
+        "retailer": "Zard (Officine Italiane Zard)",
+        "retailer_url": (
+            "https://officineitalianezard.it/en/meteor-350/"
+            "1340-meteor-350-exhaust-slip-on-21-24.html"
+        ),
+        "urls": ("https://officineitalianezard.it/en/99-royal-enfield",),
+        "specs": {"material": "stainless_steel", "homologated": False},
+        "mass_delta_kg": -1.5,
+        "weight_source": (
+            "Zard prints a 1.5 kg saving for the racing version (Zard 1.2 kg) on "
+            "its ZRE010S10SSR-B page for the Meteor 350 2021-2024 (mod audit "
+            "Dec 2026)"
+        ),
+    },
+    "ZRD-ZRE004S10SSRB": {
+        "brand": "Zard",
+        "section": 53,
+        "model_name": "Racing Slip-On — HNTR 350",
+        "code": "ZRE004S10SSR-B",
+        "type": "slip_on",
+        "manufacturer": "Royal Enfield",
+        "models": ("Hunter 350 (2022-2026)",),
+        "fits": (
+            "Zard racing slip-on ZRE004S10SSR-B: Royal Enfield HNTR (Hunter) 350 "
+            "2022-2024 (Zard's own page)"
+        ),
+        "price": (342.00, "EUR", "Zard's own shop, VAT not stated, 16 Dec 2026"),
+        "availability": "import_only",
+        "retailer": "Zard (Officine Italiane Zard)",
+        "retailer_url": (
+            "https://officineitalianezard.it/en/hntr-350/"
+            "146-2587-hntr-350-exhaust-slip-on-22-24.html"
+        ),
+        "urls": (
+            "https://officineitalianezard.it/en/99-royal-enfield",
+            "https://normanhyde.co.uk/product/slip-on-for-royal-enfield-hntr-350-"
+            "2022-2024/",
+        ),
+        "specs": {"material": "stainless_steel", "homologated": False},
+        "mass_delta_kg": -1.5,
+        "weight_source": (
+            "Zard prints a 1.5 kg saving for the racing version (Zard 1.2 kg) on "
+            "its ZRE004S10SSR-B page for the HNTR 350 2022-2024 (mod audit "
+            "Dec 2026)"
+        ),
     },
 }
 
