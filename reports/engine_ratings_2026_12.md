@@ -392,3 +392,7 @@ lead in `reports/entry_150_200_diagnosis_2026_12.md`, section 8).
 
 **Lead.** The Moto Guzzi V85 TT is 1.01 s quick on its inSella test
 (13.90 s), the largest adventure error. It was not part of this pass.
+
+Follow-up: `reports/launch_limits_2026_12.md` labels the binding limit for
+every scored adventure bike. The quick F850GS, X-ADV and DesertX are
+grip-bound on the same default, so grip by tyre type was not supported.
