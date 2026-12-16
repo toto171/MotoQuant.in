@@ -332,12 +332,10 @@ DEDUPED_2026_11_10 = [
 
 
 # Overlaps that are known and deliberately left: (manufacturer, model) -> why.
-KNOWN_OVERLAPS = {
-    # The 2008-2013 row is the plain 848 (code "848") carrying the EVO's name;
-    # the 2011-2013 row is the real 848 EVO. Two different bikes - the fix is a
-    # rename of the first (queued since 2026-08-08), not a merge.
-    ("ducati", "848 evo"): "848 mis-named 848 EVO; rename migration queued",
-}
+# The last one, the plain 848 named "848 EVO" (2008-2013) beside the real
+# 848 EVO (2011-2013), was renamed "848" (2008-2010) on 2026-12-16
+# (scripts/patch_2026_12_16_duplicate_rows.py).
+KNOWN_OVERLAPS: dict = {}
 
 
 class TestNoOverlappingYearDuplicates:

@@ -126,7 +126,10 @@ def test_split_patch_runs_before_the_reseed():
     chain = text.split("RESEED_CHAIN :=", 1)[1].split("\n\n", 1)[0].split()
     chain = [c for c in chain if c != "\\"]
     assert chain[0] == "patch_2026_12_15_market_splits"
-    assert chain[1] == "reseed_configs_from_specs"
+    # The 848 rename (2026-12-16) must also run before the reseed, for the
+    # same reason: the reseed matches a row to the spec of widest overlap.
+    assert chain[1] == "patch_2026_12_16_duplicate_rows"
+    assert chain[2] == "reseed_configs_from_specs"
 
 
 # ── platform rows and test years (2026-12-15, second pass) ────────────────

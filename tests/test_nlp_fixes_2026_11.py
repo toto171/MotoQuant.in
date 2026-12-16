@@ -97,7 +97,9 @@ class TestPartsApplied:
         assert out["parts_not_applied"] == []
         assert -0.15 < out["delta_et_s"] < -0.005
         # A bike with no drag tyre in its fitment table: reported, not faked.
-        none = runner.run_query("my Duke 390 with drag tyre")
+        # (The Duke 390 resolved to a duplicate 2023-24 row with no drag
+        # tyre until 2026-12-16; the 2017-2023 row lists one.)
+        none = runner.run_query("my Himalayan 450 with drag tyre")
         assert none["applied_parts"] == []
         assert "no drag tyre" in none["parts_not_applied"][0]["reason"]
 
