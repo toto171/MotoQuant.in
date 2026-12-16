@@ -1419,17 +1419,28 @@ def dyno_ktm_1290_super_duke_r() -> DynoCurve:
 
 def dyno_yamaha_r15_v4() -> DynoCurve:
     """
-    Yamaha YZF-R15 V4 (2021+) — 155cc DOHC VVA, liquid-cooled
-    Wheel power: ~17.4 hp @ 10,000 rpm  (Indian Autos Mag chassis dyno, 2022;
-    also consistent with CLAUDE.md note: "17.4 hp wheel vs 18.4 hp claimed crank").
-    Peak wheel torque: ~12.7 Nm @ 7,500 rpm.
+    Yamaha YZF-R15 V3/V4 and MT-15 (India) — 155 cc SOHC VVA single,
+    liquid-cooled. Rear-wheel torque (Nm); is_at_wheel=True.
 
-    KEY FEATURE: VVA (Variable Valve Actuation) activates ~6,000 rpm,
-    producing a torque step-up visible on the dyno sheet — low-cam torque
-    below 6k, high-cam torque above.  This is NOT captured by a simple
-    Gaussian synthetic curve, so a discrete model is needed.
+    The points below peak at 12.7 Nm @ 7,500 rpm and 16.1 hp (745.7 W)
+    at 10,000-10,250 rpm. (Until 2026-12-16 this docstring said 17.4 hp from
+    an "Indian Autos Mag chassis dyno, 2022", which the points never gave and
+    which no one could find.)
 
-    Curve modelled as wheel torque (Nm); is_at_wheel=True.
+    Corroboration (2026-12-16, read twice, the second read blind): Otomotif's
+    Dynojet 250i run of the Indonesian All New R15 (the V3) at Sportisi
+    Motorsport, "Tenaga maksimal 16,33 dk di 10.200 rpm dan torsi 12,58 Nm di
+    7.300 rpm", torque "flat dari 4.000 rpm ... sampai 9.500 rpm" with a dip
+    at 7,400 rpm where the VVA switches (13 March 2017,
+    https://otomotifnet.gridoto.com/read/231139693/). Otomotif's 2022 reprint
+    gives the same run as 16,33 dk at 10.100 rpm. The R15M (V4 generation)
+    read 15,67 dk at 10.010 rpm on the same dyno (2022). The curve sits
+    between the two. It is not that run's trace: the article prints only the
+    peaks.
+
+    KEY FEATURE: VVA (Variable Valve Actuation) gives a torque step-up near
+    6,000-7,400 rpm, low-cam torque below and high-cam torque above, which a
+    Gaussian synthetic curve does not capture.
     """
     rpm = np.array(
         [
