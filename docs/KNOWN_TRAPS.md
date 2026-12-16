@@ -285,7 +285,14 @@ error, and four owner timeslips made the adventure class look 0.36 s quick.
 their ratio against the rows measured by an instrument or a magazine, and
 `make benchmark-review` (in `make check` and CI) fails until an estimate or
 owner run that contradicts them is held in `scripts/benchmark_holds.json`.
-A held bike has no benchmark; it is not a bike the sim gets right. Never
+A held bike has no benchmark; it is not a bike the sim gets right. The fit
+the rows are judged against is an estimate too, and correcting unrelated
+bikes' power moves it: under a hard cut three rows within 0.1 of it flipped
+in two rating passes while the fit's own uncertainty there was 0.35. So a
+row near the cut is neither held nor kept whole: it scores at the
+probability that it passes (`weighted` in the file, about half at the cut),
+and the gate asks for a rewrite only when a share moves by more than 0.1
+(`reports/benchmark_review_stability_2026_12.md`). Never
 hold a measured row by hand, and never edit the holds file by hand: rewrite
 it with `python scripts/check_benchmark_review.py --write`, then run
 `make accuracy` (`reports/benchmark_review_2026_12.md`). The one way a
@@ -366,9 +373,9 @@ gets worse (`scripts/tune_known_conditions_2026_12.py` does;
 for catalog data: a maker's "dry" weight plus a fluid allowance was 13.6 kg
 lighter than a magazine's scale on 54 bikes, which reads as a top-end error
 (finish speeds 1 to 2 km/h high) until the weight is fixed. And a mechanical
-one: the benchmark review's holds move when catalog weights do, so rewrite
-`scripts/benchmark_holds.json` before the sweep report and the validation
-data, or the two will disagree.
+one: the benchmark review's holds and weights move when catalog weights
+and power do, so rewrite `scripts/benchmark_holds.json` before the sweep
+report and the validation data, or the two will disagree.
 
 ### T36: A table value is not the bike's value
 The tyre table lists every tyre's grip on its own scale; a bike's stock grip

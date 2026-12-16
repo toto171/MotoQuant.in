@@ -40,9 +40,9 @@ bike at any strip. Everything here is free under the
 
 The simulator is checked against 316 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
-standing 400 m, scored over 400 m), matched to 285 catalog bikes. Weighted by
+standing 400 m, scored over 400 m), matched to 290 catalog bikes. Weighted by
 how trustworthy each source is, the simulated time is off by **0.22 s** on
-average, with a bias of **−0.041 s**; 158 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
+average, with a bias of **−0.042 s**; 159 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own
 scale weight and dyno power), the bike is simulated that way
 ([`reports/test_conditions_2026_12.md`](reports/test_conditions_2026_12.md),
@@ -56,9 +56,10 @@ scale weight and dyno power), the bike is simulated that way
 [`reports/sport_rider_repeat_tests_2026_12.md`](reports/sport_rider_repeat_tests_2026_12.md)). A bike timed in
 separate sessions is scored against the weighted mean of its tests, since one pass
 carries about 0.15 s of noise of its own
-([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 20 further matches, estimates, owner
+([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 14 further matches, estimates, owner
 runs and unverified citations that contradict the measured tests or repeat one
-source's figure for a different bike, and does not score them
+source's figure for a different bike, and does not score them, and scores 9
+more whose case is within its own uncertainty at part of their weight
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md),
 [`reports/unverified_citations_2026_12.md`](reports/unverified_citations_2026_12.md)),
 and one measured test far from the other measured tests of the same engine

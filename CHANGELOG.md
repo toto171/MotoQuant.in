@@ -24,6 +24,22 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   `reports/ns200_2013_test_2026_12_16.md`, guard
   `tests/test_ns200_2013_test.py`.
 
+### Changed — Benchmark review weighs rows near its cut instead of flipping them (2026-12-16)
+- An estimate, owner run or unverified citation whose review score sits
+  within the reference fit's own uncertainty of the 3.5 cut now scores at
+  the probability that it passes, `Phi((3.5 - s) / sd)`, as a share of its
+  source weight; `sd` is the fit's prediction error plus the MAD spread's
+  error, computed. Two rating passes had flipped three such rows (the
+  Africa Twin Adventure Sports timeslip, the RGV250 Gamma and Tiger 900 GT
+  Pro estimates) by moves under 0.1 spreads against an uncertainty of
+  about 0.35. 14 rows held (19 before), 9 weighted (`weighted` in
+  `scripts/benchmark_holds.json`, applied by `phys_weighted_sweep`); the
+  gate fails when a share differs from the file by more than 0.1. Metric
+  version 5. Headline 0.2212 s over 285 runs to 0.2210 s over 290; on fixed
+  simulations the swing the review puts into the headline across the two
+  passes falls from 0.0010 to 0.0002
+  (reports/benchmark_review_stability_2026_12.md).
+
 ### Changed — Royal Enfield 650 twin exhausts checked against their makers (2026-12-16)
 - S&S's "Grand National Slip-On RE 650" is S&S's tapered cone slip-on set
   for the Interceptor 650 and Continental GT 650 (1740024/B, Royal Enfield

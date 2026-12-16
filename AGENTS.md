@@ -34,7 +34,9 @@ it reports a change, record it with `make accuracy-update NOTE="what
 changed"` and commit `reports/accuracy/`; the `Accuracy` CI workflow fails on
 a regression or an unrecorded change. Benchmark rows are reviewed by
 `make benchmark-review`: an estimate or owner run that contradicts the
-measured tests is held in `scripts/benchmark_holds.json` and not scored, and
+measured tests is held in `scripts/benchmark_holds.json` and not scored (one
+within the fit's own uncertainty of the cut scores at part of its weight,
+under `weighted`), and
 so is a measured test far from the other measured tests of the same engine
 (`scripts/outlier_review.py`, which simulates those bikes). A change to a
 benchmark row, or to a benchmarked bike's power, mass, gearing or drag, can
