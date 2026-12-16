@@ -5542,7 +5542,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "avail": "order",
             "days": 14,
         },
-        # Family-tier cruiser exhausts (RE 650, Harley, etc.)
+        # Family-tier cruiser exhausts (RE 650, Harley, etc.). S&S's Grand
+        # National system fits the three M8 Softails S&S or its dealers list
+        # (seed_catalogs/named_fitment.py, mod audit section 56).
         {
             "brand": "S&S",
             "model": "Grand National Cruiser Full System",

@@ -2382,11 +2382,16 @@
   "rows": [
    {
     "part_number": "SS-GN-CRUISE",
-    "fits": "S&S Grand National systems: Harley-Davidson and Indian V-twin cruisers and tourers from 800 cc",
+    "fits": "S&S Grand National full systems: the 2-2 for M8 Softails (550-0815A / 550-0816A; S&S: 2018-19 Street Bob, Low Rider, Slim, Fat Bob and Deluxe; dealers list later years and the Low Rider S) and the 2-1 for the Indian Scout 2015-2023 (4111-266, row SS-SCOUT-GN). None for Touring, Sportster, Nightster, V-Rod, the 2025 Scouts or the Indian Chief, Challenger, Chieftain and Pursuit",
     "rule_adds": {
      "manufacturers": [
       "Harley-Davidson",
       "Indian"
+     ],
+     "models": [
+      "Fat Bob 114 (2018-2026)",
+      "Street Bob 114 (2021-2026)",
+      "Low Rider S 117 (2022-2026)"
      ]
     },
     "catalog_bikes_before": [
@@ -2413,6 +2418,13 @@
      "Diavel 1260 S (2019-2022)"
     ],
     "catalog_bikes_after": [
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)"
+    ],
+    "dropped": [
+     "V100 Mandello S (2022-2026)",
+     "Diavel 1260 S (2019-2022)",
      "Scout (2015-2024)",
      "Low Rider ST (2022-2026)",
      "Road Glide (2023-2026)",
@@ -2424,18 +2436,11 @@
      "Scout Bobber (2025-2026)",
      "Sport Chief (2023-2026)",
      "Breakout 117 (2023-2026)",
-     "Fat Bob 114 (2018-2026)",
-     "Street Bob 114 (2021-2026)",
-     "Low Rider S 117 (2022-2026)",
      "Iron 883 (2016-2022)",
      "Forty-Eight (2016-2022)",
      "Challenger (2020-2026)",
      "101 Scout (2025-2026)",
      "Chief Bobber Dark Horse (2022-2026)"
-    ],
-    "dropped": [
-     "V100 Mandello S (2022-2026)",
-     "Diavel 1260 S (2019-2022)"
     ],
     "sources": [
      {
@@ -2449,8 +2454,30 @@
       "read_1": "Grand National 2-into-1; Indian only: Scout 2015-2023, Scout Bobber 2018-2023, Scout Bobber Icon 2022-2023, Scout Sixty 2016-2023, Scout Sixty Bobber 2020-2023, Scout Twenty Bobber 2020-2023; no Ducati or Moto Guzzi",
       "read_2": "419502; Indian only, the same six Scout models and years; Ducati no, Moto Guzzi no",
       "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.sscycle.com/products/grand-national-2-2-for-m8-softail-reg-models-chrome",
+      "read_1": "the audit, 16 Dec 2026 (stored copy): 'GRAND NATIONAL 2-2 for M8 Softail Models, Chrome', item 550-0816A, USD 1,292.95; fitment '2018-'19 HD Street Bob, Low Rider, Slim, Fat Bob, & Deluxe models'; CARB EO K-010-7 'for all 2018-2019 Softail Models'; 'solid HP gains', no figure, no weight.",
+      "read_2": "'GRAND NATIONAL 2-2 for M8 SOFTAIL MODELS-Chrome', item 550-0816A, $1,292.95; '2018-'19 HD Street Bob, Low Rider, Slim, Fat Bob, & Deluxe models'; CARB EO K-010-7 for all 2018-2019 Softail models; front and rear headers with heat shields, catalytic converters; no weight or horsepower figure.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://americanclassicmotors.com/products/550-0816a",
+      "read_1": "the audit (stored copy): 'S&S Grand National Chrome 2 Into 2 Full Exhaust System Pipes Harley Softail M8', 550-0816A, USD 449.86 (regular 1,199.95), sold out; 'Fits 2018-2026 Softail, Street Bob, Low Rider, Slim, Fat Bob & Deluxe M8 Softail Models'; CARB EO K-010-7; full system with stepped stainless headers; no weight or horsepower figure.",
+      "read_2": "same name and 550-0816A; $449.86 (a $1,199.95 regular price, sold out); 'Fits 2018-2026 Softail, Street Bob, Low Rider, Slim, Fat Bob & Deluxe M8 Softail Models'; CARB EO K-010-7, 50-state; full system with headers; no weight or horsepower. Differs from S&S's own page (2018-'19).",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://speed-kingscycle.com/products/s-s-cycle-grand-national-2-2-50-state-exhaust-system-for-2018-19-hd-softail-fat-bob-m8-models",
+      "read_1": "the audit (stored copy): 'S&S Cycle - Grand National 2-2 50 State Exhaust System for 2018-19 HD Softail Fat Bob M8 Models', SKU 550-0781A, USD 999.95, sold out; fitment only in the title; 'solid Hp gains', no figure, no weight.",
+      "read_2": "same title, SKU 550-0781A, $999.95, sold out; 'for 2018-19 HD Softail Fat Bob M8 Models'; 50-state EPA and CARB EO K-010-4; header system; no weight or horsepower.",
+      "read_2_by": "fresh agent given only the urls"
      }
-    ]
+    ],
+    "rule_drops": {
+     "displacement_min_cc": 800
+    },
+    "section_56": "Section 19 kept the 19 Harley-Davidson and Indian cruisers and tourers. S&S's Grand National full systems are the 2-2 for the M8 Softail (S&S's page: 2018-19 Street Bob, Low Rider, Slim, Fat Bob and Deluxe; the Fat Bob version 550-0781A; dealers list later years: PartsGiant FXFBS 2018-2023 and FXLRS 2020-2024, American Classic Motors 'Street Bob' 2018-2026) and the 2-1 for the Indian Scout 2015-2023 (4111-266), which is row SS-SCOUT-GN. The rule names the Fat Bob 114, Street Bob 114 and Low Rider S 117 (fit_checks.py marks the last two unverified) and drops the 800 cc floor. 16 bikes go: S&S sells the Sportsters its SuperStreet 2-1, Touring the Sidewinder / Swindler / El Dorado, the Indian Chief, Challenger and Pursuit its Qualifier, and lists none for the Nightster, V-Rod, Low Rider ST, Breakout or 2025 Scouts. The dropped fits were worth 0.134-0.513 s."
    },
    {
     "part_number": "VH-HO-2IN1",
@@ -4468,16 +4495,17 @@
     "part_number": "SS-GN-CRUISE",
     "type": "full",
     "power_delta_hp": 4.0,
-    "bikes_fitted": 19,
+    "bikes_fitted": 3,
     "power_ratio_min": [
-     1.033,
-     "Challenger (2020-2026)"
+     1.039,
+     "Low Rider S 117 (2022-2026)"
     ],
     "power_ratio_max": [
-     1.075,
-     "Iron 883 (2016-2022)"
+     1.043,
+     "Street Bob 114 (2021-2026)"
     ],
-    "power_unsourced": true
+    "power_unsourced": true,
+    "fit_narrowed": "section 56: fit narrowed from 19 bikes to the 3 M8 Softails S&S's Grand National 2-2 is listed for (named_fitment); in section 24 the ratios ran 1.033 (Challenger) to 1.075 (Iron 883)"
    },
    {
     "part_number": "VH-HO-2IN1",
@@ -9822,6 +9850,113 @@
    "SAS-LRST-SLP 'S&S Slip-On Low Rider ST (1868cc)': S&S sells Grand National, Slash Cut and Slash Down slip-ons for the M8 Softail; which one the row is is unsettled (it overlaps this row on the Breakout 117, Low Rider S and Low Rider ST if it is the Grand National).",
    "Unrecorded S&S slip-ons: Pan America 550-1081 (19% lighter than stock, USD 895.95), Challenger / Chieftain Broadhead 550-1075 / 550-1076 and Fishtail 550-1077 (USD 871.95).",
    "Weights: 2025 Scout Grand National '40% weight savings over stock' and Pan America '19%' are relative; no absolute weight printed, so the row's mass stays as it was."
+  ]
+ },
+ "gn_full_systems": {
+  "_about": "Section 56 (16 Dec 2026): S&S Grand National full-system row SS-GN-CRUISE (seed.py; +4 hp / +3 Nm, unsourced; 6.5 kg; fit: Harley-Davidson and Indian V-twin cruisers and tourers from 800 cc, narrowed in section 19 to those two makers). read_1: the audit's WebFetch; search_2: a fresh reader (sonnet) given only the maker, the product line and the 19 bikes; read_2 of each url (named_fitment row): a fresh reader given only the urls. Applied by named_fitment.py and fit_checks.py.",
+  "fit_checks": {
+   "SS-GN-CRUISE": {
+    "checked": [
+     "Fat Bob 114 (2018-2026)"
+    ],
+    "unverified": [
+     "Low Rider S 117 (2022-2026)",
+     "Street Bob 114 (2021-2026)"
+    ]
+   }
+  },
+  "search_2": {
+   "listed": {
+    "Scout (2015-2024)": "S&S 4111-266 2:1 Grand National, 'all 2015-2023 Indian Scout models' (CARB EO K-010-38), USD 1,540.95 on S&S's 2022-2023 Indian lists"
+   },
+   "unclear": {
+    "Fat Bob 114 (2018-2026)": "leaning listed for 2018-2021: Billet Proof names 'Softail Fat Bob 114 FXFBS' 2018-2021; S&S says 'Fat Bob' 2018-'19",
+    "Low Rider S 117 (2022-2026)": "PartsGiant lists FXLRS (years not seen by this reader); other pages say 'Low Rider' 2018-19 (S&S), 2018-2021 (Billet Proof), 2018-2023 (ARH title)",
+    "Street Bob 114 (2021-2026)": "leaning listed for 2021 only: Billet Proof FXBB 2018-2021; S&S 'Street Bob' 2018-'19; FXBBS / 114 not named"
+   },
+   "not_found": [
+    "Breakout 117 (2023-2026)",
+    "Forty-Eight (2016-2022)",
+    "Iron 883 (2016-2022)",
+    "Low Rider ST (2022-2026)",
+    "Nightster (2022-2026)",
+    "Road Glide (2023-2026)",
+    "VRSCA V-Rod (2002-2006)",
+    "101 Scout (2025-2026)",
+    "Challenger (2020-2026)",
+    "Chief Bobber Dark Horse (2022-2026)",
+    "Chief Dark Horse (2022-2026)",
+    "Chieftain Dark Horse (2023-2026)",
+    "Pursuit Dark Horse (2024-2025)",
+    "Scout Bobber (2025-2026)",
+    "Sport Chief (2023-2026)"
+   ],
+   "instead": "S&S's 2022 and 2024 Harley shop-my-ride pages show no Grand National full system (SuperStreet 2-1 550-0846B for the M8 Softail); Touring: Sidewinder 550-1123, Swindler; Indian: Qualifier 2-1 550-1083/1085/1115/1116/1132/1133/1157/1158. S&S's 2023 Sport Chief page shows the Scout's 4111-266 (fitment 'Indian Scout'), read as a shop-page quirk, not a Sport Chief fit."
+  },
+  "absence": [
+   {
+    "bikes": [
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)"
+    ],
+    "url": "https://www.sscycle.com/products/superstreet-2-1-for-2014-2022-sportster-models-black/",
+    "read_1": "S&S 'SUPERSTREET 2-1 for 2014-2022 SPORTSTER MODELS-Black', 550-0952A, USD 1,540.95; '2014-2022 Sportster models with forward or mid controls'; no 'Grand National' on the page.",
+    "read_2": "same name, 550-0952A, $1,540.95, out of stock; '2014-2022 Sportster models with forward or mid controls'; CARB EO K-010-24; full system; 'Grand National' does not appear.",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "bikes": [
+     "Road Glide (2023-2026)",
+     "Challenger (2020-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Pursuit Dark Horse (2024-2025)"
+    ],
+    "url": "https://www.sscycle.com/shop-by-products/mufflers-exhaust/exhaust-system/?page=2",
+    "read_1": "16 S&S exhaust items: Sidewinder 550-0758 and Swindler 550-1139..1142 (2017-2024 M8 Touring), El Dorado 550-0679B (2009-2016 Touring), SuperStreet 2-1 550-0846B (M8 Softail), Qualifier 550-1132/1133/1157/1158 (Challenger, Pursuit, 2025 Chieftain, Roadmaster), Broadhead 550-1075/1076 (Challenger, Chieftain); the only 'Grand National' is the Scout's 2:1 4111-266.",
+    "read_2": "the same 16 items and numbers; only item 10, '2:1 Black Grand National Exhaust system for Indian Scout' 4111-266, is a Grand National; the Softail 2-2 is not on this page.",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "bikes": [
+     "Scout (2015-2024)"
+    ],
+    "url": "https://www.sscycle.com/products/21-black-grand-national-exhaust-system-for-indian-scout",
+    "read_1": "S&S 'High Performance 2:1 Style exhaust system' with stainless header (instruction sheet 510-0924a for 4111-266), 'for all 2015-2023 Indian Scout models (1810-3126)', CARB EO K-010-38; no price, weight or power figure. This is the product of row SS-SCOUT-GN ('Grand National Full System Scout'), so SS-GN-CRUISE leaves the Scout (one row per product per bike).",
+    "read_2": "heading 'High Performance 2:1 Style exhaust system'; PDF 510-0924a for 4111-266; 'all 2015-2023 Indian Scout models (1810-3126)', CARB EO K-010-38; stainless header; no price, weight or horsepower.",
+    "read_2_by": "fresh agent given only the urls"
+   }
+  ],
+  "also_from_section_55": "S&S's 2024-2026 Indian lists (named_fitment row SS-GN-RE) show Grand National only for the Scout and FTR 1200; RevZilla's V-Rod exhaust list shows no Grand National (gn_slip_ons.absence).",
+  "quarter_mile_gain_s": {
+   "kept": {
+    "Fat Bob 114 (2018-2026)": 0.1848,
+    "Street Bob 114 (2021-2026)": 0.1803,
+    "Low Rider S 117 (2022-2026)": 0.1655
+   },
+   "dropped": {
+    "Scout (2015-2024)": 0.2659,
+    "Low Rider ST (2022-2026)": 0.163,
+    "Road Glide (2023-2026)": 0.2958,
+    "VRSCA V-Rod (2002-2006)": 0.2436,
+    "Chief Dark Horse (2022-2026)": 0.1812,
+    "Pursuit Dark Horse (2024-2025)": 0.1612,
+    "Nightster (2022-2026)": 0.1699,
+    "Chieftain Dark Horse (2023-2026)": 0.2015,
+    "Scout Bobber (2025-2026)": 0.1776,
+    "Sport Chief (2023-2026)": 0.1338,
+    "Breakout 117 (2023-2026)": 0.1687,
+    "Iron 883 (2016-2022)": 0.5127,
+    "Forty-Eight (2016-2022)": 0.4053,
+    "Challenger (2020-2026)": 0.137,
+    "101 Scout (2025-2026)": 0.1493,
+    "Chief Bobber Dark Horse (2022-2026)": 0.2309
+   }
+  },
+  "leads": [
+   "S&S full systems not in the catalog: SuperStreet 2-1 550-0952A (2014-2022 Sportster, USD 1,540.95), SuperStreet 2-1 550-0846B (M8 Softail), Sidewinder 550-0758 / 550-1123 and Swindler (M8 Touring), Qualifier 2-1 (Indian Challenger / Pursuit / Chieftain).",
+   "PartsGiant's Grand National 2-into-2 list also names the Indian FTR 1200 (2019-2020, 2022) and the Dyna 2006-2017; S&S's own lists show only a Grand National slip-on (550-0854) for the FTR, so the FTR is not added.",
+   "VH-HO-2IN1 (Vance & Hines Hi-Output 2-into-1) and VH-PD-2IN1 still fit by rule; Vance & Hines's fitment not yet read.",
+   "No weight printed for the 2-2 (one dealer gives a 28.8 lb shipping weight for 550-0760); the row's 6.5 kg stays."
   ]
  }
 }

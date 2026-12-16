@@ -1718,7 +1718,7 @@ horsepower figure with no source; three slip-ons carry the big slip-on class
 
 | Row | Type | Value | Bikes | Power ratio on its bikes |
 |---|---|---|---|---|
-| S&S Grand National cruiser system | full | +4.0 hp | 19 | 1.033 (Challenger) to 1.075 (Iron 883) |
+| S&S Grand National cruiser system | full | +4.0 hp | 19 (3 since section 56) | 1.033 (Challenger) to 1.075 (Iron 883); 1.039 to 1.043 since section 56 |
 | Vance & Hines Hi-Output 2-into-1 | full | +3.5 hp | 19 | 1.029 to 1.066 |
 | S&S Grand National, Scout | full | +6.5 hp | 1 | 1.065 |
 | Vance & Hines Hi-Output, Scout | full | +3.5 hp | 1 | 1.035 |
@@ -4232,3 +4232,63 @@ Leads:
   Chieftain Broadhead (550-1075 / 550-1076) and Fishtail (550-1077).
 - Only relative weight savings are printed (40 % for the 2025 Scout, 19 %
   for the Pan America), so the row's mass stays as it was.
+
+## 56. S&S's Grand National full system on Harley-Davidson and Indian cruisers
+
+`seed.py`'s "Grand National Cruiser Full System" (`SS-GN-CRUISE`, +4 hp and
++3 Nm, both unsourced, 6.5 kg) fitted every Harley-Davidson and Indian
+V-twin cruiser and tourer from 800 cc: 19 bikes after section 19. S&S makes
+two Grand National full systems: the 2-2 for the M8 Softail and the 2-1 for
+the Indian Scout. The audit read S&S's product pages and exhaust lists and
+three dealers' pages for the 2-2. A fresh reader given only the maker, the
+product line and the bikes searched on its own; a second fresh reader
+re-read every page from its address. The evidence file gives the reads
+("named_fitment", "gn_full_systems").
+
+| Bikes | What was read | Outcome |
+|---|---|---|
+| Fat Bob 114 (2018-2026) | S&S's 2-2 550-0816A, "2018-'19 HD Street Bob, Low Rider, Slim, Fat Bob, & Deluxe models"; its Fat Bob version 550-0781A (2018-19); PartsGiant FXFBS 2018-2023 | kept |
+| Low Rider S 117 (2022-2026), Street Bob 114 (2021-2026) | S&S's page and CARB EO K-010-7 cover 2018-19 Softails only; PartsGiant lists FXLRS 2020-2024, American Classic Motors "2018-2026 Softail, Street Bob, Low Rider, Slim, Fat Bob & Deluxe" | kept, marked unverified (`fit_checks.py`) |
+| Scout (2015-2024) | S&S's 2-1 4111-266, "all 2015-2023 Indian Scout models", is already row `SS-SCOUT-GN` | dropped: one row per product per bike |
+| Iron 883, Forty-Eight | S&S sells the Sportster its SuperStreet 2-1 (550-0952A), no Grand National | dropped |
+| Road Glide (2023-2026) | S&S's Touring systems are the Sidewinder, Swindler and El Dorado | dropped |
+| Chief Dark Horse, Chief Bobber DH, Sport Chief, Challenger, Chieftain DH, Pursuit DH | S&S's Indian lists: Qualifier 2-1 systems; Grand National only for the Scout and FTR 1200 (section 55) | dropped |
+| Nightster, Low Rider ST, Breakout 117, VRSCA V-Rod, Scout Bobber and 101 Scout (2025-2026) | no Grand National system on any S&S or dealer page either reader found (S&S's 2025-2026 Scouts get Grand National slip-ons only) | dropped |
+
+The 2-2's later years come from dealers: S&S's own page and its CARB order
+name the 2018-19 Softails, which leaves the 2020-on Low Rider S and the
+2021-on Street Bob 114 named only by dealers. They stay, marked unverified
+with the reason (`fit_checks.py`, a mark section 40 introduced for the same
+case). PartsGiant's 2-into-2 list also names the Dyna (not in the catalog)
+and the FTR 1200, for which S&S's own lists show only the Grand National
+slip-on; the FTR is not added.
+
+Values do not change. The three kept Softails gain 0.166-0.185 s as before;
+the 16 dropped fits were worth 0.134-0.513 s (the Iron 883 and Forty-Eight
+the most). Each dropped bike keeps other exhausts: Vance & Hines's
+Hi-Output 2-into-1 and PowerDual, SuperTrapp's universal slip-on, and, for
+most, S&S's Grand National slip-on (section 55), the Scout its Grand
+National 2-1 row and the Chiefs S&S's Qualifier.
+
+Code:
+- `named_fitment.py`: `SS-GN-CRUISE` names the three Softails and drops the
+  800 cc floor;
+- `fit_checks.py`: the Low Rider S 117 and Street Bob 114 marked unverified;
+- `scripts/patch_2026_12_16_unverified_parts.py` now runs the fit-check
+  pass after named fitment (the seed already does);
+- tests: `test_named_fitment.py` (the 16 dropped bikes; the Grand National
+  system now fits Harley-Davidsons only), `test_fit_checks.py` (through the
+  evidence), and section 24's row in `cruiser_v_twin_exhausts` (3 bikes,
+  ratios 1.039-1.043).
+
+DB: part 68 changes. Fits go from 37,779 to 37,763: 16 lost, none gained.
+Parts stay at 522. No stock time moves: the baselines are bit-identical and
+accuracy matches its baseline.
+
+Leads:
+- S&S full systems not in the catalog: SuperStreet 2-1 for the 2014-2022
+  Sportster (550-0952A, USD 1,540.95) and the M8 Softail (550-0846B),
+  Sidewinder and Swindler for M8 Touring, Qualifier 2-1 for the Indian
+  Challenger, Pursuit and Chieftain.
+- Vance & Hines's Hi-Output 2-into-1 (`VH-HO-2IN1`) and PowerDual
+  (`VH-PD-2IN1`) still fit by rule; their fitment is the next read.

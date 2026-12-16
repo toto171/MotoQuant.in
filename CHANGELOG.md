@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — S&S's Grand National full system fits the M8 Softails S&S lists (2026-12-16)
+- S&S's "Grand National Cruiser Full System" fitted every Harley-Davidson and
+  Indian cruiser and tourer from 800 cc (19 bikes). S&S's Grand National
+  systems are the 2-2 for the M8 Softail and the 2-1 for the Indian Scout,
+  which has its own row. The row now fits the Fat Bob 114, Street Bob 114 and
+  Low Rider S 117; the last two are named only by dealers (S&S's page covers
+  2018-19) and are marked unverified. Fits 37,779 → 37,763 (report
+  section 56).
 ### Fixed — the Pulsar NS200 row is Otomotif's June 2013 test (2026-12-16)
 - The 2012 Pulsar NS200's only test (17.3 s) was cited from Otomotif's
   March 2016 comparison with the Apache RTR 200 4V. That page reprints the

@@ -34,6 +34,10 @@ the bike is listed as checked or unverified.
   "CRF1100L AFRICA TWIN (2020 - 2023) - ADVENTURE" and "(2024 - 2026) -
   ADVENTURE", which name both catalog models.
 
+* **S&S Grand National 2-2** (``SS-GN-CRUISE``, section 56). S&S names
+  the 2018-19 Fat Bob; the Low Rider S and Street Bob 114, which came
+  later, are named only by dealers, so they are unverified.
+
 Section 42 adds the 600 cc maker-line exhaust rows (``maker_lines.py``
 builds their entries): a bike is checked where a maker or dealer page names
 it, and unverified where the listing a read reported could not be found
@@ -87,6 +91,22 @@ FIT_CHECKS: dict[str, dict] = {
             "section 40)"
         ),
         "unverified_why": "",
+    },
+    "SS-GN-CRUISE": {
+        "checked": ("Fat Bob 114 (2018-2026)",),
+        "unverified": ("Low Rider S 117 (2022-2026)", "Street Bob 114 (2021-2026)"),
+        "basis": (
+            "S&S lists its Grand National 2-2 (550-0815A / 550-0816A) for the "
+            "2018-19 Street Bob, Low Rider, Slim, Fat Bob and Deluxe and its "
+            "Fat Bob version 550-0781A for the 2018-19 Fat Bob (mod audit "
+            "section 56)"
+        ),
+        "unverified_why": (
+            "S&S's own page and its CARB EO K-010-7 cover 2018-19 Softails; "
+            "the 2020-on Low Rider S and 2021-on Street Bob 114 are named only "
+            "by dealers' lists (PartsGiant FXLRS 2020-2024; 'Street Bob' "
+            "2018-2026 at American Classic Motors)"
+        ),
     },
 }
 
