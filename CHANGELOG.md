@@ -21,6 +21,17 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   class: 13 of 537 rows are sourced to start, the rest follow class by
   class. No simulated time moves. `reports/rated_power_2026_12.md`.
 
+### Changed — five removed exhausts restored, marked unverified (2026-12-16)
+- A row is now removed only where a source that would show the product
+  (the maker's catalogue, a dealer's list) was read and does not show it.
+  Red Rooster's "R15 V4" slip-on stays removed: its own catalogue and three
+  dealers' lists have no R15 exhaust. Red Baron's shorty slip-on and the
+  KustomHub, TFC, "Daytona Sports" and Trishul systems come back with their
+  old ids and values: no search found them, but the channels such sellers
+  use (their own sites, marketplaces, Instagram) could not be read. Each
+  carries `specifications["product_check"]` = unverified
+  (`seed_catalogs/unverified_parts.py`, report section 51).
+
 ### Fixed — big-bike ratings at the makers' static kW (2026-12-16)
 - 13 cruiser 1300+, big-road, touring and cruiser 700-1300 rows carried a PS
   or CV figure, or Kawasaki's ram-air figure, as hp. Each now carries the

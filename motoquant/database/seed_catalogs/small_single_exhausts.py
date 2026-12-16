@@ -28,9 +28,11 @@ Batch 48a covers the seven European 125s:
   GPR Exhausts Direct, listed for the Svartpilen 125 2024-2025. GPR prints
   the part's own weight (1.5 kg) but no stock weight, so no mass change.
 
-Section 49 removed Red Baron's "Shorty Slip-On Indian 150-250", a product no
-maker sells (``phantom_parts.py``). It was the only exhaust row of three
-bikes, which get the slip-on their maker lists for them:
+Section 49 removed Red Baron's "Shorty Slip-On Indian 150-250", a product
+neither search found (section 51 restored it, marked unverified, as the
+channels such a seller would use could not be read: ``unverified_parts.py``).
+It was the only exhaust row of three bikes, which get the slip-on their maker
+lists for them:
 
 * Yamaha YZF-R25 (2014-2018): LeoVince LV Pro slip-on 14124E, USD 522.45
   (549.95 less 5 %) on LeoVince's US shop, listed for the YZF-R25 2014-2018.
@@ -72,7 +74,8 @@ ADDED_REASONS: dict[int, str] = {
     ),
     49: (
         "the bike's only exhaust row was Red Baron's 'Shorty Slip-On Indian "
-        "150-250', a product no maker sells (section 49)"
+        "150-250', a product neither search found (section 49; restored as "
+        "unverified in section 51)"
     ),
 }
 

@@ -154,8 +154,8 @@ class TestNoFourStrokePartOnATwoStroke:
 
 class TestSmallExhaustClass:
     def test_small_band_slip_on_is_in_the_small_class(self, conn, bikes):
-        # (Red Baron's shorty slip-on, the example here before, was removed as
-        # a phantom in mod audit section 49)
+        # (Red Baron's shorty slip-on, the example here before, was removed in
+        # mod audit section 49 and restored as unverified in section 51)
         (row,) = [r for r in _rows(conn) if r["part_number"] == "FMF-PC4-SM"]
         assert "FMF-PC4-SM" in SMALL_EXHAUSTS
         hps = [b["peak_power_hp"] for b in bikes if is_compatible(row, b)[0]]

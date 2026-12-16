@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""patch_2026_12_16_unverified_parts.py -- five removed exhausts back, marked unverified.
+
+Part of the December 2026 mod audit (reports/mod_audit_2026_12.md, section
+51). Sections 49 and 50 removed six exhaust rows after two searches found no
+such product. For five of them (Red Baron's shorty slip-on and the KustomHub,
+TFC, "Daytona Sports" and Trishul systems) the channels such a seller would
+use (its own site, marketplaces, Instagram) could not be read, so absence was
+not shown. They come back with their old ids, fit and values, marked
+unverified (seed_catalogs/unverified_parts.py). Red Rooster's "R15 V4"
+slip-on stays removed: its own catalogue and three dealers' lists were read.
+Section 49's three slip-ons keep their rows; their "added" note now says the
+Red Baron row was not found rather than nonexistent. The stroke, class,
+named-fitment and unsourced-mark passes are applied again.
+The seed carries the same rows.
+
+Idempotent: a second run changes nothing. Chain position: last.
+
+Usage:
+    MOTOQUANT_DB=<db> python scripts/patch_2026_12_16_unverified_parts.py [--dry-run]
+"""
+
+from __future__ import annotations
+
+import os
+import sqlite3
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from motoquant.database.seed_catalogs.exhaust_class import (  # noqa: E402
+    apply_exhaust_class_gain,
+)
+from motoquant.database.seed_catalogs.named_fitment import (  # noqa: E402
+    apply_named_fitment,
+)
+from motoquant.database.seed_catalogs.phantom_parts import (  # noqa: E402
+    remove_phantom_parts,
+)
+from motoquant.database.seed_catalogs.small_single_exhausts import (  # noqa: E402
+    apply_small_single_exhausts,
+)
+from motoquant.database.seed_catalogs.stroke_fitment import (  # noqa: E402
+    apply_four_stroke_fitment,
+)
+from motoquant.database.seed_catalogs.unverified_parts import (  # noqa: E402
+    apply_unverified_parts,
+)
+from motoquant.database.seed_catalogs.value_sources import (  # noqa: E402
+    apply_unsourced_marks,
+)
+
+
+def apply(db_path: str, dry_run: bool = False) -> dict:
+    conn = sqlite3.connect(db_path)
+    try:
+        removed = remove_phantom_parts(conn, dry_run=dry_run)
+        restored = apply_unverified_parts(conn, dry_run=dry_run)
+        singles = apply_small_single_exhausts(conn, dry_run=dry_run)
+        stroke = apply_four_stroke_fitment(conn, dry_run=dry_run)
+        classes = apply_exhaust_class_gain(conn, dry_run=dry_run)
+        named = apply_named_fitment(conn, dry_run=dry_run)
+        marks = apply_unsourced_marks(conn, dry_run=dry_run)
+    finally:
+        conn.close()
+    return {
+        "removed": removed["removed"],
+        "restored": restored["restored"],
+        "marked": restored["marked"],
+        "singles_rewritten": singles["changed"],
+        "stroke_rows_changed": stroke["changed"],
+        "class_rows_changed": classes["small"]["changed"]
+        + classes["large_slip_on"]["changed"],
+        "named_rows_changed": named["changed"],
+        "marks_changed": marks["changed"],
+    }
+
+
+if __name__ == "__main__":
+    db = os.environ.get("MOTOQUANT_DB", "motoquant.db")
+    dry = "--dry-run" in sys.argv
+    print(f"Unverified parts patch on {db}{' (dry run)' if dry else ''}:")
+    print(f"  {apply(db, dry_run=dry)}")

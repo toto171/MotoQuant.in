@@ -6,7 +6,8 @@ Mod audit sections 48 and 49 (``reports/mod_audit_2026_12.md``). Section 46
 narrowed Daytona's "TPS Full System SE Asia 150", a product Daytona does not
 sell, and left 32 small four-strokes with no exhaust row
 (``maker_lines_daytona.NO_EXHAUST_BIKES``); section 49 removed Red Baron's
-shorty slip-on, a product no maker sells, the only exhaust of three more. Each
+shorty slip-on, which neither search found, the only exhaust of three more
+(section 51 restored it, marked unverified). Each
 gets the exhaust its maker or a dealer lists for it by name, one row per real
 product (``seed_catalogs/small_single_exhausts.py``).
 """
@@ -38,6 +39,7 @@ from motoquant.database.seed_catalogs.small_single_exhausts import (
     apply_small_single_exhausts,
     price_inr,
 )
+from motoquant.database.seed_catalogs.unverified_parts import UNVERIFIED_PARTS
 from motoquant.parts import is_compatible
 from motoquant.parts.power_bands import SMALL_MAX_HP
 from tests.test_catalog_integration import KNOWN_EXHAUST_GAPS, KNOWN_LOW_PART_COUNT
@@ -145,7 +147,10 @@ class TestRows:
     def test_rows_are_for_bikes_a_phantom_row_left_without_an_exhaust(self):
         assert COVERED_BIKES <= set(NO_EXHAUST_BIKES)
         assert FITTED_BIKES == COVERED_BIKES | _RED_BARON_ONLY
-        assert "RB-SHORTY-IN" in REMOVED_PARTS
+        # section 51 restored Red Baron's row, marked unverified; the three
+        # slip-ons stay, as real products for those bikes
+        assert "RB-SHORTY-IN" in UNVERIFIED_PARTS
+        assert "RB-SHORTY-IN" not in REMOVED_PARTS
         for pn, e in SMALL_SINGLE_EXHAUSTS.items():
             if e["section"] == 49:
                 assert {(e["manufacturer"], m) for m in e["models"]} <= _RED_BARON_ONLY

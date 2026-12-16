@@ -79,9 +79,10 @@ NESTED_CONSTRAINT_KEYS = {
 # row left without one (section 48).
 # 513 -> 515 the same day: Red Baron's phantom slip-on removed, three real
 # slip-ons added for the bikes it left without one (section 49).
-# 515 -> 510 the same day: five Indian small-bike exhausts no maker sells
-# removed (section 50).
-MIN_CATALOG_PARTS = 510
+# 515 -> 510 the same day: five Indian small-bike exhausts removed (section
+# 50). 510 -> 515: section 51 restored Red Baron's slip-on and four of the
+# five, marked unverified (their sellers' channels could not be read).
+MIN_CATALOG_PARTS = 515
 
 
 @pytest.fixture(scope="module")
