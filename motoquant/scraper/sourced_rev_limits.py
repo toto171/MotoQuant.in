@@ -454,14 +454,14 @@ SOURCED_REV_LIMITS: list[dict] = [
         "note": "Same run: 14.18 dk at the wheel at 8,600 rpm.",
     },
     {
-        "bikes": [("Honda", "Supra GTR 150 (Indonesia)", 2018)],
+        "bikes": [("Honda", "Supra GTR 150 (Indonesia)", 2016)],
         "rpm": 10300,
         "kind": "rev_limiter",
         "source": "Otomotif, 30 June 2016, dyno comparison of the Sonic 150R, CB150R, CBR150R and Supra GTR 150 (Dynojet 250i, Sportisi Motorsport, RON 92)",
         "url": "https://otomotifnet.gridoto.com/read/231127235/komparasi-dyno-sonic-150r-cb150r-cbr150r-dan-supra-gtr-150-beda-karakter",
         "quote": "Limiter sama dengan Sonic di 10.300 rpm.",
         "evidence": "magazine",
-        "note": "Read on the 2016 launch bike (FS150FG), the machine the catalog's 2018 entry is built from (gearing from the same year's parts catalogue). Same run: 14.41 dk at 8,600 rpm, the wheel power already held as the Otomotif test row's condition.",
+        "note": "Read on the 2016 launch bike (FS150FG), the catalog's 2016-2018 entry. The 2019-2024 entry is rated 3.4 % higher (12.0 kW against 11.6), outside the same_platform rule's 2 %, so it keeps the derived redline. Same run: 14.41 dk at 8,600 rpm, the wheel power already held as the Otomotif test row's condition.",
     },
     {
         "bikes": [("Honda", "CBR150R (Indonesia)", 2021)],

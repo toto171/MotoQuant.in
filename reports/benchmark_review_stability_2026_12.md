@@ -91,18 +91,22 @@ rewrite and one that moves a share materially does.
 ## Effect
 
 Nothing in the catalog or the physics changes; baselines are bit-identical.
-14 rows are held (19 before) and 9 weighted: the Africa Twin Adventure
-Sports timeslip at 0.51 (it was scored in full), the RGV250 Gamma 0.46, the
-Tiger 900 GT Pro 0.46, the RS250 0.29, the Pulsar F250 0.21 and the same
-timeslip on the base Africa Twin 0.15 (these five were held), the FZ25
-0.87, the CB300F 0.89 and the Pulsar N250 0.97 (scored in full before).
-This does not re-hold the Africa Twin row: it keeps half its weight, and
-five held rows come part of the way back.
+On main after the Supra GTR 150 split (PR 329, whose GridOto test joins the
+reference: 176 rows), 14 rows are held (19 before) and 9 weighted: the
+Africa Twin Adventure Sports timeslip at 0.52 (it was scored in full), the
+RGV250 Gamma 0.47, the Tiger 900 GT Pro 0.48, the RS250 0.27, the Pulsar
+F250 0.18 and the same timeslip on the base Africa Twin 0.15 (these five
+were held), the FZ25 0.85, the CB300F 0.86 and the Pulsar N250 0.96 (scored
+in full before). This does not re-hold the Africa Twin row: it keeps half
+its weight, and five held rows come part of the way back. (The one added
+measured test moved the Adventure Sports timeslip from 3.50 to 3.48 and the
+RGV250 and Tiger from 3.54 and 3.53 to 3.52 and 3.51: under the hard cut,
+every new test was another chance to flip them.)
 
-Headline 0.2213 s over 284 runs to 0.2210 s over 289 (bias -0.0415 to
--0.0411 s); adventure 0.2767 s over 16 to 0.2715 s over 18, two-stroke
-0.2861 s over 7 to 0.2885 s over 9, entry 200-300 cc 16 to 17 runs with the
-error unchanged. The metric version goes to 5, since a source's weight can
+Headline 0.2212 s over 285 runs to 0.2210 s over 290 (bias -0.0423 to
+-0.0418 s); adventure 0.2767 s over 16 to 0.2717 s over 18, two-stroke
+0.2861 s over 7 to 0.2886 s over 9, entry 200-300 cc 0.1724 s over 16 to
+0.1715 s over 17. The metric version goes to 5, since a source's weight can
 now be scaled by the review. Report
 `reports/acc_final_2026_12_16_review_weights.json`.
 

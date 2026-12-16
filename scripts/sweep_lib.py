@@ -191,9 +191,6 @@ SAME_PLATFORM_FALLBACKS: dict[tuple, frozenset] = {
     # catalog's Raider R150 Fi entry (the same 147.3 cc injected engine,
     # 13.6 kW, and frame under its export name) starts in 2017.
     ("suzuki", "raider r150 fi"): frozenset({("raider r150 fi", 2016)}),
-    # Otomotif timed the Supra GTR 150 in June 2016; the catalog entry
-    # starts in 2018 with the same 149.16 cc engine and frame.
-    ("honda", "supra gtr 150 (indonesia)"): frozenset({("supra gtr 150", 2016)}),
 }
 
 

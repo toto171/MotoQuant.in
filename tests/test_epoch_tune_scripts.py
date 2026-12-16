@@ -153,7 +153,14 @@ def test_tune_cluster_knobs_matches_like_sweep_lib(rules, bench_map):
     for i, (te, tt, src) in want.items():
         m = got[i]
         assert (m["target_et"], m["target_trap"], m["source"]) == (te, tt, src)
-        assert m["weight"] == wfn(src)
+        # scaled under the headline rules by the benchmark review's share
+        spec = ALL_KNOWN_BIKES[i]
+        share = 1.0
+        if rules == pws.HEADLINE_RULES:
+            share = review_weights().get(
+                binding_key(spec.manufacturer, spec.model_name, spec.year_from), 1.0
+            )
+        assert m["weight"] == wfn(src) * share
 
 
 def test_tune_cluster_knobs_rejects_unknown_rules(monkeypatch):

@@ -5,21 +5,21 @@
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 289,
- "n_benchmarks": 315,
+ "n_matched": 290,
+ "n_benchmarks": 316,
  "n_stated_conditions": 186,
  "overall": {
-  "n": 289,
+  "n": 290,
   "w_mean_abs": 0.221,
-  "w_bias": -0.0411,
-  "raw_mean_abs": 0.2537
+  "w_bias": -0.0418,
+  "raw_mean_abs": 0.2536
  },
  "distribution": {
   "within_0_05": 43,
   "within_0_10": 93,
   "within_0_20": 159,
-  "within_0_50": 255,
-  "within_1_00": 280
+  "within_0_50": 256,
+  "within_1_00": 281
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -52,15 +52,15 @@
   },
   "adventure": {
    "n": 18,
-   "w_mean_abs": 0.2715,
-   "w_bias": -0.2059,
+   "w_mean_abs": 0.2717,
+   "w_bias": -0.2061,
    "raw_mean_abs": 0.3133,
    "label": "Adventure (700cc+)"
   },
   "entry-200-300": {
    "n": 17,
-   "w_mean_abs": 0.1724,
-   "w_bias": -0.0316,
+   "w_mean_abs": 0.1715,
+   "w_bias": -0.0327,
    "raw_mean_abs": 0.3961,
    "label": "Entry (200-300cc)"
   },
@@ -99,19 +99,19 @@
    "raw_mean_abs": 0.1596,
    "label": "Big-bore road (1100cc+)"
   },
+  "commuter-sub150": {
+   "n": 9,
+   "w_mean_abs": 0.2862,
+   "w_bias": -0.2604,
+   "raw_mean_abs": 0.2933,
+   "label": "Commuter (under 150cc)"
+  },
   "two-stroke": {
    "n": 9,
-   "w_mean_abs": 0.2885,
+   "w_mean_abs": 0.2886,
    "w_bias": 0.1589,
    "raw_mean_abs": 0.3803,
    "label": "Two-stroke"
-  },
-  "commuter-sub150": {
-   "n": 8,
-   "w_mean_abs": 0.2962,
-   "w_bias": -0.2669,
-   "raw_mean_abs": 0.3034,
-   "label": "Commuter (under 150cc)"
   },
   "touring": {
    "n": 5,
@@ -1641,6 +1641,27 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "Supra GTR 150 (Indonesia)",
+   "year": 2016,
+   "disp_cc": 149.16,
+   "real_et": 18.2,
+   "sim_et": 18.1393,
+   "delta": -0.0607,
+   "abs_delta": 0.0607,
+   "real_trap": 111.5,
+   "sim_trap": 114.6,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2016)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 18.331,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "KTM",
    "model": "Duke 250",
    "year": 2017,
@@ -2237,27 +2258,6 @@
    ]
   },
   {
-   "make": "Honda",
-   "model": "Supra GTR 150 (Indonesia)",
-   "year": 2018,
-   "disp_cc": 149.16,
-   "real_et": 18.2,
-   "sim_et": 18.1198,
-   "delta": -0.0802,
-   "abs_delta": 0.0802,
-   "real_trap": 111.5,
-   "sim_trap": 114.7,
-   "cluster": "commuter-sub150",
-   "cluster_label": "Commuter (under 150cc)",
-   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2016)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 18.2233,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Aprilia",
    "model": "Tuono 1000 R",
    "year": 2006,
@@ -2473,7 +2473,7 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
-   "weight": 0.046000000000000006,
+   "weight": 0.048,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -3922,7 +3922,7 @@
    "cluster": "two-stroke",
    "cluster_label": "Two-stroke",
    "source": "MotorBikeCatalog 1998 (estimated)",
-   "weight": 0.028999999999999998,
+   "weight": 0.027000000000000003,
    "quality": "estimate",
    "conditions": null,
    "sim_et_generic": null,
@@ -5032,6 +5032,27 @@
      "conditions": "sport-rider-hpcc"
     }
    ]
+  },
+  {
+   "make": "Honda",
+   "model": "Supra GTR 150 (Indonesia)",
+   "year": 2019,
+   "disp_cc": 149.16,
+   "real_et": 18.3,
+   "sim_et": 18.0673,
+   "delta": -0.2327,
+   "abs_delta": 0.2327,
+   "real_trap": 107.5,
+   "sim_trap": 114.9,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 2/2020)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
   },
   {
    "make": "Royal Enfield",
@@ -7019,7 +7040,7 @@
    "cluster": "two-stroke",
    "cluster_label": "Two-stroke",
    "source": "DERIVED (0-60mph 3.7s FastestLaps; 62hp 2T V-twin, NSR250/RS250 cluster)",
-   "weight": 0.046000000000000006,
+   "weight": 0.047,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7406,7 +7427,7 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
-   "weight": 0.153,
+   "weight": 0.156,
    "quality": "forum_or_timeslip",
    "conditions": null,
    "sim_et_generic": null,
@@ -7511,7 +7532,7 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.097,
+   "weight": 0.096,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7532,7 +7553,7 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (293cc CB300R platform, ~15.2s)",
-   "weight": 0.08900000000000001,
+   "weight": 0.08600000000000001,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7574,7 +7595,7 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.08700000000000001,
+   "weight": 0.085,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7637,7 +7658,7 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (faired N250 sibling, ~0.9s quicker than N250; CarBlogIndia)",
-   "weight": 0.021,
+   "weight": 0.018,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,

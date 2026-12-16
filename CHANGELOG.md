@@ -22,10 +22,24 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   about 0.35. 14 rows held (19 before), 9 weighted (`weighted` in
   `scripts/benchmark_holds.json`, applied by `phys_weighted_sweep`); the
   gate fails when a share differs from the file by more than 0.1. Metric
-  version 5. Headline 0.2213 s over 284 runs to 0.2210 s over 289; on fixed
+  version 5. Headline 0.2212 s over 285 runs to 0.2210 s over 290; on fixed
   simulations the swing the review puts into the headline across the two
   passes falls from 0.0010 to 0.0002
   (reports/benchmark_review_stability_2026_12.md).
+### Changed — the Supra GTR 150 split by Astra Honda's two ratings; a second test (2026-12-16)
+- The Supra GTR 150 (Indonesia) entry, 2018-2024 at 15.8 hp and 13.8 Nm
+  (neither Astra Honda's), is now two: 2016-2018 at the launch rating,
+  11.6 kW (15.6 hp) and 13.5 Nm, and 2019-2024 at the refresh's 12.0 kW
+  (16.1 hp) and 14.2 Nm, each with the `rated_power` field and two reads.
+  `scripts/patch_2026_12_16_supra_gtr_split.py` renames the old row in place
+  and imports the 2016 bike (540 to 541 bikes).
+- Otomotif's June 2016 test scores the 2016 entry in range, and the
+  same-platform fallback is gone. GridOto's 29 February 2020 Racelogic test
+  of the refreshed bike (402 m in 18.3 s at 107.5 km/h) scores the 2019
+  entry: the sim is 0.23 s quick on it.
+- Every page was read twice, the second read blind. Headline 0.2213 over
+  284 runs to 0.2212 over 285; commuter class 0.296 to 0.286 s
+  (reports/supra_gtr_split_2026_12_16.md).
 ### Changed — Royal Enfield 350 slip-ons fit what their makers list (2026-12-16)
 - Zard's "Conical" slip-on is its 2006-2009 Bullet 350 / 500 part, so it
   now fits the Bullet 500 (2008-2020) instead of every Royal Enfield 350.

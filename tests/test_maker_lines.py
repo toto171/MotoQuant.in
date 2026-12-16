@@ -176,6 +176,12 @@ RELABELLED = frozenset(
     {"V4SV (2022-2026)", "VMAX 1200 (1985-2007)", "RC30 (VFR750R) (1988-1992)"}
 )
 
+#: Rows split off a settled bike after the audit. The old window reaches them,
+#: and the module records the machine under its original row: the Supra GTR
+#: 150's 2016-2018 entry (16 Dec 2026, reports/supra_gtr_split_2026_12_16.md)
+#: is the bike of the 2019-2024 row, which section 46 removes.
+SPLIT_AFTER = frozenset({"Supra GTR 150 (Indonesia) (2016-2018)"})
+
 
 def _fitted(bikes, part: dict) -> list[str]:
     return sorted({b["model_name"] for b in bikes if is_compatible(part, b)[0]})
@@ -398,9 +404,10 @@ class TestShipped:
         e = MAKER_LINES[pn]
         assert fits[pn] == kept(pn)
         # the old window held exactly the bikes the module settles, less the
-        # ones that sat in it only through a wrong layout (RELABELLED)
+        # ones that sat in it only through a wrong layout (RELABELLED); rows
+        # split off a settled bike since (SPLIT_AFTER) are left out
         settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
-        assert set(old_fits[pn]) == settled - RELABELLED, pn
+        assert set(old_fits[pn]) - SPLIT_AFTER == settled - RELABELLED, pn
         rules = _j(rows[pn]["fitment_rules"])
         assert rules["match"]["models"] == kept(pn)
         assert rules["description"] == description(pn)
