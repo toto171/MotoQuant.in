@@ -171,7 +171,14 @@ TRIUMPH_TRIDENT_800_2026 = spec_from_dict(
         "stroke_mm": 55.7,
         "compression_ratio": 12.3,
         "cylinders": 3,
-        "peak_power_hp": 113.0,
+        "rated_power": {
+            "kw": 85.0,
+            "reads": [
+                "motorradonline Trident 800 2026 launch: '115 PS (85 kW) bei 10.750/min'",
+                "Cycle News 2026 Trident 800 first look: 'claimed to produce 113 hp at 10,750 rpm' (= 84.3 kW, within 0.9 %)",
+            ],
+        },
+        "peak_power_hp": 114.0,
         "peak_power_rpm": 10750,
         "peak_torque_nm": 84.0,
         "peak_torque_rpm": 8500,

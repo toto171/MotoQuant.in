@@ -959,28 +959,28 @@
       "trap_ms": 29.622578
     },
     "CB1000 Hornet (2025-2026)|2025": {
-      "eighth_s": 6.933341,
-      "et_s": 10.659491,
+      "eighth_s": 6.940655,
+      "et_s": 10.676661,
       "finished": true,
-      "sixty_ft_s": 1.773075,
-      "trap_kmh": 211.661,
-      "trap_ms": 58.794721
+      "sixty_ft_s": 1.773076,
+      "trap_kmh": 211.0176,
+      "trap_ms": 58.615997
     },
     "CB1000 Hornet SP (2025-2026)|2025": {
-      "eighth_s": 6.926822,
-      "et_s": 10.638892,
+      "eighth_s": 6.912973,
+      "et_s": 10.60472,
       "finished": true,
       "sixty_ft_s": 1.77292,
-      "trap_kmh": 212.797,
-      "trap_ms": 59.110274
+      "trap_kmh": 214.1095,
+      "trap_ms": 59.47485
     },
     "CB1000R (2021-2024)|2021": {
-      "eighth_s": 6.974286,
-      "et_s": 10.751268,
+      "eighth_s": 6.980775,
+      "et_s": 10.767623,
       "finished": true,
       "sixty_ft_s": 1.772577,
-      "trap_kmh": 208.3094,
-      "trap_ms": 57.863723
+      "trap_kmh": 207.7656,
+      "trap_ms": 57.712672
     },
     "CB1100 (2013-2020)|2013": {
       "eighth_s": 7.938643,
@@ -1055,28 +1055,28 @@
       "trap_ms": 41.043938
     },
     "CB650F (2014-2016)|2014": {
-      "eighth_s": 7.732555,
-      "et_s": 12.037438,
+      "eighth_s": 7.732956,
+      "et_s": 12.038289,
       "finished": true,
-      "sixty_ft_s": 1.8654,
-      "trap_kmh": 184.0236,
-      "trap_ms": 51.117655
+      "sixty_ft_s": 1.865402,
+      "trap_kmh": 184.0027,
+      "trap_ms": 51.111865
     },
     "CB650F (2017-2018)|2017": {
-      "eighth_s": 7.665594,
-      "et_s": 11.927354,
+      "eighth_s": 7.665734,
+      "et_s": 11.927639,
       "finished": true,
-      "sixty_ft_s": 1.85027,
-      "trap_kmh": 185.977,
-      "trap_ms": 51.66029
+      "sixty_ft_s": 1.850271,
+      "trap_kmh": 185.9702,
+      "trap_ms": 51.658395
     },
     "CB650R (2021-2025)|2021": {
-      "eighth_s": 7.615139,
-      "et_s": 11.903392,
+      "eighth_s": 7.616249,
+      "et_s": 11.905834,
       "finished": true,
-      "sixty_ft_s": 1.847543,
-      "trap_kmh": 182.3567,
-      "trap_ms": 50.654637
+      "sixty_ft_s": 1.847546,
+      "trap_kmh": 182.2952,
+      "trap_ms": 50.637551
     },
     "CB750 Hornet (2023-2026)|2023": {
       "eighth_s": 7.479052,
@@ -1087,20 +1087,20 @@
       "trap_ms": 52.398625
     },
     "CBR 1000RR Fireblade (2004-2007)|2004": {
-      "eighth_s": 6.841119,
-      "et_s": 10.373961,
+      "eighth_s": 6.849622,
+      "et_s": 10.395225,
       "finished": true,
       "sixty_ft_s": 1.78589,
-      "trap_kmh": 225.4073,
-      "trap_ms": 62.61314
+      "trap_kmh": 224.4383,
+      "trap_ms": 62.34396
     },
     "CBR 1000RR Fireblade SP (2017-2019)|2017": {
-      "eighth_s": 6.761102,
-      "et_s": 10.129874,
+      "eighth_s": 6.765536,
+      "et_s": 10.142728,
       "finished": true,
       "sixty_ft_s": 1.791445,
-      "trap_kmh": 236.1433,
-      "trap_ms": 65.595353
+      "trap_kmh": 235.4648,
+      "trap_ms": 65.406892
     },
     "CBR 250R (2011-2019)|2011": {
       "eighth_s": 10.137998,
@@ -1127,12 +1127,12 @@
       "trap_ms": 58.023397
     },
     "CBR1000RR (2008-2012)|2008": {
-      "eighth_s": 6.654285,
-      "et_s": 9.96003,
+      "eighth_s": 6.778595,
+      "et_s": 10.24478,
       "finished": true,
-      "sixty_ft_s": 1.784416,
-      "trap_kmh": 240.2727,
-      "trap_ms": 66.742418
+      "sixty_ft_s": 1.784563,
+      "trap_kmh": 229.2257,
+      "trap_ms": 63.673805
     },
     "CBR1000RR-R Fireblade SP (2020-2023)|2020": {
       "eighth_s": 6.628931,
@@ -1207,36 +1207,36 @@
       "trap_ms": 42.852927
     },
     "CBR600RR (2024-2026)|2024": {
-      "eighth_s": 7.17768,
-      "et_s": 10.999056,
+      "eighth_s": 7.175982,
+      "et_s": 10.994758,
       "finished": true,
       "sixty_ft_s": 1.8183,
-      "trap_kmh": 207.7667,
-      "trap_ms": 57.71296
+      "trap_kmh": 207.93,
+      "trap_ms": 57.758335
     },
     "CBR650R (2019-2024)|2019": {
-      "eighth_s": 7.568256,
-      "et_s": 11.755719,
+      "eighth_s": 7.580342,
+      "et_s": 11.782154,
       "finished": true,
-      "sixty_ft_s": 1.845756,
-      "trap_kmh": 188.6454,
-      "trap_ms": 52.4015
+      "sixty_ft_s": 1.845784,
+      "trap_kmh": 187.9388,
+      "trap_ms": 52.205231
     },
     "CBR650R E-Clutch (2024-2026)|2024": {
-      "eighth_s": 7.577913,
-      "et_s": 11.731592,
+      "eighth_s": 7.590464,
+      "et_s": 11.760039,
       "finished": true,
-      "sixty_ft_s": 1.873191,
-      "trap_kmh": 190.888,
-      "trap_ms": 53.024449
+      "sixty_ft_s": 1.873267,
+      "trap_kmh": 190.0899,
+      "trap_ms": 52.802756
     },
     "CBR900RR (1998-1999)|1998": {
-      "eighth_s": 7.008002,
-      "et_s": 10.721837,
+      "eighth_s": 7.032215,
+      "et_s": 10.778326,
       "finished": true,
-      "sixty_ft_s": 1.796186,
-      "trap_kmh": 213.0986,
-      "trap_ms": 59.194065
+      "sixty_ft_s": 1.796222,
+      "trap_kmh": 211.2142,
+      "trap_ms": 58.670605
     },
     "CBR900RR Fireblade (1992-1995)|1992": {
       "eighth_s": 7.122355,
@@ -1247,12 +1247,12 @@
       "trap_ms": 57.424465
     },
     "CBR929RR Fireblade (2000-2001)|2000": {
-      "eighth_s": 6.899036,
-      "et_s": 10.497365,
+      "eighth_s": 6.907245,
+      "et_s": 10.517099,
       "finished": true,
       "sixty_ft_s": 1.790331,
-      "trap_kmh": 220.9343,
-      "trap_ms": 61.370639
+      "trap_kmh": 220.1573,
+      "trap_ms": 61.154794
     },
     "CBR954RR Fireblade (2002-2003)|2002": {
       "eighth_s": 6.882185,
@@ -1407,20 +1407,20 @@
       "trap_ms": 40.156758
     },
     "Daytona 660 (2024-2025)|2024": {
-      "eighth_s": 7.411886,
-      "et_s": 11.58487,
+      "eighth_s": 7.409441,
+      "et_s": 11.579725,
       "finished": true,
       "sixty_ft_s": 1.77549,
-      "trap_kmh": 188.8803,
-      "trap_ms": 52.466763
+      "trap_kmh": 189.0164,
+      "trap_ms": 52.504559
     },
     "Daytona 675 (2013-2017)|2013": {
-      "eighth_s": 7.131004,
-      "et_s": 10.959603,
+      "eighth_s": 7.119904,
+      "et_s": 10.931338,
       "finished": true,
-      "sixty_ft_s": 1.815193,
-      "trap_kmh": 207.2621,
-      "trap_ms": 57.572807
+      "sixty_ft_s": 1.815192,
+      "trap_kmh": 208.3458,
+      "trap_ms": 57.87382
     },
     "Daytona 955i (2002-2005)|2002": {
       "eighth_s": 6.969015,
@@ -3095,12 +3095,12 @@
       "trap_ms": 43.147692
     },
     "RC213V-S (2015-2016)|2015": {
-      "eighth_s": 6.764552,
-      "et_s": 10.252816,
+      "eighth_s": 6.764417,
+      "et_s": 10.252441,
       "finished": true,
       "sixty_ft_s": 1.758768,
-      "trap_kmh": 227.4092,
-      "trap_ms": 63.169222
+      "trap_kmh": 227.4322,
+      "trap_ms": 63.175622
     },
     "RC30 (VFR750R) (1988-1992)|1988": {
       "eighth_s": 7.173173,
@@ -3559,20 +3559,20 @@
       "trap_ms": 35.804005
     },
     "Speed Triple 1050 (2005-2010)|2005": {
-      "eighth_s": 7.156769,
-      "et_s": 11.094457,
+      "eighth_s": 7.171799,
+      "et_s": 11.124451,
       "finished": true,
-      "sixty_ft_s": 1.783258,
-      "trap_kmh": 200.6886,
-      "trap_ms": 55.746838
+      "sixty_ft_s": 1.783333,
+      "trap_kmh": 199.8204,
+      "trap_ms": 55.505668
     },
     "Speed Triple 1050 (2011-2015)|2011": {
-      "eighth_s": 7.054669,
-      "et_s": 10.890262,
+      "eighth_s": 7.055481,
+      "et_s": 10.892151,
       "finished": true,
       "sixty_ft_s": 1.783584,
-      "trap_kmh": 205.5092,
-      "trap_ms": 57.085878
+      "trap_kmh": 205.4406,
+      "trap_ms": 57.066828
     },
     "Speed Triple 1200 RR (2022-2026)|2022": {
       "eighth_s": 6.711754,
@@ -3639,12 +3639,12 @@
       "trap_ms": 53.984621
     },
     "Sprint ST 955i (2003-2004)|2003": {
-      "eighth_s": 7.347273,
-      "et_s": 11.385472,
+      "eighth_s": 7.351565,
+      "et_s": 11.395652,
       "finished": true,
-      "sixty_ft_s": 1.836056,
-      "trap_kmh": 196.0151,
-      "trap_ms": 54.448635
+      "sixty_ft_s": 1.836098,
+      "trap_kmh": 195.732,
+      "trap_ms": 54.37001
     },
     "Street Bob 114 (2021-2026)|2021": {
       "eighth_s": 7.956727,
@@ -3663,20 +3663,20 @@
       "trap_ms": 54.441873
     },
     "Street Triple 765 R (2023-2026)|2023": {
-      "eighth_s": 7.170756,
-      "et_s": 11.006654,
+      "eighth_s": 7.168589,
+      "et_s": 11.001401,
       "finished": true,
       "sixty_ft_s": 1.815727,
-      "trap_kmh": 207.061,
-      "trap_ms": 57.516954
+      "trap_kmh": 207.2355,
+      "trap_ms": 57.565418
     },
     "Street Triple 765 RS (2020-2024)|2020": {
-      "eighth_s": 7.154849,
-      "et_s": 11.018408,
+      "eighth_s": 7.163718,
+      "et_s": 11.038518,
       "finished": true,
       "sixty_ft_s": 1.823549,
-      "trap_kmh": 203.8987,
-      "trap_ms": 56.63853
+      "trap_kmh": 203.1569,
+      "trap_ms": 56.43248
     },
     "Streetfighter V2 (2022-2025)|2022": {
       "eighth_s": 6.878311,
@@ -3919,20 +3919,20 @@
       "trap_ms": 52.071044
     },
     "Trident 660 (2021-2026)|2021": {
-      "eighth_s": 7.780922,
-      "et_s": 12.252121,
+      "eighth_s": 7.771549,
+      "et_s": 12.233589,
       "finished": true,
-      "sixty_ft_s": 1.826147,
-      "trap_kmh": 175.2577,
-      "trap_ms": 48.682688
+      "sixty_ft_s": 1.825946,
+      "trap_kmh": 175.6241,
+      "trap_ms": 48.784469
     },
     "Trident 800 (2026)|2026": {
-      "eighth_s": 7.272207,
-      "et_s": 11.306786,
+      "eighth_s": 7.264593,
+      "et_s": 11.291107,
       "finished": true,
       "sixty_ft_s": 1.805576,
-      "trap_kmh": 194.7091,
-      "trap_ms": 54.085855
+      "trap_kmh": 195.1708,
+      "trap_ms": 54.214106
     },
     "Tuareg 660 (2022-2026)|2022": {
       "eighth_s": 7.990711,
@@ -4071,12 +4071,12 @@
       "trap_ms": 45.390339
     },
     "VFR800F Interceptor (2014-2021)|2014": {
-      "eighth_s": 7.484664,
-      "et_s": 11.727173,
+      "eighth_s": 7.49542,
+      "et_s": 11.750166,
       "finished": true,
-      "sixty_ft_s": 1.767877,
-      "trap_kmh": 185.3468,
-      "trap_ms": 51.485214
+      "sixty_ft_s": 1.768018,
+      "trap_kmh": 184.751,
+      "trap_ms": 51.319714
     },
     "VMAX 1200 (1985-2007)|1985": {
       "eighth_s": 7.045992,
