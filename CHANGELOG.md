@@ -31,6 +31,27 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   sport 195+ 0.2280 to 0.2281 s, bias −0.1125 to −0.1058 s. Most of the
   class's tests carry the test bike's dyno power, so the ratings move only
   curve shape there. `reports/litre195_audit_2026_12.md`.
+### Docs — Triumph and BMW boxers at measured wheel power; no change (2026-12-16)
+- At measured power, Triumph's magazine strip rows (test bike's own weight,
+  dyno and venue) are unbiased (+0.005 s over 7). The quick residual sits
+  only on inSella's road tests, after 100 km/h, and mostly on the
+  Bonneville T100 2017. Weight, launch, rev limit, drag, shift and curve
+  shape were checked; none has a document that closes it, so nothing is
+  applied (reports/wheel_power_survey_2026_12.md, section 8).
+
+### Docs — measured wheel power against the sim's, by group; no catalog change (2026-12-16)
+- Every published wheel dyno that maps to a catalog bike (239 readings of
+  157 bikes, plus 17 Cycle World web dyno tests read twice) compared with
+  the sim's wheel power. No size, layout or drive group is off. Small
+  singles get the same loss as other chain bikes.
+- Triumph (+3.7 %) and BMW's boxers (+7.3 %) read above the sim and hold
+  leave-one-bike-out, but the factor makes their quarter mile worse
+  (Triumph 0.209 → 0.246 s). Benelli (−7.7 %) and CFMoto (−4.1 %) rest on
+  inSella alone. Every group factor was rejected on held-out error.
+- Two agreeing dynos are not adopted as a row condition: at 2, 3 and 5 %
+  the rows the rule rejects improve as much as the rows it accepts, and the
+  result turns on each source's level (inSella reads 4 % above Cycle World),
+  not on agreement (reports/wheel_power_survey_2026_12.md).
 
 ### Changed — the generic sport slip-ons fit the bikes their makers list (2026-12-16)
 - Three slip-on rows (Akrapovič, Two Brothers, LeoVince) fitted every sport
