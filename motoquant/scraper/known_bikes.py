@@ -6412,12 +6412,19 @@ YAMAHA_R15_V2_2011 = spec_from_dict(
     source_name="spec_sheet",
 )
 
-YAMAHA_R15_V3_2018 = spec_from_dict(
+YAMAHA_R15_V3_2017 = spec_from_dict(
     {
         "manufacturer": "Yamaha",
         "model_name": "YZF-R15 V3",
         "model_code": "R15-V3",
-        "year_from": 2018,
+        # 2026-12-16: from 2017, not 2018. The third-generation R15 went on
+        # sale in Indonesia first: "The new YZF-R15 will be launched in April
+        # 2017 for Indonesia and subsequently also go on sale in other ASEAN
+        # markets" (Yamaha Motor news release, 31 March 2017,
+        # https://global.yamaha-motor.com/news/2017/0331/yzf-r15.html); India
+        # followed in February 2018. Otomotif's 2017 test of the Indonesian
+        # bike scores it (reports/r15_v3_band_2026_12_16.md).
+        "year_from": 2017,
         "year_to": 2021,
         "category": "sport",
         "displacement_cc": 155.0,
@@ -13863,7 +13870,7 @@ ALL_KNOWN_BIKES = [
     YAMAHA_FZ25_2017,
     YAMAHA_R15_V1_2008,
     YAMAHA_R15_V2_2011,
-    YAMAHA_R15_V3_2018,
+    YAMAHA_R15_V3_2017,
     YAMAHA_R3_2015,
     YAMAHA_MT03_2020,
     # Honda (India)
