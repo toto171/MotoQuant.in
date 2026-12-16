@@ -1,0 +1,2101 @@
+{
+ "about": "Catalog rows whose power is not yet a sourced maker rating (no rated_power field). scripts/check_rated_power.py fails on a row that has neither; take a row off this list by giving it the field, read in two sources (motoquant/scraper/rated_power.py).",
+ "rows": {
+  "Aprilia|RS 457|2024": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Aprilia|RS 660 Extrema|2024": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Aprilia|RS 660 Factory|2025": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Aprilia|RS 660|2021": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Aprilia|RS125|1995": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Aprilia|RS250|1995": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Aprilia|RSV Mille|2001": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Aprilia|RSV4 1000|2009": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Aprilia|RSV4 1100 Factory FW1A|2025": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Aprilia|RSV4 Factory|2021": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Aprilia|Shiver 900|2017": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Aprilia|Tuareg 660|2022": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Aprilia|Tuono 1000 R|2006": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Aprilia|Tuono 457 (2025-2026)|2025": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Aprilia|Tuono 660 Factory|2022": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Aprilia|Tuono 660|2021": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Aprilia|Tuono V4 1100|2021": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Aprilia|Tuono V4 Factory (2025-2026)|2025": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "BMW|F 900 GS (2024-2026)|2024": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "BMW|F 900 XR|2020": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "BMW|F850GS|2018": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "BMW|F900R|2020": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "BMW|G 310 RR|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "BMW|G310GS|2017": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "BMW|G310RR|2021": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "BMW|G310R|2017": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "BMW|HP4 Race|2017": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "BMW|M 1000 RR|2025": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "BMW|M 1000 R|2023": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "BMW|M 1000 XR|2024": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "BMW|M1000RR|2021": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "BMW|R 12 nineT|2024": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "BMW|R 1250 GS|2019": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "BMW|R 1250 RT|2021": {
+   "class": "touring",
+   "why": "not read yet"
+  },
+  "BMW|R 1300 GS|2024": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "BMW|R nineT|2014": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "BMW|R1200GS|2013": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "BMW|S 1000 RR|2015": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "BMW|S 1000 RR|2019": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "BMW|S1000R|2021": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "BMW|S1000XR|2020": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "BSA|Gold Star 650|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Bajaj|Avenger Cruise 220|2015": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Bajaj|Avenger Street 160|2016": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Bajaj|Avenger Street 220|2015": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Bajaj|Dominar 250|2020": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Bajaj|Dominar 400|2019": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Bajaj|Freedom 125|2024": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar 125 Neon|2019": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar 150|2009": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar 200|2007": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar 220F|2007": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar F250|2021": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar N125|2024": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar N150|2022": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar N160|2023": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar N250|2021": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar NS 200|2017": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar NS125|2021": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar NS160|2017": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar NS200 BS6|2020": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar NS200|2012": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar NS400Z|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar P150|2023": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Bajaj|Pulsar RS 200|2015": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Benda|Chinchilla 500 (2024-2026)|2024": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Benda|LFC 700 (2022-2026)|2022": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Benelli|302R|2017": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Benelli|502C|2020": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Benelli|Imperiale 400|2019": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Benelli|Leoncino 500|2018": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Benelli|TNT 300|2018": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Benelli|TNT 600i|2014": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Benelli|TRK 502|2017": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Bimota|Tesi 1D|1991": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Bimota|Tesi H2 (2021-2026)|2021": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Buell|1125R|2008": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Buell|XB12R Firebolt (2004-2010)|2004": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "CFMoto|1250TR-G (2021-2026)|2021": {
+   "class": "touring",
+   "why": "not read yet"
+  },
+  "CFMoto|300NK|2024": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "CFMoto|300SR|2024": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "CFMoto|450MT|2024": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "CFMoto|450NK|2024": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "CFMoto|450SR|2022": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "CFMoto|650NK|2023": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "CFMoto|675SR-R (2024-2026)|2024": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "CFMoto|700CL-X Sport|2022": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "CFMoto|800MT Sport (2022-2026)|2022": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "CFMoto|800NK|2023": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|1098|2007": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|1199 Panigale|2012": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|1299 Panigale|2015": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|848 EVO|2011": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|848|2008": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|959 Panigale|2016": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|996 Biposto (1999-2001)|1999": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|999|2003": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|DesertX|2022": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Ducati|Diavel V4|2023": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Hypermotard 698 Mono|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Ducati|Hypermotard 950|2019": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Monster 1200|2014": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Monster 821|2017": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Monster 937|2021": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Multistrada V2 S|2022": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Ducati|Multistrada V4 RS|2024": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Ducati|Multistrada V4|2021": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Ducati|Panigale V2 (2025-2026)|2025": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Panigale V2|2020": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Panigale V4R|2019": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Ducati|Panigale V4|2018": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Ducati|Panigale V4|2025": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Ducati|Scrambler 1100|2018": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Scrambler Icon 800|2015": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Streetfighter V2|2022": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Ducati|Streetfighter V4 SP|2022": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Ducati|Streetfighter V4S|2024": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Ducati|Streetfighter V4|2020": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "EBR|1190RX (2014-2016)|2014": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Breakout 117 (2023-2026)|2023": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Fat Bob 114 (2018-2026)|2018": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Forty-Eight (2016-2022)|2016": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Iron 883 (2016-2022)|2016": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Low Rider S 117 (2022-2026)|2022": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Low Rider ST|2022": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Nightster|2022": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Pan America 1250|2021": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Road Glide|2023": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Sportster S|2021": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|Street Bob 114 (2021-2026)|2021": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|V-Rod Muscle|2009": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|VRSCA V-Rod|2002": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Harley-Davidson|X440|2023": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Hero|Glamour 125|2020": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Hero|Karizma R|2003": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Hero|Karizma XMR 210|2023": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Hero|Mavrick 440|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Hero|Passion XPro 110|2024": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Hero|Splendor Plus|2020": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Hero|XPulse 200T|2021": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Hero|Xpulse 200|2019": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Hero|Xpulse 210|2025": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Hero|Xtreme 125R|2024": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Hero|Xtreme 160R|2020": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Hero|Xtreme 200R|2018": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Hero|Xtreme 200S 4V|2023": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Hero|Xtreme 250R|2024": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CB 300R|2019": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CB Hornet 160R|2016": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Honda|CB1000 Hornet SP (2025-2026)|2025": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CB1000 Hornet|2025": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CB1000R|2021": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CB1100|2013": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Honda|CB125R|2018": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|CB150R StreetFire (Indonesia)|2017": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|CB200X|2022": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Honda|CB300F|2022": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CB350RS|2021": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Honda|CB400X (2023-2026)|2023": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Honda|CB500F|2019": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Honda|CB500X|2019": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Honda|CB650F|2014": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CB650F|2017": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CB650R|2021": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CB750 Hornet|2023": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Honda|CBR 1000RR Fireblade SP|2017": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR 1000RR Fireblade|2004": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR 250R|2011": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CBR 600RR (2013-2020)|2013": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR 600RR|2007": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR1000RR-R Fireblade SP|2020": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Honda|CBR1000RR-R Fireblade SP|2024": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Honda|CBR1000RR|2008": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR1100XX Super Blackbird (1997-1998)|1997": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Honda|CBR150R (Indonesia)|2021": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|CBR250RR (Indonesia)|2017": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CBR250RR SP (Indonesia)|2020": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CBR250RR SP (Indonesia)|2023": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CBR300R|2014": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CBR500R|2022": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Honda|CBR600RR (2024-2026)|2024": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR650R E-Clutch|2024": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR650R|2019": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR900RR Fireblade|1992": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR900RR|1998": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR929RR Fireblade|2000": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CBR954RR Fireblade|2002": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|CL250|2023": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CL500|2023": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Honda|CMX500 Rebel|2017": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Honda|CR500R|1989": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Honda|CRF1100L Africa Twin Adventure Sports|2020": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Honda|CRF1100L Africa Twin|2020": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Honda|CRF250L (2021-2024)|2021": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|CRF300L Rally|2021": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Honda|Grom MSX125|2022": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|H'ness CB350|2020": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Honda|Hornet 2.0|2020": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Honda|Monkey 125|2022": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|NC750X|2021": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Honda|NS400R|1985": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Honda|NSR250R SP|1990": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Honda|NT1100|2022": {
+   "class": "touring",
+   "why": "not read yet"
+  },
+  "Honda|NX500|2024": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Honda|RC213V-S|2015": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|RC30 (VFR750R)|1988": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|RS150R (Malaysia)|2017": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|Rebel 1100|2021": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Honda|SP 125|2019": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|SP 160|2024": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Honda|SP160|2023": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Honda|Shine 125|2019": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|Sonic 150R (Indonesia)|2015": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|Supra GTR 150 (Indonesia)|2018": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|Unicorn|2020": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Honda|VFR800F Interceptor|2014": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Honda|VTR1000 SP2 (RC51)|2002": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Honda|Winner X (Vietnam)|2019": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Honda|X-ADV 750|2021": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Honda|X-Blade 160|2018": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Honda|XL750 Transalp|2023": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Husqvarna|701 Supermoto|2016": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Husqvarna|Norden 901 Expedition|2025": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Husqvarna|Norden 901|2022": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Husqvarna|Svartpilen 125|2024": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Husqvarna|Svartpilen 250|2024": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Husqvarna|Svartpilen 401|2020": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Husqvarna|Vitpilen 401|2020": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Husqvarna|Vitpilen 701|2018": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Hyosung|GT250R|2008": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Hyosung|GT650R|2010": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Indian Motorcycle|Pursuit Dark Horse|2024": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Indian|101 Scout (2025-2026)|2025": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Indian|Challenger (2020-2026)|2020": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Indian|Chief Bobber Dark Horse (2022-2026)|2022": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Indian|Chief Dark Horse|2022": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Indian|Chieftain Dark Horse|2023": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Indian|FTR 1200 S|2019": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Indian|Scout Bobber|2025": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Indian|Scout|2015": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Indian|Sport Chief (2023-2026)|2023": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Jawa|42 Bobber|2023": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Jawa|Jawa 42|2018": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Jawa|Perak|2020": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|1190 RC8 R|2009": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "KTM|125 Duke|2017": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "KTM|1290 Super Adventure R|2021": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "KTM|1290 Super Duke R|2022": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "KTM|160 Duke (2025-2026)|2025": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "KTM|250 Adventure|2020": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "KTM|250 SX|2020": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "KTM|300 EXC TPI|2018": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "KTM|390 Adventure SW|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|390 Adventure|2020": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|390 Duke Gen 3|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|690 Duke R|2012": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|690 SMC R|2019": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|790 Adventure|2019": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "KTM|790 Duke|2018": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "KTM|890 Adventure R|2021": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "KTM|890 Duke R|2020": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "KTM|890 Duke|2020": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "KTM|890 SMT|2023": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "KTM|990 Duke|2024": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "KTM|990 RC R|2025": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "KTM|Duke 200|2017": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "KTM|Duke 250|2017": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "KTM|Duke 390|2013": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|Duke 390|2017": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|RC 125|2017": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "KTM|RC 200|2022": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "KTM|RC 390 Gen 3|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "KTM|RC 390|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Kawasaki|750 H2 Mach IV|1972": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Kawasaki|Eliminator 450|2024": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Kawasaki|KLR 650 (2022-2024)|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Kawasaki|KLX 230|2020": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Kawasaki|KLX300|2021": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Kawasaki|KR-1S|1990": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja 1000 (Z1000SX)|2011": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja 1000SX|2020": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja 1100SX (2025-2026)|2025": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja 300|2013": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja 400|2018": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja 500|2024": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja 650|2020": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja H2 SX (2018-2023)|2018": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja H2R|2015": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja H2|2015": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja RR Mono 250 (Indonesia)|2014": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-10RR|2021": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-10R|2004": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-10R|2006": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-10R|2008": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-10R|2011": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-10R|2021": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-12R (2000-2006)|2000": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-14R|2012": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-25R (Indonesia)|2020": {
+   "class": "small_i4_screamer",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-4RR|2023": {
+   "class": "small_i4_screamer",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-4R|2024": {
+   "class": "small_i4_screamer",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-6R|2003": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-6R|2009": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-6R|2019": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-7R|2000": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Ninja ZX-9R|2000": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Versys 1000 SE|2022": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Kawasaki|Versys 1000|2019": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Kawasaki|Versys 650|2015": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Kawasaki|Versys-X 300|2017": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Kawasaki|Vulcan S|2015": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Kawasaki|W230|2024": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Kawasaki|W800|2019": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z 650|2017": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z H2 SE|2024": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z H2|2020": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z1000|2014": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z400|2019": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z500|2024": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z650RS|2022": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z750|2007": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z800|2013": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z900 (2025-2026)|2025": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z900RS|2018": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|Z900|2020": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|ZRX1200R (2001-2008)|2001": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Kawasaki|ZX-6R|2024": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kawasaki|ZX-9R Ninja|1994": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Kove|450 Rally (2023-2026)|2023": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Kove|450RR (2023-2026)|2023": {
+   "class": "small_i4_screamer",
+   "why": "not read yet"
+  },
+  "Kove|800X (2023-2026)|2023": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "MV Agusta|Brutale 1000 RR Assen|2024": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "MV Agusta|Brutale 1000 RR|2019": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "MV Agusta|Brutale 800 Dragster|2016": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "MV Agusta|Dragster 800 RR (2018-2026)|2018": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "MV Agusta|F3 800|2014": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "MV Agusta|F3 RR|2024": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "MV Agusta|F4 1000 R|2010": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "MV Agusta|F4 RC|2017": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "MV Agusta|Superveloce 1000 Serie Oro|2025": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Mahindra|Mojo XT300|2015": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Moto Guzzi|V100 Mandello S|2022": {
+   "class": "touring",
+   "why": "not read yet"
+  },
+  "Moto Guzzi|V85 TT|2019": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Norton|Commando 961 SP|2023": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Norton|V4SV|2022": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "QJ Motor|SRK 400|2022": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "QJ Motor|SRK 800 RC (2023-2026)|2023": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "QJ Motor|SRK 921 (2025-2026)|2025": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Bear 650|2024": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Bullet 350|2023": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Bullet 500|2008": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Classic 350 Halcyon|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Classic 350|2021": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Classic 650|2025": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Continental GT 650|2018": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Goan Classic 350|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Guerrilla 450|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Himalayan 411|2016": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Himalayan 450|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Hunter 350|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Interceptor 650|2018": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Meteor 350|2020": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Scram 411|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Scram 440 (2025-2026)|2025": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Shotgun 650|2024": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Super Meteor 650|2023": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Royal Enfield|Thunderbird 350|2012": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Suzuki|B-King|2008": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-8R|2024": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-8S|2023": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-8T (2025-2026)|2025": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 1000|2001": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 1000|2003": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 1000|2007": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 1000|2009": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 1000|2017": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 600 (2008-2010)|2008": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 600 (2011-2024)|2011": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 600|2006": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 750 (2011-2024)|2011": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 750|1985": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R 750|2008": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R1000R (2026)|2026": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R125|2017": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-R750 K5|2005": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-S1000GT|2022": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-S1000|2021": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-S125|2017": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-S750|2015": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX-S950 (2022-2026)|2022": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|GSX1400 (2001-2008)|2001": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Suzuki|GT750 'Water Buffalo'|1971": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Suzuki|Gixxer 155|2014": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Suzuki|Gixxer 250|2019": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Suzuki|Gixxer SF 150|2019": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Suzuki|Gixxer SF 250|2019": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Suzuki|Hayabusa 25th Anniversary|2024": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Suzuki|Hayabusa|2008": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Suzuki|Hayabusa|2021": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Suzuki|Katana|2019": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Suzuki|RG500 Gamma|1985": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Suzuki|RGV250 Gamma|1991": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Suzuki|Raider R150 Fi (2017-2026)|2017": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Suzuki|SV650X|2018": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Suzuki|SV650|2016": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Suzuki|TL1000R|1998": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Suzuki|V-Strom 1050|2020": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Suzuki|V-Strom 1050|2023": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Suzuki|V-Strom 650 (DL650)|2012": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Suzuki|V-Strom 800DE|2023": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Suzuki|V-Strom SX 250|2022": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "TVS|Apache RR 310|2018": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "TVS|Apache RTR 160 2V|2018": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "TVS|Apache RTR 160 4V|2018": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "TVS|Apache RTR 165 RP|2021": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "TVS|Apache RTR 180|2009": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "TVS|Apache RTR 200 4V|2016": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "TVS|Apache RTR 310|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "TVS|NTorq 125 Race XP|2021": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "TVS|Raider 125|2021": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "TVS|Ronin 225|2022": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Triumph|Bonneville Bobber|2017": {
+   "class": "cruiser_700_1300",
+   "why": "not read yet"
+  },
+  "Triumph|Bonneville T100|2017": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Triumph|Bonneville T100|2021": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Triumph|Bonneville T120|2016": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Triumph|Daytona 660|2024": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Daytona 675|2013": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Daytona 955i|2002": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Rocket 3 R|2020": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Triumph|Scrambler 1200 XE|2023": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Triumph|Scrambler 400X|2023": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Triumph|Speed 400|2023": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Triumph|Speed T4|2024": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Triumph|Speed Triple 1050 (2005-2010)|2005": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Speed Triple 1050 (2011-2015)|2011": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Speed Triple 1200 RR|2022": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Triumph|Speed Triple 1200 RS|2021": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Triumph|Speed Twin 1200 RS|2024": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Triumph|Speed Twin 1200|2019": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Triumph|Speed Twin 900|2019": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Triumph|Sprint ST 955i|2003": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Street Triple 675 (2007-2012)|2007": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Street Triple 765 RS|2020": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Street Triple 765 R|2023": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Thruxton 1200 R|2016": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Triumph|Tiger 1200 GT Pro|2022": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Triumph|Tiger 900 GT Pro (2024-2026)|2024": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Triumph|Tiger 900 Rally|2020": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Triumph|Tiger Sport 660|2022": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Triumph|Tiger Sport 800|2025": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Triumph|Trident 660|2021": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Triumph|Trident 800 (2026)|2026": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|Aerox 155 (SE Asia)|2020": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|Exciter 150 (Vietnam)|2015": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|Exciter 155 VVA (Vietnam)|2021": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|FZ-S FI V3|2019": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|FZ-X|2021": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|FZ1 Fazer|2006": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|FZ25|2017": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Yamaha|FZ6 Fazer|2004": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|FZR1000 EXUP|1989": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|FZS 25|2023": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-03|2020": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-07 (2025-2026)|2025": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-07|2018": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-09 SP|2021": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-09 Y-AMT (2024-2026)|2024": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-09|2021": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-10 SP|2022": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-10|2016": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-125|2020": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-15 (Indonesia)|2019": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-15 V1|2019": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-15 V2|2021": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|MT-25|2014": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Yamaha|RD350|1973": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yamaha|RD400 Daytona|1976": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yamaha|RD500LC|1984": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yamaha|RX100|1985": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yamaha|RX135 (5-speed India)|1997": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yamaha|RXZ135 (Malaysia)|1985": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yamaha|RZV500R (Japan)|1984": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yamaha|SR400|2014": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Yamaha|Super Tenere XT1200Z|2014": {
+   "class": "adventure",
+   "why": "not read yet"
+  },
+  "Yamaha|TZR250 Reverse-Cylinder|1989": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yamaha|Tenere 700 World Raid (2022-2026)|2022": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Yamaha|Tenere 700|2019": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Yamaha|Tracer 7|2020": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Yamaha|Tracer 9 GT|2021": {
+   "class": "touring",
+   "why": "not read yet"
+  },
+  "Yamaha|VMAX 1200 (1985-2007)|1985": {
+   "class": "big_road_1100p",
+   "why": "not read yet"
+  },
+  "Yamaha|VMAX 1700|2009": {
+   "class": "cruiser_1300p",
+   "why": "not read yet"
+  },
+  "Yamaha|XSR125|2021": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|XSR155|2019": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|XSR700|2018": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Yamaha|XSR900 GP|2024": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|XSR900|2022": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|Y15ZR (Malaysia)|2015": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|Y15ZR V2 (Malaysia)|2021": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R125|2019": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R15 V1|2008": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R15 V2|2011": {
+   "class": "commuter_sub150",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R15 V3|2017": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R15 V4|2021": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R15M|2021": {
+   "class": "entry_150_200",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R1M|2015": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R1|2002": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R1|2004": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R1|2007": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R1|2009": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R1|2015": {
+   "class": "litre_sport_195p",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R25 (Indonesia)|2014": {
+   "class": "entry_200_300",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R3|2015": {
+   "class": "mid_twin_300_500",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R6 (13S)|2008": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R6 (5SL)|2003": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R6|2006": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R6|2017": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R7|2022": {
+   "class": "sport_twin_600_1300",
+   "why": "not read yet"
+  },
+  "Yamaha|YZF-R9|2025": {
+   "class": "litre_sport_600_1000",
+   "why": "not read yet"
+  },
+  "Yezdi|250 Classic|1978": {
+   "class": "two_stroke",
+   "why": "not read yet"
+  },
+  "Yezdi|Adventure|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Yezdi|Roadster|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Yezdi|Scrambler|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  },
+  "Zontes|703F (2024-2026)|2024": {
+   "class": "mid_twin_500_700",
+   "why": "not read yet"
+  },
+  "Zontes|GK350 (2022-2026)|2022": {
+   "class": "single_300_500",
+   "why": "not read yet"
+  }
+ }
+}
