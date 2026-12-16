@@ -4989,6 +4989,19 @@
      "max": 0.392,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
+   },
+   "RB-SHORTY-IN": {
+    "claimed": "Red Baron 'Shorty Slip-On Indian 150-250' (seed.py; small exhaust class factor x1.053 on power and torque, -1.8 kg unsourced; Rs 8,500 from 'Red Baron India', in stock; fit rule: four-strokes of 150-250 cc from Bajaj, TVS, Yamaha, Honda, Hero, KTM and Husqvarna, 61 catalog bikes). The July 2026 scrape found no such product (found: false, sku_exists low, 'Likely catalog fabrication').",
+    "search_1": "the audit, 16 Dec 2026: three searches for a Red Baron exhaust, muffler or silencer for the Pulsar, Apache, Duke 200 and other Indian 150-250 cc bikes, and for a 'Red Baron India' accessories brand: results were RA Accessories, Barrel Exhaust, Red Rooster Performance and unbranded silencers; nothing named Red Baron.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 16 Dec 2026, 8 searches (English and Hindi; marketplaces, xBhp, Team-BHP) and 8 fetches (Flipkart, IndiaMART and Amazon.in refused automated reads): no maker, brand or seller called Red Baron or Red Baron India sells any motorcycle exhaust. Nearest names: Baron Custom Accessories (US cruiser parts), Red Rooster Performance, Barrel Exhaust.",
+    "nearest_real": "none: no such maker. It was the only exhaust row of Aerox 155 (SE Asia) (2020-2026), YZF-R25 (Indonesia) (2014-2018), MT-25 (2014-2026), which get the slip-on their maker lists for them (small_single_exhausts.py, section 49); the other bikes keep FMF's small-band universal slip-on and their bike-specific rows.",
+    "quarter_mile_gain_s": {
+     "bikes": 61,
+     "min": 0.2932,
+     "median": 0.384,
+     "max": 0.4275,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {
@@ -8804,7 +8817,7 @@
   }
  },
  "small_single_exhausts": {
-  "_about": "Mod audit section 48 (16 Dec 2026). Narrowing Daytona's 'TPS' row (section 46) left 32 small four-strokes with no exhaust row (maker_lines_daytona.NO_EXHAUST_BIKES). Each gets the exhaust its maker or a dealer lists for it by name, one row per real product (seed_catalogs/small_single_exhausts.py). Batch 48a: the seven European 125s. read_1 by the audit, read_2 by a fresh reader given only the urls. Power: the small-bike exhaust class (x1.053), as every exhaust on a bike up to 50.4 hp; Mivv's own bench figures are recorded here, not used. Mass: only where the maker prints a saving. Mivv calls each system both 'FULL SYSTEM' (its Line/Category field) and a slip-on (its description); each needs Mivv's separate catalyst for road approval, so it replaces the header: full system here. Mivv's own pages print prices before VAT, three without a currency symbol, so the price is the dealer's (WRS, EUR incl. VAT) where one was read.",
+  "_about": "Mod audit section 48 (16 Dec 2026). Narrowing Daytona's 'TPS' row (section 46) left 32 small four-strokes with no exhaust row (maker_lines_daytona.NO_EXHAUST_BIKES). Each gets the exhaust its maker or a dealer lists for it by name, one row per real product (seed_catalogs/small_single_exhausts.py). Batch 48a: the seven European 125s. Batch 49: the three bikes whose only exhaust row was Red Baron's phantom shorty slip-on (removed in section 49, phantom_parts). read_1 by the audit, read_2 by a fresh reader given only the urls. Power: the small-bike exhaust class (x1.053), as every exhaust on a bike up to 50.4 hp; Mivv's own bench figures are recorded here, not used. Mass: only where the maker prints a saving. Mivv calls each system both 'FULL SYSTEM' (its Line/Category field) and a slip-on (its description); each needs Mivv's separate catalyst for road approval, so it replaces the header: full system here. Mivv's own pages print prices before VAT, three without a currency symbol, so the price is the dealer's (WRS, EUR incl. VAT) where one was read.",
   "batches": {
    "48a": [
     "YZF-R125 (2019-2024)",
@@ -8814,6 +8827,11 @@
     "GSX-S125 (2017-2026)",
     "CB125R (2018-2026)",
     "Svartpilen 125 (2024-2026)"
+   ],
+   "49": [
+    "YZF-R25 (Indonesia) (2014-2018)",
+    "MT-25 (2014-2026)",
+    "Aerox 155 (SE Asia) (2020-2026)"
    ]
   },
   "rows": {
@@ -8884,6 +8902,46 @@
     "maker_bench": null,
     "quarter_mile_gain_s": {
      "Svartpilen 125 (2024-2026)": 0.3813
+    }
+   },
+   "LV-14124E": {
+    "bikes": {
+     "YZF-R25 (Indonesia) (2014-2018)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: leovince.com/en-us/product/1811-3263-lv-pro-yamaha-yzf-r25-2014-2018: 'LV PRO for YAMAHA YZF-R25 2014 - 2018', part 14124E (Parts Unlimited 1811-3263), SLIP-ON, $549.95 less 5 % = $522.45, temporarily out of stock; weight 4.19 lb; no saving or power figure printed.",
+    "read_2": "a fresh reader given only the url, 16 Dec 2026: the same title, part numbers, years (YZF-R25 2014-2018 only), SLIP-ON, $549.95 -5 % $522.45, out of stock, 4.19 lb; no saving vs OEM, no power figure; closed-course-only and EPA notes.",
+    "price": "USD 522.45 (LeoVince US shop)",
+    "mass_change_kg": null,
+    "maker_bench": null,
+    "quarter_mile_gain_s": {
+     "YZF-R25 (Indonesia) (2014-2018)": 0.289
+    }
+   },
+   "LV-15212U": {
+    "bikes": {
+     "MT-25 (2014-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: leovince.com/en-us/product/1811-3499-lv-10-yamaha-mt-25-2015-2018-2: 'LV-10 for YAMAHA MT-25 2015 - 2018', part 15212U (Parts Unlimited 1811-3499), SLIP-ON, $317.95 less 5 % = $302.05; weight 2.98 lb, '-3.33 lb vs the OEM'; closed-course only.",
+    "read_2": "a fresh reader given only the url, 16 Dec 2026: the same title, part numbers, years (MT-25 2015-2018 only), SLIP-ON, $317.95 -5 % $302.05, ships in 5-7 business days, 2.98 lb and '-3.33 lb vs the OEM'; a dyno chart PDF is linked, no figure in the text.",
+    "price": "USD 302.05 (LeoVince US shop)",
+    "mass_change_kg": -1.51,
+    "maker_bench": null,
+    "quarter_mile_gain_s": {
+     "MT-25 (2014-2026)": 0.3169
+    }
+   },
+   "RRP-LUNA-AEROX155": {
+    "bikes": {
+     "Aerox 155 (SE Asia) (2020-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: redroosterperformance.com/collections/aerox-155 lists one product, 'Luna - Matte', Rs. 13,500.00; redroosterperformance.com/products/luna: 'designed exclusively for the Yamaha Aerox' (its sound clip names the Aerox 155), stainless steel 304, 'Easy bolt-on installation that fits straight onto your existing setup', 'up to 10% increase' claimed (not used); no weight.",
+    "read_2": "a fresh reader given only the urls, 16 Dec 2026: the same product, price (Rs. 13,500.00, INR), 'In Stock', 'designed exclusively for the Yamaha Aerox', bolt-on onto the existing setup, called a 'Performance Exhaust' (neither slip-on nor full system printed), no part code, no model years, no weight; 'up to 10% increase in power and torque' claimed.",
+    "kind_note": "typed slip-on from 'bolt-on ... fits straight onto your existing setup' (the stock header stays); the page prints neither word",
+    "price": "INR 13500.00 (Red Rooster Performance)",
+    "mass_change_kg": null,
+    "maker_bench": null,
+    "quarter_mile_gain_s": {
+     "Aerox 155 (SE Asia) (2020-2026)": 0.355
     }
    }
   },

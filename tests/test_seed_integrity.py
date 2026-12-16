@@ -77,7 +77,9 @@ NESTED_CONSTRAINT_KEYS = {
 # slip-ons added for the small twins they left without one (section 41).
 # 508 -> 513 the same day: five real exhausts for the 125 cc singles Daytona's
 # row left without one (section 48).
-MIN_CATALOG_PARTS = 513
+# 513 -> 515 the same day: Red Baron's phantom slip-on removed, three real
+# slip-ons added for the bikes it left without one (section 49).
+MIN_CATALOG_PARTS = 515
 
 
 @pytest.fixture(scope="module")

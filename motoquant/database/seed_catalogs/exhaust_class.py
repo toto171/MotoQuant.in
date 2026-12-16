@@ -142,11 +142,11 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 # FMF-502C-SLIP (section 29) and SC-SC1R-KTM (section 31) left with their
 # rows: no such product is sold. AU-250-RACE and FMF-300-FULL left with
 # theirs in section 41 (their makers sell the kind for almost none of the
-# bikes the rows fit).
+# bikes the rows fit), RB-SHORTY-IN with its row in section 49 (no such
+# maker).
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
         "AR-RE650-FS",
-        "RB-SHORTY-IN",
         "AKR-SO-KTM390",
         "DAY-TPS-150",
         "YOSHI-TRC-ZX25R",
@@ -179,6 +179,11 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "MIVV-S055LXBP",
         "MIVV-H077L2P",
         "GPR-HU59M3INOX",
+        # and for the three the Red Baron phantom was the only exhaust of
+        # (section 49)
+        "LV-14124E",
+        "LV-15212U",
+        "RRP-LUNA-AEROX155",
     }
 )
 

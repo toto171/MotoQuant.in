@@ -28,6 +28,19 @@ Batch 48a covers the seven European 125s:
   GPR Exhausts Direct, listed for the Svartpilen 125 2024-2025. GPR prints
   the part's own weight (1.5 kg) but no stock weight, so no mass change.
 
+Section 49 removed Red Baron's "Shorty Slip-On Indian 150-250", a product no
+maker sells (``phantom_parts.py``). It was the only exhaust row of three
+bikes, which get the slip-on their maker lists for them:
+
+* Yamaha YZF-R25 (2014-2018): LeoVince LV Pro slip-on 14124E, USD 522.45
+  (549.95 less 5 %) on LeoVince's US shop, listed for the YZF-R25 2014-2018.
+  LeoVince prints the part's weight (4.19 lb) but no saving.
+* Yamaha MT-25: LeoVince LV-10 slip-on 15212U, USD 302.05 (317.95 less 5 %),
+  listed for the MT-25 2015-2018; LeoVince prints "-3.33 lb vs the OEM"
+  (1.51 kg).
+* Yamaha Aerox 155: Red Rooster Performance "Luna" (matte), Rs 13,500 on its
+  own shop, made for the Aerox 155; a bolt-on silencer for the stock pipe.
+
 Mivv calls each of its three systems both a "full system" and a slip-on;
 each replaces the header and sells the catalyst separately, so they are full
 systems here. Every bike makes about 15 hp, so each row carries the measured
@@ -45,16 +58,23 @@ import json
 
 from .class_gain import sourced_params
 from .exhaust_class import SMALL_EXHAUST_GAIN, SMALL_POWER_SOURCE
+from .maker_lines_daytona import NO_EXHAUST_BIKES
 from .small_twin_exhausts import price_inr, price_usd
 from .value_sources import marked_specs
 
-SECTION = "mod audit section 48"
 PRICE_CHECKED = "2026-12-16"
 CATEGORY = "exhaust"
-ADDED_REASON = (
-    "the bike's only exhaust row was Daytona's 'TPS Full System SE Asia 150', "
-    "a product Daytona does not sell (section 46)"
-)
+# section -> why its rows were added
+ADDED_REASONS: dict[int, str] = {
+    48: (
+        "the bike's only exhaust row was Daytona's 'TPS Full System SE Asia "
+        "150', a product Daytona does not sell (section 46)"
+    ),
+    49: (
+        "the bike's only exhaust row was Red Baron's 'Shorty Slip-On Indian "
+        "150-250', a product no maker sells (section 49)"
+    ),
+}
 
 _MASS = "chassis.dry_mass_kg"
 _PARAMS = ("param_overrides", "param_deltas", "param_multipliers")
@@ -65,6 +85,7 @@ _WRS = "https://www.wrs.it/en/complete-exhaust-system/"
 SMALL_SINGLE_EXHAUSTS: dict[str, dict] = {
     "MIVV-Y067LXBP": {
         "brand": "Mivv",
+        "section": 48,
         "model_name": "GP Pro Black Stainless Full System — YZF-R125 / MT-125",
         "code": "Y.067.LXBP",
         "type": "full_system",
@@ -100,6 +121,7 @@ SMALL_SINGLE_EXHAUSTS: dict[str, dict] = {
     },
     "MIVV-Y075L2SC": {
         "brand": "Mivv",
+        "section": 48,
         "model_name": "GP Carbon Full System — XSR125",
         "code": "Y.075.L2SC",
         "type": "full_system",
@@ -123,6 +145,7 @@ SMALL_SINGLE_EXHAUSTS: dict[str, dict] = {
     },
     "MIVV-S055LXBP": {
         "brand": "Mivv",
+        "section": 48,
         "model_name": "GP Pro Black Stainless Full System — GSX-R125 / GSX-S125",
         "code": "S.055.LXBP",
         "type": "full_system",
@@ -158,6 +181,7 @@ SMALL_SINGLE_EXHAUSTS: dict[str, dict] = {
     },
     "MIVV-H077L2P": {
         "brand": "Mivv",
+        "section": 48,
         "model_name": "GP Pro Carbon Full System — CB125R",
         "code": "H.077.L2P",
         "type": "full_system",
@@ -188,6 +212,7 @@ SMALL_SINGLE_EXHAUSTS: dict[str, dict] = {
     },
     "GPR-HU59M3INOX": {
         "brand": "GPR",
+        "section": 48,
         "model_name": "M3 Inox Slip-On — Svartpilen 125",
         "code": "HU.59.M3.INOX",
         "type": "slip_on",
@@ -210,12 +235,99 @@ SMALL_SINGLE_EXHAUSTS: dict[str, dict] = {
         "mass_delta_kg": None,
         "weight_source": None,
     },
+    "LV-14124E": {
+        "brand": "LeoVince",
+        "section": 49,
+        "model_name": "LV Pro Slip-On — YZF-R25",
+        "code": "14124E",
+        "type": "slip_on",
+        "manufacturer": "Yamaha",
+        "models": ("YZF-R25 (Indonesia) (2014-2018)",),
+        "fits": (
+            "LeoVince LV Pro slip-on 14124E: Yamaha YZF-R25 2014-2018 "
+            "(LeoVince's US shop)"
+        ),
+        "price": (
+            522.45,
+            "USD",
+            "LeoVince US shop, 549.95 less 5 %, out of stock, 16 Dec 2026",
+        ),
+        "availability": "import_only",
+        "retailer": "LeoVince (USA web shop)",
+        "retailer_url": (
+            "https://www.leovince.com/en-us/product/"
+            "1811-3263-lv-pro-yamaha-yzf-r25-2014-2018"
+        ),
+        "urls": (),
+        "specs": {"material": "stainless_steel"},
+        # LeoVince prints the part's weight (4.19 lb) but no saving
+        "mass_delta_kg": None,
+        "weight_source": None,
+    },
+    "LV-15212U": {
+        "brand": "LeoVince",
+        "section": 49,
+        "model_name": "LV-10 Slip-On — MT-25",
+        "code": "15212U",
+        "type": "slip_on",
+        "manufacturer": "Yamaha",
+        "models": ("MT-25 (2014-2026)",),
+        "fits": (
+            "LeoVince LV-10 slip-on 15212U: Yamaha MT-25 2015-2018 (LeoVince's US shop)"
+        ),
+        "price": (
+            302.05,
+            "USD",
+            "LeoVince US shop, 317.95 less 5 %, ships in 5-7 days, 16 Dec 2026",
+        ),
+        "availability": "import_only",
+        "retailer": "LeoVince (USA web shop)",
+        "retailer_url": (
+            "https://www.leovince.com/en-us/product/"
+            "1811-3499-lv-10-yamaha-mt-25-2015-2018-2"
+        ),
+        "urls": (),
+        "specs": {"material": "stainless_steel"},
+        # "-3.33 lb vs the OEM" (maker page)
+        "mass_delta_kg": -1.51,
+        "weight_source": (
+            "LeoVince prints '-3.33 lb vs the OEM' (2.98 lb part) on its 15212U "
+            "page for the MT-25 2015-2018 (mod audit Dec 2026)"
+        ),
+    },
+    "RRP-LUNA-AEROX155": {
+        "brand": "Red Rooster Performance",
+        "section": 49,
+        "model_name": "Luna Slip-On (Matte) — Aerox 155",
+        "code": "Luna - Matte",
+        "type": "slip_on",
+        "manufacturer": "Yamaha",
+        "models": ("Aerox 155 (SE Asia) (2020-2026)",),
+        "fits": (
+            "Red Rooster Performance Luna (matte): Yamaha Aerox 155 (the maker's "
+            "own shop; India's Aerox 155 is the SE Asian scooter)"
+        ),
+        "price": (
+            13500.00,
+            "INR",
+            "Red Rooster Performance shop, in stock, 16 Dec 2026",
+        ),
+        "availability": "in_stock",
+        "retailer": "Red Rooster Performance",
+        "retailer_url": "https://redroosterperformance.com/products/luna",
+        "urls": ("https://redroosterperformance.com/collections/aerox-155",),
+        "specs": {"material": "stainless_steel", "mount": "bolt-on silencer"},
+        "mass_delta_kg": None,
+        "weight_source": None,
+    },
 }
 
 # (maker, catalog model) of every bike a row above fits
-COVERED_BIKES: frozenset[tuple[str, str]] = frozenset(
+FITTED_BIKES: frozenset[tuple[str, str]] = frozenset(
     (e["manufacturer"], m) for e in SMALL_SINGLE_EXHAUSTS.values() for m in e["models"]
 )
+# the bikes Daytona's row left without an exhaust that a row above now fits
+COVERED_BIKES: frozenset[tuple[str, str]] = FITTED_BIKES & frozenset(NO_EXHAUST_BIKES)
 
 
 def _loads(v):
@@ -256,7 +368,10 @@ def specifications(pn: str) -> dict:
         "maker_part_number": e["code"],
         "price_printed": f"{currency} {amount:.2f} ({where})",
         "power_source": SMALL_POWER_SOURCE,
-        "added": {"audit": SECTION, "reason": ADDED_REASON},
+        "added": {
+            "audit": f"mod audit section {e['section']}",
+            "reason": ADDED_REASONS[e["section"]],
+        },
     }
     if e["urls"]:
         specs["fitment_pages"] = list(e["urls"])

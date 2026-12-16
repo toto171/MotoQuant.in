@@ -10,7 +10,7 @@ MotoQuant simulates motorcycle quarter-mile drag runs from first
 principles. It integrates 15 physics sub-models (engine torque, clutch slip
 and heat, tire grip and temperature, aero, weight transfer, wheelie limit,
 drivetrain losses, atmospherics) with RK4. It is not a lookup table or a
-regression on published numbers. Catalog: 540 bikes, 513 parts, 254 tires,
+regression on published numbers. Catalog: 540 bikes, 515 parts, 254 tires,
 20 venues.
 
 **Run the tools. Do not answer performance questions from memory.** The
@@ -120,7 +120,6 @@ rank by **cost per tenth**.
 |---|---|---|---|
 | Green Filter cotton element | ₹3,800 | −0.491 s | ₹774 |
 | DNA Stage 1 filter | ₹4,500 | −0.562 s | ₹800 |
-| Red Baron shorty slip-on | ₹8,500 | −0.607 s | ₹1,400 |
 | Aracer RC Mini X ECU | ₹10,162 | −0.668 s | ₹1,522 |
 | Daytona TPS full system | ₹14,500 | −0.878 s | ₹1,652 |
 

@@ -8102,37 +8102,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # Slip-on exhausts — Indian 150–400cc (bike-specific fitment, not universal)
     seg_parts.extend(
         [
-            {
-                "category": "exhaust",
-                "brand": "Red Baron",
-                "model_name": "Shorty Slip-On Indian 150-250",
-                "part_number": "RB-SHORTY-IN",
-                "specs": {"type": "slip-on", "material": "SS"},
-                "param_deltas": {
-                    "engine.peak_power_hp": 1.5,
-                    "chassis.dry_mass_kg": -1.8,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": [
-                            "Bajaj",
-                            "TVS",
-                            "Yamaha",
-                            "Honda",
-                            "Hero",
-                            "KTM",
-                            "Husqvarna",
-                        ],
-                        "displacement_min_cc": 150,
-                        "displacement_max_cc": 250,
-                    },
-                    "description": "Red Baron shorty slip-on for Indian 150-250cc",
-                },
-                "price_inr": 8500,
-                "availability": "in_stock",
-                "retailer": "Red Baron India",
-            },
+            # RB-SHORTY-IN (Red Baron "Shorty Slip-On Indian 150-250", every
+            # 150-250 cc four-stroke of seven makers) removed 2026-12-16 (mod
+            # audit section 49): no maker called Red Baron sells a motorcycle
+            # exhaust (seed_catalogs/phantom_parts.py).
             # SC-SC1R-KTM removed 2026-12-15 (mod audit section 31):
             # SC-Project sells no exhaust for the KTM 390 / 250 or any Bajaj.
             # Listed in seed_catalogs/phantom_parts.py.

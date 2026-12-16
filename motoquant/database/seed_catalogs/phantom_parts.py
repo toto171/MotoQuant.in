@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39 and 41) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41 and 49) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -273,6 +273,16 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "FMF sells no full system for any fitted bike; its catalogue is "
         "off-road, and its only parts near these bikes are slip-ons for the "
         "KLX300R and CRF250F/300F dirt bikes",
+    ),
+    # section 49
+    "RB-SHORTY-IN": (
+        "Red Baron 'Shorty Slip-On Indian 150-250', Rs 8,500 from 'Red Baron "
+        "India', for every four-stroke of 150-250 cc from Bajaj, TVS, Yamaha, "
+        "Honda, Hero, KTM and Husqvarna (61 bikes)",
+        "no maker, brand or shop called Red Baron sells a motorcycle exhaust; "
+        "the nearest names are Baron Custom Accessories (US cruiser parts), "
+        "Red Rooster Performance and Barrel Exhaust, none of which sells this "
+        "product",
     ),
 }
 

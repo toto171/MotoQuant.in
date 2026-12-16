@@ -36,7 +36,7 @@ FOUR_STROKE_ONLY: dict[str, str] = {
     "FMF-PC4-SM": "FMF PowerCore 4, FMF's four-stroke silencer line",
     # AU-250-RACE and FMF-300-FULL removed in section 41 (phantom_parts.py)
     "ST-SLIP-U": "SuperTrapp universal silencer for four-stroke road bikes",
-    "RB-SHORTY-IN": "slip-on for Indian 150-250 cc four-stroke commuters",
+    # RB-SHORTY-IN removed in section 49 (phantom_parts.py)
     "DAY-TPS-150": "full system for SE Asian 150 cc four-strokes",
     "RD-ECU-FLASH": "flash of a fuel-injection ECU (Indian four-strokes)",
     "EJK-KIT": "piggyback that drives fuel injectors",
