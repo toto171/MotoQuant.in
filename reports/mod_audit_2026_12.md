@@ -1725,7 +1725,7 @@ horsepower figure with no source; three slip-ons carry the big slip-on class
 | Vance & Hines 2-into-1, FTR 1200 | full | +5.8 hp | 1 | 1.047 |
 | S&S Tracer Grand National, Chief | full | +8.5 hp | 3 | 1.070 (Sport Chief) to 1.108 (Chief Bobber Dark Horse) |
 | Rinehart full system, Chief | full | +7.8 hp | 3 | 1.064 to 1.099 |
-| S&S Grand National slip-on | slip-on | +3.5 hp | 23 | 1.023 (Pan America) to 1.066 (Iron 883) |
+| S&S Grand National slip-on | slip-on | +3.5 hp | 23 (13 since section 55) | 1.023 (Pan America) to 1.066 (Iron 883); 1.029 (Sportster S) since section 55 |
 | Vance & Hines PowerDual | slip-on | +2.8 hp | 23 | 1.019 to 1.053 |
 | S&S slip-on Low Rider ST, Cobra Scout, S&S FTR 1200 | slip-on | x1.007 | 3, 1, 1 | 1.007 |
 
@@ -4165,3 +4165,70 @@ Leads:
   2-into-1 and Flat Track systems, Mass's Hot Rod, Ixil's Ironhead,
   LeoVince's Classic Racer (15007U), S&S's Qualifier 2-into-1 (550-1029 /
   550-1031).
+
+## 55. S&S's Grand National slip-on on Harley-Davidson and Indian cruisers
+
+`seed.py`'s "Grand National Slip-On (HD/Indian V-Twin)" (`SS-GN-RE`, +3.5 hp
+and +2.5 Nm, both unsourced) fitted every Harley-Davidson and Indian V-twin
+from 800 cc: 23 bikes. S&S sells Grand National slip-ons per model family,
+so the audit read S&S's own product pages and its 2024-2026 Indian lists, and
+dealer listings where S&S's pages name a family or a year range. A fresh
+reader given only the maker, the product line and the bikes searched on its
+own; a second fresh reader re-read every page from its address alone. The
+evidence file gives the reads ("named_fitment", "gn_slip_ons").
+
+| Bikes | What was read | Outcome |
+|---|---|---|
+| Iron 883, Forty-Eight (2016-2022) | S&S 550-1001 "for 2014-Up H-D Sportster Models", USD 1,040.95 | kept |
+| Nightster (2022-2026) | S&S 550-1074, "MY 2022-2024 Nightster", USD 510.95 | kept |
+| Sportster S (2021-2024) | 550-1111, "all '21 to '24 Sportster RH1250 models" (Lifestyle Cycles, USD 1,108.76) | kept |
+| Street Bob 114, Low Rider S 117, Low Rider ST, Breakout 117 | ARH Custom's list for 550-0754B (Breakout 117 2023-2026, Low Rider S 117 and ST 2022-2024, Street Bob 114 2021-2024); J&P Cycles' 550-1159 for the 2025-2027 Street Bob, Low Rider S and ST | kept |
+| Fat Bob 114 (2018-2026) | RevZilla "Grand National Slip-On Mufflers For Harley Softail Fat Bob 2018-2023", USD 731.95 | kept |
+| Road Glide (2023-2026) | S&S 550-0693 / 550-0694 "for 2017-Up Touring M8 engines except trike models" | kept |
+| Scout (2015-2024) | RevZilla "Grand National Slip-On Mufflers For Indian Scout 2019-2024"; S&S's Scout feature page, 2015-2023 | kept |
+| Scout Bobber, 101 Scout (2025-2026) | S&S 550-1121 "on all 2025 Indian Scout Models", USD 469.95, "40% weight savings over stock" | kept |
+| Pan America 1250 | S&S sells it its own slip-on, 550-1081 (USD 895.95, "19% weight savings"), not a Grand National | dropped |
+| V-Rod Muscle, VRSCA V-Rod | RevZilla's V-Rod exhaust list (85 items; the S&S item found is an exhaust stud) and J&P Cycles' V-Rod pages (Bassani, Akrapovič, Rinehart): no Grand National | dropped |
+| Chief Dark Horse, Chief Bobber Dark Horse, Sport Chief, Challenger, Chieftain Dark Horse, Pursuit Dark Horse | S&S's own 2024, 2025 and 2026 Indian lists: Grand National only for the Scout and FTR 1200; Qualifier systems, Broadhead and Fishtail slip-ons for the rest | dropped |
+| FTR 1200 S | S&S's FTR Grand National slip-on (550-0854) is already its own row, `SS-FTR1200-SLIP` (section 24) | dropped: one row per product per bike |
+
+A family name ("2014-Up Sportster", "2017-Up Touring M8", "all 2025 Indian
+Scout Models") and year overlap count as listed, as in sections 42-44. The
+fresh search found the Fat Bob, Nightster, Sportster S, Street Bob, both Low
+Riders and the Scouts; it did not reach S&S's shop pages (robots.txt did not
+answer) and found nothing for the Breakout, Iron 883, Forty-Eight or Road
+Glide, which the audit's pages name. Neither search found a Grand National
+for any dropped bike. `named_fitment.py` names the 13 bikes and drops the
+800 cc floor.
+
+Values do not change. The 13 kept bikes gain 0.075-0.362 s as before; the
+dropped fits were worth 0.046-0.157 s. Each dropped bike keeps other
+exhausts (Vance & Hines PowerDual, SuperTrapp's universal slip-on; the Indian
+Chiefs and the Challenger family also S&S's Grand National full-system row,
+the Chiefs S&S's Qualifier; the FTR its own S&S slip-on).
+
+Code:
+- `named_fitment.py`: `SS-GN-RE` names the 13 bikes and drops the 800 cc
+  floor; the patch chain already runs named fitment last;
+- tests: `test_named_fitment.py` (the 10 dropped bikes); section 24's
+  evidence row for the slip-on (`cruiser_v_twin_exhausts`, checked by
+  `test_cruiser_exhausts.py`) now records 13 bikes and a smallest power ratio
+  of 1.029 (Sportster S), with a note of the narrowing.
+
+DB: part 183 changes. Fits go from 37,789 to 37,779: 10 lost, none gained.
+Parts stay at 522. No stock time moves: the baselines are bit-identical and
+accuracy matches its baseline.
+
+Leads:
+- S&S's Grand National full-system row (`SS-GN-CRUISE`) still fits the
+  Chief, Challenger, Chieftain and Pursuit, for which S&S's Indian lists show
+  no Grand National system, only Qualifiers: the next row.
+- Vance & Hines PowerDual (`VH-PD-2IN1`) fits the V-Rods, FTR 1200 S and Pan
+  America; its fitment is not read yet.
+- `SAS-LRST-SLP` ("S&S Slip-On Low Rider ST (1868cc)"): S&S sells Grand
+  National, Slash Cut and Slash Down slip-ons for the M8 Softail; which one
+  the row is stays unsettled.
+- S&S slip-ons not in the catalog: Pan America 550-1081, Challenger and
+  Chieftain Broadhead (550-1075 / 550-1076) and Fishtail (550-1077).
+- Only relative weight savings are printed (40 % for the 2025 Scout, 19 %
+  for the Pan America), so the row's mass stays as it was.

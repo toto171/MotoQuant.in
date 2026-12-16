@@ -97,6 +97,19 @@ Enfield's own pages:
   Classic 650. The rule names the two bikes, and the displacement window
   goes.
 
+Section 55 narrows S&S's Grand National slip-on, read on S&S's product pages
+and Indian lists and on dealers' fitment lists:
+
+* **S&S Grand National slip-on** (``SS-GN-RE``) fitted every Harley-Davidson
+  and Indian V-twin from 800 cc. S&S sells it per model family: the 2014-on
+  Sportster, the Nightster, Sportster S, the M8 Softail Street Bob, Low Rider
+  S / ST, Breakout and Fat Bob, the 2017-on M8 Touring and the Indian Scout
+  (2015-2024 and every 2025 Scout). The rule names those 13 catalog bikes and
+  the 800 cc floor goes. S&S sells the Pan America its own slip-on, lists no
+  Grand National for the V-Rods, the Indian Chief, Challenger, Chieftain or
+  Pursuit, and the FTR 1200 S's Grand National is its own row
+  (``SS-FTR1200-SLIP``).
+
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). ``drop`` names match keys the maker's list
 makes wrong, with the value the row was written with. Rows named for one
@@ -111,6 +124,23 @@ import json
 _CRUISER_MAKERS = ["Harley-Davidson", "Indian"]
 _RE_INTERCEPTOR = "Interceptor 650 (2018-2024)"
 _RE_GT = "Continental GT 650 (2018-2024)"
+# section 55: the bikes S&S lists a Grand National slip-on for (by family and
+# year overlap)
+_GN_SLIP_ON_BIKES = [
+    "Iron 883 (2016-2022)",
+    "Forty-Eight (2016-2022)",
+    "Nightster (2022-2026)",
+    "Sportster S (2021-2024)",
+    "Street Bob 114 (2021-2026)",
+    "Low Rider S 117 (2022-2026)",
+    "Low Rider ST (2022-2026)",
+    "Breakout 117 (2023-2026)",
+    "Fat Bob 114 (2018-2026)",
+    "Road Glide (2023-2026)",
+    "Scout (2015-2024)",
+    "Scout Bobber (2025-2026)",
+    "101 Scout (2025-2026)",
+]
 _NS200 = [
     "Pulsar NS200 (2012-2016)",
     "Pulsar NS 200 (2017-2024)",
@@ -339,6 +369,42 @@ NAMED_FITMENT: dict[str, dict] = {
             "https://www.motopoto.com/collections/mwr-air-filters/products/mc-050-15",
             "https://moto-parts.ch/en/ktm/26714-mwr-full-race-airfilters-ktm-"
             "duke-125-200-390-2017-rc-125-250-390-2022-.html",
+        ],
+    },
+    # section 55: S&S Grand National slip-ons are sold per model family; the
+    # FTR 1200 S's (550-0854) is its own row, SS-FTR1200-SLIP
+    "SS-GN-RE": {
+        "add": {"models": _GN_SLIP_ON_BIKES},
+        "drop": {"displacement_min_cc": 800},
+        "fits": (
+            "S&S Grand National slip-on mufflers: Harley-Davidson Sportster "
+            "2014-on (550-1001), Nightster 2022-2024 (550-1074), Sportster S "
+            "2021-2024 (550-1111), M8 Softail Street Bob, Low Rider S / ST and "
+            "Breakout (550-0754B, 550-1159), Fat Bob 2018-2023, M8 Touring "
+            "2017-on (550-0693); Indian Scout 2019-2024 and every 2025 Scout "
+            "(550-1121). None for the Pan America, V-Rod, or Indian Chief, "
+            "Challenger, Chieftain and Pursuit"
+        ),
+        "urls": [
+            "https://www.sscycle.com/products/grand-national-ece-slip-on-mufflers-"
+            "black-with-black-end-cap-for-2014-up-h-d-sportster-models",
+            "https://www.sscycle.com/products/grand-national-nightster-black-4-5-"
+            "slip-on-muffler-for-2022-nightster/",
+            "https://shop.lifestylecycles.com/products/s-s-cycle-4-grand-national-"
+            "slip-on-muffler-stainless-steel-sportster-s-550-1111",
+            "https://www.arhcustom.com/product/s-s-cycles-grand-national-slip-on-"
+            "mufflers-in-black-for-harley-davidson-2018-2024-m8-softail-models-"
+            "550-0754b",
+            "https://www.jpcycles.com/product/ss-cycle-muffler-grand-national-4-"
+            "slip-on-for-harley-softail-2025",
+            "https://www.revzilla.com/motorcycle/ss-grand-national-slip-on-"
+            "mufflers-for-harley-softail-fat-bob-2018-2020",
+            "https://www.sscycle.com/feature/grand-national-touring-slip-on-mufflers",
+            "https://www.revzilla.com/motorcycle/ss-cycle-grand-national-slip-on-"
+            "mufflers-for-indian-scout-2019-2023",
+            "https://www.sscycle.com/products/grand-national-slip-on-muffler-for-"
+            "2025-indian-scout-black/",
+            "https://www.sscycle.com/shop-my-ride/2025/indian",
         ],
     },
 }
