@@ -937,6 +937,17 @@
    "trap_kmh": 220.8
   },
   {
+   "id": 229,
+   "manufacturer": "BMW",
+   "model": "S1000XR (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 999.0,
+   "et_s": 10.492,
+   "trap_kmh": 212.9
+  },
+  {
    "id": 197,
    "manufacturer": "Honda",
    "model": "CBR929RR Fireblade (2000-2001)",
@@ -992,17 +1003,6 @@
    "trap_kmh": 221.2
   },
   {
-   "id": 229,
-   "manufacturer": "BMW",
-   "model": "S1000XR (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 999.0,
-   "et_s": 10.53,
-   "trap_kmh": 211.3
-  },
-  {
    "id": 801,
    "manufacturer": "MV Agusta",
    "model": "F3 RR (2024-2026)",
@@ -1036,17 +1036,6 @@
    "trap_kmh": 213.9
   },
   {
-   "id": 233,
-   "manufacturer": "Ducati",
-   "model": "Multistrada V4 (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 1158.0,
-   "et_s": 10.568,
-   "trap_kmh": 211.0
-  },
-  {
    "id": 5,
    "manufacturer": "Suzuki",
    "model": "GSX-R 750 (2008-2010)",
@@ -1056,6 +1045,17 @@
    "displacement_cc": 750.0,
    "et_s": 10.585,
    "trap_kmh": 216.8
+  },
+  {
+   "id": 233,
+   "manufacturer": "Ducati",
+   "model": "Multistrada V4 (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 1158.0,
+   "et_s": 10.587,
+   "trap_kmh": 210.5
   },
   {
    "id": 231,
@@ -1498,17 +1498,6 @@
    "trap_kmh": 208.9
   },
   {
-   "id": 702,
-   "manufacturer": "BMW",
-   "model": "R 1300 GS (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 1300.0,
-   "et_s": 10.905,
-   "trap_kmh": 204.8
-  },
-  {
    "id": 21,
    "manufacturer": "Yamaha",
    "model": "YZF-R6 (2006-2007)",
@@ -1518,6 +1507,17 @@
    "displacement_cc": 599.0,
    "et_s": 10.907,
    "trap_kmh": 208.3
+  },
+  {
+   "id": 702,
+   "manufacturer": "BMW",
+   "model": "R 1300 GS (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 1300.0,
+   "et_s": 10.914,
+   "trap_kmh": 204.4
   },
   {
    "id": 34,
@@ -2352,8 +2352,8 @@
    "year_to": 2018,
    "category": "adventure",
    "displacement_cc": 1170.0,
-   "et_s": 11.615,
-   "trap_kmh": 185.3
+   "et_s": 11.631,
+   "trap_kmh": 184.8
   },
   {
    "id": 4632,
@@ -2539,8 +2539,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 937.0,
-   "et_s": 11.764,
-   "trap_kmh": 186.2
+   "et_s": 11.784,
+   "trap_kmh": 185.5
   },
   {
    "id": 241,
@@ -2763,17 +2763,6 @@
    "trap_kmh": 184.0
   },
   {
-   "id": 228,
-   "manufacturer": "BMW",
-   "model": "F850GS (2018-2026)",
-   "year_from": 2018,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 853.0,
-   "et_s": 12.07,
-   "trap_kmh": 176.1
-  },
-  {
    "id": 219,
    "manufacturer": "Suzuki",
    "model": "GSF1250 Bandit (2007-2016)",
@@ -2805,6 +2794,17 @@
    "displacement_cc": 748.0,
    "et_s": 12.083,
    "trap_kmh": 177.3
+  },
+  {
+   "id": 228,
+   "manufacturer": "BMW",
+   "model": "F850GS (2018-2026)",
+   "year_from": 2018,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 853.0,
+   "et_s": 12.089,
+   "trap_kmh": 175.7
   },
   {
    "id": 120,
@@ -2928,17 +2928,6 @@
    "trap_kmh": 172.7
   },
   {
-   "id": 713,
-   "manufacturer": "Suzuki",
-   "model": "V-Strom 800DE (2023-2026)",
-   "year_from": 2023,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 776.0,
-   "et_s": 12.275,
-   "trap_kmh": 175.2
-  },
-  {
    "id": 4604,
    "manufacturer": "Indian",
    "model": "Challenger (2020-2026)",
@@ -2948,6 +2937,17 @@
    "displacement_cc": 1768.0,
    "et_s": 12.286,
    "trap_kmh": 177.5
+  },
+  {
+   "id": 713,
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 800DE (2023-2026)",
+   "year_from": 2023,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 776.0,
+   "et_s": 12.293,
+   "trap_kmh": 174.7
   },
   {
    "id": 249,
@@ -3320,8 +3320,8 @@
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 853.0,
-   "et_s": 12.971,
-   "trap_kmh": 163.9
+   "et_s": 13.001,
+   "trap_kmh": 163.4
   },
   {
    "id": 214,
@@ -3467,17 +3467,6 @@
    "trap_kmh": 158.6
   },
   {
-   "id": 1721,
-   "manufacturer": "Honda",
-   "model": "X-ADV 750 (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 745.0,
-   "et_s": 13.509,
-   "trap_kmh": 154.4
-  },
-  {
    "id": 118,
    "manufacturer": "Kawasaki",
    "model": "Vulcan S (2015-2026)",
@@ -3487,6 +3476,17 @@
    "displacement_cc": 649.0,
    "et_s": 13.548,
    "trap_kmh": 153.6
+  },
+  {
+   "id": 1721,
+   "manufacturer": "Honda",
+   "model": "X-ADV 750 (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 745.0,
+   "et_s": 13.551,
+   "trap_kmh": 157.4
   },
   {
    "id": 4592,

@@ -33,12 +33,6 @@
    "why": "Figure is for another model year: BMW's current S 1000 R page; the 2025 update differs from the 2021 bike."
   },
   {
-   "manufacturer": "BMW",
-   "model": "S1000XR",
-   "year_from": 2020,
-   "why": "Figure is for another model year: BMW's current page; the 2020 bike predates the 2024 update."
-  },
-  {
    "manufacturer": "Benelli",
    "model": "TNT 300",
    "year_from": 2018,
@@ -3216,6 +3210,28 @@
     "quote": "Wet Weight***: 430 lb",
     "footnote": "***Wet weight includes the vehicle with all standard equipment and all fluids, including oil, coolant (as applicable) [... and a full tank of fuel; excludes options/accessories - tail paraphrased by fetch tool]",
     "figure": "430 lb"
+   },
+   "reads": 2
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "S1000XR",
+   "year_from": 2020,
+   "figure": "226 kg",
+   "label": "Wet weight (full tank)",
+   "fuel_state": "full",
+   "tank_l": 20.0,
+   "added_fuel_kg": null,
+   "kerb_kg": 226.0,
+   "replaced_dry_kg": 226.0,
+   "source": "MCNews.com.au, 2020 BMW S 1000 XR launch report, specifications block (BMW Motorrad Australia data)",
+   "url": "https://www.mcnews.com.au/?p=287415",
+   "quote": "Wet weight (full tank) Standard: 226 Kg",
+   "second_read": {
+    "url": "https://www.moto-data.net/bmw/s-1000xr-2020",
+    "quote": "Wet Weight: 226 kg / 498 lbs",
+    "footnote": "moto-data prints 121 kW / 165 hp @ 11000 and a 20 L tank on the same page; inSella's 2020 test quotes 226 kg declared. BMW's own road-ready figures are to EU 168/2013 (90 % of the tank); taken here as the full-tank figure both reads label it, a 1.5 kg difference.",
+    "figure": "226 kg"
    },
    "reads": 2
   }

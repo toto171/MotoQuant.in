@@ -1273,7 +1273,7 @@ def _build_tires_from_spec(spec: BikeSpec) -> TireParams:
         # cluster mean|Δ| from 0.564s → 0.499s (-65ms, crosses 50ms improvement gate).
     elif cat in ("sport", "naked") and disp < 300:
         mu = 1.15  # entry-level budget tires (R15, Duke 200, Pulsar)
-    elif cat in ("cruiser", "adventure") and (spec.peak_power_hp or 0.0) >= 165:
+    elif cat in ("cruiser", "adventure") and (spec.peak_power_hp or 0.0) >= 162:
         # Sport-derived muscle cruisers / crossover ADVs (Diavel V4, Rocket 3
         # Storm R, Multistrada V4/RS, S1000XR) ship on sport / sport-touring
         # radials (Diablo Rosso III, Scorpion Trail II, 240-section rears) --
@@ -1282,6 +1282,9 @@ def _build_tires_from_spec(spec: BikeSpec) -> TireParams:
         # starved at launch (60ft 2.1s+ vs real ~1.65s), uniformly +0.5..+0.8s
         # slow vs instrumented benchmarks. Gate at 165hp so genuine ADVs on
         # trail rubber (1290 SAR 160hp, Pan America 150hp) keep the default.
+        # 2026-12-16: the gate was drawn when the S1000XR carried BMW's 165 PS
+        # as hp. In hp (121 kW = 162.3 hp) the same bikes are in at 162 and
+        # the 1290 SAR (160) stays out; no bike changes side.
         mu = 1.40 if cat == "cruiser" else 1.32
     elif cat == "cruiser":
         mu = 1.20  # touring compound, heavier loads
