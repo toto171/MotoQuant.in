@@ -7,7 +7,7 @@ All data from manufacturer service manuals and published dyno results.
 
 import numpy as np
 
-from .category_profiles import CATEGORY_REFERENCE_LITRE_195P
+from .category_profiles import CATEGORY_REFERENCE_LITRE_195P, LITRE_SPORT_MIN_HP
 from .models import (
     BOOST_NA,
     CLUTCH_LOCKUP,
@@ -122,9 +122,10 @@ def _synthetic_torque_curve(
             x = (rpm - peak_rpm) / (peak_rpm - idle_rpm)
             # Gate the Gaussian sigma by peak torque magnitude and power:
             # - Mid-range mid-torque 500-700cc: broader curve (sigma < 1.8)
-            # - Modern litre bikes (≥195 hp): narrower curves (sigma=2.2)
+            # - Modern litre bikes (>= LITRE_SPORT_MIN_HP, the litre-sport
+            #   class line): narrower curves (sigma=2.2)
             # - Small/older bikes: standard curve (sigma=1.8)
-            if peak_power_hp and peak_power_hp >= 195.0:
+            if peak_power_hp and peak_power_hp >= LITRE_SPORT_MIN_HP:
                 sigma = 2.2  # modern litre superbikes: narrow band
             elif peak_torque_nm < 70.0 and peak_torque_nm >= 50.0:
                 sigma = 1.40  # mid-range 500-700cc naked: very flat torque
@@ -158,7 +159,7 @@ def _synthetic_torque_curve(
                 frac_rl = (rpm - peak_power_rpm) / max(
                     1.0, redline_rpm - peak_power_rpm
                 )
-                # Modern litre bikes (≥195 hp) have steeper high-RPM decay (0.48);
+                # Modern litre bikes (>= LITRE_SPORT_MIN_HP) have steeper high-RPM decay (0.48);
                 # mid-range mid-torque 500-700cc 4-cyl have PLATEAU-LIKE falloff (0.88) to maintain shifts;
                 # mid-range 2-cyl: moderate falloff (0.58);
                 # older/smaller bikes have gentler falloff (0.55)
@@ -166,7 +167,7 @@ def _synthetic_torque_curve(
                 # torque curves per dyno testing. CB650R dyno shows 87.5% of peak at 4000 rpm, staying
                 # >75% all the way to redline. Using 0.88 creates a plateau-like curve that enables
                 # gear shifts at 11000+ rpm instead of forcing them at redline.
-                if peak_power_hp and peak_power_hp >= 195.0:
+                if peak_power_hp and peak_power_hp >= LITRE_SPORT_MIN_HP:
                     T_at_redline_factor = 0.48  # modern litre: steep decay
                 elif peak_torque_nm < 70.0 and peak_torque_nm >= 50.0:
                     T_at_redline_factor = 0.88  # mid-range 4-cyl 500-800cc: plateau-like (was 0.58→0.72→0.82)

@@ -31,8 +31,8 @@
    "year_to": 2025,
    "category": "sport",
    "displacement_cc": 998.0,
-   "et_s": 9.783,
-   "trap_kmh": 249.2
+   "et_s": 9.799,
+   "trap_kmh": 248.1
   },
   {
    "id": 330,
@@ -42,8 +42,8 @@
    "year_to": 2018,
    "category": "sport",
    "displacement_cc": 999.0,
-   "et_s": 9.806,
-   "trap_kmh": 254.9
+   "et_s": 9.819,
+   "trap_kmh": 254.0
   },
   {
    "id": 331,
@@ -53,19 +53,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 1099.0,
-   "et_s": 9.821,
-   "trap_kmh": 252.9
-  },
-  {
-   "id": 43,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-14R (2012-2023)",
-   "year_from": 2012,
-   "year_to": 2023,
-   "category": "sport",
-   "displacement_cc": 1441.0,
-   "et_s": 9.834,
-   "trap_kmh": 241.4
+   "et_s": 9.831,
+   "trap_kmh": 252.1
   },
   {
    "id": 292,
@@ -97,8 +86,8 @@
    "year_to": 2025,
    "category": "sport",
    "displacement_cc": 999.0,
-   "et_s": 9.877,
-   "trap_kmh": 247.0
+   "et_s": 9.895,
+   "trap_kmh": 244.4
   },
   {
    "id": 29,
@@ -108,30 +97,8 @@
    "year_to": 2023,
    "category": "sport",
    "displacement_cc": 999.0,
-   "et_s": 9.891,
-   "trap_kmh": 244.6
-  },
-  {
-   "id": 332,
-   "manufacturer": "MV Agusta",
-   "model": "F4 RC (2017-2019)",
-   "year_from": 2017,
-   "year_to": 2019,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 9.894,
-   "trap_kmh": 246.2
-  },
-  {
-   "id": 63,
-   "manufacturer": "Aprilia",
-   "model": "RSV4 Factory (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 1099.0,
    "et_s": 9.898,
-   "trap_kmh": 245.8
+   "trap_kmh": 244.2
   },
   {
    "id": 4623,
@@ -156,6 +123,17 @@
    "trap_kmh": 244.8
   },
   {
+   "id": 63,
+   "manufacturer": "Aprilia",
+   "model": "RSV4 Factory (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 1099.0,
+   "et_s": 9.914,
+   "trap_kmh": 245.2
+  },
+  {
    "id": 51,
    "manufacturer": "BMW",
    "model": "M1000RR (2021-2024)",
@@ -163,19 +141,8 @@
    "year_to": 2024,
    "category": "sport",
    "displacement_cc": 999.0,
-   "et_s": 9.928,
-   "trap_kmh": 244.4
-  },
-  {
-   "id": 50,
-   "manufacturer": "BMW",
-   "model": "S 1000 RR (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 9.951,
-   "trap_kmh": 243.6
+   "et_s": 9.939,
+   "trap_kmh": 243.7
   },
   {
    "id": 295,
@@ -185,8 +152,19 @@
    "year_to": 2025,
    "category": "sport",
    "displacement_cc": 998.0,
-   "et_s": 9.959,
-   "trap_kmh": 246.5
+   "et_s": 9.944,
+   "trap_kmh": 246.6
+  },
+  {
+   "id": 332,
+   "manufacturer": "MV Agusta",
+   "model": "F4 RC (2017-2019)",
+   "year_from": 2017,
+   "year_to": 2019,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 9.945,
+   "trap_kmh": 243.4
   },
   {
    "id": 12,
@@ -211,26 +189,15 @@
    "trap_kmh": 240.3
   },
   {
-   "id": 41,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-10R (2021-2024)",
-   "year_from": 2021,
+   "id": 50,
+   "manufacturer": "BMW",
+   "model": "S 1000 RR (2019-2024)",
+   "year_from": 2019,
    "year_to": 2024,
    "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 9.968,
-   "trap_kmh": 238.7
-  },
-  {
-   "id": 42,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-10RR (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 9.985,
-   "trap_kmh": 239.5
+   "displacement_cc": 999.0,
+   "et_s": 9.983,
+   "trap_kmh": 242.0
   },
   {
    "id": 56,
@@ -244,15 +211,26 @@
    "trap_kmh": 239.3
   },
   {
-   "id": 778,
-   "manufacturer": "BMW",
-   "model": "M 1000 XR (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
+   "id": 42,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10RR (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
    "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.005,
-   "trap_kmh": 229.9
+   "displacement_cc": 998.0,
+   "et_s": 10.024,
+   "trap_kmh": 238.1
+  },
+  {
+   "id": 41,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.026,
+   "trap_kmh": 235.8
   },
   {
    "id": 3605,
@@ -277,15 +255,26 @@
    "trap_kmh": 232.6
   },
   {
-   "id": 49,
+   "id": 43,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-14R (2012-2023)",
+   "year_from": 2012,
+   "year_to": 2023,
+   "category": "sport",
+   "displacement_cc": 1441.0,
+   "et_s": 10.049,
+   "trap_kmh": 231.9
+  },
+  {
+   "id": 778,
    "manufacturer": "BMW",
-   "model": "S 1000 RR (2015-2018)",
-   "year_from": 2015,
-   "year_to": 2018,
+   "model": "M 1000 XR (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
    "category": "sport",
    "displacement_cc": 999.0,
    "et_s": 10.052,
-   "trap_kmh": 238.2
+   "trap_kmh": 227.4
   },
   {
    "id": 4608,
@@ -299,17 +288,6 @@
    "trap_kmh": 237.4
   },
   {
-   "id": 10,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 1000 (2017-2023)",
-   "year_from": 2017,
-   "year_to": 2023,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.056,
-   "trap_kmh": 238.7
-  },
-  {
    "id": 60,
    "manufacturer": "Ducati",
    "model": "Streetfighter V4 (2020-2024)",
@@ -317,8 +295,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 1103.0,
-   "et_s": 10.057,
-   "trap_kmh": 234.9
+   "et_s": 10.059,
+   "trap_kmh": 234.8
   },
   {
    "id": 4584,
@@ -332,15 +310,26 @@
    "trap_kmh": 229.8
   },
   {
-   "id": 45,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja H2 (2015-2023)",
+   "id": 49,
+   "manufacturer": "BMW",
+   "model": "S 1000 RR (2015-2018)",
    "year_from": 2015,
+   "year_to": 2018,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.066,
+   "trap_kmh": 237.3
+  },
+  {
+   "id": 10,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000 (2017-2023)",
+   "year_from": 2017,
    "year_to": 2023,
    "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.082,
-   "trap_kmh": 233.2
+   "displacement_cc": 999.0,
+   "et_s": 10.067,
+   "trap_kmh": 238.0
   },
   {
    "id": 329,
@@ -354,17 +343,6 @@
    "trap_kmh": 235.7
   },
   {
-   "id": 20,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R1M (2015-2023)",
-   "year_from": 2015,
-   "year_to": 2023,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.09,
-   "trap_kmh": 238.4
-  },
-  {
    "id": 19,
    "manufacturer": "Yamaha",
    "model": "YZF-R1 (2015-2019)",
@@ -372,8 +350,19 @@
    "year_to": 2019,
    "category": "sport",
    "displacement_cc": 998.0,
-   "et_s": 10.092,
-   "trap_kmh": 238.4
+   "et_s": 10.102,
+   "trap_kmh": 239.0
+  },
+  {
+   "id": 20,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1M (2015-2023)",
+   "year_from": 2015,
+   "year_to": 2023,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.104,
+   "trap_kmh": 239.1
   },
   {
    "id": 302,
@@ -385,6 +374,17 @@
    "displacement_cc": 998.0,
    "et_s": 10.108,
    "trap_kmh": 238.0
+  },
+  {
+   "id": 45,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja H2 (2015-2023)",
+   "year_from": 2015,
+   "year_to": 2023,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.11,
+   "trap_kmh": 231.8
   },
   {
    "id": 9,
@@ -471,19 +471,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 999.0,
-   "et_s": 10.15,
-   "trap_kmh": 233.0
-  },
-  {
-   "id": 293,
-   "manufacturer": "Ducati",
-   "model": "Streetfighter V4S (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "naked",
-   "displacement_cc": 1103.0,
    "et_s": 10.154,
-   "trap_kmh": 237.2
+   "trap_kmh": 232.9
   },
   {
    "id": 299,
@@ -519,6 +508,17 @@
    "trap_kmh": 234.6
   },
   {
+   "id": 293,
+   "manufacturer": "Ducati",
+   "model": "Streetfighter V4S (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "naked",
+   "displacement_cc": 1103.0,
+   "et_s": 10.169,
+   "trap_kmh": 236.4
+  },
+  {
    "id": 3606,
    "manufacturer": "MV Agusta",
    "model": "Brutale 1000 RR Assen (2024-2025)",
@@ -526,7 +526,7 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 998.0,
-   "et_s": 10.163,
+   "et_s": 10.175,
    "trap_kmh": 233.9
   },
   {
@@ -539,17 +539,6 @@
    "displacement_cc": 999.0,
    "et_s": 10.182,
    "trap_kmh": 231.4
-  },
-  {
-   "id": 98,
-   "manufacturer": "MV Agusta",
-   "model": "Brutale 1000 RR (2019-2024)",
-   "year_from": 2019,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 998.0,
-   "et_s": 10.182,
-   "trap_kmh": 232.5
   },
   {
    "id": 3,
@@ -605,6 +594,17 @@
    "displacement_cc": 1340.0,
    "et_s": 10.199,
    "trap_kmh": 226.2
+  },
+  {
+   "id": 98,
+   "manufacturer": "MV Agusta",
+   "model": "Brutale 1000 RR (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 998.0,
+   "et_s": 10.214,
+   "trap_kmh": 231.2
   },
   {
    "id": 2,

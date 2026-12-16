@@ -21,9 +21,12 @@ from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 
 logging.getLogger("motoquant").setLevel(logging.ERROR)
 
-# Kawasaki 2015 Ninja H2 rated figures (iamabiker 2014 spec sheet) and
-# Cycle World's Nov-2015 rear-wheel dyno of the same bike.
-H2_RATED_HP = 207.0  # 210 PS with ram air @ 11,000 rpm
+# Kawasaki 2015 Ninja H2 rated figures (iamabiker 2014 spec sheet, Kawasaki
+# 2015 press kit) and Cycle World's Nov-2015 rear-wheel dyno of the same bike.
+# Static 147.2 kW (200 PS) @ 11,000 rpm; the simulator adds ram air itself
+# (154.5 kW, 210 PS). It was the ram-air 207 hp until the 2026-12 litre-sport
+# audit (reports/litre195_audit_2026_12.md).
+H2_RATED_HP = 197.4
 H2_RATED_NM = 133.5  # @ 10,500 rpm
 H2_CW_WHEEL_HP = 189.8
 H2_CW_WHEEL_NM = 123.7
