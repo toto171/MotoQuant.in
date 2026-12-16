@@ -74,12 +74,14 @@ period gets the maker's own rating; nothing else is changed between them.
 ## 4. Result
 
 Reference times are bit-identical (K5 10.0798 s, R1 10.1155 s, Hayabusa
-10.0834 s).
+10.0834 s). Figures are on main after the 600-1000 cc rating pass (PR 331);
+before it, the same change took the headline from 0.2204 s over 283 to
+0.2203 s over 284.
 
 | | Before | After |
 | --- | --- | --- |
-| Headline weighted mean abs error | 0.2204 s over 283 | 0.2203 s over 284 |
-| Weighted bias | −0.0405 s | −0.0413 s |
+| Headline weighted mean abs error | 0.2213 s over 284 | 0.2212 s over 285 |
+| Weighted bias | −0.0415 s | −0.0423 s |
 | Commuter under 150 cc | 0.2962 s (n 8), bias −0.2669 | 0.2862 s (n 9), bias −0.2604 |
 | Supra GTR 150, Otomotif 6/2016 | −0.08 s (2018 entry, fallback) | −0.06 s (2016 entry) |
 | Supra GTR 150, GridOto 2/2020 | not scored | −0.23 s, trap 114.9 vs 107.5 km/h |

@@ -89,7 +89,7 @@
   {
    "key": "Honda|CBR900RR|1998|torque-fraction-below-verified",
    "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
-   "detail": "130 hp @ 11500, 99 Nm @ 9500: torque at the power peak 0.813 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
+   "detail": "130 hp @ 11500, 99 Nm @ 9500: torque at the power peak 0.813 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
    "key": "Honda|RS150R (Malaysia)|2017|engine-family-rpm",
@@ -114,7 +114,7 @@
   {
    "key": "Indian|Chief Bobber Dark Horse (2022-2026)|2022|torque-fraction-below-verified",
    "why": "Not settled by a maker document yet.",
-   "detail": "79 hp @ 4500, 162.7 Nm @ 2900: torque at the power peak 0.768 x peak torque, below 0.771, the lowest of 13 documented 4T-2cyl ratings"
+   "detail": "79 hp @ 4500, 162.7 Nm @ 2900: torque at the power peak 0.768 x peak torque, below 0.771, the lowest of 17 documented 4T-2cyl ratings"
   },
   {
    "key": "Jawa|Jawa 42|2018|torque-at-power-peak-above-peak-torque",
@@ -154,7 +154,7 @@
   {
    "key": "Norton|V4SV|2022|torque-fraction-below-verified",
    "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). Read in the big-bike rating pass (2026-12-16): 125 Nm at 9,000 rpm in three reads (bikesales, Motorrad & Reisen, Bennetts), now stored; power 185 at 12,500 (bikesales, Motorrad & Reisen), whose kW reads differ (135 and 136 kW), so hp or PS is not settled. A V4 may sit below a band drawn mostly from inline fours.",
-   "detail": "185 hp @ 12500, 125 Nm @ 9000: torque at the power peak 0.843 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
+   "detail": "185 hp @ 12500, 125 Nm @ 9000: torque at the power peak 0.843 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
    "key": "Royal Enfield|Classic 650|2025|engine-family-rpm",
@@ -174,22 +174,17 @@
   {
    "key": "Suzuki|GSF1250 Bandit|2007|torque-fraction-below-verified",
    "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
-   "detail": "98 hp @ 7500, 108 Nm @ 3750: torque at the power peak 0.862 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
+   "detail": "96.6 hp @ 7500, 108 Nm @ 3700: torque at the power peak 0.849 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
    "key": "Suzuki|GSX-R 1000|2007|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "183 hp @ 11250, 115 Nm @ 9500 vs Suzuki GSX-R 1000 (2009-2011) 183 hp @ 12000, 115.5 Nm @ 9500: same engine and figures, different rpm"
+   "detail": "182.4 hp @ 11250, 115 Nm @ 9500 vs Suzuki GSX-R 1000 (2009-2011) 182.4 hp @ 12000, 115.5 Nm @ 9500: same engine and figures, different rpm"
   },
   {
    "key": "Suzuki|GSX-R 1000|2009|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "183 hp @ 12000, 115.5 Nm @ 9500 vs Suzuki GSX-R 1000 (2007-2008) 183 hp @ 11250, 115 Nm @ 9500: same engine and figures, different rpm"
-  },
-  {
-   "key": "Suzuki|GSX-R 750 (2011-2024)|2011|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "148 hp @ 12800, 86 Nm @ 11200 vs Suzuki GSX-R750 K5 (2005-2006) 148 hp @ 13200, 86 Nm @ 11200: same engine and figures, different rpm"
+   "detail": "182.4 hp @ 12000, 115.5 Nm @ 9500 vs Suzuki GSX-R 1000 (2007-2008) 182.4 hp @ 11250, 115 Nm @ 9500: same engine and figures, different rpm"
   },
   {
    "key": "Suzuki|GSX-R 750|1985|torque-at-power-peak-above-peak-torque",
@@ -197,14 +192,9 @@
    "detail": "108 hp @ 10500, 71 Nm @ 8500: 73.2 Nm at the power peak, 1.032 x peak torque"
   },
   {
-   "key": "Suzuki|GSX-R750 K5|2005|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "148 hp @ 13200, 86 Nm @ 11200 vs Suzuki GSX-R 750 (2011-2024) (2011-2024) 148 hp @ 12800, 86 Nm @ 11200: same engine and figures, different rpm"
-  },
-  {
    "key": "Suzuki|GSX-S950 (2022-2026)|2022|torque-fraction-below-verified",
    "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
-   "detail": "95 hp @ 9250, 92 Nm @ 7250: torque at the power peak 0.795 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
+   "detail": "93.9 hp @ 9250, 92 Nm @ 7250: torque at the power peak 0.786 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
    "key": "Suzuki|SV650X|2018|engine-family-rpm",
@@ -224,7 +214,7 @@
   {
    "key": "Triumph|Speed Twin 900|2019|torque-fraction-below-verified",
    "why": "Not settled by a maker document yet.",
-   "detail": "64.8 hp @ 7700, 80 Nm @ 5900: torque at the power peak 0.749 x peak torque, below 0.771, the lowest of 13 documented 4T-2cyl ratings"
+   "detail": "64.8 hp @ 7700, 80 Nm @ 5900: torque at the power peak 0.749 x peak torque, below 0.771, the lowest of 17 documented 4T-2cyl ratings"
   },
   {
    "key": "Yamaha|RD350|1973|torque-at-power-peak-above-peak-torque",
@@ -235,11 +225,6 @@
    "key": "Yamaha|RD400 Daytona|1976|torque-at-power-peak-above-peak-torque",
    "why": "Period two-stroke claim; no readable maker document found (reports/platform_rows_2026_12.md, two-stroke section).",
    "detail": "44 hp @ 7000, 41 Nm @ 6500: 44.8 Nm at the power peak, 1.092 x peak torque"
-  },
-  {
-   "key": "Yamaha|YZF-R6 (5SL)|2003|torque-at-power-peak-above-peak-torque",
-   "why": "Not settled by a maker document yet.",
-   "detail": "123 hp @ 13000, 66 Nm @ 12000: 67.4 Nm at the power peak, 1.021 x peak torque"
   },
   {
    "key": "Yezdi|250 Classic|1978|power-at-torque-peak-above-peak-power",

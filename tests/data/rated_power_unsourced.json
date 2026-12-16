@@ -1113,18 +1113,6 @@
    "class": "two_stroke",
    "why": "not read yet"
   },
-  "Kawasaki|Ninja 1000 (Z1000SX)|2011": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja 1000SX|2020": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja 1100SX (2025-2026)|2025": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Kawasaki|Ninja 300|2013": {
    "class": "entry_200_300",
    "why": "not read yet"
@@ -1161,18 +1149,6 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Kawasaki|Ninja ZX-10R|2004": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-10R|2006": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-10R|2008": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Kawasaki|Ninja ZX-10R|2011": {
    "class": "litre_sport_195p",
    "why": "not read yet"
@@ -1203,23 +1179,11 @@
   },
   "Kawasaki|Ninja ZX-6R|2003": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-6R|2009": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-6R|2019": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "static rating unsettled: motorcyclespecs 2003 '86 kW / 118 hp @ 12500'; Motorrad & Reisen 2003 '125 PS (92 kW)' (no rpm, likely ram air) and 2004 '118 PS (86,8 kW) bei 13.000'; no Kawasaki document read"
   },
   "Kawasaki|Ninja ZX-7R|2000": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-9R|2000": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "sources disagree: motorcyclespecs 1998-99 table '83.4 kW / 111.9 hp @ 11700' vs its text '91kW (122bhp)'; no Kawasaki document read"
   },
   "Kawasaki|Versys 1000 SE|2022": {
    "class": "adventure",
@@ -1261,10 +1225,6 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Kawasaki|Z1000|2014": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Kawasaki|Z400|2019": {
    "class": "mid_twin_300_500",
    "why": "not read yet"
@@ -1277,37 +1237,17 @@
    "class": "sport_twin_600_1300",
    "why": "not read yet"
   },
-  "Kawasaki|Z750|2007": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Z800|2013": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Kawasaki|Z900 (2025-2026)|2025": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Z900RS|2018": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Kawasaki|Z900|2020": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "market split: Kawasaki Australia 2025 '92.2 kW {125 PS} / 9,500 rpm' vs Motorrad & Reisen 2025 '124 PS ( 91,3 kW )' (Euro 5+); stored 123.0 matches neither"
   },
   "Kawasaki|ZRX1200R (2001-2008)|2001": {
    "class": "big_road_1100p",
    "why": "not read yet"
   },
-  "Kawasaki|ZX-6R|2024": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Kawasaki|ZX-9R Ninja|1994": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "sources disagree: motorcyclespecs 1994 '139 hp / 103.6 kW @ 10500' vs Bennetts '125bhp (93.2kW) @ 10,500rpm'; Motorrad & Reisen starts at 1995 '141 PS (102,9 kW)'"
   },
   "Kove|450 Rally (2023-2026)|2023": {
    "class": "single_300_500",
@@ -1481,68 +1421,16 @@
    "class": "sport_twin_600_1300",
    "why": "not read yet"
   },
-  "Suzuki|GSX-R 1000|2001": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R 1000|2003": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R 1000|2007": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R 1000|2009": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Suzuki|GSX-R 1000|2017": {
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Suzuki|GSX-R 600 (2008-2010)|2008": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R 600 (2011-2024)|2011": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R 600|2006": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R 750 (2011-2024)|2011": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Suzuki|GSX-R 750|1985": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R 750|2008": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R1000R (2026)|2026": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "export rating unsettled: totalmotorcycle '100 hp (74.6 kW) @ 10500', Visordown '106bhp @ 10,500'; the Suzuki archive prints the Japanese 56.6 kW (77 PS)"
   },
   "Suzuki|GSX-R125|2017": {
    "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R750 K5|2005": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-S1000GT|2022": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-S1000|2021": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Suzuki|GSX-S125|2017": {
@@ -1551,11 +1439,7 @@
   },
   "Suzuki|GSX-S750|2015": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-S950 (2022-2026)|2022": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "market/year: the 2015 US GSX-S750 was the renamed GSR750 (Suzuki archive GSR750 78 kW/106 PS; Motorrad & Reisen 2015 '106 PS (77,4 kW)'); 114 is the 2017 model's PS (archive 2017 '83kW(112PS)'). Needs a year/market split, not a unit fix"
   },
   "Suzuki|GSX1400 (2001-2008)|2001": {
    "class": "big_road_1100p",
@@ -1591,10 +1475,6 @@
   },
   "Suzuki|Hayabusa|2021": {
    "class": "big_road_1100p",
-   "why": "not read yet"
-  },
-  "Suzuki|Katana|2019": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Suzuki|RG500 Gamma|1985": {
@@ -1825,20 +1705,8 @@
    "class": "commuter_sub150",
    "why": "not read yet"
   },
-  "Yamaha|FZ1 Fazer|2006": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Yamaha|FZ25|2017": {
    "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Yamaha|FZ6 Fazer|2004": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|FZR1000 EXUP|1989": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Yamaha|FZS 25|2023": {
@@ -1855,26 +1723,6 @@
   },
   "Yamaha|MT-07|2018": {
    "class": "sport_twin_600_1300",
-   "why": "not read yet"
-  },
-  "Yamaha|MT-09 SP|2021": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|MT-09 Y-AMT (2024-2026)|2024": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|MT-09|2021": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|MT-10 SP|2022": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|MT-10|2016": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Yamaha|MT-125|2020": {
@@ -1973,14 +1821,6 @@
    "class": "sport_twin_600_1300",
    "why": "not read yet"
   },
-  "Yamaha|XSR900 GP|2024": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|XSR900|2022": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Yamaha|Y15ZR (Malaysia)|2015": {
    "class": "commuter_sub150",
    "why": "not read yet"
@@ -2017,22 +1857,6 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Yamaha|YZF-R1|2002": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R1|2004": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R1|2007": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R1|2009": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Yamaha|YZF-R1|2015": {
    "class": "litre_sport_195p",
    "why": "not read yet"
@@ -2045,28 +1869,8 @@
    "class": "mid_twin_300_500",
    "why": "not read yet"
   },
-  "Yamaha|YZF-R6 (13S)|2008": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R6 (5SL)|2003": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R6|2006": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R6|2017": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Yamaha|YZF-R7|2022": {
    "class": "sport_twin_600_1300",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R9|2025": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Yezdi|250 Classic|1978": {
