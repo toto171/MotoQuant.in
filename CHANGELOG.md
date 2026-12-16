@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — rated power as a sourced field, held by CI (2026-12-16)
+- A catalog row records its maker's kW as its own field (`rated_power`: the
+  figure and two reads), `spec_from_dict` derives `peak_power_hp` from it
+  (kW × 1.341, 0.1 hp), and `scripts/check_rated_power.py` (`make
+  rated-power`, CI) fails a row whose hp is not that conversion, a field
+  with fewer than two reads, or a row with no field that is not listed in
+  `tests/data/rated_power_unsourced.json`. It prints the unsourced rows per
+  class: 13 of 537 rows are sourced to start, the rest follow class by
+  class. No simulated time moves. `reports/rated_power_2026_12.md`.
+
 ### Fixed — big-bike ratings at the makers' static kW (2026-12-16)
 - 13 cruiser 1300+, big-road, touring and cruiser 700-1300 rows carried a PS
   or CV figure, or Kawasaki's ram-air figure, as hp. Each now carries the

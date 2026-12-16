@@ -24,6 +24,7 @@ import urllib.parse
 from collections.abc import Iterator
 from typing import Any
 
+from .rated_power import hp_from_rated
 from .spec import BikeSpec
 
 logger = logging.getLogger(__name__)
@@ -687,6 +688,10 @@ def spec_from_dict(data: dict[str, Any], source_name: str = "spec_sheet") -> Bik
     for k, v in data.items():
         if hasattr(spec, k):
             setattr(spec, k, v)
+    # A row that records its maker's rating runs on the converted figure
+    # (motoquant/scraper/rated_power.py); the literal beside it is held to it.
+    if isinstance(data.get("rated_power"), dict):
+        spec.peak_power_hp = hp_from_rated(data["rated_power"])
     # Set high confidence for manually entered data
     for f in data:
         if hasattr(spec, f) and f not in ("manufacturer", "model_name", "source_name"):

@@ -104,6 +104,10 @@ benchmark-market: ## Market / model-year gate: each measured test against the ca
 engine-ratings: ## Catalog rating gate: power/torque/rpm consistency, maker-document band, same-engine rpm, overlapping rows, vs its baseline (~2 s)
 	$(PY) scripts/check_engine_ratings.py
 
+.PHONY: rated-power
+rated-power: ## Rated-power gate: every catalog row's hp is its maker's sourced kW x 1.341 or listed unsourced; per-class residual (~2 s)
+	$(PY) scripts/check_rated_power.py
+
 .PHONY: engine-layouts
 engine-layouts: ## Catalog layout gate: cylinder_config vs maker documents (scripts/engine_layouts.json), model name and same-engine rows, vs its baseline (~2 s)
 	$(PY) scripts/check_engine_layouts.py

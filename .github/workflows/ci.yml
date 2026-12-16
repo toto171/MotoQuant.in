@@ -138,6 +138,15 @@ jobs:
         # tests/data/engine_layouts_baseline.json. No simulation (~2 s).
         run: python scripts/check_engine_layouts.py
 
+      - name: Rated-power gate (sourced kW or listed unsourced)
+        # A catalog row's power is its maker's kW, recorded with two reads in
+        # its rated_power field and converted with 1.341 hp/kW, or the row is
+        # listed in tests/data/rated_power_unsourced.json. A row in neither
+        # place, an hp that is not the conversion, a field with fewer than two
+        # reads, or a stale listing fails. Prints the unsourced rows per class.
+        # No simulation (~2 s).
+        run: python scripts/check_rated_power.py
+
       - name: Seed dev database
         run: |
           python -m motoquant.run --db /tmp/ci.db db init

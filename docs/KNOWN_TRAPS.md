@@ -445,7 +445,13 @@ Makers print kW with PS, CV, or a "hp" that is really PS: BMW's "100 kW
 figure overstates power by 1.4 %, on every such bike in the same direction,
 and passes every range check. `scripts/check_power_units.py` compares each
 entry's power with the PS and kW figures in its comments: record the maker's
-kW figure there, and convert with 1.341 hp/kW.
+kW figure there, and convert with 1.341 hp/kW. That rule only sees a row whose
+comments print a figure, and passes kept finding PS, CV, ram-air and race-kit
+figures stored as hp in rows that print none. So a row now records its maker's
+kW as its own field (`rated_power`, two reads), `spec_from_dict` derives the hp
+from it, and `scripts/check_rated_power.py` fails a row whose hp is not that
+conversion, or that has no field and is not listed in
+`tests/data/rated_power_unsourced.json` (`reports/rated_power_2026_12.md`).
 A per-bike Cd and frontal area pass a range check too, but can contradict
 the body. The Tracer 9 GT sat below the naked MT-09 on its engine until its
 trap showed the touring default was right. `scripts/check_drag_order.py`
