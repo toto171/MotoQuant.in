@@ -124,6 +124,8 @@ FIRST_MOTION_ROWS = {
     ("Suzuki", "Raider R150 Fi", 2016),
     ("Honda", "Sonic 150R", 2016),
     ("Honda", "Supra GTR 150", 2016),
+    # 2026-12-16: GridOto's January 2018 CB150R test.
+    ("Honda", "CB150R StreetFire", 2018),
     # 2026-12-15: Otomotif's G 310 GS comparison test.
     ("BMW", "G310GS", 2020),
     # 2026-12-15: Otomotif's CB650F and GridOto's Gixxer SF 250 tests.

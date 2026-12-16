@@ -1617,6 +1617,28 @@
    ]
   },
   {
+   "manufacturer": "Suzuki",
+   "model": "Raider R150 Fi",
+   "year": 2016,
+   "profile": null,
+   "test": "Otomotifnet, March 2016 comparison of the injected and carburetted Satria F150",
+   "set": {
+    "rider_body_mass_kg": 64.0
+   },
+   "evidence": [
+    {
+     "source": "Otomotifnet, 'Komparasi Performa All New Suzuki Satria F150 vs Satria F150, Karburator Kalah Telak Dari Injeksi!' (11 March 2016)",
+     "url": "https://otomotifnet.gridoto.com/read/231124371/komparasi-performa-all-new-suzuki-satria-f150-vs-satria-f150-karburator-kalah-telak-dari-injeksi",
+     "quotes": [
+      "oleh tester berpostur 173 cm 64 kg.",
+      "0-402 m : 17,5 detik (115,5 km/h)"
+     ],
+     "reads": 2,
+     "note": "The tester's height and weight are given with the Racelogic data of both bikes; whether gear is included is not stated. Taken as the tester's body weight. No dyno figure: the power printed is the maker's claim."
+    }
+   ]
+  },
+  {
    "manufacturer": "Kawasaki",
    "model": "Ninja ZX-14R",
    "year": 2012,

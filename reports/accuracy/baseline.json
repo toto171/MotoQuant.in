@@ -2,7 +2,7 @@
  "by_platform": {
   "offsets_s": {
    "Cycle World": 0.0161,
-   "Indonesian press": -0.1619,
+   "Indonesian press": -0.1555,
    "MotoStatz and other Dragy runs": 0.0158,
    "Sport Rider": -0.0447,
    "Sport Rider (2,000 ft era)": 0.0794,
@@ -20,7 +20,7 @@
     "platform": "Benelli 69 x 67 mm twin",
     "trap_pct": null,
     "w_bias": -0.6027,
-    "z": -4.72
+    "z": -4.73
    },
    {
     "bikes": {
@@ -32,7 +32,7 @@
     "platform": "Harley-Davidson 100 x 72 mm twin",
     "trap_pct": -1.44,
     "w_bias": 0.5973,
-    "z": 4.68
+    "z": 4.69
    },
    {
     "bikes": {
@@ -85,23 +85,23 @@
     "platform": "Suzuki 81 x 63 mm twin",
     "trap_pct": -2.39,
     "w_bias": 0.2972,
-    "z": 2.85
+    "z": 2.86
    },
    {
     "bikes": {
-     "Yamaha MT-15 (Indonesia) (2019)": 0.377,
-     "Yamaha XSR155 (2019)": 0.17,
-     "Yamaha YZF-R15 V3 (2017)": 0.314,
+     "Yamaha MT-15 (Indonesia) (2019)": 0.37,
+     "Yamaha XSR155 (2019)": 0.164,
+     "Yamaha YZF-R15 V3 (2017)": 0.31,
      "Yamaha YZF-R15 V4 (2021)": 0.023,
-     "Yamaha YZF-R15M (2021)": 0.499
+     "Yamaha YZF-R15M (2021)": 0.492
     },
     "bikes_same_sign": 5,
     "n_bikes": 5,
     "n_tests": 6,
     "platform": "Yamaha 58 x 59 mm single",
     "trap_pct": 1.9,
-    "w_bias": 0.2826,
-    "z": 2.85
+    "w_bias": 0.2783,
+    "z": 2.83
    },
    {
     "bikes": {
@@ -165,7 +165,7 @@
     "platform": "Yamaha 68 x 44 mm twin",
     "trap_pct": 1.12,
     "w_bias": -0.2683,
-    "z": -2.1
+    "z": -2.11
    },
    {
     "bikes": {
@@ -195,28 +195,28 @@
    },
    {
     "bikes": {
-     "Yamaha Y15ZR (Malaysia) (2015)": -0.513,
-     "Yamaha YZF-R15 V2 (2011)": -0.131
+     "Yamaha Y15ZR (Malaysia) (2015)": -0.52,
+     "Yamaha YZF-R15 V2 (2011)": -0.137
     },
     "bikes_same_sign": 2,
     "n_bikes": 2,
     "n_tests": 3,
     "platform": "Yamaha 57 x 59 mm single",
     "trap_pct": null,
-    "w_bias": -0.3858,
-    "z": -1.98
+    "w_bias": -0.3922,
+    "z": -2.01
    },
    {
     "bikes": {
-     "Honda CBR 250R (2011)": 0.247
+     "Honda CBR 250R (2011)": 0.243
     },
     "bikes_same_sign": 1,
     "n_bikes": 1,
     "n_tests": 2,
     "platform": "Honda 76 x 55 mm single",
     "trap_pct": 0.54,
-    "w_bias": 0.2465,
-    "z": 1.93
+    "w_bias": 0.2433,
+    "z": 1.91
    },
    {
     "bikes": {
@@ -252,6 +252,18 @@
    },
    {
     "bikes": {
+     "Kawasaki Z800 (2013)": -0.303
+    },
+    "bikes_same_sign": 1,
+    "n_bikes": 1,
+    "n_tests": 2,
+    "platform": "Kawasaki 71 x 51 mm four",
+    "trap_pct": null,
+    "w_bias": -0.303,
+    "z": -1.74
+   },
+   {
+    "bikes": {
      "Yamaha MT-09 Y-AMT (2024-2026) (2024)": -0.194,
      "Yamaha Tracer 9 GT (2021)": -0.147,
      "Yamaha XSR900 (2022)": -0.2
@@ -263,18 +275,6 @@
     "trap_pct": 0.73,
     "w_bias": -0.1801,
     "z": -1.73
-   },
-   {
-    "bikes": {
-     "Kawasaki Z800 (2013)": -0.3
-    },
-    "bikes_same_sign": 1,
-    "n_bikes": 1,
-    "n_tests": 2,
-    "platform": "Kawasaki 71 x 51 mm four",
-    "trap_pct": null,
-    "w_bias": -0.2998,
-    "z": -1.7
    },
    {
     "bikes": {
@@ -308,7 +308,7 @@
    },
    {
     "bikes": {
-     "Honda CB650F (2014)": -0.384,
+     "Honda CB650F (2014)": -0.39,
      "Honda CBR650R (2019)": -0.02,
      "Honda CBR650R E-Clutch (2024)": -0.02
     },
@@ -317,8 +317,8 @@
     "n_tests": 2,
     "platform": "Honda 67 x 46 mm four",
     "trap_pct": 3.52,
-    "w_bias": -0.2016,
-    "z": -1.57
+    "w_bias": -0.2048,
+    "z": -1.56
    },
    {
     "bikes": {
@@ -359,19 +359,6 @@
    },
    {
     "bikes": {
-     "Honda CBR250RR (Indonesia) (2017)": 0.072,
-     "Honda CBR250RR SP (Indonesia) (2020)": 0.314
-    },
-    "bikes_same_sign": 2,
-    "n_bikes": 2,
-    "n_tests": 3,
-    "platform": "Honda 62 x 41 mm twin",
-    "trap_pct": 1.43,
-    "w_bias": 0.1528,
-    "z": 1.47
-   },
-   {
-    "bikes": {
      "BMW R nineT (2014)": 0.264,
      "BMW R1200GS (2013)": 0.107
     },
@@ -382,6 +369,19 @@
     "trap_pct": -2.98,
     "w_bias": 0.1858,
     "z": 1.46
+   },
+   {
+    "bikes": {
+     "Royal Enfield Himalayan 411 (2016)": -0.243,
+     "Royal Enfield Scram 411 (2022)": -0.082
+    },
+    "bikes_same_sign": 2,
+    "n_bikes": 2,
+    "n_tests": 3,
+    "platform": "Royal Enfield 78 x 86 mm single",
+    "trap_pct": -3.05,
+    "w_bias": -0.1892,
+    "z": -1.45
    },
    {
     "bikes": {
@@ -400,6 +400,19 @@
    },
    {
     "bikes": {
+     "Honda CBR250RR (Indonesia) (2017)": 0.069,
+     "Honda CBR250RR SP (Indonesia) (2020)": 0.307
+    },
+    "bikes_same_sign": 2,
+    "n_bikes": 2,
+    "n_tests": 3,
+    "platform": "Honda 62 x 41 mm twin",
+    "trap_pct": 1.43,
+    "w_bias": 0.1485,
+    "z": 1.43
+   },
+   {
+    "bikes": {
      "Kawasaki ZZR1400 (2006)": 0.129
     },
     "bikes_same_sign": 1,
@@ -409,19 +422,6 @@
     "trap_pct": -1.81,
     "w_bias": 0.1291,
     "z": 1.43
-   },
-   {
-    "bikes": {
-     "Royal Enfield Himalayan 411 (2016)": -0.24,
-     "Royal Enfield Scram 411 (2022)": -0.082
-    },
-    "bikes_same_sign": 2,
-    "n_bikes": 2,
-    "n_tests": 3,
-    "platform": "Royal Enfield 78 x 86 mm single",
-    "trap_pct": -3.05,
-    "w_bias": -0.1871,
-    "z": -1.43
    },
    {
     "bikes": {
@@ -437,6 +437,21 @@
    },
    {
     "bikes": {
+     "Honda CB150R StreetFire (Indonesia) (2017)": 0.262,
+     "Honda CBR150R (Indonesia) (2021)": 0.119,
+     "Honda Sonic 150R (Indonesia) (2015)": -0.198,
+     "Honda Supra GTR 150 (Indonesia) (2018)": 0.075
+    },
+    "bikes_same_sign": 3,
+    "n_bikes": 4,
+    "n_tests": 5,
+    "platform": "Honda 57 x 58 mm single",
+    "trap_pct": 3.23,
+    "w_bias": 0.1043,
+    "z": 1.29
+   },
+   {
+    "bikes": {
      "Honda CB750 Hornet (2023)": 0.221,
      "Honda XL750 Transalp (2023)": 0.102
     },
@@ -446,7 +461,7 @@
     "platform": "Honda 87 x 64 mm twin",
     "trap_pct": null,
     "w_bias": 0.1612,
-    "z": 1.26
+    "z": 1.27
    },
    {
     "bikes": {
@@ -459,7 +474,7 @@
     "platform": "Ducati 94 x 61 mm twin",
     "trap_pct": 2.09,
     "w_bias": -0.1524,
-    "z": -1.19
+    "z": -1.2
    },
    {
     "bikes": {
@@ -540,7 +555,7 @@
     "platform": "Yamaha 67 x 43 mm four",
     "trap_pct": -0.47,
     "w_bias": -0.0732,
-    "z": -0.99
+    "z": -1.0
    },
    {
     "bikes": {
@@ -614,7 +629,7 @@
     "platform": "KTM 105 x 69 mm twin",
     "trap_pct": 0.63,
     "w_bias": -0.1026,
-    "z": -0.8
+    "z": -0.81
    },
    {
     "bikes": {
@@ -647,19 +662,6 @@
    },
    {
     "bikes": {
-     "Yamaha MT-25 (2014)": 0.077,
-     "Yamaha YZF-R25 (Indonesia) (2014)": 0.074
-    },
-    "bikes_same_sign": 2,
-    "n_bikes": 2,
-    "n_tests": 3,
-    "platform": "Yamaha 60 x 44 mm twin",
-    "trap_pct": 4.0,
-    "w_bias": 0.0758,
-    "z": 0.73
-   },
-   {
-    "bikes": {
      "Kawasaki Z900 (2020)": 0.017,
      "Kawasaki Z900RS (2018)": -0.195
     },
@@ -686,6 +688,19 @@
     "trap_pct": 1.47,
     "w_bias": -0.0439,
     "z": -0.67
+   },
+   {
+    "bikes": {
+     "Yamaha MT-25 (2014)": 0.071,
+     "Yamaha YZF-R25 (Indonesia) (2014)": 0.067
+    },
+    "bikes_same_sign": 2,
+    "n_bikes": 2,
+    "n_tests": 3,
+    "platform": "Yamaha 60 x 44 mm twin",
+    "trap_pct": 4.0,
+    "w_bias": 0.0694,
+    "z": 0.67
    },
    {
     "bikes": {
@@ -743,19 +758,19 @@
     "bikes": {
      "Honda CB500F (2019)": 0.302,
      "Honda CL500 (2023)": -0.171,
-     "Honda CMX500 Rebel (2017)": -0.464
+     "Honda CMX500 Rebel (2017)": -0.468
     },
     "bikes_same_sign": 2,
     "n_bikes": 3,
     "n_tests": 5,
     "platform": "Honda 67 x 67 mm twin",
     "trap_pct": -0.43,
-    "w_bias": -0.0991,
-    "z": -0.58
+    "w_bias": -0.1004,
+    "z": -0.59
    },
    {
     "bikes": {
-     "Royal Enfield Interceptor 650 (2018)": -0.02,
+     "Royal Enfield Interceptor 650 (2018)": -0.023,
      "Royal Enfield Super Meteor 650 (2023)": -0.126
     },
     "bikes_same_sign": 2,
@@ -763,23 +778,8 @@
     "n_tests": 3,
     "platform": "Royal Enfield 78 x 68 mm twin",
     "trap_pct": 0.82,
-    "w_bias": -0.0556,
-    "z": -0.53
-   },
-   {
-    "bikes": {
-     "Honda CB150R StreetFire (Indonesia) (2017)": 0.172,
-     "Honda CBR150R (Indonesia) (2021)": 0.126,
-     "Honda Sonic 150R (Indonesia) (2015)": -0.192,
-     "Honda Supra GTR 150 (Indonesia) (2018)": 0.082
-    },
-    "bikes_same_sign": 3,
-    "n_bikes": 4,
-    "n_tests": 4,
-    "platform": "Honda 57 x 58 mm single",
-    "trap_pct": 4.33,
-    "w_bias": 0.047,
-    "z": 0.52
+    "w_bias": -0.0578,
+    "z": -0.56
    },
    {
     "bikes": {
@@ -847,6 +847,19 @@
    },
    {
     "bikes": {
+     "Royal Enfield Hunter 350 (2022)": -0.164,
+     "Royal Enfield Meteor 350 (2020)": 0.126
+    },
+    "bikes_same_sign": 1,
+    "n_bikes": 2,
+    "n_tests": 2,
+    "platform": "Royal Enfield 72 x 86 mm single",
+    "trap_pct": -1.5,
+    "w_bias": -0.0187,
+    "z": -0.15
+   },
+   {
+    "bikes": {
      "Honda CBR1100XX Super Blackbird (1997-1998) (1997)": 0.012
     },
     "bikes_same_sign": 0,
@@ -867,19 +880,6 @@
     "platform": "Ducati 100 x 64 mm twin",
     "trap_pct": 0.9,
     "w_bias": -0.0158,
-    "z": -0.12
-   },
-   {
-    "bikes": {
-     "Royal Enfield Hunter 350 (2022)": -0.164,
-     "Royal Enfield Meteor 350 (2020)": 0.133
-    },
-    "bikes_same_sign": 1,
-    "n_bikes": 2,
-    "n_tests": 2,
-    "platform": "Royal Enfield 72 x 86 mm single",
-    "trap_pct": -1.5,
-    "w_bias": -0.0155,
     "z": -0.12
    },
    {
@@ -978,16 +978,16 @@
    "w_sum": 31.5,
    "without": {
     "n": 254,
-    "w_bias": -0.0406,
-    "w_mean_abs": 0.2225,
+    "w_bias": -0.0409,
+    "w_mean_abs": 0.2237,
     "w_sum": 220.1
    }
   },
   "Indonesian press": {
-   "n_tests": 32,
-   "w_bias": -0.1619,
-   "w_mean_abs": 0.2575,
-   "w_sum": 32.0,
+   "n_tests": 33,
+   "w_bias": -0.1555,
+   "w_mean_abs": 0.2606,
+   "w_sum": 33.0,
    "without": {
     "n": 260,
     "w_bias": -0.0296,
@@ -1002,8 +1002,8 @@
    "w_sum": 4.0,
    "without": {
     "n": 280,
-    "w_bias": -0.0447,
-    "w_mean_abs": 0.2182,
+    "w_bias": -0.0449,
+    "w_mean_abs": 0.2193,
     "w_sum": 235.9
    }
   },
@@ -1014,8 +1014,8 @@
    "w_sum": 45.0,
    "without": {
     "n": 247,
-    "w_bias": -0.0518,
-    "w_mean_abs": 0.2328,
+    "w_bias": -0.0521,
+    "w_mean_abs": 0.234,
     "w_sum": 203.9
    }
   },
@@ -1026,8 +1026,8 @@
    "w_sum": 6.4,
    "without": {
     "n": 279,
-    "w_bias": -0.0403,
-    "w_mean_abs": 0.2239,
+    "w_bias": -0.0405,
+    "w_mean_abs": 0.225,
     "w_sum": 235.5
    }
   },
@@ -1038,8 +1038,8 @@
    "w_sum": 16.7,
    "without": {
     "n": 283,
-    "w_bias": -0.0398,
-    "w_mean_abs": 0.2179,
+    "w_bias": -0.04,
+    "w_mean_abs": 0.219,
     "w_sum": 238.9
    }
   },
@@ -1050,8 +1050,8 @@
    "w_sum": 125.0,
    "without": {
     "n": 232,
-    "w_bias": -0.0546,
-    "w_mean_abs": 0.2368,
+    "w_bias": -0.0549,
+    "w_mean_abs": 0.2382,
     "w_sum": 187.9
    }
   },
@@ -1062,8 +1062,8 @@
    "w_sum": 12.6,
    "without": {
     "n": 244,
-    "w_bias": -0.0355,
-    "w_mean_abs": 0.2123,
+    "w_bias": -0.0358,
+    "w_mean_abs": 0.2135,
     "w_sum": 227.3
    }
   },
@@ -1074,8 +1074,8 @@
    "w_sum": 58.0,
    "without": {
     "n": 238,
-    "w_bias": -0.024,
-    "w_mean_abs": 0.2005,
+    "w_bias": -0.0243,
+    "w_mean_abs": 0.2018,
     "w_sum": 193.9
    }
   },
@@ -1086,8 +1086,8 @@
    "w_sum": 5.2,
    "without": {
     "n": 276,
-    "w_bias": -0.0393,
-    "w_mean_abs": 0.217,
+    "w_bias": -0.0396,
+    "w_mean_abs": 0.218,
     "w_sum": 233.7
    }
   },
@@ -1098,18 +1098,18 @@
    "w_sum": 1.2,
    "without": {
     "n": 279,
-    "w_bias": -0.0392,
-    "w_mean_abs": 0.2189,
+    "w_bias": -0.0394,
+    "w_mean_abs": 0.22,
     "w_sum": 237.7
    }
   }
  },
  "clusters": {
   "adventure": {
-   "floor_s": 0.1404,
-   "floor_term_s": 0.1437,
-   "gap_s": 0.1258,
-   "gap_term_s": 0.1225,
+   "floor_s": 0.1402,
+   "floor_term_s": 0.1435,
+   "gap_s": 0.126,
+   "gap_term_s": 0.1227,
    "label": "Adventure (700cc+)",
    "measured_n": 12,
    "measured_share": 0.945,
@@ -1121,10 +1121,10 @@
    "w_sum": 12.7
   },
   "big-road-1100+": {
-   "floor_s": 0.1109,
-   "floor_term_s": 0.1129,
-   "gap_s": 0.0744,
-   "gap_term_s": 0.0724,
+   "floor_s": 0.1107,
+   "floor_term_s": 0.1127,
+   "gap_s": 0.0746,
+   "gap_term_s": 0.0725,
    "label": "Big-bore road (1100cc+)",
    "measured_n": 8,
    "measured_share": 0.932,
@@ -1136,25 +1136,25 @@
    "w_sum": 7.3
   },
   "commuter-sub150": {
-   "floor_s": 0.1379,
-   "floor_term_s": 0.1353,
-   "gap_s": 0.1189,
-   "gap_term_s": 0.1215,
+   "floor_s": 0.1317,
+   "floor_term_s": 0.1292,
+   "gap_s": 0.161,
+   "gap_term_s": 0.1635,
    "label": "Commuter (under 150cc)",
    "measured_n": 7,
    "measured_share": 0.959,
-   "measured_w_mean_abs": 0.2568,
+   "measured_w_mean_abs": 0.2927,
    "n": 8,
-   "trap_w_mean_abs_kmh": 5.01,
-   "w_bias": -0.2589,
-   "w_mean_abs": 0.2618,
+   "trap_w_mean_abs_kmh": 5.06,
+   "w_bias": -0.2669,
+   "w_mean_abs": 0.2962,
    "w_sum": 7.3
   },
   "cruiser-1300+": {
-   "floor_s": 0.1348,
-   "floor_term_s": 0.1519,
-   "gap_s": 0.0745,
-   "gap_term_s": 0.0574,
+   "floor_s": 0.1346,
+   "floor_term_s": 0.1517,
+   "gap_s": 0.0747,
+   "gap_term_s": 0.0576,
    "label": "Cruiser (1300cc+)",
    "measured_n": 4,
    "measured_share": 1.0,
@@ -1166,10 +1166,10 @@
    "w_sum": 3.1
   },
   "cruiser-700-1300": {
-   "floor_s": 0.13,
-   "floor_term_s": 0.1367,
-   "gap_s": 0.0986,
-   "gap_term_s": 0.092,
+   "floor_s": 0.1298,
+   "floor_term_s": 0.1365,
+   "gap_s": 0.0988,
+   "gap_term_s": 0.0922,
    "label": "Cruiser (700-1300cc)",
    "measured_n": 8,
    "measured_share": 0.899,
@@ -1181,10 +1181,10 @@
    "w_sum": 7.9
   },
   "entry-150-200": {
-   "floor_s": 0.1387,
-   "floor_term_s": 0.1473,
-   "gap_s": 0.1146,
-   "gap_term_s": 0.1059,
+   "floor_s": 0.1385,
+   "floor_term_s": 0.1471,
+   "gap_s": 0.1148,
+   "gap_term_s": 0.1062,
    "label": "Entry (150-200cc)",
    "measured_n": 8,
    "measured_share": 0.964,
@@ -1196,10 +1196,10 @@
    "w_sum": 8.3
   },
   "entry-200-300": {
-   "floor_s": 0.1259,
-   "floor_term_s": 0.1557,
-   "gap_s": 0.0214,
-   "gap_term_s": -0.0084,
+   "floor_s": 0.1257,
+   "floor_term_s": 0.1556,
+   "gap_s": 0.0216,
+   "gap_term_s": -0.0083,
    "label": "Entry (200-300cc)",
    "measured_n": 11,
    "measured_share": 0.957,
@@ -1211,10 +1211,10 @@
    "w_sum": 11.5
   },
   "litre-sport-195+": {
-   "floor_s": 0.132,
-   "floor_term_s": 0.1504,
-   "gap_s": 0.1244,
-   "gap_term_s": 0.106,
+   "floor_s": 0.1318,
+   "floor_term_s": 0.1502,
+   "gap_s": 0.1246,
+   "gap_term_s": 0.1062,
    "label": "Litre hyper-sport (195 hp+)",
    "measured_n": 16,
    "measured_share": 0.773,
@@ -1226,10 +1226,10 @@
    "w_sum": 17.6
   },
   "litre-sport-600-1000": {
-   "floor_s": 0.1195,
-   "floor_term_s": 0.1293,
-   "gap_s": 0.0492,
-   "gap_term_s": 0.0394,
+   "floor_s": 0.1193,
+   "floor_term_s": 0.1291,
+   "gap_s": 0.0494,
+   "gap_term_s": 0.0396,
    "label": "600-1000 sport (I4/triple)",
    "measured_n": 70,
    "measured_share": 0.937,
@@ -1241,10 +1241,10 @@
    "w_sum": 74.1
   },
   "mid-twin-300-500": {
-   "floor_s": 0.1281,
-   "floor_term_s": 0.1351,
-   "gap_s": 0.1505,
-   "gap_term_s": 0.1435,
+   "floor_s": 0.1279,
+   "floor_term_s": 0.1349,
+   "gap_s": 0.1507,
+   "gap_term_s": 0.1437,
    "label": "Mid twins (300-500cc)",
    "measured_n": 8,
    "measured_share": 0.87,
@@ -1256,10 +1256,10 @@
    "w_sum": 9.2
   },
   "mid-twin-500-700": {
-   "floor_s": 0.1271,
-   "floor_term_s": 0.1282,
-   "gap_s": 0.2819,
-   "gap_term_s": 0.2808,
+   "floor_s": 0.1269,
+   "floor_term_s": 0.128,
+   "gap_s": 0.2821,
+   "gap_term_s": 0.281,
    "label": "Mid twins (500-700cc)",
    "measured_n": 7,
    "measured_share": 0.905,
@@ -1271,10 +1271,10 @@
    "w_sum": 7.4
   },
   "single-300-500": {
-   "floor_s": 0.1411,
-   "floor_term_s": 0.1613,
-   "gap_s": 0.2183,
-   "gap_term_s": 0.1981,
+   "floor_s": 0.1409,
+   "floor_term_s": 0.1611,
+   "gap_s": 0.2185,
+   "gap_term_s": 0.1983,
    "label": "Singles (300-500cc)",
    "measured_n": 15,
    "measured_share": 0.872,
@@ -1301,10 +1301,10 @@
    "w_sum": 2.0
   },
   "sport-twin-600-1300": {
-   "floor_s": 0.1359,
-   "floor_term_s": 0.1489,
-   "gap_s": 0.0393,
-   "gap_term_s": 0.0262,
+   "floor_s": 0.1357,
+   "floor_term_s": 0.1487,
+   "gap_s": 0.0395,
+   "gap_term_s": 0.0264,
    "label": "Sport twins (600-1300cc)",
    "measured_n": 42,
    "measured_share": 0.941,
@@ -1316,10 +1316,10 @@
    "w_sum": 44.3
   },
   "touring": {
-   "floor_s": 0.1286,
-   "floor_term_s": 0.1392,
-   "gap_s": 0.0542,
-   "gap_term_s": 0.0436,
+   "floor_s": 0.1284,
+   "floor_term_s": 0.139,
+   "gap_s": 0.0544,
+   "gap_term_s": 0.0438,
    "label": "Touring",
    "measured_n": 5,
    "measured_share": 1.0,
@@ -1331,10 +1331,10 @@
    "w_sum": 4.7
   },
   "two-stroke": {
-   "floor_s": 0.1439,
-   "floor_term_s": 0.1483,
-   "gap_s": 0.1238,
-   "gap_term_s": 0.1194,
+   "floor_s": 0.1437,
+   "floor_term_s": 0.1481,
+   "gap_s": 0.124,
+   "gap_term_s": 0.1196,
    "label": "Two-stroke",
    "measured_n": 6,
    "measured_share": 0.977,
@@ -1349,7 +1349,7 @@
  "engine": "NativeEngine",
  "generic_day": {
   "n": 283,
-  "trap_w_mean_abs_kmh": 4.45,
+  "trap_w_mean_abs_kmh": 4.46,
   "w_bias": -0.0363,
   "w_mean_abs": 0.2422,
   "w_sum": 234.9
@@ -1362,8 +1362,8 @@
   "measured_weight": 0.7,
   "min_measured": 4,
   "min_share": 0.75,
-  "n_pairs": 141,
-  "pass_noise_sd_s": 0.1804,
+  "n_pairs": 142,
+  "pass_noise_sd_s": 0.1801,
   "source_period": {
    "candidates": {
     "Cycle World to 2016": {
@@ -1441,25 +1441,25 @@
     ]
    },
    "min_shared_bikes": 4,
-   "n_pairs": 141,
+   "n_pairs": 142,
    "offsets_s": {
     "Cycle World to 2016": 0.1195,
     "Indonesian press": 0.1566,
     "Sport Rider 2015+": -0.2594,
     "inSella": -0.1367
    },
-   "pass_noise_sd_s": 0.177
+   "pass_noise_sd_s": 0.1767
   }
  },
  "overall": {
   "n": 283,
-  "n_stated_conditions": 185,
+  "n_stated_conditions": 186,
   "n_timing_fallback": 0,
-  "trap_w_mean_abs_kmh": 3.74,
-  "w_bias": -0.0403,
-  "w_mean_abs": 0.2193,
+  "trap_w_mean_abs_kmh": 3.75,
+  "w_bias": -0.0405,
+  "w_mean_abs": 0.2204,
   "w_sum": 238.9,
-  "within_0_10": 90,
+  "within_0_10": 89,
   "within_0_20": 156
  },
  "references": {

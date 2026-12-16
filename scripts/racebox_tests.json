@@ -1,5 +1,5 @@
 {
- "about": "Indonesian road tests timed with a Racebox GPS meter (Otomotif and GridOto, from 2022). Racebox's drag meter can start its clock at first motion or after 1 ft of travel, and its manual does not say which is the default. A Racebox time is scored only if its article states the rollout setting; none of the tests below does, so each is recorded here and left out of scoring (decision 'excluded'). Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL. Figures are as printed (Indonesian decimal commas as points). Write-up: reports/racebox_rollout_2026_12_16.md.",
+ "about": "Indonesian road tests timed with a Racebox GPS meter (Otomotif and GridOto from 2022; Autofun Indonesia, whose stated method is a Racebox, from 2021). Racebox's drag meter can start its clock at first motion or after 1 ft of travel, and its manual does not say which is the default. A Racebox time is scored only if its article states the rollout setting; none of the tests below does, so each is recorded here and left out of scoring (decision 'excluded'). Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL. Figures are as printed (Indonesian decimal commas as points). Write-up: reports/racebox_rollout_2026_12_16.md.",
  "device": {
   "drag_meter_manual": {
    "url": "https://www.racebox.pro/info/racebox-user-manual/drag-meter",
@@ -131,6 +131,158 @@
    },
    "rollout": "unstated",
    "other_conditions": "Rider weight, fuel and weather not stated. The page also prints the CRF250 Rally (16.9 s @ 116.9 km/h), not a catalog bike.",
+   "decision": "excluded",
+   "reason": "Rollout not stated."
+  },
+  {
+   "url": "https://www.autofun.co.id/berita-motor/adu-akselerasi-honda-cbr150r-dan-yamaha-r15m-bobot-beda-banyak-akselerasi-beda-tipis-48553",
+   "title": "Adu Akselerasi Honda CBR150R dan Yamaha R15M, Bobot Beda Banyak, Akselerasi Beda Tipis!",
+   "outlet": "Autofun",
+   "published": "2022-06-15",
+   "bike": "Yamaha R15M 2022",
+   "manufacturer": "Yamaha",
+   "model": "YZF-R15M",
+   "year": 2022,
+   "device_quote": "kedua motor ini diuji menggunakan Racebox yang berbasis GPS.",
+   "venue": "not stated",
+   "reads": {
+    "first_read": {
+     "t0_60_s": 4.68,
+     "t0_100_s": 12.73,
+     "t201_s": 11.53,
+     "v201_kmh": null,
+     "t402_s": 18.43,
+     "v402_kmh": null,
+     "vmax_speedo_kmh": 138,
+     "vmax_racebox_kmh": 126.23
+    },
+    "second_read": {
+     "t0_60_s": 4.68,
+     "t0_100_s": 12.73,
+     "t201_s": 11.53,
+     "v201_kmh": null,
+     "t402_s": 18.43,
+     "v402_kmh": null,
+     "vmax_speedo_kmh": 138,
+     "vmax_racebox_kmh": 126.23
+    }
+   },
+   "rollout": "unstated",
+   "other_conditions": "\"Dites oleh test rider yang sama dengan bobot 75 kg.\" The 200 m figure is printed as 0-200 m. The same figures appear in Autofun's R15M Connected-ABS test of 18 May 2022 (article 47044, 'test rider berpostur 172 cm dan bobot 75 kg'), so it is one session.",
+   "decision": "excluded",
+   "reason": "Rollout not stated."
+  },
+  {
+   "url": "https://www.autofun.co.id/berita-motor/adu-akselerasi-honda-cbr150r-dan-yamaha-r15m-bobot-beda-banyak-akselerasi-beda-tipis-48553",
+   "title": "Adu Akselerasi Honda CBR150R dan Yamaha R15M, Bobot Beda Banyak, Akselerasi Beda Tipis!",
+   "outlet": "Autofun",
+   "published": "2022-06-15",
+   "bike": "Honda CBR150R 2022",
+   "manufacturer": "Honda",
+   "model": "CBR150R",
+   "year": 2022,
+   "device_quote": "kedua motor ini diuji menggunakan Racebox yang berbasis GPS.",
+   "venue": "not stated",
+   "reads": {
+    "first_read": {
+     "t0_60_s": 4.49,
+     "t0_100_s": 12.91,
+     "t201_s": 11.49,
+     "v201_kmh": null,
+     "t402_s": 18.41,
+     "v402_kmh": null,
+     "vmax_speedo_kmh": 136,
+     "vmax_racebox_kmh": 120.9
+    },
+    "second_read": {
+     "t0_60_s": 4.49,
+     "t0_100_s": 12.91,
+     "t201_s": 11.49,
+     "v201_kmh": null,
+     "t402_s": 18.41,
+     "v402_kmh": null,
+     "vmax_speedo_kmh": 136,
+     "vmax_racebox_kmh": 120.9
+    }
+   },
+   "rollout": "unstated",
+   "other_conditions": "Rider 75 kg on this page; Autofun's own CBR150R 2022 test of 30 November 2021 (article 37315) prints the same figures with 'rider berbobot 76 kg', so it is one session. Non-ABS test bike.",
+   "decision": "excluded",
+   "reason": "Rollout not stated."
+  },
+  {
+   "url": "https://www.autofun.co.id/berita-motor/kulik-akselerasi-yamaha-mx-king-150-vs-honda-supra-gtr-150-siapa-lebih-gesit-67584",
+   "title": "Kulik Akselerasi Yamaha MX King 150 VS Honda Supra GTR 150, Siapa Lebih Gesit?",
+   "outlet": "Autofun",
+   "published": "2023-05-12",
+   "bike": "Honda Supra GTR 150",
+   "manufacturer": "Honda",
+   "model": "Supra GTR 150",
+   "year": 2023,
+   "device_quote": "alat ukur berbasis satelit, yakni Racebox",
+   "venue": "not stated",
+   "reads": {
+    "first_read": {
+     "t0_60_s": 4.03,
+     "t0_100_s": 12.45,
+     "t201_s": 10.92,
+     "v201_kmh": 95.5,
+     "t402_s": 17.88,
+     "v402_kmh": 109.1,
+     "vmax_speedo_kmh": 133,
+     "vmax_racebox_kmh": 122.3
+    },
+    "second_read": {
+     "t0_60_s": 4.03,
+     "t0_100_s": 12.45,
+     "t201_s": 10.92,
+     "v201_kmh": 95.5,
+     "t402_s": 17.88,
+     "v402_kmh": 109.1,
+     "vmax_speedo_kmh": 133,
+     "vmax_racebox_kmh": 122.3
+    }
+   },
+   "rollout": "unstated",
+   "other_conditions": "Rider weight not stated. The same figures appear in Autofun's Supra GTR 150 test of 4 May 2023 (article 67129), so it is one session. Model year not stated (article year used).",
+   "decision": "excluded",
+   "reason": "Rollout not stated."
+  },
+  {
+   "url": "https://www.autofun.co.id/berita-motor/kulik-akselerasi-yamaha-mx-king-150-vs-honda-supra-gtr-150-siapa-lebih-gesit-67584",
+   "title": "Kulik Akselerasi Yamaha MX King 150 VS Honda Supra GTR 150, Siapa Lebih Gesit?",
+   "outlet": "Autofun",
+   "published": "2023-05-12",
+   "bike": "Yamaha MX King 150",
+   "manufacturer": "Yamaha",
+   "model": "Y15ZR",
+   "year": 2023,
+   "device_quote": "alat ukur berbasis satelit, yakni Racebox",
+   "venue": "not stated",
+   "reads": {
+    "first_read": {
+     "t0_60_s": 4.17,
+     "t0_100_s": 12.21,
+     "t201_s": 11.07,
+     "v201_kmh": 96.8,
+     "t402_s": 17.97,
+     "v402_kmh": 112.9,
+     "vmax_speedo_kmh": 134,
+     "vmax_racebox_kmh": 123.4
+    },
+    "second_read": {
+     "t0_60_s": 4.17,
+     "t0_100_s": 12.21,
+     "t201_s": 11.07,
+     "v201_kmh": 96.8,
+     "t402_s": 17.97,
+     "v402_kmh": 112.9,
+     "vmax_speedo_kmh": 134,
+     "vmax_racebox_kmh": 123.4
+    }
+   },
+   "rollout": "unstated",
+   "other_conditions": "Rider weight not stated. The MX King 150 is Yamaha Indonesia's name for the Y15ZR; model year not stated (article year used), so which catalog entry it would score is also open.",
    "decision": "excluded",
    "reason": "Rollout not stated."
   }

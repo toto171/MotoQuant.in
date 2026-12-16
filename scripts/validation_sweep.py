@@ -3818,6 +3818,25 @@ BENCHMARKS.extend(
             107.2,
             "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2021)",
         ),
+        # GridOto, "Wow! Test Akselerasi Kawasaki W175 Tempel CB150R,
+        # Tinggalkan MegaPro" (12 January 2018; Otomotif posted the same table
+        # 75 minutes later, article 231151174), "DATA TES dengan Racelogic
+        # Performance Box": Honda All New CB150R "0-402 m : 18,6 detik
+        # (@ 111,2 km/jam)", 0-201 m 11.5 s (@ 92), 0-100 m 7.3 s (@ 77.9),
+        # Racelogic top speed 117.2 km/h. The model year is not stated; the
+        # bike on sale in January 2018 is the catalog entry's (2017-2024), so
+        # the row carries the article's year. No rider weight, venue or dyno.
+        # Read twice, the second time blind
+        # (reports/commuter_second_tests_2026_12_16.md).
+        # URL: https://www.gridoto.com/read/221010959/wow-test-akselerasi-kawasaki-w175-tempel-cb150r-tinggalkan-megapro
+        (
+            "Honda",
+            "CB150R StreetFire",
+            2018,
+            18.60,
+            111.2,
+            "GridOto Racelogic instrumented 402m comparo vs W175 and MegaPro FI (Indonesia, 1/2018)",
+        ),
         # Otomotif, "Hasil Lengkap Test Ride Yamaha R15 Versi OTOMOTIF"
         # (6 May 2014, the Indonesian launch model = R15 V2): "0-402 m: 18,5
         # detik", no speed at 402 m (both of Otomotif's quickest-bike lists
@@ -3890,13 +3909,22 @@ BENCHMARKS.extend(
         # 13.6 kW at 10,000 rpm), sold elsewhere from 2017 as the Raider
         # R150 Fi; the catalog entry starts in 2017, so it borrows this 2016
         # test through sweep_lib.SAME_PLATFORM_FALLBACKS.
+        # 2026-12-16: the list's figures are those of Otomotif's own test,
+        # "Komparasi Performa All New Suzuki Satria F150 vs Satria F150,
+        # Karburator Kalah Telak Dari Injeksi!" (11 March 2016, Racelogic,
+        # Sentul): "Satria F150 injeksi" 0-201 m 10.9 s, "0-402 m : 17,5
+        # detik (115,5 km/h)", ridden "oleh tester berpostur 173 cm 64 kg"
+        # (a row condition, scripts/benchmark_conditions.json). The row now
+        # cites that test and carries its speed. Read twice, the second time
+        # blind (reports/commuter_second_tests_2026_12_16.md).
+        # URL: https://otomotifnet.gridoto.com/read/231124371/komparasi-performa-all-new-suzuki-satria-f150-vs-satria-f150-karburator-kalah-telak-dari-injeksi
         (
             "Suzuki",
             "Raider R150 Fi",
             2016,
             17.50,
-            0.0,
-            "Otomotif Racelogic instrumented 402m best-run list, All New Satria F150 FI (Indonesia, 6/2016)",
+            115.5,
+            "Otomotif Racelogic instrumented 402m comparo vs carburettor Satria F150, All New Satria F150 FI (Indonesia, 3/2016)",
         ),
         # The same list: "New Honda Sonic 150R" 0-402 m 18.4 s, 0-201 m
         # 11.4 s. The New Sonic 150R was launched in August 2015.
