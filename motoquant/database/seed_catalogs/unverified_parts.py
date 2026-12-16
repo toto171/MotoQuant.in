@@ -35,6 +35,13 @@ back:
   with ``specifications["replaced_from"]`` naming the old row; HPI's fit is
   narrowed to the RS 125, the one bike HPI lists it for.
 
+Section 54 marks a row the audit never removed: **Arrow's "RE 650 Full
+System"** (``UNSETTLED_PARTS``). Royal Enfield's own accessory catalogue and
+two Royal Enfield dealers' exhaust lists show no Arrow exhaust for any 650
+twin (Arrow's one Royal Enfield product is the Himalayan 450's Rally
+silencer), but Arrow's own catalogue could not be read, so the row stays,
+with its fit and values, marked unverified.
+
 A restored row keeps its fit, class gain and unsourced mass change, as it had
 before it was removed (bar the section 52 renames), and carries
 ``specifications["product_check"]``: status "unverified" (or "listed"), the
@@ -180,6 +187,28 @@ UNVERIFIED_PARTS: dict[str, dict[str, str]] = {
             "diagram for the NSR250 MC21; no price printed"
         ),
         "url": "https://www.zeeltronic.com/page/PDCI-NS1V.php",
+    },
+}
+
+# Rows the audit never removed whose product it could neither find nor rule
+# out, because the maker's own catalogue could not be read (section 54). They
+# keep their fit and values and carry the same mark, without "removed_in".
+UNSETTLED_PARTS: dict[str, dict[str, str]] = {
+    "AR-RE650-FS": {
+        "audit": "mod audit section 54",
+        "searched": (
+            "no Arrow exhaust for any Royal Enfield 650 twin found: Royal "
+            "Enfield's 2026 UK accessory catalogue (its one Arrow product is the "
+            "Himalayan 450 Rally silencer, co-developed with Arrow); Cafe Twin's "
+            "20 exhausts for the Interceptor / Continental GT 650 (Zard, Mass, "
+            "Ixil, S&S; Cafe Twin sells Arrow's Himalayan silencer); ARH "
+            "Custom's 7 Royal Enfield exhausts (S&S, V-Performance)"
+        ),
+        "not_read": (
+            "arrow.it (its robots.txt could not be read); Cycle Gear's 2023 "
+            "Interceptor 650 list counts one 'Arrow Exhaust' item that the page "
+            "did not show; the row names no product or web address"
+        ),
     },
 }
 
@@ -688,14 +717,13 @@ _COLS = (
 
 
 def mark(pn: str) -> dict:
-    """The ``product_check`` mark of a restored row."""
-    e = UNVERIFIED_PARTS[pn]
+    """The ``product_check`` mark of a restored or unsettled row."""
+    e = UNVERIFIED_PARTS[pn] if pn in UNVERIFIED_PARTS else UNSETTLED_PARTS[pn]
     m = {
         "status": e.get("status", STATUS),
         "audit": e.get("audit", SECTION),
-        "removed_in": e["removed_in"],
     }
-    for key in ("searched", "not_read", "listed", "url"):
+    for key in ("removed_in", "searched", "not_read", "listed", "url"):
         if key in e:
             m[key] = e[key]
     return m
@@ -733,17 +761,20 @@ def _restore(conn, pn: str) -> int:
 
 def apply_unverified_parts(conn, *, min_id: int = 0, dry_run: bool = False) -> dict:
     """Put back each row in ``UNVERIFIED_PARTS`` that the catalog lacks, and
-    write its ``product_check`` mark.
+    write its ``product_check`` mark; write the mark on each row of
+    ``UNSETTLED_PARTS`` the catalog has.
 
     Only rows with ``id > min_id`` are marked (a seed on a populated catalog
     passes its protected-id ceiling). Idempotent. Returns ``{"restored",
     "marked", "unchanged"}`` (part numbers).
     """
     restored, marked, unchanged = [], [], []
-    for pn in UNVERIFIED_PARTS:
+    for pn in (*UNVERIFIED_PARTS, *UNSETTLED_PARTS):
         row = conn.execute(
             "SELECT id, specifications FROM parts WHERE part_number = ?", (pn,)
         ).fetchone()
+        if row is None and pn in UNSETTLED_PARTS:
+            continue
         if row is None:
             restored.append(pn)
             if dry_run:

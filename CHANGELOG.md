@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — Royal Enfield 650 twin exhausts checked against their makers (2026-12-16)
+- S&S's "Grand National Slip-On RE 650" is S&S's tapered cone slip-on set
+  for the Interceptor 650 and Continental GT 650 (1740024/B, Royal Enfield
+  accessory 1990462). It is renamed, fits those two bikes only, and takes
+  S&S's printed weight (22.4 lb stock, 10.8 lb: -5.3 kg). Arrow's "RE 650
+  Full System" was not found anywhere that could be read, but Arrow's own
+  catalogue could not be read, so it stays, marked unverified. Fits 37,793 →
+  37,789 (report section 54).
 ### Changed — the Supra GTR 150 split by Astra Honda's two ratings; a second test (2026-12-16)
 - The Supra GTR 150 (Indonesia) entry, 2018-2024 at 15.8 hp and 13.8 Nm
   (neither Astra Honda's), is now two: 2016-2018 at the launch rating,
