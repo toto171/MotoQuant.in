@@ -8482,5 +8482,325 @@
    "Real exhausts exist for several of the bikes left without one: Akrapovič, Arrow and Mivv for the YZF-R125 / MT-125 / XSR125, Yoshimura's R-77S full system for the GSX-R125 / GSX-S125, Tanio taper-cone system for the CB125R, Yoshimura Japan for the YZF-R15; adding rows for them is the next section.",
    "The row's retailer 'Daytona Thailand' and price (INR 14,500) are not Daytona's; Yamaha Indonesia's GP Taper sold at Rp 1.46-1.65 million (2017-2019)."
   ]
+ },
+ "layout_proxies": {
+  "_about": "Mod audit section 47 (16 Dec 2026). 13 catalog bikes carry the wrong engine layout (RC30 V4 and RG500 square four stored I4; RGV250, NSR250R SP and RS250 V-twins and eight BMW boxers stored I2). The engine-layout audit (top-end lane, PR 314) holds their correction because family rules use layout as a stand-in for a kind of bike. Correcting them would drop 50 fits and add one (Zeeltronic's RS 125 controller on the RS250). Each moved fit was read against the maker's or a dealer's listing; a blind second reader checked every fit the first read did not find (22 searches, 12 fetches) and found two more (Race Tech RGV250 1991-95 fork kits; a Shorai LFX battery for the RS250 2000-04). Kept fits are named in the rule's also_models (parts/compatibility.py), so they no longer depend on the layout; five rows named for one bike stop naming a layout (four) or are narrowed to their bike (the RS 125 controller). No fit changes while the layouts stand as stored; with the documents' layouts the 24 dropped fits go. Values unchanged.",
+  "corrected_layouts": {
+   "Honda RC30 (VFR750R) (1988-1992)": {
+    "stored": "I4",
+    "documents": "V4"
+   },
+   "Suzuki RG500 Gamma (1985-1987)": {
+    "stored": "I4",
+    "documents": "square_4"
+   },
+   "Suzuki RGV250 Gamma (1991-1996)": {
+    "stored": "I2",
+    "documents": "V2"
+   },
+   "Honda NSR250R SP (1990-1993)": {
+    "stored": "I2",
+    "documents": "V2"
+   },
+   "Aprilia RS250 (1995-2002)": {
+    "stored": "I2",
+    "documents": "V2"
+   },
+   "BMW R1200GS (2013-2018)": {
+    "stored": "I2",
+    "documents": "flat_2"
+   },
+   "BMW R nineT (2014-2023)": {
+    "stored": "I2",
+    "documents": "flat_2"
+   },
+   "BMW R 1250 GS (2019-2025)": {
+    "stored": "I2",
+    "documents": "flat_2"
+   },
+   "BMW R 1250 RT (2021-2024)": {
+    "stored": "I2",
+    "documents": "flat_2"
+   },
+   "BMW R 1300 GS (2024-2026)": {
+    "stored": "I2",
+    "documents": "flat_2"
+   },
+   "BMW R 1300 R (2025-2026)": {
+    "stored": "I2",
+    "documents": "flat_2"
+   },
+   "BMW R 18 (2020-2026)": {
+    "stored": "I2",
+    "documents": "flat_2"
+   },
+   "BMW R 12 nineT (2024-2026)": {
+    "stored": "I2",
+    "documents": "flat_2"
+   }
+  },
+  "second_reads": {
+   "readers": 1,
+   "budget": "22 searches, 12 fetches",
+   "pairs": 20,
+   "found": [
+    "Race Tech Suzuki RGV250 91-95 Gold Valve Fork Kits (read 1 had found only the 1989-90 emulator)",
+    "Shorai LFX battery Aprilia RS250 00-04 (model not named)",
+    "Bitubo fork spring and oil kit MH07 for the VFR 750 R 1988-1991 (not the XXF31)"
+   ],
+   "confirmed_none": "the other 17 pairs: nothing for the bike, or only the VFR750F / VFR400RR / other generation"
+  },
+  "kept": {
+   "EBC-CK-SPORT": {
+    "RC30 (VFR750R) (1988-1992)": {
+     "status": "listed",
+     "listing": "EBC CK clutch plates for the VFR 750 R RC30 (1990)"
+    }
+   },
+   "VS-RJL-PAD": {
+    "RC30 (VFR750R) (1988-1992)": {
+     "status": "unverified",
+     "listing": "Vesrah lists JL sintered front pads for the VFR750R RC30 (1990); the RJL race compound is not named"
+    }
+   },
+   "KT-DDS-RAZOR": {
+    "RC30 (VFR750R) (1988-1992)": {
+     "status": "unverified",
+     "listing": "K-Tech lists its 35DDS Pro rear shock for the VFR750 RC30 (1987-1993); the DDS Razor is not named"
+    }
+   },
+   "KT-RDS-SPRING": {
+    "RC30 (VFR750R) (1988-1992)": {
+     "status": "unverified",
+     "listing": "K-Tech lists RDS front fork cartridges for the VFR750 RC30 (1987-1990); springs alone are not named"
+    }
+   },
+   "BT-XXF31": {
+    "RC30 (VFR750R) (1988-1992)": {
+     "status": "unverified",
+     "listing": "Bitubo lists a fork spring and oil kit (MH07) for the VFR 750 R (1988-1991); the XXF31 kit is not named"
+    }
+   },
+   "EBC-HH-PAD": {
+    "RG500 Gamma (1985-1987)": {
+     "status": "listed",
+     "listing": "EBC FA103HH front pads for the Suzuki RG500"
+    }
+   },
+   "BR-RCS-1516": {
+    "RG500 Gamma (1985-1987)": {
+     "status": "unverified",
+     "listing": "universal part, installable: a radial master cylinder for twin front discs on 22 mm bars; no listing names the bike"
+    }
+   },
+   "WC-CLIP-UNI": {
+    "RG500 Gamma (1985-1987)": {
+     "status": "unverified",
+     "listing": "universal part, installable: Woodcraft sells clip-ons for 38 mm fork tubes, the RG500's size; no listing names the bike"
+    }
+   },
+   "HEL-BRAID-SMALLCC": {
+    "RGV250 Gamma (1991-1996)": {
+     "status": "unverified",
+     "listing": "HEL lists front brake lines for the RGV250 (VJ21, from 1988); the 1991-96 VJ22 is not named"
+    },
+    "RS250 (1995-2002)": {
+     "status": "unverified",
+     "listing": "HEL lists a rear brake line for the Aprilia RS 250; no years"
+    }
+   },
+   "RT-CARTRIDGE": {
+    "NSR250R SP (1990-1993)": {
+     "status": "listed",
+     "listing": "Race Tech Gold Valve cartridge emulators for the NSR250 (1986-96)"
+    },
+    "RGV250 Gamma (1991-1996)": {
+     "status": "listed",
+     "listing": "Race Tech Gold Valve fork kits for the RGV250 (1991-95)"
+    },
+    "RS250 (1995-2002)": {
+     "status": "listed",
+     "listing": "Race Tech Gold Valve fork kits for the RS250 (1997-02)"
+    }
+   },
+   "SH-LFX09A2": {
+    "RS250 (1995-2002)": {
+     "status": "unverified",
+     "listing": "Shorai lists an LFX battery for the RS250 (2000-04); the model is not named"
+    }
+   },
+   "MM-FLAME-ADV": {
+    "R 1250 GS (2019-2025)": {
+     "status": "listed",
+     "listing": "Moto-Master Flame floating discs for the R 1250 GS (2019-2024)"
+    },
+    "R 1300 GS (2024-2026)": {
+     "status": "listed",
+     "listing": "Moto-Master Racing Flame front disc for the R 1300 GS"
+    },
+    "R1200GS (2013-2018)": {
+     "status": "unverified",
+     "listing": "Moto-Master lists discs for the BMW R 1200 and R 1250 (2013-2024); Flame and the model are not named"
+    },
+    "R 1250 RT (2021-2024)": {
+     "status": "unverified",
+     "listing": "Moto-Master lists discs for the BMW R 1200 and R 1250 (2013-2024); Flame and the model are not named"
+    }
+   },
+   "WB-640": {
+    "R 1250 GS (2019-2025)": {
+     "status": "listed",
+     "listing": "Wilbers rear shocks for the R 1250 GS (1G13, 2019-2024)"
+    },
+    "R 1250 RT (2021-2024)": {
+     "status": "listed",
+     "listing": "Wilbers 640-1273-00 rear shock for the R 1250 RT (1T13, 2019)"
+    },
+    "R 1300 GS (2024-2026)": {
+     "status": "listed",
+     "listing": "Wilbers lists rear shocks for the R 1300 GS (GG13)"
+    },
+    "R1200GS (2013-2018)": {
+     "status": "unverified",
+     "listing": "Wilbers lists rear shocks for the R 1200 GS Adventure LC (R12W); the R 1200 GS LC is not named"
+    }
+   }
+  },
+  "dropped": {
+   "STM-SLP-I4": {
+    "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
+   },
+   "DNA-STAGE2-I4": {
+    "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
+   },
+   "HEALTECH-IQSE1-I4": {
+    "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
+   },
+   "DJ-QEM-I4": {
+    "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
+   },
+   "RB-QS4-USB": {
+    "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
+   },
+   "AN-MISANO-FK": {
+    "RC30 (VFR750R) (1988-1992)": "Andreani lists the VFR 750 F (1994-97) only; neither read found a listing for the bike"
+   },
+   "YSS-MX456": {
+    "RC30 (VFR750R) (1988-1992)": "YSS lists the VFR 750 F (1990-95) only; neither read found a listing for the bike"
+   },
+   "HP-STREETBOX": {
+    "RC30 (VFR750R) (1988-1992)": "Hyperpro lists the VFR 750 F and VFR 400 RR only; neither read found a listing for the bike",
+    "RG500 Gamma (1985-1987)": "neither read found a listing for the bike"
+   },
+   "AG-ATX12": {
+    "RC30 (VFR750R) (1988-1992)": "Antigravity lists its ATZ10, not the ATX-12, for the RC30",
+    "RG500 Gamma (1985-1987)": "the RG500 takes a 5 Ah battery; neither read found a listing for the bike"
+   },
+   "VS-RJL-PAD": {
+    "RG500 Gamma (1985-1987)": "neither read found a listing for the bike"
+   },
+   "KT-DDS-RAZOR": {
+    "RG500 Gamma (1985-1987)": "neither read found a listing for the bike"
+   },
+   "KT-RDS-SPRING": {
+    "RG500 Gamma (1985-1987)": "neither read found a listing for the bike"
+   },
+   "SH-LFX14A5": {
+    "RG500 Gamma (1985-1987)": "the RG500 takes a 5 Ah battery; neither read found a listing for the bike"
+   },
+   "RZ-MIRROR-DELETE": {
+    "RG500 Gamma (1985-1987)": "Rizoma lists block-off plates for modern bikes only; neither read found a listing for the bike"
+   },
+   "ZEX-DRY-30-SPORT": {
+    "RG500 Gamma (1985-1987)": "a kit for 400-600 cc inline fours; neither read found a listing for the bike"
+   },
+   "HEL-BRAID-SMALLCC": {
+    "NSR250R SP (1990-1993)": "neither read found a listing for the bike"
+   },
+   "SH-LFX09A2": {
+    "NSR250R SP (1990-1993)": "neither read found a listing for the bike",
+    "RGV250 Gamma (1991-1996)": "neither read found a listing for the bike"
+   },
+   "AG-SMALL": {
+    "NSR250R SP (1990-1993)": "neither read found a listing for the bike",
+    "RGV250 Gamma (1991-1996)": "neither read found a listing for the bike",
+    "RS250 (1995-2002)": "neither read found a listing for the bike"
+   },
+   "NOS-WET-20-COMMUTER": {
+    "NSR250R SP (1990-1993)": "a kit for four-stroke commuters; neither read found a listing for the bike"
+   }
+  },
+  "rule_fixes": {
+   "AK-R12GS-SLIP-TI": {
+    "drop": [
+     "engine_configs"
+    ],
+    "why": "BMW, 1,160-1,260 cc, adventure, from 2019 already names the R 1250 GS"
+   },
+   "REM-R1200GS-FS": {
+    "drop": [
+     "engine_configs"
+    ],
+    "why": "BMW, 1,160-1,175 cc, adventure already names the R 1200 GS"
+   },
+   "REM-R1250GS-SLP": {
+    "drop": [
+     "engine_configs"
+    ],
+    "why": "the rule names the R 1250 GS"
+   },
+   "JOLLY-JS0600SS": {
+    "drop": [
+     "engine_configs"
+    ],
+    "why": "Suzuki, 495-510 cc, two-stroke already names the RG500 Gamma"
+   },
+   "ZT-PDCI-12-RS125": {
+    "set": {
+     "models": [
+      "RS125 (1995-2012)"
+     ]
+    },
+    "why": "Zeeltronic's controller is named for the RS 125; as a V-twin the RS250 would match the rule's V2"
+   }
+  },
+  "urls": [
+   "https://www.sportbiketrackgear.com/ebc-honda-vfr-750-r-rc-30-1990-ck-oem-replacement-clutch-fiber-plates/",
+   "https://www.sportbiketrackgear.com/vesrah-honda-vfr-750r-rc30-90-jl-sintered-metal-front-brake-pads/",
+   "https://superbikeunlimited.com/k-tech-35dds-pro-rear-shock-honda-rc30-vfr-750",
+   "https://twsuspensiontech.co.uk/shock-absorber-dds-pro-honda-vfr750-rc30-1987-1993",
+   "https://store.ktechsuspension.com/front-fork-cartridge-rds.html",
+   "https://www.brixiamoto.com/en/bitubo-motorcycle-fork-springs-mh07-1526687.html",
+   "https://www.motomoto24.com/honda/281570-bitubo-legend-series-xze01-rear-shock-absorber-honda-vfr-750-r-88-90.html",
+   "https://www.m4tuning.com/en/honda/220260-fork-cartridges-kit-misano-evo-andreani-honda-vfr-750-105-h34e.html",
+   "https://www.wrs.it/en/shock-absorbers/147068-adjustable-yss-shock-absorber-honda-vfr-750-f-90-95-8859253919872.html",
+   "https://partseurope.eu/en/product/fork-springs-for-honda/04051077",
+   "https://www.sportbiketrackgear.com/antigravity-atz10-honda-vfr750r-rc30-1990-lithium-ion-battery/",
+   "https://brandedbiker.co.uk/?p=17685",
+   "https://www.cyclegear.com/parts/woodcraft-clip-ons",
+   "https://www.brixiamoto.com/en/jmp-fork-leg-0006118689-1098429.html",
+   "https://www.sportsbikeshop.co.uk/motorcycle_parts/content_prod/162999",
+   "https://www.ebay.de/itm/182766625780",
+   "https://sportsbikeshop.co.uk/motorcycle_parts/content_prod/115115",
+   "https://www.sportbiketrackgear.com/race-tech-honda-nsr250-86-96-gold-valve-cartridge-fork-emulators/",
+   "https://www.sportbiketrackgear.com/race-tech-suzuki-rgv250-91-95-gold-valve-fork-kits/",
+   "https://www.sportbiketrackgear.com/race-tech-aprilia-rs250-97-02-gold-valve-fork-kits/",
+   "https://www.sportbiketrackgear.com/shorai-lfx-battery-aprilia-rs250-00-04/",
+   "https://www.ghostbikes.com/products/85615-moto-master-flame-series-floating-brake-disc-bmw-r-1250-gs",
+   "https://bike-design.com/en-gb/product/213280/racing-flame-front-disc-right-bmw-r1300gs-forged-enduro-wheel",
+   "https://www.motomoto24.com/bmw-rear-brake-discs/233447-rear-brake-disc-110584-bmw-r-1200-1250cc-2013-2024-1pc.html",
+   "https://www.wilbers.de/en/motorrad/bmw/r-1250-gs-1g13/shock-absorber-type-644-wesa-dynamic-feedback-rear.html",
+   "https://epmperformance.com/products/shock-absorber-type-642-competition-640-1273-00-r-1250-rt-1t13-2019",
+   "https://www.wilbers.de/shop/en/Motorcycle/BMW/R-1300-GS-GG13-GG13R/",
+   "https://www.wilbers.de/shop/en/Motorcycle/BMW/R-1200-GS-Adventure-LC-R12W",
+   "https://motovationusa.com/mirror-block-off-plates-by-rizoma-aprilia-rs660-BS545B"
+  ],
+  "counts": {
+   "moved_by_layouts": 50,
+   "gained": 1,
+   "kept_by_name": 22,
+   "kept_by_rule_fix": 4,
+   "dropped": 24
+  }
  }
 }
