@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — parts no longer lose listed bikes when an engine layout is corrected (2026-12-16)
+- 13 bikes are stored with the wrong engine layout (RC30, RG500, three
+  250 cc two-stroke V-twins, eight BMW boxers), and many parts rules use the
+  layout as a stand-in for a kind of bike. Each of the 50 fits a correction
+  would drop was read against the maker's listings, twice: 26 stay (22 named
+  in a new `also_models` fit key, four through bike-named rules that no
+  longer name a layout) and 24 go when the layouts are corrected.
+  Zeeltronic's RS 125 controller no longer reaches the RS250. No fit changes
+  today. `seed_catalogs/layout_proxies.py`, report section 47.
+
 ### Changed — Daytona's 150 cc exhaust row fits the Yamahas Daytona lists (2026-12-16)
 - The "TPS Full System SE Asia 150" row fitted every four-stroke up to 165 cc
   on a 428 chain (55 bikes, 0.40-0.57 s each). Daytona sells no "TPS"

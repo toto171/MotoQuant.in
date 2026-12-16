@@ -9107,6 +9107,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.fit_checks import apply_fit_checks
     from .seed_catalogs.full_systems import apply_full_system_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
+    from .seed_catalogs.layout_proxies import apply_layout_proxies
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
     from .seed_catalogs.maker_lines import apply_maker_lines
     from .seed_catalogs.map_devices import apply_map_device_gain
@@ -9215,6 +9216,12 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # (seed_catalogs/maker_lines.py;
     # scripts/patch_2026_12_16_maker_lines.py for existing rows).
     apply_maker_lines(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Rows whose window uses engine layout as a stand-in for a kind of bike
+    # name the bikes their maker lists that a corrected layout would drop;
+    # rows named for one bike stop naming a layout
+    # (seed_catalogs/layout_proxies.py;
+    # scripts/patch_2026_12_16_layout_proxies.py for existing rows).
+    apply_layout_proxies(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Values physics does not allow (a chain-efficiency gain over an OEM
     # sealed chain, a battery saving larger than the battery replaced) are
     # taken out of the parameters and kept in specifications["withdrawn"]
