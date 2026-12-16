@@ -23,6 +23,10 @@ weight, in kg, rounded to 0.1 kg; Two Brothers prints pounds. The row then
 carries ``specifications["weight_source"]``, a source mark that covers the
 mass path alone (``value_sources.SOURCE_MARKS``), and the product's printed
 weight as ``weight_kg``. Its power value keeps whatever source it had.
+Section 54 adds S&S's tapered cone slip-ons for the Royal Enfield
+Interceptor 650 and Continental GT 650, after its fit was narrowed to those
+two bikes: S&S prints the stock pair at 22.4 lb, its US-compliant set (the
+row's 1740024/B) at 10.8 lb and its race-only set at 9 lb.
 
 ``scripts/patch_2026_12_15_printed_weights.py`` writes the same values to an
 existing database. Idempotent.
@@ -107,6 +111,15 @@ PRINTED_WEIGHTS: dict[str, dict] = {
         "stock": 22.0,
         "product": 10.0,
         "bikes": ("Vulcan S",),
+    },
+    # section 54: S&S prints the stock pair and both versions of its set
+    "SS-GN-RE650-V2": {
+        "maker": "S&S Cycle",
+        "code": "1740024/B (US compliant)",
+        "unit": "lb",
+        "stock": 22.4,
+        "product": 10.8,
+        "bikes": ("Interceptor 650", "Continental GT 650"),
     },
 }
 

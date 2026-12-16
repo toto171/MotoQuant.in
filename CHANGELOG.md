@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — Royal Enfield 650 twin exhausts checked against their makers (2026-12-16)
+- S&S's "Grand National Slip-On RE 650" is S&S's tapered cone slip-on set
+  for the Interceptor 650 and Continental GT 650 (1740024/B, Royal Enfield
+  accessory 1990462). It is renamed, fits those two bikes only, and takes
+  S&S's printed weight (22.4 lb stock, 10.8 lb: -5.3 kg). Arrow's "RE 650
+  Full System" was not found anywhere that could be read, but Arrow's own
+  catalogue could not be read, so it stays, marked unverified. Fits 37,765 →
+  37,761 (report section 54).
 ### Changed — Royal Enfield 350 slip-ons fit what their makers list (2026-12-16)
 - Zard's "Conical" slip-on is its 2006-2009 Bullet 350 / 500 part, so it
   now fits the Bullet 500 (2008-2020) instead of every Royal Enfield 350.

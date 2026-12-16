@@ -51,6 +51,14 @@ row is renamed to it here, and its values come from that product.
   both CRF1100L generations (H36A-101T for 2020-2023, H49A-101T for
   2024-2026; 2.8 and 2.3 kg), and racing only.
 
+* **S&S's Royal Enfield 650 slip-ons** (section 54). The "Grand National
+  Slip-On RE 650" is the tapered cone muffler set S&S sells for the "650
+  Twins": the 50-state set 1740024/B, which Royal Enfield sells as accessory
+  1990462 for the Interceptor 650 and Continental GT 650. S&S's Grand
+  National is a Harley-Davidson and Indian muffler. Its fit is narrowed to
+  those two bikes (``named_fitment.py``) and its weight comes from S&S's page
+  (``printed_weights.py``).
+
 The part number stays as the catalog's key (saved builds name it); the
 name, type and fitment wording change, and so do the product details in
 ``specs`` where the product's page prints them. The old name and type are
@@ -221,6 +229,21 @@ EXHAUST_IDENTITY: dict[str, dict] = {
             "SC-Project Rally Raid titanium slip-on H36A-101T (2020-2023) / "
             "H49A-101T (2024-2026) for the Honda CRF1100L Africa Twin and "
             "Adventure Sports (racing use only)"
+        ),
+    },
+    # section 54: S&S sells the Royal Enfield 650 twins no Grand National
+    "SS-GN-RE650-V2": {
+        "was": {"model_name": "Grand National Slip-On RE 650", "type": "slip-on"},
+        "model_name": "Tapered Cone Slip-On Mufflers (50-State) Interceptor / GT 650",
+        "type": "slip_on",
+        "specs": {
+            "material": "stainless_steel",
+            "homologation": "50-state street legal",
+        },
+        "notes": (
+            "S&S Cycle 50-state stainless tapered cone slip-on muffler set "
+            "1740024/B (Royal Enfield accessory 1990462) for the Royal Enfield "
+            "Interceptor 650 and Continental GT 650 (2019-2022)"
         ),
     },
 }

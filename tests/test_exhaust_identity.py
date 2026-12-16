@@ -196,12 +196,13 @@ class TestRenamed:
         assert _HP in _j(chief["specifications"])["unsourced"]
 
     def test_every_rename_was_read_twice(self):
-        # the Tiger's table is in "sourced" (section 28); sections 30, 31 and
-        # 40 keep each rename's two reads with the sweep that found it
+        # the Tiger's table is in "sourced" (section 28); sections 30, 31, 40
+        # and 54 keep each rename's two reads with the sweep that found it
         data = json.loads(_EVIDENCE.read_text())
         ev = dict(data["adv_cruiser_sweep"]["renamed"])
         ev.update(data["sc_project_rows"]["renamed"])
         ev.update(data["sc_project_fitment"]["renamed"])
+        ev.update(data["re650_exhausts"]["renamed"])
         assert set(ev) == {pn for pn in EXHAUST_IDENTITY if pn != _TIGER}
         for pn, e in ev.items():
             assert e["url"].startswith("https://"), pn

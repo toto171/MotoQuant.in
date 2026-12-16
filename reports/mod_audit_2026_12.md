@@ -4089,3 +4089,79 @@ Leads:
   no Bullet 500 Trials or Classic 500 row.
 - LeoVince's Classic Racer (Classic 350 / Meteor 350 2021-2023) and GP One
   (Hunter 350) slip-ons would give the Classic 350 a real row.
+
+## 54. The Royal Enfield 650 twin exhausts of seed.py
+
+Two exhaust rows in `seed.py` fitted every Royal Enfield twin of 640-660 cc:
+S&S's "Grand National Slip-On RE 650" and Arrow's "RE 650 Full System". The
+catalog has six such twins: the Interceptor 650, Continental GT 650, Super
+Meteor 650, Shotgun 650, Bear 650 and Classic 650. The audit read S&S's and
+Royal Enfield's own pages, Royal Enfield's 2026 UK accessory catalogue and
+two Royal Enfield dealers' exhaust lists. A blind reader given only the maker
+and the bikes read them again in a separate run. The evidence file gives both
+reads ("re650_exhausts", "named_fitment", "printed_weights").
+
+| Row | What was read | Outcome |
+|---|---|---|
+| S&S "Grand National Slip-On RE 650" | S&S's 50-state muffler set for the "650 Twins" (1740024/B, USD 899.99, 2019-2022); S&S's tapered cone page (stock 22.4 lb, US compliant 10.8 lb, race only 9 lb); Royal Enfield's accessory 1990462, the same set, for the INT 650 and Continental GT 650; S&S's race-only and international sets (550-0770, 550-1101, 550-0855) at dealers, for the same two bikes | renamed to S&S's tapered cone slip-ons; fit narrowed to the Interceptor 650 and Continental GT 650; S&S's printed weight |
+| Arrow "RE 650 Full System" | Royal Enfield's 2026 UK catalogue (its one Arrow product is the Himalayan 450 Rally silencer, co-developed with Arrow); Cafe Twin's 20 exhausts for the Interceptor / Continental GT 650 (no Arrow, although Cafe Twin sells Arrow's Himalayan silencer); ARH Custom's 7 Royal Enfield exhausts | kept, marked unverified: arrow.it could not be read |
+
+**S&S.** S&S makes no Grand National for Royal Enfield; its Grand National
+is a Harley-Davidson and Indian muffler. For the "650 Twins" S&S sells
+tapered cone slip-ons. The row's retailer sells the 50-state set 1740024/B,
+which Royal Enfield sells as accessory 1990462 and lists for the Interceptor
+650 and Continental GT 650. S&S lists nothing for the Super Meteor, Shotgun,
+Bear or Classic 650. One dealer's title for the race-only set 550-1101 adds
+"Super Meteor models", but its fitment list names the Interceptor and
+Continental GT only. The row is renamed "Tapered Cone Slip-On Mufflers
+(50-State) Interceptor / GT 650" through `exhaust_identity.py`, and its fit
+names the two bikes through `named_fitment.py`. S&S prints the stock pair at
+22.4 lb and the US-compliant set at 10.8 lb, so the row's unsourced -3.5 kg
+becomes -5.3 kg (`printed_weights.py`). Royal Enfield's page claims a 20 %
+weight reduction, which does not match S&S's figures (52 %); the row takes
+S&S's. The race-only set (9 lb) would be -6.1 kg. The class gain stays.
+
+**Arrow.** Arrow's only Royal Enfield product found is the Himalayan 450's
+Rally silencer. Royal Enfield's catalogue and two dealers' lists show no
+Arrow exhaust for a 650 twin, and neither reader's searches found one. But
+Arrow's own catalogue, the source that would settle it, could not be read:
+arrow.it's robots.txt did not answer, twice. Cycle Gear's 2023 Interceptor
+650 page also counts one "Arrow Exhaust" item that the page did not show.
+Under the coordinator's rule, an unreachable settling source only marks a row
+unverified. The row keeps its fit and values and carries the
+`product_check` mark through a new list, `UNSETTLED_PARTS` in
+`unverified_parts.py`: rows that were never removed, marked without
+"removed_in".
+
+Gains, each on the fitted bike's stored config: S&S's slip-ons 0.359 s on the
+Continental GT 650 and 0.360 s on the Interceptor 650, up from 0.332 and
+0.333 s with the old -3.5 kg. The Shotgun, Bear, Classic and Super Meteor 650
+lose S&S's row (0.314-0.333 s each). They keep Arrow's row (0.266-0.286 s,
+unverified) and SuperTrapp's universal slip-on.
+
+Code:
+- `exhaust_identity.py`: the S&S row's real name, type and notes;
+- `named_fitment.py`: the S&S row names the Interceptor 650 and Continental
+  GT 650 and drops the 640-660 cc window;
+- `printed_weights.py`: S&S's printed weights (pounds);
+- `unverified_parts.py`: `UNSETTLED_PARTS` with Arrow's row; `mark()` and
+  `apply_unverified_parts` handle rows that were never removed;
+- `scripts/patch_2026_12_16_unverified_parts.py` (last in the chain) now also
+  runs the exhaust identity and printed-weights passes;
+- tests: `test_named_fitment.py` (S&S's dropped bikes),
+  `test_exhaust_identity.py` and `test_printed_weights.py` (through the
+  evidence), `test_unverified_parts.py` (`TestUnsettled`).
+
+DB: parts 248 (S&S) and 182 (Arrow) change. Fits go from 37,765 to 37,761 (4
+lost, none gained). Parts stay at 522. Re-pinned in
+`tests/test_value_sources.py`: 286 rows marked unsourced (S&S's mass change
+is now sourced). No stock time moves: the baselines are bit-identical and
+accuracy matches its baseline.
+
+Leads:
+- If arrow.it becomes readable, settle Arrow's row: remove it if Arrow lists
+  no Royal Enfield 650 product.
+- Real Interceptor / Continental GT 650 exhausts not in the catalog: Zard's
+  2-into-1 and Flat Track systems, Mass's Hot Rod, Ixil's Ironhead,
+  LeoVince's Classic Racer (15007U), S&S's Qualifier 2-into-1 (550-1029 /
+  550-1031).
