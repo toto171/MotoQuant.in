@@ -140,11 +140,11 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 # expansion chamber) whose fitting bikes all lie at or under SMALL_MAX_HP.
 # AKR-SO-AEROX, AKR-RE650-SLP (section 27), AKR-CB350-FULL (section 28),
 # FMF-502C-SLIP (section 29) and SC-SC1R-KTM (section 31) left with their
-# rows: no such product is sold.
+# rows: no such product is sold. AU-250-RACE and FMF-300-FULL left with
+# theirs in section 41 (their makers sell the kind for almost none of the
+# bikes the rows fit).
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
-        "AU-250-RACE",
-        "FMF-300-FULL",
         "AR-RE650-FS",
         "RB-SHORTY-IN",
         "AKR-SO-KTM390",
@@ -167,11 +167,17 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         # up to 50.4 hp (section 39, universal_exhausts.py)
         "FMF-PC4-SM",
         "ST-SLIP-U-S",
+        # real slip-ons for the three small twins whose only exhaust row was
+        # Austin's 250 cc phantom (section 41, small_twin_exhausts.py)
+        "LV-15205BU",
+        "YOSH-14360BJ520",
+        "TBR-005-2160405V-S",
     }
 )
 
 # Slip-on rows (same filter) whose fitting bikes all lie at or over LARGE_MIN_HP.
-# TOCE-ROCKET3-SLIP and COBRA-SCOUT-SLIP left with their rows (section 29).
+# TOCE-ROCKET3-SLIP and COBRA-SCOUT-SLIP left with their rows (section 29),
+# ASH-RACE-1K and YOSH-R77-600 with theirs (section 41).
 # The last six were catalogued as full systems; their makers sell slip-ons
 # for those bikes (sections 30 and 31, exhaust_identity.py).
 LARGE_SLIP_ONS: frozenset[str] = frozenset(
@@ -182,8 +188,6 @@ LARGE_SLIP_ONS: frozenset[str] = frozenset(
         "AR-SLIP-1K-TI",
         "TBR-M2-1K-SO",
         "LV-1K-SLIP",
-        "ASH-RACE-1K",
-        "YOSH-R77-600",
         "AR-GSXR-PR",
         "LV-R6-SLIP",
         "YO-V4-R77",

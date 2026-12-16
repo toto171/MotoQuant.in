@@ -146,8 +146,10 @@ class TestShippedMarks:
         # 37 split the Arrow chamber row into three Tyga rows and removed the
         # NS400R row; 476 after section 38 removed the KOSO cone filter row;
         # 477 after section 39 removed the Austin and Arrow rows and split FMF's
-        # and SuperTrapp's universal slip-ons into five power-band rows
-        assert len(writing) == 477
+        # and SuperTrapp's universal slip-ons into five power-band rows; 475
+        # after section 41 removed five generic exhaust rows and added three
+        # slip-ons
+        assert len(writing) == 475
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;

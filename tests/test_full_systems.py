@@ -282,8 +282,9 @@ class TestShippedRows:
         ("part_numbers", "gain", "phrase", "n"),
         [
             # 9 since SC-Project's Versys 1000 row was removed: SC-Project
-            # sells no full system for it (report section 29)
-            (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 9),
+            # sells no full system for it (report section 29); 8 since the
+            # "MivaCorp" 600 row was removed: no such maker (section 41)
+            (FULL_I4_SYSTEMS, FULL_I4_GAIN, "inline-four", 8),
             # 6 since the Tiger 1200 row became Akrapovic's slip-on, which
             # carries its own table (seed_catalogs/exhaust_identity.py); 4
             # since the F 850 GS and Rocket 3 rows were removed (section 29);

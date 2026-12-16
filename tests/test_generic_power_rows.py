@@ -142,8 +142,9 @@ class TestGuard:
     def test_there_are_generic_power_rows(self, catalog):
         generic, fits = catalog
         # 59 after section 39 (58 before: AU-RACE-300 and AR-IND400 removed,
-        # three band rows added)
-        assert len(generic) >= 59
+        # three band rows added); 54 after section 41 removed five generic
+        # exhaust rows
+        assert len(generic) >= 54
         assert all(fits[r["part_number"]] for r in generic)
 
     def test_no_generic_row_writes_a_fixed_horsepower(self, catalog):
