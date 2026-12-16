@@ -5,20 +5,20 @@
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 282,
+ "n_matched": 283,
  "n_stated_conditions": 181,
  "overall": {
-  "n": 282,
-  "w_mean_abs": 0.2198,
-  "w_bias": -0.0407,
-  "raw_mean_abs": 0.2436
+  "n": 283,
+  "w_mean_abs": 0.2196,
+  "w_bias": -0.0399,
+  "raw_mean_abs": 0.2434
  },
  "distribution": {
   "within_0_05": 49,
   "within_0_10": 89,
   "within_0_20": 155,
-  "within_0_50": 253,
-  "within_1_00": 274
+  "within_0_50": 254,
+  "within_1_00": 275
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -57,10 +57,10 @@
    "label": "Entry (200-300cc)"
   },
   "adventure": {
-   "n": 14,
-   "w_mean_abs": 0.2681,
-   "w_bias": -0.2164,
-   "raw_mean_abs": 0.251,
+   "n": 15,
+   "w_mean_abs": 0.2623,
+   "w_bias": -0.1954,
+   "raw_mean_abs": 0.2457,
    "label": "Adventure (700cc+)"
   },
   "mid-twin-300-500": {
@@ -3353,6 +3353,27 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "V-Strom 1050",
+   "year": 2023,
+   "disp_cc": 1037.0,
+   "real_et": 12.1,
+   "sim_et": 11.9486,
+   "delta": -0.1514,
+   "abs_delta": 0.1514,
+   "real_trap": 0.0,
+   "sim_trap": 184.3,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Honda",
    "model": "CBR250RR SP (Indonesia)",
    "year": 2020,
@@ -4293,27 +4314,6 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "V-Strom 1050",
-   "year": 2020,
-   "disp_cc": 1037.0,
-   "real_et": 12.1,
-   "sim_et": 11.9,
-   "delta": -0.2,
-   "abs_delta": 0.2,
-   "real_trap": 0.0,
-   "sim_trap": 183.1,
-   "cluster": "adventure",
-   "cluster_label": "Adventure (700cc+)",
-   "source": "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Yamaha",
    "model": "FZR1000 EXUP",
    "year": 1989,
@@ -4688,6 +4688,27 @@
    "quality": "instrumented",
    "conditions": "row",
    "sim_et_generic": 12.182,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Suzuki",
+   "model": "V-Strom 1050",
+   "year": 2020,
+   "disp_cc": 1037.0,
+   "real_et": 11.56,
+   "sim_et": 11.7794,
+   "delta": 0.2194,
+   "abs_delta": 0.2194,
+   "real_trap": 184,
+   "sim_trap": 184.4,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "FastestLaps/zeroto60 (11.56s @ 114.1mph, 0-60 3.61s)",
+   "weight": 0.5,
+   "quality": "aggregator",
+   "conditions": null,
+   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },

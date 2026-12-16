@@ -2329,16 +2329,16 @@
    },
    "measured_figures_agree": true,
    "weight_basis_quote": null,
-   "decision": "second_test",
+   "decision": "benchmark",
    "manufacturer": "Suzuki",
    "model": "V-Strom 1050",
    "year": 2023,
-   "reason": "Second test: the bound row is FastestLaps' (aggregator weight 0.5), so this is the test the bike is scored on. SE is the road trim (19-inch front wheel), not the DE.",
+   "reason": "Catalog V-Strom 1050 (2023-2026), split from the 2020-2026 row on 2026-12-16 (Suzuki changed 1st, 6th and the final drive for 2023); no other test of the 2023 bike. Until the split it was a second test of the 2020-2026 row, whose bound row is FastestLaps' (aggregator weight 0.5). SE is the road trim (19-inch front wheel), not the DE.",
    "row": {
     "et": 12.1,
     "trap_kmh": 0.0,
     "source": "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
-    "test_id": "insella"
+    "test_id": null
    }
   },
   {

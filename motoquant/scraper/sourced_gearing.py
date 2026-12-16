@@ -4011,6 +4011,32 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "other_market",
         "note": "Japanese documents for the same RH10 engine and frame: Honda Motor Europe's 21YM press kit prints the same 43.1 kW and 236 kg kerb weight and says the 2021 DCT got shorter 1st-3rd and taller 4th-6th gears, but prints no ratios. Final 2.235 is 38/17, the pair inferred from the ratio. The row carried an unsourced set (3.071 ... 1.040 with 16/39 and the band-median primary 2.05) that topped out at 154 km/h on the limiter, below the 165 km/h inSella measured. No document for the 2025 update was read; it is assumed to keep the gearbox. Catalogue: https://www.honda.co.jp/X-ADV/assets/files/X-ADV_catalog.pdf. Read twice, the second read blind.",
     },
+    {
+        "bikes": [
+            ("Suzuki", "V-Strom 1050", 2020),
+        ],
+        "primary": 1.838,
+        "ratios": [3.000, 1.933, 1.500, 1.227, 1.086, 1.000],
+        "front": 17,
+        "rear": 41,
+        "source": "MCNews.com.au, 2023 Suzuki V-Strom 1050DE review (20 April 2023), table '2023 V-Strom 1050 and 1050 DE gearing compared to predecessor', predecessor column: Primary 1.838 (57/31), Final 2.411 (41/17), 1st 3.000 (36/12), 2nd 1.933 (29/15), 3rd 1.500 (27/18), 4th 1.227 (27/22), 5th 1.086 (25/23), 6th 1.000 (24/24). Second read: moto-data.net DL 1050 V-Strom page (the same set with the same tooth counts); bikeswiki.com Suzuki_DL1050_V-Strom (3.000, 1.930, 1.500, 1.230, 1.090, 1.000; primary 1.840; final 2.410). Suzuki's own pages print the primary 1.838 (57/31) and final 2.411 (41/17) (globalsuzuki 2022 V-Strom 1050; Suzuki Hungary product information)",
+        "url": "https://mcnews.com.au/?p=424395",
+        "evidence": "two_sources",
+        "note": "The 2020-2022 bike; Suzuki changed 1st, 6th and the final drive for 2023 (next entry). The row carried an unsourced set (2.687 ... 0.823) that matches neither. Each figure is read in two independent sources.",
+    },
+    {
+        "bikes": [
+            ("Suzuki", "V-Strom 1050", 2023),
+        ],
+        "primary": 1.838,
+        "ratios": [2.666, 1.933, 1.500, 1.227, 1.086, 0.913],
+        "front": 17,
+        "rear": 45,
+        "source": "MCNews.com.au, 2023 Suzuki V-Strom 1050DE review (20 April 2023), table '2023 V-Strom 1050 and 1050 DE gearing compared to predecessor', 2023 column: Primary 1.838 (57/31), Final 2.647 (45/17), 1st 2.666 (32/12), 2nd 1.933 (29/15), 3rd 1.500 (27/18), 4th 1.227 (27/22), 5th 1.086 (25/23), 6th 0.913 (21/23). Second read: moto-data.net DL 1050 V-Strom DE (2023) page (the same set with the same tooth counts). MOTORRAD (motorradonline.de, 2023 V-Strom 1050 DE) for both models: 1st and 6th 'etwas länger übersetzt', 'Sekundärübersetzung um vier Zähne von 17/41 auf 17/45'; Bennetts BikeSocial: 'higher ratios for first and sixth gear, along with a lower final drive' for both versions",
+        "url": "https://mcnews.com.au/?p=424395",
+        "evidence": "two_sources",
+        "note": "The table covers the 2023 V-Strom 1050 and 1050DE. moto-data's page for the 2023 V-Strom 1050 (not DE) still prints the 2020 set and 41/17, contradicted by MCNews, MOTORRAD and Bennetts, which say the change is on both. Each figure is read in two independent sources.",
+    },
 ]
 
 

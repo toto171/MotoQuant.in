@@ -3397,9 +3397,10 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         158,
         "MotoStatz (Dragy, stock instrumented, 98 mph trap)",
     ),
-    # Suzuki V-Strom 1050 (1037cc V-twin ADV, 2020-2026) — FastestLaps/
+    # Suzuki V-Strom 1050 (1037cc V-twin ADV) — FastestLaps/
     # zeroto60 test: 11.56s @ 114.1 mph (184 km/h), 0-60 3.61s. 100hp V-twin.
-    # Aggregator tier (0.5).
+    # Aggregator tier (0.5). Filed as 2020, so it binds the 2020-2022 row
+    # since the 2023 split (reports/adventure_audit_2026_12.md).
     # URL: https://fastestlaps.com/models/suzuki-v-strom-1050
     (
         "Suzuki",
@@ -4004,6 +4005,20 @@ BENCHMARKS.extend(
             14.40,
             0.0,
             "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2013 bike)",
+        ),
+        # inSella, "Suzuki V-Strom 1050 SE 2023": "0-400 m" 12,1 s
+        # The only test of the 2023-2026 bike (Suzuki's 2023 gearbox and
+        # 242 kg), so it is that row's bound test since the 2023 split
+        # (reports/adventure_audit_2026_12.md); until then it was a second test
+        # of the 2020-2026 row. SE is the road trim.
+        # URL: https://www.insella.it/prova/suzuki-v-strom-1050-se-2023
+        (
+            "Suzuki",
+            "V-Strom 1050",
+            2023,
+            12.10,
+            0.0,
+            "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
         ),
         # inSella, "KTM 390 Adventure 2021": "0-400 m" 13,97 s
         # URL: https://www.insella.it/prova/ktm-390-adventure-2021
@@ -4968,18 +4983,6 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         11.50,
         0.0,
         "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
-        "insella",
-    ),
-    # inSella, "Suzuki V-Strom 1050 SE 2023": "0-400 m" 12,1 s
-    # The bound row is FastestLaps' (aggregator weight); SE is the road trim.
-    # URL: https://www.insella.it/prova/suzuki-v-strom-1050-se-2023
-    (
-        "Suzuki",
-        "V-Strom 1050",
-        2023,
-        12.10,
-        0.0,
-        "inSella instrumented 0-400 m test of the V-Strom 1050 SE, Leane-Suchy GPS (Italy, 2023 bike)",
         "insella",
     ),
     # inSella third batch (2026-12-15).

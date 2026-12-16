@@ -11,6 +11,20 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the V-Strom 1050 split at its 2023 gearbox (2026-12-16)
+- The 2020-2026 row is now 2020-2022 and 2023-2026. Suzuki changed 1st and
+  6th gear and the final drive (17/41 to 17/45) for 2023; each row carries
+  its own set from MCNews' new-vs-previous table, read in two sources
+  (`motoquant/scraper/sourced_gearing.py`). The old row carried a set that
+  matches neither.
+- Both are rated 79 kW (105.9 hp; the row carried 107 PS). The 2023 bike
+  is at Suzuki's 242 kg kerb; the 2020-2022 row keeps 247 kg.
+- inSella's 2023 SE test is the 2023-2026 row's bound test; FastestLaps'
+  aggregator row (weight 0.5) now scores the 2020-2022 row. Catalog 540
+  bikes, 313 benchmark rows.
+- Headline 0.2198 → 0.2196 s, 282 → 283 scored bikes; adventure 0.2681 →
+  0.2623 s (reports/adventure_audit_2026_12.md, section 6).
+
 ### Fixed — adventure ratings, the S 1000 XR's weight and the X-ADV's gearbox (2026-12-16)
 - Nine adventure rows carried the maker's PS or CV figure as hp (X-ADV,
   S 1000 XR, DesertX, Multistrada V4, F 850 GS, R 1300 GS, V-Strom 800DE,

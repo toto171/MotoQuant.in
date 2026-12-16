@@ -136,6 +136,7 @@ FIRST_MOTION_ROWS = {
 #: (2026-12-15: its 0-400 m tests, scripts/insella_tests.json).
 ONBOARD_LOGGER_ROWS = {
     ("KTM", "Duke 390", 2013),
+    ("Suzuki", "V-Strom 1050", 2023),
     ("KTM", "390 Adventure", 2021),
     ("Royal Enfield", "Himalayan 411", 2018),
     ("Royal Enfield", "Himalayan 450", 2024),

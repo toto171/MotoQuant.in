@@ -2587,15 +2587,15 @@
    "trap_kmh": 182.2
   },
   {
-   "id": 221,
+   "id": 4652,
    "manufacturer": "Suzuki",
-   "model": "V-Strom 1050 (2020-2026)",
-   "year_from": 2020,
+   "model": "V-Strom 1050 (2023-2026)",
+   "year_from": 2023,
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 1037.0,
-   "et_s": 11.825,
-   "trap_kmh": 180.6
+   "et_s": 11.863,
+   "trap_kmh": 181.6
   },
   {
    "id": 304,
@@ -2684,6 +2684,17 @@
    "displacement_cc": 649.0,
    "et_s": 11.927,
    "trap_kmh": 186.0
+  },
+  {
+   "id": 221,
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 1050 (2020-2022)",
+   "year_from": 2020,
+   "year_to": 2022,
+   "category": "adventure",
+   "displacement_cc": 1037.0,
+   "et_s": 11.932,
+   "trap_kmh": 181.3
   },
   {
    "id": 766,

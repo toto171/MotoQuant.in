@@ -118,10 +118,10 @@ is the class's one worse row, and it is the truthful gearing. Report
 - The report's top-speed block was re-measured (unchanged: 82 matched, mean
   9.5 km/h).
 
-## 6. Part 2: the V-Strom 1050 needs a year split
+## 6. Part 2: the V-Strom 1050 split at 2023
 
-The row runs 2020-2026 and is scored on inSella's 2023 V-Strom 1050 SE. It
-carries a gearbox that matches neither of Suzuki's (2.687 ... 0.823 with
+The row ran 2020-2026 and was scored on inSella's 2023 V-Strom 1050 SE. It
+carried a gearbox that matches neither of Suzuki's (2.687 ... 0.823 with
 17/41) and the 1050XT's 247 kg. Suzuki changed the gearbox for 2023:
 mcnews.com.au prints the new and previous sets side by side (primary 1.838
 (57/31) on both; previous 3.000, 1.933, 1.500, 1.227, 1.086, 1.000 with
@@ -129,9 +129,36 @@ mcnews.com.au prints the new and previous sets side by side (primary 1.838
 (45/17)), moto-data.net prints the same two sets, and MOTORRAD and Bennetts
 describe the change (longer 1st and 6th, final 17/41 to 17/45). Suzuki's
 2023 curb mass is 242 kg with a full tank (Suzuki NZ brochure 99999-A0025-221,
-MCNews). Following the T100 and CB650F precedent
-(`reports/market_mismatch_2026_12.md`), the row is split at 2023, each
-generation on its own gearbox and weight, in a separate pull request.
+MCNews). Both generations are rated 79 kW at 8,500 rpm (Suzuki Hungary,
+moto-data), so 105.9 hp; the row carried the 107 PS figure.
+
+Following the T100 and CB650F precedent (`reports/market_mismatch_2026_12.md`),
+the row is split (`scripts/patch_2026_12_15_market_splits.py`, which renames
+the old row and adds the new one before the configs are reseeded):
+
+| Row | Gearbox | Final | Rating | Weight | Scored on | Error (s) |
+|---|---|---|---|---|---|---|
+| V-Strom 1050 (2020-2022), DB id 221 | 3.000 ... 1.000 | 41/17 | 105.9 hp | 247 kg (the 1050XT's, kept) | FastestLaps / zeroto60, 11.56 s @ 184 km/h (aggregator, weight 0.5) | newly scored, +0.219 |
+| V-Strom 1050 (2023-2026), new | 2.666 ... 0.913 | 45/17 | 105.9 hp | 242 kg, Suzuki | inSella 2023 SE, 12.1 s over 400 m | −0.200 → −0.151 |
+
+inSella's test was a second test of the old row (`SECOND_TESTS`); it is now
+the bound row of the 2023-2026 bike (`BENCHMARKS`), since no other test of
+that bike exists. The FastestLaps row, filed as 2020, now binds the
+2020-2022 bike, which no measured test covers, so it is scored on that
+aggregator figure alone.
+
+Effect: headline 0.2198 s over 282 → 0.2196 s over 283, bias −0.0407 →
+−0.0399 s. Adventure 0.2681 → 0.2623 s over 15, bias −0.216 → −0.195 s; its
+gap to the noise floor 0.126 s (0.118 s allowing for the source of each
+test). Top speed unchanged (82 matched, mean 9.4 km/h). Report
+`reports/acc_final_2026_12_16_vstrom_split.json`.
+
+What moved with it: the gearing plausibility check no longer flags the
+V-Strom 1050 (the old set's terminal speed came in 5th; on Suzuki's sets
+both bikes reach about 220 km/h in 6th), so 22 → 21 flagged; the inSella row
+is listed with the on-board logger rows (`tests/test_epoch2_data_timing.py`)
+and as a benchmark in `scripts/insella_tests.json`; the catalog has 540 bikes
+and 313 benchmark rows.
 
 ## 7. Leads, not fixed
 
@@ -152,6 +179,14 @@ generation on its own gearbox and weight, in a separate pull request.
 - Multistrada V4: Ducati's current page prints 229 kg wet without fuel for the
   base bike (245 kg full); the row's 240 kg is the 2021 kerb figure at 90 %
   fuel.
+- V-Strom 1050: both bikes reach about 220 km/h in the simulation; inSella
+  measured 199.5 km/h on the 2023 SE. At the rated 79 kW that points at the
+  uncited CdA (0.82 × 0.58 = 0.476), as on the X-ADV. inSella also prints
+  233 kg against Suzuki's declared 242; inSella states no test conditions
+  (fuel included), so the row keeps Suzuki's kerb figure.
+- V-Strom 1050 (2020-2022): the row keeps the 1050XT's 247 kg; the base
+  bike's own kerb figure was not sourced in this pass, and the FastestLaps
+  figure does not say which version was timed.
 - The grip gate is still a power proxy for "ships on sport radials". The
   Diavel 1260 S (159 hp, 240/45ZR17) is on the cruiser default; a gate on
   the tyres would be the honest test, but it needs held-out support.
