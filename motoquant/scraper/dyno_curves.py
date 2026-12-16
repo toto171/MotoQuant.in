@@ -1726,7 +1726,7 @@ KNOWN_DYNO_CURVES = {
     # the V3-gen fell to the synthetic <22hp curve, which traps ~17 km/h
     # high vs the MotoStatz instrumented test (sim 139.5 vs real 119 km/h)
     # and split the V3/V4 pair by 2.1 s against the same benchmark.
-    ("yamaha", "yzf-r15 v3", 2018, 2021, None): dyno_yamaha_r15_v4,
+    ("yamaha", "yzf-r15 v3", 2017, 2021, None): dyno_yamaha_r15_v4,
     ("yamaha", "mt-15 v1", 2019, 2020, None): dyno_yamaha_r15_v4,  # same engine
     # TVS India (added 2026-04-28)
     ("tvs", "apache rtr 200 4v", 2016, 2026, None): dyno_tvs_apache_rtr200_4v,

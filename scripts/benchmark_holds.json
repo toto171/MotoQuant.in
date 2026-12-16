@@ -26,7 +26,7 @@
  },
  "advisory": {
   "benelli|302r|2017": "15.80 s at 120 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-4.5 spreads); the finish-line speed is too low for the time (-3.7 spreads)",
-  "yamaha|yzf-r15 v3|2018": "17.62 s at 118 km/h: the same time and speed appear for different bikes in the same source (Yamaha R15 V3 2020; Yamaha R15 V4 2021)",
+  "yamaha|yzf-r15 v3|2017": "17.62 s at 118 km/h: the same time and speed appear for different bikes in the same source (Yamaha R15 V3 2020; Yamaha R15 V4 2021)",
   "yamaha|yzf-r15 v4|2021": "17.62 s at 118 km/h: the same time and speed appear for different bikes in the same source (Yamaha R15 V3 2020; Yamaha R15 V4 2021)"
  },
  "outlier_k": 5.0,
