@@ -9108,6 +9108,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.full_systems import apply_full_system_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
+    from .seed_catalogs.maker_lines import apply_maker_lines
     from .seed_catalogs.map_devices import apply_map_device_gain
     from .seed_catalogs.named_fitment import apply_named_fitment
     from .seed_catalogs.premium_universal import seed_premium_universal
@@ -9208,6 +9209,12 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # (seed_catalogs/named_fitment.py;
     # scripts/patch_2026_12_15_named_fitment.py for existing rows).
     apply_named_fitment(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Rows that stand for a maker's line of bike-specific parts (Yoshimura's
+    # 600 cc full systems, LeoVince's 600 cc slip-ons) fit the bikes the
+    # maker's or a dealer's listings name, not every sport four of the size
+    # (seed_catalogs/maker_lines.py;
+    # scripts/patch_2026_12_16_maker_lines.py for existing rows).
+    apply_maker_lines(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Values physics does not allow (a chain-efficiency gain over an OEM
     # sealed chain, a battery saving larger than the battery replaced) are
     # taken out of the parameters and kept in specifications["withdrawn"]
