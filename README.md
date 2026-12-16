@@ -24,7 +24,7 @@ bike at any strip. Everything here is free under the
   integrated every millisecond (RK4, 15 sub-models, Python and NumPy). An
   optional [Rust core](docs/RUST_CORE.md) gives bit-identical results about
   40 times faster, natively or in the browser through WebAssembly.
-- It knows the bikes: 540 bikes, 522 parts, 254 tyres and 20 venues ship
+- It knows the bikes: 541 bikes, 522 parts, 254 tyres and 20 venues ship
   in a seeded SQLite file (`motoquant.db`). A compatibility engine shows a
   part only for the bikes it fits.
 - It gives advice: cost per tenth for every part, a budget-constrained
@@ -38,9 +38,9 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 315 published tests (magazine road tests,
+The simulator is checked against 316 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
-standing 400 m, scored over 400 m), matched to 284 catalog bikes. Weighted by
+standing 400 m, scored over 400 m), matched to 285 catalog bikes. Weighted by
 how trustworthy each source is, the simulated time is off by **0.22 s** on
 average, with a bias of **−0.042 s**; 157 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own

@@ -3941,9 +3941,8 @@ BENCHMARKS.extend(
         # 18,2 detik (111,5 km/j)". The article names Racelogic for the top
         # speed only; Otomotif's stated method times acceleration with the
         # same Racelogic box. Dyno power is a row condition
-        # (scripts/benchmark_conditions.json). The catalog entry starts in
-        # 2018 and borrows this 2016 test through SAME_PLATFORM_FALLBACKS
-        # (same 149.16 cc DOHC engine and frame).
+        # (scripts/benchmark_conditions.json). It scores the catalog's
+        # 2016-2018 entry, the launch bike rated 11.6 kW.
         # URL: https://otomotifnet.gridoto.com/read/231126964/hasil-test-ride-lengkap-honda-supra-gtr-150-beberkan-data-akselerasi-power-dan-konsumsi-bbm
         (
             "Honda",
@@ -3952,6 +3951,22 @@ BENCHMARKS.extend(
             18.20,
             111.5,
             "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2016)",
+        ),
+        # GridOto, "Pakai Mesin DOHC, Performa Honda Supra GTR 150 Sangat
+        # Responsif, Tapi..." (29 February 2020), Data Tes: "0-402 m : 18,3
+        # detik (@107,5 km/jam)", "Top speed Racelogic : 188,6 km/jam" (a
+        # typo; the speedometer line reads 131 km/jam). The page prints the
+        # refreshed bike's 16,1 dk and 14,2 Nm, so it scores the 2019-2024
+        # entry (12.0 kW). Tester weight not printed. Read twice, the second
+        # read blind.
+        # URL: https://www.gridoto.com/read/222038125/pakai-mesin-dohc-performa-honda-supra-gtr-150-sangat-responsif-tapi
+        (
+            "Honda",
+            "Supra GTR 150",
+            2020,
+            18.30,
+            107.5,
+            "GridOto Racelogic instrumented 402m test (Indonesia, 2/2020)",
         ),
         # Otomotif, "G 310 GS, 390 Adventure dan Himalayan Performa Diadu,
         # Siapa Tercepat?" (1 November 2020), Racelogic: "0-402 m: 16,3

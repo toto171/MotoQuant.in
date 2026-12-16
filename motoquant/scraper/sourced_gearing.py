@@ -3974,7 +3974,8 @@ SOURCED_GEARING: list[dict] = [
     },
     {
         "bikes": [
-            ("Honda", "Supra GTR 150 (Indonesia)", 2018),
+            ("Honda", "Supra GTR 150 (Indonesia)", 2016),
+            ("Honda", "Supra GTR 150 (Indonesia)", 2019),
         ],
         "primary": 3.2609,
         "ratios": [3.0833, 1.9412, 1.5, 1.2273, 1.0417, 0.9231],
@@ -3983,7 +3984,7 @@ SOURCED_GEARING: list[dict] = [
         "source": "Astra Honda parts catalogue, SUPRA GTR 150 (FS150FG, type 3IN), catalogue 18K56G01, first issue 1 March 2016: OUTER COMP., CLUTCH (75T) 22100-K56-N11; GEAR A/B/C, PRIMARY DRIVE (23T) 23121/23122/23123-K56-N00; MAINSHAFT (12T); GEAR, COUNTER FIRST (37T); MAINSHAFT SECOND (17T) / COUNTERSHAFT SECOND (33T); MAINSHAFT THIRD & FOURTH (20T/22T) 23451-K56-N00 / COUNTERSHAFT THIRD (30T), FOURTH (27T); MAINSHAFT FIFTH (24T) / COUNTERSHAFT FIFTH (25T); MAINSHAFT SIXTH (26T) / COUNTERSHAFT SIXTH (24T); SPROCKET, DRIVE (15T); SPROCKET COMP., FINAL DRIVEN (44T); TIRE, FR. (90/80-17M/C 46P); TIRE, RR. (120/70-17M/C 58P); CHAIN, DRIVE 428H-120",
         "url": "https://2rom-prd-data.hondamotopub.com/pc/AHJ/SUPRA%20GTR150/2016/PC_SUPRA%20GTR%20150.pdf",
         "evidence": "oem_document",
-        "note": "Ratios entered from the printed tooth counts (primary 75/23, gears countershaft/mainshaft, final 44/15). The catalogue is for the 2016 launch model; Otomotif's test (June 2016) is of that bike, and the catalog row's 2018-2024 band is the same K56 engine. The row carried a placeholder cassette (2.833 ... 0.852), 15/42 sprockets, no primary and 70/90-17 / 80/90-17 tyres. Same gears and primary as the Sonic 150R catalogue and Honda's Philippine CBR150R manual. Read twice, the second read blind.",
+        "note": "Ratios entered from the printed tooth counts (primary 75/23, gears countershaft/mainshaft, final 44/15). The catalogue is for the 2016 launch model; Otomotif's test (June 2016) is of that bike. No catalogue for the September 2019 refresh was found; it is listed on paultan.org's word that 'Aside from the cosmetic changes, all other things remain the same' (26 Sep 2019). The row carried a placeholder cassette (2.833 ... 0.852), 15/42 sprockets, no primary and 70/90-17 / 80/90-17 tyres. Same gears and primary as the Sonic 150R catalogue and Honda's Philippine CBR150R manual. Read twice, the second read blind.",
     },
     {
         "bikes": [

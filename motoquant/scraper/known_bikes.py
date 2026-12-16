@@ -11033,12 +11033,75 @@ HONDA_WINNER_X_2019 = spec_from_dict(
     source_name="spec_sheet",
 )
 
-HONDA_SUPRA_GTR150_2018 = spec_from_dict(
+# Supra GTR 150: launched in Bogor on 24 May 2016 (detik oto d-3216364,
+# "Selasa (24/5/2016) di Bogor"; parts catalogue FS150FG, first issue 1 March
+# 2016) and refreshed in September 2019. Astra Honda rated the two differently,
+# so the catalog carries one entry per rating (reports/supra_gtr_split_2026_12_16.md).
+HONDA_SUPRA_GTR150_2016 = spec_from_dict(
     {
         "manufacturer": "Honda",
         "model_name": "Supra GTR 150 (Indonesia)",
         "model_code": "SupraGTR150",
-        "year_from": 2018,
+        "year_from": 2016,
+        "year_to": 2018,
+        "category": "sport",
+        "displacement_cc": 149.16,
+        "bore_mm": 57.3,
+        "stroke_mm": 57.8,
+        "compression_ratio": 11.3,
+        "cylinders": 1,
+        "rated_power": {
+            "kw": 11.6,
+            "reads": [
+                "detik oto, 24 May 2016 (d-3216364): 'hingga 11,6 kW (15,9 PS) / 9.000 rpm'",
+                "Otomotif, 24 May 2016 (231126411): 'Power maksimalnya tembus 15,74 dk @ 9.000 rpm'",
+            ],
+        },
+        # Launch rating: detik oto 24 May 2016 "hingga 11,6 kW (15,9 PS) / 9.000
+        # rpm"; Otomotif 24 May 2016 (231126411) "15,74 dk @ 9.000 rpm" and
+        # "torsinya sama-sama 13,5 Nm @ 6.500 rpm"; paultan.org 31 May 2016
+        # "15.9 PS at 9,000 rpm, while torque is rated at 13.5 Nm at 6,500 rpm".
+        # 11.6 kW = 15.6 hp (15,74 dk is the same kW; 15,9 PS is not).
+        "peak_power_hp": 15.6,
+        "peak_power_rpm": 9000,
+        "peak_torque_nm": 13.5,
+        "peak_torque_rpm": 6500,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        # Gearing and tyres from Astra Honda's SUPRA GTR 150 parts catalogue
+        # (FS150FG, first issue 1 March 2016): primary 75/23, gears 37/12,
+        # 33/17, 30/20, 27/22, 25/24, 24/26, sprockets 15/44, tyres 90/80-17
+        # and 120/70-17 (reports/gearing_sourcing_2026_12.md, batch 21).
+        "primary_ratio": 3.2609,
+        "gear_ratios": [3.0833, 1.9412, 1.5, 1.2273, 1.0417, 0.9231],
+        "front_sprocket": 15,
+        "rear_sprocket": 44,
+        "chain_pitch": "428",
+        # 2026-12 kerb-weight fix: replaces the 122 kg previously stored as dry mass,
+        # which is not a figure the manufacturer publishes. Source: Wahana Honda
+        # (official Astra Honda Motor main dealer, Jakarta) product spec page "Berat
+        # Kosong : 119 Kg" (https://www.wahanahonda.com/produk/honda-supra-gtr-150).
+        # Astra Honda's 'berat kosong' is its curb-weight figure (fuel and fluids in).
+        # The page is the current (2019-on) bike's; no 2016 document read prints
+        # a weight, and paultan.org says the 2019 bike changed only in styling.
+        "wet_mass_kg": 119.0,
+        "wheelbase_mm": 1286.0,
+        "front_tire_size": "90/80-17",
+        "rear_tire_size": "120/70-17",
+        "cd": 0.74,
+        "frontal_area_m2": 0.44,
+    },
+    source_name="spec_sheet",
+)
+
+HONDA_SUPRA_GTR150_2019 = spec_from_dict(
+    {
+        "manufacturer": "Honda",
+        "model_name": "Supra GTR 150 (Indonesia)",
+        "model_code": "SupraGTR150",
+        "year_from": 2019,
         "year_to": 2024,
         "category": "sport",
         "displacement_cc": 149.16,
@@ -11046,9 +11109,23 @@ HONDA_SUPRA_GTR150_2018 = spec_from_dict(
         "stroke_mm": 57.8,
         "compression_ratio": 11.3,
         "cylinders": 1,
-        "peak_power_hp": 15.8,
+        "rated_power": {
+            "kw": 12.0,
+            "reads": [
+                "Otomotif, 23 September 2019 (231861274): 'tenaga yang berlimpah hingga 12,0 kW (16,3 PS)/9.000 rpm'",
+                "Wahana Honda (Astra Honda main dealer) spec page: 'Daya Maksimum 12,0 kW (16,3 PS) / 9.000 rpm'",
+            ],
+        },
+        # September 2019 refresh: Otomotif 23 Sep 2019 (231861274) and detik oto
+        # d-4717822 "12,0 kW (16,3 PS)/9.000 rpm"; Wahana Honda (Astra Honda main
+        # dealer) spec page "12,0 kW (16,3 PS) / 9.000 rpm", "14,2 Nm (1,45 kgf.m)
+        # / 6.500 rpm"; paultan.org 26 Sep 2019 "16.3 PS at 9,000 rpm and 14.2 Nm
+        # of torque at 6,500 rpm", "Aside from the cosmetic changes, all other
+        # things remain the same". 12.0 kW = 16.1 hp. Gearing, tyres and weight
+        # carry over from the 2016 bike's documents (paultan, above).
+        "peak_power_hp": 16.1,
         "peak_power_rpm": 9000,
-        "peak_torque_nm": 13.8,
+        "peak_torque_nm": 14.2,
         "peak_torque_rpm": 6500,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -14320,7 +14397,8 @@ ALL_KNOWN_BIKES = [
     # Honda SE Asia underbones / small sports
     HONDA_RS150R_2017,
     HONDA_WINNER_X_2019,
-    HONDA_SUPRA_GTR150_2018,
+    HONDA_SUPRA_GTR150_2016,
+    HONDA_SUPRA_GTR150_2019,
     HONDA_SONIC_150R_2015,
     HONDA_CB150R_STREETFIRE_2017,
     HONDA_CBR150R_2021,

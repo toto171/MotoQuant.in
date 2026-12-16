@@ -127,7 +127,11 @@ K56_GEARS = [(37, 12), (33, 17), (30, 20), (27, 22), (25, 24), (24, 26)]
 
 @pytest.mark.parametrize(
     "model_name, year_from, rear",
-    [("Supra GTR 150 (Indonesia)", 2018, 44), ("Sonic 150R (Indonesia)", 2015, 42)],
+    [
+        ("Supra GTR 150 (Indonesia)", 2016, 44),
+        ("Supra GTR 150 (Indonesia)", 2019, 44),
+        ("Sonic 150R (Indonesia)", 2015, 42),
+    ],
 )
 def test_the_k56_underbones_run_astra_hondas_parts_catalogues(
     model_name, year_from, rear
@@ -149,9 +153,10 @@ def test_the_k56_underbones_run_astra_hondas_parts_catalogues(
     assert cfg.drivetrain.primary_ratio == pytest.approx(src["primary"])
 
 
-def test_the_supra_gtr_runs_its_catalogue_tyres():
+@pytest.mark.parametrize("year_from", [2016, 2019])
+def test_the_supra_gtr_runs_its_catalogue_tyres(year_from):
     # The row had carried the Sonic's 70/90-17 and 80/90-17.
-    spec = _spec("Honda", "Supra GTR 150 (Indonesia)", 2018)
+    spec = _spec("Honda", "Supra GTR 150 (Indonesia)", year_from)
     assert (spec.front_tire_size, spec.rear_tire_size) == ("90/80-17", "120/70-17")
     cfg = spec_to_bike_config(spec)
     assert cfg.tires.rear_rolling_radius_m == pytest.approx(
@@ -163,6 +168,6 @@ def test_the_k56_gearbox_matches_the_cbr150r_manual():
     # Honda's Philippine CBR150R manual prints the same ratios cut to three
     # decimals (25/24 as 1.041): one gearbox family across the three bikes.
     cbr = sourced_gearing_for("Honda", "CBR150R (Indonesia)", 2021)
-    supra = sourced_gearing_for("Honda", "Supra GTR 150 (Indonesia)", 2018)
+    supra = sourced_gearing_for("Honda", "Supra GTR 150 (Indonesia)", 2016)
     assert supra["ratios"] == pytest.approx(cbr["ratios"], abs=1e-3)
     assert supra["primary"] == pytest.approx(cbr["primary"], abs=1e-3)

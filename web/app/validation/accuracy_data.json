@@ -5,21 +5,21 @@
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 284,
- "n_benchmarks": 315,
+ "n_matched": 285,
+ "n_benchmarks": 316,
  "n_stated_conditions": 186,
  "overall": {
-  "n": 284,
-  "w_mean_abs": 0.2213,
-  "w_bias": -0.0415,
-  "raw_mean_abs": 0.2465
+  "n": 285,
+  "w_mean_abs": 0.2212,
+  "w_bias": -0.0423,
+  "raw_mean_abs": 0.2464
  },
  "distribution": {
   "within_0_05": 43,
   "within_0_10": 92,
   "within_0_20": 157,
-  "within_0_50": 253,
-  "within_1_00": 276
+  "within_0_50": 254,
+  "within_1_00": 277
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -100,10 +100,10 @@
    "label": "Big-bore road (1100cc+)"
   },
   "commuter-sub150": {
-   "n": 8,
-   "w_mean_abs": 0.2962,
-   "w_bias": -0.2669,
-   "raw_mean_abs": 0.3034,
+   "n": 9,
+   "w_mean_abs": 0.2862,
+   "w_bias": -0.2604,
+   "raw_mean_abs": 0.2933,
    "label": "Commuter (under 150cc)"
   },
   "two-stroke": {
@@ -1641,6 +1641,27 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "Supra GTR 150 (Indonesia)",
+   "year": 2016,
+   "disp_cc": 149.16,
+   "real_et": 18.2,
+   "sim_et": 18.1393,
+   "delta": -0.0607,
+   "abs_delta": 0.0607,
+   "real_trap": 111.5,
+   "sim_trap": 114.6,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2016)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 18.331,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "KTM",
    "model": "Duke 250",
    "year": 2017,
@@ -2235,27 +2256,6 @@
      "conditions": "sport-rider-hpcc"
     }
    ]
-  },
-  {
-   "make": "Honda",
-   "model": "Supra GTR 150 (Indonesia)",
-   "year": 2018,
-   "disp_cc": 149.16,
-   "real_et": 18.2,
-   "sim_et": 18.1198,
-   "delta": -0.0802,
-   "abs_delta": 0.0802,
-   "real_trap": 111.5,
-   "sim_trap": 114.7,
-   "cluster": "commuter-sub150",
-   "cluster_label": "Commuter (under 150cc)",
-   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2016)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 18.2233,
-   "n_tests": 1,
-   "tests": null
   },
   {
    "make": "Aprilia",
@@ -4990,6 +4990,27 @@
      "conditions": "sport-rider-hpcc"
     }
    ]
+  },
+  {
+   "make": "Honda",
+   "model": "Supra GTR 150 (Indonesia)",
+   "year": 2019,
+   "disp_cc": 149.16,
+   "real_et": 18.3,
+   "sim_et": 18.0673,
+   "delta": -0.2327,
+   "abs_delta": 0.2327,
+   "real_trap": 107.5,
+   "sim_trap": 114.9,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 2/2020)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
   },
   {
    "make": "Royal Enfield",
