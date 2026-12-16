@@ -7212,7 +7212,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
         # marked unverified (seed_catalogs/unverified_parts.py).
         ("Arrow", "RE 650 Full System", "AR-RE650-FS", 3.0, 2.0, 62000, "order", 20),
         # renamed 2026-07-06: the rule always targeted HD/Indian V-twins;
-        # "RE Twin" in the old name wrongly suggested Royal Enfield.
+        # "RE Twin" in the old name wrongly suggested Royal Enfield. Fit
+        # narrowed 2026-12-16 to the 13 bikes S&S lists a Grand National
+        # slip-on for (seed_catalogs/named_fitment.py, mod audit section 55).
         (
             "S&S",
             "Grand National Slip-On (HD/Indian V-Twin)",
