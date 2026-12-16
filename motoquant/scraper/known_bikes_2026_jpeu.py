@@ -877,9 +877,15 @@ MV_AGUSTA_DRAGSTER_800RR_2018 = spec_from_dict(
         "cylinders": 3,
         # 2026-12 power-unit pass: was 140. 140 was CV: 103 kW (MV Agusta Dragster RR
         # MY22 sheet, 103 kW (140 hp)) = 138.1 hp.
-        "peak_power_hp": 138.1,  # 140 PS claim; 13,100 rpm per the
-        # Wikipedia RR figure (Euro5 re-rates
-        # quote 12,300 — flagged in comment)
+        "rated_power": {
+            "kw": 103.0,
+            "reads": [
+                "MV Agusta Dragster 800 RR MY2017 sheet (02/11/16, Euro 4): 'Max. power- r.p.m. (at the crankshaft) 103 kW (140 hp) at 13.100 r.p.m.'",
+                "MV Agusta Dragster RR MY21/22 sheet (23/11/2021): 'Max. power - r.p.m. (at the crankshaft) 103 kW (140 hp) at 12.300 r.p.m.'",
+                "Visordown, Dragster RR spec sheet (2014 reveal): '103 kW (140 hp) at 13.100 r.p.m.'",
+            ],
+        },
+        "peak_power_hp": 138.1,
         "peak_power_rpm": 13100,
         "peak_torque_nm": 87.0,
         "peak_torque_rpm": 10100,

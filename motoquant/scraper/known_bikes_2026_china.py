@@ -165,7 +165,15 @@ QJMOTOR_SRK_921_2025 = spec_from_dict(
         "category": "naked",
         "displacement_cc": 921,
         "cylinders": 4,  # inline-4
-        "peak_power_hp": 127.0,  # 127 hp @ 10000 rpm
+        # Bennetts prints 95 kW (127.5 bhp), 1.1 % above the two reads.
+        "rated_power": {
+            "kw": 94.0,
+            "reads": [
+                "Motorrad & Reisen SRK 921 2026: '127,8 PS ( 94 kW ) bei 10.000 U/min'",
+                "1000PS SRK 921 2026: 'Engine power 127.8 HP' at '10,000 rpm' (1000PS prints PS as HP; 127.8 PS = 94.0 kW)",
+            ],
+        },
+        "peak_power_hp": 126.1,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 93.0,  # 93 Nm @ 8000 rpm
         "peak_torque_rpm": 8000,

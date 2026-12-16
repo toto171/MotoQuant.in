@@ -19,6 +19,21 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Low Rider S 117; the last two are named only by dealers (S&S's page covers
   2018-19) and are marked unverified. Fits 37,779 → 37,763 (report
   section 56).
+### Fixed — 600-1000 cc sport bikes on their maker's kW, part 2b (MV Agusta, Aprilia, BMW, Benelli, QJ) (2026-12-16)
+- 12 MV Agusta, Aprilia, BMW, Benelli and QJ Motor rows in the 600-1000 cc
+  sport class carry the maker's static kW in the `rated_power` field, read
+  in two or three documents each (MV Agusta's own sheets for the F3 RR,
+  Dragster 800 RR and 2010 F4). 11 ratings move, all because a CV or PS
+  figure was stored as hp (F4 2010 186 to 183.7 hp, RSV4 2009 180 to
+  177.5 hp, S1000R 2021 165 to 162.3 hp, F3 800 148 to 145.9 hp). The CFMoto
+  675SR-R stays unsourced: its rating differs by market (66 or 70 kW).
+  Rated rpm and torque that differ from the stored values (F3 RR, F4,
+  TNT 600i) are noted and left for a rated-rpm pass.
+- Baselines bit-identical; part fits unchanged. Class 0.1739 to 0.1733 s;
+  headline 0.2202 to 0.2201 over 290, bias −0.0403. The benchmark review's
+  shares move with its fit by at most 0.04. `reports/rated_power_2026_12.md`
+  section 7, report `reports/acc_final_2026_12_16_mv_aprilia_ratings.json`.
+
 ### Fixed — the Pulsar NS200 row is Otomotif's June 2013 test (2026-12-16)
 - The 2012 Pulsar NS200's only test (17.3 s) was cited from Otomotif's
   March 2016 comparison with the Apache RTR 200 4V. That page reprints the

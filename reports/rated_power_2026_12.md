@@ -274,3 +274,75 @@ Residual after part 2a:
 
 The 24 left in the class are MV Agusta, Aprilia, BMW, Benelli, CFMoto and
 QJ rows (part 2b) and the rows above whose sources disagree.
+
+## 7. Class pass: 600-1000 cc sport bikes, part 2b (MV Agusta, Aprilia, BMW, Benelli, QJ Motor)
+
+Read the same way: MV Agusta's own technical sheets where they could be
+reached (the F3 RR MY23 and MY25 sheets, the Dragster 800 RR MY2017 and
+MY21/22 sheets, the 2010 F4 sheet of 27/10/09), BMW's tables as Total
+Motorcycle reprints them, and second reads from Motorrad & Reisen, motofichas,
+Le Repaire des Motards, moto.it, motorcyclespecs, moto-data, 1000PS,
+motorcycles.news, motorcycle.com and Visordown; a second read within 1 %
+accepted and noted. 12 rows now carry the field. 11 ratings move:
+
+| Row | Stored hp | Maker kW x 1.341 | What was stored |
+|---|---|---|---|
+| F4 1000 R 2010 (the 2010 F4's figures) | 186 | 183.7 (137 kW) | CV |
+| RSV4 1000 2009 | 180 | 177.5 (132.4 kW) | CV |
+| Tuono V4 Factory 2025 | 180 | 177.5 (132.4 kW) | CV |
+| Tuono V4 1100 2021 | 175 | 172.6 (128.7 kW) | CV |
+| S1000R 2021 | 165 | 162.3 (121 kW) | PS |
+| F3 800 2014 | 148 | 145.9 (108.8 kW) | CV |
+| F3 RR 2024 | 147 | 144.8 (108 kW) | CV |
+| Brutale 800 Dragster 2016 | 140 | 138.1 (103 kW) | CV (the row's figures are the Dragster 800 RR's) |
+| TNT 600i 2014 | 82 | 80.5 (60 kW) | CV |
+| SRK 921 2025 | 127 | 126.1 (94 kW) | PS, rounded |
+| SRK 800 RC 2023 | 123 | 123.2 (91.9 kW) | 125 PS as hp, rounded |
+
+The Dragster 800 RR (2018-2026) already sat at 138.1 hp (103 kW); its reads
+are now in the field.
+
+The CFMoto 675SR-R stays unsourced with a reason: its rating differs by
+market, 66 kW at 11,000 rpm in Motorrad & Reisen, Le Repaire des Motards and
+motofichas against 70 kW at 10,250 rpm in Bennetts' UK review (70.8 kW at
+11,000 rpm in motorcyclespecs), and no CFMoto document was read.
+
+Rated rpm and torque that differ from the stored values are noted in the rows
+and left for a rated-rpm pass, as in parts 1 and 2a: the F3 RR's stored
+13,250 rpm is the racing kit's (MV rates the road bike at 13,000 rpm, 88 Nm
+at 10,100 rpm, stored 10,600); the F4's three reads print 114 Nm at 9,500 rpm
+(stored 9,200); the TNT 600i's two reads print 52 Nm at 10,500 rpm (stored
+55 Nm, the later bike's figure); the Tuono V4 1100's rated rpm is printed as
+11,000, 11,300 and 11,350 by three sources (stored 11,000).
+
+Effect: baselines bit-identical; part fits unchanged (37,779 with mod section
+55). The reseed changes 11 bike_models rows and their 11 config and curve
+rows; no library curve changes hands. Seven scored bikes move. The four whose
+Sport Rider tests carry the test bike's dyno power move by under 0.01 s, the
+shape of the curve only (RSV4 -0.327 to -0.336 s, F4 -0.193 to -0.198 s, F3
+800 -0.149 to -0.159 s, Tuono V4 1100 +0.032 to +0.024 s); the three scored
+on tests without a dyno figure come closer (S1000R -0.057 to -0.038 s, F3 RR
+-0.071 to -0.052 s, TNT 600i -0.336 to -0.272 s). The class goes from
+0.1739 s to 0.1733 s (bias -0.0013 to -0.0009 s). On top of the Pulsar NS200
+row (PR 334) the headline goes from 0.2202 s to 0.2201 s over 290 runs, bias
+unchanged at -0.0403 s. The benchmark review's shares move with its fit by
+at most 0.04 (the Africa Twin Adventure Sports timeslip 0.57 to 0.61 and the
+base Africa Twin's 0.18 to 0.21, the RGV250 0.52 to 0.56, the Tiger 900 GT
+Pro 0.52 to 0.48), which moves adventure from 0.2728 s to 0.2739 s and
+two-stroke from 0.2888 s to 0.2891 s. Report
+`reports/acc_final_2026_12_16_mv_aprilia_ratings.json`.
+
+Residual after part 2b:
+
+| Class | Rows | Sourced kW | Maker prints hp only | Unsourced |
+|---|---|---|---|---|
+| litre_sport_600_1000 | 100 | 88 | 0 | 12 |
+| sport_twin_600_1300 | 71 | 0 | 0 | 71 |
+| mid_twin_500_700 | 15 | 0 | 0 | 15 |
+| touring | 9 | 4 | 0 | 5 |
+| all | 538 | 103 | 0 | 435 |
+
+The 12 left in the class are rows whose sources disagree or name another
+market: CBR900RR 1992, CBR954RR 2002, RC30 1988, Daytona 955i 2002, Street
+Triple 675 2007 (part 2a), GSX-R750 1985, GSX-S750 2015, ZX-6R 2003, ZX-7R
+2000, ZX-9R 1994, Z900 2025 (part 1) and the CFMoto 675SR-R.

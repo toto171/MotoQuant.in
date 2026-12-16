@@ -398,17 +398,6 @@
    "trap_kmh": 234.7
   },
   {
-   "id": 244,
-   "manufacturer": "MV Agusta",
-   "model": "F4 1000 R (2010-2018)",
-   "year_from": 2010,
-   "year_to": 2018,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.137,
-   "trap_kmh": 234.9
-  },
-  {
    "id": 8,
    "manufacturer": "Suzuki",
    "model": "GSX-R 1000 (2007-2008)",
@@ -440,6 +429,17 @@
    "displacement_cc": 999.0,
    "et_s": 10.143,
    "trap_kmh": 235.5
+  },
+  {
+   "id": 244,
+   "manufacturer": "MV Agusta",
+   "model": "F4 1000 R (2010-2018)",
+   "year_from": 2010,
+   "year_to": 2018,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.152,
+   "trap_kmh": 234.1
   },
   {
    "id": 129,
@@ -519,17 +519,6 @@
    "trap_kmh": 233.9
   },
   {
-   "id": 62,
-   "manufacturer": "Aprilia",
-   "model": "RSV4 1000 (2009-2014)",
-   "year_from": 2009,
-   "year_to": 2014,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.182,
-   "trap_kmh": 231.4
-  },
-  {
    "id": 3,
    "manufacturer": "Suzuki",
    "model": "Hayabusa GSX1300R Gen1",
@@ -561,6 +550,17 @@
    "displacement_cc": 998.0,
    "et_s": 10.196,
    "trap_kmh": 232.7
+  },
+  {
+   "id": 62,
+   "manufacturer": "Aprilia",
+   "model": "RSV4 1000 (2009-2014)",
+   "year_from": 2009,
+   "year_to": 2014,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.197,
+   "trap_kmh": 230.7
   },
   {
    "id": 108,
@@ -750,17 +750,6 @@
    "trap_kmh": 216.3
   },
   {
-   "id": 4644,
-   "manufacturer": "Aprilia",
-   "model": "Tuono V4 Factory (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 1099.0,
-   "et_s": 10.337,
-   "trap_kmh": 224.4
-  },
-  {
    "id": 224,
    "manufacturer": "BMW",
    "model": "K1300S (2008-2016)",
@@ -770,6 +759,17 @@
    "displacement_cc": 1293.0,
    "et_s": 10.342,
    "trap_kmh": 215.0
+  },
+  {
+   "id": 4644,
+   "manufacturer": "Aprilia",
+   "model": "Tuono V4 Factory (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 1099.0,
+   "et_s": 10.355,
+   "trap_kmh": 223.7
   },
   {
    "id": 54,
@@ -790,8 +790,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 1077.0,
-   "et_s": 10.362,
-   "trap_kmh": 223.3
+   "et_s": 10.378,
+   "trap_kmh": 222.5
   },
   {
    "id": 222,
@@ -860,17 +860,6 @@
    "trap_kmh": 218.0
   },
   {
-   "id": 52,
-   "manufacturer": "BMW",
-   "model": "S1000R (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 999.0,
-   "et_s": 10.447,
-   "trap_kmh": 220.2
-  },
-  {
    "id": 198,
    "manufacturer": "Honda",
    "model": "CBR954RR Fireblade (2002-2003)",
@@ -902,6 +891,17 @@
    "displacement_cc": 999.0,
    "et_s": 10.454,
    "trap_kmh": 222.1
+  },
+  {
+   "id": 52,
+   "manufacturer": "BMW",
+   "model": "S1000R (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 999.0,
+   "et_s": 10.466,
+   "trap_kmh": 219.4
   },
   {
    "id": 797,
@@ -970,17 +970,6 @@
    "trap_kmh": 222.0
   },
   {
-   "id": 132,
-   "manufacturer": "MV Agusta",
-   "model": "F3 800 (2014-2025)",
-   "year_from": 2014,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 798.0,
-   "et_s": 10.522,
-   "trap_kmh": 221.7
-  },
-  {
    "id": 15,
    "manufacturer": "Yamaha",
    "model": "YZF-R1 (2002-2003)",
@@ -1003,6 +992,17 @@
    "trap_kmh": 220.5
   },
   {
+   "id": 132,
+   "manufacturer": "MV Agusta",
+   "model": "F3 800 (2014-2025)",
+   "year_from": 2014,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 798.0,
+   "et_s": 10.54,
+   "trap_kmh": 221.0
+  },
+  {
    "id": 801,
    "manufacturer": "MV Agusta",
    "model": "F3 RR (2024-2026)",
@@ -1010,8 +1010,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 798.0,
-   "et_s": 10.552,
-   "trap_kmh": 220.6
+   "et_s": 10.571,
+   "trap_kmh": 219.8
   },
   {
    "id": 795,
@@ -1179,17 +1179,6 @@
    "trap_kmh": 209.5
   },
   {
-   "id": 245,
-   "manufacturer": "MV Agusta",
-   "model": "Brutale 800 Dragster (2016-2023)",
-   "year_from": 2016,
-   "year_to": 2023,
-   "category": "naked",
-   "displacement_cc": 798.0,
-   "et_s": 10.743,
-   "trap_kmh": 212.8
-  },
-  {
    "id": 53,
    "manufacturer": "Ducati",
    "model": "848 (2008-2010)",
@@ -1243,6 +1232,17 @@
    "displacement_cc": 798.0,
    "et_s": 10.757,
    "trap_kmh": 212.1
+  },
+  {
+   "id": 245,
+   "manufacturer": "MV Agusta",
+   "model": "Brutale 800 Dragster (2016-2023)",
+   "year_from": 2016,
+   "year_to": 2023,
+   "category": "naked",
+   "displacement_cc": 798.0,
+   "et_s": 10.762,
+   "trap_kmh": 212.0
   },
   {
    "id": 32,
@@ -1560,7 +1560,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 778.0,
-   "et_s": 10.955,
+   "et_s": 10.953,
    "trap_kmh": 206.6
   },
   {
@@ -1927,17 +1927,6 @@
    "trap_kmh": 198.2
   },
   {
-   "id": 4634,
-   "manufacturer": "QJ Motor",
-   "model": "SRK 921 (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 921.0,
-   "et_s": 11.285,
-   "trap_kmh": 200.4
-  },
-  {
    "id": 794,
    "manufacturer": "BMW",
    "model": "R 1250 RT (2021-2024)",
@@ -1958,6 +1947,17 @@
    "displacement_cc": 798.0,
    "et_s": 11.291,
    "trap_kmh": 195.2
+  },
+  {
+   "id": 4634,
+   "manufacturer": "QJ Motor",
+   "model": "SRK 921 (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 921.0,
+   "et_s": 11.295,
+   "trap_kmh": 200.1
   },
   {
    "id": 128,
@@ -3159,17 +3159,6 @@
    "trap_kmh": 167.9
   },
   {
-   "id": 136,
-   "manufacturer": "Benelli",
-   "model": "TNT 600i (2014-2024)",
-   "year_from": 2014,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 600.0,
-   "et_s": 12.564,
-   "trap_kmh": 171.7
-  },
-  {
    "id": 704,
    "manufacturer": "Triumph",
    "model": "Tiger Sport 660 (2022-2026)",
@@ -3201,6 +3190,17 @@
    "displacement_cc": 1890.0,
    "et_s": 12.622,
    "trap_kmh": 167.3
+  },
+  {
+   "id": 136,
+   "manufacturer": "Benelli",
+   "model": "TNT 600i (2014-2024)",
+   "year_from": 2014,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 600.0,
+   "et_s": 12.626,
+   "trap_kmh": 170.1
   },
   {
    "id": 343,
