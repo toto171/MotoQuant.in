@@ -175,7 +175,10 @@ so adventure goes from 0.2623 s over 15 to 0.2767 s over 16 and the
 headline from 0.2204 s over 283 runs to 0.2213 s over 284 (bias -0.0405 to
 -0.0415 s). Recorded with `ALLOW_REGRESSION`: the dip comes from truer data
 in the reviewer's reference fit, not from a model change. Report
-`reports/acc_final_2026_12_16_sport_600_1000_ratings.json`.
+`reports/acc_final_2026_12_16_sport_600_1000_ratings.json`. The flip itself
+is what a hard cut does to a row inside the fit's own uncertainty; since the
+same day such a row scores at the probability that it passes instead
+(`reports/benchmark_review_stability_2026_12.md`).
 
 Residual after part 1:
 

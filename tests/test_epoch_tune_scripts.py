@@ -40,7 +40,9 @@ from scripts import (
 )
 from scripts.sweep_lib import (  # noqa: E402
     bind_benchmark_for_record,
+    binding_key,
     build_bench_map,
+    review_weights,
     source_quality_legacy,
     source_weight,
 )
@@ -81,9 +83,16 @@ def test_phys_weighted_sweep_binds_like_sweep_lib(rules, bench_map):
             assert got is None, spec.model_name
             continue
         n += 1
-        assert got == (*want, wfn(want[2])), spec.model_name
+        # the epoch rules scale the weight of a row near the benchmark
+        # review's cut by the share the review gives it (2026-12-16)
+        share = 1.0
+        if rules == "epoch":
+            share = review_weights().get(
+                binding_key(spec.manufacturer, spec.model_name, spec.year_from), 1.0
+            )
+        assert got == (*want, wfn(want[2]) * share), spec.model_name
     # the corpus binds hundreds of catalog bikes; the epoch rules skip the
-    # bindings the benchmark review holds (22 in 2026-12)
+    # bindings the benchmark review holds (14 in 2026-12-16)
     assert n > (230 if rules == "epoch" else 250)
 
 
@@ -144,7 +153,14 @@ def test_tune_cluster_knobs_matches_like_sweep_lib(rules, bench_map):
     for i, (te, tt, src) in want.items():
         m = got[i]
         assert (m["target_et"], m["target_trap"], m["source"]) == (te, tt, src)
-        assert m["weight"] == wfn(src)
+        # scaled under the headline rules by the benchmark review's share
+        spec = ALL_KNOWN_BIKES[i]
+        share = 1.0
+        if rules == pws.HEADLINE_RULES:
+            share = review_weights().get(
+                binding_key(spec.manufacturer, spec.model_name, spec.year_from), 1.0
+            )
+        assert m["weight"] == wfn(src) * share
 
 
 def test_tune_cluster_knobs_rejects_unknown_rules(monkeypatch):

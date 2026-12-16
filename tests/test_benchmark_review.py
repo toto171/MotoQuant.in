@@ -14,6 +14,9 @@ These tests pin:
 * the one-sided rule beyond the power-to-weight range of the reference;
 * that a held binding returns no benchmark under the epoch policy and is
   untouched under the legacy policy;
+* that a holdable row near the cut keeps the share of its weight the fit's
+  own uncertainty gives it, so a small move of the fit moves the weight a
+  little instead of flipping the row (December 2026);
 * that the checked-in holds file equals what the reviewer computes.
 """
 
@@ -229,8 +232,15 @@ def shipped():
 
 
 def test_shipped_holds_file_matches_the_review(shipped):
+    from scripts import check_benchmark_review as CBR
+
     data = json.loads(SL.HOLDS_PATH.read_text(encoding="utf-8"))
-    assert set(data["held"]) == set(shipped["held"])
+    then = CBR.shares(data["held"], data.get("weighted", {}))
+    now = CBR.shares(shipped["held"], shipped["weighted"])
+    for key in set(then) | set(now):
+        assert (
+            abs(then.get(key, 1.0) - now.get(key, 1.0)) <= CBR.FACTOR_TOLERANCE + 1e-9
+        ), key
     assert set(data["advisory"]) == set(shipped["advisory"])
     assert data["z_limit"] == BR.Z_LIMIT
 
@@ -405,3 +415,143 @@ def test_the_cycle_world_template_figure_is_held(shipped):
         row = shipped["results"][key]
         assert row["status"] == "held" and "duplicate" in row["failed"], key
         assert row["label"] == "unverified", key
+
+
+# ── weight near the cut (2026-12-16) ───────────────────────────────────────
+#
+# Two rating passes moved the reference fit by correcting unrelated bikes'
+# power, and three owner runs and estimates crossed the 3.5 cut although
+# their scores moved by less than 0.1 and the fit's own uncertainty there
+# was about 0.35 spreads. A row that close keeps the probability that it
+# passes as its share of its source weight.
+
+
+def _time_only_row(i, spreads, label="derived", power=120.0):
+    """A row with no trap whose time sits ``spreads`` from the fitted curve."""
+    model = BR.fit_reference(_corpus())
+    chk = model["checks"]["et"]
+    x = math.log(power / 250.0)
+    a, b, c = chk["coef"]
+    pred = a * x * x + b * x + c
+    return _pair(
+        i, power, et=math.exp(pred + spreads * chk["sigma"]), trap=None, label=label
+    )
+
+
+def test_keep_share_is_half_at_the_cut_and_runs_to_the_ends():
+    assert BR.keep_share(BR.Z_LIMIT, 0.35) == pytest.approx(0.5)
+    assert BR.keep_share(BR.Z_LIMIT - 3 * 0.35, 0.35) > BR.FULL_WEIGHT_FROM
+    assert BR.keep_share(BR.Z_LIMIT + 3 * 0.35, 0.35) < BR.HOLD_BELOW_WEIGHT
+    shares = [BR.keep_share(s / 10, 0.35) for s in range(25, 46)]
+    assert shares == sorted(shares, reverse=True)
+    # With no uncertainty it is the hard cut.
+    assert BR.keep_share(3.49, 0.0) == 1.0 and BR.keep_share(3.51, 0.0) == 0.0
+
+
+def test_score_spread_is_the_fits_own_uncertainty():
+    model = BR.fit_reference(_corpus())
+    chk = model["checks"]["et"]
+    mid = 0.5 * (model["x_min"] + model["x_max"])
+    at_mid = BR.score_spread(chk, mid, 0.0)
+    # The curve is surer in the middle of its data than at an end.
+    assert 0.0 < at_mid < BR.score_spread(chk, model["x_max"], 0.0)
+    # The spread estimate's own error adds with the size of the score.
+    assert BR.score_spread(chk, mid, 3.5) > at_mid
+    assert BR.score_spread(chk, mid, 3.5) == pytest.approx(
+        math.sqrt(at_mid**2 + 3.5**2 * BR.MAD_REL_VAR / chk["n"])
+    )
+
+
+def test_a_holdable_row_at_the_cut_is_weighted_not_flipped():
+    rows = {s: _time_only_row(900 + i, s) for i, s in enumerate((3.4, 3.5, 3.6))}
+    out = BR.review([*_corpus(), *rows.values()])
+    res = {s: out["results"][r["key"]] for s, r in rows.items()}
+    for s, r in rows.items():
+        assert res[s]["status"] == "weighted", s
+        assert r["key"] in out["weighted"] and r["key"] not in out["held"]
+    assert res[3.5]["weight_factor"] == pytest.approx(0.5, abs=0.02)
+    # Either side of the cut, the weight moves a little, not from 1 to 0.
+    assert res[3.4]["weight_factor"] > 0.5 > res[3.6]["weight_factor"]
+    assert res[3.4]["weight_factor"] - res[3.6]["weight_factor"] < 0.3
+    text = out["weighted"][rows[3.6]["key"]]["reason"]
+    assert "uncertain by" in text and "of its source weight" in text
+
+
+def test_a_row_far_inside_or_beyond_the_cut_is_not_weighted():
+    inside = _time_only_row(900, 1.0)
+    beyond = _time_only_row(901, 8.0)
+    out = BR.review([*_corpus(), inside, beyond])
+    assert out["results"][inside["key"]]["status"] == "ok"
+    assert out["results"][beyond["key"]]["status"] == "held"
+    assert out["weighted"] == {}
+
+
+def test_a_measurement_at_the_cut_keeps_its_whole_weight():
+    row = _time_only_row(900, 3.6, label="aggregator")
+    res = BR.review([*_corpus(), row])["results"][row["key"]]
+    assert res["status"] == "advisory" and res["weight_factor"] == 1.0
+
+
+def test_a_repeated_figure_is_held_outright_not_weighted():
+    et, trap = _law(120.0, 250.0)
+    held = _pair(900, 120.0, et=et, trap=trap, label="unverified")
+    other = _pair(901, 150.0, et=et, trap=trap, label="unverified")
+    held["src"] = other["src"] = "Outlet 2020"
+    rows = [
+        ("Maker", "Bike 900", 2020, et, trap, "Outlet 2020"),
+        ("Maker", "Bike 901", 2020, et, trap, "Outlet 2020"),
+    ]
+    res = BR.review([*_corpus(), held, other], rows=rows)["results"][held["key"]]
+    assert res["status"] == "held" and res["weight_factor"] == 0.0
+
+
+def test_the_gate_tolerates_a_small_weight_change_and_fails_a_large_one(
+    tmp_path, monkeypatch
+):
+    from scripts import check_benchmark_review as CBR
+
+    data = json.loads(SL.HOLDS_PATH.read_text(encoding="utf-8"))
+    if not data.get("weighted"):
+        pytest.skip("no weighted row in the shipped file")
+    key = sorted(data["weighted"])[0]
+    path = tmp_path / "holds.json"
+    monkeypatch.setattr(CBR, "HOLDS_PATH", path)
+    monkeypatch.setattr(CBR, "_outliers_now", lambda argv: None)
+    base = data["weighted"][key]["factor"]
+    step = -1 if base > 0.5 else 1
+    for delta, code in ((0.05, 0), (0.3, 1)):
+        data["weighted"][key]["factor"] = round(base + step * delta, 2)
+        path.write_text(json.dumps(data), encoding="utf-8")
+        assert CBR.main([]) == code, delta
+
+
+def test_review_weights_are_read_from_the_holds_file(monkeypatch, tmp_path):
+    path = tmp_path / "holds.json"
+    path.write_text(
+        json.dumps({"weighted": {"maker|bike|2020": {"factor": 0.4, "reason": "why"}}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(SL, "HOLDS_PATH", path)
+    monkeypatch.setattr(SL, "_REVIEW_WEIGHTS", None)
+    assert SL.review_weights() == {"maker|bike|2020": 0.4}
+    monkeypatch.setattr(SL, "HOLDS_PATH", tmp_path / "absent.json")
+    monkeypatch.setattr(SL, "_REVIEW_WEIGHTS", None)
+    assert SL.review_weights() == {}
+
+
+def test_the_headline_scales_a_weighted_binding_and_the_legacy_rules_do_not(
+    monkeypatch,
+):
+    from scripts import phys_weighted_sweep as P
+
+    bm = SL.build_bench_map(_BENCH)
+    rec = {"manufacturer": "Maker", "model": "Bike", "year_from": 2020, "year_to": 2022}
+    full = SL.source_weight(_BENCH[0][5])
+    monkeypatch.setattr(SL, "_HELD_BINDINGS", frozenset())
+    monkeypatch.setattr(
+        SL, "_REVIEW_WEIGHTS", {SL.binding_key("Maker", "Bike", 2020): 0.4}
+    )
+    assert P.bind(rec, bm)[3] == pytest.approx(0.4 * full)
+    assert [t[3] for t in P.tests_for(rec, bm)] == [pytest.approx(0.4 * full)]
+    legacy = P.bind(rec, bm, rules="legacy")[3]
+    assert legacy == pytest.approx(SL.source_quality_legacy(_BENCH[0][5])[0])
