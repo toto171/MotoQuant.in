@@ -1,0 +1,138 @@
+{
+ "about": "Indonesian road tests timed with a Racebox GPS meter (Otomotif and GridOto, from 2022). Racebox's drag meter can start its clock at first motion or after 1 ft of travel, and its manual does not say which is the default. A Racebox time is scored only if its article states the rollout setting; none of the tests below does, so each is recorded here and left out of scoring (decision 'excluded'). Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL. Figures are as printed (Indonesian decimal commas as points). Write-up: reports/racebox_rollout_2026_12_16.md.",
+ "device": {
+  "drag_meter_manual": {
+   "url": "https://www.racebox.pro/info/racebox-user-manual/drag-meter",
+   "says": "Distance and zero-to-speed disciplines 'support 1ft Rollout'; if enabled, timing starts 'after you have traveled 1 foot from stationary'; the option is switched in the Drag Meter Settings.",
+   "default": "not stated"
+  },
+  "settings_manual": {
+   "url": "https://www.racebox.pro/info/racebox-user-manual/settings",
+   "says": "'Foot Rollout': a setting to enable or disable 1ft rollout.",
+   "default": "not stated"
+  },
+  "faq": {
+   "url": "https://racebox.pro/info/faq",
+   "says": "Nothing on rollout.",
+   "default": "not stated"
+  },
+  "read": "2026-12-16"
+ },
+ "rule": "Not scored unless the article states the rollout setting. Scoring at any weight needs a timing convention, and the two conventions differ by 0.31 to 0.37 s on these bikes in the 16 December 2026 sweep, more than the classes' errors; choosing one would be choosing the result. tests/test_racebox_tests.py keeps any Racebox row out of the benchmark tables unless its label states the rollout.",
+ "rows": [
+  {
+   "url": "https://www.gridoto.com/read/223885070/jajal-performa-super-meteor-650-capai-0-60-kmjam-dalam-2-detik?page=all",
+   "title": "Jajal Performa Super Meteor 650, Capai 0-60 km/jam Dalam 2 Detik!",
+   "outlet": "GridOto",
+   "published": "2023-09-08",
+   "bike": "Royal Enfield Super Meteor 650",
+   "manufacturer": "Royal Enfield",
+   "model": "Super Meteor 650",
+   "year": 2023,
+   "device_quote": "Berdasarkan data dari Racebox, top speed yang berhasil di gapai 160 km/jam.",
+   "venue": "not stated",
+   "reads": {
+    "first_read": {
+     "t0_60_s": 2.78,
+     "t0_100_s": 7.06,
+     "t201_s": 9.56,
+     "v201_kmh": null,
+     "t402_s": 15.24,
+     "v402_kmh": null,
+     "vmax_speedo_kmh": 160,
+     "vmax_racebox_kmh": 160
+    },
+    "second_read": {
+     "t0_60_s": 2.78,
+     "t0_100_s": 7.06,
+     "t201_s": 9.56,
+     "v201_kmh": null,
+     "t402_s": 15.24,
+     "v402_kmh": null,
+     "vmax_speedo_kmh": 160,
+     "vmax_racebox_kmh": 160
+    }
+   },
+   "rollout": "unstated",
+   "other_conditions": "Rider weight, fuel and weather not stated. The text says 0-60 km/h is timed 'dari keadaan diam' (from standstill), which does not settle the rollout.",
+   "decision": "excluded",
+   "reason": "Rollout not stated."
+  },
+  {
+   "url": "https://otomotifnet.gridoto.com/read/233617805/heran-ini-motor-350-cc-tapi-larinya-setara-sport-150-cc-lokal-simak-hasil-tes-lengkap-re-hunter-350?page=all",
+   "title": "Heran, Ini Motor 350 Cc tapi Larinya Setara Sport 150 Cc Lokal, Simak Hasil Tes Lengkap RE Hunter 350",
+   "outlet": "Otomotif",
+   "published": "2022-12-16",
+   "bike": "Royal Enfield Hunter 350",
+   "manufacturer": "Royal Enfield",
+   "model": "Hunter 350",
+   "year": 2022,
+   "device_quote": "*dites pakai Racebox",
+   "venue": "not stated in the text; a photo caption says the Dapper variant was tested by OTOMOTIF in Thailand",
+   "reads": {
+    "first_read": {
+     "t0_60_s": 4.55,
+     "t0_100_s": 14.64,
+     "t201_s": 11.52,
+     "v201_kmh": null,
+     "t402_s": 18.71,
+     "v402_kmh": null,
+     "vmax_speedo_kmh": 120,
+     "vmax_racebox_kmh": 119.8
+    },
+    "second_read": {
+     "t0_60_s": 4.55,
+     "t0_100_s": 14.64,
+     "t201_s": 11.52,
+     "v201_kmh": null,
+     "t402_s": 18.71,
+     "v402_kmh": null,
+     "vmax_speedo_kmh": 120,
+     "vmax_racebox_kmh": 119.8
+    }
+   },
+   "rollout": "unstated",
+   "other_conditions": "Rider weight and weather not stated. The RON 92 fuel note belongs to the consumption test.",
+   "decision": "excluded",
+   "reason": "Rollout not stated."
+  },
+  {
+   "url": "https://www.gridoto.com/read/223945820/trail-pakai-mesin-turunan-cbr250r-bagaimana-performa-honda-crf250l?page=all",
+   "title": "Trail Pakai Mesin Turunan CBR250R, Bagaimana Performa Honda CRF250L?",
+   "outlet": "GridOto",
+   "published": "2023-11-20",
+   "bike": "Honda CRF250L",
+   "manufacturer": "Honda",
+   "model": "CRF250L",
+   "year": 2023,
+   "device_quote": "Berdasarkan data yang diambil pakai Racebox",
+   "venue": "not stated",
+   "reads": {
+    "first_read": {
+     "t0_60_s": 3.02,
+     "t0_100_s": 8.91,
+     "t201_s": 10.02,
+     "v201_kmh": 102.9,
+     "t402_s": 16.55,
+     "v402_kmh": 116.8,
+     "vmax_speedo_kmh": 138,
+     "vmax_racebox_kmh": 128.4
+    },
+    "second_read": {
+     "t0_60_s": 3.02,
+     "t0_100_s": 8.91,
+     "t201_s": 10.02,
+     "v201_kmh": 102.9,
+     "t402_s": 16.55,
+     "v402_kmh": 116.8,
+     "vmax_speedo_kmh": 138,
+     "vmax_racebox_kmh": 128.4
+    }
+   },
+   "rollout": "unstated",
+   "other_conditions": "Rider weight, fuel and weather not stated. The page also prints the CRF250 Rally (16.9 s @ 116.9 km/h), not a catalog bike.",
+   "decision": "excluded",
+   "reason": "Rollout not stated."
+  }
+ ]
+}
