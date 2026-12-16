@@ -3,48 +3,47 @@
  "z_limit": 3.5,
  "n_reference": 175,
  "held": {
-  "aprilia|rs250|1995": "13.40 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+3.8 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.8 spreads)",
-  "bajaj|dominar 400|2019": "13.20 s at 140 km/h: the finish-line speed is too low for the time (-5.0 spreads)",
-  "bajaj|pulsar f250|2021": "15.00 s at 130 km/h: the time is quicker than measured bikes of this power-to-weight ratio show (-3.9 spreads)",
-  "hero|xpulse 200t|2021": "21.60 s at 120 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.1 spreads); the finish-line speed is too high for the time (+12.1 spreads)",
-  "hero|xpulse 200|2019": "21.60 s at 123 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.3 spreads); the finish-line speed is too high for the time (+13.7 spreads)",
+  "aprilia|rs250|1995": "13.40 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+3.7 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.9 spreads)",
+  "bajaj|dominar 400|2019": "13.20 s at 140 km/h: the finish-line speed is too low for the time (-4.9 spreads)",
+  "bajaj|pulsar f250|2021": "15.00 s at 130 km/h: the time is quicker than measured bikes of this power-to-weight ratio show (-3.8 spreads)",
+  "hero|xpulse 200t|2021": "21.60 s at 120 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.0 spreads); the finish-line speed is too high for the time (+12.0 spreads)",
+  "hero|xpulse 200|2019": "21.60 s at 123 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.2 spreads); the finish-line speed is too high for the time (+13.5 spreads)",
   "honda|cbr1000rr-r fireblade sp|2020": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
   "honda|cbr1000rr-r fireblade sp|2024": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
-  "honda|crf1100l africa twin adventure sports|2020": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.6 spreads)",
-  "honda|crf1100l africa twin|2020": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-4.0 spreads)",
-  "honda|nc750x|2021": "13.50 s at 201 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+7.7 spreads); the finish-line speed is too high for the time (+14.5 spreads)",
-  "kawasaki|versys 1000 se|2022": "12.96 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.3 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-6.0 spreads)",
-  "kawasaki|versys 1000|2019": "12.96 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.4 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-6.1 spreads)",
+  "honda|crf1100l africa twin adventure sports|2020": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.7 spreads)",
+  "honda|crf1100l africa twin|2020": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-4.1 spreads)",
+  "honda|nc750x|2021": "13.50 s at 201 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+7.8 spreads); the finish-line speed is too high for the time (+14.3 spreads)",
+  "kawasaki|versys 1000 se|2022": "12.96 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.2 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-6.0 spreads)",
+  "kawasaki|versys 1000|2019": "12.96 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.3 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-6.2 spreads)",
   "kawasaki|z h2 se|2024": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
   "kawasaki|z h2|2020": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
-  "royal enfield|classic 350 halcyon|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.7 spreads); the finish-line speed is too high for the time (+12.0 spreads)",
-  "royal enfield|classic 350|2021": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.9 spreads); the finish-line speed is too high for the time (+12.0 spreads)",
-  "royal enfield|goan classic 350|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.6 spreads); the finish-line speed is too high for the time (+11.9 spreads)",
+  "royal enfield|classic 350 halcyon|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.6 spreads); the finish-line speed is too high for the time (+11.8 spreads)",
+  "royal enfield|classic 350|2021": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.8 spreads); the finish-line speed is too high for the time (+11.8 spreads)",
+  "royal enfield|goan classic 350|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.5 spreads); the finish-line speed is too high for the time (+11.8 spreads)",
   "suzuki|rgv250 gamma|1991": "12.80 s at 160 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.7 spreads)",
   "triumph|tiger 900 gt pro (2024-2026)|2024": "11.60 s at 202 km/h: the finish-line speed is too high for the time (+3.5 spreads)",
-  "yamaha|tracer 7|2020": "12.40 s at 195 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+3.6 spreads); the finish-line speed is too high for the time (+6.7 spreads)"
+  "yamaha|tracer 7|2020": "12.40 s at 195 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+3.6 spreads); the finish-line speed is too high for the time (+6.6 spreads)"
  },
  "advisory": {
-  "benelli|302r|2017": "15.80 s at 120 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-4.5 spreads); the finish-line speed is too low for the time (-3.8 spreads)",
-  "yamaha|sr400|2014": "16.70 s: the time is quicker than measured bikes of this power-to-weight ratio show (-3.7 spreads)",
+  "benelli|302r|2017": "15.80 s at 120 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-4.5 spreads); the finish-line speed is too low for the time (-3.7 spreads)",
   "yamaha|yzf-r15 v3|2018": "17.62 s at 118 km/h: the same time and speed appear for different bikes in the same source (Yamaha R15 V3 2020; Yamaha R15 V4 2021)",
   "yamaha|yzf-r15 v4|2021": "17.62 s at 118 km/h: the same time and speed appear for different bikes in the same source (Yamaha R15 V3 2020; Yamaha R15 V4 2021)"
  },
  "outlier_k": 5.0,
- "outlier_spread_s": 0.231,
+ "outlier_spread_s": 0.243,
  "outliers": {
   "yamaha|mt-15 (indonesia)|2019 @ 19.60": {
-   "reason": "19.60 s: the sim is 2.12 s quicker on this test than on the median of the 5 other measured tests of the same engine (Yamaha 58 x 59 mm single), 9.2 spreads of 0.231 s (cut 5)",
+   "reason": "19.60 s: the sim is 2.12 s quicker on this test than on the median of the 5 other measured tests of the same engine (Yamaha 58 x 59 mm single), 8.7 spreads of 0.243 s (cut 5)",
    "bikes": [
     "Yamaha MT-15 (Indonesia) (2019)"
    ],
-   "residual_s": -2.004,
+   "residual_s": -2.085,
    "others_s": {
-    "yamaha|mt-15 (indonesia)|2021 @ 17.30": 0.296,
-    "yamaha|r15 v3|2020 @ 17.62": 0.073,
-    "yamaha|r15 v4|2021 @ 17.62": 0.12,
-    "yamaha|xsr155|2020 @ 17.70": 0.068,
-    "yamaha|yzf-r15m|2022 @ 17.90": 0.425
+    "yamaha|mt-15 (indonesia)|2021 @ 17.30": 0.215,
+    "yamaha|r15 v3|2020 @ 17.62": 0.0,
+    "yamaha|r15 v4|2021 @ 17.62": 0.039,
+    "yamaha|xsr155|2020 @ 17.70": 0.008,
+    "yamaha|yzf-r15m|2022 @ 17.90": 0.337
    }
   }
  }

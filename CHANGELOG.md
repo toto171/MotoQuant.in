@@ -11,6 +11,36 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — catalog rating check: power, torque and rpm agree (2026-12-16)
+- New CI gate `scripts/check_engine_ratings.py` (`make engine-ratings`,
+  about 2 s). For every catalog row, the torque at the power peak
+  (P / omega) must not exceed peak torque, the power at the torque peak must
+  not exceed peak power (1 % rounding slack), and the power peak must sit
+  above the torque peak. Rows sharing one engine and one rating must print
+  the same rpm, and overlapping rows of one model must not disagree.
+- `scripts/maker_ratings.json` holds 30 rows read against maker documents
+  (unit, both rpm, URL, quote; a blind second reader agreed on all 22 new
+  ones). A row that drifts from its document fails. The plausible range of
+  torque at the power peak comes from these rows, not by hand: at least
+  0.821 of peak torque for singles and 0.771 for twins.
+- 15 rows now carry their maker's figures: the 959 Panigale, Ninja ZX-4RR
+  and ZX-4R, SR400, CBR 250R, Apache RTR 200 4V, 1290 Super Duke R, RS 660,
+  Tuareg 660, Ténéré 700, 502C, Vulcan S, Scram 411, Guerrilla 450 and
+  Vitpilen 701. Most had PS or kW stored as hp, or a torque peak no
+  document prints; the SR400 had 20 hp at 5,500 rpm and 33 Nm at 4,000,
+  where Yamaha prints 17.1 kW at 6,500 and 27.4 Nm at 3,000.
+- 51 findings stay open in `tests/data/engine_ratings_baseline.json`, each
+  with its reason (mostly same-engine pairs at different rpm, and the
+  duplicate 390 Duke and 848 rows, resolved separately).
+- Accuracy 0.2185 -> 0.2194 s over 282 (recorded as a regression with its
+  reason). Small fours 0.128 -> 0.232 s is the ZX-4RR: the sim launches at
+  the torque peak, which Kawasaki's figure moves from 11,000 to 13,000 rpm.
+  That is a physics lead, left untuned. Mid twins 500-700 0.386 -> 0.390,
+  singles 300-500 0.345 -> 0.348, entry 200-300 0.205 -> 0.197. Top speed
+  MAE 9.5 -> 9.4 km/h. Reference times unchanged. Stock leaderboard and
+  surrogate (v2.62) regenerated. Write-up:
+  `reports/engine_ratings_2026_12.md`.
+
 ### Fixed — SC-Project's MV Agusta and Africa Twin rows fit and weigh what SC-Project lists (2026-12-15)
 - The "SC1-R Carbon — F3 800 / Brutale 800" row is SC-Project's SC1-R
   carbon M08B-91C, which SC-Project lists for the F3 800 (2017-2024) only.

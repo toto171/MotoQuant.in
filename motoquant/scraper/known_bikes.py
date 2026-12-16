@@ -1693,8 +1693,12 @@ KTM_1290_SUPERDUKE_R = spec_from_dict(
         "stroke_mm": 71.0,
         "compression_ratio": 13.6,
         "cylinders": 2,
-        "peak_power_hp": 180.0,
-        "peak_power_rpm": 9000,
+        # Rating: "180 PS ( 132 kW ) bei 9.500 U/min", "140 Nm bei 8.000 U/min"
+        # (Motorrad & Reisen, Baujahr 2021-2022). 132 kW = 177.0 hp; the entry
+        # carried the PS figure at 9,000 rpm, which put 142.4 Nm at the power
+        # peak, above its own peak torque (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 177.0,
+        "peak_power_rpm": 9500,
         "peak_torque_nm": 140.0,
         "peak_torque_rpm": 8000,
         "fuel_system": "fi",
@@ -2898,10 +2902,14 @@ DUCATI_959_PANIGALE = spec_from_dict(
         "stroke_mm": 68.8,
         "compression_ratio": 13.3,
         "cylinders": 2,
-        "peak_power_hp": 157.0,
+        # Rating: Ducati MY2016 Superbike catalogue (Nov 2015): "115,5 kW (157 CV)
+        # @ 10.500 giri/min", "107,4 Nm (10,9 kgm) @ 9.000 giri/min". The entry
+        # carried 157 hp (the CV figure) and 102 Nm @ 8,000, which put 106.5 Nm
+        # at the power peak, above its own peak torque (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 154.9,
         "peak_power_rpm": 10500,
-        "peak_torque_nm": 102.0,
-        "peak_torque_rpm": 8000,
+        "peak_torque_nm": 107.4,
+        "peak_torque_rpm": 9000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -3704,10 +3712,13 @@ TVS_APACHE_RTR_200_4V_2016 = spec_from_dict(
         "stroke_mm": 55.4,
         "compression_ratio": 10.8,
         "cylinders": 1,
+        # Rating: TVS's figures for the carburetted 2016 bike (BikeWale, 21 Jan
+        # 2016): "20.21bhp at 8500rpm and a peak torque of 18.1Nm at 7000rpm".
+        # The entry carried 16.8 Nm @ 6,000 (reports/engine_ratings_2026_12.md).
         "peak_power_hp": 20.2,
         "peak_power_rpm": 8500,
-        "peak_torque_nm": 16.8,
-        "peak_torque_rpm": 6000,
+        "peak_torque_nm": 18.1,
+        "peak_torque_rpm": 7000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -4175,10 +4186,15 @@ HONDA_CBR250R_2011 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 10.8,
         "cylinders": 1,
+        # Rating: Honda's Japanese release of 15 Mar 2011 prints 20 kW (27 PS) at
+        # 8,500 rpm and 23 N.m at 7,000 rpm; MOTORRAD's data for the European
+        # 2011/2012 bike prints 26.4 PS (19.4 kW = 26.0 hp). The entry carried
+        # 26 hp @ 8,000 and 22.6 Nm @ 6,500, 23.1 Nm at the power peak, above its
+        # own peak torque (reports/engine_ratings_2026_12.md).
         "peak_power_hp": 26.0,
-        "peak_power_rpm": 8000,
-        "peak_torque_nm": 22.6,
-        "peak_torque_rpm": 6500,
+        "peak_power_rpm": 8500,
+        "peak_torque_nm": 23.0,
+        "peak_torque_rpm": 7000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -4958,10 +4974,14 @@ KAWASAKI_ZX4RR_2023 = spec_from_dict(
         "stroke_mm": 39.1,
         "compression_ratio": 12.3,
         "cylinders": 4,
-        "peak_power_hp": 77.0,
+        # Rating: Kawasaki UK ZX-4RR: "57.0 kW {77 PS} / 14,500 rpm" (58.7 kW
+        # with ram air; the simulator adds ram air itself), "39.0 N.m / 13,000
+        # rpm". The entry carried 77 hp (the PS figure) and 37.2 Nm @ 11,000
+        # (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 76.4,
         "peak_power_rpm": 14500,
-        "peak_torque_nm": 37.2,
-        "peak_torque_rpm": 11000,
+        "peak_torque_nm": 39.0,
+        "peak_torque_rpm": 13000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -5038,7 +5058,10 @@ KAWASAKI_VULCAN_S_2015 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 10.8,
         "cylinders": 2,
-        "peak_power_hp": 61.0,
+        # Rating: Kawasaki Europe 2017 brochure "45.0 kW {61 PS} / 7,500 rpm",
+        # "63.0 N.m / 6,600 rpm". 45.0 kW = 60.3 hp; the entry carried the PS
+        # figure (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 60.3,
         "peak_power_rpm": 7500,
         "peak_torque_nm": 63.0,
         "peak_torque_rpm": 6600,
@@ -5546,7 +5569,10 @@ APRILIA_RS660_2021 = spec_from_dict(
         "stroke_mm": 63.93,
         "compression_ratio": 13.5,
         "cylinders": 2,
-        "peak_power_hp": 100.0,
+        # Rating: Aprilia 2022 spec sheet "100 hp (73.5 kW) at 10500 rpm", "67.0
+        # Nm (6.83 kg) at 8500 rpm". 73.5 kW = 98.6 hp; Aprilia's "hp" is CV
+        # (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 98.6,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 67.0,
         "peak_torque_rpm": 8500,
@@ -7197,7 +7223,10 @@ RE_SCRAM_411_2022 = spec_from_dict(
         "stroke_mm": 86.0,
         "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 24.3,
+        # Rating: Royal Enfield "24.3BHP(17.88KW)@6500RPM", "32NM 4000-4500RPM".
+        # 17.88 kW is 24.0 hp (24.3 is its PS figure, printed as bhp)
+        # (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 24.0,
         "peak_power_rpm": 6500,
         "peak_torque_nm": 32.0,
         "peak_torque_rpm": 4000,
@@ -7278,7 +7307,10 @@ RE_GUERRILLA_450_2024 = spec_from_dict(
         "stroke_mm": 81.5,
         "compression_ratio": 11.5,
         "cylinders": 1,
-        "peak_power_hp": 40.02,
+        # Rating: Royal Enfield "Maximum Power 29.44 kW @ 8000 rpm", "Maximum
+        # Torque 40 Nm @ 5500 rpm". 29.44 kW = 39.5 hp; the entry carried the
+        # 40.02 PS figure (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 39.5,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 40.0,
         "peak_torque_rpm": 5500,
@@ -7670,7 +7702,10 @@ BENELLI_502C_2020 = spec_from_dict(
         "stroke_mm": 66.8,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 47.5,
+        # Rating: Benelli press kit "47.6 hp (35 kW) at 8500 rpm, with torque of
+        # 46 Nm at 6000 rpm". 35 kW = 46.9 hp; 47.6 is the CV figure
+        # (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 46.9,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 46.0,
         "peak_torque_rpm": 6000,
@@ -10425,7 +10460,10 @@ HUSQVARNA_VITPILEN_701_2018 = spec_from_dict(
         "stroke_mm": 80.0,
         "compression_ratio": 12.8,
         "cylinders": 1,
-        "peak_power_hp": 75.0,
+        # Rating: "75 PS ( 55 kW ) bei 8.500 U/min", "72 Nm bei 6.750 U/min"
+        # (Motorrad & Reisen, Baujahr 2018-2022). 55 kW = 73.8 hp; the entry
+        # carried the PS figure (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 73.8,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 72.0,
         "peak_torque_rpm": 6750,
@@ -13421,10 +13459,15 @@ YAMAHA_SR400_2014 = spec_from_dict(
         "stroke_mm": 65.0,
         "compression_ratio": 8.5,
         "cylinders": 1,
-        "peak_power_hp": 20.0,
-        "peak_power_rpm": 5500,
-        "peak_torque_nm": 33.0,
-        "peak_torque_rpm": 4000,
+        # Rating: Yamaha Motor Italia SR400 brochure "17,1 kW (23,2CV) @ 6.500
+        # giri/min", "27,4 Nm (2,8 kg-m) @ 3.000 giri/min"; inSella's 2016 test
+        # prints the same 23,2 CV at 6500. The entry carried 20 hp @ 5,500 and
+        # 33 Nm @ 4,000, which no Yamaha figure prints and which put torque at
+        # the power peak at 0.79 of peak torque (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 22.9,
+        "peak_power_rpm": 6500,
+        "peak_torque_nm": 27.4,
+        "peak_torque_rpm": 3000,
         "fuel_system": "carb",
         "cooling": "air",
         "valve_config": "sohc",
