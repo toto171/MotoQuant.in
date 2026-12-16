@@ -40,7 +40,7 @@ bike at any strip. Everything here is free under the
 
 The simulator is checked against 316 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
-standing 400 m, scored over 400 m), matched to 284 catalog bikes. Weighted by
+standing 400 m, scored over 400 m), matched to 285 catalog bikes. Weighted by
 how trustworthy each source is, the simulated time is off by **0.22 s** on
 average, with a bias of **−0.042 s**; 157 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own

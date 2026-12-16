@@ -159,7 +159,7 @@ at the same venue and rider mass, which is what makes the comparison mean someth
    530-pitch sprocket for a 428-chain commuter. The fitment engine checks
    chain pitch, engine layout, displacement and stroke type, so use it.
 5. State the accuracy honestly. Weighted mean error is about **0.22 s
-   across 284 matched real-world benchmarks** (bias ≈ +0.01 s). Some classes (commuters,
+   across 285 matched real-world benchmarks** (bias ≈ +0.01 s). Some classes (commuters,
    adventure, cruisers over 1,300 cc, two-strokes) still carry 0.15-0.22 s of class bias.
    That is good enough to rank builds and answer what-ifs, and *not* good
    enough to promise a given bike will run a given ET. Say so when someone
