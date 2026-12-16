@@ -57,7 +57,7 @@ def test_no_physically_inconsistent_catalog_specs():
         ("Jawa", "Jawa 42", 26.96, 6800, 27.02, 5000),
         ("Honda", "NS400R", 71.0, 9500, 53.0, 8500),
         ("Honda", "CB400X (2023-2026)", 45.4, 9000, 38.0, 7500),
-        ("Kawasaki", "Ninja H2", 207.0, 11000, 133.5, 10500),
+        ("Kawasaki", "Ninja H2", 197.4, 11000, 133.5, 10500),
     ],
 )
 def test_cited_power_torque_corrections(mfr, model, hp, hp_rpm, nm, nm_rpm):

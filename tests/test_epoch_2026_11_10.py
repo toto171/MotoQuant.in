@@ -142,8 +142,12 @@ def test_fireblade_sp_generations_keep_their_own_data():
     )
     assert (old.year_from, old.year_to) == (2020, 2023)
     assert (new.year_from, new.year_to) == (2024, 2025)
-    # The contested power figure was NOT adjudicated: each row keeps its own.
-    assert (old.peak_power_hp, new.peak_power_hp) == (217.0, 215.0)
+    # Both are Honda's 160 kW (214.6 hp; the 217 and 215 the rows carried were
+    # PS and a rounded hp figure). The 2024 update moved both peaks 500 rpm
+    # down, and each row keeps its own rpm (reports/litre195_audit_2026_12.md).
+    assert (old.peak_power_hp, new.peak_power_hp) == (214.6, 214.6)
+    assert (old.peak_power_rpm, new.peak_power_rpm) == (14500, 14000)
+    assert (old.peak_torque_rpm, new.peak_torque_rpm) == (12500, 12000)
 
 
 # ── 2. The patch on a database that still holds the duplicates ───────────────
