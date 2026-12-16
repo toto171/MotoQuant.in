@@ -11,6 +11,20 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Docs — measured wheel power against the sim's, by group; no catalog change (2026-12-16)
+- Every published wheel dyno that maps to a catalog bike (239 readings of
+  157 bikes, plus 17 Cycle World web dyno tests read twice) compared with
+  the sim's wheel power. No size, layout or drive group is off. Small
+  singles get the same loss as other chain bikes.
+- Triumph (+3.7 %) and BMW's boxers (+7.3 %) read above the sim and hold
+  leave-one-bike-out, but the factor makes their quarter mile worse
+  (Triumph 0.209 → 0.246 s). Benelli (−7.7 %) and CFMoto (−4.1 %) rest on
+  inSella alone. Every group factor was rejected on held-out error.
+- Two agreeing dynos are not adopted as a row condition: at 2, 3 and 5 %
+  the rows the rule rejects improve as much as the rows it accepts, and the
+  result turns on each source's level (inSella reads 4 % above Cycle World),
+  not on agreement (reports/wheel_power_survey_2026_12.md).
+
 ### Fixed — the V-Strom 1050 split at its 2023 gearbox (2026-12-16)
 - The 2020-2026 row is now 2020-2022 and 2023-2026. Suzuki changed 1st and
   6th gear and the final drive (17/41 to 17/45) for 2023; each row carries
