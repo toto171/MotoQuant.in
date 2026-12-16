@@ -100,6 +100,9 @@ def test_classifier(src, conv, basis):
 FIRST_MOTION_ROWS = {
     ("Bajaj", "Pulsar NS200", 2012),
     ("KTM", "Duke 250", 2017),
+    # 2026-12-16: the 2016 test of the first-generation Duke 250 keeps its
+    # own year; the 2017 row is the New Duke 250's test.
+    ("KTM", "Duke 250", 2016),
     ("TVS", "Apache RTR 200 4V", 2016),
     ("Yamaha", "MT-15 (Indonesia)", 2019),
     ("Honda", "CBR250RR", 2017),

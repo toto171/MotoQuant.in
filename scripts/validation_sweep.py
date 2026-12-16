@@ -608,16 +608,42 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     ("Bajaj", "Pulsar NS400Z", 2024, 14.10, 155, "DERIVED (0-100 × 1.6, ±0.7s)"),
     # Duke 250 INSTRUMENTED 2026-07-17 (was DERIVED 15.20 @ 140): Otomotifnet
     # Racelogic at Sentul — 0-100 7.3s / 201m 9.7s @ 113.7 / 402m 15.5s @
-    # 132.4; Racelogic top 148 (speedo 153). Indonesian 2017+ Duke 250 is the
-    # Indian model (same engine/gearing).
+    # 132.4; Racelogic top 148 (speedo 153).
     # URL: https://otomotifnet.gridoto.com/read/231123192/test-ride-ktm-duke-250-stabil-dan-ringan
+    # 2026-12-16: the page is dated 14 March 2016 and the bike is the first
+    # Duke 250 sold in Indonesia: "Tenaga maksimal: 31,1 dk @9.000 rpm",
+    # "Bobot kering: 139 kg", and "Tampangnya ibarat pinang dibelah dua
+    # dengan Duke 200". The catalog's 2017-2023 Duke 250 is the next
+    # generation (30 dk, 153 kg dry, 161 kg wet), and Otomotif's own test of
+    # it (below) calls this bike "Duke 250 generasi sebelumnya" and quotes
+    # these figures as the old bike's. The row carried 2017 by hand since
+    # 2026-07-17; it now carries its test year, so it no longer scores the
+    # 2017-2023 bike (the catalog has no first-generation Duke 250).
+    # reports/second_tests_2026_12_16.md.
+    (
+        "KTM",
+        "Duke 250",
+        2016,
+        15.50,
+        132.4,
+        "Otomotifnet Racelogic instrumented 402m test, Sentul circuit (Indonesia, 3/2016, first-generation Duke 250)",
+    ),
+    # Otomotif, "Segini Konsumsi Bensin New KTM Duke 250, Lari 0-100 km/jam
+    # Cuma 8,6 Detik" (26 November 2021): "Di tahun 2017 tim Otomotifnet
+    # pernah menjajal New KTM Duke 250, salah satunya mengukur konsumsi
+    # bensin dan performanya", timed "menggunakan Racelogic": "0-402 m: 16,1
+    # detik (@128,7 km/j)". The bike is the catalog's: 30 dk @9.000 rpm,
+    # 24 Nm @7.500 rpm, "Bobot basah: 161 kg". The test bike's Dynojet 250i
+    # power is a row condition (scripts/benchmark_conditions.json). Read
+    # twice, the second time blind (reports/second_tests_2026_12_16.md).
+    # URL: https://otomotifnet.gridoto.com/read/233015152/segini-konsumsi-bensin-new-ktm-duke-250-lari-0-100-kmjam-cuma-86-detik?page=all
     (
         "KTM",
         "Duke 250",
         2017,
-        15.50,
-        132.4,
-        "Otomotifnet Racelogic instrumented 402m test, Sentul circuit (Indonesia)",
+        16.10,
+        128.7,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, New Duke 250 tested 2017)",
     ),
     (
         "KTM",
@@ -5704,6 +5730,47 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         217.3,
         "Sport Rider 7/05, 999 ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
         "sport rider 7/05",
+    ),
+    # ── Sport Rider rows left unpaired by a spelling difference (2026-12-16,
+    # reports/second_tests_2026_12_16.md). Each pass's dyno and weight row is
+    # printed under another spelling ("Z1000 ABS ('14)", "RC8 R ('12)") or as
+    # a variant of the catalog bike, so earlier batches matched no dyno row
+    # and left the pass out. Cells as transcribed twice in
+    # scripts/sport_rider_tables.json and read again blind on 2026-12-16.
+    # Sport Rider, "Z 1000 ABS ('14)", 7/14: 10.76 @ 126.1 mph. The catalog's
+    # 2014-2021 Z1000; its only other test is Cycle World's 8/14 road test.
+    (
+        "Kawasaki",
+        "Z1000",
+        2014,
+        10.76,
+        202.9,
+        "Sport Rider 7/14, Z 1000 ABS ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 7/14",
+    ),
+    # Sport Rider, "RC8R ('12)", 9/12: 10.47 @ 137.3 mph. The bound row is
+    # the same magazine's 5/10 test of the 2010 RC8 R.
+    (
+        "KTM",
+        "1190 RC8 R",
+        2012,
+        10.47,
+        221.0,
+        "Sport Rider 9/12, RC8R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/12",
+    ),
+    # Sport Rider, "1098S ('07)", 9/07: 10.015 @ 143.94 mph. The S is the
+    # 1098 with Ohlins suspension and forged wheels: same engine, rating and
+    # gearing, as the 1299 Panigale S is to the 1299 Panigale above. Its
+    # scale weight and dyno power are the row's conditions.
+    (
+        "Ducati",
+        "1098",
+        2007,
+        10.015,
+        231.6,
+        "Sport Rider 9/07, 1098S ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+        "sport rider 9/07",
     ),
     # MotoStatz, "Honda CBR250RR top speed acceleration" (27 August 2022),
     # of "the new 2017 CBR250RR": "the CBR2500RR [sic] ran 14.55 seconds

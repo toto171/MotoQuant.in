@@ -37,10 +37,12 @@ _ISSUE_CELL = {
 }
 # Test bikes whose dyno-table weights are not used: the wet and tank-empty
 # figures differ by less than a full tank (ZX-14R 6.8 kg, YZF-R6 4/08
-# 3.6 kg), so one of them is wrong and only the power is a condition.
+# 3.6 kg, RC8 R 9/12 1.4 kg), so one of them is wrong and only the power is
+# a condition.
 _POWER_ONLY = {
     ("Kawasaki", "Ninja ZX-14R", 2012, "sport rider 6/12"),
     ("Yamaha", "YZF-R6 (13S)", 2008, "sport rider 4/08"),
+    ("KTM", "1190 RC8 R", 2012, "sport rider 9/12"),
 }
 
 
@@ -59,14 +61,16 @@ def _year(printed, issue):
     return 1900 + yy if yy > 50 else 2000 + yy
 
 
-def test_the_batches_are_the_seventy_two_tests():
+def test_the_batches_are_the_seventy_five_tests():
     rows = _rows()
     # 13 second tests and the GT250R (first batch); 10 second tests and six
     # new bound rows (second batch); 42 second tests (third batch). The 2008
     # 848's row became a bound row when its entry was renamed "848"
-    # (2026-12-16), so 41 of the 42 stay second tests.
-    assert len(rows) == 72
-    assert len({bc.row_key(r[0], r[1], r[2], r[6]) for r in rows}) == 72
+    # (2026-12-16), so 41 of the 42 stay second tests. Three second tests
+    # whose dyno row is printed under another spelling or as the S variant
+    # (Z1000 7/14, RC8 R 9/12, 1098 9/07) joined on 2026-12-16.
+    assert len(rows) == 75
+    assert len({bc.row_key(r[0], r[1], r[2], r[6]) for r in rows}) == 75
     assert len([r for r in rows if r[6] is None]) == 8
 
 

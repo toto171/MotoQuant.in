@@ -248,9 +248,10 @@ def test_measured_bike_figures_are_the_table_row():
         and r["profile"] != "motorcyclist-lacr"
         and r["measured_bike"].get("source") != "cycle_world_tests.json"
     ]
-    # 52 bound Sport Rider rows, and since 2026-12-15 the 72 rows of
-    # tests/test_sport_rider_second_tests.py (65 second tests, 7 bound)
-    assert len(measured) == 124
+    # 52 bound Sport Rider rows, and since 2026-12-15 the rows of
+    # tests/test_sport_rider_second_tests.py (72; three more second tests on
+    # 2026-12-16)
+    assert len(measured) == 127
     for row in measured:
         assert row["profile"].startswith("sport-rider"), row
         ref = row["measured_bike"]
