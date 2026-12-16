@@ -1376,7 +1376,11 @@ BMW_R_1300_GS_2024 = spec_from_dict(
         "stroke_mm": 73.0,
         "compression_ratio": 13.3,
         "cylinders": 2,
-        "peak_power_hp": 145.0,
+        # Rating: BMW Motorrad Australia R 1300 GS technical data "107 kW at 7,750
+        # rpm" (bmw-motorrad.com.au/en/models/adventure/r1300gs/technicaldata.html);
+        # motorradundreisen.de r-1300-gs-11601 "145 PS ( 106,7 kW ) bei 7.750 U/min".
+        # 107 kW x 1.341 = 143.5 hp (BMW USA prints the PS figure as "145 hp").
+        "peak_power_hp": 143.5,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 149.0,
         "peak_torque_rpm": 6500,
@@ -1690,7 +1694,9 @@ DUCATI_DESERTX_2022 = spec_from_dict(
         "stroke_mm": 67.5,
         "compression_ratio": 13.3,
         "cylinders": 2,
-        "peak_power_hp": 110.0,
+        # Rating: Ducati DesertX technical specifications (ducati.com ww and us),
+        # "110 hp (81 kW) @ 9,250 rpm". 81 kW x 1.341 = 108.6 hp (110 is CV).
+        "peak_power_hp": 108.6,
         "peak_power_rpm": 9250,
         "peak_torque_nm": 92.0,
         "peak_torque_rpm": 6500,
@@ -2045,7 +2051,10 @@ SUZUKI_V_STROM_800DE_2023 = spec_from_dict(
         "stroke_mm": 70.0,
         "compression_ratio": 12.8,
         "cylinders": 2,
-        "peak_power_hp": 84.0,
+        # Rating: motorradundreisen.de v-strom-800de-11858 "84 PS ( 62 kW ) bei 8.500
+        # U/min"; motofomo.com/?p=11669 "62 kW / 84.3 hp at 8500 rpm". 62 kW x
+        # 1.341 = 83.1 hp (84 is PS).
+        "peak_power_hp": 83.1,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 78.0,
         "peak_torque_rpm": 6800,
@@ -8429,8 +8438,8 @@ TRIUMPH_TIGER_SPORT_800_2025 = spec_from_dict(
 #     236 kg wet, F17/R15 cast-spoked
 #   Cycle World "2021 Honda X-ADV First Ride" 2021-05 — confirmed
 #     6-speed DCT, 745cc 270° crank parallel twin (shared with NC750X)
-#   Honda service manual NC750/X-ADV platform — gear ratios shared
-#     across NC750X/X-ADV/NC750S; chain drive F16/R39 520
+#   Gearing: Honda Motor Co. X-ADV factbook (March 2021); the NC750X
+#     cassette and F16/R39 this entry used to claim are not the X-ADV's
 HONDA_X_ADV_750_2021 = spec_from_dict(
     {
         "manufacturer": "Honda",
@@ -8447,7 +8456,10 @@ HONDA_X_ADV_750_2021 = spec_from_dict(
         # twin
         "compression_ratio": 10.7,
         "cylinders": 2,
-        "peak_power_hp": 58.0,  # 43 kW @ 6,750 rpm — Honda spec
+        # Rating: Honda Motor Europe 21YM X-ADV press kit prints 43.1 kW at 6,750 rpm
+        # (hondanews.eu pressreleases/312518); Honda Motor Co. factbook (March 2021)
+        # prints 43 kW [58 PS]. 43.1 kW x 1.341 = 57.8 hp (58 was the PS figure).
+        "peak_power_hp": 57.8,
         "peak_power_rpm": 6750,
         "peak_torque_nm": 69.0,  # 69 Nm @ 4,750 rpm — Honda spec
         "peak_torque_rpm": 4750,
@@ -8456,14 +8468,12 @@ HONDA_X_ADV_750_2021 = spec_from_dict(
         "valve_config": "sohc",  # SOHC 4-valve per cylinder
         "gears": 6,  # DCT 6-speed — treated as
         # standard 6-speed manual for sim
-        # NC750/X-ADV service manual — 6-speed DCT cassette; 1st = 3.071
-        # (tall first for torque/scooter-rollout character), 6th = 0.838
-        # (overdriven highway cruise). Same ratios as NC750X.
-        "gear_ratios": [3.071, 2.250, 1.700, 1.391, 1.190, 1.040],
-        "front_sprocket": 16,
-        "rear_sprocket": 39,  # F16/R39 520 per Honda parts
-        # catalogue (chain drive — shaft
-        # not used despite scooter looks)
+        # Gearbox and final drive as Honda's 2021 X-ADV factbook prints them
+        # (primary 1.921, final 2.235 = 38/17); see sourced_gearing.py. The row
+        # used to carry an unsourced set (3.071 ... 1.040 with F16/R39).
+        "gear_ratios": [2.666, 1.904, 1.454, 1.178, 0.967, 0.815],
+        "front_sprocket": 17,
+        "rear_sprocket": 38,
         "chain_pitch": "520",
         # 2026-12 kerb-weight fix: replaces the 220 kg previously stored as dry mass,
         # which is not a figure the manufacturer publishes. Source: Honda Motor Europe

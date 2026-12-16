@@ -27,6 +27,27 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   no run. Autocar India's 0-100 km/h runs sit between the sim and inSella.
   `reports/launch_limits_2026_12.md` section 6.
 
+### Fixed — adventure ratings, the S 1000 XR's weight and the X-ADV's gearbox (2026-12-16)
+- Nine adventure rows carried the maker's PS or CV figure as hp (X-ADV,
+  S 1000 XR, DesertX, Multistrada V4, F 850 GS, R 1300 GS, V-Strom 800DE,
+  V85 TT, R 1200 GS 2013). Each now carries kW × 1.341, read twice.
+- The S 1000 XR's 226 kg is BMW's full-tank figure; it was filed as dry, so
+  the bike ran 17 kg heavy. It now carries 226 kg as its kerb weight
+  (`scripts/published_kerb_weights.json`, 137 rows).
+- The X-ADV runs on the gearbox in Honda's 2021 factbook (primary 1.921,
+  2.666 ... 0.815, final 38/17) instead of an unsourced NC750X set that hit
+  the limiter at 154 km/h.
+- The sport-radial grip gate for cruisers and adventure bikes is 162 hp
+  instead of 165: it was drawn when the S 1000 XR carried its 165 PS as hp.
+  No bike changes side; the reference times do not move.
+- The mod classes' large-bike bound follows the V85 TT to 79.1 hp
+  (`parts/power_bands.LARGE_MIN_HP`). The Tuareg 660 (59 kW since the
+  rating check) is at the bound and back in the large band, as at 80.
+- Headline 0.2198 s over 282, unchanged; adventure 0.2676 → 0.2681 s (the
+  X-ADV on its real gearbox is the one worse row; it now reaches 198 km/h
+  against inSella's 165, which points at its uncited drag figure)
+  (reports/adventure_audit_2026_12.md).
+
 ### Docs — which limit binds at the launch; adventure grip by tyre type not supported (2026-12-16)
 - Every scored adventure bike labelled by what holds its drive force to
   100 km/h. Thirteen are grip-bound on the class default (1.15), four

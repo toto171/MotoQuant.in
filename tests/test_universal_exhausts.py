@@ -198,12 +198,14 @@ class TestBands:
             # removed (2026-12-16, reports/engine_ratings_2026_12.md, section 10)
             "FMF-PC4-SM": 114,
             "FMF-PC4-SM-MID": 1,
-            # 278 / 38 until the Tuareg 660 took Aprilia's 59 kW (79.1 hp,
-            # it had 80): it crossed into the middle band (2026-12-16,
-            # reports/engine_ratings_2026_12.md)
-            "ST-SLIP-U": 277,
+            # The Tuareg 660 took Aprilia's 59 kW (79.1 hp, it had 80) and
+            # crossed into the middle band (reports/engine_ratings_2026_12.md);
+            # the bound followed the V85 TT to its own 59 kW = 79.1 hp the
+            # same day (reports/adventure_audit_2026_12.md), so it is back
+            # in the large band, at the bound, as it was at 80.
+            "ST-SLIP-U": 278,
             "ST-SLIP-U-S": 80,
-            "ST-SLIP-U-MID": 39,
+            "ST-SLIP-U-MID": 38,
         }
 
 
