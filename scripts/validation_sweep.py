@@ -577,13 +577,26 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # 2026-12-10: the speed was never published, so the row carries none
     # (an estimated speed was scored as if measured, and fed the review's
     # speed checks).
+    # 2026-12-16: the Pulsar's figures in that 2016 comparison are Otomotif's
+    # 28 June 2013 test, reprinted. The 2013 test ride prints the same eight
+    # figures ("pakai Racelogic tercatat 0-60 km/jam hanya 3,7 detik",
+    # "0-402 m : 17,3 detik", top speed 133 km/h speedometer and 129 km/h
+    # Racelogic) and the bike at 145 kg; the 14 August 2013 comparison with
+    # the Duke 200 prints them again beside the dyno run (19,99 dk). No
+    # second Pulsar session exists, so the row is the 2013 test. The 2013
+    # pages give no rider weight; the 57 kg in the 2016 text is the rider of
+    # the 2016 session, which timed only the Apache, so the row no longer
+    # carries it (scripts/benchmark_conditions.json).
+    # URL: https://otomotifnet.gridoto.com/read/231043366/test-ride-kawasaki-bajaj-pulsar-200ns-putaran-atasnya-galak
+    # URL: https://otomotifnet.gridoto.com/read/231043357/komparasi-performa-dan-handling-pulsar-200ns-vs-duke-200
+    # reports/ns200_2013_test_2026_12_16.md
     (
         "Bajaj",
         "Pulsar NS200",
         2012,
         17.30,
         0.0,
-        "Otomotif Racelogic instrumented 402m comparo (Indonesia, Kawasaki Bajaj Pulsar 200NS)",
+        "Otomotif Racelogic instrumented 402m test (Indonesia, 6/2013, Kawasaki Bajaj Pulsar 200NS)",
     ),
     (
         "KTM",
