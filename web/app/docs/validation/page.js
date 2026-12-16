@@ -111,7 +111,7 @@ export default function ValidationPage() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { num: '90', label: 'Within ±0.10s' },
+            { num: '89', label: 'Within ±0.10s' },
             { num: '155', label: 'Within ±0.20s' },
             { num: '253', label: 'Within ±0.50s' },
             { num: '274', label: 'Within ±1.00s' },

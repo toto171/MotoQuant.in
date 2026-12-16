@@ -99,7 +99,7 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '90',      label: 'within 0.10 s' },
+  { num: '89',      label: 'within 0.10 s' },
   { num: '155',     label: 'within 0.20 s' },
   { num: '±0.003 s', label: 'average error, 10 best' },
 ];

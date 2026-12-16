@@ -27,7 +27,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - The mod classes' large-bike bound follows the V85 TT to 79.1 hp
   (`parts/power_bands.LARGE_MIN_HP`). The Tuareg 660 (59 kW since the
   rating check) is at the bound and back in the large band, as at 80.
-- Headline 0.2194 s over 282, unchanged; adventure 0.2676 → 0.2681 s (the
+- Headline 0.2198 s over 282, unchanged; adventure 0.2676 → 0.2681 s (the
   X-ADV on its real gearbox is the one worse row; it now reaches 198 km/h
   against inSella's 165, which points at its uncited drag figure)
   (reports/adventure_audit_2026_12.md).
