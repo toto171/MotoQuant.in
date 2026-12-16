@@ -9,7 +9,9 @@ sell, and left 32 small four-strokes with no exhaust row
 shorty slip-on, which neither search found, the only exhaust of three more
 (section 51 restored it, marked unverified). Each
 gets the exhaust its maker or a dealer lists for it by name, one row per real
-product (``seed_catalogs/small_single_exhausts.py``).
+product (``seed_catalogs/small_single_exhausts.py``). Section 53 adds Zard's
+own slip-ons for the Royal Enfield Meteor 350 and HNTR 350, which Zard's
+"Conical" row (its 2006-09 Bullet slip-on) had stood in for.
 """
 
 from __future__ import annotations
@@ -53,6 +55,11 @@ _RED_BARON_ONLY = {
     ("Yamaha", "YZF-R25 (Indonesia) (2014-2018)"),
     ("Yamaha", "MT-25 (2014-2026)"),
     ("Yamaha", "Aerox 155 (SE Asia) (2020-2026)"),
+}
+# the Royal Enfield 350s Zard sells its own slip-on for (section 53)
+_ZARD_RE350 = {
+    ("Royal Enfield", "Meteor 350 (2020-2026)"),
+    ("Royal Enfield", "Hunter 350 (2022-2026)"),
 }
 _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 _MAKEFILE = _REPO / "Makefile"
@@ -146,7 +153,7 @@ class TestRows:
 
     def test_rows_are_for_bikes_a_phantom_row_left_without_an_exhaust(self):
         assert COVERED_BIKES <= set(NO_EXHAUST_BIKES)
-        assert FITTED_BIKES == COVERED_BIKES | _RED_BARON_ONLY
+        assert FITTED_BIKES == COVERED_BIKES | _RED_BARON_ONLY | _ZARD_RE350
         # section 51 restored Red Baron's row, marked unverified; the three
         # slip-ons stay, as real products for those bikes
         assert "RB-SHORTY-IN" in UNVERIFIED_PARTS
@@ -154,6 +161,9 @@ class TestRows:
         for pn, e in SMALL_SINGLE_EXHAUSTS.items():
             if e["section"] == 49:
                 assert {(e["manufacturer"], m) for m in e["models"]} <= _RED_BARON_ONLY
+            if e["section"] == 53:
+                assert {(e["manufacturer"], m) for m in e["models"]} <= _ZARD_RE350
+                assert e["brand"] == "Zard", pn
         for pn, e in SMALL_SINGLE_EXHAUSTS.items():
             assert len(set(e["models"])) == len(e["models"]), pn
         # one row per real product per bike

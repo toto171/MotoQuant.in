@@ -4015,3 +4015,77 @@ Leads:
 - Zeeltronic's PDCI-20V lists the RGV250 and the RS250, which share an engine.
 - If Two Brothers' V-Max system turns out to be the 1200's, the row should
   move to the VMAX 1200.
+
+## 53. The Royal Enfield 350 slip-ons of seed.py
+
+Two rows in `seed.py` fitted every Royal Enfield single of 340-400 cc by a
+displacement window: Zard's "Conical" slip-on and HP Corse's "Hydroform RE
+350 Series" slip-on. That put each on seven bikes: the Classic 350, Meteor
+350, Hunter 350, Thunderbird 350, Bullet 350 (2023), Goan Classic 350 and
+Classic 350 Halcyon. The audit read both makers' own Royal Enfield lists, and
+a blind reader given only the maker and the bikes read them again in a
+separate run. The evidence file gives both reads for each row.
+
+| Row | What was read | Outcome |
+|---|---|---|
+| Zard "Conical" slip-on | Zard's Royal Enfield category, all three pages (31 items, model filter of 15 models); the Conical's own page: ZRE533S10SSR, Bullet 350 / 500 2006-2009, EUR 424 | narrowed to the Bullet 500 (2008-2020), which overlaps those years |
+| Zard, Meteor 350 | Zard's page: ZRE010S10SSR-B, Meteor 350 2021-2024, EUR 342, racing version -1.5 kg | added |
+| Zard, HNTR 350 | Zard's page: ZRE004S10SSR-B, HNTR 350 2022-2024, EUR 342, racing version -1.5 kg; Norman Hyde (UK) lists it too | added |
+| HP Corse "Hydroform RE 350 Series" | HP Corse's model list (Royal Enfield: Himalayan 450, Himalayan 410 2017-2020, Guerrilla 450); WRS's HP Corse page (the same three) | removed |
+
+**Zard.** Zard's Royal Enfield list has one item each for the Bullet 350 /
+500 (the 2006-2009 Conical), the Bullet 500 Trials, the Classic 500, the
+HNTR 350 and the Meteor 350, and nothing for the Classic 350, Thunderbird
+350, Goan Classic 350, Classic 350 Halcyon or the 2023 Bullet 350. The
+Conical's page names the Bullet 350 and 500 of 2006-2009. The catalog has no
+Bullet 350 of those years; its Bullet 500 (2008-2020) overlaps them, which
+counts as listed (coordinator's year-overlap rule). The row now fits that
+bike only, through `named_fitment.py`, and keeps its price and its unsourced
+values. The Meteor 350 and the HNTR 350 get Zard's own slip-ons as new rows
+in `small_single_exhausts.py`: EUR 342 each on Zard's shop (VAT not stated,
+Rs 52,201 landed), import only, racing version (not homologated), -1.5 kg as
+Zard prints. Zard also claims +0.4 hp for the racing version (+0.2 and
++0.1 hp for the E5 versions); the rows carry the small-bike exhaust class
+gain instead, like the other rows of that module.
+
+**HP Corse.** HP Corse makes no Royal Enfield 350 exhaust. Its own model
+list and its dealer WRS name the Himalayan 450, the Himalayan 410 and the
+Guerrilla 450 only. Its Hydroform silencers are listed for other makers'
+bikes (Aprilia RSV4, Triumph Street Triple, MV Agusta F3, BMW R nineT, Honda
+Hornet 600). Both sources were read, so the row is removed, not marked
+unverified (section 51's rule). It is tombstoned in `phantom_parts.py`.
+
+Gains, each on the fitted bike's stored config: Zard's Conical 0.361 s on the
+Bullet 500; Zard's Meteor 350 slip-on 0.413 s; its HNTR 350 slip-on
+0.365 s. The seven 350s lose the Conical (0.384-0.442 s each) and HP Corse's
+row (0.390-0.448 s each). The Classic 350, Thunderbird 350, Bullet 350
+(2023), Goan Classic 350 and Classic 350 Halcyon keep two exhausts each,
+FMF's and SuperTrapp's universal slip-ons.
+
+Code:
+- `seed.py`: HP Corse's entry replaced by a tombstone comment;
+  `phantom_parts.py` lists it (42 removals);
+- `named_fitment.py`: the Conical adds the Bullet 500 by name and drops the
+  340-400 cc window;
+- `small_single_exhausts.py`: the two Zard rows (section 53);
+- `exhaust_class.py`: the two Zard rows join the small exhaust class, HP
+  Corse's leaves it;
+- tests: `test_named_fitment.py` (the Conical's dropped and gained bikes),
+  `test_small_single_exhausts.py` (Zard's rows fit only the Meteor 350 and
+  Hunter 350).
+
+DB: part 245 (HP Corse) removed; parts 611 and 612 (Zard) added; part 244
+(Conical) fits the Bullet 500 only. Fits go from 37,776 to 37,765 (14 lost,
+3 gained). Parts go from 521 to 522; `scripts/audit_headline_stats.py --fix`
+sets 522 on the site and in the docs. Re-pinned: 31 small class rows and 42
+rows with a mass change (`tests/test_exhaust_class.py`), 489 rows write
+values and 287 are marked (`tests/test_value_sources.py`), 522 parts
+(`tests/test_seed_integrity.py`). No stock time moves: the baselines are
+bit-identical and accuracy matches its baseline.
+
+Leads:
+- Zard's Bullet 500 Trials slip-on (ZRE540S10SSR, EUR 787, -3.6 kg,
+  +0.7 hp, 2019-2020) and Classic 500 slip-on (2017-2020); the catalog has
+  no Bullet 500 Trials or Classic 500 row.
+- LeoVince's Classic Racer (Classic 350 / Meteor 350 2021-2023) and GP One
+  (Hunter 350) slip-ons would give the Classic 350 a real row.

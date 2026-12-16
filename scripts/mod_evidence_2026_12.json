@@ -3039,6 +3039,58 @@
      }
     ],
     "section_40": "No bike changes: the rule now names the two Dragsters the row already fitted, so a Brutale 800 added to the catalog would not take the Dragster's part (SC-Project sells the Brutale M08C-LT36T). The Dragster 800 RR is kept, marked unverified (fit_checks.py)."
+   },
+   {
+    "part_number": "ZRD-CONICAL-RE",
+    "fits": "Zard 'Conical' slip-on ZRE533S10SSR: Royal Enfield Bullet 350 / 500 2006-2009 (the catalog's Bullet 500 2008-2020 overlaps; Zard sells the Meteor 350 and HNTR 350 their own slip-ons)",
+    "rule_adds": {
+     "models": [
+      "Bullet 500 (2008-2020)"
+     ]
+    },
+    "rule_drops": {
+     "displacement_min_cc": 340,
+     "displacement_max_cc": 400
+    },
+    "catalog_bikes_before": [
+     "Classic 350 (2021-2026)",
+     "Meteor 350 (2020-2026)",
+     "Thunderbird 350 (2012-2019)",
+     "Classic 350 Halcyon (2024-2025)",
+     "Goan Classic 350 (2024-2025)",
+     "Bullet 350 (2023-2026)",
+     "Hunter 350 (2022-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Bullet 500 (2008-2020)"
+    ],
+    "dropped": [
+     "Classic 350 (2021-2026)",
+     "Meteor 350 (2020-2026)",
+     "Thunderbird 350 (2012-2019)",
+     "Classic 350 Halcyon (2024-2025)",
+     "Goan Classic 350 (2024-2025)",
+     "Bullet 350 (2023-2026)",
+     "Hunter 350 (2022-2026)"
+    ],
+    "gained": [
+     "Bullet 500 (2008-2020)"
+    ],
+    "sources": [
+     {
+      "url": "https://officineitalianezard.it/en/bullet-350-500/147-bullet-350-500-exhaust-slip-on-2006-2009.html",
+      "read_1": "the audit, 16 Dec 2026: 'Bullet 350 / 500 Exhaust | \"Conical\" Slip-On (06-09)', ZRE533S10SSR, EUR 424.00 satin (+62 polished, +114 black); racing, removable dB killer; 2 kg in the text (4 kg in the page metadata); no power figure; Royal Enfield Bullet 350 / 500 2006-2009.",
+      "read_2": "the same title and code ZRE533S10SSR, EUR 424.00, Bullet 350 and 500 2006-2009, racing, not homologated, no power figure, weight 2 kg in the text and 4 kg in the metadata.",
+      "read_2_by": "fresh agent given only the maker and the bikes"
+     },
+     {
+      "url": "https://officineitalianezard.it/en/99-royal-enfield",
+      "read_1": "the audit, 16 Dec 2026, all three pages: 31 items; model filter Bear 650, Bullet 350/500 (1), Bullet 500 Trials (1), Classic 500 (1), Continental GT 535, Continental GT 650, Guerrilla 450, Himalayan 410, Himalayan 450, HNTR 350 (1), Interceptor 650, Meteor 350 (1), Scram 411, Shotgun 650, Super Meteor 650; no Classic 350, Thunderbird 350, Goan Classic 350, Classic 350 Halcyon or 2023 Bullet 350 item.",
+      "read_2": "page 1 and the model filter (counts sum to 31): the same 15 models; no category for the Classic 350, Thunderbird, Goan or Halcyon; the only Bullet 350/500 item is the 2006-2009 Conical.",
+      "read_2_by": "fresh agent given only the maker and the bikes"
+     }
+    ],
+    "section_53": "The row fitted every Royal Enfield single of 340-400 cc by a displacement window. Zard's Conical is its 2006-2009 Bullet 350 / 500 slip-on; the catalog's Bullet 500 (2008-2020) overlaps those years (coordinator's year-overlap rule). Zard sells the Meteor 350 and HNTR 350 their own slip-ons (small_single_exhausts.py) and lists nothing for the other five 350s. Gain on the Bullet 500: 0.3613 s; the seven 350s lose 0.384-0.442 s each from this row."
    }
   ],
   "leads": {
@@ -5142,6 +5194,19 @@
       "bikeadvice.in (27 April 2013): Red Rooster developing a turbo kit for the R15 V1/V2 that would include a custom exhaust; no product name or price"
      ],
      "verdict": "stays removed: the maker's own catalogue and three dealers' lists were read and show no R15 exhaust; the 2013 turbo-kit exhaust was for the R15 V1/V2, which the row did not fit"
+    }
+   },
+   "HPC-HYDRO-RE350": {
+    "claimed": "HP Corse 'Hydroform RE 350 Series' slip-on (seed.py; small exhaust class x1.053, -2.8 kg unsourced; Rs 28,500 'HP Corse EU'; fit: every Royal Enfield single of 340-360 cc, i.e. the Classic 350, Meteor 350, Hunter 350, Thunderbird 350, Bullet 350 (2023), Goan Classic 350 and Classic 350 Halcyon)",
+    "search_1": "section 53 (16 Dec 2026), the audit: HP Corse's own model list (hpcorse.com/IT/moto) names three Royal Enfield models, Himalayan 450, Himalayan 410 2017-2020 and Guerrilla 450 2024-2026; WRS's HP Corse brand page shows Royal Enfield items for the Himalayan 450 (SP-1 Short) and Guerrilla 450 (GP-07) only; WRS's GP07 page is for the Himalayan 410. No HP Corse item for any Royal Enfield 350.",
+    "search_2": "not found: a fresh reader given only the maker and the bikes, 16 Dec 2026: HP Corse's Royal Enfield category (hpcorse.com/en/royal-enfield) lists the Himalayan 450, Himalayan 410 (2017-2020) and Guerrilla 450 (2024-2026), no 350 and no Hydroform item; Hydroform results are for the Aprilia RSV4, Triumph Street Triple, MV Agusta F3, BMW R nineT and Honda Hornet 600.",
+    "nearest_real": "Zard's racing slip-ons for the Meteor 350 (ZRE010S10SSR-B) and HNTR 350 (ZRE004S10SSR-B), added in section 53; LeoVince's Classic Racer (Classic / Meteor 350 2021-2023) and GP One (Hunter 350) slip-ons, not added",
+    "quarter_mile_gain_s": {
+     "bikes": 7,
+     "min": 0.39,
+     "median": 0.4359,
+     "max": 0.4483,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
    }
   },
@@ -8973,6 +9038,10 @@
     "YZF-R25 (Indonesia) (2014-2018)",
     "MT-25 (2014-2026)",
     "Aerox 155 (SE Asia) (2020-2026)"
+   ],
+   "53": [
+    "Meteor 350 (2020-2026)",
+    "Hunter 350 (2022-2026)"
    ]
   },
   "rows": {
@@ -9083,6 +9152,32 @@
     "maker_bench": null,
     "quarter_mile_gain_s": {
      "Aerox 155 (SE Asia) (2020-2026)": 0.355
+    }
+   },
+   "ZRD-ZRE010S10SSRB": {
+    "bikes": {
+     "Meteor 350 (2020-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: officineitalianezard.it/en/meteor-350/1340-meteor-350-exhaust-slip-on-21-24.html: 'Meteor 350 Exhaust | Slip-On (21-24)', ZRE010S10SSR-B, EUR 342.00 (VAT not stated); racing version AISI 304 stainless, 1.2 kg, -1.5 kg, +0.4 HP, not homologated; E5 version 1.4 kg, -1.3 kg, +0.2 HP; Royal Enfield Meteor 350 2021-2024.",
+    "read_2": "a fresh reader given only the maker and the bikes, 16 Dec 2026: 'Meteor 350 Exhaust | Slip-On (21-24)', ZRE010S10SSR-B, EUR 342.00; racing -1.5 kg, +0.4 HP; E5 -1.3 kg, +0.2 HP.",
+    "price": "EUR 342.00 (Zard's own shop)",
+    "mass_change_kg": -1.5,
+    "maker_bench": "Zard claims +0.4 hp (racing) and +0.2 hp (E5); not used, the row carries the small-bike class gain",
+    "quarter_mile_gain_s": {
+     "Meteor 350 (2020-2026)": 0.4133
+    }
+   },
+   "ZRD-ZRE004S10SSRB": {
+    "bikes": {
+     "Hunter 350 (2022-2026)": "listed"
+    },
+    "read_1": "the audit, 16 Dec 2026: officineitalianezard.it/en/hntr-350/146-2587-hntr-350-exhaust-slip-on-22-24.html: HNTR 350 Exhaust Slip-On, ZRE004S10SSR-B, EUR 342.00; racing 1.2 kg, -1.5 kg, +0.4 HP; E5 1.4 kg, -1.3 kg, +0.1 HP; 2022-2024 HNTR 350. Dealer Norman Hyde (UK): Zard slip-on for the HNTR 350 2022-2024, ZRE004S10SSO-B, GBP 399.00 ex VAT, 1.4 kg vs 2.7 kg stock.",
+    "read_2": "a fresh reader given only the maker and the bikes, 16 Dec 2026: 'HNTR 350 Exhaust Slip-On (2022-2024)', ZRE004S10SSR-B, EUR 342.00; racing -1.5 kg, +0.4 HP; E5 -1.3 kg, +0.1 HP.",
+    "price": "EUR 342.00 (Zard's own shop)",
+    "mass_change_kg": -1.5,
+    "maker_bench": "Zard claims +0.4 hp (racing) and +0.1 hp (E5); not used, the row carries the small-bike class gain",
+    "quarter_mile_gain_s": {
+     "Hunter 350 (2022-2026)": 0.3651
     }
    }
   },

@@ -145,6 +145,8 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 # bikes the rows fit). RB-SHORTY-IN left with its row in section 49 and
 # came back in section 51 (unverified, unverified_parts.py), as did four of
 # the five Indian rows section 50 removed; RRP-EX-R15V4-SLP stays out.
+# HPC-HYDRO-RE350 left with its row in section 53 (HP Corse sells no Royal
+# Enfield 350 exhaust).
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
         "AR-RE650-FS",
@@ -154,7 +156,6 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "YOSHI-TRC-ZX25R",
         "AR-GP1R-CBR250",
         "ZRD-CONICAL-RE",
-        "HPC-HYDRO-RE350",
         "VH-ELIM-X440",
         "SS-GN-RE650-V2",
         "GPR-EVO4-HIM",
@@ -186,6 +187,9 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "LV-14124E",
         "LV-15212U",
         "RRP-LUNA-AEROX155",
+        # Zard's own slip-ons for the Meteor 350 and HNTR 350 (section 53)
+        "ZRD-ZRE010S10SSRB",
+        "ZRD-ZRE004S10SSRB",
     }
 )
 
