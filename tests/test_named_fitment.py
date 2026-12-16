@@ -111,6 +111,14 @@ DROPPED = {
         "Bullet 350 (2023-2026)",
         "Hunter 350 (2022-2026)",
     },
+    # section 54: S&S sells its tapered cone slip-ons for the Interceptor 650
+    # and Continental GT 650 only
+    "SS-GN-RE650-V2": {
+        "Shotgun 650 (2024-2026)",
+        "Bear 650 (2024-2025)",
+        "Classic 650 (2025-2026)",
+        "Super Meteor 650 (2023-2026)",
+    },
 }
 # Bikes a row gained: the MWR filter's 375 cc floor left out every 373 cc
 # KTM 390 and both Husqvarna 401s (section 26). Each is a KTM 390 MWR lists

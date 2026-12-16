@@ -86,6 +86,17 @@ Section 53 adds a Zard row read on Zard's own Royal Enfield list:
   350. The rule names the catalog's Bullet 500 (2008-2020), whose years
   overlap Zard's, and the displacement window goes.
 
+Section 54 adds S&S's Royal Enfield 650 slip-ons, read on S&S's and Royal
+Enfield's own pages:
+
+* **S&S tapered cone slip-on mufflers** (1740024/B, the row once called
+  "Grand National") fitted every Royal Enfield twin of 640-660 cc. S&S sells
+  them for the "650 Twins" of 2019-2022, and Royal Enfield, which sells them
+  as accessory 1990462, names the Interceptor 650 and Continental GT 650.
+  S&S lists nothing for the Super Meteor 650, Shotgun 650, Bear 650 or
+  Classic 650. The rule names the two bikes, and the displacement window
+  goes.
+
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). ``drop`` names match keys the maker's list
 makes wrong, with the value the row was written with. Rows named for one
@@ -286,6 +297,25 @@ NAMED_FITMENT: dict[str, dict] = {
             "https://officineitalianezard.it/en/bullet-350-500/147-bullet-350-500-"
             "exhaust-slip-on-2006-2009.html",
             "https://officineitalianezard.it/en/99-royal-enfield",
+        ],
+    },
+    # section 54
+    "SS-GN-RE650-V2": {
+        "add": {
+            "models": ["Interceptor 650 (2018-2024)", "Continental GT 650 (2018-2024)"]
+        },
+        "drop": {"displacement_min_cc": 640, "displacement_max_cc": 660},
+        "fits": (
+            "S&S tapered cone slip-on muffler set 1740024/B: Royal Enfield 650 "
+            "Twins 2019-2022, i.e. the Interceptor 650 and Continental GT 650 "
+            "(Royal Enfield accessory 1990462: INT 650, Continental GT 650); S&S "
+            "lists no exhaust for the Super Meteor, Shotgun, Bear or Classic 650"
+        ),
+        "urls": [
+            "https://sscycle.com/products/50-state-legal-stainless-muffler-set-"
+            "for-royal-enfield-650-twins",
+            "https://www.royalenfield.com/us/en/gma/sands-exhaust-slip-on-"
+            "silencers-pair-1990462",
         ],
     },
     "MWR-PRO-KTM390": {
