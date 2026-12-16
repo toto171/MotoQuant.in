@@ -5095,6 +5095,17 @@
    "trap_kmh": 111.1
   },
   {
+   "id": 258,
+   "manufacturer": "Honda",
+   "model": "Supra GTR 150 (Indonesia) (2019-2024)",
+   "year_from": 2019,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.14,
+   "trap_kmh": 112.9
+  },
+  {
    "id": 147,
    "manufacturer": "TVS",
    "model": "Ronin 225 (2022-2025)",
@@ -5183,17 +5194,6 @@
    "trap_kmh": 111.3
   },
   {
-   "id": 258,
-   "manufacturer": "Honda",
-   "model": "Supra GTR 150 (Indonesia) (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 149.16,
-   "et_s": 18.297,
-   "trap_kmh": 112.0
-  },
-  {
    "id": 4090,
    "manufacturer": "Kawasaki",
    "model": "W230 (2024-2026)",
@@ -5236,6 +5236,17 @@
    "displacement_cc": 199.0,
    "et_s": 18.367,
    "trap_kmh": 109.6
+  },
+  {
+   "id": 4653,
+   "manufacturer": "Honda",
+   "model": "Supra GTR 150 (Indonesia) (2016-2018)",
+   "year_from": 2016,
+   "year_to": 2018,
+   "category": "sport",
+   "displacement_cc": 149.16,
+   "et_s": 18.405,
+   "trap_kmh": 111.4
   },
   {
    "id": 757,

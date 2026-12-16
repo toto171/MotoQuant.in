@@ -732,6 +732,32 @@
       "source": "MCNews.com.au, 2019 Ducati Diavel 1260 launch (Ducati's launch data)",
       "url": "https://mcnews.com.au/?p=246699",
       "quote": "upgraded to output 159 hp (117 kW) at 9500rpm and 129 Nm (13.1 kgm) at 7500 rpm"
+    },
+    {
+      "manufacturer": "Honda",
+      "model_name": "Supra GTR 150 (Indonesia)",
+      "year_from": 2016,
+      "power": 15.9,
+      "power_unit": "PS",
+      "power_rpm": 9000,
+      "torque_nm": 13.5,
+      "torque_rpm": 6500,
+      "source": "paultan.org, '2016 Honda Supra GTR 150 in Indonesia' (31 May 2016), Astra Honda's launch data; detik oto d-3216364 (24 May 2016) prints the kW figure, 11,6 kW (15,9 PS) / 9.000 rpm, which the catalog row carries",
+      "url": "https://paultan.org/2016/05/31/2016-honda-supra-gtr-150-in-indonesia-rm6400",
+      "quote": "Power is claimed to be 15.9 PS at 9,000 rpm, while torque is rated at 13.5 Nm at 6,500 rpm."
+    },
+    {
+      "manufacturer": "Honda",
+      "model_name": "Supra GTR 150 (Indonesia)",
+      "year_from": 2019,
+      "power": 16.3,
+      "power_unit": "PS",
+      "power_rpm": 9000,
+      "torque_nm": 14.2,
+      "torque_rpm": 6500,
+      "source": "paultan.org, 2019 Honda Supra GTR150 Indonesia facelift (26 September 2019), Astra Honda's data; Otomotif 231861274 (23 September 2019) prints the kW figure, 12,0 kW (16,3 PS)/9.000 rpm, and Wahana Honda's spec page 14,2 Nm (1,45 kgf.m) / 6.500 rpm",
+      "url": "https://paultan.org/2019/09/26/2019-honda-supra-gtr150-indonesia-facelift/",
+      "quote": "Mated to a six-speed transmission, the Supra GTR150 puts out 16.3 PS at 9,000 rpm and 14.2 Nm of torque at 6,500 rpm."
     }
   ]
 }

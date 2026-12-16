@@ -118,7 +118,8 @@ audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
 # idempotent scripts. RESEED_DB defaults to the tracked file; point it at a
 # copy to try a change first (make reseed RESEED_DB=/tmp/mq.db).
 RESEED_DB ?= motoquant.db
-RESEED_CHAIN := patch_2026_12_15_market_splits patch_2026_12_16_duplicate_rows patch_2026_12_16_r15_v3_band reseed_configs_from_specs \
+RESEED_CHAIN := patch_2026_12_15_market_splits patch_2026_12_16_duplicate_rows patch_2026_12_16_r15_v3_band \
+  patch_2026_12_16_supra_gtr_split reseed_configs_from_specs \
   patch_2026_07_06_reference_configs patch_2026_07_06_catalog_integrity \
   patch_2026_07_06_tire_dedup patch_2026_07_13_scrape_data \
   patch_2026_08_08_fitment_integrity patch_2026_08_08_quickshifter_overrides \

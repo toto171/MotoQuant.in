@@ -153,13 +153,13 @@ const SECTIONS = [
     n: '7',
     title: 'Reproducibility',
     body: [
-      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 540-bike catalog, the 515-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
+      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 541-bike catalog, the 515-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
     ],
     list: {
       title: '',
       items: [
         'reports/ directory with full validation sweeps (JSON + Markdown summaries), one report per release',
-        'tests/: about 6,200 tests covering catalog integrity, physics, API, and silent-failure detection across all 540 bikes',
+        'tests/: about 6,200 tests covering catalog integrity, physics, API, and silent-failure detection across all 541 bikes',
         '/docs/validation: the complete benchmark table with per-bike sources',
         '/validation: the interactive real-vs-simulated accuracy explorer',
         'CLAUDE.md: the project diary, with every design decision and trade-off recorded chronologically',
@@ -328,7 +328,7 @@ export default function WhitepaperPage() {
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { seg: '15', label: 'Sub-models' },
-                { seg: '540', label: 'Catalog bikes' },
+                { seg: '541', label: 'Catalog bikes' },
                 { seg: '283', label: 'Weighted benchmarks' },
                 { seg: '−0.041', post: 's', label: 'Weighted bias' },
               ].map(t => (

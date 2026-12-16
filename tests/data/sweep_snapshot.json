@@ -3734,13 +3734,21 @@
       "trap_kmh": 238.0084,
       "trap_ms": 66.113451
     },
-    "Supra GTR 150 (Indonesia) (2018-2024)|2018": {
-      "eighth_s": 11.369825,
-      "et_s": 18.296768,
+    "Supra GTR 150 (Indonesia) (2016-2018)|2016": {
+      "eighth_s": 11.442979,
+      "et_s": 18.404885,
       "finished": true,
-      "sixty_ft_s": 2.399713,
-      "trap_kmh": 111.9725,
-      "trap_ms": 31.103483
+      "sixty_ft_s": 2.421216,
+      "trap_kmh": 111.3868,
+      "trap_ms": 30.940772
+    },
+    "Supra GTR 150 (Indonesia) (2019-2024)|2019": {
+      "eighth_s": 11.265391,
+      "et_s": 18.140044,
+      "finished": true,
+      "sixty_ft_s": 2.371184,
+      "trap_kmh": 112.8814,
+      "trap_ms": 31.355954
     },
     "Svartpilen 125 (2024-2026)|2024": {
       "eighth_s": 12.240921,

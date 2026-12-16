@@ -132,7 +132,10 @@ def test_split_patch_runs_before_the_reseed():
     # So must the YZF-R15 V3 band move to 2017 (2026-12-16): the reseed then
     # finds the row under the spec's own name and years.
     assert chain[2] == "patch_2026_12_16_r15_v3_band"
-    assert chain[3] == "reseed_configs_from_specs"
+    # And the Supra GTR 150 split by rating (2026-12-16): the old row moves to
+    # 2019-2024 and the 2016-2018 entry is imported before the reseed.
+    assert chain[3] == "patch_2026_12_16_supra_gtr_split"
+    assert chain[4] == "reseed_configs_from_specs"
 
 
 # ── platform rows and test years (2026-12-15, second pass) ────────────────
