@@ -105,6 +105,12 @@ class FitmentMatch:
     # universal exhaust sold across a class bound is one row per band, each
     # carrying its band's gain (December 2026 mod audit, section 39).
     power_band: str | None = None
+    # Model names (bike_models.model_name, case-insensitive) that fit
+    # whatever the other constraints say: bikes the maker lists for the part
+    # that a window using engine layout as a stand-in for a kind of bike
+    # would miss once the layout is stored right (December 2026 mod audit,
+    # section 47; seed_catalogs/layout_proxies.py).
+    also_models: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         """Convert to JSON-serializable dict."""
@@ -131,6 +137,8 @@ class FitmentMatch:
             d["models"] = self.models
         if self.power_band is not None:
             d["power_band"] = self.power_band
+        if self.also_models:
+            d["also_models"] = self.also_models
         return d
 
     @classmethod
@@ -148,6 +156,7 @@ class FitmentMatch:
             stroke_type=d.get("stroke_type"),
             models=d.get("models", []),
             power_band=d.get("power_band"),
+            also_models=d.get("also_models", []),
         )
 
 
@@ -308,6 +317,13 @@ def is_compatible(part_row: dict, bike_row: dict) -> tuple[bool, str]:
     # TIER: family or category
     # ───────────────────────────────────────────────────
     if rules.tier in (FitmentTier.FAMILY, FitmentTier.CATEGORY):
+        # A bike the rule names in also_models fits whatever its window says.
+        if rules.match.also_models:
+            name = (bike_row.get("model_name") or "").strip().lower()
+            if name in {m.strip().lower() for m in rules.match.also_models}:
+                return True, "named in also_models"
+            if not _has_any_match_constraint(rules.match):
+                return False, "not named in also_models"
         # Safety check: if no match constraints at all, warn and assume universal
         if not _has_any_match_constraint(rules.match):
             _logger.warning(

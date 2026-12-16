@@ -3557,3 +3557,66 @@ left without an exhaust, leads).
 
 Next: real exhaust rows for the bikes left without one, then the Arrow
 Hayabusa row, the generic air filter rows and the generic ECU rows.
+
+## 47. Parts whose fit used engine layout as a stand-in for a kind of bike
+
+The engine-layout audit (top-end lane, `reports/engine_layouts_2026_12.md`)
+found 13 catalog bikes stored with the wrong layout: the Honda RC30, a V4,
+and the Suzuki RG500 Gamma, a square four, as inline fours; the Suzuki
+RGV250, Honda NSR250R SP and Aprilia RS250, 90° two-stroke V-twins, and
+eight BMW boxers as parallel twins. Parts fitment is the only thing that
+reads the layout, and many family rules use it as a stand-in for a kind of
+bike ("I4" for a sport bike, "I1"/"I2" for a small one, "I2"/"V2" for an
+adventure bike). Correcting the 13 layouts would drop 50 fits and add one,
+so the audit held them for this section.
+
+Each moved fit was read against the maker's or a dealer's listing for the
+bike. A blind second reader, given only the maker, the kind of part and the
+bike for the 20 pairs the first read found nothing for, found two more
+(Race Tech's 1991-95 RGV250 fork kits and a Shorai LFX battery listed for the
+RS250 2000-04) and a Bitubo fork spring kit for the RC30; the other 17 stayed
+unfound (22 searches, 12 fetches).
+
+| Bike | Kept (listed / unverified) | Dropped when the layout is corrected |
+|---|---|---|
+| RC30 (V4) | EBC CK clutch plates (listed); Vesrah pads (JL listed, RJL not named), K-Tech shock (35DDS Pro listed, not the DDS Razor), K-Tech RDS (cartridges listed, not springs), Bitubo (spring kit listed, not the XXF31): unverified | the five inline-four engine parts (STM slipper clutch, DNA Stage 2 intake, Healtech, Dynojet and RapidBike quickshifters); Andreani, YSS and Hyperpro (VFR750F only); Antigravity ATX-12 (the RC30 takes its ATZ10) |
+| RG500 (square four) | EBC HH pads (FA103HH listed); its own Jollymoto chambers; Brembo RCS master cylinder and Woodcraft clip-ons (universal, installable: Woodcraft sells the RG500's 38 mm size): unverified | Vesrah, K-Tech (2), Hyperpro, Rizoma mirror plates, Shorai LFX14A5 and Antigravity ATX-12 (it takes a 5 Ah battery), ZEX 400-600 cc four-cylinder nitrous |
+| RGV250, NSR250R SP, RS250 (V2) | Race Tech fork kits on all three (listed); HEL lines on the RGV250 (VJ21 listed) and RS250 (no years) and the Shorai on the RS250 (model not named): unverified | HEL on the NSR250R; Shorai LFX09A2 on the NSR250R and RGV250; Antigravity small-case on all three; NOS commuter nitrous on the NSR250R |
+| R1200GS, R 1250 GS, R 1250 RT, R 1300 GS (boxers) | Wilbers rear shocks (R 1250 GS, R 1250 RT, R 1300 GS listed; R1200GS unverified, only the Adventure LC named); Moto-Master Flame discs (R 1250 GS, R 1300 GS listed; R1200GS and R 1250 RT unverified); their own Akrapovič and Remus slip-ons | none |
+
+Kept fits (22) are named in the rule's new `also_models` key
+(`parts/compatibility.py`): a bike named there fits whatever the rest of the
+rule says, so these fits no longer depend on the stored layout. Four rows
+named for one bike (Akrapovič S-B12SO23-HAAT and Remus R 1250 GS slip-ons,
+Remus R 1200 GS slip-on, Jollymoto RG500 chambers) stop naming a layout:
+their maker, size, category and model already pin the bike. Zeeltronic's
+RS 125 ignition controller is narrowed to the RS 125, so the RS250 does not
+gain it as a V-twin. The other four BMW boxers (R nineT, R 1300 R, R 18,
+R 12 nineT) move nothing.
+
+No fit changes while the layouts stand as stored (37,783 fits before and
+after on the shipped catalog). With the documents' layouts applied, exactly
+the 24 dropped fits go and nothing is gained; the guard test checks both, so
+the engine-layout audit can apply the held layouts.
+
+**Values.** No value changes. The dropped fits include power parts (the ZEX
+and NOS nitrous kits, the DNA intake kit) and lithium batteries; they go only
+when the layouts are corrected.
+
+Code:
+- `motoquant/parts/compatibility.py`: `FitmentMatch.also_models`;
+- `seed_catalogs/layout_proxies.py` (`CORRECTED_LAYOUTS`, `KEPT`, `DROPPED`,
+  `RULE_FIXES`); the seed hook after the maker lines and
+  `scripts/patch_2026_12_16_layout_proxies.py`, last in `RESEED_CHAIN`;
+- `tests/test_layout_proxies.py`.
+
+DB: 18 parts rows change (rules and the `layout_proxy` mark); nothing else.
+No stock time moves; the baselines are bit-identical and accuracy matches
+its baseline. The evidence is in `scripts/mod_evidence_2026_12.json` under
+"layout_proxies".
+
+Lead: the chassis rows here (K-Tech, Bitubo, Andreani, YSS, Hyperpro,
+Vesrah, EBC, HEL, Race Tech, Shorai, Antigravity, Woodcraft, Rizoma,
+Moto-Master, Wilbers) are generic rows whose whole fit is still a stand-in
+window; only the 13 bikes above were read. They carry no power and change no
+time, so they rank below the power rows.
