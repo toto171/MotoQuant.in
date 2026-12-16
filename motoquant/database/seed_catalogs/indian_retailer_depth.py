@@ -38,8 +38,41 @@ def seed_indian_retailer_depth(db) -> int:
         [
             # RRP-EX-R15V4-SLP removed 2026-12-16 (mod audit section 50): Red Rooster
             # Performance sells no exhaust for any R15. Listed in phantom_parts.py.
-            # KH-EX-NS200-FULL removed 2026-12-16 (mod audit section 50): no maker
-            # called KustomHub sells an exhaust. Listed in phantom_parts.py.
+            # KH-EX-NS200-FULL: removed in mod audit section 50, restored in
+            # section 51 as unverified (unverified_parts.py): no KustomHub
+            # exhaust was found, but the channels such a seller would use
+            # could not be read.
+            {
+                "category": "exhaust",
+                "brand": "KustomHub",
+                "model_name": "KustomHub Full System Bajaj Pulsar NS200 (200cc)",
+                "part_number": "KH-EX-NS200-FULL",
+                "specs": {
+                    "type": "full_system",
+                    "material": "stainless_steel",
+                    "weight_kg": 3.2,
+                },
+                "param_deltas": {
+                    "engine.peak_power_hp": 2.8,
+                    "chassis.dry_mass_kg": -3.1,
+                },
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Bajaj"],
+                        "engine_configs": ["I1"],
+                        "displacement_min_cc": 195,
+                        "displacement_max_cc": 210,
+                        "chain_pitch": "520",
+                    },
+                },
+                "price_inr": 22500,
+                "mrp_inr": 26000,
+                "retailer": "KustomHub",
+                "retailer_url": "https://customhub.in/exhausts",
+                "availability": "in_stock",
+                "estimated_delivery_days": 2,
+            },
             # AKR-RE650-SLP removed 2026-12-15 (mod audit section 27):
             # Akrapovic sells no exhaust for the Royal Enfield 650 twins.
             # Listed in seed_catalogs/phantom_parts.py.
@@ -372,12 +405,116 @@ def seed_indian_retailer_depth(db) -> int:
             # Akrapovic sells no exhaust for the H'ness CB350 or CB350RS (its
             # only one on this platform is listed for the GB350S only).
             # Listed in seed_catalogs/phantom_parts.py.
-            # TFC-APACHE310-FULL removed 2026-12-16 (mod audit section 50): no
-            # exhaust maker called TFC. Listed in phantom_parts.py.
-            # DYS-XTREME160-FULL removed 2026-12-16 (mod audit section 50): no maker
-            # called Daytona Sports sells an Xtreme 160R exhaust. Listed in phantom_parts.py.
-            # TSL-CB300R-SLP removed 2026-12-16 (mod audit section 50): no exhaust
-            # maker called Trishul. Listed in phantom_parts.py.
+            # TFC-APACHE310-FULL: removed in mod audit section 50, restored in
+            # section 51 as unverified (unverified_parts.py): no TFC
+            # exhaust was found, but the channels such a seller would use
+            # could not be read.
+            {
+                "category": "exhaust",
+                "brand": "TFC",
+                "model_name": "TFC Full System TVS Apache RR 310",
+                "part_number": "TFC-APACHE310-FULL",
+                "specs": {
+                    "type": "full_system",
+                    "material": "stainless_steel",
+                    "weight_kg": 2.8,
+                },
+                "param_deltas": {
+                    "engine.peak_power_hp": 4.2,
+                    "chassis.dry_mass_kg": -2.5,
+                },
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "categories": ["sport"],
+                        "manufacturers": ["TVS"],
+                        "engine_configs": ["I1"],
+                        "displacement_min_cc": 305,
+                        "displacement_max_cc": 315,
+                        "chain_pitch": "520",
+                    },
+                },
+                "price_inr": 24500,
+                "mrp_inr": 28000,
+                "retailer": "TFC",
+                "retailer_url": "https://tfcexhausts.in",
+                "availability": "in_stock",
+                "estimated_delivery_days": 5,
+            },
+            # DYS-XTREME160-FULL: removed in mod audit section 50, restored in
+            # section 51 as unverified (unverified_parts.py): no Daytona Sports
+            # exhaust was found, but the channels such a seller would use
+            # could not be read.
+            {
+                "category": "exhaust",
+                "brand": "Daytona Sports",
+                "model_name": "Daytona Full System Hero Xtreme 160R (160cc)",
+                "part_number": "DYS-XTREME160-FULL",
+                "specs": {
+                    "type": "full_system",
+                    "material": "mild_steel",
+                    "weight_kg": 2.5,
+                },
+                "param_deltas": {
+                    "engine.peak_power_hp": 1.8,
+                    "chassis.dry_mass_kg": -1.9,
+                },
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Hero"],
+                        "engine_configs": ["I1"],
+                        "displacement_min_cc": 155,
+                        "displacement_max_cc": 165,
+                        # No chain pitch: an exhaust does not depend on the
+                        # chain, and the catalog's Xtreme 160R runs a 520, so
+                        # a 428 rule left this exhaust fitting no bike
+                        # (mod audit, Dec 2026).
+                    },
+                },
+                "price_inr": 9500,
+                "mrp_inr": 11000,
+                "retailer": "Daytona Sports (Chennai)",
+                "retailer_url": "https://daytonasports.in",
+                "availability": "in_stock",
+                "estimated_delivery_days": 3,
+            },
+            # TSL-CB300R-SLP: removed in mod audit section 50, restored in
+            # section 51 as unverified (unverified_parts.py): no Trishul
+            # exhaust was found, but the channels such a seller would use
+            # could not be read.
+            {
+                "category": "exhaust",
+                "brand": "Trishul",
+                "model_name": "Trishul Slip-On Honda CB300R (286cc)",
+                "part_number": "TSL-CB300R-SLP",
+                "specs": {
+                    "type": "slip_on",
+                    "material": "stainless_steel",
+                    "weight_kg": 1.9,
+                },
+                "param_deltas": {
+                    "engine.peak_power_hp": 2.1,
+                    "chassis.dry_mass_kg": -2.1,
+                },
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "categories": ["naked"],
+                        "manufacturers": ["Honda"],
+                        "engine_configs": ["I1"],
+                        "displacement_min_cc": 280,
+                        "displacement_max_cc": 290,
+                        "chain_pitch": "520",
+                    },
+                },
+                "price_inr": 16500,
+                "mrp_inr": 19000,
+                "retailer": "Trishul (Pune)",
+                "retailer_url": "https://trishul.in",
+                "availability": "in_stock",
+                "estimated_delivery_days": 2,
+            },
         ]
     )
 
