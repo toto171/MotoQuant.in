@@ -112,8 +112,10 @@ def test_cb650f_split_on_honda_figures():
     early, late = _spec("CB650F", 2014), _spec("CB650F", 2017)
     assert (early.year_to, late.year_to) == (2016, 2018)
     # 64 kW and 63 Nm (2014 and 16YM press packs); 66 kW and 64 Nm (2017).
-    assert (early.peak_power_hp, early.peak_torque_nm) == (85.83, 63.0)
-    assert (late.peak_power_hp, late.peak_torque_nm) == (88.51, 64.0)
+    # Since the rated_power field (December 2026) the hp is kW x 1.341 to
+    # one decimal (85.83 and 88.51 before).
+    assert (early.peak_power_hp, early.peak_torque_nm) == (85.8, 63.0)
+    assert (late.peak_power_hp, late.peak_torque_nm) == (88.5, 64.0)
     # Both carry the 2018 owner's manual gearing.
     assert sourced_gearing_for("Honda", "CB650F", 2014) == sourced_gearing_for(
         "Honda", "CB650F", 2017

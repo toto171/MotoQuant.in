@@ -200,3 +200,77 @@ the European figures). Two rows store a power peak away from the rpm their
 reads print: the Z1000SX 2011 at 10,000 rpm (reads 9,600) and the ZX-6R
 2024 at 13,500 rpm (reads 13,000). A later step can carry the rated rpm
 in the field so the gate holds it too.
+
+## 6. Class pass: 600-1000 cc sport bikes, part 2a (Honda, Triumph)
+
+Read the same way as part 1: the maker's document where one could be
+reached (Honda Motor Europe press kits, Triumph's own specification pages)
+and an independent second read (Motorrad & Reisen, motorcyclespecs), a
+second read within 1 % accepted and noted. 27 rows now carry the field. 25
+ratings move:
+
+| Row | Stored hp | Maker kW x 1.341 | What was stored |
+|---|---|---|---|
+| CBR900RR 1998 | 130 | 126.2 (94.1 kW) | PS (one read's 130 PS, which its own 94.9 kW does not match) |
+| CB1000 Hornet SP 2025 | 152 | 155.6 (116 kW) | the base Hornet's 152 PS |
+| Daytona 675 2013 | 123 | 126.1 (94 kW) | below the 128 PS rating |
+| CBR1000RR Fireblade SP 2017 | 192 | 189.1 (141 kW) | PS |
+| CBR1000RR Fireblade 2004 | 172 | 169.5 (126.4 kW) | PS |
+| CBR1000RR 2008 | 178 | 175.7 (131 kW) | PS |
+| CBR929RR Fireblade 2000 | 152 | 149.9 (111.8 kW) | PS |
+| CB1000 Hornet 2025 | 152 | 150.2 (112 kW) | PS |
+| Speed Triple 1050 2005 | 129 | 127.3 (94.9 kW) | PS |
+| Street Triple 765 RS 2020 | 123 | 121.4 (90.5 kW) | PS |
+| CB1000R 2021 | 145 | 143.5 (107 kW) | PS |
+| VFR800F Interceptor 2014 | 106 | 104.5 (77.9 kW) | PS |
+| CBR650R 2019 and E-Clutch 2024 | 95, 95.2 | 93.9 (70 kW) | PS |
+
+The other 11 moves are under 1 hp (Trident 800 113 to 114.0, Sprint ST
+955i 118 to 117.3, Trident 660 80 to 80.5, Street Triple 765 R 118 to 118.4,
+CBR600RR 2024 119 to 119.3, Daytona 660 93.7 to 93.9, Speed Triple 1050
+2011 133 to 132.8, CB650R 94 to 93.9, RC213V-S 156.8 to 156.9, CB650F 2014
+and 2017 to one decimal). The CBR 600RR 2007 and 2013 already stood at
+their ratings.
+
+Five rows stay unsourced with a reason: CBR900RR Fireblade 1992 (89.7 kW
+against 92 kW, no Honda document read), CBR954RR 2002 (113 kW against
+110 kW; Honda's Japanese page is the domestic bike), RC30 1988 and Daytona
+955i 2002 (the same figure read as PS by one source and hp by the other,
+no maker document read), and Street Triple 675 2007 (the second reads
+match the French 106 ch version; the full version is 108 ch).
+
+The CB650R 2021 now sits next to the CBR650R E-Clutch on one engine with
+the torque peak 1,000 rpm apart; both are read (Honda's 2024 press kit
+prints 63 Nm at 9,500 rpm for the 2024 engine, the 2021 CB650R's reads
+8,500 rpm), so the engine-rating baseline records the pair with that
+reason.
+
+Effect: baselines bit-identical; part fits unchanged (37,789 with mod
+section 54). The reseed changes 25 bike_models rows, 26 config and curve
+rows and adds config version 1384 for the CB650F 2017, a market-split row
+whose spec changed (the split patch makes a new version when it does). The
+CBR1000RR 2008's library curve, a "wheel" curve that peaks at about 177 hp,
+now fails the curve gate against the 175.7 hp rating (a wheel curve may not
+peak above the crank rating) and the bike takes the synthetic curve; its
+Sport Rider test runs on the test bike's own dyno power, so it moves
+0.003 s. No bike's error moves by more than 0.03 s (CBR650R E-Clutch +0.029,
+CBR650R +0.026, VFR800F +0.023). The class goes from 0.1734 s to 0.1739 s
+(bias -0.0027 to -0.0013 s) and the headline from 0.2210 s to 0.2213 s over
+290 runs, inside the tracker's tolerance. The benchmark review's shares
+move with its fit (the Africa Twin Adventure Sports timeslip 0.52 to 0.57,
+the RGV250 and Tiger 900 GT Pro estimates 0.47 and 0.48 to 0.52 each); under
+the old hard cut the last two would have flipped from held to scored here.
+Report `reports/acc_final_2026_12_16_honda_triumph_ratings.json`.
+
+Residual after part 2a:
+
+| Class | Rows | Sourced kW | Maker prints hp only | Unsourced |
+|---|---|---|---|---|
+| litre_sport_600_1000 | 100 | 76 | 0 | 24 |
+| sport_twin_600_1300 | 71 | 0 | 0 | 71 |
+| mid_twin_500_700 | 15 | 0 | 0 | 15 |
+| touring | 9 | 4 | 0 | 5 |
+| all | 538 | 91 | 0 | 447 |
+
+The 24 left in the class are MV Agusta, Aprilia, BMW, Benelli, CFMoto and
+QJ rows (part 2b) and the rows above whose sources disagree.

@@ -35,8 +35,9 @@ def test_daytona_carries_triumphs_published_engine_figures():
     s = _one("Daytona 660")
     assert (s.bore_mm, s.stroke_mm) == (74.04, 51.1)
     assert s.compression_ratio == 12.05
-    # 95 PS at 11,250 rpm, 69 Nm at 8,250 rpm
-    assert s.peak_power_hp == pytest.approx(93.7, abs=0.05)
+    # 70 kW (95 PS) at 11,250 rpm, 69 Nm at 8,250 rpm; 70 kW x 1.341 since
+    # the rated_power field (December 2026), 93.7 (95 PS as hp) before
+    assert s.peak_power_hp == pytest.approx(93.9, abs=0.05)
     assert (s.peak_power_rpm, s.peak_torque_rpm) == (11250, 8250)
     assert s.wheelbase_mm == 1425.6
 

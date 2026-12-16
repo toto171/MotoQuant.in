@@ -24,6 +24,18 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   `reports/ns200_2013_test_2026_12_16.md`, guard
   `tests/test_ns200_2013_test.py`.
 
+### Fixed — 600-1000 cc sport bikes on their maker's kW, part 2a (Honda, Triumph) (2026-12-16)
+- 27 Honda and Triumph rows in the 600-1000 cc sport class carry the maker's
+  static kW in the `rated_power` field, read in two documents each. 25
+  ratings move, most because a PS figure was stored as hp (CBR900RR 1998
+  130 to 126.2 hp, Fireblade SP 2017 192 to 189.1 hp, CBR1000RR 2008 178 to
+  175.7 hp); the CB1000 Hornet SP (152 to 155.6 hp) and Daytona 675 2013
+  (123 to 126.1 hp) move up to their ratings. Five rows stay unsourced with
+  a reason. The CBR1000RR 2008's library "wheel" curve now fails the curve
+  gate and the bike takes the synthetic curve. The class goes from 0.1734
+  to 0.1739 s and the headline from 0.2210 to 0.2213 s over 290 runs
+  (reports/rated_power_2026_12.md section 6).
+
 ### Changed — Benchmark review weighs rows near its cut instead of flipping them (2026-12-16)
 - An estimate, owner run or unverified citation whose review score sits
   within the reference fit's own uncertainty of the 3.5 cut now scores at
