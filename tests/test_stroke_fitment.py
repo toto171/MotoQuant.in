@@ -149,9 +149,9 @@ class TestNoFourStrokePartOnATwoStroke:
 
 
 class TestSmallExhaustClass:
-    def test_austin_250_slip_on_joins_the_small_class(self, conn, bikes):
-        (row,) = [r for r in _rows(conn) if r["part_number"] == "AU-250-RACE"]
-        assert "AU-250-RACE" in SMALL_EXHAUSTS
+    def test_shorty_slip_on_joins_the_small_class(self, conn, bikes):
+        (row,) = [r for r in _rows(conn) if r["part_number"] == "RB-SHORTY-IN"]
+        assert "RB-SHORTY-IN" in SMALL_EXHAUSTS
         hps = [b["peak_power_hp"] for b in bikes if is_compatible(row, b)[0]]
         assert max(hps) <= 50.4
         mult = json.loads(row["param_multipliers"])
@@ -180,7 +180,7 @@ class TestPatchAndSeed:
                 )
             c.execute(
                 "UPDATE parts SET param_deltas=?, param_multipliers=NULL "
-                "WHERE part_number='AU-250-RACE'",
+                "WHERE part_number='RB-SHORTY-IN'",
                 (json.dumps({_HP: 2.0, "engine.peak_torque_nm": 1.2}),),
             )
             c.commit()

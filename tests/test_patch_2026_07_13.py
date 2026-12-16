@@ -77,6 +77,7 @@ def _qualifies_for_inr_reprice(p: dict) -> bool:
         p.get("price_inr") is not None
         and patch_mod._is_http(p.get("source_url"))
         and p.get("found") is not False
+        and p["id"] not in patch_mod.REMOVED_FROM_CATALOG_IDS
     )
 
 
@@ -295,14 +296,17 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
         """changed + noop is the number of qualifying rows and does not depend
         on how many were reverted — the counts SCRAPE_REPORT.md documents."""
         expected_totals = {
-            "inr_reprice": 72,
+            # 72 in SCRAPE_REPORT.md; the 'Yosh' R-77 600 replica row (id 190)
+            # was removed in mod audit section 41 (REMOVED_FROM_CATALOG_IDS).
+            "inr_reprice": 71,
             # 210 in SCRAPE_REPORT.md; five of those rows were template-stamped
             # parts removed from the catalog on 2026-11-10, and one was a
-            # phantom part removed on 2026-12-15, and one more in section 36.
-            # All seven are in REMOVED_FROM_CATALOG_IDS. Five more were renamed
-            # on 2026-12-15 to the product their maker sells, and FMF's
-            # Powercore row in section 39 (RENAMED_IN_CATALOG_IDS).
-            "usd_reprice": 197,
+            # phantom part removed on 2026-12-15, one more in section 36 and
+            # FMF's 300cc full system in section 41. All eight are in
+            # REMOVED_FROM_CATALOG_IDS. Five more were renamed on 2026-12-15 to
+            # the product their maker sells, and FMF's Powercore row in
+            # section 39 (RENAMED_IN_CATALOG_IDS).
+            "usd_reprice": 196,
             "discontinued": 6,
             "fictional_brand_renames": 25,
             "tire_family_status": 48,

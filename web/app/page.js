@@ -10,7 +10,7 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "540 bikes" / "510 parts" / "254 tires" /
+ * (`num: N, label: 'BIKES'`), the "540 bikes" / "508 parts" / "254 tires" /
  * "20 venues" / "311 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
@@ -90,7 +90,7 @@ const TOP10 = [
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
   { num: 540, label: 'BIKES' },
-  { num: 510, label: 'PARTS' },
+  { num: 508, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
 ];

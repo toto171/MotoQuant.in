@@ -28,6 +28,20 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   X-ADV on its real gearbox is the one worse row)
   (reports/adventure_audit_2026_12.md).
 
+### Removed — five generic exhaust rows with no maker's product; real slip-ons for three small twins (2026-12-16)
+- Removed: Asheville's "Race Slip-On 1000cc" and MivaCorp's "Full System
+  600cc" (no such makers), the "Yosh" R-77 600 slip-on (an unbranded ₹2,800
+  replica can), Austin's "Racing 250cc Slip-On" (Austin lists one of its 42
+  bikes) and FMF's "Powercore 300cc Full" (FMF sells no full system for any
+  of its 30 road singles). They gave up to 0.39 s on the quarter mile.
+- The Ninja 300, Versys-X 300 and GT250R had only Austin's row. Each now has
+  the slip-on listed for it by name: LeoVince LV-10 15205BU, Yoshimura R-77
+  14360BJ520 (with its printed 4 lb saving) and Two Brothers M-2
+  005-2160405V-S, each with the small-bike exhaust class gain.
+- The July scrape patch's INR reprice skips removed rows, as its USD
+  reprice does. Parts 510 → 508.
+- Mod audit section 41 (`reports/mod_audit_2026_12.md`). The stock
+  reference times do not move.
 ### Added — each class's noise floor with a source-period term (2026-12-15)
 - `make accuracy` gives each class a second floor and gap
   (`floor_term_s`, `gap_term_s`) that also allows for the source and era a

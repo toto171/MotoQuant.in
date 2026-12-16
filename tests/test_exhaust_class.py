@@ -270,14 +270,17 @@ class TestShippedRows:
             # section 29 removed FMF's Benelli 502C slip-on
             # 20 since the KTM 390 SC1-R row was removed (section 31); 22 since
             # the FMF and SuperTrapp universal slip-ons' small-band rows joined
-            # (section 39)
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 22),
+            # (section 39); 23 since section 41 removed Austin's 250 cc and
+            # FMF's 300 cc rows and added the Ninja 300, Versys-X 300 and
+            # GT250R slip-ons
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 23),
             # 28 since section 29 removed the Toce Rocket 3 and Cobra Scout
             # slip-ons; 33 since five rows catalogued as full systems are
             # their makers' slip-ons (section 30)
             # 34 since the R1 row became SC-Project's Oval slip-on pair
-            # (section 31); 35 with SuperTrapp's large-band row (section 39)
-            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 35),
+            # (section 31); 35 with SuperTrapp's large-band row (section 39);
+            # 33 since section 41 removed the Asheville and 'Yosh' rows
+            (LARGE_SLIP_ONS, LARGE_SLIP_ON_GAIN, "from 80 hp", 33),
         ],
     )
     def test_every_class_row_carries_its_gain(
@@ -303,8 +306,9 @@ class TestShippedRows:
         # change (section 32)
         # 36 with FMF's small-band universal slip-on (section 39); 37 since
         # the Africa Twin's Rally Raid slip-on carries its printed weight
-        # change (section 40)
-        assert len(with_mass) == 37
+        # change (section 40); 38 with Yoshimura's Versys-X 300 slip-on and
+        # its printed saving (section 41)
+        assert len(with_mass) == 38
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 
@@ -343,8 +347,9 @@ class TestShippedRows:
         # systems and V&H's FTR 1200 2-into-1; 11 and 7 since section 30
         # found six of them to be slip-ons (Norden 901, Rebel 1100; KTM 1290
         # Super Adventure, R 1200 GS, V85 TT, Chief); 6 fixed since section 39
-        # removed Arrow's "Indian 400cc" system
-        assert len(fixed) >= 6 and len(by_layout) == 11
+        # removed Arrow's "Indian 400cc" system; 10 by layout since section
+        # 41 removed the "MivaCorp" 600 system
+        assert len(fixed) >= 6 and len(by_layout) == 10
         assert len(fixed) + len(by_layout) == len(fulls)
 
 

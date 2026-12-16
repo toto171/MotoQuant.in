@@ -7202,17 +7202,11 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "order",
             30,
         ),
-        (
-            "Austin",
-            "Racing 250cc Slip-On",
-            "AU-250-RACE",
-            2.0,
-            1.2,
-            16000,
-            "in_stock",
-            0,
-        ),
-        ("FMF", "Powercore 300cc Full", "FMF-300-FULL", 2.5, 1.5, 22000, "in_stock", 0),
+        # AU-250-RACE (Austin "Racing 250cc Slip-On", every 240-320 cc
+        # four-stroke) and FMF-300-FULL (FMF "Powercore 300cc Full", every
+        # 280-370 cc single) removed 2026-12-15 (mod audit section 41):
+        # Austin lists one of the 42 bikes and FMF none of the 30
+        # (seed_catalogs/phantom_parts.py).
         ("Arrow", "RE 650 Full System", "AR-RE650-FS", 3.0, 2.0, 62000, "order", 20),
         # renamed 2026-07-06: the rule always targeted HD/Indian V-twins;
         # "RE Twin" in the old name wrongly suggested Royal Enfield.
@@ -7248,17 +7242,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "in_stock",
             0,
         ),
-        ("MivaCorp", "Full System 600cc", "MIV-600-FS", 5.5, 3.2, 85000, "order", 21),
-        (
-            "Asheville",
-            "Race Slip-On 1000cc",
-            "ASH-RACE-1K",
-            4.2,
-            2.6,
-            58000,
-            "order",
-            15,
-        ),
+        # MIV-600-FS ("MivaCorp" full system 600cc) and ASH-RACE-1K
+        # ("Asheville" race slip-on 1000cc) removed 2026-12-15 (mod audit
+        # section 41): neither maker exists (seed_catalogs/phantom_parts.py).
         (
             "Termignoni",
             "Titanium Full System",
@@ -7281,7 +7267,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "in_stock",
             0,
         ),
-        ("Yosh", "R-77 600cc Slip-On", "YOSH-R77-600", 3.0, 1.8, 45000, "in_stock", 0),
+        # YOSH-R77-600 ("Yosh" R-77 600cc slip-on, Rs 2,800 from an
+        # IndiaMART wholesaler) removed 2026-12-15 (mod audit section 41): an
+        # unbranded replica can with no fitment (seed_catalogs/phantom_parts.py).
         (
             "Akrapovic",
             "CBR1000RR Racing Full",
@@ -9124,6 +9112,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.named_fitment import apply_named_fitment
     from .seed_catalogs.premium_universal import seed_premium_universal
     from .seed_catalogs.printed_weights import apply_printed_weights
+    from .seed_catalogs.small_twin_exhausts import apply_small_twin_exhausts
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
     from .seed_catalogs.universal_exhausts import apply_universal_exhausts
@@ -9187,6 +9176,12 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
         db._conn, min_id=db.parts.protect_ids_upto or 0
     )
     n_parts += len(universal["added"])
+    # The Ninja 300, Versys-X 300 and GT250R get the slip-on their maker or a
+    # dealer lists for them by name, in place of Austin's phantom 250 cc
+    # slip-on (seed_catalogs/small_twin_exhausts.py;
+    # scripts/patch_2026_12_15_small_twin_exhausts.py for existing rows).
+    twins = apply_small_twin_exhausts(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    n_parts += len(twins["added"])
     # Exhausts for bikes up to 50 hp, and slip-ons for bikes from 80 hp, carry
     # the median of published back-to-back exhaust dyno tests on bikes of that
     # size (seed_catalogs/exhaust_class.py;

@@ -145,7 +145,8 @@ RESEED_CHAIN := patch_2026_12_15_market_splits reseed_configs_from_specs \
   patch_2026_12_15_mt15_indonesia \
   patch_2026_12_15_two_stroke_renames \
   patch_2026_12_15_universal_exhausts \
-  patch_2026_12_15_sc_project_fitment
+  patch_2026_12_15_sc_project_fitment \
+  patch_2026_12_15_small_twin_exhausts
 
 .PHONY: reseed
 reseed: ## Rebuild the catalog's bike configs from the specs, then run every data patch in order

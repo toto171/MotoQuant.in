@@ -71,7 +71,11 @@ NESTED_CONSTRAINT_KEYS = {
 # 509 -> 510 the same day: the Arrow 250 chamber row split into Tyga's three
 # sets, the Tyga NS400R row removed (section 37).
 # 510 -> 509 the same day: the KOSO cone filter row (section 38).
-MIN_CATALOG_PARTS = 509
+# 509 -> 510 the same day: section 39 split two universal slip-ons by power
+# band and removed two rows.
+# 510 -> 508 on 2026-12-16: five generic exhaust rows removed, three real
+# slip-ons added for the small twins they left without one (section 41).
+MIN_CATALOG_PARTS = 508
 
 
 @pytest.fixture(scope="module")
