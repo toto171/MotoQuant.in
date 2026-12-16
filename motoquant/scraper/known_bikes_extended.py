@@ -1204,6 +1204,13 @@ HONDA_CB750_HORNET_2023 = spec_from_dict(
         "stroke_mm": 63.5,
         "compression_ratio": 11.0,
         "cylinders": 2,
+        "rated_power": {
+            "kw": 67.5,
+            "reads": [
+                "Total Motorcycle 2023 CB750 Hornet, European table: 'Max. Power Output: 67.5kW @ 9,500rpm'",
+                "Motorrad & Reisen CB750 Hornet 2023: '92 PS ( 68 kW ) bei 9.500 U/min' (within 0.7 %; its 2027 block prints 67,5 kW)",
+            ],
+        },
         "peak_power_hp": 90.5,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 75.0,
@@ -1809,7 +1816,15 @@ DUCATI_STREETFIGHTER_V2_2022 = spec_from_dict(
         "stroke_mm": 60.8,
         "compression_ratio": 12.5,
         "cylinders": 2,
-        "peak_power_hp": 153.0,
+        "rated_power": {
+            "kw": 112.3,
+            "reads": [
+                "mcnews.com.au 2022 Streetfighter V2 review, spec table: 'Power 112,3 kW (153 hp) @ 10.750 giri/min'",
+                "motorcyclespecs Streetfighter V2 2022: '112.3 kW / 153 hp @ 10750 rpm'",
+                "Motorrad & Reisen Streetfighter V2 2022: '153 PS ( 113 kW ) bei 10.750 U/min' (within 0.7 %)",
+            ],
+        },
+        "peak_power_hp": 150.6,
         "peak_power_rpm": 10750,
         "peak_torque_nm": 101.4,
         "peak_torque_rpm": 9000,
@@ -5092,7 +5107,15 @@ KTM_890_DUKE_2020 = spec_from_dict(
         # hp @ 8,000 needs 102 Nm). KTM rating 115 hp @ 9,000 rpm / 92 Nm @
         # 8,000 rpm (1000ps.com 2021 890 Duke; motodealers.co.uk 2021 890
         # Duke spec "92.0 Nm @ 8000 RPM"; Bennetts BikeSocial Jan-2021).
-        "peak_power_hp": 115.0,
+        # KTM's 115 hp is PS: 85 kW is 114.0 hp.
+        "rated_power": {
+            "kw": 85.0,
+            "reads": [
+                "Motorrad & Reisen 890 Duke 2020-2022: '115 PS ( 85 kW ) bei 9.000 U/min'",
+                "motorcyclespecs 890 Duke 2021: '85 kW / 114 hp @ 10500 rpm' (its 10,500 rpm disagrees with the 9,000 rpm in the other sources)",
+            ],
+        },
+        "peak_power_hp": 114.0,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 92.0,
         "peak_torque_rpm": 8000,
@@ -5635,7 +5658,15 @@ KAWASAKI_Z650RS_2022 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 10.8,
         "cylinders": 2,
-        "peak_power_hp": 68.0,  # 68 hp @ 8,000 rpm — Kawasaki EU press release 2021
+        # The 68 hp this row carried (Kawasaki EU press release 2021) is the PS figure.
+        "rated_power": {
+            "kw": 50.2,
+            "reads": [
+                "motorcyclespecs Z650RS 2022: '50.2 kW / 67.3 hp @ 8000 rpm'",
+                "Motorrad & Reisen Z650RS 2022: '68 PS ( 50 kW ) bei 8.000 U/min' (within 0.4 %)",
+            ],
+        },
+        "peak_power_hp": 67.3,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 65.7,  # 65.7 Nm @ 6,700 rpm — Kawasaki EU press release 2021
         "peak_torque_rpm": 6700,

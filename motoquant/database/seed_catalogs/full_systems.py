@@ -78,10 +78,11 @@ _AI = "https://www.accessoryinternational.com/product/"
 # Catalog peak power (hp) of the smallest bike tested in each class: Honda
 # CB650R (2021-2025), and Kawasaki Ninja 650 (2020-2024) and Versys 650
 # (2015-2024). The CB650R is Honda's 70 kW x 1.341 since the rated_power
-# field (December 2026; 94.0 before), which leaves the class lists as they
-# were.
+# field (December 2026; 94.0 before), and the Ninja 650 Kawasaki's 50.2 kW x
+# 1.341 (67.3; 68.0, the PS figure, before), which leaves the class lists as
+# they were.
 FULL_I4_MIN_HP: float = 93.9
-TWIN_TRIPLE_FULL_MIN_HP: float = 68.0
+TWIN_TRIPLE_FULL_MIN_HP: float = 67.3
 
 # Litre superbikes: sport-category four-cylinder bikes from 990 to 1,110 cc.
 # The tested bikes run from 998 cc (ZX-10R) to 1,099 cc (RSV4 1100); the

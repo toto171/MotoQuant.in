@@ -1408,7 +1408,14 @@ YAMAHA_MT07_2018 = spec_from_dict(
         "stroke_mm": 68.6,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 74.0,
+        "rated_power": {
+            "kw": 55.0,
+            "reads": [
+                "Yamaha 2018 MT-07 factsheet (fi-FI): 'Maksimiteho 55.0kW (74.8PS) @ 9,000 rpm'",
+                "Motorrad & Reisen MT-07 2018: '75 PS ( 55 kW ) bei 9.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 73.8,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 68.0,
         "peak_torque_rpm": 6500,
@@ -1905,7 +1912,17 @@ KTM_890_DUKE_R = spec_from_dict(
         "stroke_mm": 70.0,
         "compression_ratio": 13.5,
         "cylinders": 2,
-        "peak_power_hp": 121.0,
+        # motorcyclespecs prints 99 Nm at 7,750 rpm; the stored 7,250 is left for
+        # the rated-rpm pass.
+        "rated_power": {
+            "kw": 89.0,
+            "reads": [
+                "Bennetts 890 Duke R: '89 kW (119 bhp) @ 9,250 rpm'",
+                "Motorrad & Reisen 890 Duke R 2020: '121 PS ( 89 kW ) bei 9.250 U/min'",
+                "motorcyclespecs 890 Duke R 2020: '89 kW / 119 hp @ 9250 rpm'",
+            ],
+        },
+        "peak_power_hp": 119.3,
         "peak_power_rpm": 9250,
         "peak_torque_nm": 99.0,
         "peak_torque_rpm": 7250,
@@ -2333,7 +2350,14 @@ KAWASAKI_NINJA_650 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 10.8,
         "cylinders": 2,
-        "peak_power_hp": 68.0,
+        "rated_power": {
+            "kw": 50.2,
+            "reads": [
+                "motorcyclespecs Ninja 650 KRT 2022 (same engine): '50.2 kW / 67.3 hp @ 8,500 rpm'",
+                "Motorrad & Reisen Ninja 650 2020: '68 PS ( 50 kW ) bei 8.000 U/min' (within 0.4 %)",
+            ],
+        },
+        "peak_power_hp": 67.3,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 65.7,
         "peak_torque_rpm": 6700,
@@ -2519,7 +2543,17 @@ SUZUKI_TL1000R = spec_from_dict(
         "stroke_mm": 66.0,
         "compression_ratio": 11.3,
         "cylinders": 2,
-        "peak_power_hp": 135.0,
+        # Suzuki's digital archive prints 68.4 kW (93 PS) at 8,500 rpm, the
+        # Japanese-market bike. Both reads print 106 Nm at 7,500 rpm; the stored
+        # 110 Nm at 7,000 rpm is left for the rated-rpm pass.
+        "rated_power": {
+            "kw": 99.3,
+            "reads": [
+                "Motorrad & Reisen TL 1000 R 1998: '135 PS ( 99,3 kW ) bei 9.500 U/min'",
+                "motorcyclespecs TL1000R 1998-99: '98.4 kW / 135 hp @ 9500 rpm' (within 0.9 %)",
+            ],
+        },
+        "peak_power_hp": 133.2,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 110.0,
         "peak_torque_rpm": 7000,
@@ -3150,6 +3184,13 @@ DUCATI_848 = spec_from_dict(
         # prints 134 PS at 10,000 and 96 Nm at 8,250 for 2010.
         # The entry carried the 848 EVO's 140 hp at 10,500 and 98 Nm at
         # 9,750. 98.5 kW is 132.1 hp. reports/engine_ratings_2026_12.md.
+        "rated_power": {
+            "kw": 98.5,
+            "reads": [
+                "Ducati 2008 Superbike range copy: '134hp (98.5kW) at 10,000 rpm'",
+                "Motorrad & Reisen 848 2010: 134 PS at 10,000 rpm and 96 Nm at 8,250 rpm (134 PS = 98.6 kW)",
+            ],
+        },
         "peak_power_hp": 132.1,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 96.0,
@@ -3193,6 +3234,13 @@ DUCATI_959_PANIGALE = spec_from_dict(
         # @ 10.500 giri/min", "107,4 Nm (10,9 kgm) @ 9.000 giri/min". The entry
         # carried 157 hp (the CV figure) and 102 Nm @ 8,000, which put 106.5 Nm
         # at the power peak, above its own peak torque (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 115.5,
+            "reads": [
+                "Ducati MY2016 Superbike catalogue (Nov 2015): '115,5 kW (157 CV) @ 10.500 giri/min'",
+                "Motorrad & Reisen 959 Panigale 2016: '158 PS ( 116 kW ) bei 10.500 U/min' (within 0.5 %)",
+            ],
+        },
         "peak_power_hp": 154.9,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 107.4,
@@ -3271,7 +3319,14 @@ DUCATI_1299_PANIGALE = spec_from_dict(
         "stroke_mm": 60.8,
         "compression_ratio": 13.0,
         "cylinders": 2,
-        "peak_power_hp": 205.0,
+        "rated_power": {
+            "kw": 150.8,
+            "reads": [
+                "motorcyclespecs 1299 Panigale 2015: '150.8 kW / 205 hp @ 10500 rpm'",
+                "Motorrad & Reisen 1299 Panigale 2015: '205 PS ( 149,6 kW ) bei 10.500 U/min' (within 0.8 %)",
+            ],
+        },
+        "peak_power_hp": 202.2,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 144.0,
         "peak_torque_rpm": 8750,
@@ -5002,6 +5057,14 @@ YAMAHA_R7_2022 = spec_from_dict(
         "stroke_mm": 68.6,
         "compression_ratio": 11.5,
         "cylinders": 2,
+        # motorcyclespecs prints 55 kW, the 2018 MT-07's figure (1.9 % high).
+        "rated_power": {
+            "kw": 54.0,
+            "reads": [
+                "motofichas YZF-R7 2022-2025: '73.4 CV (53,99 kW) a 8.750 rpm'",
+                "Motorrad & Reisen R7 2021-2024: '73 PS ( 54 kW ) bei 8.750 U/min'",
+            ],
+        },
         "peak_power_hp": 72.4,
         "peak_power_rpm": 8750,
         "peak_torque_nm": 67.0,
@@ -5410,7 +5473,14 @@ SUZUKI_SV650_2016 = spec_from_dict(
         "stroke_mm": 62.6,
         "compression_ratio": 11.2,
         "cylinders": 2,
-        "peak_power_hp": 75.4,
+        "rated_power": {
+            "kw": 56.0,
+            "reads": [
+                "motorcyclespecs SV650 2016: '56 kW / 75 hp @ 8500 rpm'",
+                "Motorrad & Reisen SV650 2016: '76 PS ( 56 kW ) bei 8.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 75.1,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 64.0,
         "peak_torque_rpm": 8100,
@@ -5448,7 +5518,16 @@ SUZUKI_GSX8S_2023 = spec_from_dict(
         "stroke_mm": 70.0,
         "compression_ratio": 12.8,
         "cylinders": 2,
-        "peak_power_hp": 82.0,
+        # Suzuki Japan prints 59 kW (80 PS) at 8,500 rpm for the Japanese market;
+        # the European figure is 61 kW.
+        "rated_power": {
+            "kw": 61.0,
+            "reads": [
+                "Le Repaire des Motards GSX-8S 2023: '82,9 ch (61 kW) à 8.500 tours/minute'",
+                "Motorrad & Reisen GSX-8S 2023: '83 PS ( 61 kW ) bei 8.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 81.8,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 78.0,
         "peak_torque_rpm": 6800,
@@ -5902,6 +5981,13 @@ APRILIA_RS660_2021 = spec_from_dict(
         # Rating: Aprilia 2022 spec sheet "100 hp (73.5 kW) at 10500 rpm", "67.0
         # Nm (6.83 kg) at 8500 rpm". 73.5 kW = 98.6 hp; Aprilia's "hp" is CV
         # (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 73.5,
+            "reads": [
+                "Aprilia RS 660 2022 spec sheet: '100 hp (73.5 kW) at 10500 rpm'",
+                "Motorrad & Reisen RS 660 2020: '100 PS ( 73,5 kW ) bei 10.500 U/min' (its 2021 block prints 74 kW, within 0.7 %)",
+            ],
+        },
         "peak_power_hp": 98.6,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 67.0,
@@ -5941,7 +6027,14 @@ APRILIA_TUONO_660_2021 = spec_from_dict(
         "stroke_mm": 63.93,
         "compression_ratio": 13.5,
         "cylinders": 2,
-        "peak_power_hp": 95.0,
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "Le Repaire des Motards Tuono 660 2021: '95 cv (70 kW) à 10.500 tours/minute'",
+                "motofichas Tuono 660 2021: '95 CV (69,87 kW) a 10.500 rpm'",
+            ],
+        },
+        "peak_power_hp": 93.9,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 67.0,
         "peak_torque_rpm": 8500,
@@ -9885,7 +9978,14 @@ BMW_RNINET_2014 = spec_from_dict(
         "stroke_mm": 73.0,
         "compression_ratio": 12.0,
         "cylinders": 2,
-        "peak_power_hp": 110.0,
+        "rated_power": {
+            "kw": 81.0,
+            "reads": [
+                "Motorrad & Reisen R nineT 2014: '110 PS ( 81 kW ) bei 7.500 U/min'",
+                "bikesales.com.au 2014 R nineT: '110hp (81kW) at 7750rpm and 119Nm at 6000rpm'",
+            ],
+        },
+        "peak_power_hp": 108.6,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 119.0,
         "peak_torque_rpm": 6000,
@@ -10089,6 +10189,13 @@ DUCATI_848_EVO_2011 = spec_from_dict(
         # Motorrad & Reisen's database (2011-2013) print the same 140 hp at
         # 10,500 and 98 Nm at 9,750. The entry carried 97 Nm at 9,500.
         # 103 kW is 138.1 hp. reports/engine_ratings_2026_12.md.
+        "rated_power": {
+            "kw": 103.0,
+            "reads": [
+                "Total Motorcycle 2012 848 EVO: '140hp (103kw) @ 10,500rpm'",
+                "Motorrad & Reisen 848 EVO 2011-2013: 140 PS at 10,500 rpm and 98 Nm at 9,750 rpm (140 PS = 103.0 kW)",
+            ],
+        },
         "peak_power_hp": 138.1,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 98.0,
@@ -11085,7 +11192,14 @@ BUELL_1125R_2008 = spec_from_dict(
         "stroke_mm": 67.5,
         "compression_ratio": 12.3,
         "cylinders": 2,
-        "peak_power_hp": 146.0,
+        "rated_power": {
+            "kw": 109.0,
+            "reads": [
+                "Motorrad & Reisen 1125R 2008: '148 PS ( 109 kW ) bei 9.800 U/min'",
+                "Total Motorcycle 2008 1125R (North America, SAE J607): '146 hp @ 9800 rpm' (108.9 kW, within 0.1 %)",
+            ],
+        },
+        "peak_power_hp": 146.2,
         "peak_power_rpm": 9800,
         "peak_torque_nm": 111.0,
         "peak_torque_rpm": 8000,
@@ -13093,6 +13207,16 @@ KTM_990_RC_R_2025 = spec_from_dict(
         "stroke_mm": 70.4,
         "compression_ratio": 10.5,
         "cylinders": 2,
+        # Motorrad & Reisen rates 9,500 rpm and 103 Nm at 6,750 rpm (its 2026 block
+        # prints 130 PS / 95.7 kW); the stored 10,300 / 7,100 rpm are left for the
+        # rated-rpm pass.
+        "rated_power": {
+            "kw": 94.0,
+            "reads": [
+                "KTM 2026 990 RC R technical specifications (ktm.com, en-CA): 'Power 127.84 PS' (= 94.0 kW)",
+                "Motorrad & Reisen 990 RC R 2027: '127,8 PS ( 94 kW ) bei 9.500 U/min'",
+            ],
+        },
         "peak_power_hp": 126.1,
         "peak_power_rpm": 10300,
         "peak_torque_nm": 103.0,
