@@ -3829,3 +3829,68 @@ Lead: the Royal Enfield 350 rows (Zard conical, HP Corse Hydroform, 7 bikes
 each), the RE 650 rows (Arrow, S&S) and Akrapovič's KTM 390 slip-on fit by a
 size window. Their makers are real, so the next check is each maker's own
 list.
+
+## 51. Five removed rows restored as unverified
+
+Sections 49 and 50 removed six exhaust rows because two searches, the second
+of them blind, found no such product. The coordinator then asked for each
+removal to be re-checked: did the search actually read a source that would
+show the product, or did it only fail to find one? Small Indian exhaust
+makers often sell only through their own site, marketplaces (Flipkart,
+Amazon.in, IndiaMART) and Instagram. A web search that finds nothing there
+does not show that no such seller exists. The rule from this section on
+(coordinator's call, reversible): a row is removed only where a source that
+would show the product could be read and does not show it. Where no such
+source could be read, the row stays and is marked unverified.
+
+| Row | What was read | What could not be read | Outcome |
+|---|---|---|---|
+| Red Rooster "R15 V4" slip-on | Red Rooster's full catalogue (230 items, no R15, R15M, MT-15 or Exciter in its Models filter); its Yamaha page (the Aerox 155 Luna only); three dealers' Red Rooster lists (Bandidos Pitstop 67 items, Motodrift 14, LRL Motors 12), none with an R15 exhaust | n/a | stays removed |
+| Red Baron shorty slip-on (61 bikes) | web, forum and IndiaMART directory results, none naming Red Baron | Flipkart, Amazon.in and IndiaMART product pages (automated reads refused); the row gives no web address | restored, unverified |
+| KustomHub Pulsar NS200 system | web, Instagram, Facebook, JustDial and YouTube results, none naming KustomHub | customhub.in (the row's site) did not answer | restored, unverified |
+| TFC Apache RR 310 system | the same channels; RR 310 results name only Akrapovič and SC-Project | tfcexhausts.in did not answer | restored, unverified |
+| "Daytona Sports" Xtreme 160R system | the same channels; "Daytona" results are R15 style silencers and car exhausts | daytonasports.in did not answer | restored, unverified |
+| Trishul CB300R slip-on | trishul.in is a construction machinery dealer; IndiaMART results name Trishul Engineers, Pune, a maker of industrial silencers | Trishul Engineers' IndiaMART pages (automated reads refused) | restored, unverified |
+
+The one Red Rooster R15 product found anywhere is a 2013 article
+(bikeadvice.in) on a turbo kit for the R15 V1 / V2 that would include a
+custom exhaust. The row fitted the R15 V3 and later, so that does not change
+the outcome.
+
+The five rows come back with their old ids, fit, class gain (x1.053) and
+unsourced mass changes, exactly as they stood before removal. Each now
+carries `specifications["product_check"]`: status "unverified", the audit
+section, what was searched and what could not be read
+(`seed_catalogs/unverified_parts.py`). The section 49 slip-ons for the
+YZF-R25, MT-25 and Aerox 155 stay, since they are real products for those
+bikes. Their "added" note now says the Red Baron row was not found, rather
+than that it does not exist.
+
+Code:
+- `seed_catalogs/unverified_parts.py` (`UNVERIFIED_PARTS`, `ROWS`,
+  `apply_unverified_parts`), with a seed hook before the unsourced marks;
+- the seed entries come back in `seed.py` and `indian_retailer_depth.py`;
+- the rows return to `SMALL_EXHAUSTS`, Red Baron to `FOUR_STROKE_ONLY`, and
+  KustomHub to `NAMED_FITMENT`;
+- `phantom_parts.py` keeps only Red Rooster's row from sections 49-50, and
+  its docstring states the rule;
+- `scripts/patch_2026_12_16_unverified_parts.py`, last in `RESEED_CHAIN`;
+- `tests/test_unverified_parts.py`; `tests/test_indian_phantom_exhausts.py`
+  now holds only the Red Rooster row.
+
+DB: parts 238, 467, 480, 481 and 482 are back with the same values plus the
+mark. Parts 608-610 change only their "added" note. Fits go from 37,697 to
+37,765 (68 gained: 61 Red Baron, 7 for the four Indian rows), and parts from
+510 to 515. Test counts return to their section 49 values: the SMALL class
+has 30 rows, 41 rows carry a mass change, 482 rows write values and 282 of
+them are marked. No stock time moves: the baselines are bit-identical and
+accuracy matches its baseline. The evidence is in
+`scripts/mod_evidence_2026_12.json`: "unverified_parts" holds the five rows
+with their section 49-50 records and the section 51 re-check, and
+"phantom_parts" keeps Red Rooster's row with its re-check.
+
+Lead: the same question applies to the earlier removals of small makers whose
+sellers' channels may not have been read (for example LCE Racing, section
+29; Toce, section 29; the two-stroke rows of section 33). Removals of large
+makers with readable catalogues (Akrapovič, SC-Project, Yoshimura, FMF)
+stand.

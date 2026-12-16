@@ -275,9 +275,10 @@ class TestShippedRows:
             # GT250R slip-ons; 28 with the Mivv and GPR exhausts for five
             # 125 cc singles Daytona's row left without one (section 48); 30
             # since section 49 removed Red Baron's phantom and added three
-            # slip-ons for the bikes it left without one; 25 since section 50
-            # removed five Indian small-bike exhausts no maker sells
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 25),
+            # slip-ons for the bikes it left without one; 25 after section 50
+            # removed five Indian small-bike exhausts; 30 since section 51
+            # restored Red Baron's and four of the five, marked unverified
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 30),
             # 28 since section 29 removed the Toce Rocket 3 and Cobra Scout
             # slip-ons; 33 since five rows catalogued as full systems are
             # their makers' slip-ons (section 30)
@@ -315,8 +316,9 @@ class TestShippedRows:
         # the YZF-R125/MT-125, GSX-R125/GSX-S125 and CB125R systems (section 48);
         # still 41 after section 49 (Red Baron's unsourced -1.8 kg out,
         # LeoVince's printed MT-25 saving in); 36 after section 50 removed five
-        # Indian small-bike exhausts, each with an unsourced mass change
-        assert len(with_mass) == 36
+        # Indian small-bike exhausts, each with an unsourced mass change; 41
+        # since section 51 restored five of the six removed rows
+        assert len(with_mass) == 41
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 

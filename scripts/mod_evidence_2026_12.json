@@ -2753,8 +2753,7 @@
       "read_2": "PR-00104; 'Bajaj Pulsar NS / RS 200'; no table, no years; the 2007-2012 Pulsar 200 DTS-i not listed",
       "read_2_by": "fresh agent given only the urls"
      }
-    ],
-    "removed": "section 50: no maker called KustomHub sells an exhaust; the row is removed (phantom_parts.py). Kept as the record of the section 19 fit."
+    ]
    },
    {
     "part_number": "GPR-EVO4-HIM",
@@ -4991,19 +4990,6 @@
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
    },
-   "RB-SHORTY-IN": {
-    "claimed": "Red Baron 'Shorty Slip-On Indian 150-250' (seed.py; small exhaust class factor x1.053 on power and torque, -1.8 kg unsourced; Rs 8,500 from 'Red Baron India', in stock; fit rule: four-strokes of 150-250 cc from Bajaj, TVS, Yamaha, Honda, Hero, KTM and Husqvarna, 61 catalog bikes). The July 2026 scrape found no such product (found: false, sku_exists low, 'Likely catalog fabrication').",
-    "search_1": "the audit, 16 Dec 2026: three searches for a Red Baron exhaust, muffler or silencer for the Pulsar, Apache, Duke 200 and other Indian 150-250 cc bikes, and for a 'Red Baron India' accessories brand: results were RA Accessories, Barrel Exhaust, Red Rooster Performance and unbranded silencers; nothing named Red Baron.",
-    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 16 Dec 2026, 8 searches (English and Hindi; marketplaces, xBhp, Team-BHP) and 8 fetches (Flipkart, IndiaMART and Amazon.in refused automated reads): no maker, brand or seller called Red Baron or Red Baron India sells any motorcycle exhaust. Nearest names: Baron Custom Accessories (US cruiser parts), Red Rooster Performance, Barrel Exhaust.",
-    "nearest_real": "none: no such maker. It was the only exhaust row of Aerox 155 (SE Asia) (2020-2026), YZF-R25 (Indonesia) (2014-2018), MT-25 (2014-2026), which get the slip-on their maker lists for them (small_single_exhausts.py, section 49); the other bikes keep FMF's small-band universal slip-on and their bike-specific rows.",
-    "quarter_mile_gain_s": {
-     "bikes": 61,
-     "min": 0.2932,
-     "median": 0.384,
-     "max": 0.4275,
-     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
-    }
-   },
    "RRP-EX-R15V4-SLP": {
     "claimed": "Red Rooster Performance 'RRP Slip-On Yamaha R15 V4 (155cc)' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -2.4 kg unsourced; Rs 17,500 in stock, retailer url redrooster.com/exhausts/r15; fit rule: Yamaha sport singles of 150-165 cc with a 428 chain, 4 catalog bikes). The July 2026 scrape found no such product (found: false, sku_exists medium). The scrape confirmed the brand and found no R15 V4 product.",
     "search_1": "the audit, 16 Dec 2026: redroosterperformance.com/collections/all (230 items; its Models filter lists no R15, R15M, MT-15 or Exciter, and its Yamaha entry is the Aerox 155 only); redroosterperformance.com/collections/yamaha (one product, the Aerox 155 'Luna'); two searches for a Red Rooster R15 / R15 V4 exhaust: nothing.",
@@ -5015,58 +5001,20 @@
      "median": 0.3985,
      "max": 0.4073,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
-    }
-   },
-   "KH-EX-NS200-FULL": {
-    "claimed": "KustomHub 'Full System Bajaj Pulsar NS200 (200cc)' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -3.1 kg unsourced; Rs 22,500 in stock, retailer url customhub.in/exhausts; fit: the four NS 200 / RS 200 rows named in section 19 on LRL Motors' 'Rogue' page). The July 2026 scrape found no such product (found: false, sku_exists low). The scrape called KustomHub 'possible catalog fabrication'.",
-    "search_1": "the audit, 16 Dec 2026: two searches for a KustomHub / Kustom Hub exhaust or a KustomHub NS200 full system: results were other Indian shops (bikegear.in, IndiaMART sellers), nothing named KustomHub; customhub.in could not be fetched (no answer).",
-    "search_2": "not found: a fresh reader given only the maker, the product and the bike, 16 Dec 2026 (34 searches across the five rows, WebSearch and WebFetch only); five searches returned no business of that name.",
-    "nearest_real": "Barrel Exhaust 'Rogue' for the Pulsar NS / RS 200 (PR-00104), Rs 18,999 at LRL Motors, in stock: bend pipe and a sub-header with a built-in resonator, stainless 304, 2.8 kg; the page never says full system (lrlmotors.com/products/rogue-for-pulsar-200-ns-rs). The four bikes keep FMF's small-band universal slip-on.",
-    "quarter_mile_gain_s": {
-     "bikes": 4,
-     "min": 0.3795,
-     "median": 0.4377,
-     "max": 0.4463,
-     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
-    }
-   },
-   "TFC-APACHE310-FULL": {
-    "claimed": "TFC 'Full System TVS Apache RR 310' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -2.5 kg unsourced; Rs 24,500, retailer url tfcexhausts.in; fit rule: TVS sport singles of 305-315 cc with a 520 chain, 1 catalog bike). The July 2026 scrape found no such product (found: false, sku_exists low)..",
-    "search_1": "the audit, 16 Dec 2026: two searches for a TFC exhaust for the Apache RR 310 and for a TFC exhaust maker in India: results were Akrapovic's RR 310 system and Triumph's 'TFC' editions, no exhaust maker called TFC; tfcexhausts.in could not be fetched (no answer).",
-    "search_2": "not found: a fresh reader given only the maker, the product and the bike, 16 Dec 2026 (34 searches across the five rows, WebSearch and WebFetch only); every RR 310 result was Akrapovic, none named a TFC exhaust maker.",
-    "nearest_real": "Akrapovic Racing Line carbon full system (made for the BMW G 310 R / GS, fits the RR 310), Rs 55,000 incl. taxes at Performance Racing Store, Mumbai, per a 15 July 2018 news report (autocarindia.com bike-news 409030); current sale not confirmed. The bike keeps FMF's small-band and SuperTrapp's universal slip-ons.",
-    "quarter_mile_gain_s": {
-     "bikes": 1,
-     "min": 0.3832,
-     "median": 0.3832,
-     "max": 0.3832,
-     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
-    }
-   },
-   "DYS-XTREME160-FULL": {
-    "claimed": "'Daytona Sports' 'Daytona Full System Hero Xtreme 160R (160cc)' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -1.9 kg unsourced; Rs 9,500, retailer 'Daytona Sports (Chennai)', url daytonasports.in; fit rule: Hero singles of 155-165 cc, 1 catalog bike). The July 2026 scrape found no such product (found: false, sku_exists low)..",
-    "search_1": "the audit, 16 Dec 2026: two searches for a Daytona Sports exhaust and a Daytona exhaust for the Xtreme 160R: results were Hero's pages and other shops' exhausts for other bikes, no Daytona Sports; daytonasports.in could not be fetched (no answer).",
-    "search_2": "not found (no maker called Daytona Sports): a fresh reader given only the maker, the product and the bike, 16 Dec 2026 (34 searches across the five rows, WebSearch and WebFetch only); a Daytona (Japanese pricing) sells an SR400 slip-on, and Flipkart's 'Daytona Exhaust' for the R15 is a reseller listing; no Xtreme 160R product from any real maker was found.",
-    "nearest_real": "none found from any real maker. The bike keeps FMF's small-band universal slip-on.",
-    "quarter_mile_gain_s": {
-     "bikes": 1,
-     "min": 0.4206,
-     "median": 0.4206,
-     "max": 0.4206,
-     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
-    }
-   },
-   "TSL-CB300R-SLP": {
-    "claimed": "Trishul 'Slip-On Honda CB300R (286cc)' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -2.1 kg unsourced; Rs 16,500, retailer 'Trishul (Pune)', url trishul.in; fit rule: Honda nakeds of 280-290 cc with a 520 chain, 1 catalog bike). The July 2026 scrape found no such product (found: false, sku_exists low). The scrape found no web presence for a Trishul exhaust brand.",
-    "search_1": "the audit, 16 Dec 2026: two searches for a Trishul exhaust or silencer (CB300R and any Indian bike): nothing named Trishul; trishul.in is the site of Trishul Tread Pvt. Ltd., a Tata Hitachi construction machinery dealer in Odisha.",
-    "search_2": "not found: a fresh reader given only the maker, the product and the bike, 16 Dec 2026 (34 searches across the five rows, WebSearch and WebFetch only); four searches, no Trishul exhaust maker.",
-    "nearest_real": "Two Brothers 'Honda CB300R Slip-On System (2019-22)' 005-51804-HU, $439.98 (twobros.com/products/honda-cb300r-slip-on-system-2019); Akrapovic slip-on P674059, $658.92 on RevZilla, out of stock. The bike keeps FMF's small-band universal slip-on.",
-    "quarter_mile_gain_s": {
-     "bikes": 1,
-     "min": 0.2962,
-     "median": 0.2962,
-     "max": 0.2962,
-     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    },
+    "recheck": {
+     "queries": [
+      "\"Red Rooster\" exhaust \"R15\" Yamaha India slip-on price (extended)"
+     ],
+     "read": [
+      "redroosterperformance.com/collections/all: 230 items; the Models filter lists no R15, R15M, MT-15 or Exciter",
+      "redroosterperformance.com/collections/yamaha: one product, the Aerox 155 'Luna'",
+      "bandidospitstop.com/collections/red-rooster-performance: 67 results (page 1 of 2 read, 50 items); only Yamaha item the Aerox Luna",
+      "motodrift.co/collections/red-rooster: 14 items, only Yamaha item the Aerox 155 Luna",
+      "lrlmotors.com/collections/rrp (blind reader, page 2): 12 RRP exhausts, none for the R15",
+      "bikeadvice.in (27 April 2013): Red Rooster developing a turbo kit for the R15 V1/V2 that would include a custom exhaust; no product name or price"
+     ],
+     "verdict": "stays removed: the maker's own catalogue and three dealers' lists were read and show no R15 exhaust; the 2013 turbo-kit exhaust was for the R15 V1/V2, which the row did not fit"
     }
    }
   },
@@ -9021,6 +8969,139 @@
    "after": 37766,
    "gained": 7,
    "lost": 0
+  }
+ },
+ "unverified_parts": {
+  "_about": "Section 51. Rows removed in sections 49 and 50 whose removal rested on searches alone: the channels such a seller would use (its own site, marketplaces, Instagram) could not be read, so absence was not shown. Coordinator's call (16 Dec 2026, reversible): absence shown by a reachable source removes; an unreachable source only marks unverified. Each row is restored with its old id, fit and values and carries specifications['product_check'] (seed_catalogs/unverified_parts.py). claimed/search_1/search_2/nearest_real/quarter_mile_gain_s are the section 49-50 records; recheck is section 51.",
+  "rows": {
+   "RB-SHORTY-IN": {
+    "claimed": "Red Baron 'Shorty Slip-On Indian 150-250' (seed.py; small exhaust class factor x1.053 on power and torque, -1.8 kg unsourced; Rs 8,500 from 'Red Baron India', in stock; fit rule: four-strokes of 150-250 cc from Bajaj, TVS, Yamaha, Honda, Hero, KTM and Husqvarna, 61 catalog bikes). The July 2026 scrape found no such product (found: false, sku_exists low, 'Likely catalog fabrication').",
+    "search_1": "the audit, 16 Dec 2026: three searches for a Red Baron exhaust, muffler or silencer for the Pulsar, Apache, Duke 200 and other Indian 150-250 cc bikes, and for a 'Red Baron India' accessories brand: results were RA Accessories, Barrel Exhaust, Red Rooster Performance and unbranded silencers; nothing named Red Baron.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 16 Dec 2026, 8 searches (English and Hindi; marketplaces, xBhp, Team-BHP) and 8 fetches (Flipkart, IndiaMART and Amazon.in refused automated reads): no maker, brand or seller called Red Baron or Red Baron India sells any motorcycle exhaust. Nearest names: Baron Custom Accessories (US cruiser parts), Red Rooster Performance, Barrel Exhaust.",
+    "nearest_real": "none: no such maker. It was the only exhaust row of Aerox 155 (SE Asia) (2020-2026), YZF-R25 (Indonesia) (2014-2018), MT-25 (2014-2026), which get the slip-on their maker lists for them (small_single_exhausts.py, section 49); the other bikes keep FMF's small-band universal slip-on and their bike-specific rows.",
+    "quarter_mile_gain_s": {
+     "bikes": 61,
+     "min": 0.2932,
+     "median": 0.384,
+     "max": 0.4275,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    },
+    "recheck": {
+     "queries": [
+      "Red Baron exhaust silencer bike India (instagram.com, facebook.com, justdial.com, indiamart.com, youtube.com)"
+     ],
+     "returned": "IndiaMART directory and product results for motorcycle silencers (Red Rooster, generic), none named Red Baron",
+     "not_read": [
+      "Flipkart, Amazon.in and IndiaMART product pages (refused automated reads in the section 49 blind search)",
+      "the row names no web address"
+     ],
+     "verdict": "unverified: no reachable source that would list a small Indian seller's parts was read"
+    }
+   },
+   "KH-EX-NS200-FULL": {
+    "claimed": "KustomHub 'Full System Bajaj Pulsar NS200 (200cc)' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -3.1 kg unsourced; Rs 22,500 in stock, retailer url customhub.in/exhausts; fit: the four NS 200 / RS 200 rows named in section 19 on LRL Motors' 'Rogue' page). The July 2026 scrape found no such product (found: false, sku_exists low). The scrape called KustomHub 'possible catalog fabrication'.",
+    "search_1": "the audit, 16 Dec 2026: two searches for a KustomHub / Kustom Hub exhaust or a KustomHub NS200 full system: results were other Indian shops (bikegear.in, IndiaMART sellers), nothing named KustomHub; customhub.in could not be fetched (no answer).",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bike, 16 Dec 2026 (34 searches across the five rows, WebSearch and WebFetch only); five searches returned no business of that name.",
+    "nearest_real": "Barrel Exhaust 'Rogue' for the Pulsar NS / RS 200 (PR-00104), Rs 18,999 at LRL Motors, in stock: bend pipe and a sub-header with a built-in resonator, stainless 304, 2.8 kg; the page never says full system (lrlmotors.com/products/rogue-for-pulsar-200-ns-rs). The four bikes keep FMF's small-band universal slip-on.",
+    "quarter_mile_gain_s": {
+     "bikes": 4,
+     "min": 0.3795,
+     "median": 0.4377,
+     "max": 0.4463,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    },
+    "recheck": {
+     "queries": [
+      "KustomHub Pulsar NS200 full system exhaust",
+      "\"Kustom Hub\" OR \"KustomHub\" motorcycle exhaust India",
+      "KustomHub exhaust (instagram.com, facebook.com, justdial.com, indiamart.com, youtube.com)"
+     ],
+     "returned": "other Indian shops (bikegear.in, IndiaMART sellers); social results for US 'Kustom' exhaust shops; nothing named KustomHub",
+     "not_read": [
+      "customhub.in (the row's site) did not answer",
+      "Instagram and marketplace listings"
+     ],
+     "verdict": "unverified"
+    }
+   },
+   "TFC-APACHE310-FULL": {
+    "claimed": "TFC 'Full System TVS Apache RR 310' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -2.5 kg unsourced; Rs 24,500, retailer url tfcexhausts.in; fit rule: TVS sport singles of 305-315 cc with a 520 chain, 1 catalog bike). The July 2026 scrape found no such product (found: false, sku_exists low)..",
+    "search_1": "the audit, 16 Dec 2026: two searches for a TFC exhaust for the Apache RR 310 and for a TFC exhaust maker in India: results were Akrapovic's RR 310 system and Triumph's 'TFC' editions, no exhaust maker called TFC; tfcexhausts.in could not be fetched (no answer).",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bike, 16 Dec 2026 (34 searches across the five rows, WebSearch and WebFetch only); every RR 310 result was Akrapovic, none named a TFC exhaust maker.",
+    "nearest_real": "Akrapovic Racing Line carbon full system (made for the BMW G 310 R / GS, fits the RR 310), Rs 55,000 incl. taxes at Performance Racing Store, Mumbai, per a 15 July 2018 news report (autocarindia.com bike-news 409030); current sale not confirmed. The bike keeps FMF's small-band and SuperTrapp's universal slip-ons.",
+    "quarter_mile_gain_s": {
+     "bikes": 1,
+     "min": 0.3832,
+     "median": 0.3832,
+     "max": 0.3832,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    },
+    "recheck": {
+     "queries": [
+      "TFC exhaust TVS Apache RR 310 full system",
+      "\"TFC\" exhausts India motorcycle",
+      "TFC exhaust Apache RR 310 (instagram.com, facebook.com, justdial.com, indiamart.com, youtube.com)"
+     ],
+     "returned": "Akrapovic RR 310 news, Triumph 'TFC' editions, YouTube RR 310 exhaust videos (Akrapovic, SC-Project); nothing named TFC",
+     "not_read": [
+      "tfcexhausts.in (the row's site) did not answer",
+      "Instagram and marketplace listings"
+     ],
+     "verdict": "unverified"
+    }
+   },
+   "DYS-XTREME160-FULL": {
+    "claimed": "'Daytona Sports' 'Daytona Full System Hero Xtreme 160R (160cc)' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -1.9 kg unsourced; Rs 9,500, retailer 'Daytona Sports (Chennai)', url daytonasports.in; fit rule: Hero singles of 155-165 cc, 1 catalog bike). The July 2026 scrape found no such product (found: false, sku_exists low)..",
+    "search_1": "the audit, 16 Dec 2026: two searches for a Daytona Sports exhaust and a Daytona exhaust for the Xtreme 160R: results were Hero's pages and other shops' exhausts for other bikes, no Daytona Sports; daytonasports.in could not be fetched (no answer).",
+    "search_2": "not found (no maker called Daytona Sports): a fresh reader given only the maker, the product and the bike, 16 Dec 2026 (34 searches across the five rows, WebSearch and WebFetch only); a Daytona (Japanese pricing) sells an SR400 slip-on, and Flipkart's 'Daytona Exhaust' for the R15 is a reseller listing; no Xtreme 160R product from any real maker was found.",
+    "nearest_real": "none found from any real maker. The bike keeps FMF's small-band universal slip-on.",
+    "quarter_mile_gain_s": {
+     "bikes": 1,
+     "min": 0.4206,
+     "median": 0.4206,
+     "max": 0.4206,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    },
+    "recheck": {
+     "queries": [
+      "Daytona Sports Chennai exhaust Hero Xtreme 160R",
+      "\"Daytona Sports\" motorcycle exhaust India Hero",
+      "Daytona Sports Chennai exhaust (instagram.com, facebook.com, justdial.com, indiamart.com, youtube.com)"
+     ],
+     "returned": "Hero pages, other makers' exhausts, YouTube videos of 'Daytona' style R15 silencers and car exhausts; nothing named Daytona Sports",
+     "not_read": [
+      "daytonasports.in (the row's site) did not answer",
+      "Instagram and marketplace listings"
+     ],
+     "verdict": "unverified"
+    }
+   },
+   "TSL-CB300R-SLP": {
+    "claimed": "Trishul 'Slip-On Honda CB300R (286cc)' (indian_retailer_depth.py; small exhaust class factor x1.053 on power and torque, -2.1 kg unsourced; Rs 16,500, retailer 'Trishul (Pune)', url trishul.in; fit rule: Honda nakeds of 280-290 cc with a 520 chain, 1 catalog bike). The July 2026 scrape found no such product (found: false, sku_exists low). The scrape found no web presence for a Trishul exhaust brand.",
+    "search_1": "the audit, 16 Dec 2026: two searches for a Trishul exhaust or silencer (CB300R and any Indian bike): nothing named Trishul; trishul.in is the site of Trishul Tread Pvt. Ltd., a Tata Hitachi construction machinery dealer in Odisha.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bike, 16 Dec 2026 (34 searches across the five rows, WebSearch and WebFetch only); four searches, no Trishul exhaust maker.",
+    "nearest_real": "Two Brothers 'Honda CB300R Slip-On System (2019-22)' 005-51804-HU, $439.98 (twobros.com/products/honda-cb300r-slip-on-system-2019); Akrapovic slip-on P674059, $658.92 on RevZilla, out of stock. The bike keeps FMF's small-band universal slip-on.",
+    "quarter_mile_gain_s": {
+     "bikes": 1,
+     "min": 0.2962,
+     "median": 0.2962,
+     "max": 0.2962,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    },
+    "recheck": {
+     "queries": [
+      "Trishul exhaust Honda CB300R slip-on",
+      "\"Trishul\" motorcycle exhaust silencer India",
+      "Trishul exhaust Pune silencer (instagram.com, facebook.com, justdial.com, indiamart.com, youtube.com)"
+     ],
+     "returned": "trishul.in is Trishul Tread Pvt. Ltd., a Tata Hitachi construction machinery dealer; IndiaMART results name Trishul Engineers, Pune, a maker of industrial silencers (generator, blower, vent); no motorcycle exhaust",
+     "not_read": [
+      "Trishul Engineers' IndiaMART profile (refused automated reads)",
+      "Instagram and marketplace listings"
+     ],
+     "verdict": "unverified"
+    }
+   }
   }
  }
 }

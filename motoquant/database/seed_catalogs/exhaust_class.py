@@ -142,11 +142,13 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 # FMF-502C-SLIP (section 29) and SC-SC1R-KTM (section 31) left with their
 # rows: no such product is sold. AU-250-RACE and FMF-300-FULL left with
 # theirs in section 41 (their makers sell the kind for almost none of the
-# bikes the rows fit), RB-SHORTY-IN with its row in section 49 (no such
-# maker).
+# bikes the rows fit). RB-SHORTY-IN left with its row in section 49 and
+# came back in section 51 (unverified, unverified_parts.py), as did four of
+# the five Indian rows section 50 removed; RRP-EX-R15V4-SLP stays out.
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
         "AR-RE650-FS",
+        "RB-SHORTY-IN",
         "AKR-SO-KTM390",
         "DAY-TPS-150",
         "YOSHI-TRC-ZX25R",
@@ -157,10 +159,12 @@ SMALL_EXHAUSTS: frozenset[str] = frozenset(
         "SS-GN-RE650-V2",
         "GPR-EVO4-HIM",
         "TBR-S1R-R3",
-        # RRP-EX-R15V4-SLP, KH-EX-NS200-FULL, TFC-APACHE310-FULL and
-        # TSL-CB300R-SLP removed in section 50 (phantom_parts.py)
+        # RRP-EX-R15V4-SLP removed in section 50 (phantom_parts.py)
+        "KH-EX-NS200-FULL",
+        "TFC-APACHE310-FULL",
+        "TSL-CB300R-SLP",
         "YOSH-19450BP520",
-        # DYS-XTREME160-FULL removed in section 50 (phantom_parts.py)
+        "DYS-XTREME160-FULL",
         # the band rows of FMF's and SuperTrapp's universal slip-ons for bikes
         # up to 50.4 hp (section 39, universal_exhausts.py)
         "FMF-PC4-SM",
