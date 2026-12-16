@@ -7207,6 +7207,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
         # 280-370 cc single) removed 2026-12-15 (mod audit section 41):
         # Austin lists one of the 42 bikes and FMF none of the 30
         # (seed_catalogs/phantom_parts.py).
+        # AR-RE650-FS: no Arrow exhaust for a Royal Enfield 650 twin was found,
+        # but Arrow's own catalogue could not be read (mod audit section 54);
+        # marked unverified (seed_catalogs/unverified_parts.py).
         ("Arrow", "RE 650 Full System", "AR-RE650-FS", 3.0, 2.0, 62000, "order", 20),
         # renamed 2026-07-06: the rule always targeted HD/Indian V-twins;
         # "RE Twin" in the old name wrongly suggested Royal Enfield.
@@ -8309,6 +8312,11 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # ─── E. RE 650 TWIN — specific performance parts ───
     seg_parts.extend(
         [
+            # S&S's tapered cone slip-ons for the Interceptor / Continental GT
+            # 650 (mod audit section 54): the seed renames the row
+            # (seed_catalogs/exhaust_identity.py), narrows its fit
+            # (named_fitment.py) and writes S&S's printed weight
+            # (printed_weights.py).
             {
                 "category": "exhaust",
                 "brand": "S&S Cycle",

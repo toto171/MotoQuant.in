@@ -20,6 +20,11 @@ Tassinari's RGV250 / NSR250 cage, Barikit's and RD Stuff's RX parts), and two
 come back as the product the maker lists (HPI's 068K057 RS 125 ignition kit,
 Zeeltronic's PDCI-NS1V for the NSR250), marked "listed". The twenty that stay
 removed carry their section 52 re-check in the evidence file.
+
+Section 54 marks a row that was never removed: Arrow's "RE 650 Full System"
+(``UNSETTLED_PARTS``). No Arrow exhaust for a Royal Enfield 650 twin was
+found, but Arrow's own catalogue could not be read, so the row keeps its fit
+and values and carries the unverified mark, without "removed_in".
 """
 
 from __future__ import annotations
@@ -44,6 +49,7 @@ from motoquant.database.seed_catalogs.phantom_parts import REMOVED_PARTS
 from motoquant.database.seed_catalogs.unverified_parts import (
     MARK_KEY,
     ROWS,
+    UNSETTLED_PARTS,
     UNVERIFIED_PARTS,
     apply_unverified_parts,
     mark,
@@ -351,3 +357,63 @@ def test_fresh_seed_carries_the_rows_and_the_mark():
             "param_multipliers",
         ):
             assert _val(row, col) == stored[col], (pn, col)
+
+
+# section 54: rows never removed, marked unverified; part -> catalog bikes fitted
+UNSETTLED_FITTED = {"AR-RE650-FS": 6}
+
+
+class TestUnsettled:
+    def test_rows_are_neither_removed_nor_restored(self):
+        assert set(UNSETTLED_PARTS) == set(UNSETTLED_FITTED)
+        for pn in UNSETTLED_PARTS:
+            assert pn not in REMOVED_PARTS, pn
+            assert pn not in UNVERIFIED_PARTS and pn not in ROWS, pn
+
+    def test_evidence_says_what_was_and_was_not_read(self):
+        ev = json.loads(_EVIDENCE.read_text())["re650_exhausts"]["unsettled"]
+        assert set(ev) == set(UNSETTLED_PARTS)
+        for pn, e in ev.items():
+            assert e["search_1"] and e["search_2"] and e["not_read"], pn
+            assert e["verdict"].startswith("unverified"), pn
+
+    def test_shipped_rows_keep_their_fit_and_carry_the_mark(self, db_path, bikes):
+        c = sqlite3.connect(db_path)
+        c.row_factory = sqlite3.Row
+        try:
+            for pn, n in UNSETTLED_FITTED.items():
+                row = dict(
+                    c.execute(
+                        "SELECT * FROM parts WHERE part_number = ?", (pn,)
+                    ).fetchone()
+                )
+                m = _j(row["specifications"])[MARK_KEY]
+                assert m == mark(pn), pn
+                assert m["status"] == "unverified" and "removed_in" not in m, pn
+                assert m["searched"] == UNSETTLED_PARTS[pn]["searched"], pn
+                assert m["not_read"] == UNSETTLED_PARTS[pn]["not_read"], pn
+                fits = [b for b in bikes if is_compatible(row, b)[0]]
+                assert len(fits) == n, (pn, len(fits))
+                assert pn in SMALL_EXHAUSTS, pn
+        finally:
+            c.close()
+
+    def test_a_missing_row_is_not_put_back(self, db_path):
+        tmp = tempfile.mkdtemp(prefix="mq_unsettled_")
+        try:
+            path = os.path.join(tmp, "motoquant.db")
+            shutil.copyfile(db_path, path)
+            c = sqlite3.connect(path)
+            for pn in UNSETTLED_PARTS:
+                c.execute("DELETE FROM parts WHERE part_number = ?", (pn,))
+            res = apply_unverified_parts(c)
+            left = c.execute(
+                "SELECT COUNT(*) FROM parts WHERE part_number IN "
+                f"({', '.join('?' for _ in UNSETTLED_PARTS)})",
+                list(UNSETTLED_PARTS),
+            ).fetchone()[0]
+            c.close()
+            assert left == 0
+            assert not set(res["restored"]) & set(UNSETTLED_PARTS)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)

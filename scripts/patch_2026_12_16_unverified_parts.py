@@ -14,6 +14,12 @@ Red Baron row was not found rather than nonexistent. The stroke, class,
 named-fitment and unsourced-mark passes are applied again.
 The seed carries the same rows.
 
+Section 54 (Royal Enfield 650 exhausts) runs here too: the exhaust identity
+pass renames S&S's row to its tapered cone slip-ons, named fitment narrows it
+to the Interceptor 650 and Continental GT 650, the printed-weights pass
+writes S&S's weight, and Arrow's "RE 650 Full System" is marked unverified
+(``UNSETTLED_PARTS``).
+
 Idempotent: a second run changes nothing. Chain position: last.
 
 Usage:
@@ -31,11 +37,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from motoquant.database.seed_catalogs.exhaust_class import (  # noqa: E402
     apply_exhaust_class_gain,
 )
+from motoquant.database.seed_catalogs.exhaust_identity import (  # noqa: E402
+    apply_exhaust_identity,
+)
 from motoquant.database.seed_catalogs.named_fitment import (  # noqa: E402
     apply_named_fitment,
 )
 from motoquant.database.seed_catalogs.phantom_parts import (  # noqa: E402
     remove_phantom_parts,
+)
+from motoquant.database.seed_catalogs.printed_weights import (  # noqa: E402
+    apply_printed_weights,
 )
 from motoquant.database.seed_catalogs.small_single_exhausts import (  # noqa: E402
     apply_small_single_exhausts,
@@ -55,16 +67,19 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
     conn = sqlite3.connect(db_path)
     try:
         removed = remove_phantom_parts(conn, dry_run=dry_run)
+        identity = apply_exhaust_identity(conn, dry_run=dry_run)
         restored = apply_unverified_parts(conn, dry_run=dry_run)
         singles = apply_small_single_exhausts(conn, dry_run=dry_run)
         stroke = apply_four_stroke_fitment(conn, dry_run=dry_run)
         classes = apply_exhaust_class_gain(conn, dry_run=dry_run)
         named = apply_named_fitment(conn, dry_run=dry_run)
+        weights = apply_printed_weights(conn, dry_run=dry_run)
         marks = apply_unsourced_marks(conn, dry_run=dry_run)
     finally:
         conn.close()
     return {
         "removed": removed["removed"],
+        "renamed": identity["changed"],
         "restored": restored["restored"],
         "marked": restored["marked"],
         "singles_rewritten": singles["changed"],
@@ -72,6 +87,7 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         "class_rows_changed": classes["small"]["changed"]
         + classes["large_slip_on"]["changed"],
         "named_rows_changed": named["changed"],
+        "printed_weights_changed": weights["changed"],
         "marks_changed": marks["changed"],
     }
 
