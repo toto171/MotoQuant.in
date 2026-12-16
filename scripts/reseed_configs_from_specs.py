@@ -165,6 +165,9 @@ def main():
             # bike_configs physics blobs — /api/bikes and the web bike pages
             # kept displaying the old figures (a bypass path: the headline
             # columns are otherwise written only at import time).
+            # December 16, 2026: the cylinder layout too. Parts fitment
+            # reads bike_models.cylinder_config, so a layout corrected in
+            # the importer reached the config blob but not the fit rules.
             db.conn.execute(
                 "UPDATE bike_models SET "
                 "displacement_cc=COALESCE(?, displacement_cc), "
@@ -172,6 +175,7 @@ def main():
                 "peak_torque_nm=COALESCE(?, peak_torque_nm), "
                 "dry_mass_kg=COALESCE(?, dry_mass_kg), "
                 "wet_mass_kg=COALESCE(?, wet_mass_kg), "
+                "cylinder_config=COALESCE(?, cylinder_config), "
                 "updated_at=CURRENT_TIMESTAMP "
                 "WHERE id=?",
                 (
@@ -180,6 +184,7 @@ def main():
                     getattr(spec, "peak_torque_nm", None),
                     getattr(spec, "dry_mass_kg", None),
                     getattr(spec, "wet_mass_kg", None),
+                    cfg.engine.cylinder_config,
                     row["model_id"],
                 ),
             )
