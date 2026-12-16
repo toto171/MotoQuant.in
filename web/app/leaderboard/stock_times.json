@@ -178,17 +178,6 @@
    "trap_kmh": 233.8
   },
   {
-   "id": 27,
-   "manufacturer": "Honda",
-   "model": "CBR1000RR (2008-2012)",
-   "year_from": 2008,
-   "year_to": 2012,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 9.96,
-   "trap_kmh": 240.3
-  },
-  {
    "id": 50,
    "manufacturer": "BMW",
    "model": "S 1000 RR (2019-2024)",
@@ -409,17 +398,6 @@
    "trap_kmh": 234.7
   },
   {
-   "id": 28,
-   "manufacturer": "Honda",
-   "model": "CBR 1000RR Fireblade SP (2017-2019)",
-   "year_from": 2017,
-   "year_to": 2019,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.13,
-   "trap_kmh": 236.1
-  },
-  {
    "id": 244,
    "manufacturer": "MV Agusta",
    "model": "F4 1000 R (2010-2018)",
@@ -451,6 +429,17 @@
    "displacement_cc": 1160.0,
    "et_s": 10.14,
    "trap_kmh": 231.8
+  },
+  {
+   "id": 28,
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade SP (2017-2019)",
+   "year_from": 2017,
+   "year_to": 2019,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.143,
+   "trap_kmh": 235.5
   },
   {
    "id": 129,
@@ -640,6 +629,17 @@
    "trap_kmh": 230.9
   },
   {
+   "id": 27,
+   "manufacturer": "Honda",
+   "model": "CBR1000RR (2008-2012)",
+   "year_from": 2008,
+   "year_to": 2012,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.245,
+   "trap_kmh": 229.2
+  },
+  {
    "id": 333,
    "manufacturer": "Honda",
    "model": "RC213V-S (2015-2016)",
@@ -647,7 +647,7 @@
    "year_to": 2016,
    "category": "sport",
    "displacement_cc": 999.0,
-   "et_s": 10.253,
+   "et_s": 10.252,
    "trap_kmh": 227.4
   },
   {
@@ -794,17 +794,6 @@
    "trap_kmh": 223.3
   },
   {
-   "id": 26,
-   "manufacturer": "Honda",
-   "model": "CBR 1000RR Fireblade (2004-2007)",
-   "year_from": 2004,
-   "year_to": 2007,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.374,
-   "trap_kmh": 225.4
-  },
-  {
    "id": 222,
    "manufacturer": "Suzuki",
    "model": "B-King (2008-2012)",
@@ -836,6 +825,17 @@
    "displacement_cc": 955.0,
    "et_s": 10.394,
    "trap_kmh": 224.2
+  },
+  {
+   "id": 26,
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade (2004-2007)",
+   "year_from": 2004,
+   "year_to": 2007,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.395,
+   "trap_kmh": 224.4
   },
   {
    "id": 59,
@@ -955,8 +955,8 @@
    "year_to": 2001,
    "category": "sport",
    "displacement_cc": 929.0,
-   "et_s": 10.497,
-   "trap_kmh": 220.9
+   "et_s": 10.517,
+   "trap_kmh": 220.2
   },
   {
    "id": 4613,
@@ -1058,6 +1058,17 @@
    "trap_kmh": 210.5
   },
   {
+   "id": 4587,
+   "manufacturer": "Honda",
+   "model": "CB1000 Hornet SP (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 999.0,
+   "et_s": 10.605,
+   "trap_kmh": 214.1
+  },
+  {
    "id": 231,
    "manufacturer": "Ducati",
    "model": "848 EVO (2011-2013)",
@@ -1067,17 +1078,6 @@
    "displacement_cc": 849.0,
    "et_s": 10.609,
    "trap_kmh": 217.5
-  },
-  {
-   "id": 4587,
-   "manufacturer": "Honda",
-   "model": "CB1000 Hornet SP (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 999.0,
-   "et_s": 10.639,
-   "trap_kmh": 212.8
   },
   {
    "id": 230,
@@ -1109,8 +1109,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 999.0,
-   "et_s": 10.659,
-   "trap_kmh": 211.7
+   "et_s": 10.677,
+   "trap_kmh": 211.0
   },
   {
    "id": 123,
@@ -1168,17 +1168,6 @@
    "trap_kmh": 209.6
   },
   {
-   "id": 320,
-   "manufacturer": "Honda",
-   "model": "CBR900RR (1998-1999)",
-   "year_from": 1998,
-   "year_to": 1999,
-   "category": "sport",
-   "displacement_cc": 918.5,
-   "et_s": 10.722,
-   "trap_kmh": 213.1
-  },
-  {
    "id": 206,
    "manufacturer": "Yamaha",
    "model": "FZ1 Fazer (2006-2015)",
@@ -1223,17 +1212,6 @@
    "trap_kmh": 209.8
   },
   {
-   "id": 32,
-   "manufacturer": "Honda",
-   "model": "CB1000R (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 998.0,
-   "et_s": 10.751,
-   "trap_kmh": 208.3
-  },
-  {
    "id": 322,
    "manufacturer": "Yamaha",
    "model": "FZR1000 EXUP (1989-1995)",
@@ -1265,6 +1243,28 @@
    "displacement_cc": 798.0,
    "et_s": 10.757,
    "trap_kmh": 212.1
+  },
+  {
+   "id": 32,
+   "manufacturer": "Honda",
+   "model": "CB1000R (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 998.0,
+   "et_s": 10.768,
+   "trap_kmh": 207.8
+  },
+  {
+   "id": 320,
+   "manufacturer": "Honda",
+   "model": "CBR900RR (1998-1999)",
+   "year_from": 1998,
+   "year_to": 1999,
+   "category": "sport",
+   "displacement_cc": 918.5,
+   "et_s": 10.778,
+   "trap_kmh": 211.2
   },
   {
    "id": 4621,
@@ -1461,8 +1461,8 @@
    "year_to": 2015,
    "category": "naked",
    "displacement_cc": 1050.0,
-   "et_s": 10.89,
-   "trap_kmh": 205.5
+   "et_s": 10.892,
+   "trap_kmh": 205.4
   },
   {
    "id": 205,
@@ -1520,6 +1520,17 @@
    "trap_kmh": 204.4
   },
   {
+   "id": 95,
+   "manufacturer": "Triumph",
+   "model": "Daytona 675 (2013-2017)",
+   "year_from": 2013,
+   "year_to": 2017,
+   "category": "sport",
+   "displacement_cc": 675.0,
+   "et_s": 10.931,
+   "trap_kmh": 208.3
+  },
+  {
    "id": 4629,
    "manufacturer": "Kawasaki",
    "model": "Ninja 1100SX (2025-2026)",
@@ -1562,17 +1573,6 @@
    "displacement_cc": 599.0,
    "et_s": 10.957,
    "trap_kmh": 206.3
-  },
-  {
-   "id": 95,
-   "manufacturer": "Triumph",
-   "model": "Daytona 675 (2013-2017)",
-   "year_from": 2013,
-   "year_to": 2017,
-   "category": "sport",
-   "displacement_cc": 675.0,
-   "et_s": 10.96,
-   "trap_kmh": 207.3
   },
   {
    "id": 319,
@@ -1648,8 +1648,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 599.0,
-   "et_s": 10.999,
-   "trap_kmh": 207.8
+   "et_s": 10.995,
+   "trap_kmh": 207.9
   },
   {
    "id": 720,
@@ -1659,8 +1659,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 765.0,
-   "et_s": 11.007,
-   "trap_kmh": 207.1
+   "et_s": 11.001,
+   "trap_kmh": 207.2
   },
   {
    "id": 1722,
@@ -1672,17 +1672,6 @@
    "displacement_cc": 947.0,
    "et_s": 11.008,
    "trap_kmh": 199.9
-  },
-  {
-   "id": 96,
-   "manufacturer": "Triumph",
-   "model": "Street Triple 765 RS (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 765.0,
-   "et_s": 11.018,
-   "trap_kmh": 203.9
   },
   {
    "id": 761,
@@ -1705,6 +1694,17 @@
    "displacement_cc": 1198.0,
    "et_s": 11.031,
    "trap_kmh": 198.9
+  },
+  {
+   "id": 96,
+   "manufacturer": "Triumph",
+   "model": "Street Triple 765 RS (2020-2024)",
+   "year_from": 2020,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 765.0,
+   "et_s": 11.039,
+   "trap_kmh": 203.2
   },
   {
    "id": 251,
@@ -1751,17 +1751,6 @@
    "trap_kmh": 194.3
   },
   {
-   "id": 4616,
-   "manufacturer": "Triumph",
-   "model": "Speed Triple 1050 (2005-2010)",
-   "year_from": 2005,
-   "year_to": 2010,
-   "category": "naked",
-   "displacement_cc": 1050.0,
-   "et_s": 11.094,
-   "trap_kmh": 200.7
-  },
-  {
    "id": 243,
    "manufacturer": "Triumph",
    "model": "Tiger 1200 GT Pro (2022-2026)",
@@ -1793,6 +1782,17 @@
    "displacement_cc": 948.0,
    "et_s": 11.115,
    "trap_kmh": 197.5
+  },
+  {
+   "id": 4616,
+   "manufacturer": "Triumph",
+   "model": "Speed Triple 1050 (2005-2010)",
+   "year_from": 2005,
+   "year_to": 2010,
+   "category": "naked",
+   "displacement_cc": 1050.0,
+   "et_s": 11.124,
+   "trap_kmh": 199.8
   },
   {
    "id": 47,
@@ -1949,6 +1949,17 @@
    "trap_kmh": 198.6
   },
   {
+   "id": 4640,
+   "manufacturer": "Triumph",
+   "model": "Trident 800 (2026)",
+   "year_from": 2026,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 798.0,
+   "et_s": 11.291,
+   "trap_kmh": 195.2
+  },
+  {
    "id": 128,
    "manufacturer": "BMW",
    "model": "R 1250 GS (2019-2025)",
@@ -1958,17 +1969,6 @@
    "displacement_cc": 1254.0,
    "et_s": 11.306,
    "trap_kmh": 193.3
-  },
-  {
-   "id": 4640,
-   "manufacturer": "Triumph",
-   "model": "Trident 800 (2026)",
-   "year_from": 2026,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 798.0,
-   "et_s": 11.307,
-   "trap_kmh": 194.7
   },
   {
    "id": 4618,
@@ -2099,8 +2099,8 @@
    "year_to": 2004,
    "category": "sport",
    "displacement_cc": 955.0,
-   "et_s": 11.385,
-   "trap_kmh": 196.0
+   "et_s": 11.396,
+   "trap_kmh": 195.7
   },
   {
    "id": 321,
@@ -2279,6 +2279,17 @@
    "trap_kmh": 187.2
   },
   {
+   "id": 301,
+   "manufacturer": "Triumph",
+   "model": "Daytona 660 (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 660.0,
+   "et_s": 11.58,
+   "trap_kmh": 189.0
+  },
+  {
    "id": 212,
    "manufacturer": "Kawasaki",
    "model": "Z750 (2007-2012)",
@@ -2288,17 +2299,6 @@
    "displacement_cc": 748.0,
    "et_s": 11.584,
    "trap_kmh": 188.4
-  },
-  {
-   "id": 301,
-   "manufacturer": "Triumph",
-   "model": "Daytona 660 (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 660.0,
-   "et_s": 11.585,
-   "trap_kmh": 188.9
   },
   {
    "id": 781,
@@ -2466,17 +2466,6 @@
    "trap_kmh": 181.5
   },
   {
-   "id": 200,
-   "manufacturer": "Honda",
-   "model": "VFR800F Interceptor (2014-2021)",
-   "year_from": 2014,
-   "year_to": 2021,
-   "category": "sport",
-   "displacement_cc": 782.0,
-   "et_s": 11.727,
-   "trap_kmh": 185.3
-  },
-  {
    "id": 207,
    "manufacturer": "Yamaha",
    "model": "FZ6 Fazer (2004-2009)",
@@ -2499,15 +2488,15 @@
    "trap_kmh": 184.2
   },
   {
-   "id": 3604,
+   "id": 200,
    "manufacturer": "Honda",
-   "model": "CBR650R E-Clutch (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
+   "model": "VFR800F Interceptor (2014-2021)",
+   "year_from": 2014,
+   "year_to": 2021,
    "category": "sport",
-   "displacement_cc": 648.72,
-   "et_s": 11.732,
-   "trap_kmh": 190.9
+   "displacement_cc": 782.0,
+   "et_s": 11.75,
+   "trap_kmh": 184.8
   },
   {
    "id": 3126,
@@ -2521,6 +2510,17 @@
    "trap_kmh": 182.9
   },
   {
+   "id": 3604,
+   "manufacturer": "Honda",
+   "model": "CBR650R E-Clutch (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "sport",
+   "displacement_cc": 648.72,
+   "et_s": 11.76,
+   "trap_kmh": 190.1
+  },
+  {
    "id": 31,
    "manufacturer": "Honda",
    "model": "CBR650R (2019-2024)",
@@ -2528,8 +2528,8 @@
    "year_to": 2024,
    "category": "sport",
    "displacement_cc": 649.0,
-   "et_s": 11.756,
-   "trap_kmh": 188.6
+   "et_s": 11.782,
+   "trap_kmh": 187.9
   },
   {
    "id": 707,
@@ -2649,8 +2649,8 @@
    "year_to": 2025,
    "category": "naked",
    "displacement_cc": 649.0,
-   "et_s": 11.903,
-   "trap_kmh": 182.4
+   "et_s": 11.906,
+   "trap_kmh": 182.3
   },
   {
    "id": 4597,
@@ -2682,7 +2682,7 @@
    "year_to": 2018,
    "category": "naked",
    "displacement_cc": 649.0,
-   "et_s": 11.927,
+   "et_s": 11.928,
    "trap_kmh": 186.0
   },
   {
@@ -2770,7 +2770,7 @@
    "year_to": 2016,
    "category": "naked",
    "displacement_cc": 649.0,
-   "et_s": 12.037,
+   "et_s": 12.038,
    "trap_kmh": 184.0
   },
   {
@@ -2924,8 +2924,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 660.0,
-   "et_s": 12.252,
-   "trap_kmh": 175.3
+   "et_s": 12.234,
+   "trap_kmh": 175.6
   },
   {
    "id": 4604,

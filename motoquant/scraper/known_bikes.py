@@ -464,7 +464,14 @@ HONDA_CBR1000RR_2004 = spec_from_dict(
         "stroke_mm": 56.5,
         "compression_ratio": 12.2,
         "cylinders": 4,
-        "peak_power_hp": 172.0,
+        "rated_power": {
+            "kw": 126.4,
+            "reads": [
+                "motorcyclespecs CBR1000RR 2005 (same bike as 2004): '126,4 kW / 172 hp @ 11250 rpm'",
+                "Motorrad & Reisen CBR1000RR 2004: '171 PS ( 125,8 kW )' (within 0.5 %)",
+            ],
+        },
+        "peak_power_hp": 169.5,
         "peak_power_rpm": 11250,
         "peak_torque_nm": 108.0,
         "peak_torque_rpm": 8500,
@@ -502,7 +509,14 @@ HONDA_CBR1000RR_2017 = spec_from_dict(
         "stroke_mm": 55.1,
         "compression_ratio": 13.1,
         "cylinders": 4,
-        "peak_power_hp": 192.0,
+        "rated_power": {
+            "kw": 141.0,
+            "reads": [
+                "Honda Hungary 2017 CBR1000RR Fireblade SP press kit: 'Csúcsteljesítmény 141 kW/13 000 f./perc'",
+                "Motorrad & Reisen CBR1000RR SP 2017: '192 PS ( 141 kW )'",
+            ],
+        },
+        "peak_power_hp": 189.1,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 114.0,
         "peak_torque_rpm": 11000,
@@ -541,6 +555,13 @@ HONDA_CBR600RR_2007 = spec_from_dict(
         "stroke_mm": 42.5,
         "compression_ratio": 12.2,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 88.0,
+            "reads": [
+                "motorcyclespecs CBR600RR 2007: '118 hp / 88.1 kW @ 13500 rpm'",
+                "Motorrad & Reisen CBR600RR 2007: '120 PS ( 88 kW ) bei 13.500 U/min'",
+            ],
+        },
         "peak_power_hp": 118.0,
         "peak_power_rpm": 14000,
         "peak_torque_nm": 68.0,
@@ -1521,7 +1542,14 @@ HONDA_CB1000R_2021 = spec_from_dict(
         "stroke_mm": 56.5,
         "compression_ratio": 11.6,
         "cylinders": 4,
-        "peak_power_hp": 145.0,
+        "rated_power": {
+            "kw": 107.0,
+            "reads": [
+                "Honda UK CB1000R Black Edition 2021 specifications: 'Max. Power Output 107kW @ 10,500rpm'",
+                "1000PS CB 1000 R 2021: 'Engine power 145 HP' at '10,500 rpm' (1000PS prints PS as HP; 145 PS = 106.6 kW)",
+            ],
+        },
+        "peak_power_hp": 143.5,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 104.0,
         "peak_torque_rpm": 8250,
@@ -1562,7 +1590,14 @@ HONDA_CBR650R_2019 = spec_from_dict(
         "stroke_mm": 46.0,
         "compression_ratio": 11.6,
         "cylinders": 4,
-        "peak_power_hp": 95.0,
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "Honda Motor Europe 2019 CBR650R press kit: 'Max. Power Output 70kW @ 12,000rpm (95/1/EC)'",
+                "Motorrad & Reisen CBR650R 2019: '95 PS ( 70 kW ) bei 12.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 93.9,
         "peak_power_rpm": 12000,
         "peak_torque_nm": 64.0,
         "peak_torque_rpm": 8500,
@@ -1954,7 +1989,14 @@ TRIUMPH_STREET_TRIPLE_765_RS = spec_from_dict(
         "stroke_mm": 52.3,
         "compression_ratio": 12.6,
         "cylinders": 3,
-        "peak_power_hp": 123.0,
+        "rated_power": {
+            "kw": 90.5,
+            "reads": [
+                "Triumph media kit 2020 Street Triple RS: 'Max power 123PS / 121.36 BHP (90.5kW) @11750rpm'",
+                "motorcyclespecs Street Triple RS 2020: '121.3 hp / 123 PS / 90 kW @ 11,750 rpm' (within 0.6 %)",
+            ],
+        },
+        "peak_power_hp": 121.4,
         "peak_power_rpm": 11700,
         "peak_torque_nm": 79.0,
         "peak_torque_rpm": 9350,
@@ -1989,7 +2031,14 @@ TRIUMPH_DAYTONA_675 = spec_from_dict(
         "stroke_mm": 52.3,
         "compression_ratio": 12.65,
         "cylinders": 3,
-        "peak_power_hp": 123.0,
+        "rated_power": {
+            "kw": 94.0,
+            "reads": [
+                "moto-data Daytona 675 2013: '94 kW / 126 hp @ 12500rpm'",
+                "Motorrad & Reisen Daytona 675 2013: '128 PS ( 93,4 kW ) bei 12.500 U/min' (128 PS = 94.1 kW; its kW within 0.6 %)",
+            ],
+        },
+        "peak_power_hp": 126.1,
         "peak_power_rpm": 12500,
         "peak_torque_nm": 72.0,
         "peak_torque_rpm": 11700,
@@ -2671,7 +2720,14 @@ HONDA_CBR1000RR_2008 = spec_from_dict(
         "stroke_mm": 55.1,
         "compression_ratio": 12.3,
         "cylinders": 4,
-        "peak_power_hp": 178.0,
+        "rated_power": {
+            "kw": 131.0,
+            "reads": [
+                "motorcyclespecs CBR1000RR 2008: '175.6 hp / 131.0 kW @ 12000 rpm'",
+                "Motorrad & Reisen CBR1000RR 2008: '178 PS (131 kW) bei 12.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 175.7,
         "peak_power_rpm": 12000,
         "peak_torque_nm": 112.0,
         # Peak torque at 8,500 rpm, not 9,500: Honda's 95/1/EC figures as
@@ -5073,7 +5129,14 @@ HONDA_CB650R_2021 = spec_from_dict(
         "stroke_mm": 46.0,
         "compression_ratio": 11.6,
         "cylinders": 4,
-        "peak_power_hp": 94.0,
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "motorcyclespecs CB650R 2021: '70kW / 94 hp @ 12000rpm'",
+                "Motorrad & Reisen CB650R 2021: '95 PS ( 70 kW ) bei 12.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 93.9,
         "peak_power_rpm": 12000,
         "peak_torque_nm": 63.0,
         "peak_torque_rpm": 8500,
@@ -5629,7 +5692,14 @@ TRIUMPH_TRIDENT_660_2021 = spec_from_dict(
         "stroke_mm": 51.1,
         "compression_ratio": 11.95,
         "cylinders": 3,
-        "peak_power_hp": 80.0,
+        "rated_power": {
+            "kw": 60.0,
+            "reads": [
+                "Triumph Motorcycles USA Trident 660 2021 page: 'Max power 81 PS / 81 HP (60 kW) @ 10,250 rpm'",
+                "Motorrad & Reisen Trident 660 2021: '81 PS ( 60 kW ) bei 10.250 U/min'",
+            ],
+        },
+        "peak_power_hp": 80.5,
         "peak_power_rpm": 10250,
         "peak_torque_nm": 64.0,
         "peak_torque_rpm": 6250,
@@ -8453,7 +8523,14 @@ HONDA_CBR929RR_2000 = spec_from_dict(
         "stroke_mm": 54.0,
         "compression_ratio": 11.3,
         "cylinders": 4,
-        "peak_power_hp": 152.0,
+        "rated_power": {
+            "kw": 111.8,
+            "reads": [
+                "motorcyclespecs CBR929RR 2001: '111.8 kW / 152 hp @ 10750rpm'",
+                "Motorrad & Reisen CBR900RR 2000: '152 PS ( 111,9 kW ) bei 11.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 149.9,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 104.0,
         "peak_torque_rpm": 8500,
@@ -8567,7 +8644,14 @@ HONDA_VFR800_2014 = spec_from_dict(
         "stroke_mm": 48.0,
         "compression_ratio": 11.8,
         "cylinders": 4,
-        "peak_power_hp": 106.0,
+        "rated_power": {
+            "kw": 77.9,
+            "reads": [
+                "Honda Motor Europe 2014 VFR800F press pack: 'Max. Power Output 77.9kW @ 10,250rpm'",
+                "Motorrad & Reisen VFR800F 2014: '106 PS ( 78 kW ) bei 10.250 U/min'",
+            ],
+        },
+        "peak_power_hp": 104.5,
         "peak_power_rpm": 10250,
         "peak_torque_nm": 75.0,
         "peak_torque_rpm": 8500,
@@ -10277,7 +10361,14 @@ TRIUMPH_SPRINT_ST_955_2003 = spec_from_dict(
         "stroke_mm": 65.0,
         "compression_ratio": 11.2,
         "cylinders": 3,
-        "peak_power_hp": 118.0,
+        "rated_power": {
+            "kw": 87.5,
+            "reads": [
+                "motorcyclespecs Sprint ST 2003: '87.5 kW / 120 hp @ 9100 rpm'",
+                "Motorrad & Reisen Sprint ST 2003: '120 PS ( 87,6 kW ) bei 9.100 U/min'",
+            ],
+        },
+        "peak_power_hp": 117.3,
         "peak_power_rpm": 9250,
         "peak_torque_nm": 98.0,
         "peak_torque_rpm": 6500,
@@ -13123,8 +13214,15 @@ TRIUMPH_DAYTONA_660_2024 = spec_from_dict(
         "stroke_mm": 51.1,
         "compression_ratio": 12.05,
         "cylinders": 3,
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "Triumph New Zealand Daytona 660 specification: 'Max Power EC 70 kW (95PS) at 11,250 rpm'",
+                "Motorrad & Reisen Daytona 660 2024: '95 PS ( 69,9 kW ) bei 11.250 U/min'",
+            ],
+        },
         # 95 PS = 93.7 hp
-        "peak_power_hp": 93.7,
+        "peak_power_hp": 93.9,
         "peak_power_rpm": 11250,
         "peak_torque_nm": 69.0,
         "peak_torque_rpm": 8250,
@@ -13759,7 +13857,14 @@ HONDA_CBR900RR_1998 = spec_from_dict(
         "stroke_mm": 58.0,
         "compression_ratio": 10.2,
         "cylinders": 4,
-        "peak_power_hp": 130.0,
+        "rated_power": {
+            "kw": 94.1,
+            "reads": [
+                "motorcyclespecs CBR900RR 1998: '94.1 kW / 128 hp @ 10500rpm'",
+                "Motorrad & Reisen CBR900RR 1998: '130 PS (94,9 kW) bei 10.500 U/min' (kW within 0.9 %; its 130 PS does not match its own kW)",
+            ],
+        },
+        "peak_power_hp": 126.2,
         "peak_power_rpm": 11500,
         "peak_torque_nm": 99.0,
         "peak_torque_rpm": 9500,

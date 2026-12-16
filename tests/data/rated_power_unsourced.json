@@ -597,18 +597,6 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Honda|CB1000 Hornet SP (2025-2026)|2025": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CB1000 Hornet|2025": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CB1000R|2021": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Honda|CB1100|2013": {
    "class": "big_road_1100p",
    "why": "not read yet"
@@ -645,40 +633,12 @@
    "class": "mid_twin_300_500",
    "why": "not read yet"
   },
-  "Honda|CB650F|2014": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CB650F|2017": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CB650R|2021": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Honda|CB750 Hornet|2023": {
    "class": "sport_twin_600_1300",
    "why": "not read yet"
   },
-  "Honda|CBR 1000RR Fireblade SP|2017": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CBR 1000RR Fireblade|2004": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Honda|CBR 250R|2011": {
    "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Honda|CBR 600RR (2013-2020)|2013": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CBR 600RR|2007": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Honda|CBR1000RR-R Fireblade SP|2020": {
@@ -687,10 +647,6 @@
   },
   "Honda|CBR1000RR-R Fireblade SP|2024": {
    "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Honda|CBR1000RR|2008": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Honda|CBR1100XX Super Blackbird (1997-1998)|1997": {
@@ -721,33 +677,13 @@
    "class": "mid_twin_300_500",
    "why": "not read yet"
   },
-  "Honda|CBR600RR (2024-2026)|2024": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CBR650R E-Clutch|2024": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CBR650R|2019": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Honda|CBR900RR Fireblade|1992": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CBR900RR|1998": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Honda|CBR929RR Fireblade|2000": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "sources disagree: motorcyclespecs 1992 '89.7 kW / 122 hp @ 10500rpm'; Motorrad & Reisen '125 PS (92 kW) bei 10.000'; Honda's CBR history page prints no power; no Honda document read"
   },
   "Honda|CBR954RR Fireblade|2002": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "sources disagree: motorcyclespecs '113 kW / 154 hp @ 11250'; Motorrad & Reisen '150 PS (110 kW)'; Honda's Japanese news page is the domestic 67 kW bike"
   },
   "Honda|CL250|2023": {
    "class": "entry_200_300",
@@ -817,13 +753,9 @@
    "class": "mid_twin_300_500",
    "why": "not read yet"
   },
-  "Honda|RC213V-S|2015": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Honda|RC30 (VFR750R)|1988": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "the same 112 read as PS and as hp: Motorrad & Reisen '112 PS ( 82 kW )' (no rpm), motorcyclespecs '83.5 kW / 112 hp @ 11500 rpm'; both well under the stored 118; no Honda document read"
   },
   "Honda|RS150R (Malaysia)|2017": {
    "class": "commuter_sub150",
@@ -855,10 +787,6 @@
   },
   "Honda|Unicorn|2020": {
    "class": "entry_150_200",
-   "why": "not read yet"
-  },
-  "Honda|VFR800F Interceptor|2014": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Honda|VTR1000 SP2 (RC51)|2002": {
@@ -1577,17 +1505,9 @@
    "class": "sport_twin_600_1300",
    "why": "not read yet"
   },
-  "Triumph|Daytona 660|2024": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Triumph|Daytona 675|2013": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Triumph|Daytona 955i|2002": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "the same 147 read as PS and as hp: Motorrad & Reisen 2002 '147 PS ( 108 kW ) bei 10.700', motorcyclespecs 2002 '110 kW / 147 hp @ 10700 rpm'; no Triumph document read"
   },
   "Triumph|Rocket 3 R|2020": {
    "class": "cruiser_1300p",
@@ -1607,14 +1527,6 @@
   },
   "Triumph|Speed T4|2024": {
    "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Triumph|Speed Triple 1050 (2005-2010)|2005": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Triumph|Speed Triple 1050 (2011-2015)|2011": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Triumph|Speed Triple 1200 RR|2022": {
@@ -1637,21 +1549,9 @@
    "class": "sport_twin_600_1300",
    "why": "not read yet"
   },
-  "Triumph|Sprint ST 955i|2003": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
   "Triumph|Street Triple 675 (2007-2012)|2007": {
    "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Triumph|Street Triple 765 RS|2020": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Triumph|Street Triple 765 R|2023": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
+   "why": "market split: Motorrad & Reisen 2007 '106 PS ( 78 kW )' and motorcyclespecs '78 kW' match the French 106 ch version; moto-net's maker sheet prints the full version at 108 ch @ 11,700"
   },
   "Triumph|Thruxton 1200 R|2016": {
    "class": "sport_twin_600_1300",
@@ -1675,14 +1575,6 @@
   },
   "Triumph|Tiger Sport 800|2025": {
    "class": "adventure",
-   "why": "not read yet"
-  },
-  "Triumph|Trident 660|2021": {
-   "class": "litre_sport_600_1000",
-   "why": "not read yet"
-  },
-  "Triumph|Trident 800 (2026)|2026": {
-   "class": "litre_sport_600_1000",
    "why": "not read yet"
   },
   "Yamaha|Aerox 155 (SE Asia)|2020": {

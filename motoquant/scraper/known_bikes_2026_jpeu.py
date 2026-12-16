@@ -470,7 +470,14 @@ TRIUMPH_SPEED_TRIPLE_1050_2005 = spec_from_dict(
         "bore_mm": 79.0,
         "stroke_mm": 71.4,
         "cylinders": 3,
-        "peak_power_hp": 129.0,
+        "rated_power": {
+            "kw": 94.9,
+            "reads": [
+                "motorcyclespecs Speed Triple 2005: '94.9 kW / 131 hp @ 9100 rpm'",
+                "Motorrad & Reisen Speed Triple 2005: '130 PS ( 94,9 kW ) bei 9.100 U/min'",
+            ],
+        },
+        "peak_power_hp": 127.3,
         "peak_power_rpm": 9100,
         "peak_torque_nm": 105.0,
         "peak_torque_rpm": 5100,
@@ -528,7 +535,14 @@ TRIUMPH_SPEED_TRIPLE_1050_2011 = spec_from_dict(
         "bore_mm": 79.0,
         "stroke_mm": 71.4,
         "cylinders": 3,
-        "peak_power_hp": 133.0,  # 135 PS @ 9,400 rpm
+        "rated_power": {
+            "kw": 99.0,
+            "reads": [
+                "bikesales launch report 2011 Speed Triple, spec box: 'Claimed maximum power: 135hp (99kW) at 9400rpm'",
+                "Motorrad & Reisen Speed Triple 2011: '135 PS ( 99 kW ) bei 9.250 U/min'",
+            ],
+        },
+        "peak_power_hp": 132.8,  # 135 PS @ 9,400 rpm
         "peak_power_rpm": 9400,
         "peak_torque_nm": 111.0,
         "peak_torque_rpm": 7750,
