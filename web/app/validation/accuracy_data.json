@@ -6,19 +6,19 @@
   "Hayabusa": 10.0834
  },
  "n_matched": 283,
- "n_benchmarks": 314,
- "n_stated_conditions": 185,
+ "n_benchmarks": 315,
+ "n_stated_conditions": 186,
  "overall": {
   "n": 283,
-  "w_mean_abs": 0.2193,
-  "w_bias": -0.0404,
-  "raw_mean_abs": 0.2429
+  "w_mean_abs": 0.2203,
+  "w_bias": -0.0406,
+  "raw_mean_abs": 0.2438
  },
  "distribution": {
-  "within_0_05": 47,
-  "within_0_10": 91,
+  "within_0_05": 46,
+  "within_0_10": 90,
   "within_0_20": 156,
-  "within_0_50": 254,
+  "within_0_50": 253,
   "within_1_00": 275
  },
  "clusters": {
@@ -101,9 +101,9 @@
   },
   "commuter-sub150": {
    "n": 8,
-   "w_mean_abs": 0.2618,
-   "w_bias": -0.2589,
-   "raw_mean_abs": 0.272,
+   "w_mean_abs": 0.2962,
+   "w_bias": -0.2669,
+   "raw_mean_abs": 0.3034,
    "label": "Commuter (under 150cc)"
   },
   "two-stroke": {
@@ -423,27 +423,6 @@
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Honda",
-   "model": "CB150R StreetFire (Indonesia)",
-   "year": 2017,
-   "disp_cc": 149.16,
-   "real_et": 18.5,
-   "sim_et": 18.5104,
-   "delta": 0.0104,
-   "abs_delta": 0.0104,
-   "real_trap": 107.2,
-   "sim_trap": 112.8,
-   "cluster": "commuter-sub150",
-   "cluster_label": "Commuter (under 150cc)",
-   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2021)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 18.8036,
    "n_tests": 1,
    "tests": null
   },
@@ -2706,6 +2685,44 @@
    "sim_et_generic": 10.4895,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CB150R StreetFire (Indonesia)",
+   "year": 2017,
+   "disp_cc": 149.16,
+   "real_et": 18.55,
+   "sim_et": 18.657,
+   "delta": 0.107,
+   "abs_delta": 0.107,
+   "real_trap": 107.2,
+   "sim_trap": 112.8,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2021)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 18.8036,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 5/2021)",
+     "weight": 1.0,
+     "real_et": 18.5,
+     "sim_et": 18.5104,
+     "delta": 0.0104,
+     "conditions": "row"
+    },
+    {
+     "source": "GridOto Racelogic instrumented 402m comparo vs W175 and MegaPro FI (Indonesia, 1/2018)",
+     "weight": 1.0,
+     "real_et": 18.6,
+     "sim_et": 18.8036,
+     "delta": 0.2036,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Yamaha",
@@ -6085,27 +6102,6 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "Raider R150 Fi (2017-2026)",
-   "year": 2017,
-   "disp_cc": 147.3,
-   "real_et": 17.5,
-   "sim_et": 17.1506,
-   "delta": -0.3494,
-   "abs_delta": 0.3494,
-   "real_trap": 0.0,
-   "sim_trap": 122.8,
-   "cluster": "commuter-sub150",
-   "cluster_label": "Commuter (under 150cc)",
-   "source": "Otomotif Racelogic instrumented 402m best-run list, All New Satria F150 FI (Indonesia, 6/2016)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "KTM",
    "model": "990 RC R",
    "year": 2025,
@@ -6838,6 +6834,27 @@
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Suzuki",
+   "model": "Raider R150 Fi (2017-2026)",
+   "year": 2017,
+   "disp_cc": 147.3,
+   "real_et": 17.5,
+   "sim_et": 16.9961,
+   "delta": -0.5039,
+   "abs_delta": 0.5039,
+   "real_trap": 115.5,
+   "sim_trap": 123.6,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "Otomotif Racelogic instrumented 402m comparo vs carburettor Satria F150, All New Satria F150 FI (Indonesia, 3/2016)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 17.1506,
    "n_tests": 1,
    "tests": null
   },

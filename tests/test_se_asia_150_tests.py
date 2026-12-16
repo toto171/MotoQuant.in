@@ -36,7 +36,9 @@ ROWS = {
     ("Yamaha", "MT-15 (Indonesia)", 2021): (17.30, 114.3),
     ("Yamaha", "Y15ZR", 2015): (19.30, 0.0),
     ("Yamaha", "Y15ZR", 2016): (18.60, 0.0),
-    ("Suzuki", "Raider R150 Fi", 2016): (17.50, 0.0),
+    # 2026-12-16: the speed from Otomotif's own March 2016 test, whose
+    # figures the list repeats (reports/commuter_second_tests_2026_12_16.md).
+    ("Suzuki", "Raider R150 Fi", 2016): (17.50, 115.5),
     ("Honda", "Sonic 150R", 2016): (18.40, 0.0),
     ("Honda", "Supra GTR 150", 2016): (18.20, 111.5),
 }
@@ -81,7 +83,7 @@ def test_each_catalog_bike_is_scored_on_its_tests():
     assert _tests("MT-15 V2") == []
     assert _tests("MT-15 V1") == []
     assert _tests("Y15ZR (Malaysia)") == [(18.60, 0.0), (19.30, 0.0)]
-    assert _tests("Raider R150 Fi (2017-2026)") == [(17.50, 0.0)]
+    assert _tests("Raider R150 Fi (2017-2026)") == [(17.50, 115.5)]
     assert _tests("Sonic 150R (Indonesia)") == [(18.40, 0.0)]
     assert _tests("Supra GTR 150 (Indonesia)") == [(18.20, 111.5)]
 
