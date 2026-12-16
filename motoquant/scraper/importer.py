@@ -281,6 +281,18 @@ _V_TWIN_MODEL_TOKENS = {
     # the LC8 V2 platform successor to the 1290 — without this token the
     # importer stamped it I2 (audit fix class F, bike 341).
     "1390",
+    # December 16, 2026 (layout audit): V-twins the importer stamped I2.
+    # Each layout is read in two documents in scripts/engine_layouts.json,
+    # which scripts/check_engine_layouts.py holds the catalog to.
+    "TL1000",  # Suzuki TL1000R: 90-degree V-twin
+    "V-Strom 650",  # Suzuki DL650: the SV650's 90-degree V-twin
+    "V-Strom 1050",  # Suzuki DL1050: 90-degree V-twin
+    "RSV Mille",  # Aprilia: Rotax 60-degree V-twin
+    "Tuono 1000",  # Aprilia Tuono 1000 R: the RSV's 60-degree V-twin
+    "MT-01",  # Yamaha: 48-degree V-twin
+    "Tesi 1D",  # Bimota: Ducati 851 90-degree V-twin
+    "1250TR-G",  # CFMoto: 75-degree V-twin
+    "Chinchilla",  # Benda Chinchilla 500: V-twin
 }
 
 # 4-cylinder V4 models (rest are assumed I4).
@@ -301,12 +313,22 @@ _V4_MODEL_TOKENS = {
     # fix classes B/F, bikes 273/274).
     "RD500",
     "RZV500",
+    # December 16, 2026 (layout audit, scripts/engine_layouts.json): V4s the
+    # importer stamped I4.
+    "V4SV",  # Norton V4SV: 72-degree V4
+    "VMAX",  # Yamaha VMAX 1200 (70-degree) and VMAX 1700 (65-degree) V4s
+}
+
+# 3-cylinder V3 models (rest are assumed I3). December 16, 2026 (layout
+# audit): Honda's NS400R is a 90-degree V3 two-stroke.
+_V3_MODEL_TOKENS = {
+    "NS400R",
 }
 
 
 def _infer_cylinder_config(spec: "BikeSpec") -> str | None:
     """
-    Infer the cylinder configuration (I4/V4/V2/I2/I1/I3/I6) from a BikeSpec.
+    Infer the cylinder configuration (I4/V4/V2/I2/I1/I3/V3/I6) from a BikeSpec.
 
     Used to populate EngineParams.cylinder_config at import time so the
     parts-compatibility engine can filter fitment by engine family.
@@ -331,6 +353,9 @@ def _infer_cylinder_config(spec: "BikeSpec") -> str | None:
                 return "V2"
         return "I2"
     if cyls == 3:
+        for tok in _V3_MODEL_TOKENS:
+            if tok in model:
+                return "V3"
         return "I3"
     if cyls == 4:
         for tok in _V4_MODEL_TOKENS:

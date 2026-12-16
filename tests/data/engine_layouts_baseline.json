@@ -1,0 +1,85 @@
+{
+ "about": "Findings of scripts/check_engine_layouts.py still open, each with why. tests/test_engine_layouts.py fails on a finding not listed here and on an entry that no longer fires. Correct the layout from its documents (scripts/engine_layouts.json), then remove the entry (reports/engine_layouts_2026_12.md).",
+ "findings": [
+  {
+   "key": "Aprilia|RS250|1995|differs-from-maker-document",
+   "why": "90-degree V-twin two-stroke in both documents. Correcting it drops the small-bike brake-line, cartridge-kit and battery rows (HEL, Race Tech, Shorai, Antigravity) whose rules use I1/I2 as a stand-in for small bikes and would add Zeeltronic's RS 125 ignition controller, whose rule names V2. Held for the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs V2 (Wikipedia, Aprilia RS250)"
+  },
+  {
+   "key": "BMW|R 12 nineT|2024|differs-from-maker-document",
+   "why": "Boxer twin in both documents (scripts/engine_layouts.json). The catalog has no flat_2 value yet, and no part moves for this row, but it changes with the other boxers so that one engine never carries two layouts. Held for one change with the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs flat_2 (Cycle News, 2024 BMW R 12 nineT and R 12 specs)"
+  },
+  {
+   "key": "BMW|R 1250 GS|2019|differs-from-maker-document",
+   "why": "Boxer twin in both documents (scripts/engine_layouts.json). The catalog has no flat_2 value yet, and correcting it would drop its own Akrapovic and Remus slip-ons (rules say I2) and two adventure rows (Moto-Master rotor, Wilbers shock) that use twin layouts as a stand-in for adventure bikes. Held for one change with the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs flat_2 (MCNews, the new 1254cc BMW Boxer engine with ShiftCam)"
+  },
+  {
+   "key": "BMW|R 1250 RT|2021|differs-from-maker-document",
+   "why": "Boxer twin in both documents (scripts/engine_layouts.json). The catalog has no flat_2 value yet, and correcting it would drop the Moto-Master rotor and Wilbers shock rows that use twin layouts as a stand-in for adventure and touring bikes. Held for one change with the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs flat_2 (MCNews, the new 1254cc BMW Boxer engine with ShiftCam)"
+  },
+  {
+   "key": "BMW|R 1300 GS|2024|differs-from-maker-document",
+   "why": "Boxer twin in both documents (scripts/engine_layouts.json). The catalog has no flat_2 value yet, and correcting it would drop the Moto-Master rotor and Wilbers shock rows that use twin layouts as a stand-in for adventure bikes. Held for one change with the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs flat_2 (BMW Group newsroom, the new 2024 BMW R 1300 GS)"
+  },
+  {
+   "key": "BMW|R 1300 R (2025-2026)|2025|differs-from-maker-document",
+   "why": "Boxer twin in both documents (scripts/engine_layouts.json). The catalog has no flat_2 value yet, and no part moves for this row, but it changes with the other boxers so that one engine never carries two layouts. Held for one change with the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs flat_2 (Cycle News, 2026 BMW R 1300 R first look)"
+  },
+  {
+   "key": "BMW|R 18|2020|differs-from-maker-document",
+   "why": "Boxer twin in both documents (scripts/engine_layouts.json). The catalog has no flat_2 value yet, and no part moves for this row, but it changes with the other boxers so that one engine never carries two layouts. Held for one change with the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs flat_2 (BMW Group newsroom, the new BMW R 18)"
+  },
+  {
+   "key": "BMW|R nineT|2014|differs-from-maker-document",
+   "why": "Boxer twin in both documents (scripts/engine_layouts.json). The catalog has no flat_2 value yet, and no part moves for this row, but it changes with the other boxers so that one engine never carries two layouts. Held for one change with the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs flat_2 (moto-data.net, BMW R nineT 2014)"
+  },
+  {
+   "key": "BMW|R1200GS|2013|differs-from-maker-document",
+   "why": "Boxer twin in both documents (scripts/engine_layouts.json). The catalog has no flat_2 value yet, and correcting it would drop its own Remus slip-on (rule says I2) and the Moto-Master rotor and Wilbers shock rows that use twin layouts as a stand-in for adventure bikes. Held for one change with the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs flat_2 (Ultimate Motorcycling, 2013 BMW R 1200 GS preview)"
+  },
+  {
+   "key": "Honda|CBR1000RR-R Fireblade SP|2020|same-engine-layout-conflict",
+   "why": "Two engines, not one: Honda gave the 2020 CBR1000RR-R the RC213V's 81 x 48.5 mm bore and stroke. The RC213V-S is a V4 and the Fireblade an inline four, so the rule's bore-and-stroke match is a coincidence here.",
+   "detail": "I4, but Honda RC213V-S 2015 on the same 81 x 48.5 mm engine is V4"
+  },
+  {
+   "key": "Honda|CBR1000RR-R Fireblade SP|2024|same-engine-layout-conflict",
+   "why": "Two engines, not one: Honda gave the 2020 CBR1000RR-R the RC213V's 81 x 48.5 mm bore and stroke. The RC213V-S is a V4 and the Fireblade an inline four, so the rule's bore-and-stroke match is a coincidence here.",
+   "detail": "I4, but Honda RC213V-S 2015 on the same 81 x 48.4 mm engine is V4"
+  },
+  {
+   "key": "Honda|NSR250R SP|1990|differs-from-maker-document",
+   "why": "90-degree V-twin two-stroke in both documents. Correcting it drops the small-bike brake-line, cartridge-kit and battery rows (HEL, Race Tech, Shorai, Antigravity) whose rules use I1/I2 as a stand-in for small bikes. Held for the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs V2 (Honda news release, 1990 NSR250R)"
+  },
+  {
+   "key": "Honda|RC213V-S|2015|same-engine-layout-conflict",
+   "why": "Two engines, not one: Honda gave the 2020 CBR1000RR-R the RC213V's 81 x 48.5 mm bore and stroke. The RC213V-S is a V4 and the Fireblade an inline four, so the rule's bore-and-stroke match is a coincidence here.",
+   "detail": "V4, but Honda CBR1000RR-R Fireblade SP 2020 on the same 81 x 48.5 mm engine is I4"
+  },
+  {
+   "key": "Honda|RC30 (VFR750R)|1988|differs-from-maker-document",
+   "why": "90-degree V4 in both documents. Correcting it drops 14 parts from the RC30; eight are suspension, brake and battery rows (K-Tech, Bitubo, Andreani, YSS, HyperPro, Vesrah, Antigravity) whose rules use I4 as a stand-in for a sport bike. Held for the mod lane to settle those rules first (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I4 vs V4 (moto-data.net, Honda VFR750R RC30 1987)"
+  },
+  {
+   "key": "Suzuki|RG500 Gamma|1985|differs-from-maker-document",
+   "why": "Square four in both documents. The catalog has no square_4 value, and the RG500's own Jollymoto chambers, a ZEX nitrous kit and 10 chassis rows match it through I4. Held until the value and those rules change together (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I4 vs square_4 (Suzuki digital archive, 1985 RG500 Gamma)"
+  },
+  {
+   "key": "Suzuki|RGV250 Gamma|1991|differs-from-maker-document",
+   "why": "90-degree V-twin two-stroke in both documents. Correcting it drops the small-bike brake-line, cartridge-kit and battery rows (HEL, Race Tech, Shorai, Antigravity) whose rules use I1/I2 as a stand-in for small bikes. Held for the mod lane (reports/engine_layouts_2026_12.md, section 4).",
+   "detail": "I2 vs V2 (Wikipedia, Suzuki RGV250)"
+  }
+ ]
+}

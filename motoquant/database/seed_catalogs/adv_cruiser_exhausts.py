@@ -52,7 +52,8 @@ def seed_adv_cruiser_exhausts(db) -> int:
     # ADVENTURE TWINS (I2, 600-1050cc)
     # ══════════════════════════════════════════════════════════════
 
-    # Suzuki V-Strom 650 (DL650) — 645cc I2
+    # Suzuki V-Strom 650 (DL650) — 645cc 90-degree V-twin (V2 since the
+    # layout audit, reports/engine_layouts_2026_12.md)
     parts.extend(
         [
             # SCP-CRM-VS650-FS removed 2026-12-15 (mod audit section 29):
@@ -72,7 +73,7 @@ def seed_adv_cruiser_exhausts(db) -> int:
                     "tier": "family",
                     "match": {
                         "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I2"],
+                        "engine_configs": ["V2"],
                         "displacement_min_cc": 640,
                         "displacement_max_cc": 650,
                         "categories": ["adventure", "touring"],
@@ -87,7 +88,8 @@ def seed_adv_cruiser_exhausts(db) -> int:
         ]
     )
 
-    # Suzuki V-Strom 1050 (DL1050) — 1037cc I2
+    # Suzuki V-Strom 1050 (DL1050) — 1037cc 90-degree V-twin (V2 since the
+    # layout audit)
     parts.extend(
         [
             {
@@ -106,7 +108,7 @@ def seed_adv_cruiser_exhausts(db) -> int:
                     "tier": "family",
                     "match": {
                         "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I2"],
+                        "engine_configs": ["V2"],
                         "displacement_min_cc": 1030,
                         "displacement_max_cc": 1050,
                         "categories": ["adventure", "touring"],
