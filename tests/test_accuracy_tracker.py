@@ -323,6 +323,120 @@ def test_the_committed_baseline_carries_the_floors():
     base = at.load_baseline()
     assert base["noise_floor"]["n_pairs"] > 0
     assert base["clusters"]["litre-sport-600-1000"]["floor_s"] is not None
+    assert base["clusters"]["litre-sport-600-1000"]["floor_term_s"] is not None
+    term = base["noise_floor"]["source_period"]
+    assert term["n_pairs"] == base["noise_floor"]["n_pairs"]
+    # every kept term was checked held out on enough shared bikes
+    for p in term["offsets_s"]:
+        c = term["candidates"][p]
+        assert c["kept"] and c["shared_bikes"] >= at.TERM_MIN_SHARED
+        assert c["held_out_with_s"] < c["held_out_without_s"]
+
+
+# ── the floor with a source-period term (coordinator request 2026-12-15) ───
+
+
+def _src_test(src, delta, weight=1.0, conditions=None):
+    return {"src": src, "delta_s": delta, "weight": weight, "conditions": conditions}
+
+
+def _multi(cluster, tests):
+    W = sum(t["weight"] for t in tests)
+    return {
+        **_row(cluster, sum(t["delta_s"] * t["weight"] for t in tests) / W),
+        "tests": tests,
+    }
+
+
+def test_a_tests_year_and_source_period_come_from_its_label():
+    assert at.test_year("Sport Rider 6/04, CBR1000RR ('04)") == 2004
+    assert at.test_year("Cycle World May 1994 (timing-strip)") == 1994
+    assert at.test_year("Cycle World Issue 3 2022 (Nightster comparison)") == 2022
+    assert at.test_year("MotoStatz (Dragy, stock)") is None
+    sp = at.source_period
+    assert sp({"src": "Sport Rider 7/09 (Cycle World sportbike-...)"}) == (
+        "Sport Rider to 2010"
+    )
+    assert sp({"src": "Sport Rider 8/13, Ninja 300 ('13)"}) == "Sport Rider 2011-14"
+    assert sp({"src": "Sport Rider 9/15, YZF-R3 ('15)"}) == "Sport Rider 2015+"
+    assert sp({"src": "Cycle World 7/15 (2015 YZF-R1 road test)"}) == (
+        "Cycle World to 2016"
+    )
+    assert sp({"src": "Cycle World web 12/18 (Ninja H2 SX SE)"}) == "Cycle World 2017+"
+    # a family without eras is one period
+    assert sp({"src": "inSella instrumented 0-400 m test (Italy, 2019 bike)"}) == (
+        "inSella"
+    )
+
+
+def _paired(n, offset, other="Sport Rider 6/04", period_src="inSella test"):
+    """n bikes, each with a large sim error of its own, tested once in a
+    reference period and once in a period that reads ``offset`` apart."""
+    return [
+        _multi(
+            "c",
+            [
+                _src_test(other, 0.5 * k - 1.0),
+                _src_test(period_src, 0.5 * k - 1.0 + offset),
+            ],
+        )
+        for k in range(n)
+    ]
+
+
+def test_an_offset_comes_from_the_differences_within_each_bike():
+    # the bikes' own errors (-1.0 .. +1.0 s) cancel; only the -0.3 s shift
+    # between the two tests of each bike is the offset
+    scored = _paired(5, -0.3)
+    term, offsets_of = at.source_period_term(scored)
+    assert term["candidates"]["inSella"]["shared_bikes"] == 5
+    assert term["candidates"]["inSella"]["offset_alone_s"] == pytest.approx(-0.3)
+    # only the offsets' differences mean anything
+    off = offsets_of(0)
+    assert off["inSella"] - off.get("Sport Rider to 2010", 0.0) == pytest.approx(-0.3)
+    # an exact offset leaves no pair noise once it is taken out
+    assert term["pass_noise_sd_s"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_a_period_shared_by_too_few_bikes_has_no_term():
+    term, _ = at.source_period_term(_paired(at.TERM_MIN_SHARED - 1, -0.3))
+    assert term["offsets_s"] == {}
+    assert "inSella" not in term["candidates"]
+
+
+def test_a_period_whose_offset_does_not_hold_out_is_dropped():
+    # the shifts are +-0.3 s around zero: fitted without each bike, the
+    # offset points the wrong way for that bike
+    scored = [
+        _multi(
+            "c",
+            [_src_test("Sport Rider 6/04", 0.0), _src_test("inSella t", 0.3 * s)],
+        )
+        for s in (1, -1, 1, -1, 1, -1)
+    ]
+    term, _ = at.source_period_term(scored)
+    c = term["candidates"]["inSella"]
+    assert not c["kept"] and c["held_out_with_s"] > c["held_out_without_s"]
+    assert term["offsets_s"] == {}
+
+
+def test_a_class_floor_with_the_term():
+    sd = 0.15
+    one = [_multi("c", [_src_test("inSella t", d)]) for d in (0.2, -0.1, 0.3, -0.2)]
+    # one source-period: the plain floor at the given noise
+    got = at.class_floor_with_term(one, sd, [{"inSella": -0.4}] * 4)
+    assert got["floor_term_s"] == round(0.15 * (2 / 3.141592653589793) ** 0.5, 4)
+    assert got["gap_term_s"] == round(0.2 - got["floor_term_s"], 4)
+    # two periods 0.4 s apart: no single level fits both, so the floor rises
+    two = one[:2] + [
+        _multi("c", [_src_test("Sport Rider 6/04", d)]) for d in (0.3, -0.2)
+    ]
+    mixed = at.class_floor_with_term(two, sd, [{"inSella": -0.4}] * 4)
+    assert mixed["floor_term_s"] > got["floor_term_s"] + 0.05
+    # no offsets: the plain floor
+    assert at.class_floor_with_term(two, sd, [{}] * 4) == got
+    # too few measured rows: no floor
+    assert at.class_floor_with_term(one[:3], sd, [{}] * 3)["floor_term_s"] is None
 
 
 # ── the headline by source (coordinator request 2026-12-15) ────────────────
