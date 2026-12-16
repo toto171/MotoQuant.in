@@ -295,7 +295,7 @@ export default function Page() {
               ))}
             </div>
             <p className="text-white/60 text-xs mt-4">
-              The bias, mean absolute error and within-tolerance figures in this post come from the 15 December 2026 sweep against 311 published benchmarks (283 matched).
+              The bias, mean absolute error and within-tolerance figures in this post come from the 15 December 2026 sweep against 314 published benchmarks (283 matched).
             </p>
           </div>
         </footer>
