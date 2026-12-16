@@ -48,7 +48,8 @@ Section 42 (``reports/mod_audit_2026_12.md``): the five 600 cc rows.
 Section 43: the seven litre rows, from ``maker_lines_litre.py``; section 44:
 the three generic sport slip-on rows, from ``maker_lines_slipons.py``;
 section 45: Yoshimura's two full-system rows for inline fours over 1,150 cc,
-from ``maker_lines_big_fours.py`` (each entry there names its section).
+from ``maker_lines_big_fours.py``; section 46: Daytona's 150 cc exhaust row,
+from ``maker_lines_daytona.py`` (each entry there names its section).
 """
 
 from __future__ import annotations
@@ -56,6 +57,7 @@ from __future__ import annotations
 import json
 
 from .maker_lines_big_fours import BIG_FOUR_LINES
+from .maker_lines_daytona import DAYTONA_LINES
 from .maker_lines_litre import LITRE_LINES
 from .maker_lines_slipons import SLIPON_LINES
 
@@ -385,10 +387,12 @@ MAKER_LINES: dict[str, dict] = {
 
 # Section 43: the litre rows (``maker_lines_litre.py``); section 44: the
 # generic sport slip-on rows (``maker_lines_slipons.py``); section 45: the
-# Yoshimura big-four full systems (``maker_lines_big_fours.py``).
+# Yoshimura big-four full systems (``maker_lines_big_fours.py``); section 46:
+# Daytona's 150 cc exhaust (``maker_lines_daytona.py``).
 MAKER_LINES.update(LITRE_LINES)
 MAKER_LINES.update(SLIPON_LINES)
 MAKER_LINES.update(BIG_FOUR_LINES)
+MAKER_LINES.update(DAYTONA_LINES)
 
 
 def kept(pn: str) -> list[str]:
