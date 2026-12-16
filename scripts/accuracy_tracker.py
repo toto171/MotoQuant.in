@@ -439,15 +439,20 @@ def _round(x, nd=4):
 
 
 def _wstats(items):
-    """Weighted |error| / bias over ``(delta, weight)`` pairs."""
+    """Weighted |error| / bias over ``(delta, weight)`` pairs.
+
+    Sums use ``math.fsum``: Python 3.12 made ``sum()`` of floats compensated,
+    so a plain ``sum`` gives different last bits on 3.11 (CI, production)
+    and 3.12+, and a weight sum of 11.495 rounded to 11.5 on one and 11.49
+    on the other. ``fsum`` is exact and the same on every interpreter."""
     if not items:
         return {"n": 0, "w_sum": 0.0, "w_mean_abs": None, "w_bias": None}
-    W = sum(w for _, w in items) or 1e-9
+    W = math.fsum(w for _, w in items) or 1e-9
     return {
         "n": len(items),
         "w_sum": round(W, 2),
-        "w_mean_abs": round(sum(abs(d) * w for d, w in items) / W, 4),
-        "w_bias": round(sum(d * w for d, w in items) / W, 4),
+        "w_mean_abs": round(math.fsum(abs(d) * w for d, w in items) / W, 4),
+        "w_bias": round(math.fsum(d * w for d, w in items) / W, 4),
     }
 
 
@@ -639,9 +644,9 @@ def summarize(
             for r in rows
             if r.get("delta_trap_kmh") is not None
         ]
-        Wt = sum(w for _, w in trap) or 1e-9
+        Wt = math.fsum(w for _, w in trap) or 1e-9
         st["trap_w_mean_abs_kmh"] = (
-            round(sum(abs(d) * w for d, w in trap) / Wt, 2) if trap else None
+            round(math.fsum(abs(d) * w for d, w in trap) / Wt, 2) if trap else None
         )
         return st
 

@@ -33,6 +33,10 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   headline 0.2202 to 0.2201 over 290, bias −0.0403. The benchmark review's
   shares move with its fit by at most 0.04. `reports/rated_power_2026_12.md`
   section 7, report `reports/acc_final_2026_12_16_mv_aprilia_ratings.json`.
+- The accuracy figures' weighted sums use `math.fsum`. Python 3.12 made
+  `sum()` of floats compensated, so 3.11 (CI, production) and 3.12+ could
+  round a class's weight sum differently (entry-200-300: 11.5 against
+  11.49), and the accuracy gate failed on CI only. No recorded figure moves.
 
 ### Fixed — the Pulsar NS200 row is Otomotif's June 2013 test (2026-12-16)
 - The 2012 Pulsar NS200's only test (17.3 s) was cited from Otomotif's
