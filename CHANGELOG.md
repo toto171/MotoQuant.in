@@ -11,6 +11,18 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — six removed rows of sections 29 and 33 restored (2026-12-16)
+- The same reachability rule applied to the 26 small-maker removals of the
+  adventure / cruiser exhaust and two-stroke sweeps. Twenty stay removed:
+  the maker's or a dealer's list was read and does not show the product.
+  Two Brothers' VMAX 1700 system, Moto Tassinari's RGV250 / NSR250 reed
+  cage, Barikit's RX reeds and RD Stuff's RX jet kit come back unverified,
+  since the page that would settle them could not be read. HPI's row comes
+  back as its real RS 125 ignition kit (068K057, EUR 188, RS 125 only) and
+  Zeeltronic's as its NSR250 unit (PDCI-NS1V, price estimated from the
+  PDCI-20V), marked "listed". Fits 37,765 → 37,776, parts 515 → 521
+  (report section 52).
+
 ### Changed — five removed exhausts restored, marked unverified (2026-12-16)
 - A row is now removed only where a source that would show the product
   (the maker's catalogue, a dealer's list) was read and does not show it.

@@ -1,4 +1,5 @@
-"""Mod audit section 51: removed rows restored as unverified.
+"""Mod audit sections 51 and 52: removed rows restored as unverified or as
+the real product.
 
 Sections 49 and 50 removed six exhausts after two searches found no such
 product. Five of those removals rested on searches alone: the channels such a
@@ -12,6 +13,13 @@ Those five come back with their old ids, fit and values, marked unverified
   class gain, and fit the bikes they fitted before removal;
 * the patch runs last and restores the rows into a catalog that lacks them;
 * a fresh seed carries the rows and the mark.
+
+Section 52 asked the same of the small-maker removals of sections 29 and 33.
+Four rows come back unverified (Two Brothers' VMAX 1700 system, Moto
+Tassinari's RGV250 / NSR250 cage, Barikit's and RD Stuff's RX parts), and two
+come back as the product the maker lists (HPI's 068K057 RS 125 ignition kit,
+Zeeltronic's PDCI-NS1V for the NSR250), marked "listed". The twenty that stay
+removed carry their section 52 re-check in the evidence file.
 """
 
 from __future__ import annotations
@@ -58,7 +66,35 @@ N_FITTED = {
     "TFC-APACHE310-FULL": 1,
     "DYS-XTREME160-FULL": 1,
     "TSL-CB300R-SLP": 1,
+    "TBR-VMAX1700-M1FS": 1,
+    "MT-VF3-GP250": 2,
+    "BAR-REED-RX": 3,
+    "ZT-PPV-RCV-MC21": 1,
+    "RDS-JET-RX": 3,
+    "HPI-STATOR-RS-GP": 1,
 }
+SECTION_51 = {
+    "RB-SHORTY-IN",
+    "KH-EX-NS200-FULL",
+    "TFC-APACHE310-FULL",
+    "DYS-XTREME160-FULL",
+    "TSL-CB300R-SLP",
+}
+# section 52 rows the maker lists, restored under the real product's name
+LISTED = {
+    "HPI-STATOR-RS-GP": {
+        "brand": "HPI Racing",
+        "model_name": "Stator + CDI RS125 / RS250",
+        "fits": {"RS125 (1995-2012)"},
+    },
+    "ZT-PPV-RCV-MC21": {
+        "brand": "Zeeltronic",
+        "model_name": "RC-Valve Controller NSR250R MC21",
+        "fits": {"NSR250R SP (1990-1993)"},
+    },
+}
+# section 52 re-checks of the removals that stand
+N_STAY_REMOVED_52 = 20
 # values the class and mark passes write, which ROWS leaves out
 _DERIVED = {"power_source", "unsourced", MARK_KEY}
 _COMPARED = (
@@ -153,15 +189,46 @@ class TestEvidence:
             assert pn not in REMOVED_PARTS, pn
             assert row["search_2"].startswith("not found"), pn
             rc = row["recheck"]
-            assert rc["queries"] and rc["returned"] and rc["not_read"], pn
-            assert rc["verdict"].startswith("unverified"), pn
+            if pn in SECTION_51:
+                assert rc["queries"] and rc["returned"] and rc["not_read"], pn
+                assert rc["verdict"].startswith("unverified"), pn
+                continue
+            assert rc["audit"].startswith("section 52"), pn
+            assert rc["read"], pn
+            if pn in LISTED:
+                assert rc["verdict"].startswith("listed"), pn
+            else:
+                assert rc["not_read"] and rc["verdict"].startswith("unverified"), pn
+
+    def test_removals_that_stand_carry_their_section_52_recheck(self):
+        ev = json.loads(_EVIDENCE.read_text())
+        rechecked = {
+            pn: row["recheck"]
+            for pn, row in ev["phantom_parts"]["rows"].items()
+            if row.get("recheck", {}).get("audit", "").startswith("section 52")
+        }
+        assert len(rechecked) == N_STAY_REMOVED_52
+        for pn, rc in rechecked.items():
+            assert pn in REMOVED_PARTS, pn
+            assert rc["read"] and rc["verdict"].startswith("stays removed"), pn
 
     def test_the_mark_says_what_was_and_was_not_read(self):
         for pn, e in UNVERIFIED_PARTS.items():
             m = mark(pn)
-            assert m["status"] == "unverified", pn
-            assert m["audit"] == "mod audit section 51", pn
-            assert m["searched"] == e["searched"] and m["not_read"] == e["not_read"]
+            assert m["removed_in"] == e["removed_in"], pn
+            if pn in SECTION_51:
+                assert m["status"] == "unverified", pn
+                assert m["audit"] == "mod audit section 51", pn
+            else:
+                assert m["audit"] == "mod audit section 52", pn
+            if pn in LISTED:
+                assert m["status"] == "listed", pn
+                assert m["listed"] and m["url"].startswith("https://"), pn
+                assert "not_read" not in m, pn
+            else:
+                assert m["status"] == "unverified", pn
+                assert m["searched"] == e["searched"], pn
+                assert m["not_read"] == e["not_read"], pn
 
 
 class TestShippedRows:
@@ -181,11 +248,27 @@ class TestShippedRows:
     def test_rows_carry_the_small_class_gain_and_their_old_fit(self, db_path, bikes):
         rows = _rows(db_path)
         for pn, row in rows.items():
+            fits = [b for b in bikes if is_compatible(row, b)[0]]
+            assert len(fits) == N_FITTED[pn], (pn, len(fits))
+            if pn not in SECTION_51:
+                continue
             assert pn in SMALL_EXHAUSTS, pn
             mult = _j(row["param_multipliers"])
             assert mult == {_HP: SMALL_EXHAUST_GAIN, _TQ: SMALL_EXHAUST_GAIN}, pn
-            fits = [b for b in bikes if is_compatible(row, b)[0]]
-            assert len(fits) == N_FITTED[pn], (pn, len(fits))
+
+    def test_listed_rows_carry_the_real_product_and_the_old_name(self, db_path, bikes):
+        rows = _rows(db_path)
+        for pn, want in LISTED.items():
+            row = rows[pn]
+            old = _j(row["specifications"])["replaced_from"]
+            assert old["part_number"] == pn
+            assert old["brand"] == want["brand"], pn
+            assert old["model_name"] == want["model_name"], pn
+            assert old["audit"] == "mod audit section 52", pn
+            assert row["model_name"] != want["model_name"], pn
+            assert row["retailer_url"] == mark(pn)["url"], pn
+            fits = {b["model_name"] for b in bikes if is_compatible(row, b)[0]}
+            assert fits == want["fits"], (pn, fits)
 
 
 class TestPatch:
@@ -239,10 +322,11 @@ def test_fresh_seed_carries_the_rows_and_the_mark():
         fresh = MotoQuantDB(":memory:")
         fresh.initialize()
         seed_all(fresh)
+        fresh.conn.row_factory = sqlite3.Row
         rows = {
-            r[0]: json.loads(r[1])
+            r["part_number"]: dict(r)
             for r in fresh.conn.execute(
-                "SELECT part_number, specifications FROM parts WHERE part_number IN "
+                "SELECT * FROM parts WHERE part_number IN "
                 f"({', '.join('?' for _ in UNVERIFIED_PARTS)})",
                 list(UNVERIFIED_PARTS),
             )
@@ -251,5 +335,19 @@ def test_fresh_seed_carries_the_rows_and_the_mark():
     finally:
         logging.disable(logging.NOTSET)
     assert set(rows) == set(UNVERIFIED_PARTS)
-    for pn, specs in rows.items():
+    for pn, row in rows.items():
+        stored = ROWS[pn]
+        specs = _j(row["specifications"])
         assert specs[MARK_KEY] == mark(pn), pn
+        kept = {k: v for k, v in specs.items() if k not in _DERIVED}
+        assert kept == stored["specifications"], pn
+        # the seed spells some names with the brand in front
+        assert row["model_name"].endswith(stored["model_name"]), pn
+        for col in (
+            "brand",
+            "fitment_rules",
+            "param_overrides",
+            "param_deltas",
+            "param_multipliers",
+        ):
+            assert _val(row, col) == stored[col], (pn, col)

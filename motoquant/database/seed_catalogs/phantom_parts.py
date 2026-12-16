@@ -28,7 +28,13 @@ product, such as the maker's own catalogue or a dealer's list of the maker's
 parts, could be read and does not show it. Where the channels such a seller
 uses (its own site, marketplaces, social media) could not be read, the row
 stays, marked unverified (``unverified_parts.py``); section 51 restored five
-rows removed in sections 49 and 50 on that rule.
+rows removed in sections 49 and 50 on that rule. Section 52 applied it to
+the 26 removals of sections 29 and 33: twenty stay removed, because the
+maker's own range or model list was read and lacks the product; four come
+back unverified (Two Brothers' VMAX 1700 system, Moto Tassinari's RGV250 /
+NSR250 reed cage, Barikit's and RD Stuff's RX parts); two come back as the
+real product their maker sells (HPI's RS 125 ignition kit, Zeeltronic's
+NSR250 ignition and power-valve unit).
 """
 
 from __future__ import annotations
@@ -52,7 +58,8 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "listed for the Honda GB350S (2025-26) only, a bike not in the catalog "
         "(section 28)",
     ),
-    # section 29: the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py)
+    # section 29: the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py);
+    # TBR-VMAX1700-M1FS restored in section 52 (unverified_parts.py)
     "SCP-CRM-VS650-FS": (
         "SC-Project 'CR-M' carbon full system, Suzuki V-Strom 650",
         "SC-Project lists no exhaust for the V-Strom 650 (its Suzuki pages are "
@@ -72,12 +79,6 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "'LCE Racing' drag exhaust, Yamaha VMAX 1700",
         "no LCE Racing maker and no such VMAX 1700 exhaust found (VMAX 1700 "
         "exhausts: Hindle, Akrapovic, Voodoo)",
-    ),
-    "TBR-VMAX1700-M1FS": (
-        "Two Brothers 'M-1' full system, Yamaha VMAX 1700",
-        "no Two Brothers system listed for the VMAX 1700; its only V-Max full "
-        "system sheet gives 'Year: All' and a single right-side canister, "
-        "likely the 1985-2007 V-Max 1200",
     ),
     "AP-ROCKET3-FS": (
         "Agency Power full system, Triumph Rocket 3 (2020 on)",
@@ -134,15 +135,9 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "SC-Project sells no full system for the GSX-R1000 or YZF-R1; its only "
         "GP item there is the GP70-R titanium silencer (GSX-R1000 2017-2020)",
     ),
-    # section 33: the two-stroke catalog (two_stroke.py)
-    "MT-VF3-GP250": (
-        "Moto Tassinari VForce 3 Reed Cage RGV250 / NSR250",
-        "Moto Tassinari's VForce 3 is listed for motocross two-strokes, not the RGV250 or NSR250",
-    ),
-    "BAR-REED-RX": (
-        "Barikit Reed Kit RX100 / RX135",
-        "Barikit's reeds are for scooter engines; the RX-135 reed kit found is Moto Tassinari's VForce 4",
-    ),
+    # section 33: the two-stroke catalog (two_stroke.py); MT-VF3-GP250,
+    # BAR-REED-RX, HPI-STATOR-RS-GP, RDS-JET-RX and ZT-PPV-RCV-MC21 restored
+    # in section 52 (unverified_parts.py)
     "NOVA-SAPC-RGV-VJ22": (
         "Nova SAPC Powervalve Controller RGV250 VJ22",
         "Nova Racing makes gearboxes, no SAPC; the VJ22 controller found is Zeeltronic's PDCI-20V",
@@ -163,10 +158,6 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "TM Race Head RGV250",
         "TM Racing makes its own bikes' parts, nothing for the RGV250",
     ),
-    "HPI-STATOR-RS-GP": (
-        "HPI Racing Stator + CDI RS125 / RS250",
-        "HPI's ignitions are for scooters and the CR500, none for the Aprilia RS",
-    ),
     "REX-CR500-IGN": (
         "Rex's Ignition Upgrade CR500R",
         "Rex's Speedshop lists no CR500R ignition (the CR500 ignition found is HPI's)",
@@ -186,14 +177,6 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
     "DJ-2T-RS125": (
         "Dynojet Stage 2 Jet Kit Aprilia RS125",
         "Dynojet lists no RS125 kit",
-    ),
-    "RDS-JET-RX": (
-        "RD Stuff Performance Jet Kit RX100 / RX135",
-        "no maker called RD Stuff found",
-    ),
-    "ZT-PPV-RCV-MC21": (
-        "Zeeltronic RC-Valve Controller NSR250R MC21",
-        "Zeeltronic lists no NSR250 MC21 controller (its RC-Valve sub-controller is an HRC part)",
     ),
     # section 34: a two-stroke chamber row with no chamber from any maker
     "JM-YEZDI-250": (
