@@ -147,8 +147,9 @@ class TestGuard:
         # maker-line rows (seed_catalogs/maker_lines.py); 42 after section 43
         # named those of seven litre rows (seed_catalogs/maker_lines_litre.py);
         # 39 after section 44 named those of the three sport slip-on rows
-        # (seed_catalogs/maker_lines_slipons.py)
-        assert len(generic) >= 39
+        # (seed_catalogs/maker_lines_slipons.py); 38 after section 45 named
+        # those of Yoshimura's big-four row (seed_catalogs/maker_lines_big_fours.py)
+        assert len(generic) >= 38
         assert all(fits[r["part_number"]] for r in generic)
 
     def test_no_generic_row_writes_a_fixed_horsepower(self, catalog):

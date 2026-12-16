@@ -8127,5 +8127,145 @@
    "SRK 921 (2025-2026)": "ST-SLIP-U only (SuperTrapp universal)",
    "CB650F (2017-2018)": "ST-SLIP-U only (SuperTrapp universal)"
   }
+ },
+ "big_four_maker_lines": {
+  "_about": "Mod audit section 45 (16 Dec 2026). Yoshimura's two full-system rows for the big inline fours: YO-1200-ALPHA '1200cc Alpha Full Ti' fitted every inline four of 1,150-1,350 cc (12 bikes: four Hayabusa rows, FJR1300, Bandit 1250, B-King, K1300S, Norton V4SV, ZX-12R, VMAX 1200, ZRX1200R) and YO-HAYA-R77-TI 'R-77 Hayabusa Full Titanium' fits the four Hayabusa rows. Yoshimura's Alpha T Works full system (the July 2026 scrape's RevZilla page, USD 839) is sold for litre superbikes, not these bikes. Coordinator's ruling, 15 Dec 2026 (reversible, not the owner's): such a row stays where the maker sells that kind of part for the fitted bike, its fit is narrowed to what the maker's catalogue lists, and it is removed only if the maker sells the kind for none or almost none of its bikes; one row per real product per bike and the year-overlap rule (confirmed 16 Dec 02:29 UTC) apply as in section 44. Every bike was read for both rows, nothing sampled. Values and power class are unchanged (FULL_I4_SYSTEMS, x1.066).",
+  "second_reads": {
+   "pairs": 7,
+   "readers": 1,
+   "budget": "17 searches, 13 fetches",
+   "found": [],
+   "confirmed_none": "FJR1300 2013-22 (R-77 slip-on only), Bandit 1250 / GSX1250FA (slip-ons only: TRS, R-77, HEPTA FORCE), B-King (TRC and Oval slip-ons only), ZX-12R (RS-3 bolt-on only), K1300S, V4SV and VMAX 1200 (no Yoshimura exhaust; r's gear and Hindle sell VMAX full systems, Hindle and ASAHINA Racing ZX-12R ones)",
+   "note": "The reader's last ZX-12R search did not run (shared search budget); Yoshimura Japan's ZX-12R page lists only an air filter."
+  },
+  "rows": {
+   "YO-HAYA-R77-TI": {
+    "model_name_was": "R-77 Hayabusa Full Titanium",
+    "model_name": "Full System Hayabusa (RS-3, R55, Tri-Oval Cyclone, R-77, AT2 or HEPTA FORCE, by generation)",
+    "kind": "Yoshimura full system",
+    "fit_was": "Suzuki sport inline fours of 1,299-1,341 cc: the four Hayabusa rows",
+    "listed": {
+     "Hayabusa GSX1300R Gen1": "RS-3 full exhaust system YOSHIMURA438-2, GSX1300R Hayabusa 1999-2007 (dealer, closeout)",
+     "Hayabusa (2008-2012)": "R55 race full system, Hayabusa 2008-2021; Tri-Oval titanium Cyclone full system 110-509-8980, GSX1300R Hayabusa 2008-2017",
+     "Hayabusa (2021-2024)": "R-77 dual race full system, Hayabusa 2022-2024; AT2 stainless full exhaust 11211AP520; HEPTA FORCE full exhaust 110-592-A0xx0, Hayabusa 2021 on (instruction sheet)"
+    },
+    "unverified": {
+     "Hayabusa 25th Anniversary (2024)": "the full-system listings name the Hayabusa 2022-2024, not the 25th Anniversary edition"
+    },
+    "removed": {},
+    "urls": [
+     "https://nicecycle.com/Suzuki-GSX1300R-Hayabusa-Yoshimura-Exhaust-p/yoshimura438-2.htm",
+     "https://www.revzilla.com/motorcycle/yoshimura-r55-race-exhaust-system-suzuki-hayabusa-2008-2015",
+     "https://www.cyclegear.com/parts/yoshimura-r55-race-exhaust-system-suzuki-hayabusa-2008-2015",
+     "https://webike.id/en/sd/2094681",
+     "https://www.revzilla.com/motorcycle/yoshimura-r77-dual-race-exhaust-system-suzuki-hayabusa-2022",
+     "https://yoshimura-rd.com/products/hayabusa-at2-stainless-full-exhaust-w-stainless-muffler-11211ap520",
+     "https://www.yoshimura-jp.com/wp/wp-content/uploads/2025/06/110-592-A0xx0-Hayabusa21-フルエキHEPTA-FORCE-取扱説明書-1.pdf"
+    ],
+    "removed_fit_gain_s": {},
+    "removed_fit_gain_summary_s": {
+     "bikes": 0
+    },
+    "kept_fit_gain_summary_s": {
+     "bikes": 4,
+     "min": 0.127,
+     "median": 0.135,
+     "max": 0.168
+    },
+    "removed_as_covered_by_another_row": 0
+   },
+   "YO-1200-ALPHA": {
+    "model_name_was": "1200cc Alpha Full Ti",
+    "model_name": "Full System 1200 (Titanium Cyclone or R-77S Cyclone, by bike)",
+    "kind": "Yoshimura full system",
+    "fit_was": "every inline four of 1,150-1,350 cc (12 bikes)",
+    "listed": {
+     "ZRX1200R (2001-2008)": "Full System Titanium Cyclone (JMCA), ZRX1200R (-08) / ZRX1200S (-04) / ZRX1200 DAEG (09-); Yoshimura Japan lists two full-exhaust types (Titanium Cyclone LEPTOS, R-77S Titanium Cyclone LEPTOS) for the ZRX1200S/R/DAEG"
+    },
+    "unverified": {},
+    "removed": {
+     "Hayabusa GSX1300R Gen1": "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)",
+     "Hayabusa (2008-2012)": "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)",
+     "Hayabusa (2021-2024)": "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)",
+     "Hayabusa 25th Anniversary (2024)": "row YO-HAYA-R77-TI holds it as unverified (section 45)",
+     "FJR1300 (2013-2022)": "Yoshimura lists the R-77 slip-on only (FJR1300A 2013-2022)",
+     "GSF1250 Bandit (2007-2016)": "Yoshimura lists slip-ons only (R-77, TRS, RS-3, HEPTA FORCE) for the Bandit 1250 / GSX1250FA",
+     "B-King (2008-2012)": "Yoshimura lists slip-ons only (TRC, Oval) for the B-King",
+     "K1300S (2008-2016)": "neither read found a Yoshimura exhaust for it",
+     "V4SV (2022-2026)": "neither read found a Yoshimura exhaust for it",
+     "Ninja ZX-12R (2000-2006)": "Yoshimura lists the RS-3 bolt-on silencer only (2000-2005)",
+     "VMAX 1200 (1985-2007)": "neither read found a Yoshimura exhaust for it"
+    },
+    "urls": [
+     "https://shop.yoshimura-jp.com/en/product/syousai.php?id=17382",
+     "https://blog.yoshimura-jp.com/yoshimura_blog/2016/01/zrx1200rsdaeg-d497.html",
+     "https://www.yoshimura-rd.com/products/yamaha-fjr1300a-exhaust-system-13150e0220",
+     "https://www.jpcycles.com/product/yoshimura-r77-signature-slip-on-exhaust-yamaha-fjr1300-2013-2017",
+     "https://cycletreads.co.nz/products/suzuki-gsf1250-bandit-2007-2010-2016-gsx1250fa-2011-2016-yoshimura",
+     "https://www.revzilla.com/motorcycle/yoshimura-trs-race-slip-on-exhaust-suzuki-bandit-gsx1250f-gsf1250s",
+     "https://www.yoshimura-jp.com/product/n-116715?lang=en",
+     "https://www.yoshimura-jp.com/discontinued-products?lang=en",
+     "https://www.yoshimura-jp.com/wp/wp-content/uploads/2024/05/1A0-157-5Gx1.pdf",
+     "https://autoevolution.com/news/suzuki-b-king-gets-new-aftermarket-exhausts-7642.html",
+     "https://www.easyr.com.au/zx12r-00-05-rs3-bo-w-ss",
+     "https://firestormmotorcycles.com.au/kawasaki-zx-12r-2000-05-street-rs-3-ss-bo-al-yoshi~509666",
+     "https://yoshimura-jp.com/product?cc=kawasaki-over750&maker=kawasaki&model=ninja-zx-12r",
+     "https://www.revzilla.com/motorcycle/yoshimura-alpha-t-works-race-exhaust-system"
+    ],
+    "removed_fit_gain_s": {
+     "Hayabusa GSX1300R Gen1": 0.115,
+     "Hayabusa (2008-2012)": 0.107,
+     "Hayabusa (2021-2024)": 0.113,
+     "Hayabusa 25th Anniversary (2024)": 0.141,
+     "FJR1300 (2013-2022)": 0.157,
+     "GSF1250 Bandit (2007-2016)": 0.265,
+     "B-King (2008-2012)": 0.144,
+     "K1300S (2008-2016)": 0.132,
+     "V4SV (2022-2026)": 0.105,
+     "Ninja ZX-12R (2000-2006)": 0.136,
+     "VMAX 1200 (1985-2007)": 0.172
+    },
+    "removed_fit_gain_summary_s": {
+     "bikes": 11,
+     "min": 0.105,
+     "median": 0.136,
+     "max": 0.265
+    },
+    "kept_fit_gain_summary_s": {
+     "bikes": 1,
+     "min": 0.165,
+     "median": 0.165,
+     "max": 0.165
+    },
+    "removed_as_covered_by_another_row": 4
+   }
+  },
+  "fit_checks": {
+   "YO-HAYA-R77-TI": {
+    "checked": [
+     "Hayabusa (2008-2012)",
+     "Hayabusa (2021-2024)",
+     "Hayabusa GSX1300R Gen1"
+    ],
+    "unverified": [
+     "Hayabusa 25th Anniversary (2024)"
+    ]
+   },
+   "YO-1200-ALPHA": {
+    "checked": [
+     "ZRX1200R (2001-2008)"
+    ],
+    "unverified": []
+   }
+  },
+  "bikes_left_without_a_full_system": {
+   "FJR1300 (2013-2022)": "ST-SLIP-U only (SuperTrapp universal)",
+   "GSF1250 Bandit (2007-2016)": "ST-SLIP-U only (SuperTrapp universal)",
+   "B-King (2008-2012)": "ST-SLIP-U only (SuperTrapp universal)",
+   "K1300S (2008-2016)": "ST-SLIP-U only (SuperTrapp universal)",
+   "V4SV (2022-2026)": "ST-SLIP-U only (SuperTrapp universal)",
+   "Ninja ZX-12R (2000-2006)": "ST-SLIP-U only (SuperTrapp universal)",
+   "VMAX 1200 (1985-2007)": "ST-SLIP-U only (SuperTrapp universal)"
+  }
  }
 }
