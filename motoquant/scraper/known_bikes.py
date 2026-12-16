@@ -6432,7 +6432,13 @@ YAMAHA_R15_V3_2017 = spec_from_dict(
         "stroke_mm": 58.7,
         "compression_ratio": 11.6,
         "cylinders": 1,
-        "peak_power_hp": 19.3,
+        # 2026-12-16: 19.04 hp, not 19.3. Yamaha India rates the engine at
+        # "19.3 PS power at 10,000 RPM" (press release, 7 February 2018) and
+        # Yamaha Indonesia at 14.2 kW / 10000 rpm (YIMM specification as
+        # printed by Otomotif, 23 January 2017): the row carried the PS figure
+        # as hp. The sim runs this bike on the measured wheel curve
+        # (dyno_curves.dyno_yamaha_r15_v4), so no simulated time moves.
+        "peak_power_hp": 19.04,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 14.7,
         "peak_torque_rpm": 8500,

@@ -11,6 +11,24 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — YZF-R15 V3 rated in hp, not PS; its siblings audited (2026-12-16)
+- The R15 V3 row carried Yamaha India's "19.3 PS" as 19.3 hp. Yamaha
+  Indonesia rates the engine at 14.2 kW, so the row now carries 19.04 hp,
+  like the MT-15 (Indonesia). The bike runs on the measured wheel curve,
+  so no simulated time moves. The curve's docstring
+  (`dyno_curves.dyno_yamaha_r15_v4`) no longer cites a 17.4 hp dyno that its
+  points never gave. It now cites Otomotif's Dynojet run of the Indonesian
+  R15 V3 (16.33 hp at the wheel, 13 March 2017), which the curve matches.
+- The sim is 0.48 s slow of Otomotif's 2017 R15 test. No sourced difference
+  from the MT-15 (Indonesia) and XSR155 rows closes it: gearing, weight,
+  drag, rev limit and tyres together are worth about 0.1 s. The rows differ
+  in power basis. The R15 V3 runs a measured-basis curve (16.1 hp at the
+  wheel), and its siblings run synthetic curves with the small-cc claim
+  ladder (about 17.2 hp). At the measured power, the sim is 0.3-0.5 s slow
+  on all four Indonesian tests of this engine. Closing it would take about
+  8 % more power or a rider about 15 kg lighter than 75 kg; neither is
+  sourced, so nothing is applied (reports/r15_v3_siblings_2026_12_16.md).
+
 ### Removed — Red Baron's shorty slip-on, a maker that does not exist (2026-12-16)
 - "Red Baron Shorty Slip-On Indian 150-250" fitted 61 Indian and SE Asian
   150-250 cc bikes, worth 0.29-0.43 s on each; two searches found no maker,
