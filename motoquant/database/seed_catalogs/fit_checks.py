@@ -39,7 +39,8 @@ the bike is listed as checked or unverified.
   later, are named only by dealers, so they are unverified.
 * **Vance & Hines Stainless 2-1 Hi-Output** (``VH-HO-2IN1``, section 57).
   Vance & Hines and J&P both name the Fat Bob 114, Street Bob 114, Low
-  Rider S and Low Rider ST. Vance & Hines's table also names the Breakout,
+  Rider S and Low Rider ST; Vance & Hines names the Road Glide for its
+  Hi-Output RR (section 58). Vance & Hines's table also names the Breakout,
   which J&P's page says it will not fit, so the Breakout 117 is unverified.
 
 Section 42 adds the 600 cc maker-line exhaust rows (``maker_lines.py``
@@ -117,6 +118,7 @@ FIT_CHECKS: dict[str, dict] = {
             "Fat Bob 114 (2018-2026)",
             "Low Rider S 117 (2022-2026)",
             "Low Rider ST (2022-2026)",
+            "Road Glide (2023-2026)",
             "Street Bob 114 (2021-2026)",
         ),
         "unverified": ("Breakout 117 (2023-2026)",),
@@ -125,7 +127,8 @@ FIT_CHECKS: dict[str, dict] = {
             "for the M8 Softail Fat Bob 114 2018-2024, Street Bob 114 "
             "2021-2024, Low Rider S 2020-2024 and Low Rider ST 2022-2024, and "
             "J&P's page for the same part numbers lists the same four (mod "
-            "audit section 57)"
+            "audit section 57); its Hi-Output RR 2-into-1 27321 / 47321 for "
+            "the Road Glide 2017-2023 (mod audit section 58)"
         ),
         "unverified_why": (
             "Vance & Hines's table names the Breakout 2018-19 and 2023-24, but "

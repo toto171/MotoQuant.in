@@ -366,6 +366,9 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "order",
                 "estimated_delivery_days": 35,
             },
+            # Renamed 2026-12-16 to Vance & Hines's Hi-Output Grenades
+            # 2-into-2 for the Scout, which sells no 2-into-1 for it
+            # (exhaust_identity.py, named_fitment.py; mod audit section 58).
             {
                 "category": "exhaust",
                 "brand": "Vance & Hines",
