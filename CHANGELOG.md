@@ -26,7 +26,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   No bike changes side; the reference times do not move.
 - The mod classes' large-bike bound follows the V85 TT to 79.1 hp
   (`parts/power_bands.LARGE_MIN_HP`); no part changes band.
-- Headline 0.2185 → 0.2186 s over 282, adventure 0.2676 → 0.2681 s (the
+- Headline 0.2194 s over 282, unchanged; adventure 0.2676 → 0.2681 s (the
   X-ADV on its real gearbox is the one worse row; it now reaches 198 km/h
   against inSella's 165, which points at its uncited drag figure)
   (reports/adventure_audit_2026_12.md).

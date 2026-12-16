@@ -111,10 +111,10 @@ export default function ValidationPage() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { num: '92', label: 'Within ±0.10s' },
+            { num: '91', label: 'Within ±0.10s' },
             { num: '155', label: 'Within ±0.20s' },
-            { num: '254', label: 'Within ±0.50s' },
-            { num: '273', label: 'Within ±1.00s' },
+            { num: '253', label: 'Within ±0.50s' },
+            { num: '274', label: 'Within ±1.00s' },
           ].map((s, i) => (
             <div key={i} className="card p-4 text-center">
               <div className="font-display font-bold text-xl text-white tabular-nums">{s.num}<span className="text-white/60 text-sm">/282</span></div>

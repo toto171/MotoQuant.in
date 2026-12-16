@@ -3467,17 +3467,6 @@
    "trap_kmh": 158.6
   },
   {
-   "id": 118,
-   "manufacturer": "Kawasaki",
-   "model": "Vulcan S (2015-2026)",
-   "year_from": 2015,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 649.0,
-   "et_s": 13.574,
-   "trap_kmh": 153.2
-  },
-  {
    "id": 1721,
    "manufacturer": "Honda",
    "model": "X-ADV 750 (2021-2026)",
@@ -3487,6 +3476,17 @@
    "displacement_cc": 745.0,
    "et_s": 13.551,
    "trap_kmh": 157.4
+  },
+  {
+   "id": 118,
+   "manufacturer": "Kawasaki",
+   "model": "Vulcan S (2015-2026)",
+   "year_from": 2015,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 649.0,
+   "et_s": 13.574,
+   "trap_kmh": 153.2
   },
   {
    "id": 4592,

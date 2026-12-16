@@ -96,7 +96,7 @@ for want of a document.
 
 ## 4. Effect
 
-Headline 0.2185 → 0.2186 s over 282 runs, bias −0.0396 s (unchanged).
+Headline 0.2194 s over 282 runs on top of the catalog rating check (PR 299), unchanged to four places (0.2185 → 0.2186 s before that PR merged), bias −0.0403 s.
 Adventure 0.2676 → 0.2681 s, bias −0.217 → −0.216 s. The ratings move each
 bike 0.01 to 0.03 s slower, the S 1000 XR's weight makes it 0.03 s quicker,
 and the X-ADV on Honda's gearbox runs 0.06 s quicker: its old set hit the
