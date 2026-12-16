@@ -102,7 +102,7 @@ same-engine rule's match is a coincidence there.
   slip-on named I2 and now name V2
   (`patch_2026_12_16_engine_layouts.py`, last in `RESEED_CHAIN`, and the seed
   catalog), so both keep fitting the bikes they are sold for.
-- Fits: 37,843 to 37,830 bike-part pairs. The 13 that drop are all engine parts
+- Fits: 37,796 to 37,783 bike-part pairs (on main after PR 313). The 13 that drop are all engine parts
   written for another layout: Hinson's I4 1000 cc+ clutch cover (V4SV, VMAX
   1200, VMAX 1700); NOS's litre-I4 60-shot kit, Suter's litre-I4 slipper, the
   ID725 x4 injector set (the VMAX 1200 is carburetted), DNA's I4 intake and the
