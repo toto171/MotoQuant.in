@@ -457,3 +457,18 @@ one engine, and the cylinder count enters the simulation.
 `scripts/check_engine_geometry.py` holds the swept volume within 1 % of the
 stated displacement (section 11). A wrong pair whose product lands near the
 displacement still passes, so read bore and stroke from a document.
+
+### T39: Anything the importer cannot name is an inline engine
+The cylinder layout (`cylinder_config`) is inferred from the cylinder count
+and tokens in the model name. A V4, V-twin, boxer or square four whose name
+holds no known token is stored inline, and parts rules written for inline
+engines fit it: the Norton V4SV and VMAX 1200 took inline-four quickshifters
+and the V-Strom 650 a parallel-twin rule while the SV650 on the same engine
+was a V-twin. The layout reaches parts fitment through
+`bike_models.cylinder_config`, which the reseed now syncs from the spec.
+`scripts/check_engine_layouts.py` holds rows to two-read documents
+(`scripts/engine_layouts.json`), to what the name says and to same-engine
+siblings. Some parts rules use the layout as a stand-in for a kind of bike
+(an "I4" fork kit), so a correction can drop parts that have nothing to do
+with the engine: list the fits that move before applying it
+(`reports/engine_layouts_2026_12.md`).

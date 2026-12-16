@@ -166,6 +166,13 @@ def _bikes(conn):
     ]
 
 
+#: Bikes the section 45 window (I4, 1,150-1,350 cc) held only because they
+#: were stored as inline fours. The layout audit of 16 Dec 2026 stores them
+#: as the V4s they are (reports/engine_layouts_2026_12.md), so the old
+#: window no longer reaches them; the module still records their removal.
+RELABELLED = frozenset({"V4SV (2022-2026)", "VMAX 1200 (1985-2007)"})
+
+
 def _fitted(bikes, part: dict) -> list[str]:
     return sorted({b["model_name"] for b in bikes if is_compatible(part, b)[0]})
 
@@ -386,9 +393,10 @@ class TestShipped:
         rows, fits, old_fits, _ = shipped
         e = MAKER_LINES[pn]
         assert fits[pn] == kept(pn)
-        # the old window held exactly the bikes the module settles
+        # the old window held exactly the bikes the module settles, less the
+        # ones that sat in it only through a wrong layout (RELABELLED)
         settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
-        assert set(old_fits[pn]) == settled, pn
+        assert set(old_fits[pn]) == settled - RELABELLED, pn
         rules = _j(rows[pn]["fitment_rules"])
         assert rules["match"]["models"] == kept(pn)
         assert rules["description"] == description(pn)

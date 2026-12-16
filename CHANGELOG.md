@@ -11,6 +11,26 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — engine layouts from maker documents; layout gate (2026-12-16)
+- The importer stored any engine whose name it did not recognise as inline.
+  14 rows now carry the layout two documents print: the Norton V4SV and both
+  VMAXs as V4s; the TL1000R, V-Strom 650, both V-Strom 1050s, RSV Mille,
+  Tuono 1000 R, MT-01, Tesi 1D, CFMoto 1250TR-G and Benda Chinchilla 500 as
+  V-twins; the NS400R as a V3 (`scripts/engine_layouts.json`).
+- The reseed now writes the layout to `bike_models`, which parts fitment
+  reads; before, a corrected layout reached only the config blob.
+- 13 engine-part fits written for inline engines drop (Hinson's I4 clutch
+  cover on the three V4s, six litre-I4 parts on the VMAX 1200, NOS's I2/I3 kit
+  on the V-Strom 650, three Dynojet twin parts on the Chinchilla). Arrow's
+  V-Strom 650 and Akrapovic's V-Strom 1050 slip-ons now name the V-twin and
+  keep fitting.
+- `scripts/check_engine_layouts.py` (`make engine-layouts`, CI) checks each
+  layout against its documents, its model name and its same-engine rows.
+  The RC30, three 250 two-strokes, the RG500 and eight BMW boxers are held in
+  its baseline: correcting them drops chassis parts whose rules use the
+  layout as a stand-in for a kind of bike, or needs a `flat_2` / `square_4`
+  value. No simulated time moves (`reports/engine_layouts_2026_12.md`).
+
 ### Data — second tests for one-test bikes; the Duke 250 on its own generation (2026-12-16)
 - Three Sport Rider passes become second tests: the 2014 Z1000 (7/14), the
   2012 RC8 R (9/12) and the 2007 1098S (9/07, scoring the 1098), each
