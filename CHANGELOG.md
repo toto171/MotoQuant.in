@@ -11,6 +11,19 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the Pulsar NS200 row is Otomotif's June 2013 test (2026-12-16)
+- The 2012 Pulsar NS200's only test (17.3 s) was cited from Otomotif's
+  March 2016 comparison with the Apache RTR 200 4V. That page reprints the
+  eight timed figures of Otomotif's 28 June 2013 Racelogic test, which the
+  August 2013 comparison with the Duke 200 also prints beside the dyno run.
+  The row now cites the 2013 pages and no longer carries the 57 kg rider of
+  the 2016 session, which timed only the Apache; the dyno power stays.
+- Every page was read twice, the second read blind. Headline 0.2213 to
+  0.2202 over 290, bias −0.0414 to −0.0403; entry 150-200 cc 0.289 to
+  0.258 s; the NS200 went from 0.33 s quick to 0.07 s quick.
+  `reports/ns200_2013_test_2026_12_16.md`, guard
+  `tests/test_ns200_2013_test.py`.
+
 ### Changed — S&S's Grand National slip-on fits the Harleys and Indians S&S lists (2026-12-16)
 - S&S's "Grand National Slip-On (HD/Indian V-Twin)" fitted every Harley-Davidson
   and Indian V-twin from 800 cc. It now fits the 13 bikes S&S's Grand National
@@ -19,6 +32,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Chief, Challenger, Chieftain and Pursuit family, and the FTR 1200 S, whose
   Grand National slip-on is its own row. Fits 37,789 → 37,779 (report
   section 55).
+
 ### Fixed — 600-1000 cc sport bikes on their maker's kW, part 2a (Honda, Triumph) (2026-12-16)
 - 27 Honda and Triumph rows in the 600-1000 cc sport class carry the maker's
   static kW in the `rated_power` field, read in two documents each. 25
@@ -30,6 +44,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   gate and the bike takes the synthetic curve. The class goes from 0.1734
   to 0.1739 s and the headline from 0.2210 to 0.2213 s over 290 runs
   (reports/rated_power_2026_12.md section 6).
+
 ### Changed — Benchmark review weighs rows near its cut instead of flipping them (2026-12-16)
 - An estimate, owner run or unverified citation whose review score sits
   within the reference fit's own uncertainty of the 3.5 cut now scores at
@@ -45,6 +60,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   simulations the swing the review puts into the headline across the two
   passes falls from 0.0010 to 0.0002
   (reports/benchmark_review_stability_2026_12.md).
+
 ### Changed — Royal Enfield 650 twin exhausts checked against their makers (2026-12-16)
 - S&S's "Grand National Slip-On RE 650" is S&S's tapered cone slip-on set
   for the Interceptor 650 and Continental GT 650 (1740024/B, Royal Enfield
@@ -53,6 +69,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Full System" was not found anywhere that could be read, but Arrow's own
   catalogue could not be read, so it stays, marked unverified. Fits 37,793 →
   37,789 (report section 54).
+
 ### Changed — the Supra GTR 150 split by Astra Honda's two ratings; a second test (2026-12-16)
 - The Supra GTR 150 (Indonesia) entry, 2018-2024 at 15.8 hp and 13.8 Nm
   (neither Astra Honda's), is now two: 2016-2018 at the launch rating,
