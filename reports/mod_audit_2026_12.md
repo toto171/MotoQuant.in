@@ -3594,7 +3594,7 @@ RS 125 ignition controller is narrowed to the RS 125, so the RS250 does not
 gain it as a V-twin. The other four BMW boxers (R nineT, R 1300 R, R 18,
 R 12 nineT) move nothing.
 
-No fit changes while the layouts stand as stored (37,796 fits before and
+No fit changes while the layouts stand as stored (37,783 fits before and
 after on the shipped catalog). With the documents' layouts applied, exactly
 the 24 dropped fits go and nothing is gained; the guard test checks both, so
 the engine-layout audit can apply the held layouts.
