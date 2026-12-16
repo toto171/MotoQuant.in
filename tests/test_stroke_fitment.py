@@ -124,7 +124,11 @@ class TestListedRows:
             before = {b["id"] for b in bikes if is_compatible(without, b)[0]}
             after = {b["id"] for b in bikes if is_compatible(row, b)[0]}
             lost = before - after
-            assert after <= before and lost, row["part_number"]
+            assert after <= before, row["part_number"]
+            # A row narrowed to the bikes its maker lists (mod audit section
+            # 46, seed_catalogs/maker_lines_daytona.py) names no two-stroke,
+            # so its stroke rule is a guard that drops nothing.
+            assert lost or rules["match"].get("models"), row["part_number"]
             by_id = {b["id"]: b for b in bikes}
             assert all(by_id[i].get("stroke_type") == 2 for i in lost)
 

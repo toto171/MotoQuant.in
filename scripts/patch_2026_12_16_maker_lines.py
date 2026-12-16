@@ -2,18 +2,20 @@
 """patch_2026_12_16_maker_lines.py -- maker-line exhaust rows fit what their makers list.
 
 Part of the December 2026 mod audit (reports/mod_audit_2026_12.md, sections
-42 to 45). Exhaust rows that stand for a maker's line of bike-specific parts
+42 to 46). Exhaust rows that stand for a maker's line of bike-specific parts
 fitted every sport inline four of a window: five 600 cc rows (550-750 or
 550-650 cc; Yoshimura and Two Brothers full systems, Akrapovič's Racing and
 Evolution full systems, LeoVince slip-ons), seven litre rows (990-1050 cc;
 Yoshimura, M4, Two Brothers and Akrapovič full systems, Arrow, Two Brothers
 and LeoVince slip-ons), three sport slip-on rows (600-1050 cc sport and
-naked fours; Akrapovič, Two Brothers and LeoVince) and Yoshimura's two
-full-system rows for the big fours (1,150-1,350 cc, and the Hayabusa).
+naked fours; Akrapovič, Two Brothers and LeoVince), Yoshimura's two
+full-system rows for the big fours (1,150-1,350 cc, and the Hayabusa) and
+Daytona's exhaust row for four-strokes up to 165 cc.
 Each now fits the bikes the maker's or a dealer's listings name, and records
 which of them no page names exactly (seed_catalogs/maker_lines.py,
 seed_catalogs/maker_lines_litre.py, seed_catalogs/maker_lines_slipons.py,
-seed_catalogs/maker_lines_big_fours.py, seed_catalogs/fit_checks.py). Rows
+seed_catalogs/maker_lines_big_fours.py, seed_catalogs/maker_lines_daytona.py,
+seed_catalogs/fit_checks.py). Rows
 are renamed for the kind they stand for.
 The unsourced marks are applied again. The seed applies the same.
 
