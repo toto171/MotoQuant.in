@@ -148,8 +148,9 @@ class TestShippedMarks:
         # 477 after section 39 removed the Austin and Arrow rows and split FMF's
         # and SuperTrapp's universal slip-ons into five power-band rows; 475
         # after section 41 removed five generic exhaust rows and added three
-        # slip-ons; 480 with section 48's five exhausts for 125 cc singles
-        assert len(writing) == 480
+        # slip-ons; 480 with section 48's five exhausts for 125 cc singles; 482
+        # after section 49 removed Red Baron's row and added three slip-ons
+        assert len(writing) == 482
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -167,8 +168,9 @@ class TestShippedMarks:
         # section 39 (four marked generic exhausts out; FMF's two band rows keep
         # the unsourced mass change, the between-band SuperTrapp row its
         # stand-in gain); 283 since the SC1-R carbon carries its printed
-        # weight change (section 40)
-        assert len(marked) == 283
+        # weight change (section 40); 282 after section 49 removed Red Baron's
+        # row (its mass change was unsourced)
+        assert len(marked) == 282
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -260,7 +262,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 283
+            assert res["marks_changed"] == 282
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):
@@ -297,7 +299,7 @@ class TestPatchAndSeed:
             logging.disable(logging.NOTSET)
         for row in rows:
             assert _mark(row) == unsourced_paths(row), row["part_number"]
-        assert sum(1 for r in rows if _mark(r)) >= 283
+        assert sum(1 for r in rows if _mark(r)) >= 282
         # the fresh seed holds only the reference bikes, so check the rule
         x = next(r for r in rows if r["part_number"] == _XTREME)
         assert "chain_pitch" not in json.loads(x["fitment_rules"])["match"]

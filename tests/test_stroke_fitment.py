@@ -153,9 +153,11 @@ class TestNoFourStrokePartOnATwoStroke:
 
 
 class TestSmallExhaustClass:
-    def test_shorty_slip_on_joins_the_small_class(self, conn, bikes):
-        (row,) = [r for r in _rows(conn) if r["part_number"] == "RB-SHORTY-IN"]
-        assert "RB-SHORTY-IN" in SMALL_EXHAUSTS
+    def test_small_band_slip_on_is_in_the_small_class(self, conn, bikes):
+        # (Red Baron's shorty slip-on, the example here before, was removed as
+        # a phantom in mod audit section 49)
+        (row,) = [r for r in _rows(conn) if r["part_number"] == "FMF-PC4-SM"]
+        assert "FMF-PC4-SM" in SMALL_EXHAUSTS
         hps = [b["peak_power_hp"] for b in bikes if is_compatible(row, b)[0]]
         assert max(hps) <= 50.4
         mult = json.loads(row["param_multipliers"])
@@ -184,7 +186,7 @@ class TestPatchAndSeed:
                 )
             c.execute(
                 "UPDATE parts SET param_deltas=?, param_multipliers=NULL "
-                "WHERE part_number='RB-SHORTY-IN'",
+                "WHERE part_number='FMF-PC4-SM'",
                 (json.dumps({_HP: 2.0, "engine.peak_torque_nm": 1.2}),),
             )
             c.commit()

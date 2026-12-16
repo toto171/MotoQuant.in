@@ -158,7 +158,8 @@ RESEED_CHAIN := patch_2026_12_15_market_splits patch_2026_12_16_duplicate_rows p
   patch_2026_12_16_maker_lines \
   patch_2026_12_16_engine_layouts \
   patch_2026_12_16_layout_proxies \
-  patch_2026_12_16_small_single_exhausts
+  patch_2026_12_16_small_single_exhausts \
+  patch_2026_12_16_red_baron_phantom
 
 .PHONY: reseed
 reseed: ## Rebuild the catalog's bike configs from the specs, then run every data patch in order

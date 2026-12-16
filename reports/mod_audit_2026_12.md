@@ -3694,3 +3694,66 @@ Supra GTR 150, RS150R, Winner X, Y15ZR V2, YZF-R15 V1, Raider R150 Fi), the
 FZ-X and FZ-S FI V3, and the Indian commuters (Pulsar 150, P150, N150, N125,
 NS125, 125 Neon, Shine 125, SP 125, Splendor Plus, Glamour 125, Passion XPro
 110, Xtreme 125R, Raider 125, Freedom 125).
+
+## 49. Removed: Red Baron's shorty slip-on, a maker that does not exist
+
+Red Baron's "Shorty Slip-On Indian 150-250" (Rs 8,500 from "Red Baron
+India") fitted every four-stroke of 150-250 cc from Bajaj, TVS, Yamaha,
+Honda, Hero, KTM and Husqvarna: 61 bikes, from the Pulsar N160 to the KTM
+250 Adventure. It carried the small-bike exhaust class (x1.053) and an
+unsourced -1.8 kg, worth 0.293 to 0.428 s (median 0.384 s) on its bikes, one
+of the largest gains of any generic row. The July 2026 scrape had already
+found no such product ("likely catalog fabrication").
+
+The audit searched for a Red Baron exhaust, muffler or silencer for the
+Pulsar, Apache, Duke 200 and the other bikes, and for a Red Baron accessories
+brand in India: nothing. A fresh reader given only the maker, the product and
+the bikes ran eight more searches in English and Hindi, across marketplaces
+and the xBhp and Team-BHP forums: no maker, brand or seller called Red Baron
+sells any motorcycle exhaust. The nearest names are Baron Custom Accessories
+(US cruiser parts), Red Rooster Performance and Barrel Exhaust, none of which
+sells this product. Following the phantom rule (sections 27 to 29), the row
+is removed (`phantom_parts.py`) and its seed entry is a tombstone.
+
+Three bikes had no other exhaust row. Each gets the slip-on its maker lists
+for it, read twice:
+
+| Bike | Product | Price read | Mass change | Quarter-mile gain |
+|---|---|---|---|---|
+| YZF-R25 (Indonesia) 2014-18 | LeoVince LV Pro slip-on 14124E | USD 522.45 (549.95 less 5 %, out of stock) | none (only the part's 4.19 lb printed) | 0.289 s |
+| MT-25 | LeoVince LV-10 slip-on 15212U | USD 302.05 (317.95 less 5 %) | -1.51 kg ("-3.33 lb vs the OEM") | 0.317 s |
+| Aerox 155 | Red Rooster Performance Luna (matte) | Rs 13,500, in stock | none printed | 0.355 s |
+
+LeoVince's US pages list each code for that bike only (YZF-R25 2014-2018,
+MT-25 2015-2018). Red Rooster lists Luna as its only Aerox 155 exhaust,
+"designed exclusively for the Yamaha Aerox", a bolt-on onto the stock
+setup; the page says neither slip-on nor full system, so slip-on is the
+audit's reading. India's Aerox 155 is the SE Asian scooter. Each row
+carries the small-bike class; Red Rooster's "up to 10 %" claim is not used.
+
+The other 58 bikes keep FMF's small-band universal slip-on, and those that
+have them their bike-specific rows (Kustom Hub NS200, the Daytona GP Taper
+Yamahas, Red Rooster's R15 V4 row, Austin's CBR250RR, Daytona Sports'
+Xtreme 160R). No bike is left without an exhaust row.
+
+Code:
+- `seed_catalogs/phantom_parts.py` (`REMOVED_PARTS`); the tombstone in
+  `seed.py`; the row leaves `SMALL_EXHAUSTS` and `FOUR_STROKE_ONLY`
+  (`tests/test_stroke_fitment.py` and `tests/test_exhaust_class.py` now use
+  FMF's small-band row as their example);
+- the three rows in `seed_catalogs/small_single_exhausts.py` (section 49) and
+  `SMALL_EXHAUSTS`; `scripts/patch_2026_12_16_red_baron_phantom.py`, last in
+  `RESEED_CHAIN`;
+- `tests/test_small_single_exhausts.py`.
+
+DB: part 238 removed, parts 608-610 added; nothing else. Fits 37,766 to
+37,708 (61 lost, 3 gained). No stock time moves; the baselines are
+bit-identical and accuracy matches its baseline. The evidence is in
+`scripts/mod_evidence_2026_12.json` under "phantom_parts" and
+"small_single_exhausts".
+
+Lead: Red Rooster's current catalogue lists no exhaust for any R15 (its
+Yamaha entry is the Aerox 155), so its "R15 V4" slip-on row (4 bikes) is the
+next to check, with the other Indian rows that fit by a size window (Kustom
+Hub NS200, TFC Apache RR 310, Daytona Sports Xtreme 160R, Zard and HP Corse
+Royal Enfield 350s).

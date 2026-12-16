@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — Red Baron's shorty slip-on, a maker that does not exist (2026-12-16)
+- "Red Baron Shorty Slip-On Indian 150-250" fitted 61 Indian and SE Asian
+  150-250 cc bikes, worth 0.29-0.43 s on each; two searches found no maker,
+  brand or shop called Red Baron that sells an exhaust. The row is removed.
+  The three bikes it was the only exhaust of get the slip-on their maker
+  lists: LeoVince for the YZF-R25 and MT-25, Red Rooster Performance for the
+  Aerox 155. `seed_catalogs/phantom_parts.py`, report section 49.
+
 ### Added — Racebox-timed tests recorded, not scored (2026-12-16)
 - Racebox's manual says its drag meter can time with or without a 1 ft
   rollout but gives no default, and the three Indonesian Racebox tests of

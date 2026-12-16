@@ -2,12 +2,13 @@
 Real exhausts for the small singles Daytona's row left without one (Dec 2026)
 ============================================================================
 
-Mod audit section 48 (``reports/mod_audit_2026_12.md``). Section 46 narrowed
-Daytona's "TPS Full System SE Asia 150", a product Daytona does not sell, and
-left 32 small four-strokes with no exhaust row
-(``maker_lines_daytona.NO_EXHAUST_BIKES``). Each gets the exhaust its maker or
-a dealer lists for it by name, one row per real product
-(``seed_catalogs/small_single_exhausts.py``).
+Mod audit sections 48 and 49 (``reports/mod_audit_2026_12.md``). Section 46
+narrowed Daytona's "TPS Full System SE Asia 150", a product Daytona does not
+sell, and left 32 small four-strokes with no exhaust row
+(``maker_lines_daytona.NO_EXHAUST_BIKES``); section 49 removed Red Baron's
+shorty slip-on, a product no maker sells, the only exhaust of three more. Each
+gets the exhaust its maker or a dealer lists for it by name, one row per real
+product (``seed_catalogs/small_single_exhausts.py``).
 """
 
 from __future__ import annotations
@@ -29,8 +30,10 @@ from motoquant.database.seed_catalogs.exhaust_class import (
     SMALL_EXHAUSTS,
 )
 from motoquant.database.seed_catalogs.maker_lines_daytona import NO_EXHAUST_BIKES
+from motoquant.database.seed_catalogs.phantom_parts import REMOVED_PARTS
 from motoquant.database.seed_catalogs.small_single_exhausts import (
     COVERED_BIKES,
+    FITTED_BIKES,
     SMALL_SINGLE_EXHAUSTS,
     apply_small_single_exhausts,
     price_inr,
@@ -42,6 +45,13 @@ from tests.test_catalog_integration import KNOWN_EXHAUST_GAPS, KNOWN_LOW_PART_CO
 _REPO = Path(__file__).resolve().parent.parent
 _SHIPPED_DB = _REPO / "motoquant.db"
 _PATCH = _REPO / "scripts" / "patch_2026_12_16_small_single_exhausts.py"
+_RB_PATCH = _REPO / "scripts" / "patch_2026_12_16_red_baron_phantom.py"
+# the bikes whose only exhaust row was Red Baron's phantom (section 49)
+_RED_BARON_ONLY = {
+    ("Yamaha", "YZF-R25 (Indonesia) (2014-2018)"),
+    ("Yamaha", "MT-25 (2014-2026)"),
+    ("Yamaha", "Aerox 155 (SE Asia) (2020-2026)"),
+}
 _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 _MAKEFILE = _REPO / "Makefile"
 _HP = "engine.peak_power_hp"
@@ -65,8 +75,8 @@ def _cmp(row: dict) -> dict:
     return {k: (_j(v) if k in _JSON else v) for k, v in row.items() if k not in _SKIP}
 
 
-def _load_patch():
-    spec = importlib.util.spec_from_file_location("patch_small_single_exhausts", _PATCH)
+def _load_patch(path=_PATCH):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -132,8 +142,13 @@ class TestRows:
             assert sorted(b["model_name"] for b in fits[pn]) == sorted(e["models"]), pn
             assert {b["manufacturer"] for b in fits[pn]} == {e["manufacturer"]}, pn
 
-    def test_rows_are_for_bikes_daytonas_row_left_without_an_exhaust(self):
+    def test_rows_are_for_bikes_a_phantom_row_left_without_an_exhaust(self):
         assert COVERED_BIKES <= set(NO_EXHAUST_BIKES)
+        assert FITTED_BIKES == COVERED_BIKES | _RED_BARON_ONLY
+        assert "RB-SHORTY-IN" in REMOVED_PARTS
+        for pn, e in SMALL_SINGLE_EXHAUSTS.items():
+            if e["section"] == 49:
+                assert {(e["manufacturer"], m) for m in e["models"]} <= _RED_BARON_ONLY
         for pn, e in SMALL_SINGLE_EXHAUSTS.items():
             assert len(set(e["models"])) == len(e["models"]), pn
         # one row per real product per bike
@@ -174,14 +189,14 @@ class TestRows:
             assert specs["maker_part_number"] == e["code"], pn
             assert row["price_inr"] == pytest.approx(price_inr(e)), pn
             assert row["retailer_url"].startswith("https://"), pn
-            assert specs["added"]["audit"] == "mod audit section 48", pn
+            assert specs["added"]["audit"] == f"mod audit section {e['section']}", pn
 
     def test_covered_bikes_have_an_exhaust_and_leave_the_gap_lists(self, shipped):
         rows, fits, _, exhausts = shipped
         covered = {
             (b["manufacturer"], b["model_name"]) for pn in rows for b in fits[pn]
         }
-        assert covered == set(COVERED_BIKES)
+        assert covered == set(FITTED_BIKES)
         for maker, model in COVERED_BIKES:
             assert f"{maker} {model}" not in KNOWN_EXHAUST_GAPS, model
             assert model not in KNOWN_LOW_PART_COUNT, model
@@ -213,6 +228,22 @@ class TestPatch:
     def test_patch_is_idempotent_on_the_shipped_catalog(self, db_path):
         res = _load_patch().apply(db_path)
         assert res == {
+            "added": [],
+            "rewritten": [],
+            "class_rows_changed": [],
+            "marks_changed": [],
+        }
+
+    def test_red_baron_patch_runs_last_and_is_idempotent(self, db_path):
+        text = _MAKEFILE.read_text()
+        chain = text.split("RESEED_CHAIN :=", 1)[1].split("\n\n", 1)[0]
+        names = chain.replace("\\", " ").split()
+        at = names.index("patch_2026_12_16_red_baron_phantom")
+        assert at > names.index("patch_2026_12_16_small_single_exhausts")
+        assert at > names.index("patch_2026_12_15_remove_phantom_parts")
+        res = _load_patch(_RB_PATCH).apply(db_path)
+        assert res == {
+            "removed": [],
             "added": [],
             "rewritten": [],
             "class_rows_changed": [],
@@ -297,4 +328,4 @@ class TestEvidence:
             assert ev["price"].startswith(f"{currency} {amount:.2f}"), pn
             assert set(ev["quarter_mile_gain_s"]) == set(e["models"]), pn
         batch = {m for ms in block["batches"].values() for m in ms}
-        assert batch == {m for _, m in COVERED_BIKES}
+        assert batch == {m for _, m in FITTED_BIKES}
