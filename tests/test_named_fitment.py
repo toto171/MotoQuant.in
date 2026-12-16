@@ -1,11 +1,11 @@
 """
 tests/test_named_fitment.py
 ===========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, sections 19, 22, 26, 31
-and 40): rows
-named for one bike fit the bikes they are named for and the bikes the maker's
-list for that product names, not every model of the same maker and engine
-size.
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 19, 22, 26, 31,
+40 and 53-55): rows named for one bike, or for a product line sold per model
+(S&S's Grand National slip-on, section 55), fit the bikes they are named for
+and the bikes the maker's list for that product names, not every model of the
+same maker and engine size.
 
 * each row fits exactly the bikes in the evidence file, and lost only bikes,
   except the MWR KTM 390 filter, whose rule missed the bikes it is named for
@@ -118,6 +118,20 @@ DROPPED = {
         "Bear 650 (2024-2025)",
         "Classic 650 (2025-2026)",
         "Super Meteor 650 (2023-2026)",
+    },
+    # section 55: S&S lists Grand National slip-ons for none of these; the
+    # FTR 1200 S's (550-0854) is its own row, SS-FTR1200-SLIP
+    "SS-GN-RE": {
+        "V-Rod Muscle (2009-2017)",
+        "VRSCA V-Rod (2002-2006)",
+        "Pan America 1250 (2021-2026)",
+        "FTR 1200 S (2019-2024)",
+        "Chief Dark Horse (2022-2026)",
+        "Chief Bobber Dark Horse (2022-2026)",
+        "Sport Chief (2023-2026)",
+        "Challenger (2020-2026)",
+        "Chieftain Dark Horse (2023-2026)",
+        "Pursuit Dark Horse (2024-2025)",
     },
 }
 # Bikes a row gained: the MWR filter's 375 cc floor left out every 373 cc

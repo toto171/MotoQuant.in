@@ -3138,6 +3138,145 @@
      }
     ],
     "section_54": "The row fitted every Royal Enfield twin of 640-660 cc. S&S's slip-ons are for the '650 Twins' (Interceptor 650 and Continental GT 650); S&S's other Royal Enfield items (race-only sets 550-0770 and 550-1101, the international set 550-0855, the Qualifier 2-into-1) name the same two bikes. ARH Custom's title for 550-1101 adds 'Super Meteor models' but its fitment list does not. Gain on the Interceptor and Continental GT 650 with S&S's printed weight: 0.359/0.360 s; the four other twins lose 0.314-0.333 s from this row."
+   },
+   {
+    "part_number": "SS-GN-RE",
+    "fits": "S&S Grand National slip-on mufflers: Harley-Davidson Sportster 2014-on (550-1001), Nightster 2022-2024 (550-1074), Sportster S 2021-2024 (550-1111), M8 Softail Street Bob, Low Rider S / ST and Breakout (550-0754B, 550-1159), Fat Bob 2018-2023, M8 Touring 2017-on (550-0693); Indian Scout 2019-2024 and every 2025 Scout (550-1121). None for the Pan America, V-Rod, or Indian Chief, Challenger, Chieftain and Pursuit",
+    "rule_adds": {
+     "models": [
+      "Iron 883 (2016-2022)",
+      "Forty-Eight (2016-2022)",
+      "Nightster (2022-2026)",
+      "Sportster S (2021-2024)",
+      "Street Bob 114 (2021-2026)",
+      "Low Rider S 117 (2022-2026)",
+      "Low Rider ST (2022-2026)",
+      "Breakout 117 (2023-2026)",
+      "Fat Bob 114 (2018-2026)",
+      "Road Glide (2023-2026)",
+      "Scout (2015-2024)",
+      "Scout Bobber (2025-2026)",
+      "101 Scout (2025-2026)"
+     ]
+    },
+    "rule_drops": {
+     "displacement_min_cc": 800
+    },
+    "catalog_bikes_before": [
+     "Sportster S (2021-2024)",
+     "V-Rod Muscle (2009-2017)",
+     "Scout (2015-2024)",
+     "FTR 1200 S (2019-2024)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "VRSCA V-Rod (2002-2006)",
+     "Pan America 1250 (2021-2026)",
+     "Chief Dark Horse (2022-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Nightster (2022-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Scout Bobber (2025-2026)",
+     "Sport Chief (2023-2026)",
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)",
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)",
+     "Challenger (2020-2026)",
+     "101 Scout (2025-2026)",
+     "Chief Bobber Dark Horse (2022-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Sportster S (2021-2024)",
+     "Scout (2015-2024)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "Nightster (2022-2026)",
+     "Scout Bobber (2025-2026)",
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)",
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)",
+     "101 Scout (2025-2026)"
+    ],
+    "dropped": [
+     "V-Rod Muscle (2009-2017)",
+     "FTR 1200 S (2019-2024)",
+     "VRSCA V-Rod (2002-2006)",
+     "Pan America 1250 (2021-2026)",
+     "Chief Dark Horse (2022-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Sport Chief (2023-2026)",
+     "Challenger (2020-2026)",
+     "Chief Bobber Dark Horse (2022-2026)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.sscycle.com/products/grand-national-ece-slip-on-mufflers-black-with-black-end-cap-for-2014-up-h-d-sportster-models",
+      "read_1": "the audit, 16 Dec 2026 (stored copy): 'Grand National ECE Slip-On Mufflers, Black with Black End Cap for 2014-Up H-D Sportster Models', item 550-1001, USD 1,040.95; no model names beyond 'Sportster', no weight or power figure.",
+      "read_2": "'Grand National ECE Slip-On Mufflers, Black with Black End Cap for 2014-Up H-D Sportster Models', item 550-1001, $1,040.95; 'for 2014-Up H-D Sportster Models', no exclusions; no weight or horsepower.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.sscycle.com/products/grand-national-nightster-black-4-5-slip-on-muffler-for-2022-nightster/",
+      "read_1": "the audit (stored copy): Grand National Nightster 4.5 in slip-on, 550-1074, USD 510.95; '50-State legal emissions replacement part on MY 2022-2024 Nightster'; no figures.",
+      "read_2": "'Grand National Nightster black 4.5\" Slip-On muffler for 2022 Nightster', 550-1074, $510.95, out of stock; 'MY 2022-2024 Nightster'; no weight or horsepower.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://shop.lifestylecycles.com/products/s-s-cycle-4-grand-national-slip-on-muffler-stainless-steel-sportster-s-550-1111",
+      "read_1": "the audit: 'S&S CYCLE 4\" Grand National Slip-On Muffler, Stainless Steel, Sportster S '21-'24', SKU 18011836 (550-1111 in the address), USD 1,108.76 (was 1,231.95); 'all '21 to '24 Sportster RH1250 models'; no figures.",
+      "read_2": "same name, SKU 18011836, 550-1111 in the url; $1,108.76 reduced from $1,231.95, a pair; 'Part for all '21 to '24 Sportster RH1250 models', '2021-2024 Harley-Davidson Sportster S RH1250S'; no weight or horsepower.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.arhcustom.com/product/s-s-cycles-grand-national-slip-on-mufflers-in-black-for-harley-davidson-2018-2024-m8-softail-models-550-0754b",
+      "read_1": "the audit: S&S Grand National slip-ons, black, 550-0754B (18011476), USD 1,442.86; fitment list names Breakout 117 FXBR 2023-2026, Low Rider S 117 2022-2024, Low Rider ST 117 2022-2024, Street Bob 114 2021-2024 (and Fat Boy, Slim, Standard, Low Rider; no Fat Bob); CARB EO K-010-23; no figures.",
+      "read_2": "parts 18011476 / 1801-1476 / 550-0754B, $1,442.86; list: Breakout 107 2018-20, 114 2018-22, 117 2023-26; Fat Boy 107/114/117; Low Rider 107 2018-20; Low Rider S 114 2020-21, 117 2022-24; Low Rider ST 117 2022-24; Slim; Standard; Street Bob 107 2018-20, 114 2021-24; no weight or horsepower.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.jpcycles.com/product/ss-cycle-muffler-grand-national-4-slip-on-for-harley-softail-2025",
+      "read_1": "the audit: 'S&S Cycle Grand National 4\" Slip-On For Harley Softail 2025', 550-1159 (black) / 550-1160 (chrome), USD 537.95; fits 2025-2027 Heritage Classic, Low Rider S, Low Rider ST, Street Bob; no Fat Bob or Breakout; no figures.",
+      "read_2": "item P1151620, mfr 550-1159 / 550-1160, $537.95; 'This Product Fits' 2025, 2026, 2027 Heritage Classic FLHC, Low Rider S FXLRS, Low Rider ST FXLRST, Street Bob FXBB; no weight or horsepower.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.revzilla.com/motorcycle/ss-grand-national-slip-on-mufflers-for-harley-softail-fat-bob-2018-2020",
+      "read_1": "the audit: 'S&S Cycle Grand National Slip-On Mufflers For Harley Softail Fat Bob 2018-2023' (the address says 2018-2020), RevZilla item P392204, USD 731.95; no figures.",
+      "read_2": "same title, item P392204, $731.95; 'vehicle specific'; no weight or horsepower in the part read.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.sscycle.com/feature/grand-national-touring-slip-on-mufflers",
+      "read_1": "the audit (stored copy): S&S 4 in Grand National mufflers 550-0689 / 550-0690 (1995-2016 Big Twin touring, 2017 Tri Glide) and 550-0693 / 550-0694 '2017-up Touring M8 engines, except trike models'; no V-Rod, Pan America or Indian; no weight.",
+      "read_2": "550-0689 / 550-0690 'for 1995-2016 Big Twins and '17 Triglide models' (except 2010 Road Glide and Street Glide); 550-0693 / 550-0694 'for 2017-Up Touring M8 engines except trike models', '2017-'20 Touring Models'; no price, no weight.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.revzilla.com/motorcycle/ss-cycle-grand-national-slip-on-mufflers-for-indian-scout-2019-2023",
+      "read_1": "the audit: 'S&S Cycle Grand National Slip-On Mufflers For Indian Scout 2019-2024' (address 2019-2023), RevZilla item P1072424, about USD 969.95 from the page metadata; 49-state; no figures.",
+      "read_2": "same title, item P1072424; price not printed (metadata about $969.95); no model list visible; no weight or horsepower.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.sscycle.com/products/grand-national-slip-on-muffler-for-2025-indian-scout-black/",
+      "read_1": "the audit (stored copy): 550-1121, USD 469.95; 'Qualified manufacturer declared U.S. 50-State legal emissions replacement part on all 2025 Indian Scout Models'; '40% weight savings over stock'; no horsepower figure.",
+      "read_2": "'Grand National Slip-On Muffler for 2025 Indian Scout/Scout Sixty - Black', 550-1121, $469.95; 'all 2025 Indian Scout Models'; 40% weight saving over stock, no absolute weight; 'Bolt-on horsepower', no number.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.sscycle.com/shop-my-ride/2025/indian",
+      "read_1": "the audit (stored copy): 13 Indian exhausts; Grand National only 550-1121 / 550-1122 for the 2025 Scout and Scout Sixty; Chief 2022-2024 Qualifier 550-1115 / 550-1116; Challenger / Chieftain Broadhead 550-1075 / 550-1076 and Fishtail 550-1077 slip-ons; Challenger, Pursuit, 2025 Chieftain and Roadmaster Qualifier full systems.",
+      "read_2": "13 exhaust items: Qualifier full systems 550-1132/1133/1157/1158 (Challenger, Pursuit, 2025 Chieftain, Roadmaster), 550-1083/1085 (Challenger), 550-1115/1116 (2022-24 Chief); Broadhead 550-1075/1076 and Fishtail 550-1077 slip-ons (Challenger, Chieftain); Grand National 550-1121/1122 (2025 Scout and Scout Sixty) only.",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ],
+    "section_55": "The row fitted every Harley-Davidson and Indian V-twin from 800 cc (23 bikes). S&S sells Grand National slip-ons per model family; the rule names the 13 bikes those listings cover (family names and year overlap count as listed). It loses the Pan America (S&S sells it a different slip-on, 550-1081), both V-Rods (no Grand National in RevZilla's 85-item V-Rod exhaust list or J&P Cycles' V-Rod pages), the Chief, Chief Bobber, Sport Chief, Challenger, Chieftain and Pursuit (S&S's own 2024-2026 Indian lists show Qualifier, Broadhead and Fishtail only), and the FTR 1200 S, whose Grand National slip-on 550-0854 is its own row, SS-FTR1200-SLIP. Values unchanged; the dropped fits were worth 0.046-0.157 s."
    }
   ],
   "leads": {
@@ -4419,16 +4558,17 @@
     "part_number": "SS-GN-RE",
     "type": "slip_on",
     "power_delta_hp": 3.5,
-    "bikes_fitted": 23,
+    "bikes_fitted": 13,
     "power_ratio_min": [
-     1.023,
-     "Pan America 1250 (2021-2026)"
+     1.029,
+     "Sportster S (2021-2024)"
     ],
     "power_ratio_max": [
      1.066,
      "Iron 883 (2016-2022)"
     ],
-    "power_unsourced": true
+    "power_unsourced": true,
+    "fit_narrowed": "section 55: fit narrowed from 23 bikes to the 13 S&S lists a Grand National slip-on for (named_fitment); in section 24 the smallest ratio was 1.023 on the Pan America 1250"
    },
    {
     "part_number": "VH-PD-2IN1",
@@ -9546,6 +9686,142 @@
    "S&S's race-only set (550-1101, 9 lb against 22.4 lb stock) would be -6.1 kg; the catalog row is the 50-state set.",
    "If arrow.it becomes readable, settle AR-RE650-FS: remove it if Arrow lists no Royal Enfield 650 product.",
    "Other real Interceptor / Continental GT 650 exhausts not in the catalog: Zard 2-into-1 and Flat Track systems, Mass Hot Rod, Ixil Ironhead, LeoVince Classic Racer (15007U), S&S Qualifier 2-into-1 (550-1029 / 550-1031)."
+  ]
+ },
+ "gn_slip_ons": {
+  "_about": "Section 55 (16 Dec 2026): S&S Grand National slip-on row SS-GN-RE (seed.py; +3.5 hp / +2.5 Nm, unsourced; fit: Harley-Davidson and Indian V-twins from 800 cc). read_1: the audit's WebFetch; search_2: a fresh reader (sonnet) given only the maker, the product line and the 23 bikes, who searched on its own; read_2 of each url (named_fitment rows): a fresh reader given only the urls. A bike goes when neither search found a listing for it; the FTR goes under the one-row-per-product rule. Applied by named_fitment.py.",
+  "search_2": {
+   "listed": {
+    "Fat Bob 114 (2018-2026)": "RevZilla 'Softail Fat Bob 2018-2023', $731.95",
+    "Nightster (2022-2026)": "RevZilla 'Harley Nightster 2022-2027', $578.95",
+    "Sportster S (2021-2024)": "Riders Addiction '2021-2024 Harley-Davidson Sportster S', MPN 550-1111, $1,199.95",
+    "Street Bob 114 (2021-2026)": "2025-on: Iron Trader News on the 2025 Softail Grand National, RevZilla 'Softail 2025-2026'",
+    "Low Rider S 117 (2022-2026)": "2025-on, as Street Bob (reader: unclear, leaning listed)",
+    "Low Rider ST (2022-2026)": "2025-on, as Street Bob (reader: unclear, leaning listed)",
+    "Scout (2015-2024)": "S&S feature page 'Grand National slip-on for Indian Scout models', 2015-2023",
+    "Scout Bobber (2025-2026)": "sscycle.com 550-1121 / 550-1122 'all 2025 Indian Scout Models' (reader: unclear, sub-model not named)",
+    "101 Scout (2025-2026)": "as Scout Bobber (reader: unclear, sub-model not named)",
+    "FTR 1200 S (2019-2024)": "sscycle.com 550-0854 '2019-2023 Indian FTR 1200', $504.95 (reader: unclear, the S not named)"
+   },
+   "not_found_by_reader_only": {
+    "Breakout 117 (2023-2026)": "read_1: ARH Custom 550-0754B list 'Breakout 117 FXBR 2023-2026'; Omnia Racing 550-0754B for the 2023 Breakout 117",
+    "Iron 883 (2016-2022)": "read_1: sscycle.com 550-1001 '2014-Up H-D Sportster Models'",
+    "Forty-Eight (2016-2022)": "read_1: sscycle.com 550-1001 '2014-Up H-D Sportster Models'",
+    "Road Glide (2023-2026)": "read_1: sscycle.com 550-0693 / 550-0694 '2017-Up Touring M8'; RevZilla 'Harley Touring 2017-2027', $605.95"
+   },
+   "not_found_by_both": [
+    "Pan America 1250 (2021-2026)",
+    "V-Rod Muscle (2009-2017)",
+    "VRSCA V-Rod (2002-2006)",
+    "Challenger (2020-2026)",
+    "Chief Bobber Dark Horse (2022-2026)",
+    "Chief Dark Horse (2022-2026)",
+    "Chieftain Dark Horse (2023-2026)",
+    "Pursuit Dark Horse (2024-2025)",
+    "Sport Chief (2023-2026)"
+   ],
+   "not_read": "sscycle.com shop-my-ride pages refused the reader (robots.txt unreachable); the audit and the url reader read stored copies"
+  },
+  "absence": [
+   {
+    "bikes": [
+     "Pan America 1250 (2021-2026)"
+    ],
+    "url": "https://sscycle.com/products/exhaust-system-kit-2021-25-h-d-pan-america-us",
+    "read_1": "S&S 'Exhaust System, Kit, 2021-'25 H-D Pan America, US', 550-1081, USD 895.95, '19% weight savings over stock muffler'; no 'Grand National' on the page.",
+    "read_2": "same name and number, $895.95; 'all 2021-2024 Pan America models'; '19% weight savings over stock muffler'; 'Grand National' does not appear.",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "bikes": [
+     "V-Rod Muscle (2009-2017)",
+     "VRSCA V-Rod (2002-2006)"
+    ],
+    "url": "https://www.revzilla.com/harley-v-rod-exhausts",
+    "read_1": "85 products; brand filter S&S Cycle (2), one of them 'S&S Cycle Steel Exhaust Stud For Harley'; exhausts from Bassani, Trask, Akrapovic, Rinehart, Vance & Hines; no Grand National in the 64 titles readable.",
+    "read_2": "85 products; same brand counts (S&S Cycle 2, Bassani 11, Vance & Hines 12); S&S item found: Steel Exhaust Stud ($10.95), second not found; no Grand National.",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "bikes": [
+     "V-Rod Muscle (2009-2017)"
+    ],
+    "url": "https://www.jpcycles.com/harley-davidson-v-rod-muscle-vrscf-parts",
+    "read_1": "All Exhaust 88, Slip On Exhaust 5; exhaust brands Bassani 9, Akrapovic 1, Rinehart 1; S&S Cycle (17) items seen are air filters.",
+    "read_2": "All Exhaust 88, Slip On Exhaust 5; Bassani 9, Akrapovic 1, Rinehart 1, Vance & Hines baffles; S&S Cycle 17, only air filters seen.",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "bikes": [
+     "VRSCA V-Rod (2002-2006)"
+    ],
+    "url": "https://www.jpcycles.com/harley-davidson-v-rod-vrsca-parts",
+    "read_1": "All Exhaust 85, Slip On Exhaust 5; exhaust brands Bassani 9, Rinehart 1; the S&S item seen is an air cleaner filter.",
+    "read_2": "All Exhaust 85, Slip On Exhaust 5; Bassani 9, Rinehart 1; S&S Cycle 17, only air filters seen.",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "bikes": [
+     "Challenger (2020-2026)",
+     "Chief Bobber Dark Horse (2022-2026)",
+     "Chief Dark Horse (2022-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Sport Chief (2023-2026)"
+    ],
+    "url": "https://www.sscycle.com/shop-my-ride/2024/indian",
+    "read_1": "13 exhausts: Grand National only the Scout 2:1 system 4111-266 and the FTR 1200 slip-on 550-0854; Chief 2022-2024 Qualifier 550-1115 / 550-1116; Challenger / Chieftain Broadhead and Fishtail slip-ons; Pursuit only Qualifier full systems; no Sport Chief.",
+    "read_2": "13 exhausts; Grand National items 4111-266 (Scout) and 550-0854 (FTR 1200); the rest Qualifier, Broadhead and Fishtail numbers for Challenger, Pursuit, Chieftain, Roadmaster and Chief.",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "bikes": [
+     "Pursuit Dark Horse (2024-2025)"
+    ],
+    "url": "https://www.sscycle.com/shop-my-ride/2026/indian/pursuit",
+    "read_1": "9 exhausts: Qualifier full systems and Broadhead / Fishtail slip-ons (Challenger and Chieftain); no Grand National.",
+    "read_2": "9 exhausts, 550-1132/1133/1157/1158/1075/1076/1077/1083/1085; no Grand National.",
+    "read_2_by": "fresh agent given only the urls"
+   }
+  ],
+  "duplicate": {
+   "FTR 1200 S (2019-2024)": "S&S's FTR Grand National slip-on 550-0854 is row SS-FTR1200-SLIP (section 24, real as named); one row per product per bike, so SS-GN-RE leaves the FTR (it keeps SS-FTR1200-SLIP, VH-PD-2IN1, ST-SLIP-U)."
+  },
+  "quarter_mile_gain_s": {
+   "kept": {
+    "Sportster S (2021-2024)": 0.075,
+    "Scout (2015-2024)": 0.1601,
+    "Low Rider ST (2022-2026)": 0.1041,
+    "Road Glide (2023-2026)": 0.1962,
+    "Nightster (2022-2026)": 0.1089,
+    "Scout Bobber (2025-2026)": 0.1233,
+    "Breakout 117 (2023-2026)": 0.1064,
+    "Fat Bob 114 (2018-2026)": 0.1193,
+    "Street Bob 114 (2021-2026)": 0.1171,
+    "Low Rider S 117 (2022-2026)": 0.1032,
+    "Iron 883 (2016-2022)": 0.3624,
+    "Forty-Eight (2016-2022)": 0.2729,
+    "101 Scout (2025-2026)": 0.1002
+   },
+   "dropped": {
+    "V-Rod Muscle (2009-2017)": 0.119,
+    "FTR 1200 S (2019-2024)": 0.0773,
+    "VRSCA V-Rod (2002-2006)": 0.1425,
+    "Pan America 1250 (2021-2026)": 0.046,
+    "Chief Dark Horse (2022-2026)": 0.1172,
+    "Pursuit Dark Horse (2024-2025)": 0.1071,
+    "Chieftain Dark Horse (2023-2026)": 0.1353,
+    "Sport Chief (2023-2026)": 0.0802,
+    "Challenger (2020-2026)": 0.0841,
+    "Chief Bobber Dark Horse (2022-2026)": 0.1565
+   }
+  },
+  "leads": [
+   "SS-GN-CRUISE (Grand National full system) still fits the Chief, Challenger, Chieftain and Pursuit, for which S&S's Indian lists show no Grand National system (Qualifier only): next row.",
+   "VH-PD-2IN1 fits the V-Rods, FTR 1200 S and Pan America; Vance & Hines's fitment not yet read.",
+   "SAS-LRST-SLP 'S&S Slip-On Low Rider ST (1868cc)': S&S sells Grand National, Slash Cut and Slash Down slip-ons for the M8 Softail; which one the row is is unsettled (it overlaps this row on the Breakout 117, Low Rider S and Low Rider ST if it is the Grand National).",
+   "Unrecorded S&S slip-ons: Pan America 550-1081 (19% lighter than stock, USD 895.95), Challenger / Chieftain Broadhead 550-1075 / 550-1076 and Fishtail 550-1077 (USD 871.95).",
+   "Weights: 2025 Scout Grand National '40% weight savings over stock' and Pan America '19%' are relative; no absolute weight printed, so the row's mass stays as it was."
   ]
  }
 }

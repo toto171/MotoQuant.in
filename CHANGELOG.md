@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — S&S's Grand National slip-on fits the Harleys and Indians S&S lists (2026-12-16)
+- S&S's "Grand National Slip-On (HD/Indian V-Twin)" fitted every Harley-Davidson
+  and Indian V-twin from 800 cc. It now fits the 13 bikes S&S's Grand National
+  slip-ons are sold for (Sportsters, Nightster, Sportster S, M8 Softails, Road
+  Glide, Indian Scouts) and loses the Pan America, both V-Rods, the Indian
+  Chief, Challenger, Chieftain and Pursuit family, and the FTR 1200 S, whose
+  Grand National slip-on is its own row. Fits 37,789 → 37,779 (report
+  section 55).
 ### Fixed — 600-1000 cc sport bikes on their maker's kW, part 2a (Honda, Triumph) (2026-12-16)
 - 27 Honda and Triumph rows in the 600-1000 cc sport class carry the maker's
   static kW in the `rated_power` field, read in two documents each. 25
