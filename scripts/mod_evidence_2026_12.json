@@ -6087,5 +6087,386 @@
    "Versys-X 300 (2017-2024)": 0.264,
    "GT250R (2008-2016)": 0.325
   }
+ },
+ "maker_lines": {
+  "_about": "Mod audit section 42 (16 Dec 2026). Five exhaust rows that stand for a maker's line of bike-specific parts fitted every sport inline four of 550-750 or 550-650 cc. Coordinator's ruling, 15 Dec 2026 (reversible, not the owner's): such a row stays where the maker sells that kind of part for the fitted bike, its fit is narrowed to what the maker's catalogue lists, and it is removed only if the maker sells the kind for none or almost none of its bikes; sampled or extrapolated fits are marked unverified. Every fitted bike was read, none extrapolated: read 1 by the audit (Yoshimura's shop search, which shows only its current catalogue, then dealer listings at RevZilla, Cycle Gear, J&P Cycles and others, and Akrapovič fitting sheets); read 2 by a fresh reader given only the maker, the kind and the bikes, using web search and fetch. Read 2 found discontinued systems read 1 had missed (Yoshimura R55 for the GSX-R600/750, TRC for the 2009-12 ZX-6R, RS-5 race for the 2007-08 CBR600RR; Akrapovič's GSX-R600/750 sheets), so a listing counts whether current or closeout. On 16 Dec a page naming each kept bike was found again with web search and cited in urls; a bike whose reported listing could not be found again, or whose listing names it only through a sibling model, is unverified. A bike goes when neither read found a listing of that kind. Values are unchanged: the rows keep their class (FULL_I4_SYSTEMS x1.066, LARGE_SLIP_ONS x1.007) and every kept bike is in it, so no class list changes. removed_fit_gain_s is the quarter-mile gain the row gave the bike before (sim on main a08c1ca).",
+  "rows": {
+   "YO-R77-600-SS": {
+    "model_name_was": "R-77 600cc Full Stainless",
+    "model_name": "Full System 600 Supersport (R-77, R55, AT2, RS-5, TRC or Cyclone, by bike)",
+    "kind": "Yoshimura full system",
+    "fit_was": "sport inline fours of 550-750 cc (22 bikes)",
+    "listed": {
+     "GSX-R 600 (2006-2007)": "R55 race exhaust system, GSX-R600 2006-2007",
+     "GSX-R 600 (2008-2010)": "R55 race exhaust system, GSX-R750/600 2008-2010",
+     "GSX-R 750 (2008-2010)": "R55 race exhaust system, GSX-R750/600 2008-2010",
+     "GSX-R 600 (2011-2024)": "R77 stainless full exhaust, GSX-R600/750 11-26",
+     "GSX-R 750 (2011-2024)": "R77 stainless full exhaust, GSX-R600/750 11-26",
+     "GSX-R 750 (1985-1987)": "Cyclone full exhaust, GSX-R1100 86-88 / R750 85-87",
+     "YZF-R6 (2006-2007)": "Race AT2 stainless full exhaust, YZF-R6V 06-20",
+     "YZF-R6 (13S) (2008-2016)": "Race AT2 stainless full exhaust, YZF-R6V 06-20",
+     "YZF-R6 (2017-2022)": "Race AT2 stainless full exhaust, YZF-R6V 06-20",
+     "CBR 600RR (2007-2012)": "RS-5 race exhaust system, CBR600RR 2007-2008; Race RS-5 full exhaust, CBR600RR 09-25",
+     "CBR 600RR (2013-2020)": "Race RS-5 full exhaust, CBR600RR 09-25",
+     "CBR600RR (2024-2026)": "Race RS-5 full exhaust, CBR600RR 09-25",
+     "Ninja ZX-6R (2009-2012)": "TRC race exhaust system, ZX-6R 2009-2012"
+    },
+    "unverified": {},
+    "removed": {
+     "CBR650R (2019-2024)": "no Yoshimura exhaust for it",
+     "CBR650R E-Clutch (2024-2026)": "no Yoshimura exhaust for it",
+     "Ninja ZX-6R (2003-2004)": "RS-3 slip-on only",
+     "Ninja ZX-6R (2019-2024)": "AT2 3/4 system only (no headers)",
+     "ZX-6R (2024-2025)": "AT2 3/4 system only (no headers)",
+     "YZF-R6 (5SL) (2003-2005)": "neither read found one",
+     "Ninja ZX-7R (2000-2003)": "RS-3 slip-on only",
+     "GSX-R750 K5 (2005-2006)": "neither read found one",
+     "RC30 (VFR750R) (1988-1992)": "neither read found one"
+    },
+    "urls": [
+     "https://www.revzilla.com/motorcycle/yoshimura-r55-race-exhaust-system-suzuki-gsxr-600-2006-2007",
+     "https://www.revzilla.com/motorcycle/yoshimura-r55-race-exhaust-system-suzuki-gsxr-750-gsxr-600-2008-2010",
+     "https://www.yoshimura-rd.com/products/suzuki-gsxr750-600-exhaust-system-1160000521",
+     "https://www.yoshimura-rd.com/products/vintage-suzuki-gsx-r1100-r750-exhaust-system-180-511-5250",
+     "https://yoshimura-rd.com/products/yzf-r6v-race-at2-stainless-full-exhaust-w-stainless-muffler-13630ap521",
+     "https://www.revzilla.com/motorcycle/yoshimura-rs-5-race-exhaust-system-honda-cbr600rr-2007-2008",
+     "https://www.yoshimura-rd.com/products/honda-cbr600rr-exhaust-system-1228107520",
+     "https://www.revzilla.com/motorcycle/yoshimura-trc-race-exhaust-system-kawasaki-zx6r-2009-2012"
+    ],
+    "removed_fit_gain_s": {
+     "CBR650R (2019-2024)": 0.35,
+     "CBR650R E-Clutch (2024-2026)": 0.352,
+     "GSX-R750 K5 (2005-2006)": 0.136,
+     "Ninja ZX-6R (2003-2004)": 0.153,
+     "Ninja ZX-6R (2019-2024)": 0.163,
+     "Ninja ZX-7R (2000-2003)": 0.26,
+     "RC30 (VFR750R) (1988-1992)": 0.178,
+     "YZF-R6 (5SL) (2003-2005)": 0.15,
+     "ZX-6R (2024-2025)": 0.158
+    },
+    "removed_fit_gain_summary_s": {
+     "bikes": 9,
+     "min": 0.136,
+     "median": 0.163,
+     "max": 0.352
+    }
+   },
+   "AK-600-FS-TI": {
+    "model_name_was": "Racing 600cc Full Titanium",
+    "model_name": "Racing 600cc Full Titanium",
+    "kind": "Akrapovič Racing Line full system",
+    "fit_was": "sport inline fours of 550-750 cc (22 bikes)",
+    "listed": {
+     "GSX-R 600 (2006-2007)": "Racing S-S6R7 complete exhaust system, GSX-R 600 2006-2007 (fitting sheet)",
+     "GSX-R 600 (2008-2010)": "Shorty exhaust system, GSX-R600 2008-2010",
+     "GSX-R 750 (2008-2010)": "Racing2 complete exhaust system, GSX-R 750 2008-2010 (S-S6R8 information sheet)",
+     "YZF-R6 (2006-2007)": "Racing exhaust system S-Y6R6-TC, Yamaha 2006-2007 R6",
+     "YZF-R6 (13S) (2008-2016)": "Racing GP exhaust system, R6 2008-2018",
+     "YZF-R6 (2017-2022)": "Racing GP exhaust system, R6 2008-2018",
+     "CBR650R (2019-2024)": "Racing Line S-H6R11-AFT, CB650F/R and CBR650F/R; Racing exhaust system CBR650F/R",
+     "CBR650R E-Clutch (2024-2026)": "Racing Line, CB 650 R / CBR 650 R / E-Clutch 2024",
+     "Ninja ZX-6R (2009-2012)": "Racing exhaust system, ZX6R / ZX636 2009-2019",
+     "Ninja ZX-6R (2019-2024)": "Racing exhaust system, ZX6R / ZX636 2009-2019; Racing Line S-K6R11-RC/1, ZX-6R 2019-2022",
+     "ZX-6R (2024-2025)": "Racing exhaust system, ZX-6R / ZX636 2024"
+    },
+    "unverified": {},
+    "removed": {
+     "CBR 600RR (2007-2012)": "Evolution Line only",
+     "CBR 600RR (2013-2020)": "Evolution Line only",
+     "CBR600RR (2024-2026)": "Evolution Line only",
+     "GSX-R 600 (2011-2024)": "slip-ons only",
+     "GSX-R 750 (2011-2024)": "slip-ons only",
+     "Ninja ZX-6R (2003-2004)": "neither read found one",
+     "YZF-R6 (5SL) (2003-2005)": "neither read found one",
+     "Ninja ZX-7R (2000-2003)": "neither read found one",
+     "GSX-R750 K5 (2005-2006)": "neither read found one",
+     "GSX-R 750 (1985-1987)": "neither read found one",
+     "RC30 (VFR750R) (1988-1992)": "neither read found one"
+    },
+    "urls": [
+     "https://www.mecadata.com/pdf/akrapovic/Akrapovic_Suzuki_GSXR_750_06-07_4.pdf",
+     "https://www.jpcycles.com/product/akrapovic-shorty-exhaust-system-suzuki-gsxr-600-2008-2010",
+     "https://images.motorcycleid.com/akrapovic/items/pdf/s-s6r8-tc-information.pdf",
+     "https://www.vividracing.com/akrapovic-racing-exhaust-system-carbon-fiber-for-yamaha-20062007-sy6r6tc-p-154145508.html",
+     "https://www.revzilla.com/motorcycle/akrapovic-racing-gp-exhaust-system-yamaha-r6-2008-2018",
+     "https://www.oppracing.com/product_display/367219-akrapovic-racing-line-full-exhaust-system-titanium-s-h6r11-aft/",
+     "https://www.revzilla.com/motorcycle/akrapovic-racing-exhaust-system-honda-cbr650f-r-cb650f-r",
+     "https://silverstonemotor.com/en/motorcycle-exhaust-line/16393-akrapovic-honda-cb-650-r-cbr-650-r-e-clutch-2024-racing-line-exhault-titanium-not-approved-1810-3199.html",
+     "https://www.revzilla.com/motorcycle/akrapovic-racing-exhaust-system-kawasaki-zx6r-zx636-2009-2019",
+     "https://p3tuning-performanceparts.com/products/kawasaki-zx-6r-2019-2022-s-k6r11-rc-1",
+     "https://www.revzilla.com/motorcycle/akrapovic-racing-exhaust-system-kawasaki-zx-6r-zx636-2024",
+     "https://www.revzilla.com/motorcycle/akrapovic-slip-on-exhaust-suzuki-gsxr-600-gsxr-750-2011-2023"
+    ],
+    "removed_fit_gain_s": {
+     "CBR 600RR (2007-2012)": 0.162,
+     "CBR 600RR (2013-2020)": 0.153,
+     "CBR600RR (2024-2026)": 0.17,
+     "GSX-R 600 (2011-2024)": 0.153,
+     "GSX-R 750 (1985-1987)": 0.212,
+     "GSX-R 750 (2011-2024)": 0.138,
+     "GSX-R750 K5 (2005-2006)": 0.141,
+     "Ninja ZX-6R (2003-2004)": 0.159,
+     "Ninja ZX-7R (2000-2003)": 0.267,
+     "RC30 (VFR750R) (1988-1992)": 0.185,
+     "YZF-R6 (5SL) (2003-2005)": 0.156
+    },
+    "removed_fit_gain_summary_s": {
+     "bikes": 11,
+     "min": 0.138,
+     "median": 0.159,
+     "max": 0.267
+    }
+   },
+   "AK-600-EVO-FS": {
+    "model_name_was": "600cc Evolution Full System",
+    "model_name": "600cc Evolution Full System",
+    "kind": "Akrapovič Evolution Line full system",
+    "fit_was": "sport inline fours of 550-650 cc (16 bikes)",
+    "listed": {
+     "GSX-R 600 (2006-2007)": "Evolution S-S6RFT7 complete exhaust system, GSX-R 600 2006-2007 (fitting sheet)",
+     "GSX-R 600 (2008-2010)": "Evolution exhaust system, GSX-R600/750 2008-2010",
+     "YZF-R6 (2006-2007)": "Evolution Line S-Y6RFT6TL/TT, YZF-R6 2006-2007",
+     "YZF-R6 (13S) (2008-2016)": "Evolution GP exhaust system S-Y6E9-APT, R6 2008-2020",
+     "YZF-R6 (2017-2022)": "Evolution GP exhaust system S-Y6E9-APT, R6 2008-2020",
+     "CBR 600RR (2007-2012)": "Evolution exhaust system, CBR600RR 2007-2016",
+     "CBR 600RR (2013-2020)": "Evolution exhaust system, CBR600RR 2007-2016; Evolution Line S-H6E5-ACT, CBR 600 RR (13-26)",
+     "CBR600RR (2024-2026)": "Evolution Line S-H6E5-ACT, CBR600RR 2024",
+     "Ninja ZX-6R (2009-2012)": "Evolution Line titanium S-K6RFT6T-XT, Ninja ZX-6R 636 09-16"
+    },
+    "unverified": {},
+    "removed": {
+     "CBR650R (2019-2024)": "Racing Line only",
+     "CBR650R E-Clutch (2024-2026)": "Racing Line only",
+     "Ninja ZX-6R (2019-2024)": "Racing Line only (Evolution S-K6RFT6T-XT ends in 2016)",
+     "ZX-6R (2024-2025)": "Racing Line only",
+     "GSX-R 600 (2011-2024)": "slip-ons only",
+     "Ninja ZX-6R (2003-2004)": "neither read found one",
+     "YZF-R6 (5SL) (2003-2005)": "neither read found one"
+    },
+    "urls": [
+     "https://www.mecadata.com/pdf/akrapovic/Akrapovic_Suzuki_GSXR_750_06-07_4.pdf",
+     "https://www.revzilla.com/motorcycle/akrapovic-evolution-exhaust-system-suzuki-gsxr-600-gsxr-750-2008-2010",
+     "https://www.oppracing.com/product_display/208190-akrapovic-evolution-line-full-exhaust-system-titanium-s-y6rft6tl-tt/",
+     "https://mxlocker.com/product/akrapovic-evolution-line-exhaust-system/S-Y6E9-APT",
+     "https://www.jpcycles.com/product/akrapovic-evolution-exhaust-system-honda-cbr600rr-2007-2016",
+     "https://outletmoto.eu/en/akrapovic-evolution-line-street-full-exhaust-s-h6e5-act-for-honda-cbr-600-rr-13-26-P230686.htm",
+     "https://2wheelshero.com/products/akrapovic-s-h6e5-act-honda-cbr600rr-2025-exhaust-system-evolution-line-titanium",
+     "https://www.hsmotoracing.com/manufacturers/kawasaki-en/250-en-2/en-2/09-12-en-2/exhausts-en-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-48-49-50-51-52-53-54-55-56-57/akrapovic-exhaust-system-evolution-line-titanium-kawasaki-ninja-zx-6r-636-09-16.html",
+     "https://www.oppracing.com/product_display/207967-akrapovic-evolution-line-full-exhaust-system-titanium-s-k6rft6t-xt/"
+    ],
+    "removed_fit_gain_s": {
+     "CBR650R (2019-2024)": 0.289,
+     "CBR650R E-Clutch (2024-2026)": 0.289,
+     "GSX-R 600 (2011-2024)": 0.131,
+     "Ninja ZX-6R (2003-2004)": 0.133,
+     "Ninja ZX-6R (2019-2024)": 0.143,
+     "YZF-R6 (5SL) (2003-2005)": 0.129,
+     "ZX-6R (2024-2025)": 0.137
+    },
+    "removed_fit_gain_summary_s": {
+     "bikes": 7,
+     "min": 0.129,
+     "median": 0.137,
+     "max": 0.289
+    }
+   },
+   "TBR-M2-CBR600": {
+    "model_name_was": "M-2 Full System 600 Supersport",
+    "model_name": "Full System 600 Supersport (M-2, S1R or Tarmac, by bike)",
+    "kind": "Two Brothers Racing full system",
+    "fit_was": "sport inline fours of 550-650 cc (16 bikes)",
+    "listed": {
+     "GSX-R 600 (2006-2007)": "M-2 V.A.L.E. exhaust system, GSX-R600/750 2006-2007",
+     "GSX-R 600 (2008-2010)": "M-2 full exhaust system, GSX-R600 08-10",
+     "GSX-R 600 (2011-2024)": "M-2 full exhaust system, GSX-R600 11-16",
+     "CBR 600RR (2007-2012)": "M-2 V.A.L.E. exhaust system, CBR600RR 2007-2012",
+     "CBR 600RR (2013-2020)": "M2 Silver Series exhaust system, CBR600RR 2013-2026",
+     "CBR600RR (2024-2026)": "M2 Silver Series exhaust system, CBR600RR 2013-2026",
+     "YZF-R6 (2006-2007)": "M-2 V.A.L.E. exhaust system, R6 2006-2007",
+     "YZF-R6 (13S) (2008-2016)": "M-2 V.A.L.E. exhaust system, R6 2008-2015",
+     "YZF-R6 (2017-2022)": "S1R full system, R6 2008-2020",
+     "Ninja ZX-6R (2009-2012)": "S1R full system, ZX-636R/6RR 2009-2025",
+     "Ninja ZX-6R (2019-2024)": "S1R full system, ZX-636R/6RR 2009-2025",
+     "ZX-6R (2024-2025)": "S1R full system, ZX-636R/6RR 2009-2025",
+     "CBR650R (2019-2024)": "Tarmac exhaust system, CBR650F / CBR650R / CB650F"
+    },
+    "unverified": {
+     "CBR650R E-Clutch (2024-2026)": "the Tarmac listing names the CBR650R with no model years and not the E-Clutch"
+    },
+    "removed": {
+     "Ninja ZX-6R (2003-2004)": "only slip-ons found",
+     "YZF-R6 (5SL) (2003-2005)": "only slip-ons found"
+    },
+    "urls": [
+     "https://www.jpcycles.com/product/two-brothers-m-2-vale-exhaust-system-suzuki-gsxr600-gsxr750-2006-2007",
+     "https://www.sportbiketrackgear.com/two-brothers-suzuki-gsx-r600-08-10-m-2-full-exhaust-system",
+     "https://www.sportbiketrackgear.com/two-brothers-suzuki-gsx-r600-11-16-m-2-full-exhaust-system/",
+     "https://www.revzilla.com/motorcycle/two-brothers-m-2-vale-exhaust-system-honda-cbr600rr-2007-2012",
+     "https://www.revzilla.com/motorcycle/two-brothers-m2-silver-series-exhaust-system-honda-cbr600rr-2013-2017",
+     "https://www.jpcycles.com/product/two-brothers-m-2-vale-exhaust-system-yamaha-r6-2006-2007",
+     "https://www.revzilla.com/motorcycle/two-brothers-m-2-vale-exhaust-system-yamaha-r6-2008-2015",
+     "https://www.twobros.com/products/yamaha-r6-2008-2020-s1r-black-carbon-full-system-part-number-005-4060107-s1b",
+     "https://www.twobros.com/products/kawasaki-zx-636r-6rr-s1r-full-system-2009-2025",
+     "https://www.revzilla.com/motorcycle/two-brothers-tarmac-exhaust-system-honda-cbr650f-cbr650r-cb650f"
+    ],
+    "removed_fit_gain_s": {
+     "Ninja ZX-6R (2003-2004)": 0.133,
+     "YZF-R6 (5SL) (2003-2005)": 0.129
+    },
+    "removed_fit_gain_summary_s": {
+     "bikes": 2,
+     "min": 0.129,
+     "median": 0.131,
+     "max": 0.133
+    }
+   },
+   "LV-R6-SLIP": {
+    "model_name_was": "LV-10 Slip-On 600 Supersport",
+    "model_name": "Slip-On 600 Supersport (LV-10, LV Corsa, LV One or GP, by bike)",
+    "kind": "LeoVince slip-on",
+    "fit_was": "sport inline fours of 550-650 cc (16 bikes)",
+    "listed": {
+     "Ninja ZX-6R (2009-2012)": "LV-10 slip-on, Ninja ZX-6R 2009-2012",
+     "Ninja ZX-6R (2019-2024)": "LV-10 slip-on, Ninja ZX-6R ZX636 2013-2026",
+     "ZX-6R (2024-2025)": "LV-10 slip-on, Ninja ZX-6R ZX636 2013-2026",
+     "YZF-R6 (2006-2007)": "LV Corsa slip-on, R6 2006-2022",
+     "YZF-R6 (13S) (2008-2016)": "LV Corsa slip-on, R6 2006-2022",
+     "YZF-R6 (2017-2022)": "LV Corsa slip-on, R6 2006-2022",
+     "CBR 600RR (2007-2012)": "LV One 1811-3074, CBR 600 RR ABS 2007-2012",
+     "CBR 600RR (2013-2020)": "LV One carbon fiber 8791E, CBR 600 RR ABS 2013-2016",
+     "CBR600RR (2024-2026)": "LV One Evo slip-on, CBR600RR 2024-2026",
+     "GSX-R 600 (2006-2007)": "GP Style 1811-2782, GSX-R 600 2006-2007",
+     "GSX-R 600 (2008-2010)": "GP Pro Evo II slip-on, GSX-R600/750 2008-2010"
+    },
+    "unverified": {
+     "GSX-R 600 (2011-2024)": "one read reported a LeoVince Factory S for the GSX-R600 2011-2017; no page naming it was found again (LeoVince sells a Factory S for the 2013-2017 ZX-6R)"
+    },
+    "removed": {
+     "CBR650R (2019-2024)": "LeoVince lists the LV-14 R full system for it; its LV Pro slip-on is listed for the CB650R only",
+     "CBR650R E-Clutch (2024-2026)": "LeoVince lists the LV-14 R full system for the CBR650R; no slip-on",
+     "Ninja ZX-6R (2003-2004)": "neither read found one",
+     "YZF-R6 (5SL) (2003-2005)": "neither read found one"
+    },
+    "urls": [
+     "https://www.cyclegear.com/parts/leovince-lv-10-slip-on-exhaust",
+     "https://www.revzilla.com/motorcycle/leovince-lv-corsa-slip-on-exhaust-yamaha-r6-2006-2022",
+     "https://leovince.com/en-us/product/1811-3074-lv-one-honda-cbr-600-rr-abs-2007-2012",
+     "https://leovince.com/ja-jp/product/8791e-lv-one-carbon-fiber-honda-cbr-600-rr-abs-2013-2016-2",
+     "https://www.revzilla.com/motorcycle/leovince-lv-one-evo-slip-on-exhaust-honda-cbr600rr-2024-2026",
+     "https://leovince.com/en-us/product/1811-2782-gp-style-suzuki-gsx-r-600-2006-2007",
+     "https://www.revzilla.com/motorcycle/leo-vince-gp-pro-evo-ii-slip-on-exhaust-suzuki-gsxr-600-gsxr-750-2008-2010",
+     "https://www.revzilla.com/motorcycle/leovince-factory-s-slip-on-exhaust-kawasaki-zx6r-zx636-2013-2017",
+     "https://www.leovince.com/en-us/product/1812-0616-lv-14-r-honda-cbr-650-r-2019-2025",
+     "https://www.leovince.com/en-au/product/14300e-lv-pro-honda-cb-650-r-neo-sports-cafe-2019-2023-2"
+    ],
+    "removed_fit_gain_s": {
+     "CBR650R (2019-2024)": 0.032,
+     "CBR650R E-Clutch (2024-2026)": 0.032,
+     "Ninja ZX-6R (2003-2004)": 0.015,
+     "YZF-R6 (5SL) (2003-2005)": 0.013
+    },
+    "removed_fit_gain_summary_s": {
+     "bikes": 4,
+     "min": 0.013,
+     "median": 0.024,
+     "max": 0.032
+    }
+   }
+  },
+  "fit_checks": {
+   "YO-R77-600-SS": {
+    "checked": [
+     "CBR 600RR (2007-2012)",
+     "CBR 600RR (2013-2020)",
+     "CBR600RR (2024-2026)",
+     "GSX-R 600 (2006-2007)",
+     "GSX-R 600 (2008-2010)",
+     "GSX-R 600 (2011-2024)",
+     "GSX-R 750 (1985-1987)",
+     "GSX-R 750 (2008-2010)",
+     "GSX-R 750 (2011-2024)",
+     "Ninja ZX-6R (2009-2012)",
+     "YZF-R6 (13S) (2008-2016)",
+     "YZF-R6 (2006-2007)",
+     "YZF-R6 (2017-2022)"
+    ],
+    "unverified": []
+   },
+   "AK-600-FS-TI": {
+    "checked": [
+     "CBR650R (2019-2024)",
+     "CBR650R E-Clutch (2024-2026)",
+     "GSX-R 600 (2006-2007)",
+     "GSX-R 600 (2008-2010)",
+     "GSX-R 750 (2008-2010)",
+     "Ninja ZX-6R (2009-2012)",
+     "Ninja ZX-6R (2019-2024)",
+     "YZF-R6 (13S) (2008-2016)",
+     "YZF-R6 (2006-2007)",
+     "YZF-R6 (2017-2022)",
+     "ZX-6R (2024-2025)"
+    ],
+    "unverified": []
+   },
+   "AK-600-EVO-FS": {
+    "checked": [
+     "CBR 600RR (2007-2012)",
+     "CBR 600RR (2013-2020)",
+     "CBR600RR (2024-2026)",
+     "GSX-R 600 (2006-2007)",
+     "GSX-R 600 (2008-2010)",
+     "Ninja ZX-6R (2009-2012)",
+     "YZF-R6 (13S) (2008-2016)",
+     "YZF-R6 (2006-2007)",
+     "YZF-R6 (2017-2022)"
+    ],
+    "unverified": []
+   },
+   "TBR-M2-CBR600": {
+    "checked": [
+     "CBR 600RR (2007-2012)",
+     "CBR 600RR (2013-2020)",
+     "CBR600RR (2024-2026)",
+     "CBR650R (2019-2024)",
+     "GSX-R 600 (2006-2007)",
+     "GSX-R 600 (2008-2010)",
+     "GSX-R 600 (2011-2024)",
+     "Ninja ZX-6R (2009-2012)",
+     "Ninja ZX-6R (2019-2024)",
+     "YZF-R6 (13S) (2008-2016)",
+     "YZF-R6 (2006-2007)",
+     "YZF-R6 (2017-2022)",
+     "ZX-6R (2024-2025)"
+    ],
+    "unverified": [
+     "CBR650R E-Clutch (2024-2026)"
+    ]
+   },
+   "LV-R6-SLIP": {
+    "checked": [
+     "CBR 600RR (2007-2012)",
+     "CBR 600RR (2013-2020)",
+     "CBR600RR (2024-2026)",
+     "GSX-R 600 (2006-2007)",
+     "GSX-R 600 (2008-2010)",
+     "Ninja ZX-6R (2009-2012)",
+     "Ninja ZX-6R (2019-2024)",
+     "YZF-R6 (13S) (2008-2016)",
+     "YZF-R6 (2006-2007)",
+     "YZF-R6 (2017-2022)",
+     "ZX-6R (2024-2025)"
+    ],
+    "unverified": [
+     "GSX-R 600 (2011-2024)"
+    ]
+   }
+  },
+  "bikes_left_without_a_full_system": {
+   "YZF-R6 (5SL) (2003-2005)": "only the SuperTrapp universal slip-on (ST-SLIP-U) is left",
+   "Ninja ZX-6R (2003-2004)": "slip-ons only (AK-SLIP-TI-S, TBR-M1-SS, LV-10-TI-S, ST-SLIP-U)",
+   "Ninja ZX-7R (2000-2003)": "slip-ons only (AK-SLIP-TI-S, TBR-M1-SS, LV-10-TI-S, ST-SLIP-U)",
+   "GSX-R750 K5 (2005-2006)": "slip-ons only (AK-SLIP-TI-S, TBR-M1-SS, LV-10-TI-S, ST-SLIP-U)",
+   "RC30 (VFR750R) (1988-1992)": "slip-ons only (AK-SLIP-TI-S, TBR-M1-SS, LV-10-TI-S, ST-SLIP-U)"
+  }
  }
 }

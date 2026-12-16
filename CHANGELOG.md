@@ -37,6 +37,18 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Nothing changed: a higher grip would push the class's quick bikes
   further out, and no document gives the tyres' grip. Section 11.
 
+### Changed — 600 cc maker-line exhausts fit the bikes their makers list (2026-12-16)
+- Five exhaust rows that stand for a maker's line of 600 cc parts
+  (Yoshimura and Two Brothers full systems, Akrapovič Racing and Evolution
+  full systems, LeoVince slip-ons) fitted every sport inline four of
+  550-750 or 550-650 cc. Each now fits the bikes the maker or a dealer
+  lists that kind of part for, read twice and cited
+  (`seed_catalogs/maker_lines.py`, `scripts/patch_2026_12_16_maker_lines.py`).
+  They keep 59 of 92 fits; two kept fits are marked unverified.
+- Yoshimura, Two Brothers and LeoVince rows are renamed for the product
+  lines they stand for. No value or class list changes. Mod audit
+  section 42 (`reports/mod_audit_2026_12.md`).
+
 ### Added — catalog rating check: power, torque and rpm agree (2026-12-16)
 - New CI gate `scripts/check_engine_ratings.py` (`make engine-ratings`,
   about 2 s). For every catalog row, the torque at the power peak

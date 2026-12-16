@@ -33,11 +33,18 @@ the bike is listed as checked or unverified.
   (``SCP-AFTATWIN-SLIP``, section 40). SC-Project lists them for the
   "CRF1100L AFRICA TWIN (2020 - 2023) - ADVENTURE" and "(2024 - 2026) -
   ADVENTURE", which name both catalog models.
+
+Section 42 adds the 600 cc maker-line exhaust rows (``maker_lines.py``
+builds their entries): a bike is checked where a maker or dealer page names
+it, and unverified where the listing a read reported could not be found
+again or names the bike only by a sibling model.
 """
 
 from __future__ import annotations
 
 import json
+
+from .maker_lines import fit_checks as maker_line_fit_checks
 
 KEY = "fit_check"
 
@@ -82,6 +89,9 @@ FIT_CHECKS: dict[str, dict] = {
         "unverified_why": "",
     },
 }
+
+
+FIT_CHECKS.update(maker_line_fit_checks())
 
 
 def _loads(v):
