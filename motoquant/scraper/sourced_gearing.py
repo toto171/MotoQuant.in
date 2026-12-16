@@ -3998,6 +3998,19 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "oem_document",
         "note": "Ratios entered from the printed tooth counts (primary 75/23, gears countershaft/mainshaft, final 42/15). The Sonic catalogue prints no tooth count for the mainshaft third and fourth gear; the same part, 23451-K56-N00, is printed as 20T/22T in Astra Honda's Supra GTR 150 catalogue, and every other gear part number is shared. The row carried a placeholder cassette (2.833 ... 0.852), 15/39 sprockets and no primary. Read twice, the second read blind.",
     },
+    {
+        "bikes": [
+            ("Honda", "X-ADV 750", 2021),
+        ],
+        "primary": 1.921,
+        "ratios": [2.666, 1.904, 1.454, 1.178, 0.967, 0.815],
+        "front": 17,
+        "rear": 38,
+        "source": "Honda Motor Co. factbook, X-ADV (8BL-RH10), March 2021: 減速比（1次★/2次） 1.921 / 2.235; 変速比 1速 2.666, 2速 1.904, 3速 1.454, 4速 1.178, 5速 0.967, 6速 0.815; 43 kW [58 PS] / 6,750 rpm, 69 N·m / 4,750 rpm, 車両重量 236 kg; tyres 120/70R17, 160/60R15. Honda's X-ADV catalogue (March 2021) prints the same figures",
+        "url": "https://www.honda.co.jp/factbook/motor/X-ADV/202103/202103_X-ADV.pdf",
+        "evidence": "other_market",
+        "note": "Japanese documents for the same RH10 engine and frame: Honda Motor Europe's 21YM press kit prints the same 43.1 kW and 236 kg kerb weight and says the 2021 DCT got shorter 1st-3rd and taller 4th-6th gears, but prints no ratios. Final 2.235 is 38/17, the pair inferred from the ratio. The row carried an unsourced set (3.071 ... 1.040 with 16/39 and the band-median primary 2.05) that topped out at 154 km/h on the limiter, below the 165 km/h inSella measured. No document for the 2025 update was read; it is assumed to keep the gearbox. Catalogue: https://www.honda.co.jp/X-ADV/assets/files/X-ADV_catalog.pdf. Read twice, the second read blind.",
+    },
 ]
 
 
