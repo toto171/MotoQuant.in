@@ -6,33 +6,33 @@
   "Hayabusa": 10.0834
  },
  "n_matched": 283,
- "n_stated_conditions": 181,
+ "n_stated_conditions": 185,
  "overall": {
   "n": 283,
-  "w_mean_abs": 0.2196,
-  "w_bias": -0.0394,
-  "raw_mean_abs": 0.2432
+  "w_mean_abs": 0.2183,
+  "w_bias": -0.0414,
+  "raw_mean_abs": 0.2421
  },
  "distribution": {
-  "within_0_05": 50,
-  "within_0_10": 91,
-  "within_0_20": 155,
+  "within_0_05": 48,
+  "within_0_10": 92,
+  "within_0_20": 157,
   "within_0_50": 254,
   "within_1_00": 275
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 81,
-   "w_mean_abs": 0.1752,
-   "w_bias": -0.0009,
-   "raw_mean_abs": 0.1768,
+   "w_mean_abs": 0.1732,
+   "w_bias": -0.003,
+   "raw_mean_abs": 0.1749,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 48,
-   "w_mean_abs": 0.172,
-   "w_bias": -0.0322,
-   "raw_mean_abs": 0.1757,
+   "w_mean_abs": 0.1749,
+   "w_bias": -0.0331,
+   "raw_mean_abs": 0.1784,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -51,9 +51,9 @@
   },
   "entry-200-300": {
    "n": 16,
-   "w_mean_abs": 0.1972,
-   "w_bias": -0.0067,
-   "raw_mean_abs": 0.3453,
+   "w_mean_abs": 0.1724,
+   "w_bias": -0.0315,
+   "raw_mean_abs": 0.3275,
    "label": "Entry (200-300cc)"
   },
   "adventure": {
@@ -296,27 +296,6 @@
    "quality": "magazine",
    "conditions": "row",
    "sim_et_generic": 14.5497,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "KTM",
-   "model": "1190 RC8 R",
-   "year": 2009,
-   "disp_cc": 1195,
-   "real_et": 10.06,
-   "sim_et": 10.0631,
-   "delta": 0.0031,
-   "abs_delta": 0.0031,
-   "real_trap": 231,
-   "sim_trap": 230.2,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.1028,
    "n_tests": 1,
    "tests": null
   },
@@ -632,27 +611,6 @@
    "quality": "aggregator",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Ducati",
-   "model": "1098",
-   "year": 2007,
-   "disp_cc": 1099,
-   "real_et": 10.178,
-   "sim_et": 10.2001,
-   "delta": 0.0221,
-   "abs_delta": 0.0221,
-   "real_trap": 225.2,
-   "sim_trap": 224.0,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider 7/07, 1098 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.2493,
    "n_tests": 1,
    "tests": null
   },
@@ -1707,6 +1665,27 @@
    "tests": null
   },
   {
+   "make": "KTM",
+   "model": "Duke 250",
+   "year": 2017,
+   "disp_cc": 248,
+   "real_et": 16.1,
+   "sim_et": 16.1615,
+   "delta": 0.0615,
+   "abs_delta": 0.0615,
+   "real_trap": 128.7,
+   "sim_trap": 130.8,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, New Duke 250 tested 2017)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 15.8472,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Yamaha",
    "model": "MT-10 SP",
    "year": 2022,
@@ -1979,6 +1958,44 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Ducati",
+   "model": "1098",
+   "year": 2007,
+   "disp_cc": 1099,
+   "real_et": 10.097,
+   "sim_et": 10.1664,
+   "delta": 0.0699,
+   "abs_delta": 0.0699,
+   "real_trap": 225.2,
+   "sim_trap": 224.0,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Sport Rider 7/07, 1098 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.2493,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider 7/07, 1098 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.178,
+     "sim_et": 10.2001,
+     "delta": 0.0221,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 9/07, 1098S ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.015,
+     "sim_et": 10.1326,
+     "delta": 0.1176,
+     "conditions": "sport-rider-hpcc"
+    }
+   ]
   },
   {
    "make": "MV Agusta",
@@ -2312,6 +2329,44 @@
      "sim_et": 15.0505,
      "delta": -0.1495,
      "conditions": null
+    }
+   ]
+  },
+  {
+   "make": "KTM",
+   "model": "1190 RC8 R",
+   "year": 2009,
+   "disp_cc": 1195,
+   "real_et": 10.265,
+   "sim_et": 10.1797,
+   "delta": -0.0853,
+   "abs_delta": 0.0853,
+   "real_trap": 231,
+   "sim_trap": 230.2,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.1028,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)",
+     "weight": 1.0,
+     "real_et": 10.06,
+     "sim_et": 10.0631,
+     "delta": 0.0031,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 9/12, RC8R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.47,
+     "sim_et": 10.2964,
+     "delta": -0.1736,
+     "conditions": "sport-rider-fontana-buttonwillow"
     }
    ]
   },
@@ -4293,6 +4348,44 @@
    ]
   },
   {
+   "make": "Kawasaki",
+   "model": "Z1000",
+   "year": 2014,
+   "disp_cc": 1043,
+   "real_et": 10.57,
+   "sim_et": 10.7632,
+   "delta": 0.1932,
+   "abs_delta": 0.1932,
+   "real_trap": 209.0,
+   "sim_trap": 207.2,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 10.7288,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.38,
+     "sim_et": 10.7285,
+     "delta": 0.3485,
+     "conditions": "row"
+    },
+    {
+     "source": "Sport Rider 7/14, Z 1000 ABS ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.76,
+     "sim_et": 10.798,
+     "delta": 0.038,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    }
+   ]
+  },
+  {
    "make": "Ducati",
    "model": "996 Biposto (1999-2001)",
    "year": 1999,
@@ -5932,27 +6025,6 @@
    "tests": null
   },
   {
-   "make": "KTM",
-   "model": "Duke 250",
-   "year": 2017,
-   "disp_cc": 248,
-   "real_et": 15.5,
-   "sim_et": 15.8472,
-   "delta": 0.3472,
-   "abs_delta": 0.3472,
-   "real_trap": 132.4,
-   "sim_trap": 133.5,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "Otomotifnet Racelogic instrumented 402m test, Sentul circuit (Indonesia)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Suzuki",
    "model": "SV650",
    "year": 2016,
@@ -5970,27 +6042,6 @@
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Z1000",
-   "year": 2014,
-   "disp_cc": 1043,
-   "real_et": 10.38,
-   "sim_et": 10.7285,
-   "delta": 0.3485,
-   "abs_delta": 0.3485,
-   "real_trap": 209.0,
-   "sim_trap": 207.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 10.7288,
    "n_tests": 1,
    "tests": null
   },

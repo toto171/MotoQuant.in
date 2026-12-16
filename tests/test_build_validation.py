@@ -153,9 +153,13 @@ class TestTwoStrokePipes:
 class TestSeparateFromHeadline:
     def test_no_benchmark_row_is_a_build_test(self, tests_data):
         labels = [str(row[5]).lower() for row in list(BENCHMARKS) + list(SECOND_TESTS)]
+        # Cycle World's kitted 1098S is a build test; Sport Rider's stock
+        # 1098S (9/07) is a headline second test of the 1098, so the word
+        # to keep out is the build test's own label.
         for word in (
             "kryptonite",
-            "1098s",
+            "1098s road test",
+            "ducati corse",
             "graves",
             "quick fix",
             "dg chambers",

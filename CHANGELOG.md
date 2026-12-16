@@ -11,6 +11,22 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Data — second tests for one-test bikes; the Duke 250 on its own generation (2026-12-16)
+- Three Sport Rider passes become second tests: the 2014 Z1000 (7/14), the
+  2012 RC8 R (9/12) and the 2007 1098S (9/07, scoring the 1098), each
+  simulated at the test bike's dyno power and, where the printed weight
+  holds a full tank, its scale weight. Their dyno rows had been missed
+  under other spellings.
+- The Duke 250's only test was Otomotif's 2016 run of the first-generation
+  bike, filed as 2017. It is now filed under 2016 (unscored), and the
+  2017-2023 bike is scored on Otomotif's 2017 test of the New Duke 250
+  (16.1 s at 128.7 km/h, 25.6 hp on its Dynojet): +0.35 s to +0.06 s.
+- Headline 0.2196 to 0.2183 s over 283, bias −0.0394 to −0.0414 s;
+  entry 200-300 0.197 to 0.172 s, litre sport 600-1000 0.175 to 0.173 s,
+  sport twins 0.172 to 0.175 s. Noise-floor pairs 137 to 140. The site's
+  top-10 table now matches the sweep again (the ZX-10RR and RS 660 had
+  entered it in earlier sweeps). `reports/second_tests_2026_12_16.md`.
+
 ### Fixed — litre-sport ratings at the makers' static kW (2026-12-16)
 - 27 rows in and next to the litre-sport class carried a metric figure (PS,
   CV), Kawasaki's ram-air figure or the F4 RC's race-kit figure as hp, or a
