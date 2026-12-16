@@ -87,7 +87,11 @@ HISTORY_PATH = _REPO_ROOT / "reports" / "accuracy" / "history.jsonl"
 #: (2026-12-15, still 4: a row timed over a standing 400 m is scored on the
 #: sim's 400 m split. No existing row's measurement changed, so the numbers
 #: stay comparable and the new rows' effect shows as a change.)
-METRIC_VERSION = 4
+#: 5 (2026-12-16): an estimate or owner run whose benchmark-review score
+#: sits within the reference fit's own uncertainty of the cut scores at the
+#: share of its source weight the review gives it
+#: (``sweep_lib.review_weights``) instead of in full or not at all.
+METRIC_VERSION = 5
 METRIC = (
     "weighted mean |sim ET - published ET| (s) over every catalog bike bound "
     "to a published standing quarter-mile (or standing 400 m, scored at 400 m), "
@@ -97,7 +101,9 @@ METRIC = (
     "test bike's own measured weight and power where the tester printed them "
     "(scripts/benchmark_conditions.json; the generic day and the catalog's "
     "bike otherwise); a bike with several separately timed measured tests is "
-    "scored against their source-weighted mean (phys_weighted_sweep.tests_for)"
+    "scored against their source-weighted mean (phys_weighted_sweep.tests_for); "
+    "an estimate or owner run near the benchmark review's cut counts at the "
+    "share of its source weight the review gives it (sweep_lib.review_weights)"
 )
 
 # ── Regression tolerances ──────────────────────────────────────────────────

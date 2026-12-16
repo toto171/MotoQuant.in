@@ -244,6 +244,27 @@ def held_bindings() -> frozenset:
     return _HELD_BINDINGS
 
 
+_REVIEW_WEIGHTS: dict | None = None
+
+
+def review_weights() -> dict:
+    """Share of its source weight each catalog bike bound to an estimate or
+    owner run near the review's cut keeps (``binding_key`` -> factor, from
+    the ``weighted`` part of ``HOLDS_PATH``; ``scripts/benchmark_review.py``
+    says how it is computed). A bike not listed keeps all of it. Read once;
+    an absent file weighs nothing down."""
+    global _REVIEW_WEIGHTS
+    if _REVIEW_WEIGHTS is None:
+        try:
+            data = json.loads(HOLDS_PATH.read_text(encoding="utf-8"))
+            _REVIEW_WEIGHTS = {
+                k: float(v["factor"]) for k, v in data.get("weighted", {}).items()
+            }
+        except FileNotFoundError:
+            _REVIEW_WEIGHTS = {}
+    return _REVIEW_WEIGHTS
+
+
 def binding_key(manufacturer, model, year_from) -> str:
     """Identity of one catalog bike's binding in the holds file."""
     return f"{(manufacturer or '').lower()}|{(model or '').lower()}|{year_from or 0}"

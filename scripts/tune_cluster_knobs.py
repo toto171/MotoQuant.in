@@ -59,7 +59,12 @@ from scripts.benchmark_conditions import (  # noqa: E402
     publish,
     row_key,
 )
-from scripts.phys_weighted_sweep import HEADLINE_RULES, RULES, _bench_map  # noqa: E402
+from scripts.phys_weighted_sweep import (  # noqa: E402
+    HEADLINE_RULES,
+    RULES,
+    _bench_map,
+    _bound_weight,
+)
 from scripts.sweep_lib import (  # noqa: E402
     TRAP_STRIP_66FT,
     bind_benchmark_for_record,
@@ -140,7 +145,18 @@ def build_matches(rules=None):
                 "cluster": cl,
                 "target_et": te,
                 "target_trap": tt,
-                "weight": wfn(src),
+                # the source weight, times the benchmark review's share
+                # under the headline rules (as in the published sweep)
+                "weight": _bound_weight(
+                    {
+                        "manufacturer": spec.manufacturer,
+                        "model": spec.model_name,
+                        "year_from": spec.year_from,
+                    },
+                    src,
+                    wfn,
+                    rules,
+                ),
                 "source": src,
                 "rollout_m": rollout_m_for_source(src),
                 "conditions_row": key if stated else None,

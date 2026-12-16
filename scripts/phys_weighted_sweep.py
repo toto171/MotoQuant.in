@@ -81,8 +81,10 @@ from scripts.sweep_lib import (
     TIMING_ROLLOUT_1FT,
     TRAP_STRIP_66FT,
     bind_benchmark_for_record,
+    binding_key,
     build_bench_map,
     held_rows,
+    review_weights,
     rollout_m_for_source,
     sim_et_key,
     sim_trap_for_convention,
@@ -120,12 +122,26 @@ def _bench_map():
     return build_bench_map(BENCHMARKS)
 
 
+def _bound_weight(rec, src, wfn, rules) -> float:
+    """The bound row's source weight, times the share the benchmark review
+    leaves it under the headline rules (``sweep_lib.review_weights``: an
+    estimate or owner run whose score sits within the reference fit's own
+    uncertainty of the review's cut counts by how likely it is to pass)."""
+    w = wfn(src)
+    if rules != HEADLINE_RULES:
+        return w
+    key = binding_key(rec["manufacturer"], rec["model"], rec.get("year_from"))
+    return w * review_weights().get(key, 1.0)
+
+
 def bind(rec, bm, rules=HEADLINE_RULES, with_key=False):
     """Bind one swept record to a benchmark under ``rules``.
 
     Returns ``(tgt_et, tgt_trap, src, weight)`` or ``None``; with
     ``with_key=True`` the bound row's identity
-    (``benchmark_conditions.row_key``) follows as a fifth item.
+    (``benchmark_conditions.row_key``) follows as a fifth item. The weight
+    is the source weight, scaled under the headline rules by the benchmark
+    review's share (``_bound_weight``).
     """
     policy, wfn = RULES[rules]
     hit = bind_benchmark_for_record(
@@ -141,9 +157,10 @@ def bind(rec, bm, rules=HEADLINE_RULES, with_key=False):
     if hit is None:
         return None
     te, tt, src, byear, _in_range, bmfr, bmodel = hit
+    w = _bound_weight(rec, src, wfn, rules)
     if with_key:
-        return (te, tt, src, wfn(src), row_key(bmfr, bmodel, byear))
-    return (te, tt, src, wfn(src))
+        return (te, tt, src, w, row_key(bmfr, bmodel, byear))
+    return (te, tt, src, w)
 
 
 #: A bike whose bound row weighs at least this much is scored against every
@@ -196,7 +213,13 @@ def tests_for(rec, bm, rules=HEADLINE_RULES, average=True):
     if hit is None:
         return []
     te, tt, src, byear, in_range, bmfr, bmodel = hit
-    bound = (te, tt, src, wfn(src), row_key(bmfr, bmodel, byear))
+    bound = (
+        te,
+        tt,
+        src,
+        _bound_weight(rec, src, wfn, rules),
+        row_key(bmfr, bmodel, byear),
+    )
     if not average or rules != HEADLINE_RULES or not in_range:
         return [bound]
     yf = rec.get("year_from") or 0
