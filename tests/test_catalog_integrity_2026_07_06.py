@@ -310,8 +310,9 @@ class TestModelNameLeaks:
 
     def test_rtr310_no_rr310_parts(self, conn, repo):
         bike = _bike_id(conn, "TVS", "Apache RTR 310")
+        # TFC's "Full System TVS Apache RR 310" was the other RR 310 part;
+        # mod audit section 50 removed it (no exhaust maker called TFC)
         for brand, name in [
-            ("TFC", "Full System TVS Apache RR 310"),
             ("BMC", "Air Filter TVS Apache RR 310 (312cc)"),
         ]:
             part = _part_id(conn, brand, name)

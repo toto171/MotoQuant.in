@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — five Indian small-bike exhausts no maker sells (2026-12-16)
+- Red Rooster Performance's "R15 V4" slip-on (Red Rooster lists nothing for
+  any R15) and the KustomHub Pulsar NS200, TFC Apache RR 310, "Daytona
+  Sports" Xtreme 160R and Trishul CB300R systems (two searches, the second
+  blind, found no exhaust maker of those names) fitted 11 bikes for
+  0.30-0.45 s each. They are removed. Every bike keeps FMF's universal
+  slip-on. `seed_catalogs/phantom_parts.py`, report section 50.
+
 ### Fixed — YZF-R15 V3 rated in hp, not PS; its siblings audited (2026-12-16)
 - The R15 V3 row carried Yamaha India's "19.3 PS" as 19.3 hp. Yamaha
   Indonesia rates the engine at 14.2 kW, so the row now carries 19.04 hp,

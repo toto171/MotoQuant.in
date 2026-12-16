@@ -3757,3 +3757,75 @@ Yamaha entry is the Aerox 155), so its "R15 V4" slip-on row (4 bikes) is the
 next to check, with the other Indian rows that fit by a size window (Kustom
 Hub NS200, TFC Apache RR 310, Daytona Sports Xtreme 160R, Zard and HP Corse
 Royal Enfield 350s).
+
+## 50. Removed: five Indian small-bike exhausts no maker sells
+
+Section 49's lead. The Indian retailer catalog (`indian_retailer_depth.py`)
+holds five exhausts for small Indian bikes, each fitted by a size window and
+each carrying the small-bike exhaust class (x1.053) and an unsourced mass
+change. The July 2026 scrape found none of them (four "sku_exists low", Red
+Rooster's "medium" because the brand is real).
+
+| Row | Claimed | Bikes | Gain on each |
+|---|---|---|---|
+| RRP-EX-R15V4-SLP | Red Rooster Performance slip-on, R15 V4, Rs 17,500, -2.4 kg | R15 V3, R15 V4, R15M, Exciter 155 | 0.395-0.407 s |
+| KH-EX-NS200-FULL | KustomHub full system, Pulsar NS200, Rs 22,500, -3.1 kg | Pulsar NS200 x3, RS 200 | 0.380-0.446 s |
+| TFC-APACHE310-FULL | TFC full system, Apache RR 310, Rs 24,500, -2.5 kg | Apache RR 310 | 0.383 s |
+| DYS-XTREME160-FULL | "Daytona Sports" full system, Xtreme 160R, Rs 9,500, -1.9 kg | Xtreme 160R | 0.421 s |
+| TSL-CB300R-SLP | Trishul slip-on, CB300R, Rs 16,500, -2.1 kg | CB 300R | 0.296 s |
+
+The audit read Red Rooster's full catalogue (230 items): its Models filter
+lists no R15, R15M, MT-15 or Exciter, and its one Yamaha product is the
+Aerox 155 "Luna" that section 49 added. Two searches each for a KustomHub,
+TFC, Daytona Sports or Trishul exhaust found no maker of those names, and
+their retailer sites did not answer (trishul.in is a construction machinery
+dealer). A fresh reader given only the maker, product and bike ran 34
+searches across the five and found the same. Red Rooster sells nothing for
+the R15, and none of the other four makers sells an exhaust. Following the
+phantom rule (sections 27 to 29), the five rows are removed
+(`phantom_parts.py`), and their seed entries become tombstones.
+
+Every bike they fitted keeps FMF's small-band universal slip-on, and the
+Apache RR 310 also keeps SuperTrapp's, so no bike is left without an exhaust
+row. The KustomHub row's fit came from section 19, which read it off Barrel
+Exhaust's "Rogue" page at LRL Motors. That evidence row stays in the
+"named_fitment" record, marked "removed".
+
+Real products found along the way, left as leads (none fills a gap):
+- Pulsar NS / RS 200: Barrel Exhaust "Rogue" PR-00104, Rs 18,999 at LRL
+  Motors (bend pipe and a sub-header with a built-in resonator, 2.8 kg; the
+  page never says full system).
+- CB300R: Two Brothers slip-on 005-51804-HU, $439.98, 2019-22, "11 lbs.
+  lighter than stock" (one read); Akrapovič P674059, $658.92, out of stock.
+- 2023 YZF-R15: Yoshimura Japan GP-Magnum full system 110A-36A-5U80B, no
+  price printed.
+- Apache RR 310: Akrapovič Racing Line full system, Rs 55,000 (a 2018 news
+  report; current sale not confirmed).
+- Xtreme 160R: no real maker's exhaust found.
+
+Two blog pages (`pulsar-ns200-vs-apache-rtr-200`,
+`honda-hornet-2-0-vs-pulsar-ns200`) still name KustomHub as an NS200 parts
+source. That is site copy, so it is left as a lead.
+
+Code:
+- `seed_catalogs/phantom_parts.py` (`REMOVED_PARTS`), with tombstones in
+  `indian_retailer_depth.py`;
+- the rows leave `SMALL_EXHAUSTS` and `named_fitment.NAMED_FITMENT`;
+- `tests/test_value_sources.py` uses FMF's small-band row where it used the
+  Xtreme 160R row;
+- `scripts/patch_2026_12_16_indian_phantom_exhausts.py`, last in
+  `RESEED_CHAIN`;
+- `tests/test_indian_phantom_exhausts.py`.
+
+DB: parts 466, 467, 480, 481 and 482 are removed with their prices, and
+nothing else changes. Fits fall from 37,708 to 37,697 (11 lost, none gained).
+The catalog drops from 515 to 510 parts, the SMALL class from 30 rows to 25,
+and the value_sources count from 482 to 477 writing rows (282 to 277
+marked). No stock time moves: the baselines are bit-identical, and accuracy
+matches its baseline. The evidence is in `scripts/mod_evidence_2026_12.json`
+under "phantom_parts".
+
+Lead: the Royal Enfield 350 rows (Zard conical, HP Corse Hydroform, 7 bikes
+each), the RE 650 rows (Arrow, S&S) and Akrapovič's KTM 390 slip-on fit by a
+size window. Their makers are real, so the next check is each maker's own
+list.
