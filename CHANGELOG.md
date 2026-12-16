@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — each class's noise floor with a source-period term (2026-12-15)
+- `make accuracy` gives each class a second floor and gap
+  (`floor_term_s`, `gap_term_s`) that also allows for the source and era a
+  test comes from (`accuracy_tracker.source_period_term`). The offsets come
+  only from the differences between one bike's tests in different
+  source-periods, never from how the simulator scores a source. A period
+  needs four shared bikes, and keeps a term only if that holds with each
+  bike left out in turn. Three do: Cycle World to 2016 (+0.10 s), Sport
+  Rider from 2015 (−0.26 s) and inSella (−0.19 s). The pass noise net of
+  them is 0.1748 s (0.1795 s without).
+- Floors move by −0.004 to +0.025 s, and none is above its class's error.
+  Adventure keeps the largest big-bike gap both ways (+0.130 s, +0.122 s
+  with the term). The simulation and the headline are unchanged
+  (reports/noise_floor_2026_12.md, section 11).
+
 ### Fixed — SC-Project's MV Agusta and Africa Twin rows fit and weigh what SC-Project lists (2026-12-15)
 - The "SC1-R Carbon — F3 800 / Brutale 800" row is SC-Project's SC1-R
   carbon M08B-91C, which SC-Project lists for the F3 800 (2017-2024) only.
