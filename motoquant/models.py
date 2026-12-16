@@ -198,7 +198,8 @@ class EngineParams:
     # Populated from BikeSpec at import time; None for pre-compatibility-era
     # configs (handled by enrich-on-read fallback).
     cylinder_count: int | None = None  # 1, 2, 3, 4, 6
-    cylinder_config: str | None = None  # I1, I2, I3, I4, I6, V2, V3, V4, flat_6
+    # I1, I2, I3, I4, I6, V2, V3, V4, flat_2, flat_6, square_4
+    cylinder_config: str | None = None
     # ── 2-stroke / 4-stroke discriminator ──────────────────────────────
     # stroke_type = 2 flips several physics branches:
     #   • get_torque() uses expansion-chamber resonance (narrow band)

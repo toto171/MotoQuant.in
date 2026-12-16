@@ -20,9 +20,20 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
 
-#: the catalog's layout values, and the two the held rows are waiting for
-VOCABULARY = {"I1", "I2", "I3", "I4", "I6", "V2", "V3", "V4", "flat_6"}
-PLANNED = {"flat_2", "square_4"}
+#: the catalog's layout values
+VOCABULARY = {
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I6",
+    "V2",
+    "V3",
+    "V4",
+    "flat_2",
+    "flat_6",
+    "square_4",
+}
 
 
 def _module():
@@ -87,7 +98,7 @@ def test_registry_rows_resolve_and_carry_two_reads():
     for row in rows:
         key = (row["manufacturer"], row["model_name"], row["year_from"])
         assert key in keys, f"registry row matches no catalog row: {key}"
-        assert row["layout"] in VOCABULARY | PLANNED, row
+        assert row["layout"] in VOCABULARY, row
         for field in ("source", "url", "quote"):
             assert row[field].strip(), (key, field)
             assert row[f"second_{field}"].strip(), (key, f"second_{field}")
@@ -156,6 +167,26 @@ def test_the_old_inference_would_have_been_caught():
     found = mod.scan(list(ALL_KNOWN_BIKES), [], infer=old)
     assert "name-says-layout" in _codes(found, "V4SV")
     assert "same-engine-layout-conflict" in _codes(found, "V-Strom 650 (DL650)")
+
+
+def test_catalog_layouts_are_in_the_vocabulary():
+    mod = _module()
+    from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+
+    got = {mod.layout(s) for s in ALL_KNOWN_BIKES} - {None}
+    assert got <= VOCABULARY, got - VOCABULARY
+
+
+def test_bmw_r_twins_are_boxers_and_f_twins_parallel():
+    mod = _module()
+    from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+
+    twins = [s for s in ALL_KNOWN_BIKES if s.manufacturer == "BMW" and s.cylinders == 2]
+    boxers = {s.model_name for s in twins if s.model_name.startswith("R")}
+    assert len(boxers) >= 8, boxers
+    for s in twins:
+        want = "flat_2" if s.model_name in boxers else "I2"
+        assert mod.layout(s) == want, (s.model_name, mod.layout(s))
 
 
 def _db():

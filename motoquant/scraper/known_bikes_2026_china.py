@@ -253,9 +253,9 @@ ZONTES_703F_2024 = spec_from_dict(
 # NOT verified — OMITTED. BELT expressed via the front/rear_sprocket == 0
 # sentinel (importer._build_drivetrain_from_spec:802) so the sim consumes the
 # researched belt final-drive ratio (Tier-2 cruiser default 2.4) rather than a
-# fabricated chain ratio. NOTE: the importer infers cylinder_config = I2 for a
-# 2-cylinder Benda (no V-twin make token) — a cosmetic parts-fitment quirk,
-# physics-neutral for the drag sim (cylinder COUNT = 2 is what drives inertia).
+# fabricated chain ratio. The importer's "Chinchilla" token (December 16, 2026
+# layout audit) stores it as a V-twin; cylinder COUNT = 2 is what the drag sim
+# reads.
 BENDA_CHINCHILLA_500_2024 = spec_from_dict(
     {
         "manufacturer": "Benda",

@@ -11,6 +11,17 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the 13 held engine layouts stored as documented (2026-12-16)
+- With the parts rules that used the layout as a stand-in now naming their
+  bikes (entry below), the importer stores the RC30 as a V4, the RG500 Gamma
+  as a square four (new `square_4`), the RGV250, NSR250R SP and RS250 as
+  V-twins, and BMW's eight R twins as boxers (new `flat_2`; BMW's F twins stay
+  parallel). The layout gate's baseline drops from 16 entries to 3 (the
+  CBR1000RR-R / RC213V-S bore-and-stroke coincidence).
+- 24 fits go, exactly those the mod audit found no maker listing for
+  (37,783 to 37,759); nothing is gained and the boxers move no fit. No
+  simulated time moves (`reports/engine_layouts_2026_12.md`, section 4).
+
 ### Changed — parts no longer lose listed bikes when an engine layout is corrected (2026-12-16)
 - 13 bikes are stored with the wrong engine layout (RC30, RG500, three
   250 cc two-stroke V-twins, eight BMW boxers), and many parts rules use the
