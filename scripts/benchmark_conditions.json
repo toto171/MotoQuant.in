@@ -777,6 +777,22 @@
    }
   },
   {
+   "manufacturer": "KTM",
+   "model": "1190 RC8 R",
+   "year": 2012,
+   "test_id": "sport rider 9/12",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 9/12",
+   "measured_bike": {
+    "printed": "RC8 R ('12)",
+    "issue": "9/12",
+    "note": "The table prints 450 lb wet and 447 lb tank empty, 1.4 kg apart, less than a tank of fuel, so one of them is wrong and only the power is a condition (as for ZX-14R 6/12 and YZF-R6 4/08)."
+   },
+   "set": {
+    "wheel_power_hp": 145.3
+   }
+  },
+  {
    "manufacturer": "Yamaha",
    "model": "FZ6",
    "year": 2004,
@@ -1478,6 +1494,29 @@
    ]
   },
   {
+   "manufacturer": "KTM",
+   "model": "Duke 250",
+   "year": 2017,
+   "profile": null,
+   "test": "Otomotif, 2017 test of the New Duke 250 (printed 26 November 2021)",
+   "set": {
+    "wheel_power_hp": 25.6
+   },
+   "evidence": [
+    {
+     "source": "Otomotif, 'Segini Konsumsi Bensin New KTM Duke 250, Lari 0-100 km/jam Cuma 8,6 Detik' (26 November 2021)",
+     "url": "https://otomotifnet.gridoto.com/read/233015152/segini-konsumsi-bensin-new-ktm-duke-250-lari-0-100-kmjam-cuma-86-detik?page=all",
+     "quotes": [
+      "Dites pakai Dynojet 250i milik Sportisi Motorsport, motor ini mampu menghasilkan tenaga maksimal 25,6 dk di 9.200 rpm",
+      "Di tahun 2017 tim Otomotifnet pernah menjajal New KTM Duke 250, salah satunya mengukur konsumsi bensin dan performanya.",
+      "0-402 m: 16,1 detik (@128,7 km/j)"
+     ],
+     "reads": 2,
+     "note": "Dynojet 250i chassis dyno at Sportisi Motorsport: peak rear-wheel power of the test bike, printed in the same article as the timed pass and taken as hp, as the other Sportisi rows are. No tester weight is given."
+    }
+   ]
+  },
+  {
    "manufacturer": "Yamaha",
    "model": "YZF-R15M",
    "year": 2022,
@@ -1941,6 +1980,22 @@
    }
   },
   {
+   "manufacturer": "Kawasaki",
+   "model": "Z1000",
+   "year": 2014,
+   "test_id": "sport rider 7/14",
+   "profile": "sport-rider-fontana-buttonwillow",
+   "test": "Sport Rider 7/14",
+   "measured_bike": {
+    "printed": "Z1000 ABS ('14)",
+    "issue": "7/14"
+   },
+   "set": {
+    "bike_wet_mass_kg": 222.7,
+    "wheel_power_hp": 125.8
+   }
+  },
+  {
    "manufacturer": "BMW",
    "model": "R nineT",
    "year": 2014,
@@ -2254,6 +2309,22 @@
    "set": {
     "bike_wet_mass_kg": 200.9,
     "wheel_power_hp": 137.9
+   }
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "1098",
+   "year": 2007,
+   "test_id": "sport rider 9/07",
+   "profile": "sport-rider-hpcc",
+   "test": "Sport Rider 9/07",
+   "measured_bike": {
+    "printed": "1098S ('07)",
+    "issue": "9/07"
+   },
+   "set": {
+    "bike_wet_mass_kg": 198.7,
+    "wheel_power_hp": 142.3
    }
   },
   {
