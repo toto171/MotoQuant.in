@@ -3682,8 +3682,9 @@ Code:
   Svartpilen 125 (back at 18 parts) leave `KNOWN_LOW_PART_COUNT`;
 - `tests/test_small_single_exhausts.py`.
 
-DB: five parts rows added (ids 603-607); nothing else. Fits 37,783 to 37,790:
-the seven bikes gain one exhaust each and no other fit moves. No stock time
+DB: five parts rows added (ids 603-607); nothing else. Fits 37,759 to 37,766
+(on main after the engine layouts were stored, PR 318): the seven bikes gain
+one exhaust each and no other fit moves. No stock time
 moves; the baselines are bit-identical and accuracy matches its baseline.
 The evidence is in `scripts/mod_evidence_2026_12.json` under
 "small_single_exhausts".

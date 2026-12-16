@@ -167,11 +167,14 @@ def _bikes(conn):
     ]
 
 
-#: Bikes the section 45 window (I4, 1,150-1,350 cc) held only because they
-#: were stored as inline fours. The layout audit of 16 Dec 2026 stores them
-#: as the V4s they are (reports/engine_layouts_2026_12.md), so the old
-#: window no longer reaches them; the module still records their removal.
-RELABELLED = frozenset({"V4SV (2022-2026)", "VMAX 1200 (1985-2007)"})
+#: Bikes the old I4 windows (section 45's 1,150-1,350 cc; the 600 and litre
+#: sport windows for the RC30) held only because they were stored as inline
+#: fours. The layout audit of 16 Dec 2026 stores them as the V4s they are
+#: (reports/engine_layouts_2026_12.md), so the old windows no longer reach
+#: them; the module still records their removal.
+RELABELLED = frozenset(
+    {"V4SV (2022-2026)", "VMAX 1200 (1985-2007)", "RC30 (VFR750R) (1988-1992)"}
+)
 
 
 def _fitted(bikes, part: dict) -> list[str]:

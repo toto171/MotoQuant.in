@@ -109,9 +109,8 @@ KAWASAKI_ZX12R_2000 = spec_from_dict(
 # "VMAX 1200" here so the importer's _NON_CHAIN_MODELS "VMAX" token correctly
 # marks it non-chain (shaft drive) for parts fitment, matching the existing
 # "VMAX 1700" catalogue entry style. Full-power (non-restricted) spec used —
-# the drag-relevant configuration. NOTE: importer's _infer_cylinder_config has
-# no V4 token for VMAX so cylinder_config infers I4 (same known wart as the
-# catalogue VMAX 1700) — physics unaffected, parts fitment marginally so.
+# the drag-relevant configuration. The importer's "VMAX" V4 token (December
+# 16, 2026 layout audit) stores both VMAXes as V4; until then they were I4.
 # Category "naked" (not cruiser) per the VMAX 1700 entry's April-24 note:
 # stub-tail muscle bike, not a chrome cruiser; avoids the cruiser heavy-
 # flywheel inertia convention that mismatches the high-rev V-Boost engine.
