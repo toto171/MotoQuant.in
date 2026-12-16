@@ -36,7 +36,6 @@ from motoquant.database.seed_catalogs.named_fitment import (
     apply_named_fitment,
     named_fitment,
 )
-from motoquant.database.seed_catalogs.phantom_parts import REMOVED_PARTS
 from motoquant.parts import is_compatible
 
 _REPO = Path(__file__).resolve().parent.parent
@@ -70,8 +69,7 @@ DROPPED = {
         "M 1000 XR (2024-2026)",
     },
     "BMC-NS200-AF": {"Pulsar RS 200 (2015-2024)", "Pulsar 200 (2007-2012)"},
-    # KH-EX-NS200-FULL dropped the Pulsar 200 (2007-2012); section 50 removed
-    # the row (no maker called KustomHub sells an exhaust)
+    "KH-EX-NS200-FULL": {"Pulsar 200 (2007-2012)"},
     "GPR-EVO4-HIM": {
         "Scram 411 (2022-2026)",
         "Scram 440 (2025-2026)",
@@ -158,13 +156,8 @@ def _fits(part: dict, bikes: list[dict]) -> list[str]:
 
 @pytest.fixture(scope="module")
 def evidence():
-    """Evidence rows of the parts still in the catalog."""
     sec = json.loads(_EVIDENCE.read_text())["named_fitment"]
-    return {
-        e["part_number"]: e
-        for e in sec["rows"]
-        if e["part_number"] not in REMOVED_PARTS
-    }
+    return {e["part_number"]: e for e in sec["rows"]}
 
 
 @pytest.fixture(scope="module")
@@ -203,14 +196,6 @@ class TestEvidence:
             assert set(e["dropped"]) == DROPPED[pn], pn
             assert set(e.get("gained", [])) == GAINED.get(pn, set()), pn
             assert e.get("rule_drops", {}) == f.get("drop", {}), pn
-
-    def test_a_removed_row_keeps_its_evidence_marked_removed(self):
-        sec = json.loads(_EVIDENCE.read_text())["named_fitment"]
-        gone = [e for e in sec["rows"] if e["part_number"] in REMOVED_PARTS]
-        assert [e["part_number"] for e in gone] == ["KH-EX-NS200-FULL"]
-        for e in gone:
-            assert e["removed"].startswith("section 50"), e["part_number"]
-            assert e["part_number"] not in NAMED_FITMENT
 
     def test_every_source_was_read_twice(self, evidence):
         for pn, e in evidence.items():

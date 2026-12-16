@@ -1,16 +1,17 @@
-"""Mod audit section 50: five Indian small-bike exhausts no maker sells.
+"""Mod audit sections 50 and 51: the Indian small-bike exhausts.
 
-Red Rooster Performance's "R15 V4" slip-on (Red Rooster lists nothing for any
-R15) and the KustomHub Pulsar NS200, TFC Apache RR 310, "Daytona Sports"
-Xtreme 160R and Trishul CB300R systems (no exhaust maker of those names) are
-removed (``seed_catalogs/phantom_parts.py``; ``reports/mod_audit_2026_12.md``
-section 50). These tests hold:
+Section 50 removed five exhausts of the Indian retailer catalog. Section 51
+kept only Red Rooster Performance's "R15 V4" slip-on out: Red Rooster's own
+catalogue and three dealers' lists were read and have no R15 exhaust
+(``seed_catalogs/phantom_parts.py``). The KustomHub, TFC, "Daytona Sports"
+and Trishul rows came back, marked unverified
+(``tests/test_unverified_parts.py``). These tests hold:
 
-* the five are on the removal list, with both searches in the evidence file;
-* the shipped catalog has none of them, and every bike they fitted keeps an
-  exhaust row;
+* the Red Rooster row is on the removal list, with both searches and the
+  section 51 re-check in the evidence file;
+* the shipped catalog lacks it, and every bike it fitted keeps an exhaust;
 * the patch runs after the other phantom patches and changes nothing on the
-  shipped catalog, and on a catalog that still holds a row it removes it.
+  shipped catalog, and on a catalog that still holds the row it removes it.
 """
 
 from __future__ import annotations
@@ -45,15 +46,6 @@ FITTED = {
         "Exciter 155 VVA (Vietnam) (2021-2026)",
         "YZF-R15M (2021-2024)",
     },
-    "KH-EX-NS200-FULL": {
-        "Pulsar NS 200 (2017-2024)",
-        "Pulsar RS 200 (2015-2024)",
-        "Pulsar NS200 (2012-2016)",
-        "Pulsar NS200 BS6 (2020-2026)",
-    },
-    "TFC-APACHE310-FULL": {"Apache RR 310 (2018-2024)"},
-    "DYS-XTREME160-FULL": {"Xtreme 160R (2020-2024)"},
-    "TSL-CB300R-SLP": {"CB 300R (2019-2024)"},
 }
 
 
@@ -107,6 +99,7 @@ class TestEvidence:
             assert "fresh reader" in row["search_2"], pn
             assert row["nearest_real"], pn
             assert row["quarter_mile_gain_s"]["bikes"] == len(FITTED[pn]), pn
+            assert row["recheck"]["read"], pn
 
     def test_no_class_list_names_them(self):
         assert not set(FITTED) & set(SMALL_EXHAUSTS)
@@ -146,16 +139,16 @@ class TestPatch:
             ).fetchone()[0]
             c.execute(
                 "INSERT INTO parts (category_id, brand, model_name, part_number, "
-                "specifications) VALUES (?, 'Trishul', "
-                "'Trishul Slip-On Honda CB300R (286cc)', 'TSL-CB300R-SLP', '{}')",
+                "specifications) VALUES (?, 'Red Rooster Performance', "
+                "'RRP Slip-On Yamaha R15 V4 (155cc)', 'RRP-EX-R15V4-SLP', '{}')",
                 (cat,),
             )
             c.commit()
             c.close()
             patch = _load_patch()
-            assert patch.apply(old_db)["removed"] == ["TSL-CB300R-SLP"]
+            assert patch.apply(old_db)["removed"] == ["RRP-EX-R15V4-SLP"]
             exhausts, _ = _catalog(old_db)
-            assert "TSL-CB300R-SLP" not in exhausts
+            assert "RRP-EX-R15V4-SLP" not in exhausts
             assert patch.apply(old_db)["removed"] == []
         finally:
             shutil.rmtree(tmp, ignore_errors=True)

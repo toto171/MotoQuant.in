@@ -8102,10 +8102,41 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # Slip-on exhausts — Indian 150–400cc (bike-specific fitment, not universal)
     seg_parts.extend(
         [
-            # RB-SHORTY-IN (Red Baron "Shorty Slip-On Indian 150-250", every
-            # 150-250 cc four-stroke of seven makers) removed 2026-12-16 (mod
-            # audit section 49): no maker called Red Baron sells a motorcycle
-            # exhaust (seed_catalogs/phantom_parts.py).
+            # RB-SHORTY-IN: removed in mod audit section 49, restored in
+            # section 51 as unverified (seed_catalogs/unverified_parts.py):
+            # neither search found a Red Baron exhaust, but the channels such
+            # a seller would use could not be read.
+            {
+                "category": "exhaust",
+                "brand": "Red Baron",
+                "model_name": "Shorty Slip-On Indian 150-250",
+                "part_number": "RB-SHORTY-IN",
+                "specs": {"type": "slip-on", "material": "SS"},
+                "param_deltas": {
+                    "engine.peak_power_hp": 1.5,
+                    "chassis.dry_mass_kg": -1.8,
+                },
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": [
+                            "Bajaj",
+                            "TVS",
+                            "Yamaha",
+                            "Honda",
+                            "Hero",
+                            "KTM",
+                            "Husqvarna",
+                        ],
+                        "displacement_min_cc": 150,
+                        "displacement_max_cc": 250,
+                    },
+                    "description": "Red Baron shorty slip-on for Indian 150-250cc",
+                },
+                "price_inr": 8500,
+                "availability": "in_stock",
+                "retailer": "Red Baron India",
+            },
             # SC-SC1R-KTM removed 2026-12-15 (mod audit section 31):
             # SC-Project sells no exhaust for the KTM 390 / 250 or any Bajaj.
             # Listed in seed_catalogs/phantom_parts.py.
@@ -9092,6 +9123,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
     from .seed_catalogs.universal_exhausts import apply_universal_exhausts
+    from .seed_catalogs.unverified_parts import apply_unverified_parts
     from .seed_catalogs.value_sources import apply_unsourced_marks
     from .seed_catalogs.withdrawn_values import apply_withdrawals
     from .seed_recommended_fitments import seed_recommended_fitments
@@ -9224,6 +9256,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # (seed_catalogs/fit_checks.py;
     # scripts/patch_2026_12_15_sc_project_fitment.py for existing rows).
     apply_fit_checks(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Rows whose product neither search found, where the channels such a
+    # seller uses could not be read, carry an "unverified" product check
+    # (seed_catalogs/unverified_parts.py;
+    # scripts/patch_2026_12_16_unverified_parts.py for existing rows).
+    apply_unverified_parts(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Last over the parts: every row lists, in specifications["unsourced"],
     # the values it writes that are neither the product itself nor covered by
     # a source mark (seed_catalogs/value_sources.py;
