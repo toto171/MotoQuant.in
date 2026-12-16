@@ -3894,3 +3894,124 @@ sellers' channels may not have been read (for example LCE Racing, section
 29; Toce, section 29; the two-stroke rows of section 33). Removals of large
 makers with readable catalogues (Akrapovič, SC-Project, Yoshimura, FMF)
 stand.
+
+## 52. Removals of sections 29 and 33 re-checked for a readable source
+
+Section 51's rule (coordinator's call, reversible) is applied here to the
+earlier removals of small makers. A row stays removed only where a source
+that would show the product could be read and does not show it. Where no such
+source could be read, the row comes back marked unverified. Where the maker
+or the product turns out to exist, the row comes back under the real
+product's name. The 26 rows are the ten adventure and cruiser exhausts of
+section 29 and the sixteen two-stroke parts of sections 33 and 34. The audit
+read each one again, and a blind reader given only the maker, the product and
+the bike read them in a separate run. The evidence file gives each row's
+re-check ("recheck").
+
+Out of scope: rows removed on other grounds (Keihin's PWK 38 and Mikuni's
+VM34 under the universal-part rule, Tyga's NS400R silencer, which is not a
+chamber), and SC-Project's sport rows of sections 29 and 31, which were
+settled on SC-Project's own shop.
+
+| Row | What was read | What could not be read | Outcome |
+|---|---|---|---|
+| SC-Project V-Strom 650, Versys 1000 and F 850 GS systems | SC-Project's own shop pages for each bike | n/a | stay removed |
+| "LCE Racing" VMAX 1700 drag exhaust | eBay's VMAX 1700 (2017) exhaust category, 483 listings, whose brand filter names VooDoo, Yamaha, Delkevic, Rider, Vertex, Hindle and ThunderMax; RevZilla and Cycle Gear (Hindle, Akrapovič) | no maker or address exists to read | stays removed |
+| Two Brothers VMAX 1700 full system | Two Brothers' instruction-sheet list: one "Yamaha V-Max Full System", year "All" (header 005-2401N, right-side canister) | Two Brothers' Yamaha product collections returned empty pages | restored, unverified |
+| Agency Power Rocket 3 system | agencypower.com: car and UTV exhausts only | n/a | stays removed |
+| Toce Rocket 3 slip-on | Toce's Triumph page: no Rocket 3 | n/a | stays removed |
+| FMF Benelli 502C slip-on | fmfracing.com: off-road fitments only | n/a | stays removed |
+| Vance & Hines FTR 1200 system | V&H's Indian exhaust category: Scout slip-ons only; its site search for "FTR" finds no products | n/a | stays removed |
+| Cobra Scout slip-on | Cobra USA's Scout pages: bars, racks and backrests, no exhaust | n/a | stays removed |
+| Nova RGV250 power-valve controller | Nova Racing's site and its Bennetts profile: gearboxes and clutches | n/a | stays removed |
+| Millennium KTM 300 head | millennium-technologies.com: its two-stroke work is cylinder porting | n/a | stays removed |
+| Wiseco RD350 head | wiseco.com: RD350 pistons and a gasket, no head | n/a | stays removed |
+| Athena CR500 head | RevZilla's 2001 CR500R parts (2,051 products): no head; Athena sells CR500R gaskets | n/a | stays removed |
+| TM Racing RGV250 head | TM Racing's site: parts for its own bikes and karts | n/a | stays removed |
+| Rex's CR500 ignition | rexs-speedshop.com search for "CR500": no products | n/a | stays removed |
+| Vape RX CDI | vape.eu's Yamaha catalogue, all 47 products: RS100/125 is followed by SR500, no RX | n/a | stays removed |
+| Dynojet RD400, RGV250 and RS125 jet kits | dynojet.com's Yamaha list (the RZ350, no RD), Suzuki list (240 models, no RG or RGV) and Aprilia list (41 models, no RS125) | n/a | stay removed |
+| Jolly Moto Yezdi 250 chambers | jl-exhausts.com, the maker's own site (section 34): no Jawa, Yezdi or CZ exhaust | n/a | stays removed |
+| Moto Tassinari VForce 3 cage, RGV250 / NSR250 | Moto Tassinari's VForce3 list: part numbers only (Honda 11, Suzuki 7) | its per-make filters and search (automated reads refused); dealer fitment tables (loaded by script) | restored, unverified |
+| Barikit RX100 / RX135 reeds | web results: Barikit reeds for scooter engines and the YFZ350 Banshee | barikit.com (automated reads refused) | restored, unverified |
+| RD Stuff RX jet kit | web results: no seller of that name | the row names no web address; marketplaces and social pages | restored, unverified |
+| "HPI Racing" stator + CDI, RS125 / RS250 | HPI's webshop (Horse Power Ignition, Belgium), RS 125 page: 068K057 ignition kit, EUR 188; its RS 250 page lists only the RR825 regulator | n/a | restored as HPI's 068K057, RS 125 only |
+| Zeeltronic RC-Valve controller, NSR250R MC21 | Zeeltronic's PDCI-NS1V page: supported bikes Honda RS250 and NSR250, with an MC21 wiring diagram | n/a | restored as the PDCI-NS1V |
+
+**Two rows name a real product.** Section 33's readers searched for "HPI
+Racing" and found HPI's scooter, KTM and CR500 ignitions. The maker is HPI
+(Horse Power Ignition) in Belgium. Its webshop lists for the RS 125
+(1996-2005) the 068K057 kit (inner rotor, stator and an analogue CDI) at
+EUR 188, beside a 210K057 ignition-and-lighting kit (EUR 195), a CD8101D
+digital CDI (EUR 185) and a G811 generator (EUR 95). Its RS 250 page lists
+only a regulator. The row comes back as "068K057 Inner-Rotor Ignition Kit
+(rotor, stator, CDI) Aprilia RS 125", brand HPI, at EUR 188 landed
+(Rs 28,841). It now fits the RS 125 only, where it used to fit the RS 250
+too. The CDI is analogue, so the "programmable" spec is gone. The x1.025
+power factor stays, marked unsourced: HPI prints no gain.
+
+Section 33 found a Zeeltronic PDCI-NS1V manual but read the NSR250 MC21 as
+not covered. The PDCI-NS1V product page names the NSR250 and carries a wiring
+diagram for the MC21. It is a programmable ignition with power-valve control,
+not a stand-alone RC-Valve controller. The row comes back as "PDCI-NS1V
+Programmable Ignition + Power Valve Controller Honda NSR250", fitting the
+NSR250R SP as before. No dealer prints its price. The price used is the
+regular price of Zeeltronic's two-channel V-twin unit, the PDCI-20V for the
+RGV250 / RS250, at Moto Racing Shop (EUR 466.65, Rs 71,108 landed). The row
+marks it `price_estimated`. The x1.03 factors stay, marked unsourced: the
+page claims a spark energy (>50 mJ), not a gain.
+
+Both rows keep their old part numbers and carry
+`specifications["replaced_from"]` with the old brand and name. Their
+`product_check` status is "listed", with the maker's page.
+
+**Two Brothers' VMAX row.** Two Brothers' sheet list has one V-Max full
+system, "Year: All", with one right-side canister. The audit reads Two
+Brothers' part-number series (005-23804 is the 2008 TMAX) as pointing to a
+2009-on bike. The blind reader leans to the 1985-2007 V-Max 1200, because the
+sheet mentions no O2 sensor or EXUP. The product pages that would settle it
+returned empty, so the row comes back unverified, as "V-Max Full System
+VMAX 1700". Its window now names the V4 layout, which the VMAX has carried
+since the top-end lane's layout fix (PR 314); the old I4 window would fit
+nothing. The 1670-1690 cc window keeps it off the VMAX 1200, for which the
+fit is not shown either.
+
+**LCE Racing stays removed although the blind reader could not settle it.**
+No result anywhere names a maker called LCE Racing, so there is no maker's
+site that could have been missed. The lists that would carry a VMAX 1700
+drag exhaust (eBay's VMAX 1700 category and the two large US dealers) were
+read and show none.
+
+Gains, each on the fitted bike's stored config: Two Brothers' system 0.075 s
+on the VMAX 1700; Moto Tassinari's cage 0.121 s (RGV250) and 0.186 s
+(NSR250R SP); Barikit's reeds 0.140-0.182 s and RD Stuff's jet kit
+0.126-0.164 s on the RX100, RX135 and RXZ135; Zeeltronic's unit 0.186 s on
+the NSR250R SP; HPI's kit 0.239 s on the RS 125.
+
+Code:
+- `seed_catalogs/unverified_parts.py`: six entries and rows; an entry can
+  carry its audit section and status "listed" with the maker's page;
+- `phantom_parts.py` drops the six part numbers (41 remain) and its docstring
+  records section 52;
+- the seed entries come back in `two_stroke.py` (HPI and Zeeltronic under
+  their real names) and `adv_cruiser_exhausts.py` (Two Brothers, V4 window);
+- `tests/test_unverified_parts.py` covers the six rows, the renamed rows'
+  fit and old names, and the twenty re-checks of rows that stay removed.
+
+DB: parts 323, 440, 443, 446, 453 and 459 are back with their old ids. Fits
+go from 37,765 to 37,776 (11 gained: the VMAX 1700 1, the RGV250 and NSR250R
+SP 2, the RX100, RX135 and RXZ135 3 each for Barikit and RD Stuff, the
+NSR250R SP 1 for Zeeltronic, the RS 125 1 for HPI). Parts go from 515 to 521.
+`scripts/audit_headline_stats.py --fix` sets 521 on the site and in the docs.
+Re-pinned in `tests/test_value_sources.py`: 488 rows write values, 288 are
+marked, 45 marked for power. No stock time moves: the baselines are
+bit-identical and accuracy matches its baseline.
+
+Leads:
+- Cobra Sport (UK, a different company from Cobra USA) sells a full system
+  for the Indian Scout Bobber 2017-23, MCINDB1001, GBP 1,192.50, 6 kg against
+  14 kg stock. That is a new row, not a restore.
+- HPI's 210K057 ignition-and-lighting kit is a second RS 125 product.
+- Zeeltronic's PDCI-20V lists the RGV250 and the RS250, which share an engine.
+- If Two Brothers' V-Max system turns out to be the 1200's, the row should
+  move to the VMAX 1200.
