@@ -4927,6 +4927,71 @@
      "max": 0.803,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
+   },
+   "ASH-RACE-1K": {
+    "claimed": "Asheville 'Race Slip-On 1000cc' (seed.py; class factor x1.007 on power and torque, the big slip-on class; Rs 58,000 at 'Superbike India'; fit rule: sport inline fours of 990-1050 cc, 42 catalog bikes from the GSX-R 1000 K5/K6 to the 2026 GSX-R1000R). The July 2026 scrape found no such product (found: false).",
+    "search_1": "the audit, 15 Dec 2026: no motorcycle exhaust maker called Asheville. Searches for the name with 'exhaust', 'slip-on' and '1000cc' find no motorcycle part; Asheville is a city in North Carolina.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 15 Dec 2026, found no motorcycle exhaust brand or product of that name; Asheville is a city.",
+    "nearest_real": "none: the row names no maker. The big slip-on class it carried (x1.007) is kept by the real bike-named slip-ons on these bikes (Yoshimura, Akrapovic, Two Brothers, LeoVince, Arrow rows; section 41b narrows those to each maker's catalogue).",
+    "quarter_mile_gain_s": {
+     "bikes": 42,
+     "min": 0.004,
+     "median": 0.01,
+     "max": 0.017,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "MIV-600-FS": {
+    "claimed": "MivaCorp 'Full System 600cc' (seed.py; full inline-four class factor x1.066 on power and torque; Rs 85,000 at 'Superbike India'; fit rule: sport inline fours of 550-650 cc, 16 catalog bikes from the 2006 GSX-R 600 to the 2024 CBR600RR). The July 2026 scrape found no such product (found: false).",
+    "search_1": "the audit, 15 Dec 2026: no exhaust maker called MivaCorp. Miva is e-commerce software (Miva Inc.); Mivv is an Italian exhaust maker with a different name, which the row does not name.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 15 Dec 2026, found no exhaust brand or product called MivaCorp.",
+    "nearest_real": "none: the row names no maker. Reading it as Mivv would be a guess at a different company, so no rename.",
+    "quarter_mile_gain_s": {
+     "bikes": 16,
+     "min": 0.122,
+     "median": 0.135,
+     "max": 0.289,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "YOSH-R77-600": {
+    "claimed": "'Yosh' 'R-77 600cc Slip-On' (seed.py; big slip-on class factor x1.007; Rs 2,800 from 'IndiaMART (New Delhi seller)', the July 2026 scrape's match: indiamart.com/proddetail/r-77-yoshimura-bike-exhaust-26502977112.html; fit rule: sport inline fours of 550-650 cc, 16 catalog bikes).",
+    "search_1": "the audit, 15 Dec 2026: the IndiaMART listing (PGX Auto Accessories, New Delhi) is an unbranded 'R-77 Yoshimura' style can: Rs 2,800, about 1 kg, no fitment, no inlet size and no claim to be a genuine Yoshimura part. Yoshimura's own R-77D slip-on for the 2011-24 GSX-R600/750 is SKU 1160023220 at USD 719. For the ZX-6R Yoshimura lists an AT2 3/4 system, not an R-77 slip-on.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 15 Dec 2026, found no Yoshimura product sold as an 'R-77 600cc' slip-on for every 600 cc four, and no genuine Yoshimura slip-on near Rs 2,800.",
+    "nearest_real": "Yoshimura's bike-specific R-77D slip-on for the GSX-R600/750 (SKU 1160023220). The row is no rename: its price is a replica's and its fit is every 600 cc four, so it names neither the genuine part nor a fit Yoshimura lists. The catalog's real Yoshimura 600 rows (YO-R77-600-SS) are narrowed in section 41b.",
+    "quarter_mile_gain_s": {
+     "bikes": 16,
+     "min": 0.013,
+     "median": 0.015,
+     "max": 0.032,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "AU-250-RACE": {
+    "claimed": "Austin 'Racing 250cc Slip-On' (seed.py; small exhaust class factor x1.053 on power and torque; Rs 16,000 at 'Superbike India'; fit rule: four-strokes of 240-320 cc, 42 catalog bikes from the 2017 Duke 250 to the CBR250RR SP). The July 2026 scrape found no such product (found: false).",
+    "search_1": "the audit, 15 Dec 2026: austinracing.com's exhaust menu lists, of the 42 fitted bikes, only the Kawasaki Ninja ZX-25R (2020-2026). Its KTM Duke 250 entry is for 2024-2026, while the catalog's Duke 250 row is 2017-2023. No universal slip-on or link pipe.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 15 Dec 2026, read austinracing.com and found the same: bike-specific exhausts, the ZX-25R the only fitted bike listed, no universal 250 cc slip-on.",
+    "nearest_real": "Austin Racing's bike-specific ZX-25R exhaust. Under the coordinator's maker-line rule (15 Dec 2026, 23:22 UTC) a row stays where the maker sells the kind for the fitted bike and is removed when it sells it for none or almost none: one bike of 42 is almost none. The ZX-25R keeps its other small-class exhaust rows.",
+    "quarter_mile_gain_s": {
+     "bikes": 42,
+     "min": 0.263,
+     "median": 0.303,
+     "max": 0.34,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "FMF-300-FULL": {
+    "claimed": "FMF 'Powercore 300cc Full' (seed.py; small exhaust class factor x1.053 on power and torque; Rs 22,000 in the seed, Rs 27,011 after the July 2026 scrape repriced it from partsgiant.com/p327252-fmf-powercore-4-full-exhaust-system at USD 269.99; fit rule: four-stroke singles of 280-370 cc, 30 road bikes from the Apache RR 310 to the GK350).",
+    "search_1": "the audit, 15 Dec 2026: FMF's catalogue is off-road. It sells no full system for any of the 30 fitted road singles. The parts near them are the PowerCore 4 HEX slip-on 042387 for the 2020-21 KLX300R and the slip-on 041624 for the CRF250F/300F, both dirt bikes. The partsgiant page the scrape matched (item 327252, USD 269.99, re-read 16 Dec 2026) lists only the Honda TRX90EX/TRX90X FourTrax 90 ATV (2007-08, 2009, 2013-21) as its fit, so its price was never this row's.",
+    "search_2": "not found: a fresh reader given only the maker, the product and the bikes, 15 Dec 2026, found no FMF full system for any of the listed road bikes; FMF's 300 cc four-stroke parts it found are for dirt bikes.",
+    "nearest_real": "FMF PowerCore 4 HEX slip-on 042387 (KLX300R 2020-21, not a catalog bike) and FMF's universal PowerCore 4 040633, which the catalog already carries as FMF-PC4-SM (section 39) for the small road four-strokes it fits.",
+    "quarter_mile_gain_s": {
+     "bikes": 30,
+     "min": 0.267,
+     "median": 0.315,
+     "max": 0.392,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {
@@ -5990,6 +6055,40 @@
    "F3 RR": "Fit kept and marked unverified; a page naming the F3 RR (MV Agusta accessories or an SC-Project dealer) would settle it.",
    "Dragster 800 RR": "M08D-LT36T page prints no years; fit kept and marked unverified.",
    "M08D-LT41TR": "S1 titanium for the Dragster 800 (stock 7.1 kg / SC 1.35 kg, second reader of section 32 only); no catalog row."
+  }
+ },
+ "small_twin_exhausts": {
+  "_about": "Mod audit section 41 (16 Dec 2026). Removing Austin's generic 250 cc slip-on (phantom_parts.py) left the Kawasaki Ninja 300, Versys-X 300 and Hyosung GT250R with no exhaust row. Each gets the slip-on its maker or a dealer lists for it by name (seed_catalogs/small_twin_exhausts.py), read by the audit and again by a fresh reader given only the maker, the part number and the bike. Power: the small-bike exhaust class (x1.053), as every exhaust on a bike up to 50.4 hp. Mass: only where the maker prints a saving.",
+  "rows": {
+   "LV-15205BU": {
+    "bike": "Ninja 300 (2013-2024)",
+    "read_1": "the audit, 16 Dec 2026: cyclegear.com/parts/leovince-lv-10-slip-on-exhaust-kawasaki-ninja-300-2013-2017: 'LeoVince LV-10 Slip-On Exhaust Kawasaki Ninja 300', black stainless steel, manufacturer product 15205BU, USD 339.95, in stock; fitment Ninja 300 2013-2017 and Ninja 300 ABS. No weight or power figure.",
+    "read_2": "a fresh reader, 16 Dec 2026: parts4motorcycles.com/products/leovince-lv-10-slip-on-muffler-black-stainless-steel-ninja-300-15205bu: LeoVince 1811-3486, manufacturer part number 15205BU, USD 339.95, available to order; fitment Ninja 300 2013-2016 (title 2013-2017) and the 2015-16 Z250/Z300 (no catalog rows); product weight 2.93 lb (no stock weight, so no mass change). No power figure.",
+    "price": "USD 339.95",
+    "mass_change_kg": null,
+    "quarter_mile_gain_s": 0.268
+   },
+   "YOSH-14360BJ520": {
+    "bike": "Versys-X 300 (2017-2024)",
+    "read_1": "the audit, 16 Dec 2026: yoshimura-rd.com/products/kawasaki-versys-x-300-exhaust-system-14360bj520: 'VERSYS-X 300 17-23 R-77 Stainless Slip-On Exhaust, w/ Stainless Muffler', SKU 14360BJ520, USD 519.00; fitment Versys X 300 2017-2022; 'We knocked 4lbs off from the stock unit'. No power figure.",
+    "read_2": "a fresh reader, 16 Dec 2026: the same maker page: same title, part number, price, fitment (2017-2022; the title says 17-23) and the 4 lb saving.",
+    "price": "USD 519.00",
+    "mass_change_kg": -1.8,
+    "quarter_mile_gain_s": 0.291
+   },
+   "TBR-005-2160405V-S": {
+    "bike": "GT250R (2008-2016)",
+    "read_1": "the audit, 16 Dec 2026: motocentral.in/products/two-brothers-racing-hyosung-gt250r-m2-flange-on-system-07-15-005-2160405v-s: 'Two Brothers Racing HYOSUNG GT250R M2 FLANGE-ON SYSTEM (07-15)', part number 005-2160405V-S, Rs 38,000, sold out. Two Brothers' fitting sheet (cdn.shopify.com/s/files/1/1391/6795/files/Hyosung_GT250R_Flange-on_Exhaust_System.pdf) covers the GT250R flange-on system with M-2 canister (005-2160406V/7V/8V), bolted to the stock flange; 4wheelonline lists 005-2160406V for the 2007-11 GT250R at USD 459.99 list.",
+    "read_2": "a fresh reader, 16 Dec 2026: the same Moto Central page (same title, part number, Rs 38,000, sold out, GT250R 07-15) and the same fitting sheet; no weight or power figure.",
+    "price": "INR 38,000",
+    "mass_change_kg": null,
+    "quarter_mile_gain_s": 0.325
+   }
+  },
+  "removed_row_gain_on_these_bikes_s": {
+   "Ninja 300 (2013-2024)": 0.268,
+   "Versys-X 300 (2017-2024)": 0.264,
+   "GT250R (2008-2016)": 0.325
   }
  }
 }

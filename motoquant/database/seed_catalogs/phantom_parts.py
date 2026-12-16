@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 38 and 39) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39 and 41) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -236,6 +236,43 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "bike; it lists bike-specific slip-ons for the Speed 400 / Scrambler 400 "
         "X, the 2024 Duke 390 and the Kove 450 Rally (with a mid-pipe), and a "
         "universal silencer only, not a full system",
+    ),
+    # section 41: generic exhaust rows whose maker does not exist, or sells
+    # that kind of exhaust for none or almost none of the bikes they fit
+    # (the coordinator's maker-line rule, 15 Dec 2026)
+    "ASH-RACE-1K": (
+        "Asheville 'Race Slip-On 1000cc' for every 990-1050 cc sport inline four "
+        "(42 bikes)",
+        "no motorcycle exhaust maker called Asheville exists (Asheville is a "
+        "city in North Carolina)",
+    ),
+    "MIV-600-FS": (
+        "MivaCorp 'Full System 600cc' for every 550-650 cc sport inline four "
+        "(16 bikes)",
+        "no exhaust maker called MivaCorp exists (Miva is e-commerce software; "
+        "Mivv is a different company, not named by the row)",
+    ),
+    "YOSH-R77-600": (
+        "'Yosh' R-77 600cc slip-on for every 550-650 cc sport inline four "
+        "(16 bikes), Rs 2,800 from an IndiaMART wholesaler",
+        "the listing is an unbranded 'R-77 Yoshimura' can (1 kg, no fitment, no "
+        "size, no claim to be genuine) at Rs 2,800; Yoshimura's own R-77D "
+        "slip-on for the GSX-R600/750 is USD 719, so the row names no product "
+        "Yoshimura sells at that price, and the can's fit on any bike is unknown",
+    ),
+    "AU-250-RACE": (
+        "Austin Racing 'Racing 250cc Slip-On' for every four-stroke of 240-320 cc "
+        "(42 bikes)",
+        "Austin Racing sells no universal slip-on; of the 42 bikes its catalogue "
+        "lists only the Ninja ZX-25R (and the 2024 on Duke 250, not the "
+        "catalog's 2017-2023 bike), so it sells the kind for almost none",
+    ),
+    "FMF-300-FULL": (
+        "FMF 'Powercore 300cc Full' system for every four-stroke single of "
+        "280-370 cc (30 road bikes)",
+        "FMF sells no full system for any fitted bike; its catalogue is "
+        "off-road, and its only parts near these bikes are slip-ons for the "
+        "KLX300R and CRF250F/300F dirt bikes",
     ),
 }
 

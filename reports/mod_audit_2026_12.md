@@ -3004,3 +3004,114 @@ Leads:
 - A page that names the F3 RR or the Dragster 800 RR would settle those fits.
 - SC-Project's S1 for the Dragster 800 (M08D-LT41TR, 7.1 → 1.35 kg) has no
   catalog row.
+
+## 41. Generic maker-line exhausts: five rows with no maker's product removed
+
+Section 39 settled the generic rows that stand for one universal part. 54
+generic power rows were left that stand for a maker's line of bike-specific
+parts: an "Akrapovič 600 cc full system" fitted to every 600 cc four, a
+"K&N drop-in" fitted to every bike in a window. The coordinator's ruling of
+15 December (23:22 UTC) governs them. A row stays where the maker sells that
+kind of part for the fitted bike, and its fit is narrowed to what the
+maker's catalogue lists. It is removed only when the maker sells the kind
+for none or almost none of the bikes it fits. Fits may be checked on a
+sample, as long as the extrapolated ones are marked unverified in the data
+(`fit_checks.py`, section 40).
+
+This first part takes the exhaust rows whose maker fails the test outright.
+Each was searched by the audit and again by a fresh reader given only the
+maker, the product and the bikes. Both reads agree.
+
+| Row | Claimed | Fit | Finding | Quarter-mile gain (min / median / max) |
+|---|---|---|---|---|
+| ASH-RACE-1K | Asheville "Race Slip-On 1000cc", ×1.007 | 42 sport fours 990-1050 cc | no exhaust maker of that name; Asheville is a city | 0.004 / 0.010 / 0.017 s |
+| MIV-600-FS | MivaCorp "Full System 600cc", ×1.066 | 16 sport fours 550-650 cc | no exhaust maker of that name (Miva is e-commerce software; Mivv is another company) | 0.122 / 0.135 / 0.289 s |
+| YOSH-R77-600 | "Yosh" "R-77 600cc Slip-On", ×1.007, ₹2,800 | the same 16 | an unbranded replica can on IndiaMART (1 kg, no fitment, no size); Yoshimura's own R-77D for the GSX-R600/750 is USD 719 | 0.013 / 0.015 / 0.032 s |
+| AU-250-RACE | Austin "Racing 250cc Slip-On", ×1.053 | 42 four-strokes 240-320 cc | Austin Racing lists one of the 42 (the ZX-25R) and no universal part | 0.263 / 0.303 / 0.340 s |
+| FMF-300-FULL | FMF "Powercore 300cc Full", ×1.053 | 30 road singles 280-370 cc | FMF sells no full system for any of them; its 300 cc four-stroke parts are for dirt bikes | 0.267 / 0.315 / 0.392 s |
+
+The gains are each fitted bike's gain from the row on its stored config,
+before removal.
+
+**Asheville and MivaCorp.** Neither name is an exhaust maker, so there is no
+product to narrow the fit to. Reading MivaCorp as Mivv would be a guess at a
+different company.
+
+**The "Yosh" R-77.** The July 2026 scrape matched the row to an IndiaMART
+listing (PGX Auto Accessories, New Delhi): an "R-77 Yoshimura" style can at
+₹2,800, with no fitment, no inlet size and no claim to be genuine. Yoshimura
+sells R-77 slip-ons for named bikes only: the R-77D for the 2011-24
+GSX-R600/750 (SKU 1160023220) costs USD 719, and for the ZX-6R it lists an
+AT2 3/4 system instead. The row names neither the genuine part nor a fit
+Yoshimura lists, so it is no rename. The real Yoshimura 600 rows
+(YO-R77-600-SS) are narrowed in the next part.
+
+**Austin's 250.** austinracing.com's exhaust menu lists, of the 42 fitted
+bikes, only the Kawasaki Ninja ZX-25R (2020-2026). Its Duke 250 entry is for
+2024-2026, and the catalog's Duke 250 is 2017-2023. One bike of 42 is
+"almost none". The ZX-25R keeps its other small-class exhausts (Yoshimura's
+TRC slip-on among them).
+
+**FMF's 300.** FMF's catalogue is off-road. Its parts near these bikes are
+the PowerCore 4 HEX slip-on 042387 for the 2020-21 KLX300R and the slip-on
+041624 for the CRF250F/300F, both dirt bikes. The July scrape repriced the
+row from a Parts Giant page, "FMF PowerCore 4 Full Exhaust System" at USD
+269.99. Re-read on 16 December, that page lists only the Honda TRX90EX /
+TRX90X FourTrax 90 ATV, so the price was never this row's. FMF's universal
+PowerCore 4 (040633) stays as FMF-PC4-SM (section 39).
+
+**Three bikes left without an exhaust.** Austin's row was the only exhaust
+of three small twins. The SuperTrapp universal starts at 300 cc, the FMF
+universal fits singles, and the catalog keeps at least one exhaust per bike.
+Each now has the slip-on its maker or a dealer lists for it by name, read
+twice (`seed_catalogs/small_twin_exhausts.py`):
+
+| Bike | Row | Product | Price | Listed for | Mass change | Gain |
+|---|---|---|---|---|---|---|
+| Ninja 300 (2013-2024) | LV-15205BU | LeoVince LV-10 black stainless 15205BU | USD 339.95, Cycle Gear, in stock | Ninja 300 2013-2017 | none (no stock weight printed) | 0.268 s |
+| Versys-X 300 (2017-2024) | YOSH-14360BJ520 | Yoshimura R-77 stainless 14360BJ520 | USD 519, Yoshimura | Versys-X 300 2017-2022 | -1.8 kg (Yoshimura prints 4 lb) | 0.291 s |
+| GT250R (2008-2016) | TBR-005-2160405V-S | Two Brothers M-2 flange-on 005-2160405V-S | ₹38,000, Moto Central, sold out | GT250R 2007-2015 | none | 0.325 s |
+
+The three bikes make 28-39 hp, so each row carries the measured small-bike
+exhaust class, ×1.053, like the row it replaces. Each bike's time is
+therefore unchanged, except the Versys-X 300, which now also takes the
+printed weight saving (0.264 → 0.291 s). The catalog rows run past the
+listed years (the Ninja 300 and Versys-X 300 were sold on in India; the
+GT250R row includes 2016); the model is the one the page names. Each row
+fits its named bike only (fitment key `models`).
+
+Code:
+- `phantom_parts.py`: the five removals, with tombstones in `seed.py`;
+- class lists: AU-250-RACE and FMF-300-FULL out of `SMALL_EXHAUSTS` and
+  `FOUR_STROKE_ONLY`; ASH-RACE-1K and YOSH-R77-600 out of `LARGE_SLIP_ONS`;
+  MIV-600-FS out of `FULL_I4_SYSTEMS`; the three new rows into
+  `SMALL_EXHAUSTS`;
+- `small_twin_exhausts.py`, with a seed hook after the universal exhausts,
+  and `scripts/patch_2026_12_15_small_twin_exhausts.py`, last in
+  `RESEED_CHAIN` (it also reruns the phantom removal, the class pass and the
+  unsourced marks);
+- the July scrape patch skips the two removed rows it priced (ids 181 and
+  190): its INR reprice now skips `REMOVED_FROM_CATALOG_IDS` as the USD
+  reprice does.
+
+Re-pinned:
+- parts 510 → 508 (`MIN_CATALOG_PARTS`, the fresh-seed floor, headline
+  stats);
+- small exhaust class 23, big slip-ons 33, inline-four full systems 8, full
+  systems by layout 10, class rows with a mass change 38;
+- generic power rows ≥ 54; value_sources rows writing values 475;
+- July scrape: INR reprice 71, USD reprice 196;
+- `test_stroke_fitment` takes Red Baron's shorty slip-on as its small-class
+  example.
+
+No stock time moves. The evidence is in `scripts/mod_evidence_2026_12.json`
+under "phantom_parts" and "small_twin_exhausts"; the guard is
+`tests/test_small_twin_exhausts.py`.
+
+Still to do under the same ruling:
+- the big maker lines (Yoshimura, Akrapovič, Two Brothers, LeoVince, Arrow,
+  M4) and Daytona's 150 cc full system (Daytona sells "GP Taper" systems for
+  Indonesian Yamahas; "TPS" was not found): narrow each fit to the maker's
+  catalogue;
+- the generic air filter rows (K&N, BMC, DNA, Sprint, Green);
+- the generic ECU and fuel device rows.

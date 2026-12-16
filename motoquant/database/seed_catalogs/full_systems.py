@@ -465,7 +465,7 @@ LAYOUT_CODED_WRONG: dict[str, str] = {}
 
 # Full systems (exclusive slot 'exhaust', no maker table) whose fitting bikes
 # are all inline fours of at least FULL_I4_MIN_HP, and not all litre
-# superbikes.
+# superbikes. MIV-600-FS left with its row in section 41 (no such maker).
 FULL_I4_SYSTEMS: frozenset[str] = frozenset(
     {
         "YO-HAYA-R77-TI",
@@ -475,7 +475,6 @@ FULL_I4_SYSTEMS: frozenset[str] = frozenset(
         "YO-1200-ALPHA",
         "AK-600-EVO-FS",
         "YO-RS400-BMW",
-        "MIV-600-FS",
         "TBR-M2-CBR600",
     }
 )
