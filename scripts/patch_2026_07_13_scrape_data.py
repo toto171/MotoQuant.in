@@ -12,7 +12,9 @@ parts and tires catalogs. Six independent, idempotent actions:
      live http(s) source_url (and found != false) gets price_inr stamped
      from the web value, plus retailer / retailer_url refreshed from the
      JSON's retailer / source_url, plus last_price_check = 2026-07-13.
-     (~72 rows, per SCRAPE_REPORT.md "72 INR India-retail".)
+     (~72 rows, per SCRAPE_REPORT.md "72 INR India-retail". Since
+     2026-12-15 rows removed from the catalog are skipped here too, see
+     REMOVED_FROM_CATALOG_IDS: 71.)
 
   2. USD-only reprice — parts priced only in USD (price_inr null) get
      converted through the project's own landed-cost helper,
@@ -27,8 +29,8 @@ parts and tires catalogs. Six independent, idempotent actions:
      (~210 of the 217 "USD-only" rows per SCRAPE_REPORT.md — 7 are
      hard-excluded, see EXCLUDE_USD_REPRICE_IDS. Since 2026-11-10 five more
      are skipped because the rows were removed from the catalog, and since
-     2026-12-15 two more, see REMOVED_FROM_CATALOG_IDS, and six rows
-     renamed to another product, see RENAMED_IN_CATALOG_IDS: 197.)
+     2026-12-15 three more, see REMOVED_FROM_CATALOG_IDS, and six rows
+     renamed to another product, see RENAMED_IN_CATALOG_IDS: 196.)
 
   3. Discontinued parts — 6 Bazzaz / AEM engine-management SKUs the
      manufacturers pulled from sale (Jan 2022 / May 2023, per the scrape
@@ -148,6 +150,10 @@ REMOVED_FROM_CATALOG_IDS = {
     # (seed_catalogs/phantom_parts.py, mod audit section 33).
     440,  # Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250'
     462,  # Keihin 'PWK 38 Carburetor KTM 300 EXC' (section 36)
+    # section 41: generic exhaust rows whose maker sells the kind for none or
+    # almost none of the bikes they fit. The INR reprice skips these too.
+    181,  # FMF 'Powercore 300cc Full' (no FMF full system for any fitted bike)
+    190,  # 'Yosh' 'R-77 600cc Slip-On' (an IndiaMART replica can, Rs 2,800)
 }
 
 # 2026-12-15: rows that now name the product their maker sells for the bike,
@@ -387,6 +393,8 @@ def _apply_inr_reprice(conn: sqlite3.Connection, parts: list[dict]) -> dict:
         if p.get("price_inr") is None or not _is_http(p.get("source_url")):
             continue
         if p.get("found") is False:
+            continue
+        if p["id"] in REMOVED_FROM_CATALOG_IDS:
             continue
 
         row = conn.execute(

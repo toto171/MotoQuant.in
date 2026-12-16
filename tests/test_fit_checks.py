@@ -216,11 +216,21 @@ class TestSection40Rows:
 
 
 class TestPatch:
-    def test_patch_is_last_in_the_reseed_chain(self):
+    def test_patch_runs_after_the_passes_it_reruns(self):
         text = _MAKEFILE.read_text()
         chain = text.split("RESEED_CHAIN", 1)[1].split("\n\n", 1)[0]
         names = [w.strip(" \\=:") for w in chain.split() if w.startswith("patch_")]
-        assert names[-1] == "patch_2026_12_15_sc_project_fitment"
+        # last until section 41's small-twin exhaust patch, which touches none
+        # of its rows
+        at = names.index("patch_2026_12_15_sc_project_fitment")
+        for earlier in (
+            "patch_2026_12_15_exhaust_identity",
+            "patch_2026_12_15_named_fitment",
+            "patch_2026_12_15_printed_weights",
+            "patch_2026_12_15_value_sources",
+            "patch_2026_12_15_universal_exhausts",
+        ):
+            assert names.index(earlier) < at, earlier
 
     def test_patch_is_idempotent_and_rebuilds_main_rows(self, db_path):
         patch = _load_patch()
