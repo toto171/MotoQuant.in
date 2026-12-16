@@ -100,6 +100,10 @@ benchmark-review: ## Automated review of the benchmark rows vs scripts/benchmark
 benchmark-market: ## Market / model-year gate: each measured test against the catalog row it is scored on, vs its baseline (~1 s)
 	$(PY) scripts/check_benchmark_market.py
 
+.PHONY: engine-ratings
+engine-ratings: ## Catalog rating gate: power/torque/rpm consistency, maker-document band, same-engine rpm, overlapping rows, vs its baseline (~2 s)
+	$(PY) scripts/check_engine_ratings.py
+
 .PHONY: audit
 audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
 	$(PY) scripts/audit_headline_stats.py
