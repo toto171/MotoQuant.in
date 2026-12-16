@@ -5558,6 +5558,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "avail": "order",
             "days": 28,
         },
+        # Fit narrowed 2026-12-16 to the five M8 Softails Vance & Hines lists
+        # its Stainless 2-1 Hi-Output for (seed_catalogs/named_fitment.py,
+        # fit_checks.py; mod audit section 57).
         {
             "brand": "Vance Hines",
             "model": "Hi-Output 2-into-1 Cruiser",
@@ -7227,6 +7230,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "order",
             25,
         ),
+        # Vance & Hines's Power Duals are Touring head pipes, not a 2-into-1
+        # slip-on: renamed and narrowed to the Road Glide 2026-12-16
+        # (seed_catalogs/exhaust_identity.py, named_fitment.py; mod audit
+        # section 57).
         (
             "Vance Hines",
             "PowerDual 2-into-1",

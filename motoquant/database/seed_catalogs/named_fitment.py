@@ -123,6 +123,25 @@ Section 56 narrows S&S's Grand National full system:
   Chief and Challenger owners other full systems (Sidewinder, SuperStreet,
   Qualifier) and lists none for the Nightster, V-Rod or 2025 Scouts.
 
+Section 57 narrows Vance & Hines's two cruiser rows, read on Vance & Hines's
+product pages, exhaust lists and 2018 catalogue and on J&P's fitment lists:
+
+* **Vance & Hines Hi-Output 2-into-1** (``VH-HO-2IN1``) fitted every
+  Harley-Davidson and Indian V-twin cruiser and tourer from 800 cc. Vance &
+  Hines's Hi-Output 2-into-1 is now the Stainless 2-1 Hi-Output (27331 /
+  47331), "developed exclusively for the Milwaukee-Eight Softail platform";
+  the earlier Hi-Output 2-into-1 Short fitted 1986-2017 Softails and
+  2006-2017 Dynas. The rule names the five M8 Softails on its list (Fat Bob
+  114, Street Bob 114, Low Rider S 117, Low Rider ST, Breakout 117); the
+  800 cc floor goes. Vance & Hines sells no 2-into-1 called Hi-Output for
+  the Sportster, Nightster, Touring, V-Rod or any Indian.
+* **Vance & Hines PowerDual 2-into-1** (``VH-PD-2IN1``) fitted every
+  Harley-Davidson and Indian V-twin from 800 cc as a slip-on. Vance & Hines's
+  Power Duals are head pipes for Harley-Davidson Touring (16371 / 46371 for
+  2017-2025, mufflers not included; ``exhaust_identity.py`` renames the
+  row). The rule names the Road Glide (Vance & Hines lists the Road Glide to
+  2023, the Road Glide Limited to 2024).
+
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). ``drop`` names match keys the maker's list
 makes wrong, with the value the row was written with. Rows named for one
@@ -196,15 +215,64 @@ NAMED_FITMENT: dict[str, dict] = {
             "50-state-exhaust-system-for-2018-19-hd-softail-fat-bob-m8-models",
         ],
     },
+    # section 57: the Hi-Output 2-into-1 is an M8 Softail system
+    # (fit_checks.py marks the Breakout 117, which a dealer's list excludes)
     "VH-HO-2IN1": {
-        "add": {"manufacturers": _CRUISER_MAKERS},
+        "add": {
+            "manufacturers": _CRUISER_MAKERS,
+            "models": [
+                "Fat Bob 114 (2018-2026)",
+                "Street Bob 114 (2021-2026)",
+                "Low Rider S 117 (2022-2026)",
+                "Low Rider ST (2022-2026)",
+                "Breakout 117 (2023-2026)",
+            ],
+        },
+        "drop": {"displacement_min_cc": 800},
         "fits": (
-            "Vance & Hines Hi-Output 2-into-1: Harley-Davidson and Indian "
-            "V-twin cruisers and tourers from 800 cc"
+            "Vance & Hines Stainless 2-1 Hi-Output (27331 / 47331), made for "
+            "the M8 Softail: Fat Bob 114 2018-2024, Street Bob 114 2021-2024, "
+            "Low Rider S 2020-2024, Low Rider ST 2022-2024 and Breakout 2018-19 "
+            "and 2023-24 (J&P: will not fit Breakout). The earlier Hi-Output "
+            "2-into-1 Short fitted 1986-2017 Softails and 2006-2017 Dynas. None "
+            "for the Sportster, Nightster, Sportster S, Touring, V-Rod, Pan "
+            "America or any Indian"
         ),
         "urls": [
+            "https://www.vanceandhines.com/product/59/stainless-2-1-hi-output",
+            "https://www.jpcycles.com/product/vance-hines-pcx-hi-output-21-"
+            "stainless-exhaust-system-for-harley-softail-2018-2022",
+            "https://images.carid.com/vance-and-hines/items/pdf/vance-and-"
+            "hines-product-catalog.pdf",
+            "https://www.vanceandhines.com/category/10/exhaust/harley-davidson",
+            "https://www.vanceandhines.com/category/13/exhaust/indian",
             "https://www.revzilla.com/motorcycle/vance-hines-stainless-hi-"
             "output-2-into-1-exhaust-for-harley",
+        ],
+    },
+    # section 57: Power Duals is Vance & Hines's Touring head pipe
+    # (exhaust_identity.py renames the row)
+    "VH-PD-2IN1": {
+        "add": {
+            "manufacturers": ["Harley-Davidson"],
+            "models": ["Road Glide (2023-2026)"],
+        },
+        "drop": {"displacement_min_cc": 800},
+        "fits": (
+            "Vance & Hines Power Duals head pipe, Harley-Davidson Touring: "
+            "16332 for 2009-2016, 16371 / 46371 for 2017-2025 (Road Glide and "
+            "Road Glide Special 2017-2023, Road Glide ST 2022-2023, Road Glide "
+            "Limited 2020-2024; not the 2023 CVO 121 VVT or Trikes). None for "
+            "the Softail, Sportster, V-Rod, Pan America or any Indian"
+        ),
+        "urls": [
+            "https://www.vanceandhines.com/product/41/power-duals",
+            "https://www.jpcycles.com/product/vance-hines-pcx-power-duals-"
+            "headers-for-harley-touring-2017-2025",
+            "https://images.carid.com/vance-and-hines/items/pdf/vance-and-"
+            "hines-product-catalog.pdf",
+            "https://www.revzilla.com/motorcycle/vance-hines-power-duals-"
+            "headers-for-harley-touring",
         ],
     },
     # section 31: the row is SC-Project's Oval pair Y09A-12C, listed for the

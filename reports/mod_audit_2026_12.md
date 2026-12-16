@@ -1719,14 +1719,14 @@ horsepower figure with no source; three slip-ons carry the big slip-on class
 | Row | Type | Value | Bikes | Power ratio on its bikes |
 |---|---|---|---|---|
 | S&S Grand National cruiser system | full | +4.0 hp | 19 (3 since section 56) | 1.033 (Challenger) to 1.075 (Iron 883); 1.039 to 1.043 since section 56 |
-| Vance & Hines Hi-Output 2-into-1 | full | +3.5 hp | 19 | 1.029 to 1.066 |
+| Vance & Hines Hi-Output 2-into-1 | full | +3.5 hp | 19 (5 since section 57) | 1.029 (Challenger) to 1.066 (Iron 883); 1.034 to 1.037 since section 57 |
 | S&S Grand National, Scout | full | +6.5 hp | 1 | 1.065 |
 | Vance & Hines Hi-Output, Scout | full | +3.5 hp | 1 | 1.035 |
 | Vance & Hines 2-into-1, FTR 1200 | full | +5.8 hp | 1 | 1.047 |
 | S&S Tracer Grand National, Chief | full | +8.5 hp | 3 | 1.070 (Sport Chief) to 1.108 (Chief Bobber Dark Horse) |
 | Rinehart full system, Chief | full | +7.8 hp | 3 | 1.064 to 1.099 |
 | S&S Grand National slip-on | slip-on | +3.5 hp | 23 (13 since section 55) | 1.023 (Pan America) to 1.066 (Iron 883); 1.029 (Sportster S) since section 55 |
-| Vance & Hines PowerDual | slip-on | +2.8 hp | 23 | 1.019 to 1.053 |
+| Vance & Hines PowerDual (a Touring head pipe since section 57) | slip-on (head pipe) | +2.8 hp | 23 (1 since section 57) | 1.019 (Pan America) to 1.053 (Iron 883); 1.030 (Road Glide) since section 57 |
 | S&S slip-on Low Rider ST, Cobra Scout, S&S FTR 1200 | slip-on | x1.007 | 3, 1, 1 | 1.007 |
 
 **What was looked for.** The rule sections 5 to 7 use: same bike, same
@@ -4292,3 +4292,87 @@ Leads:
   Challenger, Pursuit and Chieftain.
 - Vance & Hines's Hi-Output 2-into-1 (`VH-HO-2IN1`) and PowerDual
   (`VH-PD-2IN1`) still fit by rule; their fitment is the next read.
+
+## 57. Vance & Hines's Hi-Output 2-into-1 and Power Duals on Harley-Davidson and Indian twins
+
+Two `seed.py` rows fitted Harley-Davidson and Indian V-twins by rule:
+"Hi-Output 2-into-1 Cruiser" (`VH-HO-2IN1`, full system, +3.5 hp and
++2.5 Nm, both unsourced, 7.2 kg) fitted the 19 cruisers and tourers from
+800 cc that section 19 left it, and "PowerDual 2-into-1" (`VH-PD-2IN1`,
+slip-on, +2.8 hp and +2.2 Nm, unsourced) every V-twin from 800 cc of
+either maker, 23 bikes. The audit read Vance & Hines's product pages, its
+Harley-Davidson and Indian exhaust lists, a Vance & Hines catalogue of
+about 2018, and J&P's fitment lists. A fresh reader given only the maker,
+the two product lines and the bikes searched on its own; a second fresh
+reader re-read every page from its address. The evidence file gives the
+reads ("named_fitment", "vh_cruiser_exhausts").
+
+**Hi-Output 2-into-1.** Vance & Hines's only 2-into-1 called Hi-Output is
+now the Stainless 2-1 Hi-Output (27331 brushed, 47331 black, USD 1,594.95),
+"developed exclusively for the Milwaukee-Eight Softail platform". The
+catalogue's Hi-Output 2-into-1 Short fitted 1986-2017 Softails and
+2006-2017 Dynas, none of which the catalog has. Neither the catalogue nor
+Vance & Hines's current lists show a Hi-Output 2-into-1 for the Sportster,
+Nightster, Sportster S, Touring, V-Rod or Pan America, and its Indian list
+holds two Scout slip-ons.
+
+| Bikes | What was read | Outcome |
+|---|---|---|
+| Fat Bob 114, Street Bob 114, Low Rider S 117, Low Rider ST | Vance & Hines's table: Fat Bob 114 2018-2024, Street Bob 114 2021-2024, Low Rider S 2020-2024, Low Rider ST 2022-2024; J&P's page for 27331 / 47331 lists the same four | kept |
+| Breakout 117 (2023-2026) | Vance & Hines's table names the Breakout 2018-19 and 2023-24; J&P's page for the same part numbers says it "will not fit Fat Boy or Breakout models" | kept, marked unverified (`fit_checks.py`) |
+| Iron 883, Forty-Eight, Nightster, Road Glide, VRSCA V-Rod | no Hi-Output 2-into-1 on any list read (the 2-1s sold for those families are the Upsweep, Gaslighter and Supersport) | dropped |
+| Scout, Scout Bobber, 101 Scout, Chief Dark Horse, Chief Bobber DH, Sport Chief, Challenger, Chieftain DH, Pursuit DH | Vance & Hines's Indian list: Hi-Output and Twin Slash 3" slip-ons for the Scout only | dropped |
+
+**Power Duals.** Vance & Hines sells no 2-into-1 or slip-on called
+PowerDual. Its Power Duals are head pipes for Harley-Davidson Touring, sold
+without mufflers to pair with its Touring slip-ons: 16332 for 2009-2016 and
+16371 / 46371 for 2017-2025 (USD 1,374.95; the catalogue's 16871 / 46871
+and 16832 / 46832 before that). J&P's list for 16371 / 46371 names the
+Road Glide and Road Glide Special 2017-2023, Road Glide ST 2022-2023 and
+Road Glide Limited 2020-2024; Vance & Hines excludes the 2023 CVO 121 VVT
+and Trikes. The row is renamed to that head pipe (`exhaust_identity.py`,
+type `head_pipe`, the old name and type kept in `renamed_from`) and fits
+the Road Glide (2023-2026), listed by year overlap. A head pipe is in no
+slip-on or full-system class, so it keeps its flat figure, marked
+unsourced: Vance & Hines prints a dyno chart with no numbers. The other 22
+bikes go; none of them is a Touring model.
+
+Values do not change. The five kept Softails gain 0.148-0.168 s with the
+Hi-Output as before, and the Road Glide 0.158 s with the head pipe. The
+dropped fits were worth 0.122-0.461 s (Hi-Output) and 0.037-0.293 s
+(PowerDual), the Iron 883 and Forty-Eight the most. Every dropped bike
+keeps another exhaust: SuperTrapp's universal slip-on for all, S&S's Grand
+National slip-on for most Harleys and Scouts, the Scout its Grand National
+2-1 and Vance & Hines Hi-Output rows, the Chiefs S&S's Qualifier and
+Rinehart's slip-ons, the FTR its S&S slip-on. The V-Rods, Pan America,
+Challenger, Chieftain and Pursuit are left with SuperTrapp's only.
+
+Code:
+- `named_fitment.py`: `VH-HO-2IN1` names the five M8 Softails and
+  `VH-PD-2IN1` the Road Glide; both drop the 800 cc floor;
+- `fit_checks.py`: the Breakout 117 marked unverified on the Hi-Output;
+- `exhaust_identity.py`: `VH-PD-2IN1` is the Power Duals head pipe;
+- `scripts/patch_2026_12_16_unverified_parts.py` already runs all three
+  passes;
+- tests: `test_named_fitment.py` (the dropped bikes; both rows now fit
+  Harley-Davidsons only), `test_exhaust_identity.py` (the rename's two
+  reads), `test_fit_checks.py` (through the evidence), and section 24's
+  rows in `cruiser_v_twin_exhausts` (5 bikes, ratios 1.034-1.037; 1 bike,
+  1.030).
+
+DB: parts 69 and 184 change. Fits go from 37,763 to 37,727: 36 lost, none
+gained. Parts stay at 522. No stock time moves: the baselines are
+bit-identical and accuracy matches its baseline.
+
+Leads:
+- `VAH-SCOUT-HIO` ("Hi-Output 2-into-1 Indian Scout Bobber (1133cc)"):
+  Vance & Hines's Indian list shows Scout slip-ons only; the row's product
+  is unread.
+- Vance & Hines systems not in the catalog: Gaslighter 2-1, Supersport 2-1
+  and Pro Pipe for M8 Softail and Touring, Stainless 2-1 Upsweep for the
+  Sportster.
+- A fresh seed gives `VH-HO-2IN1` a mass change of -6.8 kg against the
+  shipped -7.3 kg (on main before this section too); both are unsourced.
+- The V-Rods, Pan America, Challenger, Chieftain and Pursuit have only
+  SuperTrapp's universal slip-on: S&S's Pan America slip-on (550-1081),
+  Qualifier and Broadhead systems are the leads from sections 55-56.

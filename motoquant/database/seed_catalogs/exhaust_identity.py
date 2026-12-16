@@ -59,6 +59,15 @@ row is renamed to it here, and its values come from that product.
   those two bikes (``named_fitment.py``) and its weight comes from S&S's page
   (``printed_weights.py``).
 
+* **Vance & Hines's "PowerDual 2-into-1"** (section 57). Vance & Hines
+  sells no 2-into-1 or slip-on called PowerDual: its Power Duals are head
+  pipes for Harley-Davidson Touring (16332 for 2009-2016, 16371 / 46371 for
+  2017-2025), sold without mufflers to pair with its Touring slip-ons. The
+  row is that head pipe, typed ``head_pipe`` (in no slip-on or full-system
+  class), and fits the Road Glide only (``named_fitment.py``). Its power
+  figure stays as it was, marked unsourced: Vance & Hines prints a dyno
+  chart with no numbers.
+
 The part number stays as the catalog's key (saved builds name it); the
 name, type and fitment wording change, and so do the product details in
 ``specs`` where the product's page prints them. The old name and type are
@@ -244,6 +253,16 @@ EXHAUST_IDENTITY: dict[str, dict] = {
             "S&S Cycle 50-state stainless tapered cone slip-on muffler set "
             "1740024/B (Royal Enfield accessory 1990462) for the Royal Enfield "
             "Interceptor 650 and Continental GT 650 (2019-2022)"
+        ),
+    },
+    # section 57: Vance & Hines's Power Duals are Touring head pipes
+    "VH-PD-2IN1": {
+        "was": {"model_name": "PowerDual 2-into-1", "type": "slip_on"},
+        "model_name": "Power Duals Head Pipe Touring",
+        "type": "head_pipe",
+        "notes": (
+            "Vance & Hines Power Duals head pipe 16371 (chrome) / 46371 (black) "
+            "for Harley-Davidson Touring (2017-2025), mufflers not included"
         ),
     },
 }
