@@ -11,6 +11,27 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — litre-sport ratings at the makers' static kW (2026-12-16)
+- 27 rows in and next to the litre-sport class carried a metric figure (PS,
+  CV), Kawasaki's ram-air figure or the F4 RC's race-kit figure as hp, or a
+  power or torque rpm no source prints. Each now carries the maker's static
+  kW x 1.341 and the printed rpm and torque, read in two sources; 16 are
+  registered in `scripts/maker_ratings.json`. The simulator adds ram air
+  itself.
+- The class line moves from 195 to 194 hp
+  (`category_profiles.LITRE_SPORT_MIN_HP`, also the litre torque-curve shape
+  in `defaults.py`): the Hayabusa 2008 is 194.4 hp at 145 kW, and no bike
+  changes class or curve shape. Reference times are bit-identical.
+- The ZX-14R 2012 at 147.2 kW no longer accepts the 2006-2011 library curve
+  (a 198 whp estimate reached through the ±3-year fallback) and takes the
+  synthetic curve.
+- The rating gate's 4T-4cyl band is now active (21 documented fours); four
+  unread rows from other classes are in its baseline with that reason.
+- Headline 0.2196 s over 283 unchanged, bias −0.0399 to −0.0394 s; litre
+  sport 195+ 0.2280 to 0.2281 s, bias −0.1125 to −0.1058 s. Most of the
+  class's tests carry the test bike's dyno power, so the ratings move only
+  curve shape there. `reports/litre195_audit_2026_12.md`.
+
 ### Changed — the generic sport slip-ons fit the bikes their makers list (2026-12-16)
 - Three slip-on rows (Akrapovič, Two Brothers, LeoVince) fitted every sport
   or naked inline four of 600-1050 cc, 87 bikes. Each now fits the bikes its

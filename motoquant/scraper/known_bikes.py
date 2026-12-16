@@ -157,7 +157,10 @@ SUZUKI_GSXR1000_L7 = spec_from_dict(
         "stroke_mm": 55.1,
         "compression_ratio": 13.2,
         "cylinders": 4,
-        "peak_power_hp": 202.0,
+        # 2026-12 litre-sport 195+ audit: was 202 (Suzuki's 202 PS). Suzuki GSX-R1000
+        # press information (suzuki.gr PDF) 'Max output 148.6kw / 13,200rpm (202ps)',
+        # 117.6 Nm @ 10,800; moto-data the same. 148.6 kW = 199.3 hp.
+        "peak_power_hp": 199.3,
         "peak_power_rpm": 13200,
         "peak_torque_nm": 117.6,
         "peak_torque_rpm": 10800,
@@ -199,7 +202,11 @@ SUZUKI_HAYABUSA_GEN2 = spec_from_dict(
         "stroke_mm": 65.0,
         "compression_ratio": 12.5,
         "cylinders": 4,
-        "peak_power_hp": 197.0,
+        # 2026-12 litre-sport 195+ audit: was 197 (the PS figure). 145 kW @ 9,500 rpm,
+        # 155 Nm @ 7,200 (suzukicycles.org '194 hp (145 kW)'; Motorrad & Reisen '197 PS
+        # (145 kW)'). 145 kW = 194.4 hp. The litre-sport line moved to 194 hp with this
+        # fix (category_profiles.LITRE_SPORT_MIN_HP), so the bike keeps its class.
+        "peak_power_hp": 194.4,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 155.0,
         "peak_torque_rpm": 7200,
@@ -300,7 +307,10 @@ YAMAHA_R1_2015 = spec_from_dict(
         "stroke_mm": 50.9,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 200.0,
+        # 2026-12 litre-sport 195+ audit: was 200 (Yamaha's 200 PS). Yamaha global news
+        # 4 Nov 2014 '147.1kW (200PS)/ 13,500r/min', '112.4N·m (11.5kgf·m)/
+        # 11,500r/min'; moto-data the same. 147.1 kW = 197.3 hp.
+        "peak_power_hp": 197.3,
         "peak_power_rpm": 13500,
         "peak_torque_nm": 112.4,
         "peak_torque_rpm": 11500,
@@ -538,9 +548,13 @@ KAWASAKI_ZX10R_2011 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 207.0,
+        # 2026-12 litre-sport 195+ audit: was 207 hp / 115.2 Nm (the ram-air figure).
+        # Kawasaki static rating 147.1 kW {200.1 PS} / 13,000 rpm, 114.3 N·m / 11,500
+        # rpm (visordown 2011 review spec box; moto-data 147 kW, 114.3 Nm @ 11,500).
+        # 147.1 kW = 197.3 hp; the simulator adds ram air itself.
+        "peak_power_hp": 197.3,
         "peak_power_rpm": 13000,
-        "peak_torque_nm": 115.2,
+        "peak_torque_nm": 114.3,
         "peak_torque_rpm": 11500,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -581,7 +595,10 @@ KAWASAKI_ZX10R_2021 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 13.3,
         "cylinders": 4,
-        "peak_power_hp": 213.0,
+        # 2026-12 litre-sport 195+ audit: was 213 (the ram-air PS figure, 156.8 kW).
+        # Static 149.3 kW @ 13,200 rpm, 114.9 Nm @ 11,400 (moto-data; MCNews ?p=321051
+        # '200 hp at 13,200 rpm', '114.9 Nm at 11,400 rpm'). 149.3 kW = 200.2 hp.
+        "peak_power_hp": 200.2,
         "peak_power_rpm": 13200,
         "peak_torque_nm": 114.9,
         "peak_torque_rpm": 11400,
@@ -638,8 +655,12 @@ KAWASAKI_H2_2015 = spec_from_dict(
         # 133.5 Nm @ 10,500 rpm (iamabiker.com 2014 Ninja H2 spec sheet;
         # Wikipedia "Kawasaki Ninja H2" claimed figures). Cycle World's own
         # rear-wheel dyno of that 2015 bike: 189.8 hp / 123.7 Nm (91.2 lb-ft).
-        "peak_power_hp": 207.0,
-        "peak_power_rpm": 11000,  # ram-air, street-legal (2015 claim)
+        # 2026-12 litre-sport 195+ audit: was 207 (the ram-air figure, 154.5 kW).
+        # Kawasaki 2015 Ninja H2 press kit (moto.it asset) '147.2 kW {200 PS} / 11,000
+        # min-1' static; iamabiker 2014 spec sheet the same. 147.2 kW = 197.4 hp; the
+        # simulator adds ram air itself.
+        "peak_power_hp": 197.4,
+        "peak_power_rpm": 11000,  # static and ram-air peaks alike (2015 claim)
         "peak_torque_nm": 133.5,
         "peak_torque_rpm": 10500,
         "fuel_system": "fi",
@@ -769,7 +790,9 @@ BMW_S1000RR_2015 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 199.0,
+        # 2026-12 litre-sport 195+ audit: was 199 (BMW's 199 PS). 146 kW @ 13,500 rpm,
+        # 113 Nm @ 10,500 (MCNews ?p=45928; moto-data the same). 146 kW = 195.8 hp.
+        "peak_power_hp": 195.8,
         "peak_power_rpm": 13500,
         "peak_torque_nm": 113.0,
         "peak_torque_rpm": 10500,
@@ -810,8 +833,11 @@ BMW_S1000RR_2023 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 13.3,
         "cylinders": 4,
-        "peak_power_hp": 210.0,
-        "peak_power_rpm": 13750,
+        # 2026-12 litre-sport 195+ audit: was 210 hp @ 13,750. BMW press release
+        # T0286297EN (6 Nov 2018) '152 kW (207 hp) ... at 13 500 rpm', '113 Nm at 11 000
+        # rpm'; motorradonline '152/207 kW/PS bei 13.500/min'. 152 kW = 203.8 hp.
+        "peak_power_hp": 203.8,
+        "peak_power_rpm": 13500,
         "peak_torque_nm": 113.0,
         "peak_torque_rpm": 11000,
         "fuel_system": "fi",
@@ -895,7 +921,10 @@ DUCATI_PANIGALE_V4 = spec_from_dict(
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 214.0,
+        # 2026-12 litre-sport 195+ audit: was 214 (Ducati's 214 CV). Ducati spec sheet
+        # (J&P Cycles PDF) 'Power 157.5 kW (214 hp) @ 13,000 rpm', 'Torque 124.0 Nm @
+        # 10,000 rpm'; moto-data the same. 157.5 kW = 211.2 hp.
+        "peak_power_hp": 211.2,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 124.0,
         "peak_torque_rpm": 10000,
@@ -941,8 +970,12 @@ APRILIA_RSV4_2022 = spec_from_dict(
         "stroke_mm": 53.3,
         "compression_ratio": 13.6,
         "cylinders": 4,
-        "peak_power_hp": 217.0,
-        "peak_power_rpm": 13200,
+        # 2026-12 litre-sport 195+ audit: was 217 hp @ 13,200 (the CV figure). Motorrad
+        # & Reisen '217 PS (159,6 kW) bei 13.000 U/min', '125 Nm bei 10.500'; Aprilia
+        # via Visordown '217 HP at 13,000 rpm', '92lb-ft at 10,500 rpm'. 159.6 kW =
+        # 214.0 hp.
+        "peak_power_hp": 214.0,
+        "peak_power_rpm": 13000,
         "peak_torque_nm": 125.0,
         "peak_torque_rpm": 10500,
         "fuel_system": "fi",
@@ -1029,7 +1062,11 @@ KAWASAKI_ZX14R_2012 = spec_from_dict(
         "stroke_mm": 65.0,
         "compression_ratio": 12.0,
         "cylinders": 4,
-        "peak_power_hp": 200.0,
+        # 2026-12 litre-sport 195+ audit: was 200 (the PS figure). Kawasaki Motors
+        # Europe 147.2 kW @ 10,000 rpm (154.5 kW with ram air), 162.5 Nm @ 7,500
+        # (Asphalt & Rubber 2012 launch story; bikesales '200hp (147kW) at 10,000rpm and
+        # 162Nm'). 147.2 kW = 197.4 hp.
+        "peak_power_hp": 197.4,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 162.5,
         "peak_torque_rpm": 7500,
@@ -1113,10 +1150,14 @@ KAWASAKI_ZX10RR_2021 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 214.0,
-        "peak_power_rpm": 13000,
-        "peak_torque_nm": 115.0,
-        "peak_torque_rpm": 11500,
+        # 2026-12 litre-sport 195+ audit: was 214 hp @ 13,000 / 115 Nm @ 11,500 (the
+        # ram-air PS figure on the base ZX-10R's rpm). Static 150 kW @ 14,000 rpm, 111.8
+        # Nm @ 11,700 (moto-data RR 2021; MCNews ?p=321051 '201 hp at 14,000 rpm',
+        # '111.8 Nm at 11,700 rpm'). 150 kW = 201.2 hp.
+        "peak_power_hp": 201.2,
+        "peak_power_rpm": 14000,
+        "peak_torque_nm": 111.8,
+        "peak_torque_rpm": 11700,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -1198,9 +1239,12 @@ YAMAHA_R1M_2015 = spec_from_dict(
         "stroke_mm": 50.9,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 200.0,
+        # 2026-12 litre-sport 195+ audit: was 200 hp / 113.0 Nm. Yamaha global news 4
+        # Nov 2014 rates R1 and R1M alike: '147.1kW (200PS)/ 13,500r/min', '112.4N·m /
+        # 11,500r/min'; moto-data the same. 147.1 kW = 197.3 hp.
+        "peak_power_hp": 197.3,
         "peak_power_rpm": 13500,
-        "peak_torque_nm": 113.0,
+        "peak_torque_nm": 112.4,
         "peak_torque_rpm": 11500,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -1359,7 +1403,10 @@ HONDA_CBR1000RR_R_2020 = spec_from_dict(
         "stroke_mm": 48.5,
         "compression_ratio": 13.5,
         "cylinders": 4,
-        "peak_power_hp": 217.0,
+        # 2026-12 litre-sport 195+ audit: was 217 (Honda's 217 PS). 160 kW @ 14,500 rpm,
+        # 113 Nm @ 12,500 (Motorrad & Reisen '217 PS / 160 kW'; moto-data the same). 160
+        # kW = 214.6 hp.
+        "peak_power_hp": 214.6,
         "peak_power_rpm": 14500,
         "peak_torque_nm": 113.0,
         "peak_torque_rpm": 12500,
@@ -1488,7 +1535,11 @@ BMW_M1000RR_2021 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 13.3,
         "cylinders": 4,
-        "peak_power_hp": 212.0,
+        # 2026-12 litre-sport 195+ audit: was 212 (BMW's 212 PS). 156 kW @ 14,500 rpm,
+        # 113 Nm @ 11,000 (Cycle News 2021 first look; moto-data the same). The 2023
+        # model kept 156 kW (motorradonline 2023: 'bleibt ... bei maximal 212 PS (156
+        # kW)'). 156 kW = 209.2 hp.
+        "peak_power_hp": 209.2,
         "peak_power_rpm": 14500,
         "peak_torque_nm": 113.0,
         "peak_torque_rpm": 11000,
@@ -1612,10 +1663,13 @@ DUCATI_STREETFIGHTER_V4 = spec_from_dict(
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 208.0,
+        # 2026-12 litre-sport 195+ audit: was 208 hp, torque @ 8,750. 153 kW (208 CV) @
+        # 12,750 rpm, 123 Nm @ 11,500 (MCNews ?p=284980; moto-data the same). 153 kW =
+        # 205.2 hp.
+        "peak_power_hp": 205.2,
         "peak_power_rpm": 12750,
         "peak_torque_nm": 123.0,
-        "peak_torque_rpm": 8750,
+        "peak_torque_rpm": 11500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -1907,8 +1961,11 @@ MV_AGUSTA_BRUTALE_1000_RR = spec_from_dict(
         "stroke_mm": 50.9,
         "compression_ratio": 13.3,
         "cylinders": 4,
-        "peak_power_hp": 208.0,
-        "peak_power_rpm": 13450,
+        # 2026-12 litre-sport 195+ audit: was 208 hp @ 13,450. MV Agusta Brutale 1000 RR
+        # MY21/22 and MY24 sheets '153,0 kW (208 hp) at 13.000 r.p.m.', '116,5 Nm at
+        # 11.000'; moto-data 2020 and Cycle News 2020 the same. 153 kW = 205.2 hp.
+        "peak_power_hp": 205.2,
+        "peak_power_rpm": 13000,
         "peak_torque_nm": 116.5,
         "peak_torque_rpm": 11000,
         "fuel_system": "fi",
@@ -5206,7 +5263,11 @@ DUCATI_PANIGALE_V4R_2019 = spec_from_dict(
         "stroke_mm": 48.4,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 221.0,
+        # 2026-12 litre-sport 195+ audit: was 221 (Ducati's 221 CV). 162 kW @ 15,250
+        # rpm, 112 Nm @ 11,500 (Cycle News 4 Nov 2018 '221 hp (162 kW) at 15,250 rpm';
+        # motorcyclespecs the same). 162 kW = 217.2 hp. The Euro 5 bike (2021+) is 160.4
+        # kW @ 15,500 / 111.3 Nm @ 12,000 (Ducati scheda): this row spans both.
+        "peak_power_hp": 217.2,
         "peak_power_rpm": 15250,
         "peak_torque_nm": 112.0,
         "peak_torque_rpm": 11500,
@@ -5502,10 +5563,13 @@ BMW_M1000R_2023 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 13.3,
         "cylinders": 4,
-        "peak_power_hp": 207.0,
+        # 2026-12 litre-sport 195+ audit: was 207 hp, torque @ 11,000. BMW Motorrad UK
+        # and AU technical data '154 kW (210 hp) at 13,750 rpm', '113 Nm at 11,100 rpm';
+        # MCNews ?p=402109 154 kW @ 13,750 (torque @ 11,000). 154 kW = 206.5 hp.
+        "peak_power_hp": 206.5,
         "peak_power_rpm": 13750,
         "peak_torque_nm": 113.0,
-        "peak_torque_rpm": 11000,
+        "peak_torque_rpm": 11100,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -12227,10 +12291,14 @@ HONDA_CBR1000RR_R_FIREBLADE_SP_2024 = spec_from_dict(
         "stroke_mm": 48.4,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 215.0,
-        "peak_power_rpm": 14500,
+        # 2026-12 litre-sport 195+ audit: was 215 hp @ 14,500, torque @ 12,500 (the 2020
+        # rpm). The 2024 update moved both peaks 500 rpm down: 160 kW @ 14,000, 113 Nm @
+        # 12,000 (MCNews ?p=453506; Honda UK Fireblade SP spec '160kW/14,000rpm',
+        # '113Nm/12,000rpm'). 160 kW = 214.6 hp.
+        "peak_power_hp": 214.6,
+        "peak_power_rpm": 14000,
         "peak_torque_nm": 113.0,
-        "peak_torque_rpm": 12500,
+        "peak_torque_rpm": 12000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -12317,7 +12385,10 @@ DUCATI_STREETFIGHTER_V4S_2024 = spec_from_dict(
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 208.0,
+        # 2026-12 litre-sport 195+ audit: was 208 (Ducati's 208 CV). 153 kW @ 13,000
+        # rpm, 123 Nm @ 9,500 (MCNews ?p=403515; moto-data SF V4 S 2023 the same). 153
+        # kW = 205.2 hp.
+        "peak_power_hp": 205.2,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 123.0,
         "peak_torque_rpm": 9500,
@@ -12398,10 +12469,14 @@ BMW_M1000RR_2025 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 13.5,
         "cylinders": 4,
-        "peak_power_hp": 212.0,
+        # 2026-12 litre-sport 195+ audit: was 212 hp / torque @ 12,500 (the 2021 figure
+        # and an rpm no source prints). BMW Motorrad AU/UK technical data '160 kW (218
+        # hp) at 14,500 rpm', '113 Nm at 11,100 rpm'; motorcyclespecs and moto-data 160
+        # kW @ 14,500, 113 Nm @ 11,000. 160 kW = 214.6 hp; torque rpm per BMW.
+        "peak_power_hp": 214.6,
         "peak_power_rpm": 14500,
         "peak_torque_nm": 113.0,
-        "peak_torque_rpm": 12500,
+        "peak_torque_rpm": 11100,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",

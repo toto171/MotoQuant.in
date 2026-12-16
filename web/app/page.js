@@ -65,10 +65,10 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: -0.1125, mae: 0.228, n: 24 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: -0.1058, mae: 0.228, n: 24 },
   { name: 'Sport bikes, 600–1000 cc', bias: -0.0009, mae: 0.1752, n: 81 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0323, mae: 0.1720, n: 48 },
-  { name: 'All bikes, weighted overall', bias: -0.0399, mae: 0.2196, n: 283 },
+  { name: 'All bikes, weighted overall', bias: -0.0394, mae: 0.2196, n: 283 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
@@ -99,9 +99,9 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '89',      label: 'within 0.10 s' },
+  { num: '91',      label: 'within 0.10 s' },
   { num: '155',     label: 'within 0.20 s' },
-  { num: '±0.003 s', label: 'average error, 10 best' },
+  { num: '±0.002 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [
