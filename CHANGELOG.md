@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — five Indian small-bike exhausts no maker sells (2026-12-16)
+- Red Rooster Performance's "R15 V4" slip-on (Red Rooster lists nothing for
+  any R15) and the KustomHub Pulsar NS200, TFC Apache RR 310, "Daytona
+  Sports" Xtreme 160R and Trishul CB300R systems (two searches, the second
+  blind, found no exhaust maker of those names) fitted 11 bikes for
+  0.30-0.45 s each. They are removed. Every bike keeps FMF's universal
+  slip-on. `seed_catalogs/phantom_parts.py`, report section 50.
+
 ### Removed — Red Baron's shorty slip-on, a maker that does not exist (2026-12-16)
 - "Red Baron Shorty Slip-On Indian 150-250" fitted 61 Indian and SE Asian
   150-250 cc bikes, worth 0.29-0.43 s on each; two searches found no maker,
