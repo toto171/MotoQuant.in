@@ -11,7 +11,7 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "540 bikes" / "508 parts" / "254 tires" /
- * "20 venues" / "313 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
+ * "20 venues" / "314 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
  * TOP10.
  */
 
@@ -59,32 +59,32 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_16_duplicate_rows.json).
+// (reports/acc_final_2026_12_16_second_tests.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.1058, mae: 0.228, n: 24 },
-  { name: 'Sport bikes, 600–1000 cc', bias: -0.0009, mae: 0.1752, n: 81 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.0323, mae: 0.1720, n: 48 },
-  { name: 'All bikes, weighted overall', bias: -0.0394, mae: 0.2196, n: 283 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.003, mae: 0.1732, n: 81 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0331, mae: 0.1749, n: 48 },
+  { name: 'All bikes, weighted overall', bias: -0.0414, mae: 0.2183, n: 283 },
 ];
 
 // MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.003 s; DERIVED estimates
+// differences among non-derived benchmarks, mean ±0.002 s; DERIVED estimates
 // and unverified citations are excluded). Sync both together.
 const TOP10 = [
-  { rank: 1,  name: 'Yamaha YZF-R15 V3',         year: 2018, cc: '155 cc',  target:  17.62, sim: 17.6203, delta:  0.000, source: 'MotoStatz 2020 (instrumented)' },
-  { rank: 2,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target:  10.45, sim: 10.4506, delta:  0.001, source: 'Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)' },
-  { rank: 3,  name: 'Honda CBR250RR (Indonesia)', year: 2017, cc: '249.7 cc', target: 14.625, sim: 14.6242, delta: -0.001, source: 'Otomotifnet Racelogic test 12/2016 (instrumented, Indonesia)' },
-  { rank: 4,  name: 'Kawasaki ZX-6R',            year: 2024, cc: '636 cc',  target:  10.74, sim: 10.7388, delta: -0.001, source: 'MotoStatz (Dragy, stock 636 test with 2021 photos, not the 2024 model; platform: same engine)' },
-  { rank: 5,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target:  14.30, sim: 14.2973, delta: -0.003, source: 'Cycle World 2/73 (RD350 road test)' },
-  { rank: 6,  name: 'KTM 1190 RC8 R',            year: 2009, cc: '1195 cc', target:  10.06, sim: 10.0631, delta:  0.003, source: 'Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)' },
-  { rank: 7,  name: 'Kawasaki Ninja 650',        year: 2020, cc: '649 cc',  target:  12.30, sim: 12.3051, delta:  0.005, source: 'MotoStatz 2020' },
-  { rank: 8,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target:   9.91, sim:  9.9042, delta: -0.006, source: 'Motorcycle Consumer News 2012' },
-  { rank: 9,  name: 'Honda XL750 Transalp',      year: 2023, cc: '755 cc',  target:  11.90, sim: 11.8941, delta: -0.006, source: 'inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 model)' },
-  { rank: 10, name: 'Indian Scout',              year: 2015, cc: '1133 cc', target:  11.93, sim: 11.9229, delta: -0.007, source: 'Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)' },
+  { rank: 1,  name: 'Kawasaki Ninja ZX-10RR',    year: 2021, cc: '998 cc',  target:   9.95, sim:  9.9501, delta:  0.000, source: 'MotoStatz (Dragy, ZX-10R 9.98s @151mph; RR lighter race-spec)' },
+  { rank: 2,  name: 'Yamaha YZF-R15 V3',         year: 2018, cc: '155 cc',  target:  17.62, sim: 17.6203, delta:  0.000, source: 'MotoStatz 2020 (instrumented)' },
+  { rank: 3,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target:  10.45, sim: 10.4506, delta:  0.001, source: 'Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)' },
+  { rank: 4,  name: 'Honda CBR250RR (Indonesia)', year: 2017, cc: '249.7 cc', target: 14.625, sim: 14.6242, delta: -0.001, source: 'Otomotifnet Racelogic test 12/2016 (instrumented, Indonesia)' },
+  { rank: 5,  name: 'Kawasaki ZX-6R',            year: 2024, cc: '636 cc',  target:  10.74, sim: 10.7388, delta: -0.001, source: 'MotoStatz (Dragy, stock 636 test with 2021 photos, not the 2024 model; platform: same engine)' },
+  { rank: 6,  name: 'Aprilia RS 660',            year: 2021, cc: '659 cc',  target:  11.24, sim: 11.2381, delta: -0.002, source: 'MotoStatz 2021 (Dragy, stock instrumented)' },
+  { rank: 7,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target:  14.30, sim: 14.2973, delta: -0.003, source: 'Cycle World 2/73 (RD350 road test)' },
+  { rank: 8,  name: 'Kawasaki Ninja 650',        year: 2020, cc: '649 cc',  target:  12.30, sim: 12.3051, delta:  0.005, source: 'MotoStatz 2020' },
+  { rank: 9,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target:   9.91, sim:  9.9042, delta: -0.006, source: 'Motorcycle Consumer News 2012' },
+  { rank: 10, name: 'Honda XL750 Transalp',      year: 2023, cc: '755 cc',  target:  11.90, sim: 11.8941, delta: -0.006, source: 'inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 model)' },
 ];
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
@@ -99,8 +99,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '91',      label: 'within 0.10 s' },
-  { num: '155',     label: 'within 0.20 s' },
+  { num: '92',      label: 'within 0.10 s' },
+  { num: '157',     label: 'within 0.20 s' },
   { num: '±0.002 s', label: 'average error, 10 best' },
 ];
 
@@ -261,7 +261,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 286 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.23 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 283 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.22 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

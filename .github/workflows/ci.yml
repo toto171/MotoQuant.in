@@ -130,6 +130,14 @@ jobs:
         # No simulation (~2 s).
         run: python scripts/check_engine_ratings.py
 
+      - name: Engine layout gate (cylinder layout vs documents)
+        # Parts fitment keys on cylinder_config. A row whose inferred layout
+        # differs from its two-read documents (scripts/engine_layouts.json),
+        # whose model name says another layout, or whose same-engine sibling
+        # carries another layout fails unless baselined in
+        # tests/data/engine_layouts_baseline.json. No simulation (~2 s).
+        run: python scripts/check_engine_layouts.py
+
       - name: Seed dev database
         run: |
           python -m motoquant.run --db /tmp/ci.db db init

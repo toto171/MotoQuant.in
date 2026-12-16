@@ -21,6 +21,42 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Zeeltronic's RS 125 controller no longer reaches the RS250. No fit changes
   today. `seed_catalogs/layout_proxies.py`, report section 47.
 
+### Fixed — engine layouts from maker documents; layout gate (2026-12-16)
+- The importer stored any engine whose name it did not recognise as inline.
+  14 rows now carry the layout two documents print: the Norton V4SV and both
+  VMAXs as V4s; the TL1000R, V-Strom 650, both V-Strom 1050s, RSV Mille,
+  Tuono 1000 R, MT-01, Tesi 1D, CFMoto 1250TR-G and Benda Chinchilla 500 as
+  V-twins; the NS400R as a V3 (`scripts/engine_layouts.json`).
+- The reseed now writes the layout to `bike_models`, which parts fitment
+  reads; before, a corrected layout reached only the config blob.
+- 13 engine-part fits written for inline engines drop (Hinson's I4 clutch
+  cover on the three V4s, six litre-I4 parts on the VMAX 1200, NOS's I2/I3 kit
+  on the V-Strom 650, three Dynojet twin parts on the Chinchilla). Arrow's
+  V-Strom 650 and Akrapovic's V-Strom 1050 slip-ons now name the V-twin and
+  keep fitting.
+- `scripts/check_engine_layouts.py` (`make engine-layouts`, CI) checks each
+  layout against its documents, its model name and its same-engine rows.
+  The RC30, three 250 two-strokes, the RG500 and eight BMW boxers are held in
+  its baseline: correcting them drops chassis parts whose rules use the
+  layout as a stand-in for a kind of bike, or needs a `flat_2` / `square_4`
+  value. No simulated time moves (`reports/engine_layouts_2026_12.md`).
+
+### Data — second tests for one-test bikes; the Duke 250 on its own generation (2026-12-16)
+- Three Sport Rider passes become second tests: the 2014 Z1000 (7/14), the
+  2012 RC8 R (9/12) and the 2007 1098S (9/07, scoring the 1098), each
+  simulated at the test bike's dyno power and, where the printed weight
+  holds a full tank, its scale weight. Their dyno rows had been missed
+  under other spellings.
+- The Duke 250's only test was Otomotif's 2016 run of the first-generation
+  bike, filed as 2017. It is now filed under 2016 (unscored), and the
+  2017-2023 bike is scored on Otomotif's 2017 test of the New Duke 250
+  (16.1 s at 128.7 km/h, 25.6 hp on its Dynojet): +0.35 s to +0.06 s.
+- Headline 0.2196 to 0.2183 s over 283, bias −0.0394 to −0.0414 s;
+  entry 200-300 0.197 to 0.172 s, litre sport 600-1000 0.175 to 0.173 s,
+  sport twins 0.172 to 0.175 s. Noise-floor pairs 137 to 140. The site's
+  top-10 table now matches the sweep again (the ZX-10RR and RS 660 had
+  entered it in earlier sweeps). `reports/second_tests_2026_12_16.md`.
+
 ### Changed — Daytona's 150 cc exhaust row fits the Yamahas Daytona lists (2026-12-16)
 - The "TPS Full System SE Asia 150" row fitted every four-stroke up to 165 cc
   on a 428 chain (55 bikes, 0.40-0.57 s each). Daytona sells no "TPS"

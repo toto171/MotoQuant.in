@@ -104,6 +104,10 @@ benchmark-market: ## Market / model-year gate: each measured test against the ca
 engine-ratings: ## Catalog rating gate: power/torque/rpm consistency, maker-document band, same-engine rpm, overlapping rows, vs its baseline (~2 s)
 	$(PY) scripts/check_engine_ratings.py
 
+.PHONY: engine-layouts
+engine-layouts: ## Catalog layout gate: cylinder_config vs maker documents (scripts/engine_layouts.json), model name and same-engine rows, vs its baseline (~2 s)
+	$(PY) scripts/check_engine_layouts.py
+
 .PHONY: audit
 audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
 	$(PY) scripts/audit_headline_stats.py
@@ -152,6 +156,7 @@ RESEED_CHAIN := patch_2026_12_15_market_splits patch_2026_12_16_duplicate_rows r
   patch_2026_12_15_sc_project_fitment \
   patch_2026_12_15_small_twin_exhausts \
   patch_2026_12_16_maker_lines \
+  patch_2026_12_16_engine_layouts \
   patch_2026_12_16_layout_proxies
 
 .PHONY: reseed
