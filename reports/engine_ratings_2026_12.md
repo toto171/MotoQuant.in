@@ -121,6 +121,9 @@ Notes:
 - The Ténéré 700 factsheet is the Euro 4 version, which matches the
   2019 row. The 73 hp was within the 1 % tolerance, but the row now carries
   the kW figure.
+- At 79.1 hp the Tuareg 660 falls below the 80 hp floor of the universal
+  slip-on rows' top power band (`motoquant/parts/power_bands.py`) and takes
+  the middle band's row instead.
 
 The catalog was reseeded on main's database. Only these 15 rows' rating
 columns, configs and dyno curves change (14 dyno curves: the Apache runs on

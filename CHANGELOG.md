@@ -28,7 +28,8 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Tuareg 660, Ténéré 700, 502C, Vulcan S, Scram 411, Guerrilla 450 and
   Vitpilen 701. Most had PS or kW stored as hp, or a torque peak no
   document prints; the SR400 had 20 hp at 5,500 rpm and 33 Nm at 4,000,
-  where Yamaha prints 17.1 kW at 6,500 and 27.4 Nm at 3,000.
+  where Yamaha prints 17.1 kW at 6,500 and 27.4 Nm at 3,000. At 79.1 hp
+  the Tuareg 660 moves to the universal slip-on rows' middle power band.
 - 51 findings stay open in `tests/data/engine_ratings_baseline.json`, each
   with its reason (mostly same-engine pairs at different rpm, and the
   duplicate 390 Duke and 848 rows, resolved separately).

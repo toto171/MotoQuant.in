@@ -196,9 +196,12 @@ class TestBands:
         assert n == {
             "FMF-PC4-SM": 115,
             "FMF-PC4-SM-MID": 1,
-            "ST-SLIP-U": 278,
+            # 278 / 38 until the Tuareg 660 took Aprilia's 59 kW (79.1 hp,
+            # it had 80): it crossed into the middle band (2026-12-16,
+            # reports/engine_ratings_2026_12.md)
+            "ST-SLIP-U": 277,
             "ST-SLIP-U-S": 81,
-            "ST-SLIP-U-MID": 38,
+            "ST-SLIP-U-MID": 39,
         }
 
 
