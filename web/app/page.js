@@ -11,8 +11,8 @@
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
  * (`num: N, label: 'BIKES'`), the "540 bikes" / "508 parts" / "254 tires" /
- * "20 venues" / "314 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS,
- * TOP10.
+ * "20 venues" / "314 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS.
+ * TOP10 is computed from the sweep data (lib/topTen.js).
  */
 
 import Link from 'next/link';
@@ -25,6 +25,8 @@ import Github from '../components/GithubIcon';
 import SiteFooter from '../components/SiteFooter';
 import SimulatorWidget from '../components/SimulatorWidget';
 import StructuredData, { FAQ_ITEMS, faqSchema, SITE_URL, OG_IMAGE } from './StructuredData';
+import accuracyData from './validation/accuracy_data.json';
+import { topTen } from '../lib/topTen';
 
 const HOME_TITLE = 'Motorcycle quarter-mile and drag race simulator | MotoQuant';
 const HOME_DESCRIPTION =
@@ -71,21 +73,10 @@ const HONEST_CLUSTERS = [
   { name: 'All bikes, weighted overall', bias: -0.0414, mae: 0.2183, n: 283 },
 ];
 
-// MUST equal the docs/validation TOP10 (15 December 2026 sweep — the 10 smallest
-// differences among non-derived benchmarks, mean ±0.002 s; DERIVED estimates
-// and unverified citations are excluded). Sync both together.
-const TOP10 = [
-  { rank: 1,  name: 'Kawasaki Ninja ZX-10RR',    year: 2021, cc: '998 cc',  target:   9.95, sim:  9.9501, delta:  0.000, source: 'MotoStatz (Dragy, ZX-10R 9.98s @151mph; RR lighter race-spec)' },
-  { rank: 2,  name: 'Yamaha YZF-R15 V3',         year: 2018, cc: '155 cc',  target:  17.62, sim: 17.6203, delta:  0.000, source: 'MotoStatz 2020 (instrumented)' },
-  { rank: 3,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target:  10.45, sim: 10.4506, delta:  0.001, source: 'Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)' },
-  { rank: 4,  name: 'Honda CBR250RR (Indonesia)', year: 2017, cc: '249.7 cc', target: 14.625, sim: 14.6242, delta: -0.001, source: 'Otomotifnet Racelogic test 12/2016 (instrumented, Indonesia)' },
-  { rank: 5,  name: 'Kawasaki ZX-6R',            year: 2024, cc: '636 cc',  target:  10.74, sim: 10.7388, delta: -0.001, source: 'MotoStatz (Dragy, stock 636 test with 2021 photos, not the 2024 model; platform: same engine)' },
-  { rank: 6,  name: 'Aprilia RS 660',            year: 2021, cc: '659 cc',  target:  11.24, sim: 11.2381, delta: -0.002, source: 'MotoStatz 2021 (Dragy, stock instrumented)' },
-  { rank: 7,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target:  14.30, sim: 14.2973, delta: -0.003, source: 'Cycle World 2/73 (RD350 road test)' },
-  { rank: 8,  name: 'Kawasaki Ninja 650',        year: 2020, cc: '649 cc',  target:  12.30, sim: 12.3051, delta:  0.005, source: 'MotoStatz 2020' },
-  { rank: 9,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target:   9.91, sim:  9.9042, delta: -0.006, source: 'Motorcycle Consumer News 2012' },
-  { rank: 10, name: 'Honda XL750 Transalp',      year: 2023, cc: '755 cc',  target:  11.90, sim: 11.8941, delta: -0.006, source: 'inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 model)' },
-];
+// The ten smallest differences among benchmarks that are not derived
+// estimates or unverified citations, computed from the sweep data at build
+// time (lib/topTen.js); /docs/validation shows the same rows.
+const TOP10 = topTen(accuracyData);
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
@@ -204,7 +195,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 311 published tests.
+                Checked against 314 published tests.
               </p>
             </div>
 

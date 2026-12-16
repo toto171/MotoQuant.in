@@ -65,6 +65,7 @@ from scripts.sweep_lib import (  # noqa: E402
     source_quality,
     source_quality_legacy,
 )
+from scripts.validation_sweep import BENCHMARKS  # noqa: E402
 
 # Human labels for the cluster keys the sweep emits (cluster_for() returns
 # hyphenated keys).
@@ -271,6 +272,11 @@ def main() -> int:
         "generated": args.stamp,
         "references": refs,
         "n_matched": n,
+        # published benchmark rows the bikes are bound to (BENCHMARKS; a
+        # bike's second tests are counted with its match, not here). The
+        # site quotes it as "N published tests"; scripts/audit_headline_stats.py
+        # reads it from this file.
+        "n_benchmarks": len(BENCHMARKS),
         # tests (a bike can have several) run under their stated conditions
         "n_stated_conditions": sum(
             sum(1 for t in b["tests"] if t["conditions"])

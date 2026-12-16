@@ -132,12 +132,15 @@ def test_main_reproduces_the_sweep_score(tmp_path, monkeypatch):
     data = json.loads(out.read_text())
     want = pws.score_rows(rows, "epoch")["overall"]
     assert data["n_matched"] == want["n"]
+    # the site's "N published tests" (tests/test_site_figures.py)
+    assert data["n_benchmarks"] == len(BENCHMARKS)
     assert data["overall"]["w_mean_abs"] == pytest.approx(want["w_mean_abs"], abs=1e-4)
     assert data["overall"]["w_bias"] == pytest.approx(want["w_bias"], abs=1e-4)
     assert set(data) == {
         "generated",
         "references",
         "n_matched",
+        "n_benchmarks",
         "n_stated_conditions",
         "overall",
         "distribution",

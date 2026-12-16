@@ -8,7 +8,7 @@ import { OG_IMAGE } from '../StructuredData';
 export const metadata = {
   title: { absolute: 'Whitepaper: the physics behind MotoQuant' },
   description:
-    'How the MotoQuant quarter-mile simulator works: 15 sub-models, RK4 integration at 1 ms, and validation against 311 published tests weighted by source quality.',
+    'How the MotoQuant quarter-mile simulator works: 15 sub-models, RK4 integration at 1 ms, and validation against 314 published tests weighted by source quality.',
   alternates: { canonical: 'https://motoquant.in/whitepaper' },
   keywords: [
     'motoquant whitepaper',
@@ -322,8 +322,8 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                15 December 2026 sweep (reports/acc_final_2026_12_15_ktm_373_ratings.json): 311 benchmarks,
-                283 matches, weighted bias −0.040 s. Same corpus as /features and
+                16 December 2026 sweep (reports/acc_final_2026_12_16_second_tests.json): 314 benchmarks,
+                283 matches, weighted bias −0.041 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[

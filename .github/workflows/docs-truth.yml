@@ -3,7 +3,8 @@ name: Docs truth
 # The docs must not point at things that do not exist: relative links, `make`
 # targets, CLI subcommands, CODEOWNERS paths, packaging metadata, the licence
 # and retired product wording (tests/test_docs_truth_2026_11.py,
-# docs/KNOWN_TRAPS.md T25).
+# docs/KNOWN_TRAPS.md T25), and the accuracy figures the README and FAQ quote
+# (tests/test_site_figures.py).
 #
 # CI (ci.yml) is path-filtered to code, so a docs-only change never runs it.
 # This small job covers exactly those changes. It also installs the package
@@ -32,6 +33,7 @@ on:
       - "motoquant/run.py"
       - "web/app/contact/page.js"
       - "tests/test_docs_truth_2026_11.py"
+      - "tests/test_site_figures.py"
       - ".github/workflows/docs-truth.yml"
   pull_request:
     branches: [main]
@@ -51,6 +53,7 @@ on:
       - "motoquant/run.py"
       - "web/app/contact/page.js"
       - "tests/test_docs_truth_2026_11.py"
+      - "tests/test_site_figures.py"
       - ".github/workflows/docs-truth.yml"
 
 concurrency:
@@ -94,4 +97,4 @@ jobs:
           PY
 
       - name: Docs truth
-        run: pytest tests/test_docs_truth_2026_11.py -q
+        run: pytest tests/test_docs_truth_2026_11.py tests/test_site_figures.py -q

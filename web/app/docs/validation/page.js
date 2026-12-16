@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import { OG_IMAGE } from '../../StructuredData';
+import accuracyData from '../../validation/accuracy_data.json';
+import { topTen } from '../../../lib/topTen';
 
 export const metadata = {
   title: 'Validation data',
-  description: '311 published tests (283 matched). Weighted bias −0.041s, weighted mean absolute error 0.22s, top-10 mean error ±0.002s, and where small bikes still miss.',
+  description: '314 published tests (283 matched). Weighted bias −0.041s, weighted mean absolute error 0.22s, top-10 mean error ±0.002s, and where small bikes still miss.',
   alternates: { canonical: 'https://motoquant.in/docs/validation' },
   openGraph: {
     title: 'Validation data',
     description:
-      '311 published tests (283 matched). Weighted bias −0.041s, weighted mean absolute error 0.22s, top-10 mean error ±0.002s, and where small bikes still miss.',
+      '314 published tests (283 matched). Weighted bias −0.041s, weighted mean absolute error 0.22s, top-10 mean error ±0.002s, and where small bikes still miss.',
     url: 'https://motoquant.in/docs/validation',
     type: 'article',
     images: [OG_IMAGE],
@@ -27,22 +29,10 @@ export const metadata = {
   ],
 };
 
-// Top-10 cleanest validated runs, 15 December 2026 sweep
-// (web/app/validation/accuracy_data.json: the 10 smallest |Δ| among
-// non-derived benchmarks that are not unverified citations, mean ±0.002s;
-// the same rows as the landing page).
-const TOP10 = [
-  { rank: 1,  name: 'Kawasaki Ninja ZX-10RR',    year: 2021, cc: '998 cc',  target:   9.95, sim:  9.9501, delta:  0.000, source: 'MotoStatz (Dragy, ZX-10R 9.98s @151mph; RR lighter race-spec)' },
-  { rank: 2,  name: 'Yamaha YZF-R15 V3',         year: 2018, cc: '155 cc',  target:  17.62, sim: 17.6203, delta:  0.000, source: 'MotoStatz 2020 (instrumented)' },
-  { rank: 3,  name: 'Buell 1125R',               year: 2008, cc: '1125 cc', target:  10.45, sim: 10.4506, delta:  0.001, source: 'Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)' },
-  { rank: 4,  name: 'Honda CBR250RR (Indonesia)', year: 2017, cc: '249.7 cc', target: 14.625, sim: 14.6242, delta: -0.001, source: 'Otomotifnet Racelogic test 12/2016 (instrumented, Indonesia)' },
-  { rank: 5,  name: 'Kawasaki ZX-6R',            year: 2024, cc: '636 cc',  target:  10.74, sim: 10.7388, delta: -0.001, source: 'MotoStatz (Dragy, stock 636 test with 2021 photos, not the 2024 model; platform: same engine)' },
-  { rank: 6,  name: 'Aprilia RS 660',            year: 2021, cc: '659 cc',  target:  11.24, sim: 11.2381, delta: -0.002, source: 'MotoStatz 2021 (Dragy, stock instrumented)' },
-  { rank: 7,  name: 'Yamaha RD350',              year: 1973, cc: '347 cc',  target:  14.30, sim: 14.2973, delta: -0.003, source: 'Cycle World 2/73 (RD350 road test)' },
-  { rank: 8,  name: 'Kawasaki Ninja 650',        year: 2020, cc: '649 cc',  target:  12.30, sim: 12.3051, delta:  0.005, source: 'MotoStatz 2020' },
-  { rank: 9,  name: 'Ducati 1199 Panigale',      year: 2012, cc: '1198 cc', target:   9.91, sim:  9.9042, delta: -0.006, source: 'Motorcycle Consumer News 2012' },
-  { rank: 10, name: 'Honda XL750 Transalp',      year: 2023, cc: '755 cc',  target:  11.90, sim: 11.8941, delta: -0.006, source: 'inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 model)' },
-];
+// Top-10 cleanest validated runs, computed from the sweep data at build time
+// (lib/topTen.js: the 10 smallest |Δ| among benchmarks that are not derived
+// estimates or unverified citations; the same rows as the landing page).
+const TOP10 = topTen(accuracyData);
 
 // Per-cluster weighted bias and weighted |Δ|, 15 December 2026 sweep
 // (reports/accuracy/baseline.json, clusters; classes as split on 1 December
@@ -74,7 +64,7 @@ export default function ValidationPage() {
         <p className="eyebrow mb-2">Accuracy</p>
         <h1 className="font-display font-bold text-3xl md:text-4xl text-white mb-4 tracking-tight">Benchmark results, December 2026</h1>
         <p className="text-white/70 text-base leading-relaxed mb-5">
-          Results of the 15 December 2026 sweep against 311 published tests, weighted by source quality
+          Results of the 15 December 2026 sweep against 314 published tests, weighted by source quality
           (286 matches to catalog bikes): the headline numbers, the bias of each class of bike, and how the
           comparison is made.
         </p>

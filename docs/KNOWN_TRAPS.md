@@ -73,7 +73,9 @@ deploy.
 A change to the bike, part, tire, fitment or benchmark counts leaves old
 numbers in web pages, README, blog posts, docs and the OG image. Run
 `scripts/audit_headline_stats.py` (`make audit`) and fix every drift before
-you push. See invariant I6.
+you push. See invariant I6. A sweep that moves an accuracy figure fails
+`tests/test_site_figures.py` until the quoted copy is updated; mark a dated,
+historical figure with `[historical baselines]` on its line instead.
 
 ### T11: Dead knobs, written to the config but never read
 A parameter can be plumbed through config and look wired while nothing in

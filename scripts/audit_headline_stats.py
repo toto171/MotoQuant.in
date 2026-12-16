@@ -197,6 +197,7 @@ _ACC_FILES = (
     "web/app/**/*.js",
     "web/components/*.js",
     "README.md",
+    "docs/FAQ.md",
     "docs/ONBOARDING.md",
     "docs/MCP.md",
     "skills/**/*.md",
@@ -220,6 +221,23 @@ ACCURACY_PATTERNS = [
         "matched count (x of N)",
     ),
     (r"\b\d{2,3}/(\d{3}) within\b", "acc_matched", "matched count (x/N within)"),
+    # "N matches" and "N published tests" in prose, the FAQ answer, the
+    # README and page metadata (they drifted to 286/288 and 311 while the
+    # audited forms stayed right, 2026-12-16). "Published tests" are the
+    # BENCHMARKS rows, the same count as the /validation title.
+    (r"[Aa]cross (\d{3}) matches\b", "acc_matched", "matched count (across N matches)"),
+    (r"\bsame (\d{3}) matches\b", "acc_matched", "matched count (the same N matches)"),
+    (r"\bmatched to (\d{3}) catalog bikes", "acc_matched", "matched count (README)"),
+    (
+        r"\b(\d{3}) published (?:tests|benchmarks)\b",
+        "benchmarks",
+        "published test count (prose and metadata)",
+    ),
+    (
+        r"[Bb]enchmark table with (\d{3}) benchmarks",
+        "benchmarks",
+        "published test count (docs link card)",
+    ),
     (r">/(\d{3})</span>", "acc_matched", "matched count (/N tile suffix)"),
     # within-band counts and the top-10 mean quoted outside the tiles
     (r"\b(\d{2,3})/\d{3} within 0\.20 ?s", "acc_w020", "within 0.20 s (x/N meta)"),
@@ -312,6 +330,16 @@ ACCURACY_PATTERNS = [
         "overall weighted bias (blog)",
     ),
     (
+        r"bias of \*\*([+\u2212-]0\.\d{3,4}) s\*\*",
+        "acc_w_bias",
+        "overall weighted bias (README)",
+    ),
+    (
+        r"mean bias \*\*([+\u2212-]0\.\d{3,4}) s\*\*",
+        "acc_w_bias",
+        "overall weighted bias (FAQ)",
+    ),
+    (
         r"num: '([+\u2212-]0\.\d{3,4})s', label: 'Weighted bias",
         "acc_w_bias",
         "weighted bias tile",
@@ -358,6 +386,8 @@ ACCURACY_PATTERNS = [
         "landing within 0.20 s tile",
     ),
     (r"\((\d{2,3}) within \u00b10\.10 s", "acc_w010", "within 0.10 s (prose)"),
+    (r"\b(\d{3}) matches land within 0\.20 s", "acc_w020", "within 0.20 s (README)"),
+    (r"\band (\d{3}) land within 0\.20 s", "acc_w020", "within 0.20 s (FAQ answer)"),
     (
         r"(\d{3}) of (?:the )?\d{3}[^.]{0,30}within \u00b10\.20 s",
         "acc_w020",
@@ -416,6 +446,38 @@ def _accuracy_truth():
         )
     except Exception as exc:
         out["acc_viz_matches_report"] = f"ERROR: {exc}"
+    return out
+
+
+def viz_truth():
+    """Accuracy truth from web/app/validation/accuracy_data.json alone.
+
+    Standard library only, so the site-figure check (tests/test_site_figures.py)
+    runs in the web and docs CI jobs, which do not install the simulator. The
+    full audit takes matched count, mean and bias from the newest acc_final
+    report and checks that this file agrees with it (acc_viz_matches_report).
+    """
+    viz = json.loads(ACC_VIZ_PATH.read_text(encoding="utf-8"))
+    ov, d = viz["overall"], viz["distribution"]
+    nd = sorted(
+        b["abs_delta"]
+        for b in viz["bikes"]
+        if b.get("quality") not in ("derived", "unverified")
+    )[:10]
+    out = {
+        "acc_report": ACC_VIZ_PATH.relative_to(REPO).as_posix(),
+        "acc_matched": int(viz["n_matched"]),
+        "acc_w_mean": float(ov["w_mean_abs"]),
+        "acc_w_bias": float(ov["w_bias"]),
+        "acc_w005": int(d["within_0_05"]),
+        "acc_w010": int(d["within_0_10"]),
+        "acc_w020": int(d["within_0_20"]),
+        "acc_w050": int(d["within_0_50"]),
+        "acc_w100": int(d["within_1_00"]),
+        "acc_top10": sum(nd) / len(nd),
+    }
+    if "n_benchmarks" in viz:
+        out["benchmarks"] = int(viz["n_benchmarks"])
     return out
 
 
