@@ -122,7 +122,13 @@ def _spec(key: str):
 #: a physics code-path check, so it keeps the round-2 input.
 R2_SPEC_DATA = {
     "Yamaha|YZF-R6|2017": {"dry_mass_kg": 190.0, "wet_mass_kg": None},
-    "Kawasaki|Ninja ZX-10R|2021": {"dry_mass_kg": 201.0, "wet_mass_kg": None},
+    # 2026-12-16: its rating moved from 213 hp (the ram-air figure) to
+    # Kawasaki's static 149.3 kW = 200.2 hp (reports/litre195_audit_2026_12.md).
+    "Kawasaki|Ninja ZX-10R|2021": {
+        "dry_mass_kg": 201.0,
+        "wet_mass_kg": None,
+        "peak_power_hp": 213.0,
+    },
     "Royal Enfield|Classic 350|2021": {"dry_mass_kg": 195.0, "wet_mass_kg": None},
     # 2026-12 measured kerb weights: the 1199 Panigale took Sport Rider's
     # 191.9 kg scale figure in place of 164 kg stored as dry.

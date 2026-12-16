@@ -24,6 +24,15 @@ from dataclasses import dataclass
 
 # ---- Category tag enum (string constants — JSON-friendly) -----------------
 CATEGORY_LITRE_SPORT_195P = "litre_sport_195p"
+#: Power line of the litre-sport class (and of the litre torque-curve shape in
+#: defaults.py). The class was drawn at 195 when the catalog stored most of
+#: these bikes' metric ratings (PS/CV) as hp. The 2026-12 litre-sport audit
+#: (reports/litre195_audit_2026_12.md) converted them from the makers' kW; the
+#: lowest member is then the Hayabusa 2008 at 194.4 hp (145 kW, 197 PS) and
+#: the highest non-member sport/naked four the GSX-R1000R 2026 at 192.4 hp.
+#: 194 keeps every bike on the side it was on, as the grip gate's move from
+#: 165 to 162 did (importer.py). The tag and class names keep "195".
+LITRE_SPORT_MIN_HP = 194.0
 CATEGORY_LITRE_SPORT_600_1000 = "litre_sport_600_1000"
 # Taxonomy v2 (July 6, 2026): cylinder-aware sub-clusters. The July-4 246-row
 # weighted residual table showed engine character, not displacement, is the
@@ -316,7 +325,7 @@ _PROFILES: dict[str, CategoryProfile] = {
         parasitic_mult=1.0,
         launch_rpm_factor=None,  # 2026-10 epoch round 3: retired
         wheelie_margin=1.0,  # 2026-12 physics core (was 0.69)
-        notes="Litre superbikes ≥195hp. Best-data cluster.",
+        notes="Litre superbikes from 194 hp (195 PS-class). Best-data cluster.",
     ),
     CATEGORY_LITRE_SPORT_600_1000: CategoryProfile(
         name=CATEGORY_LITRE_SPORT_600_1000,
@@ -805,7 +814,7 @@ _PROFILES: dict[str, CategoryProfile] = {
         mu_peak_scale=1.07,
         wheelie_margin=1.0,  # 2026-12 physics core (was 0.73)
         notes=(
-            "Sport and naked bikes from 1100 cc under 195 hp, outside the "
+            "Sport and naked bikes from 1100 cc under 194 hp, outside the "
             "twin and cruiser classes (Hayabusa Gen3, B-King, ZX-12R, Bandit)."
         ),
     ),
@@ -1007,7 +1016,7 @@ def derive_category_tag(
         return CATEGORY_CRUISER_1300P
 
     # ── Taxonomy v2 (July 6, 2026): cylinder-aware branches ────────────
-    # Placed before the hp>=195 gate on purpose: a 195hp Panigale 1199 V2
+    # Placed before the litre-sport power gate on purpose: a 195hp Panigale 1199 V2
     # launches like a big twin, not like an I4 superbike — the twins-fast
     # systematic held across the hp boundary in the July-4 residuals.
     if cylinders == 2 and cc and 600 <= cc < 1300 and cat in ("sport", "naked"):
@@ -1043,7 +1052,11 @@ def derive_category_tag(
     ):
         return CATEGORY_LITRE_SPORT_600_1000
 
-    if cat in ("sport", "naked") and peak_power_hp and peak_power_hp >= 195:
+    if (
+        cat in ("sport", "naked")
+        and peak_power_hp
+        and peak_power_hp >= LITRE_SPORT_MIN_HP
+    ):
         return CATEGORY_LITRE_SPORT_195P
 
     if cc:
@@ -1082,6 +1095,7 @@ __all__ = [
     "CategoryProfile",
     "ALL_CATEGORIES",
     "CATEGORY_LITRE_SPORT_195P",
+    "LITRE_SPORT_MIN_HP",
     "CATEGORY_LITRE_SPORT_600_1000",
     "CATEGORY_SPORT_TWIN_600_1300",
     "CATEGORY_SMALL_I4_SCREAMER",

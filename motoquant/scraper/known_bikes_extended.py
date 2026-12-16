@@ -69,7 +69,10 @@ BMW_HP4_RACE_2017 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 13.7,
         "cylinders": 4,
-        "peak_power_hp": 215.0,
+        # 2026-12 litre-sport 195+ audit: was 215 (the PS figure). 158 kW (215 PS) @
+        # 13,900 rpm, 120 Nm @ 10,000 (motorradonline '158/215 kW/PS bei 13.900'; 1000PS
+        # '215 HP' @ 13,900, 120 Nm @ 10,000). 158 kW = 211.9 hp.
+        "peak_power_hp": 211.9,
         "peak_power_rpm": 13900,
         "peak_torque_nm": 120.0,
         "peak_torque_rpm": 10000,
@@ -114,10 +117,14 @@ APRILIA_RSV4_FACTORY_FW1A_2025 = spec_from_dict(
         "stroke_mm": 53.3,
         "compression_ratio": 13.6,
         "cylinders": 4,
-        "peak_power_hp": 220.0,
-        "peak_power_rpm": 13200,
+        # 2026-12 litre-sport 195+ audit: was 220 hp @ 13,200, torque @ 11,000. 2025
+        # RSV4 Factory: motofichas '220 CV (161,81 kW) a 13.100 rpm', '125 Nm a 10.800
+        # rpm'; Cycle News '220 hp at 13,100 rpm', '92 lb-ft at 10,800 rpm'. 161.8 kW =
+        # 217.0 hp. (Aprilia India's sheet prints 13,000 rpm and 127 Nm.)
+        "peak_power_hp": 217.0,
+        "peak_power_rpm": 13100,
         "peak_torque_nm": 125.0,
-        "peak_torque_rpm": 11000,
+        "peak_torque_rpm": 10800,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -154,8 +161,13 @@ MV_AGUSTA_F4_RC_2017 = spec_from_dict(
         "stroke_mm": 50.9,
         "compression_ratio": 13.4,
         "cylinders": 4,
-        "peak_power_hp": 212.0,
-        "peak_power_rpm": 13600,
+        # 2026-12 litre-sport 195+ audit: was 212 hp @ 13,600: the race-kit figure (158
+        # kW, 212 CV). The road bike: MV Agusta F4 RC brochure (moto.it asset) '151,0 kW
+        # (205 CV) a 13.450', kit '158,0 kW (212 CV) a 13.600', '115,0 Nm a 9.300';
+        # moto-data the same. 151 kW = 202.5 hp. (dry_mass 175 is the kit figure;
+        # moto-data prints 183 kg for the street version: not changed, one read.)
+        "peak_power_hp": 202.5,
+        "peak_power_rpm": 13450,
         "peak_torque_nm": 115.0,
         "peak_torque_rpm": 9300,
         "fuel_system": "fi",
@@ -6031,8 +6043,12 @@ BMW_M_1000_XR_2024 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 13.3,
         "cylinders": 4,
-        "peak_power_hp": 201.0,  # 201 hp (148 kW) @ 12,750 rpm — BMW official spec (was showing the S1000RR/M1000RR figure)
-        "peak_power_rpm": 13750,
+        # 2026-12 litre-sport 195+ audit: was 201 hp @ 13,750 (the PS figure, and the M
+        # 1000 R's rpm). BMW Motorrad UK '148 kW (201 hp) at 12,750 rpm', '113 Nm at
+        # 11,000 rpm'; Motorrad & Reisen '201 PS (147,9 kW) bei 12.750 U/min'. 148 kW =
+        # 198.5 hp.
+        "peak_power_hp": 198.5,
+        "peak_power_rpm": 12750,
         "peak_torque_nm": 113.0,  # 113 Nm @ 11,000 rpm — BMW press kit
         "peak_torque_rpm": 11000,
         "fuel_system": "fi",
@@ -9645,9 +9661,12 @@ MV_AGUSTA_BRUTALE_1000_RR_ASSEN_2024 = spec_from_dict(
         "cylinders": 4,
         # 2026-12 power-unit pass: was 208. 208 was CV: 153.0 kW (MV Agusta Brutale 1000
         # RR Assen MY24 sheet, 153.0 kW (208 hp) at 13,000 rpm) = 205.2 hp.
+        # 2026-12 litre-sport 195+ audit: power rpm was 13,250. moto-data Assen SE 2024
+        # and motorcyclespecs Assen 2023 '153 kW / 208 hp @ 13000 rpm', '116.5 Nm @
+        # 11000'; the Brutale 1000 RR MY24 sheet the same.
         "peak_power_hp": 205.2,  # 208 hp (153 kW) @ 13250 rpm
         # MV press kit EICMA 2023
-        "peak_power_rpm": 13250,
+        "peak_power_rpm": 13000,
         "peak_torque_nm": 116.5,  # 116.5 Nm @ 11000 rpm — MV spec
         "peak_torque_rpm": 11000,
         "fuel_system": "fi",  # Mikuni full ride-by-wire with

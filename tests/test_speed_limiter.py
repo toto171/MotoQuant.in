@@ -32,8 +32,8 @@ from motoquant.defaults import gsxr1000_k5
 from motoquant.models import DrivetrainParams
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import (
+    HONDA_CBR1000RR_R_2020,
     KAWASAKI_Z1000_2014,
-    KAWASAKI_ZX14R_2012,
     SUZUKI_GSXR1000_L7,
 )
 from motoquant.scraper.spec import BikeSpec
@@ -160,13 +160,15 @@ class TestPhysicsClamp(unittest.TestCase):
     """The sim must plateau at ≈ the limiter, and only above it."""
 
     def test_topspeed_caps_at_limiter(self):
-        # ZX-14R (299-limited fleet): unlimited it runs to its aero limit
-        # well past 299. (The GSX-R 1000 L7 was the July-13 subject; since
-        # the 2026-10 epoch gave faired catalog bikes their real drag area it
-        # only reaches ~304 km/h unlimited — too close to the limiter.)
+        # CBR1000RR-R SP 2020 (299-limited fleet): unlimited it runs to its
+        # aero limit well past 299 (~323 km/h). (The GSX-R 1000 L7 was the
+        # July-13 subject; since the 2026-10 epoch gave faired catalog bikes
+        # their real drag area it only reaches ~304 km/h unlimited. The
+        # ZX-14R followed it until the 2026-12 litre-sport audit put it on
+        # Kawasaki's static 147.2 kW, which leaves it under 305 km/h.)
         # Reverting the physics clamp, the importer threading, or the
         # annotation all make the limited run blow past 301 and fail here.
-        cfg = spec_to_bike_config(KAWASAKI_ZX14R_2012)
+        cfg = spec_to_bike_config(HONDA_CBR1000RR_R_2020)
         self.assertEqual(cfg.drivetrain.speed_limiter_kmh, 299.0)
         ts = MotoQuantEngine(cfg).run_top_speed()
         self.assertLessEqual(abs(ts.terminal_velocity_kmh - 299.0), 2.0)

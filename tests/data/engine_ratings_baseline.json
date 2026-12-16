@@ -12,31 +12,6 @@
    "detail": "100 hp @ 10500, 67 Nm @ 8500: 67.8 Nm at the power peak, 1.012 x peak torque"
   },
   {
-   "key": "BMW|M 1000 RR|2025|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "212 hp @ 14500, 113 Nm @ 12500 vs BMW S 1000 RR (2019-2024) 210 hp @ 13750, 113 Nm @ 11000: same engine and figures, different rpm"
-  },
-  {
-   "key": "BMW|M 1000 XR|2024|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "201 hp @ 13750, 113 Nm @ 11000 vs BMW S 1000 RR (2015-2018) 199 hp @ 13500, 113 Nm @ 10500: same engine and figures, different rpm"
-  },
-  {
-   "key": "BMW|M1000RR|2021|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "212 hp @ 14500, 113 Nm @ 11000 vs BMW S 1000 RR (2019-2024) 210 hp @ 13750, 113 Nm @ 11000: same engine and figures, different rpm"
-  },
-  {
-   "key": "BMW|S 1000 RR|2015|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "199 hp @ 13500, 113 Nm @ 10500 vs BMW M 1000 XR (2024-2026) 201 hp @ 13750, 113 Nm @ 11000: same engine and figures, different rpm"
-  },
-  {
-   "key": "BMW|S 1000 RR|2019|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "210 hp @ 13750, 113 Nm @ 11000 vs BMW M1000RR (2021-2024) 212 hp @ 14500, 113 Nm @ 11000: same engine and figures, different rpm"
-  },
-  {
    "key": "Bajaj|Dominar 250|2020|torque-at-power-peak-above-peak-torque",
    "why": "Not settled by a maker document yet.",
    "detail": "27 hp @ 8000, 23.5 Nm @ 6500: 24.0 Nm at the power peak, 1.023 x peak torque"
@@ -67,14 +42,19 @@
    "detail": "113 hp @ 9000, 96 Nm @ 7750 vs Ducati Hypermotard 950 (2019-2026) 114 hp @ 9000, 96 Nm @ 7250: same engine and figures, different rpm"
   },
   {
+   "key": "Ducati|Streetfighter V4 SP|2022|engine-family-rpm",
+   "why": "Real: Ducati rates the 2020 Euro 4 Streetfighter V4 at 153 kW @ 12,750 / 123 Nm @ 11,500 (MCNews ?p=284980) and the Euro 5 bikes from 2023 at 153 kW @ 13,000 / 123 Nm @ 9,500 (MCNews ?p=403515). The 2020-2024 Streetfighter V4 row spans that update (litre-sport audit lead).",
+   "detail": "205.2 hp @ 13000, 123 Nm @ 9500 vs Ducati Streetfighter V4 (2020-2024) 205.2 hp @ 12750, 123 Nm @ 11500: same engine and figures, different rpm"
+  },
+  {
    "key": "Ducati|Streetfighter V4S|2024|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "208 hp @ 13000, 123 Nm @ 9500 vs Ducati Streetfighter V4 (2020-2024) 208 hp @ 12750, 123 Nm @ 8750: same engine and figures, different rpm"
+   "detail": "205.2 hp @ 13000, 123 Nm @ 9500 vs Ducati Streetfighter V4 (2020-2024) 205.2 hp @ 12750, 123 Nm @ 11500: same engine and figures, different rpm"
   },
   {
    "key": "Ducati|Streetfighter V4|2020|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "208 hp @ 12750, 123 Nm @ 8750 vs Ducati Streetfighter V4S (2024-2025) 208 hp @ 13000, 123 Nm @ 9500: same engine and figures, different rpm"
+   "detail": "205.2 hp @ 12750, 123 Nm @ 11500 vs Ducati Streetfighter V4S (2024-2025) 205.2 hp @ 13000, 123 Nm @ 9500: same engine and figures, different rpm"
   },
   {
    "key": "Harley-Davidson|Fat Bob 114 (2018-2026)|2018|engine-family-rpm",
@@ -92,9 +72,24 @@
    "detail": "16 hp @ 9000, 13.8 Nm @ 7000 vs Honda RS150R (Malaysia) (2017-2026) 16.1 hp @ 9000, 13.8 Nm @ 7500: same engine and figures, different rpm"
   },
   {
+   "key": "Honda|CBR1000RR-R Fireblade SP|2020|engine-family-rpm",
+   "why": "Real: the 2024 update moved both peaks 500 rpm down (160 kW @ 14,500 / 113 Nm @ 12,500 in 2020-2023, 160 kW @ 14,000 / 113 Nm @ 12,000 from 2024; MCNews ?p=453506, Honda UK).",
+   "detail": "214.6 hp @ 14500, 113 Nm @ 12500 vs Honda CBR1000RR-R Fireblade SP (2024-2025) 214.6 hp @ 14000, 113 Nm @ 12000: same engine and figures, different rpm"
+  },
+  {
+   "key": "Honda|CBR1000RR-R Fireblade SP|2024|engine-family-rpm",
+   "why": "Real: the 2024 update moved both peaks 500 rpm down (160 kW @ 14,500 / 113 Nm @ 12,500 in 2020-2023, 160 kW @ 14,000 / 113 Nm @ 12,000 from 2024; MCNews ?p=453506, Honda UK).",
+   "detail": "214.6 hp @ 14000, 113 Nm @ 12000 vs Honda CBR1000RR-R Fireblade SP (2020-2023) 214.6 hp @ 14500, 113 Nm @ 12500: same engine and figures, different rpm"
+  },
+  {
    "key": "Honda|CBR900RR|1998|power-at-torque-peak-above-peak-power",
    "why": "Not settled by a maker document yet.",
    "detail": "130 hp @ 11500, 99 Nm @ 9500: 132.1 hp at the torque peak, 1.016 x peak power"
+  },
+  {
+   "key": "Honda|CBR900RR|1998|torque-fraction-below-verified",
+   "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
+   "detail": "130 hp @ 11500, 99 Nm @ 9500: torque at the power peak 0.813 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
   },
   {
    "key": "Honda|RS150R (Malaysia)|2017|engine-family-rpm",
@@ -137,11 +132,6 @@
    "detail": "197.3 hp @ 11000, 137 Nm @ 9500 vs Kawasaki Z H2 (2020-2025) 197.3 hp @ 11000, 137.3 Nm @ 8500: same engine and figures, different rpm"
   },
   {
-   "key": "Kawasaki|Ninja ZX-10RR|2021|torque-at-power-peak-above-peak-torque",
-   "why": "Not settled by a maker document yet.",
-   "detail": "214 hp @ 13000, 115 Nm @ 11500: 117.2 Nm at the power peak, 1.019 x peak torque"
-  },
-  {
    "key": "Kawasaki|Z H2|2020|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "197.3 hp @ 11000, 137.3 Nm @ 8500 vs Kawasaki Ninja H2 SX (2018-2023) (2018-2023) 197.3 hp @ 11000, 137 Nm @ 9500: same engine and figures, different rpm"
@@ -157,6 +147,11 @@
    "detail": "27 hp @ 8000, 30 Nm @ 5500: torque at the power peak 0.801 x peak torque, below 0.821, the lowest of 14 documented 4T-1cyl ratings"
   },
   {
+   "key": "Norton|V4SV|2022|torque-fraction-below-verified",
+   "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet. A V4 (stored as I4: a separate lead) may sit below a band drawn mostly from inline fours.",
+   "detail": "185 hp @ 12500, 125 Nm @ 9500: torque at the power peak 0.843 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
+  },
+  {
    "key": "Royal Enfield|Classic 650|2025|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "47 hp @ 7250, 52.3 Nm @ 5650 vs Royal Enfield Continental GT 650 (2018-2024) 47.2 hp @ 7250, 52 Nm @ 5250: same engine and figures, different rpm"
@@ -170,6 +165,11 @@
    "key": "Royal Enfield|Interceptor 650|2018|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "47.2 hp @ 7250, 52 Nm @ 5250 vs Royal Enfield Classic 650 (2025-2026) 47 hp @ 7250, 52.3 Nm @ 5650: same engine and figures, different rpm"
+  },
+  {
+   "key": "Suzuki|GSF1250 Bandit|2007|torque-fraction-below-verified",
+   "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
+   "detail": "98 hp @ 7500, 108 Nm @ 3750: torque at the power peak 0.862 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
   },
   {
    "key": "Suzuki|GSX-R 1000|2007|engine-family-rpm",
@@ -195,6 +195,11 @@
    "key": "Suzuki|GSX-R750 K5|2005|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "148 hp @ 13200, 86 Nm @ 11200 vs Suzuki GSX-R 750 (2011-2024) (2011-2024) 148 hp @ 12800, 86 Nm @ 11200: same engine and figures, different rpm"
+  },
+  {
+   "key": "Suzuki|GSX-S950 (2022-2026)|2022|torque-fraction-below-verified",
+   "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
+   "detail": "95 hp @ 9250, 92 Nm @ 7250: torque at the power peak 0.795 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
   },
   {
    "key": "Suzuki|SV650X|2018|engine-family-rpm",
