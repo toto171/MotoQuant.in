@@ -388,7 +388,10 @@ APRILIA_TUAREG_660_2022 = spec_from_dict(
         "stroke_mm": 63.93,
         "compression_ratio": 13.5,
         "cylinders": 2,
-        "peak_power_hp": 80.0,
+        # Rating: Aprilia spec sheet "80 HP (59 kW) at 9,250 rpm", "70.0 Nm
+        # (7.13 kgm) at 6,500 rpm". 59 kW = 79.1 hp; 80 is the CV figure
+        # (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 79.1,
         "peak_power_rpm": 9250,
         "peak_torque_nm": 70.0,
         "peak_torque_rpm": 6500,
@@ -589,7 +592,9 @@ YAMAHA_TENERE_700_2019 = spec_from_dict(
         "stroke_mm": 68.6,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 73.0,
+        # Rating: Yamaha Europe 2019 factsheet "54,0 kW à 9 000 tr/min", "68,0
+        # Nm à 6 500 tr/min". 54.0 kW = 72.4 hp; the entry carried 73 (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 72.4,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 68.0,
         "peak_torque_rpm": 6500,
@@ -4621,10 +4626,14 @@ KAWASAKI_ZX4R_2024 = spec_from_dict(
         "stroke_mm": 39.1,
         "compression_ratio": 12.3,
         "cylinders": 4,
-        "peak_power_hp": 77.0,
+        # Rating: Kawasaki ZX-4R spec sheet (kawasaki.com.au) "55.0 kW {75 PS} /
+        # 14,500 rpm" (56.7 kW with ram air; the simulator adds ram air itself),
+        # "37.6 Nm / 12,500 rpm". The entry carried 77 hp (the ram-air PS
+        # figure) and 37.2 Nm @ 11,000 (reports/engine_ratings_2026_12.md).
+        "peak_power_hp": 73.8,
         "peak_power_rpm": 14500,
-        "peak_torque_nm": 37.2,
-        "peak_torque_rpm": 11000,
+        "peak_torque_nm": 37.6,
+        "peak_torque_rpm": 12500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",

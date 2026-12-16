@@ -118,6 +118,18 @@ jobs:
         # No simulation (~1 s).
         run: python scripts/check_benchmark_market.py
 
+      - name: Engine rating gate (power, torque and rpm agree)
+        # A catalog rating whose torque at the power peak exceeds its peak
+        # torque (or power at the torque peak its peak power), whose power
+        # peak is not above its torque peak, whose torque at the power peak
+        # is below every maker-documented rating of its engine type, whose
+        # same-engine sibling has the same figures at other rpm, which
+        # overlaps a row of the same model with another rating, or which
+        # drifted from its maker document (scripts/maker_ratings.json)
+        # fails unless baselined in tests/data/engine_ratings_baseline.json.
+        # No simulation (~2 s).
+        run: python scripts/check_engine_ratings.py
+
       - name: Seed dev database
         run: |
           python -m motoquant.run --db /tmp/ci.db db init

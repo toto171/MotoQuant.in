@@ -1,0 +1,260 @@
+{
+ "about": "Findings of scripts/check_engine_ratings.py still open, each with why. tests/test_engine_ratings.py fails on a finding not listed here and on an entry that no longer fires. Fix a row from a maker document, then remove its entry (reports/engine_ratings_2026_12.md).",
+ "findings": [
+  {
+   "key": "Aprilia|RS 660 Factory|2025|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "105 hp @ 10500, 70 Nm @ 8000: 71.2 Nm at the power peak, 1.017 x peak torque"
+  },
+  {
+   "key": "Aprilia|Tuono 660 Factory|2022|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "100 hp @ 10500, 67 Nm @ 8500: 67.8 Nm at the power peak, 1.012 x peak torque"
+  },
+  {
+   "key": "BMW|M 1000 RR|2025|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "212 hp @ 14500, 113 Nm @ 12500 vs BMW S 1000 RR (2019-2024) 210 hp @ 13750, 113 Nm @ 11000: same engine and figures, different rpm"
+  },
+  {
+   "key": "BMW|M 1000 XR|2024|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "201 hp @ 13750, 113 Nm @ 11000 vs BMW S 1000 RR (2015-2018) 199 hp @ 13500, 113 Nm @ 10500: same engine and figures, different rpm"
+  },
+  {
+   "key": "BMW|M1000RR|2021|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "212 hp @ 14500, 113 Nm @ 11000 vs BMW S 1000 RR (2019-2024) 210 hp @ 13750, 113 Nm @ 11000: same engine and figures, different rpm"
+  },
+  {
+   "key": "BMW|S 1000 RR|2015|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "199 hp @ 13500, 113 Nm @ 10500 vs BMW M 1000 XR (2024-2026) 201 hp @ 13750, 113 Nm @ 11000: same engine and figures, different rpm"
+  },
+  {
+   "key": "BMW|S 1000 RR|2019|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "210 hp @ 13750, 113 Nm @ 11000 vs BMW M1000RR (2021-2024) 212 hp @ 14500, 113 Nm @ 11000: same engine and figures, different rpm"
+  },
+  {
+   "key": "Bajaj|Dominar 250|2020|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "27 hp @ 8000, 23.5 Nm @ 6500: 24.0 Nm at the power peak, 1.023 x peak torque"
+  },
+  {
+   "key": "Bajaj|Dominar 400|2019|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "40 hp @ 8000, 35 Nm @ 6250: 35.6 Nm at the power peak, 1.017 x peak torque"
+  },
+  {
+   "key": "Bajaj|Pulsar NS 200|2017|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "24.2 hp @ 9000, 18.3 Nm @ 6500: 19.1 Nm at the power peak, 1.046 x peak torque"
+  },
+  {
+   "key": "Bajaj|Pulsar RS 200|2015|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "24.2 hp @ 9000, 18.3 Nm @ 6500: 19.1 Nm at the power peak, 1.046 x peak torque"
+  },
+  {
+   "key": "Ducati|848 EVO|2008|overlapping-rows-conflict",
+   "why": "The 2008-2013 \"848 EVO\" row is the pre-EVO 848 under the EVO name (its own comment says so); splitting it needs a catalog rename; resolved separately.",
+   "detail": "140 hp @ 10500, 98 Nm @ 9750 vs Ducati 848 EVO (2011-2013) 140 hp @ 10500, 97 Nm @ 9500: same model, overlapping years, different rating"
+  },
+  {
+   "key": "Ducati|848 EVO|2011|overlapping-rows-conflict",
+   "why": "The 2008-2013 \"848 EVO\" row is the pre-EVO 848 under the EVO name (its own comment says so); splitting it needs a catalog rename; resolved separately.",
+   "detail": "140 hp @ 10500, 97 Nm @ 9500 vs Ducati 848 EVO (2008-2013) 140 hp @ 10500, 98 Nm @ 9750: same model, overlapping years, different rating"
+  },
+  {
+   "key": "Ducati|Hypermotard 950|2019|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "114 hp @ 9000, 96 Nm @ 7250 vs Ducati Multistrada V2 S (2022-2026) 113 hp @ 9000, 96 Nm @ 7750: same engine and figures, different rpm"
+  },
+  {
+   "key": "Ducati|Multistrada V2 S|2022|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "113 hp @ 9000, 96 Nm @ 7750 vs Ducati Hypermotard 950 (2019-2026) 114 hp @ 9000, 96 Nm @ 7250: same engine and figures, different rpm"
+  },
+  {
+   "key": "Ducati|Streetfighter V4S|2024|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "208 hp @ 13000, 123 Nm @ 9500 vs Ducati Streetfighter V4 (2020-2024) 208 hp @ 12750, 123 Nm @ 8750: same engine and figures, different rpm"
+  },
+  {
+   "key": "Ducati|Streetfighter V4|2020|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "208 hp @ 12750, 123 Nm @ 8750 vs Ducati Streetfighter V4S (2024-2025) 208 hp @ 13000, 123 Nm @ 9500: same engine and figures, different rpm"
+  },
+  {
+   "key": "Harley-Davidson|Fat Bob 114 (2018-2026)|2018|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "94 hp @ 5020, 160 Nm @ 3500 vs Harley-Davidson Street Bob 114 (2021-2026) (2021-2026) 94 hp @ 5020, 161 Nm @ 3000: same engine and figures, different rpm"
+  },
+  {
+   "key": "Harley-Davidson|Street Bob 114 (2021-2026)|2021|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "94 hp @ 5020, 161 Nm @ 3000 vs Harley-Davidson Fat Bob 114 (2018-2026) (2018-2026) 94 hp @ 5020, 160 Nm @ 3500: same engine and figures, different rpm"
+  },
+  {
+   "key": "Honda|CB150R StreetFire (Indonesia)|2017|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "16 hp @ 9000, 13.8 Nm @ 7000 vs Honda RS150R (Malaysia) (2017-2026) 16.1 hp @ 9000, 13.8 Nm @ 7500: same engine and figures, different rpm"
+  },
+  {
+   "key": "Honda|CBR900RR|1998|power-at-torque-peak-above-peak-power",
+   "why": "Not settled by a maker document yet.",
+   "detail": "130 hp @ 11500, 99 Nm @ 9500: 132.1 hp at the torque peak, 1.016 x peak power"
+  },
+  {
+   "key": "Honda|RS150R (Malaysia)|2017|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "16.1 hp @ 9000, 13.8 Nm @ 7500 vs Honda CB150R StreetFire (Indonesia) (2017-2024) 16 hp @ 9000, 13.8 Nm @ 7000: same engine and figures, different rpm"
+  },
+  {
+   "key": "Honda|SP160|2023|torque-fraction-below-verified",
+   "why": "Not settled by a maker document yet.",
+   "detail": "13.48 hp @ 8500, 14.1 Nm @ 6000: torque at the power peak 0.801 x peak torque, below 0.821, the lowest of 14 documented 4T-1cyl ratings"
+  },
+  {
+   "key": "Honda|X-Blade 160|2018|torque-fraction-below-verified",
+   "why": "Not settled by a maker document yet.",
+   "detail": "13.8 hp @ 8750, 14.48 Nm @ 6500: torque at the power peak 0.776 x peak torque, below 0.821, the lowest of 14 documented 4T-1cyl ratings"
+  },
+  {
+   "key": "Husqvarna|Norden 901 Expedition|2025|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "105 hp @ 8000, 92 Nm @ 6800: 93.5 Nm at the power peak, 1.016 x peak torque"
+  },
+  {
+   "key": "Indian|Chief Bobber Dark Horse (2022-2026)|2022|torque-fraction-below-verified",
+   "why": "Not settled by a maker document yet.",
+   "detail": "79 hp @ 4500, 162.7 Nm @ 2900: torque at the power peak 0.768 x peak torque, below 0.771, the lowest of 11 documented 4T-2cyl ratings"
+  },
+  {
+   "key": "Jawa|Jawa 42|2018|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "26.96 hp @ 6800, 27.02 Nm @ 5000: 28.2 Nm at the power peak, 1.045 x peak torque"
+  },
+  {
+   "key": "KTM|390 Duke|2023|overlapping-rows-conflict",
+   "why": "The 390 Duke (2023-2024) row duplicates the Duke 390 (2017-2023) and Gen 3 rows with a 46 hp figure no KTM document prints; resolved separately.",
+   "detail": "46 hp @ 9000, 37 Nm @ 7000 vs KTM Duke 390 (2017-2023) 42.9 hp @ 9000, 37 Nm @ 7000: same model, overlapping years, different rating"
+  },
+  {
+   "key": "KTM|Duke 390|2017|overlapping-rows-conflict",
+   "why": "The 390 Duke (2023-2024) row duplicates the Duke 390 (2017-2023) and Gen 3 rows with a 46 hp figure no KTM document prints; resolved separately.",
+   "detail": "42.9 hp @ 9000, 37 Nm @ 7000 vs KTM 390 Duke (2023-2024) 46 hp @ 9000, 37 Nm @ 7000: same model, overlapping years, different rating"
+  },
+  {
+   "key": "Kawasaki|KLR 650 (2022-2024)|2022|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "40 hp @ 6500, 42 Nm @ 4500: 43.8 Nm at the power peak, 1.043 x peak torque"
+  },
+  {
+   "key": "Kawasaki|Ninja H2 SX (2018-2023)|2018|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "197.3 hp @ 11000, 137 Nm @ 9500 vs Kawasaki Z H2 (2020-2025) 197.3 hp @ 11000, 137.3 Nm @ 8500: same engine and figures, different rpm"
+  },
+  {
+   "key": "Kawasaki|Ninja ZX-10RR|2021|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "214 hp @ 13000, 115 Nm @ 11500: 117.2 Nm at the power peak, 1.019 x peak torque"
+  },
+  {
+   "key": "Kawasaki|Z H2|2020|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "197.3 hp @ 11000, 137.3 Nm @ 8500 vs Kawasaki Ninja H2 SX (2018-2023) (2018-2023) 197.3 hp @ 11000, 137 Nm @ 9500: same engine and figures, different rpm"
+  },
+  {
+   "key": "Kove|450 Rally (2023-2026)|2023|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "51 hp @ 9000, 39 Nm @ 7000: 40.4 Nm at the power peak, 1.035 x peak torque"
+  },
+  {
+   "key": "Mahindra|Mojo XT300|2015|torque-fraction-below-verified",
+   "why": "Not settled by a maker document yet.",
+   "detail": "27 hp @ 8000, 30 Nm @ 5500: torque at the power peak 0.801 x peak torque, below 0.821, the lowest of 14 documented 4T-1cyl ratings"
+  },
+  {
+   "key": "Royal Enfield|Classic 650|2025|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "47 hp @ 7250, 52.3 Nm @ 5650 vs Royal Enfield Continental GT 650 (2018-2024) 47.2 hp @ 7250, 52 Nm @ 5250: same engine and figures, different rpm"
+  },
+  {
+   "key": "Royal Enfield|Continental GT 650|2018|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "47.2 hp @ 7250, 52 Nm @ 5250 vs Royal Enfield Classic 650 (2025-2026) 47 hp @ 7250, 52.3 Nm @ 5650: same engine and figures, different rpm"
+  },
+  {
+   "key": "Royal Enfield|Interceptor 650|2018|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "47.2 hp @ 7250, 52 Nm @ 5250 vs Royal Enfield Classic 650 (2025-2026) 47 hp @ 7250, 52.3 Nm @ 5650: same engine and figures, different rpm"
+  },
+  {
+   "key": "Suzuki|GSX-R 1000|2007|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "183 hp @ 11250, 115 Nm @ 9500 vs Suzuki GSX-R 1000 (2009-2011) 183 hp @ 12000, 115.5 Nm @ 9500: same engine and figures, different rpm"
+  },
+  {
+   "key": "Suzuki|GSX-R 1000|2009|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "183 hp @ 12000, 115.5 Nm @ 9500 vs Suzuki GSX-R 1000 (2007-2008) 183 hp @ 11250, 115 Nm @ 9500: same engine and figures, different rpm"
+  },
+  {
+   "key": "Suzuki|GSX-R 750 (2011-2024)|2011|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "148 hp @ 12800, 86 Nm @ 11200 vs Suzuki GSX-R750 K5 (2005-2006) 148 hp @ 13200, 86 Nm @ 11200: same engine and figures, different rpm"
+  },
+  {
+   "key": "Suzuki|GSX-R 750|1985|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "108 hp @ 10500, 71 Nm @ 8500: 73.2 Nm at the power peak, 1.032 x peak torque"
+  },
+  {
+   "key": "Suzuki|GSX-R750 K5|2005|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "148 hp @ 13200, 86 Nm @ 11200 vs Suzuki GSX-R 750 (2011-2024) (2011-2024) 148 hp @ 12800, 86 Nm @ 11200: same engine and figures, different rpm"
+  },
+  {
+   "key": "Suzuki|SV650X|2018|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "75 hp @ 8500, 64 Nm @ 6800 vs Suzuki SV650 (2016-2026) 75.4 hp @ 8500, 64 Nm @ 8100: same engine and figures, different rpm"
+  },
+  {
+   "key": "Suzuki|SV650|2016|engine-family-rpm",
+   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
+   "detail": "75.4 hp @ 8500, 64 Nm @ 8100 vs Suzuki SV650X (2018-2024) 75 hp @ 8500, 64 Nm @ 6800: same engine and figures, different rpm"
+  },
+  {
+   "key": "Triumph|Speed Twin 900|2019|power-at-torque-peak-above-peak-power",
+   "why": "Not settled by a maker document yet.",
+   "detail": "64.8 hp @ 7700, 80 Nm @ 5900: 66.3 hp at the torque peak, 1.023 x peak power"
+  },
+  {
+   "key": "Triumph|Speed Twin 900|2019|torque-fraction-below-verified",
+   "why": "Not settled by a maker document yet.",
+   "detail": "64.8 hp @ 7700, 80 Nm @ 5900: torque at the power peak 0.749 x peak torque, below 0.771, the lowest of 11 documented 4T-2cyl ratings"
+  },
+  {
+   "key": "Yamaha|RD350|1973|torque-at-power-peak-above-peak-torque",
+   "why": "Period two-stroke claim; no readable maker document found (reports/platform_rows_2026_12.md, two-stroke section).",
+   "detail": "39 hp @ 7500, 36 Nm @ 6500: 37.0 Nm at the power peak, 1.029 x peak torque"
+  },
+  {
+   "key": "Yamaha|RD400 Daytona|1976|torque-at-power-peak-above-peak-torque",
+   "why": "Period two-stroke claim; no readable maker document found (reports/platform_rows_2026_12.md, two-stroke section).",
+   "detail": "44 hp @ 7000, 41 Nm @ 6500: 44.8 Nm at the power peak, 1.092 x peak torque"
+  },
+  {
+   "key": "Yamaha|YZF-R6 (5SL)|2003|torque-at-power-peak-above-peak-torque",
+   "why": "Not settled by a maker document yet.",
+   "detail": "123 hp @ 13000, 66 Nm @ 12000: 67.4 Nm at the power peak, 1.021 x peak torque"
+  },
+  {
+   "key": "Yezdi|250 Classic|1978|power-at-torque-peak-above-peak-power",
+   "why": "Period two-stroke claim; no readable maker document found (reports/platform_rows_2026_12.md, two-stroke section).",
+   "detail": "13 hp @ 5500, 20 Nm @ 4750: 13.3 hp at the torque peak, 1.026 x peak power"
+  }
+ ]
+}
