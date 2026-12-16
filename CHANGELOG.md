@@ -22,6 +22,30 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Zeeltronic's as its NSR250 unit (PDCI-NS1V, price estimated from the
   PDCI-20V), marked "listed". Fits 37,765 → 37,776, parts 515 → 521
   (report section 52).
+### Added — rated power as a sourced field, held by CI (2026-12-16)
+- A catalog row records its maker's kW as its own field (`rated_power`: the
+  figure and two reads), `spec_from_dict` derives `peak_power_hp` from it
+  (kW × 1.341, 0.1 hp), and `scripts/check_rated_power.py` (`make
+  rated-power`, CI) fails a row whose hp is not that conversion, a field
+  with fewer than two reads, or a row with no field that is not listed in
+  `tests/data/rated_power_unsourced.json`. It prints the unsourced rows per
+  class: 13 of 537 rows are sourced to start, the rest follow class by
+  class. No simulated time moves. `reports/rated_power_2026_12.md`.
+
+### Added — a second CB150R test; the Satria F150 FI test's speed and tester (2026-12-16)
+- GridOto's 12 January 2018 Racelogic test of the Honda All New CB150R
+  (402 m in 18.6 s at 111.2 km/h) is a second test of the CB150R StreetFire
+  (Indonesia). The sim is +0.20 s on it and +0.01 s on Otomotif's 2021 test.
+- The Satria F150 FI row (the catalog's Raider R150 Fi) cites Otomotif's own
+  11 March 2016 test, whose figures the 2016 quickest-bike list repeats. It
+  now carries that test's 115.5 km/h, and its 64 kg tester is a row
+  condition. The sim goes from 0.35 s quick to 0.50 s quick.
+- Autofun Indonesia's Racebox tests of the R15M, CBR150R, Supra GTR 150 and
+  MX King 150 state no rollout. They are recorded unscored in
+  `scripts/racebox_tests.json`.
+- Every page was read twice, the second read blind. Headline 0.2193 to
+  0.2204 over 283 runs; commuter class 0.262 to 0.296 s
+  (reports/commuter_second_tests_2026_12_16.md).
 
 ### Changed — five removed exhausts restored, marked unverified (2026-12-16)
 - A row is now removed only where a source that would show the product

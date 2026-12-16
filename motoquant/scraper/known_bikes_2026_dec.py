@@ -306,6 +306,13 @@ BMW_R1300R_2025 = spec_from_dict(
         "stroke_mm": 73.0,
         "compression_ratio": 13.3,
         "cylinders": 2,
+        "rated_power": {
+            "kw": 107.0,
+            "reads": [
+                "BMW Motorrad UK R 1300 R technical data: '107 kW at 7,750 rpm'",
+                "motorcyclespecs R 1300 R press text: '107 kW (145 hp)' at 7 750 rpm",
+            ],
+        },
         # Rating: BMW Motorrad UK technical data "107 kW at 7,750 rpm", "149 Nm at
         # 6,500 rpm"; motorcyclespecs press text "107 kW (145 hp)" at 7 750 rpm
         # (its table prints 108 kW). 107 kW x 1.341 = 143.5 hp.

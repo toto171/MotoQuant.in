@@ -255,6 +255,13 @@ KAWASAKI_Z_H2_SX_SE_PLUS_2024 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 11.2,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 147.1,
+            "reads": [
+                "Kawasaki Motors Australia 2024 Ninja H2 SX spec sheet: '147.1 kW {200 PS} / 11,000 rpm' (ram air '154.1 kW {210 PS}')",
+                "Motorrad & Reisen Ninja H2 SX SE 2024: '200 PS (147 kW) bei 11.000'",
+            ],
+        },
         # Rating: Kawasaki Australia 2024 Ninja H2 SX spec sheet "147.1 kW {200
         # PS} / 11,000 rpm" (ram air "154.1 kW {210 PS}"), "137.3 Nm / 8,500 rpm";
         # Motorrad & Reisen H2 SX SE 2024 "200 PS (147 kW) bei 11.000". Static
@@ -313,6 +320,13 @@ KTM_1390_SUPERDUKE_R_EVO_2024 = spec_from_dict(
         "stroke_mm": 71.0,
         "compression_ratio": 13.5,
         "cylinders": 2,
+        "rated_power": {
+            "kw": 139.8,
+            "reads": [
+                "Motorrad & Reisen 1390 Super Duke R EVO 2024-2027: '190 PS (139,8 kW) bei 10.000'",
+                "KTM technical specifications: '190 PS' (no kW printed; 190 PS = 139.7 kW)",
+            ],
+        },
         # Rating: KTM technical specifications "190 PS", "145 Nm"; Motorrad &
         # Reisen 2024-2027 "190 PS (139,8 kW) bei 10.000", "145 Nm bei 8.000".
         # 139.8 kW x 1.341 = 187.5 hp (190 is PS).
@@ -1325,6 +1339,13 @@ SUZUKI_GSX_S1000GX_2024 = spec_from_dict(
         "stroke_mm": 59.0,
         "compression_ratio": 12.2,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 112.0,
+            "reads": [
+                "suzukicycles.org GSX-S1000GX: '152 hp (112 kW) @ 11 000 rpm'",
+                "motorcyclespecs GSX-S1000GX: '112 kW @ 11000 rpm'",
+            ],
+        },
         # Rating: suzukicycles.org GSX-S1000GX "152 hp (112 kW) @ 11 000 rpm",
         # "106 Nm (10.8 kg-m) @ 9 250 rpm"; motorcyclespecs "112 kW @ 11000 rpm".
         # 112 kW x 1.341 = 150.2 hp (152 is PS).
@@ -2889,6 +2910,13 @@ BMW_R_18_2020 = spec_from_dict(
         "stroke_mm": 100.0,
         "compression_ratio": 9.6,
         "cylinders": 2,
+        "rated_power": {
+            "kw": 67.0,
+            "reads": [
+                "BMW Group press release T0307047EN (3 Apr 2020): 'Output 67 kW (91 hp) at 4 750 rpm'",
+                "BMW Motorrad UK R 18 technical data: '67 kW (91 hp) at 4,750 rpm'",
+            ],
+        },
         # Rating: BMW press release T0307047EN (3 Apr 2020) "Output 67 kW (91 hp)
         # at 4 750 rpm, maximum torque 158 Nm at 3 000 rpm"; BMW Motorrad UK
         # technical data "67 kW (91 hp) at 4,750 rpm" (now 163 Nm). 67 kW x 1.341
@@ -7542,6 +7570,13 @@ BMW_K1600_GT_2022 = spec_from_dict(
         "stroke_mm": 67.5,
         "compression_ratio": 12.2,
         "cylinders": 6,
+        "rated_power": {
+            "kw": 118.0,
+            "reads": [
+                "BMW Motorrad UK K 1600 GT technical data: '118 kW (160 hp) at 6,750 rpm'",
+                "Motorrad & Reisen K 1600 GT 2022-2023: '160 PS (118 kW) bei 6.750'",
+            ],
+        },
         # Rating: BMW Motorrad UK technical data "118 kW (160 hp) at 6,750 rpm",
         # "180 Nm at 5,250 rpm"; Motorrad & Reisen 2022-2023 "160 PS (118 kW) bei
         # 6.750". 118 kW x 1.341 = 158.2 hp (BMW's "160 hp" is PS).
@@ -10464,6 +10499,13 @@ TRIUMPH_ROCKET3_STORM_R_2024 = spec_from_dict(
         "compression_ratio": 10.8,  # 10.8:1 — Triumph spec (Storm refresh
         # raised from 10.3:1 on 2020-2023)
         "cylinders": 3,  # longitudinal inline triple (firing
+        "rated_power": {
+            "kw": 134.0,
+            "reads": [
+                "Triumph Motorcycles UK Rocket 3 Storm specification: '182 PS / 180 bhp (134 kW) @ 7,000 rpm'",
+                "Motorrad & Reisen Rocket 3 Storm R 2024-2026: '182 PS (134 kW) bei 7.000'",
+            ],
+        },
         # order 1-2-3 with 240° spacing)
         # Rating: Triumph UK Rocket 3 Storm specification "182 PS / 180 bhp (134
         # kW) @ 7,000 rpm", "225 Nm (166lbft) @ 4,000 rpm"; Motorrad & Reisen
