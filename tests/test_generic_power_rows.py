@@ -190,6 +190,6 @@ class TestGuard:
     def test_bands_meet_at_the_class_bounds(self):
         assert power_band(50.4) == SMALL
         assert power_band(50.41) == BETWEEN
-        assert power_band(79.99) == BETWEEN
-        assert power_band(80.0) == LARGE
+        assert power_band(79.09) == BETWEEN
+        assert power_band(79.1) == LARGE
         assert power_band(None) is None

@@ -601,8 +601,8 @@ class TestPowerBand:
             (13.3, "small"),
             (50.4, "small"),
             (51.0, "between"),
-            (79.9, "between"),
-            (80.0, "large"),
+            (79.0, "between"),
+            (79.1, "large"),
             (305.8, "large"),
         ],
     )

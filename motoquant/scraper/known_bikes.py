@@ -9300,7 +9300,10 @@ BMW_R1200GS_2013 = spec_from_dict(
         "stroke_mm": 73.0,
         "compression_ratio": 12.5,
         "cylinders": 2,
-        "peak_power_hp": 125.0,
+        # Rating: moto-data.net r-1200gs-lc-2013 "92 kW / 125 hp @ 7750 rpm";
+        # soymotero.net r-1200-gs-2013 "Potencia kW/CV 92/125 a 7.750 rpm". 92 kW x
+        # 1.341 = 123.4 hp (125 is PS).
+        "peak_power_hp": 123.4,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 125.0,
         "peak_torque_rpm": 6500,
@@ -9415,7 +9418,10 @@ BMW_F850GS_2018 = spec_from_dict(
         "stroke_mm": 77.0,
         "compression_ratio": 12.7,
         "cylinders": 2,
-        "peak_power_hp": 95.0,
+        # Rating: BMW Motorrad Malaysia F 850 GS technical data "70 kW (95 hp) at
+        # 8,250 rpm" (bmw-motorrad.com.my); motorradundreisen.de "95 PS (70 kW) bei
+        # 8.250". 70 kW x 1.341 = 93.9 hp (95 is PS).
+        "peak_power_hp": 93.9,
         "peak_power_rpm": 8250,
         "peak_torque_nm": 92.0,
         "peak_torque_rpm": 6250,
@@ -9453,7 +9459,10 @@ BMW_S1000XR_2020 = spec_from_dict(
         "stroke_mm": 49.7,
         "compression_ratio": 12.5,
         "cylinders": 4,
-        "peak_power_hp": 165.0,
+        # Rating: BMW Motorrad Australia 2020 S 1000 XR launch data, "Output 121/165
+        # kW/hp at 11,000 rpm" (mcnews.com.au/?p=287415); moto-data.net s-1000xr-2020
+        # "121 kW / 165 hp @ 11000". 121 kW x 1.341 = 162.3 hp (165 is PS).
+        "peak_power_hp": 162.3,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 114.0,
         "peak_torque_rpm": 9250,
@@ -9465,7 +9474,11 @@ BMW_S1000XR_2020 = spec_from_dict(
         "front_sprocket": 17,
         "rear_sprocket": 45,
         "chain_pitch": "525",
-        "dry_mass_kg": 226.0,
+        # Kerb weight: MCNews.com.au, 2020 BMW S 1000 XR launch report,
+        # specifications block (BMW Motorrad Australia data) prints "Wet weight
+        # (full tank) Standard: 226 Kg". Replaces the 226 kg this entry stored
+        # as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 226.0,
         "wheelbase_mm": 1552.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/55ZR17",
@@ -9613,7 +9626,11 @@ DUCATI_MULTISTRADA_V4_2021 = spec_from_dict(
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 170.0,
+        # Rating: Ducati Canada launch release, Multistrada V4 "170 hp (125 kW) at
+        # 10,500 rpm" (ducati.com/ca/en/news/ducati-presents-the-new-multistrada-v4-
+        # ruling-all-roads-has-never-been-so-easy); mcnews.com.au/?p=318591 "170 hp
+        # (125 kW) @ 10,500 rpm". 125 kW x 1.341 = 167.6 hp (170 is CV).
+        "peak_power_hp": 167.6,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 125.0,
         "peak_torque_rpm": 8750,
@@ -10367,7 +10384,11 @@ MOTO_GUZZI_V85_TT_2019 = spec_from_dict(
         "stroke_mm": 77.0,
         "compression_ratio": 10.5,
         "cylinders": 2,
-        "peak_power_hp": 80.0,
+        # Rating: Moto Guzzi launch data "80 HP (59 kW) at 7,750 rpm" (visordown.com
+        # moto-guzzi-v85-tt-specs-tech-and-video); motorcyclespecs.co.za
+        # Moto_Guzzi_V85TT_19 "80 hp / 59 kW @ 7750 rpm". 59 kW x 1.341 = 79.1 hp
+        # (80 is CV).
+        "peak_power_hp": 79.1,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 80.0,
         "peak_torque_rpm": 5000,
