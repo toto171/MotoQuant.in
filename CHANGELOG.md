@@ -11,6 +11,19 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the Pulsar NS200 row is Otomotif's June 2013 test (2026-12-16)
+- The 2012 Pulsar NS200's only test (17.3 s) was cited from Otomotif's
+  March 2016 comparison with the Apache RTR 200 4V. That page reprints the
+  eight timed figures of Otomotif's 28 June 2013 Racelogic test, which the
+  August 2013 comparison with the Duke 200 also prints beside the dyno run.
+  The row now cites the 2013 pages and no longer carries the 57 kg rider of
+  the 2016 session, which timed only the Apache; the dyno power stays.
+- Every page was read twice, the second read blind. Headline 0.2212 to
+  0.2201 over 285, bias −0.0423 to −0.0412; entry 150-200 cc 0.289 to
+  0.258 s; the NS200 went from 0.33 s quick to 0.07 s quick.
+  `reports/ns200_2013_test_2026_12_16.md`, guard
+  `tests/test_ns200_2013_test.py`.
+
 ### Changed — the Supra GTR 150 split by Astra Honda's two ratings; a second test (2026-12-16)
 - The Supra GTR 150 (Indonesia) entry, 2018-2024 at 15.8 hp and 13.8 Nm
   (neither Astra Honda's), is now two: 2016-2018 at the launch rating,
