@@ -26,6 +26,24 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   0.2203 over 283 runs; commuter class 0.262 to 0.296 s
   (reports/commuter_second_tests_2026_12_16.md).
 
+### Fixed — big-bike ratings at the makers' static kW (2026-12-16)
+- 13 cruiser 1300+, big-road, touring and cruiser 700-1300 rows carried a PS
+  or CV figure, or Kawasaki's ram-air figure, as hp. Each now carries the
+  maker's static kW × 1.341, read in two sources quoted beside the value:
+  ZZR1400 197 → 187.1 (ram air), Ninja H2 SX SE+ 200 → 197.3, FJR1300 146 →
+  144.2, K1600 GT 160 → 158.2, K1300S 175 → 173.0, GSF1250 Bandit 98 → 96.6,
+  1390 Super Duke R EVO 190 → 187.5, GSX-S1000GX 152 → 150.2, R 1300 R
+  144.8 → 143.5, MT-01 90 → 88.9, R 18 91 → 89.8, Rocket 3 Storm R 182 →
+  179.7 (and 225 Nm, not the 2020 R's 221), Diavel 1260 S 159 → 156.9. The
+  Norton V4SV's peak torque is at 9,000 rpm. Eight rows are registered in
+  `scripts/maker_ratings.json`. Headline unchanged (0.2193 s / 283);
+  big-road 0.1749 → 0.1732 s, cruiser 700-1300 0.2785 → 0.2804 s, touring
+  0.1803 → 0.1828 s (slow bikes now on their stated power). The write-up
+  also gives every class's error, floor and gap with and without the
+  source-period term, and audits the ten cruiser 700-1300 bikes row by row:
+  nothing else had a document to apply; the V-Rod's measured wheel power and
+  the Diavel 1260 S's tyres are leads. `reports/big_bike_ratings_2026_12.md`.
+
 ### Removed — five Indian small-bike exhausts no maker sells (2026-12-16)
 - Red Rooster Performance's "R15 V4" slip-on (Red Rooster lists nothing for
   any R15) and the KustomHub Pulsar NS200, TFC Apache RR 310, "Daytona

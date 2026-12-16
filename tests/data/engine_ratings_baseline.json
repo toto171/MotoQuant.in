@@ -132,6 +132,11 @@
    "detail": "197.3 hp @ 11000, 137 Nm @ 9500 vs Kawasaki Z H2 (2020-2025) 197.3 hp @ 11000, 137.3 Nm @ 8500: same engine and figures, different rpm"
   },
   {
+   "key": "Kawasaki|Ninja H2 SX SE+|2024|engine-family-rpm",
+   "why": "Kawasaki's 2022 update moved peak torque from 9,500 to 8,500 rpm (Motorrad & Reisen H2 SX SE: 137 Nm bei 9.500 for 2018-2020, bei 8.500 from 2022; Kawasaki Australia 2024 spec sheet 137.3 Nm / 8,500 rpm). The 2018-2023 row spans both and keeps 9,500.",
+   "detail": "197.3 hp @ 11000, 137.3 Nm @ 8500 vs Kawasaki Ninja H2 SX (2018-2023) (2018-2023) 197.3 hp @ 11000, 137 Nm @ 9500: same engine and figures, different rpm"
+  },
+  {
    "key": "Kawasaki|Z H2|2020|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "197.3 hp @ 11000, 137.3 Nm @ 8500 vs Kawasaki Ninja H2 SX (2018-2023) (2018-2023) 197.3 hp @ 11000, 137 Nm @ 9500: same engine and figures, different rpm"
@@ -148,8 +153,8 @@
   },
   {
    "key": "Norton|V4SV|2022|torque-fraction-below-verified",
-   "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet. A V4 (stored as I4: a separate lead) may sit below a band drawn mostly from inline fours.",
-   "detail": "185 hp @ 12500, 125 Nm @ 9500: torque at the power peak 0.843 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
+   "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). Read in the big-bike rating pass (2026-12-16): 125 Nm at 9,000 rpm in three reads (bikesales, Motorrad & Reisen, Bennetts), now stored; power 185 at 12,500 (bikesales, Motorrad & Reisen), whose kW reads differ (135 and 136 kW), so hp or PS is not settled. A V4 may sit below a band drawn mostly from inline fours.",
+   "detail": "185 hp @ 12500, 125 Nm @ 9000: torque at the power peak 0.843 x peak torque, below 0.865, the lowest of 21 documented 4T-4cyl ratings"
   },
   {
    "key": "Royal Enfield|Classic 650|2025|engine-family-rpm",

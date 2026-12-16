@@ -53,6 +53,11 @@ KNOWN: dict[tuple[str, str, int], str] = {
         "106 PS is the European figure (78 kW); Suzuki's Japanese archive "
         "prints 74 kW (100 PS). Market not settled."
     ),
+    ("Norton", "V4SV", 2022): (
+        "Norton is quoted at 185 hp/bhp (bikesales, Bennetts); Motorrad & "
+        "Reisen prints 185 PS (135 kW) and moto-data 136 kW. No Norton kW "
+        "figure read; hp or PS not settled."
+    ),
     ("TVS", "Apache RTR 180", 2009): "17.55 not traced to a TVS sheet.",
     ("Hero", "Mavrick 440", 2024): "Hero prints 27 bhp and 20 kW; not settled.",
     ("Honda", "CL250", 2023): (

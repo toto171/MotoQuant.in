@@ -2754,7 +2754,11 @@ KAWASAKI_ZZR1400_2006 = spec_from_dict(
         "stroke_mm": 61.0,
         "compression_ratio": 12.0,
         "cylinders": 4,
-        "peak_power_hp": 197.0,
+        # Rating: motorcyclespecs ZZR1400 2006 "Without Ram Air 187 hp / 139.5 kW
+        # at 9,500 rpm", "With Ram Air 197 hp / 147 kW"; bikesales "It claims
+        # 187hp or 197 with ram-air effect". The row carried the ram-air figure;
+        # static 139.5 kW x 1.341 = 187.1 hp (the sim adds ram air itself).
+        "peak_power_hp": 187.1,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 155.0,
         "peak_torque_rpm": 7500,
@@ -8707,7 +8711,11 @@ YAMAHA_FJR1300_2013 = spec_from_dict(
         "stroke_mm": 66.2,
         "compression_ratio": 10.8,
         "cylinders": 4,
-        "peak_power_hp": 146.0,
+        # Rating: Yamaha Europe FJR1300AE factsheet (2018; engine as 2013)
+        # "107.5kW (146.2PS) @ 8,000 rpm", "138.0Nm (14.1kg-m) @ 7,000 rpm";
+        # Motorrad & Reisen 2013-2020 "146 PS (107 kW) bei 8.000", "138 Nm bei
+        # 7.000". 107.5 kW x 1.341 = 144.2 hp (146 is PS).
+        "peak_power_hp": 144.2,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 138.0,
         "peak_torque_rpm": 7000,
@@ -8746,9 +8754,12 @@ YAMAHA_MT01_2005 = spec_from_dict(
         "stroke_mm": 113.0,
         "compression_ratio": 8.4,
         "cylinders": 2,
-        "peak_power_hp": 90.0,
+        # Rating: Yamaha global showroom MT-01 (2005) "66.3kW(90PS) / 4,750rpm",
+        # "150.1Nm (15.3kgf·m) / 3,750rpm"; motorcyclespecs "66.3 kW / 90 hp @
+        # 4750 rpm", "150.1 Nm @ 3750". 66.3 kW x 1.341 = 88.9 hp (90 is PS).
+        "peak_power_hp": 88.9,
         "peak_power_rpm": 4750,
-        "peak_torque_nm": 150.0,
+        "peak_torque_nm": 150.1,
         "peak_torque_rpm": 3750,
         "fuel_system": "fi",
         "cooling": "air",
@@ -9144,10 +9155,13 @@ SUZUKI_BANDIT_1250_2007 = spec_from_dict(
         "stroke_mm": 64.0,
         "compression_ratio": 10.5,
         "cylinders": 4,
-        "peak_power_hp": 98.0,
+        # Rating: suzukicycles.org GSF1250 "98 hp (72 kW) @ 7 500 rpm, 108 Nm @
+        # 3 700 rpm"; Motorrad & Reisen 2007-2016 "98 PS (72 kW) bei 7.500", "108
+        # Nm bei 3.700". 72 kW x 1.341 = 96.6 hp (98 is PS).
+        "peak_power_hp": 96.6,
         "peak_power_rpm": 7500,
         "peak_torque_nm": 108.0,
-        "peak_torque_rpm": 3750,
+        "peak_torque_rpm": 3700,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -9391,7 +9405,10 @@ BMW_K1300S_2008 = spec_from_dict(
         "stroke_mm": 64.3,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 175.0,
+        # Rating: Motorrad & Reisen 2009-2015 "175 PS (129 kW) bei 9.250", "140 Nm
+        # bei 8.250"; motorcyclespecs "129 kW (175 hp) at 9,250 rpm, ... 140
+        # Newton-meters ... at 8,250 rpm". 129 kW x 1.341 = 173.0 hp (175 is PS).
+        "peak_power_hp": 173.0,
         "peak_power_rpm": 9250,
         "peak_torque_nm": 140.0,
         "peak_torque_rpm": 8250,
