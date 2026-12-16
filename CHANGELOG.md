@@ -11,6 +11,22 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Docs — the Benelli 500 twins and Royal Enfield 452 singles checked; no catalog change (2026-12-16)
+- The two engine pairs that miss together on inSella (Benelli 500 twins
+  quick, RE 452 singles slow) checked against maker and test documents.
+  Ratings, kerb weights and the RE gearing match the makers; the Benelli
+  gearing has no reachable document, and changing it by 10 % moves 400 m by
+  0.13 s at most. Launch rpm moves 0.10 s at most.
+- The synthetic curve is too weak below about 3,000 rpm (Autocar India's
+  roll-ons on the Guerrilla 450), but a standing start never runs there:
+  no scored time moves.
+- Each test bike's wheel power explains the direction of its error: the RE
+  singles make 6-10 % more than the sim gives them (Cycle World's Himalayan
+  450 dyno agrees with inSella's), the Benelli twins 6-7 % less. It is not
+  applied: inSella's dyno stays out of row conditions and Cycle World timed
+  no run. Autocar India's 0-100 km/h runs sit between the sim and inSella.
+  `reports/launch_limits_2026_12.md` section 6.
+
 ### Fixed — adventure ratings, the S 1000 XR's weight and the X-ADV's gearbox (2026-12-16)
 - Nine adventure rows carried the maker's PS or CV figure as hp (X-ADV,
   S 1000 XR, DesertX, Multistrada V4, F 850 GS, R 1300 GS, V-Strom 800DE,

@@ -214,7 +214,9 @@ Duke 390 rows sit at -0.05 and -0.23 s. Grip binds on no single.
     +0.42.
 
   Check each pair's rating, kerb and gearing against the maker's documents
-  first, and inSella's dyno where it prints one.
+  first, and inSella's dyno where it prints one. Checked in section 6:
+  no catalog figure is wrong; each test bike's wheel power explains the
+  direction of its error.
 - SR400 (-1.24) and V85 TT (-1.01): the two largest engine-bound errors.
   Rating, gearing and weight are sourced on both (SR400 in
   `reports/engine_ratings_2026_12.md`; V85 TT in the adventure audit, PR 301, open).
@@ -234,3 +236,118 @@ and against the full ceiling. For the sensitivities:
 - multiply `cfg.tires.mu_peak` by 1.13;
 - set `engine.launch_wheelie_margin = 1.0` before `run`;
 - scale `cfg.engine.dyno_curve.torque_nm` by 1.05.
+
+## 6. Follow-up: the Benelli 500 twins and the Royal Enfield 452 singles
+
+The leads in section 4 were checked in this order: the low-rpm part of the
+curve, primary and first-gear ratios, launch rpm and clutch, weight as
+tested, and published wheel dynos. No catalog figure is wrong against a
+maker document, so nothing changed. Simulated times are on the reference
+day from first motion; "speed at 1,000 m" is the sim's speed at the end of
+its 1,000 m run, while inSella's top speed is the bike's maximum.
+
+| Bike | Source | 0-100 km/h | 0-400 m | 0-1000 m | Speed (km/h) |
+|---|---|---|---|---|---|
+| Leoncino 500 | sim | 5.70 | 14.25 | 27.65 | 169 at 1,000 m |
+| | inSella 2018 | 6.3 | 15.05 | 29.9 | 154 top speed |
+| 502C | sim | 6.09 | 14.58 | 28.67 | 159 at 1,000 m |
+| | inSella 2020 | 6.5 | 15.2 | 29.9 | 159.7 top speed |
+| Himalayan 450 | sim | 6.60 | 15.07 | 29.66 | 154 at 1,000 m |
+| | inSella 2024 | 6.1 | 14.6 | 29.4 | 156.5 top speed |
+| | Autocar India | 6.35 | | | |
+| Guerrilla 450 | sim | 6.45 | 14.92 | 29.17 | 158 at 1,000 m |
+| | inSella | 5.8 | 14.5 | 28.6 | 165.2 top speed |
+| | Autocar India, damp | 6.59 | | | |
+| | Autocar India, Apex, dry | 6.34 | | | |
+
+**Low-rpm curve.** The synthetic curve ramps torque down below 0.6 x the
+peak-torque rpm: the RE 452 single has 6.9 Nm at 2,000 rpm and 22.9 Nm at
+3,000 rpm against 40 Nm at its peak. Autocar India's in-gear roll-ons show
+that is too weak. Integrating the sim's own curve, mass, gearing and drag in
+one gear gives, for the Guerrilla 450:
+
+| Roll-on | Engine rpm | Sim curve | Autocar, damp (12 Jun 2025) | Autocar, Apex, dry (10 Oct 2026) |
+|---|---|---|---|---|
+| 20-50 km/h, 2nd | 2,130-5,330 | 3.04 s | 2.13 s | 1.98 s |
+| 30-70 km/h, 3rd | 2,480-5,800 | 4.20 s | 3.55 s | 2.78 s |
+| 50-80 km/h, 4th | 3,330-5,320 | 3.45 s | 3.44 s | 3.38 s |
+
+From 3,300 rpm the curve and the test agree; below 3,000 rpm the curve has
+too little torque. A standing start never runs there: the launch holds the
+engine at its peak-torque rpm while the clutch slips, and the lowest rpm in
+any of the four 1,000 m runs is 5,500 (RE) or 6,000 (Benelli). Removing the
+ramp leaves every 0-100 km/h and 0-400 m time unchanged to the millisecond.
+So the low-rpm shape costs no scored time; it matters only to in-gear
+acceleration, which no benchmark scores.
+
+**Gearing.** Both RE bikes take primary, gearbox and sprockets from their
+owner's manuals (`sourced_gearing.py`). The Benelli 500 twins have no maker
+gearing document in the catalog. The Leoncino 500's set in
+`gear_ratios.py` is the QJ SRK 400's, and the 502C has its own set on the
+500-800 cc twin band primary (2.05). Benelli's Leoncino 500 owner's manual
+and the MY 2021 Leoncino 500 and TRK 502 X technical sheets print no
+ratios. The TRK 502 and 502C service manuals are on hosts this project does
+not use (one is blocked, one answers with bot protection). Scaling the
+overall gearing by 0.9 or 1.1 moves the 0-400 m time by 0.04-0.13 s, so
+gearing cannot explain -0.62 or -0.80 s.
+
+**Launch rpm and clutch.** Moving the launch floor from the peak-torque rpm
+to 5,000, 6,500 or 7,500 rpm changes 0-400 m by at most 0.10 s, and the
+stock floor is the quickest of the four on every bike. Not the lever.
+
+**Weight as tested.** The catalog carries each maker's kerb weight
+(Himalayan 450 196 kg, Guerrilla 450 185 kg, Leoncino 500 207 kg, 502C
+216 kg). Cycle World weighed its Himalayan 450 at 441 lb (200 kg) on its
+scales. inSella's scale figures sit 5-8 kg under kerb for three of the four,
+fuel unstated, and are not used (`reports/insella_tests_2026_12.md`).
+
+**Wheel dynos.** Cycle World measured the Himalayan 450 at 37.44 hp at
+7,700 rpm and 27.38 lb-ft (37.1 Nm) at 5,840 rpm on its Dynojet 250i
+(cycleworld.com, 6 Feb 2025); the chart is an image only, so no curve can
+be taken from it. inSella's own dynos, against the sim's wheel power for
+each catalog row:
+
+| Bike | Sim wheel hp | inSella wheel | Ratio | Cycle World |
+|---|---|---|---|---|
+| Leoncino 500 | 42.9 | 40.9 CV (40.3 hp) | 0.94 | |
+| 502C | 43.8 | 41.4 CV (40.8 hp) | 0.93 | |
+| Himalayan 450 | 35.0 | 37.6 CV (37.1 hp) | 1.06 | 37.44 hp (1.07) |
+| Guerrilla 450 | 34.3 | 38.1 CV (37.6 hp) | 1.10 | |
+
+The direction of every error follows its test bike's power: the RE singles
+make 6-10 % more at the wheel than the sim gives them and the sim is slow,
+the Benelli twins 6-7 % less and the sim is quick. A +5 % torque step is
+worth -0.26 s at 400 m on all four, so the dyno gap covers most or all of
+the RE error and 40-60 % of the Benelli error. Most of what is left on the
+Leoncino grows past 400 m: its sim passes inSella's 154 km/h top speed
+before 1,000 m.
+
+It is not applied. Cycle World timed no run of the Himalayan 450, so there
+is no Cycle World row to carry the reading the way the Cycle World dyno
+rows do. Put on inSella's row, it would be another test's bike as a row
+condition, and it reads the same as inSella's own dyno of the test bike.
+inSella's dyno is not a row condition (`reports/insella_tests_2026_12.md`,
+`reports/insella_tests_batch2_2026_12.md`): it reads 0.82-1.03 of the
+makers' claims, and a held-out trial on the 55 inSella rows with a dyno
+reading (15 Dec 2026) cut the mean error only from 0.319 to 0.307 s with
+the spread unchanged. It helped the Leoncino and 502C there too. One bike
+on which two dynos agree does not change that.
+
+**Two road tests of one model disagree as much as the sim does.** On
+0-100 km/h inSella is 0.25 s quicker than Autocar India on the Himalayan
+450 and 0.54 s quicker on the Guerrilla 450 (Autocar's dry Apex run). The
+sim is 0.25 and 0.11 s slower than Autocar and 0.50 and 0.65 s slower than
+inSella. Autocar prints no 400 m time, so its runs cannot be benchmark rows.
+
+Every sourced figure in this section (the Cycle World dyno and weight, both
+Autocar Guerrilla 450 tables and the Autocar 0-100 km/h list) was read
+twice, the second time blind.
+
+**Leads.**
+- The low-rpm ramp in `_synthetic_torque_curve` (`defaults.py`): too weak
+  below about 3,000 rpm on the RE 452 single by Autocar's roll-ons. It
+  moves no scored time; it would matter to any in-gear or roll-on output.
+- A Benelli 500 twin gearbox document (TRK 502 or 502C service manual,
+  or a parts catalogue with tooth counts) from a host the project uses.
+- Leoncino 500 drag: CdA 0.426 against the 502C's 0.528, and the sim passes
+  the test bike's top speed before 1,000 m. Neither figure is sourced.
