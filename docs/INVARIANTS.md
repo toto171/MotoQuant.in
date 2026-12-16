@@ -97,7 +97,11 @@ README and docs match the DB and `BENCHMARKS`.
 contributors.
 
 **Enforcement.** `scripts/audit_headline_stats.py` (`make audit`), the health
-check, and the release checklist.
+check, and the release checklist. The accuracy figures (matched count,
+published tests, weighted error and bias, within-band counts, top-10 mean)
+are also a CI test, `tests/test_site_figures.py`, against
+`web/app/validation/accuracy_data.json`; it runs in the Python, web and docs
+jobs. The top-10 table is computed from that file (`web/lib/topTen.js`).
 
 ## I7: Security guarantees
 
