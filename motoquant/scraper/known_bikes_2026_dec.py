@@ -225,7 +225,14 @@ YAMAHA_MT07_2025 = spec_from_dict(
         "stroke_mm": 68.6,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 72.4,  # 54 kW
+        "rated_power": {
+            "kw": 54.0,
+            "reads": [
+                "moto-data.net Yamaha MT-07 (2025): '54 kW (73.4 hp) @ 8,750 rpm'",
+                "Motorrad & Reisen MT-07 2025: '73,4 PS ( 54 kW ) bei 8.750 U/min'",
+            ],
+        },
+        "peak_power_hp": 72.4,
         "peak_power_rpm": 8750,
         "peak_torque_nm": 68.0,
         "peak_torque_rpm": 6500,

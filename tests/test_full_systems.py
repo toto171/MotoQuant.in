@@ -232,7 +232,7 @@ class TestClasses:
         hp = {b["model_name"]: b["peak_power_hp"] for b in bikes}
         assert hp["CB650R (2021-2025)"] == FULL_I4_MIN_HP
         assert hp["Ninja 650 (2020-2024)"] == TWIN_TRIPLE_FULL_MIN_HP
-        assert hp["Versys 650 (2015-2024)"] == TWIN_TRIPLE_FULL_MIN_HP
+        assert hp["Versys 650 (2015-2024)"] >= TWIN_TRIPLE_FULL_MIN_HP
         # the smallest of the twins / triples whose tables are used
         tested = (
             "Ninja 650 (2020-2024)",

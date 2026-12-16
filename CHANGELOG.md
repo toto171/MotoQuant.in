@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — sport twins 600-1300 cc on their maker's kW, part 3a (the scored rows) (2026-12-16)
+- 21 of the 26 scored sport twins carry the maker's static kW in the
+  `rated_power` field, read in two or three sources each. 13 ratings move,
+  most because a PS or CV figure was stored as hp (1299 Panigale 205 to
+  202.2 hp, Streetfighter V2 153 to 150.6 hp, 890 Duke R 121 to 119.3 hp,
+  Tuono 660 95 to 93.9 hp, Ninja 650 and Z650RS 68 to 67.3 hp). Five stay
+  unsourced with a reason: the 1199 Panigale (converting crosses the 194 hp
+  curve-shape line), the 1098 (sources print 119 kW for 160 PS), the
+  Monster 1200 (scored on a test of the later 1200 S), the RC51 (99 or
+  100 kW) and the 999 (its row spans the 2005 update; needs a split).
+- Baselines bit-identical; part fits unchanged. Class 0.1749 to 0.1759 s;
+  headline 0.2201 to 0.2202 over 290, bias −0.0403 to −0.0398. The
+  benchmark review's shares move with its fit by at most 0.06.
+  `reports/rated_power_2026_12.md` section 8, report
+  `reports/acc_final_2026_12_16_sport_twin_ratings.json`.
 ### Changed — Vance & Hines's Hi-Output 2-into-1 and Power Duals fit what Vance & Hines lists (2026-12-16)
 - Vance & Hines's "Hi-Output 2-into-1 Cruiser" fitted 19 Harley-Davidson and
   Indian cruisers and tourers. Its only Hi-Output 2-into-1 is now the
