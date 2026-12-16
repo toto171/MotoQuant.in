@@ -42,11 +42,12 @@ Section 42 (``reports/mod_audit_2026_12.md``): the five 600 cc rows.
 * **LeoVince slip-on** (``LV-R6-SLIP``): LV-10 for the ZX-6R from 2009, LV
   Corsa for the R6 from 2006, LV One for the CBR600RR, GP Style and GP Pro
   for the GSX-R600 to 2010; renamed for the kind. LeoVince sells the
-  CBR650R the LV-14 R full system; its LV Pro slip-on is listed for the
-  CB650R only.
+  CBR650R the LV-14 R full system and no slip-on (its LV Pro for the CB650R
+  is a full system too; section 44 corrected the earlier note).
 
-Section 43: the seven litre rows, from ``maker_lines_litre.py`` (each entry
-there names its section).
+Section 43: the seven litre rows, from ``maker_lines_litre.py``; section 44:
+the three generic sport slip-on rows, from ``maker_lines_slipons.py`` (each
+entry there names its section).
 """
 
 from __future__ import annotations
@@ -54,6 +55,7 @@ from __future__ import annotations
 import json
 
 from .maker_lines_litre import LITRE_LINES
+from .maker_lines_slipons import SLIPON_LINES
 
 SECTION = "mod audit section 42"
 KEY = "maker_line"
@@ -346,8 +348,8 @@ MAKER_LINES: dict[str, dict] = {
         },
         "removed": {
             _CBR650R: (
-                "LeoVince lists the LV-14 R full system for it; its LV Pro "
-                "slip-on is listed for the CB650R only"
+                "LeoVince lists the LV-14 R full system for it and no "
+                "slip-on (its LV Pro for the CB650R is a full system too)"
             ),
             _CBR650R_EC: (
                 "LeoVince lists the LV-14 R full system for the CBR650R; no slip-on"
@@ -379,8 +381,10 @@ MAKER_LINES: dict[str, dict] = {
     },
 }
 
-# Section 43: the litre rows (``maker_lines_litre.py``).
+# Section 43: the litre rows (``maker_lines_litre.py``); section 44: the
+# generic sport slip-on rows (``maker_lines_slipons.py``).
 MAKER_LINES.update(LITRE_LINES)
+MAKER_LINES.update(SLIPON_LINES)
 
 
 def kept(pn: str) -> list[str]:

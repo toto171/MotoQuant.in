@@ -3150,7 +3150,7 @@ the evidence. Two kept bikes are marked unverified (`fit_checks.py`):
 | AK-600-FS-TI, Akrapovič Racing Line | 22 bikes | 11: GSX-R600 2006-10, GSX-R750 2008-10, R6 2006-22, CBR650R and E-Clutch, ZX-6R 2009-on | 11: every CBR600RR (Evolution only), GSX-R600/750 2011-24 (slip-ons only), ZX-6R 2003-04, R6 2003-05, ZX-7R, GSX-R750 1985-87 and 2005-06, RC30 | 0.138 / 0.159 / 0.267 s |
 | AK-600-EVO-FS, Akrapovič Evolution Line | 16 bikes | 9: GSX-R600 2006-10, R6 2006-22, CBR600RR 2007-26, ZX-6R 2009-12 | 7: CBR650R and E-Clutch, ZX-6R 2019-on (Racing Line only), GSX-R600 2011-24 (slip-ons only), ZX-6R 2003-04, R6 2003-05 | 0.129 / 0.137 / 0.289 s |
 | TBR-M2-CBR600, renamed "Full System 600 Supersport (M-2, S1R or Tarmac, by bike)" | "M-2 Full System 600 Supersport", 16 bikes | 14: GSX-R600 2006-24, CBR600RR 2007-26, R6 2006-22 (M-2, S1R to 2020), ZX-6R 2009-on (S1R), CBR650R (Tarmac), E-Clutch unverified | 2: ZX-6R 2003-04 and R6 2003-05 (only slip-ons found) | 0.129 / 0.131 / 0.133 s |
-| LV-R6-SLIP, renamed "Slip-On 600 Supersport (LV-10, LV Corsa, LV One or GP, by bike)" | "LV-10 Slip-On 600 Supersport", 16 bikes | 12: ZX-6R 2009-on (LV-10), R6 2006-22 (LV Corsa), CBR600RR 2007-26 (LV One), GSX-R600 2006-10 (GP Style, GP Pro), GSX-R600 2011-24 unverified | 4: CBR650R and E-Clutch (LeoVince lists the LV-14 R full system; its LV Pro slip-on is listed for the CB650R only), ZX-6R 2003-04, R6 2003-05 | 0.013 / 0.024 / 0.032 s |
+| LV-R6-SLIP, renamed "Slip-On 600 Supersport (LV-10, LV Corsa, LV One or GP, by bike)" | "LV-10 Slip-On 600 Supersport", 16 bikes | 12: ZX-6R 2009-on (LV-10), R6 2006-22 (LV Corsa), CBR600RR 2007-26 (LV One), GSX-R600 2006-10 (GP Style, GP Pro), GSX-R600 2011-24 unverified | 4: CBR650R and E-Clutch (LeoVince lists the LV-14 R full system and no slip-on; its LV Pro for the CB650R is a full system too, corrected in section 44), ZX-6R 2003-04, R6 2003-05 | 0.013 / 0.024 / 0.032 s |
 
 The gain lost is what the row gave each removed bike on its stored config.
 The CBR650R keeps Akrapovič's Racing Line and Two Brothers' Tarmac. A full
@@ -3295,3 +3295,100 @@ makers (no catalog row); the generic 600-1000 cc slip-on rows (AK-SLIP-TI-S,
 TBR-M1-SS, LV-10-TI-S on 87 bikes) are next, then Yoshimura's 1200 Alpha,
 Daytona's 150 cc full system, the generic air filter rows and the generic
 ECU and fuel device rows.
+
+## 44. The generic sport slip-ons: each fits the bikes its maker lists
+
+Three exhaust rows stand for a maker's slip-ons: Akrapovič
+(`AK-SLIP-TI-S`, "Slip-On Sport Titanium"), Two Brothers (`TBR-M1-SS`,
+"M-1 Slip-On Stainless") and LeoVince (`LV-10-TI-S`, "LV-10 Slip-On
+Titanium"). Each fitted every sport or naked inline four of 600-1050 cc: 87
+catalog bikes, from the 1985 GSX-R750 and the RC30 to the 2026 CB1000
+Hornet and QJ SRK 921. Under the ruling quoted in section 41, each row now
+fits the bikes for which its maker, or a dealer selling the maker's part,
+lists a slip-on, current or closeout. Akrapovič sells no "Slip-On Sport"
+and Two Brothers has no "M-1" line, so all three are renamed for the kind.
+Every maker sells slip-ons for a real share of the bikes, so no row is
+removed.
+
+No bike was sampled: every bike was read for every row (261 bike-maker
+pairs). The audit read Akrapovič's 2024 distributor catalogue (Parts
+Europe) and its fitting and instruction sheets, Two Brothers' instruction
+index and product pages, LeoVince's product pages and dealer listings.
+Seven fresh readers, given only the maker, the kind and the bikes, re-read
+the 118 pairs the audit found nothing for. They found three listings the
+audit had missed (Two Brothers' M2 for the 2003-04 ZX-6R, Akrapovič's
+Slip-On Line for the Z800, Two Brothers' S1R for the 2011-on GSX-R750) and
+an undated Akrapovič listing for the FZ6 Fazer S2. Finding the cited pages
+again for this report turned up six more listings that name bikes exactly
+(the evidence lists them).
+
+A bike stays when a page names it with years that overlap the catalog row,
+as in sections 42 and 43. Four fits are unverified:
+
+- the GSX-R750 K5 row on all three: each maker lists its slip-on for the
+  2006-07 GSX-R750 (K6), a different generation from the K5;
+- Akrapovič on the 2026 GSX-R1000R (its slip-ons are listed for 2017-2025
+  and for 2027) and the FZ6 Fazer (the listing names the FZ6 Fazer S2,
+  without years);
+- Two Brothers on the MT-10 SP (listed for the MT-10 2018-2025; the SP is
+  not named).
+
+**One row per maker and kind.** The litre rows of section 43 already stand
+for Two Brothers' and LeoVince's slip-ons on 25 bikes each, and LeoVince's
+600 cc row (section 42) for the 2019-on ZX-6R. These bikes leave the generic
+rows (50 fits), so the catalog does not offer the same maker's slip-on twice
+at two prices; the reason names the row that keeps them, and the guard test
+checks that it does.
+
+| Row | Was | Keeps | Loses | Gain lost (min / median / max) |
+|---|---|---|---|---|
+| AK-SLIP-TI-S, renamed "Slip-On Sport (Slip-On Line, GP or Megaphone, by bike)" | "Slip-On Sport Titanium", 87 bikes | 57: GSX-R1000 2005-11 and 2017-23, R1 from 2004 and R1M, MT-10 and SP, every CBR1000RR and RR-R, CB1000R, both CB1000 Hornets, ZX-6R from 2019, every ZX-10R and the RR, H2 and H2 SX, Z H2 and SE, Z750, Z800, Z900s, Z900RS, Z1000, both Ninja 1000s, S1000RR from 2015, M1000RR both, S1000R, M 1000 R, M 1000 XR, Katana, GSX-S750/950/1000, GSX-R750 2008-on, FZ1 Fazer; GSX-R1000R 2026, GSX-R750 K5 and FZ6 Fazer unverified | 30: the Honda 650 fours (Racing Line full systems only), GSX-R1000 2001-04, R1 2002-03, ZX-6R 2003-04, ZX-7R, ZX-9Rs, CBR900RR/929/954, 1985-87 GSX-R750, FZR1000, RC30, H2R, HP4 Race, the MV Agustas, Benelli, QJ, Tesi H2 | 0.003 / 0.027 / 0.069 s |
+| TBR-M1-SS, renamed "Slip-On Sport (M-2, V.A.L.E., S1R, dB Pro, Hurricane or flange-on, by bike)" | "M-1 Slip-On Stainless", 87 bikes | 18: GSX-R750 2008-on, MT-10, FZ1 Fazer, FZ6 Fazer, CBR929RR and 954RR (flange-on), the 2003-04 and 2019-on ZX-6Rs, ZX-7R, ZX-9R 2000-03, Z750, Z800, Z900 2020-24, Z1000; MT-10 SP and GSX-R750 K5 unverified | 69: 25 litre bikes held by TBR-M2-1K-SO; none for BMW from 2019, the GSX-S and Katana, CBR1000RR-R, CB1000R 2018-on, the Hornets, the 650s (full systems), the H2 family, Ninja 1000SX, Z900RS, Z900 2025, the older and Italian bikes, QJ | 0.003 / 0.017 / 0.059 s |
+| LV-10-TI-S, renamed "Slip-On Sport (LV-10, LV One, LV Pro, LV Corsa, Nero or GP Pro, by bike)" | "LV-10 Slip-On Titanium", 87 bikes | 22: GSX-R750 2008-10, GSX-S750/950/1000, Katana, MT-10 and SP, FZ1 Fazer, FZ6 Fazer, CB1000R, both Hornets, Z750, Z800, both Z900s, Z900RS, Z1000, Z H2, S1000R, M 1000 R; GSX-R750 K5 unverified | 65: 23 litre bikes held by LV-1K-SLIP and two ZX-6Rs by LV-R6-SLIP; the 650s (full systems), GSX-R1000 2001-08, R1 2002-06, CBR1000RR 2004-07, RR-R 2024-25, ZX-10R 2004-05 and 2008-10, the H2 family, M 1000 XR (LeoVince lists the S 1000 XR), GSX-R750 2011-on, the older and Italian bikes, Benelli, QJ | 0.003 / 0.019 / 0.072 s |
+
+The gain lost is what the row gave each removed bike on its stored config
+(sim on main 217cf09). The largest are on the 650 cc Hondas, the Benelli
+TNT 600i and the QJ SRK 921 (0.057-0.072 s), where the rows' mass saving
+and the same x1.007 are a bigger share of a slower bike; the smallest is
+on the H2R (0.003 s). A bike held by another row of the same maker keeps
+the same power gain through that row.
+
+**Values.** No value changes. The three rows stay in `LARGE_SLIP_ONS`
+(x1.007) and keep their mass deltas; every kept bike makes more than the
+class floor (79.1 hp), so no class list changes.
+
+**Correction to section 42.** LeoVince's LV Pro 14300E for the CB650R,
+which section 42 called a slip-on, is a full system (the page's product
+type and box contents); the reason the CBR650R left `LV-R6-SLIP` is
+reworded. No fit changes.
+
+**Bikes left with only a universal exhaust.** Fifteen bikes now have no
+maker's exhaust row and keep only SuperTrapp's universal (`ST-SLIP-U`):
+the CB650R and both CB650Fs, the 1992-99 CBR900RRs, the 1994-97 ZX-9R, the
+FZR1000, the RC30, the MV Agusta F4 1000 R, F4 RC and Superveloce, the
+Tesi H2, the Benelli TNT 600i and both QJ SRKs. Their makers' readers found
+no slip-on from these three; the 650s have full systems from all three
+makers (the 600 cc full-system rows fit the CBR650R only).
+
+Code:
+- `seed_catalogs/maker_lines_slipons.py` (`SLIPON_LINES`, the 87 bikes in
+  `SLIPON_BIKES`), merged into `MAKER_LINES` in `maker_lines.py`; the seed
+  hook and `scripts/patch_2026_12_16_maker_lines.py` apply it;
+- `tests/test_maker_lines.py` covers section 44: each row settles all 87
+  bikes once, fits exactly its kept bikes, keeps its class, the evidence
+  holds the same lists, and a bike removed because another row stands for
+  the same maker's slip-on is kept by that row.
+
+Re-pinned: generic power rows ≥ 39 (the three rows now name their bikes).
+
+No stock time moves; the baselines are bit-identical. The evidence is in
+`scripts/mod_evidence_2026_12.json` under "slipon_maker_lines" (rows, fit
+checks, the second reads, the citation pass, the bikes left with only a
+universal exhaust).
+
+Leads: the CB650R and CB650F have Akrapovič Racing Line, Two Brothers
+Tarmac and LeoVince full systems that name them, but the 600 cc
+full-system rows fit sport bikes only; the MV Agusta F4s and the older
+fours have no maker row. Next: Yoshimura's 1200 Alpha, Daytona's 150 cc
+full system, the generic air filter rows and the generic ECU and fuel
+device rows.
