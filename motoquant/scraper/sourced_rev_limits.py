@@ -740,9 +740,9 @@ HELD: list[dict] = [
         "why": "Read on the 2022 Pursuit Limited; the catalog entry is the 2024 Dark Horse.",
     },
     {
-        "bike": ("Yamaha", "YZF-R15 V3", 2018),
+        "bike": ("Yamaha", "YZF-R15 V3", 2017),
         "found": "Otomotif 14 March 2017 dyno comparison (231139701): 'Limiter ada di 11.200 rpm' on the Indonesian All New R15; Malaysian YZF155 owner's manual B2S-F8199-30 (June 2018): 'High-r/min zone: 11500 r/min and above'",
-        "why": "Read on the Indonesian-market bike; the catalog entry is the Indian 2018 V3. Not applied to a sibling market without its own source.",
+        "why": "Read on the Indonesian-market bike, which the entry covers since its band moved to 2017 (16 December 2026), but the two documents disagree: a limiter 300 rpm below the start of the manual's red zone. Not applied until a source settles it.",
     },
     {
         "bike": ("Yamaha", "YZF-R3", 2015),

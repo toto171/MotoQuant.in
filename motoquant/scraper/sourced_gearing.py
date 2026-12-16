@@ -3841,7 +3841,7 @@ SOURCED_GEARING: list[dict] = [
     },
     {
         "bikes": [
-            ("Yamaha", "YZF-R15 V3", 2018),
+            ("Yamaha", "YZF-R15 V3", 2017),
         ],
         "primary": 3.042,
         "ratios": [2.833, 1.875, 1.364, 1.143, 0.957, 0.84],

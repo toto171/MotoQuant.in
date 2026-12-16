@@ -11,6 +11,19 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — the YZF-R15 V3 entry starts in 2017 (2026-12-16)
+- Yamaha launched the third-generation YZF-R15 in Indonesia in April 2017
+  (Yamaha Motor release, 31 March 2017); the catalog entry started in 2018.
+  It is now "YZF-R15 V3 (2017-2021)" (`scripts/patch_2026_12_16_r15_v3_band.py`,
+  in the reseed chain), and every key that named the 2018 entry moved with it.
+- Otomotif's 2 June 2017 Racelogic test of the Indonesian All New R15
+  (402 m in 17.5 s at 120.5 km/h, Sentul, timed from first motion) now scores
+  the bike beside MotoStatz's 17.62 s. Read twice, the second read blind.
+- Headline 0.2183 → 0.2193 s over 283 matches; 150-200 cc class 0.260 →
+  0.289 s. The sim matches MotoStatz and is 0.48 s slow of Otomotif. Recorded
+  as a deliberate change (truthful data). Baselines bit-identical.
+  (reports/r15_v3_band_2026_12_16.md)
+
 ### Added — real exhausts for seven 125 cc singles (2026-12-16)
 - The seven European 125s that lost their only exhaust row with Daytona's
   phantom "TPS" system (section 46) get the exhaust their maker or a dealer

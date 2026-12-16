@@ -91,7 +91,7 @@ BENCHMARKS: list[tuple[str, str, int, float, str]] = [
     ("KTM", "Duke 390", 2019, 167, "factory"),
     ("Bajaj", "Pulsar NS200", 2019, 136, "factory"),
     ("Bajaj", "Pulsar RS 200", 2015, 141, "factory"),
-    ("Yamaha", "YZF-R15 V3", 2018, 139, "factory"),
+    ("Yamaha", "YZF-R15 V3", 2017, 139, "factory"),
     ("TVS", "Apache RR 310", 2020, 160, "factory"),
     # ── 2-stroke classics ─────────────────────────────────────────────────
     ("Yamaha", "RD350", 1973, 175, "factory"),

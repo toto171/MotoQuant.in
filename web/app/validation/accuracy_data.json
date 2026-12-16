@@ -10,14 +10,14 @@
  "n_stated_conditions": 185,
  "overall": {
   "n": 283,
-  "w_mean_abs": 0.2183,
-  "w_bias": -0.0414,
-  "raw_mean_abs": 0.2421
+  "w_mean_abs": 0.2193,
+  "w_bias": -0.0404,
+  "raw_mean_abs": 0.2429
  },
  "distribution": {
-  "within_0_05": 48,
-  "within_0_10": 92,
-  "within_0_20": 157,
+  "within_0_05": 47,
+  "within_0_10": 91,
+  "within_0_20": 156,
   "within_0_50": 254,
   "within_1_00": 275
  },
@@ -73,9 +73,9 @@
   },
   "entry-150-200": {
    "n": 11,
-   "w_mean_abs": 0.2603,
-   "w_bias": 0.0127,
-   "raw_mean_abs": 0.5032,
+   "w_mean_abs": 0.2893,
+   "w_bias": 0.0417,
+   "raw_mean_abs": 0.5251,
    "label": "Entry (150-200cc)"
   },
   "cruiser-700-1300": {
@@ -150,27 +150,6 @@
    "cluster": "litre-sport-195+",
    "cluster_label": "Litre hyper-sport (195 hp+)",
    "source": "MotoStatz (Dragy, ZX-10R 9.98s @151mph; RR lighter race-spec)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R15 V3",
-   "year": 2018,
-   "disp_cc": 155.0,
-   "real_et": 17.62,
-   "sim_et": 17.6203,
-   "delta": 0.0003,
-   "abs_delta": 0.0003,
-   "real_trap": 118,
-   "sim_trap": 118.5,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "MotoStatz 2020 (instrumented)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
@@ -5072,6 +5051,44 @@
      "sim_et": 10.7664,
      "delta": 0.3864,
      "conditions": "sport-rider-hpcc"
+    }
+   ]
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R15 V3",
+   "year": 2017,
+   "disp_cc": 155.0,
+   "real_et": 17.56,
+   "sim_et": 17.8006,
+   "delta": 0.2406,
+   "abs_delta": 0.2406,
+   "real_trap": 118,
+   "sim_trap": 118.5,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "MotoStatz 2020 (instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "MotoStatz 2020 (instrumented)",
+     "weight": 1.0,
+     "real_et": 17.62,
+     "sim_et": 17.6203,
+     "delta": 0.0003,
+     "conditions": null
+    },
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, All New R15, 6/2017)",
+     "weight": 1.0,
+     "real_et": 17.5,
+     "sim_et": 17.9808,
+     "delta": 0.4808,
+     "conditions": null
     }
    ]
   },

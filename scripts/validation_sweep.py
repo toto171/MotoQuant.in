@@ -4912,6 +4912,27 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         "Otomotif Racelogic instrumented 402m test (Indonesia, 9/2017)",
         "otomotif",
     ),
+    # Otomotif, "Seberapa Cepat Akselerasi dan Top Speed All New Yamaha
+    # R15? Temukan Jawabannya di Sini" (2 June 2017), "Diukur mengunakan
+    # Racelogic Performance Box di sirkuit Sentul, Bogor": "402 meter:
+    # 17,5 detik (@120,5 km/j)". The Indonesian All New R15 is the third
+    # generation, which went on sale there in April 2017; the catalog entry
+    # starts in 2017 since 16 December 2026 (reports/r15_v3_band_2026_12_16.md).
+    # The article names no tester weight and no dyno run of this bike
+    # (Otomotif's Dynojet run of 13 March 2017 is of another unit), so the
+    # row carries no conditions. The page is bylined "Advertorial"; the
+    # figures are Otomotif's own Racelogic measurements in the format of its
+    # other test rides. Read twice, the second read blind (2026-12-16).
+    # URL: https://otomotifnet.gridoto.com/read/231142045/seberapa-cepat-akselerasi-dan-top-speed-all-new-yamaha-r15-temukan-jawabannya-di-sini
+    (
+        "Yamaha",
+        "R15 V3",
+        2017,
+        17.50,
+        120.5,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, All New R15, 6/2017)",
+        "otomotif",
+    ),
     # inSella 0-400 m tests of bikes already scored against another test
     # (2026-12-15, each read twice; see the inSella block in BENCHMARKS).
     # inSella, "Kawasaki Ninja 400 2018": "0-400 m" 13,7 s
