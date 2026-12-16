@@ -701,6 +701,13 @@ DUCATI_DIAVEL_1260S_2019 = spec_from_dict(
         "stroke_mm": 71.5,
         "compression_ratio": 13.0,
         "cylinders": 2,
+        "rated_power": {
+            "kw": 117.0,
+            "reads": [
+                "MCNews ?p=246699 (Ducati launch data): '159 hp (117 kW) at 9500rpm'",
+                "motorcyclespecs Diavel 1260 S: '159 hp / 117 kW @ 9500 rpm'",
+            ],
+        },
         # Rating: MCNews ?p=246699 "159 hp (117 kW) at 9500rpm and 129 Nm (13.1
         # kgm) at 7500 rpm"; motorcyclespecs "159 hp / 117 kW @ 9500 rpm". 117 kW
         # x 1.341 = 156.9 hp (Ducati's "hp" is CV).

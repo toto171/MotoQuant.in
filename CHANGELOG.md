@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — rated power as a sourced field, held by CI (2026-12-16)
+- A catalog row records its maker's kW as its own field (`rated_power`: the
+  figure and two reads), `spec_from_dict` derives `peak_power_hp` from it
+  (kW × 1.341, 0.1 hp), and `scripts/check_rated_power.py` (`make
+  rated-power`, CI) fails a row whose hp is not that conversion, a field
+  with fewer than two reads, or a row with no field that is not listed in
+  `tests/data/rated_power_unsourced.json`. It prints the unsourced rows per
+  class: 13 of 537 rows are sourced to start, the rest follow class by
+  class. No simulated time moves. `reports/rated_power_2026_12.md`.
+
 ### Added — a second CB150R test; the Satria F150 FI test's speed and tester (2026-12-16)
 - GridOto's 12 January 2018 Racelogic test of the Honda All New CB150R
   (402 m in 18.6 s at 111.2 km/h) is a second test of the CB150R StreetFire
