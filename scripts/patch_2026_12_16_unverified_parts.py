@@ -20,6 +20,10 @@ to the Interceptor 650 and Continental GT 650, the printed-weights pass
 writes S&S's weight, and Arrow's "RE 650 Full System" is marked unverified
 (``UNSETTLED_PARTS``).
 
+Section 56 (S&S's Grand National full system): named fitment narrows it to
+three M8 Softails, and the fit-check pass marks the two named only by
+dealers unverified.
+
 Idempotent: a second run changes nothing. Chain position: last.
 
 Usage:
@@ -39,6 +43,9 @@ from motoquant.database.seed_catalogs.exhaust_class import (  # noqa: E402
 )
 from motoquant.database.seed_catalogs.exhaust_identity import (  # noqa: E402
     apply_exhaust_identity,
+)
+from motoquant.database.seed_catalogs.fit_checks import (  # noqa: E402
+    apply_fit_checks,
 )
 from motoquant.database.seed_catalogs.named_fitment import (  # noqa: E402
     apply_named_fitment,
@@ -74,6 +81,7 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         classes = apply_exhaust_class_gain(conn, dry_run=dry_run)
         named = apply_named_fitment(conn, dry_run=dry_run)
         weights = apply_printed_weights(conn, dry_run=dry_run)
+        checks = apply_fit_checks(conn, dry_run=dry_run)
         marks = apply_unsourced_marks(conn, dry_run=dry_run)
     finally:
         conn.close()
@@ -88,6 +96,7 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         + classes["large_slip_on"]["changed"],
         "named_rows_changed": named["changed"],
         "printed_weights_changed": weights["changed"],
+        "fit_checks_changed": checks["changed"],
         "marks_changed": marks["changed"],
     }
 

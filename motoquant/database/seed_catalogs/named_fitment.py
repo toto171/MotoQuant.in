@@ -110,6 +110,19 @@ and Indian lists and on dealers' fitment lists:
   Pursuit, and the FTR 1200 S's Grand National is its own row
   (``SS-FTR1200-SLIP``).
 
+Section 56 narrows S&S's Grand National full system:
+
+* **S&S Grand National full system** (``SS-GN-CRUISE``) fitted every
+  Harley-Davidson and Indian V-twin cruiser and tourer from 800 cc. S&S's
+  Grand National systems are the 2-2 for the M8 Softail (S&S's page: 2018-19
+  Street Bob, Low Rider, Slim, Fat Bob and Deluxe; dealers list the Fat Bob
+  114 to 2023, the Low Rider S 2020-2024 and the Street Bob to 2024-2026) and
+  the 2-1 for the Indian Scout 2015-2023, which is its own row
+  (``SS-SCOUT-GN``). The rule names the Fat Bob 114, Street Bob 114 and Low
+  Rider S 117; the 800 cc floor goes. S&S sells Touring, Sportster, Indian
+  Chief and Challenger owners other full systems (Sidewinder, SuperStreet,
+  Qualifier) and lists none for the Nightster, V-Rod or 2025 Scouts.
+
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). ``drop`` names match keys the maker's list
 makes wrong, with the value the row was written with. Rows named for one
@@ -151,17 +164,36 @@ _NS200 = [
 # the value the row was written with ("drop", optional), the product's
 # fitment as the maker's list states it ("fits"), and the pages read ("urls").
 NAMED_FITMENT: dict[str, dict] = {
+    # section 56: the 2-2 system is an M8 Softail part; the Scout's 2-1 is
+    # its own row, SS-SCOUT-GN (fit_checks.py marks the later-year Softails)
     "SS-GN-CRUISE": {
-        "add": {"manufacturers": _CRUISER_MAKERS},
+        "add": {
+            "manufacturers": _CRUISER_MAKERS,
+            "models": [
+                "Fat Bob 114 (2018-2026)",
+                "Street Bob 114 (2021-2026)",
+                "Low Rider S 117 (2022-2026)",
+            ],
+        },
+        "drop": {"displacement_min_cc": 800},
         "fits": (
-            "S&S Grand National systems: Harley-Davidson and Indian V-twin "
-            "cruisers and tourers from 800 cc"
+            "S&S Grand National full systems: the 2-2 for M8 Softails "
+            "(550-0815A / 550-0816A; S&S: 2018-19 Street Bob, Low Rider, Slim, "
+            "Fat Bob and Deluxe; dealers list later years and the Low Rider S) "
+            "and the 2-1 for the Indian Scout 2015-2023 (4111-266, row "
+            "SS-SCOUT-GN). None for Touring, Sportster, Nightster, V-Rod, the "
+            "2025 Scouts or the Indian Chief, Challenger, Chieftain and Pursuit"
         ),
         "urls": [
             "https://partsgiant.com/p359341-s-and-s-grand-national-2-into-2-"
             "exhaust-system?r=b-31964",
             "https://www.partsgiant.com/p419502-s-and-s-grand-national-2-into-1-"
             "exhaust-system",
+            "https://www.sscycle.com/products/grand-national-2-2-for-m8-softail-"
+            "reg-models-chrome",
+            "https://americanclassicmotors.com/products/550-0816a",
+            "https://speed-kingscycle.com/products/s-s-cycle-grand-national-2-2-"
+            "50-state-exhaust-system-for-2018-19-hd-softail-fat-bob-m8-models",
         ],
     },
     "VH-HO-2IN1": {

@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — S&S's Grand National full system fits the M8 Softails S&S lists (2026-12-16)
+- S&S's "Grand National Cruiser Full System" fitted every Harley-Davidson and
+  Indian cruiser and tourer from 800 cc (19 bikes). S&S's Grand National
+  systems are the 2-2 for the M8 Softail and the 2-1 for the Indian Scout,
+  which has its own row. The row now fits the Fat Bob 114, Street Bob 114 and
+  Low Rider S 117; the last two are named only by dealers (S&S's page covers
+  2018-19) and are marked unverified. Fits 37,779 → 37,763 (report
+  section 56).
 ### Changed — S&S's Grand National slip-on fits the Harleys and Indians S&S lists (2026-12-16)
 - S&S's "Grand National Slip-On (HD/Indian V-Twin)" fitted every Harley-Davidson
   and Indian V-twin from 800 cc. It now fits the 13 bikes S&S's Grand National

@@ -2,8 +2,8 @@
 tests/test_named_fitment.py
 ===========================
 December 2026 mod audit (reports/mod_audit_2026_12.md, sections 19, 22, 26, 31,
-40 and 53-55): rows named for one bike, or for a product line sold per model
-(S&S's Grand National slip-on, section 55), fit the bikes they are named for
+40 and 53-56): rows named for one bike, or for a product line sold per model
+(S&S's Grand National slip-on and full system, sections 55-56), fit the bikes they are named for
 and the bikes the maker's list for that product names, not every model of the
 same maker and engine size.
 
@@ -46,7 +46,28 @@ _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 # Bikes each row lost. A named bike may only go where the maker sells it a
 # different part (DNA: the 2015-18 S 1000 RR and the 2025 M 1000 RR).
 DROPPED = {
-    "SS-GN-CRUISE": {"Diavel 1260 S (2019-2022)", "V100 Mandello S (2022-2026)"},
+    # section 56: S&S's Grand National 2-2 is an M8 Softail system; the
+    # Scout's 2-1 is its own row, SS-SCOUT-GN
+    "SS-GN-CRUISE": {
+        "Diavel 1260 S (2019-2022)",
+        "V100 Mandello S (2022-2026)",
+        "Scout (2015-2024)",
+        "Low Rider ST (2022-2026)",
+        "Road Glide (2023-2026)",
+        "VRSCA V-Rod (2002-2006)",
+        "Chief Dark Horse (2022-2026)",
+        "Pursuit Dark Horse (2024-2025)",
+        "Nightster (2022-2026)",
+        "Chieftain Dark Horse (2023-2026)",
+        "Scout Bobber (2025-2026)",
+        "Sport Chief (2023-2026)",
+        "Breakout 117 (2023-2026)",
+        "Iron 883 (2016-2022)",
+        "Forty-Eight (2016-2022)",
+        "Challenger (2020-2026)",
+        "101 Scout (2025-2026)",
+        "Chief Bobber Dark Horse (2022-2026)",
+    },
     "VH-HO-2IN1": {"Diavel 1260 S (2019-2022)", "V100 Mandello S (2022-2026)"},
     # section 31: the row is SC-Project's 2009-2014 Oval pair
     "SCP-R1-FULL": {
@@ -285,10 +306,16 @@ class TestShippedRows:
                 assert m in names, (pn, m)
 
     def test_cruiser_systems_fit_only_harley_and_indian(self, shipped):
+        # S&S's Grand National 2-2 is a Harley-Davidson M8 Softail system
+        # (section 56); Vance & Hines's Hi-Output fits both makers' bikes
         rows, bikes = shipped
-        for pn in ("SS-GN-CRUISE", "VH-HO-2IN1"):
+        expected = {
+            "SS-GN-CRUISE": {"Harley-Davidson"},
+            "VH-HO-2IN1": {"Harley-Davidson", "Indian"},
+        }
+        for pn, want in expected.items():
             makers = {b["manufacturer"] for b in bikes if is_compatible(rows[pn], b)[0]}
-            assert makers == {"Harley-Davidson", "Indian"}, pn
+            assert makers == want, pn
 
     def test_a_dropped_named_bike_has_its_own_part(self, shipped):
         # a row keeps the bikes its name names; the M 1000 RR filter loses
