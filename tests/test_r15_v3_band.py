@@ -13,6 +13,7 @@ tests. Both documents were read twice, the second read blind
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -85,3 +86,31 @@ def test_the_sourced_figures_follow_the_entry():
     }
     assert "yamaha|yzf-r15 v3|2017" in keys
     assert "yamaha|yzf-r15 v3|2018" not in keys
+
+
+def test_the_rating_is_yamahas_kilowatts_in_hp():
+    # Yamaha India prints "19.3 PS" and Yamaha Indonesia 14.2 kW; the row
+    # carried the PS figure as hp until 16 December 2026
+    # (reports/r15_v3_siblings_2026_12_16.md).
+    spec = _spec()
+    assert spec.peak_power_hp == round(14.2 / 0.745699872, 2)
+    mt15 = [
+        s
+        for s in ALL_KNOWN_BIKES
+        if s.manufacturer == "Yamaha" and s.model_name == "MT-15 (Indonesia)"
+    ]
+    assert len(mt15) == 1
+    assert mt15[0].peak_power_hp == spec.peak_power_hp
+
+
+def test_the_wheel_curve_sits_between_otomotifs_dyno_readings():
+    # Otomotif's Dynojet 250i at Sportisi: All New R15 16.33 dk (2017),
+    # R15M 15.67 dk (2022). The library curve is at the wheel and peaks
+    # between them, so the bike is simulated at its measured power.
+    curve = get_dyno_curve("Yamaha", "YZF-R15 V3", 2017)
+    assert curve.is_at_wheel
+    peak_hp = max(
+        t * r * 2 * math.pi / 60 / 745.699872
+        for t, r in zip(curve.torque_nm, curve.rpm)
+    )
+    assert 15.67 <= peak_hp <= 16.33
