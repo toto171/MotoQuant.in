@@ -11,6 +11,17 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — Daytona's 150 cc exhaust row fits the Yamahas Daytona lists (2026-12-16)
+- The "TPS Full System SE Asia 150" row fitted every four-stroke up to 165 cc
+  on a 428 chain (55 bikes, 0.40-0.57 s each). Daytona sells no "TPS"
+  exhaust (its TPS is a throttle sensor); Daytona Indonesia's GP Taper
+  exhausts are listed for Indonesian Yamahas. Read twice: the row keeps the
+  YZF-R15 V2 and V3 and the Indonesian MT-15, with the Indian MT-15, XSR155,
+  Y15ZR and Exciter 150 unverified, and is renamed "GP Taper Exhaust 150".
+  Values and class are unchanged.
+- 32 bikes are left with no exhaust row and are listed as known gaps.
+  `seed_catalogs/maker_lines_daytona.py`, report section 46.
+
 ### Fixed — litre-sport ratings at the makers' static kW (2026-12-16)
 - 27 rows in and next to the litre-sport class carried a metric figure (PS,
   CV), Kawasaki's ram-air figure or the F4 RC's race-kit figure as hp, or a

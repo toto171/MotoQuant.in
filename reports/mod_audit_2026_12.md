@@ -3470,3 +3470,90 @@ stored as inline fours, which is why the row fitted them; the Arrow
 Hayabusa row (`AR-HAYA-PR-TI`) is the next bike-named row to read. Next:
 Daytona's 150 cc full system, the generic air filter rows and the generic
 ECU and fuel device rows.
+
+## 46. Daytona's 150 cc exhaust: the row fits the Yamahas Daytona lists
+
+`DAY-TPS-150` ("TPS Full System SE Asia 150", Daytona, retailer "Daytona
+Thailand", x1.053 in `SMALL_EXHAUSTS`, -3 kg) fitted every four-stroke of
+up to 165 cc on a 428 chain: 55 catalog bikes, from the Splendor Plus and
+the Indian 125s to the SE Asian 150s and the European 125s. It gave each
+of them 0.40-0.57 s, the largest gain of any generic row read so far, and
+for 33 of them it was the only exhaust.
+
+No Daytona exhaust is called "TPS". Daytona Indonesia's "TPS" is a
+throttle position sensor, and no "Daytona Thailand" was found. Daytona
+Indonesia (PT Daytona Azia, whose exhausts are made in Indonesia under
+Daytona Japan's supervision) sells GP Taper exhausts. Its current
+catalogue lists them for scooters only, but Yamaha Indonesia has sold
+them as accessories: the GP Taper and GP Taper Slash for the All New R15
+(2017), the GP Taper for the MT-15 (2019), part 90798-C0284 for the
+XSR155 and 90798-C0283, a full exhaust system, for the WR155 (not in this
+row's fit). A dealer lists GP Taper Exhaust System 4505 for the All New
+R15 VVA, Daytona's own pages name a "GP Taper R15" and a GP Taper system
+for the Jupiter MX King, and a 2014 launch article describes Daytona's
+racing exhaust for the R15 and Vixion (it writes "GT Taper Competition").
+Under the maker-line ruling quoted in section 41 the row stays, fitted to
+the bikes these pages name, and is renamed "GP Taper Exhaust 150 (GP
+Taper, Slash or Short, by bike)".
+
+Every bike was read; none was sampled. A fresh reader, given only the
+maker, the kind and the 55 bikes, found the same (19 searches, 15
+fetches): the sensor, the R15, MX King, XSR155 and WR155 listings, and no
+Daytona exhaust for any Honda, Suzuki, Indian or European bike. Two traps:
+cheap Indonesian "Daytona" mufflers are a style name on multi-fit pipes,
+and India's "Daytona exhaust" for the R15 is an Xtremeonlinestore
+slip-on.
+
+| Fit | Bikes |
+|---|---|
+| Listed (3) | YZF-R15 V2 (2011-2017), YZF-R15 V3 (2018-2021), MT-15 (Indonesia) (2019-2024) |
+| Unverified (5) | MT-15 V1 and V2 (the listings name the Indonesian MT-15, not India's); XSR155 (part number, no years); Y15ZR (Malaysia) and Exciter 150 (Vietnam) (Daytona's MX King page, this bike's Indonesian name, could not be opened again and gives no years) |
+| Removed (47) | 29 Indian-market bikes (Bajaj, Hero, Honda, Suzuki, TVS and Yamaha India, the FZ-X and R15 V1 among them), 7 European 125s and 6 SE Asian Hondas, with no Daytona exhaust found; the R15 V4 and R15M (the listings name the 2017 generation); the Y15ZR V2 and Exciter 155 (155 VVA generation); the Raider R150 Fi ("Daytona" Satria pipes are a style name) |
+
+Removing the 47 fits takes 0.409-0.571 s (median 0.452 s) off what each
+bike's mods could reach; the largest is the Splendor Plus, the smallest
+the Exciter 155. The 8 kept bikes keep 0.396-0.438 s (sim on main
+712e5fa).
+
+**Values.** No value changes. Whether the R15 and MT-15 GP Taper includes
+the header is not established (the shop titles say muffler); the class
+does not depend on it, because every fitted bike is under 50.4 hp and so
+in `SMALL_EXHAUSTS` (x1.053) either way. The row keeps its price and mass,
+neither of which is Daytona's: Yamaha Indonesia sold the GP Taper at Rp
+1.46-1.65 million (2017-2019), not INR 14,500.
+
+**Bikes left without an exhaust.** 32 bikes had no other exhaust row: the
+FZ-X, FZ-S FI V3, YZF-R15 V1, YZF-R125, MT-125, XSR125, Y15ZR V2, the
+Hondas (RS150R, Winner X, Supra GTR 150, Sonic 150R, CB150R, CBR150R,
+Shine 125, SP 125, CB125R), Bajaj's Pulsar 150, P150, N150, N125, NS125,
+125 Neon and Freedom 125, Hero's Splendor Plus, Glamour 125, Passion XPro 110 and
+Xtreme 125R, TVS's Raider 125, Suzuki's GSX-S125, GSX-R125 and Raider
+R150 Fi and the Husqvarna Svartpilen 125. They are
+listed in `NO_EXHAUST_BIKES` and in the catalog tests' known exhaust
+gaps. The Splendor Plus, GSX-S125 and Svartpilen 125 drop to 17 parts and
+join the low-part-count list. Real exhausts exist for several of them
+(Akrapovič, Arrow and Mivv for the Yamaha 125s, Yoshimura's R-77S for the
+GSX-R125 and GSX-S125, a Tanio system for the CB125R, Yoshimura Japan for
+the YZF-R15, Akrapovič for the 2011-16 CBR150R); adding rows for them is
+the next section.
+
+Code:
+- `seed_catalogs/maker_lines_daytona.py` (`DAYTONA_LINES`, the 55 bikes in
+  `DAYTONA_BIKES`, the 32 in `NO_EXHAUST_BIKES`), merged into
+  `MAKER_LINES` in `maker_lines.py`; the seed hook and
+  `scripts/patch_2026_12_16_maker_lines.py` apply it (DB part 241 only);
+- `tests/test_maker_lines.py` covers section 46: the row settles the 55
+  bikes, keeps "GP Taper" in its name and loses "TPS", and the bikes left
+  with no exhaust are exactly `NO_EXHAUST_BIKES`;
+- `tests/test_stroke_fitment.py`: a four-stroke-only row narrowed to named
+  bikes keeps its stroke rule as a guard that drops nothing.
+
+Re-pinned: generic power rows ≥ 37 (the row now names its bikes).
+
+No stock time moves; the baselines are bit-identical and accuracy matches
+its baseline. The evidence is in `scripts/mod_evidence_2026_12.json` under
+"daytona_maker_lines" (the row, fit checks, the second read, the bikes
+left without an exhaust, leads).
+
+Next: real exhaust rows for the bikes left without one, then the Arrow
+Hayabusa row, the generic air filter rows and the generic ECU rows.
