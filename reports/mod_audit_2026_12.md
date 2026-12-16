@@ -4152,8 +4152,8 @@ Code:
   `test_exhaust_identity.py` and `test_printed_weights.py` (through the
   evidence), `test_unverified_parts.py` (`TestUnsettled`).
 
-DB: parts 248 (S&S) and 182 (Arrow) change. Fits go from 37,765 to 37,761 (4
-lost, none gained). Parts stay at 522. Re-pinned in
+DB: parts 248 (S&S) and 182 (Arrow) change. Fits go from 37,793 to 37,789 on
+main after the Supra GTR 150 split (PR 329): 4 lost, none gained. Parts stay at 522. Re-pinned in
 `tests/test_value_sources.py`: 286 rows marked unsourced (S&S's mass change
 is now sourced). No stock time moves: the baselines are bit-identical and
 accuracy matches its baseline.

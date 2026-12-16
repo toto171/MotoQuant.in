@@ -184,7 +184,7 @@ export default function BikesCatalogClient({ children = null }) {
         title="Bikes"
         lede={
           <>
-            540 motorcycles you can simulate. Pick one to see its predicted time. Missing yours?{' '}
+            541 motorcycles you can simulate. Pick one to see its predicted time. Missing yours?{' '}
             <button
               type="button"
               onClick={() => setSuggestOpen(true)}

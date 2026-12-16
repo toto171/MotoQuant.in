@@ -10,8 +10,8 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "540 bikes" / "522 parts" / "254 tires" /
- * "20 venues" / "315 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS.
+ * (`num: N, label: 'BIKES'`), the "541 bikes" / "522 parts" / "254 tires" /
+ * "20 venues" / "316 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS.
  * TOP10 is computed from the sweep data (lib/topTen.js).
  */
 
@@ -30,7 +30,7 @@ import { topTen } from '../lib/topTen';
 
 const HOME_TITLE = 'Motorcycle quarter-mile and drag race simulator | MotoQuant';
 const HOME_DESCRIPTION =
-  "Free quarter-mile simulator for 540 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
+  "Free quarter-mile simulator for 541 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
 
 export const metadata = {
   title: { absolute: HOME_TITLE },
@@ -61,7 +61,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_16_sport_600_1000_ratings.json).
+// (reports/acc_final_2026_12_16_supra_gtr_split.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -70,7 +70,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.1058, mae: 0.228, n: 24 },
   { name: 'Sport bikes, 600–1000 cc', bias: -0.0027, mae: 0.1734, n: 81 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0331, mae: 0.1749, n: 48 },
-  { name: 'All bikes, weighted overall', bias: -0.0415, mae: 0.2213, n: 284 },
+  { name: 'All bikes, weighted overall', bias: -0.0423, mae: 0.2212, n: 284 },
 ];
 
 // The ten smallest differences among benchmarks that are not derived
@@ -80,7 +80,7 @@ const TOP10 = topTen(accuracyData);
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
-  { num: 540, label: 'BIKES' },
+  { num: 541, label: 'BIKES' },
   { num: 522, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
@@ -125,7 +125,7 @@ const TASKS = [
 const STEPS = [
   {
     title: 'Pick your bike',
-    body: 'Choose from 540 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
+    body: 'Choose from 541 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
   },
   {
     title: 'Say where you are racing',
@@ -190,12 +190,12 @@ export default function HomePage() {
                   Open the simulator
                 </Link>
                 <Link href="/bikes" className="btn-ghost">
-                  Browse 540 bikes
+                  Browse 541 bikes
                 </Link>
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 315 published tests.
+                Checked against 316 published tests.
               </p>
             </div>
 
@@ -252,7 +252,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 284 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.22 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 285 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.22 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

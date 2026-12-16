@@ -17,8 +17,22 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   accessory 1990462). It is renamed, fits those two bikes only, and takes
   S&S's printed weight (22.4 lb stock, 10.8 lb: -5.3 kg). Arrow's "RE 650
   Full System" was not found anywhere that could be read, but Arrow's own
-  catalogue could not be read, so it stays, marked unverified. Fits 37,765 →
-  37,761 (report section 54).
+  catalogue could not be read, so it stays, marked unverified. Fits 37,793 →
+  37,789 (report section 54).
+### Changed — the Supra GTR 150 split by Astra Honda's two ratings; a second test (2026-12-16)
+- The Supra GTR 150 (Indonesia) entry, 2018-2024 at 15.8 hp and 13.8 Nm
+  (neither Astra Honda's), is now two: 2016-2018 at the launch rating,
+  11.6 kW (15.6 hp) and 13.5 Nm, and 2019-2024 at the refresh's 12.0 kW
+  (16.1 hp) and 14.2 Nm, each with the `rated_power` field and two reads.
+  `scripts/patch_2026_12_16_supra_gtr_split.py` renames the old row in place
+  and imports the 2016 bike (540 to 541 bikes).
+- Otomotif's June 2016 test scores the 2016 entry in range, and the
+  same-platform fallback is gone. GridOto's 29 February 2020 Racelogic test
+  of the refreshed bike (402 m in 18.3 s at 107.5 km/h) scores the 2019
+  entry: the sim is 0.23 s quick on it.
+- Every page was read twice, the second read blind. Headline 0.2213 over
+  284 runs to 0.2212 over 285; commuter class 0.296 to 0.286 s
+  (reports/supra_gtr_split_2026_12_16.md).
 ### Changed — Royal Enfield 350 slip-ons fit what their makers list (2026-12-16)
 - Zard's "Conical" slip-on is its 2006-2009 Bullet 350 / 500 part, so it
   now fits the Bullet 500 (2008-2020) instead of every Royal Enfield 350.
