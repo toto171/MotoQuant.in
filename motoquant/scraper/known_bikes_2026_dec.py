@@ -306,7 +306,10 @@ BMW_R1300R_2025 = spec_from_dict(
         "stroke_mm": 73.0,
         "compression_ratio": 13.3,
         "cylinders": 2,
-        "peak_power_hp": 144.8,  # 108 kW
+        # Rating: BMW Motorrad UK technical data "107 kW at 7,750 rpm", "149 Nm at
+        # 6,500 rpm"; motorcyclespecs press text "107 kW (145 hp)" at 7 750 rpm
+        # (its table prints 108 kW). 107 kW x 1.341 = 143.5 hp.
+        "peak_power_hp": 143.5,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 149.0,
         "peak_torque_rpm": 6500,
