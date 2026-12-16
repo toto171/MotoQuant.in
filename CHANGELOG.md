@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the site's accuracy figures follow the sweep (2026-12-16)
+- The "10 closest matches" table on the landing page and /docs/validation is
+  computed from `web/app/validation/accuracy_data.json` at build time
+  (`web/lib/topTen.js`) instead of typed by hand; it had fallen behind the
+  sweep twice.
+- `scripts/audit_headline_stats.py` now also checks "N published tests",
+  "across N matches", the README's and FAQ's bias and within-0.20 s figures,
+  and reads its truth from the sweep file alone where the simulator is not
+  installed (`viz_truth()`). The sweep file carries `n_benchmarks`.
+- New CI test `tests/test_site_figures.py` fails when a quoted figure differs
+  from the sweep; it runs in the Python, web and docs jobs. Twenty stale
+  figures it found are fixed (311 published tests for 314, 288 matches for
+  283, the README's +0.007 s bias for −0.041 s). The 2.0 release post keeps
+  its dated figures, marked historical.
+
 ### Data — second tests for one-test bikes; the Duke 250 on its own generation (2026-12-16)
 - Three Sport Rider passes become second tests: the 2014 Z1000 (7/14), the
   2012 RC8 R (9/12) and the 2007 1098S (9/07, scoring the 1098), each

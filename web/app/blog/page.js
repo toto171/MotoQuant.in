@@ -46,7 +46,7 @@ const POSTS = [
     tags: ["release", "open source", "accuracy"],
     title: "MotoQuant 2.0 is open source, including where it is wrong",
     excerpt:
-      "MotoQuant 2.0 is free and open source under Apache-2.0, with no accounts and no paid plans. Across 263 matches with published tests it is off by 0.25 s on average. Sport bikes do best; small bikes, singles and two-strokes still come out about a quarter of a second quick or slow on average, and an individual bike can be off by more. What changed, where it is wrong, and how your timeslip makes it better.",
+      "MotoQuant 2.0 is free and open source under Apache-2.0, with no accounts and no paid plans. Across 263 matches with published tests it is off by 0.25 s on average. Sport bikes do best; small bikes, singles and two-strokes still come out about a quarter of a second quick or slow on average, and an individual bike can be off by more. What changed, where it is wrong, and how your timeslip makes it better.", // [historical baselines] the 2.0 release figures
   },
   {
     slug: "pulsar-n125-vs-raider-125-vs-glamour-125-quarter-mile-physics",

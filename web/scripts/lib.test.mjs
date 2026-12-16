@@ -325,3 +325,42 @@ test('a daily-limit 429 offers the visitor their own key', () => {
   assert.equal(assistant.describeChatFailure(new Error('Failed to fetch')).text, 'Failed to fetch');
   assert.equal(assistant.describeChatFailure(undefined).text, 'Request failed. Please try again.');
 });
+
+// The landing page's and /docs/validation's "10 closest matches" table
+// (lib/topTen.js), computed from the committed sweep data.
+const top = await load('../lib/topTen.js');
+const sweep = JSON.parse(
+  readFileSync(new URL('../app/validation/accuracy_data.json', import.meta.url), 'utf8'),
+);
+
+test('the top ten are the closest matches that are not estimates or unverified', () => {
+  const rows = top.topTen(sweep);
+  assert.equal(rows.length, 10);
+  assert.deepEqual(rows.map((r) => r.rank), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  const kept = sweep.bikes.filter((b) => !['derived', 'unverified'].includes(b.quality));
+  const tenth = Math.abs(rows[9].delta);
+  // nothing left out is closer than the tenth row
+  const closer = kept.filter((b) => b.abs_delta < tenth);
+  assert.ok(closer.length <= 9, closer.length);
+  for (const r of rows) {
+    const b = sweep.bikes.find((x) => `${x.make} ${x.model}` === r.name && x.year === r.year);
+    assert.ok(b, r.name);
+    assert.ok(!['derived', 'unverified'].includes(b.quality), r.name);
+    assert.equal(r.sim, b.sim_et);
+    assert.equal(r.target, b.real_et);
+  }
+  assert.ok(top.topTenMean(rows) <= tenth);
+});
+
+test('a derived estimate never enters the top ten, however close', () => {
+  const data = {
+    bikes: [
+      { make: 'A', model: 'Est', year: 2020, disp_cc: 150, real_et: 15, sim_et: 15, delta: 0, abs_delta: 0, source: 's', quality: 'derived' },
+      { make: 'B', model: 'Cite', year: 2020, disp_cc: 150, real_et: 15, sim_et: 15.001, delta: 0.001, abs_delta: 0.001, source: 's', quality: 'unverified' },
+      { make: 'C', model: 'Run', year: 2021, disp_cc: 155.0, real_et: 15, sim_et: 15.02, delta: 0.02, abs_delta: 0.02, source: 's', quality: 'instrumented' },
+    ],
+  };
+  const rows = top.topTen(data);
+  assert.deepEqual(rows.map((r) => r.name), ['C Run']);
+  assert.equal(rows[0].cc, '155 cc');
+});
