@@ -376,7 +376,14 @@ APRILIA_TUONO_V4_FACTORY_2025 = spec_from_dict(
         "stroke_mm": 53.3,
         "compression_ratio": 13.6,
         "cylinders": 4,
-        "peak_power_hp": 180.0,
+        "rated_power": {
+            "kw": 132.4,
+            "reads": [
+                "Motorrad & Reisen Tuono V4 Factory 2025: '180 PS ( 132,4 kW ) bei 11.800 U/min'",
+                "motofichas Tuono V4 2025 (the Factory is listed at the same 180 CV): 'Potencia máxima declarada: 180 CV (132,39 kW) a 11.800 rpm'",
+            ],
+        },
+        "peak_power_hp": 177.5,
         "peak_power_rpm": 11800,
         "peak_torque_nm": 121.0,
         "peak_torque_rpm": 9600,

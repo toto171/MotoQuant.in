@@ -212,9 +212,14 @@ QJMOTOR_SRK_800_RC_2023 = spec_from_dict(
         "stroke_mm": 55.2,
         # compression_ratio OMITTED — not published for the RC
         "cylinders": 4,
-        "peak_power_hp": 123.0,  # 123 hp @ 12,000 rpm — autoevolution
-        # (UK importer lists ~125 hp for the
-        # RR sibling — same platform)
+        "rated_power": {
+            "kw": 91.9,
+            "reads": [
+                "motorcycles.news SRK 800 RC 2026: '125 hp / 91.9 kW' at 12,000 rpm (125 is PS)",
+                "1000PS SRK 800 RC: 'Engine power 125 HP' at '12,000 rpm' (1000PS prints PS as HP; 125 PS = 91.9 kW)",
+            ],
+        },
+        "peak_power_hp": 123.2,
         "peak_power_rpm": 12000,
         "peak_torque_nm": 78.0,  # 78 Nm @ 10,000 rpm
         "peak_torque_rpm": 10000,
