@@ -11,6 +11,19 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Docs — which limit binds at the launch; adventure grip by tyre type not supported (2026-12-16)
+- Every scored adventure bike labelled by what holds its drive force to
+  100 km/h. Thirteen are grip-bound on the class default (1.15), four
+  wheelie-bound and seven engine-bound. The slow Ténéré 700 and Tuareg 660
+  are grip-bound, but so are the quick F850GS, X-ADV and DesertX: the
+  group's bias is -0.015 s and its spread 0.29 s. No tyre grip value is
+  sourced, and one common grip value loses held out. Nothing changed.
+- In mid twins 500-700 and singles 300-500, the two classes furthest from
+  their noise floor, engine-bound bikes carry 61 % and 68 % of the error.
+  For them the launch limits are worth 0.01-0.03 s. Leads: the Benelli 500
+  twins (quick) and the Royal Enfield 452 singles (slow) on inSella.
+  `reports/launch_limits_2026_12.md`.
+
 ### Fixed — the plain 848 and a duplicate 390 Duke (2026-12-16)
 - The entry named "848 EVO" (2008-2013) was the plain 848 beside the real
   848 EVO (2011-2013), with the EVO's rating. It is now "848", 2008-2010,
