@@ -128,19 +128,32 @@ product pages, exhaust lists and 2018 catalogue and on J&P's fitment lists:
 
 * **Vance & Hines Hi-Output 2-into-1** (``VH-HO-2IN1``) fitted every
   Harley-Davidson and Indian V-twin cruiser and tourer from 800 cc. Vance &
-  Hines's Hi-Output 2-into-1 is now the Stainless 2-1 Hi-Output (27331 /
-  47331), "developed exclusively for the Milwaukee-Eight Softail platform";
-  the earlier Hi-Output 2-into-1 Short fitted 1986-2017 Softails and
-  2006-2017 Dynas. The rule names the five M8 Softails on its list (Fat Bob
-  114, Street Bob 114, Low Rider S 117, Low Rider ST, Breakout 117); the
-  800 cc floor goes. Vance & Hines sells no 2-into-1 called Hi-Output for
-  the Sportster, Nightster, Touring, V-Rod or any Indian.
+  Hines's Hi-Output 2-into-1s are the Stainless 2-1 Hi-Output (27331 /
+  47331), "developed exclusively for the Milwaukee-Eight Softail platform",
+  and the Hi-Output RR for M8 Touring (section 58); the earlier Hi-Output
+  2-into-1 Short fitted 1986-2017 Softails and 2006-2017 Dynas. The rule
+  names the five M8 Softails on its list (Fat Bob 114, Street Bob 114, Low
+  Rider S 117, Low Rider ST, Breakout 117) and, since section 58, the Road
+  Glide; the 800 cc floor goes. Vance & Hines sells no 2-into-1 called
+  Hi-Output for the Sportster, Nightster, V-Rod or any Indian.
 * **Vance & Hines PowerDual 2-into-1** (``VH-PD-2IN1``) fitted every
   Harley-Davidson and Indian V-twin from 800 cc as a slip-on. Vance & Hines's
   Power Duals are head pipes for Harley-Davidson Touring (16371 / 46371 for
   2017-2025, mufflers not included; ``exhaust_identity.py`` renames the
   row). The rule names the Road Glide (Vance & Hines lists the Road Glide to
   2023, the Road Glide Limited to 2024).
+
+Section 58 corrects section 57 and names the Scout row's product:
+
+* **Vance & Hines Hi-Output 2-into-1** (``VH-HO-2IN1``) fits the Road Glide
+  again: Vance & Hines's Hi-Output RR (27321 / 47321, sold as the "2-into-1
+  Hi-Output RR"), one collector into a mid-length megaphone, is listed for
+  the 2017-2023 Road Glide and the Road Glide Limited to 2024. Section 57
+  had read only the Softail system.
+* **Vance & Hines Hi-Output, Indian Scout** (``VAH-SCOUT-HIO``) is Vance &
+  Hines's Hi-Output Grenades 2-into-2 (18554 / 18654), listed for the
+  2015-2019 Scout (``exhaust_identity.py`` renames it). The rule already
+  reached the Scout (2015-2024) only; it now names it.
 
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). ``drop`` names match keys the maker's list
@@ -226,6 +239,7 @@ NAMED_FITMENT: dict[str, dict] = {
                 "Low Rider S 117 (2022-2026)",
                 "Low Rider ST (2022-2026)",
                 "Breakout 117 (2023-2026)",
+                "Road Glide (2023-2026)",
             ],
         },
         "drop": {"displacement_min_cc": 800},
@@ -233,10 +247,11 @@ NAMED_FITMENT: dict[str, dict] = {
             "Vance & Hines Stainless 2-1 Hi-Output (27331 / 47331), made for "
             "the M8 Softail: Fat Bob 114 2018-2024, Street Bob 114 2021-2024, "
             "Low Rider S 2020-2024, Low Rider ST 2022-2024 and Breakout 2018-19 "
-            "and 2023-24 (J&P: will not fit Breakout). The earlier Hi-Output "
-            "2-into-1 Short fitted 1986-2017 Softails and 2006-2017 Dynas. None "
-            "for the Sportster, Nightster, Sportster S, Touring, V-Rod, Pan "
-            "America or any Indian"
+            "and 2023-24 (J&P: will not fit Breakout); and the Hi-Output RR "
+            "2-into-1 (27321 / 47321) for M8 Touring: Road Glide 2017-2023, "
+            "Road Glide Limited 2020-2024. The earlier Hi-Output 2-into-1 Short "
+            "fitted 1986-2017 Softails and 2006-2017 Dynas. None for the "
+            "Sportster, Nightster, Sportster S, V-Rod, Pan America or any Indian"
         ),
         "urls": [
             "https://www.vanceandhines.com/product/59/stainless-2-1-hi-output",
@@ -248,6 +263,28 @@ NAMED_FITMENT: dict[str, dict] = {
             "https://www.vanceandhines.com/category/13/exhaust/indian",
             "https://www.revzilla.com/motorcycle/vance-hines-stainless-hi-"
             "output-2-into-1-exhaust-for-harley",
+            "https://www.vanceandhines.com/product/23/hi-output-rr",
+            "https://fortnine.ca/en/vance-and-hines-2-into-1-hi-output-rr-pcx-"
+            "exhaust-system-27321",
+        ],
+    },
+    # section 58: the row is Vance & Hines's Hi-Output Grenades for the Scout
+    # (exhaust_identity.py renames it)
+    "VAH-SCOUT-HIO": {
+        "add": {"models": ["Scout (2015-2024)"]},
+        "fits": (
+            "Vance & Hines Hi-Output Grenades 2-into-2 (18554 / 18654; head "
+            "pipes and two Grenade mufflers): Indian Scout 2015-2019. Vance & "
+            "Hines sells no 2-into-1 for the Scout; its other Scout exhausts "
+            "are the Twin Slash 3 in. slip-ons (2015-2024) and, for the 2025 "
+            "Scouts, the Hi-Output slip-on"
+        ),
+        "urls": [
+            "https://lionparts.com/products/vance-hines-18554-hi-output-"
+            "grenades-2-into-2-exhaust-chrome-for-indian-scout",
+            "https://cdn.shopify.com/s/files/1/0531/8252/9723/files/18654.pdf",
+            "https://www.vanceandhines.com/product/73/twin-slash-3-slip-ons-scout",
+            "https://www.vanceandhines.com/product/24/hi-output-slip-on-scout",
         ],
     },
     # section 57: Power Duals is Vance & Hines's Touring head pipe

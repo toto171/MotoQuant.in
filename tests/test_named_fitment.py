@@ -2,9 +2,10 @@
 tests/test_named_fitment.py
 ===========================
 December 2026 mod audit (reports/mod_audit_2026_12.md, sections 19, 22, 26, 31,
-40 and 53-57): rows named for one bike, or for a product line sold per model
+40 and 53-58): rows named for one bike, or for a product line sold per model
 (S&S's Grand National slip-on and full system, sections 55-56; Vance & Hines's
-Hi-Output 2-into-1 and Power Duals, section 57), fit the bikes they are named for
+Hi-Output 2-into-1 and Power Duals, section 57, corrected in section 58, and its
+Scout Hi-Output Grenades, section 58), fit the bikes they are named for
 and the bikes the maker's list for that product names, not every model of the
 same maker and engine size.
 
@@ -69,12 +70,12 @@ DROPPED = {
         "101 Scout (2025-2026)",
         "Chief Bobber Dark Horse (2022-2026)",
     },
-    # section 57: Vance & Hines's Hi-Output 2-into-1 is an M8 Softail system
+    # section 57: Vance & Hines's Hi-Output 2-into-1 is an M8 Softail system;
+    # section 58: its Hi-Output RR 2-into-1 fits the Road Glide
     "VH-HO-2IN1": {
         "Diavel 1260 S (2019-2022)",
         "V100 Mandello S (2022-2026)",
         "Scout (2015-2024)",
-        "Road Glide (2023-2026)",
         "VRSCA V-Rod (2002-2006)",
         "Chief Dark Horse (2022-2026)",
         "Pursuit Dark Horse (2024-2025)",
@@ -88,6 +89,9 @@ DROPPED = {
         "101 Scout (2025-2026)",
         "Chief Bobber Dark Horse (2022-2026)",
     },
+    # section 58: the row is Vance & Hines's Hi-Output Grenades for the Scout,
+    # which its rule already reached alone
+    "VAH-SCOUT-HIO": set(),
     # section 57: the row is Vance & Hines's Power Duals Touring head pipe
     "VH-PD-2IN1": {
         "Sportster S (2021-2024)",

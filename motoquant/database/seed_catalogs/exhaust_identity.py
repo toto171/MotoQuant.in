@@ -68,6 +68,12 @@ row is renamed to it here, and its values come from that product.
   figure stays as it was, marked unsourced: Vance & Hines prints a dyno
   chart with no numbers.
 
+* **Vance & Hines's "Hi-Output 2-into-1" for the Indian Scout** (section
+  58). Vance & Hines sells no 2-into-1 for the Scout. Its Hi-Output system
+  for the 2015-2019 Scout is the Hi-Output Grenades 2-into-2 (18554 /
+  18654): head pipes, heat shields and two three-step Grenade mufflers. The
+  row is that system and stays a full system on the same bike.
+
 The part number stays as the catalog's key (saved builds name it); the
 name, type and fitment wording change, and so do the product details in
 ``specs`` where the product's page prints them. The old name and type are
@@ -263,6 +269,21 @@ EXHAUST_IDENTITY: dict[str, dict] = {
         "notes": (
             "Vance & Hines Power Duals head pipe 16371 (chrome) / 46371 (black) "
             "for Harley-Davidson Touring (2017-2025), mufflers not included"
+        ),
+    },
+    # section 58: Vance & Hines's Hi-Output system for the Scout is the
+    # Grenades 2-into-2
+    "VAH-SCOUT-HIO": {
+        "was": {
+            "model_name": "Hi-Output 2-into-1 Indian Scout Bobber (1133cc)",
+            "type": "full_system",
+        },
+        "model_name": "Hi-Output Grenades 2-into-2 Indian Scout (1133cc)",
+        "type": "full_system",
+        "notes": (
+            "Vance & Hines Hi-Output Grenades 2-into-2 full system 18554 / 18654 "
+            "(head pipes, heat shields and two three-step Grenade mufflers) for "
+            "the Indian Scout (2015-2019)"
         ),
     },
 }

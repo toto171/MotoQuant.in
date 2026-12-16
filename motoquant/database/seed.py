@@ -5559,8 +5559,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "days": 28,
         },
         # Fit narrowed 2026-12-16 to the five M8 Softails Vance & Hines lists
-        # its Stainless 2-1 Hi-Output for (seed_catalogs/named_fitment.py,
-        # fit_checks.py; mod audit section 57).
+        # its Stainless 2-1 Hi-Output for and the Road Glide its Hi-Output RR
+        # (seed_catalogs/named_fitment.py, fit_checks.py; mod audit sections
+        # 57-58).
         {
             "brand": "Vance Hines",
             "model": "Hi-Output 2-into-1 Cruiser",

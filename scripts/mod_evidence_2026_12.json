@@ -2481,7 +2481,7 @@
    },
    {
     "part_number": "VH-HO-2IN1",
-    "fits": "Vance & Hines Stainless 2-1 Hi-Output (27331 / 47331), made for the M8 Softail: Fat Bob 114 2018-2024, Street Bob 114 2021-2024, Low Rider S 2020-2024, Low Rider ST 2022-2024 and Breakout 2018-19 and 2023-24 (J&P: will not fit Breakout). The earlier Hi-Output 2-into-1 Short fitted 1986-2017 Softails and 2006-2017 Dynas. None for the Sportster, Nightster, Sportster S, Touring, V-Rod, Pan America or any Indian",
+    "fits": "Vance & Hines Stainless 2-1 Hi-Output (27331 / 47331), made for the M8 Softail: Fat Bob 114 2018-2024, Street Bob 114 2021-2024, Low Rider S 2020-2024, Low Rider ST 2022-2024 and Breakout 2018-19 and 2023-24 (J&P: will not fit Breakout); and the Hi-Output RR 2-into-1 (27321 / 47321) for M8 Touring: Road Glide 2017-2023, Road Glide Limited 2020-2024. The earlier Hi-Output 2-into-1 Short fitted 1986-2017 Softails and 2006-2017 Dynas. None for the Sportster, Nightster, Sportster S, V-Rod, Pan America or any Indian",
     "rule_adds": {
      "manufacturers": [
       "Harley-Davidson",
@@ -2492,7 +2492,8 @@
       "Street Bob 114 (2021-2026)",
       "Low Rider S 117 (2022-2026)",
       "Low Rider ST (2022-2026)",
-      "Breakout 117 (2023-2026)"
+      "Breakout 117 (2023-2026)",
+      "Road Glide (2023-2026)"
      ]
     },
     "catalog_bikes_before": [
@@ -2520,6 +2521,7 @@
     ],
     "catalog_bikes_after": [
      "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
      "Breakout 117 (2023-2026)",
      "Fat Bob 114 (2018-2026)",
      "Street Bob 114 (2021-2026)",
@@ -2529,7 +2531,6 @@
      "V100 Mandello S (2022-2026)",
      "Diavel 1260 S (2019-2022)",
      "Scout (2015-2024)",
-     "Road Glide (2023-2026)",
      "VRSCA V-Rod (2002-2006)",
      "Chief Dark Horse (2022-2026)",
      "Pursuit Dark Horse (2024-2025)",
@@ -2579,12 +2580,68 @@
       "read_1": "title 'Vance & Hines Stainless Hi-Output 2-into-1 Exhaust For Harley'; fitment behind a vehicle selector; tag manufacturer-harley-davidson; no other make in the text",
       "read_2": "title '... For Harley'; 'Price depends on fitment. Select your vehicle'; no make other than Harley-Davidson in the text",
       "read_2_by": "fresh agent that found the page by its own search"
+     },
+     {
+      "url": "https://www.vanceandhines.com/product/23/hi-output-rr",
+      "read_1": "the audit, 16 Dec 2026: 'Hi-Output RR', 'Inspired by the Vance & Hines Race Team competing in the King of the Baggers class'; hand TIG-welded headers stepping from 1.75 in. to 1.875 in. to 2.0 in. into a collector and a mid-length 4 in. megaphone; 27321 Stainless Brushed and 47321 Stainless Black USD 1,704.95, 27321-22 / 47321-22 USD 1,759.95; 27321 / 47321 fit CVO Road Glide Limited 2022-2023, Road Glide 2017-2023, Road Glide Limited 2020-2024, Road Glide ST 2022-2023, Road Glide Ultra 2017-2019 (the -22 versions to 2022); 'Will Not Fit' 2017-2022 FLHRXS, FLHXS, FLTRXS, FLHXSE, FLTRXSE, 2023 FLTRXS, 2024 FLHRXS; no power or weight figure (a dyno chart image only).",
+      "read_2": "Hi-Output RR, part numbers 27321 / 47321 and the -22 versions; fitment Road Glide 2017-2023, Road Glide Limited 2020-2024; 'Will Not Fit 2017–2022 FLHRXS, FLHXS, FLTRXS, FLHXSE, FLTRXSE; 2023 FLTRXS; 2024 FLHRXS'.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://fortnine.ca/en/vance-and-hines-2-into-1-hi-output-rr-pcx-exhaust-system-27321",
+      "read_1": "the audit: 'Vance and Hines 2-into-1 Hi-Output RR PCX Exhaust System - 27321', item 1397621, CAD 2,391.99, out of stock; 'Fits Milwaukee-Eight Touring models with standard saddlebags' ('Road Glide or other Touring model'); the fitment line names only Harley Davidson; no weight or power figure ('Lightweight').",
+      "read_2": "'2-into-1 Hi-Output RR PCX' exhaust system, part 27321; fits M8 Touring models with standard saddlebags.",
+      "read_2_by": "fresh agent given only the urls"
      }
     ],
     "rule_drops": {
      "displacement_min_cc": 800
     },
-    "section_57": "Section 19 kept the 19 Harley-Davidson and Indian cruisers and tourers. Vance & Hines's Hi-Output 2-into-1 is now the Stainless 2-1 Hi-Output 27331 / 47331, 'developed exclusively for the Milwaukee-Eight Softail platform'; its earlier Hi-Output 2-into-1 Short fitted 1986-2017 Softails and 2006-2017 Dynas (catalogue of about 2018). The rule names the five M8 Softails on its list and drops the 800 cc floor; the Breakout 117, which Vance & Hines lists and J&P's page excludes, is marked unverified (fit_checks.py). 14 bikes go: Vance & Hines sells no 2-into-1 called Hi-Output for the Sportster, Nightster, Touring, V-Rod or any Indian (its Indian list is two Scout slip-ons). The dropped fits were worth 0.122-0.461 s."
+    "section_57": "Section 19 kept the 19 Harley-Davidson and Indian cruisers and tourers. Vance & Hines's Hi-Output 2-into-1 is now the Stainless 2-1 Hi-Output 27331 / 47331, 'developed exclusively for the Milwaukee-Eight Softail platform'; its earlier Hi-Output 2-into-1 Short fitted 1986-2017 Softails and 2006-2017 Dynas (catalogue of about 2018). The rule names the five M8 Softails on its list and drops the 800 cc floor; the Breakout 117, which Vance & Hines lists and J&P's page excludes, is marked unverified (fit_checks.py). 14 bikes go: Vance & Hines sells no 2-into-1 called Hi-Output for the Sportster, Nightster, Touring, V-Rod or any Indian (its Indian list is two Scout slip-ons). The dropped fits were worth 0.122-0.461 s.",
+    "section_58": "Section 57 dropped the Road Glide: it had read only Vance & Hines's Softail system. Vance & Hines also sells the Hi-Output RR (27321 / 47321; fortnine sells 27321 as the '2-into-1 Hi-Output RR PCX'), one collector into a mid-length megaphone, for the 2017-2023 Road Glide and the Road Glide Limited to 2024 (2023 overlaps the catalog's Road Glide 2023-2026). The rule names the Road Glide again, checked; the fit was worth 0.2669 s."
+   },
+   {
+    "part_number": "VAH-SCOUT-HIO",
+    "fits": "Vance & Hines Hi-Output Grenades 2-into-2 (18554 / 18654; head pipes and two Grenade mufflers): Indian Scout 2015-2019. Vance & Hines sells no 2-into-1 for the Scout; its other Scout exhausts are the Twin Slash 3 in. slip-ons (2015-2024) and, for the 2025 Scouts, the Hi-Output slip-on",
+    "rule_adds": {
+     "models": [
+      "Scout (2015-2024)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Scout (2015-2024)"
+    ],
+    "catalog_bikes_after": [
+     "Scout (2015-2024)"
+    ],
+    "dropped": [],
+    "sources": [
+     {
+      "url": "https://lionparts.com/products/vance-hines-18554-hi-output-grenades-2-into-2-exhaust-chrome-for-indian-scout",
+      "read_1": "the audit: 'Vance & Hines 18554 Hi-Output Grenades 2 Into 2 Exhaust Chrome For Indian Scout', part 18554, USD 899.99, sold out; three-step mufflers, billet end caps, head pipe heat shields, O2 sensor bungs; fitment 2015-2019 Indian Scout; no weight or power figure.",
+      "read_2": "18554 Hi-Output Grenades 2-into-2, '2015-2019 Indian Scout', USD 899.99, sold out.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://cdn.shopify.com/s/files/1/0531/8252/9723/files/18654.pdf",
+      "read_1": "the audit: Vance & Hines instruction sheet 'Hi-Output Grenades', Indian Scout, part 18554 / 18654; parts list front and rear head pipes, front and rear heat shields, two Grenade mufflers, mount bracket and clamps; 'Vance & Hines Hi-Output Grenades does not fit with OEM accessory passenger pegs'; no model years, a blank 'WT. LBS.' box, no power figure.",
+      "read_2": "Hi-Output Grenades, part 18554 / 18654, Indian Scout; front and rear head pipes, heat shields, two Grenade mufflers; 'does not fit with OEM accessory passenger pegs'.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.vanceandhines.com/product/73/twin-slash-3-slip-ons-scout",
+      "read_1": "the audit: 'Twin Slash 3\" Slip-ons - Scout', slip-ons, 18323 chrome USD 799.95, 48323 black USD 749.95; Scout 2015-2024, Scout Bobber 2018-2024, Scout Bobber Sixty and Twenty 2020-2024, Scout Rogue and Rogue Sixty 2022-2024, Scout Sixty 2016-2024; no power or weight figure.",
+      "read_2": "Twin Slash slip-ons 18323 / 48323 for the Scout family 2015-2024.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.vanceandhines.com/product/24/hi-output-slip-on-scout",
+      "read_1": "the audit: 'Hi-Output Slip-on - Scout', 18627 chrome USD 599.95, 48627 black USD 549.95; all 2025 Indian Scouts (101 Scout, Scout Bobber, Scout Classic, Scout Sixty Bobber and Classic, Sport Scout, Sport Scout Sixty, Super Scout); no power or weight figure ('sheds weight').",
+      "read_2": "Hi-Output slip-on 18627 / 48627 for the 2025 Scouts.",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ],
+    "section_58": "The row was a 'Hi-Output 2-into-1 Indian Scout Bobber (1133cc)'. Vance & Hines sells no 2-into-1 for the Scout: its Hi-Output system for the 2015-2019 Scout is the Hi-Output Grenades 2-into-2 (18554 / 18654, head pipes, heat shields and two Grenade mufflers), and its other Scout exhausts are slip-ons (Twin Slash 2015-2024, Hi-Output slip-on for 2025). The row is renamed to the Grenades (exhaust_identity.py), still a full system; its rule already reached only the Scout (2015-2024) and now names it. Values stay as they were, unsourced: no page prints a power or weight figure."
    },
    {
     "part_number": "VH-PD-2IN1",
@@ -4646,17 +4703,17 @@
     "part_number": "VH-HO-2IN1",
     "type": "full",
     "power_delta_hp": 3.5,
-    "bikes_fitted": 5,
+    "bikes_fitted": 6,
     "power_ratio_min": [
      1.034,
      "Low Rider S 117 (2022-2026)"
     ],
     "power_ratio_max": [
-     1.037,
-     "Street Bob 114 (2021-2026)"
+     1.038,
+     "Road Glide (2023-2026)"
     ],
     "power_unsourced": true,
-    "fit_narrowed": "section 57: fit narrowed from 19 bikes to the 5 M8 Softails Vance & Hines lists its Stainless 2-1 Hi-Output for (named_fitment; the Breakout 117 marked unverified); in section 24 the ratios ran 1.029 (Challenger) to 1.066 (Iron 883)"
+    "fit_narrowed": "sections 57-58: fit narrowed from 19 bikes to the 5 M8 Softails Vance & Hines lists its Stainless 2-1 Hi-Output for (named_fitment; the Breakout 117 marked unverified) and the Road Glide, listed for its Hi-Output RR; in section 24 the ratios ran 1.029 (Challenger) to 1.066 (Iron 883)"
    },
    {
     "part_number": "SS-SCOUT-GN",
@@ -4686,7 +4743,8 @@
      1.035,
      "Scout (2015-2024)"
     ],
-    "power_unsourced": true
+    "power_unsourced": true,
+    "renamed": "section 58: the row is Vance & Hines's Hi-Output Grenades 2-into-2 (full system, same bike)"
    },
    {
     "part_number": "SS-CHIEF-GN-TRACE",
@@ -10104,6 +10162,7 @@
      "Fat Bob 114 (2018-2026)",
      "Low Rider S 117 (2022-2026)",
      "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
      "Street Bob 114 (2021-2026)"
     ],
     "unverified": [
@@ -10168,7 +10227,6 @@
     "V-Rod Muscle (2009-2017)",
     "VRSCA V-Rod (2002-2006)",
     "Pan America 1250 (2021-2026)",
-    "Road Glide (2023-2026)",
     "all ten Indian bikes"
    ],
    "power_duals": "head pipes / headers only, mufflers not included, for Harley-Davidson Touring: 16371 / 46371 (2017-2025), 16332 / 46332 (2009-2016); Road Glide FLTRX 2017-2023, Road Glide Limited FLTRK 2020-2024, Road Glide ST 2022-2023, Road Glide Special 2017-2023; the lists hold Touring models only.",
@@ -10176,7 +10234,8 @@
     "Road Glide (2023-2026) (2023 overlaps)"
    ],
    "power_duals_not_found": "every other Harley-Davidson and every Indian bike",
-   "unread": "RevZilla and Cycle Gear Stainless Hi-Output pages, the Hi-Output Short pages and RevZilla's Power Duals page hide fitment behind a vehicle selector"
+   "unread": "RevZilla and Cycle Gear Stainless Hi-Output pages, the Hi-Output Short pages and RevZilla's Power Duals page hide fitment behind a vehicle selector",
+   "corrected_in_section_58": "the reader's 'not found' for the Road Glide was wrong: section 58's reader found the Hi-Output RR (listed as 'Hi-Output 2-into-1 Mid Length') for the Road Glide 2017-2023"
   },
   "quarter_mile_gain_s": {
    "VH-HO-2IN1": {
@@ -10185,11 +10244,11 @@
      "Breakout 117 (2023-2026)": 0.1528,
      "Fat Bob 114 (2018-2026)": 0.1675,
      "Street Bob 114 (2021-2026)": 0.1633,
-     "Low Rider S 117 (2022-2026)": 0.1499
+     "Low Rider S 117 (2022-2026)": 0.1499,
+     "Road Glide (2023-2026)": 0.2669
     },
     "dropped": {
      "Scout (2015-2024)": 0.2417,
-     "Road Glide (2023-2026)": 0.2669,
      "VRSCA V-Rod (2002-2006)": 0.2218,
      "Chief Dark Horse (2022-2026)": 0.164,
      "Pursuit Dark Horse (2024-2025)": 0.1477,
@@ -10206,10 +10265,42 @@
    }
   },
   "leads": [
-   "VAH-SCOUT-HIO ('Hi-Output 2-into-1 Indian Scout Bobber (1133cc)'): Vance & Hines's Indian list shows two Scout slip-ons (Hi-Output Slip-on, Twin Slash 3\") and no 2-into-1; the row's product is unread.",
+   "VAH-SCOUT-HIO: settled in section 58 (vh_scout_rr): the row is Vance & Hines's Hi-Output Grenades 2-into-2 for the 2015-2019 Scout.",
    "Vance & Hines systems not in the catalog: Gaslighter 2-1, Supersport 2-1 and Pro Pipe for M8 Softail and Touring; Stainless 2-1 Upsweep for the Sportster; Hi-Output slip-ons for the Fat Bob and Touring.",
    "Vance & Hines prints a Power Duals dyno chart with no figures and no weight for either product; the rows' power and mass stay unsourced.",
    "Bikes left with only SuperTrapp's universal slip-on: V-Rod Muscle, VRSCA V-Rod, Pan America 1250, Pursuit Dark Horse, Chieftain Dark Horse, Challenger (S&S Qualifier, Pan America slip-on 550-1081 and Broadhead slip-ons are leads from sections 55-56)."
+  ]
+ },
+ "vh_scout_rr": {
+  "_about": "Section 58 (16 Dec 2026): corrects section 57 and settles its first lead. read_1: the audit's WebFetch; search_2: a fresh reader (sonnet) given only the maker, the Scout and the Road Glide and asked what Vance & Hines sells for each; read_2 of each url (named_fitment rows): a fresh reader given only the urls. Applied by named_fitment.py, fit_checks.py and exhaust_identity.py.",
+  "renamed": {
+   "VAH-SCOUT-HIO": {
+    "type": "full_system",
+    "url": "https://lionparts.com/products/vance-hines-18554-hi-output-grenades-2-into-2-exhaust-chrome-for-indian-scout",
+    "read_1": "the audit: 'Vance & Hines 18554 Hi-Output Grenades 2 Into 2 Exhaust Chrome For Indian Scout', part 18554, USD 899.99, sold out; three-step mufflers, billet end caps, head pipe heat shields, O2 sensor bungs; fitment 2015-2019 Indian Scout; no weight or power figure.",
+    "read_2_blind": "18554 Hi-Output Grenades 2-into-2, '2015-2019 Indian Scout', USD 899.99, sold out.",
+    "url_2": "https://cdn.shopify.com/s/files/1/0531/8252/9723/files/18654.pdf",
+    "effect": "renamed from 'Hi-Output 2-into-1 Indian Scout Bobber (1133cc)' to Vance & Hines's Hi-Output Grenades 2-into-2 for the Indian Scout (full system, as before); fit unchanged (Scout 2015-2024, listed 2015-2019 by year overlap); power +3.5 hp / +2.9 Nm and mass -1.5 kg stay, unsourced",
+    "quarter_mile_gain_s": {
+     "Scout (2015-2024)": 0.1768
+    }
+   }
+  },
+  "road_glide": {
+   "part_number": "VH-HO-2IN1",
+   "correction": "section 57 dropped the Road Glide from the Hi-Output 2-into-1 row; Vance & Hines's Hi-Output RR 27321 / 47321 is a 2-into-1 for M8 Touring listed for the Road Glide 2017-2023, so the fit is restored and checked (fit_checks.py)",
+   "quarter_mile_gain_s": {
+    "Road Glide (2023-2026)": 0.2669
+   }
+  },
+  "search_2": {
+   "scout": "no Vance & Hines 2-into-1 for the Scout; the Hi-Output Grenades 2-into-2 18554 (2015-2019 Scout) and the Twin Slash slip-ons",
+   "road_glide": "Hi-Output RR, also sold as 'Hi-Output 2-into-1 Mid Length', listed for the Road Glide 2017-2023"
+  },
+  "leads": [
+   "Vance & Hines Hi-Output RR also lists the Road Glide ST, Road Glide Ultra and CVO Road Glide Limited, which the catalog does not hold.",
+   "The 2025-on Scouts (Scout Bobber 2025-2026, 101 Scout) have a Vance & Hines Hi-Output slip-on (18627 / 48627) the catalog does not hold.",
+   "No Vance & Hines page read prints a power, torque or weight figure for the Grenades, the RR or the Softail Hi-Output."
   ]
  }
 }

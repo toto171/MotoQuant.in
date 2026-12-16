@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the Road Glide keeps Vance & Hines's Hi-Output 2-into-1; the Scout row is the Hi-Output Grenades (2026-12-16)
+- The change below dropped the Road Glide from Vance & Hines's Hi-Output
+  2-into-1 row; Vance & Hines lists its Hi-Output RR 2-into-1 for the
+  2017-2023 Road Glide, so the fit is back.
+- The "Hi-Output 2-into-1 Indian Scout Bobber" row is Vance & Hines's
+  Hi-Output Grenades 2-into-2 for the 2015-2019 Scout (it sells no 2-into-1
+  for the Scout); renamed, same bike and values. Fits 37,727 → 37,728;
+  stock times unchanged (report section 58).
 ### Changed — Vance & Hines's Hi-Output 2-into-1 and Power Duals fit what Vance & Hines lists (2026-12-16)
 - Vance & Hines's "Hi-Output 2-into-1 Cruiser" fitted 19 Harley-Davidson and
   Indian cruisers and tourers. Its only Hi-Output 2-into-1 is now the
