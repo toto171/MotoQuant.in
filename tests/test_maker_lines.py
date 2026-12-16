@@ -1,11 +1,11 @@
 """
 tests/test_maker_lines.py
 =========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, sections 42 to 45):
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 42 to 46):
 exhaust rows that stand for a maker's line of bike-specific parts fit the
 bikes the maker's or a dealer's listings name (seed_catalogs/maker_lines.py,
 seed_catalogs/maker_lines_litre.py, seed_catalogs/maker_lines_slipons.py,
-seed_catalogs/maker_lines_big_fours.py).
+seed_catalogs/maker_lines_big_fours.py, seed_catalogs/maker_lines_daytona.py).
 
 * every fitted bike of the old window is listed, unverified or removed, once,
   and every kept bike says which listing names it or why it is unverified;
@@ -14,7 +14,8 @@ seed_catalogs/maker_lines_big_fours.py).
 * on the shipped catalog each row fits exactly its kept bikes, carries the
   mark, the new name and the fit-check mark, and a fresh seed writes the same;
 * the rows keep their power class and the kept bikes are in it; every bike
-  that loses a fit keeps an exhaust row;
+  that loses a fit keeps an exhaust row, but for the documented gap the
+  Daytona row leaves;
 * the evidence file holds the same lists and the gain each removed fit gave;
 * the patch is idempotent, rebuilds the rows as main had them, leaves
   protected rows alone and runs after the passes it reruns.
@@ -35,7 +36,10 @@ from pathlib import Path
 import pytest
 
 from motoquant.database.parts_repo import enrich_bike_row_for_fitment
-from motoquant.database.seed_catalogs.exhaust_class import LARGE_SLIP_ONS
+from motoquant.database.seed_catalogs.exhaust_class import (
+    LARGE_SLIP_ONS,
+    SMALL_EXHAUSTS,
+)
 from motoquant.database.seed_catalogs.fit_checks import FIT_CHECKS, fit_check
 from motoquant.database.seed_catalogs.full_systems import (
     FULL_I4_SYSTEMS,
@@ -52,6 +56,10 @@ from motoquant.database.seed_catalogs.maker_lines import (
 from motoquant.database.seed_catalogs.maker_lines_big_fours import (
     BIG_FOUR_BIKES,
     HAYABUSAS,
+)
+from motoquant.database.seed_catalogs.maker_lines_daytona import (
+    DAYTONA_BIKES,
+    NO_EXHAUST_BIKES,
 )
 from motoquant.database.seed_catalogs.maker_lines_litre import LITRE_BIKES
 from motoquant.database.seed_catalogs.maker_lines_slipons import SLIPON_BIKES
@@ -79,6 +87,7 @@ _SECTIONS = {
     "mod audit section 43": "litre_maker_lines",
     "mod audit section 44": "slipon_maker_lines",
     "mod audit section 45": "big_four_maker_lines",
+    "mod audit section 46": "daytona_maker_lines",
 }
 
 # the rows' family rules before the audit: the top of the window and the
@@ -89,6 +98,7 @@ _SUPERSPORT = "600cc supersport I4 exhausts"
 _SPORT_SLIP = "Generic sport slip-on for 600-1050cc inline-4 sport/naked bikes"
 _HAYABUSA = "Fits Suzuki Hayabusa (Gen1/Gen2/Gen3) \u2014 1299-1341cc I4 hyperbike"
 _BIG_FOURS = "1200cc+ large-displacement I4 exhausts"
+_DAYTONA = "Daytona full system for SE Asia 150cc underbones"
 _WINDOWS = {
     "YO-R77-600-SS": (750, _SUPERSPORT),
     "AK-600-FS-TI": (750, _SUPERSPORT),
@@ -107,6 +117,7 @@ _WINDOWS = {
     "LV-10-TI-S": (1050, _SPORT_SLIP),
     "YO-HAYA-R77-TI": (1341, _HAYABUSA),
     "YO-1200-ALPHA": (1350, _BIG_FOURS),
+    "DAY-TPS-150": (165, _DAYTONA),
 }
 _WAS = {
     "YO-R77-600-SS": "R-77 600cc Full Stainless",
@@ -126,6 +137,7 @@ _WAS = {
     "LV-10-TI-S": "LV-10 Slip-On Titanium",
     "YO-HAYA-R77-TI": "R-77 Hayabusa Full Titanium",
     "YO-1200-ALPHA": "1200cc Alpha Full Ti",
+    "DAY-TPS-150": "TPS Full System SE Asia 150",
 }
 
 
@@ -297,6 +309,9 @@ class TestModule:
         assert "Cyclone" in MAKER_LINES["YO-1200-ALPHA"]["model_name"]
         assert "Alpha" not in MAKER_LINES["YO-1200-ALPHA"]["model_name"]
         assert "R55" in MAKER_LINES["YO-HAYA-R77-TI"]["model_name"]
+        # Daytona's only "TPS" is a throttle sensor; its exhausts are GP Taper
+        assert "TPS" not in MAKER_LINES["DAY-TPS-150"]["model_name"]
+        assert "GP Taper" in MAKER_LINES["DAY-TPS-150"]["model_name"]
         for pn in _WAS:
             assert MAKER_LINES[pn]["model_name"] != _WAS[pn], pn
 
@@ -335,6 +350,17 @@ class TestModule:
         assert busa["removed"] == {}
         assert not settled & set(HAYABUSAS)
         assert kept("YO-1200-ALPHA") == ["ZRX1200R (2001-2008)"]
+
+    def test_daytona_row_settles_the_55_bikes(self):
+        rows = [pn for pn in MAKER_LINES if section(pn) == "mod audit section 46"]
+        assert rows == ["DAY-TPS-150"]
+        assert len(DAYTONA_BIKES) == len(set(DAYTONA_BIKES)) == 55
+        e = MAKER_LINES["DAY-TPS-150"]
+        settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
+        assert settled == set(DAYTONA_BIKES)
+        assert len(kept("DAY-TPS-150")) == 8
+        # every kept bike is a Yamaha 150 Daytona lists (or its market twin)
+        assert not {m for _, m in NO_EXHAUST_BIKES} - set(e["removed"])
 
     def test_a_bike_covered_by_another_row_is_kept_there(self):
         # "LeoVince's slip-on for it is row LV-1K-SLIP" (listed there),
@@ -409,12 +435,12 @@ class TestShipped:
         rows = shipped[0]
         # 600 cc full systems sit in the I4 class (x1.066), litre ones in the
         # litre-superbike class (x1.034, measured with the maker's map)
+        # (Daytona's row is in the small-bike exhaust class, x1.053)
         for pn in _FULLS:
-            cls = (
-                LITRE_SUPERBIKE_FULL_SYSTEMS
-                if section(pn) == "mod audit section 43"
-                else FULL_I4_SYSTEMS
-            )
+            cls = {
+                "mod audit section 43": LITRE_SUPERBIKE_FULL_SYSTEMS,
+                "mod audit section 46": SMALL_EXHAUSTS,
+            }.get(section(pn), FULL_I4_SYSTEMS)
             assert pn in cls, pn
         for pn in _SLIPS:
             assert pn in LARGE_SLIP_ONS, pn
@@ -423,7 +449,9 @@ class TestShipped:
             assert _HP not in _j(rows[pn]["param_deltas"]), pn
 
     def test_no_bike_that_loses_a_fit_is_left_without_an_exhaust(self, shipped):
-        assert shipped[3] == []
+        # but for the 32 bikes the Daytona row was the only exhaust of: a
+        # documented gap (tests/test_catalog_integration.py)
+        assert shipped[3] == sorted(m for _, m in NO_EXHAUST_BIKES)
 
 
 class TestEvidence:
