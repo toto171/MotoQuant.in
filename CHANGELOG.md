@@ -11,6 +11,19 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — Yoshimura's big-four full systems fit the bikes Yoshimura lists (2026-12-16)
+- The "1200cc Alpha Full Ti" row fitted every inline four of 1,150-1,350 cc
+  (12 bikes); Yoshimura's Alpha T Works system is sold for litre bikes, not
+  these. Read twice: Yoshimura sells a full system for every Hayabusa
+  generation (the Hayabusa row's, so they leave this row) and for the
+  ZRX1200R, slip-ons only for the FJR1300, Bandit 1250, B-King and ZX-12R,
+  and nothing for the K1300S, V4SV or VMAX 1200. The row keeps the ZRX1200R;
+  the Hayabusa row keeps all four Hayabusas (25th Anniversary unverified).
+  Both are renamed for their lines; values and class lists are unchanged; a
+  removed fit gave 0.105-0.265 s.
+- Seven bikes now keep only SuperTrapp's universal.
+  `seed_catalogs/maker_lines_big_fours.py`, report section 45.
+
 ### Docs — Triumph and BMW boxers at measured wheel power; no change (2026-12-16)
 - At measured power, Triumph's magazine strip rows (test bike's own weight,
   dyno and venue) are unbiased (+0.005 s over 7). The quick residual sits

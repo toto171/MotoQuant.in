@@ -1,10 +1,11 @@
 """
 tests/test_maker_lines.py
 =========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, sections 42 to 44):
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 42 to 45):
 exhaust rows that stand for a maker's line of bike-specific parts fit the
 bikes the maker's or a dealer's listings name (seed_catalogs/maker_lines.py,
-seed_catalogs/maker_lines_litre.py, seed_catalogs/maker_lines_slipons.py).
+seed_catalogs/maker_lines_litre.py, seed_catalogs/maker_lines_slipons.py,
+seed_catalogs/maker_lines_big_fours.py).
 
 * every fitted bike of the old window is listed, unverified or removed, once,
   and every kept bike says which listing names it or why it is unverified;
@@ -48,6 +49,10 @@ from motoquant.database.seed_catalogs.maker_lines import (
     kept,
     section,
 )
+from motoquant.database.seed_catalogs.maker_lines_big_fours import (
+    BIG_FOUR_BIKES,
+    HAYABUSAS,
+)
 from motoquant.database.seed_catalogs.maker_lines_litre import LITRE_BIKES
 from motoquant.database.seed_catalogs.maker_lines_slipons import SLIPON_BIKES
 from motoquant.parts import is_compatible
@@ -73,6 +78,7 @@ _SECTIONS = {
     "mod audit section 42": "maker_lines",
     "mod audit section 43": "litre_maker_lines",
     "mod audit section 44": "slipon_maker_lines",
+    "mod audit section 45": "big_four_maker_lines",
 }
 
 # the rows' family rules before the audit: the top of the window and the
@@ -81,6 +87,8 @@ _I4_1000 = "Fits inline-4 1000cc sportbikes (R1, GSX-R, CBR1000RR, etc.)"
 _GENERIC_1000 = "Generic 1000cc I4 sportbike exhausts"
 _SUPERSPORT = "600cc supersport I4 exhausts"
 _SPORT_SLIP = "Generic sport slip-on for 600-1050cc inline-4 sport/naked bikes"
+_HAYABUSA = "Fits Suzuki Hayabusa (Gen1/Gen2/Gen3) \u2014 1299-1341cc I4 hyperbike"
+_BIG_FOURS = "1200cc+ large-displacement I4 exhausts"
 _WINDOWS = {
     "YO-R77-600-SS": (750, _SUPERSPORT),
     "AK-600-FS-TI": (750, _SUPERSPORT),
@@ -97,6 +105,8 @@ _WINDOWS = {
     "AK-SLIP-TI-S": (1050, _SPORT_SLIP),
     "TBR-M1-SS": (1050, _SPORT_SLIP),
     "LV-10-TI-S": (1050, _SPORT_SLIP),
+    "YO-HAYA-R77-TI": (1341, _HAYABUSA),
+    "YO-1200-ALPHA": (1350, _BIG_FOURS),
 }
 _WAS = {
     "YO-R77-600-SS": "R-77 600cc Full Stainless",
@@ -114,6 +124,8 @@ _WAS = {
     "AK-SLIP-TI-S": "Slip-On Sport Titanium",
     "TBR-M1-SS": "M-1 Slip-On Stainless",
     "LV-10-TI-S": "LV-10 Slip-On Titanium",
+    "YO-HAYA-R77-TI": "R-77 Hayabusa Full Titanium",
+    "YO-1200-ALPHA": "1200cc Alpha Full Ti",
 }
 
 
@@ -273,6 +285,11 @@ class TestModule:
         assert "Hurricane" in MAKER_LINES["TBR-M1-SS"]["model_name"]
         assert "M-1" not in MAKER_LINES["TBR-M1-SS"]["model_name"]
         assert "LV One" in MAKER_LINES["LV-10-TI-S"]["model_name"]
+        # the big-four rows: Yoshimura's Alpha T Works system is for litre
+        # bikes; the Hayabusa row stands for every generation's system
+        assert "Cyclone" in MAKER_LINES["YO-1200-ALPHA"]["model_name"]
+        assert "Alpha" not in MAKER_LINES["YO-1200-ALPHA"]["model_name"]
+        assert "R55" in MAKER_LINES["YO-HAYA-R77-TI"]["model_name"]
         for pn in _WAS:
             assert MAKER_LINES[pn]["model_name"] != _WAS[pn], pn
 
@@ -299,6 +316,19 @@ class TestModule:
             settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
             assert settled == set(SLIPON_BIKES), pn
 
+    def test_big_four_rows_settle_the_12_bikes(self):
+        rows = [pn for pn in MAKER_LINES if section(pn) == "mod audit section 45"]
+        assert sorted(rows) == ["YO-1200-ALPHA", "YO-HAYA-R77-TI"]
+        assert len(BIG_FOUR_BIKES) == len(set(BIG_FOUR_BIKES)) == 12
+        alpha, busa = MAKER_LINES["YO-1200-ALPHA"], MAKER_LINES["YO-HAYA-R77-TI"]
+        settled = set(alpha["listed"]) | set(alpha["unverified"])
+        assert settled | set(alpha["removed"]) == set(BIG_FOUR_BIKES)
+        # Yoshimura's Hayabusa systems stay on the Hayabusa row only
+        assert set(busa["listed"]) | set(busa["unverified"]) == set(HAYABUSAS)
+        assert busa["removed"] == {}
+        assert not settled & set(HAYABUSAS)
+        assert kept("YO-1200-ALPHA") == ["ZRX1200R (2001-2008)"]
+
     def test_a_bike_covered_by_another_row_is_kept_there(self):
         # "LeoVince's slip-on for it is row LV-1K-SLIP" (listed there),
         # "row LV-1K-SLIP holds it as unverified" (unverified there)
@@ -314,7 +344,7 @@ class TestModule:
                 held = o["unverified"] if "unverified" in why else o["listed"]
                 assert bike in held, (pn, bike, other)
                 n += 1
-        assert n == 50
+        assert n == 54
 
     def test_litre_fits_the_magazine_builds_need_are_kept(self):
         # scripts/build_tests.json: Cycle World's ZX-10R builds on LeoVince

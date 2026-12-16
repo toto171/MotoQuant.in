@@ -3392,3 +3392,81 @@ full-system rows fit sport bikes only; the MV Agusta F4s and the older
 fours have no maker row. Next: Yoshimura's 1200 Alpha, Daytona's 150 cc
 full system, the generic air filter rows and the generic ECU and fuel
 device rows.
+
+## 45. Yoshimura's big-four full systems: each fits the bikes Yoshimura lists
+
+Two exhaust rows stand for Yoshimura's full systems on the big inline
+fours. `YO-1200-ALPHA` ("1200cc Alpha Full Ti") fitted every inline four of
+1,150-1,350 cc: 12 catalog bikes, the four Hayabusa rows, the FJR1300,
+Bandit 1250, B-King, K1300S, Norton V4SV, ZX-12R, VMAX 1200 and ZRX1200R.
+`YO-HAYA-R77-TI` ("R-77 Hayabusa Full Titanium") fits the four Hayabusa
+rows. Yoshimura does sell an Alpha T Works full system (the July 2026
+scrape priced it from RevZilla at USD 839), but for litre superbikes, not
+for any of these bikes. Under the ruling quoted in section 41, each row now
+fits the bikes for which Yoshimura, or a dealer selling its part, lists a
+full system, current or closeout, and both are renamed for the lines they
+stand for.
+
+No bike was sampled: both rows were read for every bike, from Yoshimura
+R&D's and Yoshimura Japan's pages and dealer listings. A fresh reader,
+given only the maker, the kind and the seven bikes the audit found nothing
+for, found nothing either (17 searches, 13 fetches): slip-ons only for the
+FJR1300, Bandit 1250, B-King and ZX-12R, and no Yoshimura exhaust at all
+for the K1300S, V4SV or VMAX 1200. A trap for later reads: Yoshimura R&D's
+product addresses say "exhaust-system" for slip-ons too (the 2008-20
+Hayabusa R-77 and the FJR1300A pages are slip-ons); the title decides.
+
+Yoshimura sells a full system for every Hayabusa generation: the RS-3 for
+1999-2007, the R55 and the Tri-Oval titanium Cyclone for 2008 on, the R-77
+dual, the AT2 and Yoshimura Japan's HEPTA FORCE for 2021 on. These are the
+Hayabusa row's; as in section 44 (one row per real product per bike), the
+Hayabusas leave the 1,150-1,350 cc row. That row keeps the ZRX1200R, for
+which Yoshimura Japan lists two titanium Cyclone full systems (ZRX1200R to
+2008, ZRX1200S, ZRX1200 DAEG). One fit is unverified: the Hayabusa row on
+the 2024 25th Anniversary edition (the listings name the Hayabusa
+2022-2024, not the edition).
+
+| Row | Was | Keeps | Loses | Gain lost (min / median / max) |
+|---|---|---|---|---|
+| YO-HAYA-R77-TI, renamed "Full System Hayabusa (RS-3, R55, Tri-Oval Cyclone, R-77, AT2 or HEPTA FORCE, by generation)" | "R-77 Hayabusa Full Titanium", 4 bikes | 4: Hayabusa Gen1, 2008-2012, 2021-2024; 25th Anniversary unverified | none | none |
+| YO-1200-ALPHA, renamed "Full System 1200 (Titanium Cyclone or R-77S Cyclone, by bike)" | "1200cc Alpha Full Ti", 12 bikes | 1: ZRX1200R | 11: the four Hayabusas (held by the Hayabusa row); FJR1300, Bandit 1250, B-King, ZX-12R (slip-ons only); K1300S, V4SV, VMAX 1200 (none) | 0.105 / 0.136 / 0.265 s |
+
+The gain lost is what the row gave each removed bike on its stored config
+(sim on main 712e5fa). The Hayabusas lose nothing: the Hayabusa row gives
+them the same x1.066 and its mass saving (0.127-0.168 s). The seven other
+bikes lose a full system they could not buy from Yoshimura; the largest is
+the Bandit 1250 (0.265 s), the smallest the V4SV (0.105 s).
+
+**Values.** No value changes. Both rows stay in `FULL_I4_SYSTEMS`
+(x1.066) with their mass deltas, so no class list changes. The 1,150-1,350
+cc row keeps its price, which is the Alpha T Works listing's, not that of
+Yoshimura Japan's ZRX1200R Cyclone (its page could not be fetched).
+
+**Bikes left without a full system.** The FJR1300, Bandit 1250, B-King,
+K1300S, V4SV, ZX-12R and VMAX 1200 now keep only SuperTrapp's universal
+(`ST-SLIP-U`). Other makers sell full systems for some of them (Akrapovič
+for the K1300S, Hindle for the ZX-12R and VMAX, ASAHINA Racing for the
+ZX-12R, r's gear for the VMAX); adding rows for them is a lead, not part of
+this section.
+
+Code:
+- `seed_catalogs/maker_lines_big_fours.py` (`BIG_FOUR_LINES`, the 12 bikes
+  in `BIG_FOUR_BIKES`), merged into `MAKER_LINES` in `maker_lines.py`; the
+  seed hook and `scripts/patch_2026_12_16_maker_lines.py` apply it;
+- `tests/test_maker_lines.py` covers section 45: the two rows settle the 12
+  bikes, the Hayabusas stay on the Hayabusa row only, and the four
+  Hayabusas removed from the 1,150-1,350 cc row are kept there (54 such
+  fits now).
+
+Re-pinned: generic power rows ≥ 38 (the 1,150-1,350 cc row now names its
+bike).
+
+No stock time moves; the baselines are bit-identical. The evidence is in
+`scripts/mod_evidence_2026_12.json` under "big_four_maker_lines" (rows,
+fit checks, the second read, the bikes left without a full system).
+
+Leads: the Norton V4SV (id 329) and Yamaha VMAX 1200 (id 4611) are V4s
+stored as inline fours, which is why the row fitted them; the Arrow
+Hayabusa row (`AR-HAYA-PR-TI`) is the next bike-named row to read. Next:
+Daytona's 150 cc full system, the generic air filter rows and the generic
+ECU and fuel device rows.
