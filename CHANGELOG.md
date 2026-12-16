@@ -18,8 +18,8 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   August 2013 comparison with the Duke 200 also prints beside the dyno run.
   The row now cites the 2013 pages and no longer carries the 57 kg rider of
   the 2016 session, which timed only the Apache; the dyno power stays.
-- Every page was read twice, the second read blind. Headline 0.2210 to
-  0.2199 over 290, bias −0.0418 to −0.0407; entry 150-200 cc 0.289 to
+- Every page was read twice, the second read blind. Headline 0.2213 to
+  0.2202 over 290, bias −0.0414 to −0.0403; entry 150-200 cc 0.289 to
   0.258 s; the NS200 went from 0.33 s quick to 0.07 s quick.
   `reports/ns200_2013_test_2026_12_16.md`, guard
   `tests/test_ns200_2013_test.py`.
