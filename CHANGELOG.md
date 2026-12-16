@@ -19,6 +19,21 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   "Hydroform RE 350" row is removed: HP Corse and its dealer list Royal
   Enfield exhausts for the Himalayan and Guerrilla 450 only. Fits
   37,776 → 37,765, parts 521 → 522 (report section 53).
+### Fixed — 600-1000 cc sport bikes on their maker's kW, part 1 (2026-12-16)
+- 49 Suzuki, Yamaha and Kawasaki rows in the 600-1000 cc sport class carry
+  the maker's static kW in the `rated_power` field, read in two documents
+  each. 45 ratings move, most because a PS or ram-air figure was stored as
+  hp (ZX-10R 2006 185 to 172.6 hp, ZX-6R 2024 131 to 122.0 hp, R6 2003 123
+  to 115.3 hp); the ZX-10R 2008, R6 2006 and ZX-6R 2009 move up to their
+  static ratings. The Z1000 2014 takes the 7,300 rpm torque peak its reads
+  print. Six rows stay unsourced with a reason. The class goes from 0.1732
+  to 0.1734 s. The benchmark review fits the measured tests on catalog
+  power-to-weight, so the truer ratings move its fit: the Africa Twin
+  Adventure Sports forum timeslip (12.70 s) falls just inside its cut and
+  is scored, and the headline goes from 0.2204 s over 283 runs to 0.2213 s
+  over 284. Baselines bit-identical.
+  `reports/rated_power_2026_12.md` section 5.
+
 ### Changed — six removed rows of sections 29 and 33 restored (2026-12-16)
 - The same reachability rule applied to the 26 small-maker removals of the
   adventure / cruiser exhaust and two-stroke sweeps. Twenty stay removed:
@@ -30,6 +45,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Zeeltronic's as its NSR250 unit (PDCI-NS1V, price estimated from the
   PDCI-20V), marked "listed". Fits 37,765 → 37,776, parts 515 → 521
   (report section 52).
+
 ### Added — rated power as a sourced field, held by CI (2026-12-16)
 - A catalog row records its maker's kW as its own field (`rated_power`: the
   figure and two reads), `spec_from_dict` derives `peak_power_hp` from it

@@ -44,7 +44,8 @@ def test_no_physically_inconsistent_catalog_specs():
 @pytest.mark.parametrize(
     "mfr,model,hp,hp_rpm,nm,nm_rpm",
     [
-        ("Yamaha", "YZF-R9", 117.4, 10000, 93.0, 7000),
+        # 87.5 kW x 1.341 (rated_power field, December 2026); was 117.4.
+        ("Yamaha", "YZF-R9", 117.3, 10000, 93.0, 7000),
         ("Honda", "RC213V-S", 156.8, 11000, 102.0, 10500),
         ("Triumph", "Daytona 955i", 147.0, 10700, 100.0, 8200),
         ("Bimota", "Tesi 1D", 102.0, 9500, 83.0, 8500),

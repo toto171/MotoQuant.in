@@ -419,7 +419,14 @@ KAWASAKI_NINJA_1100SX_2025 = spec_from_dict(
         "stroke_mm": 59.0,  # stroked from the 1000SX's 56.0 mm
         "compression_ratio": 11.8,
         "cylinders": 4,
-        "peak_power_hp": 134.0,  # 100.5 kW @ 9,000 rpm — Kawasaki EU
+        "rated_power": {
+            "kw": 100.0,
+            "reads": [
+                "Kawasaki Australia 2025 Ninja 1100SX spec sheet: 'Maximum Power 100.0 kW {136 PS} / 9,000 rpm'",
+                "1000PS Ninja 1100SX 2025: 'Engine power 136 HP' at '9,000 rpm' (PS; 136 PS = 100.0 kW)",
+            ],
+        },
+        "peak_power_hp": 134.1,  # 100.5 kW @ 9,000 rpm — Kawasaki EU
         # (down 1,000 rpm vs 1000SX's peak;
         # lower rev limit, more midrange)
         "peak_power_rpm": 9000,

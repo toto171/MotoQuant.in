@@ -695,17 +695,6 @@
    "trap_kmh": 224.3
   },
   {
-   "id": 37,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-10R (2004-2005)",
-   "year_from": 2004,
-   "year_to": 2005,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.288,
-   "trap_kmh": 228.9
-  },
-  {
    "id": 97,
    "manufacturer": "Triumph",
    "model": "Speed Triple 1200 RS (2021-2024)",
@@ -715,6 +704,17 @@
    "displacement_cc": 1160.0,
    "et_s": 10.296,
    "trap_kmh": 225.6
+  },
+  {
+   "id": 37,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R (2004-2005)",
+   "year_from": 2004,
+   "year_to": 2005,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.301,
+   "trap_kmh": 228.3
   },
   {
    "id": 4610,
@@ -805,17 +805,6 @@
    "trap_kmh": 225.4
   },
   {
-   "id": 7,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 1000 (2003-2004)",
-   "year_from": 2003,
-   "year_to": 2004,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.379,
-   "trap_kmh": 225.3
-  },
-  {
    "id": 222,
    "manufacturer": "Suzuki",
    "model": "B-King (2008-2012)",
@@ -825,6 +814,17 @@
    "displacement_cc": 1340.0,
    "et_s": 10.382,
    "trap_kmh": 216.6
+  },
+  {
+   "id": 7,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000 (2003-2004)",
+   "year_from": 2003,
+   "year_to": 2004,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.394,
+   "trap_kmh": 224.6
   },
   {
    "id": 55,
@@ -849,17 +849,6 @@
    "trap_kmh": 222.4
   },
   {
-   "id": 1257,
-   "manufacturer": "Suzuki",
-   "model": "GSX-S1000GT (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "sport_touring",
-   "displacement_cc": 999.0,
-   "et_s": 10.436,
-   "trap_kmh": 219.7
-  },
-  {
    "id": 4609,
    "manufacturer": "Honda",
    "model": "CBR1100XX Super Blackbird (1997-1998)",
@@ -869,17 +858,6 @@
    "displacement_cc": 1137.0,
    "et_s": 10.437,
    "trap_kmh": 218.0
-  },
-  {
-   "id": 6,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 1000 (2001-2002)",
-   "year_from": 2001,
-   "year_to": 2002,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.44,
-   "trap_kmh": 222.7
   },
   {
    "id": 52,
@@ -902,6 +880,28 @@
    "displacement_cc": 954.0,
    "et_s": 10.447,
    "trap_kmh": 223.1
+  },
+  {
+   "id": 1257,
+   "manufacturer": "Suzuki",
+   "model": "GSX-S1000GT (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "sport_touring",
+   "displacement_cc": 999.0,
+   "et_s": 10.448,
+   "trap_kmh": 219.1
+  },
+  {
+   "id": 6,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000 (2001-2002)",
+   "year_from": 2001,
+   "year_to": 2002,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.454,
+   "trap_kmh": 222.1
   },
   {
    "id": 797,
@@ -959,17 +959,6 @@
    "trap_kmh": 220.9
   },
   {
-   "id": 15,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R1 (2002-2003)",
-   "year_from": 2002,
-   "year_to": 2003,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.514,
-   "trap_kmh": 219.4
-  },
-  {
    "id": 4613,
    "manufacturer": "Suzuki",
    "model": "GSX-R 750 (2011-2024)",
@@ -992,6 +981,17 @@
    "trap_kmh": 221.7
   },
   {
+   "id": 15,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1 (2002-2003)",
+   "year_from": 2002,
+   "year_to": 2003,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.531,
+   "trap_kmh": 218.7
+  },
+  {
    "id": 223,
    "manufacturer": "Suzuki",
    "model": "GSX-R750 K5 (2005-2006)",
@@ -999,8 +999,8 @@
    "year_to": 2006,
    "category": "sport",
    "displacement_cc": 749.0,
-   "et_s": 10.523,
-   "trap_kmh": 221.2
+   "et_s": 10.537,
+   "trap_kmh": 220.5
   },
   {
    "id": 801,
@@ -1021,8 +1021,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 998.0,
-   "et_s": 10.565,
-   "trap_kmh": 216.5
+   "et_s": 10.575,
+   "trap_kmh": 216.1
   },
   {
    "id": 14,
@@ -1032,8 +1032,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 999.0,
-   "et_s": 10.568,
-   "trap_kmh": 213.9
+   "et_s": 10.582,
+   "trap_kmh": 213.3
   },
   {
    "id": 5,
@@ -1043,7 +1043,7 @@
    "year_to": 2010,
    "category": "sport",
    "displacement_cc": 750.0,
-   "et_s": 10.585,
+   "et_s": 10.586,
    "trap_kmh": 216.8
   },
   {
@@ -1113,17 +1113,6 @@
    "trap_kmh": 211.7
   },
   {
-   "id": 36,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-9R (2000-2003)",
-   "year_from": 2000,
-   "year_to": 2003,
-   "category": "sport",
-   "displacement_cc": 899.0,
-   "et_s": 10.673,
-   "trap_kmh": 213.6
-  },
-  {
    "id": 123,
    "manufacturer": "Ducati",
    "model": "Diavel V4 (2023-2026)",
@@ -1157,15 +1146,15 @@
    "trap_kmh": 213.1
   },
   {
-   "id": 206,
-   "manufacturer": "Yamaha",
-   "model": "FZ1 Fazer (2006-2015)",
-   "year_from": 2006,
-   "year_to": 2015,
-   "category": "naked",
-   "displacement_cc": 998.0,
-   "et_s": 10.707,
-   "trap_kmh": 210.3
+   "id": 36,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-9R (2000-2003)",
+   "year_from": 2000,
+   "year_to": 2003,
+   "category": "sport",
+   "displacement_cc": 899.0,
+   "et_s": 10.695,
+   "trap_kmh": 212.7
   },
   {
    "id": 121,
@@ -1175,8 +1164,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 999.0,
-   "et_s": 10.713,
-   "trap_kmh": 209.8
+   "et_s": 10.715,
+   "trap_kmh": 209.6
   },
   {
    "id": 320,
@@ -1190,15 +1179,15 @@
    "trap_kmh": 213.1
   },
   {
-   "id": 322,
+   "id": 206,
    "manufacturer": "Yamaha",
-   "model": "FZR1000 EXUP (1989-1995)",
-   "year_from": 1989,
-   "year_to": 1995,
-   "category": "sport",
-   "displacement_cc": 1002.0,
-   "et_s": 10.726,
-   "trap_kmh": 210.8
+   "model": "FZ1 Fazer (2006-2015)",
+   "year_from": 2006,
+   "year_to": 2015,
+   "category": "naked",
+   "displacement_cc": 998.0,
+   "et_s": 10.729,
+   "trap_kmh": 209.5
   },
   {
    "id": 245,
@@ -1245,6 +1234,17 @@
    "trap_kmh": 208.3
   },
   {
+   "id": 322,
+   "manufacturer": "Yamaha",
+   "model": "FZR1000 EXUP (1989-1995)",
+   "year_from": 1989,
+   "year_to": 1995,
+   "category": "sport",
+   "displacement_cc": 1002.0,
+   "et_s": 10.752,
+   "trap_kmh": 209.9
+  },
+  {
    "id": 237,
    "manufacturer": "Aprilia",
    "model": "RSV Mille (2001-2004)",
@@ -1267,17 +1267,6 @@
    "trap_kmh": 212.1
   },
   {
-   "id": 216,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja 1000 (Z1000SX) (2011-2019)",
-   "year_from": 2011,
-   "year_to": 2019,
-   "category": "sport",
-   "displacement_cc": 1043.0,
-   "et_s": 10.794,
-   "trap_kmh": 208.0
-  },
-  {
    "id": 4621,
    "manufacturer": "Ducati",
    "model": "Panigale V2 (2025-2026)",
@@ -1289,17 +1278,6 @@
    "trap_kmh": 210.2
   },
   {
-   "id": 4612,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 600 (2011-2024)",
-   "year_from": 2011,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 599.0,
-   "et_s": 10.802,
-   "trap_kmh": 213.2
-  },
-  {
    "id": 779,
    "manufacturer": "Kawasaki",
    "model": "Ninja 1000SX (2020-2026)",
@@ -1307,8 +1285,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 1043.0,
-   "et_s": 10.809,
-   "trap_kmh": 207.7
+   "et_s": 10.808,
+   "trap_kmh": 207.8
   },
   {
    "id": 33,
@@ -1320,6 +1298,17 @@
    "displacement_cc": 636.0,
    "et_s": 10.816,
    "trap_kmh": 211.1
+  },
+  {
+   "id": 4612,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600 (2011-2024)",
+   "year_from": 2011,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 599.0,
+   "et_s": 10.816,
+   "trap_kmh": 212.6
   },
   {
    "id": 199,
@@ -1366,26 +1355,15 @@
    "trap_kmh": 207.6
   },
   {
-   "id": 46,
+   "id": 216,
    "manufacturer": "Kawasaki",
-   "model": "Z1000 (2014-2021)",
-   "year_from": 2014,
-   "year_to": 2021,
-   "category": "naked",
-   "displacement_cc": 1043.0,
-   "et_s": 10.846,
-   "trap_kmh": 205.2
-  },
-  {
-   "id": 4095,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 600 (2008-2010)",
-   "year_from": 2008,
-   "year_to": 2010,
+   "model": "Ninja 1000 (Z1000SX) (2011-2019)",
+   "year_from": 2011,
+   "year_to": 2019,
    "category": "sport",
-   "displacement_cc": 599.0,
-   "et_s": 10.849,
-   "trap_kmh": 211.7
+   "displacement_cc": 1043.0,
+   "et_s": 10.844,
+   "trap_kmh": 206.3
   },
   {
    "id": 4643,
@@ -1399,17 +1377,6 @@
    "trap_kmh": 202.0
   },
   {
-   "id": 298,
-   "manufacturer": "Kawasaki",
-   "model": "ZX-6R (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "sport",
-   "displacement_cc": 636.0,
-   "et_s": 10.87,
-   "trap_kmh": 210.6
-  },
-  {
    "id": 751,
    "manufacturer": "Yamaha",
    "model": "XSR900 GP (2024-2026)",
@@ -1419,6 +1386,17 @@
    "displacement_cc": 890.0,
    "et_s": 10.871,
    "trap_kmh": 206.1
+  },
+  {
+   "id": 4095,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 600 (2008-2010)",
+   "year_from": 2008,
+   "year_to": 2010,
+   "category": "sport",
+   "displacement_cc": 599.0,
+   "et_s": 10.872,
+   "trap_kmh": 210.9
   },
   {
    "id": 4586,
@@ -1432,6 +1410,28 @@
    "trap_kmh": 204.4
   },
   {
+   "id": 46,
+   "manufacturer": "Kawasaki",
+   "model": "Z1000 (2014-2021)",
+   "year_from": 2014,
+   "year_to": 2021,
+   "category": "naked",
+   "displacement_cc": 1043.0,
+   "et_s": 10.873,
+   "trap_kmh": 204.2
+  },
+  {
+   "id": 34,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-6R (2009-2012)",
+   "year_from": 2009,
+   "year_to": 2012,
+   "category": "sport",
+   "displacement_cc": 599.0,
+   "et_s": 10.88,
+   "trap_kmh": 208.1
+  },
+  {
    "id": 35,
    "manufacturer": "Kawasaki",
    "model": "Ninja ZX-6R (2019-2024)",
@@ -1439,8 +1439,8 @@
    "year_to": 2024,
    "category": "sport",
    "displacement_cc": 636.0,
-   "et_s": 10.884,
-   "trap_kmh": 209.3
+   "et_s": 10.886,
+   "trap_kmh": 209.2
   },
   {
    "id": 238,
@@ -1465,6 +1465,17 @@
    "trap_kmh": 205.5
   },
   {
+   "id": 205,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (13S) (2008-2016)",
+   "year_from": 2008,
+   "year_to": 2016,
+   "category": "sport",
+   "displacement_cc": 599.0,
+   "et_s": 10.894,
+   "trap_kmh": 210.3
+  },
+  {
    "id": 22,
    "manufacturer": "Yamaha",
    "model": "YZF-R6 (2017-2022)",
@@ -1474,17 +1485,6 @@
    "displacement_cc": 599.0,
    "et_s": 10.895,
    "trap_kmh": 209.2
-  },
-  {
-   "id": 205,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R6 (13S) (2008-2016)",
-   "year_from": 2008,
-   "year_to": 2016,
-   "category": "sport",
-   "displacement_cc": 599.0,
-   "et_s": 10.899,
-   "trap_kmh": 210.2
   },
   {
    "id": 4585,
@@ -1520,17 +1520,6 @@
    "trap_kmh": 204.4
   },
   {
-   "id": 34,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-6R (2009-2012)",
-   "year_from": 2009,
-   "year_to": 2012,
-   "category": "sport",
-   "displacement_cc": 599.0,
-   "et_s": 10.916,
-   "trap_kmh": 206.8
-  },
-  {
    "id": 4629,
    "manufacturer": "Kawasaki",
    "model": "Ninja 1100SX (2025-2026)",
@@ -1538,7 +1527,7 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 1099.0,
-   "et_s": 10.933,
+   "et_s": 10.932,
    "trap_kmh": 203.4
   },
   {
@@ -1597,6 +1586,17 @@
    "trap_kmh": 206.7
   },
   {
+   "id": 298,
+   "manufacturer": "Kawasaki",
+   "model": "ZX-6R (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "sport",
+   "displacement_cc": 636.0,
+   "et_s": 10.975,
+   "trap_kmh": 207.0
+  },
+  {
    "id": 294,
    "manufacturer": "Yamaha",
    "model": "YZF-R9 (2025)",
@@ -1604,7 +1604,7 @@
    "year_to": 2025,
    "category": "sport",
    "displacement_cc": 889.0,
-   "et_s": 10.978,
+   "et_s": 10.979,
    "trap_kmh": 204.6
   },
   {
@@ -1650,17 +1650,6 @@
    "displacement_cc": 599.0,
    "et_s": 10.999,
    "trap_kmh": 207.8
-  },
-  {
-   "id": 204,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R6 (5SL) (2003-2005)",
-   "year_from": 2003,
-   "year_to": 2005,
-   "category": "sport",
-   "displacement_cc": 599.0,
-   "et_s": 11.007,
-   "trap_kmh": 209.2
   },
   {
    "id": 720,
@@ -1729,6 +1718,17 @@
    "trap_kmh": 204.3
   },
   {
+   "id": 204,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R6 (5SL) (2003-2005)",
+   "year_from": 2003,
+   "year_to": 2005,
+   "category": "sport",
+   "displacement_cc": 599.0,
+   "et_s": 11.083,
+   "trap_kmh": 205.5
+  },
+  {
    "id": 324,
    "manufacturer": "Honda",
    "model": "RC30 (VFR750R) (1988-1992)",
@@ -1773,17 +1773,6 @@
    "trap_kmh": 197.0
   },
   {
-   "id": 47,
-   "manufacturer": "Kawasaki",
-   "model": "Z900 (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 948.0,
-   "et_s": 11.108,
-   "trap_kmh": 197.9
-  },
-  {
    "id": 111,
    "manufacturer": "Yamaha",
    "model": "XSR900 (2022-2026)",
@@ -1806,6 +1795,17 @@
    "trap_kmh": 197.5
   },
   {
+   "id": 47,
+   "manufacturer": "Kawasaki",
+   "model": "Z900 (2020-2024)",
+   "year_from": 2020,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 948.0,
+   "et_s": 11.127,
+   "trap_kmh": 197.4
+  },
+  {
    "id": 24,
    "manufacturer": "Yamaha",
    "model": "MT-09 (2021-2024)",
@@ -1813,19 +1813,8 @@
    "year_to": 2024,
    "category": "naked",
    "displacement_cc": 889.0,
-   "et_s": 11.123,
-   "trap_kmh": 197.9
-  },
-  {
-   "id": 764,
-   "manufacturer": "Yamaha",
-   "model": "MT-09 SP (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "naked",
-   "displacement_cc": 889.0,
-   "et_s": 11.13,
-   "trap_kmh": 197.7
+   "et_s": 11.149,
+   "trap_kmh": 197.1
   },
   {
    "id": 4588,
@@ -1835,8 +1824,19 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 890.0,
-   "et_s": 11.159,
-   "trap_kmh": 198.2
+   "et_s": 11.154,
+   "trap_kmh": 198.3
+  },
+  {
+   "id": 764,
+   "manufacturer": "Yamaha",
+   "model": "MT-09 SP (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 889.0,
+   "et_s": 11.156,
+   "trap_kmh": 197.0
   },
   {
    "id": 4614,
@@ -1971,17 +1971,6 @@
    "trap_kmh": 194.7
   },
   {
-   "id": 719,
-   "manufacturer": "Kawasaki",
-   "model": "Z900RS (2018-2026)",
-   "year_from": 2018,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 948.0,
-   "et_s": 11.32,
-   "trap_kmh": 193.6
-  },
-  {
    "id": 4618,
    "manufacturer": "Triumph",
    "model": "Street Triple 675 (2007-2012)",
@@ -2013,6 +2002,17 @@
    "displacement_cc": 799.0,
    "et_s": 11.333,
    "trap_kmh": 193.1
+  },
+  {
+   "id": 719,
+   "manufacturer": "Kawasaki",
+   "model": "Z900RS (2018-2026)",
+   "year_from": 2018,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 948.0,
+   "et_s": 11.337,
+   "trap_kmh": 193.3
   },
   {
    "id": 3608,
@@ -2169,17 +2169,6 @@
    "trap_kmh": 194.5
   },
   {
-   "id": 213,
-   "manufacturer": "Kawasaki",
-   "model": "Z800 (2013-2016)",
-   "year_from": 2013,
-   "year_to": 2016,
-   "category": "naked",
-   "displacement_cc": 806.0,
-   "et_s": 11.468,
-   "trap_kmh": 190.4
-  },
-  {
    "id": 1256,
    "manufacturer": "BMW",
    "model": "R 12 nineT (2024-2026)",
@@ -2211,6 +2200,17 @@
    "displacement_cc": 659.0,
    "et_s": 11.482,
    "trap_kmh": 194.2
+  },
+  {
+   "id": 213,
+   "manufacturer": "Kawasaki",
+   "model": "Z800 (2013-2016)",
+   "year_from": 2013,
+   "year_to": 2016,
+   "category": "naked",
+   "displacement_cc": 806.0,
+   "et_s": 11.495,
+   "trap_kmh": 189.5
   },
   {
    "id": 226,
@@ -2257,17 +2257,6 @@
    "trap_kmh": 186.9
   },
   {
-   "id": 212,
-   "manufacturer": "Kawasaki",
-   "model": "Z750 (2007-2012)",
-   "year_from": 2007,
-   "year_to": 2012,
-   "category": "naked",
-   "displacement_cc": 748.0,
-   "et_s": 11.561,
-   "trap_kmh": 189.1
-  },
-  {
    "id": 768,
    "manufacturer": "Triumph",
    "model": "Speed Twin 1200 RS (2024-2026)",
@@ -2288,6 +2277,17 @@
    "displacement_cc": 1043.0,
    "et_s": 11.574,
    "trap_kmh": 187.2
+  },
+  {
+   "id": 212,
+   "manufacturer": "Kawasaki",
+   "model": "Z750 (2007-2012)",
+   "year_from": 2007,
+   "year_to": 2012,
+   "category": "naked",
+   "displacement_cc": 748.0,
+   "et_s": 11.584,
+   "trap_kmh": 188.4
   },
   {
    "id": 301,
@@ -2334,17 +2334,6 @@
    "trap_kmh": 186.2
   },
   {
-   "id": 4595,
-   "manufacturer": "Suzuki",
-   "model": "GSX-S950 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 999.0,
-   "et_s": 11.608,
-   "trap_kmh": 186.4
-  },
-  {
    "id": 225,
    "manufacturer": "BMW",
    "model": "R1200GS (2013-2018)",
@@ -2376,6 +2365,17 @@
    "displacement_cc": 888.0,
    "et_s": 11.643,
    "trap_kmh": 186.0
+  },
+  {
+   "id": 4595,
+   "manufacturer": "Suzuki",
+   "model": "GSX-S950 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 999.0,
+   "et_s": 11.643,
+   "trap_kmh": 186.1
   },
   {
    "id": 727,
@@ -2433,17 +2433,6 @@
    "trap_kmh": 188.0
   },
   {
-   "id": 207,
-   "manufacturer": "Yamaha",
-   "model": "FZ6 Fazer (2004-2009)",
-   "year_from": 2004,
-   "year_to": 2009,
-   "category": "naked",
-   "displacement_cc": 600.0,
-   "et_s": 11.703,
-   "trap_kmh": 184.0
-  },
-  {
    "id": 790,
    "manufacturer": "Honda",
    "model": "NT1100 (2022-2026)",
@@ -2486,6 +2475,17 @@
    "displacement_cc": 782.0,
    "et_s": 11.727,
    "trap_kmh": 185.3
+  },
+  {
+   "id": 207,
+   "manufacturer": "Yamaha",
+   "model": "FZ6 Fazer (2004-2009)",
+   "year_from": 2004,
+   "year_to": 2009,
+   "category": "naked",
+   "displacement_cc": 600.0,
+   "et_s": 11.731,
+   "trap_kmh": 183.2
   },
   {
    "id": 253,

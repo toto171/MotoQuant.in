@@ -115,6 +115,13 @@ SUZUKI_GSX_R1000R_2026 = spec_from_dict(
         "stroke_mm": 55.1,
         "compression_ratio": 13.8,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 143.5,
+            "reads": [
+                "motorcyclespecs GSX-R1000R 2026: '143.5 kW / 195 hp @ 13200 rpm'",
+                "Visordown 2026 GSX-R1000R spec table: '143.5kW (192bhp) / 13,200rpm'",
+            ],
+        },
         "peak_power_hp": 192.4,  # 143.5 kW (195 PS)
         "peak_power_rpm": 13200,
         "peak_torque_nm": 110.0,
