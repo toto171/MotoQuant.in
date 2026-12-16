@@ -104,7 +104,19 @@ limiter in 6th, so the sim never reached the speed inSella's bike did. That
 is the class's one worse row, and it is the truthful gearing. Report
 `reports/acc_final_2026_12_16_adventure_audit.json`.
 
-## 5. Part 2: the V-Strom 1050 needs a year split
+## 5. Tests that pinned the old figures
+
+- The mod classes' large-bike bound (`parts/power_bands.LARGE_MIN_HP`) is
+  defined as the catalog power of the smallest big bike tested, the V85 TT.
+  It follows the bike to 79.1 hp. No catalog bike rates between 79.1 and
+  80 hp, so no part changes band.
+- The gearing plausibility check caches each bike's simulated terminal speed;
+  the nine bikes' entries were re-simulated (the X-ADV's from 155 to
+  198 km/h). No bike is newly flagged.
+- The report's top-speed block was re-measured (unchanged: 82 matched, mean
+  9.5 km/h).
+
+## 6. Part 2: the V-Strom 1050 needs a year split
 
 The row runs 2020-2026 and is scored on inSella's 2023 V-Strom 1050 SE. It
 carries a gearbox that matches neither of Suzuki's (2.687 ... 0.823 with
@@ -119,14 +131,18 @@ MCNews). Following the T100 and CB650F precedent
 (`reports/market_mismatch_2026_12.md`), the row is split at 2023, each
 generation on its own gearbox and weight, in a separate pull request.
 
-## 6. Leads, not fixed
+## 7. Leads, not fixed
 
 - V85 TT: 1.0 s quick of inSella's test with no documented data error left
   (rating, weight and gearing are all sourced). The torque curve shape or the
   test is the next place to look.
-- X-ADV: the simulation launches at peak-torque rpm with a slipping clutch; a
-  dual-clutch gearbox engages under ECU control. With the gearbox right, the
-  0.52 s is the launch the model does not have.
+- X-ADV: with Honda's gearbox the simulated top speed is 198 km/h (the old
+  set capped it at 155 on the limiter); inSella measured 165. At the rated
+  43 kW that speed needs a CdA near 0.6 m², and the catalog's uncited 0.36
+  (0.62 × 0.58) is what the old gearing hid. Part of the 0.52 s is also the
+  launch: the simulation launches at peak-torque rpm with a slipping clutch,
+  while a dual-clutch gearbox engages under ECU control. Neither is changed
+  without a measurement.
 - DesertX: trap 11 km/h above MotoStatz's 178 km/h on Ducati's own rating,
   weight and gearing.
 - Tiger 900 Rally: tested as the Rally Pro, 5 kg heavier than the Rally the
