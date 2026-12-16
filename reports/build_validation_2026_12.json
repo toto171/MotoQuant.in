@@ -140,7 +140,7 @@
     {
      "part_number": "DJ-AUTOTUNE",
      "reason": "slot_taken",
-     "detail": "Dynojet Power Commander Auto-Tune Map was not fitted: Yoshimura R-77 1000cc Full Stainless already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Yoshimura R-77 1000cc Full Stainless's power figure already includes an ECU map)."
+     "detail": "Dynojet Power Commander Auto-Tune Map was not fitted: Yoshimura Full System 1000 Superbike (R-77, TRC, RS5, AT2 or Alpha, by bike) already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Yoshimura Full System 1000 Superbike (R-77, TRC, RS5, AT2 or Alpha, by bike)'s power figure already includes an ECU map)."
     }
    ],
    "sim_stock": {
