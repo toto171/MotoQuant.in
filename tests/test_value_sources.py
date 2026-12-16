@@ -151,8 +151,9 @@ class TestShippedMarks:
         # slip-ons; 480 with section 48's five exhausts for 125 cc singles; 482
         # after section 49 removed Red Baron's row and added three slip-ons;
         # 477 after section 50 removed five Indian small-bike exhausts; 482
-        # after section 51 restored Red Baron's and four of the five, unverified
-        assert len(writing) == 482
+        # after section 51 restored Red Baron's and four of the five, unverified;
+        # 488 after section 52 restored six rows of sections 29 and 33
+        assert len(writing) == 488
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -173,8 +174,10 @@ class TestShippedMarks:
         # weight change (section 40); 282 after section 49 removed Red Baron's
         # row (its mass change was unsourced); 277 after section 50 removed five
         # Indian small-bike exhausts; 282 after section 51 restored five of the
-        # six (Red Rooster's R15 row stays out), each with that mark
-        assert len(marked) == 282
+        # six (Red Rooster's R15 row stays out), each with that mark; 288
+        # after section 52 restored six rows of sections 29 and 33, each with
+        # its unsourced power figure
+        assert len(marked) == 288
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -185,8 +188,9 @@ class TestShippedMarks:
         # after section 34 removed the Yezdi chamber row; 41 after section 36
         # removed two carburettor rows; 42 after section 37; 41 after section 38;
         # 39 after section 39 (four flat-hp generic exhausts out, the two
-        # between-band rows carry the unsourced stand-in)
-        assert len(power) == 39
+        # between-band rows carry the unsourced stand-in); 45 after section 52
+        # restored Two Brothers' VMAX row and five two-stroke rows
+        assert len(power) == 45
 
     def test_class_gains_and_maker_tables_are_not_marked_for_power(self, conn):
         for row in _rows(conn):
@@ -266,7 +270,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 282
+            assert res["marks_changed"] == 288
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):

@@ -156,13 +156,26 @@ Kawasaki document was read), and Z900 2025 (Kawasaki Australia 92.2 kW,
 Motorrad & Reisen 91.3 kW for Euro 5+; the stored 123.0 hp matches
 neither).
 
-Effect: baselines bit-identical; fits unchanged (37,765). The reseed
-changes 45 bike_models and bike_configs rows and 35 dyno_curves torque
-arrays, with no wheel-curve flag flipped. Headline 0.2204 s over 283 runs
-unchanged, bias -0.0405 s unchanged; the class goes from 0.1732 s to
-0.1734 s (bias -0.0030 to -0.0027 s). Most of the class's tests carry the
-test bike's dyno power, so the ratings move only the shape of the power
-curve. Report `reports/acc_final_2026_12_16_sport_600_1000_ratings.json`.
+Effect: baselines bit-identical; part fits unchanged (37,776 with mod
+section 52). The reseed changes 45 bike_models and bike_configs rows and 35
+dyno_curves torque arrays, with no wheel-curve flag flipped. The class goes
+from 0.1732 s to 0.1734 s (bias -0.0030 to -0.0027 s): most of its tests
+carry the test bike's dyno power, so the ratings move only the shape of the
+power curve. The ZX-6R 2024 moves most (+0.105 s, on a MotoStatz run of a
+2021 bike), then the R6 2003 (-0.057 s).
+
+The automated benchmark review (`scripts/benchmark_review.py`) fits the
+measured tests on catalog power-to-weight, so 45 truer ratings move its fit.
+The AfricaTwinForum 2020 timeslip on the CRF1100L Africa Twin Adventure
+Sports (12.70 s at 166 km/h, weight 0.3) goes from -3.7 to -3.50 trap
+spreads, just inside the 3.5 cut, and is scored again; the same timeslip
+stays held on the base Africa Twin (-3.9). It has crossed this cut before
+(reports/benchmark_source_check_2026_12.md). The sim is 0.88 s quick of it,
+so adventure goes from 0.2623 s over 15 to 0.2767 s over 16 and the
+headline from 0.2204 s over 283 runs to 0.2213 s over 284 (bias -0.0405 to
+-0.0415 s). Recorded with `ALLOW_REGRESSION`: the dip comes from truer data
+in the reviewer's reference fit, not from a model change. Report
+`reports/acc_final_2026_12_16_sport_600_1000_ratings.json`.
 
 Residual after part 1:
 

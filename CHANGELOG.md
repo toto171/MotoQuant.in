@@ -18,9 +18,25 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   hp (ZX-10R 2006 185 to 172.6 hp, ZX-6R 2024 131 to 122.0 hp, R6 2003 123
   to 115.3 hp); the ZX-10R 2008, R6 2006 and ZX-6R 2009 move up to their
   static ratings. The Z1000 2014 takes the 7,300 rpm torque peak its reads
-  print. Six rows stay unsourced with a reason. Headline 0.2204 s over 283
-  runs unchanged; the class 0.1732 to 0.1734 s. Baselines bit-identical.
+  print. Six rows stay unsourced with a reason. The class goes from 0.1732
+  to 0.1734 s. The benchmark review fits the measured tests on catalog
+  power-to-weight, so the truer ratings move its fit: the Africa Twin
+  Adventure Sports forum timeslip (12.70 s) falls just inside its cut and
+  is scored, and the headline goes from 0.2204 s over 283 runs to 0.2213 s
+  over 284. Baselines bit-identical.
   `reports/rated_power_2026_12.md` section 5.
+
+### Changed — six removed rows of sections 29 and 33 restored (2026-12-16)
+- The same reachability rule applied to the 26 small-maker removals of the
+  adventure / cruiser exhaust and two-stroke sweeps. Twenty stay removed:
+  the maker's or a dealer's list was read and does not show the product.
+  Two Brothers' VMAX 1700 system, Moto Tassinari's RGV250 / NSR250 reed
+  cage, Barikit's RX reeds and RD Stuff's RX jet kit come back unverified,
+  since the page that would settle them could not be read. HPI's row comes
+  back as its real RS 125 ignition kit (068K057, EUR 188, RS 125 only) and
+  Zeeltronic's as its NSR250 unit (PDCI-NS1V, price estimated from the
+  PDCI-20V), marked "listed". Fits 37,765 → 37,776, parts 515 → 521
+  (report section 52).
 
 ### Added — rated power as a sourced field, held by CI (2026-12-16)
 - A catalog row records its maker's kW as its own field (`rated_power`: the

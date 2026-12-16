@@ -778,9 +778,42 @@ def seed_adv_cruiser_exhausts(db) -> int:
     # Yamaha VMAX 1700 (1679cc I4 muscle bike)
     parts.extend(
         [
-            # TBR-VMAX1700-M1FS removed 2026-12-15 (mod audit section 29):
-            # no Two Brothers system listed for the VMAX 1700.
-            # Listed in seed_catalogs/phantom_parts.py.
+            # TBR-VMAX1700-M1FS: removed in mod audit section 29, restored in
+            # section 52, unverified (seed_catalogs/unverified_parts.py). Two
+            # Brothers' own instruction list has a "Yamaha V-Max Full System"
+            # (header 005-2401N, one right-side canister) whose sheet says only
+            # "Year: All", so which V-Max it fits is not settled, and nothing
+            # calls it "M-1". The layout is V4 since the engine-layout fix (top-end
+            # lane, PR 314); the 1670-1690 cc window still pins the VMAX 1700.
+            {
+                "category": "exhaust",
+                "brand": "Two Brothers Racing",
+                "model_name": "Two Brothers V-Max Full System VMAX 1700",
+                "part_number": "TBR-VMAX1700-M1FS",
+                "specs": {
+                    "type": "full_system",
+                    "material": "aluminum",
+                    "weight_kg": 5.8,
+                },
+                "param_deltas": {
+                    "engine.peak_power_hp": 7.5,
+                    "engine.peak_torque_nm": 5.2,
+                },
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Yamaha"],
+                        "engine_configs": ["V4"],
+                        "displacement_min_cc": 1670,
+                        "displacement_max_cc": 1690,
+                    },
+                    "description": "Two Brothers V-Max full system for the Yamaha VMAX 1700",
+                },
+                "price_inr": 128000,
+                "availability": "import_only",
+                "retailer": "Two Brothers USA",
+                "delivery_days": 45,
+            },
             # LCE-VMAX1700-DRAG removed 2026-12-15 (mod audit section 29):
             # no 'LCE Racing' maker or VMAX 1700 drag exhaust found.
             # Listed in seed_catalogs/phantom_parts.py.

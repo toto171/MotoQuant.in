@@ -629,10 +629,38 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Boyesen USA",
                 "delivery_days": 12,
             },
-            # MT-VF3-GP250 removed 2026-12-15 (mod audit section 33):
-            # Moto Tassinari's VForce 3 is listed for motocross two-strokes, not the
-            # RGV250 or NSR250
-            # Listed in seed_catalogs/phantom_parts.py.
+            # MT-VF3-GP250: removed in mod audit section 33, restored in section 52
+            # (unverified: Moto Tassinari's model lists could
+            # not be read). seed_catalogs/unverified_parts.py marks it.
+            {
+                "category": "air_filter",
+                "brand": "Moto Tassinari",
+                "model_name": "VForce 3 Reed Cage RGV250 / NSR250",
+                "part_number": "MT-VF3-GP250",
+                "specs": {
+                    "type": "reed_valve",
+                    "material": "carbon_fibre_petals",
+                    "cage": "vforce_3",
+                    "stroke_type": 2,
+                },
+                "param_multipliers": {"engine.peak_power_hp": 1.030},
+                "param_overrides": {"engine.reed_valve": True},
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Suzuki", "Honda"],
+                        "engine_configs": ["I2", "V2"],
+                        "displacement_min_cc": 245,
+                        "displacement_max_cc": 260,
+                        "stroke_type": 2,
+                    },
+                    "description": "VForce 3 for RGV250 / NSR250 V-twin 2T; throttle response + top-end",
+                },
+                "price_inr": 19500,
+                "availability": "import_only",
+                "retailer": "Moto Tassinari USA",
+                "delivery_days": 15,
+            },
             # BOY-SS-RD-400: its maker sells this kind of part for the bike under
             # another name. The row is the product the maker sells (mod audit
             # section 35, seed_catalogs/two_stroke_renames.py); the factors
@@ -697,10 +725,36 @@ def seed_two_stroke(db) -> int:
                 "retailer": "VForce EU",
                 "delivery_days": 14,
             },
-            # BAR-REED-RX removed 2026-12-15 (mod audit section 33):
-            # Barikit's reeds are for scooter engines; the RX-135 reed kit found is
-            # Moto Tassinari's VForce 4
-            # Listed in seed_catalogs/phantom_parts.py.
+            # BAR-REED-RX: removed in mod audit section 33, restored in section 52
+            # (unverified: barikit.com refuses automated reads). seed_catalogs/unverified_parts.py marks it.
+            {
+                "category": "air_filter",
+                "brand": "Barikit",
+                "model_name": "Barikit Reed Kit RX100 / RX135",
+                "part_number": "BAR-REED-RX",
+                "specs": {
+                    "type": "reed_valve",
+                    "material": "stainless_petals",
+                    "stroke_type": 2,
+                },
+                "param_multipliers": {"engine.peak_power_hp": 1.020},
+                "param_overrides": {"engine.reed_valve": True},
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Yamaha"],
+                        "engine_configs": ["I1"],
+                        "displacement_min_cc": 95,
+                        "displacement_max_cc": 140,
+                        "stroke_type": 2,
+                    },
+                    "description": "Barikit reed upgrade for RX100/RX135 — drag-scene mod",
+                },
+                "price_inr": 3500,
+                "availability": "in_stock",
+                "retailer": "Moto Madras Parts",
+                "delivery_days": 4,
+            },
         ]
     )
 
@@ -790,10 +844,70 @@ def seed_two_stroke(db) -> int:
                     "delivery_days": 14,
                 }
             ),
-            # ZT-PPV-RCV-MC21 removed 2026-12-15 (mod audit section 33):
-            # Zeeltronic lists no NSR250 MC21 controller (its RC-Valve sub-controller
-            # is an HRC part)
-            # Listed in seed_catalogs/phantom_parts.py.
+            # ZT-PPV-RCV-MC21: removed in mod audit section 33, restored in
+            # section 52 as the unit Zeeltronic sells for the NSR250 (PDCI-NS1V,
+            # wiring diagram for the MC21). No dealer prints its price: the price
+            # is the regular price of Zeeltronic's two-channel V-twin sibling,
+            # the PDCI-20V (EUR 466.65, Moto Racing Shop), marked estimated. The
+            # factors are the ones the row was written with.
+            {
+                "category": "ecu",
+                "brand": "Zeeltronic",
+                "model_name": (
+                    "PDCI-NS1V Programmable Ignition + Power Valve Controller Honda NSR250"
+                ),
+                "part_number": "ZT-PPV-RCV-MC21",
+                "specs": {
+                    "type": "programmable_powervalve_controller",
+                    "valve_system": "HPP_RC_Valve",
+                    "stroke_type": 2,
+                    "controls": ["ignition", "power_valve"],
+                    "product_code": "PDCI-NS1V",
+                    "compatible": ["NSR250", "RS250"],
+                    "price_estimated": True,
+                    "price_basis": (
+                        "no price printed for the PDCI-NS1V; EUR 466.65 is the regular "
+                        "price of the PDCI-20V (RGV250 / RS250) at Moto Racing Shop"
+                    ),
+                    "replaced_from": {
+                        "part_number": "ZT-PPV-RCV-MC21",
+                        "brand": "Zeeltronic",
+                        "model_name": "RC-Valve Controller NSR250R MC21",
+                        "reason": (
+                            "Zeeltronic sells no stand-alone RC-Valve controller; its "
+                            "NSR250 unit is the PDCI-NS1V ignition with power-valve "
+                            "control"
+                        ),
+                        "audit": "mod audit section 52",
+                    },
+                },
+                "param_multipliers": {
+                    "engine.peak_power_hp": 1.030,
+                    "engine.peak_torque_nm": 1.030,
+                },
+                "param_overrides": {"engine.powervalve": True},
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Honda"],
+                        "engine_configs": ["I2", "V2"],
+                        "displacement_min_cc": 245,
+                        "displacement_max_cc": 260,
+                        "stroke_type": 2,
+                        "models": ["NSR250R SP (1990-1993)"],
+                    },
+                    "description": (
+                        "Zeeltronic PDCI-NS1V programmable ignition with power-valve "
+                        "control for the Honda NSR250 (MC21) two-stroke"
+                    ),
+                },
+                "price_inr": 71108.08,
+                "mrp_inr": 71108.08,
+                "availability": "import_only",
+                "retailer": "Zeeltronic",
+                "retailer_url": "https://www.zeeltronic.com/page/PDCI-NS1V.php",
+                "delivery_days": 14,
+            },
             # NOVA-SAPC-RGV-VJ22 removed 2026-12-15 (mod audit section 33):
             # Nova Racing makes gearboxes, no SAPC; the VJ22 controller found is
             # Zeeltronic's PDCI-20V
@@ -880,9 +994,37 @@ def seed_two_stroke(db) -> int:
             # DJ-2T-RS125 removed 2026-12-15 (mod audit section 33):
             # Dynojet lists no RS125 kit
             # Listed in seed_catalogs/phantom_parts.py.
-            # RDS-JET-RX removed 2026-12-15 (mod audit section 33):
-            # no maker called RD Stuff found
-            # Listed in seed_catalogs/phantom_parts.py.
+            # RDS-JET-RX: removed in mod audit section 33, restored in section 52
+            # (unverified: an Indian seller whose channels could
+            # not be read). seed_catalogs/unverified_parts.py marks it.
+            {
+                "category": "fuel_system",
+                "brand": "RD Stuff",
+                "model_name": "RD Stuff Performance Jet Kit RX100 / RX135",
+                "part_number": "RDS-JET-RX",
+                "specs": {
+                    "type": "jet_kit",
+                    "stage": 1,
+                    "carb": "Mikuni_VM_20mm",
+                    "stroke_type": 2,
+                },
+                "param_multipliers": {"engine.peak_power_hp": 1.018},
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Yamaha"],
+                        "engine_configs": ["I1"],
+                        "displacement_min_cc": 95,
+                        "displacement_max_cc": 140,
+                        "stroke_type": 2,
+                    },
+                    "description": "RD Stuff jet kit for RX100/RX135 — Indian drag-scene standard",
+                },
+                "price_inr": 2800,
+                "availability": "in_stock",
+                "retailer": "RD Stuff India",
+                "delivery_days": 3,
+            },
         ]
     )
 
@@ -952,9 +1094,61 @@ def seed_two_stroke(db) -> int:
                     "delivery_days": 18,
                 }
             ),
-            # HPI-STATOR-RS-GP removed 2026-12-15 (mod audit section 33):
-            # HPI's ignitions are for scooters and the CR500, none for the Aprilia RS
-            # Listed in seed_catalogs/phantom_parts.py.
+            # HPI-STATOR-RS-GP: removed in mod audit section 33, restored in
+            # section 52 as the kit HPI (Horse Power Ignition, Belgium) sells for
+            # the RS 125: 068K057, inner rotor, stator and analogue CDI, EUR 188
+            # (webshop.hpi.be). HPI lists no ignition for the RS 250, so the row
+            # fits the RS 125 only. The factor is the one it was written with.
+            {
+                "category": "ecu",
+                "brand": "HPI",
+                "model_name": "068K057 Inner-Rotor Ignition Kit (rotor, stator, CDI) Aprilia RS 125",
+                "part_number": "HPI-STATOR-RS-GP",
+                "specs": {
+                    "type": "race_stator_cdi_combo",
+                    "stroke_type": 2,
+                    "product_code": "068K057",
+                    "includes": ["inner rotor", "stator", "analogue CDI"],
+                    "compatible": ["RS125"],
+                    "price_printed": "EUR 188.00 (as listed)",
+                    "replaced_from": {
+                        "part_number": "HPI-STATOR-RS-GP",
+                        "brand": "HPI Racing",
+                        "model_name": "Stator + CDI RS125 / RS250",
+                        "reason": (
+                            "HPI's RS 125 kit is the 068K057 inner-rotor ignition with "
+                            "an analogue (not programmable) CDI; it lists no ignition "
+                            "for the RS 250"
+                        ),
+                        "audit": "mod audit section 52",
+                    },
+                },
+                "param_multipliers": {"engine.peak_power_hp": 1.025},
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Aprilia"],
+                        "engine_configs": ["I1", "V2"],
+                        "displacement_min_cc": 120,
+                        "displacement_max_cc": 260,
+                        "stroke_type": 2,
+                        "models": ["RS125 (1995-2012)"],
+                    },
+                    "description": (
+                        "HPI 068K057 inner-rotor ignition kit (rotor, stator, analogue "
+                        "CDI) for the Aprilia RS 125 two-stroke"
+                    ),
+                },
+                "price_inr": 28841.49,
+                "mrp_inr": 28841.49,
+                "availability": "import_only",
+                "retailer": "HPI (Horse Power Ignition)",
+                "retailer_url": (
+                    "https://webshop.hpi.be/product-categorie/brand/aprilia/roadbike/"
+                    "rs125-1996-2005/"
+                ),
+                "delivery_days": 21,
+            },
             # REX-CR500-IGN removed 2026-12-15 (mod audit section 33):
             # Rex's Speedshop lists no CR500R ignition (the CR500 ignition found is
             # HPI's)
