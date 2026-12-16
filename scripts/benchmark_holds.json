@@ -5,56 +5,56 @@
  "factor_tolerance": 0.1,
  "held": {
   "bajaj|dominar 400|2019": "13.20 s at 140 km/h: the finish-line speed is too low for the time (-4.9 spreads)",
-  "hero|xpulse 200t|2021": "21.60 s at 120 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.1 spreads); the finish-line speed is too high for the time (+12.4 spreads)",
-  "hero|xpulse 200|2019": "21.60 s at 123 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.2 spreads); the finish-line speed is too high for the time (+13.9 spreads)",
+  "hero|xpulse 200t|2021": "21.60 s at 120 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.0 spreads); the finish-line speed is too high for the time (+12.3 spreads)",
+  "hero|xpulse 200|2019": "21.60 s at 123 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.2 spreads); the finish-line speed is too high for the time (+13.8 spreads)",
   "honda|cbr1000rr-r fireblade sp|2020": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
   "honda|cbr1000rr-r fireblade sp|2024": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
-  "honda|nc750x|2021": "13.50 s at 201 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+7.2 spreads); the finish-line speed is too high for the time (+14.5 spreads)",
-  "kawasaki|versys 1000 se|2022": "12.96 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.2 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-5.6 spreads)",
+  "honda|nc750x|2021": "13.50 s at 201 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+7.3 spreads); the finish-line speed is too high for the time (+14.5 spreads)",
+  "kawasaki|versys 1000 se|2022": "12.96 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.2 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-5.7 spreads)",
   "kawasaki|versys 1000|2019": "12.96 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.3 spreads); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-5.8 spreads)",
   "kawasaki|z h2 se|2024": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
   "kawasaki|z h2|2020": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
   "royal enfield|classic 350 halcyon|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.6 spreads); the finish-line speed is too high for the time (+12.2 spreads)",
-  "royal enfield|classic 350|2021": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.8 spreads); the finish-line speed is too high for the time (+12.2 spreads)",
-  "royal enfield|goan classic 350|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.5 spreads); the finish-line speed is too high for the time (+12.2 spreads)",
+  "royal enfield|classic 350|2021": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.7 spreads); the finish-line speed is too high for the time (+12.2 spreads)",
+  "royal enfield|goan classic 350|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.5 spreads); the finish-line speed is too high for the time (+12.1 spreads)",
   "yamaha|tracer 7|2020": "12.40 s at 195 km/h: the finish-line speed is too high for the time (+6.7 spreads)"
  },
  "weighted": {
   "aprilia|rs250|1995": {
-   "factor": 0.29,
-   "reason": "13.40 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+3.69 spreads, uncertain by 0.35); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.61 spreads, uncertain by 0.35); scored at 0.29 of its source weight"
+   "factor": 0.32,
+   "reason": "13.40 s at 160 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+3.66 spreads, uncertain by 0.34); the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.66 spreads, uncertain by 0.36); scored at 0.32 of its source weight"
   },
   "bajaj|pulsar f250|2021": {
-   "factor": 0.19,
-   "reason": "15.00 s at 130 km/h: the time is quicker than measured bikes of this power-to-weight ratio show (-3.82 spreads, uncertain by 0.38); scored at 0.19 of its source weight"
+   "factor": 0.22,
+   "reason": "15.00 s at 130 km/h: the time is quicker than measured bikes of this power-to-weight ratio show (-3.79 spreads, uncertain by 0.37); scored at 0.22 of its source weight"
   },
   "bajaj|pulsar n250|2021": {
-   "factor": 0.98,
-   "reason": "15.45 s at 135 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+2.84 spreads, uncertain by 0.33); scored at 0.98 of its source weight"
+   "factor": 0.97,
+   "reason": "15.45 s at 135 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+2.87 spreads, uncertain by 0.33); scored at 0.97 of its source weight"
   },
   "honda|cb300f|2022": {
-   "factor": 0.91,
-   "reason": "15.20 s at 138 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+3.04 spreads, uncertain by 0.34); scored at 0.91 of its source weight"
+   "factor": 0.89,
+   "reason": "15.20 s at 138 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+3.08 spreads, uncertain by 0.34); scored at 0.89 of its source weight"
   },
   "honda|crf1100l africa twin adventure sports|2020": {
-   "factor": 0.61,
-   "reason": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.41 spreads, uncertain by 0.33); scored at 0.61 of its source weight"
+   "factor": 0.55,
+   "reason": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.46 spreads, uncertain by 0.34); scored at 0.55 of its source weight"
   },
   "honda|crf1100l africa twin|2020": {
-   "factor": 0.21,
-   "reason": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.80 spreads, uncertain by 0.37); scored at 0.21 of its source weight"
+   "factor": 0.17,
+   "reason": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.85 spreads, uncertain by 0.37); scored at 0.17 of its source weight"
   },
   "suzuki|rgv250 gamma|1991": {
-   "factor": 0.56,
-   "reason": "12.80 s at 160 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.45 spreads, uncertain by 0.34); scored at 0.56 of its source weight"
+   "factor": 0.51,
+   "reason": "12.80 s at 160 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.49 spreads, uncertain by 0.34); scored at 0.51 of its source weight"
   },
   "triumph|tiger 900 gt pro (2024-2026)|2024": {
-   "factor": 0.48,
-   "reason": "11.60 s at 202 km/h: the finish-line speed is too high for the time (+3.52 spreads, uncertain by 0.34); scored at 0.48 of its source weight"
+   "factor": 0.51,
+   "reason": "11.60 s at 202 km/h: the finish-line speed is too high for the time (+3.49 spreads, uncertain by 0.34); scored at 0.51 of its source weight"
   },
   "yamaha|fz25|2017": {
-   "factor": 0.87,
-   "reason": "16.00 s at 127 km/h: the time is quicker than measured bikes of this power-to-weight ratio show (-3.13 spreads, uncertain by 0.34); scored at 0.87 of its source weight"
+   "factor": 0.89,
+   "reason": "16.00 s at 127 km/h: the time is quicker than measured bikes of this power-to-weight ratio show (-3.10 spreads, uncertain by 0.33); scored at 0.89 of its source weight"
   }
  },
  "advisory": {

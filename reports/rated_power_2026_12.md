@@ -346,3 +346,99 @@ The 12 left in the class are rows whose sources disagree or name another
 market: CBR900RR 1992, CBR954RR 2002, RC30 1988, Daytona 955i 2002, Street
 Triple 675 2007 (part 2a), GSX-R750 1985, GSX-S750 2015, ZX-6R 2003, ZX-7R
 2000, ZX-9R 1994, Z900 2025 (part 1) and the CFMoto 675SR-R.
+
+## 8. Class pass: sport twins 600-1300 cc, part 3a (the 26 scored rows)
+
+The 26 twins that the headline scores were read first, the same way: makers'
+documents where they could be reached (Yamaha's 2018 MT-07 factsheet, Ducati's
+MY2016 Superbike catalogue, Aprilia's RS 660 sheet, KTM's 990 RC R
+specification page, the Ducati sheet that mcnews.com.au prints for the
+Streetfighter V2), and second reads from Motorrad & Reisen, Le Repaire des
+Motards, motofichas, motorcyclespecs, Bennetts, bikesales.com.au and Total
+Motorcycle; a second read within 1 % accepted and noted. moto-data.net prints
+motorcyclespecs' figures with the same typos, so the two count as one read.
+21 rows now carry the field. 13 ratings move:
+
+| Row | Stored hp | Maker kW x 1.341 | What was stored |
+|---|---|---|---|
+| 1299 Panigale 2015 | 205 | 202.2 (150.8 kW) | CV |
+| Streetfighter V2 2022 | 153 | 150.6 (112.3 kW) | CV |
+| 1125R 2008 | 146 | 146.2 (109 kW) | US SAE hp, rounded |
+| TL1000R 1998 | 135 | 133.2 (99.3 kW) | PS |
+| 890 Duke R 2020 | 121 | 119.3 (89 kW) | PS |
+| 890 Duke 2020 | 115 | 114.0 (85 kW) | PS |
+| R nineT 2014 | 110 | 108.6 (81 kW) | PS |
+| Tuono 660 2021 | 95 | 93.9 (70 kW) | CV |
+| GSX-8S 2023 | 82 | 81.8 (61 kW) | rounded |
+| SV650 2016 | 75.4 | 75.1 (56 kW) | |
+| MT-07 2018 | 74 | 73.8 (55 kW) | rounded |
+| Ninja 650 2020 | 68 | 67.3 (50.2 kW) | PS |
+| Z650RS 2022 | 68 | 67.3 (50.2 kW) | PS |
+
+Eight already sat at the maker's kW and now carry their reads: RS 660 2021
+(73.5 kW), 959 Panigale 2016 (115.5 kW), 848 2008 (98.5 kW), 848 EVO 2011
+(103 kW), 990 RC R 2025 (94 kW), YZF-R7 2022 (54 kW), CB750 Hornet 2023
+(67.5 kW) and MT-07 2025 (54 kW).
+
+Five stay unsourced, each with its reason in the list:
+
+* 1199 Panigale 2012: 143-144 kW in both reads is 191.8-193.1 hp, which
+  crosses `LITRE_SPORT_MIN_HP` (194), the line that keys the defaults.py curve
+  shape for every category, and sits next to the GSX-R1000R 2026 (192.4). The
+  line needs a decision before this row moves.
+* 1098 2007: Motorrad & Reisen prints "160 PS ( 119 kW )" and Total Motorcycle
+  119.3 kW for the 1098 S, both converting 160 as mechanical hp; 160 PS would
+  be 117.7 kW, and no Ducati document was read.
+* Monster 1200 2014: the bound MotoStatz test (August 2022) is a Monster
+  1200 S claimed at 147 hp and 91 lb-ft, the 2017-on S (150 PS, 109.5 kW at
+  9,250 rpm in Motorrad & Reisen); the row is the 2014 base bike (135 PS,
+  99 kW at 8,750 rpm) and carries the later figures. It needs a split by
+  rating, as the market-mismatch pass did for the T100.
+* VTR1000 SP2 (RC51): motorcyclespecs prints 100 kW at 9,500 rpm and 105 Nm,
+  Motorrad & Reisen 135 PS (99 kW) at 10,000 rpm and 102 Nm; no Honda document
+  was read.
+* 999 2003: the row runs 2003-2006 and spans the 2005 update. The 2003 bike is
+  124 PS (90.5 kW at 9,500 rpm, 102 Nm at 8,000 in Motorrad & Reisen; 90.4 kW
+  in motorcyclespecs) and the 2005 bike 140 PS (102.2 kW); the row carries
+  140 hp at 9,750 rpm, and Sport Rider's tests of the '03 and the '05 bike,
+  each with its measured wheel power, both bind to it. It needs a split by
+  year.
+
+Suzuki's digital archive prints the TL1000R at 68.4 kW (93 PS) and the
+GSX-8S at 59 kW, the Japanese-market bikes; the European figures are used.
+Rated rpm and torque that differ from the stored values are noted in the rows
+and left for the rated-rpm pass: the 890 Duke R's torque at 7,750 rpm (stored
+7,250), the TL1000R's 106 Nm at 7,500 rpm (stored 110 Nm at 7,000), the 990
+RC R's 9,500 rpm and 103 Nm at 6,750 rpm in Motorrad & Reisen (stored 10,300
+and 7,100).
+
+Effect: baselines bit-identical; part fits unchanged (37,727 with mod section
+57). The reseed changes 13 bike_models rows and their 13 config and curve
+rows; no library curve changes hands. The 13 scored bikes move. The four whose
+Sport Rider or Cycle World tests carry the test bike's dyno power move by
+0.01 s or less, the shape of the curve only (1299 -0.419 to -0.429 s, R nineT
++0.280 to +0.268 s, TL1000R -0.048 to -0.058 s, 1125R +0.001 to +0.002 s); the
+nine scored on tests without a dyno figure get 0.006 to 0.024 s slower (Ninja
+650 +0.005 to +0.029 s, Z650RS -0.016 to +0.008 s, 890 Duke R -0.156 to
+-0.134 s, Tuono 660 +0.185 to +0.207 s, Streetfighter V2 +0.100 to +0.119 s,
+890 Duke -0.125 to -0.113 s, SV650 +0.347 to +0.357 s, MT-07 +0.012 to +0.019
+s, GSX-8S +0.541 to +0.547 s). The class goes from 0.1749 s to 0.1759 s (bias
+-0.0331 to -0.0311 s); the headline from 0.2201 s to 0.2202 s over 290 runs,
+bias -0.0403 to -0.0398 s. The benchmark review's shares move with its fit by
+at most 0.06 (Africa Twin Adventure Sports 0.61 to 0.55, Africa Twin 0.21 to
+0.17, RGV250 0.56 to 0.51, Tiger 900 GT Pro 0.48 to 0.51, RS250 0.29 to
+0.32), which moves adventure from 0.2739 s to 0.2724 s and two-stroke from
+0.2891 s to 0.2887 s. Report `reports/acc_final_2026_12_16_sport_twin_ratings.json`.
+
+Residual after part 3a:
+
+| Class | Rows | Sourced kW | Maker prints hp only | Unsourced |
+|---|---|---|---|---|
+| litre_sport_600_1000 | 100 | 88 | 0 | 12 |
+| sport_twin_600_1300 | 71 | 21 | 0 | 50 |
+| mid_twin_500_700 | 15 | 0 | 0 | 15 |
+| touring | 9 | 4 | 0 | 5 |
+| all | 538 | 124 | 0 | 414 |
+
+Of the 50 left in the class, five are the scored rows above; the other 45 are
+not scored and come next (part 3b).

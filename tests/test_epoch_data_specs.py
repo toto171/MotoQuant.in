@@ -50,7 +50,8 @@ def test_no_physically_inconsistent_catalog_specs():
         ("Honda", "RC213V-S", 156.9, 11000, 102.0, 10500),
         ("Triumph", "Daytona 955i", 147.0, 10700, 100.0, 8200),
         ("Bimota", "Tesi 1D", 102.0, 9500, 83.0, 8500),
-        ("KTM", "890 Duke", 115.0, 9000, 92.0, 8000),
+        # 85 kW x 1.341 (rated_power field, December 2026); was 115.0, the PS figure.
+        ("KTM", "890 Duke", 114.0, 9000, 92.0, 8000),
         ("KTM", "Duke 200", 24.7, 10000, 19.3, 8000),
         ("KTM", "RC 200", 24.7, 10000, 19.2, 8000),
         ("KTM", "Duke 250", 29.6, 9000, 24.0, 7500),
