@@ -100,6 +100,17 @@ DROPPED = {
     },
     # section 40: the rule names the two Dragsters it already fitted
     "SCP-M02-38C": set(),
+    # section 53: Zard lists the Conical for the 2006-09 Bullet 350 / 500 only
+    # and sells the Meteor 350 and HNTR 350 their own slip-ons
+    "ZRD-CONICAL-RE": {
+        "Classic 350 (2021-2026)",
+        "Meteor 350 (2020-2026)",
+        "Thunderbird 350 (2012-2019)",
+        "Classic 350 Halcyon (2024-2025)",
+        "Goan Classic 350 (2024-2025)",
+        "Bullet 350 (2023-2026)",
+        "Hunter 350 (2022-2026)",
+    },
 }
 # Bikes a row gained: the MWR filter's 375 cc floor left out every 373 cc
 # KTM 390 and both Husqvarna 401s (section 26). Each is a KTM 390 MWR lists
@@ -115,6 +126,8 @@ GAINED = {
         "Svartpilen 401 (2020-2024)",
         "Vitpilen 401 (2020-2024)",
     },
+    # section 53: the Bullet 500 whose years overlap Zard's 2006-09 Conical
+    "ZRD-CONICAL-RE": {"Bullet 500 (2008-2020)"},
 }
 # A row whose name names one generation of a model (section 31).
 NAMED_GENERATION = {"SCP-R1-FULL": "(2009-2014)"}
@@ -239,7 +252,8 @@ class TestShippedRows:
             models = set(NAMED_FITMENT[pn]["add"]["models"])
             for bike in gained:
                 assert bike in models, (pn, bike)
-                assert {"390", "401"} & set(bike.split(" (")[0].split()), bike
+                if pn == "MWR-PRO-KTM390":
+                    assert {"390", "401"} & set(bike.split(" (")[0].split()), bike
 
     def test_named_models_exist_in_the_catalog(self, shipped):
         _, bikes = shipped

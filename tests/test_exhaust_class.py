@@ -277,8 +277,10 @@ class TestShippedRows:
             # since section 49 removed Red Baron's phantom and added three
             # slip-ons for the bikes it left without one; 25 after section 50
             # removed five Indian small-bike exhausts; 30 since section 51
-            # restored Red Baron's and four of the five, marked unverified
-            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 30),
+            # restored Red Baron's and four of the five, marked unverified; 31
+            # since section 53 removed HP Corse's Royal Enfield 350 row and
+            # added Zard's Meteor 350 and HNTR 350 slip-ons
+            (SMALL_EXHAUSTS, SMALL_EXHAUST_GAIN, "up to 50 hp", 31),
             # 28 since section 29 removed the Toce Rocket 3 and Cobra Scout
             # slip-ons; 33 since five rows catalogued as full systems are
             # their makers' slip-ons (section 30)
@@ -317,8 +319,10 @@ class TestShippedRows:
         # still 41 after section 49 (Red Baron's unsourced -1.8 kg out,
         # LeoVince's printed MT-25 saving in); 36 after section 50 removed five
         # Indian small-bike exhausts, each with an unsourced mass change; 41
-        # since section 51 restored five of the six removed rows
-        assert len(with_mass) == 41
+        # since section 51 restored five of the six removed rows; 42 since
+        # section 53 removed HP Corse's Royal Enfield 350 row (unsourced mass
+        # change) and added Zard's two slip-ons with their printed savings
+        assert len(with_mass) == 42
         for r in with_mass:
             assert -8.5 < _params(r)["param_deltas"][_MASS] < 0
 

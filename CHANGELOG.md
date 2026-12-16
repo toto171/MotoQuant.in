@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — Royal Enfield 350 slip-ons fit what their makers list (2026-12-16)
+- Zard's "Conical" slip-on is its 2006-2009 Bullet 350 / 500 part, so it
+  now fits the Bullet 500 (2008-2020) instead of every Royal Enfield 350.
+  Zard's own slip-ons for the Meteor 350 (ZRE010S10SSR-B) and HNTR 350
+  (ZRE004S10SSR-B), EUR 342 and -1.5 kg each, are added. HP Corse's
+  "Hydroform RE 350" row is removed: HP Corse and its dealer list Royal
+  Enfield exhausts for the Himalayan and Guerrilla 450 only. Fits
+  37,776 → 37,765, parts 521 → 522 (report section 53).
 ### Changed — six removed rows of sections 29 and 33 restored (2026-12-16)
 - The same reachability rule applied to the 26 small-maker removals of the
   adventure / cruiser exhaust and two-stroke sweeps. Twenty stay removed:
