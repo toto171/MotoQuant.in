@@ -60,7 +60,7 @@ The importer gets the tokens `V4SV`, `VMAX`, `TL1000`, `V-Strom 650`,
 `V-Strom 1050`, `RSV Mille`, `Tuono 1000`, `MT-01`, `Tesi 1D`, `1250TR-G`,
 `Chinchilla` and a V3 token `NS400R`. No other row's layout changes.
 
-## 4. Held (16 findings), for the mod lane
+## 4. Held (16 findings), then applied after mod audit section 47
 
 A correction is applied here only when every part that stops fitting is an
 engine part whose rule names the old layout (an "I4 litre" quickshifter, a
@@ -86,7 +86,34 @@ whose fit has nothing to do with the engine. These are held in
   adventure bikes). The others move nothing but change with the rest so one
   engine never carries two layouts.
 
-Also baselined: the CBR1000RR-R (2020, 2024) and RC213V-S share an 81 x 48.5 mm
+**Applied (second PR, 16 Dec 2026).** Mod audit section 47 (PR 317,
+`seed_catalogs/layout_proxies.py`) read every fit the correction would drop
+against the maker's or a dealer's listing, twice. Where the maker lists the
+part for the bike, the rule now names the bike (`also_models`), so the fit no
+longer depends on the layout. The bike-named rows (BMW's Akrapovic and Remus
+slip-ons, the RG500's Jollymoto chambers) no longer name a layout. Zeeltronic's
+RS 125 controller is narrowed to the RS125. With that in, the importer stores
+the 13 rows as documented: `VFR750`/`RC30` join the V4 tokens, `RGV250`,
+`NSR250` and `RS250` the V-twin tokens, a new `square_4` token set holds
+`RG500`, and a BMW twin whose name starts with R (BMW's boxer designation; its
+F twins are parallel) is `flat_2`. The 13 baseline entries are gone; the gate
+now holds 3 findings.
+
+The 24 fits that go are the ones section 47 found no listing for: on the RC30
+the five I4 engine parts (STM slipper, DNA intake, Healtech and Dynojet
+quickshifters, RapidBike QS4) and Andreani, YSS, HyperPro and Antigravity
+ATX-12; on the RG500 Vesrah, K-Tech's shock and fork springs, HyperPro, Rizoma,
+Shorai LFX14A5, ATX-12 and ZEX; on the 250s HEL (NSR), Shorai (NSR, RGV),
+Antigravity's small-case battery (all three) and NOS (NSR). Nothing is gained,
+and the boxers move no fit. Fits 37,783 to 37,759 (on main after PR 317).
+Parts per bike: RC30 117 to 108, RG500 59 to 51, NSR250R 55 to 51, RGV250 51
+to 49, RS250 51 to 50, all above the 18 floor. `bike_models` and the current
+config blobs change on the 13 rows and nothing else; reference times are
+bit-identical and accuracy is unchanged. `tests/test_maker_lines.py` adds the
+RC30 to `RELABELLED` (it sat in the old 600 and litre I4 sport windows only as
+an inline four).
+
+Still baselined: the CBR1000RR-R (2020, 2024) and RC213V-S share an 81 x 48.5 mm
 bore and stroke but are different engines (inline four and V4), so the
 same-engine rule's match is a coincidence there.
 
