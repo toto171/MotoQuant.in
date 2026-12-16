@@ -32,7 +32,7 @@ from pathlib import Path
 
 import pytest
 
-from motoquant.analysis.roi import exclusive_slot
+from motoquant.analysis.roi import exclusive_slot, slot_atoms
 from motoquant.database.bridge import apply_part_to_config, db_row_to_config
 from motoquant.database.parts_repo import enrich_bike_row_for_fitment
 from motoquant.database.tire_repo import oem_rear_tyre_mu, swapped_rear_mu
@@ -341,11 +341,15 @@ class TestSlots:
     def test_plan_build_order_does_not_depend_on_request_order(self, conn):
         fit = _fit_row(conn, 1)
         fits = [p for p in _parts(conn) if is_compatible(p, fit)[0]]
+        # one part per slot: a part whose slot shares an atom with one already
+        # picked (an exhaust with a map takes "exhaust" and "ecu") would clash,
+        # and a clash goes to whichever part is asked for first
         pick, seen = [], set()
         for p in fits:
             s = exclusive_slot(p)
-            if s and s not in seen and s != "boost_kit":
-                seen.add(s)
+            atoms = slot_atoms(s)
+            if s and s != "boost_kit" and not atoms & seen:
+                seen |= atoms
                 pick.append(p["id"])
         assert len(pick) >= 5
         a = [p["id"] for p in plan_build(conn, pick, fit).parts]

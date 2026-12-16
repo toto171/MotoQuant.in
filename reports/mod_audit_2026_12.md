@@ -3193,3 +3193,105 @@ Two Brothers, Akrapovič, Arrow and LeoVince rows on 42 sport fours of
 990-1050 cc, three slip-on rows on 87 bikes of 600-1000 cc, Yoshimura's
 1200 Alpha), Daytona's 150 cc full system, the generic air filter rows and
 the generic ECU and fuel device rows.
+
+## 43. The litre maker lines: each fits the bikes its maker lists
+
+Seven exhaust rows stand for a maker's line of bike-specific litre parts:
+Yoshimura, M4, Two Brothers and Akrapovič full systems, and Arrow, Two
+Brothers and LeoVince slip-ons. Each fitted every sport inline four of
+990-1050 cc: 42 catalog bikes, from the 1989 FZR1000 to the Ninja H2R and
+the 2026 GSX-R1000R. Under the ruling quoted in section 41, each row now
+fits the bikes for which its maker, or a dealer selling the maker's part,
+lists that kind of part, current or closeout. Every maker sells the kind for
+a real share of the bikes, so no row is removed; the M4 and Two Brothers
+full systems keep 7 and 6 bikes.
+
+No bike was sampled: every bike was read for every row. The audit read the
+makers' own sites and indexes (Two Brothers' instruction index lists its
+discontinued products; Akrapovič's fitting and instruction sheets), the
+whole M4 stock at Bayside Performance (188 items) and dealer listings. Fresh
+readers were given only the maker, the kind and the bikes. The first set
+ran out of searches part way, so a second set re-read every bike the first
+had not searched and the audit would drop (the evidence lists which). They
+found four things the audit had missed: Akrapovič's Racing and Evolution
+systems for the 2007-08 GSX-R1000 and its Evolution system for the
+2015-20 H2 and H2R, a 2015-on Yoshimura R-77 system for the S1000RR, and
+LeoVince's SBK Factory Evo II slip-on for the 2007-08 R1. Two LeoVince fits
+come from Cycle World builds already in `scripts/build_tests.json`: a 2006
+ZX-10R on LeoVince Factory slip-ons (July 2007) and a 2011 ZX-10R on a
+LeoVince GP Pro slip-on (May 2011). A bike goes when neither read found the
+kind for it.
+
+A kept bike is unverified (`fit_checks.py`) where the only listing ties the
+part to the bike's years without naming the bike or its years exactly:
+
+- M4: the ZX-10RR (M4 names the 2021-26 ZX-10R only) and the 2019-24
+  S1000RR (a header kit and a slip-on, not one system);
+- Akrapovič: the Z H2 SE and the M 1000 XR (slip-ons plus a header kit);
+- Arrow, Two Brothers and LeoVince slip-ons: the 2026 GSX-R1000R (their
+  ranges end at 2023 or 2025 on the same platform); Two Brothers also the
+  ZX-10RR (its dB Pro names the ZX-10R, ABS and KRT);
+- LeoVince: the 2005-06 GSX-R1000 (both reads saw an SBK page without years
+  linking a 2005-06 item), the 2009-11 GSX-R1000 (a marketplace title only)
+  and the Z H2 SE (the LV Pro names the Z H2).
+
+A listing that names the model without years is not enough where the model
+spans generations: Arrow's Race-Tech page for "the ZX-10R" and Two Brothers'
+undated "CBR1000RR Full System" sheet (its dated one is 2008-11) are
+recorded but do not keep the 2008-10 ZX-10R or the 2004-07 CBR1000RR.
+
+| Row | Was | Keeps | Loses | Gain lost (min / median / max) |
+|---|---|---|---|---|
+| YO-R77-1K-SS, renamed "Full System 1000 Superbike (R-77, TRC, RS5, AT2 or Alpha, by bike)" | "R-77 1000cc Full Stainless" | 11: GSX-R1000 2007-08 (TRC), 2009-11 (R-77), 2017-23 and 2026 (AT2), R1 and R1M 2015-19 (Alpha), CBR1000RR 2004-07 (RS5), 2008-12 (R77) and SP 2017-19 (Alpha T), ZX-10R 2008-10 (TRC, R-77), S1000RR 2015-18 (R-77) | 31: older GSX-R1000s, R1s to 2014 and ZX-10Rs other than 2008-10 (bolt-ons, slip-ons or 3/4 systems without headers), CBR1000RR-R, the H2 family, the S1000RR from 2019, BMW's M bikes and HP4 Race, both Ninja 1000s (slip-ons), MV Agustas, FZR1000 | 0.018 / 0.060 / 0.103 s |
+| M4-GP-1K-TI, renamed "Full System 1000 Superbike (titanium or stainless, by bike)" | "GP-M4 Full Titanium 1000cc" | 7: GSX-R1000 2007-08, 2009-11, 2017-23 and 2026, ZX-10R 2021-24; ZX-10RR and S1000RR 2019-24 unverified | 35: slip-ons, bolt-ons or half systems only for the rest (R1, CBR, ZX-10R to 2015), nothing for the others | 0.017 / 0.062 / 0.108 s |
+| TBR-M2-1K-FS, renamed "Full System 1000 Superbike (M-2 or V.A.L.E., by bike)" | "M-2 Full System 1000cc" | 6: GSX-R1000 2007-08 and 2009-11, R1 2009-14, CBR1000RR 2008-12, ZX-10R 2008-10, S1000RR 2015-18 | 36: slip-ons only for the other GSX-R1000s, R1s, CBR1000RRs, ZX-10Rs and the Ninja 1000; nothing for the rest | 0.017 / 0.058 / 0.105 s |
+| AK-1K-FS-TI, renamed "Full System 1000 Superbike (Racing or Evolution Line, by bike)" | "1000cc Full System Titanium" | 24: GSX-R1000 from 2007, R1 and R1M from 2009, CBR1000RR from 2008 and both RR-Rs, ZX-10R from 2008 and ZX-10RR, H2 and H2R, S1000RR from 2015, M1000RR both, Ninja 1000; Z H2 SE and M 1000 XR unverified | 18: GSX-R1000 2001-06, R1 2002-08 and 4C8, CBR1000RR 2004-07, ZX-10R 2004-07 (slip-ons or nothing), H2 SX and Ninja 1000SX (slip-ons), Tesi H2, HP4 Race, MV Agustas, FZR1000 | 0.040 / 0.054 / 0.081 s |
+| AR-SLIP-1K-TI, renamed "Slip-On 1000 Superbike (Thunder, Race-Tech, Indy Race, Pro-Race or Pista, by bike)" | "Slip-On 1000cc Ti" | 25: GSX-R1000 2005-08 and 2017-23, R1 from 2004 and R1M, every CBR1000RR and RR-R, ZX-10R 2006-07, 2011-15 and from 2021 with the RR, S1000RR from 2015, M1000RR both, M 1000 XR, Ninja 1000SX; GSX-R1000R 2026 unverified | 17: GSX-R1000 2001-04 and 2009-11, R1 2002-03, ZX-10R 2004-05 and 2008-10, the H2 family, HP4 Race, Ninja 1000 (Arrow lists the Z1000), MV Agustas, FZR1000 | 0.004 / 0.011 / 0.017 s |
+| TBR-M2-1K-SO, renamed "Slip-On 1000 Superbike (M-2, V.A.L.E., S1R or dB Pro, by bike)" | "M-2 1000cc Slip-On" | 25: every GSX-R1000 to 2023, every R1 and the R1M, CBR1000RR 2004-12 and SP 2017-19, every ZX-10R, S1000RR 2015-18, Ninja 1000; ZX-10RR and GSX-R1000R 2026 unverified | 17: CBR1000RR-R, the H2 family, S1000RR from 2019 and BMW's M bikes, HP4 Race, Ninja 1000SX, MV Agustas, FZR1000 | 0.004 / 0.010 / 0.017 s |
+| LV-1K-SLIP, renamed "Slip-On 1000 Superbike (LV-10, LV Corsa, LV One, Factory, GP Pro or SBK, by bike)" | "LV-10 1000cc Slip-On" | 23: GSX-R1000 2017-23, R1 from 2007 and 4C8, R1M, CBR1000RR 2008-12, SP 2017-19 and RR-R 2020-23, ZX-10R 2006-07, 2011-15 and from 2021 with the RR, S1000RR from 2015, M1000RR both, both Ninja 1000s; GSX-R1000 2005-06 and 2009-11, GSX-R1000R 2026 and Z H2 SE unverified | 19: GSX-R1000 2001-04 and 2007-08, R1 2002-06, CBR1000RR 2004-07, RR-R 2024-25 (LeoVince lists 2020-23), ZX-10R 2004-05 and 2008-10, H2, H2R, H2 SX, Tesi H2, HP4 Race, M 1000 XR (LeoVince lists the S 1000 XR), MV Agustas, FZR1000 | 0.004 / 0.011 / 0.016 s |
+
+The gain lost is what the row gave each removed bike on its stored config
+(sim on main 2cdd934). The largest full-system losses are on the 140 hp
+Ninja 1000s and the FZR1000 (about 0.1 s), whose class gain is the same
+percentage as a superbike's.
+
+**Values.** No value changes. The four full systems stay in
+`LITRE_SUPERBIKE_FULL_SYSTEMS` (×1.034, measured with the maker's map) and
+the slip-ons in `LARGE_SLIP_ONS` (×1.007). The class lists are by part
+number and every kept bike was in the class before, so no class list
+changes. The rows are renamed because each stands for several product
+lines.
+
+**Bikes left without a full system.** The FZR1000, Ninja H2 SX, Tesi H2,
+Ninja 1000SX and the three MV Agustas (F4 1000 R, F4 RC, Superveloce Serie
+Oro) had full systems only through these generic rows. They keep the
+generic 600-1000 cc slip-on rows (Akrapovič, Two Brothers, LeoVince, to be
+read next) and SuperTrapp's universal; the Ninja 1000SX also keeps the
+Arrow and LeoVince rows. Every other litre bike keeps a full system, from
+these rows or a bike-specific one (YSM-GSXR1K-RACE, YO-R1-R77,
+AK-CBR1K-FULL, TRM-ZX10R-FULL, AR-S1KRR-PR, YO-RS400-BMW).
+
+Code:
+- `seed_catalogs/maker_lines_litre.py` (`LITRE_LINES`, the 42 bikes in
+  `LITRE_BIKES`; each entry names its section), merged into `MAKER_LINES`
+  in `maker_lines.py`, which now writes each row's own section into its
+  marks; the seed hook and `scripts/patch_2026_12_16_maker_lines.py` apply
+  both sections;
+- `tests/test_maker_lines.py` covers both sections: each row settles every
+  bike of its old window once, fits exactly its kept bikes, keeps its class,
+  and the evidence holds the same lists; the magazine builds' fits are
+  pinned;
+- `reports/build_validation_2026_12.json` regenerated: only the Yoshimura
+  row's new name moves, in one skip note.
+
+Re-pinned: generic power rows ≥ 42 (the seven rows now name their bikes).
+
+No stock time moves; the baselines are bit-identical. The evidence is in
+`scripts/mod_evidence_2026_12.json` under "litre_maker_lines" (rows, fit
+checks, the second reads, the bikes left without a full system).
+
+Leads: the MV Agusta F4s and the H2 SX have real full systems from other
+makers (no catalog row); the generic 600-1000 cc slip-on rows (AK-SLIP-TI-S,
+TBR-M1-SS, LV-10-TI-S on 87 bikes) are next, then Yoshimura's 1200 Alpha,
+Daytona's 150 cc full system, the generic air filter rows and the generic
+ECU and fuel device rows.

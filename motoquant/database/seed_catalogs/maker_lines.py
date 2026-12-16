@@ -44,11 +44,16 @@ Section 42 (``reports/mod_audit_2026_12.md``): the five 600 cc rows.
   for the GSX-R600 to 2010; renamed for the kind. LeoVince sells the
   CBR650R the LV-14 R full system; its LV Pro slip-on is listed for the
   CB650R only.
+
+Section 43: the seven litre rows, from ``maker_lines_litre.py`` (each entry
+there names its section).
 """
 
 from __future__ import annotations
 
 import json
+
+from .maker_lines_litre import LITRE_LINES
 
 SECTION = "mod audit section 42"
 KEY = "maker_line"
@@ -374,6 +379,9 @@ MAKER_LINES: dict[str, dict] = {
     },
 }
 
+# Section 43: the litre rows (``maker_lines_litre.py``).
+MAKER_LINES.update(LITRE_LINES)
+
 
 def kept(pn: str) -> list[str]:
     """The bikes the row keeps: listed and unverified."""
@@ -381,9 +389,17 @@ def kept(pn: str) -> list[str]:
     return sorted({*e["listed"], *e["unverified"]})
 
 
+def section(pn: str) -> str:
+    """The audit section that settled the row (section 42 unless it says)."""
+    return MAKER_LINES[pn].get("section", SECTION)
+
+
 def description(pn: str) -> str:
     e = MAKER_LINES[pn]
-    return f"{e['kind']}: the bikes the maker's or a dealer's listings name ({SECTION})"
+    return (
+        f"{e['kind']}: the bikes the maker's or a dealer's listings name "
+        f"({section(pn)})"
+    )
 
 
 def fit_checks() -> dict[str, dict]:
@@ -394,7 +410,7 @@ def fit_checks() -> dict[str, dict]:
             "checked": tuple(sorted(e["listed"])),
             "unverified": tuple(sorted(e["unverified"])),
             "basis": (
-                f"{e['kind']}: maker and dealer listings, read twice ({SECTION})"
+                f"{e['kind']}: maker and dealer listings, read twice ({section(pn)})"
             ),
             "unverified_why": "; ".join(
                 f"{bike}: {why}" for bike, why in sorted(e["unverified"].items())
@@ -424,7 +440,7 @@ def specifications(pn: str, specs: dict, model_name: str) -> dict:
     out = dict(specs)
     mark = {
         "kind": e["kind"],
-        "audit": SECTION,
+        "audit": section(pn),
         "not_listed": sorted(e["removed"]),
     }
     if e["model_name"] and model_name != e["model_name"]:
