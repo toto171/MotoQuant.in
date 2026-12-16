@@ -339,8 +339,8 @@
    "year_to": 2026,
    "category": "sport",
    "displacement_cc": 1200.0,
-   "et_s": 10.087,
-   "trap_kmh": 235.7
+   "et_s": 10.095,
+   "trap_kmh": 235.3
   },
   {
    "id": 19,
@@ -396,17 +396,6 @@
    "displacement_cc": 999.0,
    "et_s": 10.112,
    "trap_kmh": 233.8
-  },
-  {
-   "id": 44,
-   "manufacturer": "Kawasaki",
-   "model": "ZZR1400 (2006-2011)",
-   "year_from": 2006,
-   "year_to": 2011,
-   "category": "sport_touring",
-   "displacement_cc": 1352.0,
-   "et_s": 10.112,
-   "trap_kmh": 228.9
   },
   {
    "id": 4639,
@@ -486,17 +475,6 @@
    "trap_kmh": 231.7
   },
   {
-   "id": 341,
-   "manufacturer": "KTM",
-   "model": "1390 Super Duke R EVO (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 1350.0,
-   "et_s": 10.158,
-   "trap_kmh": 226.2
-  },
-  {
    "id": 1,
    "manufacturer": "Suzuki",
    "model": "GSX-R 1000 K5/K6",
@@ -517,6 +495,28 @@
    "displacement_cc": 1103.0,
    "et_s": 10.169,
    "trap_kmh": 236.4
+  },
+  {
+   "id": 44,
+   "manufacturer": "Kawasaki",
+   "model": "ZZR1400 (2006-2011)",
+   "year_from": 2006,
+   "year_to": 2011,
+   "category": "sport_touring",
+   "displacement_cc": 1352.0,
+   "et_s": 10.173,
+   "trap_kmh": 228.1
+  },
+  {
+   "id": 341,
+   "manufacturer": "KTM",
+   "model": "1390 Super Duke R EVO (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 1350.0,
+   "et_s": 10.173,
+   "trap_kmh": 225.6
   },
   {
    "id": 3606,
@@ -735,19 +735,8 @@
    "year_to": 2026,
    "category": "touring",
    "displacement_cc": 998.0,
-   "et_s": 10.306,
-   "trap_kmh": 228.0
-  },
-  {
-   "id": 224,
-   "manufacturer": "BMW",
-   "model": "K1300S (2008-2016)",
-   "year_from": 2008,
-   "year_to": 2016,
-   "category": "sport",
-   "displacement_cc": 1293.0,
-   "et_s": 10.325,
-   "trap_kmh": 215.6
+   "et_s": 10.321,
+   "trap_kmh": 227.3
   },
   {
    "id": 112,
@@ -770,6 +759,17 @@
    "displacement_cc": 1099.0,
    "et_s": 10.337,
    "trap_kmh": 224.4
+  },
+  {
+   "id": 224,
+   "manufacturer": "BMW",
+   "model": "K1300S (2008-2016)",
+   "year_from": 2008,
+   "year_to": 2016,
+   "category": "sport",
+   "displacement_cc": 1293.0,
+   "et_s": 10.342,
+   "trap_kmh": 215.0
   },
   {
    "id": 54,
@@ -1322,17 +1322,6 @@
    "trap_kmh": 211.1
   },
   {
-   "id": 4620,
-   "manufacturer": "Ducati",
-   "model": "Diavel 1260 S (2019-2022)",
-   "year_from": 2019,
-   "year_to": 2022,
-   "category": "cruiser",
-   "displacement_cc": 1262.0,
-   "et_s": 10.818,
-   "trap_kmh": 208.5
-  },
-  {
    "id": 199,
    "manufacturer": "Honda",
    "model": "VTR1000 SP2 (RC51) (2002-2006)",
@@ -1353,6 +1342,17 @@
    "displacement_cc": 2458.0,
    "et_s": 10.825,
    "trap_kmh": 205.6
+  },
+  {
+   "id": 4620,
+   "manufacturer": "Ducati",
+   "model": "Diavel 1260 S (2019-2022)",
+   "year_from": 2019,
+   "year_to": 2022,
+   "category": "cruiser",
+   "displacement_cc": 1262.0,
+   "et_s": 10.836,
+   "trap_kmh": 207.8
   },
   {
    "id": 13,
@@ -1388,17 +1388,6 @@
    "trap_kmh": 211.7
   },
   {
-   "id": 4586,
-   "manufacturer": "Triumph",
-   "model": "Rocket 3 Storm R (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 2458.0,
-   "et_s": 10.855,
-   "trap_kmh": 205.0
-  },
-  {
    "id": 4643,
    "manufacturer": "BMW",
    "model": "R 1300 R (2025-2026)",
@@ -1406,8 +1395,8 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 1300.0,
-   "et_s": 10.858,
-   "trap_kmh": 202.3
+   "et_s": 10.868,
+   "trap_kmh": 202.0
   },
   {
    "id": 298,
@@ -1430,6 +1419,17 @@
    "displacement_cc": 890.0,
    "et_s": 10.871,
    "trap_kmh": 206.1
+  },
+  {
+   "id": 4586,
+   "manufacturer": "Triumph",
+   "model": "Rocket 3 Storm R (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 2458.0,
+   "et_s": 10.872,
+   "trap_kmh": 204.4
   },
   {
    "id": 35,
@@ -1531,17 +1531,6 @@
    "trap_kmh": 206.8
   },
   {
-   "id": 701,
-   "manufacturer": "Suzuki",
-   "model": "GSX-S1000GX (2024-2026)",
-   "year_from": 2024,
-   "year_to": 2026,
-   "category": "touring",
-   "displacement_cc": 999.0,
-   "et_s": 10.931,
-   "trap_kmh": 204.1
-  },
-  {
    "id": 4629,
    "manufacturer": "Kawasaki",
    "model": "Ninja 1100SX (2025-2026)",
@@ -1551,6 +1540,17 @@
    "displacement_cc": 1099.0,
    "et_s": 10.933,
    "trap_kmh": 203.4
+  },
+  {
+   "id": 701,
+   "manufacturer": "Suzuki",
+   "model": "GSX-S1000GX (2024-2026)",
+   "year_from": 2024,
+   "year_to": 2026,
+   "category": "touring",
+   "displacement_cc": 999.0,
+   "et_s": 10.946,
+   "trap_kmh": 203.5
   },
   {
    "id": 4626,
@@ -2004,17 +2004,6 @@
    "trap_kmh": 196.4
   },
   {
-   "id": 208,
-   "manufacturer": "Yamaha",
-   "model": "FJR1300 (2013-2022)",
-   "year_from": 2013,
-   "year_to": 2022,
-   "category": "touring",
-   "displacement_cc": 1298.0,
-   "et_s": 11.332,
-   "trap_kmh": 193.8
-  },
-  {
    "id": 250,
    "manufacturer": "KTM",
    "model": "790 Duke (2018-2022)",
@@ -2037,6 +2026,17 @@
    "trap_kmh": 199.3
   },
   {
+   "id": 208,
+   "manufacturer": "Yamaha",
+   "model": "FJR1300 (2013-2022)",
+   "year_from": 2013,
+   "year_to": 2022,
+   "category": "touring",
+   "displacement_cc": 1298.0,
+   "et_s": 11.345,
+   "trap_kmh": 193.5
+  },
+  {
    "id": 327,
    "manufacturer": "Bimota",
    "model": "Tesi 1D (1991-1995)",
@@ -2046,17 +2046,6 @@
    "displacement_cc": 851.0,
    "et_s": 11.363,
    "trap_kmh": 194.9
-  },
-  {
-   "id": 798,
-   "manufacturer": "BMW",
-   "model": "K1600 GT (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "touring",
-   "displacement_cc": 1649.0,
-   "et_s": 11.364,
-   "trap_kmh": 197.3
   },
   {
    "id": 234,
@@ -2090,6 +2079,17 @@
    "displacement_cc": 799.0,
    "et_s": 11.381,
    "trap_kmh": 194.3
+  },
+  {
+   "id": 798,
+   "manufacturer": "BMW",
+   "model": "K1600 GT (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "touring",
+   "displacement_cc": 1649.0,
+   "et_s": 11.384,
+   "trap_kmh": 196.7
   },
   {
    "id": 239,
@@ -2774,17 +2774,6 @@
    "trap_kmh": 184.0
   },
   {
-   "id": 219,
-   "manufacturer": "Suzuki",
-   "model": "GSF1250 Bandit (2007-2016)",
-   "year_from": 2007,
-   "year_to": 2016,
-   "category": "naked",
-   "displacement_cc": 1255.0,
-   "et_s": 12.074,
-   "trap_kmh": 179.3
-  },
-  {
    "id": 283,
    "manufacturer": "Kawasaki",
    "model": "750 H2 Mach IV (1972-1975)",
@@ -2849,6 +2838,17 @@
    "displacement_cc": 693.0,
    "et_s": 12.109,
    "trap_kmh": 175.4
+  },
+  {
+   "id": 219,
+   "manufacturer": "Suzuki",
+   "model": "GSF1250 Bandit (2007-2016)",
+   "year_from": 2007,
+   "year_to": 2016,
+   "category": "naked",
+   "displacement_cc": 1255.0,
+   "et_s": 12.119,
+   "trap_kmh": 178.4
   },
   {
    "id": 722,
@@ -2928,17 +2928,6 @@
    "trap_kmh": 175.3
   },
   {
-   "id": 209,
-   "manufacturer": "Yamaha",
-   "model": "MT-01 (2005-2012)",
-   "year_from": 2005,
-   "year_to": 2012,
-   "category": "naked",
-   "displacement_cc": 1670.0,
-   "et_s": 12.266,
-   "trap_kmh": 172.7
-  },
-  {
    "id": 4604,
    "manufacturer": "Indian",
    "model": "Challenger (2020-2026)",
@@ -2948,6 +2937,17 @@
    "displacement_cc": 1768.0,
    "et_s": 12.286,
    "trap_kmh": 177.5
+  },
+  {
+   "id": 209,
+   "manufacturer": "Yamaha",
+   "model": "MT-01 (2005-2012)",
+   "year_from": 2005,
+   "year_to": 2012,
+   "category": "naked",
+   "displacement_cc": 1670.0,
+   "et_s": 12.29,
+   "trap_kmh": 172.2
   },
   {
    "id": 713,
@@ -3434,17 +3434,6 @@
    "trap_kmh": 155.5
   },
   {
-   "id": 725,
-   "manufacturer": "BMW",
-   "model": "R 18 (2020-2026)",
-   "year_from": 2020,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 1802.0,
-   "et_s": 13.422,
-   "trap_kmh": 157.3
-  },
-  {
    "id": 775,
    "manufacturer": "CFMoto",
    "model": "450SR (2022-2026)",
@@ -3454,6 +3443,17 @@
    "displacement_cc": 449.0,
    "et_s": 13.432,
    "trap_kmh": 160.5
+  },
+  {
+   "id": 725,
+   "manufacturer": "BMW",
+   "model": "R 18 (2020-2026)",
+   "year_from": 2020,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 1802.0,
+   "et_s": 13.462,
+   "trap_kmh": 156.9
   },
   {
    "id": 4650,

@@ -33,7 +33,10 @@ NORTON_V4SV_2022 = spec_from_dict(
         "peak_power_hp": 185.0,
         "peak_power_rpm": 12500,
         "peak_torque_nm": 125.0,
-        "peak_torque_rpm": 9500,
+        # Torque rpm: bikesales "125Nm at 9000rpm"; Motorrad & Reisen 2022-2023
+        # "125 Nm bei 9.000"; Bennetts "125Nm @ 9,000rpm". Power left at 185:
+        # Norton's "185hp/bhp" is read as 135 or 136 kW, hp or PS not settled.
+        "peak_torque_rpm": 9000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -252,7 +255,11 @@ KAWASAKI_Z_H2_SX_SE_PLUS_2024 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 11.2,
         "cylinders": 4,
-        "peak_power_hp": 200.0,
+        # Rating: Kawasaki Australia 2024 Ninja H2 SX spec sheet "147.1 kW {200
+        # PS} / 11,000 rpm" (ram air "154.1 kW {210 PS}"), "137.3 Nm / 8,500 rpm";
+        # Motorrad & Reisen H2 SX SE 2024 "200 PS (147 kW) bei 11.000". Static
+        # 147.1 kW x 1.341 = 197.3 hp (200 is PS); the sim adds ram air itself.
+        "peak_power_hp": 197.3,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 137.3,
         "peak_torque_rpm": 8500,
@@ -306,7 +313,10 @@ KTM_1390_SUPERDUKE_R_EVO_2024 = spec_from_dict(
         "stroke_mm": 71.0,
         "compression_ratio": 13.5,
         "cylinders": 2,
-        "peak_power_hp": 190.0,
+        # Rating: KTM technical specifications "190 PS", "145 Nm"; Motorrad &
+        # Reisen 2024-2027 "190 PS (139,8 kW) bei 10.000", "145 Nm bei 8.000".
+        # 139.8 kW x 1.341 = 187.5 hp (190 is PS).
+        "peak_power_hp": 187.5,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 145.0,
         "peak_torque_rpm": 8000,
@@ -1315,7 +1325,10 @@ SUZUKI_GSX_S1000GX_2024 = spec_from_dict(
         "stroke_mm": 59.0,
         "compression_ratio": 12.2,
         "cylinders": 4,
-        "peak_power_hp": 152.0,
+        # Rating: suzukicycles.org GSX-S1000GX "152 hp (112 kW) @ 11 000 rpm",
+        # "106 Nm (10.8 kg-m) @ 9 250 rpm"; motorcyclespecs "112 kW @ 11000 rpm".
+        # 112 kW x 1.341 = 150.2 hp (152 is PS).
+        "peak_power_hp": 150.2,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 106.0,
         "peak_torque_rpm": 9250,
@@ -2876,7 +2889,11 @@ BMW_R_18_2020 = spec_from_dict(
         "stroke_mm": 100.0,
         "compression_ratio": 9.6,
         "cylinders": 2,
-        "peak_power_hp": 91.0,
+        # Rating: BMW press release T0307047EN (3 Apr 2020) "Output 67 kW (91 hp)
+        # at 4 750 rpm, maximum torque 158 Nm at 3 000 rpm"; BMW Motorrad UK
+        # technical data "67 kW (91 hp) at 4,750 rpm" (now 163 Nm). 67 kW x 1.341
+        # = 89.8 hp (BMW's "91 hp" is PS).
+        "peak_power_hp": 89.8,
         "peak_power_rpm": 4750,
         "peak_torque_nm": 158.0,
         "peak_torque_rpm": 3000,
@@ -7525,7 +7542,10 @@ BMW_K1600_GT_2022 = spec_from_dict(
         "stroke_mm": 67.5,
         "compression_ratio": 12.2,
         "cylinders": 6,
-        "peak_power_hp": 160.0,  # 118 kW @ 6,750 rpm — BMW EU spec sheet K48 2022
+        # Rating: BMW Motorrad UK technical data "118 kW (160 hp) at 6,750 rpm",
+        # "180 Nm at 5,250 rpm"; Motorrad & Reisen 2022-2023 "160 PS (118 kW) bei
+        # 6.750". 118 kW x 1.341 = 158.2 hp (BMW's "160 hp" is PS).
+        "peak_power_hp": 158.2,
         "peak_power_rpm": 6750,
         "peak_torque_nm": 180.0,  # 180 Nm @ 5,250 rpm — BMW EU spec sheet K48 2022
         "peak_torque_rpm": 5250,
@@ -10445,12 +10465,13 @@ TRIUMPH_ROCKET3_STORM_R_2024 = spec_from_dict(
         # raised from 10.3:1 on 2020-2023)
         "cylinders": 3,  # longitudinal inline triple (firing
         # order 1-2-3 with 240° spacing)
-        "peak_power_hp": 182.0,  # 182 hp (134 kW) @ 7000 rpm — Triumph
-        # press kit Jan 2024 (was 167 hp on R)
+        # Rating: Triumph UK Rocket 3 Storm specification "182 PS / 180 bhp (134
+        # kW) @ 7,000 rpm", "225 Nm (166lbft) @ 4,000 rpm"; Motorrad & Reisen
+        # 2024-2026 "182 PS (134 kW) bei 7.000", "225 Nm bei 4.000". 134 kW x
+        # 1.341 = 179.7 hp (182 is PS); torque was 221 Nm, the 2020-2023 R figure.
+        "peak_power_hp": 179.7,
         "peak_power_rpm": 7000,
-        "peak_torque_nm": 221.0,  # 221 Nm @ 4000 rpm — Triumph spec
-        # (was 221 Nm @ 4250 rpm on R; Storm
-        # peak available 250 rpm earlier)
+        "peak_torque_nm": 225.0,
         "peak_torque_rpm": 4000,
         "fuel_system": "fi",  # Multi-point sequential FI, ride-by-wire
         "cooling": "liquid",

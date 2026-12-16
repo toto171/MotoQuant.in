@@ -118,9 +118,9 @@ const SECTIONS = [
         ['Two-stroke',                   '7',   '+0.154 s', '0.286 s'],
         ['Cruiser 1300+',                '4',   '−0.209 s', '0.209 s'],
         ['Adventure 700+',               '15',  '−0.195 s', '0.262 s'],
-        ['Big-bore road 1100+',          '9',   '+0.069 s', '0.175 s'],
-        ['Cruiser 700–1300',             '10',  '+0.006 s', '0.279 s'],
-        ['Touring',                      '5',   '+0.104 s', '0.180 s'],
+        ['Big-bore road 1100+',          '9',   '+0.068 s', '0.173 s'],
+        ['Cruiser 700–1300',             '10',  '+0.008 s', '0.280 s'],
+        ['Touring',                      '5',   '+0.107 s', '0.183 s'],
         ['Commuter <150',                '8',   '−0.259 s', '0.262 s'],
         ['All clusters · weighted',      '283', '−0.041 s', '0.22 s'],
       ],
@@ -322,7 +322,7 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                16 December 2026 sweep (reports/acc_final_2026_12_16_r15_v3_band.json): 314 benchmarks,
+                16 December 2026 sweep (reports/acc_final_2026_12_16_big_bike_ratings.json): 314 benchmarks,
                 283 matches, weighted bias −0.040 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
