@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — Trask's V-twin turbo row fits the bikes Trask lists (2026-12-21)
+- The generic Trask turbo row fitted every Harley-Davidson and Indian
+  V-twin. Trask's own pages list Twin Cam, Milwaukee 8, 2007-2022 Evo
+  Sportster and V-Rod systems, so it loses the Revolution Max Sportster S,
+  Nightster and Pan America. Its ten Indian bikes and the Iron 883 stay,
+  marked unverified. Fits 37,508 -> 37,505; stock times unchanged (report
+  section 66).
 ### Added — RCC's turbo kit for the 2022-on Hayabusa (2026-12-21)
 - RCC Turbos' Stage 1 kit GEN3-BUSA-TURBO (USD 5,879, standalone ECU
   required) with the 4 psi its page recommends for the bolt-on kit, as a

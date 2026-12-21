@@ -31,7 +31,9 @@ findings fixed in the seed sources AND carried into the shipped DB here
 2. **Trask turbo 1950 cc cap never reached the shipped DB.** The seed source
    widened TRASK-VT-TURBO's ``displacement_max_cc`` 1750 -> 1950 so Harley M8
    114/117 and Indian Thunderstroke/PowerPlus big twins match, but the DB row
-   still carried 1750: 12 bikes could not see the kit. Only the cap and the
+   still carried 1750: 12 bikes could not see the kit (mod audit section 66
+   later narrowed the row to the bikes Trask lists; a row whose rule names
+   models is left alone here). Only the cap and the
    description move; the row's manufacturer list ('Indian' is canonical in
    the DB) is left as is.
 
@@ -173,7 +175,12 @@ def apply(db_path: str, verbose: bool = False) -> dict:
     else:
         rules = _loads(row["fitment_rules"]) or {}
         match = rules.setdefault("match", {})
-        if (
+        # Mod audit section 66 narrowed the row to the bikes Trask lists
+        # (named_fitment.py): its rule then names models and carries Trask's
+        # fitment as its description, and the cap no longer decides the fit.
+        if "models" in match:
+            pass
+        elif (
             match.get("displacement_max_cc") != TRASK_MAX_CC
             or rules.get("description") != TRASK_DESCRIPTION
         ):

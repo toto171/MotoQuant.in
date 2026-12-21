@@ -4774,3 +4774,48 @@ has no reachable shop.
 Re-pins: 485 rows with a writing, 518 parts. DB: part 614 added. Fits
 37,506 -> 37,508, parts 517 -> 518. No stock time moves: the baselines
 are bit-identical and accuracy matches its baseline.
+
+## 66. Trask's V-twin turbo row: the bikes Trask lists
+
+`TRASK-VT-TURBO`, "Trask Turbo System Harley / Indian V-Twin", is a
+maker-line row: a 7.5 psi turbo, a liquid intercooler and +10 kg, all
+unsourced. It fitted all 23 Harley-Davidson and Indian V-twins in the
+catalog from 800 to 1,950 cc. Trask's own pages were read by the audit
+and again by a fresh reader:
+
+- The systems page lists Stage 1 (from USD 6,500, 88-114 cu in and
+  1200 cc motors, 8 psi) and Stage 2 (from USD 7,800, 117 cu in and
+  larger). It also names Assault, OG, Fury, Assassin, Dyna, Typhoon and
+  Sportster systems. It gives their fit as "all Delphi EFI H-D models
+  including: 2002-2017 Twin Cams, 2017-2026 Milwaukee 8s, 2007-2022 Evo
+  Sportsters".
+- The Sportster kit TM-SP2207 (USD 6,500) "Fits 2007+ Harley-Davidson
+  Sportster models". The systems page says it is "designed for 1200cc or
+  larger models".
+- Trask also has a V-Rod turbo kit page (8 lbs on pump fuel).
+
+Following the maker-line rule:
+
+| Bikes | Count | Fit |
+|---|---|---|
+| M8 Softails and Road Glide, Forty-Eight, V-Rod and V-Rod Muscle | 9 | kept, checked |
+| Iron 883 | 1 | kept, unverified: "1200cc or larger" on one Trask page, "2007+ Sportster" on the other |
+| Indian Scout family, FTR 1200 S, Chiefs, Challenger, Pursuit | 10 | kept, unverified: no Indian turbo kit was found, but Trask's Indian / Victory collection could not be read |
+| Sportster S, Nightster, Pan America (Revolution Max) | 3 | dropped: not among the engines Trask lists |
+
+Mechanism: `named_fitment.NAMED_FITMENT["TRASK-VT-TURBO"]` and
+`fit_checks.FIT_CHECKS["TRASK-VT-TURBO"]`. The October 2026 patch's
+1,950 cc cap (`patch_2026_10_24_parts_data.py`) leaves alone a Trask row
+whose rule names models. The row's values stay as shipped, marked
+unsourced. It is no one product, so Trask's printed 8 psi is not written.
+
+Leads:
+- Trask's Stage 1 and Stage 2 as their own rows for the M8 bikes, beside
+  the Assault and Tornado rows.
+- The V-Rod kit's price and years.
+- Trask's Indian collection, when it can be read.
+
+Evidence: a "named_fitment" row and the key "trask_turbo". DB: part 341
+narrowed and marked. Fits 37,508 -> 37,505, parts stay at 518. No stock
+time moves: the baselines are bit-identical and accuracy matches its
+baseline.

@@ -216,6 +216,47 @@ FIT_CHECKS: dict[str, dict] = {
             "up nothing; Termignoni's own catalogue was not read through"
         ),
     },
+    "TRASK-VT-TURBO": {
+        "checked": (
+            "Breakout 117 (2023-2026)",
+            "Fat Bob 114 (2018-2026)",
+            "Forty-Eight (2016-2022)",
+            "Low Rider S 117 (2022-2026)",
+            "Low Rider ST (2022-2026)",
+            "Road Glide (2023-2026)",
+            "Street Bob 114 (2021-2026)",
+            "V-Rod Muscle (2009-2017)",
+            "VRSCA V-Rod (2002-2006)",
+        ),
+        "unverified": (
+            "101 Scout (2025-2026)",
+            "Challenger (2020-2026)",
+            "Chief Bobber Dark Horse (2022-2026)",
+            "Chief Dark Horse (2022-2026)",
+            "Chieftain Dark Horse (2023-2026)",
+            "FTR 1200 S (2019-2024)",
+            "Iron 883 (2016-2022)",
+            "Pursuit Dark Horse (2024-2025)",
+            "Scout (2015-2024)",
+            "Scout Bobber (2025-2026)",
+            "Sport Chief (2023-2026)",
+        ),
+        "basis": (
+            "Trask's turbo systems page: Stage 1 for 88-114 cu in and 1200 cc "
+            "motors, Stage 2 for 117 cu in and larger, all Delphi EFI H-D "
+            "models including 2017-2026 Milwaukee 8s and 2007-2022 Evo "
+            "Sportsters; the Sportster kit TM-SP2207 ('2007+ Sportster', "
+            "'designed for 1200cc or larger'); Trask's V-Rod turbo kit page "
+            "(mod audit section 66)"
+        ),
+        "unverified_why": (
+            "no Trask turbo kit for an Indian was found and Trask's Indian / "
+            "Victory collection could not be read (the Indian items found are "
+            "an air filter and an exhaust); the Iron 883 is a 2007-on EFI "
+            "Sportster, but Trask's systems page says the Sportster kit is "
+            "designed for 1200 cc or larger"
+        ),
+    },
 }
 
 
