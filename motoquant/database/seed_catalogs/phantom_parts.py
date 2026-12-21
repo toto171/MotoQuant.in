@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53, 61, 63 and 67) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67 and 68) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -66,6 +66,13 @@ motorcycles, but its own shop and Rotrex's list of its motorcycle kits name
 Harley-Davidson, Honda, Kawasaki, Suzuki, Triumph and Yamaha bikes only: no
 BMW, and no screw-type blower as the row claimed. A fresh reader found no
 S 1000 RR supercharger or turbo kit from any maker.
+
+Section 68 removes "Holley Sniper 75-Shot Hayabusa Direct". Holley sells
+nitrous under its NOS brand, and NOS's "Sniper" kits are car kits: plates for
+four-barrel carburettors and multi-fit EFI kits for eight-cylinder engines.
+NOS's motorcycle kit for four-cylinder four-strokes over 700 cc (03008NOS, a
+wet fogger kit) is the kind row NOS-WET-60-LITRE already stands for on the
+Hayabusa.
 """
 
 from __future__ import annotations
@@ -369,6 +376,16 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "name Harley-Davidson, Honda, Kawasaki, Suzuki, Triumph and Yamaha "
         "bikes, all Rotrex centrifugal, no BMW; no S 1000 RR supercharger or "
         "turbo kit from any maker found",
+    ),
+    # section 68: nitrous kit named for one bike (drag_specific.py)
+    "HOLLEY-SNIPER-75-GSXR": (
+        "Holley 'Sniper 75-Shot Hayabusa Direct' (fitted the Hayabusa Gen1, "
+        "2008-2012, 2021-2024 and 25th Anniversary), Rs 65,000",
+        "NOS (Holley's nitrous brand) Sniper kits are car kits: square-bore "
+        "4-barrel carburettor plates (07001NOS) and 8-cylinder multi-fit EFI "
+        "kits (07006NOS); NOS's motorcycle kit for 4-cylinder 4-strokes over "
+        "700 cc is the 03008NOS wet fogger, row NOS-WET-60-LITRE's kind; no "
+        "Holley or NOS Hayabusa kit found",
     ),
 }
 

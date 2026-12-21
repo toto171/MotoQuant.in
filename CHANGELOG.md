@@ -11,6 +11,12 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — Holley's "Sniper" nitrous row for the Hayabusa (2026-12-21)
+- Holley's NOS "Sniper" nitrous kits are car kits (four-barrel carburettor
+  plates, eight-cylinder EFI kits). NOS's motorcycle kit for big fours is
+  already represented on the Hayabusa by the NOS litre row. Fits 37,620 ->
+  37,616, parts 517 -> 516; stock times unchanged (report section 68).
+
 ### Fixed — X-ADV 750 rev limit from Honda's press kit (2026-12-21)
 - The X-ADV 750 (2021-2026) revs to the 7,000 rpm redline Honda prints for the
   Euro 5 engine (press kit and Bennetts), not the derived 7,425 rpm; the
@@ -20,6 +26,7 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   0.2628 s, headline 0.2188 to 0.2184 s over 291.
   `reports/rev_limits_big_bikes_2026_12.md` section 10, report
   `reports/acc_final_2026_12_21_xadv_rev_limit.json`.
+
 
 ### Removed — the TTS supercharger row for the S 1000 RR (2026-12-21)
 - TTS Performance sells Rotrex supercharger kits for Harley-Davidson,
