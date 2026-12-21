@@ -11,6 +11,20 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — mid twins 500-700 cc on their maker's kW (2026-12-21)
+- Ten of the class's 15 rows carry the maker's static kW in the
+  `rated_power` field, read in two sources each. Four ratings move by under
+  1 hp: Bear 650 46.0 to 46.8 hp (Royal Enfield's 34.9 kW), Classic 650 47.0
+  to 46.4 (34.6 kW; 47 was PS), Tuareg 660 79.1 to 78.9 (Aprilia's 58.84 kW,
+  which the 59 kW rounded) and Leoncino 500 47.0 to 46.9 (35 kW).
+- Five stay unsourced with a reason: the Versys 650, V-Strom 650 and Tiger
+  Sport 660 rows span a rating update and need a split by year; the Benda
+  LFC 700 and Zontes 703F have no maker kW and their sources disagree.
+- Baselines bit-identical; part fits unchanged in number (the Tuareg 660
+  moves to the SuperTrapp slip-on's 50.4-80 hp band). Class 0.3902 to
+  0.3906 s; headline 0.2192 over 290 unchanged, bias −0.0386 to −0.0385.
+  `reports/rated_power_2026_12.md` section 10, report
+  `reports/acc_final_2026_12_21_mid_twin_ratings.json`.
 ### Removed — turbo and supercharger kits whose makers sell no motorcycle kit (2026-12-21)
 - HKS's "GT Turbo Kit 10 PSI" and "Turbo Kit Yamaha R1 / MT-10", Vortech's
   "V3 Supercharger Moto Kit" and The Blower Shop's "500+ HP Supercharger"

@@ -5459,6 +5459,13 @@ KAWASAKI_VULCAN_S_2015 = spec_from_dict(
         # Rating: Kawasaki Europe 2017 brochure "45.0 kW {61 PS} / 7,500 rpm",
         # "63.0 N.m / 6,600 rpm". 45.0 kW = 60.3 hp; the entry carried the PS
         # figure (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 45.0,
+            "reads": [
+                "Motorrad & Reisen Vulcan S 2015-2026: '61 PS ( 45 kW ) bei 7.500 U/min'",
+                "soymotero Vulcan S: '61 CV a 7.500 rpm' (44.9 kW, within 0.3 %)",
+            ],
+        },
         "peak_power_hp": 60.3,
         "peak_power_rpm": 7500,
         "peak_torque_nm": 63.0,
@@ -6310,7 +6317,14 @@ BENELLI_LEONCINO_500_2018 = spec_from_dict(
         "stroke_mm": 66.8,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 47.0,
+        "rated_power": {
+            "kw": 35.0,
+            "reads": [
+                "Benelli press kit Leoncino: '47.6 HP (35 kW) at 8500 rpm'",
+                "motofichas Leoncino 500 2021-2024: '47.6 CV (35,01 kW) a 8.500 rpm'",
+            ],
+        },
+        "peak_power_hp": 46.9,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 46.0,
         "peak_torque_rpm": 6000,
@@ -7747,6 +7761,13 @@ RE_SHOTGUN_650_2024 = spec_from_dict(
         "stroke_mm": 67.8,
         "compression_ratio": 9.5,
         "cylinders": 2,
+        "rated_power": {
+            "kw": 34.6,
+            "reads": [
+                "Royal Enfield Shotgun 650 technical specifications (Indonesia): 'Daya maks 34,6 kW @ 7250 rpm'",
+                "Motorrad & Reisen Shotgun 650 2024: '47 PS ( 34,6 kW ) bei 7.250 U/min'",
+            ],
+        },
         "peak_power_hp": 46.4,
         "peak_power_rpm": 7250,
         "peak_torque_nm": 52.3,
@@ -8184,6 +8205,13 @@ BENELLI_502C_2020 = spec_from_dict(
         # Rating: Benelli press kit "47.6 hp (35 kW) at 8500 rpm, with torque of
         # 46 Nm at 6000 rpm". 35 kW = 46.9 hp; 47.6 is the CV figure
         # (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 35.0,
+            "reads": [
+                "Benelli press kit 502C: '47.6 hp (35 kW) at 8500 rpm'",
+                "soymotero 502C: '47,8 CV a 8.500 rpm' (35.2 kW, within 0.5 %)",
+            ],
+        },
         "peak_power_hp": 46.9,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 46.0,
@@ -13854,7 +13882,16 @@ ROYAL_ENFIELD_BEAR_650_2024 = spec_from_dict(
         "stroke_mm": 67.8,
         "compression_ratio": 9.0,
         "cylinders": 2,
-        "peak_power_hp": 46.0,
+        # Royal Enfield prints torque 56.5 Nm at 5,150 rpm (stored 5,250): left for
+        # the rated-rpm pass.
+        "rated_power": {
+            "kw": 34.9,
+            "reads": [
+                "Royal Enfield UK Bear 650 tech specs: 'Max power 47.4 PS (34.9 kW) @ 7150 rpm'",
+                "Motorrad & Reisen Bear 650 2025: '47 PS ( 34,6 kW ) bei 7.150 U/min' (within 0.9 %)",
+            ],
+        },
+        "peak_power_hp": 46.8,
         "peak_power_rpm": 7250,
         "peak_torque_nm": 56.5,
         "peak_torque_rpm": 5250,
