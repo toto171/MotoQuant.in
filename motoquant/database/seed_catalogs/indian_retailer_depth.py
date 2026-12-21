@@ -331,6 +331,10 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "order",
                 "estimated_delivery_days": 21,
             },
+            # Renamed 2026-12-21 to S&S's Slash Cut 50-state slip-ons, its
+            # other street slip-on for the M8 Softail besides the Grand
+            # National (exhaust_identity.py, named_fitment.py; mod audit
+            # section 59).
             {
                 "category": "exhaust",
                 "brand": "S&S Cycle",

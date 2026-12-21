@@ -155,6 +155,16 @@ Section 58 corrects section 57 and names the Scout row's product:
   2015-2019 Scout (``exhaust_identity.py`` renames it). The rule already
   reached the Scout (2015-2024) only; it now names it.
 
+Section 59 names the product of S&S's "Low Rider ST" slip-on row:
+
+* **S&S slip-on, Low Rider ST** (``SAS-LRST-SLP``) is S&S's Slash Cut
+  50-state slip-ons (550-0752B black, 550-0753B chrome), its street-legal
+  slip-on for the M8 Softail besides the Grand National (row ``SS-GN-RE``),
+  which already fits the same bikes. ARH Custom lists the Slash Cut for the
+  Low Rider ST 117 and Low Rider S 117 2022-2024 and the Breakout 117
+  2023-2026 (``exhaust_identity.py`` renames it). The rule already reached
+  those three 117 cu in Softails only; it now names them.
+
 ``models`` in a family rule is the exact catalog model name
 (``parts/compatibility.py``). ``drop`` names match keys the maker's list
 makes wrong, with the value the row was written with. Rows named for one
@@ -285,6 +295,43 @@ NAMED_FITMENT: dict[str, dict] = {
             "https://cdn.shopify.com/s/files/1/0531/8252/9723/files/18654.pdf",
             "https://www.vanceandhines.com/product/73/twin-slash-3-slip-ons-scout",
             "https://www.vanceandhines.com/product/24/hi-output-slip-on-scout",
+        ],
+    },
+    # section 59: the row is S&S's Slash Cut 50-state slip-ons for the M8
+    # Softail (exhaust_identity.py renames it)
+    "SAS-LRST-SLP": {
+        "add": {
+            "models": [
+                "Low Rider ST (2022-2026)",
+                "Low Rider S 117 (2022-2026)",
+                "Breakout 117 (2023-2026)",
+            ]
+        },
+        "fits": (
+            "S&S Slash Cut 50-state slip-ons (550-0752B black, 550-0753B "
+            "chrome) for the M8 Softail: S&S lists 2018-2022 Street Bob, Low "
+            "Rider, Slim, Fat Boy and Breakout (not Fat Bob, Sport Glide or "
+            "FXDR); ARH Custom lists Low Rider ST 117 and Low Rider S 117 "
+            "2022-2024 and Breakout 117 2023-2026. S&S's other street slip-on "
+            "for these bikes, the Grand National, is row SS-GN-RE; the Slash "
+            "Cut Race (550-0735) is race-only and not listed for the Low "
+            "Rider ST"
+        ),
+        "urls": [
+            "https://www.sscycle.com/products/slash-cut-slip-ons-for-m8-softail-"
+            "models-black",
+            "https://sscycle.com/products/slash-cut-slip-ons-for-m8-softail-"
+            "models-chrome",
+            "https://www.arhcustom.com/product/s-s-cycles-slash-cut-slip-on-"
+            "mufflers-in-black-for-harley-davidson-2018-2024-m8-softail-models-"
+            "550-0752b",
+            "https://biohazardcycles.com/s-s-550-0753-chrome-slash-cut-mufflers-"
+            "m8-softail-breakout-fatboy/",
+            "https://www.arhcustom.com/product/s-s-cycles-grand-national-slip-on-"
+            "mufflers-in-black-for-harley-davidson-2018-2024-m8-softail-models-"
+            "550-0754b",
+            "https://www.jpcycles.com/product/305-2807/s-s-cycle-slash-cut-race-"
+            "black-slip-on-mufflers",
         ],
     },
     # section 57: Power Duals is Vance & Hines's Touring head pipe

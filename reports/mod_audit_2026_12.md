@@ -1727,7 +1727,7 @@ horsepower figure with no source; three slip-ons carry the big slip-on class
 | Rinehart full system, Chief | full | +7.8 hp | 3 | 1.064 to 1.099 |
 | S&S Grand National slip-on | slip-on | +3.5 hp | 23 (13 since section 55) | 1.023 (Pan America) to 1.066 (Iron 883); 1.029 (Sportster S) since section 55 |
 | Vance & Hines PowerDual (a Touring head pipe since section 57) | slip-on (head pipe) | +2.8 hp | 23 (1 since section 57) | 1.019 (Pan America) to 1.053 (Iron 883); 1.030 (Road Glide) since section 57 |
-| S&S slip-on Low Rider ST, Cobra Scout, S&S FTR 1200 | slip-on | x1.007 | 3, 1, 1 | 1.007 |
+| S&S slip-on Low Rider ST (the Slash Cut since section 59), Cobra Scout, S&S FTR 1200 | slip-on | x1.007 | 3, 1, 1 | 1.007 |
 
 **What was looked for.** The rule sections 5 to 7 use: same bike, same
 dyno, only the exhaust changed, both peaks printed (or one peak and the
@@ -4444,3 +4444,55 @@ Leads:
   Hi-Output slip-on the catalog does not hold.
 - No Vance & Hines page read prints a power, torque or weight figure for
   the Grenades, the RR or the Softail Hi-Output.
+
+## 59. S&S's "Low Rider ST" slip-on is its Slash Cut
+
+The row "Slip-On Harley-Davidson Low Rider ST (1868cc)" (`SAS-LRST-SLP`,
+S&S, slip-on, the x1.007 large slip-on class gain, -2.0 kg unsourced)
+named no product, and its 1868cc is the 114 cu in engine, not the Low
+Rider ST's 117 (1923cc). Its rule, Harley-Davidson V-twin cruisers of
+1900-1940 cc, fits the three 117 cu in Softails: the Low Rider ST, the Low
+Rider S 117 and the Breakout 117. A fresh reader given only the maker and
+the three bikes searched on its own; a second fresh reader re-read every
+page from its address. The evidence file gives the reads ("ss_slash_cut"
+and the "named_fitment" row).
+
+S&S sells two street-legal slip-ons for those bikes:
+
+| Product | What was read | In the catalog |
+|---|---|---|
+| Grand National, 550-0754B (2018-2024 M8 Softail; 550-1159 / 550-1160 from 2025) | ARH Custom's list: Low Rider S 117 and Low Rider ST 117 2022-2024, Breakout 117 2023-2026 (section 55) | row `SS-GN-RE` |
+| Slash Cut 50-state, 550-0752B black / 550-0753B chrome (USD 1,199.95) | S&S: "2018-2022 Softail Street Bob, Low Rider, Slim, Fat Boy & Breakout", not the Fat Bob, Sport Glide or FXDR, CARB EO K-010-23; ARH Custom: Low Rider S 117 and Low Rider ST 117 2022-2024, Breakout 117 2023-2026; Biohazard Cycles: Low Rider S and ST to 2023, Breakout 2023 | this row |
+
+The Slash Cut Race (550-0735 / 550-0736, J&P) is a race-only version, not
+for bikes with a factory 2-into-1 and not listed for the Low Rider ST.
+With one row per product per bike, and the Grand National already a row,
+this row is the Slash Cut: `exhaust_identity.py` renames it "Slash Cut
+Slip-Ons (50-State) M8 Softail" (the old name kept in `renamed_from`), and
+`named_fitment.py` names the three bikes its rule already reached.
+`fit_checks.py` lists the Low Rider ST and Low Rider S 117 as checked:
+S&S's 2018-2022 Low Riders are, in 2022, the S and the ST, and both
+dealers name them. The Breakout 117 is unverified: S&S's page stops at
+2022 (the Breakout 114), and only the two dealers name the 2023-on bike.
+
+Values do not change: the class gain gives each bike 0.034-0.035 s, and
+no page prints a weight for the mufflers (Biohazard's 16.4 lb is a
+shipping weight), so -2.0 kg stays unsourced.
+
+Code:
+- `exhaust_identity.py`: `SAS-LRST-SLP` is the Slash Cut;
+- `named_fitment.py`: the row names its three bikes, with six pages;
+- `fit_checks.py`: Low Rider ST and Low Rider S 117 checked, Breakout 117
+  unverified;
+- tests: `test_named_fitment.py` (the row drops none),
+  `test_exhaust_identity.py` (the rename's two reads), `test_fit_checks.py`
+  (through the evidence).
+
+DB: part 477 changes. Fits stay at 37,728 and parts at 522. No stock time
+moves: the baselines are bit-identical and accuracy matches its baseline.
+
+Leads:
+- A current S&S listing for the 2023-on Breakout 117 would settle its mark.
+- The 2025-on Grand National (550-1159 / 550-1160) lists the Low Rider S
+  and ST but not the Breakout; `SS-GN-RE` keeps the Breakout 117 on
+  550-0754B's 2023-2026 listing.
