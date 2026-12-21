@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53, 61 and 63) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61, 63 and 67) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -59,6 +59,13 @@ own performance catalogue lists turbochargers, intercoolers, wastegates and
 car kits, and Garrett's own article on a turbo Hayabusa names HTP as the
 kit's maker, Garrett as the turbo's; no Panigale V4 turbo kit from anyone
 was found.
+
+Section 67 removes "TTS Supercharger BMW S1000RR". TTS Performance
+(Silverstone, UK) is real and sells Rotrex centrifugal supercharger kits for
+motorcycles, but its own shop and Rotrex's list of its motorcycle kits name
+Harley-Davidson, Honda, Kawasaki, Suzuki, Triumph and Yamaha bikes only: no
+BMW, and no screw-type blower as the row claimed. A fresh reader found no
+S 1000 RR supercharger or turbo kit from any maker.
 """
 
 from __future__ import annotations
@@ -353,6 +360,15 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "intercoolers, wastegates and car kits, no motorcycle kit; Garrett's "
         "own turbo Hayabusa article names HTP as the kit maker; no Panigale "
         "V4 turbo kit from any maker found",
+    ),
+    # section 67: supercharger kit named for one bike (drag_specific.py)
+    "TTS-SC-S1000RR": (
+        "TTS Supercharger 'BMW S1000RR' (fitted the S 1000 RR 2015-2018 and "
+        "2019-2024, M1000RR, HP4 Race and M 1000 XR), Rs 4,50,000",
+        "TTS Performance's own shop and Rotrex's list of TTS motorcycle kits "
+        "name Harley-Davidson, Honda, Kawasaki, Suzuki, Triumph and Yamaha "
+        "bikes, all Rotrex centrifugal, no BMW; no S 1000 RR supercharger or "
+        "turbo kit from any maker found",
     ),
 }
 

@@ -4819,3 +4819,49 @@ Evidence: a "named_fitment" row and the key "trask_turbo". DB: part 341
 narrowed and marked. Fits 37,569 -> 37,566, parts stay at 518. No stock
 time moves: the baselines are bit-identical and accuracy matches its
 baseline.
+
+## 67. The TTS supercharger row for the S 1000 RR: TTS sells no BMW kit
+
+The last boost row named for one bike claimed "TTS Supercharger BMW
+S1000RR": a "Lysholm screw" blower at 5 psi with an air-to-air
+intercooler, +7.5 kg, Rs 4,50,000 from "TTS Performance Germany". It fitted
+the S 1000 RR (2015-2018 and 2019-2024), M1000RR, HP4 Race and M 1000 XR,
+for a simulated gain of 0.30 to 0.45 s.
+
+TTS Performance is real. It is TTS Performance Parts Ltd of Silverstone,
+UK, and it sells Rotrex centrifugal supercharger kits for motorcycles
+(the "SuperBusa" is its own Hayabusa build). Two lists of its kits were
+read:
+
+- Rotrex's own page of motorcycle kits says "The MC Kits are offered by
+  TTS Performance parts in UK" and names Harley-Davidson, Honda, Kawasaki,
+  Suzuki, Triumph and Yamaha models. It names no BMW.
+- TTS's own shop lists 19 bike kits under a menu of Harley, Hayabusa,
+  Honda, Kawasaki, Triumph, Suzuki and Yamaha. It has no BMW category or
+  product.
+
+Every TTS kit is a Rotrex centrifugal unit, not a screw blower. A fresh
+reader, given only the maker and bike, read TTS's home and supercharger
+pages and found no S 1000 RR supercharger or turbo kit for sale from any
+maker. The one S 1000 RR turbo it found was a one-off custom build.
+
+| Row | Claimed | Fitted | Gain (s) | Finding |
+|---|---|---|---|---|
+| `TTS-SC-S1000RR` | TTS Supercharger BMW S1000RR, 5 psi screw, Rs 4,50,000 | S 1000 RR 2015-2018, 2019-2024, M1000RR, HP4 Race, M 1000 XR | 0.30-0.45 | TTS lists no BMW kit; no S 1000 RR kit from any maker |
+
+The row is removed (`phantom_parts.REMOVED_PARTS`, a tombstone in
+`drag_specific.py`), and its entry in the October 2026 forced-induction
+patch goes too. No real kit exists for the same bike, so there is nothing
+to rename it to.
+
+Leads: TTS sells kits for catalog bikes that have no supercharger row:
+the GSX-R1000 K1-K8, CBR1000RR, 2007-08 R1, ZX-14, B-King, Rocket 3,
+Thruxton RS, M8 Touring and Softail, and V-Rod. The shop prints prices,
+but no boost or weight was read. Those would be new rows, after the
+nitrous rows are checked.
+
+Code and re-pins: 484 rows with a writing, 279 marked, 517 parts.
+
+Evidence: a "phantom_parts" row. DB: part 340 removed. Fits 37,566 ->
+37,561, parts 518 -> 517. No stock time moves: the baselines are
+bit-identical and accuracy matches its baseline.

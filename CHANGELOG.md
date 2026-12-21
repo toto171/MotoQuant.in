@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — the TTS supercharger row for the S 1000 RR (2026-12-21)
+- TTS Performance sells Rotrex supercharger kits for Harley-Davidson,
+  Honda, Kawasaki, Suzuki, Triumph and Yamaha bikes. Neither its own shop
+  nor Rotrex's list of its kits names a BMW, and no S 1000 RR kit from any
+  maker was found. Fits 37,566 -> 37,561, parts 518 -> 517; stock times
+  unchanged (report section 67).
+
 ### Fixed — Trask's V-twin turbo row fits the bikes Trask lists (2026-12-21)
 - The generic Trask turbo row fitted every Harley-Davidson and Indian
   V-twin. Trask's own pages list Twin Cam, Milwaukee 8, 2007-2022 Evo

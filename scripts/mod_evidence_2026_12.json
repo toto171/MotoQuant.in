@@ -3671,7 +3671,7 @@
   ],
   "leads": {
    "HPC-M1KRR-SLP, RBE-M1KRR-EASY, TRG-M1KRR-QS, RAD-M1KRR-REG, GLF-M1KRR-280": "named for the M 1000 RR, also fit the 2015-18 S 1000 RR, HP4 Race and M 1000 XR; no maker list found (Rapid Bike lists its EVO2, not the Easy, for the M 1000 RR 2020-24 and S 1000 RR 2019 on; the DNA list shows the 2019 S 1000 RR shares the M 1000 RR's intake); Rapid Bike Easy KRBEA2-017 is listed for the S 1000 RR 2015-18 only, and no Easy part number for the M 1000 RR was found, so the row's reach is not stated; Translogic lists its QSXi DCS for 'S 1000 RR / R / HP4 2008-2022' (wrs.it), which fits the row's whole reach",
-   "TTS-SC-S1000RR": "TTS supercharger kit: no maker page for an S 1000 RR kit found",
+   "TTS-SC-S1000RR": "TTS supercharger kit: no maker page for an S 1000 RR kit found; removed in section 67 (TTS's own shop and Rotrex's list of TTS kits name no BMW)",
    "VT-STAGE1-GSXR": "Velocity Stage 1 Hayabusa turbo: the one page found prints no years and does not name the B-King",
    "AKR-RE650-SLP": "no Akrapovic Interceptor 650 page found (Leo Vince lists its RE 650 slip-on for the Continental GT 650 and Interceptor 650 2019-2026); a second search (December 2026) found no Akrapovic product for any Royal Enfield 650, so the row may describe a part that does not exist; removed in section 27 (a second, blind search found no Akrapovic exhaust for any RE 650 either)",
    "VH-HO-2IN1 Indian": "Vance & Hines titles name Harley only; Indian kept because the row's rule text names it and no list was readable",
@@ -5866,6 +5866,19 @@
      "min": 0.2983,
      "median": 0.3204,
      "max": 0.3425,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "TTS-SC-S1000RR": {
+    "claimed": "TTS Supercharger 'BMW S1000RR' (drag_specific.py; boost_kit, 'Lysholm screw' supercharger 0.345 bar (5 psi) as sc_roots, air-to-air intercooler, +7.5 kg unsourced; Rs 4,50,000 'TTS Performance Germany'; fit: BMW I4 999-1001 cc sport = S 1000 RR 2015-2018 and 2019-2024, M1000RR, HP4 Race, M 1000 XR)",
+    "search_1": "section 67 (21 Dec 2026), the audit: TTS Performance Parts Ltd (Silverstone, UK) is real and sells Rotrex C30-94 centrifugal supercharger kits for motorcycles (superbusa.squarespace.com, motorradonline.de 12 Sep 2022, rideapart.com). Rotrex's own list of motorcycle kits (rotrex.com/centrifugal-superchargers-supercharger-kits-motorcycle/, 'The MC Kits are offered by TTS Performance parts in UK') names Harley-Davidson (V-Rod, Touring and Softail 2017 on, M8), Honda (VTX 1800, CB1000R, CBR1000RR), Kawasaki (Z1000, ZZR1400/ZX-14), Suzuki (B-King, Hayabusa Gen 1-3, GSX-R1000 K1-K8, GSX1400), Triumph (Rocket 3, Thruxton R/RS, Speed Twin, Speed Triple, Bobber, Thunderbird) and Yamaha (Fazer 1000, R1 2007-08): no BMW. TTS's own shop (tts-performance.co.uk/shop, /shop-3) lists 19 bike kits and a bike-kit menu of Harley, Hayabusa, Honda, Kawasaki, Triumph, Suzuki and Yamaha: no BMW category or product. Searches for an S 1000 RR supercharger or turbo kit returned BMW car kits (VF Engineering, Turner) and BMW's electric-supercharger patent articles.",
+    "search_2": "not found: a fresh reader given the maker and bike ran five searches and read tts-performance.co.uk (home: bike-kit menu without BMW, 'Rotrex centrifugal') and /superchargers (no BMW or S1000RR), bikeexif.com (a one-off Motokouture S 1000 RR with a Garrett turbo, not a product) and visordown.com (BMW's HP Race Power Kit = ECU + Akrapovic, not forced induction); no S 1000 RR supercharger or turbo kit for sale from any maker.",
+    "nearest_real": "none for the S 1000 RR; TTS's nearest kits are for other litre fours (CBR1000RR, GSX-R1000 K1-K8, R1 2007-08, ZX-14), all Rotrex centrifugal, not a screw blower",
+    "quarter_mile_gain_s": {
+     "bikes": 5,
+     "min": 0.2998,
+     "median": 0.3996,
+     "max": 0.4549,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
    }

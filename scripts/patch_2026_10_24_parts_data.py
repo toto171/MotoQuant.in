@@ -25,8 +25,8 @@ findings fixed in the seed sources AND carried into the shipped DB here
      from each kit's own ``specifications.boost_psi`` (psi x 0.0689476), with
      a spool time and the intercooler its specs declare, and the dead hp
      deltas are dropped (mass deltas kept).
-   * TTS-SC-S1000RR already had its 5 psi boost; its +60 hp / +50 Nm deltas
-     were dead data and are dropped.
+   * TTS-SC-S1000RR (removed in mod audit section 67) already had its 5 psi
+     boost; its +60 hp / +50 Nm deltas were dead data and are dropped.
 
 2. **Trask turbo 1950 cc cap never reached the shipped DB.** The seed source
    widened TRASK-VT-TURBO's ``displacement_max_cc`` 1750 -> 1950 so Harley M8
@@ -87,13 +87,8 @@ FI_PARTS: dict[tuple[str, str], dict[str, dict]] = {
     # motorcycle turbo kit (seed_catalogs/phantom_parts.py).
     # ("Garrett", "GARRETT-G25-PANI-V4") removed in mod audit section 63:
     # Garrett sells no motorcycle turbo kit (seed_catalogs/phantom_parts.py).
-    ("TTS Supercharger", "TTS-SC-S1000RR"): {  # 5 psi (unchanged), dead hp dropped
-        "param_overrides": {
-            "forced_induction.boost_type": "sc_roots",
-            "forced_induction.target_boost_bar": 0.345,
-        },
-        "param_deltas": {"chassis.dry_mass_kg": 7.5},
-    },
+    # ("TTS Supercharger", "TTS-SC-S1000RR") removed in mod audit section 67:
+    # TTS sells no BMW kit (seed_catalogs/phantom_parts.py).
     ("Trask Performance", "TRASK-VT-TURBO"): {  # 7.5 psi, liquid IC
         "param_overrides": {
             "forced_induction.boost_type": "turbo",
