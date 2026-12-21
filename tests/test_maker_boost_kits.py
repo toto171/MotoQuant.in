@@ -35,7 +35,10 @@ _REPO = Path(__file__).resolve().parents[1]
 _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 
 # part -> catalog bikes it fits
-FITTED = {"PCH-1BL600-M8T": {"Road Glide (2023-2026)"}}
+FITTED = {
+    "PCH-1BL600-M8T": {"Road Glide (2023-2026)"},
+    "RCC-GEN3-BUSA-S1": {"Hayabusa (2021-2024)", "Hayabusa 25th Anniversary (2024)"},
+}
 
 
 @pytest.fixture(scope="module")
@@ -72,6 +75,14 @@ def _row(db_path, pn):
 class TestRows:
     def test_boost_is_the_printed_psi(self):
         assert boost_bar("PCH-1BL600-M8T") == pytest.approx(10.0 * 0.0689476, abs=1e-3)
+        assert boost_bar("RCC-GEN3-BUSA-S1") == pytest.approx(4.0 * 0.0689476, abs=1e-3)
+
+    def test_rccs_kit_is_a_turbo_with_no_intercooler(self):
+        over = json.loads(row_values("RCC-GEN3-BUSA-S1")["param_overrides"])
+        assert over == {
+            "forced_induction.boost_type": "turbo",
+            "forced_induction.target_boost_bar": 0.276,
+        }
 
     def test_shipped_row_matches_the_module_and_fits_the_named_bike(
         self, db_path, bikes
@@ -108,7 +119,7 @@ class TestApply:
             c.execute("DELETE FROM parts WHERE part_number IN ('PCH-1BL600-M8T')")
             c.commit()
             assert apply_maker_boost_kits(c)["added"] == ["PCH-1BL600-M8T"]
-            assert apply_maker_boost_kits(c)["unchanged"] == ["PCH-1BL600-M8T"]
+            assert apply_maker_boost_kits(c)["unchanged"] == list(MAKER_BOOST_KITS)
             c.close()
         finally:
             shutil.rmtree(tmp, ignore_errors=True)

@@ -158,8 +158,10 @@ class TestShippedMarks:
         # four turbo and supercharger kits (HKS's two, Vortech's, The Blower
         # Shop's); 486 since section 62 added ProCharger's M8 Touring kit (its
         # printed boost is sourced); 484 after section 63 removed ORP's
-        # Hayabusa and Garrett's Panigale V4 turbo kits
-        assert len(writing) == 484
+        # Hayabusa and Garrett's Panigale V4 turbo kits; 485 since section 65
+        # added RCC's third-generation Hayabusa kit (its printed boost is
+        # sourced)
+        assert len(writing) == 485
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;

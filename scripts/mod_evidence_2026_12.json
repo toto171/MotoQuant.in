@@ -10762,6 +10762,21 @@
      },
      "note": "on the stored catalog config; Trask's Assault turbo (8 psi, +12 kg unsourced) gives 2.13 s on the same bike, its Tornado (6 psi) 1.86 s"
     }
+   },
+   "RCC-GEN3-BUSA-S1": {
+    "product": "RCC Turbos 2022+ Hayabusa Stage 1 RCC Turbo Kit, SKU GEN3-BUSA-TURBO",
+    "read_1": "section 64-65 (21 Dec 2026), the audit: '2022-2024 and Up Hayabusa Stage 1 Turbo Kit', SKU GEN3-BUSA-TURBO, USD 5,879 (USD 5,950 struck through), 'Engine Fitment: Hayabusa GSXR 1300'; 'we recommend only running 4 psi of boost as a bolt on kit'; 'This system will make 230 Hp on pump fuel without any engine work', 'On a stock motor 240hp maximum'; 'Custom Garrett 50 trim turbo with TD Racing compressor cover'; 'A standalone ECU is required' (Maxx ECU Sport Plug n Play + USD 3,295); kit contents list a 38 mm Tial external wastegate, stainless header, in-line fuel pump, 1:1 fuel pressure regulator, billet airbox, charge pipes, no intercooler; BOV and exhaust are options; 'Weight 95.000000' with no unit.",
+    "read_2": "the fresh reader given only the url (section 64): name '2022+ Hayabusa Stage 1 RCC Turbo Kit', title '2022-2024 and Up', SKU GEN3-BUSA-TURBO, USD 5,879 (USD 5,950 regular), 'we recommend only running 4 psi of boost as a bolt on kit', '230 Hp on pump fuel without any engine work', 'On a stock motor 240hp maximum', 'Weight 95.000000' (no unit), 'A standalone ECU is required'.",
+    "urls": [
+     "https://turbokits.com/2022-rcc-hayabusa-stage-1-turbo-kit.html"
+    ],
+    "fits": "Hayabusa (2021-2024) and Hayabusa 25th Anniversary (2024), by year overlap with 2022-on",
+    "quarter_mile_gain_s": {
+     "Hayabusa (2021-2024)": 0.4717,
+     "Hayabusa 25th Anniversary (2024)": 0.6076,
+     "note": "on each bike's stored catalog config; Schnitzer's unverified 12 psi row gives 0.82 and 1.02 s on the same bikes"
+    },
+    "not_added": "RCC's 1999-2007 Stage 1 (SKU 2410, USD 4,889) prints no boost; RCC's 2008-2020 Stage 1 page details could not be read"
    }
   },
   "leads": [
