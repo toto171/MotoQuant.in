@@ -126,7 +126,8 @@ class TestCandidatePoolNotCut:
     def test_hayabusa_gen1_sees_every_compatible_part(self, repo):
         cfg = gsxr1000_k5()
         compatible = repo.search(bike_model_id=3, limit=10**6)
-        assert len(compatible) > 150
+        # 149 since mod audit section 61 removed three generic boost kits
+        assert len(compatible) > 140
         limits = []
 
         class _Spy:

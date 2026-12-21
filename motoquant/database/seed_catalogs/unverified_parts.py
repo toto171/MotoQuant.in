@@ -42,6 +42,13 @@ twin (Arrow's one Royal Enfield product is the Himalayan 450's Rally
 silencer), but Arrow's own catalogue could not be read, so the row stays,
 with its fit and values, marked unverified.
 
+Section 61 marks **Kraftwerks' "C-1 Supercharger Kit"** the same way. No
+Kraftwerks product of that name was found, and the only Kraftwerks motorcycle
+kit found is its Rotrex-based "HDBlower" for Harley-Davidson Big Twins (a
+2014 trade-show report; a dealer listed a 1999-2017 Twin Cam kit), which fits
+no catalog bike. Kraftwerks' own site refused automated reads, so the row
+stays, with its fit and values, marked unverified.
+
 A restored row keeps its fit, class gain and unsourced mass change, as it had
 before it was removed (bar the section 52 renames), and carries
 ``specifications["product_check"]``: status "unverified" (or "listed"), the
@@ -208,6 +215,22 @@ UNSETTLED_PARTS: dict[str, dict[str, str]] = {
             "arrow.it (its robots.txt could not be read); Cycle Gear's 2023 "
             "Interceptor 650 list counts one 'Arrow Exhaust' item that the page "
             "did not show; the row names no product or web address"
+        ),
+    },
+    "KW-C1-KIT": {
+        "audit": "mod audit section 61",
+        "searched": (
+            "no Kraftwerks 'C-1' kit and no Kraftwerks kit for a catalog bike "
+            "found: CARiD's Kraftwerks superchargers (5 Rotrex car kits and "
+            "parts); the one Kraftwerks motorcycle kit found is the Rotrex C15 "
+            "'HDBlower' for Harley-Davidson Big Twins (American Motorcycle "
+            "Design, July 2014; a dealer listed 150-16-1000C for 1999-2017 Twin "
+            "Cams)"
+        ),
+        "not_read": (
+            "kraftwerksusa.com refused automated reads (robots.txt); the "
+            "dealer's Twin Cam kit page returned an error; the row names no "
+            "product code or web address"
         ),
     },
 }

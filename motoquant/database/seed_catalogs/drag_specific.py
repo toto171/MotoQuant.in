@@ -387,48 +387,9 @@ def seed_drag_specific(db) -> int:
         ]
     )
 
-    # Yamaha R1 / MT-10 turbo
-    parts.extend(
-        [
-            {
-                "category": "boost_kit",
-                "brand": "HKS",
-                "model_name": "HKS Turbo Kit Yamaha R1 / MT-10",
-                "part_number": "HKS-R1-TURBO",
-                "specs": {
-                    "boost_psi": 7.0,
-                    "type": "turbo",
-                    "compressor_size": "GT3037",
-                    "intercooler": "air_to_air",
-                },
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 9.0,
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "turbo",
-                    "forced_induction.target_boost_bar": 0.483,  # 7 psi
-                    "forced_induction.turbo_spool_time_s": 0.55,
-                    "forced_induction.intercooler_type": "a2a",
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "year_min": 2015,
-                        "categories": ["sport", "naked"],
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 998,
-                        "displacement_max_cc": 1008,
-                    },
-                    "description": "HKS turbo kit for Yamaha R1/MT-10 litre-class; +95 hp, street-legal capable",
-                },
-                "price_inr": 320000,
-                "availability": "import_only",
-                "retailer": "HKS Japan",
-                "delivery_days": 75,
-            },
-        ]
-    )
+    # Yamaha R1 / MT-10 turbo: HKS-R1-TURBO removed 2026-12-21 (mod audit
+    # section 61): HKS sells turbo kits for cars only. Listed in
+    # seed_catalogs/phantom_parts.py.
 
     # Ducati Panigale V4 supercharger
     parts.extend(

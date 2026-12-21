@@ -4539,3 +4539,64 @@ Leads:
 - Termignoni's catalogue or Ducati Performance's accessory pages would
   settle the ten unverified bikes, and could drop the Monster 937 and
   DesertX if they show slip-ons only.
+
+## 61. Turbo and supercharger kits whose makers sell no motorcycle kit
+
+Four of the catalog's turbo and supercharger rows fitted every bike above
+a displacement: HKS's "GT Turbo Kit 10 PSI" (every four-stroke from 600 cc,
+304 bikes), Vortech's "V3 Supercharger Moto Kit" (from 1000 cc, 103 bikes),
+The Blower Shop's "500+ HP Supercharger" (from 1200 cc, 54 bikes) and
+Kraftwerks' "C-1 Supercharger Kit" (four-strokes from 500 cc, 317 bikes).
+HKS's "Turbo Kit Yamaha R1 / MT-10" (2015-on R1, R1M, MT-10, MT-10 SP) was
+checked with them. A July 2026 parts scrape
+(`reports/scrape_2026_07_10/parts_web_data.json`) had already found none of
+them. The audit read each maker's own pages, and a fresh reader given only
+the maker and the product searched again.
+
+| Row | What was read | Result |
+|---|---|---|
+| `HKS-GT-10`, `HKS-R1-TURBO` | HKS's own turbo range (Sports Turbine, Full Turbine, Bolt On, GT kits) and supercharger kits; hksusa.com's products | car kits only: removed |
+| `VOR-V3-MOTO` | Vortech's own site (home page, shop page 2 of 13, site search for "motorcycle"); Summit Racing's Vortech kits | car, truck and head units only: removed |
+| `BS-500HP-SC` | The Blower Shop's own home page; Hardin Marine's and JEGS's lists of its blowers | Roots blowers for car and marine V8s: removed |
+| `KW-C1-KIT` | CARiD's Kraftwerks superchargers (Rotrex car kits); a 2014 report of Kraftwerks' "HDBlower" for Harley-Davidson Big Twins; a dealer's 1999-2017 Twin Cam kit (150-16-1000C) | no "C-1" product, and the one motorcycle kit found fits no catalog bike, but kraftwerksusa.com refused automated reads: kept, marked unverified |
+
+Following the reachability rule of section 51, a row goes only where the
+maker's own range was read and lacks the product. For HKS, Vortech and The
+Blower Shop it was; for Kraftwerks it was not, so its row stays with its
+fit and values and carries the unverified mark (`UNSETTLED_PARTS`, as
+Arrow's Royal Enfield 650 row in section 54).
+
+The removed rows' quarter-mile gains on their fitted bikes' stored configs
+were large: HKS's 600 cc kit 0.28 to 3.39 s (median 1.16 s), Vortech's
+0.27 to 1.59 s (median 0.82 s), The Blower Shop's 0.48 to 2.46 s (median
+1.36 s), HKS's R1 kit 0.40 to 0.74 s. The named kits from real motorcycle
+turbo makers (Velocity Turbo, ORP and Schnitzer for the Hayabusa, Garrett
+for the ZX-14R and Panigale V4, TTS for the S 1000 RR, Trask for the M8 and
+V-twins) are not touched here.
+
+Code:
+- `phantom_parts.py`: the four removed rows, with what each claimed and why
+  it goes; tombstones in `seed.py` and `drag_specific.py`;
+- `unverified_parts.py`: `KW-C1-KIT` in `UNSETTLED_PARTS`;
+- `stroke_fitment.py` no longer lists `HKS-GT-10`;
+  `scripts/patch_2026_10_24_parts_data.py` no longer sets the HKS R1 kit's
+  boost (the row is gone);
+- tests: `test_unverified_parts.py` (unsettled rows read from their own
+  evidence sections), re-pins in `test_value_sources.py` (485 rows with a
+  writing, 282 marked) and `test_seed_integrity.py` (518 parts); three
+  optimizer tests that used the HKS or Blower Shop kit as their turbo use
+  Schnitzer's or Velocity Turbo's Hayabusa kit instead.
+
+Evidence: "phantom_parts" rows for the four removals (both reads, gains);
+"boost_kits" (the unsettled Kraftwerks row, leads). DB: parts 137, 138, 139
+and 338 removed, part 140 marked. Fits 37,728 -> 37,263, parts 522 -> 518.
+No stock time moves: the baselines are bit-identical and accuracy matches
+its baseline.
+
+Leads:
+- ProCharger sells supercharger kits for the Hayabusa and the
+  Harley-Davidson M8 Touring and Softail: real rows that could stand where
+  the generic ones were.
+- If kraftwerksusa.com becomes readable and lists only the Twin Cam kit,
+  `KW-C1-KIT` fits no catalog bike and goes.
+- The named kits listed above have not been checked against their makers.

@@ -158,7 +158,7 @@ class TestForcedInductionSlot:
         res = optimize_build(
             _cfg(conn, 11),
             450_000,
-            _PoolRepo(repo, [143, 140, 137, 50, 354]),
+            _PoolRepo(repo, [143, 140, 336, 50, 354]),
             bike_model_id=11,
         )
         boost = [p for p in res.parts if p.category in ("boost_kit", "nitrous")]
@@ -227,17 +227,19 @@ class TestBuildNeverWorseThanItsParts:
     def test_sprocket_pair_cannot_undo_the_turbo(self, conn, repo):
         # Audit repro: on drag slicks the knapsack added front 15T (274) and
         # rear 50T (31), each ~-0.11 s alone; together (+39% final drive) the
-        # turbo build verified 0.83 s slower than the turbo alone.
+        # turbo build verified 0.83 s slower than the turbo alone. (The audit's
+        # turbo, HKS's generic kit 137, left the catalog in mod audit section
+        # 61; Schnitzer's Hayabusa turbo kit 96 stands in.)
         cfg = _cfg(conn, 11)
         cfg.tires.mu_peak = 1.92
         res = optimize_build(
             cfg,
             400_000,
-            _PoolRepo(repo, [137, 31, 274]),
+            _PoolRepo(repo, [96, 31, 274]),
             profile="full_race",
             bike_model_id=11,
         )
-        turbo_alone = _full_et(repo, cfg, [137])
+        turbo_alone = _full_et(repo, cfg, [96])
         assert res.optimized_et_s <= round(turbo_alone, 4) + 1e-4
         for p in res.parts:
             assert (
@@ -301,7 +303,8 @@ class TestNextUpgrade:
 class TestCandidateDiscovery:
     def test_optimizer_discovers_every_compatible_part(self, conn, repo):
         compatible = repo.search(bike_model_id=3, limit=10**6)
-        assert len(compatible) > 150
+        # 149 since mod audit section 61 removed three generic boost kits
+        assert len(compatible) > 140
         pool = _PoolRepo(repo, [354])
         optimize_build(_cfg(conn, 3), 10_000, pool, bike_model_id=3)
         assert len(pool.discovered) == len(compatible)

@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — turbo and supercharger kits whose makers sell no motorcycle kit (2026-12-21)
+- HKS's "GT Turbo Kit 10 PSI" and "Turbo Kit Yamaha R1 / MT-10", Vortech's
+  "V3 Supercharger Moto Kit" and The Blower Shop's "500+ HP Supercharger"
+  are removed: each maker's own range lists car, truck or marine kits only.
+  The generic three fitted every bike above 600, 1000 or 1200 cc and took
+  up to 3.4 s off a quarter mile. Kraftwerks' "C-1 Supercharger Kit" stays,
+  marked unverified (its own site could not be read). Fits 37,728 ->
+  37,263, parts 522 -> 518; stock times unchanged (report section 61).
 ### Fixed — sport twins 600-1300 cc on their maker's kW, part 3b (the other 45 rows) (2026-12-21)
 - 27 more sport twins carry the maker's static kW in the `rated_power`
   field, read in two sources each. 22 ratings move: the 2001 RSV Mille had
