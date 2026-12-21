@@ -4811,6 +4811,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     """
     import logging
 
+    from .seed_catalogs.maker_boost_kits import replaced_seed_entry
+
     logger = logging.getLogger(__name__)
     parts = []
 
@@ -6216,37 +6218,41 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "retailer": "TurboKit India",
             "delivery_days": 70,
         },
-        # ZX-14R turbo (Kawasaki I4 1340-1441cc)
-        {
-            "category": "boost_kit",
-            "brand": "Turbo By Garrett",
-            "model_name": "Garrett ZX-14R Turbo System",
-            "part_number": "GAR-ZX14R-TURBO",
-            "specs": {"type": "turbocharger", "boost_psi": 14},
-            "param_overrides": {
-                "forced_induction.boost_type": "turbo",
-                "forced_induction.target_boost_bar": 0.965,
-                "forced_induction.turbo_spool_time_s": 0.50,
-                "forced_induction.intercooler_type": "a2a",
-                "forced_induction.intercooler_effectiveness": 0.78,
-            },
-            "param_deltas": {"chassis.dry_mass_kg": 15.0},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "manufacturers": ["Kawasaki"],
-                    "engine_configs": ["I4"],
-                    "displacement_min_cc": 1340,
-                    "displacement_max_cc": 1441,
-                    "categories": ["sport"],
+        # ZX-14R turbo (Kawasaki I4 1340-1441cc). No such Garrett kit: the row
+        # is RCC's ZX14 Stage 1 kit, with these figures (mod audit section 64,
+        # seed_catalogs/maker_boost_kits.py).
+        replaced_seed_entry(
+            {
+                "category": "boost_kit",
+                "brand": "Turbo By Garrett",
+                "model_name": "Garrett ZX-14R Turbo System",
+                "part_number": "GAR-ZX14R-TURBO",
+                "specs": {"type": "turbocharger", "boost_psi": 14},
+                "param_overrides": {
+                    "forced_induction.boost_type": "turbo",
+                    "forced_induction.target_boost_bar": 0.965,
+                    "forced_induction.turbo_spool_time_s": 0.50,
+                    "forced_induction.intercooler_type": "a2a",
+                    "forced_induction.intercooler_effectiveness": 0.78,
                 },
-                "description": "Garrett turbo kit for Kawasaki ZX-14R",
-            },
-            "price_inr": 380000,
-            "availability": "import_only",
-            "retailer": "TurboKit India",
-            "delivery_days": 75,
-        },
+                "param_deltas": {"chassis.dry_mass_kg": 15.0},
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Kawasaki"],
+                        "engine_configs": ["I4"],
+                        "displacement_min_cc": 1340,
+                        "displacement_max_cc": 1441,
+                        "categories": ["sport"],
+                    },
+                    "description": "Garrett turbo kit for Kawasaki ZX-14R",
+                },
+                "price_inr": 380000,
+                "availability": "import_only",
+                "retailer": "TurboKit India",
+                "delivery_days": 75,
+            }
+        ),
     ]
 
     # ══════════════════════════════════════════════════════════════
@@ -9054,7 +9060,10 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.full_systems import apply_full_system_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.layout_proxies import apply_layout_proxies
-    from .seed_catalogs.maker_boost_kits import apply_maker_boost_kits
+    from .seed_catalogs.maker_boost_kits import (
+        apply_maker_boost_kits,
+        apply_replaced_boost_kits,
+    )
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
     from .seed_catalogs.maker_lines import apply_maker_lines
     from .seed_catalogs.map_devices import apply_map_device_gain
@@ -9145,6 +9154,9 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # maker prints (seed_catalogs/maker_boost_kits.py;
     # scripts/patch_2026_12_16_unverified_parts.py for existing rows).
     boost_kits = apply_maker_boost_kits(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # A turbo row naming a kit no maker sells is the kit a maker sells for the
+    # same bike (mod audit section 64).
+    apply_replaced_boost_kits(db._conn, min_id=db.parts.protect_ids_upto or 0)
     n_parts += len(boost_kits["added"])
     # Exhausts for bikes up to 50 hp, and slip-ons for bikes from 80 hp, carry
     # the median of published back-to-back exhaust dyno tests on bikes of that

@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the ZX-14R turbo row is RCC's real kit (2026-12-21)
+- "Turbo By Garrett" sells no ZX-14R kit (Garrett sells turbochargers to
+  kit makers). The row is now RCC Turbos' Kawasaki ZX14 Stage 1 Turbo
+  System RCC-ZX14-S1 (USD 6,100, 2006-2026), with the same fit and its
+  shipped boost and mass change, marked unsourced. Schnitzer's Hayabusa
+  turbo row stays, marked unverified (no such kit found; Schnitz Racing's
+  own site could not be read). Fits and stock times unchanged (report
+  section 64).
 ### Removed — two turbo kits no maker sells (2026-12-21)
 - "ORP Twin-Turbo Hayabusa Drag Kit" (no maker called ORP found) and
   "Garrett G25 Turbo Ducati Panigale V4" (Garrett sells turbochargers, not
