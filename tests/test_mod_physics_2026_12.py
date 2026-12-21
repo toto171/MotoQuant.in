@@ -200,7 +200,8 @@ class TestPatch:
 class TestEachPartHasAMechanism:
     def test_every_nitrous_kit_is_on_the_nitrous_model(self, conn):
         kits = _parts(conn, "pc.name='nitrous'")
-        assert len(kits) >= 15
+        # 14 after mod audit sections 68-69 removed three phantom kits
+        assert len(kits) >= 14
         for k in kits:
             p = _params(k)
             o = p["param_overrides"] or {}

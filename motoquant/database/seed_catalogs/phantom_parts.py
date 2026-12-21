@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67 and 68) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68 and 69) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -73,6 +73,15 @@ four-barrel carburettors and multi-fit EFI kits for eight-cylinder engines.
 NOS's motorcycle kit for four-cylinder four-strokes over 700 cc (03008NOS, a
 wet fogger kit) is the kind row NOS-WET-60-LITRE already stands for on the
 Hayabusa.
+
+Section 69 removes two more nitrous kits named for a bike or a market.
+"Nitrous Express Wet 50-Shot R1 Kit": Nitrous Express's own motorcycle pages
+name only the 2008-on Hayabusa, the ZX-14 and the Harley Softail; its kits for
+other bikes are sold by cylinder count, and two of those (NX-20-WET,
+NX-40-DRY) already fit every R1. "Schnitz Racing NX 50-Shot Indian Market
+Kit": Schnitz Racing's own store lists thirteen nitrous kits, all from Nitrous
+Express or MPS, and none for the Royal Enfield, Yamaha or other bikes the row
+fitted.
 """
 
 from __future__ import annotations
@@ -386,6 +395,22 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "kits (07006NOS); NOS's motorcycle kit for 4-cylinder 4-strokes over "
         "700 cc is the 03008NOS wet fogger, row NOS-WET-60-LITRE's kind; no "
         "Holley or NOS Hayabusa kit found",
+    ),
+    # section 69: nitrous kits named for a bike or a market (drag_specific.py)
+    "NX-WET-50-R1": (
+        "Nitrous Express 'Wet 50-Shot R1 Kit' (fitted the YZF-R1 1998-2019 "
+        "and R1M), Rs 42,000",
+        "Nitrous Express's own motorcycle pages name only the 2008-on "
+        "Hayabusa, ZX-14 and Harley Softail; its other kits are sold by "
+        "cylinder count (rows NX-20-WET and NX-40-DRY already fit the R1); "
+        "no R1 kit found by two searches",
+    ),
+    "SCHNITZ-NX-50-INDIA": (
+        "Schnitz Racing 'NX 50-Shot Indian Market Kit' (fitted the Royal "
+        "Enfield 650 twins, YZF-R3, MT-03, RD350 and RD400), Rs 38,000",
+        "Schnitz Racing's own store (store.schnitzracing.com/nitrous/"
+        "nitrous-kits) lists thirteen kits, all Nitrous Express or MPS, none "
+        "for these bikes or the Indian market",
     ),
 }
 

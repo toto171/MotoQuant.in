@@ -30,7 +30,7 @@ parts and tires catalogs. Six independent, idempotent actions:
      hard-excluded, see EXCLUDE_USD_REPRICE_IDS. Since 2026-11-10 five more
      are skipped because the rows were removed from the catalog, and since
      2026-12-15 three more, see REMOVED_FROM_CATALOG_IDS, and seven rows
-     renamed to another product, see RENAMED_IN_CATALOG_IDS: 195.)
+     renamed to another product, see RENAMED_IN_CATALOG_IDS: 194.)
 
   3. Discontinued parts — 6 Bazzaz / AEM engine-management SKUs the
      manufacturers pulled from sale (Jan 2022 / May 2023, per the scrape
@@ -170,6 +170,8 @@ RENAMED_IN_CATALOG_IDS = {
     #      040633, priced from FMF's page (section 39)
     97,  # 'Turbo By Garrett' ZX-14R kit -> RCC Turbos RCC-ZX14-S1, priced
     #      from RCC's page (mod audit section 64)
+    332,  # ZEX 'Dry System 30-Shot Sport 400-600' -> ZEX 82080 Dry Sport,
+    #       priced from frsport.com (mod audit section 70)
 }
 
 # ────────────────────────────────────────────────────────────────────

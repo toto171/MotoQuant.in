@@ -29,6 +29,13 @@ the 2023-on 117), and the DAS Stage I Hayabusa kit built on a ProCharger
 C-1, whose page prints no boost, years, part number or price.
 ``tests/test_maker_boost_kits.py`` holds the row.
 
+``REPLACED_BOOST_KITS`` rewrites a row that names a kit its maker does not
+sell as the kit the maker (or another maker) does sell for the same bike:
+the ZX-14R turbo row as RCC's Stage 1 (section 64), and three nitrous rows
+as NOS's 1- and 2-cylinder Fogger kits and ZEX's 82080 Dry Sport kit
+(section 70). An entry may narrow the fit to the engines the maker names
+(``match``) and may leave the shipped price where no USD price was read.
+
 Section 64 replaces a row that named a kit no maker sells with the kit a
 maker does sell for the same bike (the rule of ``chamber_makers.py``):
 
@@ -149,7 +156,8 @@ MAKER_BOOST_KITS: dict[str, dict] = {
     },
 }
 
-# old part number -> the kit a maker sells for the same bike (section 64)
+# old part number -> the kit a maker sells for the same bike (section 64;
+# the nitrous rows of section 70 keep their part numbers)
 REPLACED_BOOST_KITS: dict[str, dict] = {
     "GAR-ZX14R-TURBO": {
         "section": 64,
@@ -173,6 +181,94 @@ REPLACED_BOOST_KITS: dict[str, dict] = {
         "retailer_url": (
             "https://rccturbos.com/products/current-turbo-kits/kawasaki-zx14"
         ),
+        "availability": "import_only",
+    },
+    # section 70: nitrous rows named as kits their maker does not sell, for
+    # bikes the maker's real kit fits. The row keeps its part number (the
+    # maker's number goes in the specifications), its shot and its mass; a
+    # "match" entry narrows the fit to the engines the maker names.
+    "NOS-WET-20-COMMUTER": {
+        "section": 70,
+        "was": {
+            "brand": "NOS",
+            "model_name": "NOS Wet System 20-Shot Commuter Kit",
+            "reason": (
+                "NOS sells no 'commuter kit'; its motorcycle kits are 4-stroke "
+                "Fogger wet kits sold by cylinder count"
+            ),
+        },
+        "part_number": "NOS-WET-20-COMMUTER",
+        "maker_part_number": "03001NOS",
+        "brand": "NOS",
+        "model_name": "Motorcycle/ATV 4-Stroke Fogger Wet Nitrous System, 1 cylinder",
+        "fits": (
+            "NOS 03001NOS Motorcycle/ATV 4-Stroke Fogger wet kit for single-"
+            "cylinder four-strokes over 250 cc (jets 9/12/15/17 hp, max 40 hp, "
+            "2 lb bottle)"
+        ),
+        "match": {
+            "engine_configs": ["I1"],
+            "stroke_type": 4,
+            "displacement_min_cc": 250,
+        },
+        "price_usd": None,
+        "price_text": "CAD 1,276.08 (jbspowercentre.com); no USD price read",
+        "retailer": "NOS / Holley (USA)",
+        "retailer_url": "https://jbspowercentre.com/products/bhhv-03001nos",
+        "availability": "import_only",
+    },
+    "NOS-WET-40-MID": {
+        "section": 70,
+        "was": {
+            "brand": "NOS",
+            "model_name": "NOS Wet System 40-Shot Mid-Size Kit",
+            "reason": (
+                "NOS sells no 'mid-size kit'; its motorcycle kits are 4-stroke "
+                "Fogger wet kits sold by cylinder count"
+            ),
+        },
+        "part_number": "NOS-WET-40-MID",
+        "maker_part_number": "03003NOS",
+        "brand": "NOS",
+        "model_name": "Motorcycle/ATV 4-Stroke Fogger Wet Nitrous System, 2 cylinder",
+        "fits": (
+            "NOS 03003NOS Motorcycle/ATV 4-Stroke Fogger wet kit for two-"
+            "cylinder four-strokes over 500 cc (jets 18/24/30/34 hp, max 50 hp)"
+        ),
+        "match": {
+            "engine_configs": ["I2"],
+            "stroke_type": 4,
+            "displacement_min_cc": 500,
+        },
+        "price_usd": 631.65,
+        "retailer": "NOS / Holley (USA)",
+        "retailer_url": (
+            "https://www.etektuning.com/i-30698384-nos-nitrous-oxide-system-"
+            "motorcycle-atv-4-stroke-nitrous-system.html"
+        ),
+        "availability": "import_only",
+    },
+    "ZEX-DRY-30-SPORT": {
+        "section": 70,
+        "was": {
+            "brand": "ZEX",
+            "model_name": "ZEX Dry System 30-Shot Sport 400-600",
+            "reason": (
+                "ZEX sells no 400-600 cc kit; its dry sportbike kit is the "
+                "82080 for all EFI sportbikes"
+            ),
+        },
+        "part_number": "ZEX-DRY-30-SPORT",
+        "maker_part_number": "82080",
+        "brand": "ZEX",
+        "model_name": "ZEX Dry Sport EFI Sportbike Nitrous System",
+        "fits": (
+            "ZEX 82080 EFI Sportbike Dry Nitrous System for all EFI-equipped "
+            "sportbikes, adjustable from 30 to 60 hp, 2 lb bottle"
+        ),
+        "price_usd": 497.47,
+        "retailer": "ZEX / COMP Performance Group (USA)",
+        "retailer_url": "https://frsport.com/products/zex-nitrous-system-zex-dry-sport-82080",
         "availability": "import_only",
     },
 }
@@ -342,18 +438,37 @@ def replaced_from(old_pn: str) -> dict:
     }
 
 
-def replaced_values(old_pn: str, specs: dict, rules: dict) -> dict:
+def replaced_values(
+    old_pn: str, specs: dict, rules: dict, current: dict | None = None
+) -> dict:
     """The row's identity, price and fit text as the maker's kit. Its boost,
-    mass and fit rule stay as shipped (the maker prints no boost or weight)."""
+    shot, mass and fit rule stay as shipped (the makers print no weight),
+    except the engine keys an entry's ``match`` names. An entry without a
+    USD price keeps the row's shipped price (``current``)."""
     e = REPLACED_BOOST_KITS[old_pn]
+    current = current or {}
     specs = dict(specs)
-    specs["maker_part_number"] = e["part_number"]
-    specs["price_printed"] = f"USD {e['price_usd']:.2f} ({e['retailer_url']})"
+    specs["maker_part_number"] = e.get("maker_part_number", e["part_number"])
+    if e["price_usd"] is None:
+        specs["price_printed"] = f"{e['price_text']}; the shipped price stays"
+    else:
+        specs["price_printed"] = f"USD {e['price_usd']:.2f} ({e['retailer_url']})"
     specs["weight"] = "not printed; the shipped mass change stays, unsourced"
     specs["replaced_from"] = replaced_from(old_pn)
     rules = json.loads(json.dumps(rules or {}))
     rules["description"] = e["fits"]
-    inr = round(e["price_usd"] * FX_TO_INR["USD"], 2)
+    if e.get("match"):
+        rules["match"] = {**rules.get("match", {}), **e["match"]}
+    if e["price_usd"] is None:
+        inr = current.get("price_inr")
+        prices = {
+            "price_inr": inr,
+            "mrp_inr": current.get("mrp_inr", inr),
+            "price_usd": current.get("price_usd"),
+        }
+    else:
+        inr = round(e["price_usd"] * FX_TO_INR["USD"], 2)
+        prices = {"price_inr": inr, "mrp_inr": inr, "price_usd": e["price_usd"]}
     return {
         "part_number": e["part_number"],
         "brand": e["brand"],
@@ -361,9 +476,7 @@ def replaced_values(old_pn: str, specs: dict, rules: dict) -> dict:
         "fitment_rules": json.dumps(rules),
         "fitment_notes": e["fits"],
         "specifications": json.dumps(specs),
-        "price_inr": inr,
-        "mrp_inr": inr,
-        "price_usd": e["price_usd"],
+        **prices,
         "retailer": e["retailer"],
         "retailer_url": e["retailer_url"],
         "availability": e["availability"],
@@ -377,7 +490,12 @@ def replaced_seed_entry(part: dict) -> dict:
     with. ``apply_replaced_boost_kits`` then writes the rest."""
     old_pn = part["part_number"]
     e = REPLACED_BOOST_KITS[old_pn]
-    values = replaced_values(old_pn, part.get("specs") or {}, part["fitment_rules"])
+    values = replaced_values(
+        old_pn,
+        part.get("specs") or {},
+        part["fitment_rules"],
+        {"price_inr": part.get("price_inr")},
+    )
     out = dict(part)
     out.update(
         part_number=e["part_number"],
@@ -432,6 +550,7 @@ def apply_replaced_boost_kits(conn, *, min_id: int = 0, dry_run: bool = False) -
             old_pn,
             _loads(current["specifications"]),
             _loads(current["fitment_rules"]),
+            current,
         )
         if all(_same(k, current[k], values[k]) for k in _REPLACED_KEYS):
             unchanged.append(old_pn)

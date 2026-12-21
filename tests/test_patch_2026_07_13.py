@@ -305,9 +305,9 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
             # FMF's 300cc full system in section 41. All eight are in
             # REMOVED_FROM_CATALOG_IDS. Five more were renamed on 2026-12-15 to
             # the product their maker sells, FMF's Powercore row in section
-            # 39 and the ZX-14R turbo row in section 64 (RCC's kit,
-            # RENAMED_IN_CATALOG_IDS).
-            "usd_reprice": 195,
+            # 39, the ZX-14R turbo row in section 64 (RCC's kit) and ZEX's
+            # sport nitrous row in section 70 (ZEX 82080) (RENAMED_IN_CATALOG_IDS).
+            "usd_reprice": 194,
             "discontinued": 6,
             "fictional_brand_renames": 25,
             "tire_family_status": 48,
