@@ -204,10 +204,13 @@ class TestBands:
             # same day (reports/adventure_audit_2026_12.md), so it is back
             # in the large band, at the bound, as it was at 80. The V-Strom
             # 1050 split at 2023 (reports/adventure_audit_2026_12.md,
-            # section 6) adds one large-band bike.
-            "ST-SLIP-U": 279,
+            # section 6) adds one large-band bike. The Bonneville T120 took
+            # Triumph's 58.8 kW (78.9 hp, it had the 80 PS figure as hp) and
+            # crossed into the middle band (reports/rated_power_2026_12.md,
+            # section 9).
+            "ST-SLIP-U": 278,
             "ST-SLIP-U-S": 80,
-            "ST-SLIP-U-MID": 38,
+            "ST-SLIP-U-MID": 39,
         }
 
 

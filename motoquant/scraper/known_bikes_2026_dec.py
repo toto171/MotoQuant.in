@@ -67,7 +67,14 @@ SUZUKI_GSX_8T_2025 = spec_from_dict(
         "stroke_mm": 70.0,
         "compression_ratio": 12.8,
         "cylinders": 2,
-        "peak_power_hp": 81.8,  # 61 kW
+        "rated_power": {
+            "kw": 61.0,
+            "reads": [
+                "Le Repaire des Motards GSX-8T 2025: '82,9 ch (61 kW) à 8.500 tours/minute'",
+                "Motorrad & Reisen GSX-8T 2025-2026: '83 PS ( 61 kW ) bei 8.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 81.8,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 78.0,
         "peak_torque_rpm": 6800,

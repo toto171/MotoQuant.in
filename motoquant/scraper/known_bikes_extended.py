@@ -1691,7 +1691,15 @@ SUZUKI_GSX_8R_2024 = spec_from_dict(
         "stroke_mm": 70.0,
         "compression_ratio": 12.8,
         "cylinders": 2,
-        "peak_power_hp": 82.0,
+        # motorcyclespecs prints 61.9 kW (1.5 % high).
+        "rated_power": {
+            "kw": 61.0,
+            "reads": [
+                "suzukicycles.org GSX-8R 2024-2027: '82.9 hp (61.0 kW) @ 8 500 rpm' (82.9 is the PS figure)",
+                "Motorrad & Reisen GSX-8R 2024-2026: '83 PS ( 61,1 kW ) bei 8.500 U/min' (within 0.2 %)",
+            ],
+        },
+        "peak_power_hp": 81.8,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 78.0,
         "peak_torque_rpm": 6800,
@@ -2257,6 +2265,13 @@ TRIUMPH_BONNEVILLE_T100_2017 = spec_from_dict(
         "compression_ratio": 10.55,
         "cylinders": 2,
         # Triumph: 55 PS / 54 bhp (40.5 kW) @ 5,900 rpm; 40.5 kW = 54.3 hp.
+        "rated_power": {
+            "kw": 40.5,
+            "reads": [
+                "Total Motorcycle 2017 Street Bonneville T100, Triumph European table: 'Max power 55 PS / 54 bhp (40.5 kW) @ 5,900 rpm'",
+                "Motorrad & Reisen Bonneville T100 2018-2020: '55 PS ( 40,1 kW ) bei 5.900 U/min' (within 1.0 %)",
+            ],
+        },
         "peak_power_hp": 54.3,
         "peak_power_rpm": 5900,
         "peak_torque_nm": 80.0,  # 80 Nm @ 3,230 rpm (Triumph)
@@ -2303,6 +2318,13 @@ TRIUMPH_BONNEVILLE_T100_2021 = spec_from_dict(
         "compression_ratio": 10.55,
         "cylinders": 2,
         # Triumph: 65 PS / 64.1 bhp (47.8 kW) @ 7400 rpm (Euro 5).
+        "rated_power": {
+            "kw": 47.8,
+            "reads": [
+                "Triumph UK Bonneville T100 specification: 'Max Power EC 65 PS / 64.1 bhp (47.8 kW) @ 7400 rpm'",
+                "Motorrad & Reisen Bonneville T100 2021-2025: '65 PS ( 48 kW ) bei 7.400 U/min' (within 0.4 %)",
+            ],
+        },
         "peak_power_hp": 64.1,
         "peak_power_rpm": 7400,
         "peak_torque_nm": 80.0,  # 80 Nm @ 3750 rpm (Triumph)
@@ -4136,7 +4158,14 @@ APRILIA_TUONO_660_FACTORY_2022 = spec_from_dict(
         "stroke_mm": 63.93,
         "compression_ratio": 13.5,
         "cylinders": 2,
-        "peak_power_hp": 100.0,  # 100 hp @ 10500 rpm (Aprilia spec; +5 hp vs base via ECU map)
+        "rated_power": {
+            "kw": 73.55,
+            "reads": [
+                "motofichas Tuono 660 Factory 2021-2024: '100 CV (73,55 kW) a 10.500 rpm'",
+                "Motorrad & Reisen Tuono 660 Factory 2022: '100 PS ( 74 kW ) bei 10.500 U/min' (within 0.6 %)",
+            ],
+        },
+        "peak_power_hp": 98.6,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 67.0,
         "peak_torque_rpm": 8500,
@@ -4576,7 +4605,16 @@ CFMOTO_800NK_2023 = spec_from_dict(
         "stroke_mm": 65.7,
         "compression_ratio": 12.5,
         "cylinders": 2,
-        "peak_power_hp": 100.0,
+        # CFMoto Australia prints 74 kW (100.8 hp) at 9,000 rpm, the figure this row
+        # carried; the European bike (the inSella test's market) is 70 kW.
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "Le Repaire des Motards 800NK Sport/Advanced 2023: '95 cv (70 kW) à 9.000 tours/minute'",
+                "Motorrad & Reisen 800NK 2024: '95 PS ( 69,9 kW ) bei 9.500 U/min' (within 0.1 %)",
+            ],
+        },
+        "peak_power_hp": 93.9,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 81.0,
         "peak_torque_rpm": 8000,
@@ -5345,7 +5383,14 @@ KTM_890_SMT_2023 = spec_from_dict(
         "stroke_mm": 68.8,
         "compression_ratio": 13.5,
         "cylinders": 2,
-        "peak_power_hp": 105.0,  # 105 hp @ 8,000 rpm — KTM press release 2023
+        "rated_power": {
+            "kw": 77.0,
+            "reads": [
+                "KTM 2023 890 SMT press kit: '77 kW (105 hp) @ 8000 rpm'",
+                "Motorrad & Reisen 890 SMT 2023-2026: '105 PS ( 77,3 kW ) bei 8.000 U/min' (within 0.4 %)",
+            ],
+        },
+        "peak_power_hp": 103.3,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 100.0,  # 100 Nm @ 6,500 rpm — KTM press release 2023
         "peak_torque_rpm": 6500,
@@ -5530,7 +5575,14 @@ TRIUMPH_SPEED_TWIN_1200_RS_2024 = spec_from_dict(
         "stroke_mm": 80.0,
         "compression_ratio": 12.1,
         "cylinders": 2,
-        "peak_power_hp": 105.0,  # 105 hp @ 7,750 rpm — Triumph press release 2024
+        "rated_power": {
+            "kw": 77.2,
+            "reads": [
+                "Triumph Australia Speed Twin 1200 RS: 'Max Power EC 105 PS / 103.5 bhp (77.2 kW) @ 7,750 rpm'",
+                "Motorrad & Reisen Speed Twin 1200 RS 2024: '105 PS ( 77,3 kW ) bei 7.750 U/min' (within 0.1 %)",
+            ],
+        },
+        "peak_power_hp": 103.5,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 112.0,  # 112 Nm @ 4,250 rpm — Triumph press release 2024
         "peak_torque_rpm": 4250,
@@ -6324,7 +6376,14 @@ YAMAHA_TRACER_7_2020 = spec_from_dict(
         # 2026-12 power-unit pass: was 74. 74 was 54.4 kW x 1.36 (PS): the CP2 is 54.0
         # kW (1000PS prints 73.4 PS; Yamaha's 72.4 hp on the MT-07 2025 and R7 rows) =
         # 72.4 hp.
-        "peak_power_hp": 72.4,  # 54.4 kW @ 8,750 rpm — Yamaha EU spec 2023
+        "rated_power": {
+            "kw": 54.0,
+            "reads": [
+                "Yamaha 2022 Tracer 7 (MT07TR) factsheet: 'Maximum power 54,00 kW @ 8.750 rpm'",
+                "Motorrad & Reisen Tracer 7 2020-2026: '73 PS ( 54 kW ) bei 8.750 U/min'",
+            ],
+        },
+        "peak_power_hp": 72.4,
         "peak_power_rpm": 8750,
         "peak_torque_nm": 67.0,  # 67 Nm @ 6,500 rpm — Yamaha EU spec 2023
         "peak_torque_rpm": 6500,
@@ -6394,7 +6453,14 @@ BMW_F_900_XR_2020 = spec_from_dict(
         "stroke_mm": 77.0,
         "compression_ratio": 13.1,
         "cylinders": 2,
-        "peak_power_hp": 105.0,  # 77 kW @ 8,500 rpm — BMW spec sheet 2024
+        "rated_power": {
+            "kw": 77.0,
+            "reads": [
+                "BMW Ireland F 900 XR technical data: '77 kW (105 hp) at 8,500 rpm'",
+                "Motorrad & Reisen F 900 XR 2020: '105 PS ( 77 kW ) bei 8.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 103.3,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 92.0,  # 92 Nm @ 6,500 rpm — BMW spec sheet 2024
         "peak_torque_rpm": 6500,
@@ -8111,7 +8177,14 @@ BMW_R_12_NINET_2024 = spec_from_dict(
         "stroke_mm": 73.0,
         "compression_ratio": 12.0,
         "cylinders": 2,
-        "peak_power_hp": 109.0,  # 80 kW @ 7,000 rpm — BMW EU spec sheet
+        "rated_power": {
+            "kw": 80.0,
+            "reads": [
+                "BMW UK R 12 nineT technical data: '80 kW (109 hp) at 7,000 rpm'",
+                "Motorrad & Reisen R 12 nineT 2023-2026: '109 PS ( 80 kW ) bei 7.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 107.3,
         "peak_power_rpm": 7000,
         "peak_torque_nm": 115.0,  # 115 Nm @ 6,500 rpm — BMW EU spec sheet
         "peak_torque_rpm": 6500,
@@ -8722,7 +8795,16 @@ KTM_990_DUKE_2024 = spec_from_dict(
         "stroke_mm": 70.4,
         "compression_ratio": 12.6,
         "cylinders": 2,
-        "peak_power_hp": 123.0,  # 91.7 kW @ 9,500 rpm — KTM spec
+        # The 123 hp this row carried is KTM's PS figure (the 91.7 kW once quoted here
+        # was 123 hp converted back).
+        "rated_power": {
+            "kw": 90.5,
+            "reads": [
+                "KTM Australia 2024 990 Duke technical specifications: 'Power 123 PS' (= 90.5 kW)",
+                "Motorrad & Reisen 990 Duke 2024-2027: '123 PS ( 90,5 kW ) bei 9.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 121.4,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 103.0,  # 103 Nm @ 6,750 rpm — KTM spec
         "peak_torque_rpm": 6750,
@@ -9457,8 +9539,14 @@ APRILIA_SHIVER_900_2017 = spec_from_dict(
         "compression_ratio": 11.0,  # Aprilia spec; standard for the
         # 896 V-twin block
         "cylinders": 2,
-        "peak_power_hp": 95.0,  # 70.8 kW / 95 hp @ 8750 rpm
-        # Aprilia press kit 2017
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "Motorrad & Reisen Shiver 900 2017: '95 PS ( 70 kW ) bei 8.750 U/min'",
+                "moto.it Shiver 900 2017-2018: '95,2 CV - 70 kW - 8.750 rpm'",
+            ],
+        },
+        "peak_power_hp": 93.9,
         "peak_power_rpm": 8750,
         "peak_torque_nm": 90.0,  # 90 Nm @ 6500 rpm — Aprilia spec
         "peak_torque_rpm": 6500,
@@ -10002,8 +10090,14 @@ APRILIA_RS660_EXTREMA_2024 = spec_from_dict(
         "cylinders": 2,
         # 2026-12 power-unit pass: was 100. 100 was CV: 73.5 kW (Aprilia RS 660 Extrema
         # 2024 spec sheet, 100 hp (73.5 kW) at 10,500 rpm) = 98.6 hp.
-        "peak_power_hp": 98.6,  # 100 hp (73.5 kW) @ 10500 rpm
-        # Aprilia press kit EICMA 2023
+        "rated_power": {
+            "kw": 73.5,
+            "reads": [
+                "Aprilia RS 660 Extrema 2024 spec sheet: '100 hp (73.5 kW) at 10,500 rpm'",
+                "Motorrad & Reisen RS 660 Extrema 2023: '100 PS ( 74 kW )' (within 0.7 %; its 2024 block prints 73 kW)",
+            ],
+        },
+        "peak_power_hp": 98.6,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 67.0,  # 67 Nm @ 8500 rpm — Aprilia spec
         "peak_torque_rpm": 8500,

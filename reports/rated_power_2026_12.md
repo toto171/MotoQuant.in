@@ -442,3 +442,129 @@ Residual after part 3a:
 
 Of the 50 left in the class, five are the scored rows above; the other 45 are
 not scored and come next (part 3b).
+
+## 9. Class pass: sport twins 600-1300 cc, part 3b (the other 45 rows)
+
+The remaining 45 rows of the class were read the same way: makers' documents
+where they could be reached (Ducati's ducati.com and UK specification pages
+and its 2018 Scrambler 1100 owner's manual, Triumph's UK and Australian
+specification pages and its 2019 Speed Twin and Street Twin media kits, BMW's
+UK and Irish technical data, KTM's 2023 890 SMT press kit and Australian 990
+Duke page, Yamaha's 2022 Tracer 7 factsheet, Royal Enfield's EU sheet), and
+second reads from Motorrad & Reisen, Le Repaire des Motards, motofichas,
+moto.it, motorcyclespecs, Total Motorcycle and suzukicycles.org. Part 3a's
+note that these 45 were not scored was wrong: 22 of them are (the class scores
+48 bikes, 26 of them read in part 3a), and ten of those move here. 27 rows now
+carry the field. 22 ratings move:
+
+| Row | Stored hp | Maker kW x 1.341 | What was stored |
+|---|---|---|---|
+| RSV Mille 2001 | 138 | 125.2 (93.4 kW) | the 2004 RSV 1000 R's figure |
+| 800NK 2023 | 100 | 93.9 (70 kW) | the Australian bike (74 kW) |
+| Panigale V2 2020 | 155 | 152.9 (114 kW) | CV |
+| 990 Duke 2024 | 123 | 121.4 (90.5 kW) | PS |
+| Panigale V2 2025 | 120 | 118.0 (88 kW) | CV |
+| Hypermotard 950 2019 | 114 | 112.6 (84 kW) | CV |
+| Monster 937 2021 | 111 | 110.0 (82 kW) | CV |
+| Monster 821 2017 | 109 | 110.5 (82.4 kW) | below the rating |
+| R 12 nineT 2024 | 109 | 107.3 (80 kW) | PS |
+| F 900 R 2020 | 105 | 103.3 (77 kW) | PS |
+| F 900 XR 2020 | 105 | 103.3 (77 kW) | PS |
+| 790 Duke 2018 | 105 | 103.3 (77 kW) | PS |
+| 890 SMT 2023 | 105 | 103.3 (77 kW) | PS |
+| Speed Twin 1200 RS 2024 | 105 | 103.5 (77.2 kW) | PS |
+| Tuono 660 Factory 2022 | 100 | 98.6 (73.55 kW) | CV |
+| Thruxton 1200 R 2016 | 97 | 95.9 (71.5 kW) | PS |
+| Shiver 900 2017 | 95 | 93.9 (70 kW) | CV |
+| GSX-8R 2024 | 82 | 81.8 (61 kW) | rounded |
+| Bonneville T120 2016 | 80 | 78.9 (58.8 kW) | PS |
+| Z650 2017 | 68.3 | 67.3 (50.2 kW) | PS |
+| Speed Twin 900 2019 | 64.8 | 64.1 (47.8 kW) | |
+| W800 2019 | 47.6 | 46.9 (35 kW) | PS |
+
+Five already sat at the maker's kW and now carry their reads: RS 660 Extrema
+2024 (73.5 kW), Bonneville T100 2017 (40.5 kW) and 2021 (47.8 kW), GSX-8T
+2025 (61 kW) and Tracer 7 2020 (54 kW).
+
+18 stay unsourced, each with its reason in the list:
+
+* Six rows span a rating update and need a split by year: Tuono 1000 R 2006
+  (133 PS in 2006, 139 PS in 2007; the bound Sport Rider test is a 2007 bike),
+  1190 RC8 R 2009 (122.4 kW to 2010, 128.8 kW from 2011; Cycle World 2010 and
+  Sport Rider 2012 tests both bind), XSR700 2018 (54.6 kW to 54 kW at Euro 5;
+  the MotoStatz test is a 2022 bike), Scrambler Icon 800 2015 (75 PS to 73 PS
+  at Euro 4; the row carries the 2018 figures), Speed Twin 1200 2019 (Triumph's
+  2019 media kit 97 PS / 71.5 kW at 6,750 rpm, 100 PS at 7,250 from 2021;
+  inSella's 2020 and 2023 tests sit one on each side) and 650NK 2023 (44.1 kW
+  to 45 kW in 2024).
+* Sources disagree on seven: RS 660 Factory 2025 (77.2 kW in Motorrad &
+  Reisen; moto.it and motorcyclespecs print the 2021 RS 660's 73.5 kW beside
+  105), 996 Biposto 1999 (81.8 kW against Total Motorcycle's 83.5 kW, which
+  converts 112 as mechanical hp), Scrambler 1100 2018 (Ducati's manual prints
+  63 kW but footnotes it as a roller-bench figure that homologation may not
+  match; Motorrad & Reisen 61.7 kW), SV650X 2018 (Le Repaire des Motards
+  76 ch, the SV650's 56 kW; Motorrad & Reisen 75 PS, 54.7 kW), the
+  Interceptor 650 and Continental GT 650 2018 (47 PS printed as 35 kW and
+  34.3 kW; Royal Enfield's EU sheet's 34.9 kW is the 2026 update) and the
+  Commando 961 SP 2023 (Norton's 76.8 read as PS in two sources, 56.1 kW, and
+  as hp in the row's own comment).
+* The 700CL-X Sport 2022 has one read (Motorrad & Reisen 52 kW, against the
+  stored 72.6 hp).
+* Four were not read in this pass: Tesi 1D 1991, XB12R 2004, 1190RX 2014 and
+  GT650R 2010.
+
+The 800NK is the one market case: CFMoto Australia prints 74 kW (100.8 hp) at
+9,000 rpm, the figure the row carried, while the European bike, the market of
+inSella's test, is 70 kW (95 CV) in Le Repaire des Motards and Motorrad &
+Reisen. Ducati's owner's manuals footnote that their power figure was measured
+on a roller bench and that homologation figures may differ, so a gap between
+Ducati's kW and Motorrad & Reisen's can be real; it is the Scrambler 1100's
+reason. Rated rpm and torque that differ from the stored values are noted in
+the rows and left for the rated-rpm pass: the RSV Mille's torque (97 or
+103 Nm against 107), the Monster 821's (89.4 against 86 Nm), the Speed Twin
+900's (Triumph 80 Nm at 3,800 rpm, stored at 5,900, power at 7,500 against
+7,700), the W800's rated 6,000 rpm (stored 6,500) and the Z650's 8,500 rpm and
+65.7 Nm at 7,000 (stored 8,000 and 63.8 at 6,700).
+
+Effect: baselines bit-identical. The reseed changes 22 bike_models rows and
+their 22 config and curve rows. Part fits are unchanged in number (37,728 with
+mod section 58); the Bonneville T120 moves from the SuperTrapp universal
+slip-on's "bikes from 80 hp" row to its "50.4-80 hp" row, the same product in
+the next power band. Ten scored bikes move. Eight get closer: 800NK -0.151 to
+-0.074 s, Z650 -0.417 to -0.382 s, W800 -0.315 to -0.276 s, F 900 R -0.248 to
+-0.219 s, Thruxton 1200 R -0.606 to -0.585 s, Monster 937 -0.293 to -0.276 s,
+Panigale V2 -0.148 to -0.133 s, RSV Mille -0.059 to -0.046 s; two drift away
+by 0.02 s or less (790 Duke +0.175 to +0.194 s, GSX-8R +0.365 to +0.370 s).
+The class goes from 0.1759 s to 0.1713 s (bias -0.0311 to -0.0254 s); the
+headline from 0.2202 s to 0.2192 s over 290 runs, bias -0.0398 to -0.0386 s.
+The benchmark review's shares move with its fit by at most 0.08 (Africa Twin
+Adventure Sports 0.55 to 0.47, Africa Twin 0.17 to 0.13, RGV250 0.51 to 0.43,
+RS250 0.32 to 0.27, Tiger 900 GT Pro 0.51 to 0.53, CB300F 0.89 to 0.86); no
+row changes between held, weighted and full, so adventure goes from 0.2724 s
+to 0.2705 s and two-stroke from 0.2887 s to 0.2883 s. Report
+`reports/acc_final_2026_12_21_sport_twin_ratings_part3b.json`.
+
+Residual after part 3b:
+
+| Class | Rows | Sourced kW | Maker prints hp only | Unsourced |
+|---|---|---|---|---|
+| single_300_500 | 53 | 0 | 0 | 53 |
+| entry_200_300 | 42 | 0 | 0 | 42 |
+| commuter_sub150 | 41 | 2 | 0 | 39 |
+| entry_150_200 | 39 | 0 | 0 | 39 |
+| adventure | 35 | 0 | 0 | 35 |
+| litre_sport_195p | 35 | 0 | 0 | 35 |
+| mid_twin_300_500 | 24 | 0 | 0 | 24 |
+| sport_twin_600_1300 | 71 | 48 | 0 | 23 |
+| two_stroke | 21 | 0 | 0 | 21 |
+| mid_twin_500_700 | 15 | 0 | 0 | 15 |
+| cruiser_1300p | 18 | 4 | 0 | 14 |
+| big_road_1100p | 17 | 4 | 0 | 13 |
+| cruiser_700_1300 | 14 | 1 | 0 | 13 |
+| litre_sport_600_1000 | 100 | 88 | 0 | 12 |
+| touring | 9 | 4 | 0 | 5 |
+| small_i4_screamer | 4 | 0 | 0 | 4 |
+| all | 538 | 151 | 0 | 387 |
+
+Of the 23 left in the class, six need a split by year and the rest need a
+maker document or a third read. Next: mid twins 500-700 cc (15 rows).
