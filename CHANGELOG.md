@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — Termignoni's Ducati full system marks which Ducatis it is listed for (2026-12-21)
+- The Termignoni "Titanium Full System" row fits every Ducati from 800 cc
+  (29 bikes). Dealer pages name a Termignoni complete system for 19 of
+  them; the other ten (1098, 999, 996, Monster 821 and 937, Scrambler 1100,
+  DesertX, Multistrada V4 RS, Streetfighter V4 SP, 2025 Panigale V2) are
+  marked unverified. Fits, values and stock times unchanged (report
+  section 60).
 ### Changed — S&S's "Low Rider ST" slip-on row is its Slash Cut (2026-12-21)
 - The S&S "Slip-On Harley-Davidson Low Rider ST (1868cc)" row named no
   product. S&S sells two street slip-ons for the 117 cu in Softails it fits;

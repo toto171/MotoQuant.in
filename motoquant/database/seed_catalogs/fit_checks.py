@@ -46,6 +46,11 @@ the bike is listed as checked or unverified.
   lists 2018-2022 Low Riders, which in 2022 are the Low Rider S and ST, and
   ARH and Biohazard name both 117s. S&S's page stops at 2022; only dealers
   name the 2023-on Breakout 117, so it is unverified.
+* **Termignoni Ducati full system** (``TERM-TI-FS``, section 60). The row
+  fits every Ducati from 800 cc. Dealer pages for Termignoni's complete
+  systems name 19 of its 29 bikes. For the other ten only slip-ons, or
+  nothing, turned up; Termignoni's own catalogue (about 30 pages, no brand
+  filter) was not read through, so they stay, unverified.
 
 Section 42 adds the 600 cc maker-line exhaust rows (``maker_lines.py``
 builds their entries): a bike is checked where a maker or dealer page names
@@ -154,6 +159,61 @@ FIT_CHECKS: dict[str, dict] = {
             "S&S's page covers 2018-2022 Softails (the Breakout 114); the "
             "2023-on Breakout 117 is named only by dealers' lists (ARH Custom "
             "FXBR 2023-2026, Biohazard Cycles FXBR 2023)"
+        ),
+    },
+    "TERM-TI-FS": {
+        "checked": (
+            "1199 Panigale (2012-2014)",
+            "1299 Panigale (2015-2017)",
+            "848 (2008-2010)",
+            "848 EVO (2011-2013)",
+            "959 Panigale (2016-2019)",
+            "Diavel 1260 S (2019-2022)",
+            "Diavel V4 (2023-2026)",
+            "Hypermotard 950 (2019-2026)",
+            "Monster 1200 (2014-2021)",
+            "Multistrada V2 S (2022-2026)",
+            "Multistrada V4 (2021-2026)",
+            "Panigale V2 (2020-2024)",
+            "Panigale V4 (2018-2024)",
+            "Panigale V4 (2025)",
+            "Panigale V4R (2019-2025)",
+            "Scrambler Icon 800 (2015-2022)",
+            "Streetfighter V2 (2022-2025)",
+            "Streetfighter V4 (2020-2024)",
+            "Streetfighter V4S (2024-2025)",
+        ),
+        "unverified": (
+            "1098 (2007-2008)",
+            "996 Biposto (1999-2001)",
+            "999 (2003-2006)",
+            "DesertX (2022-2026)",
+            "Monster 821 (2017-2020)",
+            "Monster 937 (2021-2026)",
+            "Multistrada V4 RS (2024-2026)",
+            "Panigale V2 (2025-2026)",
+            "Scrambler 1100 (2018-2024)",
+            "Streetfighter V4 SP (2022-2024)",
+        ),
+        "basis": (
+            "dealer pages for Termignoni complete systems (and Ducati "
+            "Performance's, made by Termignoni): 848 / EVO (96031010B + "
+            "96198709B), 959 / 1199 / 1299 Panigale (D155COLLT, D17009400ITC), "
+            "Panigale V2, Streetfighter V2 and Multistrada V2 2021-2024 "
+            "(D22009400TNC), Panigale V4 / R 2018-2024 (D20009400TNT, "
+            "D18209401ITX), Panigale V4 2025 (D23109400ITC), Streetfighter V4 "
+            "2020-2024 (D20509400TNT), Monster 1200 (96481211A), Scrambler 800 "
+            "2015-2020 (96480691A), Hypermotard 950 2019-2023 (96481601A), "
+            "Multistrada V4 2020-2024 (D21109440ITC), Diavel V4 2023-on "
+            "(D22209440ITI, semi-full) and Diavel 1260 2020-2022 (96481862AA) "
+            "(mod audit section 60)"
+        ),
+        "unverified_why": (
+            "no Termignoni complete system was found for these: the Monster "
+            "937 (96481843AA) and DesertX (96482052AA) pages are slip-on "
+            "silencers, the 1098, 999, 996, Monster 821, Scrambler 1100, "
+            "Multistrada V4 RS, Streetfighter V4 SP and 2025 Panigale V2 turned "
+            "up nothing; Termignoni's own catalogue was not read through"
         ),
     },
 }
