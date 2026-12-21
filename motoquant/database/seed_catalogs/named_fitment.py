@@ -170,6 +170,17 @@ Section 59 names the product of S&S's "Low Rider ST" slip-on row:
 makes wrong, with the value the row was written with. Rows named for one
 bike whose maker list could not be read keep their rule and are listed in
 the report as leads.
+
+Section 66 narrows **Trask's "Turbo System Harley / Indian V-Twin"** (a
+maker-line row fitting every Harley-Davidson and Indian V-twin from 800 to
+1,950 cc) to the bikes Trask's turbo systems are listed for: the M8
+Softails and Road Glide, the Evo Sportsters and the V-Rods. It loses the
+Revolution Max Sportster S, Nightster and Pan America, which Trask's list
+of the engines its systems fit (Twin Cam, Milwaukee 8, 2007-2022 Evo
+Sportster) leaves out. Its Indian bikes and the Iron 883 stay, marked
+unverified (``fit_checks.py``): no Indian turbo kit was found but Trask's
+Indian collection could not be read, and the Sportster kit is "designed for
+1200cc or larger" on one Trask page and "2007+ Sportster" on another.
 """
 
 from __future__ import annotations
@@ -200,6 +211,31 @@ _NS200 = [
     "Pulsar NS200 (2012-2016)",
     "Pulsar NS 200 (2017-2024)",
     "Pulsar NS200 BS6 (2020-2026)",
+]
+
+# section 66: the bikes Trask's turbo systems are listed for (M8, Evo
+# Sportster, V-Rod), and the Indian bikes kept unverified (fit_checks.py)
+_TRASK_TURBO_BIKES = [
+    "Fat Bob 114 (2018-2026)",
+    "Street Bob 114 (2021-2026)",
+    "Low Rider S 117 (2022-2026)",
+    "Low Rider ST (2022-2026)",
+    "Breakout 117 (2023-2026)",
+    "Road Glide (2023-2026)",
+    "Forty-Eight (2016-2022)",
+    "Iron 883 (2016-2022)",
+    "VRSCA V-Rod (2002-2006)",
+    "V-Rod Muscle (2009-2017)",
+    "Scout (2015-2024)",
+    "Scout Bobber (2025-2026)",
+    "101 Scout (2025-2026)",
+    "FTR 1200 S (2019-2024)",
+    "Chief Dark Horse (2022-2026)",
+    "Chief Bobber Dark Horse (2022-2026)",
+    "Sport Chief (2023-2026)",
+    "Chieftain Dark Horse (2023-2026)",
+    "Pursuit Dark Horse (2024-2025)",
+    "Challenger (2020-2026)",
 ]
 
 # part_number -> what the family match gains ("add"), match keys it loses with
@@ -589,6 +625,29 @@ NAMED_FITMENT: dict[str, dict] = {
             "https://www.sscycle.com/products/grand-national-slip-on-muffler-for-"
             "2025-indian-scout-black/",
             "https://www.sscycle.com/shop-my-ride/2025/indian",
+        ],
+    },
+    # section 66: Trask's turbo systems are for Twin Cam, M8 and 2007-2022
+    # Evo Sportster Harley-Davidsons, and the V-Rod
+    "TRASK-VT-TURBO": {
+        "add": {
+            "manufacturers": ["Harley-Davidson", "Indian"],
+            "models": _TRASK_TURBO_BIKES,
+        },
+        "fits": (
+            "Trask turbo systems: Stage 1 for 88-114 cu in and 1200 cc motors, "
+            "Stage 2 for 117 cu in and larger, 'all Delphi EFI H-D models "
+            "including 2002-2017 Twin Cams, 2017-2026 Milwaukee 8s, 2007-2022 "
+            "Evo Sportsters' (Sportster kit 'designed for 1200cc or larger', "
+            "product page '2007+ Sportster'); a V-Rod turbo kit page. None "
+            "named for the Revolution Max Sportster S, Nightster or Pan "
+            "America; no Indian turbo kit found"
+        ),
+        "urls": [
+            "https://traskperformance.com/pages/trask-turbo-systems",
+            "https://traskperformance.com/products/trask-sportster-turbo",
+            "https://traskperformance.com/pages/sportster-turbo-kits",
+            "https://www.traskperformance.com/pages/v-rod-turbo-kits",
         ],
     },
 }

@@ -3557,6 +3557,116 @@
      }
     ],
     "section_59": "The row was S&S's 'Slip-On Harley-Davidson Low Rider ST (1868cc)', product unnamed; its rule (Harley-Davidson V-twin cruisers 1900-1940 cc) fits the Low Rider ST, Low Rider S 117 and Breakout 117. S&S sells two street-legal slip-ons for those M8 Softails: the Grand National 550-0754B, which row SS-GN-RE already gives them, and the Slash Cut 50-state 550-0752B / 550-0753B. Under one row per product per bike the row is the Slash Cut (exhaust_identity.py). Its rule already reached only those three bikes and now names them; the Breakout 117 is marked unverified (fit_checks.py). The Slash Cut Race 550-0735 / 550-0736 is a race-only version not listed for the Low Rider ST. Values stay: the x1.007 large slip-on class gain, -2.0 kg unsourced."
+   },
+   {
+    "part_number": "TRASK-VT-TURBO",
+    "fits": "Trask turbo systems: Stage 1 for 88-114 cu in and 1200 cc motors, Stage 2 for 117 cu in and larger, 'all Delphi EFI H-D models including 2002-2017 Twin Cams, 2017-2026 Milwaukee 8s, 2007-2022 Evo Sportsters' (Sportster kit 'designed for 1200cc or larger', product page '2007+ Sportster'); a V-Rod turbo kit page. None named for the Revolution Max Sportster S, Nightster or Pan America; no Indian turbo kit found",
+    "rule_adds": {
+     "manufacturers": [
+      "Harley-Davidson",
+      "Indian"
+     ],
+     "models": [
+      "Fat Bob 114 (2018-2026)",
+      "Street Bob 114 (2021-2026)",
+      "Low Rider S 117 (2022-2026)",
+      "Low Rider ST (2022-2026)",
+      "Breakout 117 (2023-2026)",
+      "Road Glide (2023-2026)",
+      "Forty-Eight (2016-2022)",
+      "Iron 883 (2016-2022)",
+      "VRSCA V-Rod (2002-2006)",
+      "V-Rod Muscle (2009-2017)",
+      "Scout (2015-2024)",
+      "Scout Bobber (2025-2026)",
+      "101 Scout (2025-2026)",
+      "FTR 1200 S (2019-2024)",
+      "Chief Dark Horse (2022-2026)",
+      "Chief Bobber Dark Horse (2022-2026)",
+      "Sport Chief (2023-2026)",
+      "Chieftain Dark Horse (2023-2026)",
+      "Pursuit Dark Horse (2024-2025)",
+      "Challenger (2020-2026)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Sportster S (2021-2024)",
+     "V-Rod Muscle (2009-2017)",
+     "Scout (2015-2024)",
+     "FTR 1200 S (2019-2024)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "VRSCA V-Rod (2002-2006)",
+     "Pan America 1250 (2021-2026)",
+     "Chief Dark Horse (2022-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Nightster (2022-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Scout Bobber (2025-2026)",
+     "Sport Chief (2023-2026)",
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)",
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)",
+     "Challenger (2020-2026)",
+     "101 Scout (2025-2026)",
+     "Chief Bobber Dark Horse (2022-2026)"
+    ],
+    "catalog_bikes_after": [
+     "V-Rod Muscle (2009-2017)",
+     "Scout (2015-2024)",
+     "FTR 1200 S (2019-2024)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "VRSCA V-Rod (2002-2006)",
+     "Chief Dark Horse (2022-2026)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Chieftain Dark Horse (2023-2026)",
+     "Scout Bobber (2025-2026)",
+     "Sport Chief (2023-2026)",
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Street Bob 114 (2021-2026)",
+     "Low Rider S 117 (2022-2026)",
+     "Iron 883 (2016-2022)",
+     "Forty-Eight (2016-2022)",
+     "Challenger (2020-2026)",
+     "101 Scout (2025-2026)",
+     "Chief Bobber Dark Horse (2022-2026)"
+    ],
+    "dropped": [
+     "Nightster (2022-2026)",
+     "Pan America 1250 (2021-2026)",
+     "Sportster S (2021-2024)"
+    ],
+    "sources": [
+     {
+      "url": "https://traskperformance.com/pages/trask-turbo-systems",
+      "read_1": "section 66 (21 Dec 2026), the audit: Stage 1 'from $6,500', '88\"- 114\" AND 1200CC MOTORS', 8 psi on 91 octane; Stage 2 'from $7,800', '117\" OR LARGER MOTORS', 8 lbs on pump gas; named systems Assassin, Dyna, Sportster ('1200cc or larger models'), Typhoon, Assault, OG Softail, Fury, OG Touring; 'all Delphi EFI H-D models including: 2002-2017 Twin Cams, 2017-2026 Milwaukee 8s, 2007-2022 Evo Sportsters'; no V-Rod, Indian or Victory named.",
+      "read_2": "Stage 1 from $6,500 (88-114 and 1200 cc), Stage 2 from $7,800 (117 and larger), Assault / OG / Fury / Assassin / Dyna / Typhoon / Sportster ('designed for 1200cc or larger models'); fitment 'all Delphi EFI H-D models including: 2002-2017 Twin Cams, 2017-2026 Milwaukee 8s, 2007-2022 Evo Sportsters'.",
+      "read_2_by": "a fresh reader given only the question and the urls"
+     },
+     {
+      "url": "https://traskperformance.com/products/trask-sportster-turbo",
+      "read_1": "the audit: 'Trask Sportster Turbo', SKU TM-SP2207-A-IN-BB, USD 6,500 (sold out), 'Fits 2007+ Harley-Davidson Sportster models', 'Confirm your Sportster is a 2007 or newer EFI model', Garrett GT22 with internal wastegate, 'stock 70hp Sporty to around 120hp at the rear wheel', Thundermax ECU not included.",
+      "read_2": "'Fits 2007+ Harley-Davidson Sportster models', 'Confirm your Sportster is a 2007 or newer EFI model', USD 6,500 sold out; names no 883 or 1200.",
+      "read_2_by": "a fresh reader given only the question and the urls"
+     },
+     {
+      "url": "https://traskperformance.com/pages/sportster-turbo-kits",
+      "read_1": "the audit: 'Sportster Turbo System' for 'Harley Sportsters', 8 lbs of boost on 91 octane, 'from a modest 65 hp to a staggering 120 hp'; no years, 883 or 1200 named.",
+      "read_2": "never mentions the 883, 1200 or Iron 883; 'from a modest 65 hp to a staggering 120 hp', '8lbs of boost on 91 octane'.",
+      "read_2_by": "a fresh reader given only the question and the urls"
+     },
+     {
+      "url": "https://www.traskperformance.com/pages/v-rod-turbo-kits",
+      "read_1": "the audit: Trask's FAQ has a 'V-ROD TURBO FAQs' section (2007 and earlier 5-spring clutch, 2008 on 4-spring slipper clutch) and links Trask's V-Rod turbo kit page.",
+      "read_2": "found: '8lbs of boost on 91 octane pump fuel', '100% bolt-on', 'no modifications to your stock engine'; no model years or price.",
+      "read_2_by": "a fresh reader given only the question and the urls"
+     }
+    ]
    }
   ],
   "leads": {
@@ -10785,6 +10895,48 @@
    "ProCharger's 2017-2023 M8 Touring kit 1BL500 / 1BL512 (10 psi, from USD 6,095 / 6,695; procharger.com/harley-davidson-milwaukee-eight-intercooled-supercharger-systems-now-shipping/) fits no catalog bike (the catalog's only M8 Touring row is the 2023-on 117)",
    "ProCharger lists no M8 Softail (2018+) kit (procharger.com/motorcycle-superchargers/superchargers-harley-davidson/); its Softail kits stop at 2007-2017",
    "Hayabusa: procharger.com/?p=7398 is a DAS Stage I kit built on a ProCharger C-1 (240-275 rwhp claimed), with no boost, years, part number or price printed: not added"
+  ]
+ },
+ "trask_turbo": {
+  "_about": "Mod audit section 66: Trask's generic V-twin turbo row (TRASK-VT-TURBO, 23 Harley-Davidson and Indian bikes) against Trask's own turbo pages. Narrowed by named_fitment.py; kept bikes marked by fit_checks.py.",
+  "fit_checks": {
+   "TRASK-VT-TURBO": {
+    "checked": [
+     "Breakout 117 (2023-2026)",
+     "Fat Bob 114 (2018-2026)",
+     "Forty-Eight (2016-2022)",
+     "Low Rider S 117 (2022-2026)",
+     "Low Rider ST (2022-2026)",
+     "Road Glide (2023-2026)",
+     "Street Bob 114 (2021-2026)",
+     "V-Rod Muscle (2009-2017)",
+     "VRSCA V-Rod (2002-2006)"
+    ],
+    "unverified": [
+     "101 Scout (2025-2026)",
+     "Challenger (2020-2026)",
+     "Chief Bobber Dark Horse (2022-2026)",
+     "Chief Dark Horse (2022-2026)",
+     "Chieftain Dark Horse (2023-2026)",
+     "FTR 1200 S (2019-2024)",
+     "Iron 883 (2016-2022)",
+     "Pursuit Dark Horse (2024-2025)",
+     "Scout (2015-2024)",
+     "Scout Bobber (2025-2026)",
+     "Sport Chief (2023-2026)"
+    ]
+   }
+  },
+  "not_found": {
+   "indian": "searches for a Trask turbo kit for the Indian Scout, Chief, Challenger and FTR (audit and fresh reader) found Trask's Scout air filter and 2-into-1 exhaust only; traskperformance.com/collections/indian-victory returned a client error to both; the July 2026 scrape noted an 'Indian and Victory' collection and no Indian turbo system",
+   "revolution_max": "no Trask turbo for the Sportster S, Nightster or Pan America in Trask's systems page, Sportster pages or a search; the systems page's engine list is Twin Cam, Milwaukee 8 and 2007-2022 Evo Sportster",
+   "iron_883": "Trask's systems page says the Sportster kit is 'designed for 1200cc or larger models'; the product page says '2007+ Sportster' and names no displacement"
+  },
+  "values": "the row's boost (7.5 psi, liquid intercooler) and +10 kg stay as shipped, marked unsourced; Trask prints 8 psi for its Stage 1 / 2 and Sportster kits but the row is no one product",
+  "leads": [
+   "Trask's Stage 1 / Stage 2 (USD 6,500 / 7,800, 8 psi) as their own rows for the M8 bikes, beside the Assault and Tornado rows",
+   "Trask's V-Rod kit price and years",
+   "read Trask's Indian / Victory collection when reachable"
   ]
  }
 }

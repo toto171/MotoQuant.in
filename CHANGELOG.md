@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — Trask's V-twin turbo row fits the bikes Trask lists (2026-12-21)
+- The generic Trask turbo row fitted every Harley-Davidson and Indian
+  V-twin. Trask's own pages list Twin Cam, Milwaukee 8, 2007-2022 Evo
+  Sportster and V-Rod systems, so it loses the Revolution Max Sportster S,
+  Nightster and Pan America. Its ten Indian bikes and the Iron 883 stay,
+  marked unverified. Fits 37,569 -> 37,566; stock times unchanged (report
+  section 66).
 ### Fixed — Monster 1200 split at Ducati's 2017 update (2026-12-21)
 - The row was named for the 2014 base bike but carried the 2017 bike's 150 hp,
   and its MotoStatz test is of a 2017-on 1200 S. It is now 2014-2016 (99 kW at

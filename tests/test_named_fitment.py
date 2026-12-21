@@ -49,6 +49,13 @@ _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
 # Bikes each row lost. A named bike may only go where the maker sells it a
 # different part (DNA: the 2015-18 S 1000 RR and the 2025 M 1000 RR).
 DROPPED = {
+    # section 66: Trask's systems fit Twin Cam, M8, Evo Sportster and V-Rod
+    # Harley-Davidsons; the Revolution Max bikes are not among them
+    "TRASK-VT-TURBO": {
+        "Sportster S (2021-2024)",
+        "Nightster (2022-2026)",
+        "Pan America 1250 (2021-2026)",
+    },
     # section 56: S&S's Grand National 2-2 is an M8 Softail system; the
     # Scout's 2-1 is its own row, SS-SCOUT-GN
     "SS-GN-CRUISE": {

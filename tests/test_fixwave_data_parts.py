@@ -205,7 +205,8 @@ class TestForcedInductionPartsAreLive:
                 )
             trask = json.loads(seeded[patch.TRASK_KEY]["fitment_rules"])
             assert trask["match"]["displacement_max_cc"] == patch.TRASK_MAX_CC
-            assert trask["description"] == patch.TRASK_DESCRIPTION
+            # mod audit section 66 narrowed it to the bikes Trask lists
+            assert trask["match"]["models"], "named fitment"
             fresh.close()
         finally:
             logging.disable(logging.NOTSET)
