@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — RCC's turbo kit for the 2022-on Hayabusa (2026-12-21)
+- RCC Turbos' Stage 1 kit GEN3-BUSA-TURBO (USD 5,879, standalone ECU
+  required) with the 4 psi its page recommends for the bolt-on kit, as a
+  turbo with no intercooler, marked sourced, and no mass change (no
+  weight unit printed). Fits the Hayabusa 2021-2024 and 25th Anniversary;
+  0.47 / 0.61 s gain. Fits 37,506 -> 37,508, parts 517 -> 518; stock
+  times unchanged (report section 65).
 ### Fixed — the ZX-14R turbo row is RCC's real kit (2026-12-21)
 - "Turbo By Garrett" sells no ZX-14R kit (Garrett sells turbochargers to
   kit makers). The row is now RCC Turbos' Kawasaki ZX14 Stage 1 Turbo

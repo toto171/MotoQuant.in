@@ -4735,3 +4735,42 @@ rewritten, part 96 marked. Fits stay at 37,506 (after the Speed Twin,
 Versys 650 and V-Strom 650 splits) and parts at 517. No stock time
 moves: the baselines are bit-identical and accuracy matches its
 baseline.
+
+## 65. RCC's turbo kit for the third-generation Hayabusa
+
+Section 64 found RCC Turbos' Stage 1 kits for each Hayabusa generation.
+Only the 2022-on kit's page prints a boost, so it is the one added.
+
+RCC's "2022+ Hayabusa Stage 1 RCC Turbo Kit" (SKU GEN3-BUSA-TURBO, USD
+5,879 on turbokits.com) is a custom Garrett 50 trim turbo with a 38 mm
+Tial external wastegate. It needs a standalone ECU, sold separately
+(USD 3,295). The page says "we recommend only running 4 psi of boost as a
+bolt on kit" and claims "230 Hp on pump fuel without any engine work".
+Its contents list no intercooler. The page was read by the audit and
+again by a reader given only the url.
+
+The new row `RCC-GEN3-BUSA-S1` (`maker_boost_kits.py`) fits the
+catalog's "Hayabusa (2021-2024)" and "Hayabusa 25th Anniversary (2024)"
+by year overlap. It writes the printed boost, 4 psi (0.276 bar), as a
+turbo with no intercooler, marked sourced (`boost_source`). The spool
+time is the model's default. It writes no mass change, because the
+page's "Weight 95" has no unit. The kit's price is for the kit alone.
+
+| Bike | Gain (s) | Schnitzer row (12 psi, unverified) |
+|---|---|---|
+| Hayabusa (2021-2024) | 0.47 | 0.82 |
+| Hayabusa 25th Anniversary (2024) | 0.61 | 1.02 |
+
+The module's rows can now be turbos and can lack an intercooler.
+Before, each row was a centrifugal supercharger with an air-to-air
+intercooler.
+
+Not added: RCC's 1999-2007 Stage 1 (SKU 2410, USD 4,889), whose page
+prints no boost, and the 2008-2020 kit, whose page details could not be
+read. The Velocity Stage 1 row stays as it is. Its only sources are a
+forum thread behind a human check and an old news item. Velocity Racing
+has no reachable shop.
+
+Re-pins: 485 rows with a writing, 518 parts. DB: part 614 added. Fits
+37,506 -> 37,508, parts 517 -> 518. No stock time moves: the baselines
+are bit-identical and accuracy matches its baseline.

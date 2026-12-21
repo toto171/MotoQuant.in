@@ -41,6 +41,19 @@ maker does sell for the same bike (the rule of ``chamber_makers.py``):
   (``value_sources.py``). Its catalog id and fit stay; its part number, maker,
   name, price and retailer change, and what it was written as is kept in
   ``specifications["replaced_from"]``.
+
+Section 65 adds RCC's kit for the third-generation Hayabusa, the one
+Hayabusa kit read whose page prints its boost:
+
+* Suzuki Hayabusa (2022-on; the catalog's 2021-2024 and 25th Anniversary
+  rows by year overlap): RCC Turbos' Stage 1 turbo kit GEN3-BUSA-TURBO,
+  USD 5,879 on turbokits.com. Custom Garrett 50 trim turbo, 38 mm Tial
+  external wastegate, no intercooler in the kit contents, "we recommend
+  only running 4 psi of boost as a bolt on kit", "230 Hp on pump fuel
+  without any engine work"; a standalone ECU is required and sold
+  separately. The row writes the 4 psi (0.276 bar) as a turbo with no
+  intercooler, marked sourced; the spool time is the model's default, and
+  no mass change is written (the page's "Weight 95" has no unit).
 """
 
 from __future__ import annotations
@@ -88,6 +101,51 @@ MAKER_BOOST_KITS: dict[str, dict] = {
             "https://www.procharger.com/?p=34995",
         ),
         "availability": "import_only",
+    },
+    "RCC-GEN3-BUSA-S1": {
+        "section": 65,
+        "brand": "RCC Turbos",
+        "model_name": "Stage 1 Turbo Kit Hayabusa (2022-on)",
+        "code": "GEN3-BUSA-TURBO",
+        "manufacturer": "Suzuki",
+        "models": (
+            "Hayabusa (2021-2024)",
+            "Hayabusa 25th Anniversary (2024)",
+        ),
+        "fits": (
+            "RCC Turbos Stage 1 turbo kit GEN3-BUSA-TURBO for the 2022-on "
+            "(third-generation) Suzuki Hayabusa"
+        ),
+        "boost_psi": 4.0,
+        "boost_type": "turbo",
+        "intercooler": None,
+        "specs": {
+            "type": "turbocharger",
+            "compressor": (
+                "custom Garrett 50 trim turbo with TD Racing compressor cover"
+            ),
+            "intercooler": "none in the kit contents",
+            "claimed_gain": (
+                "230 hp on pump fuel without engine work; 240 hp maximum on a "
+                "stock motor"
+            ),
+            "kit_contents": (
+                "38 mm Tial external wastegate, stainless header, in-line fuel "
+                "pump, 1:1 fuel pressure regulator; blow-off valve and exhaust "
+                "pipes are options; a standalone ECU is required and sold "
+                "separately (Maxx ECU, USD 3,295)"
+            ),
+        },
+        "price_usd": 5879.0,
+        "price_where": "kit only, turbokits.com; USD 5,950 struck through",
+        "retailer": "RCC Turbos / TurboKits.com (USA)",
+        "retailer_url": "https://turbokits.com/2022-rcc-hayabusa-stage-1-turbo-kit.html",
+        "urls": ("https://turbokits.com/2022-rcc-hayabusa-stage-1-turbo-kit.html",),
+        "availability": "import_only",
+        "reason": (
+            "the maker's own kit for the third-generation Hayabusa, the boost "
+            "it prints for the bolt-on kit"
+        ),
     },
 }
 
@@ -146,12 +204,17 @@ def fitment_rules(pn: str) -> dict:
 
 
 def params(pn: str) -> dict[str, dict | None]:
+    e = MAKER_BOOST_KITS[pn]
+    overrides = {
+        "forced_induction.boost_type": e.get("boost_type", "sc_centrifugal"),
+        "forced_induction.target_boost_bar": boost_bar(pn),
+    }
+    # an intercooler the kit has; none written (the model's "none") otherwise
+    intercooler = e.get("intercooler", "a2a")
+    if intercooler:
+        overrides["forced_induction.intercooler_type"] = intercooler
     return {
-        "param_overrides": {
-            "forced_induction.boost_type": "sc_centrifugal",
-            "forced_induction.target_boost_bar": boost_bar(pn),
-            "forced_induction.intercooler_type": "a2a",
-        },
+        "param_overrides": overrides,
         "param_deltas": None,
         "param_multipliers": None,
     }
@@ -169,9 +232,10 @@ def specifications(pn: str) -> dict:
         "fitment_pages": list(e["urls"]),
         "added": {
             "audit": f"mod audit section {e['section']}",
-            "reason": (
+            "reason": e.get(
+                "reason",
                 "the maker's own kit for the bike, in place of the generic "
-                "boost rows removed in section 61"
+                "boost rows removed in section 61",
             ),
         },
     }
