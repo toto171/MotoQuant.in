@@ -4731,6 +4731,7 @@ and 25th Anniversary rows. Velocity's Stage 1 row (sold for 1999-2014)
 also fits the third-generation bikes and the B-King.
 
 Evidence key "boost_kits" ("unsettled", "replaced"). DB: part 97
-rewritten, part 96 marked. Fits stay at 37,380 (after the Speed Twin
-split) and parts at 517. No stock time moves: the baselines are
+rewritten, part 96 marked. Fits stay at 37,506 (after the Speed Twin,
+Versys 650 and V-Strom 650 splits) and parts at 517. No stock time
+moves: the baselines are
 bit-identical and accuracy matches its baseline.

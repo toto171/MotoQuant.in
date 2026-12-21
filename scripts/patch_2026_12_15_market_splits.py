@@ -20,6 +20,12 @@ test scored on them:
   Euro 5 bike 100 PS at 7,250 and the 2025 bike 105 PS at 7,750; the row
   carried 100 PS at 6,750. inSella tested a 2020 and a 2023 bike. Now
   2019-2020, 2021-2024 and 2025-2026.
+* "Versys 650" 2015-2024 and "V-Strom 650 (DL650)" 2012-2023 (added
+  2026-12-21, reports/rated_power_2026_12.md section 12): Kawasaki rated the
+  Versys 51 kW to 2020 and 49 kW from the 2021 Euro 5 bike; Suzuki rated the
+  V-Strom 49 kW to 2016 and 52 kW (Europe) from 2017. Every test scored on
+  either is of the earlier bike. Now 2015-2020 and 2021-2024, 2012-2016 and
+  2017-2023.
 
 This patch:
 
@@ -62,6 +68,8 @@ from patch_2026_12_01_new_models import fill_fitments  # noqa: E402
 from motoquant.database import MotoQuantDB  # noqa: E402
 from motoquant.scraper.importer import import_batch  # noqa: E402
 from motoquant.scraper.known_bikes import (  # noqa: E402
+    KAWASAKI_VERSYS_650_2021,
+    SUZUKI_VSTROM_650_2017,
     SUZUKI_VSTROM_1050_2023,
     TRIUMPH_SPEED_TWIN_1200_2021,
     TRIUMPH_SPEED_TWIN_1200_2025,
@@ -77,6 +85,13 @@ RENAMES = (
     ("Honda", "CB650F (2014-2018)", "CB650F (2014-2016)", 2016),
     ("Suzuki", "V-Strom 1050 (2020-2026)", "V-Strom 1050 (2020-2022)", 2022),
     ("Triumph", "Speed Twin 1200 (2019-2026)", "Speed Twin 1200 (2019-2020)", 2020),
+    ("Kawasaki", "Versys 650 (2015-2024)", "Versys 650 (2015-2020)", 2020),
+    (
+        "Suzuki",
+        "V-Strom 650 (DL650) (2012-2023)",
+        "V-Strom 650 (DL650) (2012-2016)",
+        2016,
+    ),
 )
 
 NEW_SPECS = (
@@ -85,6 +100,8 @@ NEW_SPECS = (
     SUZUKI_VSTROM_1050_2023,
     TRIUMPH_SPEED_TWIN_1200_2021,
     TRIUMPH_SPEED_TWIN_1200_2025,
+    KAWASAKI_VERSYS_650_2021,
+    SUZUKI_VSTROM_650_2017,
 )
 
 #: The importer writes "Scraped at <spec.scraped_at>" into each provenance

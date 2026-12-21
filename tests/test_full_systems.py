@@ -231,12 +231,16 @@ class TestClasses:
     def test_bounds_are_the_catalog_power_of_the_smallest_bike_tested(self, bikes):
         hp = {b["model_name"]: b["peak_power_hp"] for b in bikes}
         assert hp["CB650R (2021-2025)"] == FULL_I4_MIN_HP
-        assert hp["Ninja 650 (2020-2024)"] == TWIN_TRIPLE_FULL_MIN_HP
-        assert hp["Versys 650 (2015-2024)"] >= TWIN_TRIPLE_FULL_MIN_HP
+        # Akrapovic's "Versys 650 (2020 on)" table takes in both Versys rows
+        # since the split by year (reports/rated_power_2026_12.md, section 12)
+        assert hp["Versys 650 (2021-2024)"] == TWIN_TRIPLE_FULL_MIN_HP
+        assert hp["Versys 650 (2015-2020)"] >= TWIN_TRIPLE_FULL_MIN_HP
+        assert hp["Ninja 650 (2020-2024)"] >= TWIN_TRIPLE_FULL_MIN_HP
         # the smallest of the twins / triples whose tables are used
         tested = (
             "Ninja 650 (2020-2024)",
-            "Versys 650 (2015-2024)",
+            "Versys 650 (2015-2020)",
+            "Versys 650 (2021-2024)",
             "YZF-R7 (2022-2026)",
         )
         assert min(hp[m] for m in tested) == TWIN_TRIPLE_FULL_MIN_HP
