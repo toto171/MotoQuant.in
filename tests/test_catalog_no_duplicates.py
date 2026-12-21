@@ -75,7 +75,8 @@ DEDUPED_2026_08_08 = [
     ("Royal Enfield", "Hunter 350", 2022, 2026),
     ("Yezdi", "Roadster", 2022, 2026),
     ("Yezdi", "Adventure", 2022, 2026),
-    ("Kawasaki", "Versys 650", 2015, 2024),
+    # 2015-2024 until the split by year (reports/rated_power_2026_12.md, section 12)
+    ("Kawasaki", "Versys 650", 2015, 2020),
 ]
 
 

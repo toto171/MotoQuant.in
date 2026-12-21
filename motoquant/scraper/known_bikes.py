@@ -9448,7 +9448,7 @@ KAWASAKI_Z800_2013 = spec_from_dict(
     source_name="spec_sheet",
 )
 
-# ── Kawasaki Versys 650 KLE650F (2015-2024) ─────────────────────────────
+# ── Kawasaki Versys 650 KLE650F (2015-2020; 2021-2024 below) ─────────────────────────────
 # CANONICAL ENTRY (2026-08-08 de-duplication). An exact-key duplicate lived
 # in known_bikes_extended.py and was removed; every field the two disagreed
 # on resolves in this entry's favour against Kawasaki's own published
@@ -9467,6 +9467,54 @@ KAWASAKI_VERSYS_650_2015 = spec_from_dict(
         "model_name": "Versys 650",
         "model_code": "KLE650F",
         "year_from": 2015,
+        "year_to": 2020,
+        "category": "adventure",
+        "displacement_cc": 649.0,
+        "bore_mm": 83.0,
+        "stroke_mm": 60.0,
+        "compression_ratio": 10.8,
+        "cylinders": 2,
+        # Kawasaki's 2015-2020 rating (reports/rated_power_2026_12.md section 12):
+        # 69 PS (51 kW) at 8,500 rpm and 64 Nm at 7,000; the 2021 Euro 5 bike
+        # is its own row.
+        "rated_power": {
+            "kw": 51.0,
+            "reads": [
+                "Motorrad & Reisen datenbank Versys 650 2015-2020: '69 PS (51 kW) bei 8.500 U/min', '64 Nm bei 7.000 U/min'",
+                "Le Repaire des Motards Versys 650 modele 2015: '69 cv a 8.500 tr/min' (50.7 kW, 0.6 % from 51), '64 Nm a 7.000 tr/min'",
+            ],
+        },
+        "peak_power_hp": 68.4,
+        "peak_power_rpm": 8500,
+        "peak_torque_nm": 64.0,
+        "peak_torque_rpm": 7000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.438, 1.714, 1.333, 1.111, 0.965, 0.851],
+        "front_sprocket": 15,
+        "rear_sprocket": 46,
+        "chain_pitch": "520",
+        # 2026-12 data audit: the 216.0 kg previously stored as dry mass is the
+        # published kerb (wet, full tank) figure. Source:
+        # Kawasaki 216 kg wet (motorcycle.com 2015 Versys 650 ABS specs: "Wet Weight 476.3 lb / 216 kg").
+        "wet_mass_kg": 216.0,
+        "wheelbase_mm": 1415.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "160/60ZR17",
+        "cd": 0.85,
+        "frontal_area_m2": 0.57,
+    },
+    source_name="spec_sheet",
+)
+
+KAWASAKI_VERSYS_650_2021 = spec_from_dict(
+    {
+        "manufacturer": "Kawasaki",
+        "model_name": "Versys 650",
+        "model_code": "KLE650F-2021",
+        "year_from": 2021,
         "year_to": 2024,
         "category": "adventure",
         "displacement_cc": 649.0,
@@ -9474,9 +9522,19 @@ KAWASAKI_VERSYS_650_2015 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 10.8,
         "cylinders": 2,
-        "peak_power_hp": 68.0,
+        # The Euro 5 update (reports/rated_power_2026_12.md section 12): 67 PS
+        # (49 kW) at 8,500 rpm and 61 Nm at 7,000. Gearing, mass and chassis
+        # figures are the 2015 bike's.
+        "rated_power": {
+            "kw": 49.0,
+            "reads": [
+                "Motorrad & Reisen datenbank Versys 650 2021-2024: '67 PS (49 kW) bei 8.500 U/min', '61 Nm bei 7.000 U/min'",
+                "moto.it listino Kawasaki Versys 650 (2021 - 24): '67 CV - 49 kW - 8.500 rpm', '61 Nm - 7.000 rpm'",
+            ],
+        },
+        "peak_power_hp": 65.7,
         "peak_power_rpm": 8500,
-        "peak_torque_nm": 64.0,
+        "peak_torque_nm": 61.0,
         "peak_torque_rpm": 7000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -9728,6 +9786,56 @@ SUZUKI_VSTROM_650_2012 = spec_from_dict(
         "model_name": "V-Strom 650 (DL650)",
         "model_code": "C733",
         "year_from": 2012,
+        "year_to": 2016,
+        "category": "adventure",
+        "displacement_cc": 645.0,
+        "bore_mm": 81.0,
+        "stroke_mm": 62.6,
+        "compression_ratio": 11.2,
+        "cylinders": 2,
+        # Suzuki's 2012-2016 rating (reports/rated_power_2026_12.md section 12):
+        # 49 kW at 8,800 rpm and 60 Nm at 6,400. Suzuki's 2012 European launch
+        # material printed 69 PS (50.7 kW); the later years' tables, which
+        # cover inSella's and MCN's 2015 test bikes, print 67 PS.
+        "rated_power": {
+            "kw": 49.0,
+            "reads": [
+                "Suzuki digital archive V-Strom 650 (dual_109.php), 2013 generation: '49kW (66PS) @ 8,800rpm', '59N-m @ 6,500rpm'",
+                "Motorrad & Reisen datenbank V-Strom 650 2013-2016: '67 PS (49 kW) bei 8.800 U/min', '60 Nm bei 6.400 U/min'",
+                "1000PS V-Strom 650 2015: '67 HP' (PS) at 8800 rpm (49.3 kW, 0.6 % from 49), '60 Nm' at 6400 rpm",
+            ],
+        },
+        "peak_power_hp": 65.7,
+        "peak_power_rpm": 8800,
+        "peak_torque_nm": 60.0,
+        "peak_torque_rpm": 6400,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.461, 1.777, 1.380, 1.125, 0.961, 0.851],
+        "front_sprocket": 15,
+        "rear_sprocket": 47,
+        "chain_pitch": "525",
+        # 2026-12 data audit: the 214.0 kg previously stored as dry mass is a
+        # kerb (wet, full tank) weight, not a dry one. Published kerb weight:
+        # Suzuki 220 kg kerb with ABS (1000ps.com V-Strom 650 2012: "Kerb Weight (with ABS) 220 kg").
+        "wet_mass_kg": 220.0,
+        "wheelbase_mm": 1555.0,
+        "front_tire_size": "110/80R19",
+        "rear_tire_size": "150/70R17",
+        "cd": 0.82,
+        "frontal_area_m2": 0.56,
+    },
+    source_name="spec_sheet",
+)
+
+SUZUKI_VSTROM_650_2017 = spec_from_dict(
+    {
+        "manufacturer": "Suzuki",
+        "model_name": "V-Strom 650 (DL650)",
+        "model_code": "C733-2017",
+        "year_from": 2017,
         "year_to": 2023,
         "category": "adventure",
         "displacement_cc": 645.0,
@@ -9735,7 +9843,19 @@ SUZUKI_VSTROM_650_2012 = spec_from_dict(
         "stroke_mm": 62.6,
         "compression_ratio": 11.2,
         "cylinders": 2,
-        "peak_power_hp": 70.0,
+        # The 2017 update (reports/rated_power_2026_12.md section 12): the
+        # European rating is 71 PS (52 kW) at 8,800 rpm and 62 Nm at 6,500
+        # (Suzuki's archive prints the 51 kW general-market figure; the
+        # European one is used, as for the GSX-S1000). Gearing, mass and
+        # chassis figures are the 2012 bike's.
+        "rated_power": {
+            "kw": 52.0,
+            "reads": [
+                "Motorrad & Reisen datenbank V-Strom 650 2017-2020: '71 PS (52 kW)', '62 Nm bei 6.500 U/min'",
+                "Le Repaire des Motards V-Strom 650 2017-2020 (Euro 4): '71 cv a 8.800 tours/minute' (52.2 kW, 0.4 % from 52), '62 Nm a 6.400 tr/min'",
+            ],
+        },
+        "peak_power_hp": 69.7,
         "peak_power_rpm": 8800,
         "peak_torque_nm": 62.0,
         "peak_torque_rpm": 6500,
@@ -14871,6 +14991,7 @@ ALL_KNOWN_BIKES = [
     KAWASAKI_Z750_2007,
     KAWASAKI_Z800_2013,
     KAWASAKI_VERSYS_650_2015,
+    KAWASAKI_VERSYS_650_2021,
     KAWASAKI_VERSYS_1000_2019,
     KAWASAKI_NINJA_1000_2011,
     KAWASAKI_W800_2019,
@@ -14878,6 +14999,7 @@ ALL_KNOWN_BIKES = [
     # Suzuki (worldwide)
     SUZUKI_BANDIT_1250_2007,
     SUZUKI_VSTROM_650_2012,
+    SUZUKI_VSTROM_650_2017,
     SUZUKI_VSTROM_1050_2020,
     SUZUKI_VSTROM_1050_2023,
     SUZUKI_BKING_2008,

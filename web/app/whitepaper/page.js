@@ -109,7 +109,7 @@ const SECTIONS = [
         ['Litre Sport ≥195 hp',          '24',  '−0.106 s', '0.228 s'],
         ['Litre Sport 600–1000 (I4/I3)', '81',  '−0.001 s', '0.173 s'],
         ['Sport Twin 600–1300',          '49',  '−0.024 s', '0.167 s'],
-        ['Mid-Twin 500–700',             '10',  '−0.065 s', '0.391 s'],
+        ['Mid-Twin 500–700',             '10',  '−0.048 s', '0.409 s'],
         ['Mid-Twin 300–500',             '12',  '−0.135 s', '0.285 s'],
         ['Single 300–500',               '21',  '−0.054 s', '0.348 s'],
         ['Entry 200–300',                '17',  '−0.031 s', '0.173 s'],
@@ -153,13 +153,13 @@ const SECTIONS = [
     n: '7',
     title: 'Reproducibility',
     body: [
-      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 543-bike catalog, the 517-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
+      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 545-bike catalog, the 517-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
     ],
     list: {
       title: '',
       items: [
         'reports/ directory with full validation sweeps (JSON + Markdown summaries), one report per release',
-        'tests/: about 6,200 tests covering catalog integrity, physics, API, and silent-failure detection across all 543 bikes',
+        'tests/: about 6,200 tests covering catalog integrity, physics, API, and silent-failure detection across all 545 bikes',
         '/docs/validation: the complete benchmark table with per-bike sources',
         '/validation: the interactive real-vs-simulated accuracy explorer',
         'CLAUDE.md: the project diary, with every design decision and trade-off recorded chronologically',
@@ -322,7 +322,7 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                21 December 2026 sweep (reports/acc_final_2026_12_21_speed_twin_split.json): 317 benchmarks,
+                21 December 2026 sweep (reports/acc_final_2026_12_21_versys_vstrom_split.json): 317 benchmarks,
                 291 matches, weighted bias −0.038 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">

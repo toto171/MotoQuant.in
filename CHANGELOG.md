@@ -11,6 +11,19 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — Versys 650 and V-Strom 650 split by their makers' ratings (2026-12-21)
+- The Versys 650 row ran 2015-2024 at 68.0 hp; it is now 2015-2020 (51 kW at
+  8,500 rpm) and 2021-2024 (49 kW, 61 Nm). The V-Strom 650 row ran 2012-2023
+  at 70.0 hp, about the 2017 European rating; it is now 2012-2016 (Suzuki's
+  49 kW, 60 Nm at 6,400) and 2017-2023 (52 kW). Each with two reads or more;
+  every scored test is of the earlier bike.
+- Baselines bit-identical. The V-Strom 650 2012-2016 row runs 0.40 s slow
+  (0.21 s before); class 0.3906 to 0.4087 s, headline 0.2182 to 0.2188 s over
+  291, bias −0.0383 to −0.0378 (ALLOW_REGRESSION: maker figure). Bike models
+  543 to 545. The mod catalog's twin / triple full-system line follows the
+  2021-2024 Versys to 65.7 hp; class lists unchanged.
+  `reports/rated_power_2026_12.md` section 12, report
+  `reports/acc_final_2026_12_21_versys_vstrom_split.json`.
 ### Fixed — Speed Twin 1200 split by Triumph's three ratings (2026-12-21)
 - The catalog's Speed Twin 1200 ran 2019-2026 at 100 hp and 6,750 rpm, a mix
   of the 2019 and 2021 ratings. It is now 2019-2020 (97 PS, 71.5 kW at

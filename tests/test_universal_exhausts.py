@@ -212,9 +212,12 @@ class TestBands:
             # middle band (reports/rated_power_2026_12.md, section 10). The
             # Speed Twin 1200 split adds two large-band rows, the 2021-2024
             # bike at 98.7 hp and the 2025-2026 bike at 103.5 hp (section 11).
+            # The Versys 650 and V-Strom 650 splits add two middle-band rows,
+            # the 2021-2024 Versys at 65.7 hp and the 2017-2023 V-Strom at
+            # 69.7 hp (section 12).
             "ST-SLIP-U": 279,
             "ST-SLIP-U-S": 80,
-            "ST-SLIP-U-MID": 40,
+            "ST-SLIP-U-MID": 42,
         }
 
 
