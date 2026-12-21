@@ -27,6 +27,8 @@ dealers unverified.
 Section 61 removes four turbo and supercharger kits whose makers sell no
 motorcycle kit and marks Kraftwerks' row unverified; section 62 adds
 ProCharger's M8 Touring kit for the Road Glide (maker_boost_kits.py).
+Section 64 rewrites the "Turbo By Garrett" ZX-14R row as RCC's ZX14 Stage 1
+kit and marks Schnitzer's Hayabusa row unverified.
 
 Idempotent: a second run changes nothing. Chain position: last.
 
@@ -53,6 +55,7 @@ from motoquant.database.seed_catalogs.fit_checks import (  # noqa: E402
 )
 from motoquant.database.seed_catalogs.maker_boost_kits import (  # noqa: E402
     apply_maker_boost_kits,
+    apply_replaced_boost_kits,
 )
 from motoquant.database.seed_catalogs.named_fitment import (  # noqa: E402
     apply_named_fitment,
@@ -85,6 +88,7 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         restored = apply_unverified_parts(conn, dry_run=dry_run)
         singles = apply_small_single_exhausts(conn, dry_run=dry_run)
         boost_kits = apply_maker_boost_kits(conn, dry_run=dry_run)
+        replaced = apply_replaced_boost_kits(conn, dry_run=dry_run)
         stroke = apply_four_stroke_fitment(conn, dry_run=dry_run)
         classes = apply_exhaust_class_gain(conn, dry_run=dry_run)
         named = apply_named_fitment(conn, dry_run=dry_run)
@@ -101,6 +105,7 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         "singles_rewritten": singles["changed"],
         "boost_kits_added": boost_kits["added"],
         "boost_kits_rewritten": boost_kits["changed"],
+        "boost_kits_replaced": replaced["changed"],
         "stroke_rows_changed": stroke["changed"],
         "class_rows_changed": classes["small"]["changed"]
         + classes["large_slip_on"]["changed"],

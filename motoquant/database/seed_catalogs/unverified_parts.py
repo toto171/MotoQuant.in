@@ -49,6 +49,12 @@ kit found is its Rotrex-based "HDBlower" for Harley-Davidson Big Twins (a
 no catalog bike. Kraftwerks' own site refused automated reads, so the row
 stays, with its fit and values, marked unverified.
 
+Section 64 marks **Schnitzer's "Turbo Kit Hayabusa"** the same way. No
+Schnitzer Hayabusa turbo kit was found: AC Schnitzer's motorcycle range
+found is BMW accessories, and Schnitz Racing's products found are nitrous,
+fuel and drag parts. Schnitz Racing's own site returned only its title, so
+the row stays, with its fit and values.
+
 A restored row keeps its fit, class gain and unsourced mass change, as it had
 before it was removed (bar the section 52 renames), and carries
 ``specifications["product_check"]``: status "unverified" (or "listed"), the
@@ -231,6 +237,21 @@ UNSETTLED_PARTS: dict[str, dict[str, str]] = {
             "kraftwerksusa.com refused automated reads (robots.txt); the "
             "dealer's Twin Cam kit page returned an error; the row names no "
             "product code or web address"
+        ),
+    },
+    "SCH-TURBO-HAYA": {
+        "audit": "mod audit section 64",
+        "searched": (
+            "no 'Schnitzer' Hayabusa turbo kit found by two searches: AC "
+            "Schnitzer's motorcycle range found is BMW accessories; Schnitz "
+            "Racing's products found are nitrous, fuel and drag parts (a "
+            "Hayabusa nitrous manifold, Lectron throttle bodies, a tail bolt "
+            "kit); the Hayabusa turbo kits found are RCC's, HTP's and DME's"
+        ),
+        "not_read": (
+            "schnitzracing.com returned only its title (Schnitz Motorsports); "
+            "AC Schnitzer's own shop was not opened; the row names no product "
+            "code or web address"
         ),
     },
 }

@@ -28,6 +28,19 @@ Not added: ProCharger's earlier M8 Touring kit (1BL500 / 1BL512, 2017-2023,
 the 2023-on 117), and the DAS Stage I Hayabusa kit built on a ProCharger
 C-1, whose page prints no boost, years, part number or price.
 ``tests/test_maker_boost_kits.py`` holds the row.
+
+Section 64 replaces a row that named a kit no maker sells with the kit a
+maker does sell for the same bike (the rule of ``chamber_makers.py``):
+
+* Kawasaki ZX-14R: the "Turbo By Garrett" "Garrett ZX-14R Turbo System".
+  Garrett sells turbochargers to kit makers and no motorcycle kit (its own
+  performance catalogue, section 63). RCC Turbos sells the Kawasaki ZX14
+  Stage 1 Turbo System RCC-ZX14-S1, USD 6,100, for the 2006-2026 ZX14, on a
+  Garrett-based turbo. RCC's page prints no boost and no weight, so the row
+  keeps the boost and mass change it was written with, marked unsourced
+  (``value_sources.py``). Its catalog id and fit stay; its part number, maker,
+  name, price and retailer change, and what it was written as is kept in
+  ``specifications["replaced_from"]``.
 """
 
 from __future__ import annotations
@@ -73,6 +86,34 @@ MAKER_BOOST_KITS: dict[str, dict] = {
         "urls": (
             "https://www.procharger.com/?p=34853",
             "https://www.procharger.com/?p=34995",
+        ),
+        "availability": "import_only",
+    },
+}
+
+# old part number -> the kit a maker sells for the same bike (section 64)
+REPLACED_BOOST_KITS: dict[str, dict] = {
+    "GAR-ZX14R-TURBO": {
+        "section": 64,
+        "was": {
+            "brand": "Turbo By Garrett",
+            "model_name": "Garrett ZX-14R Turbo System",
+            "reason": (
+                "Garrett sells turbochargers to kit makers and no motorcycle "
+                "turbo kit; no 'Turbo By Garrett' ZX-14R kit found"
+            ),
+        },
+        "part_number": "RCC-ZX14-S1",
+        "brand": "RCC Turbos",
+        "model_name": "Kawasaki ZX14 Stage 1 Turbo System",
+        "fits": (
+            "RCC Turbos Kawasaki ZX14 Stage 1 Turbo System RCC-ZX14-S1, for the "
+            "2006-2026 Kawasaki ZX14 / ZX-14R"
+        ),
+        "price_usd": 6100.0,
+        "retailer": "RCC Turbos (USA)",
+        "retailer_url": (
+            "https://rccturbos.com/products/current-turbo-kits/kawasaki-zx14"
         ),
         "availability": "import_only",
     },
@@ -224,3 +265,122 @@ def apply_maker_boost_kits(conn, *, min_id: int = 0, dry_run: bool = False) -> d
     if not dry_run:
         conn.commit()
     return {"added": added, "changed": changed, "unchanged": unchanged}
+
+
+def replaced_from(old_pn: str) -> dict:
+    e = REPLACED_BOOST_KITS[old_pn]
+    return {
+        "part_number": old_pn,
+        "brand": e["was"]["brand"],
+        "model_name": e["was"]["model_name"],
+        "reason": e["was"]["reason"],
+        "audit": f"mod audit section {e['section']}",
+    }
+
+
+def replaced_values(old_pn: str, specs: dict, rules: dict) -> dict:
+    """The row's identity, price and fit text as the maker's kit. Its boost,
+    mass and fit rule stay as shipped (the maker prints no boost or weight)."""
+    e = REPLACED_BOOST_KITS[old_pn]
+    specs = dict(specs)
+    specs["maker_part_number"] = e["part_number"]
+    specs["price_printed"] = f"USD {e['price_usd']:.2f} ({e['retailer_url']})"
+    specs["weight"] = "not printed; the shipped mass change stays, unsourced"
+    specs["replaced_from"] = replaced_from(old_pn)
+    rules = json.loads(json.dumps(rules or {}))
+    rules["description"] = e["fits"]
+    inr = round(e["price_usd"] * FX_TO_INR["USD"], 2)
+    return {
+        "part_number": e["part_number"],
+        "brand": e["brand"],
+        "model_name": e["model_name"],
+        "fitment_rules": json.dumps(rules),
+        "fitment_notes": e["fits"],
+        "specifications": json.dumps(specs),
+        "price_inr": inr,
+        "mrp_inr": inr,
+        "price_usd": e["price_usd"],
+        "retailer": e["retailer"],
+        "retailer_url": e["retailer_url"],
+        "availability": e["availability"],
+        "last_price_check": PRICE_CHECKED,
+    }
+
+
+def replaced_seed_entry(part: dict) -> dict:
+    """The seed's dict for a row written as ``part``: the kit its maker sells
+    (part number, maker, name, price), with the figures ``part`` was written
+    with. ``apply_replaced_boost_kits`` then writes the rest."""
+    old_pn = part["part_number"]
+    e = REPLACED_BOOST_KITS[old_pn]
+    values = replaced_values(old_pn, part.get("specs") or {}, part["fitment_rules"])
+    out = dict(part)
+    out.update(
+        part_number=e["part_number"],
+        brand=e["brand"],
+        model_name=e["model_name"],
+        specs=json.loads(values["specifications"]),
+        fitment_rules=json.loads(values["fitment_rules"]),
+        price_inr=values["price_inr"],
+        availability=e["availability"],
+        retailer=e["retailer"],
+    )
+    return out
+
+
+_REPLACED_KEYS: tuple[str, ...] = (
+    "part_number",
+    "brand",
+    "model_name",
+    "fitment_rules",
+    "fitment_notes",
+    "specifications",
+    "price_inr",
+    "mrp_inr",
+    "price_usd",
+    "retailer",
+    "retailer_url",
+    "availability",
+    "last_price_check",
+)
+
+
+def apply_replaced_boost_kits(conn, *, min_id: int = 0, dry_run: bool = False) -> dict:
+    """Rewrite each row of ``REPLACED_BOOST_KITS`` (found by its old or new
+    part number) as the maker's kit. Rows with ``id <= min_id`` are left
+    alone. Idempotent. Returns ``{"changed", "unchanged", "missing"}`` (old
+    part numbers).
+    """
+    changed, unchanged, missing = [], [], []
+    for old_pn, e in REPLACED_BOOST_KITS.items():
+        row = conn.execute(
+            f"SELECT id, {', '.join(_REPLACED_KEYS)} FROM parts "
+            "WHERE part_number IN (?, ?)",
+            (old_pn, e["part_number"]),
+        ).fetchone()
+        if row is None:
+            missing.append(old_pn)
+            continue
+        if row[0] <= min_id:
+            continue
+        current = dict(zip(_REPLACED_KEYS, row[1:]))
+        values = replaced_values(
+            old_pn,
+            _loads(current["specifications"]),
+            _loads(current["fitment_rules"]),
+        )
+        if all(_same(k, current[k], values[k]) for k in _REPLACED_KEYS):
+            unchanged.append(old_pn)
+            continue
+        changed.append(old_pn)
+        if dry_run:
+            continue
+        conn.execute(
+            "UPDATE parts SET "
+            + ", ".join(f"{k}=?" for k in _REPLACED_KEYS)
+            + ", updated_at=CURRENT_TIMESTAMP WHERE id=?",
+            (*(values[k] for k in _REPLACED_KEYS), row[0]),
+        )
+    if not dry_run:
+        conn.commit()
+    return {"changed": changed, "unchanged": unchanged, "missing": missing}

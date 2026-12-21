@@ -4004,8 +4004,8 @@ SP 2, the RX100, RX135 and RXZ135 3 each for Barikit and RD Stuff, the
 NSR250R SP 1 for Zeeltronic, the RS 125 1 for HPI). Parts go from 515 to 521.
 `scripts/audit_headline_stats.py --fix` sets 521 on the site and in the docs.
 Re-pinned in `tests/test_value_sources.py`: 488 rows write values, 288 are
-marked, 45 marked for power. No stock time moves: the baselines are
-bit-identical and accuracy matches its baseline.
+marked, 45 marked for power. No stock time moves: the baselines are bit-identical and accuracy matches its
+baseline.
 
 Leads:
 - Cobra Sport (UK, a different company from Cobra USA) sells a full system
@@ -4080,8 +4080,8 @@ DB: part 245 (HP Corse) removed; parts 611 and 612 (Zard) added; part 244
 sets 522 on the site and in the docs. Re-pinned: 31 small class rows and 42
 rows with a mass change (`tests/test_exhaust_class.py`), 489 rows write
 values and 287 are marked (`tests/test_value_sources.py`), 522 parts
-(`tests/test_seed_integrity.py`). No stock time moves: the baselines are
-bit-identical and accuracy matches its baseline.
+(`tests/test_seed_integrity.py`). No stock time moves: the baselines are bit-identical and accuracy matches its
+baseline.
 
 Leads:
 - Zard's Bullet 500 Trials slip-on (ZRE540S10SSR, EUR 787, -3.6 kg,
@@ -4366,8 +4366,8 @@ for the 2017-2023 Road Glide, which this section did not read. Section 58
 restores the fit.
 
 DB: parts 69 and 184 change. Fits go from 37,763 to 37,727: 36 lost, none
-gained. Parts stay at 522. No stock time moves: the baselines are
-bit-identical and accuracy matches its baseline.
+gained. Parts stay at 522. No stock time moves: the baselines are bit-identical and accuracy matches its
+baseline.
 
 Leads:
 - `VAH-SCOUT-HIO` ("Hi-Output 2-into-1 Indian Scout Bobber (1133cc)"):
@@ -4643,8 +4643,8 @@ Code:
 - re-pins: 486 rows with a writing, 519 parts.
 
 Evidence key "maker_boost_kits". DB: part 613 added. Fits 37,263 ->
-37,264, parts 518 -> 519. No stock time moves: the baselines are
-bit-identical and accuracy matches its baseline.
+37,264, parts 518 -> 519. No stock time moves: the baselines are bit-identical and accuracy matches its
+baseline.
 
 ## 63. Two turbo kits named for one bike that no maker sells
 
@@ -4685,3 +4685,53 @@ Code and re-pins: 484 rows with a writing, 280 marked, 517 parts.
 Evidence: "phantom_parts" rows. DB: parts 337 and 339 removed. Fits
 37,264 -> 37,258, parts 519 -> 517. No stock time moves: the baselines
 are bit-identical and accuracy matches its baseline.
+
+## 64. The ZX-14R turbo row is RCC's kit; Schnitzer's Hayabusa row is unverified
+
+Section 63 removed two named turbo kits that no maker sells. This section
+reads the next two. Each was searched by the audit and again by a fresh
+reader.
+
+**"Turbo By Garrett" "Garrett ZX-14R Turbo System"** (fits the Ninja
+ZX-14R (2012-2023)). Garrett sells turbochargers to kit makers and no
+motorcycle kit: its own performance catalogue was read in section 63, and
+two searches found no Garrett ZX-14R kit. RCC Turbos' own ZX14 page
+(rccturbos.com/products/current-turbo-kits/kawasaki-zx14) lists the
+Kawasaki ZX14 Stage 1 Turbo System RCC-ZX14-S1 at USD 6,100 for the
+2006-2026 ZX14. The July 2026 parts scrape had already named it as the
+real product, built on a Garrett turbo. As with the chamber rows of
+section 34, the row becomes that kit. It keeps its catalog id and fit.
+Its part number (now `RCC-ZX14-S1`), maker, name, price and retailer
+change, and `specifications["replaced_from"]` keeps what it was written
+as. RCC prints no boost and no weight, so the row keeps the 14 psi
+(0.965 bar) and +15 kg it was written with, marked unsourced. The
+ZX-14R's quarter-mile time with the kit does not move. Mechanism:
+`maker_boost_kits.REPLACED_BOOST_KITS` and `apply_replaced_boost_kits`
+(seed hook and `patch_2026_12_16_unverified_parts.py` pass). The July
+2026 scrape patch no longer reprices the row from its USD 5,800 guess
+(`RENAMED_IN_CATALOG_IDS`).
+
+**Schnitzer "Turbo Kit Hayabusa"** (fits 4 Hayabusas). No Schnitzer
+Hayabusa turbo kit was found. AC Schnitzer's motorcycle range found is
+BMW accessories. Schnitz Racing's products found are nitrous, fuel and
+drag parts. The July 2026 scrape guessed Schnitz, but the "Stage 1 / 2 /
+Ultra" names it gave are RCC's. Schnitz Racing's own site returned only
+its title and AC Schnitzer's shop was not opened, so the row stays with
+its fit and values, marked unverified (`unverified_parts.UNSETTLED_PARTS`).
+
+Leads for the Hayabusa: RCC sells a Stage 1 kit for each generation.
+- 1999-2007: SKU 2410, USD 4,889, a Garrett 50-trim turbo, "250 Hp on
+  pump fuel", no boost printed.
+- 2008-2020: the page heading was readable, but its details were not.
+- 2022-on: GEN3-BUSA-TURBO, USD 5,879, "4 psi of boost as a bolt on
+  kit", standalone ECU required.
+
+The 2022-on kit prints its boost and could be added for the 2021-2024
+and 25th Anniversary rows. Velocity's Stage 1 row (sold for 1999-2014)
+also fits the third-generation bikes and the B-King.
+
+Evidence key "boost_kits" ("unsettled", "replaced"). DB: part 97
+rewritten, part 96 marked. Fits stay at 37,506 (after the Speed Twin,
+Versys 650 and V-Strom 650 splits) and parts at 517. No stock time
+moves: the baselines are bit-identical and accuracy matches its
+baseline.

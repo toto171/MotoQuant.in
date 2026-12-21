@@ -304,9 +304,10 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
             # phantom part removed on 2026-12-15, one more in section 36 and
             # FMF's 300cc full system in section 41. All eight are in
             # REMOVED_FROM_CATALOG_IDS. Five more were renamed on 2026-12-15 to
-            # the product their maker sells, and FMF's Powercore row in
-            # section 39 (RENAMED_IN_CATALOG_IDS).
-            "usd_reprice": 196,
+            # the product their maker sells, FMF's Powercore row in section
+            # 39 and the ZX-14R turbo row in section 64 (RCC's kit,
+            # RENAMED_IN_CATALOG_IDS).
+            "usd_reprice": 195,
             "discontinued": 6,
             "fictional_brand_renames": 25,
             "tire_family_status": 48,

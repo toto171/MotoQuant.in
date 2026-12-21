@@ -10712,13 +10712,36 @@
     "search_2": "the fresh reader: no 'C-1' product found; the same 2014 HDBlower report (Rotrex C15, Big Twins, 'sport bike' kits mentioned but not named); kraftwerksusa.com refused the read (robots.txt).",
     "not_read": "kraftwerksusa.com (robots.txt refused automated reads); the dealer's Twin Cam kit page (error)",
     "verdict": "unverified: the product named is not found and Kraftwerks' known motorcycle kit fits no catalog bike, but Kraftwerks' own catalogue could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "SCH-TURBO-HAYA": {
+    "claimed": "Schnitzer 'Turbo Kit Hayabusa' (seed.py; boost_kit, turbo 0.827 bar (12 psi), +13 kg unsourced; Rs 3,50,000 'TurboKit India'; fit: Suzuki I4 1299-1341 cc sport = Hayabusa Gen1, 2008-2012, 2021-2024, 25th Anniversary)",
+    "search_1": "section 64 (21 Dec 2026), the audit: searches for Schnitz Racing and Hayabusa found Schnitz's nitrous intake manifold (bbracingllc.com), Lectron throttle bodies and a tail-section bolt kit (cycledrag.com), no turbo kit; the Hayabusa turbo kits found are RCC's Stage 1 and 2 (turbokits.com), HTP's HyperBusa and DME Racing's side-mount kit. The July 2026 parts scrape noted no brand named 'Schnitzer' sells Hayabusa turbos and guessed Schnitz Racing (its 'Stage 1/2/Ultra' are RCC's kit names).",
+    "search_2": "the fresh reader (section 63 reader, given maker and product): not found for either maker; AC Schnitzer results show BMW accessories only (K1200R, R nineT), nothing for Suzuki; Schnitz Racing results show a Hayabusa tail bolt kit and a Pro Street drag bike, no turbo kit.",
+    "not_read": "schnitzracing.com (returned only the title 'Schnitz Motorsports, Inc.'); AC Schnitzer's own shop (not opened)",
+    "verdict": "unverified: no Schnitzer or Schnitz Hayabusa turbo kit found, but neither maker's own catalogue was read through, so the row stays with its fit and values (coordinator's reachability rule)"
    }
   },
   "leads": [
    "ProCharger sells supercharger kits for the Hayabusa and the Harley-Davidson M8 Touring / Softail (procharger.com/motorcycle-superchargers/hayabusa/, procharger.com/?p=34853): real rows that could replace the generic ones",
    "settle Kraftwerks if kraftwerksusa.com becomes readable; if its only kit is the Twin Cam HDBlower, the row fits no catalog bike and goes",
    "other named kits not checked in section 61: Schnitzer Hayabusa, Garrett ZX-14R / Panigale V4, Velocity Turbo, ORP, TTS S 1000 RR, Trask M8 (Assault, Tornado) and V-twin"
-  ]
+  ],
+  "replaced": {
+   "GAR-ZX14R-TURBO": {
+    "claimed": "Turbo By Garrett 'Garrett ZX-14R Turbo System' (seed.py; boost_kit, turbo 0.965 bar (14 psi), +15 kg unsourced; Rs 5,75,146 after the price refresh, USD 5,800; fit: Kawasaki I4 1340-1441 cc sport = Ninja ZX-14R (2012-2023))",
+    "search_1": "sections 63-64 (21 Dec 2026), the audit: Garrett's newsroom article on HTP's turbo Hayabusa names HTP as the kit maker and Garrett as the turbo's; the July 2026 parts scrape found no Garrett-branded kit and named RCC's ZX14 Stage 1 as the real product on a Garrett core. RCC's own ZX14 page (rccturbos.com/products/current-turbo-kits/kawasaki-zx14) lists Kawasaki ZX14 Stage 1 Turbo System RCC-ZX14-S1 USD 6,100, Stage 2 RCC-ZX14-S2 USD 8,250 and Stage 2 ULTRA RCC-ZX14-S2-U USD 10,850, '2006-2026 Models'; no boost, horsepower or weight printed.",
+    "search_2": "the fresh readers: Garrett's own performance catalogue lists turbochargers, intercoolers, wastegates, accessories and car kits, no motorcycle kit (section 63 reader); two searches for a Garrett ZX-14R kit found none (section 64 reader). The section 64 reader did not reach the ZX14 kits from rccturbos.com's home page or accessories page (only a ZX14 clutch cover); the ZX14 kit page was read again by the audit by its url and listed the three kits as above.",
+    "renamed_to": {
+     "part_number": "RCC-ZX14-S1",
+     "brand": "RCC Turbos",
+     "model_name": "Kawasaki ZX14 Stage 1 Turbo System",
+     "price_usd": 6100.0,
+     "url": "https://rccturbos.com/products/current-turbo-kits/kawasaki-zx14"
+    },
+    "values": "boost 0.965 bar and +15 kg kept as shipped, marked unsourced (RCC prints neither); fit unchanged (Ninja ZX-14R (2012-2023)); quarter-mile time on the ZX-14R unchanged",
+    "verdict": "replaced: Garrett sells no motorcycle kit (its own catalogue read); RCC's real kit for the same bike takes the row (chamber_makers precedent)"
+   }
+  }
  },
  "maker_boost_kits": {
   "_about": "Mod audit section 62 (21 Dec 2026): superchargers their maker lists for a catalog bike, added where section 61 removed generic boost rows. Read 1: ProCharger's M8 Touring product page; read 2: ProCharger's launch post for the same kit (a separate page). Leads lists what was looked at and not added.",

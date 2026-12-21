@@ -359,12 +359,16 @@ def test_fresh_seed_carries_the_rows_and_the_mark():
             assert _val(row, col) == stored[col], (pn, col)
 
 
-# sections 54 and 61: rows never removed, marked unverified; part -> catalog
-# bikes fitted, and the evidence section that holds its reads
+# sections 54, 61 and 64: rows never removed, marked unverified; part ->
+# catalog bikes fitted, and the evidence section that holds its reads
 # KW-C1-KIT 317 -> 319: the Speed Twin 1200 split (2026-12-21) adds two rows it fits;
 # 319 -> 321: the Versys 650 and V-Strom 650 splits (2026-12-21) add two more.
-UNSETTLED_FITTED = {"AR-RE650-FS": 6, "KW-C1-KIT": 321}
-UNSETTLED_EVIDENCE = {"AR-RE650-FS": "re650_exhausts", "KW-C1-KIT": "boost_kits"}
+UNSETTLED_FITTED = {"AR-RE650-FS": 6, "KW-C1-KIT": 321, "SCH-TURBO-HAYA": 4}
+UNSETTLED_EVIDENCE = {
+    "AR-RE650-FS": "re650_exhausts",
+    "KW-C1-KIT": "boost_kits",
+    "SCH-TURBO-HAYA": "boost_kits",
+}
 
 
 class TestUnsettled:

@@ -1,4 +1,6 @@
-"""Superchargers their maker lists for a catalog bike (mod audit section 62).
+"""Superchargers their maker lists for a catalog bike (mod audit section 62),
+and a turbo row naming a kit no maker sells, now the kit a maker does sell
+for the same bike (section 64).
 
 ProCharger's M8 Touring kit 1BL600-XX fits the 117 cu in Road Glide, writes
 the 10 psi ProCharger prints (marked sourced), and no mass change (ProCharger
@@ -20,7 +22,9 @@ import pytest
 from motoquant.database.parts_repo import enrich_bike_row_for_fitment
 from motoquant.database.seed_catalogs.maker_boost_kits import (
     MAKER_BOOST_KITS,
+    REPLACED_BOOST_KITS,
     apply_maker_boost_kits,
+    apply_replaced_boost_kits,
     boost_bar,
     row_values,
 )
@@ -127,6 +131,91 @@ class TestApply:
             want = row_values("PCH-1BL600-M8T")
             assert json.loads(row[0]) == json.loads(want["specifications"])
             assert json.loads(row[1]) == json.loads(want["param_overrides"])
+        finally:
+            logging.disable(logging.NOTSET)
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+# section 64: the row as shipped before it was replaced (its boost and mass
+# change stay; RCC prints neither)
+ZX14_KEPT = {
+    "param_overrides": {
+        "forced_induction.boost_type": "turbo",
+        "forced_induction.target_boost_bar": 0.965,
+        "forced_induction.turbo_spool_time_s": 0.5,
+        "forced_induction.intercooler_type": "a2a",
+        "forced_induction.intercooler_effectiveness": 0.78,
+    },
+    "param_deltas": {"chassis.dry_mass_kg": 15.0},
+}
+
+
+class TestReplaced:
+    def test_zx14_row_is_rccs_kit_with_its_shipped_values(self, db_path, bikes):
+        assert _row(db_path, "GAR-ZX14R-TURBO") is None
+        row = _row(db_path, "RCC-ZX14-S1")
+        assert row is not None
+        assert row["id"] == 97
+        assert row["brand"] == "RCC Turbos"
+        assert row["price_usd"] == 6100.0
+        for key, want in ZX14_KEPT.items():
+            assert json.loads(row[key]) == want, key
+        specs = json.loads(row["specifications"])
+        assert specs["replaced_from"]["part_number"] == "GAR-ZX14R-TURBO"
+        assert specs["replaced_from"]["audit"] == "mod audit section 64"
+        assert "boost_source" not in specs
+        unsourced = set(specs["unsourced"])
+        assert "forced_induction.target_boost_bar" in unsourced
+        assert "chassis.dry_mass_kg" in unsourced
+        fits = {b["model_name"] for b in bikes if is_compatible(row, b)[0]}
+        assert fits == {"Ninja ZX-14R (2012-2023)"}
+
+    def test_evidence_records_the_replacement(self):
+        ev = json.loads(_EVIDENCE.read_text())["boost_kits"]["replaced"]
+        assert set(ev) == set(REPLACED_BOOST_KITS)
+        for pn, e in ev.items():
+            assert e["search_1"] and e["search_2"], pn
+            assert e["verdict"].startswith("replaced"), pn
+            to = REPLACED_BOOST_KITS[pn]
+            assert e["renamed_to"]["part_number"] == to["part_number"], pn
+            assert e["renamed_to"]["url"] == to["retailer_url"], pn
+
+    def test_apply_rewrites_the_old_row_once(self, db_path):
+        tmp = tempfile.mkdtemp(prefix="mq_boost_replaced_")
+        try:
+            path = os.path.join(tmp, "motoquant.db")
+            shutil.copyfile(db_path, path)
+            c = sqlite3.connect(path)
+            assert apply_replaced_boost_kits(c)["unchanged"] == ["GAR-ZX14R-TURBO"]
+            c.execute(
+                "UPDATE parts SET part_number = 'GAR-ZX14R-TURBO', "
+                "brand = 'Turbo By Garrett', model_name = 'Garrett ZX-14R Turbo "
+                "System' WHERE part_number = 'RCC-ZX14-S1'"
+            )
+            c.commit()
+            assert apply_replaced_boost_kits(c)["changed"] == ["GAR-ZX14R-TURBO"]
+            assert apply_replaced_boost_kits(c)["unchanged"] == ["GAR-ZX14R-TURBO"]
+            c.close()
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_fresh_seed_carries_rccs_kit(self):
+        from motoquant.database.connection import MotoQuantDB
+        from motoquant.database.seed import seed_all
+
+        tmp = tempfile.mkdtemp(prefix="mq_boost_seed64_")
+        logging.disable(logging.WARNING)
+        try:
+            db = MotoQuantDB(os.path.join(tmp, "fresh.db"))
+            db.initialize()
+            seed_all(db)
+            rows = db._conn.execute(
+                "SELECT part_number, brand, param_overrides FROM parts "
+                "WHERE part_number IN ('GAR-ZX14R-TURBO', 'RCC-ZX14-S1')"
+            ).fetchall()
+            db.close()
+            assert [(r[0], r[1]) for r in rows] == [("RCC-ZX14-S1", "RCC Turbos")]
+            assert json.loads(rows[0][2]) == ZX14_KEPT["param_overrides"]
         finally:
             logging.disable(logging.NOTSET)
             shutil.rmtree(tmp, ignore_errors=True)

@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the ZX-14R turbo row is RCC's real kit (2026-12-21)
+- "Turbo By Garrett" sells no ZX-14R kit (Garrett sells turbochargers to
+  kit makers). The row is now RCC Turbos' Kawasaki ZX14 Stage 1 Turbo
+  System RCC-ZX14-S1 (USD 6,100, 2006-2026), with the same fit and its
+  shipped boost and mass change, marked unsourced. Schnitzer's Hayabusa
+  turbo row stays, marked unverified (no such kit found; Schnitz Racing's
+  own site could not be read). Fits and stock times unchanged (report
+  section 64).
 ### Fixed — Versys 650 and V-Strom 650 split by their makers' ratings (2026-12-21)
 - The Versys 650 row ran 2015-2024 at 68.0 hp; it is now 2015-2020 (51 kW at
   8,500 rpm) and 2021-2024 (49 kW, 61 Nm). The V-Strom 650 row ran 2012-2023
