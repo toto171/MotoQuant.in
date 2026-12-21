@@ -89,7 +89,9 @@ NESTED_CONSTRAINT_KEYS = {
 # 522 -> 518: section 61 removed four turbo and supercharger kits whose
 # makers sell no motorcycle kit (HKS's two, Vortech's, The Blower Shop's).
 # 518 -> 519: section 62 added ProCharger's M8 Touring kit.
-MIN_CATALOG_PARTS = 518
+# 519 -> 517: section 63 (ORP, Garrett); 517 -> 518: section 65 (RCC Gen 3
+# Hayabusa); 518 -> 517: section 67 removed the TTS S 1000 RR supercharger.
+MIN_CATALOG_PARTS = 517
 
 
 @pytest.fixture(scope="module")
