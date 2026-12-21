@@ -1828,17 +1828,27 @@ DUCATI_MONSTER_1200 = spec_from_dict(
         "model_name": "Monster 1200",
         "model_code": "M9",
         "year_from": 2014,
-        "year_to": 2021,
+        "year_to": 2016,
         "category": "naked",
         "displacement_cc": 1198,
         "bore_mm": 106.0,
         "stroke_mm": 67.9,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 150.0,
-        "peak_power_rpm": 9250,
-        "peak_torque_nm": 124.0,
-        "peak_torque_rpm": 7750,
+        # Ducati's 2014-2016 rating for the base bike (reports/rated_power_2026_12.md
+        # section 13): 135 PS (99 kW) at 8,750 rpm and 118 Nm at 7,250. The
+        # row carried the 2017 bike's 150 hp; the 2017 update is its own row.
+        "rated_power": {
+            "kw": 99.0,
+            "reads": [
+                "Motorrad & Reisen datenbank Monster 1200 2014: '135 PS ( 99 kW ) bei 8.750 U/min', '118 Nm bei 7.250 U/min'",
+                "Le Repaire des Motards Monster 1200: '135 cv a 8.750 tr/min' (99.3 kW, 0.3 % from 99), '118 Nm a 7.250 tr/min'",
+            ],
+        },
+        "peak_power_hp": 132.8,
+        "peak_power_rpm": 8750,
+        "peak_torque_nm": 118.0,
+        "peak_torque_rpm": 7250,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -1851,6 +1861,57 @@ DUCATI_MONSTER_1200 = spec_from_dict(
         # (issue 7/14) on a scale with a full tank, 475 lb. Replaces the 166 kg
         # this entry stored as dry mass. scripts/measured_kerb_weights.json.
         "wet_mass_kg": 215.5,
+        "wheelbase_mm": 1468.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "200/55ZR17",
+        "cd": 0.78,
+        "frontal_area_m2": 0.52,
+    },
+    source_name="scraped_confirmed",
+)
+
+DUCATI_MONSTER_1200_2017 = spec_from_dict(
+    {
+        "manufacturer": "Ducati",
+        "model_name": "Monster 1200",
+        "model_code": "M9-2017",
+        "year_from": 2017,
+        "year_to": 2021,
+        "category": "naked",
+        "displacement_cc": 1198,
+        "bore_mm": 106.0,
+        "stroke_mm": 67.9,
+        "compression_ratio": 11.5,
+        "cylinders": 2,
+        # The 2017 Euro 4 update (reports/rated_power_2026_12.md section 13):
+        # 150 hp (110.3 kW) at 9,250 rpm and 126.2 Nm at 7,750 for the 1200 and
+        # 1200 S alike. Ducati also prints 108 kW (147 hp) and 124 Nm, the
+        # figures MotoStatz quotes for its test bike, for years not found.
+        # Gearing and chassis figures are the 2014 bike's.
+        "rated_power": {
+            "kw": 110.3,
+            "reads": [
+                "Ducati Monster 1200 / 1200 S specifications (ducati.com): '110.3 kW (150 hp) @ 9,250 rpm', '126.2 Nm (93.1 lb-ft) @ 7,750 rpm'",
+                "Motorrad & Reisen datenbank Monster 1200 2019: '150 PS ( 109,5 kW ) bei 9.250 U/min' (0.7 % from 110.3), '126 Nm bei 7.750 U/min'",
+            ],
+        },
+        "peak_power_hp": 147.9,
+        "peak_power_rpm": 9250,
+        "peak_torque_nm": 126.2,
+        "peak_torque_rpm": 7750,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.466, 1.867, 1.545, 1.333, 1.185, 1.065],
+        "front_sprocket": 15,
+        "rear_sprocket": 38,
+        "chain_pitch": "525",
+        # Ducati's 2017 Monster 1200 S wet weight, 211 kg: motorcycle.com's 2017
+        # Monster 1200 S specifications ('Wet Weight 465.2 lbs / 211 kg') and
+        # Le Repaire des Motards' 2017 launch article ('209 kg (211 kilos)',
+        # the 1200 and the 1200 S).
+        "wet_mass_kg": 211.0,
         "wheelbase_mm": 1468.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
@@ -14789,6 +14850,7 @@ ALL_KNOWN_BIKES = [
     DUCATI_PANIGALE_V2,
     DUCATI_STREETFIGHTER_V4,
     DUCATI_MONSTER_1200,
+    DUCATI_MONSTER_1200_2017,
     # ── Aprilia ─────────────────────────────────────────
     APRILIA_RSV4_2009,
     APRILIA_RSV4_2022,

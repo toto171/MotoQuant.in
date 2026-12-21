@@ -214,8 +214,9 @@ class TestBands:
             # bike at 98.7 hp and the 2025-2026 bike at 103.5 hp (section 11).
             # The Versys 650 and V-Strom 650 splits add two middle-band rows,
             # the 2021-2024 Versys at 65.7 hp and the 2017-2023 V-Strom at
-            # 69.7 hp (section 12).
-            "ST-SLIP-U": 279,
+            # 69.7 hp (section 12). The Monster 1200 split adds one large-band
+            # row, the 2017-2021 bike at 147.9 hp (section 13).
+            "ST-SLIP-U": 280,
             "ST-SLIP-U-S": 80,
             "ST-SLIP-U-MID": 42,
         }

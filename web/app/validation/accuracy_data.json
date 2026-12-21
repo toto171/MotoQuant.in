@@ -10,12 +10,12 @@
  "n_stated_conditions": 186,
  "overall": {
   "n": 291,
-  "w_mean_abs": 0.2188,
-  "w_bias": -0.0378,
-  "raw_mean_abs": 0.2518
+  "w_mean_abs": 0.2189,
+  "w_bias": -0.0379,
+  "raw_mean_abs": 0.2519
  },
  "distribution": {
-  "within_0_05": 46,
+  "within_0_05": 45,
   "within_0_10": 94,
   "within_0_20": 160,
   "within_0_50": 257,
@@ -31,9 +31,9 @@
   },
   "sport-twin-600-1300": {
    "n": 49,
-   "w_mean_abs": 0.1671,
-   "w_bias": -0.0244,
-   "raw_mean_abs": 0.171,
+   "w_mean_abs": 0.1676,
+   "w_bias": -0.0249,
+   "raw_mean_abs": 0.1715,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -779,27 +779,6 @@
    "tests": null
   },
   {
-   "make": "Ducati",
-   "model": "Monster 1200",
-   "year": 2014,
-   "disp_cc": 1198,
-   "real_et": 10.57,
-   "sim_et": 10.5373,
-   "delta": -0.0327,
-   "abs_delta": 0.0327,
-   "real_trap": 217,
-   "sim_trap": 213.8,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz (Dragy, stock instrumented Monster 1200/1200S)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Triumph",
    "model": "Speed Twin 1200",
    "year": 2019,
@@ -1482,6 +1461,27 @@
    "cluster": "single-300-500",
    "cluster_label": "Singles (300-500cc)",
    "source": "Motorcycle Consumer News (Duke 390 14.02 @ 91.88 mph)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Ducati",
+   "model": "Monster 1200",
+   "year": 2017,
+   "disp_cc": 1198,
+   "real_et": 10.57,
+   "sim_et": 10.514,
+   "delta": -0.056,
+   "abs_delta": 0.056,
+   "real_trap": 217,
+   "sim_trap": 214.5,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "MotoStatz (Dragy, stock instrumented Monster 1200/1200S)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,

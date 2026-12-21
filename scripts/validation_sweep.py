@@ -1536,15 +1536,18 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # V2, RS 660, 890 Duke R, 790 Duke, XSR900, CBR 600RR PC40B, Ninja 1000SX,
     # BMW S1000R, CBR650R, Monster 937, Tracer 9 GT, ZX-9R F-gen, VFR800F
     # Interceptor, Tuono 660, and FTR 1200 S entries above. Catalog entry
-    # DUCATI_MONSTER_1200_2014 covers 2014-2021; year_hint=2014 matches
-    # cleanly. The Monster 1200 R variant (160 hp) is a distinct chassis and
-    # is NOT in catalog — this benchmark applies to the base 1200/1200S only.
+    # The catalog row was split at Ducati's 2017 update (2026-12-21,
+    # reports/rated_power_2026_12.md section 13): the test bike, claimed at
+    # 147 hp and 91 lb-ft, is a 2017-on 1200 S (the 2014-2016 S was rated
+    # 145 PS at 8,750 rpm), so the test binds the 2017-2021 row. The Monster
+    # 1200 R variant (160 hp) is a distinct chassis and is NOT in catalog —
+    # this benchmark applies to the base 1200/1200S only.
     # URL: https://motostatz.com/ducati-monster-1200s-acceleration-top-speed-review/
     # Methodology URL: https://motostatz.com/how-we-test-motorcycles/
     (
         "Ducati",
         "Monster 1200",
-        2014,
+        2017,
         10.57,
         217,
         "MotoStatz (Dragy, stock instrumented Monster 1200/1200S)",

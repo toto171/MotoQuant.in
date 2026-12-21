@@ -1080,6 +1080,17 @@
    "trap_kmh": 217.5
   },
   {
+   "id": 4658,
+   "manufacturer": "Ducati",
+   "model": "Monster 1200 (2017-2021)",
+   "year_from": 2017,
+   "year_to": 2021,
+   "category": "naked",
+   "displacement_cc": 1198.0,
+   "et_s": 10.634,
+   "trap_kmh": 211.1
+  },
+  {
    "id": 230,
    "manufacturer": "Ducati",
    "model": "999 (2003-2006)",
@@ -1089,17 +1100,6 @@
    "displacement_cc": 998.0,
    "et_s": 10.647,
    "trap_kmh": 215.3
-  },
-  {
-   "id": 61,
-   "manufacturer": "Ducati",
-   "model": "Monster 1200 (2014-2021)",
-   "year_from": 2014,
-   "year_to": 2021,
-   "category": "naked",
-   "displacement_cc": 1198.0,
-   "et_s": 10.658,
-   "trap_kmh": 210.4
   },
   {
    "id": 767,
@@ -1507,6 +1507,17 @@
    "displacement_cc": 599.0,
    "et_s": 10.907,
    "trap_kmh": 208.3
+  },
+  {
+   "id": 61,
+   "manufacturer": "Ducati",
+   "model": "Monster 1200 (2014-2016)",
+   "year_from": 2014,
+   "year_to": 2016,
+   "category": "naked",
+   "displacement_cc": 1198.0,
+   "et_s": 10.909,
+   "trap_kmh": 203.1
   },
   {
    "id": 702,

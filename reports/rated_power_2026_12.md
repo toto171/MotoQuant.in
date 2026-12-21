@@ -734,3 +734,33 @@ The V-Strom's slow miss is not its rating: inSella's road tests run slow of
 the simulation for the Tuareg 660 and Ténéré 700 too (section 10). Left to
 split: Tuono 1000 R, 1190 RC8 R, XSR700, Scrambler Icon 800, 650NK and Tiger
 Sport 660.
+
+## 13. Split by year: Monster 1200
+
+From section 8's unsourced list: the row was named for the 2014 base bike but
+carried the 2017 bike's figures, and its one test is of a 2017-on bike.
+Ducati rated the 2014-2016 Monster 1200 135 PS (99 kW) at 8,750 rpm and
+118 Nm at 7,250 (the 1200 S 145 PS), and the 2017 Euro 4 update 150 hp
+(110.3 kW) at 9,250 rpm and 126.2 Nm at 7,750 for the 1200 and the 1200 S
+alike (Ducati's specification page; Motorrad & Reisen's 2019 block, 109.5 kW;
+motorcycle.com and MCNews for 2017). Motorrad & Reisen's 2017-2018 blocks
+repeat the 2014 figures and are not used. Ducati also prints 108 kW (147 hp)
+and 124 Nm, the claim MotoStatz quotes for its test bike, for years not
+found; that is 2 % below the 110.3 kW used.
+
+| Row | Rating | Torque | Mass | Scored on |
+|---|---|---|---|---|
+| Monster 1200 (2014-2016) | 99 kW (132.8 hp) at 8,750 rpm | 118 Nm at 7,250 | 215.5 kg (Sport Rider's 2014 1200 S, as before) | not tested |
+| Monster 1200 (2017-2021) | 110.3 kW (147.9 hp) at 9,250 rpm | 126.2 Nm at 7,750 | 211 kg wet (2017 1200 S: motorcycle.com, Le Repaire des Motards) | MotoStatz |
+
+Ducati's MY17 gearbox and sprocket document (`sourced_gearing.py`) applies to
+the 2017 row; the 2014-2016 row keeps it too, as it had before the split. The
+MotoStatz benchmark now names 2017, and the Termignoni full system's fit
+check (mod audit section 60, a dealer page with no years) lists both rows.
+The new row has the old row's 61 part fits (37,508 to 37,569 on main with mod section 65).
+
+Effect: baselines bit-identical. The Monster 1200 goes from 0.033 s to
+0.056 s quick (4.5 kg lighter, 2 hp less, 2 Nm more). The class goes from
+0.1671 s to 0.1676 s over 49 (bias -0.0244 to -0.0249 s); the headline from
+0.2188 s to 0.2189 s over 291, bias -0.0378 to -0.0379 s. Bike models 545 to
+546. Report `reports/acc_final_2026_12_21_monster_1200_split.json`.

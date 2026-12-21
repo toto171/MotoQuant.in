@@ -4816,6 +4816,6 @@ Leads:
 - Trask's Indian collection, when it can be read.
 
 Evidence: a "named_fitment" row and the key "trask_turbo". DB: part 341
-narrowed and marked. Fits 37,508 -> 37,505, parts stay at 518. No stock
+narrowed and marked. Fits 37,569 -> 37,566, parts stay at 518. No stock
 time moves: the baselines are bit-identical and accuracy matches its
 baseline.
