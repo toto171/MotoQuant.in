@@ -162,21 +162,6 @@
    "detail": "185 hp @ 12500, 125 Nm @ 9000: torque at the power peak 0.843 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
-   "key": "Royal Enfield|Classic 650|2025|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "47 hp @ 7250, 52.3 Nm @ 5650 vs Royal Enfield Continental GT 650 (2018-2024) 47.2 hp @ 7250, 52 Nm @ 5250: same engine and figures, different rpm"
-  },
-  {
-   "key": "Royal Enfield|Continental GT 650|2018|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "47.2 hp @ 7250, 52 Nm @ 5250 vs Royal Enfield Classic 650 (2025-2026) 47 hp @ 7250, 52.3 Nm @ 5650: same engine and figures, different rpm"
-  },
-  {
-   "key": "Royal Enfield|Interceptor 650|2018|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "47.2 hp @ 7250, 52 Nm @ 5250 vs Royal Enfield Classic 650 (2025-2026) 47 hp @ 7250, 52.3 Nm @ 5650: same engine and figures, different rpm"
-  },
-  {
    "key": "Suzuki|GSF1250 Bandit|2007|torque-fraction-below-verified",
    "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
    "detail": "96.6 hp @ 7500, 108 Nm @ 3700: torque at the power peak 0.849 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"

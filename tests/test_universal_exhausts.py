@@ -207,10 +207,12 @@ class TestBands:
             # section 6) adds one large-band bike. The Bonneville T120 took
             # Triumph's 58.8 kW (78.9 hp, it had the 80 PS figure as hp) and
             # crossed into the middle band (reports/rated_power_2026_12.md,
-            # section 9).
-            "ST-SLIP-U": 278,
+            # section 9). The Tuareg 660 then took Aprilia's exact 58.84 kW
+            # (78.9 hp; the 59 kW was that figure rounded) and is back in the
+            # middle band (reports/rated_power_2026_12.md, section 10).
+            "ST-SLIP-U": 277,
             "ST-SLIP-U-S": 80,
-            "ST-SLIP-U-MID": 39,
+            "ST-SLIP-U-MID": 40,
         }
 
 

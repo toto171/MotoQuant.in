@@ -6,21 +6,21 @@
    "MotoStatz and other Dragy runs": 0.0218,
    "Sport Rider": -0.046,
    "Sport Rider (2,000 ft era)": 0.0736,
-   "inSella": -0.1042
+   "inSella": -0.1041
   },
   "platforms": [
    {
     "bikes": {
      "Benelli 502C (2020)": -0.515,
-     "Benelli Leoncino 500 (2018)": -0.697
+     "Benelli Leoncino 500 (2018)": -0.692
     },
     "bikes_same_sign": 2,
     "n_bikes": 2,
     "n_tests": 2,
     "platform": "Benelli 69 x 67 mm twin",
     "trap_pct": null,
-    "w_bias": -0.6061,
-    "z": -4.78
+    "w_bias": -0.6033,
+    "z": -4.76
    },
    {
     "bikes": {
@@ -36,16 +36,16 @@
    },
    {
     "bikes": {
-     "Suzuki GSX-8R (2024)": 0.475,
+     "Suzuki GSX-8R (2024)": 0.474,
      "Suzuki GSX-8S (2023)": 0.651,
-     "Suzuki V-Strom 800DE (2023)": 0.256
+     "Suzuki V-Strom 800DE (2023)": 0.255
     },
     "bikes_same_sign": 3,
     "n_bikes": 3,
     "n_tests": 3,
     "platform": "Suzuki 84 x 70 mm twin",
     "trap_pct": null,
-    "w_bias": 0.4604,
+    "w_bias": 0.4603,
     "z": 4.45
    },
    {
@@ -58,7 +58,7 @@
     "n_tests": 2,
     "platform": "Royal Enfield 84 x 82 mm single",
     "trap_pct": null,
-    "w_bias": 0.5512,
+    "w_bias": 0.5511,
     "z": 4.35
    },
    {
@@ -71,7 +71,7 @@
     "n_tests": 3,
     "platform": "Suzuki 81 x 63 mm twin",
     "trap_pct": -2.45,
-    "w_bias": 0.2973,
+    "w_bias": 0.2972,
     "z": 2.87
    },
    {
@@ -84,7 +84,7 @@
     "n_tests": 2,
     "platform": "Triumph 74 x 51 mm triple",
     "trap_pct": null,
-    "w_bias": 0.3565,
+    "w_bias": 0.3564,
     "z": 2.81
    },
    {
@@ -283,7 +283,7 @@
      "Aprilia RS 660 (2021)": -0.037,
      "Aprilia RS 660 Extrema (2024)": -0.037,
      "Aprilia RS 660 Factory (2025)": -0.037,
-     "Aprilia Tuareg 660 (2022)": 0.512,
+     "Aprilia Tuareg 660 (2022)": 0.517,
      "Aprilia Tuono 660 (2021)": 0.185
     },
     "bikes_same_sign": 2,
@@ -291,7 +291,7 @@
     "n_tests": 3,
     "platform": "Aprilia 81 x 64 mm twin",
     "trap_pct": -0.77,
-    "w_bias": 0.22,
+    "w_bias": 0.2217,
     "z": 1.69
    },
    {
@@ -303,7 +303,7 @@
     "n_tests": 2,
     "platform": "Kawasaki 71 x 51 mm four",
     "trap_pct": null,
-    "w_bias": -0.2813,
+    "w_bias": -0.2814,
     "z": -1.63
    },
    {
@@ -328,7 +328,7 @@
     "n_tests": 5,
     "platform": "Honda 75 x 57 mm four",
     "trap_pct": -2.03,
-    "w_bias": 0.1238,
+    "w_bias": 0.1237,
     "z": 1.54
    },
    {
@@ -353,7 +353,7 @@
     "n_tests": 3,
     "platform": "Royal Enfield 78 x 86 mm single",
     "trap_pct": -3.05,
-    "w_bias": -0.1941,
+    "w_bias": -0.1942,
     "z": -1.5
    },
    {
@@ -445,7 +445,7 @@
     "n_tests": 2,
     "platform": "Honda 87 x 64 mm twin",
     "trap_pct": null,
-    "w_bias": 0.1578,
+    "w_bias": 0.1577,
     "z": 1.24
    },
    {
@@ -485,7 +485,7 @@
     "n_tests": 2,
     "platform": "Indian 107 x 67 mm twin",
     "trap_pct": 0.12,
-    "w_bias": -0.1403,
+    "w_bias": -0.1404,
     "z": -1.11
    },
    {
@@ -538,7 +538,7 @@
     "n_tests": 6,
     "platform": "BMW 80 x 50 mm four",
     "trap_pct": -0.01,
-    "w_bias": -0.117,
+    "w_bias": -0.1171,
     "z": -1.0
    },
    {
@@ -605,7 +605,7 @@
     "n_tests": 3,
     "platform": "Ducati 83 x 54 mm four",
     "trap_pct": 1.19,
-    "w_bias": -0.1348,
+    "w_bias": -0.1349,
     "z": -0.87
    },
    {
@@ -617,7 +617,7 @@
     "n_tests": 2,
     "platform": "Kawasaki 83 x 60 mm twin",
     "trap_pct": -6.13,
-    "w_bias": 0.1078,
+    "w_bias": 0.1077,
     "z": 0.85
    },
    {
@@ -716,8 +716,8 @@
    },
    {
     "bikes": {
-     "Honda CB500F (2019)": 0.298,
-     "Honda CL500 (2023)": -0.174,
+     "Honda CB500F (2019)": 0.297,
+     "Honda CL500 (2023)": -0.175,
      "Honda CMX500 Rebel (2017)": -0.473
     },
     "bikes_same_sign": 2,
@@ -803,7 +803,7 @@
     "n_tests": 2,
     "platform": "Triumph 98 x 80 mm twin",
     "trap_pct": null,
-    "w_bias": 0.0401,
+    "w_bias": 0.04,
     "z": 0.32
    },
    {
@@ -816,7 +816,7 @@
     "n_tests": 2,
     "platform": "Ducati 100 x 61 mm twin",
     "trap_pct": -1.04,
-    "w_bias": 0.0341,
+    "w_bias": 0.034,
     "z": 0.26
    },
    {
@@ -905,7 +905,7 @@
     "n_tests": 2,
     "platform": "Triumph 110 x 86 mm triple",
     "trap_pct": 0.63,
-    "w_bias": 0.0086,
+    "w_bias": 0.0085,
     "z": 0.07
    },
    {
@@ -917,7 +917,7 @@
     "n_tests": 2,
     "platform": "Harley-Davidson 97 x 66 mm twin",
     "trap_pct": 1.81,
-    "w_bias": 0.0149,
+    "w_bias": 0.0148,
     "z": 0.05
    },
    {
@@ -1003,7 +1003,7 @@
    "w_sum": 4.0,
    "without": {
     "n": 287,
-    "w_bias": -0.043,
+    "w_bias": -0.0429,
     "w_mean_abs": 0.2181,
     "w_sum": 237.2
    }
@@ -1027,8 +1027,8 @@
    "w_sum": 6.4,
    "without": {
     "n": 286,
-    "w_bias": -0.0386,
-    "w_mean_abs": 0.2237,
+    "w_bias": -0.0385,
+    "w_mean_abs": 0.2238,
     "w_sum": 236.8
    }
   },
@@ -1039,7 +1039,7 @@
    "w_sum": 16.7,
    "without": {
     "n": 290,
-    "w_bias": -0.0389,
+    "w_bias": -0.0388,
     "w_mean_abs": 0.2177,
     "w_sum": 240.2
    }
@@ -1051,15 +1051,15 @@
    "w_sum": 125.0,
    "without": {
     "n": 239,
-    "w_bias": -0.0503,
+    "w_bias": -0.0502,
     "w_mean_abs": 0.2361,
     "w_sum": 189.2
    }
   },
   "estimates and aggregators": {
    "n_tests": 44,
-   "w_bias": -0.0957,
-   "w_mean_abs": 0.3453,
+   "w_bias": -0.0955,
+   "w_mean_abs": 0.3456,
    "w_sum": 12.72,
    "without": {
     "n": 247,
@@ -1070,12 +1070,12 @@
   },
   "inSella": {
    "n_tests": 58,
-   "w_bias": -0.1042,
+   "w_bias": -0.1041,
    "w_mean_abs": 0.307,
    "w_sum": 58.0,
    "without": {
     "n": 245,
-    "w_bias": -0.0229,
+    "w_bias": -0.0228,
     "w_mean_abs": 0.2011,
     "w_sum": 195.2
    }
@@ -1087,8 +1087,8 @@
    "w_sum": 5.2,
    "without": {
     "n": 283,
-    "w_bias": -0.0376,
-    "w_mean_abs": 0.2168,
+    "w_bias": -0.0375,
+    "w_mean_abs": 0.2169,
     "w_sum": 235.0
    }
   },
@@ -1259,16 +1259,16 @@
   "mid-twin-500-700": {
    "floor_s": 0.1263,
    "floor_term_s": 0.1274,
-   "gap_s": 0.2827,
-   "gap_term_s": 0.2816,
+   "gap_s": 0.2826,
+   "gap_term_s": 0.2815,
    "label": "Mid twins (500-700cc)",
    "measured_n": 7,
    "measured_share": 0.905,
-   "measured_w_mean_abs": 0.409,
+   "measured_w_mean_abs": 0.4089,
    "n": 10,
-   "trap_w_mean_abs_kmh": 6.24,
-   "w_bias": -0.0668,
-   "w_mean_abs": 0.3902,
+   "trap_w_mean_abs_kmh": 6.27,
+   "w_bias": -0.0648,
+   "w_mean_abs": 0.3906,
    "w_sum": 7.4
   },
   "single-300-500": {
@@ -1351,7 +1351,7 @@
  "generic_day": {
   "n": 290,
   "trap_w_mean_abs_kmh": 4.48,
-  "w_bias": -0.0306,
+  "w_bias": -0.0305,
   "w_mean_abs": 0.244,
   "w_sum": 236.2
  },
@@ -1457,7 +1457,7 @@
   "n_stated_conditions": 186,
   "n_timing_fallback": 0,
   "trap_w_mean_abs_kmh": 3.83,
-  "w_bias": -0.0386,
+  "w_bias": -0.0385,
   "w_mean_abs": 0.2192,
   "w_sum": 240.2,
   "within_0_10": 93,
