@@ -908,6 +908,55 @@ YAMAHA_XSR700_2018 = spec_from_dict(
         "model_name": "XSR700",
         "model_code": "RM12",
         "year_from": 2018,
+        "year_to": 2020,
+        "category": "naked",
+        "displacement_cc": 689,
+        "bore_mm": 80.0,
+        "stroke_mm": 68.6,
+        "compression_ratio": 11.5,
+        "cylinders": 2,
+        # Yamaha's 2018-2020 rating (reports/rated_power_2026_12.md section 14):
+        # 55.0 kW (74.8 PS) at 9,000 rpm and 68.0 Nm at 6,500. The row stored
+        # the PS figure as hp; the 2021 Euro 5 bike is its own row.
+        "rated_power": {
+            "kw": 55.0,
+            "reads": [
+                "Yamaha Motor Europe 2020 XSR700 factsheet (2020-XS700_en-GB.pdf): '55.0kW (74.8PS) @ 9,000 rpm', '68.0Nm (6.9kg-m) @ 6,500 rpm'",
+                "Motorrad & Reisen datenbank XSR700 2017-2018: '74,8 PS ( 54,6 kW )' (0.7 % from 55.0)",
+            ],
+        },
+        "peak_power_hp": 73.8,
+        "peak_power_rpm": 9000,
+        "peak_torque_nm": 68.0,
+        "peak_torque_rpm": 6500,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        # CP2 platform cassette — same as MT-07 (2018+) per Yamaha service manual.
+        "gear_ratios": [2.846, 2.133, 1.700, 1.450, 1.286, 1.160],
+        "front_sprocket": 16,
+        "rear_sprocket": 43,  # XSR700 taller final drive vs MT-07's 16/47
+        "chain_pitch": "525",
+        # Kerb weight: Rider Magazine, 2018 Yamaha XSR700 first ride review,
+        # spec box prints "Wet Weight: 418 lbs.". Replaces the 178 kg this
+        # entry stored as dry mass. scripts/published_kerb_weights.json.
+        "wet_mass_kg": 189.6,
+        "wheelbase_mm": 1405.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "180/55ZR17",
+        "cd": 0.78,  # retro naked, similar to MT-07 @ 0.78
+        "frontal_area_m2": 0.52,  # ref MT-07 @ 0.52
+    },
+    source_name="spec_sheet",
+)
+
+YAMAHA_XSR700_2021 = spec_from_dict(
+    {
+        "manufacturer": "Yamaha",
+        "model_name": "XSR700",
+        "model_code": "RM12-2021",
+        "year_from": 2021,
         "year_to": 2024,
         "category": "naked",
         "displacement_cc": 689,
@@ -915,9 +964,20 @@ YAMAHA_XSR700_2018 = spec_from_dict(
         "stroke_mm": 68.6,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 74.8,
-        "peak_power_rpm": 9000,
-        "peak_torque_nm": 68.0,
+        # The Euro 5 update (reports/rated_power_2026_12.md section 14): 54.0 kW
+        # (73.4 PS) at 8,750 rpm and 67.0 Nm at 6,500. Gearing (Yamaha Japan's
+        # 2022 RM41J press release, sourced_gearing.py), mass and chassis
+        # figures are the 2018 bike's.
+        "rated_power": {
+            "kw": 54.0,
+            "reads": [
+                "Yamaha Motor Europe 2022 XSR700 factsheet (2022-XS700_en.pdf): '54,0 kW (73,4 PS) @ 8.750 rpm', '67,0 Nm (6,8 kg-m) @ 6.500 rpm'",
+                "Motorrad & Reisen datenbank XSR700 2021-2023: '73 PS ( 54 kW )'",
+            ],
+        },
+        "peak_power_hp": 72.4,
+        "peak_power_rpm": 8750,
+        "peak_torque_nm": 67.0,
         "peak_torque_rpm": 6500,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -11735,6 +11795,7 @@ EXTENDED_BIKES = [
     # ── Daily improvement run 2026-05-07 (Thursday evening — Catalog A1 third pass) ──
     DUCATI_HYPERMOTARD_698_MONO_2024,
     YAMAHA_XSR700_2018,
+    YAMAHA_XSR700_2021,
     # ── Daily improvement run 2026-05-16 (Saturday — Catalog A1) ──
     KTM_390_DUKE_2024,
     TRIUMPH_SPEED_T4_2024,

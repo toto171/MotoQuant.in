@@ -764,3 +764,33 @@ Effect: baselines bit-identical. The Monster 1200 goes from 0.033 s to
 0.1671 s to 0.1676 s over 49 (bias -0.0244 to -0.0249 s); the headline from
 0.2188 s to 0.2189 s over 291, bias -0.0378 to -0.0379 s. Bike models 545 to
 546. Report `reports/acc_final_2026_12_21_monster_1200_split.json`.
+
+## 14. Split by year: XSR700
+
+From section 9's split list, checked against the coordinator's test: a split
+is worth it only where a scored test uses the catalog rating. MotoStatz's
+XSR700 test (2022 bike, best of several Dragy runs) carries no measured wheel
+power, so it does. The row ran 2018-2024 at 74.8 hp at 9,000 rpm and 68 Nm,
+Yamaha's 2018-2020 rating with the PS read as hp. Yamaha Motor Europe's
+factsheets print 55.0 kW (74.8 PS) at 9,000 rpm and 68.0 Nm at 6,500 for 2020
+and 54.0 kW (73.4 PS) at 8,750 and 67.0 Nm at 6,500 for 2022 (the Euro 5 bike
+from 2021); Motorrad & Reisen gives 74,8 PS (54,6 kW) for 2017-2018 and 73 PS
+(54 kW) for 2021-2023.
+
+| Row | Rating | Torque | Scored on |
+|---|---|---|---|
+| XSR700 (2018-2020) | 55.0 kW (73.8 hp) at 9,000 rpm | 68.0 Nm at 6,500 | not tested |
+| XSR700 (2021-2024) | 54.0 kW (72.4 hp) at 8,750 rpm | 67.0 Nm at 6,500 | MotoStatz 2022 |
+
+Yamaha's gearing (Japan's 2020 RM22J and 2022 RM41J press releases) and red
+zone (2021 US and 2015 European owner's manuals) documents already covered
+both generations; both rows carry them. Mass and chassis figures are the
+2018 bike's on both. The new row has the old row's part fits (37,566 to
+37,625 on main with mod section 66). Scrambler Icon 800, Tiger Sport 660 and 650NK, the other split
+candidates, have no scored test and stay as leads.
+
+Effect: baselines bit-identical. The XSR700 goes from 0.050 s quick to
+0.026 s slow. The class goes from 0.1676 s to 0.1671 s over 49 (bias -0.0249
+to -0.0232 s); the headline from 0.2189 s to 0.2188 s over 291, bias -0.0379
+to -0.0376 s. Bike models 546 to 547. Report
+`reports/acc_final_2026_12_21_xsr700_split.json`.

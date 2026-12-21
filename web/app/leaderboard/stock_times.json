@@ -3062,13 +3062,13 @@
   {
    "id": 694,
    "manufacturer": "Yamaha",
-   "model": "XSR700 (2018-2024)",
+   "model": "XSR700 (2018-2020)",
    "year_from": 2018,
-   "year_to": 2024,
+   "year_to": 2020,
    "category": "naked",
    "displacement_cc": 689.0,
-   "et_s": 12.361,
-   "trap_kmh": 171.3
+   "et_s": 12.396,
+   "trap_kmh": 171.7
   },
   {
    "id": 115,
@@ -3091,6 +3091,17 @@
    "displacement_cc": 803.0,
    "et_s": 12.435,
    "trap_kmh": 170.0
+  },
+  {
+   "id": 4659,
+   "manufacturer": "Yamaha",
+   "model": "XSR700 (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 689.0,
+   "et_s": 12.44,
+   "trap_kmh": 170.9
   },
   {
    "id": 4598,

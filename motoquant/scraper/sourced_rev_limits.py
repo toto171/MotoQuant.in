@@ -558,7 +558,7 @@ SOURCED_REV_LIMITS: list[dict] = [
         "sibling_of": ("Yamaha", "MT-07", 2018),
     },
     {
-        "bikes": [("Yamaha", "XSR700", 2018)],
+        "bikes": [("Yamaha", "XSR700", 2018), ("Yamaha", "XSR700", 2021)],
         "rpm": 10000,
         "kind": "red_zone",
         "source": "Yamaha XSR700M / XSR700MC owner's manual B2G-28199-13, 1st edition July 2020 (US 2021 model); second source MTM690 owner's manual B34-F8199-E1, 1st edition July 2015 (Europe)",
