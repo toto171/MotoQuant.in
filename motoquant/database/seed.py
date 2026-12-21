@@ -9054,6 +9054,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.full_systems import apply_full_system_gain
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.layout_proxies import apply_layout_proxies
+    from .seed_catalogs.maker_boost_kits import apply_maker_boost_kits
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
     from .seed_catalogs.maker_lines import apply_maker_lines
     from .seed_catalogs.map_devices import apply_map_device_gain
@@ -9140,6 +9141,11 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
         db._conn, min_id=db.parts.protect_ids_upto or 0
     )
     n_parts += len(singles["added"])
+    # Superchargers their maker lists for a catalog bike, with the boost the
+    # maker prints (seed_catalogs/maker_boost_kits.py;
+    # scripts/patch_2026_12_16_unverified_parts.py for existing rows).
+    boost_kits = apply_maker_boost_kits(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    n_parts += len(boost_kits["added"])
     # Exhausts for bikes up to 50 hp, and slip-ons for bikes from 80 hp, carry
     # the median of published back-to-back exhaust dyno tests on bikes of that
     # size (seed_catalogs/exhaust_class.py;

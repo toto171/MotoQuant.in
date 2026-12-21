@@ -24,6 +24,10 @@ Section 56 (S&S's Grand National full system): named fitment narrows it to
 three M8 Softails, and the fit-check pass marks the two named only by
 dealers unverified.
 
+Section 61 removes four turbo and supercharger kits whose makers sell no
+motorcycle kit and marks Kraftwerks' row unverified; section 62 adds
+ProCharger's M8 Touring kit for the Road Glide (maker_boost_kits.py).
+
 Idempotent: a second run changes nothing. Chain position: last.
 
 Usage:
@@ -46,6 +50,9 @@ from motoquant.database.seed_catalogs.exhaust_identity import (  # noqa: E402
 )
 from motoquant.database.seed_catalogs.fit_checks import (  # noqa: E402
     apply_fit_checks,
+)
+from motoquant.database.seed_catalogs.maker_boost_kits import (  # noqa: E402
+    apply_maker_boost_kits,
 )
 from motoquant.database.seed_catalogs.named_fitment import (  # noqa: E402
     apply_named_fitment,
@@ -77,6 +84,7 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         identity = apply_exhaust_identity(conn, dry_run=dry_run)
         restored = apply_unverified_parts(conn, dry_run=dry_run)
         singles = apply_small_single_exhausts(conn, dry_run=dry_run)
+        boost_kits = apply_maker_boost_kits(conn, dry_run=dry_run)
         stroke = apply_four_stroke_fitment(conn, dry_run=dry_run)
         classes = apply_exhaust_class_gain(conn, dry_run=dry_run)
         named = apply_named_fitment(conn, dry_run=dry_run)
@@ -91,6 +99,8 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         "restored": restored["restored"],
         "marked": restored["marked"],
         "singles_rewritten": singles["changed"],
+        "boost_kits_added": boost_kits["added"],
+        "boost_kits_rewritten": boost_kits["changed"],
         "stroke_rows_changed": stroke["changed"],
         "class_rows_changed": classes["small"]["changed"]
         + classes["large_slip_on"]["changed"],

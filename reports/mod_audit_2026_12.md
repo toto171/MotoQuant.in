@@ -4600,3 +4600,48 @@ Leads:
 - If kraftwerksusa.com becomes readable and lists only the Twin Cam kit,
   `KW-C1-KIT` fits no catalog bike and goes.
 - The named kits listed above have not been checked against their makers.
+
+## 62. ProCharger's M8 Touring supercharger for the Road Glide
+
+Section 61 removed three generic boost rows whose makers sell no
+motorcycle kit. This section adds a real kit where the maker's own page
+names a catalog bike and prints the boost.
+
+ProCharger's High Output Intercooled Tuner Kit 1BL600-XX
+(procharger.com/?p=34853) is for the 2023.5-2026 Harley-Davidson M8
+Touring models with the 117 and 121 cu in engines: the 2024-on Road Glide
+(FLTRX) and Street Glide (FLHX), the 2023-on CVO Road Glide and Street
+Glide, and the 2024-on CVO Road Glide ST. It uses a B-1 centrifugal
+supercharger with a dry belt drive and an air-to-air intercooler. Kits
+start at USD 7,395, without injectors, tuning or fuel parts. ProCharger's
+launch post for the same kit (procharger.com/?p=34995) prints 10 psi and
+"up to 75% more horsepower". Neither page prints a kit weight.
+
+The new row `PCH-1BL600-M8T` (`maker_boost_kits.py`) fits the catalog's
+"Road Glide (2023-2026)", the 117 cu in bike, by year overlap. It writes
+the printed boost (10 psi = 0.689 bar, centrifugal, intercooled). A new
+source mark, `boost_source`, marks that boost as sourced. The row writes
+no mass change, as no weight is printed (the rule of section 48). On the
+Road Glide's stored config the kit takes 1.76 s off the quarter mile.
+Trask's 8 psi Assault turbo takes 2.13 s and its 6 psi Tornado 1.86 s;
+both carry an unsourced mass change and both stay as they are.
+
+Not added:
+- ProCharger's 2017-2023 M8 Touring kit (1BL500 / 1BL512, 10 psi), which
+  fits no catalog bike;
+- an M8 Softail kit, which ProCharger does not list (its Softail kits stop
+  at 2007-2017);
+- the DAS Stage I Hayabusa kit built on a ProCharger C-1
+  (procharger.com/?p=7398), whose page prints no boost, years, part number
+  or price.
+
+Code:
+- `maker_boost_kits.py`, with a seed hook and the
+  `patch_2026_12_16_unverified_parts.py` pass;
+- `value_sources.SOURCE_MARKS["boost_source"]`;
+- `test_maker_boost_kits.py`;
+- re-pins: 486 rows with a writing, 519 parts.
+
+Evidence key "maker_boost_kits". DB: part 613 added. Fits 37,263 ->
+37,264, parts 518 -> 519. No stock time moves: the baselines are
+bit-identical and accuracy matches its baseline.

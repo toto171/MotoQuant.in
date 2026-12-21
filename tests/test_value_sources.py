@@ -156,8 +156,9 @@ class TestShippedMarks:
         # since section 53 removed HP Corse's Royal Enfield 350 row and added
         # Zard's Meteor 350 and HNTR 350 slip-ons; 485 after section 61 removed
         # four turbo and supercharger kits (HKS's two, Vortech's, The Blower
-        # Shop's)
-        assert len(writing) == 485
+        # Shop's); 486 since section 62 added ProCharger's M8 Touring kit (its
+        # printed boost is sourced)
+        assert len(writing) == 486
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;

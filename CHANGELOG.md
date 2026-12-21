@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — ProCharger's M8 Touring supercharger for the Road Glide (2026-12-21)
+- ProCharger's High Output Intercooled Tuner Kit 1BL600-XX (B-1, 10 psi,
+  air-to-air intercooler, from USD 7,395) is listed for the 2023.5-on M8
+  Touring 117 / 121 models. It is added for the catalog's Road Glide with
+  the boost ProCharger prints, marked sourced (`boost_source`), and no mass
+  change (no weight printed). Fits 37,263 -> 37,264, parts 518 -> 519;
+  stock times unchanged (report section 62).
 ### Fixed — mid twins 500-700 cc on their maker's kW (2026-12-21)
 - Ten of the class's 15 rows carry the maker's static kW in the
   `rated_power` field, read in two sources each. Four ratings move by under

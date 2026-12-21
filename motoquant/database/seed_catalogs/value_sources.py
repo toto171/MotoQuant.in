@@ -97,6 +97,8 @@ SOURCE_MARKS: dict[str, frozenset[str]] = {
     "dyno_source": frozenset({_HP, _TQ, _MASS}),
     # the stock and product weights the maker prints (printed_weights.py)
     "weight_source": frozenset({_MASS}),
+    # the boost the maker prints for its kit (maker_boost_kits.py)
+    "boost_source": frozenset({"forced_induction.target_boost_bar"}),
 }
 
 MARK_KEY = "unsourced"
