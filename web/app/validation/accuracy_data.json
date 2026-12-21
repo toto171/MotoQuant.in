@@ -5,21 +5,21 @@
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 290,
- "n_benchmarks": 316,
+ "n_matched": 291,
+ "n_benchmarks": 317,
  "n_stated_conditions": 186,
  "overall": {
-  "n": 290,
-  "w_mean_abs": 0.2192,
-  "w_bias": -0.0385,
-  "raw_mean_abs": 0.252
+  "n": 291,
+  "w_mean_abs": 0.2182,
+  "w_bias": -0.0383,
+  "raw_mean_abs": 0.2511
  },
  "distribution": {
-  "within_0_05": 44,
-  "within_0_10": 93,
-  "within_0_20": 159,
-  "within_0_50": 256,
-  "within_1_00": 281
+  "within_0_05": 46,
+  "within_0_10": 94,
+  "within_0_20": 160,
+  "within_0_50": 257,
+  "within_1_00": 282
  },
  "clusters": {
   "litre-sport-600-1000": {
@@ -30,10 +30,10 @@
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
-   "n": 48,
-   "w_mean_abs": 0.1713,
-   "w_bias": -0.0254,
-   "raw_mean_abs": 0.175,
+   "n": 49,
+   "w_mean_abs": 0.1671,
+   "w_bias": -0.0244,
+   "raw_mean_abs": 0.171,
    "label": "Sport twins (600-1300cc)"
   },
   "litre-sport-195+": {
@@ -448,6 +448,27 @@
    "tests": null
   },
   {
+   "make": "Triumph",
+   "model": "Speed Twin 1200",
+   "year": 2021,
+   "disp_cc": 1200.0,
+   "real_et": 11.8,
+   "sim_et": 11.7865,
+   "delta": -0.0135,
+   "abs_delta": 0.0135,
+   "real_trap": 0.0,
+   "sim_trap": 185.7,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Aprilia",
    "model": "RS 660 Factory",
    "year": 2025,
@@ -771,6 +792,27 @@
    "cluster": "sport-twin-600-1300",
    "cluster_label": "Sport twins (600-1300cc)",
    "source": "MotoStatz (Dragy, stock instrumented Monster 1200/1200S)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Triumph",
+   "model": "Speed Twin 1200",
+   "year": 2019,
+   "disp_cc": 1200.0,
+   "real_et": 11.9,
+   "sim_et": 11.8672,
+   "delta": -0.0328,
+   "abs_delta": 0.0328,
+   "real_trap": 0.0,
+   "sim_trap": 185.1,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "inSella instrumented 0-400 m test of the Speed Twin, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
@@ -1780,44 +1822,6 @@
      "sim_et": 10.3229,
      "delta": -0.1071,
      "conditions": "sport-rider-hpcc"
-    }
-   ]
-  },
-  {
-   "make": "Triumph",
-   "model": "Speed Twin 1200",
-   "year": 2019,
-   "disp_cc": 1200.0,
-   "real_et": 11.85,
-   "sim_et": 11.7859,
-   "delta": -0.0641,
-   "abs_delta": 0.0641,
-   "real_trap": 0.0,
-   "sim_trap": 187.1,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "inSella instrumented 0-400 m test of the Speed Twin, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "inSella instrumented 0-400 m test of the Speed Twin, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
-     "weight": 1.0,
-     "real_et": 11.9,
-     "sim_et": 11.7859,
-     "delta": -0.1141,
-     "conditions": null
-    },
-    {
-     "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
-     "weight": 1.0,
-     "real_et": 11.8,
-     "sim_et": 11.7859,
-     "delta": -0.0141,
-     "conditions": null
     }
    ]
   },

@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — Speed Twin 1200 split by Triumph's three ratings (2026-12-21)
+- The catalog's Speed Twin 1200 ran 2019-2026 at 100 hp and 6,750 rpm, a mix
+  of the 2019 and 2021 ratings. It is now 2019-2020 (97 PS, 71.5 kW at
+  6,750 rpm), 2021-2024 (100 PS, 73.6 kW at 7,250, 216 kg wet) and 2025-2026
+  (105 PS, 77.2 kW at 7,750), each with two reads. inSella's 2023 test, until
+  now a second test, scores the 2021-2024 row.
+- Baselines bit-identical. Class 0.1713 to 0.1671 s over 49; headline 0.2192
+  to 0.2182 s over 291, bias −0.0385 to −0.0383. Bike models 541 to 543,
+  published tests 316 to 317. `reports/rated_power_2026_12.md` section 11,
+  report `reports/acc_final_2026_12_21_speed_twin_split.json`.
 ### Removed — two turbo kits no maker sells (2026-12-21)
 - "ORP Twin-Turbo Hayabusa Drag Kit" (no maker called ORP found) and
   "Garrett G25 Turbo Ducati Panigale V4" (Garrett sells turbochargers, not

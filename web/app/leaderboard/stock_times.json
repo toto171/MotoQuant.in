@@ -2301,6 +2301,17 @@
    "trap_kmh": 186.1
   },
   {
+   "id": 4655,
+   "manufacturer": "Triumph",
+   "model": "Speed Twin 1200 (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
+   "category": "naked",
+   "displacement_cc": 1200.0,
+   "et_s": 11.608,
+   "trap_kmh": 187.1
+  },
+  {
    "id": 3127,
    "manufacturer": "Aprilia",
    "model": "Shiver 900 (2017-2024)",
@@ -2444,17 +2455,6 @@
    "trap_kmh": 187.0
   },
   {
-   "id": 242,
-   "manufacturer": "Triumph",
-   "model": "Speed Twin 1200 (2019-2026)",
-   "year_from": 2019,
-   "year_to": 2026,
-   "category": "naked",
-   "displacement_cc": 1200.0,
-   "et_s": 11.726,
-   "trap_kmh": 184.1
-  },
-  {
    "id": 4615,
    "manufacturer": "Suzuki",
    "model": "GSX1400 (2001-2008)",
@@ -2486,6 +2486,17 @@
    "displacement_cc": 889.0,
    "et_s": 11.731,
    "trap_kmh": 184.2
+  },
+  {
+   "id": 4654,
+   "manufacturer": "Triumph",
+   "model": "Speed Twin 1200 (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "naked",
+   "displacement_cc": 1200.0,
+   "et_s": 11.736,
+   "trap_kmh": 183.0
   },
   {
    "id": 200,
@@ -2552,6 +2563,17 @@
    "displacement_cc": 1250.0,
    "et_s": 11.797,
    "trap_kmh": 182.7
+  },
+  {
+   "id": 242,
+   "manufacturer": "Triumph",
+   "model": "Speed Twin 1200 (2019-2020)",
+   "year_from": 2019,
+   "year_to": 2020,
+   "category": "naked",
+   "displacement_cc": 1200.0,
+   "et_s": 11.811,
+   "trap_kmh": 182.2
   },
   {
    "id": 698,

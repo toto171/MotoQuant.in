@@ -4488,6 +4488,20 @@ BENCHMARKS.extend(
             0.0,
             "inSella instrumented 0-400 m test of the Speed Twin, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
         ),
+        # inSella, "Triumph Speed Twin 1200 2023": "0-400 m" 11,8 s
+        # The only test of the 2021-2024 bike (Triumph's 100 PS Euro 5 rating),
+        # so it is that row's bound test since the 2026-12-21 split
+        # (reports/rated_power_2026_12.md section 11); until then it was a
+        # second test of the 2019-2026 row.
+        # URL: https://www.insella.it/prova/triumph-speed-twin-1200-2023
+        (
+            "Triumph",
+            "Speed Twin 1200",
+            2023,
+            11.80,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
+        ),
         # inSella, "BMW F 900 R (2021 page)": "0-400 m" 11,9 s
         # No model-year line; the URL names 2021, the page is dated January 2021.
         # URL: https://www.insella.it/prova/bmw-serie-f-rgt-f-900-r-2021
@@ -5088,19 +5102,8 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
         "insella",
     ),
-    # inSella third batch (2026-12-15).
-    # inSella, "Triumph Speed Twin 1200 2023": "0-400 m" 11,8 s
-    # Second test next to the 2020 test of the same model.
-    # URL: https://www.insella.it/prova/triumph-speed-twin-1200-2023
-    (
-        "Triumph",
-        "Speed Twin 1200",
-        2023,
-        11.80,
-        0.0,
-        "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
-        "insella",
-    ),
+    # inSella third batch (2026-12-15). Its Speed Twin 1200 2023 test is the
+    # 2021-2024 row's bound test since the 2026-12-21 split (BENCHMARKS).
     # inSella adventure batch (2026-12-15).
     # inSella, "Ducati Multistrada V4 S 2021": "0-400 m" 11,1 s
     # The S is the V4 with semi-active suspension: same 1158 cc engine,

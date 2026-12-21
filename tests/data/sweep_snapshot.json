@@ -3590,13 +3590,29 @@
       "trap_kmh": 225.5738,
       "trap_ms": 62.659376
     },
-    "Speed Twin 1200 (2019-2026)|2019": {
-      "eighth_s": 7.470698,
-      "et_s": 11.725846,
+    "Speed Twin 1200 (2019-2020)|2019": {
+      "eighth_s": 7.517911,
+      "et_s": 11.811087,
       "finished": true,
-      "sixty_ft_s": 1.78516,
-      "trap_kmh": 184.1063,
-      "trap_ms": 51.140631
+      "sixty_ft_s": 1.791981,
+      "trap_kmh": 182.2077,
+      "trap_ms": 50.613254
+    },
+    "Speed Twin 1200 (2021-2024)|2021": {
+      "eighth_s": 7.473166,
+      "et_s": 11.736183,
+      "finished": true,
+      "sixty_ft_s": 1.787157,
+      "trap_kmh": 182.9991,
+      "trap_ms": 50.833085
+    },
+    "Speed Twin 1200 (2025-2026)|2025": {
+      "eighth_s": 7.398948,
+      "et_s": 11.607684,
+      "finished": true,
+      "sixty_ft_s": 1.786869,
+      "trap_kmh": 187.1444,
+      "trap_ms": 51.984567
     },
     "Speed Twin 1200 RS (2024-2026)|2024": {
       "eighth_s": 7.404349,
