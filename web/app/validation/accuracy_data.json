@@ -10,9 +10,9 @@
  "n_stated_conditions": 186,
  "overall": {
   "n": 291,
-  "w_mean_abs": 0.2182,
-  "w_bias": -0.0383,
-  "raw_mean_abs": 0.2511
+  "w_mean_abs": 0.2188,
+  "w_bias": -0.0378,
+  "raw_mean_abs": 0.2518
  },
  "distribution": {
   "within_0_05": 46,
@@ -87,9 +87,9 @@
   },
   "mid-twin-500-700": {
    "n": 10,
-   "w_mean_abs": 0.3906,
-   "w_bias": -0.0648,
-   "raw_mean_abs": 0.4022,
+   "w_mean_abs": 0.4087,
+   "w_bias": -0.0484,
+   "raw_mean_abs": 0.4217,
    "label": "Mid twins (500-700cc)"
   },
   "big-road-1100+": {
@@ -2087,27 +2087,6 @@
    ]
   },
   {
-   "make": "Kawasaki",
-   "model": "Versys 650",
-   "year": 2015,
-   "disp_cc": 649.0,
-   "real_et": 12.9,
-   "sim_et": 12.828,
-   "delta": -0.072,
-   "abs_delta": 0.072,
-   "real_trap": 159.3,
-   "sim_trap": 163.4,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "zeroto60times aggregator listing",
-   "weight": 0.5,
-   "quality": "unknown",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Honda",
    "model": "CBR 600RR",
    "year": 2007,
@@ -2321,6 +2300,27 @@
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
    "sim_et_generic": 10.7455,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Versys 650",
+   "year": 2015,
+   "disp_cc": 649.0,
+   "real_et": 12.9,
+   "sim_et": 12.8153,
+   "delta": -0.0847,
+   "abs_delta": 0.0847,
+   "real_trap": 159.3,
+   "sim_trap": 163.7,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "zeroto60times aggregator listing",
+   "weight": 0.5,
+   "quality": "unknown",
+   "conditions": null,
+   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },
@@ -4706,44 +4706,6 @@
    ]
   },
   {
-   "make": "Suzuki",
-   "model": "V-Strom 650 (DL650)",
-   "year": 2012,
-   "disp_cc": 645.0,
-   "real_et": 12.811,
-   "sim_et": 13.0242,
-   "delta": 0.2136,
-   "abs_delta": 0.2136,
-   "real_trap": 162.5,
-   "sim_trap": 164.7,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "Motorcycle Consumer-News data quoted by zeroto60times (magazine)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Motorcycle Consumer-News data quoted by zeroto60times (magazine)",
-     "weight": 0.7,
-     "real_et": 12.54,
-     "sim_et": 12.8832,
-     "delta": 0.3432,
-     "conditions": null
-    },
-    {
-     "source": "inSella instrumented 0-400 m test of the V-Strom 650 XT, Corrsys-Datron DAS-1 (Italy, 2015 bike)",
-     "weight": 1.0,
-     "real_et": 13.0,
-     "sim_et": 13.1228,
-     "delta": 0.1228,
-     "conditions": null
-    }
-   ]
-  },
-  {
    "make": "Ducati",
    "model": "Panigale V4",
    "year": 2018,
@@ -6470,6 +6432,44 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Suzuki",
+   "model": "V-Strom 650 (DL650)",
+   "year": 2012,
+   "disp_cc": 645.0,
+   "real_et": 12.811,
+   "sim_et": 13.2065,
+   "delta": 0.3959,
+   "abs_delta": 0.3959,
+   "real_trap": 162.5,
+   "sim_trap": 161.2,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "Motorcycle Consumer-News data quoted by zeroto60times (magazine)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Motorcycle Consumer-News data quoted by zeroto60times (magazine)",
+     "weight": 0.7,
+     "real_et": 12.54,
+     "sim_et": 13.0657,
+     "delta": 0.5257,
+     "conditions": null
+    },
+    {
+     "source": "inSella instrumented 0-400 m test of the V-Strom 650 XT, Corrsys-Datron DAS-1 (Italy, 2015 bike)",
+     "weight": 1.0,
+     "real_et": 13.0,
+     "sim_et": 13.3051,
+     "delta": 0.3051,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "KTM",

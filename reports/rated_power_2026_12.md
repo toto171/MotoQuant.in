@@ -682,3 +682,55 @@ Left to split, from sections 9 and 10: Tuono 1000 R, 1190 RC8 R, XSR700,
 Scrambler Icon 800, 650NK, Versys 650, V-Strom 650 and Tiger Sport 660. The
 Tuono and RC8's tests carry Sport Rider's measured wheel power and weight, so
 their split would move only curve shape.
+
+## 12. Split by year: Versys 650 and V-Strom 650
+
+Two rows from section 10 that spanned a rating change, split together.
+
+**Versys 650.** The row ran 2015-2024 at 68.0 hp (the 69 PS figure read as
+hp). Kawasaki rated the 2015-2020 bike 69 PS (51 kW) at 8,500 rpm and 64 Nm
+at 7,000, and the 2021 Euro 5 bike 67 PS (49 kW) at 8,500 and 61 Nm at 7,000
+(Motorrad & Reisen's year blocks; Le Repaire des Motards' 2015 fiche, 69 cv;
+moto.it's 2021-24 listing, 67 CV / 49 kW). The only scored test is a 2017 one
+(zeroto60times, weight 0.5).
+
+**V-Strom 650.** The row ran 2012-2023 at 70.0 hp and 62 Nm, about the 2017
+European rating. Suzuki's archive prints 49 kW at 8,800 rpm for the 2012
+generation and 51 kW for 2017; Motorrad & Reisen prints 67 PS (49 kW) and
+60 Nm at 6,400 for 2013-2016 and 71 PS (52 kW) for 2017-2020, 1000PS 67 PS
+for 2015, and Le Repaire des Motards 71 cv for 2017-2020. Suzuki's 2012
+European launch material printed 69 PS (50.7 kW), which Motorrad & Reisen's
+2012 block and Le Repaire's 2012 fiche repeat; the later years' tables, which
+cover the tested 2015 bikes, print 67 PS, and Suzuki's own archive 49 kW, so
+the 2012-2016 row takes 49 kW. For 2017 on, Europe's 52 kW is used over the
+archive's 51 kW, as for the GSX-S1000 (section 5). Both scored tests, inSella's
+0-400 m and Motorcycle Consumer News' quarter mile quoted by zeroto60times,
+are of 2015 bikes.
+
+| Row | Rating | Torque | Scored on |
+|---|---|---|---|
+| Versys 650 (2015-2020) | 51 kW (68.4 hp) at 8,500 rpm | 64 Nm at 7,000 | zeroto60times 2017 |
+| Versys 650 (2021-2024) | 49 kW (65.7 hp) at 8,500 rpm | 61 Nm at 7,000 | not tested |
+| V-Strom 650 (2012-2016) | 49 kW (65.7 hp) at 8,800 rpm | 60 Nm at 6,400 | inSella 2015, MCN 2015 |
+| V-Strom 650 (2017-2023) | 52 kW (69.7 hp) at 8,800 rpm | 62 Nm at 6,500 | not tested |
+
+Gearing, mass and chassis figures are the earlier bikes' on all four. The
+split runs in `patch_2026_12_15_market_splits.py`, as in section 11; each new
+row has its old row's part fits (37,380 to 37,506). Akrapovic's full-system
+table for the "Versys 650 (2020 on)" now takes in the 2021-2024 row, so the
+mod catalog's twin / triple full-system line (`TWIN_TRIPLE_FULL_MIN_HP`,
+the catalog power of the smallest bike tested) moves from 67.3 to 65.7 hp,
+agreed with the mod audit; the class lists do not change.
+
+Effect: baselines bit-identical. The V-Strom 650 2012-2016 row, 6 % less
+powerful, goes from 0.21 s to 0.40 s slow on the mean of its two tests; the
+Versys 650 from -0.072 s to -0.085 s. The class goes from 0.3906 s to 0.4087 s
+over 10 (bias -0.0648 to -0.0484 s); the headline from 0.2182 s to 0.2188 s
+over 291, bias -0.0383 to -0.0378 s (recorded with ALLOW_REGRESSION: the dip
+comes from the maker figure). Bike models 543 to 545. Report
+`reports/acc_final_2026_12_21_versys_vstrom_split.json`.
+
+The V-Strom's slow miss is not its rating: inSella's road tests run slow of
+the simulation for the Tuareg 660 and Ténéré 700 too (section 10). Left to
+split: Tuono 1000 R, 1190 RC8 R, XSR700, Scrambler Icon 800, 650NK and Tiger
+Sport 660.

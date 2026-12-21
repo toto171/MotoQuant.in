@@ -969,10 +969,6 @@
    "class": "adventure",
    "why": "not read yet"
   },
-  "Kawasaki|Versys 650|2015": {
-   "class": "mid_twin_500_700",
-   "why": "needs a split by year: Kawasaki rated 69 PS (51 kW) at 8,500 rpm for 2015-2020 and 67 PS (49 kW) from the 2021 Euro 5 bike (Motorrad & Reisen), and this row runs 2015-2024"
-  },
   "Kawasaki|Versys-X 300|2017": {
    "class": "entry_200_300",
    "why": "not read yet"
@@ -1204,10 +1200,6 @@
   "Suzuki|V-Strom 1050|2023": {
    "class": "adventure",
    "why": "not read yet"
-  },
-  "Suzuki|V-Strom 650 (DL650)|2012": {
-   "class": "mid_twin_500_700",
-   "why": "needs a split by year: 2012-2016 is 69 PS (50.7 kW; some blocks 67 PS/49 kW) and the 2017 update 71 PS (52 kW) (Motorrad & Reisen), and this row runs 2012-2023"
   },
   "Suzuki|V-Strom 800DE|2023": {
    "class": "adventure",

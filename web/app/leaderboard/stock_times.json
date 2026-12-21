@@ -3346,6 +3346,17 @@
    "trap_kmh": 162.4
   },
   {
+   "id": 214,
+   "manufacturer": "Kawasaki",
+   "model": "Versys 650 (2015-2020)",
+   "year_from": 2015,
+   "year_to": 2020,
+   "category": "adventure",
+   "displacement_cc": 649.0,
+   "et_s": 12.992,
+   "trap_kmh": 161.2
+  },
+  {
    "id": 252,
    "manufacturer": "Moto Guzzi",
    "model": "V85 TT (2019-2026)",
@@ -3355,17 +3366,6 @@
    "displacement_cc": 853.0,
    "et_s": 13.001,
    "trap_kmh": 163.4
-  },
-  {
-   "id": 214,
-   "manufacturer": "Kawasaki",
-   "model": "Versys 650 (2015-2024)",
-   "year_from": 2015,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 649.0,
-   "et_s": 13.005,
-   "trap_kmh": 161.0
   },
   {
    "id": 4596,
@@ -3379,15 +3379,15 @@
    "trap_kmh": 163.3
   },
   {
-   "id": 220,
+   "id": 4657,
    "manufacturer": "Suzuki",
-   "model": "V-Strom 650 (DL650) (2012-2023)",
-   "year_from": 2012,
+   "model": "V-Strom 650 (DL650) (2017-2023)",
+   "year_from": 2017,
    "year_to": 2023,
    "category": "adventure",
    "displacement_cc": 645.0,
-   "et_s": 13.06,
-   "trap_kmh": 162.0
+   "et_s": 13.058,
+   "trap_kmh": 161.6
   },
   {
    "id": 1261,
@@ -3412,6 +3412,17 @@
    "trap_kmh": 174.9
   },
   {
+   "id": 4656,
+   "manufacturer": "Kawasaki",
+   "model": "Versys 650 (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 649.0,
+   "et_s": 13.164,
+   "trap_kmh": 158.6
+  },
+  {
    "id": 4606,
    "manufacturer": "Indian",
    "model": "Chief Bobber Dark Horse (2022-2026)",
@@ -3421,6 +3432,17 @@
    "displacement_cc": 1890.0,
    "et_s": 13.222,
    "trap_kmh": 157.6
+  },
+  {
+   "id": 220,
+   "manufacturer": "Suzuki",
+   "model": "V-Strom 650 (DL650) (2012-2016)",
+   "year_from": 2012,
+   "year_to": 2016,
+   "category": "adventure",
+   "displacement_cc": 645.0,
+   "et_s": 13.251,
+   "trap_kmh": 158.6
   },
   {
    "id": 793,
