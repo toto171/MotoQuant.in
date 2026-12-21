@@ -191,6 +191,9 @@ ONBOARD_LOGGER_ROWS = {
     ("CFMoto", "675SR-R", 2025),
     ("CFMoto", "800NK", 2024),
     ("Yamaha", "MT-07 (2025-2026)", 2025),
+    # 2026-12-21: the Speed Twin 1200 split binds inSella's 2023 test to the
+    # 2021-2024 row (reports/rated_power_2026_12.md section 11).
+    ("Triumph", "Speed Twin 1200", 2023),
 }
 
 #: rows whose timing convention could NOT be established (aggregators,

@@ -209,8 +209,10 @@ class TestBands:
             # crossed into the middle band (reports/rated_power_2026_12.md,
             # section 9). The Tuareg 660 then took Aprilia's exact 58.84 kW
             # (78.9 hp; the 59 kW was that figure rounded) and is back in the
-            # middle band (reports/rated_power_2026_12.md, section 10).
-            "ST-SLIP-U": 277,
+            # middle band (reports/rated_power_2026_12.md, section 10). The
+            # Speed Twin 1200 split adds two large-band rows, the 2021-2024
+            # bike at 98.7 hp and the 2025-2026 bike at 103.5 hp (section 11).
+            "ST-SLIP-U": 279,
             "ST-SLIP-U-S": 80,
             "ST-SLIP-U-MID": 40,
         }

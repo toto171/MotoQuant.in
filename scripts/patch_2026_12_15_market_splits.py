@@ -15,6 +15,11 @@ test scored on them:
   Suzuki changed the gearbox (1st and 6th) and the final drive (17/41 to
   17/45) for 2023, and inSella's test bike is a 2023 one. Now 2020-2022 and
   2023-2026, each on its own gearbox, the 2023 bike at Suzuki's 242 kg.
+* "Speed Twin 1200" 2019-2026 (added 2026-12-21, reports/rated_power_2026_12.md
+  section 11): Triumph rated the 2019-2020 bike 97 PS at 6,750 rpm, the 2021
+  Euro 5 bike 100 PS at 7,250 and the 2025 bike 105 PS at 7,750; the row
+  carried 100 PS at 6,750. inSella tested a 2020 and a 2023 bike. Now
+  2019-2020, 2021-2024 and 2025-2026.
 
 This patch:
 
@@ -56,7 +61,11 @@ from patch_2026_12_01_new_models import fill_fitments  # noqa: E402
 
 from motoquant.database import MotoQuantDB  # noqa: E402
 from motoquant.scraper.importer import import_batch  # noqa: E402
-from motoquant.scraper.known_bikes import SUZUKI_VSTROM_1050_2023  # noqa: E402
+from motoquant.scraper.known_bikes import (  # noqa: E402
+    SUZUKI_VSTROM_1050_2023,
+    TRIUMPH_SPEED_TWIN_1200_2021,
+    TRIUMPH_SPEED_TWIN_1200_2025,
+)
 from motoquant.scraper.known_bikes_extended import (  # noqa: E402
     HONDA_CB650F_2017,
     TRIUMPH_BONNEVILLE_T100_2021,
@@ -67,9 +76,16 @@ RENAMES = (
     ("Triumph", "Bonneville T100 (2017-2026)", "Bonneville T100 (2017-2020)", 2020),
     ("Honda", "CB650F (2014-2018)", "CB650F (2014-2016)", 2016),
     ("Suzuki", "V-Strom 1050 (2020-2026)", "V-Strom 1050 (2020-2022)", 2022),
+    ("Triumph", "Speed Twin 1200 (2019-2026)", "Speed Twin 1200 (2019-2020)", 2020),
 )
 
-NEW_SPECS = (TRIUMPH_BONNEVILLE_T100_2021, HONDA_CB650F_2017, SUZUKI_VSTROM_1050_2023)
+NEW_SPECS = (
+    TRIUMPH_BONNEVILLE_T100_2021,
+    HONDA_CB650F_2017,
+    SUZUKI_VSTROM_1050_2023,
+    TRIUMPH_SPEED_TWIN_1200_2021,
+    TRIUMPH_SPEED_TWIN_1200_2025,
+)
 
 #: The importer writes "Scraped at <spec.scraped_at>" into each provenance
 #: row; a fixed date keeps a re-run from adding fresh copies.
