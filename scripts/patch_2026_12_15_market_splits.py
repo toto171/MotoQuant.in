@@ -30,6 +30,10 @@ test scored on them:
   section 13): Ducati rated the 2014-2016 base bike 135 PS (99 kW) and the
   2017 update 150 hp (110.3 kW); the row carried the 2017 figure, and
   MotoStatz's test bike is a 2017-on 1200 S. Now 2014-2016 and 2017-2021.
+* "XSR700" 2018-2024 (added 2026-12-21, reports/rated_power_2026_12.md
+  section 14): Yamaha rated the 2018-2020 bike 55.0 kW at 9,000 rpm and the
+  2021 Euro 5 bike 54.0 kW at 8,750; the row carried the earlier figure (as
+  PS-as-hp), and MotoStatz's test bike is a 2022. Now 2018-2020 and 2021-2024.
 
 This patch:
 
@@ -82,6 +86,7 @@ from motoquant.scraper.known_bikes import (  # noqa: E402
 from motoquant.scraper.known_bikes_extended import (  # noqa: E402
     HONDA_CB650F_2017,
     TRIUMPH_BONNEVILLE_T100_2021,
+    YAMAHA_XSR700_2021,
 )
 
 #: (manufacturer, old row name, new row name, new year_to)
@@ -98,6 +103,7 @@ RENAMES = (
         2016,
     ),
     ("Ducati", "Monster 1200 (2014-2021)", "Monster 1200 (2014-2016)", 2016),
+    ("Yamaha", "XSR700 (2018-2024)", "XSR700 (2018-2020)", 2020),
 )
 
 NEW_SPECS = (
@@ -109,6 +115,7 @@ NEW_SPECS = (
     KAWASAKI_VERSYS_650_2021,
     SUZUKI_VSTROM_650_2017,
     DUCATI_MONSTER_1200_2017,
+    YAMAHA_XSR700_2021,
 )
 
 #: The importer writes "Scraped at <spec.scraped_at>" into each provenance

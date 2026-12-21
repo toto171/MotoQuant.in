@@ -4862,6 +4862,6 @@ nitrous rows are checked.
 
 Code and re-pins: 484 rows with a writing, 279 marked, 517 parts.
 
-Evidence: a "phantom_parts" row. DB: part 340 removed. Fits 37,566 ->
-37,561, parts 518 -> 517. No stock time moves: the baselines are
+Evidence: a "phantom_parts" row. DB: part 340 removed. Fits 37,625 ->
+37,620 (on main after the XSR700 split), parts 518 -> 517. No stock time moves: the baselines are
 bit-identical and accuracy matches its baseline.
