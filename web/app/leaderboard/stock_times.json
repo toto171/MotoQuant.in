@@ -3489,17 +3489,6 @@
    "trap_kmh": 160.1
   },
   {
-   "id": 774,
-   "manufacturer": "Honda",
-   "model": "NC750X (2021-2026)",
-   "year_from": 2021,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 745.0,
-   "et_s": 13.404,
-   "trap_kmh": 155.5
-  },
-  {
    "id": 775,
    "manufacturer": "CFMoto",
    "model": "450SR (2022-2026)",
@@ -3544,15 +3533,15 @@
    "trap_kmh": 158.6
   },
   {
-   "id": 1721,
+   "id": 774,
    "manufacturer": "Honda",
-   "model": "X-ADV 750 (2021-2026)",
+   "model": "NC750X (2021-2026)",
    "year_from": 2021,
    "year_to": 2026,
    "category": "adventure",
    "displacement_cc": 745.0,
-   "et_s": 13.551,
-   "trap_kmh": 157.4
+   "et_s": 13.511,
+   "trap_kmh": 154.0
   },
   {
    "id": 118,
@@ -3597,6 +3586,17 @@
    "displacement_cc": 249.0,
    "et_s": 13.622,
    "trap_kmh": 164.7
+  },
+  {
+   "id": 1721,
+   "manufacturer": "Honda",
+   "model": "X-ADV 750 (2021-2026)",
+   "year_from": 2021,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 745.0,
+   "et_s": 13.654,
+   "trap_kmh": 156.1
   },
   {
    "id": 186,
