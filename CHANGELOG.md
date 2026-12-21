@@ -11,6 +11,12 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — Holley's "Sniper" nitrous row for the Hayabusa (2026-12-21)
+- Holley's NOS "Sniper" nitrous kits are car kits (four-barrel carburettor
+  plates, eight-cylinder EFI kits). NOS's motorcycle kit for big fours is
+  already represented on the Hayabusa by the NOS litre row. Fits 37,620 ->
+  37,616, parts 517 -> 516; stock times unchanged (report section 68).
+
 ### Removed — the TTS supercharger row for the S 1000 RR (2026-12-21)
 - TTS Performance sells Rotrex supercharger kits for Harley-Davidson,
   Honda, Kawasaki, Suzuki, Triumph and Yamaha bikes. Neither its own shop

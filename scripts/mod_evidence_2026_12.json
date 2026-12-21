@@ -5881,6 +5881,19 @@
      "max": 0.4549,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
+   },
+   "HOLLEY-SNIPER-75-GSXR": {
+    "claimed": "Holley 'Sniper 75-Shot Hayabusa Direct' (drag_specific.py; nitrous, direct port, 75 hp shot, 2.5 kg bottle, +5.8 kg unsourced; Rs 65,000 'Holley Performance'; fit: Suzuki I4 1299-1341 cc sport = Hayabusa Gen1, 2008-2012, 2021-2024, 25th Anniversary)",
+    "search_1": "section 68 (21 Dec 2026), the audit: Holley sells nitrous under its NOS brand. NOS 'Sniper' is a car line: JEGS 741-07001 'Sniper Nitrous System Holley and Edelbrock Squarebore 4-bbl Carbs' (100-150 hp, 'Semi Universal', not a motorcycle product). NOS's motorcycle kit for big fours is 03008NOS, 'Four-cylinder, Four stroke engines over 700cc, includes 2 lb blue bottle', wet, jetting 36/48/60/68 hp, max 125 (bdunlimited.com). Holley's own discontinued 02202NOS page is a V8 kit; its sidebar names a 'Powersport Nitrous Systems' category with no items shown.",
+    "search_2": "not found: a fresh reader given the maker and product read a NOS 07006NOS page ('8 cylinder Multi-Fit Sniper Wet EFI nitrous kits', 75-100-125 hp, no motorcycle), Holley's nitrous menu (EFI, carbureted plate, direct port, diesel, Powersport; no Sniper motorcycle kit) and two 03008NOS pages (bdunlimited.com, shdp.ca: over 700 cc, wet, 36-68 hp jets, max 125); no Holley or NOS Sniper kit for a motorcycle or the Hayabusa.",
+    "nearest_real": "NOS 03008NOS motorcycle 4-cylinder 4-stroke wet fogger kit (over 700 cc), which row NOS-WET-60-LITRE already stands for on all four Hayabusas (one row per product per bike), so no rename",
+    "quarter_mile_gain_s": {
+     "bikes": 4,
+     "min": 0.4737,
+     "median": 0.5581,
+     "max": 0.6234,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {

@@ -4865,3 +4865,49 @@ Code and re-pins: 484 rows with a writing, 279 marked, 517 parts.
 Evidence: a "phantom_parts" row. DB: part 340 removed. Fits 37,625 ->
 37,620 (on main after the XSR700 split), parts 518 -> 517. No stock time moves: the baselines are
 bit-identical and accuracy matches its baseline.
+
+## 68. Holley's "Sniper" Hayabusa nitrous row: Sniper kits are car kits
+
+This section starts on the nitrous rows that the boost rows came in with.
+The first is `HOLLEY-SNIPER-75-GSXR`, "Holley Sniper 75-Shot Hayabusa
+Direct": a 75 hp direct-port shot with a 2.5 kg bottle, +5.8 kg, Rs 65,000.
+It fitted the four Hayabusas, for a simulated gain of 0.47 to 0.62 s.
+
+Holley sells nitrous under its NOS brand. NOS's "Sniper" kits are car kits:
+
+- 07001NOS is a plate kit for square-bore four-barrel carburettors (JEGS:
+  "Semi Universal", 100-150 hp).
+- 07006NOS is one of the "8 cylinder Multi-Fit Sniper Wet EFI nitrous kits".
+
+NOS's motorcycle kit for big fours is 03008NOS, "Four-cylinder, Four stroke
+engines over 700cc, includes 2 lb blue bottle". It is a wet fogger kit with
+36, 48, 60 and 68 hp jets and a 125 hp maximum, and it names no bike. A fresh
+reader, given only the maker and product, found the same: no Sniper kit and
+no Holley or NOS kit for a motorcycle by name.
+
+| Row | Claimed | Fitted | Gain (s) | Finding |
+|---|---|---|---|---|
+| `HOLLEY-SNIPER-75-GSXR` | Holley Sniper 75-Shot Hayabusa Direct, Rs 65,000 | Hayabusa Gen1, 2008-2012, 2021-2024, 25th Anniversary | 0.47-0.62 | NOS Sniper kits are car kits; no Hayabusa kit |
+
+The row is removed (`phantom_parts.REMOVED_PARTS`, a tombstone in
+`drag_specific.py`). Its entry in the December nitrous-model patch
+(`patch_2026_12_15_mod_physics.py`) goes too. It is not renamed to 03008NOS:
+`NOS-WET-60-LITRE` already stands for that kit on all four Hayabusas, and a
+bike gets one row per real product.
+
+Leads for the other nitrous rows:
+- The NOS 20-shot "commuter" and 40-shot "mid-size" rows: NOS's motorcycle
+  line is sold by engine type, and only the four-cylinder kit was read.
+- ZEX's dry 30-shot "Sport 400-600": ZEX's sportbike kit pages did not load.
+- Nitrous Express's "Wet 50-Shot R1 Kit": Nitrous Express sells four-cylinder
+  sportbike kits (62000, dry, "ANY Sportbike air lid") and Hayabusa spray
+  bars (62201). No R1-named wet kit was found yet.
+- Schnitz's "Indian Market Kit": Schnitz Racing's own site could not be read.
+
+Code and re-pins: 483 rows with a writing, 278 marked, 516 parts, 16
+nitrous kits (`test_nitrous_window`). The optimizer swap-repair test's
+pool takes NOS's litre kit (331) in place of the removed row.
+
+Evidence: a "phantom_parts" row. DB: part 333 removed. Fits 37,620 ->
+37,616, parts 517 -> 516. No stock time moves: the baselines are
+bit-identical and accuracy matches its baseline.

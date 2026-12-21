@@ -183,42 +183,13 @@ def seed_drag_specific(db) -> int:
         ]
     )
 
-    # Holley & Nitrous Express premium litre systems
+    # Nitrous Express premium litre system
     parts.extend(
         [
-            {
-                "category": "nitrous",
-                "brand": "Holley",
-                "model_name": "Holley Sniper 75-Shot Hayabusa Direct",
-                "part_number": "HOLLEY-SNIPER-75-GSXR",
-                "specs": {
-                    "shot_hp": 75,
-                    "type": "direct_port",
-                    "bottle_size_kg": 2.5,
-                    "fuel_type": "pump_gas",
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 75.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 5.8},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1299,
-                        "displacement_max_cc": 1341,
-                        "categories": ["sport"],
-                    },
-                    "description": "Holley Sniper 75-shot direct-port for Suzuki Hayabusa litre-class drag",
-                },
-                "price_inr": 65000,
-                "availability": "order",
-                "retailer": "Holley Performance",
-                "delivery_days": 30,
-            },
+            # Holley Hayabusa nitrous: HOLLEY-SNIPER-75-GSXR removed 2026-12-21
+            # (mod audit section 68): Holley's NOS "Sniper" kits are car kits;
+            # NOS's four-cylinder motorcycle kit is row NOS-WET-60-LITRE's kind.
+            # Listed in seed_catalogs/phantom_parts.py.
             {
                 "category": "nitrous",
                 "brand": "Nitrous Express",
