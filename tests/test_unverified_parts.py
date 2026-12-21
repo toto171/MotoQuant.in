@@ -361,7 +361,8 @@ def test_fresh_seed_carries_the_rows_and_the_mark():
 
 # sections 54, 61 and 64: rows never removed, marked unverified; part ->
 # catalog bikes fitted, and the evidence section that holds its reads
-UNSETTLED_FITTED = {"AR-RE650-FS": 6, "KW-C1-KIT": 317, "SCH-TURBO-HAYA": 4}
+# KW-C1-KIT 317 -> 319: the Speed Twin 1200 split (2026-12-21) adds two rows it fits.
+UNSETTLED_FITTED = {"AR-RE650-FS": 6, "KW-C1-KIT": 319, "SCH-TURBO-HAYA": 4}
 UNSETTLED_EVIDENCE = {
     "AR-RE650-FS": "re650_exhausts",
     "KW-C1-KIT": "boost_kits",

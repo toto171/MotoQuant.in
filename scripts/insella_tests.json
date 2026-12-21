@@ -3109,16 +3109,16 @@
    },
    "measured_figures_agree": true,
    "weight_basis_quote": null,
-   "decision": "second_test",
+   "decision": "benchmark",
    "manufacturer": "Triumph",
    "model": "Speed Twin 1200",
    "year": 2023,
-   "reason": "Second test of the same model next to the 2020 test. Its roll-on cells (13,6 and 25,3) equal the CB750 Hornet page's; the times, top speed and braking are its own.",
+   "reason": "Catalog Speed Twin 1200 (2021-2024), split from the 2019-2026 row on 2026-12-21 (Triumph rated the 2021 Euro 5 bike 100 PS at 7,250 rpm, the 2019-2020 bike 97 PS at 6,750); no other test of the 2021-2024 bike. Until the split it was a second test of the 2019-2026 row, next to the 2020 test. Its roll-on cells (13,6 and 25,3) equal the CB750 Hornet page's; the times, top speed and braking are its own.",
    "row": {
     "et": 11.8,
     "trap_kmh": 0.0,
     "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2023 bike)",
-    "test_id": "insella"
+    "test_id": null
    }
   },
   {

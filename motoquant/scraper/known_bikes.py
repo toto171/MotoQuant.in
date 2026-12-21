@@ -10749,17 +10749,27 @@ TRIUMPH_SPEED_TWIN_1200_2019 = spec_from_dict(
         "model_name": "Speed Twin 1200",
         "model_code": "T1200",
         "year_from": 2019,
-        "year_to": 2026,
+        "year_to": 2020,
         "category": "naked",
         "displacement_cc": 1200.0,
         "bore_mm": 97.6,
         "stroke_mm": 80.0,
         "compression_ratio": 12.1,
         "cylinders": 2,
-        "peak_power_hp": 100.0,
+        # Split by Triumph's ratings (reports/rated_power_2026_12.md section 11):
+        # the 2019-2020 bike is 97 PS at 6,750 rpm and 112 Nm at 4,950; the row
+        # had run 2019-2026 with the 2021 bike's 100 PS and the 2019 rpm.
+        "rated_power": {
+            "kw": 71.5,
+            "reads": [
+                "Triumph 2019 Speed Twin media kit: '97 PS / 96 bhp (71.5 kW) @ 6,750 rpm', '112 Nm @ 4,950 rpm'",
+                "Le Repaire des Motards Speed Twin 2019-2020: '97 ch à 6.750 tours/minute' (71.3 kW, within 0.3 %)",
+            ],
+        },
+        "peak_power_hp": 95.9,
         "peak_power_rpm": 6750,
         "peak_torque_nm": 112.0,
-        "peak_torque_rpm": 4250,
+        "peak_torque_rpm": 4950,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "sohc",
@@ -10775,6 +10785,98 @@ TRIUMPH_SPEED_TWIN_1200_2019 = spec_from_dict(
         # Replaces 216 kg, which is the 2021 model's wet weight.
         "dry_mass_kg": 196.0,
         "raw_data": {"dry_mass_label": "Dry Weight"},
+        "wheelbase_mm": 1413.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "160/60ZR17",
+        "cd": 0.76,
+        "frontal_area_m2": 0.55,
+    },
+    source_name="spec_sheet",
+)
+
+TRIUMPH_SPEED_TWIN_1200_2021 = spec_from_dict(
+    {
+        "manufacturer": "Triumph",
+        "model_name": "Speed Twin 1200",
+        "model_code": "T1200-2021",
+        "year_from": 2021,
+        "year_to": 2024,
+        "category": "naked",
+        "displacement_cc": 1200.0,
+        "bore_mm": 97.6,
+        "stroke_mm": 80.0,
+        "compression_ratio": 12.1,
+        "cylinders": 2,
+        # The Euro 5 update (reports/rated_power_2026_12.md section 11): 100 PS at
+        # 7,250 rpm and 112 Nm at 4,250. Gearing and chassis figures are the
+        # 2019 bike's; no document for a change was found.
+        "rated_power": {
+            "kw": 73.6,
+            "reads": [
+                "Triumph 2021 Speed Twin 1200 media kit: '100 PS / 98.6 bhp (73.6 kW) @ 7250 rpm', '112 Nm @ 4250 rpm', wet weight '216 kg'",
+                "Le Repaire des Motards Speed Twin 2021-2024: '100 ch (73,6 kW) à 7.250 tours/minute', '216 kg, tous pleins faits'",
+            ],
+        },
+        "peak_power_hp": 98.7,
+        "peak_power_rpm": 7250,
+        "peak_torque_nm": 112.0,
+        "peak_torque_rpm": 4250,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "sohc",
+        "gears": 6,
+        "gear_ratios": [2.687, 1.842, 1.400, 1.125, 0.961, 0.851],
+        "front_sprocket": 18,
+        "rear_sprocket": 43,
+        "chain_pitch": "525",
+        # Triumph's published wet weight, 216 kg, for this generation: Triumph's 2021 media kit and Le Repaire des Motards ('216 kg, tous pleins faits').
+        "wet_mass_kg": 216.0,
+        "wheelbase_mm": 1413.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "160/60ZR17",
+        "cd": 0.76,
+        "frontal_area_m2": 0.55,
+    },
+    source_name="spec_sheet",
+)
+
+TRIUMPH_SPEED_TWIN_1200_2025 = spec_from_dict(
+    {
+        "manufacturer": "Triumph",
+        "model_name": "Speed Twin 1200",
+        "model_code": "T1200-2025",
+        "year_from": 2025,
+        "year_to": 2026,
+        "category": "naked",
+        "displacement_cc": 1200.0,
+        "bore_mm": 97.6,
+        "stroke_mm": 80.0,
+        "compression_ratio": 12.1,
+        "cylinders": 2,
+        # The 2025 update (reports/rated_power_2026_12.md section 11): 105 PS at
+        # 7,750 rpm and 112 Nm at 4,250, the RS's engine. Gearing and chassis
+        # figures are the 2019 bike's; no document for a change was found.
+        "rated_power": {
+            "kw": 77.2,
+            "reads": [
+                "Triumph UK Speed Twin 1200 specification: 'Max Power EC 105 PS / 103.5 bhp (77.2 kW) @ 7,750 rpm', 'Max Torque EC 112 Nm @ 4,250 rpm', 'Wet Weight 216 kg'",
+                "Le Repaire des Motards Speed Twin 2025: '105 ch (77,2 kW) à 7.750 tours/minute'",
+            ],
+        },
+        "peak_power_hp": 103.5,
+        "peak_power_rpm": 7750,
+        "peak_torque_nm": 112.0,
+        "peak_torque_rpm": 4250,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "sohc",
+        "gears": 6,
+        "gear_ratios": [2.687, 1.842, 1.400, 1.125, 0.961, 0.851],
+        "front_sprocket": 18,
+        "rear_sprocket": 43,
+        "chain_pitch": "525",
+        # Triumph's published wet weight, 216 kg, for this generation: Triumph UK specification page ('Wet Weight 216 kg') and motorcyclespecs 2025 ('216kg').
+        "wet_mass_kg": 216.0,
         "wheelbase_mm": 1413.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -14803,6 +14905,8 @@ ALL_KNOWN_BIKES = [
     TRIUMPH_BONNEVILLE_T120_2016,
     TRIUMPH_THRUXTON_1200_2016,
     TRIUMPH_SPEED_TWIN_1200_2019,
+    TRIUMPH_SPEED_TWIN_1200_2021,
+    TRIUMPH_SPEED_TWIN_1200_2025,
     TRIUMPH_TIGER_1200_2022,
     # MV Agusta (worldwide)
     MV_AGUSTA_F4_1000_2010,

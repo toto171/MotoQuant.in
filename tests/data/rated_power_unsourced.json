@@ -1293,10 +1293,6 @@
    "class": "big_road_1100p",
    "why": "not read yet"
   },
-  "Triumph|Speed Twin 1200|2019": {
-   "class": "sport_twin_600_1300",
-   "why": "row spans the 2021 update: Triumph's 2019 media kit '97 PS / 96 BHP (71.5 kW) @ 6,750 rpm', Motorrad & Reisen 2021-23 '100 PS ( 74 kW ) bei 7.250'; the bound inSella tests are 2020 and 2023 bikes, one on each side; needs a split by year"
-  },
   "Triumph|Street Triple 675 (2007-2012)|2007": {
    "class": "litre_sport_600_1000",
    "why": "market split: Motorrad & Reisen 2007 '106 PS ( 78 kW )' and motorcyclespecs '78 kW' match the French 106 ch version; moto-net's maker sheet prints the full version at 108 ch @ 11,700"

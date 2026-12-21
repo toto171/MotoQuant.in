@@ -643,3 +643,42 @@ The class's error is not in its ratings: they moved under 1 hp each. Its
 largest misses are inSella's 0-400 m road tests (see the class note on the
 validation page), which this pass does not touch. Next: the six sport-twin
 and three mid-twin rows that need a split by year.
+
+## 11. Split by year: Speed Twin 1200
+
+The first of the rows that span a rating update. The catalog's Speed Twin 1200
+ran 2019-2026 at 100 hp and 6,750 rpm, a mix of two ratings: Triumph rated
+the 2019-2020 bike 97 PS (71.5 kW) at 6,750 rpm and 112 Nm at 4,950 (its
+2019 media kit), the 2021 Euro 5 bike 100 PS (73.6 kW) at 7,250 rpm and
+112 Nm at 4,250 (its 2021 media kit), and the 2025 bike 105 PS (77.2 kW) at
+7,750 rpm (its UK specification page). Le Repaire des Motards prints the same
+three generations (97 ch, 100 ch / 73,6 kW, 105 ch / 77,2 kW); Motorrad &
+Reisen gives 100 PS from 2019, its 2019-2020 blocks carrying the 2021 figure.
+inSella tested a 2020 bike and a 2023 bike, one on each side of the update.
+
+The row is now three, each with its maker kW and two reads:
+
+| Row | Rating | Torque | Mass | Scored on |
+|---|---|---|---|---|
+| Speed Twin 1200 (2019-2020) | 71.5 kW (95.9 hp) at 6,750 rpm | 112 Nm at 4,950 | 196 kg dry (as before) | inSella 2020 |
+| Speed Twin 1200 (2021-2024) | 73.6 kW (98.7 hp) at 7,250 rpm | 112 Nm at 4,250 | 216 kg wet (Triumph) | inSella 2023 |
+| Speed Twin 1200 (2025-2026) | 77.2 kW (103.5 hp) at 7,750 rpm | 112 Nm at 4,250 | 216 kg wet (Triumph) | not tested |
+
+Gearing and chassis figures are the 2019 bike's on all three: no document
+for a change was found. The split runs in `patch_2026_12_15_market_splits.py`
+(first in the reseed chain), which narrows the old row in place, keeping its
+id, and imports the two later rows; each new row has the old row's 61 part
+fits. inSella's 2023 test, a second test of the old row until now, becomes
+the 2021-2024 row's bound test.
+
+Effect: baselines bit-identical. The 2019-2020 bike, scored on the 2020 test
+alone, goes from -0.064 s (the mean of both tests) to -0.033 s; the 2021-2024
+bike is -0.013 s. The class goes from 0.1713 s over 48 to 0.1671 s over 49
+(bias -0.0254 to -0.0244 s); the headline from 0.2192 s over 290 to 0.2182 s
+over 291, bias -0.0385 to -0.0383 s. Bike models 541 to 543, published tests
+316 to 317. Report `reports/acc_final_2026_12_21_speed_twin_split.json`.
+
+Left to split, from sections 9 and 10: Tuono 1000 R, 1190 RC8 R, XSR700,
+Scrambler Icon 800, 650NK, Versys 650, V-Strom 650 and Tiger Sport 660. The
+Tuono and RC8's tests carry Sport Rider's measured wheel power and weight, so
+their split would move only curve shape.
