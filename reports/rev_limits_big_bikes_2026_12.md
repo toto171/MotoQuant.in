@@ -250,3 +250,36 @@ Raid (no test) move 0.05 and 0.02 s. Top speed: 82 matched, mean 9.6 -> 9.7
 km/h, bias +2.5 -> +2.6: the R7 now reaches 230 km/h against MCN's 220.
 Leads: the R7's 0.40 s miss with its trap 7 km/h low (drag or power, not the
 limit); the 2025 MT-07's own manual.
+
+## 10. Honda's 745 cc twin, and where a limit can still pay (21 December 2026)
+
+**Which bikes a sourced limit can move.** Before reading documents, each
+unsourced scored bike from 700 cc had its derived limit scaled and its
+quarter mile re-run. Raising the limit 5 or 10 % moves the ET by at most
+0.003 s on every bike tried (ZZR1400, H2 SX SE+, Diavel 1260 S, Diavel V4,
+Rebel 1100, CBR1100XX, 1290 Super Duke R, FTR 1200 S, R 1250 RT): the
+simulated rider shifts before the limiter. Lowering it 5 % moves at most
+0.015 s except on the X-ADV 750 (+0.075 s); lowering it 10 % moves 0.03 to
+0.19 s (X-ADV, V85 TT +0.11, Africa Twin +0.09). A sourced figure pays only
+where the real limit sits well under peak-power rpm x 1.10, so the batch was
+the three quick-running bikes where it might.
+
+| Bike | Figure | Reads | Result |
+|---|---|---|---|
+| Honda X-ADV 750 (2021-2026) | 7,000 rpm redline | Honda Motor Europe 21YM press kit ("revs harder for longer to an increased 7,000rpm redline"); Bennetts BikeSocial ("The redline rises by 600rpm to 7000rpm") | applied; derived was 7,425 |
+| Honda NC750X (2021-2026) | 7,000 rpm redline | Honda 21YM NC750X press kit (dealer copy); Motorcycle.com First Look | applied as a sibling of the X-ADV (same engine and rating, own documents); no scored test |
+| Moto Guzzi V85 TT (2019-2026) | 7,800 rpm limiter | Rider Magazine 2019 first ride | held: Cycle World's dyno run of the 2019 bike peaks at 7,980 rpm and inSella writes it pulls "almeno fino agli 8.000"; the Piaggio workshop manual prints no figure |
+| Honda CRF1100L Africa Twin | none | Honda's 2020 press material prints no redline | nothing to apply |
+
+**Effect** (291 runs, on main 8c15f7b): X-ADV 750 -0.519 -> -0.418 s on
+inSella's 2025 test. Adventure 700+ 0.2705 -> 0.2628 s over 18 (bias -0.2049
+-> -0.1971); headline 0.2188 -> 0.2184 s, bias -0.0376 -> -0.0372. Top speed
+summary unchanged. Baselines bit-identical; the reseed changes the two bikes'
+configs and synthetic curves only. The road class median of sourced limits
+takes one more figure (x1.037) and is now x1.081 over 24, within 0.03 of
+the x1.10 rule.
+Report: `reports/acc_final_2026_12_21_xadv_rev_limit.json`.
+
+Leads: the X-ADV is still 0.42 s quick (its drag figure is uncited and its
+dual-clutch launch is not modelled); a Piaggio document that prints the V85
+TT's limit.

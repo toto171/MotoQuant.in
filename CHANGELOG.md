@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — X-ADV 750 rev limit from Honda's press kit (2026-12-21)
+- The X-ADV 750 (2021-2026) revs to the 7,000 rpm redline Honda prints for the
+  Euro 5 engine (press kit and Bennetts), not the derived 7,425 rpm; the
+  NC750X takes the same figure from its own press kit. The V85 TT's 7,800 rpm
+  limiter (Rider) is held: Cycle World's dyno run peaks at 7,980 rpm.
+- Baselines bit-identical. X-ADV 0.52 s to 0.42 s quick; adventure 0.2705 to
+  0.2628 s, headline 0.2188 to 0.2184 s over 291.
+  `reports/rev_limits_big_bikes_2026_12.md` section 10, report
+  `reports/acc_final_2026_12_21_xadv_rev_limit.json`.
+
 ### Removed — the TTS supercharger row for the S 1000 RR (2026-12-21)
 - TTS Performance sells Rotrex supercharger kits for Harley-Davidson,
   Honda, Kawasaki, Suzuki, Triumph and Yamaha bikes. Neither its own shop
