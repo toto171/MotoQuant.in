@@ -2,10 +2,11 @@
 tests/test_named_fitment.py
 ===========================
 December 2026 mod audit (reports/mod_audit_2026_12.md, sections 19, 22, 26, 31,
-40 and 53-58): rows named for one bike, or for a product line sold per model
+40 and 53-59): rows named for one bike, or for a product line sold per model
 (S&S's Grand National slip-on and full system, sections 55-56; Vance & Hines's
 Hi-Output 2-into-1 and Power Duals, section 57, corrected in section 58, and its
-Scout Hi-Output Grenades, section 58), fit the bikes they are named for
+Scout Hi-Output Grenades, section 58; S&S's Slash Cut slip-ons, section 59), fit
+the bikes they are named for
 and the bikes the maker's list for that product names, not every model of the
 same maker and engine size.
 
@@ -92,6 +93,9 @@ DROPPED = {
     # section 58: the row is Vance & Hines's Hi-Output Grenades for the Scout,
     # which its rule already reached alone
     "VAH-SCOUT-HIO": set(),
+    # section 59: the row is S&S's Slash Cut 50-state slip-ons for the three
+    # 117 cu in Softails its rule already reached
+    "SAS-LRST-SLP": set(),
     # section 57: the row is Vance & Hines's Power Duals Touring head pipe
     "VH-PD-2IN1": {
         "Sportster S (2021-2024)",

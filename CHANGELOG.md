@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — S&S's "Low Rider ST" slip-on row is its Slash Cut (2026-12-21)
+- The S&S "Slip-On Harley-Davidson Low Rider ST (1868cc)" row named no
+  product. S&S sells two street slip-ons for the 117 cu in Softails it fits;
+  the Grand National already has its own row, so this row is the Slash Cut
+  50-state slip-on (550-0752B / 550-0753B). Same three bikes and values; the
+  Breakout 117, named only by dealers, is marked unverified. Fits unchanged
+  at 37,728; stock times unchanged (report section 59).
 ### Fixed — the Road Glide keeps Vance & Hines's Hi-Output 2-into-1; the Scout row is the Hi-Output Grenades (2026-12-16)
 - The section 57 change (further below) dropped the Road Glide from Vance &
   Hines's Hi-Output 2-into-1 row; Vance & Hines lists its Hi-Output RR

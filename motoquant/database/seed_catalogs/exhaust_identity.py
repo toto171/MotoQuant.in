@@ -74,6 +74,13 @@ row is renamed to it here, and its values come from that product.
   18654): head pipes, heat shields and two three-step Grenade mufflers. The
   row is that system and stays a full system on the same bike.
 
+* **S&S's "Slip-On Harley-Davidson Low Rider ST (1868cc)"** (section 59).
+  S&S sells two street slip-ons for the M8 Softail Low Rider ST: the Grand
+  National, which row ``SS-GN-RE`` already gives the same bikes, and the
+  Slash Cut 50-state (550-0752B / 550-0753B). The row is the Slash Cut, so
+  each bike has one row per S&S product; its 1868cc was wrong for the
+  117 cu in (1923cc) bikes its rule fits.
+
 The part number stays as the catalog's key (saved builds name it); the
 name, type and fitment wording change, and so do the product details in
 ``specs`` where the product's page prints them. The old name and type are
@@ -284,6 +291,22 @@ EXHAUST_IDENTITY: dict[str, dict] = {
             "Vance & Hines Hi-Output Grenades 2-into-2 full system 18554 / 18654 "
             "(head pipes, heat shields and two three-step Grenade mufflers) for "
             "the Indian Scout (2015-2019)"
+        ),
+    },
+    # section 59: S&S's other street slip-on for the M8 Softail Low Rider ST
+    # is the Slash Cut 50-state (the Grand National is row SS-GN-RE)
+    "SAS-LRST-SLP": {
+        "was": {
+            "model_name": "Slip-On Harley-Davidson Low Rider ST (1868cc)",
+            "type": "slip_on",
+        },
+        "model_name": "Slash Cut Slip-Ons (50-State) M8 Softail",
+        "type": "slip_on",
+        "notes": (
+            "S&S Cycle Slash Cut 50-state slip-ons 550-0752B (black) / "
+            "550-0753B (chrome) for the M8 Softail; listed for the Low Rider "
+            "S 117 and Low Rider ST 117 (2022-2024) and, by dealers, the "
+            "Breakout 117 (2023-on)"
         ),
     },
 }

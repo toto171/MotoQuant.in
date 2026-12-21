@@ -42,6 +42,10 @@ the bike is listed as checked or unverified.
   Rider S and Low Rider ST; Vance & Hines names the Road Glide for its
   Hi-Output RR (section 58). Vance & Hines's table also names the Breakout,
   which J&P's page says it will not fit, so the Breakout 117 is unverified.
+* **S&S Slash Cut 50-state slip-ons** (``SAS-LRST-SLP``, section 59). S&S
+  lists 2018-2022 Low Riders, which in 2022 are the Low Rider S and ST, and
+  ARH and Biohazard name both 117s. S&S's page stops at 2022; only dealers
+  name the 2023-on Breakout 117, so it is unverified.
 
 Section 42 adds the 600 cc maker-line exhaust rows (``maker_lines.py``
 builds their entries): a bike is checked where a maker or dealer page names
@@ -134,6 +138,22 @@ FIT_CHECKS: dict[str, dict] = {
             "Vance & Hines's table names the Breakout 2018-19 and 2023-24, but "
             "J&P's page for 27331 / 47331 says it 'will not fit Fat Boy or "
             "Breakout models'"
+        ),
+    },
+    "SAS-LRST-SLP": {
+        "checked": ("Low Rider S 117 (2022-2026)", "Low Rider ST (2022-2026)"),
+        "unverified": ("Breakout 117 (2023-2026)",),
+        "basis": (
+            "S&S lists its Slash Cut 50-state slip-ons 550-0752B / 550-0753B "
+            "for 2018-2022 Softail Low Riders (in 2022 the Low Rider S and "
+            "ST), and ARH Custom (Low Rider S 117 and Low Rider ST 117 "
+            "2022-2024) and Biohazard Cycles (2022-2023) name both (mod audit "
+            "section 59)"
+        ),
+        "unverified_why": (
+            "S&S's page covers 2018-2022 Softails (the Breakout 114); the "
+            "2023-on Breakout 117 is named only by dealers' lists (ARH Custom "
+            "FXBR 2023-2026, Biohazard Cycles FXBR 2023)"
         ),
     },
 }

@@ -197,7 +197,8 @@ class TestRenamed:
 
     def test_every_rename_was_read_twice(self):
         # the Tiger's table is in "sourced" (section 28); sections 30, 31, 40,
-        # 54, 57 and 58 keep each rename's two reads with the sweep that found it
+        # 54, 57, 58 and 59 keep each rename's two reads with the sweep that
+        # found it
         data = json.loads(_EVIDENCE.read_text())
         ev = dict(data["adv_cruiser_sweep"]["renamed"])
         ev.update(data["sc_project_rows"]["renamed"])
@@ -205,6 +206,7 @@ class TestRenamed:
         ev.update(data["re650_exhausts"]["renamed"])
         ev.update(data["vh_cruiser_exhausts"]["renamed"])
         ev.update(data["vh_scout_rr"]["renamed"])
+        ev.update(data["ss_slash_cut"]["renamed"])
         assert set(ev) == {pn for pn in EXHAUST_IDENTITY if pn != _TIGER}
         for pn, e in ev.items():
             assert e["url"].startswith("https://"), pn

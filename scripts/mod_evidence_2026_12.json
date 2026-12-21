@@ -3496,6 +3496,67 @@
      }
     ],
     "section_55": "The row fitted every Harley-Davidson and Indian V-twin from 800 cc (23 bikes). S&S sells Grand National slip-ons per model family; the rule names the 13 bikes those listings cover (family names and year overlap count as listed). It loses the Pan America (S&S sells it a different slip-on, 550-1081), both V-Rods (no Grand National in RevZilla's 85-item V-Rod exhaust list or J&P Cycles' V-Rod pages), the Chief, Chief Bobber, Sport Chief, Challenger, Chieftain and Pursuit (S&S's own 2024-2026 Indian lists show Qualifier, Broadhead and Fishtail only), and the FTR 1200 S, whose Grand National slip-on 550-0854 is its own row, SS-FTR1200-SLIP. Values unchanged; the dropped fits were worth 0.046-0.157 s."
+   },
+   {
+    "part_number": "SAS-LRST-SLP",
+    "fits": "S&S Slash Cut 50-state slip-ons (550-0752B black, 550-0753B chrome) for the M8 Softail: S&S lists 2018-2022 Street Bob, Low Rider, Slim, Fat Boy and Breakout (not Fat Bob, Sport Glide or FXDR); ARH Custom lists Low Rider ST 117 and Low Rider S 117 2022-2024 and Breakout 117 2023-2026. S&S's other street slip-on for these bikes, the Grand National, is row SS-GN-RE; the Slash Cut Race (550-0735) is race-only and not listed for the Low Rider ST",
+    "rule_adds": {
+     "models": [
+      "Low Rider ST (2022-2026)",
+      "Low Rider S 117 (2022-2026)",
+      "Breakout 117 (2023-2026)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Low Rider ST (2022-2026)",
+     "Breakout 117 (2023-2026)",
+     "Low Rider S 117 (2022-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Low Rider ST (2022-2026)",
+     "Breakout 117 (2023-2026)",
+     "Low Rider S 117 (2022-2026)"
+    ],
+    "dropped": [],
+    "sources": [
+     {
+      "url": "https://www.sscycle.com/products/slash-cut-slip-ons-for-m8-softail-models-black",
+      "read_1": "the audit, 16 Dec 2026 (stored copy, undated): 'SLASH CUT SLIP-ONS for M8 SOFTAIL MODELS—Black', item 550-0752B, USD 1,199.95; '2018–2022 HD Softail Street Bob, Low Rider, Slim, Fat Boy, & Breakout models', does not fit Fat Bob, Sport Glide or FXDR; CARB compliant, EO K-010-23 for 2018-2022 Breakout, Fat Boy, Low Rider, Slim, Street Bob, Deluxe and Heritage Classic; names no Low Rider S or ST and no 2023-on model; no weight or power figure.",
+      "read_2": "stored copy: 'SLASH CUT SLIP-ONS for M8 SOFTAIL® MODELS—Black', item 550-0752B, $1,199.95; '2018–2022 HD® Softail® Street Bob®, Low Rider®, Slim®, Fat Boy®, & Breakout® models'; does not fit Fat Bob, Sport Glide, FXDR; CARB EO K-010-23; no weight, horsepower or torque.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://sscycle.com/products/slash-cut-slip-ons-for-m8-softail-models-chrome",
+      "read_1": "the audit (stored copy, undated; newest review June 2020): 'SLASH CUT SLIP-ONS for M8 SOFTAIL MODELS—Chrome', item 550-0753B, USD 1,195.95; the same 2018-2022 fitment line, exclusion and CARB EO K-010-23; no weight or power figure.",
+      "read_2": "stored copy: chrome version, item 550-0753B, $1,195.95; 2018-2022 Softail Street Bob, Low Rider, Slim, Fat Boy and Breakout; not Fat Bob, Sport Glide or FXDR; CARB EO K-010-23; no figures.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.arhcustom.com/product/s-s-cycles-slash-cut-slip-on-mufflers-in-black-for-harley-davidson-2018-2024-m8-softail-models-550-0752b",
+      "read_1": "the audit: 'S&S Cycles Slash Cut Slip On Mufflers In Black For Harley Davidson 2018-2024 Softail & 2018-2026 Breakout & Fat Boy Models', 18011474 / 1801-1474 / 550-0752B, USD 1,375.32; list: Breakout 107 FXBR 2018-2020, Breakout 114 FXBRS 2018-2022, Breakout 117 FXBR 2023-2026, Fat Boy 107 / 114 / 117, Low Rider 107 FXLR 2018-2020, Low Rider S 114 FXLRS 2020-2021, Low Rider S 117 FXLRS 2022-2024, Low Rider ST 117 FXLRST 2022-2024, Slim, Standard, Street Bob 107 / 114; 'Exempt per CARB Executive Order (E.O.) #K-010-16'; no weight or power figure.",
+      "read_2": "550-0752B, 18011474, 1801-1474; $1,375.32 (was $1,447.70); 14 entries incl. Breakout 117 FXBR 2023-26, Low Rider S 117 FXLRS 2022-24, Low Rider ST 117 FXLRST 2022-24; CARB EO K-010-16 for listed 2017-2023 models; no figures.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://biohazardcycles.com/s-s-550-0753-chrome-slash-cut-mufflers-m8-softail-breakout-fatboy/",
+      "read_1": "the audit: 'Last Chance S&S 550-0753 Chrome Slash Cut Mufflers m8 Softail Breakout fatboy', MPN 550-0753, Mfg # 550-0753B, vendor 18011475, USD 1,150.27; list: Breakout FXBR 2023, Fat Boy FLFB 2018-2019, Fat Boy 114 FLFBS 2018-2023, Low Rider FXLR 2018-2020, Low Rider El Diablo 2022, Low Rider S FXLRS 2020-2023, Low Rider ST FXLRST 2022-2023, Slim, Standard, Street Bob FXBB 2018-2020, FXBBS 2021-2023; cannot be shipped to California; 'Weight 16.40 lbs' (a shipping weight); no power figure.",
+      "read_2": "MPN 550-0753 / Mfg # 550-0753B / vendor 18011475, $1,150.27; Breakout FXBR 2023; Low Rider S FXLRS 2020-2023; Low Rider ST FXLRST 2022-2023; ... Street Bob FXBBS 2021-2023; weight 16.40 lbs; no horsepower or torque.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.arhcustom.com/product/s-s-cycles-grand-national-slip-on-mufflers-in-black-for-harley-davidson-2018-2024-m8-softail-models-550-0754b",
+      "read_1": "the audit: S&S Grand National slip-ons, black, 550-0754B (18011476), USD 1,442.86; fitment list names Breakout 117 FXBR 2023-2026, Low Rider S 117 2022-2024, Low Rider ST 117 2022-2024, Street Bob 114 2021-2024 (and Fat Boy, Slim, Standard, Low Rider; no Fat Bob); CARB EO K-010-23; no figures.",
+      "read_2": "parts 18011476 / 1801-1476 / 550-0754B, $1,442.86; list: Breakout 107 2018-20, 114 2018-22, 117 2023-26; Fat Boy 107/114/117; Low Rider 107 2018-20; Low Rider S 114 2020-21, 117 2022-24; Low Rider ST 117 2022-24; Slim; Standard; Street Bob 107 2018-20, 114 2021-24; no weight or horsepower.",
+      "read_2_by": "fresh agent given only the urls"
+     },
+     {
+      "url": "https://www.jpcycles.com/product/305-2807/s-s-cycle-slash-cut-race-black-slip-on-mufflers",
+      "read_1": "the audit: 'S&S Cycle Slash Cut Slip-On Mufflers For Harley Softail 2018-2024', P916529, MFR 550-0735 black / 550-0736 chrome (catalog 305-2807 / 305-2808), USD 487.95-599.95; Breakout 114 FXBRS 2018-2020, Breakout FXBR 2018-2019, Fat Boy, Low Rider FXLR 2018-2020, Low Rider S FXLRS 2020-2024, Slim, Standard, Street Bob; no Low Rider ST, no 2023-on Breakout; 'Not for models with factory 2-into-1 exhaust'; 'not legal for street use on an emissions-controlled vehicle'; no figures.",
+      "read_2": "J&P P916529, MFR 550-0735 / 550-0736, $487.95-$599.95; Low Rider S FXLRS 2020-24, Breakout FXBR 2018-19, FXBRS 2018-20 (no Low Rider ST); not for factory 2-into-1 exhaust; race only, not street legal; no figures.",
+      "read_2_by": "fresh agent given only the urls"
+     }
+    ],
+    "section_59": "The row was S&S's 'Slip-On Harley-Davidson Low Rider ST (1868cc)', product unnamed; its rule (Harley-Davidson V-twin cruisers 1900-1940 cc) fits the Low Rider ST, Low Rider S 117 and Breakout 117. S&S sells two street-legal slip-ons for those M8 Softails: the Grand National 550-0754B, which row SS-GN-RE already gives them, and the Slash Cut 50-state 550-0752B / 550-0753B. Under one row per product per bike the row is the Slash Cut (exhaust_identity.py). Its rule already reached only those three bikes and now names them; the Breakout 117 is marked unverified (fit_checks.py). The Slash Cut Race 550-0735 / 550-0736 is a race-only version not listed for the Low Rider ST. Values stay: the x1.007 large slip-on class gain, -2.0 kg unsourced."
    }
   ],
   "leads": {
@@ -4821,7 +4882,8 @@
      1.007,
      "Low Rider ST (2022-2026)"
     ],
-    "power_unsourced": false
+    "power_unsourced": false,
+    "renamed": "section 59: the row is S&S's Slash Cut Slip-Ons (50-State) for the M8 Softail (slip-on, same three bikes; the Breakout 117 marked unverified)"
    },
    {
     "part_number": "SS-FTR1200-SLIP",
@@ -10301,6 +10363,48 @@
    "Vance & Hines Hi-Output RR also lists the Road Glide ST, Road Glide Ultra and CVO Road Glide Limited, which the catalog does not hold.",
    "The 2025-on Scouts (Scout Bobber 2025-2026, 101 Scout) have a Vance & Hines Hi-Output slip-on (18627 / 48627) the catalog does not hold.",
    "No Vance & Hines page read prints a power, torque or weight figure for the Grenades, the RR or the Softail Hi-Output."
+  ]
+ },
+ "ss_slash_cut": {
+  "_about": "Section 59 (21 Dec 2026, read 16 Dec): S&S row SAS-LRST-SLP ('Slip-On Harley-Davidson Low Rider ST (1868cc)', slip-on, x1.007 class gain, -2.0 kg unsourced; fit: Harley-Davidson V-twin cruisers 1900-1940 cc). read_1: the audit's WebFetch; search_2: a fresh reader (sonnet) given only the maker and the three bikes, asked which S&S slip-ons fit each; read_2 of each url (named_fitment row): a fresh reader given only the urls. Applied by named_fitment.py, fit_checks.py and exhaust_identity.py.",
+  "fit_checks": {
+   "SAS-LRST-SLP": {
+    "checked": [
+     "Low Rider S 117 (2022-2026)",
+     "Low Rider ST (2022-2026)"
+    ],
+    "unverified": [
+     "Breakout 117 (2023-2026)"
+    ]
+   }
+  },
+  "renamed": {
+   "SAS-LRST-SLP": {
+    "type": "slip_on",
+    "url": "https://www.sscycle.com/products/slash-cut-slip-ons-for-m8-softail-models-black",
+    "read_1": "the audit, 16 Dec 2026 (stored copy, undated): 'SLASH CUT SLIP-ONS for M8 SOFTAIL MODELS—Black', item 550-0752B, USD 1,199.95; '2018–2022 HD Softail Street Bob, Low Rider, Slim, Fat Boy, & Breakout models', does not fit Fat Bob, Sport Glide or FXDR; CARB compliant, EO K-010-23 for 2018-2022 Breakout, Fat Boy, Low Rider, Slim, Street Bob, Deluxe and Heritage Classic; names no Low Rider S or ST and no 2023-on model; no weight or power figure.",
+    "read_2_blind": "stored copy: 'SLASH CUT SLIP-ONS for M8 SOFTAIL® MODELS—Black', item 550-0752B, $1,199.95; '2018–2022 HD® Softail® Street Bob®, Low Rider®, Slim®, Fat Boy®, & Breakout® models'; does not fit Fat Bob, Sport Glide, FXDR; CARB EO K-010-23; no weight, horsepower or torque.",
+    "url_2": "https://www.arhcustom.com/product/s-s-cycles-slash-cut-slip-on-mufflers-in-black-for-harley-davidson-2018-2024-m8-softail-models-550-0752b",
+    "effect": "renamed from 'Slip-On Harley-Davidson Low Rider ST (1868cc)' to S&S's Slash Cut Slip-Ons (50-State) for the M8 Softail (slip-on, as before); fit unchanged (Low Rider ST, Low Rider S 117, Breakout 117), the Breakout 117 marked unverified; x1.007 class gain and -2.0 kg stay",
+    "quarter_mile_gain_s": {
+     "Low Rider ST (2022-2026)": 0.0341,
+     "Breakout 117 (2023-2026)": 0.0349,
+     "Low Rider S 117 (2022-2026)": 0.0345
+    }
+   }
+  },
+  "search_2": {
+   "low_rider_st": "Grand National 550-1159 / 550-1160 (2025 M8 Softail Standard Chassis; sscycle.com, West End, GetLowered) and Slash Cut 550-0753 'Softail Low Rider ST - FXLRST 2022-2023' (Biohazard Cycles)",
+   "low_rider_s": "Grand National 550-1159 / 550-1160 (2025); Slash Cut 550-0753 'FXLRS 2020-2023' (Biohazard); Slash Cut Race 550-0735 / 550-0736 'Low Rider S FXLRS (2020-2024)' (J&P; race only, not for factory 2-into-1 exhaust)",
+   "breakout_117": "Slash Cut 550-0753 'Softail Breakout - FXBR 2023' only (Biohazard); no S&S slip-on page read lists the Breakout 2024-2026; the 2025 Grand National pages do not list it",
+   "not_listed": "Grand National Race 550-0737 / 550-0738 (J&P) lists none of the three in the part of the list read",
+   "unread": "ARH Custom's S&S slip-on list (fetch failed); sscycle.com shop-my-ride pages (robots); RevZilla (selector)",
+   "agrees_with_read_1": "yes for the Slash Cut's Low Rider S / ST listing and the Grand National; the reader found the 2022-2024 Grand National 550-0754B listing only through read_1 (ARH, section 55)"
+  },
+  "leads": [
+   "S&S's own Slash Cut page stops at 2022; a current S&S listing for the 2023-on Breakout 117 would settle its mark.",
+   "Biohazard prints 16.40 lb for the Slash Cut pair, a shipping weight; no stock-vs-Slash-Cut mass is printed, so -2.0 kg stays unsourced.",
+   "The 2025-on Grand National 550-1159 / 550-1160 lists the Low Rider S / ST but not the Breakout; SS-GN-RE's Breakout 117 fit rests on 550-0754B (2023-2026, ARH)."
   ]
  }
 }
