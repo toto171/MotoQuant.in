@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — ProCharger's M8 Touring supercharger for the Road Glide (2026-12-21)
+- ProCharger's High Output Intercooled Tuner Kit 1BL600-XX (B-1, 10 psi,
+  air-to-air intercooler, from USD 7,395) is listed for the 2023.5-on M8
+  Touring 117 / 121 models. It is added for the catalog's Road Glide with
+  the boost ProCharger prints, marked sourced (`boost_source`), and no mass
+  change (no weight printed). Fits 37,263 -> 37,264, parts 518 -> 519;
+  stock times unchanged (report section 62).
 ### Removed — turbo and supercharger kits whose makers sell no motorcycle kit (2026-12-21)
 - HKS's "GT Turbo Kit 10 PSI" and "Turbo Kit Yamaha R1 / MT-10", Vortech's
   "V3 Supercharger Moto Kit" and The Blower Shop's "500+ HP Supercharger"

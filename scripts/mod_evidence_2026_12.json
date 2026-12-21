@@ -10693,5 +10693,32 @@
    "settle Kraftwerks if kraftwerksusa.com becomes readable; if its only kit is the Twin Cam HDBlower, the row fits no catalog bike and goes",
    "other named kits not checked in section 61: Schnitzer Hayabusa, Garrett ZX-14R / Panigale V4, Velocity Turbo, ORP, TTS S 1000 RR, Trask M8 (Assault, Tornado) and V-twin"
   ]
+ },
+ "maker_boost_kits": {
+  "_about": "Mod audit section 62 (21 Dec 2026): superchargers their maker lists for a catalog bike, added where section 61 removed generic boost rows. Read 1: ProCharger's M8 Touring product page; read 2: ProCharger's launch post for the same kit (a separate page). Leads lists what was looked at and not added.",
+  "rows": {
+   "PCH-1BL600-M8T": {
+    "read_1": "procharger.com/?p=34853 (2023.5-2026 Harley-Davidson M8 Touring): High Output Intercooled Tuner Kit, Part # 1BL600-XX, 'Kits starting at: $7,395'; 2023+ CVO Street Glide (FLHXSE), 2023+ CVO Road Glide (FLTRXSE), 2024+ Street Glide (FLHX), 2024+ Road Glide (FLTRX), 2024+ CVO Road Glide ST (FLTRXSTSE); 'Designed to fit the NEW 117ci and 121ci engine touring models'; B-1 supercharger, dry belt drive, air-to-air intercooler; 'up to 75% horsepower gain'; no injectors, tuning or fuel components; no boost or weight printed on this page.",
+    "read_2": "procharger.com/?p=34995 ('Now Available: Supercharger Kits for 2023.5-2025 Harley-Davidson M8 Touring Models'): same five models with 117ci, 121ci or larger engines; 10 psi; air-to-air intercooler standard; dry belt drive; 'up to 75% more horsepower'; no part number, price or weight.",
+    "urls": [
+     "https://www.procharger.com/?p=34853",
+     "https://www.procharger.com/?p=34995"
+    ],
+    "catalog_fit": "Road Glide (2023-2026), 1923 cc (117 cu in): the 2024-on FLTRX, by year overlap",
+    "values": "boost 10 psi = 0.689 bar (printed, boost_source); boost type sc_centrifugal and air-to-air intercooler are the product; no mass change (no weight printed)",
+    "quarter_mile_gain_s": {
+     "bikes": 1,
+     "values": {
+      "Road Glide (2023-2026)": 1.7563
+     },
+     "note": "on the stored catalog config; Trask's Assault turbo (8 psi, +12 kg unsourced) gives 2.13 s on the same bike, its Tornado (6 psi) 1.86 s"
+    }
+   }
+  },
+  "leads": [
+   "ProCharger's 2017-2023 M8 Touring kit 1BL500 / 1BL512 (10 psi, from USD 6,095 / 6,695; procharger.com/harley-davidson-milwaukee-eight-intercooled-supercharger-systems-now-shipping/) fits no catalog bike (the catalog's only M8 Touring row is the 2023-on 117)",
+   "ProCharger lists no M8 Softail (2018+) kit (procharger.com/motorcycle-superchargers/superchargers-harley-davidson/); its Softail kits stop at 2007-2017",
+   "Hayabusa: procharger.com/?p=7398 is a DAS Stage I kit built on a ProCharger C-1 (240-275 rwhp claimed), with no boost, years, part number or price printed: not added"
+  ]
  }
 }
