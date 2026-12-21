@@ -10406,5 +10406,217 @@
    "Biohazard prints 16.40 lb for the Slash Cut pair, a shipping weight; no stock-vs-Slash-Cut mass is printed, so -2.0 kg stays unsourced.",
    "The 2025-on Grand National 550-1159 / 550-1160 lists the Low Rider S / ST but not the Breakout; SS-GN-RE's Breakout 117 fit rests on 550-0754B (2023-2026, ARH)."
   ]
+ },
+ "termignoni_ducati": {
+  "_about": "Section 60 (21 Dec 2026): Termignoni row TERM-TI-FS ('Titanium Full System', Ducati full-system class x1.046 with map, section 20; fit: every Ducati from 800 cc, 29 bikes). read_1: a fresh reader (sonnet) given only the maker and the 29 bikes, who searched and read dealer pages; read_2: a second fresh reader given only the urls. Termignoni's own catalogue (termignoni.it/scarichi-termignoni, about 30 pages, no brand filter; its shop lists 4 Ducati items) was not read through, so no bike is dropped. Applied by fit_checks.py.",
+  "fit_checks": {
+   "TERM-TI-FS": {
+    "checked": [
+     "1199 Panigale (2012-2014)",
+     "1299 Panigale (2015-2017)",
+     "848 (2008-2010)",
+     "848 EVO (2011-2013)",
+     "959 Panigale (2016-2019)",
+     "Diavel 1260 S (2019-2022)",
+     "Diavel V4 (2023-2026)",
+     "Hypermotard 950 (2019-2026)",
+     "Monster 1200 (2014-2021)",
+     "Multistrada V2 S (2022-2026)",
+     "Multistrada V4 (2021-2026)",
+     "Panigale V2 (2020-2024)",
+     "Panigale V4 (2018-2024)",
+     "Panigale V4 (2025)",
+     "Panigale V4R (2019-2025)",
+     "Scrambler Icon 800 (2015-2022)",
+     "Streetfighter V2 (2022-2025)",
+     "Streetfighter V4 (2020-2024)",
+     "Streetfighter V4S (2024-2025)"
+    ],
+    "unverified": [
+     "1098 (2007-2008)",
+     "996 Biposto (1999-2001)",
+     "999 (2003-2006)",
+     "DesertX (2022-2026)",
+     "Monster 821 (2017-2020)",
+     "Monster 937 (2021-2026)",
+     "Multistrada V4 RS (2024-2026)",
+     "Panigale V2 (2025-2026)",
+     "Scrambler 1100 (2018-2024)",
+     "Streetfighter V4 SP (2022-2024)"
+    ]
+   }
+  },
+  "pages": [
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/314891-termignoni-complete-exhaust-titanium-ducati-848-evo.html",
+    "bikes_checked": [
+     "848 (2008-2010)",
+     "848 EVO (2011-2013)"
+    ],
+    "read_1": "Termignoni Complete Exhaust Titanium 848/EVO, MR008TO+MR021IO (collectors 96031010B, silencers 96198709B); no years, no power figure",
+    "read_2": "complete system with collectors; Ducati 848 / EVO, no years; codes 96198709B / 96031010B; no power figure",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://hsbkracing.com/parts-and-apparel/ducati/899-959-1199-1299-v2/exhaust/termignoni-ducati-959-1199-1299-panigale-full-system-racing-exhaust",
+    "bikes_checked": [
+     "959 Panigale (2016-2019)"
+    ],
+    "read_1": "Termignoni 959/1199/1299 Panigale Full System Racing Exhaust, D155COLLT + D155102CPT; no years, no power figure",
+    "read_2": "full system, stainless headers, titanium collectors; 959 / 1199 / 1299 Panigale; no years or figures",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/108065-scarico-completo-termignoni-force-ducati-panigale-1199-1299-2012-18.html",
+    "bikes_checked": [
+     "1199 Panigale (2012-2014)",
+     "1299 Panigale (2015-2017)"
+    ],
+    "read_1": "Termignoni Complete Exhaust Force D17009400ITC, Panigale 1199/1299 2012-2017; racing; +4.6 hp at 10,000 rpm, max gain +13.4 hp at 5,400 / 7,000 rpm",
+    "read_2": "complete with stainless collectors; 1199 / 1299 2012-18 (2012-2017 in text); +4.6 HP at 10,000 rpm, max +13.4 hp",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/379901-termignoni-sbk-replica-titanium-complete-exhaust-system-ducati-panigale-v2-2021-2023.html",
+    "bikes_checked": [
+     "Panigale V2 (2020-2024)"
+    ],
+    "read_1": "SBK Replica Titanium Complete Exhaust D22009400TNC, Panigale V2 2021-2023; not approved; no power figure",
+    "read_2": "complete system, titanium collectors; Panigale V2 2021-2023; no power figure",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://acmotos.com/en/termignoni-wss-exhaust-titanium-ducati-multistrada-streetfigher-v2-950-955-s-panigale-v2-v4s-21-24-d22009400tnc",
+    "bikes_checked": [
+     "Streetfighter V2 (2022-2025)",
+     "Multistrada V2 S (2022-2026)"
+    ],
+    "read_1": "D22009400TNC listed as full system for Panigale V2, Multistrada V2 / V2S, Streetfighter V2 and Panigale V4S, 2021-2024",
+    "read_2": "'Full System' including headers; Multistrada V2 / V2S, Panigale V2, Panigale V4 S, Streetfighter V2, 2021-2024",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/327558-wsbk-complete-racing-exhaust-termignoni-ducati-panigale-v4-s-r-2018-2020.html",
+    "bikes_checked": [
+     "Panigale V4 (2018-2024)",
+     "Panigale V4R (2019-2025)"
+    ],
+    "read_1": "WSBK Complete Racing Exhaust D20009400TNT, Panigale V4 / S / R / Speciale 2018-2024; titanium; no power figure",
+    "read_2": "complete system; Panigale V4 / S / R / Speciale 2018-2024; no power figure",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/467988-termignoni-stainless-steel-complete-exhaust-system-ducati-panigale-v4-s-2025.html",
+    "bikes_checked": [
+     "Panigale V4 (2025)"
+    ],
+    "read_1": "Stainless Steel Complete Exhaust System D23109400ITC, Panigale V4 / S 2025; up to +27.7 hp at 13,750 rpm",
+    "read_2": "complete, stainless collectors; Panigale V4 / S 2025; max gain 27.7 hp at 13,750 rpm, 12.5 Nm at 6,500 rpm, -4 kg vs OEM",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/204264-termignoni-complete-exhaust-4-uscite-titanium-ducati-panigale-v4-r-2018-2023.html",
+    "bikes_checked": [
+     "Panigale V4R (2019-2025)"
+    ],
+    "read_1": "Complete Exhaust 4 Uscite Titanium D18209401ITX, V4 R 2018-2024; +14 hp",
+    "read_2": "complete, stainless collectors; Panigale V4 R 2018-2024; 'an increase of 14 horsepower'",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/346700-termignoni-wsbk-complete-racing-exhaust-ducati-streetfighter-v4-s-2020-2023.html",
+    "bikes_checked": [
+     "Streetfighter V4 (2020-2024)",
+     "Streetfighter V4S (2024-2025)"
+    ],
+    "read_1": "WSBK Complete Racing Exhaust D20509400TNT, Streetfighter V4 / S 2020-2024; not approved; no power figure",
+    "read_2": "complete, titanium manifolds; Streetfighter V4 / S 2020-2024; no figure",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.hurtlegear.com.au/96481211A",
+    "bikes_checked": [
+     "Monster 1200 (2014-2021)"
+    ],
+    "read_1": "Termignoni Carbon Racing Full System, Ducati Monster 1200, 96481211A; no years or power figure in the text read",
+    "read_2": "'Monster 1200 Carbon Racing Full System', 96481211A; no years; headers not itemised; last 20,000 of 120,000 characters not read",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/full-exhaust/52016-complete-exhaust-system-racing-termignoni-inox-ducati-scrambler-800.html",
+    "bikes_checked": [
+     "Scrambler Icon 800 (2015-2022)"
+    ],
+    "read_1": "96480691A Complete Exhaust Racing Termignoni Inox, Scrambler 800 2015-2020; no power figure",
+    "read_2": "complete exhaust; Scrambler 800 2015-2020; 96480691A (MR022IR); no figure",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/370575-termignoni-complete-exhaust-official-ducati-hypermotard-950-sp-19-23-no-upmap.html",
+    "bikes_checked": [
+     "Hypermotard 950 (2019-2026)"
+    ],
+    "read_1": "Official Ducati / Termignoni Complete Exhaust 96481601A, Hypermotard 950 / SP 2019-2023; no figure",
+    "read_2": "complete, steel collectors; Hypermotard 950 / SP 2019-2023; Ducati Performance original; no figure",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/complete-exhaust-system/382280-termignoni-titanium-steel-silencer-kit-upmap-ducati-multistrada-v4-s-2021-2023.html",
+    "bikes_checked": [
+     "Multistrada V4 (2021-2026)"
+    ],
+    "read_1": "Titanium Steel Complete Exhaust System + Upmap D21109440ITC, Multistrada V4 2020-2024, stainless collectors; +14 hp",
+    "read_2": "complete, stainless collectors; Multistrada V4 / S 2020-2024; '+14 horsepower'",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://2wheelshero.com/products/termignoni-d22209440iti-ducati-diavel-v4-2023-semi-full-exhaust-system",
+    "bikes_checked": [
+     "Diavel V4 (2023-2026)"
+    ],
+    "read_1": "D22209440ITI '4USCITE Dragster Edition', Diavel V4 2023+, semi-full (inox collectors with decat, silencer, Upmap); +7 cv, 9 kg lighter",
+    "read_2": "semi-full, stainless collectors and decat plus silencer; Diavel V4 2023-on; +7 cv, 9 kg lighter than stock",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/full-exhaust/297124-ducati-official-complete-exhaust-termigoni-ducati-diavel-1260-s-2019-2020.html",
+    "bikes_checked": [
+     "Diavel 1260 S (2019-2022)"
+    ],
+    "read_1": "Ducati Official Complete Exhaust by Termignoni 96481862AA, Diavel 1260 / S 2020-2022 (Euro 5), Upmap; +10% max power, +6% mid-range",
+    "read_2": "'complete exhaust', Termignoni original sold as Ducati Performance; Diavel 1260 / S 2020-2022; +10% max power and torque, 6 kg lighter",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/silencers/380172-ducati-performance-termignoni-titanium-racing-exhaust-ducati-desert-x-2022-no-upmap.html",
+    "bikes_checked": [],
+    "read_1": "Ducati Performance Termignoni titanium racing exhaust 96482052AA, DesertX 2022, under Silencers; +7% power and torque, -2.5 kg",
+    "read_2": "silencers category, no headers mentioned, appears silencer-only; DesertX 2022; -2.5 kg, +7% power and torque",
+    "read_2_by": "fresh agent given only the urls"
+   },
+   {
+    "url": "https://www.wrs.it/en/silencers/338248-termignoni-pair-of-racing-exhaust-official-ducati-monster-2021.html",
+    "bikes_checked": [],
+    "read_1": "search-result title only (pair of racing exhausts, Monster 937 2021-2022)",
+    "read_2": "slip-on silencer system 96481843AA, Monster 937 2021-2022; +4% max power and torque",
+    "read_2_by": "fresh agent given only the urls"
+   }
+  ],
+  "not_found": {
+   "1098 (2007-2008)": "only silencers (96198709B, carbon pair for 848/1098/1198) in search results, not read",
+   "999 (2003-2006)": "nothing found",
+   "996 Biposto (1999-2001)": "nothing found",
+   "Monster 821 (2017-2020)": "nothing found",
+   "Scrambler 1100 (2018-2024)": "only Akrapovic and SC-Project slip-ons in search results",
+   "Monster 937 (2021-2026)": "slip-on silencers 96481843AA (2021-2022)",
+   "DesertX (2022-2026)": "silencer 96482052AA (2022)",
+   "Multistrada V4 RS (2024-2026)": "not read",
+   "Streetfighter V4 SP (2022-2024)": "not named; the Streetfighter V4 / S system D20509400TNT (2020-2024) would fit by family",
+   "Panigale V2 (2025-2026)": "nothing found for the 890 cc bike"
+  },
+  "leads": [
+   "Read Termignoni's catalogue (termignoni.it/scarichi-termignoni, 30 pages) or Ducati Performance's ACC pages to settle the ten unverified bikes.",
+   "Printed gains differ widely (+4.6 hp at peak on the 1199/1299 Force, +14 hp on the V4 R and Multistrada V4, +27.7 hp on the 2025 V4, +10% on the Diavel 1260); section 20's class median 1.046 stays."
+  ]
  }
 }

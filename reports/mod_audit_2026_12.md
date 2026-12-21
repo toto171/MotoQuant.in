@@ -4496,3 +4496,46 @@ Leads:
 - The 2025-on Grand National (550-1159 / 550-1160) lists the Low Rider S
   and ST but not the Breakout; `SS-GN-RE` keeps the Breakout 117 on
   550-0754B's 2023-2026 listing.
+
+## 60. Termignoni's Ducati full system: which Ducatis it is listed for
+
+The row "Titanium Full System" (`TERM-TI-FS`, Termignoni, the Ducati
+full-system class gain of section 20, x1.046 with the map) fits every
+Ducati from 800 cc, 29 bikes. A fresh reader given only the maker and the
+29 bikes searched dealer pages; a second fresh reader re-read the 17 pages
+it used from their addresses. Both reads agree. Termignoni's own catalogue
+(about 30 pages with no brand filter; its shop shows four Ducati items) was
+not read through, so absence is not shown for any bike and none is
+dropped. `fit_checks.py` marks each bike instead.
+
+| Bikes | Termignoni complete system read | Mark |
+|---|---|---|
+| 848, 848 EVO | Complete Exhaust Titanium (collectors 96031010B, silencers 96198709B) | checked |
+| 959, 1199, 1299 Panigale | Full System Racing (D155COLLT); Force D17009400ITC, 1199 / 1299 2012-2017 | checked |
+| Panigale V2 2020-2024, Streetfighter V2, Multistrada V2 S | SBK Replica / WSS D22009400TNC, 2021-2024 | checked |
+| Panigale V4 2018-2024, Panigale V4R | WSBK D20009400TNT (V4 / S / R 2018-2024); 4 Uscite D18209401ITX (V4 R) | checked |
+| Panigale V4 (2025) | Stainless Complete D23109400ITC, V4 / S 2025 | checked |
+| Streetfighter V4, Streetfighter V4S | WSBK D20509400TNT, Streetfighter V4 / S 2020-2024 | checked |
+| Monster 1200 | Carbon Racing Full System 96481211A | checked |
+| Scrambler Icon 800 | Complete Exhaust Racing 96480691A, 2015-2020 | checked |
+| Hypermotard 950 | Ducati Performance by Termignoni 96481601A, 2019-2023 | checked |
+| Multistrada V4 | Complete + Upmap D21109440ITC, 2020-2024 | checked |
+| Diavel V4 | "Semi-full" D22209440ITI (collectors, decat, silencer), 2023-on | checked |
+| Diavel 1260 S | Ducati Performance by Termignoni 96481862AA, 2020-2022 | checked |
+| Monster 937, DesertX | only slip-on silencers (96481843AA; 96482052AA) | unverified |
+| 1098, 999, 996, Monster 821, Scrambler 1100, Multistrada V4 RS, Streetfighter V4 SP, Panigale V2 2025 | nothing found (the Streetfighter V4 SP is not named; the V4 / S system would fit it by family) | unverified |
+
+Values do not change. The pages print gains from +4.6 hp at peak (1199 /
+1299 Force) to +14 hp (V4 R, Multistrada V4), +27.7 hp (2025 V4) and +10 %
+(Diavel 1260), each with its own map and test; section 20's median over
+seven Ducatis stays the row's figure.
+
+Code: `fit_checks.py` (19 checked, 10 unverified). Evidence key
+"termignoni_ducati" (both reads of each page, the not-found list). DB:
+part 188 changes. Fits stay at 37,728 and parts at 522. No stock time
+moves: the baselines are bit-identical and accuracy matches its baseline.
+
+Leads:
+- Termignoni's catalogue or Ducati Performance's accessory pages would
+  settle the ten unverified bikes, and could drop the Monster 937 and
+  DesertX if they show slip-ons only.
