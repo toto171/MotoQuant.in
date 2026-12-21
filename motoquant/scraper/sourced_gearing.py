@@ -1009,6 +1009,7 @@ SOURCED_GEARING: list[dict] = [
     {
         "bikes": [
             ("Yamaha", "XSR700", 2018),
+            ("Yamaha", "XSR700", 2021),
         ],
         "primary": 1.925,
         "ratios": [2.846, 2.125, 1.631, 1.3, 1.09, 0.964],

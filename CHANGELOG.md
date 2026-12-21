@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — XSR700 split at the 2021 Euro 5 update (2026-12-21)
+- The row ran 2018-2024 at 74.8 hp (Yamaha's 2018-2020 PS figure as hp); it is
+  now 2018-2020 (55.0 kW at 9,000 rpm) and 2021-2024 (54.0 kW at 8,750,
+  67.0 Nm), each with two reads. MotoStatz's 2022 test scores the 2021-2024 row.
+- Baselines bit-identical. XSR700 0.050 s quick to 0.026 s slow; class 0.1676
+  to 0.1671 s, headline 0.2189 to 0.2188 s over 291. Bike models 546 to 547.
+  `reports/rated_power_2026_12.md` section 14, report
+  `reports/acc_final_2026_12_21_xsr700_split.json`.
 ### Fixed — Trask's V-twin turbo row fits the bikes Trask lists (2026-12-21)
 - The generic Trask turbo row fitted every Harley-Davidson and Indian
   V-twin. Trask's own pages list Twin Cam, Milwaukee 8, 2007-2022 Evo
