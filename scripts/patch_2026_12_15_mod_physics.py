@@ -135,8 +135,8 @@ FIXES: dict[str, dict] = {
             ("NOS-WET-60-LITRE", 60),
             ("ZEX-DRY-30-SPORT", 30),
             # ("HOLLEY-SNIPER-75-GSXR", 75) removed in mod audit section 68
-            ("NX-WET-50-R1", 50),
-            ("SCHNITZ-NX-50-INDIA", 50),
+            # ("NX-WET-50-R1", 50) removed in mod audit section 69
+            # ("SCHNITZ-NX-50-INDIA", 50) removed in mod audit section 69
             ("NX-60022P", 25),
             ("NX-62110-2.5P", 30),
             ("DT-HD-EFI-1B", 40),

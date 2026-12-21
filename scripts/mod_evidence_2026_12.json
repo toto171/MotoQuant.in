@@ -5894,6 +5894,32 @@
      "max": 0.6234,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
+   },
+   "NX-WET-50-R1": {
+    "claimed": "Nitrous Express 'Wet 50-Shot R1 Kit' (drag_specific.py; nitrous, wet, 50 hp shot, 1.8 kg bottle, +4.5 kg unsourced; Rs 42,000 'Nitrous Express USA'; fit: Yamaha I4 998-1008 cc sport from 1998 = YZF-R1 4C8, 2002-2003, 2004-2006, 2007-2008, 2009-2014, 2015-2019, R1M)",
+    "search_1": "section 69 (21 Dec 2026), the audit: Nitrous Express's own motorcycle category (nitrousexpress.com/nitrous-express/nitrous-systems/motorcycle-nitrous-systems/, stored copy 11 Oct 2026) lists 20 kits; the only bikes named are the 2008+ Hayabusa (billet spray bar), the ZX-14 (billet spray bar) and the 2001-up Harley Softail (dry plate); the rest are sold by cylinder count (4-cylinder dry 62000, Moto 4, Proton, Mainline). Its 4-cylinder dry kit page (62000-1.0P, USD 457.41) fits 'any Sportbike air lid', jets 15-200 hp, no model named.",
+    "search_2": "not found: a fresh reader given the maker and product read the 62000-1.0P page (no model named) and NX's related kits (4-cyl, 2-cyl, EFI Power Booster); no R1 kit; NX's category page failed to fetch for that reader.",
+    "nearest_real": "Nitrous Express's 4-cylinder motorcycle kits, already rows NX-20-WET and NX-40-DRY, which fit every R1 the row fitted (one row per product per bike), so no rename",
+    "quarter_mile_gain_s": {
+     "bikes": 7,
+     "min": 0.2801,
+     "median": 0.3889,
+     "max": 0.5215,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "SCHNITZ-NX-50-INDIA": {
+    "claimed": "Schnitz Racing 'NX 50-Shot Indian Market Kit' (drag_specific.py; nitrous, wet, 50 hp shot, 1.6 kg bottle, +4.3 kg unsourced; Rs 38,000 'Schnitz Racing India'; fit: Royal Enfield, Hero, Bajaj, TVS or Yamaha I2/V2 300-650 cc = RE Continental GT 650, Interceptor 650, Shotgun 650, Bear 650, Classic 650, Super Meteor 650, YZF-R3, MT-03, RD350, RD400 Daytona)",
+    "search_1": "section 69 (21 Dec 2026), the audit: schnitzracing.com returns only its title ('Schnitz Motorsports, Inc.'); Schnitz's store page store.schnitzracing.com/nitrous/nitrous-kits, read whole (107,515 characters, two reads), lists thirteen kits: nine Nitrous Express wet kits sold by cylinder count or engine type (60007, 64004-2.5P, 62025P, 60011, 62027P, NS60033, 62026P, 60002, 60022) and four MPS Spyder dry kits for the ZX-10R, ZX-14R, GSX-R and Hayabusa; no Schnitz-made kit, no Indian-market kit, no Royal Enfield, Hero, Bajaj, TVS or R3.",
+    "search_2": "not found: a fresh reader found the store's nitrous pages (kits, electronics, jets, filters, MPS dry kit) listing the brands MPS, Nitrous Express and NOS, and no 'NX 50-Shot Indian Market Kit' or kit for Royal Enfield, Bajaj, Hero or the R3 (it read the first 100,000 characters of the kits page).",
+    "nearest_real": "Nitrous Express's two-cylinder wet kits (Mainline 62026P, Piranha 60002) as sold by Schnitz, by cylinder count and naming no bike; not added (a lead)",
+    "quarter_mile_gain_s": {
+     "bikes": 10,
+     "min": 2.3672,
+     "median": 2.8145,
+     "max": 3.4145,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {
@@ -9655,9 +9681,6 @@
     "NSR250R SP (1990-1993)": "neither read found a listing for the bike",
     "RGV250 Gamma (1991-1996)": "neither read found a listing for the bike",
     "RS250 (1995-2002)": "neither read found a listing for the bike"
-   },
-   "NOS-WET-20-COMMUTER": {
-    "NSR250R SP (1990-1993)": "a kit for four-stroke commuters; neither read found a listing for the bike"
    }
   },
   "rule_fixes": {
@@ -10878,6 +10901,51 @@
     },
     "values": "boost 0.965 bar and +15 kg kept as shipped, marked unsourced (RCC prints neither); fit unchanged (Ninja ZX-14R (2012-2023)); quarter-mile time on the ZX-14R unchanged",
     "verdict": "replaced: Garrett sells no motorcycle kit (its own catalogue read); RCC's real kit for the same bike takes the row (chamber_makers precedent)"
+   },
+   "NOS-WET-20-COMMUTER": {
+    "claimed": "NOS 'Wet System 20-Shot Commuter Kit' (drag_specific.py; nitrous, wet, 20 hp shot, 1.0 kg bottle, mass unsourced; Rs 18,000 'NOS India'; fit: KTM, Bajaj, TVS, Yamaha, Honda or Hero I1/I2 150-400 cc = 86 bikes)",
+    "search_1": "section 70 (21 Dec 2026), the audit: NOS sells its motorcycle kits as Motorcycle/ATV 4-Stroke Fogger wet kits by cylinder count: 03001NOS 'NOS 03001NOS M-CYCLE 4STR 1CYL W/2 LB BOTTL', 'For Engines Over 250CC', 'Incl. 9/12/15/17 Jetting Horsepower; Max. 40 HP', CAD 1,276.08, special order (jbspowercentre.com); 03003NOS two-cylinder over 500 cc; 03008NOS four-cylinder over 700 cc. No NOS 'commuter kit' and no kit for engines under 250 cc found.",
+    "search_2": "a fresh reader found NOS's 03001NOS manual (images.motorcycleid.com): one fogger nozzle per cylinder for four-stroke motorcycles, jet packs of about 9, 12, 15 and 17 hp, the smallest not recommended below 100 cc; no price; no spec page read. It found the 03003NOS and 03008NOS kits as the audit did.",
+    "renamed_to": {
+     "part_number": "NOS-WET-20-COMMUTER",
+     "maker_part_number": "03001NOS",
+     "brand": "NOS",
+     "model_name": "Motorcycle/ATV 4-Stroke Fogger Wet Nitrous System, 1 cylinder",
+     "price_usd": null,
+     "url": "https://jbspowercentre.com/products/bhhv-03001nos"
+    },
+    "values": "shot 20 hp kept (inside NOS's 40 hp maximum, above its largest included jet, 17); mass and price kept as shipped (no USD price read); fit narrowed to single-cylinder four-strokes of 250 cc or more among the row's makers: 86 -> 18 bikes",
+    "verdict": "replaced: NOS sells no commuter kit; its single-cylinder Fogger kit for the same bikes over 250 cc takes the row"
+   },
+   "NOS-WET-40-MID": {
+    "claimed": "NOS 'Wet System 40-Shot Mid-Size Kit' (drag_specific.py; nitrous, wet, 40 hp shot, 1.5 kg bottle, mass unsourced; Rs 28,000 'NOS India'; fit: KTM, Kawasaki, Suzuki, Honda or Yamaha I2/I3 400-800 cc = 36 bikes)",
+    "search_1": "section 70 (21 Dec 2026), the audit: NOS 03003NOS 'NOS/Nitrous Oxide System Motorcycle/ATV 4 Stroke Nitrous System', 'Two Cylinder Kit', 'For Engines Over 500CC', 'Incl. 18/24/30/34 Jetting Horsepower', USD 631.65 (etektuning.com). No NOS three-cylinder motorcycle kit found.",
+    "search_2": "a fresh reader read 03003NOS on a UK reseller (billysspeedshop.com): Motorcycle/ATV 4-Stroke Fogger wet, two-cylinder engines over 500 cc, jets 18, 24, 30 and 34 hp, max 50 hp, GBP 1,026.63 ex VAT.",
+    "renamed_to": {
+     "part_number": "NOS-WET-40-MID",
+     "maker_part_number": "03003NOS",
+     "brand": "NOS",
+     "model_name": "Motorcycle/ATV 4-Stroke Fogger Wet Nitrous System, 2 cylinder",
+     "price_usd": 631.65,
+     "url": "https://www.etektuning.com/i-30698384-nos-nitrous-oxide-system-motorcycle-atv-4-stroke-nitrous-system.html"
+    },
+    "values": "shot 40 hp kept (inside NOS's 50 hp maximum); mass kept, unsourced; fit narrowed to two-cylinder four-strokes of 500 cc or more among the row's makers (the two-stroke triples and the twins under 500 cc leave): 36 -> 25 bikes",
+    "verdict": "replaced: NOS sells no mid-size kit; its two-cylinder Fogger kit for the same bikes over 500 cc takes the row"
+   },
+   "ZEX-DRY-30-SPORT": {
+    "claimed": "ZEX 'Dry System 30-Shot Sport 400-600' (drag_specific.py; nitrous, dry, 30 hp shot, 1.2 kg bottle, mass unsourced; Rs 49,805 after the price refresh, 'ZEX Asia'; fit: Kawasaki, Honda, Yamaha or Suzuki I4 400-650 cc = 20 bikes)",
+    "search_1": "section 70 (21 Dec 2026), the audit: ZEX's sportbike kit pages on JEGS did not load; ZEX 82239 'Sport Bike EFI' (direct port, 'Tunable from 50-200 additional HP', 'Fits all 4 cyl. EFI-equipped sportbikes', USD 1,112.29, sold out, frsport.com); then ZEX 82080 'ZEX Nitrous System ZEX Dry Sport 82080': 'EFI Sportbike Dry Nitrous System', 'Adjustable from 30-60 additional HP', 'Fits all EFI-equipped sportbikes', 2 lb bottle, straight-shot nozzle, USD 497.47, out of stock (frsport.com).",
+    "search_2": "a fresh reader found the same two ZEX kits on frsport.com (82080 dry, 30-60 hp, all EFI sportbikes, USD 497.47; 82239 direct port, 50-200 hp, 4-cylinder EFI sportbikes) and no ZEX kit for 400-600 cc bikes only.",
+    "renamed_to": {
+     "part_number": "ZEX-DRY-30-SPORT",
+     "maker_part_number": "82080",
+     "brand": "ZEX",
+     "model_name": "ZEX Dry Sport EFI Sportbike Nitrous System",
+     "price_usd": 497.47,
+     "url": "https://frsport.com/products/zex-nitrous-system-zex-dry-sport-82080"
+    },
+    "values": "shot 30 hp kept (ZEX's lowest setting); mass kept, unsourced; fit unchanged (20 fuel-injected 600-650 cc fours)",
+    "verdict": "replaced: ZEX sells no 400-600 kit; its dry kit for all EFI sportbikes takes the row"
    }
   }
  },

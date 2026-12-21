@@ -17,6 +17,7 @@ Price range: ₹3k–₹10L depending on category and complexity.
 """
 
 from motoquant.database.seed_catalogs import _create_parts_batch
+from motoquant.database.seed_catalogs.maker_boost_kits import replaced_seed_entry
 
 
 def seed_drag_specific(db) -> int:
@@ -33,83 +34,87 @@ def seed_drag_specific(db) -> int:
     # Universal small-cc systems (150–400cc, all configs)
     parts.extend(
         [
-            {
-                "category": "nitrous",
-                "brand": "NOS",
-                "model_name": "NOS Wet System 20-Shot Commuter Kit",
-                "part_number": "NOS-WET-20-COMMUTER",
-                "specs": {
-                    "shot_hp": 20,
-                    "type": "wet",
-                    "bottle_size_kg": 1.0,
-                    "fuel_type": "pump_gas",
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 20.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 3.5},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": [
-                            "KTM",
-                            "Bajaj",
-                            "TVS",
-                            "Yamaha",
-                            "Honda",
-                            "Hero",
-                        ],
-                        "engine_configs": ["I1", "I2"],
-                        "displacement_min_cc": 150,
-                        "displacement_max_cc": 400,
+            replaced_seed_entry(
+                {
+                    "category": "nitrous",
+                    "brand": "NOS",
+                    "model_name": "NOS Wet System 20-Shot Commuter Kit",
+                    "part_number": "NOS-WET-20-COMMUTER",
+                    "specs": {
+                        "shot_hp": 20,
+                        "type": "wet",
+                        "bottle_size_kg": 1.0,
+                        "fuel_type": "pump_gas",
                     },
-                    "description": "NOS wet 20-shot for small-cc Indian commuters; ECU-safe (boosts 20hp, bottle 3.5kg)",
-                },
-                "price_inr": 18000,
-                "availability": "order",
-                "retailer": "NOS India",
-                "delivery_days": 14,
-            },
-            {
-                "category": "nitrous",
-                "brand": "NOS",
-                "model_name": "NOS Wet System 40-Shot Mid-Size Kit",
-                "part_number": "NOS-WET-40-MID",
-                "specs": {
-                    "shot_hp": 40,
-                    "type": "wet",
-                    "bottle_size_kg": 1.5,
-                    "fuel_type": "pump_gas",
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 40.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 4.2},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": [
-                            "KTM",
-                            "Kawasaki",
-                            "Suzuki",
-                            "Honda",
-                            "Yamaha",
-                        ],
-                        "engine_configs": ["I2", "I3"],
-                        "displacement_min_cc": 400,
-                        "displacement_max_cc": 800,
+                    "param_overrides": {
+                        "forced_induction.boost_type": "n2o",
+                        "forced_induction.n2o_hp_per_stage": 20.0,
+                        "forced_induction.n2o_stages": 1,
                     },
-                    "description": "NOS wet 40-shot for 400-800cc I2/I3 bikes; street/strip legal",
-                },
-                "price_inr": 28000,
-                "availability": "in_stock",
-                "retailer": "NOS India",
-                "delivery_days": 0,
-            },
+                    "param_deltas": {"chassis.dry_mass_kg": 3.5},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": [
+                                "KTM",
+                                "Bajaj",
+                                "TVS",
+                                "Yamaha",
+                                "Honda",
+                                "Hero",
+                            ],
+                            "engine_configs": ["I1", "I2"],
+                            "displacement_min_cc": 150,
+                            "displacement_max_cc": 400,
+                        },
+                        "description": "NOS wet 20-shot for small-cc Indian commuters; ECU-safe (boosts 20hp, bottle 3.5kg)",
+                    },
+                    "price_inr": 18000,
+                    "availability": "order",
+                    "retailer": "NOS India",
+                    "delivery_days": 14,
+                }
+            ),
+            replaced_seed_entry(
+                {
+                    "category": "nitrous",
+                    "brand": "NOS",
+                    "model_name": "NOS Wet System 40-Shot Mid-Size Kit",
+                    "part_number": "NOS-WET-40-MID",
+                    "specs": {
+                        "shot_hp": 40,
+                        "type": "wet",
+                        "bottle_size_kg": 1.5,
+                        "fuel_type": "pump_gas",
+                    },
+                    "param_overrides": {
+                        "forced_induction.boost_type": "n2o",
+                        "forced_induction.n2o_hp_per_stage": 40.0,
+                        "forced_induction.n2o_stages": 1,
+                    },
+                    "param_deltas": {"chassis.dry_mass_kg": 4.2},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": [
+                                "KTM",
+                                "Kawasaki",
+                                "Suzuki",
+                                "Honda",
+                                "Yamaha",
+                            ],
+                            "engine_configs": ["I2", "I3"],
+                            "displacement_min_cc": 400,
+                            "displacement_max_cc": 800,
+                        },
+                        "description": "NOS wet 40-shot for 400-800cc I2/I3 bikes; street/strip legal",
+                    },
+                    "price_inr": 28000,
+                    "availability": "in_stock",
+                    "retailer": "NOS India",
+                    "delivery_days": 0,
+                }
+            ),
             {
                 "category": "nitrous",
                 "brand": "NOS",
@@ -148,128 +153,52 @@ def seed_drag_specific(db) -> int:
     # ZEX dry systems (sport 400–800cc I4/V4)
     parts.extend(
         [
-            {
-                "category": "nitrous",
-                "brand": "ZEX",
-                "model_name": "ZEX Dry System 30-Shot Sport 400-600",
-                "part_number": "ZEX-DRY-30-SPORT",
-                "specs": {
-                    "shot_hp": 30,
-                    "type": "dry",
-                    "bottle_size_kg": 1.2,
-                    "fuel_type": "pump_gas",
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 30.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 3.8},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Kawasaki", "Honda", "Yamaha", "Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 400,
-                        "displacement_max_cc": 650,
+            replaced_seed_entry(
+                {
+                    "category": "nitrous",
+                    "brand": "ZEX",
+                    "model_name": "ZEX Dry System 30-Shot Sport 400-600",
+                    "part_number": "ZEX-DRY-30-SPORT",
+                    "specs": {
+                        "shot_hp": 30,
+                        "type": "dry",
+                        "bottle_size_kg": 1.2,
+                        "fuel_type": "pump_gas",
                     },
-                    "description": "ZEX dry 30-shot for sport 400-650cc inline-fours (no fuel mod needed)",
-                },
-                "price_inr": 32000,
-                "availability": "order",
-                "retailer": "ZEX Asia",
-                "delivery_days": 21,
-            },
+                    "param_overrides": {
+                        "forced_induction.boost_type": "n2o",
+                        "forced_induction.n2o_hp_per_stage": 30.0,
+                        "forced_induction.n2o_stages": 1,
+                    },
+                    "param_deltas": {"chassis.dry_mass_kg": 3.8},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Kawasaki", "Honda", "Yamaha", "Suzuki"],
+                            "engine_configs": ["I4"],
+                            "displacement_min_cc": 400,
+                            "displacement_max_cc": 650,
+                        },
+                        "description": "ZEX dry 30-shot for sport 400-650cc inline-fours (no fuel mod needed)",
+                    },
+                    "price_inr": 32000,
+                    "availability": "order",
+                    "retailer": "ZEX Asia",
+                    "delivery_days": 21,
+                }
+            ),
         ]
     )
 
-    # Nitrous Express premium litre system
-    parts.extend(
-        [
-            # Holley Hayabusa nitrous: HOLLEY-SNIPER-75-GSXR removed 2026-12-21
-            # (mod audit section 68): Holley's NOS "Sniper" kits are car kits;
-            # NOS's four-cylinder motorcycle kit is row NOS-WET-60-LITRE's kind.
-            # Listed in seed_catalogs/phantom_parts.py.
-            {
-                "category": "nitrous",
-                "brand": "Nitrous Express",
-                "model_name": "Nitrous Express Wet 50-Shot R1 Kit",
-                "part_number": "NX-WET-50-R1",
-                "specs": {
-                    "shot_hp": 50,
-                    "type": "wet",
-                    "bottle_size_kg": 1.8,
-                    "fuel_type": "pump_gas",
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 50.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 4.5},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "year_min": 1998,
-                        "categories": ["sport"],
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 998,
-                        "displacement_max_cc": 1008,
-                    },
-                    "description": "Nitrous Express wet 50-shot for Yamaha R1 litre-class sport",
-                },
-                "price_inr": 42000,
-                "availability": "import_only",
-                "retailer": "Nitrous Express USA",
-                "delivery_days": 45,
-            },
-        ]
-    )
-
-    # Small-cc ECU-safe system (for Indian market drag prep)
-    parts.extend(
-        [
-            {
-                "category": "nitrous",
-                "brand": "Schnitz Racing",
-                "model_name": "Schnitz Racing NX 50-Shot Indian Market Kit",
-                "part_number": "SCHNITZ-NX-50-INDIA",
-                "specs": {
-                    "shot_hp": 50,
-                    "type": "wet",
-                    "bottle_size_kg": 1.6,
-                    "fuel_type": "pump_gas",
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 50.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 4.3},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": [
-                            "Royal Enfield",
-                            "Hero",
-                            "Bajaj",
-                            "TVS",
-                            "Yamaha",
-                        ],
-                        "engine_configs": ["I2", "V2"],
-                        "displacement_min_cc": 300,
-                        "displacement_max_cc": 650,
-                    },
-                    "description": "Schnitz NX 50-shot for Indian 300-650cc twins; ECU-safe lean-burn compatible",
-                },
-                "price_inr": 38000,
-                "availability": "order",
-                "retailer": "Schnitz Racing India",
-                "delivery_days": 7,
-            },
-        ]
-    )
+    # Holley Hayabusa nitrous: HOLLEY-SNIPER-75-GSXR removed 2026-12-21
+    # (mod audit section 68): Holley's NOS "Sniper" kits are car kits;
+    # NOS's four-cylinder motorcycle kit is row NOS-WET-60-LITRE's kind.
+    # Nitrous Express R1 nitrous: NX-WET-50-R1 removed 2026-12-21 (mod audit
+    # section 69): Nitrous Express names no R1 kit; its four-cylinder kits are
+    # rows NX-20-WET and NX-40-DRY. Schnitz "Indian Market Kit":
+    # SCHNITZ-NX-50-INDIA removed 2026-12-21 (section 69): Schnitz sells
+    # Nitrous Express and MPS kits, none for these bikes. All listed in
+    # seed_catalogs/phantom_parts.py.
 
     # ══════════════════════════════════════════════════════════════
     # BOOST KITS: TURBO & SUPERCHARGER

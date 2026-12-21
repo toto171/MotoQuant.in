@@ -4911,3 +4911,81 @@ pool takes NOS's litre kit (331) in place of the removed row.
 Evidence: a "phantom_parts" row. DB: part 333 removed. Fits 37,620 ->
 37,616, parts 517 -> 516. No stock time moves: the baselines are
 bit-identical and accuracy matches its baseline.
+
+## 69. Two nitrous kits named for a bike or a market that no maker sells
+
+| Row | Claimed | Fitted | Gain (s) | Finding |
+|---|---|---|---|---|
+| `NX-WET-50-R1` | Nitrous Express Wet 50-Shot R1 Kit, Rs 42,000 | YZF-R1 1998-2019, R1M | 0.28-0.52 | Nitrous Express names no R1 kit |
+| `SCHNITZ-NX-50-INDIA` | Schnitz Racing NX 50-Shot Indian Market Kit, Rs 38,000 | Royal Enfield 650 twins, YZF-R3, MT-03, RD350, RD400 | 2.37-3.41 | Schnitz sells Nitrous Express and MPS kits only |
+
+**Nitrous Express R1 kit.** Nitrous Express's own motorcycle pages list 20
+kits. Only three name a bike: the 2008-on Hayabusa and the ZX-14 (billet
+spray bars) and the 2001-on Harley Softail (dry plate). The rest are sold by
+cylinder count, such as the four-cylinder dry kit 62000, which fits "any
+Sportbike air lid" with jets from 15 to 200 hp. A fresh reader found no R1
+kit either. Two rows already stand for Nitrous Express's four-cylinder kits
+(`NX-20-WET` and `NX-40-DRY`), and both fit every R1 that this row fitted.
+A bike gets one row per real product, so the row is removed, not renamed.
+
+**Schnitz "Indian Market Kit".** Schnitz Racing's home page returns only its
+title. Its store's nitrous-kit page was read whole and lists thirteen kits.
+Nine are Nitrous Express wet kits sold by cylinder count or engine type, and
+four are MPS Spyder dry kits for the ZX-10R, ZX-14R, GSX-R and Hayabusa.
+There is no Schnitz-made kit and nothing for the Royal Enfield, Hero, Bajaj,
+TVS or R3. A fresh reader found the same brands and no Indian-market kit.
+The row's 2.4-3.4 s gains were among the largest of any part.
+
+Both rows are removed (`phantom_parts.REMOVED_PARTS`, tombstones in
+`drag_specific.py`), and so are their entries in the December nitrous-model
+patch.
+
+## 70. NOS's and ZEX's nitrous rows are the kits those makers sell
+
+Three nitrous rows name kits their makers do not sell: a NOS "commuter" kit,
+a NOS "mid-size" kit and a ZEX "Sport 400-600" kit. Each maker does sell a
+real kit for some or all of the same bikes. Following the precedent of
+section 64, each row becomes that kit (`maker_boost_kits.REPLACED_BOOST_KITS`).
+It keeps its part number, its shot and its mass, and the maker's own number
+goes in the specifications. A new `match` key narrows the fit to the engines
+the maker names. A row whose kit has no USD price read keeps its shipped
+price.
+
+| Row | Now | Maker's terms | Shot kept | Fit |
+|---|---|---|---|---|
+| `NOS-WET-20-COMMUTER` | NOS 03001NOS Motorcycle/ATV 4-Stroke Fogger, 1 cylinder | "For Engines Over 250CC"; jets 9/12/15/17 hp, max 40; CAD 1,276.08 | 20 hp | 86 -> 18: single-cylinder four-strokes of 250 cc and up |
+| `NOS-WET-40-MID` | NOS 03003NOS Motorcycle/ATV 4-Stroke Fogger, 2 cylinder | "For Engines Over 500CC"; jets 18/24/30/34 hp, max 50; USD 631.65 | 40 hp | 36 -> 25: two-cylinder four-strokes of 500 cc and up |
+| `ZEX-DRY-30-SPORT` | ZEX 82080 Dry Sport EFI Sportbike system | "Fits all EFI-equipped sportbikes"; 30-60 hp; USD 497.47 | 30 hp | 20, unchanged |
+
+Each shot lies inside the maker's printed range. The commuter row's 20 hp is
+above NOS's largest included jet (17 hp) but under its 40 hp maximum, so it
+stays, as the row's value. The twins under 500 cc, the singles under 250 cc,
+and the two-stroke twins and triples leave: NOS's kits are for four-strokes
+of those sizes. No NOS kit for three cylinders was found. The NSR250R SP no
+longer needs its section 47 layout note, because no layout reaches it now.
+The readings: NOS 03001NOS on jbspowercentre.com and in its manual; 03003NOS
+on etektuning.com and a UK reseller; ZEX 82080 and 82239 on frsport.com. A
+fresh reader confirmed each (evidence "boost_kits", "replaced").
+
+Leads:
+- New rows for kits that name catalog bikes: Nitrous Express's billet spray
+  bars for the 2008-on Hayabusa (62201) and the ZX-14 (62203), and MPS Spyder
+  dry kits for the ZX-10R, ZX-14R, GSX-R and Hayabusa.
+- A USD price for 03001NOS.
+- Whether `ZEX-50-MOTO` is ZEX's 82239 (50-200 hp, four-cylinder EFI
+  sportbikes).
+
+Code and re-pins:
+- 481 rows with a writing, 276 marked, 514 parts.
+- 14 nitrous kits (`test_nitrous_window`; floor 14 in `test_mod_physics`).
+- The layout-proxy list and its evidence lose the NSR250R SP entry.
+- `tests/test_maker_boost_kits.py` gets `TestNitrousReplaced`.
+- The July 2026 scrape patch leaves row 332 alone (`RENAMED_IN_CATALOG_IDS`,
+  194 USD reprices). That scrape had found ZEX's own page for a 5 lb-bottle
+  variant of the same dry sportbike kit (82381, USD 499.95).
+
+Evidence: "phantom_parts" rows for the two removals, and "boost_kits",
+"replaced" rows for the three kits. DB: parts 334 and 335 removed; 329, 330
+and 332 renamed, with 329 and 330 narrowed. Fits 37,616 -> 37,520, parts
+516 -> 514. No stock time moves: the baselines are bit-identical and accuracy
+matches its baseline.

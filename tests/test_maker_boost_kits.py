@@ -197,7 +197,9 @@ class TestReplaced:
             path = os.path.join(tmp, "motoquant.db")
             shutil.copyfile(db_path, path)
             c = sqlite3.connect(path)
-            assert apply_replaced_boost_kits(c)["unchanged"] == ["GAR-ZX14R-TURBO"]
+            assert apply_replaced_boost_kits(c)["unchanged"] == list(
+                REPLACED_BOOST_KITS
+            )
             c.execute(
                 "UPDATE parts SET part_number = 'GAR-ZX14R-TURBO', "
                 "brand = 'Turbo By Garrett', model_name = 'Garrett ZX-14R Turbo "
@@ -205,7 +207,9 @@ class TestReplaced:
             )
             c.commit()
             assert apply_replaced_boost_kits(c)["changed"] == ["GAR-ZX14R-TURBO"]
-            assert apply_replaced_boost_kits(c)["unchanged"] == ["GAR-ZX14R-TURBO"]
+            assert apply_replaced_boost_kits(c)["unchanged"] == list(
+                REPLACED_BOOST_KITS
+            )
             c.close()
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
@@ -227,6 +231,78 @@ class TestReplaced:
             db.close()
             assert [(r[0], r[1]) for r in rows] == [("RCC-ZX14-S1", "RCC Turbos")]
             assert json.loads(rows[0][2]) == ZX14_KEPT["param_overrides"]
+        finally:
+            logging.disable(logging.NOTSET)
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+# section 70: nitrous rows written as the kit their maker sells
+NITROUS = {
+    # part number: (maker part number, shot kept, bikes fitted)
+    "NOS-WET-20-COMMUTER": ("03001NOS", 20.0, 18),
+    "NOS-WET-40-MID": ("03003NOS", 40.0, 25),
+    "ZEX-DRY-30-SPORT": ("82080", 30.0, 20),
+}
+
+
+class TestNitrousReplaced:
+    @pytest.mark.parametrize("pn", sorted(NITROUS))
+    def test_row_is_the_makers_kit_with_its_shipped_shot(self, db_path, bikes, pn):
+        maker_pn, shot, n_bikes = NITROUS[pn]
+        row = _row(db_path, pn)
+        e = REPLACED_BOOST_KITS[pn]
+        assert row["model_name"] == e["model_name"]
+        specs = json.loads(row["specifications"])
+        assert specs["maker_part_number"] == maker_pn
+        assert specs["replaced_from"]["audit"] == "mod audit section 70"
+        assert specs["shot_hp"] == shot
+        over = json.loads(row["param_overrides"])
+        assert over["forced_induction.n2o_hp_per_stage"] == shot
+        fits = [b for b in bikes if is_compatible(row, b)[0]]
+        assert len(fits) == n_bikes
+        match = json.loads(row["fitment_rules"])["match"]
+        for key, want in (e.get("match") or {}).items():
+            assert match[key] == want, key
+
+    def test_nos_rows_fit_only_the_engines_nos_names(self, db_path, bikes):
+        for pn, (cyl, min_cc) in {
+            "NOS-WET-20-COMMUTER": ("I1", 250),
+            "NOS-WET-40-MID": ("I2", 500),
+        }.items():
+            row = _row(db_path, pn)
+            for b in bikes:
+                if is_compatible(row, b)[0]:
+                    assert b["cylinder_config"] == cyl, (pn, b["model_name"])
+                    assert b["displacement_cc"] >= min_cc, (pn, b["model_name"])
+
+    def test_row_without_a_usd_price_keeps_its_shipped_price(self, db_path):
+        row = _row(db_path, "NOS-WET-20-COMMUTER")
+        assert row["price_inr"] == 18000.0
+        assert "no USD price read" in json.loads(row["specifications"])["price_printed"]
+
+    def test_fresh_seed_carries_the_nitrous_kits(self):
+        from motoquant.database.connection import MotoQuantDB
+        from motoquant.database.seed import seed_all
+
+        tmp = tempfile.mkdtemp(prefix="mq_boost_seed70_")
+        logging.disable(logging.WARNING)
+        try:
+            db = MotoQuantDB(os.path.join(tmp, "fresh.db"))
+            db.initialize()
+            seed_all(db)
+            got = {
+                r[0]: (r[1], json.loads(r[2])["maker_part_number"])
+                for r in db._conn.execute(
+                    "SELECT part_number, model_name, specifications FROM parts "
+                    "WHERE part_number IN (?, ?, ?)",
+                    tuple(NITROUS),
+                )
+            }
+            db.close()
+            assert got == {
+                pn: (REPLACED_BOOST_KITS[pn]["model_name"], NITROUS[pn][0])
+                for pn in NITROUS
+            }
         finally:
             logging.disable(logging.NOTSET)
             shutil.rmtree(tmp, ignore_errors=True)

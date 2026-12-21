@@ -91,8 +91,9 @@ NESTED_CONSTRAINT_KEYS = {
 # 518 -> 519: section 62 added ProCharger's M8 Touring kit.
 # 519 -> 517: section 63 (ORP, Garrett); 517 -> 518: section 65 (RCC Gen 3
 # Hayabusa); 518 -> 517: section 67 removed the TTS S 1000 RR supercharger;
-# 517 -> 516: section 68 removed Holley's Hayabusa nitrous row.
-MIN_CATALOG_PARTS = 516
+# 517 -> 516: section 68 removed Holley's Hayabusa nitrous row; 516 -> 514:
+# section 69 removed the Nitrous Express R1 and Schnitz nitrous rows.
+MIN_CATALOG_PARTS = 514
 
 
 @pytest.fixture(scope="module")

@@ -211,7 +211,9 @@ DROPPED: dict[str, dict[str, str]] = {
     "HEL-BRAID-SMALLCC": {_NSR250: _NONE},
     "SH-LFX09A2": {_NSR250: _NONE, _RGV250: _NONE},
     "AG-SMALL": {_NSR250: _NONE, _RGV250: _NONE, _RS250: _NONE},
-    "NOS-WET-20-COMMUTER": {_NSR250: "a kit for four-stroke commuters; " + _NONE},
+    # NOS-WET-20-COMMUTER (NSR250R SP) left this list in mod audit section 70:
+    # the row is NOS's single-cylinder four-stroke kit, so no layout reaches
+    # the two-stroke V-twin.
 }
 
 # Rows named for one bike: the rule keys to drop (and set) so that the fit

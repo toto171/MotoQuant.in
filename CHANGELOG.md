@@ -11,6 +11,17 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — nitrous rows are the kits their makers sell (2026-12-21)
+- Removed the Nitrous Express "Wet 50-Shot R1 Kit" and the Schnitz "Indian
+  Market Kit". Neither maker sells them, and Schnitz's store lists only
+  Nitrous Express and MPS kits (report section 69).
+- The NOS "commuter" and "mid-size" rows are now NOS's single- and
+  two-cylinder four-stroke Fogger kits (03001NOS, 03003NOS), fitted to the
+  engine sizes NOS names (over 250 cc and over 500 cc). The ZEX "Sport
+  400-600" row is now ZEX's 82080 Dry Sport kit for EFI sportbikes (report
+  section 70).
+- Fits 37,616 -> 37,520, parts 516 -> 514; stock times unchanged.
+
 ### Removed — Holley's "Sniper" nitrous row for the Hayabusa (2026-12-21)
 - Holley's NOS "Sniper" nitrous kits are car kits (four-barrel carburettor
   plates, eight-cylinder EFI kits). NOS's motorcycle kit for big fours is
