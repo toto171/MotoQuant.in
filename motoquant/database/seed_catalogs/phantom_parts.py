@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53 and 61) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61 and 63) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -50,6 +50,15 @@ and two dealers' lists of its blowers were read: car, truck and marine kits
 only. Kraftwerks' "C-1" row stays, marked unverified (``unverified_parts.py``):
 Kraftwerks did make a Harley-Davidson Big Twin kit, and its own site could
 not be read.
+
+Section 63 removes two more turbo kits named for one bike. "ORP Twin-Turbo
+Hayabusa Drag Kit": no maker called ORP turns up, and the Hayabusa turbo
+kits that do (RCC's Stage 1 and 2, HTP's "HyperBusa") are single-turbo
+kits from other makers. "Garrett G25 Turbo Ducati Panigale V4": Garrett's
+own performance catalogue lists turbochargers, intercoolers, wastegates and
+car kits, and Garrett's own article on a turbo Hayabusa names HTP as the
+kit's maker, Garrett as the turbo's; no Panigale V4 turbo kit from anyone
+was found.
 """
 
 from __future__ import annotations
@@ -328,6 +337,22 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "The Blower Shop's own home page and its dealers' lists (Hardin "
         "Marine's blower kits, JEGS) show Roots blowers and parts for car and "
         "marine V8s; no motorcycle kit",
+    ),
+    # section 63: turbo kits named for one bike (drag_specific.py)
+    "ORP-TT-GSXR-DRAG": (
+        "ORP 'Twin-Turbo Hayabusa Drag Kit' (fitted the Hayabusa Gen1, "
+        "2008-2012, 2021-2024 and 25th Anniversary), Rs 8,00,000",
+        "no maker called ORP found by two searches; the Hayabusa turbo kits "
+        "found are RCC's Stage 1 and 2 (turbokits.com) and HTP's HyperBusa "
+        "(Garrett's article), all single-turbo",
+    ),
+    "GARRETT-G25-PANI-V4": (
+        "Garrett 'G25 Turbo Ducati Panigale V4' (fitted the Panigale V4 "
+        "2018-2024 and 2025), Rs 4,00,000",
+        "Garrett's own performance catalogue lists turbochargers, "
+        "intercoolers, wastegates and car kits, no motorcycle kit; Garrett's "
+        "own turbo Hayabusa article names HTP as the kit maker; no Panigale "
+        "V4 turbo kit from any maker found",
     ),
 }
 

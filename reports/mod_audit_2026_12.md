@@ -4645,3 +4645,43 @@ Code:
 Evidence key "maker_boost_kits". DB: part 613 added. Fits 37,263 ->
 37,264, parts 518 -> 519. No stock time moves: the baselines are
 bit-identical and accuracy matches its baseline.
+
+## 63. Two turbo kits named for one bike that no maker sells
+
+Section 61 removed generic boost rows. This section checks the first two
+of the boost rows that name one bike. Both were looked for twice: by the
+audit, then by a fresh reader given only the maker, product and bike.
+
+| Row | Claimed | Fitted | Gain (s) | Finding |
+|---|---|---|---|---|
+| `ORP-TT-GSXR-DRAG` | ORP Twin-Turbo Hayabusa Drag Kit, 12 psi, Rs 8,00,000 | Hayabusa Gen1, 2008-2012, 2021-2024, 25th Anniversary | 0.70-1.02 | no maker called ORP found |
+| `GARRETT-G25-PANI-V4` | Garrett G25 Turbo Ducati Panigale V4, 6 psi, Rs 4,00,000 | Panigale V4 2018-2024, 2025 | 0.30-0.34 | Garrett sells turbos, not motorcycle kits |
+
+ORP: searches for ORP with twin turbo and Hayabusa find no maker of that
+name. The Hayabusa turbo kits they do find are single-turbo kits from
+other makers: RCC's Stage 1 and Stage 2 (turbokits.com) and HTP
+Performance's "HyperBusa". None is a twin-turbo kit, so the row is not
+renamed to one of them.
+
+Garrett: Garrett's own performance catalogue lists turbochargers,
+intercoolers, wastegates and car kits. Garrett's own article on the turbo
+Hayabusa says HTP "engineered and manufactured" the kit and Garrett
+supplied the turbo and wastegate. No Panigale V4 turbo kit from any maker
+was found.
+
+Both rows are removed (`phantom_parts.REMOVED_PARTS`, tombstones in
+`drag_specific.py`). Their entries in the October 2026 forced-induction
+patch (`patch_2026_10_24_parts_data.py`) go too. Its idempotence test now
+uses Velocity's Hayabusa kit.
+
+Next in this group: Schnitzer's Hayabusa row and the "Turbo By Garrett"
+ZX-14R row. Neither maker sells the kit; RCC sells a real kit for both
+bikes, so they are candidates for a rename. After those: Velocity's
+Stage 1 fit (listed for 1999-2014), TTS's S1000RR kit and Trask's
+V-twin rows.
+
+Code and re-pins: 484 rows with a writing, 280 marked, 517 parts.
+
+Evidence: "phantom_parts" rows. DB: parts 337 and 339 removed. Fits
+37,264 -> 37,258, parts 519 -> 517. No stock time moves: the baselines
+are bit-identical and accuracy matches its baseline.
