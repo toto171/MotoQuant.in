@@ -11,6 +11,15 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — Monster 1200 split at Ducati's 2017 update (2026-12-21)
+- The row was named for the 2014 base bike but carried the 2017 bike's 150 hp,
+  and its MotoStatz test is of a 2017-on 1200 S. It is now 2014-2016 (99 kW at
+  8,750 rpm, 118 Nm) and 2017-2021 (110.3 kW at 9,250, 126.2 Nm, 211 kg wet),
+  each with two reads; the test binds the 2017-2021 row.
+- Baselines bit-identical. Monster 1200 0.033 to 0.056 s quick; class 0.1671
+  to 0.1676 s, headline 0.2188 to 0.2189 s over 291. Bike models 545 to 546.
+  `reports/rated_power_2026_12.md` section 13, report
+  `reports/acc_final_2026_12_21_monster_1200_split.json`.
 ### Added — RCC's turbo kit for the 2022-on Hayabusa (2026-12-21)
 - RCC Turbos' Stage 1 kit GEN3-BUSA-TURBO (USD 5,879, standalone ECU
   required) with the 4 psi its page recommends for the bolt-on kit, as a

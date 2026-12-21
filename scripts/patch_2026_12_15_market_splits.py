@@ -26,6 +26,10 @@ test scored on them:
   V-Strom 49 kW to 2016 and 52 kW (Europe) from 2017. Every test scored on
   either is of the earlier bike. Now 2015-2020 and 2021-2024, 2012-2016 and
   2017-2023.
+* "Monster 1200" 2014-2021 (added 2026-12-21, reports/rated_power_2026_12.md
+  section 13): Ducati rated the 2014-2016 base bike 135 PS (99 kW) and the
+  2017 update 150 hp (110.3 kW); the row carried the 2017 figure, and
+  MotoStatz's test bike is a 2017-on 1200 S. Now 2014-2016 and 2017-2021.
 
 This patch:
 
@@ -68,6 +72,7 @@ from patch_2026_12_01_new_models import fill_fitments  # noqa: E402
 from motoquant.database import MotoQuantDB  # noqa: E402
 from motoquant.scraper.importer import import_batch  # noqa: E402
 from motoquant.scraper.known_bikes import (  # noqa: E402
+    DUCATI_MONSTER_1200_2017,
     KAWASAKI_VERSYS_650_2021,
     SUZUKI_VSTROM_650_2017,
     SUZUKI_VSTROM_1050_2023,
@@ -92,6 +97,7 @@ RENAMES = (
         "V-Strom 650 (DL650) (2012-2016)",
         2016,
     ),
+    ("Ducati", "Monster 1200 (2014-2021)", "Monster 1200 (2014-2016)", 2016),
 )
 
 NEW_SPECS = (
@@ -102,6 +108,7 @@ NEW_SPECS = (
     TRIUMPH_SPEED_TWIN_1200_2025,
     KAWASAKI_VERSYS_650_2021,
     SUZUKI_VSTROM_650_2017,
+    DUCATI_MONSTER_1200_2017,
 )
 
 #: The importer writes "Scraped at <spec.scraped_at>" into each provenance

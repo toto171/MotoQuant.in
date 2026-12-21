@@ -305,10 +305,6 @@
    "class": "single_300_500",
    "why": "not read yet"
   },
-  "Ducati|Monster 1200|2014": {
-   "class": "sport_twin_600_1300",
-   "why": "row identity: the bound MotoStatz test (Aug 2022) is a Monster 1200 S claimed at 147 hp and 91 lb-ft, the 2017+ S (Motorrad & Reisen Monster 1200 2019: 150 PS / 109.5 kW @ 9,250 rpm); the row is the 2014 base bike, 135 PS (99 kW) @ 8,750 rpm in Motorrad & Reisen 2014, and carries the 2017+ figures; needs a split by rating"
-  },
   "Ducati|Multistrada V2 S|2022": {
    "class": "adventure",
    "why": "not read yet"

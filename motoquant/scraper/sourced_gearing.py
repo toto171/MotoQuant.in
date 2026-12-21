@@ -446,6 +446,7 @@ SOURCED_GEARING: list[dict] = [
     {
         "bikes": [
             ("Ducati", "Monster 1200", 2014),
+            ("Ducati", "Monster 1200", 2017),
         ],
         "primary": 1.84,
         "ratios": [2.4667, 1.7647, 1.35, 1.0909, 0.9583, 0.88],
@@ -457,7 +458,8 @@ SOURCED_GEARING: list[dict] = [
         "url": "https://www.moto4.ru/downloads/my17_ducati_monster_tech_spec_en.pdf",
         "evidence": "oem_document",
         "note": "Ducati's spec sheet, dealer-hosted; MY17 from the file name. The "
-        "2014-2016 pre-Euro 4 Monster 1200 is not separately read.",
+        "2014-2016 pre-Euro 4 Monster 1200 is not separately read; it keeps this "
+        "gearing, as it had before the row was split at 2017.",
     },
     {
         "bikes": [
