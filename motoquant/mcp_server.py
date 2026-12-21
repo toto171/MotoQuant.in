@@ -920,7 +920,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "search_bikes",
         "description": (
-            "Search the 545-bike catalog by free text, manufacturer or category. "
+            "Search the 546-bike catalog by free text, manufacturer or category. "
             "Returns catalog ids to feed the simulation tools. Always start here "
             "when the user names a bike."
         ),

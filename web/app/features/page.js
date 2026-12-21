@@ -17,7 +17,7 @@ const THINGS = [
     q: 'How fast is my bike?',
     body: (
       <>
-        Pick any of the 545 bikes and see its <Term k="et">quarter-mile time</Term>, its{' '}
+        Pick any of the 546 bikes and see its <Term k="et">quarter-mile time</Term>, its{' '}
         <Term k="trap">finish-line speed</Term> and how it launches. Set your weight and where you are racing and the
         answer changes with them.
       </>
