@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50 and 53) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53 and 61) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -40,6 +40,16 @@ Section 53 removes HP Corse's "Hydroform RE 350 Series": HP Corse's own
 Royal Enfield list (its model menu) and its dealers name the Himalayan 410
 and 450 and the Guerrilla 450 only, and its Hydroform silencers are sold for
 other makers' bikes.
+
+Section 61 removes four turbo and supercharger kits whose makers sell no
+motorcycle kit: HKS's "GT Turbo Kit 10 PSI" (every four-stroke from 600 cc)
+and "Turbo Kit Yamaha R1 / MT-10", Vortech's "V3 Supercharger Moto Kit" and
+The Blower Shop's "500+ HP Supercharger". HKS's own turbo and supercharger
+ranges, Vortech's own shop and site search, and The Blower Shop's own site
+and two dealers' lists of its blowers were read: car, truck and marine kits
+only. Kraftwerks' "C-1" row stays, marked unverified (``unverified_parts.py``):
+Kraftwerks did make a Harley-Davidson Big Twin kit, and its own site could
+not be read.
 """
 
 from __future__ import annotations
@@ -290,6 +300,34 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "HP Corse's own Royal Enfield list names the Himalayan 410, Himalayan "
         "450 and Guerrilla 450 only; its dealers (WRS, Sixrace) list the same; "
         "HP Corse's Hydroform silencers are for other makers' bikes",
+    ),
+    # section 61: generic turbo / supercharger kits (seed.py, drag_specific.py)
+    "HKS-GT-10": (
+        "HKS 'GT Turbo Kit 10 PSI' (fitted every four-stroke from 600 cc, 304 "
+        "catalog bikes), Rs 2,80,000",
+        "HKS's own turbo range (Sports Turbine, Full Turbine, Bolt On and GT "
+        "kits) and its supercharger kits are for cars; hksusa.com lists car "
+        "products only; no HKS motorcycle kit found",
+    ),
+    "HKS-R1-TURBO": (
+        "HKS 'Turbo Kit Yamaha R1 / MT-10' (fitted the 2015-on R1, R1M, MT-10 "
+        "and MT-10 SP), Rs 3,20,000",
+        "HKS's own turbo and supercharger ranges are for cars only; the R1 / "
+        "MT-10 turbo kits found are other makers'",
+    ),
+    "VOR-V3-MOTO": (
+        "Vortech 'V3 Supercharger Moto Kit' (fitted every bike from 1000 cc, "
+        "103 catalog bikes), Rs 2,50,000",
+        "Vortech's own site (home page, shop page 2 of 13, site search for "
+        "'motorcycle') shows car, truck and head-unit products only; Summit "
+        "Racing's Vortech kits are cars",
+    ),
+    "BS-500HP-SC": (
+        "The Blower Shop '500+ HP Supercharger' (fitted every bike from 1200 "
+        "cc, 54 catalog bikes), Rs 3,20,000",
+        "The Blower Shop's own home page and its dealers' lists (Hardin "
+        "Marine's blower kits, JEGS) show Roots blowers and parts for car and "
+        "marine V8s; no motorcycle kit",
     ),
 }
 

@@ -15,8 +15,9 @@ Mach IV. None of these can be fitted:
   four-stroke bike (FMF's Powercore IV is its four-stroke line);
 * an ECU flash or an injector piggyback (EJK) needs an injection ECU; every
   two-stroke these two reached is carburetted;
-* the HKS turbo and Kraftwerks supercharger kits are made for four-stroke
-  sport bikes; a crankcase-scavenged two-stroke has no bolt-on kit.
+* the HKS turbo (removed in section 61) and Kraftwerks supercharger kits are
+  made for four-stroke sport bikes; a crankcase-scavenged two-stroke has no
+  bolt-on kit.
 
 Each row below gets ``stroke_type: 4`` in its family match, which keeps every
 four-stroke bike it fitted and drops only the two-strokes
@@ -40,7 +41,7 @@ FOUR_STROKE_ONLY: dict[str, str] = {
     "DAY-TPS-150": "full system for SE Asian 150 cc four-strokes",
     "RD-ECU-FLASH": "flash of a fuel-injection ECU (Indian four-strokes)",
     "EJK-KIT": "piggyback that drives fuel injectors",
-    "HKS-GT-10": "turbo kit for four-stroke sport bikes",
+    # HKS-GT-10 removed in section 61 (phantom_parts.py)
     "KW-C1-KIT": "supercharger kit for four-stroke sport bikes",
 }
 

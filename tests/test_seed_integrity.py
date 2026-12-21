@@ -86,7 +86,9 @@ NESTED_CONSTRAINT_KEYS = {
 # unverified, two as the product the maker lists). 521 -> 522: section 53
 # removed HP Corse's Royal Enfield 350 slip-on and added Zard's Meteor 350
 # and HNTR 350 slip-ons.
-MIN_CATALOG_PARTS = 522
+# 522 -> 518: section 61 removed four turbo and supercharger kits whose
+# makers sell no motorcycle kit (HKS's two, Vortech's, The Blower Shop's).
+MIN_CATALOG_PARTS = 518
 
 
 @pytest.fixture(scope="module")

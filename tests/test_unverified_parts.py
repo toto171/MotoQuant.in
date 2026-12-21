@@ -359,8 +359,10 @@ def test_fresh_seed_carries_the_rows_and_the_mark():
             assert _val(row, col) == stored[col], (pn, col)
 
 
-# section 54: rows never removed, marked unverified; part -> catalog bikes fitted
-UNSETTLED_FITTED = {"AR-RE650-FS": 6}
+# sections 54 and 61: rows never removed, marked unverified; part -> catalog
+# bikes fitted, and the evidence section that holds its reads
+UNSETTLED_FITTED = {"AR-RE650-FS": 6, "KW-C1-KIT": 317}
+UNSETTLED_EVIDENCE = {"AR-RE650-FS": "re650_exhausts", "KW-C1-KIT": "boost_kits"}
 
 
 class TestUnsettled:
@@ -371,8 +373,11 @@ class TestUnsettled:
             assert pn not in UNVERIFIED_PARTS and pn not in ROWS, pn
 
     def test_evidence_says_what_was_and_was_not_read(self):
-        ev = json.loads(_EVIDENCE.read_text())["re650_exhausts"]["unsettled"]
-        assert set(ev) == set(UNSETTLED_PARTS)
+        data = json.loads(_EVIDENCE.read_text())
+        ev = {}
+        for key in sorted(set(UNSETTLED_EVIDENCE.values())):
+            ev.update(data[key]["unsettled"])
+        assert set(ev) == set(UNSETTLED_PARTS) == set(UNSETTLED_EVIDENCE)
         for pn, e in ev.items():
             assert e["search_1"] and e["search_2"] and e["not_read"], pn
             assert e["verdict"].startswith("unverified"), pn
@@ -394,7 +399,8 @@ class TestUnsettled:
                 assert m["not_read"] == UNSETTLED_PARTS[pn]["not_read"], pn
                 fits = [b for b in bikes if is_compatible(row, b)[0]]
                 assert len(fits) == n, (pn, len(fits))
-                assert pn in SMALL_EXHAUSTS, pn
+                if pn == "AR-RE650-FS":
+                    assert pn in SMALL_EXHAUSTS, pn
         finally:
             c.close()
 

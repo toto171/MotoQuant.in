@@ -154,8 +154,10 @@ class TestShippedMarks:
         # after section 51 restored Red Baron's and four of the five, unverified;
         # 488 after section 52 restored six rows of sections 29 and 33; 489
         # since section 53 removed HP Corse's Royal Enfield 350 row and added
-        # Zard's Meteor 350 and HNTR 350 slip-ons
-        assert len(writing) == 489
+        # Zard's Meteor 350 and HNTR 350 slip-ons; 485 after section 61 removed
+        # four turbo and supercharger kits (HKS's two, Vortech's, The Blower
+        # Shop's)
+        assert len(writing) == 485
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -181,8 +183,9 @@ class TestShippedMarks:
         # its unsourced power figure; 287 after section 53 removed HP Corse's
         # Royal Enfield 350 row (Zard's two slip-ons carry printed figures);
         # 286 since S&S's Royal Enfield 650 slip-ons carry S&S's printed
-        # weights (section 54)
-        assert len(marked) == 286
+        # weights (section 54); 282 after section 61 removed four boost kits,
+        # each with an unsourced mass change
+        assert len(marked) == 282
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -275,7 +278,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 286
+            assert res["marks_changed"] == 282
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):

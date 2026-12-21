@@ -507,7 +507,10 @@ class TestOptimizerNeverWorseThanBestSinglePart(unittest.TestCase):
         db = MotoQuantDB(_db_path())
         try:
             cfg = db.bikes.to_config(db.bikes.get_current_config(3)["id"])
-            pool = [139, 140, 333, 50, 348]
+            # 96 (Schnitzer's Hayabusa turbo) is the best single part outside
+            # the stack; it stands in for The Blower Shop kit 139, removed in
+            # mod audit section 61
+            pool = [96, 140, 333, 50, 348]
             ind = compute_parts_roi(cfg, pool, db.parts, bike_model_id=3)
             by = {r.part_id: r for r in ind}
             stacked = [by[i] for i in (140, 333, 50, 348)]

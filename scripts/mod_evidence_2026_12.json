@@ -5680,6 +5680,58 @@
      "max": 0.4483,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
+   },
+   "HKS-GT-10": {
+    "claimed": "HKS 'GT Turbo Kit 10 PSI' (seed.py; boost_kit, turbo 0.69 bar target, +11 kg unsourced; Rs 2,80,000 'TurboKit India'; fit: every four-stroke from 600 cc, 304 catalog bikes)",
+    "search_1": "section 61 (21 Dec 2026), the audit: HKS's own turbo page (hks-power.co.jp/en/product/turbo/) lists Sports Turbine, Full Turbine, Bolt On and GT turbine kits and turbo parts, no motorcycle; its supercharger kit page names one vehicle, the Honda CR-Z. A July 2026 parts scrape (reports/scrape_2026_07_10/parts_web_data.json) also found no HKS motorcycle turbo kit.",
+    "search_2": "not found: a fresh reader given only the maker and the product, 21 Dec 2026, read hks-power.co.jp's turbo and GT supercharger pages and hksusa.com's products page: car products only, no motorcycle kit and no '10 PSI' kit.",
+    "nearest_real": "none from HKS; motorcycle turbo kits are sold by other makers (rows Velocity Turbo, ORP and Garrett for the Hayabusa, ZX-14R and Panigale V4 stay)",
+    "quarter_mile_gain_s": {
+     "bikes": 304,
+     "min": 0.2828,
+     "median": 1.1537,
+     "max": 3.3933,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "HKS-R1-TURBO": {
+    "claimed": "HKS 'Turbo Kit Yamaha R1 / MT-10' (drag_specific.py; boost_kit, turbo 0.483 bar, GT3037, +9 kg unsourced; Rs 3,20,000 'HKS Japan'; fit: 2015-on R1, R1M, MT-10, MT-10 SP)",
+    "search_1": "section 61 (21 Dec 2026), the audit: HKS's own turbo and supercharger ranges (as for HKS-GT-10) are for cars only. The July 2026 parts scrape found no HKS-branded R1 / MT-10 kit; the R1 / MT-10 turbo kits it found are other makers'.",
+    "search_2": "not found: the same fresh reader, given the maker and 'Turbo Kit Yamaha R1 / MT-10': HKS pages list car kits only; searches for HKS with R1, MT-10 and Hayabusa returned only car HKS pages and other makers' motorcycle kits.",
+    "nearest_real": "no HKS product; other makers' R1 / MT-10 turbo kits were not identified to a product page, not added",
+    "quarter_mile_gain_s": {
+     "bikes": 4,
+     "min": 0.4035,
+     "median": 0.4994,
+     "max": 0.7376,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "VOR-V3-MOTO": {
+    "claimed": "Vortech 'V3 Supercharger Moto Kit' (seed.py; boost_kit, centrifugal 0.552 bar, +9 kg unsourced; Rs 2,50,000 'TurboKit India'; fit: every bike from 1000 cc, 103 catalog bikes)",
+    "search_1": "section 61 (21 Dec 2026), the audit: Vortech's own shop (vortechsuperchargers.com/collections/all, page 2 of 13: Ford, Mopar and Chevrolet systems, V-30 / V-15 head units) and its site search for 'motorcycle' (4 results: a bypass valve and three head units, none a motorcycle kit); Summit Racing's Vortech complete kits are cars.",
+    "search_2": "not found: the fresh reader read vortechsuperchargers.com's home page: car and truck systems only (Ford, Mopar, Chevy/GMC/Cadillac, FR-S/BRZ/86, 350Z, G35), no 'V3 Moto'.",
+    "nearest_real": "none from Vortech; ProCharger (a different maker) sells Hayabusa and Harley-Davidson kits, not added",
+    "quarter_mile_gain_s": {
+     "bikes": 103,
+     "min": 0.2699,
+     "median": 0.8237,
+     "max": 1.5876,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "BS-500HP-SC": {
+    "claimed": "The Blower Shop '500+ HP Supercharger' (seed.py; boost_kit, Roots 0.8 bar, +12 kg unsourced; Rs 3,20,000 'TurboKit India'; fit: every bike from 1200 cc, 54 catalog bikes)",
+    "search_1": "section 61 (21 Dec 2026), the audit: Hardin Marine's Blower Shop kit list (page 2 of 4, 20 items: 192 small-block Chevy kits, 8-71 / 10-71 / 14-71 blowers rated to 540-572 CID) and JEGS's and LM Performance's Blower Shop pages (superchargers and parts for cars and drag boats): no motorcycle item.",
+    "search_2": "not found: the fresh reader read theblowershop.com's home page: scoops, flame arrestors, rotor sets, pulleys, a 10-71 race blower and a 250 BB marine kit; no motorcycle item and no '500+ HP' product.",
+    "nearest_real": "none from The Blower Shop",
+    "quarter_mile_gain_s": {
+     "bikes": 54,
+     "min": 0.4828,
+     "median": 1.3628,
+     "max": 2.4566,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {
@@ -10617,6 +10669,29 @@
   "leads": [
    "Read Termignoni's catalogue (termignoni.it/scarichi-termignoni, 30 pages) or Ducati Performance's ACC pages to settle the ten unverified bikes.",
    "Printed gains differ widely (+4.6 hp at peak on the 1199/1299 Force, +14 hp on the V4 R and Multistrada V4, +27.7 hp on the 2025 V4, +10% on the Diavel 1260); section 20's class median 1.046 stays."
+  ]
+ },
+ "boost_kits": {
+  "_about": "Mod audit section 61 (21 Dec 2026): the generic turbo and supercharger kits that fitted every bike above a displacement (and HKS's R1 / MT-10 kit). Read twice: the audit, then a fresh reader given only maker and product. Removed rows are in phantom_parts.rows; Kraftwerks' row is marked unverified (unverified_parts.py UNSETTLED_PARTS).",
+  "removed": [
+   "BS-500HP-SC",
+   "HKS-GT-10",
+   "HKS-R1-TURBO",
+   "VOR-V3-MOTO"
+  ],
+  "unsettled": {
+   "KW-C1-KIT": {
+    "claimed": "Kraftwerks 'C-1 Supercharger Kit' (seed.py; boost_kit, centrifugal 0.7 bar, +10 kg unsourced; Rs 2,20,000; fit: every four-stroke from 500 cc, 317 catalog bikes)",
+    "search_1": "section 61, the audit: CARiD's Kraftwerks superchargers (5 items: Rotrex C30-94 race kits and belt kits, no fitment, no motorcycle, no 'C-1'); American Motorcycle Design (July 2014) reports Kraftwerks' Rotrex-based 'HDBlower' for Harley-Davidson Big Twins (+50% hp claimed); the July 2026 parts scrape found a dealer listing 'Kraftwerks Supercharger Kit 99-17 Twin Cam' 150-16-1000C, USD 4,895 (the page returned an error on 21 Dec). The catalog has no Twin Cam or Evolution Big Twin.",
+    "search_2": "the fresh reader: no 'C-1' product found; the same 2014 HDBlower report (Rotrex C15, Big Twins, 'sport bike' kits mentioned but not named); kraftwerksusa.com refused the read (robots.txt).",
+    "not_read": "kraftwerksusa.com (robots.txt refused automated reads); the dealer's Twin Cam kit page (error)",
+    "verdict": "unverified: the product named is not found and Kraftwerks' known motorcycle kit fits no catalog bike, but Kraftwerks' own catalogue could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   }
+  },
+  "leads": [
+   "ProCharger sells supercharger kits for the Hayabusa and the Harley-Davidson M8 Touring / Softail (procharger.com/motorcycle-superchargers/hayabusa/, procharger.com/?p=34853): real rows that could replace the generic ones",
+   "settle Kraftwerks if kraftwerksusa.com becomes readable; if its only kit is the Twin Cam HDBlower, the row fits no catalog bike and goes",
+   "other named kits not checked in section 61: Schnitzer Hayabusa, Garrett ZX-14R / Panigale V4, Velocity Turbo, ORP, TTS S 1000 RR, Trask M8 (Assault, Tornado) and V-twin"
   ]
  }
 }

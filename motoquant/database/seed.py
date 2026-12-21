@@ -6860,71 +6860,15 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             }
         )
 
-    # Additional Boost Kits (6 more)
+    # Additional Boost Kits (6 more; three removed in mod audit section 61)
     parts += [
-        {
-            "category": "boost_kit",
-            "brand": "HKS",
-            "model_name": "HKS GT Turbo Kit 10 PSI",
-            "part_number": "HKS-GT-10",
-            "specs": {"type": "turbo", "boost_psi": 10},
-            "param_overrides": {
-                "forced_induction.boost_type": "turbo",
-                "forced_induction.target_boost_bar": 0.690,
-            },
-            "param_deltas": {"chassis.dry_mass_kg": 11.0},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"displacement_min_cc": 600},
-                "description": "HKS turbo kit for 600cc+ bikes",
-            },
-            "price_inr": 280000,
-            "availability": "import_only",
-            "retailer": "TurboKit India",
-            "delivery_days": 60,
-        },
-        {
-            "category": "boost_kit",
-            "brand": "Vortech",
-            "model_name": "Vortech V3 Supercharger Moto Kit",
-            "part_number": "VOR-V3-MOTO",
-            "specs": {"type": "supercharger", "boost_psi": 8},
-            "param_overrides": {
-                "forced_induction.boost_type": "sc_centrifugal",
-                "forced_induction.target_boost_bar": 0.552,
-            },
-            "param_deltas": {"chassis.dry_mass_kg": 9.0},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"displacement_min_cc": 1000},
-                "description": "Vortech centrifugal SC for 1000cc+ bikes",
-            },
-            "price_inr": 250000,
-            "availability": "import_only",
-            "retailer": "TurboKit India",
-            "delivery_days": 55,
-        },
-        {
-            "category": "boost_kit",
-            "brand": "Blower Shop",
-            "model_name": "Blower Shop 500+ HP Supercharger",
-            "part_number": "BS-500HP-SC",
-            "specs": {"type": "supercharger"},
-            "param_overrides": {
-                "forced_induction.boost_type": "sc_roots",
-                "forced_induction.target_boost_bar": 0.8,
-            },
-            "param_deltas": {"chassis.dry_mass_kg": 12.0},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"displacement_min_cc": 1200},
-                "description": "Blower Shop Roots SC for 1200cc+ bikes",
-            },
-            "price_inr": 320000,
-            "availability": "import_only",
-            "retailer": "TurboKit India",
-            "delivery_days": 70,
-        },
+        # HKS-GT-10 removed 2026-12-21 (mod audit section 61): HKS sells
+        # turbo and supercharger kits for cars only. Listed in
+        # seed_catalogs/phantom_parts.py.
+        # VOR-V3-MOTO removed 2026-12-21 (mod audit section 61): Vortech
+        # sells car, truck and marine superchargers, no motorcycle kit.
+        # BS-500HP-SC removed 2026-12-21 (mod audit section 61): The Blower
+        # Shop sells Roots blowers for car and marine V8s, no motorcycle kit.
         {
             "category": "boost_kit",
             "brand": "Kraftwerks",
