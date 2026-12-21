@@ -301,7 +301,7 @@ def seed_drag_specific(db) -> int:
     )
 
     # ══════════════════════════════════════════════════════════════
-    # BOOST KITS: TURBO & SUPERCHARGER (10 parts)
+    # BOOST KITS: TURBO & SUPERCHARGER
     # ══════════════════════════════════════════════════════════════
 
     # Suzuki Hayabusa specialized turbo
@@ -348,90 +348,20 @@ def seed_drag_specific(db) -> int:
                 "retailer": "Velocity Turbo USA",
                 "delivery_days": 60,
             },
-            {
-                "category": "boost_kit",
-                "brand": "ORP",
-                "model_name": "ORP Twin-Turbo Hayabusa Drag Kit",
-                "part_number": "ORP-TT-GSXR-DRAG",
-                "specs": {
-                    "boost_psi": 12.0,
-                    "type": "twin_turbo",
-                    "compressor_size": "GT2560R x2",
-                    "intercooler": "air_to_air_dual",
-                },
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 15.0,
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "turbo",
-                    "forced_induction.target_boost_bar": 0.827,  # 12 psi
-                    "forced_induction.turbo_spool_time_s": 0.5,  # twin small turbos
-                    "forced_induction.intercooler_type": "a2a",
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1299,
-                        "displacement_max_cc": 1341,
-                        "categories": ["sport"],
-                    },
-                    "description": "ORP twin-turbo for Hayabusa drag racing only; +180 hp, 12 psi, competition-grade",
-                },
-                "price_inr": 800000,
-                "availability": "import_only",
-                "retailer": "ORP Turbo USA",
-                "delivery_days": 90,
-            },
         ]
     )
+
+    # Hayabusa twin turbo: ORP-TT-GSXR-DRAG removed 2026-12-21 (mod audit
+    # section 63): no maker called ORP sells a Hayabusa turbo kit. Listed in
+    # seed_catalogs/phantom_parts.py.
 
     # Yamaha R1 / MT-10 turbo: HKS-R1-TURBO removed 2026-12-21 (mod audit
     # section 61): HKS sells turbo kits for cars only. Listed in
     # seed_catalogs/phantom_parts.py.
 
-    # Ducati Panigale V4 supercharger
-    parts.extend(
-        [
-            {
-                "category": "boost_kit",
-                "brand": "Garrett",
-                "model_name": "Garrett G25 Turbo Ducati Panigale V4",
-                "part_number": "GARRETT-G25-PANI-V4",
-                "specs": {
-                    "boost_psi": 6.0,
-                    "type": "turbo",
-                    "compressor_size": "G25",
-                    "intercooler": "liquid_cooled",
-                },
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 9.5,
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "turbo",
-                    "forced_induction.target_boost_bar": 0.414,  # 6 psi
-                    "forced_induction.turbo_spool_time_s": 0.55,
-                    "forced_induction.intercooler_type": "a2w",  # liquid-cooled
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["Ducati"],
-                        "engine_configs": ["V4"],
-                        "displacement_min_cc": 1103,
-                        "displacement_max_cc": 1108,
-                    },
-                    "description": "Garrett turbo for Ducati Panigale V4 drag prep; +85 hp, liquid-cooled IC",
-                },
-                "price_inr": 400000,
-                "availability": "import_only",
-                "retailer": "Garrett Europe",
-                "delivery_days": 80,
-            },
-        ]
-    )
+    # Ducati Panigale V4 turbo: GARRETT-G25-PANI-V4 removed 2026-12-21 (mod
+    # audit section 63): Garrett sells turbochargers to kit makers and no
+    # motorcycle kit. Listed in seed_catalogs/phantom_parts.py.
 
     # BMW S1000RR supercharger (realistic for drag)
     parts.extend(

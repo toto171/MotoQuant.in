@@ -242,7 +242,7 @@ class TestForcedInductionPartsAreLive:
                             "chassis.dry_mass_kg": 15.0,
                         }
                     ),
-                    "ORP-TT-GSXR-DRAG",
+                    "VT-STAGE1-GSXR",
                 ),
             )
             c.commit()

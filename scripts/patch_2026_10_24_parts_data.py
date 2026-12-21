@@ -13,9 +13,10 @@ findings fixed in the seed sources AND carried into the shipped DB here
      ``hp_add = shot * 0``: 15/35/50 hp kits all simmed an identical
      -0.161 s at Aamby and exactly 0.000 s at sea level (the only "gain" was
      the boosted density-altitude floor). Now ``n2o_stages = 1``.
-   * Turbo kits VT-STAGE1-GSXR / ORP-TT-GSXR-DRAG / HKS-R1-TURBO (removed
-     in mod audit section 61) /
-     GARRETT-G25-PANI-V4 / TRASK-VT-TURBO / TRASK-ASSAULT-M8 /
+   * Turbo kits VT-STAGE1-GSXR / ORP-TT-GSXR-DRAG (removed in mod audit
+     section 63) / HKS-R1-TURBO (removed in section 61) /
+     GARRETT-G25-PANI-V4 (removed in section 63) / TRASK-VT-TURBO /
+     TRASK-ASSAULT-M8 /
      TRASK-TORNADO-M8 set ``boost_type = 'turbo'`` with no
      ``target_boost_bar`` (0 bar) and encoded their gain as
      ``engine.peak_power_hp`` / ``peak_torque_nm`` deltas, which the bridge
@@ -79,26 +80,11 @@ FI_PARTS: dict[tuple[str, str], dict[str, dict]] = {
         },
         "param_deltas": {"chassis.dry_mass_kg": 8.5},
     },
-    ("ORP", "ORP-TT-GSXR-DRAG"): {  # 12 psi, twin small turbos
-        "param_overrides": {
-            "forced_induction.boost_type": "turbo",
-            "forced_induction.target_boost_bar": 0.827,
-            "forced_induction.turbo_spool_time_s": 0.5,
-            "forced_induction.intercooler_type": "a2a",
-        },
-        "param_deltas": {"chassis.dry_mass_kg": 15.0},
-    },
+    # ("ORP", "ORP-TT-GSXR-DRAG") removed in mod audit section 63.
     # ("HKS", "HKS-R1-TURBO") removed in mod audit section 61: HKS sells no
     # motorcycle turbo kit (seed_catalogs/phantom_parts.py).
-    ("Garrett", "GARRETT-G25-PANI-V4"): {  # 6 psi, liquid-cooled IC
-        "param_overrides": {
-            "forced_induction.boost_type": "turbo",
-            "forced_induction.target_boost_bar": 0.414,
-            "forced_induction.turbo_spool_time_s": 0.55,
-            "forced_induction.intercooler_type": "a2w",
-        },
-        "param_deltas": {"chassis.dry_mass_kg": 9.5},
-    },
+    # ("Garrett", "GARRETT-G25-PANI-V4") removed in mod audit section 63:
+    # Garrett sells no motorcycle turbo kit (seed_catalogs/phantom_parts.py).
     ("TTS Supercharger", "TTS-SC-S1000RR"): {  # 5 psi (unchanged), dead hp dropped
         "param_overrides": {
             "forced_induction.boost_type": "sc_roots",

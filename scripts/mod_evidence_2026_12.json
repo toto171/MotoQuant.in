@@ -5732,6 +5732,32 @@
      "max": 2.4566,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
+   },
+   "ORP-TT-GSXR-DRAG": {
+    "claimed": "ORP 'Twin-Turbo Hayabusa Drag Kit' (drag_specific.py; boost_kit, twin turbo 0.827 bar (12 psi), 'GT2560R x2', +15 kg unsourced; Rs 8,00,000 'ORP Turbo USA'; fit: Suzuki I4 1299-1341 cc sport = Hayabusa Gen1, 2008-2012, 2021-2024, 25th Anniversary)",
+    "search_1": "section 63 (21 Dec 2026), the audit: searches for 'ORP' with twin turbo and Hayabusa returned RCC's Hayabusa Stage 1 and Stage 2 kits (turbokits.com), HTP's HyperBusa (garrettmotion.com newsroom), Big CC Racing and DME Racing pages, and twin-turbo Hayabusa V8 and go-kart projects; no maker called ORP. The July 2026 parts scrape also found no ORP.",
+    "search_2": "not found: a fresh reader given the maker and product ran three searches ('ORP twin turbo Hayabusa drag kit', 'Hayabusa turbo kit twin turbo manufacturer', '\"ORP\" turbo kit motorcycle Hayabusa'): no result named ORP and no ORP website; the Hayabusa kits read (RCC Stage 2 on turbokits.com, HTP HyperBusa) are single-turbo.",
+    "nearest_real": "RCC Hayabusa Stage 1 / Stage 2 and HTP HyperBusa, single-turbo kits from other makers; not a twin-turbo kit, so no rename here (the Schnitzer Hayabusa row is the next check)",
+    "quarter_mile_gain_s": {
+     "bikes": 4,
+     "min": 0.6971,
+     "median": 0.8263,
+     "max": 1.0214,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "GARRETT-G25-PANI-V4": {
+    "claimed": "Garrett 'G25 Turbo Ducati Panigale V4' (drag_specific.py; boost_kit, turbo 0.414 bar (6 psi), G25, liquid intercooler, +9.5 kg unsourced; Rs 4,00,000 'Garrett Europe'; fit: Ducati V4 1103-1108 cc sport = Panigale V4 2018-2024 and 2025)",
+    "search_1": "section 63 (21 Dec 2026), the audit: Garrett's newsroom article on HTP Performance's turbo Hayabusa says HTP 'engineered and manufactured' the kit and Garrett supplied the G30-770 turbo and GVW wastegate; searches for a Panigale V4 turbo kit with Garrett or G25 returned Ducati's own pages and exhaust listings only. The July 2026 parts scrape found no Panigale V4 turbo kit.",
+    "search_2": "not found: a fresh reader given the maker and product ran four searches and read Garrett's own performance catalogue (turbochargers, intercoolers, wastegates, accessories, 'Vehicle Turbocharger Kits' with no motorcycle) and the HTP article (kit by HTP, turbo by Garrett); no Panigale V4 turbo kit from any maker.",
+    "nearest_real": "none: no Panigale V4 turbo kit found from any maker",
+    "quarter_mile_gain_s": {
+     "bikes": 2,
+     "min": 0.2983,
+     "median": 0.3204,
+     "max": 0.3425,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {

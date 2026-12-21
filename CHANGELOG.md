@@ -11,6 +11,12 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — two turbo kits no maker sells (2026-12-21)
+- "ORP Twin-Turbo Hayabusa Drag Kit" (no maker called ORP found) and
+  "Garrett G25 Turbo Ducati Panigale V4" (Garrett sells turbochargers, not
+  motorcycle kits; no Panigale V4 kit found from anyone). Each was searched
+  twice. Fits 37,264 -> 37,258, parts 519 -> 517; stock times unchanged
+  (report section 63).
 ### Added — ProCharger's M8 Touring supercharger for the Road Glide (2026-12-21)
 - ProCharger's High Output Intercooled Tuner Kit 1BL600-XX (B-1, 10 psi,
   air-to-air intercooler, from USD 7,395) is listed for the 2023.5-on M8
