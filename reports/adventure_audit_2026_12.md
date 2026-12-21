@@ -211,3 +211,45 @@ and 313 benchmark rows.
   the tyres would be the honest test, but it needs held-out support.
 </content>
 </invoke>
+
+## 8. Where the X-ADV and V85 TT lose their time (21 December 2026)
+
+inSella prints 0-100 km/h, 0-400 m, 0-1000 m and top speed for each test. Each
+of its 44 scored bikes was simulated over 1,000 m on catalog data from first
+motion (no rollout). Across the 44, the simulated 0-100 km/h time sits at the
+measured one (median difference +0.01 s), so a large miss in that split points
+at the bike or the test, not at how inSella's logger times a launch.
+
+| | 0-100 km/h | 0-400 m | 0-1000 m | top speed |
+|---|---|---|---|---|
+| X-ADV 750, inSella 2025 | 5.3 s | 14.0 s | 27.5 s | 164.9 km/h |
+| X-ADV 750, simulated | 5.13 s (−0.17) | 13.58 s (−0.42) | 25.87 s (−1.63) | 185.8 km/h at 1,000 m, still rising |
+| V85 TT, inSella 2019 | 5.4 s | 13.9 s | 26.9 s | 193.7 km/h |
+| V85 TT, simulated | 4.33 s (−1.07) | 12.92 s (−0.98) | 24.95 s (−1.95) | 187.4 km/h at 1,000 m |
+| V85 Strada 2024, inSella (218 kg, 69 CV at the wheel) | 4.44 s | 12.84 s | 24.76 s | 195.2 km/h |
+
+**X-ADV.** The launch costs little: the simulation is 0.17 s quick to
+100 km/h, inside the spread of the other inSella bikes, so the dual-clutch
+launch (the simulation slips a clutch at peak-torque rpm; a DCT engages
+under ECU control, and the test does not say which mode it used) is not
+where the 0.42 s goes. The rest is gained above 100 km/h, and the top speed
+is 21 km/h or more over inSella's measured 164.9 km/h. That is the drag lead
+in section 7: the catalog's uncited CdA of 0.36 m² (0.62 × 0.58) is below its
+NC750X sibling's 0.46, and the measured top speed at the rated 43 kW asks
+about 0.6. Final drive (38/17), primary and gearbox are Honda's factbook
+figures and the tyres (120/70R17, 160/60R15) are the X-ADV's own, so nothing
+in the gearing explains it. No document prints the drag, so nothing is
+changed; a CdA fitted to the test would be a fitted term.
+
+**V85 TT.** The whole 1.0 s is lost before 100 km/h (0-100 km/h 1.07 s, 0-400 m
+0.98 s), so it is not drag, the 7,000-8,000 rpm limit or the high gears.
+Rating (59 kW), kerb mass (229 kg; inSella weighed 224), the gearbox, primary
+and shaft final drive (Piaggio service manual 2Q000400) are all sourced, and
+inSella's own dyno run (68.1 CV at the wheel, 0.86 of the claim) is normal.
+inSella's later test of the V85 Strada (2024 engine, 76 CV claimed, 218 kg)
+ran 4.44 s, 12.84 s and 24.76 s, within 0.2 s of what the simulation gives the
+2019 TT at every split. The 2019 page states no launch technique, mode or
+mileage (Rider's first ride of the 2019 bike reports a rev limit held low
+until the first service). The miss reads as that one launch, not as a
+catalog or physics fault; the row stays scored, since a measured test is
+never held by hand, and a second measured test of the TT would settle it.
