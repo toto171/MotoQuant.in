@@ -4004,8 +4004,8 @@ SP 2, the RX100, RX135 and RXZ135 3 each for Barikit and RD Stuff, the
 NSR250R SP 1 for Zeeltronic, the RS 125 1 for HPI). Parts go from 515 to 521.
 `scripts/audit_headline_stats.py --fix` sets 521 on the site and in the docs.
 Re-pinned in `tests/test_value_sources.py`: 488 rows write values, 288 are
-marked, 45 marked for power. No stock time moves: the baselines are
-bit-identical and accuracy matches its baseline.
+marked, 45 marked for power. No stock time moves: the baselines are bit-identical and accuracy matches its
+baseline.
 
 Leads:
 - Cobra Sport (UK, a different company from Cobra USA) sells a full system
@@ -4080,8 +4080,8 @@ DB: part 245 (HP Corse) removed; parts 611 and 612 (Zard) added; part 244
 sets 522 on the site and in the docs. Re-pinned: 31 small class rows and 42
 rows with a mass change (`tests/test_exhaust_class.py`), 489 rows write
 values and 287 are marked (`tests/test_value_sources.py`), 522 parts
-(`tests/test_seed_integrity.py`). No stock time moves: the baselines are
-bit-identical and accuracy matches its baseline.
+(`tests/test_seed_integrity.py`). No stock time moves: the baselines are bit-identical and accuracy matches its
+baseline.
 
 Leads:
 - Zard's Bullet 500 Trials slip-on (ZRE540S10SSR, EUR 787, -3.6 kg,
@@ -4366,8 +4366,8 @@ for the 2017-2023 Road Glide, which this section did not read. Section 58
 restores the fit.
 
 DB: parts 69 and 184 change. Fits go from 37,763 to 37,727: 36 lost, none
-gained. Parts stay at 522. No stock time moves: the baselines are
-bit-identical and accuracy matches its baseline.
+gained. Parts stay at 522. No stock time moves: the baselines are bit-identical and accuracy matches its
+baseline.
 
 Leads:
 - `VAH-SCOUT-HIO` ("Hi-Output 2-into-1 Indian Scout Bobber (1133cc)"):
@@ -4643,8 +4643,8 @@ Code:
 - re-pins: 486 rows with a writing, 519 parts.
 
 Evidence key "maker_boost_kits". DB: part 613 added. Fits 37,263 ->
-37,264, parts 518 -> 519. No stock time moves: the baselines are
-bit-identical and accuracy matches its baseline.
+37,264, parts 518 -> 519. No stock time moves: the baselines are bit-identical and accuracy matches its
+baseline.
 
 ## 63. Two turbo kits named for one bike that no maker sells
 
@@ -4733,5 +4733,5 @@ also fits the third-generation bikes and the B-King.
 Evidence key "boost_kits" ("unsettled", "replaced"). DB: part 97
 rewritten, part 96 marked. Fits stay at 37,506 (after the Speed Twin,
 Versys 650 and V-Strom 650 splits) and parts at 517. No stock time
-moves: the baselines are
-bit-identical and accuracy matches its baseline.
+moves: the baselines are bit-identical and accuracy matches its
+baseline.
