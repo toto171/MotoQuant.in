@@ -807,7 +807,14 @@ DUCATI_PANIGALE_V2_890_2025 = spec_from_dict(
         "stroke_mm": 61.5,
         "compression_ratio": 13.1,
         "cylinders": 2,
-        "peak_power_hp": 120.0,
+        "rated_power": {
+            "kw": 88.0,
+            "reads": [
+                "Ducati UK Panigale V2 technical specifications: '88 kW (120 hp) @ 10,750 rpm'",
+                "Motorrad & Reisen Panigale V2 2025: '120 PS ( 88,3 kW ) bei 10.750 U/min' (within 0.3 %)",
+            ],
+        },
+        "peak_power_hp": 118.0,
         "peak_power_rpm": 10750,
         "peak_torque_nm": 93.3,
         "peak_torque_rpm": 8250,

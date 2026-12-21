@@ -19,6 +19,24 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   up to 3.4 s off a quarter mile. Kraftwerks' "C-1 Supercharger Kit" stays,
   marked unverified (its own site could not be read). Fits 37,728 ->
   37,263, parts 522 -> 518; stock times unchanged (report section 61).
+### Fixed — sport twins 600-1300 cc on their maker's kW, part 3b (the other 45 rows) (2026-12-21)
+- 27 more sport twins carry the maker's static kW in the `rated_power`
+  field, read in two sources each. 22 ratings move: the 2001 RSV Mille had
+  the 2004 RSV 1000 R's 138 hp (now 125.2), the CFMoto 800NK the Australian
+  bike's 74 kW (now the European 70 kW, 93.9 hp), and most of the rest a PS
+  or CV figure stored as hp (Panigale V2 155 to 152.9 hp, 990 Duke 123 to
+  121.4, F 900 R and 790 Duke 105 to 103.3, Z650 68.3 to 67.3, W800 47.6 to
+  46.9).
+- 18 stay unsourced with a reason: six rows span a rating update and need a
+  split by year (Tuono 1000 R, 1190 RC8 R, XSR700, Scrambler Icon 800, Speed
+  Twin 1200, 650NK), sources disagree on seven, one has a single read and
+  four were not read.
+- Baselines bit-identical; part fits unchanged in number (the T120 moves to
+  the SuperTrapp slip-on's 50.4-80 hp band). Class 0.1759 to 0.1713 s;
+  headline 0.2202 to 0.2192 over 290, bias −0.0398 to −0.0386. The
+  benchmark review's shares move with its fit by at most 0.08.
+  `reports/rated_power_2026_12.md` section 9, report
+  `reports/acc_final_2026_12_21_sport_twin_ratings_part3b.json`.
 ### Changed — Termignoni's Ducati full system marks which Ducatis it is listed for (2026-12-21)
 - The Termignoni "Titanium Full System" row fits every Ducati from 800 cc
   (29 bikes). Dealer pages name a Termignoni complete system for 19 of

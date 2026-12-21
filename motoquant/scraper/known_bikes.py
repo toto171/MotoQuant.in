@@ -1748,7 +1748,14 @@ DUCATI_PANIGALE_V2 = spec_from_dict(
         "stroke_mm": 60.8,
         "compression_ratio": 12.5,
         "cylinders": 2,
-        "peak_power_hp": 155.0,
+        "rated_power": {
+            "kw": 114.0,
+            "reads": [
+                "motorcyclespecs Panigale V2 2020: '114 kW / 155 hp @ 10750 rpm'",
+                "Motorrad & Reisen Panigale V2 2021-2024: '155 PS ( 114 kW ) bei 10.750 U/min' (its 2020 block prints 113,1 kW)",
+            ],
+        },
+        "peak_power_hp": 152.9,
         "peak_power_rpm": 10750,
         "peak_torque_nm": 104.0,
         "peak_torque_rpm": 9000,
@@ -4782,7 +4789,17 @@ KAWASAKI_Z650_2017 = spec_from_dict(
         "stroke_mm": 88.0,
         "compression_ratio": 10.2,
         "cylinders": 2,
-        "peak_power_hp": 68.3,
+        # The 68.3 hp this row carried is 50.2 kW in PS. motorcyclespecs rates 8,500 rpm
+        # and 65.7 Nm at 7,000 against the stored 8,000 and 63.8 Nm at 6,700: left for
+        # the rated-rpm pass.
+        "rated_power": {
+            "kw": 50.2,
+            "reads": [
+                "motorcyclespecs Z650 2017: '50.2 kW / 67.3 hp @ 8500 rpm'",
+                "Motorrad & Reisen Z650 2017-2026: '68 PS ( 50 kW ) bei 8.000 U/min' (within 0.4 %)",
+            ],
+        },
+        "peak_power_hp": 67.3,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 63.8,
         "peak_torque_rpm": 6700,
@@ -4866,7 +4883,16 @@ TRIUMPH_SPEED_TWIN_900_2019 = spec_from_dict(
         "stroke_mm": 86.0,
         "compression_ratio": 11.0,
         "cylinders": 2,
-        "peak_power_hp": 64.8,
+        # Triumph rates 80 Nm at 3,800 rpm; the stored 7,700 rpm and 80 Nm at 5,900 are
+        # left for the rated-rpm pass.
+        "rated_power": {
+            "kw": 47.8,
+            "reads": [
+                "Triumph UK Speed Twin 900 specification: 'Max Power EC 65 PS / 64 bhp (47.8 kW) @ 7,500 rpm'",
+                "Triumph 2019 Street Twin media kit: '65PS / 64 BHP (48 kW) @ 7,500 rpm' (within 0.4 %)",
+            ],
+        },
+        "peak_power_hp": 64.1,
         "peak_power_rpm": 7700,
         "peak_torque_nm": 80.0,
         "peak_torque_rpm": 5900,
@@ -9543,7 +9569,17 @@ KAWASAKI_W800_2019 = spec_from_dict(
         "stroke_mm": 83.0,
         "compression_ratio": 8.4,
         "cylinders": 2,
-        "peak_power_hp": 47.6,
+        # The 47.6 hp this row carried is 35 kW in PS. Rated speed is 6,000 rpm in
+        # motorcyclespecs and Motorrad & Reisen's 2020-on blocks (stored 6,500): left for
+        # the rated-rpm pass.
+        "rated_power": {
+            "kw": 35.0,
+            "reads": [
+                "motorcyclespecs W800 Street 2019: '35 kW / 47 hp @ 6000 rpm'",
+                "Motorrad & Reisen W800 2019: '48 PS ( 35 kW ) bei 6.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 46.9,
         "peak_power_rpm": 6500,
         "peak_torque_nm": 62.0,
         "peak_torque_rpm": 4800,
@@ -10026,7 +10062,14 @@ BMW_F900R_2020 = spec_from_dict(
         "stroke_mm": 77.0,
         "compression_ratio": 13.1,
         "cylinders": 2,
-        "peak_power_hp": 105.0,
+        "rated_power": {
+            "kw": 77.0,
+            "reads": [
+                "BMW UK F 900 R technical data: '77 kW (105 hp) at 8,500 rpm'",
+                "Motorrad & Reisen F 900 R 2020: '105 PS ( 77 kW ) bei 8.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 103.3,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 92.0,
         "peak_torque_rpm": 6500,
@@ -10236,7 +10279,14 @@ DUCATI_HYPERMOTARD_950_2019 = spec_from_dict(
         "stroke_mm": 67.5,
         "compression_ratio": 13.3,
         "cylinders": 2,
-        "peak_power_hp": 114.0,
+        "rated_power": {
+            "kw": 84.0,
+            "reads": [
+                "Ducati Hypermotard 950 technical specifications (ducati.com): '84 kW (114 hp) @ 9,000 rpm'",
+                "Motorrad & Reisen Hypermotard 950 2019-2025: '114 PS ( 84 kW ) bei 9.000 U/min' (its 2019-2020 blocks print 83,9 kW)",
+            ],
+        },
+        "peak_power_hp": 112.6,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 96.0,
         "peak_torque_rpm": 7250,
@@ -10318,7 +10368,16 @@ DUCATI_MONSTER_821_2017 = spec_from_dict(
         "stroke_mm": 67.5,
         "compression_ratio": 12.8,
         "cylinders": 2,
-        "peak_power_hp": 109.0,
+        # Torque: Total Motorcycle prints 89.4 Nm at 7,750 rpm, Motorrad & Reisen 86 Nm
+        # (stored): left for the rated-rpm pass.
+        "rated_power": {
+            "kw": 82.4,
+            "reads": [
+                "Total Motorcycle 2017 Monster 821: '82.4 kW (112 hp) @ 9,250 rpm'",
+                "Motorrad & Reisen Monster 821 2017: '112 PS ( 82 kW ) bei 9.250 U/min' (within 0.5 %)",
+            ],
+        },
+        "peak_power_hp": 110.5,
         "peak_power_rpm": 9250,
         "peak_torque_nm": 86.0,
         "peak_torque_rpm": 7750,
@@ -10356,7 +10415,14 @@ DUCATI_MONSTER_937_2021 = spec_from_dict(
         "stroke_mm": 67.5,
         "compression_ratio": 13.3,
         "cylinders": 2,
-        "peak_power_hp": 111.0,
+        "rated_power": {
+            "kw": 82.0,
+            "reads": [
+                "Total Motorcycle 2021 Monster: '111 hp (82 kW) @ 9,250 rpm'",
+                "Motorrad & Reisen Monster 2021: '111 PS ( 82 kW ) bei 9.250 U/min'",
+            ],
+        },
+        "peak_power_hp": 110.0,
         "peak_power_rpm": 9250,
         "peak_torque_nm": 93.0,
         "peak_torque_rpm": 6500,
@@ -10435,7 +10501,17 @@ APRILIA_RSV_MILLE_2001 = spec_from_dict(
         "stroke_mm": 67.5,
         "compression_ratio": 11.8,
         "cylinders": 2,
-        "peak_power_hp": 138.0,
+        # The 138 hp this row carried is the 2004 RSV 1000 R's figure. Torque is
+        # 97 Nm at 7,300 rpm (Motorrad & Reisen) or 103 Nm at 7,250 (motorcyclespecs)
+        # against the stored 107 at 7,500: left for the rated-rpm pass.
+        "rated_power": {
+            "kw": 93.4,
+            "reads": [
+                "Motorrad & Reisen RSV Mille 2001: '128 PS ( 93,4 kW ) bei 9.250 U/min'",
+                "motorcyclespecs RSV 1000 Mille 2001: '93.3 kW / 128 hp @ 9500 rpm' (within 0.1 %)",
+            ],
+        },
+        "peak_power_hp": 125.2,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 107.0,
         "peak_torque_rpm": 7500,
@@ -10554,7 +10630,16 @@ TRIUMPH_BONNEVILLE_T120_2016 = spec_from_dict(
         "stroke_mm": 80.0,
         "compression_ratio": 10.0,
         "cylinders": 2,
-        "peak_power_hp": 80.0,
+        # Triumph's page is the current (Euro 5) bike; the rating has been 80 PS since
+        # 2016 (Motorrad & Reisen), while the torque peak moved from 3,100 to 3,500 rpm.
+        "rated_power": {
+            "kw": 58.8,
+            "reads": [
+                "Triumph UK Bonneville T120 specification: 'Max Power EC 80 PS / 78.9 bhp (58.8 kW) @ 6550 rpm'",
+                "Motorrad & Reisen Bonneville T120 2016: '80 PS ( 59 kW ) bei 6.550 U/min' (within 0.3 %)",
+            ],
+        },
+        "peak_power_hp": 78.9,
         "peak_power_rpm": 6550,
         "peak_torque_nm": 105.0,
         "peak_torque_rpm": 3100,
@@ -10595,7 +10680,15 @@ TRIUMPH_THRUXTON_1200_2016 = spec_from_dict(
         "stroke_mm": 80.0,
         "compression_ratio": 11.0,
         "cylinders": 2,
-        "peak_power_hp": 97.0,
+        # Motorrad & Reisen prints 70,8 kW at 6,250 rpm for 2016-2018.
+        "rated_power": {
+            "kw": 71.5,
+            "reads": [
+                "Triumph 2019 Speed Twin media kit (the Thruxton R's engine tune): '97 PS / 96 BHP (71.5 kW) @ 6,750 rpm'",
+                "Total Motorcycle 2016 Thruxton 1200 R, Triumph European table: 'Max power 97 PS/ 96 Bhp (72 kW) @ 6750 rpm' (within 0.7 %, rounded)",
+            ],
+        },
+        "peak_power_hp": 95.9,
         "peak_power_rpm": 6750,
         "peak_torque_nm": 112.0,
         "peak_torque_rpm": 4950,
@@ -10982,7 +11075,15 @@ KTM_790_DUKE_2018 = spec_from_dict(
         "stroke_mm": 65.7,
         "compression_ratio": 12.7,
         "cylinders": 2,
-        "peak_power_hp": 105.0,
+        # motorcyclespecs' table for the same bike prints 78 kW.
+        "rated_power": {
+            "kw": 77.0,
+            "reads": [
+                "Motorrad & Reisen 790 Duke 2018-2021: '105 PS ( 77 kW ) bei 9.000 U/min'",
+                "motorcyclespecs 790 Duke 2018, key features: '77 kW (102 bhp) @ 9,000 rpm'",
+            ],
+        },
+        "peak_power_hp": 103.3,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 87.0,
         "peak_torque_rpm": 8000,

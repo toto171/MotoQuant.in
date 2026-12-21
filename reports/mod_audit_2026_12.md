@@ -4567,7 +4567,7 @@ fit and values and carries the unverified mark (`UNSETTLED_PARTS`, as
 Arrow's Royal Enfield 650 row in section 54).
 
 The removed rows' quarter-mile gains on their fitted bikes' stored configs
-were large: HKS's 600 cc kit 0.28 to 3.39 s (median 1.15 s), Vortech's
+were large: HKS's 600 cc kit 0.28 to 3.39 s (median 1.16 s), Vortech's
 0.27 to 1.59 s (median 0.82 s), The Blower Shop's 0.48 to 2.46 s (median
 1.36 s), HKS's R1 kit 0.40 to 0.74 s. The named kits from real motorcycle
 turbo makers (Velocity Turbo, ORP and Schnitzer for the Hayabusa, Garrett

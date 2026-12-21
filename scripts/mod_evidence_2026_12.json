@@ -5689,7 +5689,7 @@
     "quarter_mile_gain_s": {
      "bikes": 304,
      "min": 0.2828,
-     "median": 1.1537,
+     "median": 1.1557,
      "max": 3.3933,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
