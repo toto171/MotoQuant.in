@@ -434,7 +434,14 @@ APRILIA_TUAREG_660_2022 = spec_from_dict(
         # Rating: Aprilia spec sheet "80 HP (59 kW) at 9,250 rpm", "70.0 Nm
         # (7.13 kgm) at 6,500 rpm". 59 kW = 79.1 hp; 80 is the CV figure
         # (reports/engine_ratings_2026_12.md).
-        "peak_power_hp": 79.1,
+        "rated_power": {
+            "kw": 58.8,
+            "reads": [
+                "motofichas Tuareg 660 2022-2024: '80 CV (58,84 kW) a 9.250 rpm'",
+                "Motorrad & Reisen Tuareg 660 2025: '80 PS ( 58,8 kW ) bei 9.250 U/min' (its 2022-2024 blocks print 59 kW)",
+            ],
+        },
+        "peak_power_hp": 78.9,
         "peak_power_rpm": 9250,
         "peak_torque_nm": 70.0,
         "peak_torque_rpm": 6500,
@@ -637,6 +644,13 @@ YAMAHA_TENERE_700_2019 = spec_from_dict(
         "cylinders": 2,
         # Rating: Yamaha Europe 2019 factsheet "54,0 kW à 9 000 tr/min", "68,0
         # Nm à 6 500 tr/min". 54.0 kW = 72.4 hp; the entry carried 73 (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 54.0,
+            "reads": [
+                "Yamaha EU 2020 XTZ700 factsheet: 'Maximum power 54.0kW@9000rpm'",
+                "Motorrad & Reisen Ténéré 700 2019-2026: '73 PS ( 54 kW ) bei 9.000 U/min'",
+            ],
+        },
         "peak_power_hp": 72.4,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 68.0,
@@ -3039,7 +3053,14 @@ ROYAL_ENFIELD_CLASSIC_650_2025 = spec_from_dict(
         "stroke_mm": 67.8,
         "compression_ratio": 9.5,
         "cylinders": 2,
-        "peak_power_hp": 47.0,
+        "rated_power": {
+            "kw": 34.6,
+            "reads": [
+                "Royal Enfield Classic 650 technical specifications: 'Maximum Power 34.6 kW @ 7250 rpm'",
+                "Motorrad & Reisen Classic 650 2025: '47 PS ( 34,6 kW ) bei 7.250 U/min'",
+            ],
+        },
+        "peak_power_hp": 46.4,
         "peak_power_rpm": 7250,
         "peak_torque_nm": 52.3,
         "peak_torque_rpm": 5650,
@@ -10267,9 +10288,14 @@ ROYAL_ENFIELD_SUPER_METEOR_650_2023 = spec_from_dict(
         "cylinders": 2,
         # 2026-12 power-unit pass: was 47. 47 was PS: 34.6 kW (Royal Enfield Super
         # Meteor 650 technical specifications, 34.6 kW (47PS) @ 7250 rpm) = 46.4 hp.
-        "peak_power_hp": 46.4,  # 47 hp (34.6 kW) @ 7250 rpm
-        # RE press kit EICMA Nov 2022 + Jan 2023
-        # India launch (same as INT650)
+        "rated_power": {
+            "kw": 34.6,
+            "reads": [
+                "Royal Enfield Super Meteor 650 technical specifications: 'Maximum Power 34.6 kW (47PS) @7250 rpm'",
+                "Le Repaire des Motards Super Meteor 650: '47 cv (34.6 kW) à 7.250 tours/minute'",
+            ],
+        },
+        "peak_power_hp": 46.4,
         "peak_power_rpm": 7250,
         "peak_torque_nm": 52.3,  # 52.3 Nm @ 5650 rpm — RE spec
         # MCN Mar 2023 review confirmed
@@ -11540,9 +11566,14 @@ YAMAHA_TENERE_700_WORLD_RAID_2022 = spec_from_dict(
         # uneven firing for V-twin feel)
         # 2026-12 power-unit pass: was 72. 72 was 53 kW x 1.36: Yamaha claims 72.4 hp
         # (motorcycle.com 2022 World Raid table; 1000PS 73 PS) = 54 kW.
-        "peak_power_hp": 72.4,  # 72 hp (53 kW) @ 9000 rpm —
-        # Yamaha 2022 spec (matches std T7;
-        # World Raid uses same CP2 internals)
+        "rated_power": {
+            "kw": 54.0,
+            "reads": [
+                "moto.it Ténéré 700 World Raid 2022-2025: '74,8 CV - 54 kW - 9.000 rpm'",
+                "Motorrad & Reisen Ténéré 700 World Raid 2022-2026: '73 PS ( 54 kW ) bei 9.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 72.4,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 68.0,  # 68 Nm @ 6500 rpm — Yamaha spec
         # (identical to std T7)

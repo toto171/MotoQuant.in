@@ -3203,17 +3203,6 @@
    "trap_kmh": 170.1
   },
   {
-   "id": 343,
-   "manufacturer": "Aprilia",
-   "model": "Tuareg 660 (2022-2026)",
-   "year_from": 2022,
-   "year_to": 2026,
-   "category": "adventure",
-   "displacement_cc": 659.0,
-   "et_s": 12.626,
-   "trap_kmh": 168.3
-  },
-  {
    "id": 4600,
    "manufacturer": "Harley-Davidson",
    "model": "Street Bob 114 (2021-2026)",
@@ -3223,6 +3212,17 @@
    "displacement_cc": 1868.0,
    "et_s": 12.628,
    "trap_kmh": 166.8
+  },
+  {
+   "id": 343,
+   "manufacturer": "Aprilia",
+   "model": "Tuareg 660 (2022-2026)",
+   "year_from": 2022,
+   "year_to": 2026,
+   "category": "adventure",
+   "displacement_cc": 659.0,
+   "et_s": 12.632,
+   "trap_kmh": 168.2
   },
   {
    "id": 770,
@@ -3874,6 +3874,17 @@
    "trap_kmh": 150.5
   },
   {
+   "id": 311,
+   "manufacturer": "Royal Enfield",
+   "model": "Bear 650 (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "adventure",
+   "displacement_cc": 648.0,
+   "et_s": 14.269,
+   "trap_kmh": 145.5
+  },
+  {
    "id": 153,
    "manufacturer": "Yamaha",
    "model": "MT-03 (2020-2025)",
@@ -3885,17 +3896,6 @@
    "trap_kmh": 146.1
   },
   {
-   "id": 311,
-   "manufacturer": "Royal Enfield",
-   "model": "Bear 650 (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "adventure",
-   "displacement_cc": 648.0,
-   "et_s": 14.318,
-   "trap_kmh": 144.8
-  },
-  {
    "id": 137,
    "manufacturer": "Benelli",
    "model": "Leoncino 500 (2018-2026)",
@@ -3903,7 +3903,7 @@
    "year_to": 2026,
    "category": "naked",
    "displacement_cc": 500.0,
-   "et_s": 14.331,
+   "et_s": 14.337,
    "trap_kmh": 145.9
   },
   {
@@ -4127,17 +4127,6 @@
    "trap_kmh": 150.8
   },
   {
-   "id": 726,
-   "manufacturer": "Royal Enfield",
-   "model": "Classic 650 (2025-2026)",
-   "year_from": 2025,
-   "year_to": 2026,
-   "category": "cruiser",
-   "displacement_cc": 648.0,
-   "et_s": 14.855,
-   "trap_kmh": 141.3
-  },
-  {
    "id": 272,
    "manufacturer": "Yamaha",
    "model": "RD400 Daytona (1976-1979)",
@@ -4169,6 +4158,17 @@
    "displacement_cc": 398.15,
    "et_s": 14.873,
    "trap_kmh": 137.2
+  },
+  {
+   "id": 726,
+   "manufacturer": "Royal Enfield",
+   "model": "Classic 650 (2025-2026)",
+   "year_from": 2025,
+   "year_to": 2026,
+   "category": "cruiser",
+   "displacement_cc": 648.0,
+   "et_s": 14.891,
+   "trap_kmh": 140.7
   },
   {
    "id": 145,

@@ -568,3 +568,78 @@ Residual after part 3b:
 
 Of the 23 left in the class, six need a split by year and the rest need a
 maker document or a third read. Next: mid twins 500-700 cc (15 rows).
+
+## 10. Class pass: mid twins 500-700 cc
+
+The class's 15 rows were read the same way: makers' documents where they
+could be reached (Royal Enfield's technical specifications for the Bear 650
+(UK), Classic 650, Shotgun 650 (Indonesia) and Super Meteor 650, Benelli's
+502C and Leoncino press kits, Yamaha's 2020 Ténéré 700 factsheet, Triumph's
+UK Tiger Sport 660 page), and second reads from Motorrad & Reisen,
+motofichas, moto.it, soymotero and Le Repaire des Motards. Ten rows now carry
+the field. Four ratings move:
+
+| Row | Stored hp | Maker kW x 1.341 | What was stored |
+|---|---|---|---|
+| Tuareg 660 2022 | 79.1 | 78.9 (58.84 kW) | 59 kW, the same figure rounded |
+| Bear 650 2024 | 46.0 | 46.8 (34.9 kW) | below the rating |
+| Classic 650 2025 | 47.0 | 46.4 (34.6 kW) | PS |
+| Leoncino 500 2018 | 47.0 | 46.9 (35 kW) | rounded |
+
+Six already sat at the maker's kW and now carry their reads: 502C 2020
+(35 kW), Vulcan S 2015 (45 kW), Shotgun 650 2024 and Super Meteor 650 2023
+(34.6 kW), and the Ténéré 700 2019 and Ténéré 700 World Raid 2022 (54 kW).
+The Bear 650 is the one row whose two reads differ: Royal Enfield's UK sheet
+prints 47.4 PS (34.9 kW) at 7,150 rpm, Motorrad & Reisen 47 PS (34.6 kW),
+within 1 %. Royal Enfield prints its torque at 5,150 rpm (stored 5,250), left
+for the rated-rpm pass.
+
+Five stay unsourced, each with its reason in the list:
+
+* Three rows span a rating update and need a split by year: Versys 650 2015
+  (69 PS, 51 kW to 2020; 67 PS, 49 kW from the 2021 Euro 5 bike; the row runs
+  to 2024), V-Strom 650 2012 (69 PS to 2016, 71 PS, 52 kW from 2017; the row
+  runs to 2023) and Tiger Sport 660 2022 (81 PS, 59.6 kW to 2025; the 2026
+  bike is 95 PS, 69.9 kW at 11,250 rpm).
+* Two have no maker kW and their sources disagree: Benda LFC 700 (Visordown
+  83 bhp at 10,000 rpm for the standard tune, 1000PS 86 HP at 10,300) and
+  Zontes 703F (1000PS 95 HP at 10,000 rpm, RideApart 100 hp at 9,000).
+
+Effect: baselines bit-identical. The reseed changes four bike_models rows and
+their four config and curve rows. Part fits are unchanged in number (37,263 after mod section 61);
+the Tuareg 660 moves from the SuperTrapp universal slip-on's "bikes from
+80 hp" row to its "50.4-80 hp" row, as the T120 did in section 9 (the band's
+bound is the V85 TT's 59 kW, so 58.84 kW falls just below it). Three scored
+bikes move, by 0.04 s or less: Tuareg 660 +0.408 to +0.413 s, Leoncino 500
+-0.802 to -0.796 s, and Classic 650 +0.416 to +0.452 s (source weight 0.10);
+the Bear 650 is not scored. The class goes from 0.3902 s to 0.3906 s (bias
+-0.0668 to -0.0648 s); the headline stays at 0.2192 s over 290 runs, bias
+-0.0386 to -0.0385 s. The benchmark review's shares do not change. Report
+`reports/acc_final_2026_12_21_mid_twin_ratings.json`.
+
+Residual after this pass:
+
+| Class | Rows | Sourced kW | Maker prints hp only | Unsourced |
+|---|---|---|---|---|
+| single_300_500 | 53 | 0 | 0 | 53 |
+| entry_200_300 | 42 | 0 | 0 | 42 |
+| commuter_sub150 | 41 | 2 | 0 | 39 |
+| entry_150_200 | 39 | 0 | 0 | 39 |
+| adventure | 35 | 0 | 0 | 35 |
+| litre_sport_195p | 35 | 0 | 0 | 35 |
+| mid_twin_300_500 | 24 | 0 | 0 | 24 |
+| sport_twin_600_1300 | 71 | 48 | 0 | 23 |
+| two_stroke | 21 | 0 | 0 | 21 |
+| cruiser_1300p | 18 | 4 | 0 | 14 |
+| big_road_1100p | 17 | 4 | 0 | 13 |
+| cruiser_700_1300 | 14 | 1 | 0 | 13 |
+| litre_sport_600_1000 | 100 | 88 | 0 | 12 |
+| mid_twin_500_700 | 15 | 10 | 0 | 5 |
+| touring | 9 | 4 | 0 | 5 |
+| small_i4_screamer | 4 | 0 | 0 | 4 |
+| all | 538 | 161 | 0 | 377 |
+
+The class's error is not in its ratings: they moved under 1 hp each. Its
+largest misses are inSella's 0-400 m road tests (see the class note on the
+validation page), which this pass does not touch. Next: the six sport-twin
+and three mid-twin rows that need a split by year.
