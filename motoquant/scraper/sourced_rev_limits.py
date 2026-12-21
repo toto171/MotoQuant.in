@@ -695,10 +695,40 @@ SOURCED_REV_LIMITS: list[dict] = [
         "evidence": "magazine",
         "note": "Read on the faired SF; the naked Gixxer 250 has the same 249 cc engine and rating (26.5 PS at 9,300 rpm).",
     },
+    {
+        "bikes": [("Honda", "X-ADV 750", 2021)],
+        "rpm": 7000,
+        "kind": "redline",
+        "source": "Honda Motor Europe, 21YM Honda X-ADV press kit; second source Bennetts BikeSocial, New Honda X-ADV 2021 (November 2020)",
+        "url": "https://hondanews.eu/eu/en/motorcycles/media/pressreleases/312518/21ym-honda-x-adv",
+        "quote": "the engine makes more power and revs harder for longer to an increased 7,000rpm redline.",
+        "second_url": "https://www.bennetts.co.uk/bikesocial/news-and-views/news/2020/november/new-honda-x-adv-2021",
+        "second_quote": "The redline rises by 600rpm to 7000rpm, and that max power comes just below it at 6750rpm.",
+        "evidence": "two_sources",
+        "note": "The derived limit was 7,425 rpm (6,750 x 1.10). The press kit's UK edition (pressreleases/316374) prints the same sentence; it is the same document. The scored test is inSella's 2025 bike, whose engine and rating (43.1 kW at 6,750 rpm) are unchanged.",
+    },
+    {
+        "bikes": [("Honda", "NC750X", 2021)],
+        "rpm": 7000,
+        "kind": "redline",
+        "source": "Honda Motor Europe, 21YM Honda NC750X press kit (dealer copy, Padgetts Motorcycles); second source Motorcycle.com, 2021 Honda NC750X First Look",
+        "url": "https://www.padgettsmotorcycles.com/honda/21ym-honda-nc750x",
+        "quote": "the engine makes more power and revs harder for longer to the new 7,000rpm redline.",
+        "second_url": "https://www.motorcycle.com/mini-features/2021-honda-nc750x-first-look.html",
+        "second_quote": "the engine makes more power and revs harder for longer to the new 7,000rpm redline.",
+        "evidence": "two_sources",
+        "sibling_of": ("Honda", "X-ADV 750", 2021),
+        "note": "Same 745 cc twin and rating (43.1 kW at 6,750 rpm) as the X-ADV, with its own press kit. Motorcycle.com reprints Honda's sentence.",
+    },
 ]
 
 # Found and not used.
 HELD: list[dict] = [
+    {
+        "bike": ("Moto Guzzi", "V85 TT", 2019),
+        "found": "Rider Magazine, 2019 V85 TT first ride (4 April 2019): 'At the other end of the rev scale is a 7,800-rpm limiter'",
+        "why": "Contradicted by tests of the same 2019 bike: Cycle World's dyno run peaks at 7,980 rpm (66.71 hp) and inSella, whose test the entry is scored on, writes that it pulls 'almeno fino agli 8.000'. A reader of the Rider page says the limit is set low until the first service. The derived 8,525 rpm stays until a maker document prints the figure.",
+    },
     {
         "bike": ("Yamaha", "MT-07 (2025-2026)", 2025),
         "found": "No figure: its owner's manual (MTN690, BLW-28199-E0, September 2024) did not load from Yamaha Motor Europe, and only its cover is on manuals.dk",
