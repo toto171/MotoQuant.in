@@ -29,8 +29,8 @@ parts and tires catalogs. Six independent, idempotent actions:
      (~210 of the 217 "USD-only" rows per SCRAPE_REPORT.md — 7 are
      hard-excluded, see EXCLUDE_USD_REPRICE_IDS. Since 2026-11-10 five more
      are skipped because the rows were removed from the catalog, and since
-     2026-12-15 three more, see REMOVED_FROM_CATALOG_IDS, and seven rows
-     renamed to another product, see RENAMED_IN_CATALOG_IDS: 194.)
+     2026-12-15 three more, see REMOVED_FROM_CATALOG_IDS, and nine rows
+     renamed to another product, see RENAMED_IN_CATALOG_IDS: 192.)
 
   3. Discontinued parts — 6 Bazzaz / AEM engine-management SKUs the
      manufacturers pulled from sale (Jan 2022 / May 2023, per the scrape
@@ -172,6 +172,10 @@ RENAMED_IN_CATALOG_IDS = {
     #      from RCC's page (mod audit section 64)
     332,  # ZEX 'Dry System 30-Shot Sport 400-600' -> ZEX 82080 Dry Sport,
     #       priced from frsport.com (mod audit section 70)
+    336,  # 'Velocity Turbo' Hayabusa kit -> Velocity Racing's Stage I kit for
+    #       the 1999-2007 Hayabusa; no price printed (mod audit section 71)
+    141,  # ZEX 'Motorcycle 50 HP Kit' -> ZEX 82239 EFI Sportbike Direct Port,
+    #       priced from frsport.com (mod audit section 72)
 }
 
 # ────────────────────────────────────────────────────────────────────

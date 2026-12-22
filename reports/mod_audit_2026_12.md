@@ -4989,3 +4989,151 @@ Evidence: "phantom_parts" rows for the two removals, and "boost_kits",
 and 332 renamed, with 329 and 330 narrowed. Fits 37,616 -> 37,520, parts
 516 -> 514. No stock time moves: the baselines are bit-identical and accuracy
 matches its baseline.
+
+## 71. The "Velocity Turbo" Hayabusa row is Velocity Racing's Stage I kit for the 1999-2007 bike
+
+`VT-STAGE1-GSXR` named a "Velocity Turbo Stage 1 Hayabusa Kit": a GT2560R
+turbo at 6.5 psi with an air-to-air intercooler, +8.5 kg, USD 3,795. It
+fitted all five 1,299-1,341 cc Suzuki fours (the four Hayabusas and the
+B-King), with gains of 0.55-0.83 s. None of those values was sourced.
+
+No maker called "Velocity Turbo" was found. Velocity Racing did sell turbo
+kits:
+- A 2009 news item describes its plug-and-play "Stage 1 Turbo" on "the
+  custom Garrett T-28 Turbo". The web address it gives now belongs to a
+  karting team.
+- Its GSX-R1000 kit was reported at 8 psi and about USD 4,000.
+
+A fresh reader, given only the maker and the product, found the kit at a
+Dutch reseller (G3 Turbo). It is the "Velocity Racing Suzuki GSXR 1300
+Hayabusa (99-07) Stage I Turbo Kit", built on a custom Garrett T-28. The
+page prints "6 psi boost op pomp gas" and "8 psi boost op race gas", and the
+audit re-read it. The kit's contents list no intercooler, and the page
+prints no price. Kits are made to order in 4-12 weeks.
+
+The row becomes that kit, by the section 64 rule:
+- **Fit:** narrowed from 5 bikes to the 1999-2007 Hayabusa (catalog
+  "Hayabusa GSX1300R Gen1").
+- **Boost:** the printed pump-gas 6 psi (0.414 bar), marked sourced.
+- **Intercooler:** dropped. The model reads "none", which takes the full
+  charge-heat penalty.
+- **Spool time and mass:** kept, unsourced.
+- **Price:** the shipped price stays, since none is printed.
+- **Gain on the Gen1:** 0.640 -> 0.606 s.
+
+`REPLACED_BOOST_KITS` entries may now carry `overrides`, the printed values
+written over the row's (None drops a key). They may also carry `specs` and a
+`sourced` list, which removes keys from the unsourced mark. The October 2026
+FI patch now names the row "Velocity Racing" at 6 psi with no intercooler,
+so a re-run agrees.
+
+## 72. ZEX's "50 HP" row is its 82239 direct-port kit for four-cylinder EFI sportbikes
+
+`ZEX-50-MOTO`, "Motorcycle 50 HP Kit", fitted every sport row from 1000 cc
+(26 bikes, including V-twins, V4s, a triple and two carburetted fours).
+ZEX sells no "50 HP" 1000 cc kit. Its sportbike kit from 50 hp is the
+82239 EFI Sportbike Direct Port system:
+- "Tunable from 50-200 additional HP".
+- "Fits all 4 cyl. EFI-equipped sportbikes".
+- USD 1,112.29 at frsport.com, sold out.
+
+A fresh reader found the same kit in ZEX's 2011 catalogue and on Summit
+Racing ("Works with all 4-cylinder sport bikes"). Neither search found a ZEX
+50 hp 1000 cc kit, or the 35 hp "universal" kit of row `ZEX-35-UNI`.
+
+The row becomes 82239:
+- **Shot:** 50 hp kept, the bottom of the kit's range.
+- **Price:** USD 1,112.29.
+- **Fit:** narrowed from 26 to the 10 fuel-injected four-cylinder sport rows
+  from 1000 cc. These are the four Hayabusas, the K1300S, the Ninja
+  1000/1000SX/1100SX, the ZX-12R and the ZX-14R.
+- **Gains:** 0.35-0.69 s.
+
+Leads:
+- `ZEX-35-UNI` ("Universal Nitrous Kit 35 HP", sport rows from 700 cc). No
+  such ZEX kit was found. Its nearest real kit is 82080 (30-60 hp, all EFI
+  sportbikes), which already stands as `ZEX-DRY-30-SPORT` for 20 other bikes.
+  Settling it means merging the two rows, or renaming it for the bikes it
+  fits.
+- ZEX 82075, the 1999-2007 Hayabusa dry kit (30-60 hp), could be a new row.
+- Velocity Racing's GSX-R1000 kit (8 psi, about USD 4,000 in 2009) is not
+  in the catalog. Its maker no longer sells it, so it is not a row candidate.
+
+Code and re-pins (sections 71-72):
+- `tests/test_maker_boost_kits.py` gets `TestVelocityAndZex82239`.
+- The July 2026 scrape patch leaves rows 336 and 141 alone
+  (`RENAMED_IN_CATALOG_IDS`, 192 USD reprices).
+
+Evidence: "boost_kits", "replaced" rows for both kits. DB: parts 336 and 141
+are rewritten; fits 37,520 -> 37,500, parts 514. No stock time moves: the
+baselines are bit-identical and accuracy matches its baseline.
+
+## 73. Close-out, December 2026: what is audited and what is left
+
+This section ends the December mod audit lane before the holidays. It is a
+map for whoever picks the work up again, and it changes no data.
+
+**Where the catalog stands** (after section 72): 514 parts, 37,500
+part-bike fits.
+- 481 rows write a value into the simulator. 276 of them still carry at
+  least one value marked unsourced (`specifications.unsourced`, section 11).
+- 14 rows carry a product mark: 12 "unverified", where the settling source
+  could not be read, and 2 "listed".
+- The stock reference times never moved. Every change in sections 1-72 kept
+  the baselines bit-identical and accuracy at its baseline.
+
+**What is audited:**
+- **How parts reach the simulator, and the value rules** (sections 1-18):
+  - the exhaust, map, filter and full-system gains are tied to makers'
+    dyno tables and back-to-back tests;
+  - values physics does not allow are withdrawn;
+  - nitrous is armed only in the makers' window;
+  - stacked parts follow the product rule.
+- **Fitment** (19-24, 39-48, 53-60): bike-named rows fit the bikes their
+  makers list. Generic and maker-line exhausts (600 cc, litre, sport
+  slip-ons, Yoshimura, Daytona, SC-Project, Termignoni Ducati, S&S, Vance &
+  Hines, Royal Enfield) are narrowed to the makers' catalogues. Extrapolated
+  fits are marked rather than guessed.
+- **Phantom rows** (27-38, 49-52, 61-72): rows naming products no maker
+  sells are removed, or renamed to the real product for the same bikes.
+  Unreadable sources leave a row marked unverified, not removed. This covers
+  two-stroke parts, small-maker Indian and SE Asian exhausts, adventure and
+  cruiser exhausts, every turbo and supercharger row, and the NOS, ZEX,
+  Holley and Schnitz nitrous rows.
+
+**What is left, roughly in order of payoff:**
+1. **Remaining nitrous rows, unchecked:**
+   - Nitrous Express: `NX-20-WET`, `NX-40-DRY`, `NX-MICRO-15`,
+     `NX-DUAL-60`, `NX-60022P` (V-twin Piranha) and `NX-62110-2.5P`
+     (Softail plate);
+   - DynoTune's two Harley kits (`DT-HD-EFI-1B`, `DT-HD-EFI-2B`);
+   - `ZEX-35-UNI`, which matches no ZEX kit found (section 72; its nearest
+     kit is 82080);
+   - `NOS-WET-60-LITRE`, whose kind is NOS 03008NOS (section 68) but whose
+     name and part number were not rewritten.
+
+   NX's own motorcycle category (section 69) and ZEX's 2011 catalogue
+   (section 72) are the sources to start from.
+2. **Trask's M8 rows** (`TRASK-ASSAULT-M8`, `TRASK-TORNADO-M8`), against
+   Trask's Stage 1/Stage 2 pages (section 66).
+3. **Generic maker-line rows that still fit 300-400 bikes:** Rapid Bike EVO,
+   Power Commander VI, K&N drop-in filters, Hyperpro suspension. Narrow each
+   to its maker's catalogue by sampling, the method of sections 42-44.
+4. **The 276 rows with unsourced values.** By category, the largest groups
+   are exhausts 66, brakes 30, suspension 30, clutch kits 19, quickshifters
+   19, batteries 19 and air filters 18. Most are mass changes or small power
+   figures that no maker prints. They stay labelled as long as they are
+   physically bounded (the section 11 rule).
+5. **New-row leads**, which would add real kits rather than fix rows:
+   - TTS Rotrex supercharger kits for catalog bikes (section 67);
+   - ZEX 82075 (1999-2007 Hayabusa dry), NX billet spray bars 62201 and
+     62203, and MPS Spyder kits (sections 70 and 72);
+   - Trask Stage 1/2 rows for the M8 (section 66);
+   - Cobra's Scout Bobber system and HPI's RS 125 kit (section 52 leads).
+6. **Unverified marks to settle** if their sources become readable: Arrow
+   RE 650 (arrow.it), Kraftwerks (kraftwerksusa.com), Schnitzer Hayabusa
+   (schnitzracing.com), and the five Indian small-bike rows of section 51.
+
+The working notes for every section are in the project memory files
+"motoquant-mod-*", and the evidence for each changed value is in
+`scripts/mod_evidence_2026_12.json`.
