@@ -17,7 +17,8 @@ FAST_TESTS := tests/test_validation.py tests/test_scraper.py \
               tests/test_wheel_dyno_power.py tests/test_launch_clutch_heat.py \
               tests/test_benchmark_conditions.py tests/test_sport_rider_tables.py \
               tests/test_measured_kerb_weights.py tests/test_power_units.py tests/test_drag_order.py tests/test_engine_geometry.py \
-              tests/test_physics_invariants.py tests/test_regression_snapshot.py tests/test_audit_gates_2026_12_22.py
+              tests/test_physics_invariants.py tests/test_regression_snapshot.py tests/test_audit_gates_2026_12_22.py \
+              tests/test_surrogate_numpy_artifact.py
 
 .DEFAULT_GOAL := help
 

@@ -285,6 +285,22 @@ def validate_spec(spec: BikeSpec) -> ValidationResult:
         defaulted["frontal_area_m2"] = f"category aero default ({spec.category})"
     if spec.gear_ratios is None and spec.gears:
         defaulted["gear_ratios"] = f"Tier-1/Tier-2 gear lookup ({spec.gears}-speed)"
+    # The engine's rpm figures shape the whole torque curve. Without them
+    # the importer has to assume them, and the simulated time is then only
+    # as good as the assumption (codebase audit D7, 2026-12-22).
+    if not spec.peak_power_rpm:
+        defaulted["peak_power_rpm"] = "the reference bike's (GSX-R 1000 K5)"
+        warnings.append(
+            "peak_power_rpm is missing: the torque curve is built around the "
+            "reference bike's rpm figures, which will not suit another engine. "
+            "Give the rpm of peak power."
+        )
+    elif not spec.peak_torque_rpm:
+        defaulted["peak_torque_rpm"] = "catalog median share of peak_power_rpm"
+        warnings.append(
+            "peak_torque_rpm is missing: estimated from peak_power_rpm at the "
+            "catalog's median ratio."
+        )
 
     is_valid = len(errors) == 0
     return ValidationResult(

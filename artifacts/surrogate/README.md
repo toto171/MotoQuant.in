@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.60, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_60.npz` | v2.60 training dataset (9,113 rows × 26 features) | 648 KB |
+| `surrogate_numpy.npz` | **v2.63, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_63.npz` | v2.63 training dataset (9,220 rows × 26 features) | 654 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -25,6 +25,40 @@ python scripts/train_surrogate_numpy.py --data artifacts/surrogate/motoquant_sur
     --out artifacts/surrogate/surrogate_numpy.npz --hidden 128,64 --epochs 600 --restarts 3
 make surrogate-web   # browser export + Python-vs-browser parity test
 ```
+
+`tests/test_surrogate_numpy_artifact.py` (fast tier) fails once more than a
+tenth of the catalog has a stock feature vector the shipped model was not
+trained on, and when the dataset the model names is not in the tree.
+
+## v2.63 (December 22, 2026)
+
+Regen trigger: the 22 December codebase audit (row O4). The changelog names
+v2.61 and v2.62 for the catalog changes of 16 to 22 December, but neither was
+committed: the tree shipped v2.60, trained on 540 bikes. Against today's 547
+bike catalog, 222 bikes had a stock feature vector different from the one
+v2.60 was trained on and 8 were not in its data at all. No physics change;
+the pinned references are unchanged. Same recipe as v2.60 → 9,220 tasks,
+9,220 valid rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.60 | v2.63 |
+|---|---|---|
+| Holdout MAE | 50.8 ms (n=1,359) | 51.5 ms (n=1,375) |
+| Holdout RMSE | 72.9 ms | 82.8 ms |
+| Holdout R² | 0.9994 | 0.9993 |
+| Trap MAE | 0.83 km/h | 0.82 km/h |
+
+The holdout rows are each version's own, so the table compares like recipes,
+not like bikes. On the shipped catalog, every stock bike against a full
+simulation (547 bikes):
+
+| Stock catalog, surrogate − simulation | v2.60 | v2.63 |
+|---|---|---|
+| ET MAE | 34.1 ms | 29.9 ms |
+| ET RMSE | 59.8 ms | 46.2 ms |
+| ET 99th percentile | 214 ms | 172 ms |
+| ET worst | 606 ms (SR400) | 400 ms (VRSCA V-Rod) |
+| Bikes off by more than 0.1 s | 27 | 17 |
+| Trap MAE | 0.60 km/h | 0.50 km/h |
 
 ## v2.60 (December 15, 2026)
 
