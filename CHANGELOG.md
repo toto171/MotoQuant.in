@@ -11,6 +11,31 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — `nl` reads the rider, altitude and gearing, and fits parts like the simulator (2026-12-22)
+- "K5 with a 200 lb rider" resolved to the Harley-Davidson Low Rider; the
+  rider's mass is now read ("80 kg rider", "a 200 lb rider", "rider weight
+  60 kg") and simulated. "At 1500 m", "altitude 1,500 m", "1.5 km
+  altitude", "humidity 80", "80 percent humidity", "16/43 gearing" and
+  "16T front 43T rear" are read; stated teeth are fitted instead of a
+  catalog sprocket. Wind with no unit, a crosswind, "N degrees" with no
+  scale and other unread input get a note instead of being dropped
+  silently (audit C6).
+- A budget in dollars or another currency is not converted at a guessed
+  rate and no longer means "no budget": parts are held back with a note (a
+  "$2000" budget fitted a Rs 1,95,000 exhaust).
+- Parts picked for a query go through `parts.build.plan_build`, so an
+  exhaust whose figure includes its own ECU map no longer stacks with a
+  flash (10.003 s vs the simulator's 10.102 s for the same build), and an
+  "ECU" request is never met by a quickshifter controller (audit C5).
+- Bike resolver: a model year in the query picks the generation covering
+  it ("zx-10r 2004", "hayabusa 2021" found nothing); ties go to the newest
+  generation; "k5", "r1" and "busa" mean the benchmarked reference bikes
+  (audit C8).
+- Autotune gearing: the sweep walks past a winning edge up to -15 %/+20 %
+  of the stock sprocket, and says so when the quickest count is at that
+  limit (it stopped at +5 teeth for 33 of 71 chain bikes, audit C9).
+- Stock simulated times unchanged.
+
 ### Fixed — library dyno curves stay with their own generation (2026-12-22)
 - `get_dyno_curve` no longer lends a curve to a bike within 3 years of the
   curve's range (codebase audit D1). Seven bikes that had another engine's
