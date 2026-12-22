@@ -21,7 +21,8 @@ State on 22 December 2026, end of day.
 | S1 to S11, S12 (compare and top-speed serialisation), C7, D8 | PR 367 |
 | G1, G2 (gates and test tier), G4, G6 to G12; the part of C9 in `run.py` | PR 373 (accuracy metric version 6, headline 0.2196 to 0.2191 s, no simulated time moved) |
 | O4, D7 | PR 375 (surrogate v2.63, with a test that fails once a tenth of the catalog has moved since training) |
-| G5 | "Changed: a published test scored on several bikes counts once" in the changelog (accuracy metric version 7, headline 0.2191 to 0.2215 s, no simulated time moved; see below) |
+| G5 | PR 376 (accuracy metric version 7, headline 0.2191 to 0.2215 s, no simulated time moved; see below) |
+| G3 (the part that is a code defect) | "Fixed: a database built from scratch gave four bikes another bike's data" in the changelog; see below |
 | D1, D3 (the two Tier-1 keys that could never match) | PRs 369 and 372 |
 | O1 to O3 | PR 371 |
 | C1 to C6, C8, C9 | PRs 368 and 370 |
@@ -50,11 +51,39 @@ Looked at again and not changed, with the reason:
   cached at the CDN for five minutes. The splits-only quick-sim path saves
   about 1 ms of a request. Neither is worth the risk it adds.
 
-Open: G3 (a from-scratch build plus the reseed chain does not reproduce the
-shipped database; `patch_2026_06_13_merge_manufacturers` is listed as outside
-the chain, with its reason, in `tests/test_audit_gates_2026_12_22.py`), the
-CI test database not being the shipped catalog (second half of G2), D2, D3
-(the 18 primaries), D4, D9 and D11 (no stock time moves).
+Open: the CI test database not being the shipped catalog (second half of
+G2), D2, D3 (the 18 primaries), D4, D9 and D11 (no stock time moves).
+
+**G3, a from-scratch build.** Measured again by name instead of by row id.
+Built the way CI builds its test database (import, then seed) and run through
+the reseed chain, three bikes came out with another bike's physics: the two
+reference-bike patches wrote the K5, R1 and Hayabusa to rows 1 to 3, which in
+that build are the GSX-R 600 (2006), GSX-R 750 (2008) and GSX-R 1000 (2001).
+Built the documented way (seed, then import) a layout mirror keyed on row 273
+turned the Ninja ZX-25R (Indonesia) into a V4. Nothing of this reaches the
+shipped file, where the ids are right; it would have reached anyone who
+rebuilt it. The patches now find their bikes by name, and
+`tests/test_fresh_build_reproduces_catalog.py` (fast tier, both build orders,
+28 s) fails when a bike's thirteen parameter blobs or a part's physics values
+differ between a fresh build and the shipped file. The chain is still a
+no-op on the shipped file.
+
+What a fresh build still does not reproduce, by design or as data questions:
+
+| Table | Shipped | Fresh | Why |
+|---|---|---|---|
+| bike physics (current configs) | 547 | 547, identical | two bikes carry another name (Panigale V4 2025 year label, "Indian Motorcycle" maker: D10) |
+| part physics values | 506 | 506, 5 differ | five full systems are 0.5 kg off the seed's formula in the shipped file (AK-600-FS-TI, AR-HAYA-PR-TI, VH-HO-2IN1, YO-HAYA-R77-TI, YO-R77-600-SS): a lead for the mod lane, pinned in the test |
+| part prices, names, retailers | | 301 prices differ (373 parts in any field) | not traced part by part; the July scrape patch is keyed on the shipped file's part ids, and the shipped file is the only source of the scraped prices |
+| part fitment rules | | 21 differ | wording, exclusions listed by bike id, and the "Indian Motorcycle" maker |
+| tyre models and fitments | 254 / 1,788 | 243 / 1,884 (import first), 171 / 1,056 (seed first) | the seed fits tyres to the bikes present when it runs; sizes are spelled differently |
+| bike_archetypes | 5 | 0 | no seed |
+| provenance, old config versions | 64,761 / 12 | 15,525 / 0 | history |
+| bike_models category, model code | | 5 or 6 differ, by build order | D10 |
+
+So the tracked file is the source of truth for prices, tyres, archetypes and
+history, and the chain rebuilds what the simulator computes with. The
+Makefile comment says so now.
 
 **G5, a published test counted on several bikes (metric version 7).** Eight
 tests were each scored on two or three catalog variants at full weight (17
