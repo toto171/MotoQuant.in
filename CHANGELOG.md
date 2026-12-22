@@ -40,6 +40,9 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   engine whatever was built: 160 s, now 6 s through `make_engine` (G6). The
   legacy `validation_sweep.py` command line says it is not the accuracy
   figure and points at `make accuracy` (G12).
+- `sim --apply-parts`, `analysis roi --part-ids` and `parts --build-cost`
+  ended in a `ValueError` traceback on a mistyped id list (`1,x`); they give
+  a one-line usage error and exit 2.
 
 ### Fixed — library dyno curves stay with their own generation (2026-12-22)
 - `get_dyno_curve` no longer lends a curve to a bike within 3 years of the

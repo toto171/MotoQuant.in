@@ -400,6 +400,21 @@ def print_comparison(entries, results):
 # ═══════════════════════════════════════════
 
 
+def _id_list(text: str) -> str:
+    """argparse type for a comma-separated list of catalog ids
+    (``--apply-parts 3,5,8``): returns the text unchanged once every item is
+    a positive whole number, so a typo is a one-line usage error (exit 2)
+    instead of a ``ValueError`` traceback from ``int()``."""
+    items = [item.strip() for item in text.split(",")]
+    bad = [item for item in items if not (item.isascii() and item.isdigit())]
+    if bad or not items:
+        raise argparse.ArgumentTypeError(
+            f"expected comma-separated ids such as 3,5,8; not an id: "
+            f"{', '.join(repr(b) for b in bad) or repr(text)}"
+        )
+    return text
+
+
 def _run_distance_m(text: str) -> float:
     """argparse type for ``--distance``: a finite number of metres beyond the
     start beam.
@@ -3230,7 +3245,7 @@ def build_parser() -> argparse.ArgumentParser:
     # Parts
     p_sim.add_argument(
         "--apply-parts",
-        type=str,
+        type=_id_list,
         help="Comma-separated part IDs to apply (e.g., 3,5,8)",
     )
     p_sim.add_argument(
@@ -3314,7 +3329,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_parts.add_argument(
         "--build-cost",
-        type=str,
+        type=_id_list,
         metavar="IDS",
         help="Calculate total cost for part IDs (e.g., 3,5,8,12)",
     )
@@ -3566,6 +3581,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_roi.add_argument(
         "--part-ids",
+        type=_id_list,
         metavar="ID,ID,...",
         help="Comma-separated part IDs to evaluate (default: all parts)",
     )
