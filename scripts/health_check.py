@@ -234,14 +234,17 @@ def check_git() -> Check:
     return c
 
 
-def check_secrets() -> Check:
+def check_secrets(strict: bool = False) -> Check:
     c = Check("secret scan (tracked files)")
     import re
 
     rc, files = _run(["git", "ls-files"])
     if rc != 0:
-        c.status = "warn"
-        c.detail = "git ls-files failed"
+        # A scan that could not list the files has scanned nothing. As CI's
+        # first step (--secrets-only) that is a failure, not a pass with a
+        # warning; in the full dashboard it stays a warning.
+        c.status = "fail" if strict else "warn"
+        c.detail = "git ls-files failed: nothing was scanned"
         return c
     pat = re.compile("|".join(_SECRET_PATTERNS))
     hits = []
@@ -304,7 +307,7 @@ def main() -> int:
     )
     args = ap.parse_args()
 
-    checks = [check_secrets] if args.secrets_only else CHECKS
+    checks = [lambda: check_secrets(strict=True)] if args.secrets_only else CHECKS
     results = [fn() for fn in checks]
 
     if args.json:
