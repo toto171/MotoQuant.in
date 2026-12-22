@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — a database built from scratch gave four bikes another bike's data (2026-12-22)
+- Three steps of the reseed chain wrote to hard-coded row ids that only mean
+  the right bikes in the shipped `motoquant.db`. Built the way CI builds its
+  test database and run through the chain, the GSX-R 600 (2006), GSX-R 750
+  (2008) and GSX-R 1000 (2001) came out with the K5's, R1's and Hayabusa's
+  physics; built seed-first, the Ninja ZX-25R (Indonesia) became a V4. The
+  patches find their bikes by name now (`seed.reference_model_ids`). The
+  shipped file is unchanged and the chain is still a no-op on it (codebase
+  audit G3).
+- `tests/test_fresh_build_reproduces_catalog.py` (fast tier) builds a catalog
+  from scratch in both orders, runs the chain and fails when a bike's physics
+  or a part's physics values differ from the shipped file. What a fresh build
+  cannot reproduce (prices, tyres, archetypes, history) is listed in
+  `reports/codebase_audit_2026_12_22.md`.
+
 ### Fixed — audit data fixes: handbook gearing for the Speed Twin 1200 and Rocket 3, a copied R15 V4 row removed (2026-12-22)
 - **Speed Twin 1200 2021-2024** runs on the gearing two Triumph owner's handbooks print (3850499-EN, 01.2024, p.219; 3850307-EN, 03.2023, pp.202-203): primary 93/74, gears 49/14 45/18 37/20 37/25 35/27 34/29, final drive 42/16. The row carried an uncited Tier-1 set (primary 1.78, gears 2.937 … 0.991, 17/43) that audit D3 flagged. The inSella 2023 test moves from −0.013 to +0.019 s.
 - **Rocket 3 R 2020 and Rocket 3 Storm R 2024** run on the gearbox three Triumph handbooks print (3855646-EN 01.2020 p.174; 3850193-EN 02.2022 p.188; Storm R 3850803-EN 09.2025 p.202, with its US edition): primary 71/57, gears 43/18 46/25 41/29 37/33 35/36 31/37, bevel-gear shaft final drive 37/13 (2.846). The R had chain teeth 18/47 with a 1.64 primary, and the Storm R an uncited 2.157 … 0.755 set (audit D5). The Rocket 3 R moves from −0.046 to −0.129 s.
