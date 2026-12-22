@@ -211,7 +211,9 @@ def main() -> int:
                 "cluster": cl,
                 "cluster_label": CLUSTER_LABELS.get(cl, cl),
                 "source": s["src"],
-                "weight": w,
+                # the source tier the page filters on; a bike that shares its
+                # test with others counts at ``w`` in the aggregates below
+                "weight": s["src_weight"],
                 "quality": quality_label(s["src"], args.rules),
                 "conditions": tag,
                 "sim_et_generic": (

@@ -11,6 +11,22 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — a published test scored on several bikes counts once (2026-12-22)
+- Eight published tests were each scored on two or three catalog variants at
+  full weight (one Aprilia RS 660 pass stood for the RS 660, the Factory and
+  the Extrema; also CBR650R, Ninja H2 SX, MT-10, MT-09, RSV4 Factory,
+  Brutale 1000 RR and Africa Twin: 17 bikes). The test's weight is now split
+  between the bikes that carry it (codebase audit G5, accuracy metric
+  version 7, `phys_weighted_sweep.share_tests`). No simulated time moves.
+- Those tests are ones the simulation matches well, so the headline rises
+  from 0.2191 to 0.2215 s over the same 291 bikes (bias −0.0351 to −0.0346 s).
+  600-1000 sport 0.1749 to 0.1788, sport twins 0.1671 to 0.1736, 195 hp and
+  up 0.2240 to 0.2190, adventure 0.2612 to 0.2574, touring 0.1828 to 0.1690.
+  Report `reports/acc_final_2026_12_22_shared_tests.json`.
+- To go back to one vote per bike: `COUNT_SHARED_TEST_ONCE = False` in
+  `scripts/phys_weighted_sweep.py`, then `make accuracy-update`. The legacy
+  rules and the uniform 1-ft comparison keep one vote per bound row.
+
 ### Changed — the instant estimate is retrained on today's catalog (2026-12-22)
 - The shipped surrogate was v2.60, trained on 15 December; the entries below
   that name v2.61 and v2.62 never committed them (codebase audit O4). Of 547
