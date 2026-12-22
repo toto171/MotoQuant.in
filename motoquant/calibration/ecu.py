@@ -448,8 +448,12 @@ def parse_ecu_file(
     # Time axis
     if "time_s" in std_arrays:
         t = std_arrays.pop("time_s")
-        # Some loggers give time in ms
-        if len(t) > 1 and (t[1] - t[0]) > 0.5:  # likely ms if step > 0.5
+        time_col = next(i for i, (std, _) in col_map.items() if std == "time_s")
+        unit_cell = ""
+        if units_row_idx is not None and units_row_idx < len(lines):
+            unit_cols = _split_row(lines[units_row_idx], delimiter)
+            unit_cell = unit_cols[time_col] if time_col < len(unit_cols) else ""
+        if _time_in_ms(header_cols[time_col], unit_cell, t, path.name):
             t = t / 1000.0
         t = t - t[0]  # normalise to start at 0
     elif sample_rate_hz is not None and sample_rate_hz > 0:
@@ -502,6 +506,46 @@ def parse_ecu_file(
     log.runs = _extract_runs(log, min_speed_ms, staged_frames)
 
     return log
+
+
+# ─── Time unit ─────────────────────────────────────────────────────────────
+
+# An unlabelled time column whose MEDIAN step is above this is milliseconds.
+# ECU loggers write 10-1000 Hz: 0.001-0.1 s per sample in seconds, 1-100 per
+# sample in ms. A median step of 1-2 is 1 Hz in seconds or 1 kHz in ms; it is
+# read as seconds (a 1 kHz log names its unit in practice).
+_UNLABELLED_MS_STEP = 2.0
+
+
+def _time_in_ms(header: str, unit_cell: str, t: np.ndarray, name: str) -> bool:
+    """True when a log's time column is in milliseconds.
+
+    The unit the column header or the MoTeC units row names decides
+    ("Time (ms)", "time_ms", "[s]"); only an unlabelled column falls back to
+    its MEDIAN step. The first step alone used to decide, so a 20 Hz log
+    whose first sample came 0.8 s early was divided by 1000 (0.02 s long,
+    no run), and a 1 Hz log in seconds read as a 1000 Hz log.
+    """
+    for label in (unit_cell, header):
+        lab = label.strip().lower()
+        if not lab:
+            continue
+        if re.search(r"(?<![a-z])(ms|msec|millis\w*)(?![a-z])", lab):
+            return True
+        if re.search(r"(?<![a-z])(s|sec|secs|seconds?)(?![a-z])", lab):
+            return False
+    if len(t) < 2:
+        return False
+    steps = np.diff(t)
+    steps = steps[steps > 0]
+    if not len(steps) or float(np.median(steps)) <= _UNLABELLED_MS_STEP:
+        return False
+    warnings.warn(
+        f"{name}: time column {header!r} names no unit and steps "
+        f"{float(np.median(steps)):g} per sample; reading it as milliseconds",
+        stacklevel=3,
+    )
+    return True
 
 
 # ─── Format detection ──────────────────────────────────────────────────────

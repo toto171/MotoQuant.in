@@ -9,8 +9,12 @@ Algorithm
 Uses scipy.optimize.differential_evolution (global, derivative-free) for the
 first coarse pass, followed by scipy.optimize.minimize(method='Nelder-Mead')
 for local refinement.  Both stages honour each spec's declared ``bounds``
-(the refinement is bounded Nelder-Mead; a start point outside the bounds is
-clipped onto them). Total wall time is ~5–30 s depending on parameter count
+(the refinement is bounded Nelder-Mead). A bike whose own value lies outside
+a spec's bounds (the FTR 1200 S has cd 1.023 against the presets' 0.95) has
+those bounds widened to reach it, so the fit starts from the real config and
+"no change" stays a possible answer. A fitted value pinned to a bound is
+listed in ``params_at_bounds`` and the result is not reported as converged:
+the data wanted a value the bounds do not allow. Total wall time is ~5–30 s depending on parameter count
 and the simulation's RK4 integration cost. Simulations run on the engine
 ``motoquant.engine_select`` picks (the Rust core when available).
 
@@ -129,7 +133,9 @@ class CalibrationResult:
     final_cost     : cost at the fitted parameters
     initial_cost   : cost before fitting
     comparison     : RunComparison at the fitted parameters
-    converged      : True if the optimiser reported success
+    converged      : True if the optimiser reported success (or improved the
+                     cost) AND no fitted value is pinned to a bound
+    params_at_bounds : paths whose fitted value sits on a search bound
     iterations     : total function evaluations
     wall_time_s    : seconds elapsed
     """
@@ -144,12 +150,18 @@ class CalibrationResult:
     wall_time_s: float
     source_file: str = ""
     cost_weights: dict = field(default_factory=dict)
+    params_at_bounds: list[str] = field(default_factory=list)
 
     def __str__(self) -> str:
         lines = [
             "\n  ─── Calibration Result ───────────────────────────────────",
             f"  Source file  : {self.source_file}",
             f"  Converged    : {'YES ✓' if self.converged else 'NO (partial)'}",
+            *(
+                [f"  At bounds    : {', '.join(self.params_at_bounds)}"]
+                if self.params_at_bounds
+                else []
+            ),
             f"  Evaluations  : {self.iterations}",
             f"  Wall time    : {self.wall_time_s:.1f} s",
             "\n  Parameter    Initial → Fitted",
@@ -180,6 +192,7 @@ class CalibrationResult:
             "final_cost": round(self.final_cost, 8),
             "initial_cost": round(self.initial_cost, 8),
             "converged": self.converged,
+            "params_at_bounds": list(self.params_at_bounds),
             "iterations": self.iterations,
             "wall_time_s": round(self.wall_time_s, 2),
             "et_error_after_s": round(self.comparison.et_error_s, 4),
@@ -254,6 +267,19 @@ def _prepare_specs(
             ) from exc
         if not (math.isfinite(lo) and math.isfinite(hi) and lo < hi):
             raise CalibrationError(f"spec {path!r} has invalid bounds ({lo}, {hi})")
+        if not lo <= current <= hi:
+            # The bike's own value is always reachable: a preset bound that
+            # excludes it would clip the start (the initial cost was then
+            # scored on a config that is not the bike) and make "no change"
+            # an impossible answer.
+            log.info(
+                "calibrate: %s=%g is outside bounds (%g, %g); widening them to it",
+                path,
+                current,
+                lo,
+                hi,
+            )
+            lo, hi = min(lo, current), max(hi, current)
         init = spec.get("initial")
         start = current if init is None else float(init)
         if not lo <= start <= hi:
@@ -271,6 +297,28 @@ def _prepare_specs(
         bounds.append((lo, hi))
         initial_params[path] = current
     return np.array(x0), bounds, initial_params
+
+
+# A fitted value within this fraction of its search range of a bound is
+# pinned there: the optimiser stopped because the bound did, not the data.
+_AT_BOUND_FRAC = 0.005
+
+
+def _params_at_bounds(
+    x: np.ndarray, bounds: list[tuple[float, float]], params_to_fit: list[dict]
+) -> list[str]:
+    """Paths whose fitted value sits on one of the spec's DECLARED bounds.
+
+    An edge widened to reach the bike's own value is not a constraint the
+    data ran into: a fit that stays at that value changed nothing.
+    """
+    out = []
+    for xi, (lo, hi), spec in zip(x, bounds, params_to_fit):
+        d_lo, d_hi = (float(b) for b in spec["bounds"])
+        tol = _AT_BOUND_FRAC * (hi - lo)
+        if (lo == d_lo and xi <= lo + tol) or (hi == d_hi and xi >= hi - tol):
+            out.append(spec["path"])
+    return out
 
 
 def _clip_to_bounds(x: np.ndarray, bounds: list[tuple[float, float]]) -> np.ndarray:
@@ -463,7 +511,8 @@ def calibrate(
     sim_fitted = engine_select.make_engine(cfg_fitted).run(rollout_m=0.0)
     final_comparison = compare_runs(real_run, sim_fitted)
 
-    converged = nm_result.success or (final_cost < initial_cost)
+    at_bounds = _params_at_bounds(x_final, bounds, params_to_fit)
+    converged = (nm_result.success or (final_cost < initial_cost)) and not at_bounds
 
     return CalibrationResult(
         fitted_params=fitted_params,
@@ -476,6 +525,7 @@ def calibrate(
         wall_time_s=wall_time,
         source_file=real_run.source_file,
         cost_weights=cost_weights or {},
+        params_at_bounds=at_bounds,
     )
 
 
@@ -546,6 +596,7 @@ def calibrate_multi_run(
         _set_param(cfg_fitted, path, value)
     sim_fitted = engine_select.make_engine(cfg_fitted).run(rollout_m=0.0)
     final_comparison = compare_runs(best, sim_fitted)
+    at_bounds = _params_at_bounds(x_final, bounds, params_to_fit)
 
     return CalibrationResult(
         fitted_params=fitted_params,
@@ -553,9 +604,10 @@ def calibrate_multi_run(
         final_cost=final_cost,
         initial_cost=initial_cost,
         comparison=final_comparison,
-        converged=nm_result.success or (final_cost < initial_cost),
+        converged=(nm_result.success or (final_cost < initial_cost)) and not at_bounds,
         iterations=n_evals[0],
         wall_time_s=time.time() - t_start,
         source_file=f"{len(runs)} runs from {runs[0].source_file}",
         cost_weights=cost_weights or {},
+        params_at_bounds=at_bounds,
     )
