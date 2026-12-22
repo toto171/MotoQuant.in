@@ -6611,22 +6611,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
 
     # Additional ECUs (13 more needed)
     parts += [
-        {
-            "category": "ecu",
-            "brand": "Rapid Bike",
-            "model_name": "EVO EFI Tuning Module",
-            "part_number": "RB-EVO-EFI",
-            "specs": {"type": "piggyback"},
-            "param_deltas": {"engine.peak_power_hp": 2.5},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"stroke_type": 4, "displacement_min_cc": 250},
-                "description": "Rapid Bike EVO for all 250cc+ bikes",
-            },
-            "price_inr": 18000,
-            "availability": "in_stock",
-            "retailer": "Rapid Bike India",
-        },
+        # Rapid Bike 'EVO EFI Tuning Module': removed in mod audit section 76, a
+        # second row for the Rapid Bike EVO, which RB-EVO-UNIV is
+        # (seed_catalogs/phantom_parts.py).
         {
             "category": "ecu",
             "brand": "Bazzaz",
@@ -9009,7 +8996,10 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     )
     from .seed_catalogs.maker_dyno import apply_maker_dyno, apply_maker_fitment
     from .seed_catalogs.maker_lines import apply_maker_lines
-    from .seed_catalogs.map_devices import apply_map_device_gain
+    from .seed_catalogs.map_devices import (
+        apply_map_device_gain,
+        apply_unlisted_features,
+    )
     from .seed_catalogs.named_fitment import apply_named_fitment
     from .seed_catalogs.premium_universal import seed_premium_universal
     from .seed_catalogs.printed_weights import apply_printed_weights
@@ -9060,6 +9050,10 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # the fixed hp figures they were written with (seed_catalogs/map_devices.py;
     # scripts/patch_2026_12_15_map_devices.py for existing rows).
     apply_map_device_gain(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # ... less a feature the maker's page for the product does not list (the
+    # Rapid Bike EVO's launch control, mod audit section 76;
+    # scripts/patch_2026_12_16_unverified_parts.py for existing rows).
+    apply_unlisted_features(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Air filter rows typed as the product their maker sells: BMC's RACE
     # filters, Sprint's Panigale V4 P08 and MWR's KTM 390 filter are drop-in
     # elements, DNA's Stage 2 is an airbox-lid kit

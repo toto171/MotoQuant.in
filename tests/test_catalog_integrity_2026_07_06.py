@@ -155,7 +155,8 @@ STROKE_GATED_PARTS = [
     ("Bosch", "High-Flow Fuel Pump"),
     ("HealTech", "iFlash Fuel Controller"),
     ("Bazzaz", "Quick Shift Fuel Control"),
-    ("Rapid Bike", "EVO EFI Tuning Module"),
+    # ("Rapid Bike", "EVO EFI Tuning Module") removed in mod audit section 76,
+    # a second row for the EVO above
     ("Bazzaz", "ZFi Standalone Fuel Management"),
     ("HealTech", "QuickShifter Controller Module"),
     ("Dynojet", "Power Commander Auto-Tune Map"),
@@ -163,7 +164,8 @@ STROKE_GATED_PARTS = [
     ("Dynojet", "Power Commander V Small-Displacement"),
     ("Bazzaz", "BKN Fuel Map Controller"),
     ("Dynojet", "Power Commander 6 (PC6)"),
-    ("Rapid Bike", "Evo Piggyback"),
+    # ("Rapid Bike", "Evo Piggyback") removed in mod audit section 76, a third
+    # row for the EVO
     ("Aracer", "RC Super-2 Piggyback"),
     ("Dynojet", "Power Commander V Entry Twins 300-500"),
     ("Walbro", "450 LPH Fuel Pump"),
