@@ -14,21 +14,48 @@ need a source per bike.
 
 ## Status
 
+State on 22 December 2026, end of day.
+
 | Rows | Where fixed |
 |---|---|
-| S1 to S12, C7, D8 | PR 367, "Audit: fix API, rate-limit, CLI and chat findings" |
-| G1, G2 (gates and test tier), G4, G6 to G12 | "Fixed: accuracy scoring and gates, December audit" in the changelog (metric version 6, headline 0.2196 to 0.2191 s) |
-| D1 | PR 369 (library dyno curves stay with their own generation) |
-| O1 to O3 | PR 371 (build optimizer) |
-| C1 to C4 | PR 368 (calibration uploads) |
+| S1 to S11, S12 (compare and top-speed serialisation), C7, D8 | PR 367 |
+| G1, G2 (gates and test tier), G4, G6 to G12; the part of C9 in `run.py` | PR 373 (accuracy metric version 6, headline 0.2196 to 0.2191 s, no simulated time moved) |
+| O4, D7 | "Changed: the instant estimate is retrained" in the changelog (surrogate v2.63, with a test that fails once a tenth of the catalog has moved since training) |
+| D1, D3 (the two Tier-1 keys that could never match) | PRs 369 and 372 |
+| O1 to O3 | PR 371 |
+| C1 to C6, C8, C9 | PRs 368 and 370 |
 
-Open after these: G3 (a from-scratch build plus the reseed chain does not
-reproduce the shipped database; `patch_2026_06_13_merge_manufacturers` is
-listed as outside the chain with its reason in
-`tests/test_audit_gates_2026_12_22.py`), G5 (a published test scored on two
-or three catalog bikes at full weight: a scoring-policy question), the CI
-test database not being the shipped catalog (second half of G2), and the
-rows still with the lanes named in the owner column.
+Looked at again and not changed, with the reason:
+
+* **D5, Rocket 3 R final drive.** The two Rocket 3 rows disagree on more
+  than the final drive: the 2020 R carries gear ratios 2.352 to 0.843 with
+  18/47 "sprockets", the Storm R 2.157 to 0.755 with the shaft table, and its
+  comment names a third bevel ratio. None is sourced. This is a gearing lead
+  (one maker document settles both rows), not a code fix.
+* **D6, wet mass dropped when dry is also stated.** Of the three specs, two
+  wet figures are the spec author's own "dry + fuel" estimates (Buell XB12R,
+  QJ SRK 921), so "wet wins" would be the wrong rule. The third, the RSV4
+  1100 Factory 2025, states 168 kg dry against 204 kg wet, and the 168 is not
+  credible. That row needs a sourced kerb weight; it is not scored.
+* **D10, catalog columns that drift from the specs.** The four category
+  differences go both ways (the RTR 310 is a naked as the database says, the
+  990 RC R a sport bike as the spec says), and the category feeds both the
+  physics defaults and parts fitment, so each is a per-bike decision for the
+  data and mod lanes.
+* **S12, rest.** Serving pre-compressed catalog bodies would save about
+  3.5 ms on a cache hit, but it relies on the gzip middleware passing through
+  a response that already has a `Content-Encoding`, which Starlette releases
+  allowed by `requirements-api.txt` do not all do; the endpoints are also
+  cached at the CDN for five minutes. The splits-only quick-sim path saves
+  about 1 ms of a request. Neither is worth the risk it adds.
+
+Open: G3 (a from-scratch build plus the reseed chain does not reproduce the
+shipped database; `patch_2026_06_13_merge_manufacturers` is listed as outside
+the chain, with its reason, in `tests/test_audit_gates_2026_12_22.py`), the
+CI test database not being the shipped catalog (second half of G2), G5 (a
+published test scored on two or three catalog bikes at full weight: a
+scoring-policy question for the owner), D2, D3 (the 18 primaries), D4, D9 and
+D11 (no stock time moves).
 
 ## 1. API and server
 

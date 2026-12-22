@@ -175,3 +175,108 @@ class TestBoostedConfigsNeverSurrogateScored(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ── the shipped model is trained on the shipped catalog ────────────────────
+
+
+def _stock_rows_of(dataset: Path) -> dict[int, np.ndarray]:
+    data = np.load(dataset, allow_pickle=False)
+    stock = np.isin(data["kind"], ("stock", "stock_eval"))
+    return dict(zip(data["bmid"][stock].tolist(), data["X"][stock]))
+
+
+def _catalog_feature_vectors(db_path: Path) -> dict[int, np.ndarray]:
+    from motoquant.database.bridge import db_row_to_config
+
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute(
+        "SELECT bc.*, bm.id AS bmid FROM bike_configs bc "
+        "JOIN bike_models bm ON bc.bike_model_id = bm.id WHERE bc.is_current = 1"
+    ).fetchall()
+    conn.close()
+    return {
+        row["bmid"]: config_to_feature_vector(db_row_to_config(dict(row), name="x"))
+        for row in rows
+    }
+
+
+def stale_bikes(dataset: Path, db_path: Path) -> list[int]:
+    """Catalog bikes whose stock feature vector is not the one the model
+    was trained on (changed since, or added since)."""
+    trained = _stock_rows_of(dataset)
+    out = []
+    for bmid, fvec in _catalog_feature_vectors(db_path).items():
+        row = trained.get(bmid)
+        if row is None or not np.allclose(row, fvec, rtol=1e-5, atol=1e-6):
+            out.append(bmid)
+    return sorted(out)
+
+
+#: Share of the catalog that may have moved since the model was trained
+#: before the instant estimate has to be regenerated. A data change that
+#: touches a few bikes passes; the drift the 2026-12-22 audit found (222
+#: bikes changed and 8 added out of 547, row O4: the changelog named v2.61
+#: and v2.62 while the tree shipped v2.60) does not.
+MAX_STALE_SHARE = 0.10
+
+
+@unittest.skipUnless(ARTIFACT.exists() and DB.exists(), "artifact or DB missing")
+class TestTheModelIsTrainedOnTheShippedCatalog(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import json
+
+        with np.load(ARTIFACT, allow_pickle=False) as artifact:
+            cls.meta = json.loads(str(artifact["meta_json"][0]))
+        cls.tmp = tempfile.mkdtemp(prefix="mq_surrogate_stale_")
+        cls.db = Path(cls.tmp) / "motoquant.db"
+        shutil.copy(DB, cls.db)  # never open the tracked database itself
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_the_dataset_the_model_names_is_in_the_tree(self):
+        dataset = REPO / self.meta["data"]
+        self.assertTrue(
+            dataset.exists(),
+            f"surrogate_numpy.npz says it was trained on {self.meta['data']}, "
+            "which is not in the tree",
+        )
+
+    def test_most_of_the_catalog_is_what_the_model_was_trained_on(self):
+        dataset = REPO / self.meta["data"]
+        stale = stale_bikes(dataset, self.db)
+        n = len(_catalog_feature_vectors(self.db))
+        self.assertLessEqual(
+            len(stale),
+            MAX_STALE_SHARE * n,
+            f"{len(stale)} of {n} catalog bikes changed or were added since the "
+            f"surrogate was trained ({self.meta.get('trained')}): bike_model ids "
+            f"{stale[:20]}... Regenerate it (artifacts/surrogate/README.md, "
+            "about four minutes with the Rust core), then `make surrogate-web`.",
+        )
+
+    def test_the_check_sees_a_changed_bike(self):
+        # the production comparison, on a catalog copy with one bike changed
+        conn = sqlite3.connect(self.db)
+        bmid, blob = conn.execute(
+            "SELECT bike_model_id, chassis_params FROM bike_configs "
+            "WHERE is_current = 1 ORDER BY bike_model_id LIMIT 1"
+        ).fetchone()
+        import json
+
+        before = stale_bikes(REPO / self.meta["data"], self.db)
+        chassis = json.loads(blob)
+        chassis["dry_mass_kg"] += 25.0
+        conn.execute(
+            "UPDATE bike_configs SET chassis_params = ? "
+            "WHERE bike_model_id = ? AND is_current = 1",
+            (json.dumps(chassis), bmid),
+        )
+        conn.commit()
+        conn.close()
+        self.assertNotIn(bmid, before)
+        self.assertIn(bmid, stale_bikes(REPO / self.meta["data"], self.db))

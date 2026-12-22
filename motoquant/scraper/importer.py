@@ -780,6 +780,16 @@ def _library_curve_plausible(curve, spec: "BikeSpec") -> bool:
     return True
 
 
+#: Where the torque peak sits, as a share of the power-peak rpm, for a spec
+#: that states the power peak but not the torque peak (an imported or
+#: estimated bike; every catalog spec states both). The catalog's medians:
+#: 0.786 over 523 four-strokes (0.69 to 0.86 for the middle 80 %), 0.895 over
+#: 21 two-strokes. Until the 2026-12-22 audit (D7) the fallback was the GSX-R
+#: 1000 K5's own 8,500 rpm, above the red line of a 350 cc single: a Classic
+#: 350 entered without its torque rpm ran 23.5 s for 18.6 s.
+TORQUE_PEAK_RPM_SHARE_4T = 0.786
+TORQUE_PEAK_RPM_SHARE_2T = 0.895
+
 # Rev limit of a four-stroke single or twin under 700 cc, as a multiple of
 # its rated peak-power rpm, for bikes with no limit in sourced_rev_limits.py.
 # Calibrated (2026-12-15) as the median of the sourced limits in
@@ -858,7 +868,13 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
     else:
         peak_tq = base.peak_torque_nm
 
-    peak_tq_rpm = spec.peak_torque_rpm or base.peak_torque_rpm
+    if spec.peak_torque_rpm:
+        peak_tq_rpm = spec.peak_torque_rpm
+    elif spec.peak_power_rpm:
+        share = TORQUE_PEAK_RPM_SHARE_2T if is_two_stroke else TORQUE_PEAK_RPM_SHARE_4T
+        peak_tq_rpm = round(spec.peak_power_rpm * share)
+    else:
+        peak_tq_rpm = base.peak_torque_rpm
     cc = spec.displacement_cc or 1000
     cyls = spec.cylinders or 4
 
