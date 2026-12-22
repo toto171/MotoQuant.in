@@ -84,6 +84,13 @@ class ParsedQuery:
     parts_excluded: list[str] = field(default_factory=list)  # named but negated
     budget_unlimited: bool = False  # "no budget", "unlimited", "money no object"
     notes: list[str] = field(default_factory=list)  # input that was read but not used
+    rider_mass_kg: float | None = None  # "with a 200 lb rider", "rider of 80 kg"
+    front_sprocket: int | None = None  # "16/43 gearing", "15T front"
+    rear_sprocket: int | None = None
+    # A budget was stated but could not be read (two candidate amounts, or a
+    # currency other than rupees): parts are then held back, never fitted
+    # with no limit (a "$2000" budget used to fit a Rs 1,95,000 exhaust).
+    budget_unread: bool = False
 
 
 # ═══════════════════════════════════════════
@@ -244,13 +251,31 @@ class NLQueryParser:
 
         # Extract environmental conditions
         temp = self._extract_temperature(query_lower, notes)
-        humidity = self._extract_humidity(query_lower)
-        altitude = self._extract_altitude(query_lower)
+        humidity = self._extract_humidity(query_lower, notes)
+        altitude = self._extract_altitude(query_lower, notes)
         headwind, wind_dir = self._extract_wind(query_lower)
+        if headwind is None and re.search(r"(?:head|tail|cross)?wind\b", query_lower):
+            notes.append(
+                "the wind was not applied: give a speed with its unit and say "
+                "head or tail, e.g. 'headwind 20 km/h'"
+                + (
+                    " (a crosswind is not modelled)"
+                    if "crosswind" in query_lower or "cross wind" in query_lower
+                    else ""
+                )
+            )
+
+        # The rider and the gearing
+        rider_mass = self._extract_rider_mass(query_lower, notes)
+        front, rear = self._extract_gearing(query_lower, notes)
 
         # Extract budget
         budget = self._extract_budget(query_lower, notes)
         unlimited = budget is None and self._budget_is_unlimited(query_lower)
+        budget_unread = budget is None and (
+            self.BUDGET_AMBIGUOUS_NOTE in notes
+            or self._foreign_budget(query_lower, notes)
+        )
 
         # Extract parts mentioned (and the ones the user ruled out)
         parts, excluded = self._split_parts(self._without_venues(query_lower))
@@ -277,7 +302,142 @@ class NLQueryParser:
             parts_excluded=excluded,
             budget_unlimited=unlimited,
             notes=notes,
+            rider_mass_kg=rider_mass,
+            front_sprocket=front,
+            rear_sprocket=rear,
+            budget_unread=budget_unread,
         )
+
+    # ── rider mass ───────────────────────────────────────────────────────────
+    _MASS_UNIT = r"(?P<unit>kgs?|kilo(?:gram)?s?|lbs?|pounds?)"
+    _RIDER_RES = (
+        re.compile(
+            r"(?<![\w.])(?P<num>\d+(?:\.\d+)?)\s*" + _MASS_UNIT + r"\s+"
+            r"(?:heavy\s+|weight\s+)?(?:rider|jockey|pilot)s?\b"
+        ),
+        re.compile(
+            r"\b(?:rider|jockey|pilot)(?:'s)?\s*(?:mass|weight)?\s*"
+            r"(?:of|is|at|weighing|weighs|=|:)?\s*(?P<num>\d+(?:\.\d+)?)\s*"
+            + _MASS_UNIT
+            + r"(?![a-z0-9])"
+        ),
+    )
+    _RIDER_MIN_KG, _RIDER_MAX_KG = 20.0, 250.0  # the API's rider_mass_kg range
+
+    @classmethod
+    def _blank_rider(cls, text: str) -> str:
+        """``text`` with the rider-mass phrase blanked: "a 200 lb rider" must
+        not resolve the bike to the Harley-Davidson Low Rider."""
+        for rx in cls._RIDER_RES:
+            text = rx.sub(lambda m: " " * len(m.group(0)), text)
+        return text
+
+    def _extract_rider_mass(self, query_lower: str, notes: list[str]) -> float | None:
+        """Rider mass in kg ("80 kg rider", "a 200 lb rider", "rider of 75kg")."""
+        for rx in self._RIDER_RES:
+            m = rx.search(query_lower)
+            if not m:
+                continue
+            value = float(m.group("num"))
+            if m.group("unit").startswith(("lb", "pound")):
+                value *= 0.45359237
+            value = round(value, 1)
+            if self._RIDER_MIN_KG <= value <= self._RIDER_MAX_KG:
+                return value
+            notes.append(
+                f"a {value:g} kg rider is outside {self._RIDER_MIN_KG:g}-"
+                f"{self._RIDER_MAX_KG:g} kg, so it was not applied"
+            )
+            return None
+        if re.search(r"\brider\s+(?:mass|weight)\b|\b\d+\s+rider\b", query_lower):
+            notes.append(
+                "the rider's mass was not applied: give it with a unit, "
+                "e.g. 'with an 80 kg rider'"
+            )
+        return None
+
+    # ── gearing (sprocket teeth) ─────────────────────────────────────────────
+    _GEAR_PAIR_RES = (
+        re.compile(
+            r"(?<![\d.])(?P<f>\d{1,2})\s*t?\s*[/:]\s*(?P<r>\d{2})\s*t?(?![\d.])"
+            r"(?=\s*(?:gearing|gears?|sprockets?|final(?:\s+drive)?|ratio|combo)\b)"
+        ),
+        re.compile(
+            r"\b(?:gearing|sprockets?|final\s+drive)\s*(?:of|to|is|=|:)?\s*"
+            r"(?P<f>\d{1,2})\s*t?\s*[/:]\s*(?P<r>\d{2})\s*t?(?![\d.])"
+        ),
+    )
+    _GEAR_SIDE_RES = {
+        side: (
+            re.compile(
+                rf"(?<![\d.+\-])(?P<n>\d{{1,2}})\s*(?:t|teeth|tooth)?\s+{side}\b"
+            ),
+            re.compile(
+                rf"\b{side}\s+(?:sprocket\s+)?(?:of\s+|to\s+|=\s*|:\s*)?"
+                rf"(?P<n>\d{{1,2}})\s*(?:t|teeth|tooth)?(?![\w.])"
+            ),
+        )
+        for side in ("front", "rear")
+    }
+    _FRONT_TEETH, _REAR_TEETH = (10, 25), (25, 65)
+
+    def _extract_gearing(
+        self, query_lower: str, notes: list[str]
+    ) -> tuple[int | None, int | None]:
+        """(front, rear) sprocket teeth the query states, each None if not.
+
+        "16/43 gearing", "gearing 15:45", "16T front 43T rear", "front
+        sprocket 15". Relative changes ("+2 teeth rear") are not read.
+        """
+        front = rear = None
+        for rx in self._GEAR_PAIR_RES:
+            m = rx.search(query_lower)
+            if m:
+                front, rear = int(m.group("f")), int(m.group("r"))
+                break
+        else:
+            for side, rxs in self._GEAR_SIDE_RES.items():
+                for rx in rxs:
+                    m = rx.search(query_lower)
+                    if m:
+                        if side == "front":
+                            front = int(m.group("n"))
+                        else:
+                            rear = int(m.group("n"))
+                        break
+        ok = True
+        if front is not None and not (
+            self._FRONT_TEETH[0] <= front <= self._FRONT_TEETH[1]
+        ):
+            ok = False
+        if rear is not None and not (
+            self._REAR_TEETH[0] <= rear <= self._REAR_TEETH[1]
+        ):
+            ok = False
+        if not ok:
+            notes.append(
+                f"gearing {front or '?'}/{rear or '?'} is not a plausible sprocket "
+                "pair, so it was not applied"
+            )
+            return None, None
+        return front, rear
+
+    # ── budgets in another currency ──────────────────────────────────────────
+    _FOREIGN_MONEY_RE = re.compile(
+        r"(?:us\s*\$|\$|€|£)\s*\d|\d[\d,.]*\s*(?:k\s*)?"
+        r"(?:usd|dollars?|bucks|eur|euros?|gbp|quid)\b"
+    )
+
+    def _foreign_budget(self, query_lower: str, notes: list[str]) -> bool:
+        """True (with a note) when the query states money in a currency other
+        than rupees, which is never converted at a guessed rate."""
+        if self._FOREIGN_MONEY_RE.search(query_lower) is None:
+            return False
+        notes.append(
+            "budgets are read in rupees, so the amount in another currency was "
+            "not used — say e.g. 'budget ₹1,70,000'"
+        )
+        return True
 
     # ── typed numbers ────────────────────────────────────────────────────────
     # Every number in a query is found once, with the unit or marker attached to
@@ -297,7 +457,7 @@ class NLQueryParser:
                 r"\s*(?:[°º˚]\s*[cf]?|degrees?(?:\s+(?:celsius|fahrenheit|c|f))?"
                 r"|celsius|centigrade|fahrenheit|[cf])(?![a-z0-9])",
             ),
-            ("percent", r"\s*%"),
+            ("percent", r"\s*(?:%|percent\b|per\s+cent\b)"),
             ("rpm", r"\s*(?:k\s*)?rpm(?![a-z0-9])"),
             ("mass", r"\s*(?:kgs?|kilograms?|lbs?|pounds?)(?![a-z0-9])"),
             ("disp", r"\s*cc(?![a-z0-9])"),
@@ -461,7 +621,9 @@ class NLQueryParser:
         fallback it uses and what ``ParsedQuery.bike_query`` carries for
         parser-only callers.
         """
-        text = self._mask_typed_numbers(query_lower, ("bare", "glued"), " | ")
+        text = self._mask_typed_numbers(
+            self._blank_rider(query_lower), ("bare", "glued"), " | "
+        )
         toks = re.findall(r"[a-z0-9][a-z0-9\-]*|[|,;:.!?()]", text)
         part_words = {
             w for kws in self.PART_KEYWORDS.values() for k in kws for w in k.split()
@@ -549,6 +711,10 @@ class NLQueryParser:
         r"(?P<sign>-|−|minus\s+|negative\s+)?(?P<num>\d+(?:\.\d+)?)(?![\d.]*\s*"
         r"(?:%|°|c\b|f\b|k\b|km|mph|kg|m/s|rpm|hp|cc|ft))"
     )
+    _TEMP_BARE_DEG_RE = re.compile(
+        r"(?<![\w.])(?P<sign>-|−|minus\s+)?(?P<num>\d+(?:\.\d+)?)\s*"
+        r"(?:°|º|˚|degrees?\b|deg\b\.?)(?!\s*(?:celsius|centigrade|fahrenheit|c|f)\b)"
+    )
     # Ambient air the simulator accepts as plausible, in Celsius.
     _TEMP_MIN_C, _TEMP_MAX_C = -60.0, 60.0
 
@@ -623,42 +789,109 @@ class NLQueryParser:
             if m.group("sign"):
                 value = -value
             return self._temp_candidate(value, "c", True, notes)
+        m = self._TEMP_BARE_DEG_RE.search(text)
+        if m:
+            # "at 40 degrees" names no scale: Celsius when it is a plausible
+            # air temperature, and the note says so; otherwise not applied.
+            value = float(m.group("num"))
+            if m.group("sign"):
+                value = -value
+            if -30.0 <= value <= 55.0:
+                notes.append(f"{value:g} degrees was read as {value:g}°C")
+                return value
+            notes.append(
+                f"{value:g} degrees names no scale, so it was not applied — "
+                f"say e.g. '{value:g}F' or '{value:g}C'"
+            )
         return None
 
-    def _extract_humidity(self, query_lower: str) -> float | None:
-        """Extract relative humidity (%) from query."""
-        patterns = [
-            r"(\d+)\s*%\s*(?:humidity|rh)",  # 50% humidity or 50% RH
-            r"humidity\s+(?:of\s+)?(\d+)\s*%",  # humidity of 50%
-        ]
-        for pattern in patterns:
-            match = re.search(pattern, query_lower)
-            if match:
-                return float(match.group(1))
-        return None
+    _HUMIDITY_RES = (
+        re.compile(
+            r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:%|percent\b|per\s+cent\b)\s*"
+            r"(?:relative\s+)?(?:humidity|rh)\b"
+        ),
+        re.compile(
+            r"\b(?:humidity|rh)\s*(?:of|is|at|=|:)?\s*(\d+(?:\.\d+)?)\s*"
+            r"(?:%|percent\b|per\s+cent\b)?(?![\w.])"
+        ),
+    )
 
-    _LEN_UNIT = r"(m|meters?|metres?|ft|feet)"
-
-    def _extract_altitude(self, query_lower: str) -> float | None:
-        """Extract altitude (metres) from query.
-
-        Requires altitude context ("altitude", "elevation", "asl", "above sea
-        level") so a bare "5 m/s" or "10 m" is never read as an altitude.
-        """
-        num = r"(\d+(?:\.\d+)?)"
-        unit = self._LEN_UNIT
-        patterns = [
-            rf"(?:altitude|elevation|elev)\s*(?:of|is|at|=|:)?\s*{num}\s*{unit}(?![/\w])",
-            rf"{num}\s*{unit}(?![/\w])\s*(?:altitude|elevation|elev|asl|above\s+sea\s+level)\b",
-            rf"(?:at|@)\s*{num}\s*{unit}(?![/\w])\s*(?:asl|above\s+sea\s+level)",
-        ]
-        for pattern in patterns:
-            match = re.search(pattern, query_lower)
+    def _extract_humidity(
+        self, query_lower: str, notes: list[str] | None = None
+    ) -> float | None:
+        """Relative humidity (%): "50% humidity", "60 percent RH",
+        "humidity 80", "humidity of 50%". Values above 100 are not applied."""
+        for rx in self._HUMIDITY_RES:
+            match = rx.search(query_lower)
             if match:
                 value = float(match.group(1))
-                if match.group(2).startswith(("ft", "feet")):
-                    value *= 0.3048
+                if 0.0 <= value <= 100.0:
+                    return value
+                if notes is not None:
+                    notes.append(
+                        f"humidity {value:g}% is outside 0-100%, so it was not applied"
+                    )
+                return None
+        if notes is not None and re.search(r"\bhumidity\b", query_lower):
+            notes.append(
+                "the humidity was not applied: give it as a percentage, e.g. "
+                "'60% humidity'"
+            )
+        return None
+
+    _LEN_UNIT = r"(km|kms|kilomet(?:er|re)s?|m|meters?|metres?|ft|feet)"
+    _ALT_NUM = r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
+    _ALT_MIN_M, _ALT_MAX_M = -500.0, 6000.0
+    # "at 1500 m" with no altitude word: read only from this height, so a
+    # distance ("ET at 400 m", "at 1000 ft") is never taken for an altitude.
+    _BARE_ALT_MIN_M = 500.0
+
+    def _extract_altitude(
+        self, query_lower: str, notes: list[str] | None = None
+    ) -> float | None:
+        """Extract altitude (metres) from query.
+
+        Reads "1500 m altitude", "altitude 1,500 m", "elevation of 1.5 km",
+        "5000 ft above sea level", and a bare "at 1500 m" / "at 5000 ft" from
+        500 m up (a strip distance is never that long). A bare "5 m/s" or
+        "10 m" is never an altitude.
+        """
+        num, unit = self._ALT_NUM, self._LEN_UNIT
+        patterns = [
+            rf"(?:altitude|elevation|elev)\s*(?:of|is|at|=|:)?\s*{num}\s*{unit}(?![/\w])",
+            rf"{num}\s*{unit}(?![/\w])\s*(?:altitude|elevation|elev|asl|"
+            rf"above\s+sea\s+level|high)\b",
+            rf"(?:at|@)\s*{num}\s*{unit}(?![/\w])\s*(?:asl|above\s+sea\s+level)",
+            rf"(?:at|@|in)\s+{num}\s*{unit}(?![/\w])(?!\s*(?:mark|split|run|sprint|"
+            rf"drag|time|et|from|to|of)\b)",
+        ]
+        for i, pattern in enumerate(patterns):
+            match = re.search(pattern, query_lower)
+            if not match:
+                continue
+            value = float(match.group(1).replace(",", ""))
+            u = match.group(2)
+            if u.startswith(("ft", "feet")):
+                value *= 0.3048
+            elif u.startswith("k"):
+                value *= 1000.0
+            if i == 3 and value < self._BARE_ALT_MIN_M:
+                continue
+            if self._ALT_MIN_M <= value <= self._ALT_MAX_M:
                 return value
+            if notes is not None:
+                notes.append(
+                    f"altitude {value:g} m is outside {self._ALT_MIN_M:g}-"
+                    f"{self._ALT_MAX_M:g} m, so it was not applied"
+                )
+            return None
+        if notes is not None and re.search(
+            r"\b(?:altitude|elevation|asl|above\s+sea\s+level)\b", query_lower
+        ):
+            notes.append(
+                "the altitude was not applied: give it with a unit, e.g. "
+                "'1500 m altitude' or '5000 ft elevation'"
+            )
         return None
 
     _WIND_UNITS = {
@@ -1059,6 +1292,12 @@ class NLSimRunner:
                 relative = 180.0 if parsed.headwind_ms < 0 else 0.0
             config.environment.wind_speed_ms = abs(parsed.headwind_ms)
             config.environment.wind_direction_deg = (heading + relative) % 360.0
+        if parsed.rider_mass_kg is not None:
+            # Both places, like /api/simulate: the physics reads the chassis.
+            config.rider.mass_kg = parsed.rider_mass_kg
+            config.chassis.rider_mass_kg = parsed.rider_mass_kg
+        if parsed.front_sprocket or parsed.rear_sprocket:
+            self._apply_gearing(config, parsed)
         if parsed.track_prep_type:
             # Physics reads the prep compound from the tyre model
             # (TireParams.track_prep_multiplier); environment.track_prep is
@@ -1074,7 +1313,18 @@ class NLSimRunner:
         applied_details: list[dict] = []
         parts_not_applied: list[dict] = []
         base_et_s = None
-        if parsed.parts_mentioned:
+        if parsed.parts_mentioned and parsed.budget_unread:
+            # A stated budget that could not be read is not "no budget": a
+            # "$2000" budget used to fit a Rs 1,95,000 exhaust.
+            for category in parsed.parts_mentioned:
+                parts_not_applied.append(
+                    {
+                        "category": category,
+                        "reason": "the budget could not be read, so no part "
+                        "was fitted — state it in rupees, e.g. 'budget ₹50,000'",
+                    }
+                )
+        elif parsed.parts_mentioned:
             from .analysis.roi import SimMemo
 
             memo = SimMemo()
@@ -1113,6 +1363,10 @@ class NLSimRunner:
                 "budget_inr": parsed.budget_inr,
                 "budget_unlimited": parsed.budget_unlimited,
                 "optimization_goal": parsed.optimization_goal,
+                "altitude_m": parsed.altitude_m,
+                "rider_mass_kg": parsed.rider_mass_kg,
+                "front_sprocket": parsed.front_sprocket,
+                "rear_sprocket": parsed.rear_sprocket,
             },
             "bike_name": bike_name,
             "bike_alternatives": list(self.last_bike_alternatives),
@@ -1129,6 +1383,9 @@ class NLSimRunner:
                 "ambient_temp_c": config.environment.ambient_temp_c,
                 "humidity_pct": config.environment.relative_humidity_pct,
                 "density_altitude_ft": config.environment.density_altitude_ft(),
+                "rider_mass_kg": config.chassis.rider_mass_kg,
+                "front_sprocket": config.drivetrain.front_sprocket,
+                "rear_sprocket": config.drivetrain.rear_sprocket,
             },
             "applied_parts": applied_parts,
             "applied_part_details": applied_details,
@@ -1153,6 +1410,30 @@ class NLSimRunner:
             "peak_accel_g": round(float(__import__("numpy").max(result.a)), 2),
             "suggestions": suggestions,
         }
+
+    @staticmethod
+    def _apply_gearing(config: BikeConfig, parsed: ParsedQuery) -> None:
+        """Fit the sprocket teeth the query states, on a chain-drive bike."""
+        from .analysis.ecu_autotune import _gearing_adjustable
+
+        adjustable, drive = _gearing_adjustable(config)
+        if not adjustable:
+            parsed.notes.append(
+                f"this bike's final drive is fixed ({drive}), so the gearing "
+                "was not applied"
+            )
+            parsed.front_sprocket = parsed.rear_sprocket = None
+            return
+        dt = config.drivetrain
+        front = parsed.front_sprocket or int(dt.front_sprocket)
+        rear = parsed.rear_sprocket or int(dt.rear_sprocket)
+        if rear <= front:
+            parsed.notes.append(
+                f"gearing {front}/{rear} is not a reduction, so it was not applied"
+            )
+            parsed.front_sprocket = parsed.rear_sprocket = None
+            return
+        dt.front_sprocket, dt.rear_sprocket = front, rear
 
     def _resolve_venue(self, venue_query: str) -> dict | None:
         """Venue row for a parsed venue name (exact, then fuzzy)."""
@@ -1194,15 +1475,27 @@ class NLSimRunner:
             cats = set(self.parser.PART_DB_CATEGORIES.get(category, []))
             return 1 if cats & boost else 0
 
+        from .analysis.roi import exclusive_slot, slot_atoms
+
+        base = config
         remaining = float(parsed.budget_inr) if parsed.budget_inr else None
         boosted_by: str | None = None
+        taken: dict[str, dict] = {}  # physical slot -> the part holding it
+        picked: list[dict] = []
+        tyre_mu: float | None = None
         for category in sorted(parsed.parts_mentioned, key=stage):
+            if category == "chain" and (parsed.front_sprocket or parsed.rear_sprocket):
+                # The stated teeth are the gearing change; a catalog sprocket
+                # picked on top would overwrite them ("16T front 43T rear"
+                # fitted an 18T front sprocket).
+                continue
             if category == "tire":
                 tyre, reason = self._pick_drag_tyre(config, bike_id, memo, remaining)
                 if tyre is None:
                     parts_not_applied.append({"category": category, "reason": reason})
                     continue
-                config.tires.mu_peak = float(tyre["swapped_mu_peak"])
+                tyre_mu = float(tyre["swapped_mu_peak"])
+                config.tires.mu_peak = tyre_mu
                 if remaining is not None:
                     remaining -= float(tyre.get("price_inr") or 0.0)
                 applied_details.append(
@@ -1230,11 +1523,16 @@ class NLSimRunner:
                     }
                 )
                 continue
-            part, reason = self._pick_part(category, config, bike_id, memo, remaining)
+            part, reason = self._pick_part(
+                category, config, bike_id, memo, remaining, taken
+            )
             if part is None:
                 parts_not_applied.append({"category": category, "reason": reason})
                 continue
             config = self._apply_part_overrides(config, part)
+            for slot in slot_atoms(exclusive_slot(part)):
+                taken[slot] = part
+            picked.append(part)
             if stage(category) == 1:
                 boosted_by = category
             if remaining is not None:
@@ -1251,6 +1549,55 @@ class NLSimRunner:
                     "price_inr": part.get("price_inr"),
                 }
             )
+        if not picked:
+            return config
+        # The answer is the build every other surface would simulate for these
+        # parts (parts.build.plan_build: fitment, one part per slot, canonical
+        # apply order), not the order they were picked in.
+        return self._build_from_plan(
+            base, bike_id, picked, tyre_mu, applied_details, parts_not_applied
+        )
+
+    def _build_from_plan(
+        self,
+        base: BikeConfig,
+        bike_id: int,
+        picked: list[dict],
+        tyre_mu: float | None,
+        applied_details: list[dict],
+        parts_not_applied: list[dict],
+    ) -> BikeConfig:
+        """``base`` with ``picked`` applied through ``plan_build``."""
+        import copy
+
+        from .database.parts_repo import enrich_bike_row_for_fitment
+        from .parts.build import plan_build
+
+        conn = self.db.conn
+        fit_row = None
+        raw = conn.execute(
+            "SELECT * FROM bike_models WHERE id = ?", (bike_id,)
+        ).fetchone()
+        if raw is not None:
+            fit_row = dict(raw)
+            enrich_bike_row_for_fitment(conn, fit_row)
+        plan = plan_build(conn, [p["id"] for p in picked], fit_row)
+        skipped = {d["id"]: d for d in plan.skipped}
+        if skipped:
+            for d in list(applied_details):
+                miss = skipped.get(d.get("part_id"))
+                if miss is not None:
+                    applied_details.remove(d)
+                    parts_not_applied.append(
+                        {"category": d["category"], "reason": miss["detail"]}
+                    )
+        config = copy.deepcopy(base)
+        for part in plan.parts:
+            part = dict(part)
+            part.pop("category_name", None)
+            config = self._apply_part_overrides(config, part)
+        if tyre_mu is not None:
+            config.tires.mu_peak = tyre_mu
         return config
 
     def _pick_drag_tyre(
@@ -1384,7 +1731,7 @@ class NLSimRunner:
         """Blank venue names and every typed number (money, weather, sizes) so
         none of them can read as a bike; years stay for the model-year tie-break.
         """
-        text = text.lower()
+        text = NLQueryParser._blank_rider(text.lower())
         for alias in NLQueryParser.VENUE_ALIASES:
             text = text.replace(alias, " ")
         return NLQueryParser._mask_typed_numbers(text, ("bare", "glued", "year"))
@@ -1601,15 +1948,24 @@ class NLSimRunner:
         bike_id: int,
         memo,
         budget_left: float | None,
+        taken: dict[str, dict] | None = None,
     ) -> tuple[dict | None, str]:
         """The compatible part with the largest simulated ET gain for a parser
         category (cheapest on a tie), or (None, reason).
 
         Only parts that fit the bike, fit the remaining budget and make it
         measurably quicker qualify — a part the sim cannot tell from stock is
-        never applied.
+        never applied. A part needing a physical slot an earlier pick holds
+        (``taken``: an exhaust with its own map holds the engine-map slot, so
+        a flash on top is not fitted) is never a candidate.
         """
-        from .analysis.roi import CANDIDATE_LIMIT, compute_parts_roi
+        from .analysis.roi import (
+            CANDIDATE_LIMIT,
+            compute_parts_roi,
+            exclusive_slot,
+            slot_atoms,
+        )
+        from .parts.build import slot_words
 
         db_cats = self.parser.PART_DB_CATEGORIES.get(category, [])
         if not db_cats:
@@ -1636,8 +1992,30 @@ class NLSimRunner:
                 return bool(hint.search(f"{p.get('brand')} {p.get('model_name')}"))
 
             pool = [p for p in pool if flavour_ok(p)]
+        if category == "ecu":
+            # An "ECU" request is an engine map: the catalog files some
+            # ECU-port accessories (a quickshifter controller) under ecu too,
+            # and one of those must not stand in for the map.
+            pool = [p for p in pool if "ecu" in slot_atoms(exclusive_slot(p))]
         if not pool:
             return None, "no compatible part in the catalog fits this bike"
+        if taken:
+            free = [p for p in pool if not (slot_atoms(exclusive_slot(p)) & set(taken))]
+            if not free:
+                slot = sorted(
+                    {s for p in pool for s in slot_atoms(exclusive_slot(p))}
+                    & set(taken)
+                )[0]
+                holder = taken[slot]
+                name = " ".join(
+                    x for x in (holder.get("brand"), holder.get("model_name")) if x
+                )
+                return None, (
+                    f"{name or 'an earlier part'} already takes the "
+                    f"{slot_words(slot)} slot, and a bike carries one, so it "
+                    "was not applied"
+                )
+            pool = free
         by_id = {p["id"]: p for p in pool}
         rois = compute_parts_roi(
             config,

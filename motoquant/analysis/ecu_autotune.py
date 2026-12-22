@@ -185,7 +185,8 @@ def _gearing_recommendation(
         teeth = sorted(
             {_clamp(rear + d, lo, hi) for d in range(-span, span + 3)} | {rear}
         )
-        for t in teeth:
+
+        def _try(t: int) -> None:
             if t == rear and stock_trap is not None:
                 et, trap = stock_et, stock_trap
             else:
@@ -204,8 +205,33 @@ def _gearing_recommendation(
                     "is_stock": t == rear,
                 }
             )
-        # Stock wins ties: only recommend a change that measurably helps.
-        best = min(candidates, key=lambda c: (c["et_s"], 0 if c["is_stock"] else 1))
+
+        def _best() -> dict:
+            # Stock wins ties: only recommend a change that measurably helps.
+            return min(candidates, key=lambda c: (c["et_s"], 0 if c["is_stock"] else 1))
+
+        for t in teeth:
+            _try(t)
+        # The fixed window (-3..+5 teeth) left the quickest count on its edge
+        # for 33 of 71 chain bikes, with a quicker one just outside (Dec 2026
+        # audit C9). Walk one tooth at a time past an edge that wins, up to
+        # the plausibility window (-15 % .. +20 % of stock).
+        best = _best()
+        while True:
+            seen = [c["rear_sprocket"] for c in candidates]
+            t = best["rear_sprocket"]
+            if t == max(seen) and t < hi and t != rear:
+                _try(t + 1)
+            elif t == min(seen) and t > lo and t != rear:
+                _try(t - 1)
+            else:
+                break
+            nxt = _best()
+            if nxt is best:
+                break
+            best = nxt
+        candidates.sort(key=lambda c: c["rear_sprocket"])
+        at_limit = best["rear_sprocket"] != rear and best["rear_sprocket"] in (lo, hi)
         # Public convention (July 6, 2026): delta_et_s = recommended - stock,
         # NEGATIVE = faster — matches /api/simulate/quick's et_delta_s.
         delta = best["et_s"] - round(float(stock_et), 4)
@@ -218,6 +244,11 @@ def _gearing_recommendation(
                 else "taller (more top-end)"
             )
             rec = f"{front}/{best['rear_sprocket']} — {direction}"
+            if at_limit:
+                rec += (
+                    " (the sweep's limit of -15 %/+20 % of stock; the sim "
+                    "would go further, so check the chain and wheelbase)"
+                )
         return {
             "adjustable": True,
             "drive": drive,
@@ -230,6 +261,7 @@ def _gearing_recommendation(
             "trap_kmh": best["trap_kmh"],
             "delta_et_s": round(delta, 4) + 0.0,  # +0.0 normalizes -0.0
             "recommendation": rec,
+            "at_sweep_limit": at_limit,
             "candidates": candidates,
         }
 
