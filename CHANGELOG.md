@@ -37,6 +37,14 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   `goal` is validated, the MCP server clamps `limit` to at least 1 and
   reports a rejected argument as a tool error, and `/api/health` reports
   `engine: "unavailable"` when a forced native core cannot load.
+- The CLI's `sim --rear-tire` copied about twenty tyre-table columns over the
+  bike's own (radius, inertia, rolling resistance, thermal): fitting a bike
+  with the tyre it already wears moved all 520 bikes that have one on file,
+  by 0.15 s on average and up to 0.87 s. It now moves grip by the ratio to
+  the OEM tyre and nothing else, the API's rule, so both give one answer.
+- Chat tools are held to the simulation routes' input limits (altitude,
+  humidity, wind, power, mass, rider, at most 30 part ids) and report an
+  out-of-range argument as an error the model can correct.
 - Compare and top-speed responses are written straight to JSON, byte-identical
   and about 4.5 ms cheaper per request. No simulated time changes
   (`reports/codebase_audit_2026_12_22.md`).

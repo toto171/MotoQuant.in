@@ -415,3 +415,101 @@ def test_top_speed_and_compare_bodies_are_plain_json(client):
     )
     assert cmp_.status_code == 200, cmp_.text
     assert cmp_.json()["b"]["et_quarter_s"] < cmp_.json()["a"]["et_quarter_s"]
+
+
+# ─── S5: the CLI swaps a tyre the way the API does ───────────────────────
+
+
+def _cli_quarter(db_path: str, *args: str) -> str:
+    import subprocess
+    import sys
+
+    out = subprocess.run(
+        [sys.executable, "-m", "motoquant.run", "--db", db_path, "sim", *args],
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    assert out.returncode == 0, out.stderr[-2000:]
+    line = next(ln for ln in out.stdout.splitlines() if "1/4 mile" in ln)
+    return line.split()[2]
+
+
+def test_cli_fitting_the_oem_rear_tyre_changes_nothing(api_mod):
+    conn = api_mod._get_db()
+    from motoquant.database.tire_repo import oem_rear_tyre_mu
+
+    # A catalog bike with an OEM rear tyre on file, and that tyre's row.
+    row = conn.execute(
+        "SELECT btf.bike_model_id, btf.tire_model_id FROM bike_tire_fitments btf "
+        "WHERE btf.position = 'rear' AND btf.fitment_type = 'oem' "
+        "ORDER BY btf.is_default DESC, btf.bike_model_id DESC LIMIT 1"
+    ).fetchone()
+    assert row is not None
+    bike_id, tyre_id = row
+    assert oem_rear_tyre_mu(conn, bike_id) is not None
+    db_path = os.environ["MOTOQUANT_DB"]
+    stock = _cli_quarter(db_path, "--bike-id", str(bike_id))
+    own = _cli_quarter(db_path, "--bike-id", str(bike_id), "--rear-tire", str(tyre_id))
+    assert own == stock
+
+
+def test_cli_and_api_agree_on_a_tyre_swap(api_mod, client):
+    conn = api_mod._get_db()
+    tyre = conn.execute(
+        "SELECT id FROM tire_models WHERE position IN ('rear', 'both') "
+        "ORDER BY mu_peak DESC, id LIMIT 1"
+    ).fetchone()[0]
+    api_et = client.post(
+        "/api/simulate/quick", json={"bike_id": 1, "rear_tire_id": tyre}
+    ).json()["et_quarter_s"]
+    cli_et = _cli_quarter(
+        os.environ["MOTOQUANT_DB"], "--bike-id", "1", "--rear-tire", str(tyre)
+    )
+    assert float(cli_et) == pytest.approx(api_et, abs=6e-4)
+    assert (
+        api_et
+        != client.post("/api/simulate/quick", json={"bike_id": 1}).json()[
+            "et_quarter_s"
+        ]
+    )
+
+
+# ─── C7: chat tools are held to the simulation routes' limits ────────────
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"altitude_m": -5000},
+        {"humidity_pct": 500},
+        {"headwind_kmh": -10000},
+        {"power_boost_pct": 1e6},
+        {"ambient_temp_c": float("nan")},
+        {"rider_mass_kg": 5},
+        {"part_ids": list(range(1, 100))},
+    ],
+)
+def test_chat_tool_arguments_outside_the_route_limits_are_refused(bad):
+    from motoquant.llm import agent
+
+    with pytest.raises(ValueError):
+        agent._check_arg_bounds({"bike_id": 1, **bad})
+
+
+def test_chat_tool_arguments_inside_the_limits_pass():
+    from motoquant.llm import agent
+
+    agent._check_arg_bounds(
+        {
+            "bike_id": 1,
+            "altitude_m": 1500,
+            "humidity_pct": 60,
+            "headwind_kmh": 20,
+            "power_boost_pct": 10,
+            "mass_delta_kg": -10,
+            "rider_mass_kg": 90,
+            "part_ids": [1, 2, 3],
+            "ambient_temp_c": None,
+        }
+    )

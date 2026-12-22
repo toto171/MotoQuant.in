@@ -67,7 +67,7 @@ from starlette.datastructures import MutableHeaders
 from typing_extensions import TypedDict
 
 from . import __version__, engine_select
-from .constants import ROLLOUT_M
+from .constants import MAX_MASS_REMOVAL_FRACTION, ROLLOUT_M
 from .database.connection import (
     bump_catalog_generation,
     catalog_token,
@@ -131,8 +131,6 @@ app.add_middleware(
 MAX_REQUEST_BYTES = 256 * 1024
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 _UPLOAD_FRAMING_SLACK_BYTES = 64 * 1024
-# The most a mass_delta_kg may take off a bike, as a share of its dry mass.
-MAX_MASS_REMOVAL_FRACTION = 0.5
 _UPLOAD_PREFIXES = ("/api/calibrate/",)
 
 

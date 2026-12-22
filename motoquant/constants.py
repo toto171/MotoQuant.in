@@ -179,3 +179,8 @@ TOPSPEED_PLATEAU_ACCEL = 0.05  # m/s^2 (about 0.005g — effectively coasting at
 TOPSPEED_PLATEAU_WINDOW_S = 1.5  # seconds of sustained low-accel
 TOPSPEED_MAX_TIME_S = 120.0  # hard cap — any bike terminals under 2 min
 TOPSPEED_MAX_DISTANCE_M = 20000.0  # 20 km upper bound for integration
+
+# ─── Input limits shared by the API and the chat tools ───────────────────
+# The most a mass change may take off a bike, as a share of its dry mass. An
+# absolute floor (-100 kg) left a 104 kg bike at 4 kg and still ran.
+MAX_MASS_REMOVAL_FRACTION = 0.5
