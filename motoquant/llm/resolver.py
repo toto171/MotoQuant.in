@@ -94,6 +94,11 @@ _YEAR_RANGE_RE = re.compile(r"\s*\(\s*\d{4}(?:\s*[-–]\s*\d{4})?\s*\)\s*")
 _MIN_TOKEN_LEN = 2
 
 MATCH_THRESHOLD = 60  # 0-100 scale; below this → bike_not_found
+
+# A model year in the query ("zx-10r 2004", "hayabusa 2021"). It is taken out
+# before scoring (as a token it matched nothing and pulled every candidate
+# under the bar) and then picks the generation whose years cover it.
+_QUERY_YEAR_RE = re.compile(r"(?<![\d.])(19[5-9]\d|20[0-3]\d)(?![\d.])")
 SUGGESTIONS_LIMIT = 5
 
 
@@ -308,6 +313,18 @@ def resolve_bike(
         return None, []
 
     raw = name.strip()
+    year = None
+    ym = _QUERY_YEAR_RE.search(raw)
+    if ym:
+        rest = f"{raw[: ym.start()]} {raw[ym.end() :]}".strip()
+        if rest:
+            year, raw = int(ym.group(1)), re.sub(r"\s+", " ", rest)
+
+    if year is None:
+        canon = _canonical_bike(raw, db)
+        if canon is not None:
+            return canon["id"], [canon]
+
     stripped, mfr = _strip_manufacturer_prefix(raw)
 
     # Build a candidate pool. Try multiple search strategies and merge.
@@ -374,7 +391,10 @@ def resolve_bike(
             )
             for r in rows
         ]
-        out.sort(key=lambda x: (-x[0], x[1].get("year_from") or 0))
+        # Ties: the generation covering a stated model year (then the nearest),
+        # else the newest generation. The oldest used to win every tie, so
+        # "r15" meant the 2008 V1 and "duke 390" the 2013 bike.
+        out.sort(key=lambda x: (-x[0], *_year_key(x[1], year)))
         return out
 
     scored = _score_all(list(candidates.values()))
@@ -409,6 +429,42 @@ def resolve_bike(
     if best_score >= MATCH_THRESHOLD:
         return best_row["id"], suggestions
     return None, suggestions
+
+
+def _year_key(row: dict[str, Any], year: int | None) -> tuple[int, int, int]:
+    """Sort key: covers the year, distance to it, newest first."""
+    y0 = int(row.get("year_from") or 0)
+    y1 = row.get("year_to")
+    if year is None:
+        return (0, 0, -y0)
+    if y0 <= year and (y1 is None or year <= int(y1)):
+        return (0, 0, -y0)
+    dist = y0 - year if year < y0 else year - int(y1 or year)
+    return (1, dist, -y0)
+
+
+def _canonical_bike(query: str, db: MotoQuantDB) -> dict[str, Any] | None:
+    """The one benchmarked bike a nickname or model code means ("k5", "r1",
+    "busa"), as the CLI's ``nl`` command reads it
+    (``NLSimRunner.CANONICAL_BIKES``). Scored like any query, "k5" was the
+    GSX-R750 K5 and "r1" the 2002 R1.
+    """
+    from ..nlp import NLSimRunner
+
+    key = re.sub(r"[\s\-_]+", "", query.lower())
+    canon = NLSimRunner.CANONICAL_BIKES.get(key)
+    if canon is None:
+        return None
+    name_part, code = canon
+    try:
+        rows = db.bikes.search(name_contains=name_part, limit=500) or []
+    except Exception:
+        return None
+    if code:
+        rows = [
+            r for r in rows if str(r.get("model_code") or "").lower() == code.lower()
+        ] or rows
+    return min(rows, key=lambda r: r["id"]) if rows else None
 
 
 def resolve_venue(name: str | None, db: MotoQuantDB) -> int | None:
