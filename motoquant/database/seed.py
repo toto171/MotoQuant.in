@@ -4809,6 +4809,21 @@ def seed_tire_library(db: MotoQuantDB) -> int:
     return count
 
 
+# Stock exhaust-system weights (kg) that the June 2026 fitment patch
+# (scripts/patch_2026_06_11_parts_fitment.py, step P) used for these rows in
+# place of the flat 10.5 kg (full) / 14 kg (cruiser) below: 600 cc four ~10,
+# Hayabusa ~11, Vance & Hines cruiser 2-into-1 ~14.5. The shipped mass changes
+# are those; the seed now gives the same (mod audit section 79). Estimates,
+# still marked unsourced on each row.
+_STOCK_SYSTEM_KG = {
+    "YO-R77-600-SS": 10.0,
+    "AK-600-FS-TI": 10.0,
+    "YO-HAYA-R77-TI": 11.0,
+    "AR-HAYA-PR-TI": 11.0,
+    "VH-HO-2IN1": 14.5,
+}
+
+
 def seed_parts_catalog(db: MotoQuantDB) -> int:
     """
     Rebuilt parts catalog with fitment_rules compatibility engine.
@@ -5716,10 +5731,11 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                             8.0,
                             max(
                                 1.0,
-                                (
+                                _STOCK_SYSTEM_KG.get(
+                                    ex["pn"],
                                     14.0
                                     if "Cruiser" in ex["model"]
-                                    else (10.5 if ex["type"] == "full" else 4.5)
+                                    else (10.5 if ex["type"] == "full" else 4.5),
                                 )
                                 - ex["wt"],
                             ),

@@ -5494,3 +5494,41 @@ Leads:
 - BMW was read once; a second read of its make page would check 27 bikes.
 - Hyperpro (`HPR-PROG-SPRING`) is skipped. It writes no value into the
   simulator, so narrowing it moves no time.
+
+## 79. Five full systems' mass changes: the seed now gives what ships
+
+The codebase audit's fresh-build test (`tests/test_fresh_build_reproduces_catalog.py`,
+audit report 2026-12-22, row "part physics values") found five full systems
+whose mass change in the shipped database is exactly 0.5 kg away from what
+a build from scratch gives. The cause is two estimates of the stock system
+weight:
+- The seed's formula takes a flat stock weight: 10.5 kg for a full system
+  and 14 kg for a cruiser system. It subtracts the part's weight and clamps
+  the result to 1-8 kg.
+- The June 2026 fitment patch (`patch_2026_06_11_parts_fitment.py`, step P)
+  wrote per-row values with a stock weight per class: a 600 cc four ~10 kg,
+  the Hayabusa ~11 kg, and the Vance & Hines cruiser 2-into-1 ~14.5 kg. Its
+  values are the ones that ship.
+
+| Row | Part weight | Seed formula | Shipped |
+|---|---|---|---|
+| `YO-R77-600-SS` | 5.2 | -5.3 | -4.8 |
+| `AK-600-FS-TI` | 3.8 | -6.7 | -6.2 |
+| `YO-HAYA-R77-TI` | 3.8 | -6.7 | -7.2 |
+| `AR-HAYA-PR-TI` | 4.1 | -6.4 | -6.9 |
+| `VH-HO-2IN1` | 7.2 | -6.8 | -7.3 |
+
+None of these stock weights is printed by a maker, and every one of these
+mass changes is already marked unsourced (section 11). So neither number is
+better sourced than the other. The per-class figures are the more specific
+estimate, and they are what users and the accuracy figures have been using,
+so they stay.
+
+**Done:** the seed takes the June stock weights for these five rows
+(`seed.py`, `_STOCK_SYSTEM_KG`). The fresh-build test's open set
+`PART_MASS_OPEN` is now empty, so any new difference fails. No database
+value changes, so no time moves.
+
+Lead: a maker that prints both the system weight and the stock weight
+(Akrapovič's product pages give "weight vs stock" for some bikes) would let
+these become sourced values.
