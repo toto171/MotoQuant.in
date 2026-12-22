@@ -5067,3 +5067,73 @@ Code and re-pins (sections 71-72):
 Evidence: "boost_kits", "replaced" rows for both kits. DB: parts 336 and 141
 are rewritten; fits 37,520 -> 37,500, parts 514. No stock time moves: the
 baselines are bit-identical and accuracy matches its baseline.
+
+## 73. Close-out, December 2026: what is audited and what is left
+
+This section ends the December mod audit lane before the holidays. It is a
+map for whoever picks the work up again, and it changes no data.
+
+**Where the catalog stands** (after section 72): 514 parts, 37,500
+part-bike fits.
+- 481 rows write a value into the simulator. 276 of them still carry at
+  least one value marked unsourced (`specifications.unsourced`, section 11).
+- 14 rows carry a product mark: 12 "unverified", where the settling source
+  could not be read, and 2 "listed".
+- The stock reference times never moved. Every change in sections 1-72 kept
+  the baselines bit-identical and accuracy at its baseline.
+
+**What is audited:**
+- **How parts reach the simulator, and the value rules** (sections 1-18):
+  - the exhaust, map, filter and full-system gains are tied to makers'
+    dyno tables and back-to-back tests;
+  - values physics does not allow are withdrawn;
+  - nitrous is armed only in the makers' window;
+  - stacked parts follow the product rule.
+- **Fitment** (19-24, 39-48, 53-60): bike-named rows fit the bikes their
+  makers list. Generic and maker-line exhausts (600 cc, litre, sport
+  slip-ons, Yoshimura, Daytona, SC-Project, Termignoni Ducati, S&S, Vance &
+  Hines, Royal Enfield) are narrowed to the makers' catalogues. Extrapolated
+  fits are marked rather than guessed.
+- **Phantom rows** (27-38, 49-52, 61-72): rows naming products no maker
+  sells are removed, or renamed to the real product for the same bikes.
+  Unreadable sources leave a row marked unverified, not removed. This covers
+  two-stroke parts, small-maker Indian and SE Asian exhausts, adventure and
+  cruiser exhausts, every turbo and supercharger row, and the NOS, ZEX,
+  Holley and Schnitz nitrous rows.
+
+**What is left, roughly in order of payoff:**
+1. **Remaining nitrous rows, unchecked:**
+   - Nitrous Express: `NX-20-WET`, `NX-40-DRY`, `NX-MICRO-15`,
+     `NX-DUAL-60`, `NX-60022P` (V-twin Piranha) and `NX-62110-2.5P`
+     (Softail plate);
+   - DynoTune's two Harley kits (`DT-HD-EFI-1B`, `DT-HD-EFI-2B`);
+   - `ZEX-35-UNI`, which matches no ZEX kit found (section 72; its nearest
+     kit is 82080);
+   - `NOS-WET-60-LITRE`, whose kind is NOS 03008NOS (section 68) but whose
+     name and part number were not rewritten.
+
+   NX's own motorcycle category (section 69) and ZEX's 2011 catalogue
+   (section 72) are the sources to start from.
+2. **Trask's M8 rows** (`TRASK-ASSAULT-M8`, `TRASK-TORNADO-M8`), against
+   Trask's Stage 1/Stage 2 pages (section 66).
+3. **Generic maker-line rows that still fit 300-400 bikes:** Rapid Bike EVO,
+   Power Commander VI, K&N drop-in filters, Hyperpro suspension. Narrow each
+   to its maker's catalogue by sampling, the method of sections 42-44.
+4. **The 276 rows with unsourced values.** By category, the largest groups
+   are exhausts 66, brakes 30, suspension 30, clutch kits 19, quickshifters
+   19, batteries 19 and air filters 18. Most are mass changes or small power
+   figures that no maker prints. They stay labelled as long as they are
+   physically bounded (the section 11 rule).
+5. **New-row leads**, which would add real kits rather than fix rows:
+   - TTS Rotrex supercharger kits for catalog bikes (section 67);
+   - ZEX 82075 (1999-2007 Hayabusa dry), NX billet spray bars 62201 and
+     62203, and MPS Spyder kits (sections 70 and 72);
+   - Trask Stage 1/2 rows for the M8 (section 66);
+   - Cobra's Scout Bobber system and HPI's RS 125 kit (section 52 leads).
+6. **Unverified marks to settle** if their sources become readable: Arrow
+   RE 650 (arrow.it), Kraftwerks (kraftwerksusa.com), Schnitzer Hayabusa
+   (schnitzracing.com), and the five Indian small-bike rows of section 51.
+
+The working notes for every section are in the project memory files
+"motoquant-mod-*", and the evidence for each changed value is in
+`scripts/mod_evidence_2026_12.json`.
