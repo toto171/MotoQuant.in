@@ -73,12 +73,13 @@ FI_PARTS: dict[tuple[str, str], dict[str, dict]] = {
             "forced_induction.n2o_stages": 1,
         },
     },
-    ("Velocity Turbo", "VT-STAGE1-GSXR"): {  # 6.5 psi
+    # Velocity Racing's Stage I kit (mod audit section 71): 6 psi on pump gas
+    # (was 6.5 psi under the name "Velocity Turbo"), no intercooler in the kit.
+    ("Velocity Racing", "VT-STAGE1-GSXR"): {
         "param_overrides": {
             "forced_induction.boost_type": "turbo",
-            "forced_induction.target_boost_bar": 0.448,
+            "forced_induction.target_boost_bar": 0.414,
             "forced_induction.turbo_spool_time_s": 0.55,
-            "forced_induction.intercooler_type": "a2a",
         },
         "param_deltas": {"chassis.dry_mass_kg": 8.5},
     },

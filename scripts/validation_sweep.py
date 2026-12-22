@@ -4201,6 +4201,11 @@ BENCHMARKS.extend(
             "inSella instrumented 0-400 m test of the Tiger 900 Rally Pro, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
         ),
         # inSella, "Moto Guzzi V85 TT 2019": "0-400 m" 13,9 s
+        # The Travel 2020 page (moto-guzzi-v85-tt-travel-2020, 18 March 2021)
+        # reprints the same table (193,7 km/h, 5,4 s, 13,9 s, 26,9 s, 68,1 CV):
+        # one pass, not a second test. The V85 TT Strada 2024 test (12,8 s) is
+        # a different engine and model. The simulation is 1.0 s quick, all of
+        # it before 100 km/h (reports/adventure_audit_2026_12.md section 8).
         # URL: https://www.insella.it/prova/moto-guzzi-v85-tt-2019
         (
             "Moto Guzzi",

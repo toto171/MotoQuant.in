@@ -10946,6 +10946,36 @@
     },
     "values": "shot 30 hp kept (ZEX's lowest setting); mass kept, unsourced; fit unchanged (20 fuel-injected 600-650 cc fours)",
     "verdict": "replaced: ZEX sells no 400-600 kit; its dry kit for all EFI sportbikes takes the row"
+   },
+   "VT-STAGE1-GSXR": {
+    "claimed": "'Velocity Turbo' 'Stage 1 Hayabusa Kit' (drag_specific.py; boost_kit, turbo GT2560R, 6.5 psi = 0.448 bar, air-to-air intercooler, spool 0.55 s, +8.5 kg, all unsourced; USD 3,795 / Rs 4,89,334, 'Velocity Turbo USA'; fit: Suzuki I4 1299-1341 cc = Hayabusa Gen1, 2008-2012, 2021-2024, 25th Anniversary and B-King, gains 0.55-0.83 s)",
+    "search_1": "section 71 (22 Dec 2026), the audit: no maker 'Velocity Turbo' found. Velocity Racing offered a 'Stage 1 Turbo' kit, 'plug-and-play', on 'the custom Garrett T-28 Turbo' (motorcyclepowersportsnews.com, 1 March 2009, which gives www.velocityracing.com; that domain is now a karting team's, no turbos); motorcyclespecs.co.za reports Velocity Racing's GSX-R1000 kit at 8 psi, about USD 4,000. Hayabusa searches found RCC, HTP and DME kits only.",
+    "search_2": "a fresh reader, given only the maker and product: 'Velocity Racing Suzuki GSXR 1300 Hayabusa (99-07) Stage I Turbo Kit' at G3 Turbo (g3turbo.nl), 'Custom Garrett T-28 turbo', '6 psi boost op pomp gas 240 Awpk', '8 psi boost op race gas 265 Awpk', no price; the audit re-read that page: years 1999-2007, contents (turbo and stainless manifold, fuel pump and lines, fuel management unit, gauges, oil cooler line block-off, air plenum, dump pipe, manual) list no intercooler; made to order in 4-12 weeks. velocityracingperformance.com and a hayabusa.org thread could not be read.",
+    "renamed_to": {
+     "part_number": "VT-STAGE1-GSXR",
+     "maker_part_number": "not printed",
+     "brand": "Velocity Racing",
+     "model_name": "Suzuki GSXR 1300 Hayabusa (99-07) Stage I Turbo Kit",
+     "price_usd": null,
+     "url": "https://www.g3turbo.nl/vr-hayabusa-99-07-stage1"
+    },
+    "values": "boost 6 psi = 0.414 bar (pump gas, printed); intercooler dropped (none in the kit contents); spool time and mass kept, unsourced; shipped price kept (no price printed); fit narrowed from 5 bikes to the 1999-2007 Hayabusa (gain 0.640 -> 0.606 s)",
+    "verdict": "replaced: no 'Velocity Turbo'; Velocity Racing's Stage I kit for the first-generation Hayabusa takes the row, at its printed pump-gas boost"
+   },
+   "ZEX-50-MOTO": {
+    "claimed": "ZEX 'Motorcycle 50 HP Kit' (seed.py; nitrous, 50 hp shot; USD 499.95 / Rs 49,805 after the July 2026 price refresh, 'ZEX India'; fit: sport category from 1000 cc = 26 bikes incl. V-twins, V4s and carburetted fours, gains 0.20-1.19 s)",
+    "search_1": "section 72 (22 Dec 2026), the audit: ZEX 82239 'ZEX Nitrous System Sport Bike EFI 82239': 'Tunable from 50-200 additional HP', 'Fits all 4 cyl. EFI-equipped sportbikes', direct port, 2 lb bottle, USD 1,112.29, sold out (frsport.com); JEGS's ZEX sportbike page did not load; no ZEX '50 HP' or 1000 cc kit found.",
+    "search_2": "a fresh reader: ZEX's 2011 catalogue (sdda.semadata.org) lists 82239 'EFI Sportbike Direct Port Nitrous System' (50-200 hp, 'Fits all 4 cyl. EFI-equipped sportbikes'), 82080 EFI Sportbike Dry (30-60 hp, all EFI sportbikes) and 82075 1999-2007 Hayabusa Dry (30-60 hp); Summit Racing's 82239 page: 'Works with all 4-cylinder sport bikes'; no ZEX 50 hp 1000 cc kit and no 35 hp universal motorcycle kit found.",
+    "renamed_to": {
+     "part_number": "ZEX-50-MOTO",
+     "maker_part_number": "82239",
+     "brand": "ZEX",
+     "model_name": "ZEX EFI Sportbike Direct Port Nitrous System",
+     "price_usd": 1112.29,
+     "url": "https://frsport.com/products/zex-nitrous-system-sport-bike-efi-82239"
+    },
+    "values": "shot 50 hp kept (the bottom of 82239's range); fit narrowed from 26 to the 10 fuel-injected four-cylinder sport rows from 1000 cc (V-twins, V4s, a triple and the carburetted FZR1000 EXUP and 1997-98 CBR1100XX dropped); gains 0.35-0.69 s",
+    "verdict": "replaced: ZEX sells no 50 hp 1000 cc kit; its direct-port kit for four-cylinder EFI sportbikes takes the row"
    }
   }
  },
