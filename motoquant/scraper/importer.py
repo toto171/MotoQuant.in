@@ -730,11 +730,12 @@ def _infer_chain_pitch(spec: "BikeSpec") -> str | None:
 # efficiency (primary 0.99 × gear mesh 0.985 × chain 0.97 = 0.946, the sim's
 # own DrivetrainParams default) is the crank power it implies. When that
 # exceeds the spec's rated crank power by more than this factor the curve
-# belongs to a different engine/tune (a cross-generation ±3-year lookup
-# fallback) or is a crank figure mislabelled as at-wheel, and is rejected in
-# favour of the synthetic path. At 2026-10 it rejects: Ninja ZX-10R 2004
-# (Gen1 table 189 whp vs 175 hp claim → 1.14), GSX-R 1000 2003 (K5 table via
-# the ±3-year fallback → 1.10), GSX-S1000 2021 (158 whp vs 152 hp → 1.10).
+# belongs to a different engine/tune or is a crank figure mislabelled as
+# at-wheel, and is rejected in favour of the synthetic path. At 2026-10 it
+# rejects: Ninja ZX-10R 2004 (Gen1 table 189 whp vs 175 hp claim → 1.14),
+# GSX-R 1000 2003 (K5 table via the ±3-year fallback → 1.10; the lookup has
+# no such fallback since 2026-12-22, so that bike finds no curve at all),
+# GSX-S1000 2021 (158 whp vs 152 hp → 1.10).
 #
 # 2026-12: the limit is 1 / 0.946 = 1.057, which says one thing: a wheel
 # curve may not peak above the bike's rated crank power. The 2026-10 value

@@ -64,8 +64,8 @@
    "year_to": 2025,
    "category": "sport",
    "displacement_cc": 1103.0,
-   "et_s": 9.846,
-   "trap_kmh": 244.2
+   "et_s": 9.841,
+   "trap_kmh": 243.2
   },
   {
    "id": 58,
@@ -165,17 +165,6 @@
    "displacement_cc": 998.0,
    "et_s": 9.945,
    "trap_kmh": 243.4
-  },
-  {
-   "id": 12,
-   "manufacturer": "Suzuki",
-   "model": "Hayabusa (2021-2024)",
-   "year_from": 2021,
-   "year_to": 2024,
-   "category": "sport",
-   "displacement_cc": 1340.0,
-   "et_s": 9.96,
-   "trap_kmh": 233.8
   },
   {
    "id": 50,
@@ -376,17 +365,6 @@
    "trap_kmh": 231.8
   },
   {
-   "id": 9,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 1000 (2009-2011)",
-   "year_from": 2009,
-   "year_to": 2011,
-   "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.112,
-   "trap_kmh": 233.8
-  },
-  {
    "id": 4639,
    "manufacturer": "Suzuki",
    "model": "GSX-R1000R (2026)",
@@ -398,15 +376,15 @@
    "trap_kmh": 234.7
   },
   {
-   "id": 8,
-   "manufacturer": "Suzuki",
-   "model": "GSX-R 1000 (2007-2008)",
-   "year_from": 2007,
-   "year_to": 2008,
+   "id": 40,
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R (2011-2015)",
+   "year_from": 2011,
+   "year_to": 2015,
    "category": "sport",
-   "displacement_cc": 999.0,
-   "et_s": 10.14,
-   "trap_kmh": 234.8
+   "displacement_cc": 998.0,
+   "et_s": 10.117,
+   "trap_kmh": 236.3
   },
   {
    "id": 740,
@@ -541,17 +519,6 @@
    "trap_kmh": 231.1
   },
   {
-   "id": 40,
-   "manufacturer": "Kawasaki",
-   "model": "Ninja ZX-10R (2011-2015)",
-   "year_from": 2011,
-   "year_to": 2015,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.196,
-   "trap_kmh": 232.7
-  },
-  {
    "id": 62,
    "manufacturer": "Aprilia",
    "model": "RSV4 1000 (2009-2014)",
@@ -574,6 +541,17 @@
    "trap_kmh": 228.5
   },
   {
+   "id": 12,
+   "manufacturer": "Suzuki",
+   "model": "Hayabusa (2021-2024)",
+   "year_from": 2021,
+   "year_to": 2024,
+   "category": "sport",
+   "displacement_cc": 1340.0,
+   "et_s": 10.199,
+   "trap_kmh": 226.2
+  },
+  {
    "id": 300,
    "manufacturer": "Suzuki",
    "model": "Hayabusa 25th Anniversary (2024)",
@@ -583,6 +561,17 @@
    "displacement_cc": 1340.0,
    "et_s": 10.199,
    "trap_kmh": 226.2
+  },
+  {
+   "id": 18,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1 (2009-2014)",
+   "year_from": 2009,
+   "year_to": 2014,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.213,
+   "trap_kmh": 231.0
   },
   {
    "id": 98,
@@ -629,6 +618,17 @@
    "trap_kmh": 230.9
   },
   {
+   "id": 9,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000 (2009-2011)",
+   "year_from": 2009,
+   "year_to": 2011,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.234,
+   "trap_kmh": 230.2
+  },
+  {
    "id": 27,
    "manufacturer": "Honda",
    "model": "CBR1000RR (2008-2012)",
@@ -662,28 +662,6 @@
    "trap_kmh": 223.2
   },
   {
-   "id": 18,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R1 (2009-2014)",
-   "year_from": 2009,
-   "year_to": 2014,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.263,
-   "trap_kmh": 228.0
-  },
-  {
-   "id": 16,
-   "manufacturer": "Yamaha",
-   "model": "YZF-R1 (2004-2006)",
-   "year_from": 2004,
-   "year_to": 2006,
-   "category": "sport",
-   "displacement_cc": 998.0,
-   "et_s": 10.279,
-   "trap_kmh": 229.1
-  },
-  {
    "id": 117,
    "manufacturer": "Kawasaki",
    "model": "Z H2 (2020-2025)",
@@ -693,6 +671,17 @@
    "displacement_cc": 998.0,
    "et_s": 10.28,
    "trap_kmh": 224.3
+  },
+  {
+   "id": 8,
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000 (2007-2008)",
+   "year_from": 2007,
+   "year_to": 2008,
+   "category": "sport",
+   "displacement_cc": 999.0,
+   "et_s": 10.287,
+   "trap_kmh": 229.3
   },
   {
    "id": 97,
@@ -737,6 +726,17 @@
    "displacement_cc": 998.0,
    "et_s": 10.321,
    "trap_kmh": 227.3
+  },
+  {
+   "id": 16,
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1 (2004-2006)",
+   "year_from": 2004,
+   "year_to": 2006,
+   "category": "sport",
+   "displacement_cc": 998.0,
+   "et_s": 10.324,
+   "trap_kmh": 226.9
   },
   {
    "id": 112,

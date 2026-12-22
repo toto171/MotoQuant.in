@@ -10,9 +10,9 @@
  "n_stated_conditions": 187,
  "overall": {
   "n": 291,
-  "w_mean_abs": 0.219,
-  "w_bias": -0.038,
-  "raw_mean_abs": 0.2524
+  "w_mean_abs": 0.2196,
+  "w_bias": -0.0372,
+  "raw_mean_abs": 0.2528
  },
  "distribution": {
   "within_0_05": 46,
@@ -24,9 +24,9 @@
  "clusters": {
   "litre-sport-600-1000": {
    "n": 81,
-   "w_mean_abs": 0.1733,
-   "w_bias": -0.0009,
-   "raw_mean_abs": 0.1755,
+   "w_mean_abs": 0.1754,
+   "w_bias": 0.0012,
+   "raw_mean_abs": 0.1774,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
@@ -38,9 +38,9 @@
   },
   "litre-sport-195+": {
    "n": 24,
-   "w_mean_abs": 0.2281,
-   "w_bias": -0.1058,
-   "raw_mean_abs": 0.2256,
+   "w_mean_abs": 0.227,
+   "w_bias": -0.1043,
+   "raw_mean_abs": 0.2247,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "single-300-500": {
@@ -257,6 +257,44 @@
    "sim_et_generic": 14.5497,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2011,
+   "disp_cc": 998,
+   "real_et": 10.205,
+   "sim_et": 10.2079,
+   "delta": 0.0029,
+   "abs_delta": 0.0029,
+   "real_trap": 235.1,
+   "sim_trap": 228.8,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Sport Rider 7/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-fontana-buttonwillow",
+   "sim_et_generic": 10.0497,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider 7/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.08,
+     "sim_et": 10.2127,
+     "delta": 0.1327,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Sport Rider 9/12, ZX-10R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.33,
+     "sim_et": 10.2031,
+     "delta": -0.1269,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    }
+   ]
   },
   {
    "make": "Ducati",
@@ -530,44 +568,6 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-10R",
-   "year": 2011,
-   "disp_cc": 998,
-   "real_et": 10.205,
-   "sim_et": 10.1816,
-   "delta": -0.0234,
-   "abs_delta": 0.0234,
-   "real_trap": 235.1,
-   "sim_trap": 231.2,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Sport Rider 7/11 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-fontana-buttonwillow",
-   "sim_et_generic": 10.1299,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider 7/11 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.08,
-     "sim_et": 10.1863,
-     "delta": 0.1063,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    },
-    {
-     "source": "Sport Rider 9/12, ZX-10R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.33,
-     "sim_et": 10.1769,
-     "delta": -0.1531,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
   },
   {
    "make": "Aprilia",
@@ -3346,44 +3346,6 @@
    "tests": null
   },
   {
-   "make": "Yamaha",
-   "model": "YZF-R1",
-   "year": 2004,
-   "disp_cc": 998,
-   "real_et": 9.851,
-   "sim_et": 9.9953,
-   "delta": 0.1443,
-   "abs_delta": 0.1443,
-   "real_trap": 237.2,
-   "sim_trap": 234.7,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.1899,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.93,
-     "sim_et": 10.0066,
-     "delta": 0.0766,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Yamaha YZF-R1 ('06), last tested 10/06 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 9.772,
-     "sim_et": 9.984,
-     "delta": 0.212,
-     "conditions": "motorcyclist-lacr"
-    }
-   ]
-  },
-  {
    "make": "Kawasaki",
    "model": "Ninja ZX-6R",
    "year": 2009,
@@ -3425,6 +3387,52 @@
      "real_et": 10.6,
      "sim_et": 10.8349,
      "delta": 0.2349,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    }
+   ]
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2009,
+   "disp_cc": 998,
+   "real_et": 10.05,
+   "sim_et": 10.1963,
+   "delta": 0.1463,
+   "abs_delta": 0.1463,
+   "real_trap": 232.1,
+   "sim_trap": 227.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 7/09 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.1153,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 7/09 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.82,
+     "sim_et": 10.1462,
+     "delta": 0.3262,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 6/10, YZF-R1 ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.82,
+     "sim_et": 10.1427,
+     "delta": 0.3227,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 9/12, YZF-R1 ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.51,
+     "sim_et": 10.3,
+     "delta": -0.21,
      "conditions": "sport-rider-fontana-buttonwillow"
     }
    ]
@@ -3491,52 +3499,6 @@
    "sim_et_generic": 14.216,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R1",
-   "year": 2009,
-   "disp_cc": 998,
-   "real_et": 10.05,
-   "sim_et": 10.202,
-   "delta": 0.152,
-   "abs_delta": 0.152,
-   "real_trap": 232.1,
-   "sim_trap": 226.1,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 7/09 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.17,
-   "n_tests": 3,
-   "tests": [
-    {
-     "source": "Sport Rider 7/09 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.82,
-     "sim_et": 10.1505,
-     "delta": 0.3305,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 6/10, YZF-R1 ('10) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.82,
-     "sim_et": 10.1472,
-     "delta": 0.3272,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 9/12, YZF-R1 ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.51,
-     "sim_et": 10.3085,
-     "delta": -0.2015,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
   },
   {
    "make": "KTM",
@@ -4070,6 +4032,44 @@
    "sim_et_generic": 11.2384,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2004,
+   "disp_cc": 998,
+   "real_et": 9.851,
+   "sim_et": 10.0261,
+   "delta": 0.1751,
+   "abs_delta": 0.1751,
+   "real_trap": 237.2,
+   "sim_trap": 233.7,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.2326,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.93,
+     "sim_et": 10.0238,
+     "delta": 0.0938,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Yamaha YZF-R1 ('06), last tested 10/06 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 9.772,
+     "sim_et": 10.0283,
+     "delta": 0.2563,
+     "conditions": "motorcyclist-lacr"
+    }
+   ]
   },
   {
    "make": "Indian",
@@ -5278,27 +5278,6 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "GSX-R 1000",
-   "year": 2009,
-   "disp_cc": 999,
-   "real_et": 9.77,
-   "sim_et": 10.0312,
-   "delta": 0.2612,
-   "abs_delta": 0.2612,
-   "real_trap": 238.2,
-   "sim_trap": 232.6,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 8/09 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.0335,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Royal Enfield",
    "model": "Continental GT 650",
    "year": 2018,
@@ -5744,44 +5723,6 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "GSX-R 1000",
-   "year": 2007,
-   "disp_cc": 999,
-   "real_et": 9.73,
-   "sim_et": 10.0421,
-   "delta": 0.3116,
-   "abs_delta": 0.3116,
-   "real_trap": 240.3,
-   "sim_trap": 232.6,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 7/07 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.0539,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider 7/07 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.741,
-     "sim_et": 10.038,
-     "delta": 0.297,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 6/08, GSX-R1000 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.72,
-     "sim_et": 10.0461,
-     "delta": 0.3261,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
-  },
-  {
    "make": "Kawasaki",
    "model": "Ninja ZX-14R",
    "year": 2012,
@@ -5856,6 +5797,27 @@
      "conditions": "motorcyclist-lacr"
     }
    ]
+  },
+  {
+   "make": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2009,
+   "disp_cc": 999,
+   "real_et": 9.77,
+   "sim_et": 10.086,
+   "delta": 0.316,
+   "abs_delta": 0.316,
+   "real_trap": 238.2,
+   "sim_trap": 230.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 8/09 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.1351,
+   "n_tests": 1,
+   "tests": null
   },
   {
    "make": "Suzuki",
@@ -6346,6 +6308,44 @@
      "sim_et": 10.7361,
      "delta": -0.2639,
      "conditions": "sport-rider-fontana-buttonwillow"
+    }
+   ]
+  },
+  {
+   "make": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2007,
+   "disp_cc": 999,
+   "real_et": 9.73,
+   "sim_et": 10.1181,
+   "delta": 0.3876,
+   "abs_delta": 0.3876,
+   "real_trap": 240.3,
+   "sim_trap": 230.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 7/07 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.1923,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider 7/07 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.741,
+     "sim_et": 10.1139,
+     "delta": 0.3729,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 6/08, GSX-R1000 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.72,
+     "sim_et": 10.1222,
+     "delta": 0.4022,
+     "conditions": "sport-rider-hpcc"
     }
    ]
   },

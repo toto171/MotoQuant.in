@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — library dyno curves stay with their own generation (2026-12-22)
+- `get_dyno_curve` no longer lends a curve to a bike within 3 years of the
+  curve's range (codebase audit D1). Seven bikes that had another engine's
+  curve (Hayabusa Gen3, GSX-R 1000 K7 and K9, R1 5VY and 1KB, ZX-10R 2011,
+  Panigale V4 2025) run on their own rating.
+- Baselines bit-identical. 600-1000 cc sport 0.1733 to 0.1754 s, headline
+  0.2190 to 0.2196 s over 291 (ALLOW_REGRESSION).
+  `reports/library_curve_generations_2026_12.md`, report
+  `reports/acc_final_2026_12_22_library_curve_generations.json`.
+
 ### Fixed — API and rate-limit findings of the December audit (2026-12-22)
 - `/api/simulate/distance` returned the last sample's time with the requested
   distance when the time cap ended the run first (20 km "in 119.995 s"). It

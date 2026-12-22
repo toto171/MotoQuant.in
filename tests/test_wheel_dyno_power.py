@@ -146,4 +146,6 @@ def test_catalog_wheel_curves_deliver_more_than_their_crank_twins():
         wheel = EnvironmentalModel(cfg).power_correction
         crank = EnvironmentalModel(_as_crank(cfg)).power_correction
         assert wheel == pytest.approx(crank / reference_day_factor(), rel=1e-15)
-    assert seen >= 20
+    # 16 since 22 December 2026, when library curves stopped binding the next
+    # generation of a bike (reports/library_curve_generations_2026_12.md).
+    assert seen >= 15

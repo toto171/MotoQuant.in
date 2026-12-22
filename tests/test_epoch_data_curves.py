@@ -108,7 +108,6 @@ def test_no_accepted_library_curve_peaks_above_the_rated_crank_power():
     [
         ("Ninja ZX-10R", 2004),
         ("GSX-S1000", 2021),
-        ("GSX-R 1000", 2003),
         # 2026-12: wheel curves that peak above the rated crank power.
         ("S1000R", 2021),
         ("1199 Panigale", 2012),
@@ -124,3 +123,26 @@ def test_gate_rejects_documented_over_rated_curves(model, year):
     assert not importer._library_curve_plausible(lib, s)
     dc = spec_to_bike_config(s).engine.dyno_curve
     assert dc.is_at_wheel is False  # synthetic crank curve took over
+
+
+def test_a_library_curve_binds_only_inside_its_own_year_range():
+    """A curve measured on one generation is never lent to another (codebase
+    audit D1, 22 December 2026): the old third lookup tier took any key of
+    the same model within 3 years of its range, which gave the 2021 Hayabusa
+    the Gen2 curve and the GSX-R 1000 K7/K9 the K5 curve."""
+    for s in ALL_KNOWN_BIKES:
+        lib = get_dyno_curve(s.manufacturer, s.model_name, s.year_from, s.model_code)
+        if lib is None:
+            continue
+        keys = [
+            k
+            for k in KNOWN_DYNO_CURVES
+            if k[0] == s.manufacturer.lower() and k[1] == s.model_name.lower()
+        ]
+        assert any(
+            k[2] <= s.year_from <= k[3] or (s.model_code and k[4] == s.model_code)
+            for k in keys
+        ), (s.manufacturer, s.model_name, s.year_from)
+    assert get_dyno_curve("Suzuki", "Hayabusa", 2021, "Gen3") is None
+    assert get_dyno_curve("Suzuki", "GSX-R 1000", 2007, "K7") is None
+    assert get_dyno_curve("Suzuki", "GSX-R 1000", 2003) is None
