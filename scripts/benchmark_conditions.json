@@ -3257,6 +3257,23 @@
      "note": "Dynojet 250i chassis dyno at Sportisi Motorsport, Rawamangun (East Jakarta): peak rear-wheel power of the test unit (Honda Racing Red SP QS), printed in the same full-test article as the Racelogic data block. The dyno runs were in Sport+ mode; the article names no mode for the Racelogic runs, and Sport+ is taken as for the ZX-25R's Full mode. Otomotif ran the 2016 CBR250RR on the same dyno at 31.03 hp (23 September 2020 article); that bike's own 2016 test is left without a power condition, as in reports/noise_floor_2026_12.md (three modes dyno'd, no mode named for its runs)."
     }
    ]
+  },
+  {
+   "manufacturer": "Husqvarna",
+   "model": "Vitpilen 701",
+   "year": 2018,
+   "profile": null,
+   "test": "Cycle World 2/18",
+   "measured_bike": {
+    "source": "cycle_world_tests.json",
+    "issue": "20180201",
+    "weight": "full",
+    "note": "'Measured weight: 362 lb.', which the prose calls 'full of all necessary fluids'."
+   },
+   "set": {
+    "bike_wet_mass_kg": 164.2,
+    "wheel_power_hp": 71.0
+   }
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes).",
