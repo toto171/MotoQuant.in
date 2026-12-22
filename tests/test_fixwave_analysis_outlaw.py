@@ -102,7 +102,7 @@ class TestPricedBikeIsTheTunedBike:
         # (141); NX's dual-stage row (143) was removed in mod audit section 74.
         out = optimize_outlaw(
             _cfg(conn, 11),
-            _PoolRepo(PartsRepository(conn), [141, 56, 50]),
+            _PoolRepo(PartsRepository(conn), [141, 56, 408]),
             TireRepository(conn),
             bike_model_id=11,
             budget_inr=None,

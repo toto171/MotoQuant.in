@@ -182,7 +182,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'In the simulator at motoquant.in you can switch between MMRT and Aamby Valley with one dropdown and run the same bike at both venues side by side. Every venue setting in the database (twelve months of weather, surface type, prevailing wind) feeds the physics engine the same way, and the 547-bike catalog, the 254-tire fitment library and the 508-part ROI engine all respond to the venue you pick. If you are planning a December MMRT entry on a stock Hayabusa, a modded Duke 390 or a Pulsar NS400Z, you can build the run sheet here before you load the trailer.',
+    text: 'In the simulator at motoquant.in you can switch between MMRT and Aamby Valley with one dropdown and run the same bike at both venues side by side. Every venue setting in the database (twelve months of weather, surface type, prevailing wind) feeds the physics engine the same way, and the 547-bike catalog, the 254-tire fitment library and the 506-part ROI engine all respond to the venue you pick. If you are planning a December MMRT entry on a stock Hayabusa, a modded Duke 390 or a Pulsar NS400Z, you can build the run sheet here before you load the trailer.',
   },
 ];
 
@@ -302,7 +302,7 @@ export default function PostPage() {
           <div className="flex-1">
             <div className="font-display font-bold text-white mb-1">Simulate your bike at MMRT vs Aamby Valley</div>
             <div className="text-white/60 text-sm">
-              Switch venues with one dropdown. Sweep month, track temperature, rider weight, tire compound and any of the 508 parts in the catalog, and see your ET difference before you pay the entry fee.
+              Switch venues with one dropdown. Sweep month, track temperature, rider weight, tire compound and any of the 506 parts in the catalog, and see your ET difference before you pay the entry fee.
             </div>
           </div>
           <Link

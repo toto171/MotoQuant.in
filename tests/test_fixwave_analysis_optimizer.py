@@ -101,7 +101,7 @@ class TestCombinedBuildIsFullSim:
         res = optimize_build(
             cfg,
             60_000,
-            _PoolRepo(repo, [13, 50, 359, 289, 88, 11, 354]),
+            _PoolRepo(repo, [13, 408, 359, 289, 88, 11, 354]),
             profile="street_legal",
             bike_model_id=5,
             surrogate=surrogate,
@@ -145,7 +145,7 @@ class TestFeatureBlindFallback:
         cfg = _cfg(conn, 5)
         pred = make_predictor(surrogate, "numpy")
         pred(cfg)
-        pred(repo.apply_to_config(50, cfg))
+        pred(repo.apply_to_config(408, cfg))
         assert pred.stats()["surrogate_calls"] >= 2
         assert pred.stats()["feature_blind"] == 0
 
@@ -160,7 +160,7 @@ class TestForcedInductionSlot:
         res = optimize_build(
             _cfg(conn, 11),
             450_000,
-            _PoolRepo(repo, [141, 140, 336, 50, 354]),
+            _PoolRepo(repo, [141, 140, 336, 408, 354]),
             bike_model_id=11,
         )
         boost = [p for p in res.parts if p.category in ("boost_kit", "nitrous")]
@@ -255,11 +255,13 @@ class TestBuildNeverWorseThanItsParts:
 class TestVerifiedRoiMetrics:
     def test_cost_per_tenth_follows_the_verified_delta(self, conn, repo, surrogate):
         # Audit repro: PCVI Stage 2 on bike 11 showed delta -0.0845 s but
-        # cost-per-tenth ₹40,780 (the delta implied ₹21,065).
+        # cost-per-tenth ₹40,780 (the delta implied ₹21,065). That row was
+        # removed in mod audit section 77; the Power Commander 6 (408) carries
+        # the same map-device factor on bike 11.
         res = optimize_build(
             _cfg(conn, 11),
             450_000,
-            _PoolRepo(repo, [50, 354, 56, 25]),
+            _PoolRepo(repo, [408, 354, 56, 25]),
             profile="street_legal",
             bike_model_id=11,
             surrogate=surrogate,
@@ -333,7 +335,7 @@ class TestNativeScoring:
         res = optimize_build(
             _cfg(conn, 5),
             60_000,
-            _PoolRepo(repo, [13, 50, 359, 88]),
+            _PoolRepo(repo, [13, 408, 359, 88]),
             bike_model_id=5,
             surrogate=surrogate,
             surrogate_source="numpy",
@@ -351,7 +353,7 @@ class TestNativeScoring:
         res = optimize_build(
             _cfg(conn, 5),
             60_000,
-            _PoolRepo(repo, [13, 50]),
+            _PoolRepo(repo, [13, 408]),
             bike_model_id=5,
             surrogate=surrogate,
             surrogate_source="numpy",
@@ -370,7 +372,7 @@ class TestNativeScoring:
             optimize_build(
                 _cfg(conn, 5),
                 60_000,
-                _PoolRepo(repo, [13, 50]),
+                _PoolRepo(repo, [13, 408]),
                 bike_model_id=5,
                 surrogate=surrogate,
                 surrogate_source="numpy",

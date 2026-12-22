@@ -126,7 +126,7 @@ class TestFreshSeedUnchanged:
             logging.disable(logging.NOTSET)
         # 593 - 47 placeholder parts (2026-11-10) - 37 phantom parts (2026-12-15)
         # and five generic exhaust rows (section 41) less three real slip-ons
-        assert summary["parts"] >= 508
+        assert summary["parts"] >= 506
         assert db.conn.execute("SELECT COUNT(*) FROM tire_models").fetchone()[0] > 150
         assert db.parts.protect_ids_upto is None  # protection is released
         assert db.tires.protect_ids_upto is None

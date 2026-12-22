@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69, 74 and 76) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69, 74, 76 and 77) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -466,6 +466,21 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "traction control; those are the Rapid Bike Racing's), and no "
         "'Evo Piggyback' is sold; the EVO is row RB-EVO-UNIV, which keeps "
         "the bikes Dimsport lists",
+    ),
+    # section 77: Dynojet's Power Commander 6 under two made-up stage names
+    "DJ-PCVI-S1": (
+        "Dynojet 'Power Commander PCVI Stage 1 Universal' (fitted 357 "
+        "four-strokes from 400 cc), Rs 17,800, a PCV dealer page",
+        "Dynojet sells no PCVI and no Power Commander stages: its current "
+        "fuel controller is the Power Commander 6, sold per bike, which row "
+        "DJ-PC6 is; one row per product per bike",
+    ),
+    "DJ-PCVI-S2": (
+        "Dynojet 'Power Commander PCVI Stage 2 Universal' (fitted the same "
+        "357 four-strokes from 400 cc), Rs 17,800, the same PCV dealer page",
+        "no Stage 2 Power Commander is sold; the same x1.038 map-device "
+        "factor as the Stage 1 row, so a second copy of the Power Commander "
+        "6 (row DJ-PC6)",
     ),
 }
 

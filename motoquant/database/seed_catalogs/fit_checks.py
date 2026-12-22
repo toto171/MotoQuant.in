@@ -59,6 +59,11 @@ the bike is listed as checked or unverified.
   1000SX, "CMX 1100 REBEL DCT", "Thruxton/Scrambler", Factory, SE, SP and
   World Raid variants) is unverified.
 
+* **Dynojet Power Commander 6** (``DJ-PC6``, section 77). Dynojet sells the
+  PC6 per bike. A bike is checked where a sampled dealer PC6 page names it
+  with years overlapping the catalog row; the other bikes of each make on
+  Dynojet's brand list are extrapolated and unverified.
+
 Section 42 adds the 600 cc maker-line exhaust rows (``maker_lines.py``
 builds their entries): a bike is checked where a maker or dealer page names
 it, and unverified where the listing a read reported could not be found
@@ -303,6 +308,111 @@ FIT_CHECKS["RB-EVO-UNIV"] = {
     ),
 }
 assert set(_RB_EVO_UNVERIFIED) <= set(_RB_EVO_BIKES)
+
+# section 77: the Power Commander 6, sampled by make
+_PC6_CHECKED = (
+    "701 Supermoto (2016-2023)",
+    "790 Duke (2018-2022)",
+    "848 (2008-2010)",
+    "Bullet 500 (2008-2020)",
+    "CB1100 (2013-2020)",
+    "CB650F (2014-2016)",
+    "CB650F (2017-2018)",
+    "CBR 1000RR Fireblade SP (2017-2019)",
+    "CBR 600RR (2007-2012)",
+    "CBR 600RR (2013-2020)",
+    "CBR1000RR (2008-2012)",
+    "CBR650R (2019-2024)",
+    "CBR929RR Fireblade (2000-2001)",
+    "CBR954RR Fireblade (2002-2003)",
+    "CRF1100L Africa Twin Adventure Sports (2020-2026)",
+    "Challenger (2020-2026)",
+    "Continental GT 650 (2018-2024)",
+    "FZ1 Fazer (2006-2015)",
+    "FZ6 Fazer (2004-2009)",
+    "GSX-8R (2024-2026)",
+    "GSX-8S (2023-2026)",
+    "GSX-R 1000 (2003-2004)",
+    "GSX-R 1000 (2009-2011)",
+    "GSX-R 1000 (2017-2023)",
+    "GSX-R 1000 K5/K6",
+    "GSX-R 600 (2006-2007)",
+    "GSX-R 600 (2008-2010)",
+    "GSX-R 600 (2011-2024)",
+    "GSX-R 750 (2008-2010)",
+    "GSX-R 750 (2011-2024)",
+    "GSX-S750 (2015-2021)",
+    "Hayabusa (2021-2024)",
+    "Hayabusa GSX1300R Gen1",
+    "Himalayan 411 (2016-2023)",
+    "K1300S (2008-2016)",
+    "KLR 650 (2022-2024)",
+    "Katana (2019-2024)",
+    "MT-07 (2018-2024)",
+    "MT-09 SP (2021-2024)",
+    "MT-10 (2016-2021)",
+    "Ninja 1000SX (2020-2026)",
+    "Ninja 500 (2024-2026)",
+    "Ninja 650 (2020-2024)",
+    "Ninja ZX-10R (2006-2007)",
+    "Ninja ZX-10R (2008-2010)",
+    "Ninja ZX-10R (2011-2015)",
+    "Ninja ZX-10R (2021-2024)",
+    "Ninja ZX-14R (2012-2023)",
+    "Ninja ZX-6R (2009-2012)",
+    "Ninja ZX-6R (2019-2024)",
+    "R nineT (2014-2023)",
+    "RS 660 (2021-2026)",
+    "S 1000 RR (2015-2018)",
+    "Scrambler Icon 800 (2015-2022)",
+    "Speed Triple 1050 (2005-2010)",
+    "Speed Triple 1050 (2011-2015)",
+    "Speed Triple 1200 RS (2021-2024)",
+    "Speed Twin 1200 (2019-2020)",
+    "TL1000R (1998-2003)",
+    "Tenere 700 (2019-2026)",
+    "Thruxton 1200 R (2016-2022)",
+    "Tiger 900 Rally (2020-2026)",
+    "Tuono 660 (2021-2026)",
+    "V-Strom 650 (DL650) (2012-2016)",
+    "V-Strom 800DE (2023-2026)",
+    "VTR1000 SP2 (RC51) (2002-2006)",
+    "Versys 650 (2015-2020)",
+    "Versys 650 (2021-2024)",
+    "YZF-R1 (2007-2008)",
+    "YZF-R1M (2015-2023)",
+    "YZF-R6 (13S) (2008-2016)",
+    "YZF-R6 (2017-2022)",
+    "YZF-R6 (5SL) (2003-2005)",
+    "YZF-R7 (2022-2026)",
+    "Z 650 (2017-2024)",
+    "Z1000 (2014-2021)",
+    "Z900 (2020-2024)",
+    "ZX-6R (2024-2025)",
+    "ZZR1400 (2006-2011)",
+)
+_PC6_UNLISTED_MAKES = ("Benelli", "Bimota", "Buell", "EBR", "Hyosung", "Kove")
+_PC6_BIKES = NAMED_FITMENT["DJ-PC6"]["add"]["models"]
+FIT_CHECKS["DJ-PC6"] = {
+    "checked": tuple(sorted(_PC6_CHECKED)),
+    "unverified": tuple(sorted(set(_PC6_BIKES) - set(_PC6_CHECKED))),
+    "basis": (
+        "a dealer Power Commander 6 page for the bike (RevZilla, J&P Cycles "
+        "or Cycle Gear 'dynojet-power-commander-6-<make>-<model>-<years>'; "
+        "years overlapping the catalog row), sampled by make (mod audit "
+        "section 77)"
+    ),
+    "unverified_why": (
+        "extrapolated from the make: Dynojet sells the PC6 per bike and no "
+        "page for this model turned up in the per-make sample; "
+        + ", ".join(_PC6_UNLISTED_MAKES)
+        + " are on Dynojet's brand list but not on fortnine's PC6 make list; "
+        "variant-only pages (V-Strom 1050 XT, Hypermotard 950 SP, 996 S/SPS) "
+        "do not check the base model; the YZF-R6 (2006-2007) page a search "
+        "returned now serves a category page"
+    ),
+}
+assert set(_PC6_CHECKED) <= set(_PC6_BIKES)
 
 FIT_CHECKS.update(maker_line_fit_checks())
 

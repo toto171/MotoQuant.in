@@ -133,7 +133,7 @@ class TestShippedRows:
     def test_every_engine_map_row_carries_the_measured_gain(self, conn):
         devices = _devices(conn)
         # 44 since section 76 removed the Rapid Bike EVO's two duplicate rows
-        assert len(devices) >= 44
+        assert len(devices) >= 42
         for row in devices:
             p = _params(row)
             for key in ("param_overrides", "param_deltas"):
@@ -218,7 +218,7 @@ class TestPatchAndSeed:
             c = sqlite3.connect(old)
             # the values two rows were written with before the audit
             c.execute(
-                "UPDATE parts SET param_deltas=?, param_multipliers=NULL WHERE id=50",
+                "UPDATE parts SET param_deltas=?, param_multipliers=NULL WHERE id=228",
                 (json.dumps({_HP: 10.0}),),
             )
             c.execute(
