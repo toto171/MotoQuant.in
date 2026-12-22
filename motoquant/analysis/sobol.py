@@ -352,15 +352,43 @@ def _apply_sample_row(
     return cfg
 
 
-def _run_et(config: BikeConfig) -> float:
-    """Run a simulation and return quarter-mile ET in seconds."""
+# Run-time cap (s) for the second attempt at a sample that did not reach the
+# quarter inside the default 26 s window (a 23 hp SR400 detuned by 20 % takes
+# ~27 s). Well below physics.MAX_RUN_TIME_S, which only bounds allocation.
+DNF_RETRY_MAX_TIME_S = 120.0
+
+
+def quarter_et_or_nan(config: BikeConfig, *, label: str = "Sobol") -> float:
+    """Quarter-mile ET (s) of ``config``; NaN when the run fails or never
+    reaches the quarter.
+
+    A did-not-finish leaves ``time_quarter`` at its 0.0 default, which both
+    this module and the Bayesian optimizer used to take as the ET: the slowest
+    configurations scored as the fastest possible run, Sobol indices went
+    above 1 on the weakest bikes and the optimizer's "best" build on a 23 hp
+    bike was a 20 hp detune (audit 2026-12-22 O3). A run that misses the
+    default 26 s window is retried with ``DNF_RETRY_MAX_TIME_S``; only a run
+    that misses that too, or raises, is NaN.
+    """
     try:
         engine = engine_select.make_engine(config)
         result = engine.run()
-        return result.time_quarter
+        if not result.finished_quarter:
+            result = engine_select.make_engine(config).run(
+                max_time=DNF_RETRY_MAX_TIME_S
+            )
     except Exception as exc:
-        warnings.warn(f"Sobol: simulation failed — {exc}")
+        warnings.warn(f"{label}: simulation failed — {exc}")
         return float("nan")
+    if not result.finished_quarter:
+        return float("nan")
+    return float(result.time_quarter)
+
+
+def _run_et(config: BikeConfig) -> float:
+    """Run a simulation and return quarter-mile ET in seconds (NaN = failed
+    or did not finish; see ``quarter_et_or_nan``)."""
+    return quarter_et_or_nan(config, label="Sobol")
 
 
 # ─────────────────────────────────────────────────────────────────
@@ -473,12 +501,17 @@ def compute_sobol_indices(
         cfg = _apply_sample_row(config, specs, nominal_values, row)
         Y[i] = _run_et(cfg)
 
-    # Replace NaN runs (sim failures) with mean to avoid polluting indices
+    # Replace NaN runs (sim failures, or a run that missed the quarter even
+    # with the long retry) with the mean to avoid polluting indices
     valid = ~np.isnan(Y)
+    if not valid.any():
+        raise RuntimeError(
+            f"Sobol: none of the {n_runs} simulations finished the quarter mile"
+        )
     if not valid.all():
         n_failed = int((~valid).sum())
         warnings.warn(
-            f"Sobol: {n_failed}/{n_runs} simulations produced NaN — "
+            f"Sobol: {n_failed}/{n_runs} simulations failed or did not finish — "
             "replacing with sample mean.  Results may be less accurate."
         )
         Y[~valid] = Y[valid].mean()
