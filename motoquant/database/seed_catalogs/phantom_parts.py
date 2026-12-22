@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69 and 74) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69, 74 and 76) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -449,6 +449,23 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "'for 2-cylinder engines with a single carburetor' (summitracing.com, "
         "jets 15/25/35/50); every bike the row fitted is fuel injected, so it "
         "fits none of them",
+    ),
+    # section 76: two more rows for Rapid Bike's EVO, which RB-EVO-UNIV is
+    "RB-EVO-EFI": (
+        "Rapid Bike 'EVO EFI Tuning Module' (fitted 414 four-strokes from "
+        "250 cc), Rs 48,500, the same price and BikeGear page as RB-EVO-UNIV",
+        "Dimsport sells no module of that name: 'EVO EFI tuning module' is a "
+        "dealer's description of the Rapid Bike EVO, which row RB-EVO-UNIV "
+        "is; one row per product per bike",
+    ),
+    "RB-EVO": (
+        "Rapid Bike 'Evo Piggyback' with fuel and ignition maps, "
+        "'traction_control_ready' (fitted 33 sport singles, twins and fours "
+        "of 150-400 cc), Rs 48,500",
+        "Dimsport's EVO acts on the injectors only (no ignition map, no "
+        "traction control; those are the Rapid Bike Racing's), and no "
+        "'Evo Piggyback' is sold; the EVO is row RB-EVO-UNIV, which keeps "
+        "the bikes Dimsport lists",
     ),
 }
 

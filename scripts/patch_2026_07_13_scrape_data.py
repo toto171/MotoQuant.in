@@ -14,7 +14,8 @@ parts and tires catalogs. Six independent, idempotent actions:
      JSON's retailer / source_url, plus last_price_check = 2026-07-13.
      (~72 rows, per SCRAPE_REPORT.md "72 INR India-retail". Since
      2026-12-15 rows removed from the catalog are skipped here too, see
-     REMOVED_FROM_CATALOG_IDS: 71.)
+     REMOVED_FROM_CATALOG_IDS: 71; 69 since section 76 removed two duplicate
+     Rapid Bike EVO rows.)
 
   2. USD-only reprice — parts priced only in USD (price_inr null) get
      converted through the project's own landed-cost helper,
@@ -157,6 +158,10 @@ REMOVED_FROM_CATALOG_IDS = {
     # section 74: NX 60022P is a single-carburettor twin kit, and every bike
     # the row fitted is fuel injected (seed_catalogs/phantom_parts.py).
     577,  # Nitrous Express 'V-Twin Piranha Wet Nitrous Kit'
+    # section 76: two more rows for the Rapid Bike EVO, which row 54 is
+    # (seed_catalogs/phantom_parts.py). The INR reprice skips them too.
+    115,  # Rapid Bike 'EVO EFI Tuning Module'
+    410,  # Rapid Bike 'Evo Piggyback'
 }
 
 # 2026-12-15: rows that now name the product their maker sells for the bike,

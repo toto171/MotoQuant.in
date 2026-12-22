@@ -11,6 +11,18 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the Rapid Bike EVO is one row that fits what Dimsport lists (2026-12-22)
+- The catalog had three rows for Dimsport's Rapid Bike EVO fuel controller,
+  so most bikes from 250 cc had it two or three times. Two are removed; the
+  "Evo Piggyback" claimed an ignition map the EVO does not have.
+- The remaining row fits the models Dimsport's Rapid Bike application list
+  names: 403 -> 242 bikes. The list has no Harley-Davidson, Indian or Indian
+  commuter make, and no Hayabusa. Sibling and market names are marked
+  unverified.
+- The EVO no longer sets launch control, which Dimsport lists for the Rapid
+  Bike Racing, not the EVO; no simulated time moves with it (report
+  section 76).
+- Fits 37,178 -> 36,570, parts 510 -> 508; stock times unchanged.
 ### Fixed — calibration uploads no longer guess units (2026-12-22)
 - Dragy: a speed column whose label names no unit was read as mph, so a
   km/h log of an 11.28 s run came back as 8.32 s at 280 km/h. The unit is
