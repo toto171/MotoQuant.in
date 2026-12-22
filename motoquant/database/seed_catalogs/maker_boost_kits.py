@@ -36,6 +36,17 @@ as NOS's 1- and 2-cylinder Fogger kits and ZEX's 82080 Dry Sport kit
 (section 70). An entry may narrow the fit to the engines the maker names
 (``match``) and may leave the shipped price where no USD price was read.
 
+Section 71 rewrites the "Velocity Turbo" Hayabusa row as Velocity Racing's
+Stage I kit for the 1999-2007 Hayabusa (Garrett T-28; 6 psi on pump gas
+and 8 psi on race gas, printed by its Dutch reseller; no intercooler in
+the kit contents). Its fit narrows to the first-generation Hayabusa, and
+its boost and intercooler take the printed values (``overrides``, where
+None drops a key so the model reads "none"). Section 72 rewrites the ZEX
+"Motorcycle 50 HP Kit" as ZEX's 82239 EFI Sportbike Direct Port system
+("tunable from 50-200 additional HP", "all 4 cyl. EFI-equipped
+sportbikes"), narrowed to the fuel-injected four-cylinder sport rows it
+fitted.
+
 Section 64 replaces a row that named a kit no maker sells with the kit a
 maker does sell for the same bike (the rule of ``chamber_makers.py``):
 
@@ -157,7 +168,7 @@ MAKER_BOOST_KITS: dict[str, dict] = {
 }
 
 # old part number -> the kit a maker sells for the same bike (section 64;
-# the nitrous rows of section 70 keep their part numbers)
+# the rows of sections 70-72 keep their part numbers)
 REPLACED_BOOST_KITS: dict[str, dict] = {
     "GAR-ZX14R-TURBO": {
         "section": 64,
@@ -269,6 +280,93 @@ REPLACED_BOOST_KITS: dict[str, dict] = {
         "price_usd": 497.47,
         "retailer": "ZEX / COMP Performance Group (USA)",
         "retailer_url": "https://frsport.com/products/zex-nitrous-system-zex-dry-sport-82080",
+        "availability": "import_only",
+    },
+    # section 71: no maker "Velocity Turbo"; Velocity Racing's Stage I kit
+    # fits the 1999-2007 Hayabusa only. Boost is the printed pump-gas figure;
+    # the kit contents list no intercooler.
+    "VT-STAGE1-GSXR": {
+        "section": 71,
+        "was": {
+            "brand": "Velocity Turbo",
+            "model_name": "Velocity Turbo Stage 1 Hayabusa Kit",
+            "reason": (
+                "no maker 'Velocity Turbo' found; Velocity Racing's Stage I "
+                "Hayabusa kit is for the 1999-2007 bike, on a Garrett T-28 at "
+                "6 psi (pump gas), with no intercooler in its contents"
+            ),
+        },
+        "part_number": "VT-STAGE1-GSXR",
+        "maker_part_number": "not printed",
+        "brand": "Velocity Racing",
+        "model_name": "Suzuki GSXR 1300 Hayabusa (99-07) Stage I Turbo Kit",
+        "fits": (
+            "Velocity Racing Stage I turbo kit for the 1999-2007 Suzuki "
+            "Hayabusa: custom Garrett T-28, 6 psi on pump gas (8 psi on race "
+            "gas), no intercooler in the kit contents; made to order"
+        ),
+        "match": {"models": ["Hayabusa GSX1300R Gen1"]},
+        "overrides": {
+            "forced_induction.target_boost_bar": round(6 * PSI_TO_BAR, 3),
+            "forced_induction.intercooler_type": None,
+        },
+        "specs": {
+            "boost_psi": 6.0,
+            "boost_source": "6 psi on pump gas printed by the reseller (8 psi on race gas)",
+            "compressor_size": "Garrett T-28 (custom)",
+            "intercooler": "none in the kit contents",
+        },
+        "sourced": ["forced_induction.target_boost_bar"],
+        "price_usd": None,
+        "price_text": (
+            "no price printed (G3 Turbo lists the kit made to order; Velocity "
+            "Racing's GSX-R1000 kit was reported at about USD 4,000 in 2009)"
+        ),
+        "retailer": "G3 Turbo (Netherlands), made to order",
+        "retailer_url": "https://www.g3turbo.nl/vr-hayabusa-99-07-stage1",
+        "availability": "import_only",
+    },
+    # section 72: ZEX sells no "50 HP" 1000 cc kit; its 50 hp-and-up
+    # sportbike kit is the 82239 direct-port system for four-cylinder EFI
+    # sportbikes. The 50 hp shot is the bottom of its range.
+    "ZEX-50-MOTO": {
+        "section": 72,
+        "was": {
+            "brand": "ZEX",
+            "model_name": "ZEX Motorcycle 50 HP Kit",
+            "reason": (
+                "ZEX sells no '50 HP' 1000 cc kit; its sportbike kit from 50 hp "
+                "is the 82239 direct-port system for 4-cylinder EFI sportbikes"
+            ),
+        },
+        "part_number": "ZEX-50-MOTO",
+        "maker_part_number": "82239",
+        "brand": "ZEX",
+        "model_name": "ZEX EFI Sportbike Direct Port Nitrous System",
+        "fits": (
+            "ZEX 82239 EFI Sportbike Direct Port Nitrous System, tunable from "
+            "50-200 hp, for all 4-cylinder EFI-equipped sportbikes, 2 lb bottle"
+        ),
+        # the catalog's four-cylinder sport rows from 1000 cc that are fuel
+        # injected (the carburetted FZR1000 EXUP and 1997-98 CBR1100XX are not)
+        "match": {
+            "engine_configs": ["I4"],
+            "models": [
+                "Hayabusa GSX1300R Gen1",
+                "Hayabusa (2008-2012)",
+                "Hayabusa (2021-2024)",
+                "Hayabusa 25th Anniversary (2024)",
+                "K1300S (2008-2016)",
+                "Ninja 1000 (Z1000SX) (2011-2019)",
+                "Ninja 1000SX (2020-2026)",
+                "Ninja 1100SX (2025-2026)",
+                "Ninja ZX-12R (2000-2006)",
+                "Ninja ZX-14R (2012-2023)",
+            ],
+        },
+        "price_usd": 1112.29,
+        "retailer": "ZEX / COMP Performance Group (USA)",
+        "retailer_url": "https://frsport.com/products/zex-nitrous-system-sport-bike-efi-82239",
         "availability": "import_only",
     },
 }
@@ -443,8 +541,9 @@ def replaced_values(
 ) -> dict:
     """The row's identity, price and fit text as the maker's kit. Its boost,
     shot, mass and fit rule stay as shipped (the makers print no weight),
-    except the engine keys an entry's ``match`` names. An entry without a
-    USD price keeps the row's shipped price (``current``)."""
+    except the keys an entry's ``match`` names and the printed values in its
+    ``overrides`` (None drops a key). An entry without a USD price keeps the
+    row's shipped price (``current``)."""
     e = REPLACED_BOOST_KITS[old_pn]
     current = current or {}
     specs = dict(specs)
@@ -455,6 +554,15 @@ def replaced_values(
         specs["price_printed"] = f"USD {e['price_usd']:.2f} ({e['retailer_url']})"
     specs["weight"] = "not printed; the shipped mass change stays, unsourced"
     specs["replaced_from"] = replaced_from(old_pn)
+    specs.update(e.get("specs", {}))
+    if e.get("sourced") and specs.get("unsourced"):
+        specs["unsourced"] = [k for k in specs["unsourced"] if k not in e["sourced"]]
+    overrides = _loads(current.get("param_overrides"))
+    for k, v in e.get("overrides", {}).items():
+        if v is None:
+            overrides.pop(k, None)
+        else:
+            overrides[k] = v
     rules = json.loads(json.dumps(rules or {}))
     rules["description"] = e["fits"]
     if e.get("match"):
@@ -476,6 +584,7 @@ def replaced_values(
         "fitment_rules": json.dumps(rules),
         "fitment_notes": e["fits"],
         "specifications": json.dumps(specs),
+        "param_overrides": json.dumps(overrides) if overrides else None,
         **prices,
         "retailer": e["retailer"],
         "retailer_url": e["retailer_url"],
@@ -494,7 +603,10 @@ def replaced_seed_entry(part: dict) -> dict:
         old_pn,
         part.get("specs") or {},
         part["fitment_rules"],
-        {"price_inr": part.get("price_inr")},
+        {
+            "price_inr": part.get("price_inr"),
+            "param_overrides": part.get("param_overrides"),
+        },
     )
     out = dict(part)
     out.update(
@@ -503,6 +615,7 @@ def replaced_seed_entry(part: dict) -> dict:
         model_name=e["model_name"],
         specs=json.loads(values["specifications"]),
         fitment_rules=json.loads(values["fitment_rules"]),
+        param_overrides=_loads(values["param_overrides"]) or None,
         price_inr=values["price_inr"],
         availability=e["availability"],
         retailer=e["retailer"],
@@ -517,6 +630,7 @@ _REPLACED_KEYS: tuple[str, ...] = (
     "fitment_rules",
     "fitment_notes",
     "specifications",
+    "param_overrides",
     "price_inr",
     "mrp_inr",
     "price_usd",

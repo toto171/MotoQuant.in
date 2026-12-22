@@ -306,3 +306,85 @@ class TestNitrousReplaced:
         finally:
             logging.disable(logging.NOTSET)
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+# sections 71-72: the Velocity Racing Hayabusa turbo kit and ZEX's 82239
+# direct-port nitrous kit, each with the catalog bikes it now fits
+class TestVelocityAndZex82239:
+    def test_velocity_row_is_the_stage_i_kit_at_its_printed_boost(self, db_path, bikes):
+        row = _row(db_path, "VT-STAGE1-GSXR")
+        e = REPLACED_BOOST_KITS["VT-STAGE1-GSXR"]
+        assert (row["brand"], row["model_name"]) == (e["brand"], e["model_name"])
+        specs = json.loads(row["specifications"])
+        assert specs["replaced_from"]["audit"] == "mod audit section 71"
+        assert specs["boost_psi"] == 6.0
+        assert "forced_induction.target_boost_bar" not in specs["unsourced"]
+        over = json.loads(row["param_overrides"])
+        assert over["forced_induction.boost_type"] == "turbo"
+        assert over["forced_induction.target_boost_bar"] == 0.414
+        # no intercooler in the kit contents: the model reads "none"
+        assert "forced_induction.intercooler_type" not in over
+        fits = [b["model_name"] for b in bikes if is_compatible(row, b)[0]]
+        assert fits == ["Hayabusa GSX1300R Gen1"]
+        # no price printed: the shipped price stays
+        assert row["price_usd"] == 3795.0
+        assert "no price printed" in specs["price_printed"]
+
+    def test_zex_82239_fits_only_injected_fours(self, db_path, bikes):
+        row = _row(db_path, "ZEX-50-MOTO")
+        specs = json.loads(row["specifications"])
+        assert specs["maker_part_number"] == "82239"
+        assert specs["replaced_from"]["audit"] == "mod audit section 72"
+        over = json.loads(row["param_overrides"])
+        assert over["forced_induction.n2o_hp_per_stage"] == 50.0
+        assert row["price_usd"] == 1112.29
+        fits = [b for b in bikes if is_compatible(row, b)[0]]
+        assert len(fits) == 10
+        for b in fits:
+            assert b["cylinder_config"] == "I4", b["model_name"]
+        names = {b["model_name"] for b in fits}
+        assert not names & {
+            "FZR1000 EXUP (1989-1995)",
+            "CBR1100XX Super Blackbird (1997-1998)",
+        }
+
+    def test_october_patch_agrees_with_the_velocity_row(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "p1024",
+            Path(__file__).parent.parent / "scripts" / "patch_2026_10_24_parts_data.py",
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        target = mod.FI_PARTS[("Velocity Racing", "VT-STAGE1-GSXR")]["param_overrides"]
+        assert target["forced_induction.target_boost_bar"] == 0.414
+        assert "forced_induction.intercooler_type" not in target
+
+    def test_fresh_seed_carries_both_rows(self):
+        from motoquant.database.connection import MotoQuantDB
+        from motoquant.database.seed import seed_all
+
+        tmp = tempfile.mkdtemp(prefix="mq_boost_seed71_")
+        logging.disable(logging.WARNING)
+        try:
+            db = MotoQuantDB(os.path.join(tmp, "fresh.db"))
+            db.initialize()
+            seed_all(db)
+            got = {
+                r[0]: (r[1], r[2], json.loads(r[3] or "{}"))
+                for r in db._conn.execute(
+                    "SELECT part_number, brand, model_name, param_overrides FROM parts "
+                    "WHERE part_number IN ('VT-STAGE1-GSXR', 'ZEX-50-MOTO')"
+                )
+            }
+            db.close()
+            for pn in ("VT-STAGE1-GSXR", "ZEX-50-MOTO"):
+                e = REPLACED_BOOST_KITS[pn]
+                assert got[pn][:2] == (e["brand"], e["model_name"]), pn
+            vt = got["VT-STAGE1-GSXR"][2]
+            assert vt["forced_induction.target_boost_bar"] == 0.414
+            assert "forced_induction.intercooler_type" not in vt
+        finally:
+            logging.disable(logging.NOTSET)
+            shutil.rmtree(tmp, ignore_errors=True)

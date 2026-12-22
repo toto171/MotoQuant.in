@@ -4989,3 +4989,81 @@ Evidence: "phantom_parts" rows for the two removals, and "boost_kits",
 and 332 renamed, with 329 and 330 narrowed. Fits 37,616 -> 37,520, parts
 516 -> 514. No stock time moves: the baselines are bit-identical and accuracy
 matches its baseline.
+
+## 71. The "Velocity Turbo" Hayabusa row is Velocity Racing's Stage I kit for the 1999-2007 bike
+
+`VT-STAGE1-GSXR` named a "Velocity Turbo Stage 1 Hayabusa Kit": a GT2560R
+turbo at 6.5 psi with an air-to-air intercooler, +8.5 kg, USD 3,795. It
+fitted all five 1,299-1,341 cc Suzuki fours (the four Hayabusas and the
+B-King), with gains of 0.55-0.83 s. None of those values was sourced.
+
+No maker called "Velocity Turbo" was found. Velocity Racing did sell turbo
+kits:
+- A 2009 news item describes its plug-and-play "Stage 1 Turbo" on "the
+  custom Garrett T-28 Turbo". The web address it gives now belongs to a
+  karting team.
+- Its GSX-R1000 kit was reported at 8 psi and about USD 4,000.
+
+A fresh reader, given only the maker and the product, found the kit at a
+Dutch reseller (G3 Turbo). It is the "Velocity Racing Suzuki GSXR 1300
+Hayabusa (99-07) Stage I Turbo Kit", built on a custom Garrett T-28. The
+page prints "6 psi boost op pomp gas" and "8 psi boost op race gas", and the
+audit re-read it. The kit's contents list no intercooler, and the page
+prints no price. Kits are made to order in 4-12 weeks.
+
+The row becomes that kit, by the section 64 rule:
+- **Fit:** narrowed from 5 bikes to the 1999-2007 Hayabusa (catalog
+  "Hayabusa GSX1300R Gen1").
+- **Boost:** the printed pump-gas 6 psi (0.414 bar), marked sourced.
+- **Intercooler:** dropped. The model reads "none", which takes the full
+  charge-heat penalty.
+- **Spool time and mass:** kept, unsourced.
+- **Price:** the shipped price stays, since none is printed.
+- **Gain on the Gen1:** 0.640 -> 0.606 s.
+
+`REPLACED_BOOST_KITS` entries may now carry `overrides`, the printed values
+written over the row's (None drops a key). They may also carry `specs` and a
+`sourced` list, which removes keys from the unsourced mark. The October 2026
+FI patch now names the row "Velocity Racing" at 6 psi with no intercooler,
+so a re-run agrees.
+
+## 72. ZEX's "50 HP" row is its 82239 direct-port kit for four-cylinder EFI sportbikes
+
+`ZEX-50-MOTO`, "Motorcycle 50 HP Kit", fitted every sport row from 1000 cc
+(26 bikes, including V-twins, V4s, a triple and two carburetted fours).
+ZEX sells no "50 HP" 1000 cc kit. Its sportbike kit from 50 hp is the
+82239 EFI Sportbike Direct Port system:
+- "Tunable from 50-200 additional HP".
+- "Fits all 4 cyl. EFI-equipped sportbikes".
+- USD 1,112.29 at frsport.com, sold out.
+
+A fresh reader found the same kit in ZEX's 2011 catalogue and on Summit
+Racing ("Works with all 4-cylinder sport bikes"). Neither search found a ZEX
+50 hp 1000 cc kit, or the 35 hp "universal" kit of row `ZEX-35-UNI`.
+
+The row becomes 82239:
+- **Shot:** 50 hp kept, the bottom of the kit's range.
+- **Price:** USD 1,112.29.
+- **Fit:** narrowed from 26 to the 10 fuel-injected four-cylinder sport rows
+  from 1000 cc. These are the four Hayabusas, the K1300S, the Ninja
+  1000/1000SX/1100SX, the ZX-12R and the ZX-14R.
+- **Gains:** 0.35-0.69 s.
+
+Leads:
+- `ZEX-35-UNI` ("Universal Nitrous Kit 35 HP", sport rows from 700 cc). No
+  such ZEX kit was found. Its nearest real kit is 82080 (30-60 hp, all EFI
+  sportbikes), which already stands as `ZEX-DRY-30-SPORT` for 20 other bikes.
+  Settling it means merging the two rows, or renaming it for the bikes it
+  fits.
+- ZEX 82075, the 1999-2007 Hayabusa dry kit (30-60 hp), could be a new row.
+- Velocity Racing's GSX-R1000 kit (8 psi, about USD 4,000 in 2009) is not
+  in the catalog. Its maker no longer sells it, so it is not a row candidate.
+
+Code and re-pins (sections 71-72):
+- `tests/test_maker_boost_kits.py` gets `TestVelocityAndZex82239`.
+- The July 2026 scrape patch leaves rows 336 and 141 alone
+  (`RENAMED_IN_CATALOG_IDS`, 192 USD reprices).
+
+Evidence: "boost_kits", "replaced" rows for both kits. DB: parts 336 and 141
+are rewritten; fits 37,520 -> 37,500, parts 514. No stock time moves: the
+baselines are bit-identical and accuracy matches its baseline.

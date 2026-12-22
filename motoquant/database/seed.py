@@ -6900,32 +6900,36 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
 
     # Additional Nitrous Kits (5 more)
     parts += [
-        {
-            "category": "nitrous",
-            "brand": "ZEX",
-            "model_name": "ZEX Motorcycle 50 HP Kit",
-            "part_number": "ZEX-50-MOTO",
-            "specs": {"type": "motorcycle_kit", "hp_shot": 50},
-            "param_overrides": {
-                "forced_induction.boost_type": "n2o",
-                "forced_induction.n2o_hp_per_stage": 50.0,
-                # n2o_stages defaults to 0 => hp_add = shot * 0. Without it
-                # this kit delivered zero nitrous (2026-10-24 fix wave).
-                "forced_induction.n2o_stages": 1,
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "categories": ["sport"],
-                    "displacement_min_cc": 1000,
+        # ZEX sells no 50 HP 1000 cc kit: the row is its 82239 direct-port
+        # kit (mod audit section 72, seed_catalogs/maker_boost_kits.py).
+        replaced_seed_entry(
+            {
+                "category": "nitrous",
+                "brand": "ZEX",
+                "model_name": "ZEX Motorcycle 50 HP Kit",
+                "part_number": "ZEX-50-MOTO",
+                "specs": {"type": "motorcycle_kit", "hp_shot": 50},
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 50.0,
+                    # n2o_stages defaults to 0 => hp_add = shot * 0. Without it
+                    # this kit delivered zero nitrous (2026-10-24 fix wave).
+                    "forced_induction.n2o_stages": 1,
                 },
-                "description": "ZEX 50 HP nitrous kit for 1000cc+ sportbikes",
-            },
-            "price_inr": 75000,
-            "availability": "import_only",
-            "retailer": "ZEX India",
-            "delivery_days": 35,
-        },
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "categories": ["sport"],
+                        "displacement_min_cc": 1000,
+                    },
+                    "description": "ZEX 50 HP nitrous kit for 1000cc+ sportbikes",
+                },
+                "price_inr": 75000,
+                "availability": "import_only",
+                "retailer": "ZEX India",
+                "delivery_days": 35,
+            }
+        ),
         {
             "category": "nitrous",
             "brand": "Nitrous Express",

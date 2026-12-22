@@ -204,50 +204,54 @@ def seed_drag_specific(db) -> int:
     # BOOST KITS: TURBO & SUPERCHARGER
     # ══════════════════════════════════════════════════════════════
 
-    # Suzuki Hayabusa specialized turbo
+    # Suzuki Hayabusa turbo. No maker "Velocity Turbo": the row is Velocity
+    # Racing's Stage I kit for the 1999-2007 Hayabusa (mod audit section 71,
+    # seed_catalogs/maker_boost_kits.py).
     parts.extend(
         [
-            {
-                "category": "boost_kit",
-                "brand": "Velocity Turbo",
-                "model_name": "Velocity Turbo Stage 1 Hayabusa Kit",
-                "part_number": "VT-STAGE1-GSXR",
-                "specs": {
-                    "boost_psi": 6.5,
-                    "type": "turbo",
-                    "compressor_size": "GT2560R",
-                    "intercooler": "air_to_air",
-                },
-                # The gain comes from the boost model: target_boost_bar is this
-                # kit's own boost_psi (6.5 psi). It used to be encoded as
-                # peak_power_hp/peak_torque_nm deltas with no target_boost_bar;
-                # the bridge discards hp deltas on forced-induction parts, so
-                # the kit made zero boost (2026-10-24 fix wave). Same for every
-                # turbo/SC kit below.
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 8.5,  # turbo assembly + intercooler
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "turbo",
-                    "forced_induction.target_boost_bar": 0.448,
-                    "forced_induction.turbo_spool_time_s": 0.55,
-                    "forced_induction.intercooler_type": "a2a",
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1299,
-                        "displacement_max_cc": 1341,
+            replaced_seed_entry(
+                {
+                    "category": "boost_kit",
+                    "brand": "Velocity Turbo",
+                    "model_name": "Velocity Turbo Stage 1 Hayabusa Kit",
+                    "part_number": "VT-STAGE1-GSXR",
+                    "specs": {
+                        "boost_psi": 6.5,
+                        "type": "turbo",
+                        "compressor_size": "GT2560R",
+                        "intercooler": "air_to_air",
                     },
-                    "description": "Velocity Stage 1 turbo kit for Hayabusa; +100 hp, 6.5 psi boost, drag-proven",
-                },
-                "price_inr": 350000,
-                "availability": "order",
-                "retailer": "Velocity Turbo USA",
-                "delivery_days": 60,
-            },
+                    # The gain comes from the boost model: target_boost_bar is this
+                    # kit's own boost_psi (6.5 psi). It used to be encoded as
+                    # peak_power_hp/peak_torque_nm deltas with no target_boost_bar;
+                    # the bridge discards hp deltas on forced-induction parts, so
+                    # the kit made zero boost (2026-10-24 fix wave). Same for every
+                    # turbo/SC kit below.
+                    "param_deltas": {
+                        "chassis.dry_mass_kg": 8.5,  # turbo assembly + intercooler
+                    },
+                    "param_overrides": {
+                        "forced_induction.boost_type": "turbo",
+                        "forced_induction.target_boost_bar": 0.448,
+                        "forced_induction.turbo_spool_time_s": 0.55,
+                        "forced_induction.intercooler_type": "a2a",
+                    },
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Suzuki"],
+                            "engine_configs": ["I4"],
+                            "displacement_min_cc": 1299,
+                            "displacement_max_cc": 1341,
+                        },
+                        "description": "Velocity Stage 1 turbo kit for Hayabusa; +100 hp, 6.5 psi boost, drag-proven",
+                    },
+                    "price_inr": 350000,
+                    "availability": "order",
+                    "retailer": "Velocity Turbo USA",
+                    "delivery_days": 60,
+                }
+            ),
         ]
     )
 

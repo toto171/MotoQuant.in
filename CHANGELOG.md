@@ -11,6 +11,17 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — Velocity Hayabusa turbo and ZEX 50 hp nitrous rows are real kits (2026-12-22)
+- The "Velocity Turbo" Hayabusa row is now Velocity Racing's Stage I turbo
+  kit for the 1999-2007 Hayabusa: 6 psi on pump gas as printed, and no
+  intercooler, since none is in the kit. It no longer fits the later
+  Hayabusas or the B-King (report section 71).
+- The ZEX "Motorcycle 50 HP Kit" row is now ZEX's 82239 direct-port kit for
+  four-cylinder EFI sportbikes. It is fitted to the 10 fuel-injected
+  four-cylinder sport rows from 1000 cc, and the V-twins, V4s and
+  carburetted fours are dropped (report section 72).
+- Fits 37,520 -> 37,500; stock times unchanged.
+
 ### Fixed — nitrous rows are the kits their makers sell (2026-12-21)
 - Removed the Nitrous Express "Wet 50-Shot R1 Kit" and the Schnitz "Indian
   Market Kit". Neither maker sells them, and Schnitz's store lists only
