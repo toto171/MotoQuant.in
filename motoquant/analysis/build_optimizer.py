@@ -68,6 +68,7 @@ from .recommendations import (
 )
 from .roi import (
     CANDIDATE_LIMIT,
+    BuildRefinement,
     PartROIResult,
     SimMemo,
     _grouped_knapsack,
@@ -542,8 +543,12 @@ SWAP_REPAIR_MAX_SIMS = 24
 # clearly worse ones, and non-additivity is a ~0.1 s effect.
 _SWAP_ESTIMATE_WINDOW = 0.15
 
-# Single-part builds simmed by the final guard in _swap_repair.
+# Single-part builds simmed by _single_part_guard after refine_build.
 _SINGLE_PART_GUARD_SIMS = 2
+
+# Extra select -> swap -> refine passes after one whose drop-one pass removed
+# a part, each without the parts dropped so far (re-spends the freed budget).
+RESPEND_ROUNDS = 2
 
 
 def _swap_repair(
@@ -571,9 +576,14 @@ def _swap_repair(
     rules once a selected part is removed, the swapped build is simulated as a
     whole (applied in the canonical ``roi.apply_order_ids`` order); a swap is
     kept only when the joint metric strictly improves. At most ``max_sims``
-    extra sims are spent in total, the last few of them on checking the top
-    single-part builds so the result is never worse than the best single part
-    it ranked.
+    extra sims are spent in total, less the ``_SINGLE_PART_GUARD_SIMS`` that
+    ``_single_part_guard`` spends after ``refine_build``.
+
+    The single-part guard used to run here, before the drop-one pass: a
+    stacked build that one redundant part dragged below the best single part
+    was collapsed to that single part, although dropping the redundant part
+    would have given a far better build (ZX-10R 2004, ₹5M, max trap: 262.7
+    km/h with the guard here vs 281.4 after refine; audit 2026-12-22 O1).
 
     ``sim_fn`` (``BikeConfig -> (et_s, trap_ms)``) defaults to
     ``predictor.full_sim`` — always the full physics sim, never the surrogate.
@@ -661,22 +671,79 @@ def _swap_repair(
         if not improved:
             break
 
-    # Never return a build that is worse than the best single part it ranked:
-    # a stacked build can be dragged down by interactions that one-for-one
-    # swaps cannot unwind. The top few affordable single parts are simmed as
-    # whole builds and win when they beat the refined build.
+    return current, sims
+
+
+def _build_value(goal: str, et: float, trap: float) -> float:
+    """The objective as larger-is-better (trap for max_trap, -ET otherwise)."""
+    return trap if goal == "max_trap" else -et
+
+
+def _single_part_guard(
+    base_config,
+    refined: BuildRefinement,
+    individual: list[PartROIResult],
+    pool: list[PartROIResult],
+    budget_inr: float,
+    goal: str,
+    *,
+    parts_repo,
+    sim_fn,
+    group_key=None,
+    min_delta_et_ms: float = 5.0,
+    on_sim=None,
+) -> tuple[BuildRefinement, int]:
+    """Never return a build that is worse than the best single part it ranked.
+
+    A stacked build can be dragged down by interactions that neither the swap
+    pass nor the drop-one pass unwinds. The top ``_SINGLE_PART_GUARD_SIMS``
+    affordable single parts are simmed as whole builds; one that beats the
+    REFINED build is refined itself (gearing re-choice, drop-one) and replaces
+    it. Runs after ``refine_build`` so it compares against the build the
+    optimizer would actually ship. Returns (refinement, sims_used).
+    """
+    gain = _objective_gain(goal)
+    cur_value = _build_value(goal, refined.et_s, refined.trap_ms)
+    cur_ids = {r.part_id for r in refined.selected}
     singles = sorted(
-        (r for r in individual if worthwhile(r) and r.price_inr <= budget_inr),
+        (
+            r
+            for r in individual
+            if r.is_compatible
+            and passes_noise_floor(gain(r), min_delta_et_ms)
+            and r.price_inr <= budget_inr
+        ),
         key=lambda r: -gain(r),
     )[:_SINGLE_PART_GUARD_SIMS]
+    sims = 0
+    best = refined
     for r in singles:
-        if len(current) == 1 and current[0].part_id == r.part_id:
+        if cur_ids == {r.part_id}:
             continue
-        m = build_metric([r])
+        try:
+            et, trap = score_build(base_config, [r], parts_repo, sim_fn)
+        except Exception:  # noqa: BLE001 — an unappliable single is skipped
+            continue
         sims += 1
-        if m is not None and m > cur_metric + 1e-9:
-            current, cur_metric = [r], m
-    return current, sims
+        if _build_value(goal, et, trap) <= cur_value + 1e-9:
+            continue
+        alt = refine_build(
+            base_config,
+            [r],
+            pool,
+            budget_inr,
+            parts_repo,
+            sim_fn,
+            objective=goal,
+            group_key=group_key,
+            on_sim=on_sim,
+        )
+        sims += alt.sims
+        alt_value = _build_value(goal, alt.et_s, alt.trap_ms)
+        if alt_value > cur_value + 1e-9:
+            best, cur_value = alt, alt_value
+            cur_ids = {x.part_id for x in alt.selected}
+    return best, sims
 
 
 # ─────────────────────────────────────────────────────────────────────────
@@ -868,10 +935,6 @@ def optimize_build(
     def group_key(r: PartROIResult):
         return _knapsack_group_key(r, position_of, slot_of)
 
-    selected = _select_build(
-        individual, float(budget_inr), goal, position_of=position_of, slot_of=slot_of
-    )
-
     roi_by_id = {r.part_id: r for r in individual}
     verified: dict[int, tuple[float, float]] = {}
     surrogate_mode = predictor.surrogate is not None and predictor.allow_fallback
@@ -906,64 +969,6 @@ def optimize_build(
             )
         return n
 
-    # Surrogate-scored runs: re-verify the SELECTED parts with the full sim
-    # and re-select until the pick stabilises (≤3 rounds). Surrogate delta
-    # noise on a single part (±0.03-0.10s) is harmless for ranking the bulk
-    # of the catalog but can promote a phantom pick into the build or hold a
-    # real gain out of it; simming just the winners (10-20 sims) pins every
-    # part that actually spends budget to its true physics delta.
-    n_verify_sims = 0
-    if surrogate_mode and selected:
-        for _round in range(3):
-            todo = [r.part_id for r in selected if r.part_id not in verified]
-            if not todo:
-                break
-            n_verify_sims += _verify(
-                todo, 0.90, 0.95, "Verifying selected parts (full sim)"
-            )
-            reselected = _select_build(
-                individual,
-                float(budget_inr),
-                goal,
-                position_of=position_of,
-                slot_of=slot_of,
-            )
-            if {r.part_id for r in reselected} == {r.part_id for r in selected}:
-                selected = reselected
-                break
-            selected = reselected
-
-    # Joint-sim swap repair: the knapsack adds up INDIVIDUAL gains, but parts
-    # overlap, so the additive optimum is not always the combined-sim optimum.
-    # A bounded set of one-for-one swaps is scored on the combined build and
-    # strict improvements are kept; the result is never worse than the best
-    # single part. Runs before refine_build so the gearing re-choice and the
-    # drop-one pass see the repaired build.
-    swap_sims = 0
-    if selected:
-        try:
-            selected, swap_sims = _swap_repair(
-                base_config,
-                selected,
-                individual,
-                float(budget_inr),
-                goal,
-                parts_repo=parts_repo,
-                predictor=predictor,
-                position_of=position_of,
-                slot_of=slot_of,
-                progress_cb=progress_cb,
-                sim_fn=full_et,
-            )
-        except Exception as exc:  # noqa: BLE001 — keep the knapsack pick
-            # (a job cancellation is a BaseException and still propagates)
-            warnings.warn(f"optimize_build: swap pass failed ({exc}); skipped")
-
-    # Combined build — ALWAYS the full physics sim of the exact part list
-    # (the surrogate cannot see quickshifters, chains or clutch kits; scoring
-    # the combined build through it under-reported a real -0.324 s build as
-    # -0.180 s). refine_build re-chooses gearing jointly and drops any part
-    # whose removal makes the build faster.
     _ref_done = [0]
 
     def _on_ref_sim():
@@ -974,25 +979,146 @@ def optimize_build(
                 "Verifying combined build (full sim)",
             )
 
-    pool = [r for r in individual if r.price_inr <= float(budget_inr)]
+    n_verify_sims = 0
+    swap_sims = 0
+    guard_sims = 0
+    excluded: set[int] = set()
+    dropped_ids: list[int] = []
     refinement = None
-    try:
-        refinement = refine_build(
-            base_config,
-            selected,
-            pool,
+    combined_et, combined_trap_ms = base_et_s, base_trap_ms
+    selected: list[PartROIResult] = []
+    best_value = None
+    for _pass in range(1 + RESPEND_ROUNDS):
+        candidates = [r for r in individual if r.part_id not in excluded]
+        picked = _select_build(
+            candidates,
             float(budget_inr),
-            parts_repo,
-            full_et,
-            objective=goal,
-            group_key=group_key,
-            on_sim=_on_ref_sim,
+            goal,
+            position_of=position_of,
+            slot_of=slot_of,
         )
-        selected = refinement.selected
-        combined_et, combined_trap_ms = refinement.et_s, refinement.trap_ms
-    except Exception as exc:  # noqa: BLE001 — report stock, never a fiction
-        warnings.warn(f"optimize_build: combined sim failed ({exc}); reporting stock")
-        selected, combined_et, combined_trap_ms = [], base_et_s, base_trap_ms
+
+        # Surrogate-scored runs: re-verify the SELECTED parts with the full
+        # sim and re-select until the pick stabilises (≤3 rounds). Surrogate
+        # delta noise on a single part (±0.03-0.10s) is harmless for ranking
+        # the bulk of the catalog but can promote a phantom pick into the
+        # build or hold a real gain out of it; simming just the winners
+        # (10-20 sims) pins every part that actually spends budget to its
+        # true physics delta.
+        if surrogate_mode and picked:
+            for _round in range(3):
+                todo = [r.part_id for r in picked if r.part_id not in verified]
+                if not todo:
+                    break
+                n_verify_sims += _verify(
+                    todo, 0.90, 0.95, "Verifying selected parts (full sim)"
+                )
+                reselected = _select_build(
+                    candidates,
+                    float(budget_inr),
+                    goal,
+                    position_of=position_of,
+                    slot_of=slot_of,
+                )
+                if {r.part_id for r in reselected} == {r.part_id for r in picked}:
+                    picked = reselected
+                    break
+                picked = reselected
+
+        if not picked:
+            break
+
+        # Joint-sim swap repair: the knapsack adds up INDIVIDUAL gains, but
+        # parts overlap, so the additive optimum is not always the
+        # combined-sim optimum. A bounded set of one-for-one swaps is scored
+        # on the combined build and strict improvements are kept. Runs before
+        # refine_build so the gearing re-choice and the drop-one pass see the
+        # repaired build.
+        try:
+            picked, n_swap = _swap_repair(
+                base_config,
+                picked,
+                candidates,
+                float(budget_inr),
+                goal,
+                parts_repo=parts_repo,
+                predictor=predictor,
+                position_of=position_of,
+                slot_of=slot_of,
+                progress_cb=progress_cb,
+                sim_fn=full_et,
+            )
+            swap_sims += n_swap
+        except Exception as exc:  # noqa: BLE001 — keep the knapsack pick
+            # (a job cancellation is a BaseException and still propagates)
+            warnings.warn(f"optimize_build: swap pass failed ({exc}); skipped")
+
+        # Combined build — ALWAYS the full physics sim of the exact part list
+        # (the surrogate cannot see quickshifters, chains or clutch kits;
+        # scoring the combined build through it under-reported a real
+        # -0.324 s build as -0.180 s). refine_build re-chooses gearing jointly
+        # and drops any part whose removal makes the build faster.
+        pool = [r for r in candidates if r.price_inr <= float(budget_inr)]
+        try:
+            this = refine_build(
+                base_config,
+                picked,
+                pool,
+                float(budget_inr),
+                parts_repo,
+                full_et,
+                objective=goal,
+                group_key=group_key,
+                on_sim=_on_ref_sim,
+            )
+        except Exception as exc:  # noqa: BLE001 — report stock, never a fiction
+            warnings.warn(
+                f"optimize_build: combined sim failed ({exc}); reporting stock"
+            )
+            if refinement is None:
+                selected, combined_et, combined_trap_ms = (
+                    [],
+                    base_et_s,
+                    base_trap_ms,
+                )
+            break
+        value = _build_value(goal, this.et_s, this.trap_ms)
+        if best_value is None or value > best_value + 1e-9:
+            refinement, best_value = this, value
+            selected = this.selected
+            combined_et, combined_trap_ms = this.et_s, this.trap_ms
+        dropped_ids += [r.part_id for r in this.dropped]
+        # Re-spend the budget the drop-one pass freed: a dropped part fixed
+        # the same limit as a part the build keeps (a swingarm extension
+        # under a wheelie bar), so the knapsack, which adds single-part gains,
+        # bought both. Select again without the dropped parts and keep
+        # whichever pass sims faster (audit 2026-12-22 O2: K5 at ₹60k went
+        # 9.185 s with ₹21.6k unspent; brute force found 8.663 s).
+        if not this.dropped:
+            break
+        excluded |= {r.part_id for r in this.dropped}
+
+    # Never worse than the best single part on its own (after refine, so a
+    # stacked build is judged on what it ships as, not before its redundant
+    # parts are dropped — audit 2026-12-22 O1).
+    if refinement is not None:
+        try:
+            refinement, guard_sims = _single_part_guard(
+                base_config,
+                refinement,
+                individual,
+                [r for r in individual if r.price_inr <= float(budget_inr)],
+                float(budget_inr),
+                goal,
+                parts_repo=parts_repo,
+                sim_fn=full_et,
+                group_key=group_key,
+                on_sim=_on_ref_sim,
+            )
+            selected = refinement.selected
+            combined_et, combined_trap_ms = refinement.et_s, refinement.trap_ms
+        except Exception as exc:  # noqa: BLE001 — keep the refined build
+            warnings.warn(f"optimize_build: single-part guard failed ({exc})")
 
     if surrogate_mode and selected:
         # Parts the swap pass or the gearing re-choice brought in get their
@@ -1045,9 +1171,10 @@ def optimize_build(
     stats = {**predictor.stats(), **extra_stats, "verify_sims": n_verify_sims}
     stats["final_sims"] = n_final_sims[0]
     stats["swap_repair_sims"] = swap_sims
+    stats["single_part_guard_sims"] = guard_sims
     if refinement is not None:
         stats["gearing_rechosen"] = refinement.gearing_changed
-        stats["dropped_part_ids"] = [r.part_id for r in refinement.dropped]
+        stats["dropped_part_ids"] = dropped_ids
 
     return OptimizedBuild(
         bike_name=base_config.name,

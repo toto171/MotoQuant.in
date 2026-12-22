@@ -62,13 +62,12 @@ Usage
 from __future__ import annotations
 
 import copy
-import warnings
 from dataclasses import dataclass
 
 import numpy as np
 
-from .. import engine_select
 from ..models import BikeConfig, DynoCurve
+from .sobol import DNF_RETRY_MAX_TIME_S, quarter_et_or_nan
 
 # ─────────────────────────────────────────────────────────────────
 # Result dataclass
@@ -168,6 +167,10 @@ class BayesianBuildOptimizer:
         "gearing_ratio_delta": (-0.10, 0.10),  # multiplicative factor
     }
 
+    # Largest detune the power knob may search, as a fraction of the bike's
+    # own peak power (the absolute floor above applies to bikes over 60 hp).
+    MAX_DETUNE_FRACTION = 0.5
+
     # Approximate cost per unit of IMPROVEMENT (INR). Used to estimate the
     # build cost and apply the budget penalty. Costs are one-sided where only
     # one direction is a purchase: adding power / grip and SHEDDING mass cost
@@ -218,14 +221,20 @@ class BayesianBuildOptimizer:
         self.n_iterations = n_iterations
         self.verbose = verbose
 
+        # Per-bike search window: the power knob may not take more than
+        # MAX_DETUNE_FRACTION of the bike's own peak power. The old fixed
+        # -30 hp floor put 142 catalog bikes (under 32 hp) at the 1 hp clamp,
+        # where they never reach the quarter (audit 2026-12-22 O3).
+        lo_hp, hi_hp = self.PARAM_BOUNDS["power_delta_hp"]
+        nominal_hp = float(self.base_config.engine.peak_power_hp or 0.0)
+        self.param_bounds = dict(self.PARAM_BOUNDS)
+        self.param_bounds["power_delta_hp"] = (
+            max(lo_hp, -self.MAX_DETUNE_FRACTION * nominal_hp),
+            hi_hp,
+        )
+
         # Get baseline ET
-        try:
-            engine = engine_select.make_engine(self.base_config)
-            result = engine.run()
-            self.base_et_s = result.time_quarter
-        except Exception as exc:
-            warnings.warn(f"BayesianBuildOptimizer: baseline sim failed — {exc}")
-            self.base_et_s = float("nan")
+        self.base_et_s = self._run_et(self.base_config)
 
         # Storage for BO iterations
         self.X_samples: list[np.ndarray] = []  # parameter vectors
@@ -306,14 +315,10 @@ class BayesianBuildOptimizer:
         return cfg
 
     def _run_et(self, config: BikeConfig) -> float:
-        """Run a simulation and return quarter-mile ET in seconds."""
-        try:
-            engine = engine_select.make_engine(config)
-            result = engine.run()
-            return result.time_quarter
-        except Exception as exc:
-            warnings.warn(f"BayesianBuildOptimizer: sim failed — {exc}")
-            return float("nan")
+        """Run a simulation and return quarter-mile ET in seconds (NaN when
+        the run fails or never reaches the quarter, never the 0.0 a DNF leaves
+        in ``time_quarter``; see ``sobol.quarter_et_or_nan``)."""
+        return quarter_et_or_nan(config, label="BayesianBuildOptimizer")
 
     def _objective_with_penalty(
         self,
@@ -328,6 +333,12 @@ class BayesianBuildOptimizer:
         cost = self._estimate_cost(params)
         cfg = self._apply_params_to_config(params)
         et = self._run_et(cfg)
+        if not np.isfinite(et):
+            # A run that fails or misses the quarter even in the long retry
+            # window is a terrible build, never a fast one: score it at that
+            # window (a lower bound on its true ET) so the GP stays finite and
+            # EI steers away from it.
+            et = DNF_RETRY_MAX_TIME_S
 
         # Apply budget penalty: if cost > budget, add a large penalty to ET
         if cost > self.budget_inr:
@@ -365,11 +376,11 @@ class BayesianBuildOptimizer:
                 "pip install botorch gpytorch --break-system-packages"
             ) from exc
 
-        param_names = list(self.PARAM_BOUNDS.keys())
+        param_names = list(self.param_bounds.keys())
         bounds = torch.tensor(
             [
-                [self.PARAM_BOUNDS[k][0] for k in param_names],
-                [self.PARAM_BOUNDS[k][1] for k in param_names],
+                [self.param_bounds[k][0] for k in param_names],
+                [self.param_bounds[k][1] for k in param_names],
             ],
             dtype=torch.float32,
         )
