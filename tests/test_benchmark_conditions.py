@@ -56,6 +56,41 @@ def test_every_listed_row_is_a_benchmark_row():
     assert missing == [], f"conditions for rows that do not exist: {missing}"
 
 
+def test_every_listed_row_is_scored_by_a_catalog_bike():
+    """A conditions row can name a real benchmark row that no catalog bike
+    is scored against (codebase audit G10: ``honda|vtr1000 sp2|2005`` sat
+    beside the RC51 group that scores the same test). Its statements then
+    change nothing, and nobody notices."""
+    bm = pws._bench_map()
+    scored = set()
+    for spec in ALL_KNOWN_BIKES:
+        rec = {
+            "manufacturer": spec.manufacturer,
+            "model": spec.model_name,
+            "year_from": spec.year_from,
+            "year_to": spec.year_to,
+        }
+        scored.update(t[4] for t in pws.tests_for(rec, bm))
+    listed = {
+        bc.row_key(r["manufacturer"], r["model"], r["year"], r.get("test_id"))
+        for r in DATA["rows"]
+    }
+    assert sorted(listed - scored) == []
+
+
+def test_a_derived_row_does_not_carry_another_bikes_measured_figures():
+    """Codebase audit G8: the GSX-S1000GT row (a derived row that borrows
+    the GSX-S1000F's Sport Rider 1/16 time) also carried the F test bike's
+    scale weight and dyno power, so the GT was simulated as the F."""
+    for row in DATA["rows"]:
+        printed = (row.get("measured_bike") or {}).get("printed")
+        if not printed or row.get("test_id"):
+            continue
+        key = bc.row_key(row["manufacturer"], row["model"], row["year"])
+        src = next(b[5] for b in BENCHMARKS if bc.row_key(b[0], b[1], b[2]) == key)
+        assert sweep_lib.source_weight(src) >= 0.5, (key, src)
+
+
 def test_the_file_loads_and_covers_the_magazine_eras():
     loaded = bc.load_conditions()
     assert len(loaded) == len(DATA["rows"]) >= 55
@@ -250,8 +285,10 @@ def test_measured_bike_figures_are_the_table_row():
     ]
     # 52 bound Sport Rider rows, and since 2026-12-15 the rows of
     # tests/test_sport_rider_second_tests.py (72; three more second tests on
-    # 2026-12-16)
-    assert len(measured) == 127
+    # 2026-12-16). Two fewer since the 2026-12-22 audit: the unscored
+    # "VTR1000 SP2" 2005 row (G10) and the GSX-S1000GT, a derived row that
+    # carried the GSX-S1000F test bike's figures (G8).
+    assert len(measured) == 125
     for row in measured:
         assert row["profile"].startswith("sport-rider"), row
         ref = row["measured_bike"]

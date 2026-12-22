@@ -400,6 +400,21 @@ def print_comparison(entries, results):
 # ═══════════════════════════════════════════
 
 
+def _id_list(text: str) -> str:
+    """argparse type for a comma-separated list of catalog ids
+    (``--apply-parts 3,5,8``): returns the text unchanged once every item is
+    a positive whole number, so a typo is a one-line usage error (exit 2)
+    instead of a ``ValueError`` traceback from ``int()``."""
+    items = [item.strip() for item in text.split(",")]
+    bad = [item for item in items if not (item.isascii() and item.isdigit())]
+    if bad or not items:
+        raise argparse.ArgumentTypeError(
+            f"expected comma-separated ids such as 3,5,8; not an id: "
+            f"{', '.join(repr(b) for b in bad) or repr(text)}"
+        )
+    return text
+
+
 def _run_distance_m(text: str) -> float:
     """argparse type for ``--distance``: a finite number of metres beyond the
     start beam.
@@ -799,47 +814,22 @@ def cmd_sim(args):
             if rear_tire_params is None:
                 print(f"  Warning: rear tire ID {rear_tire_id} not found, skipping")
             else:
-                # Apply rear tire parameters to config. Grip moves by the ratio
-                # of this tyre to the bike's OEM rear tyre, the rule of every
-                # swap path (tire_repo.swapped_rear_mu); the slide and Pacejka
-                # peak values keep their proportion to the peak.
+                # Grip moves by the ratio of this tyre to the bike's OEM rear
+                # tyre, the rule of every swap path (tire_repo.swapped_rear_mu)
+                # and all the API changes. Nothing else is copied from the
+                # tyre table: its radius, inertia, rolling-resistance and
+                # thermal columns are on the table's own scale, not this
+                # bike's (KNOWN_TRAPS T36), and copying them moved every bike
+                # fitted with the tyre it already wears (0.15 s on average,
+                # up to 0.87 s).
                 from .database.tire_repo import swapped_rear_mu
 
                 cfg_row = db.bikes.get_config(config_id) or {}
                 oem_mu = db.tires.oem_rear_mu(cfg_row.get("bike_model_id"))
-                new_mu = swapped_rear_mu(
+                config.tires.mu_peak = swapped_rear_mu(
                     config.tires.mu_peak, rear_tire_params.mu_peak, oem_mu
                 )
-                grip_scale = new_mu / rear_tire_params.mu_peak
-                config.tires.mu_peak = new_mu
-                config.tires.mu_slide = rear_tire_params.mu_slide * grip_scale
-                config.tires.load_sensitivity_k = rear_tire_params.load_sensitivity_k
-                config.tires.pacejka_B = rear_tire_params.pacejka_B
-                config.tires.pacejka_C = rear_tire_params.pacejka_C
-                config.tires.pacejka_D = rear_tire_params.pacejka_D * grip_scale
-                config.tires.pacejka_E = rear_tire_params.pacejka_E
-                config.tires.rear_rolling_radius_m = (
-                    rear_tire_params.rear_rolling_radius_m
-                )
-                config.tires.rear_size = rear_tire_params.rear_size
                 config.tires.rear_model = rear_tire_params.rear_model
-                config.tires.rear_pressure_psi = rear_tire_params.rear_pressure_psi
-                config.tires.rear_mass_kg = rear_tire_params.rear_mass_kg
-                config.tires.rear_inertia_kgm2 = rear_tire_params.rear_inertia_kgm2
-                config.tires.optimal_temp_c = rear_tire_params.optimal_temp_c
-                config.tires.reversion_temp_c = rear_tire_params.reversion_temp_c
-                config.tires.thermal_conductivity = (
-                    rear_tire_params.thermal_conductivity
-                )
-                config.tires.tread_mass_kg = rear_tire_params.tread_mass_kg
-                config.tires.specific_heat_rubber = (
-                    rear_tire_params.specific_heat_rubber
-                )
-                config.tires.crr_base = rear_tire_params.crr_base
-                config.tires.crr_speed_coeff = rear_tire_params.crr_speed_coeff
-                config.tires.crr_temp_coeff = rear_tire_params.crr_temp_coeff
-                config.tires.growth_coeff = rear_tire_params.growth_coeff
-                config.tires.tire_construction = rear_tire_params.tire_construction
                 tire_mods.append(
                     f"rear: {rear_tire_params.rear_model} ({rear_tire_params.rear_size})"
                 )
@@ -853,14 +843,9 @@ def cmd_sim(args):
             if front_tire_params is None:
                 print(f"  Warning: front tire ID {front_tire_id} not found, skipping")
             else:
-                # Apply front tire rolling radius only (front doesn't dominate drag traction)
-                config.tires.front_rolling_radius_m = (
-                    front_tire_params.rear_rolling_radius_m
-                )
-                config.tires.front_size = front_tire_params.rear_size
-                config.tires.front_pressure_psi = front_tire_params.rear_pressure_psi
-                config.tires.front_mass_kg = front_tire_params.rear_mass_kg
-                config.tires.front_inertia_kgm2 = front_tire_params.rear_inertia_kgm2
+                # A front tyre is named in the output and changes nothing in
+                # the run, as on the API: drive traction is the rear tyre's,
+                # and the table's radius and inertia are not this bike's.
                 tire_mods.append(
                     f"front: {front_tire_params.rear_model} ({front_tire_params.rear_size})"
                 )
@@ -3260,7 +3245,7 @@ def build_parser() -> argparse.ArgumentParser:
     # Parts
     p_sim.add_argument(
         "--apply-parts",
-        type=str,
+        type=_id_list,
         help="Comma-separated part IDs to apply (e.g., 3,5,8)",
     )
     p_sim.add_argument(
@@ -3344,7 +3329,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_parts.add_argument(
         "--build-cost",
-        type=str,
+        type=_id_list,
         metavar="IDS",
         help="Calculate total cost for part IDs (e.g., 3,5,8,12)",
     )
@@ -3596,6 +3581,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_roi.add_argument(
         "--part-ids",
+        type=_id_list,
         metavar="ID,ID,...",
         help="Comma-separated part IDs to evaluate (default: all parts)",
     )

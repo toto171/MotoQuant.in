@@ -275,15 +275,17 @@ class LocalBackend:
 
     def simulate_quick(self, payload: dict) -> dict:
         api = self._mod()
-        return self._call(api.simulate_quick, api.QuickSimRequest(**payload))
+        # The request model is built inside _call: a rejected argument is a
+        # tool error the model can read and correct, not a transport fault.
+        return self._call(lambda: api.simulate_quick(api.QuickSimRequest(**payload)))
 
     def top_speed(self, payload: dict) -> dict:
         api = self._mod()
-        return self._call(api._topspeed_impl, api.TopSpeedRequest(**payload))
+        return self._call(lambda: api._topspeed_impl(api.TopSpeedRequest(**payload)))
 
     def compare(self, payload: dict) -> dict:
         api = self._mod()
-        return self._call(api._compare_impl, api.CompareRequest(**payload))
+        return self._call(lambda: api._compare_impl(api.CompareRequest(**payload)))
 
     # -- local-only: arbitrary sprocket swap -------------------------------
     def simulate_gearing(self, base: dict, front: int, rear: int) -> dict:
@@ -511,7 +513,7 @@ def _slim_sim(res: dict) -> dict:
 
 
 def _t_search_bikes(backend: Any, args: dict) -> dict:
-    limit = min(int(args.get("limit") or 15), 50)
+    limit = max(1, min(int(args.get("limit") or 15), 50))
     res = backend.list_bikes(
         search=args.get("query"),
         manufacturer=args.get("manufacturer"),
@@ -670,7 +672,7 @@ def _t_list_venues(backend: Any, _args: dict) -> dict:
 
 
 def _t_search_parts(backend: Any, args: dict) -> dict:
-    limit = min(int(args.get("limit") or 20), 60)
+    limit = max(1, min(int(args.get("limit") or 20), 60))
     kw: dict[str, Any] = {"limit": 500 if args.get("bike_id") else limit}
     if args.get("bike_id"):
         kw["bike_id"] = _need_int(args, "bike_id")

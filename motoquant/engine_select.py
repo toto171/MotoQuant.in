@@ -150,6 +150,9 @@ def engine_info() -> dict:
             info["fallback_reason"] = fallback_reason()
     except Exception as exc:  # never let diagnostics break a health probe
         log.warning("engine_info: native probe failed: %s", exc)
-        info["engine"] = "python"
+        # Forced native with no usable core: make_engine raises the same
+        # error for every simulation, so "python" here would report a working
+        # engine while each sim route answers 500.
+        info["engine"] = "unavailable" if mode == "native" else "python"
         info["native_error"] = str(exc)
     return info

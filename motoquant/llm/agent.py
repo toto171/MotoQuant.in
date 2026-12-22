@@ -43,7 +43,7 @@ from typing import Any
 
 import numpy as np
 
-from ..constants import MS_TO_KMH, MS_TO_MPH
+from ..constants import MAX_MASS_REMOVAL_FRACTION, MS_TO_KMH, MS_TO_MPH
 from ..physics import effective_et
 from .client import (
     AgentStep,
@@ -270,6 +270,43 @@ def _venue_env(db, venue_id: int | None):
         return None
 
 
+# The bounds the simulation routes put on the same inputs (the Field limits
+# of QuickSimRequest / ConditionsRequest in motoquant/api.py). A tool call is
+# held to them too: chat used to simulate a -5,000 m altitude, 500 % humidity
+# or a +1,000,000 % power change and hand the figure back as a result.
+_ARG_BOUNDS: dict[str, tuple[float, float]] = {
+    "ambient_temp_c": (-30.0, 60.0),
+    "humidity_pct": (0.0, 100.0),
+    "altitude_m": (-500.0, 8000.0),
+    "headwind_kmh": (-200.0, 200.0),
+    "power_boost_pct": (-50.0, 200.0),
+    "mass_delta_kg": (-100.0, 200.0),
+    "rider_mass_kg": (20.0, 250.0),
+}
+# Same cap as QuickSimRequest.part_ids.
+MAX_TOOL_PART_IDS = 30
+
+
+def _check_arg_bounds(args: dict[str, Any]) -> None:
+    """Raise ValueError (the tool's error channel, which the model reads and
+    can correct) for an argument outside the simulation routes' limits."""
+    for key, (lo, hi) in _ARG_BOUNDS.items():
+        value = args.get(key)
+        if value is None or value == "":
+            continue
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            raise ValueError(f"{key} must be a number (got {value!r})") from None
+        if not (lo <= number <= hi):  # also false for NaN
+            raise ValueError(f"{key} must be between {lo:g} and {hi:g} (got {value!r})")
+    part_ids = args.get("part_ids") or []
+    if len(part_ids) > MAX_TOOL_PART_IDS:
+        raise ValueError(
+            f"part_ids takes at most {MAX_TOOL_PART_IDS} ids (got {len(part_ids)})"
+        )
+
+
 def _apply_env_args(config, args: dict[str, Any]) -> None:
     env = config.environment
     if args.get("ambient_temp_c") is not None:
@@ -414,6 +451,7 @@ def _build_config_for(ctx: AgentContext, args: dict[str, Any]):
     bike_id = _as_int(args.get("bike_id"))
     if not bike_id:
         raise ValueError("bike_id is required (use search_bikes first)")
+    _check_arg_bounds(args)
 
     config_row = db.bikes.get_current_config(bike_id)
     if config_row is None:
@@ -431,6 +469,12 @@ def _build_config_for(ctx: AgentContext, args: dict[str, Any]):
     if args.get("power_boost_pct"):
         notes.append(f"power {float(args['power_boost_pct']):+g}%")
     if args.get("mass_delta_kg"):
+        stock_dry = float(config.chassis.dry_mass_kg)
+        if float(args["mass_delta_kg"]) < -MAX_MASS_REMOVAL_FRACTION * stock_dry:
+            raise ValueError(
+                f"mass_delta_kg {float(args['mass_delta_kg']):g} removes more than "
+                f"half of this bike's {stock_dry:.0f} kg dry mass"
+            )
         config.chassis.dry_mass_kg += float(args["mass_delta_kg"])
         notes.append(f"mass {float(args['mass_delta_kg']):+g} kg")
     if args.get("rider_mass_kg"):
@@ -466,7 +510,8 @@ def _build_config_for(ctx: AgentContext, args: dict[str, Any]):
                         "detail": "The part could not be applied.",
                     }
                 )
-        skipped.sort(key=lambda d: ids.index(d["id"]))  # request order
+        order = {pid: n for n, pid in enumerate(ids)}
+        skipped.sort(key=lambda d: order[d["id"]])  # request order
         notes.parts_applied = applied
         notes.parts_skipped = [d["id"] for d in skipped]
         notes.parts_skipped_detail = skipped
@@ -1322,6 +1367,9 @@ def _exec_optimize_build(ctx: AgentContext, args: dict) -> dict:
         try:
             budget = min(float(budget), AGENT_MAX_BUDGET_INR)
         except (TypeError, ValueError):
+            budget = tier_info["default_budget_inr"]
+        # A negative or NaN budget is no budget: take the tier's own.
+        if budget is not None and not (budget >= 0):
             budget = tier_info["default_budget_inr"]
     goal = args.get("goal") or "min_et"
 

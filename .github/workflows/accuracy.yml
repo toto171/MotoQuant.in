@@ -25,15 +25,12 @@ on:
     paths:
       - "motoquant/**"
       - "rust/**"
-      - "scripts/accuracy_tracker.py"
-      - "scripts/phys_weighted_sweep.py"
-      - "scripts/sweep_lib.py"
-      - "scripts/sweep_with_clusters.py"
-      - "scripts/validation_sweep.py"
-      - "scripts/gen_accuracy_viz_data.py"
-      - "scripts/outlier_review.py"
-      - "scripts/check_benchmark_review.py"
-      - "scripts/benchmark_holds.json"
+      # Everything under scripts/: the measurement reads more of it than a
+      # hand-kept list remembered. benchmark_conditions.json (one value there
+      # moved the headline from 0.219 to 0.285 s with no gate firing),
+      # benchmark_conditions.py and benchmark_review.py were all missing.
+      # tests/test_audit_gates_2026_12_22.py holds both lists to these globs.
+      - "scripts/**"
       - "reports/accuracy/**"
       - "requirements-api.lock"
       - ".github/workflows/accuracy.yml"
@@ -43,15 +40,7 @@ on:
     paths:
       - "motoquant/**"
       - "rust/**"
-      - "scripts/accuracy_tracker.py"
-      - "scripts/phys_weighted_sweep.py"
-      - "scripts/sweep_lib.py"
-      - "scripts/sweep_with_clusters.py"
-      - "scripts/validation_sweep.py"
-      - "scripts/gen_accuracy_viz_data.py"
-      - "scripts/outlier_review.py"
-      - "scripts/check_benchmark_review.py"
-      - "scripts/benchmark_holds.json"
+      - "scripts/**"
       - "reports/accuracy/**"
       - "requirements-api.lock"
       - ".github/workflows/accuracy.yml"

@@ -16,7 +16,8 @@ FAST_TESTS := tests/test_validation.py tests/test_scraper.py \
               tests/test_benchmark_review.py tests/test_benchmark_sources.py \
               tests/test_wheel_dyno_power.py tests/test_launch_clutch_heat.py \
               tests/test_benchmark_conditions.py tests/test_sport_rider_tables.py \
-              tests/test_measured_kerb_weights.py tests/test_power_units.py tests/test_drag_order.py tests/test_engine_geometry.py
+              tests/test_measured_kerb_weights.py tests/test_power_units.py tests/test_drag_order.py tests/test_engine_geometry.py \
+              tests/test_physics_invariants.py tests/test_regression_snapshot.py tests/test_audit_gates_2026_12_22.py
 
 .DEFAULT_GOAL := help
 
@@ -114,7 +115,7 @@ engine-layouts: ## Catalog layout gate: cylinder_config vs maker documents (scri
 
 .PHONY: audit
 audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
-	$(PY) scripts/audit_headline_stats.py
+	$(PY) scripts/audit_headline_stats.py --fail-on-drift
 	$(PY) web/scripts/gen_bike_ids.py --check
 
 # ── Rebuilding the catalog and its caches ─────────────────────────────────
@@ -204,7 +205,12 @@ test-slow: ## Slow integration tests (full physics on parts, recommendations)
 
 # ── The pre-PR gate ────────────────────────────────────────────────────────
 .PHONY: check
-check: lint fmt-check baselines intake-review benchmark-review test-fast ## Fast pre-PR gate (lint+fmt+baselines+intake and benchmark reviews+fast tests)
+check: lint fmt-check baselines intake-review benchmark-review benchmark-market engine-ratings engine-layouts rated-power test-fast ## Fast pre-PR gate (lint+fmt+baselines+every catalog gate CI runs+fast tests; accuracy too when the Rust core is built)
+	@if $(PY) -c "import sys; from motoquant import engine_select as e; sys.exit(0 if e.native_active() else 1)" 2>/dev/null; then \
+	  $(MAKE) --no-print-directory accuracy; \
+	else \
+	  echo "accuracy gate skipped: the Rust core is not built (make native; CI runs it in accuracy.yml)"; \
+	fi
 	@echo ""
 	@echo "✓ Fast gate passed. Run 'make test' for the full suite before opening a PR."
 

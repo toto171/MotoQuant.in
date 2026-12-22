@@ -572,6 +572,12 @@ def scored_deltas(
                 }
             )
         w_et = sum(p["weight"] for p in per)
+        # The bike counts in its class and in the headline at the weight of
+        # its best-sourced test (the first of them when several tie), not at
+        # the weight of whichever row happens to be bound first: a 0.7
+        # magazine row ahead of a 1.0 instrumented second test used to
+        # count the pair at 0.7 (metric version 6).
+        lead = max(per, key=lambda p: p["weight"])
         trap = [p for p in per if p["delta_trap_kmh"] is not None]
         w_trap = sum(p["weight"] for p in trap)
         cl = cluster_for(
@@ -590,8 +596,8 @@ def scored_deltas(
                 "year_from": rec.get("year_from"),
                 "cluster": cl,
                 "delta_s": sum(p["delta_s"] * p["weight"] for p in per) / w_et,
-                "weight": per[0]["weight"],
-                "src": per[0]["src"],
+                "weight": lead["weight"],
+                "src": lead["src"],
                 "delta_trap_kmh": (
                     sum(p["delta_trap_kmh"] * p["weight"] for p in trap) / w_trap
                     if trap
