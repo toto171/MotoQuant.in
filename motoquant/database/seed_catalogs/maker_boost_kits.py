@@ -45,7 +45,10 @@ None drops a key so the model reads "none"). Section 72 rewrites the ZEX
 "Motorcycle 50 HP Kit" as ZEX's 82239 EFI Sportbike Direct Port system
 ("tunable from 50-200 additional HP", "all 4 cyl. EFI-equipped
 sportbikes"), narrowed to the fuel-injected four-cylinder sport rows it
-fitted.
+fitted. Section 74 rewrites the Nitrous Express "40 HP Dry Kit" as NX's
+62000 four-cylinder dry kit, and section 75 the NOS "Litre+" row as NOS's
+03008NOS four-cylinder Fogger kit and the two DynoTune rows as its 602.71
+and 602.72 dry kits for Harley-Davidson (and Victory) EFI bikes.
 
 Section 64 replaces a row that named a kit no maker sells with the kit a
 maker does sell for the same bike (the rule of ``chamber_makers.py``):
@@ -168,7 +171,7 @@ MAKER_BOOST_KITS: dict[str, dict] = {
 }
 
 # old part number -> the kit a maker sells for the same bike (section 64;
-# the rows of sections 70-72 keep their part numbers)
+# the rows of sections 70-75 keep their part numbers)
 REPLACED_BOOST_KITS: dict[str, dict] = {
     "GAR-ZX14R-TURBO": {
         "section": 64,
@@ -367,6 +370,125 @@ REPLACED_BOOST_KITS: dict[str, dict] = {
         "price_usd": 1112.29,
         "retailer": "ZEX / COMP Performance Group (USA)",
         "retailer_url": "https://frsport.com/products/zex-nitrous-system-sport-bike-efi-82239",
+        "availability": "import_only",
+    },
+    # section 74: Nitrous Express's 4-cylinder dry kit for any sportbike air
+    # lid; the row's 40 hp lies between its 25 and 50 hp jets.
+    "NX-40-DRY": {
+        "section": 74,
+        "was": {
+            "brand": "Nitrous Express",
+            "model_name": "NX Motorcycle 40 HP Dry Kit",
+            "reason": (
+                "Nitrous Express sells no '40 HP dry kit'; its dry sportbike kit "
+                "is the 62000 for four-cylinder engines, jetted 15-200 hp"
+            ),
+        },
+        "part_number": "NX-40-DRY",
+        "maker_part_number": "62000-1.0P",
+        "brand": "Nitrous Express",
+        "model_name": "Motorcycle 4-Cylinder Dry System-1.0Lb Bottle",
+        "fits": (
+            "Nitrous Express 62000-1.0P dry direct-port kit for four-cylinder "
+            "engines, 'any Sportbike air lid'; jetting for 15, 20, 25, 50, 75, "
+            "100, 150 and 200 hp; 1.0 lb bottle"
+        ),
+        "match": {"engine_configs": ["I4"]},
+        "price_usd": 457.41,
+        "retailer": "Nitrous Express (USA)",
+        "retailer_url": (
+            "https://nitrousexpress.com/4-cyl-nitrous-systems/"
+            "motorcycle-4-cylinder-dry-system-1-0lb-bottle"
+        ),
+        "availability": "import_only",
+    },
+    # section 75: NOS's Fogger kit for four-cylinder four-strokes over 700 cc
+    # (section 68 found it; the row stood for it without its name).
+    "NOS-WET-60-LITRE": {
+        "section": 75,
+        "was": {
+            "brand": "NOS",
+            "model_name": "Wet System 60-Shot Litre+ Kit",
+            "reason": (
+                "NOS sells no 'Litre+ kit'; its motorcycle kit for big fours is "
+                "the 03008NOS 4-stroke Fogger for four-cylinder engines over "
+                "700 cc"
+            ),
+        },
+        "part_number": "NOS-WET-60-LITRE",
+        "maker_part_number": "03008NOS",
+        "brand": "NOS",
+        "model_name": "Motorcycle/ATV 4-Stroke Fogger Wet Nitrous System, 4 cylinder",
+        "fits": (
+            "NOS 03008NOS Motorcycle/ATV 4-Stroke Fogger wet kit for four-"
+            "cylinder four-strokes over 700 cc (jets 36/48/60/68 hp, max 125 "
+            "hp, 2 lb bottle)"
+        ),
+        "match": {"engine_configs": ["I4"], "stroke_type": 4},
+        "price_usd": 1699.95,
+        "retailer": "NOS / Holley (USA)",
+        "retailer_url": (
+            "https://etektuning.com/i-30698424-nos-nitrous-oxide-system-"
+            "motorcycle-atv-4-stroke-nitrous-system.html"
+        ),
+        "availability": "import_only",
+    },
+    # section 75: DynoTune's dry kits name Harley-Davidson and Victory EFI
+    # bikes, not Indian; jets 15/30/40 hp, "up to an additional 80HP".
+    "DT-HD-EFI-1B": {
+        "section": 75,
+        "was": {
+            "brand": "DynoTune",
+            "model_name": "Harley/Victory EFI Nitrous System — Single Bottle",
+            "reason": (
+                "DynoTune's kit is a dry kit for Harley-Davidson and Victory EFI "
+                "motorcycles, not a wet kit, and names no Indian"
+            ),
+        },
+        "part_number": "DT-HD-EFI-1B",
+        "maker_part_number": "602.71",
+        "brand": "DynoTune",
+        "model_name": "Harley & Victory EFI Motorcycles-Single Bottle",
+        "fits": (
+            "DynoTune 602.71 dry nitrous kit 'for Harley and Victory efi "
+            "motorcycles', jets 15/30/40 hp ('up to an additional 80HP'), one "
+            "12 oz bottle"
+        ),
+        "match": {"manufacturers": ["Harley-Davidson"]},
+        "specs": {"type": "dry_efi"},
+        "price_usd": 349.0,
+        "retailer": "DynoTune Nitrous (USA)",
+        "retailer_url": (
+            "https://www.dynotunenitrous.com/store/scripts/prodView.asp?idproduct=289"
+        ),
+        "availability": "import_only",
+    },
+    "DT-HD-EFI-2B": {
+        "section": 75,
+        "was": {
+            "brand": "DynoTune",
+            "model_name": "Harley EFI Nitrous System — Twin Bottle",
+            "reason": (
+                "DynoTune's kit is a dry kit for Harley-Davidson and Victory EFI "
+                "motorcycles, not a wet kit, and names no Indian"
+            ),
+        },
+        "part_number": "DT-HD-EFI-2B",
+        "maker_part_number": "602.72",
+        "brand": "DynoTune",
+        "model_name": "Harley & Victory EFI Motorcycles-Twin Bottles",
+        "fits": (
+            "DynoTune 602.72 dry nitrous kit 'for Harley and Victory efi "
+            "motorcycles', jets 15/30/40 hp ('up to an additional 80HP'), two "
+            "12 oz bottles"
+        ),
+        "match": {"manufacturers": ["Harley-Davidson"]},
+        "specs": {"type": "dry_efi"},
+        "price_usd": 549.0,
+        "retailer": "DynoTune Nitrous (USA)",
+        "retailer_url": (
+            "http://www.dynotunenitrous.com/store/scripts/prodView.asp?idproduct=290"
+        ),
         "availability": "import_only",
     },
 }

@@ -48,6 +48,33 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Compare and top-speed responses are written straight to JSON, byte-identical
   and about 4.5 ms cheaper per request. No simulated time changes
   (`reports/codebase_audit_2026_12_22.md`).
+### Fixed — the Rapid Bike EVO is one row that fits what Dimsport lists (2026-12-22)
+- The catalog had three rows for Dimsport's Rapid Bike EVO fuel controller,
+  so most bikes from 250 cc had it two or three times. Two are removed; the
+  "Evo Piggyback" claimed an ignition map the EVO does not have.
+- The remaining row fits the models Dimsport's Rapid Bike application list
+  names: 403 -> 242 bikes. The list has no Harley-Davidson, Indian or Indian
+  commuter make, and no Hayabusa. Sibling and market names are marked
+  unverified.
+- The EVO no longer sets launch control, which Dimsport lists for the Rapid
+  Bike Racing, not the EVO; no simulated time moves with it (report
+  section 76).
+- Fits 37,178 -> 36,570, parts 510 -> 508; stock times unchanged.
+
+### Fixed — the last nitrous rows checked against their makers (2026-12-22)
+- Removed three Nitrous Express rows that name kits NX does not sell: a "20
+  HP Wet Kit", a "Micro Bottle 15 HP Kit" and a "Dual-Stage 60 HP Kit". NX's
+  motorcycle catalogue, read in full, sells kits by cylinder count. Also
+  removed its 60022P "V-Twin Piranha" row: that kit is for single-carburettor
+  twins, and every bike it fitted is fuel injected (report section 74).
+- The NX "40 HP Dry Kit" is now NX's 62000 four-cylinder dry kit, fitted to
+  four-cylinder sport rows only. The NOS "Litre+" row is NOS's 03008NOS
+  four-cylinder Fogger kit. The two DynoTune rows are its 602.71 and 602.72
+  dry kits, which fit Harley-Davidson (and Victory) EFI bikes, not Indians
+  (report section 75).
+- Confirmed against the makers' pages: NX's Softail plate kit and Trask's
+  Assault and Tornado M8 turbos.
+- Fits 37,500 -> 37,178, parts 514 -> 510; stock times unchanged.
 
 ### Fixed — the Vitpilen 701 is scored on Cycle World's printed test (2026-12-22)
 - The row was zeroto60times' copy of Cycle World's February 2018 test (12.10 s,

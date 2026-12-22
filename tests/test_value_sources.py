@@ -162,8 +162,10 @@ class TestShippedMarks:
         # added RCC's third-generation Hayabusa kit (its printed boost is
         # sourced); 484 after section 67 removed the TTS S 1000 RR row; 483
         # after section 68 removed Holley's Hayabusa nitrous row; 481 after
-        # section 69 removed the Nitrous Express R1 and Schnitz rows
-        assert len(writing) == 481
+        # section 69 removed the Nitrous Express R1 and Schnitz rows; 477
+        # after section 74 removed four Nitrous Express rows; 475 after section
+        # 76 removed the Rapid Bike EVO's two duplicate rows
+        assert len(writing) == 475
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -194,8 +196,9 @@ class TestShippedMarks:
         # ORP's and Garrett's turbo kits (unsourced boost and mass); 279 after
         # section 67 removed the TTS S 1000 RR supercharger (unsourced mass);
         # 278 after section 68 removed Holley's Hayabusa nitrous row; 276
-        # after section 69 removed two more nitrous rows (unsourced mass)
-        assert len(marked) == 276
+        # after section 69 removed two more nitrous rows (unsourced mass); 275
+        # after section 74 removed NX's 60022P row (unsourced mass)
+        assert len(marked) == 275
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -288,7 +291,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 276
+            assert res["marks_changed"] == 275
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):
@@ -325,7 +328,7 @@ class TestPatchAndSeed:
             logging.disable(logging.NOTSET)
         for row in rows:
             assert _mark(row) == unsourced_paths(row), row["part_number"]
-        assert sum(1 for r in rows if _mark(r)) >= 276
+        assert sum(1 for r in rows if _mark(r)) >= 275
         # the fresh seed holds only the reference bikes, so check the rule
         x = next(r for r in rows if r["part_number"] == _XTREME)
         assert "chain_pitch" not in json.loads(x["fitment_rules"])["match"]

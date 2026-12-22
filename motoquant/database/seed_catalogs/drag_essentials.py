@@ -86,6 +86,7 @@ price is an interpolation between verified sibling SKUs carry
 """
 
 from motoquant.database.seed_catalogs import _create_parts_batch
+from motoquant.database.seed_catalogs.maker_boost_kits import replaced_seed_entry
 
 # New categories introduced by this module. Mirrors the
 # (name, display_name, affects_params) tuple shape of
@@ -611,45 +612,9 @@ def seed_drag_essentials(db) -> int:
     # ══════════════════════════════════════════════════════════════
     parts.extend(
         [
-            {
-                "category": "nitrous",
-                "brand": "Nitrous Express",
-                "model_name": "NX V-Twin Piranha Wet Nitrous Kit",
-                "part_number": "NX-60022P",
-                "specs": {
-                    "shot_hp": 25,
-                    "type": "wet",
-                    "bottle_size_lb": 2.5,
-                    "jetting_range_hp": "10-45",
-                    "msrp_usd": 680,
-                    "price_estimated": True,
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 25.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 4.0},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Harley-Davidson", *_INDIAN_ALIASES],
-                        "engine_configs": ["V2"],
-                        "displacement_min_cc": 800,
-                        "displacement_max_cc": 1950,
-                        "categories": ["cruiser", "muscle", "touring"],
-                    },
-                    "description": (
-                        "Nitrous Express V-Twin Piranha wet system, 2.5 lb "
-                        "bottle, jetted 10-45 hp; Harley/Indian big-twin "
-                        "cruisers (conservative 25-shot modelled)."
-                    ),
-                },
-                "price_inr": 89100,
-                "availability": "import_only",
-                "retailer": "Nitrous Express (USA)",
-                "delivery_days": 35,
-            },
+            # NX 60022P 'V-Twin Piranha': removed in mod audit section 74; the kit is
+            # for single-carburettor twins and every bike it fitted is fuel injected
+            # (seed_catalogs/phantom_parts.py).
             {
                 "category": "nitrous",
                 "brand": "Nitrous Express",
@@ -691,84 +656,91 @@ def seed_drag_essentials(db) -> int:
                 "retailer": "Nitrous Express (USA)",
                 "delivery_days": 35,
             },
-            {
-                "category": "nitrous",
-                "brand": "DynoTune",
-                "model_name": "Harley/Victory EFI Nitrous System — Single Bottle",
-                "part_number": "DT-HD-EFI-1B",
-                "specs": {
-                    "shot_hp": 40,
-                    "max_shot_hp": 80,
-                    "type": "wet_efi",
-                    "bottle_count": 1,
-                    "msrp_usd": 549,
-                    "price_estimated": True,
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 40.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 4.5},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Harley-Davidson", *_INDIAN_ALIASES],
-                        "engine_configs": ["V2"],
-                        "displacement_min_cc": 950,
-                        "displacement_max_cc": 1950,
-                        "categories": ["cruiser", "muscle", "touring"],
+            # DynoTune 602.71 dry kit for Harley-Davidson (and Victory) EFI bikes
+            # (mod audit section 75, seed_catalogs/maker_boost_kits.py).
+            replaced_seed_entry(
+                {
+                    "category": "nitrous",
+                    "brand": "DynoTune",
+                    "model_name": "Harley/Victory EFI Nitrous System — Single Bottle",
+                    "part_number": "DT-HD-EFI-1B",
+                    "specs": {
+                        "shot_hp": 40,
+                        "max_shot_hp": 80,
+                        "type": "wet_efi",
+                        "bottle_count": 1,
+                        "msrp_usd": 549,
+                        "price_estimated": True,
                     },
-                    "description": (
-                        "DynoTune complete bolt-on EFI wet system for "
-                        "Harley/Indian V-twins, single bottle, jettable to "
-                        "80 hp (40-shot modelled as the safe street tune)."
-                    ),
-                },
-                "price_inr": 72200,
-                "availability": "import_only",
-                "retailer": "DynoTune Nitrous (USA)",
-                "delivery_days": 30,
-            },
-            {
-                "category": "nitrous",
-                "brand": "DynoTune",
-                "model_name": "Harley EFI Nitrous System — Twin Bottle",
-                "part_number": "DT-HD-EFI-2B",
-                "specs": {
-                    "shot_hp": 50,
-                    "max_shot_hp": 80,
-                    "type": "wet_efi",
-                    "bottle_count": 2,
-                    "msrp_usd": 650,
-                    "price_estimated": True,
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 50.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 6.5},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Harley-Davidson", *_INDIAN_ALIASES],
-                        "engine_configs": ["V2"],
-                        "displacement_min_cc": 1100,
-                        "displacement_max_cc": 1950,
-                        "categories": ["cruiser", "muscle", "touring"],
+                    "param_overrides": {
+                        "forced_induction.boost_type": "n2o",
+                        "forced_induction.n2o_hp_per_stage": 40.0,
+                        "forced_induction.n2o_stages": 1,
                     },
-                    "description": (
-                        "DynoTune twin-bottle EFI wet system for big-twin "
-                        "cruisers; symmetric saddlebag-area bottle mounts, "
-                        "50-shot modelled."
-                    ),
-                },
-                "price_inr": 85200,
-                "availability": "import_only",
-                "retailer": "DynoTune Nitrous (USA)",
-                "delivery_days": 30,
-            },
+                    "param_deltas": {"chassis.dry_mass_kg": 4.5},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Harley-Davidson", *_INDIAN_ALIASES],
+                            "engine_configs": ["V2"],
+                            "displacement_min_cc": 950,
+                            "displacement_max_cc": 1950,
+                            "categories": ["cruiser", "muscle", "touring"],
+                        },
+                        "description": (
+                            "DynoTune complete bolt-on EFI wet system for "
+                            "Harley/Indian V-twins, single bottle, jettable to "
+                            "80 hp (40-shot modelled as the safe street tune)."
+                        ),
+                    },
+                    "price_inr": 72200,
+                    "availability": "import_only",
+                    "retailer": "DynoTune Nitrous (USA)",
+                    "delivery_days": 30,
+                }
+            ),
+            # DynoTune 602.72 dry kit, twin bottles (mod audit section 75).
+            replaced_seed_entry(
+                {
+                    "category": "nitrous",
+                    "brand": "DynoTune",
+                    "model_name": "Harley EFI Nitrous System — Twin Bottle",
+                    "part_number": "DT-HD-EFI-2B",
+                    "specs": {
+                        "shot_hp": 50,
+                        "max_shot_hp": 80,
+                        "type": "wet_efi",
+                        "bottle_count": 2,
+                        "msrp_usd": 650,
+                        "price_estimated": True,
+                    },
+                    "param_overrides": {
+                        "forced_induction.boost_type": "n2o",
+                        "forced_induction.n2o_hp_per_stage": 50.0,
+                        "forced_induction.n2o_stages": 1,
+                    },
+                    "param_deltas": {"chassis.dry_mass_kg": 6.5},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Harley-Davidson", *_INDIAN_ALIASES],
+                            "engine_configs": ["V2"],
+                            "displacement_min_cc": 1100,
+                            "displacement_max_cc": 1950,
+                            "categories": ["cruiser", "muscle", "touring"],
+                        },
+                        "description": (
+                            "DynoTune twin-bottle EFI wet system for big-twin "
+                            "cruisers; symmetric saddlebag-area bottle mounts, "
+                            "50-shot modelled."
+                        ),
+                    },
+                    "price_inr": 85200,
+                    "availability": "import_only",
+                    "retailer": "DynoTune Nitrous (USA)",
+                    "delivery_days": 30,
+                }
+            ),
         ]
     )
 

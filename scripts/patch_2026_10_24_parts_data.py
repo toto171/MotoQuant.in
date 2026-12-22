@@ -8,7 +8,8 @@ findings fixed in the seed sources AND carried into the shipped DB here
 
 1. **10 of 20 forced-induction parts delivered zero forced-induction power.**
 
-   * Nitrous kits ZEX-35-UNI / ZEX-50-MOTO / NX-MICRO-15 set
+   * Nitrous kits ZEX-35-UNI / ZEX-50-MOTO / NX-MICRO-15 (removed in mod
+     audit section 74) set
      ``n2o_hp_per_stage`` but not ``n2o_stages`` (dataclass default 0), so
      ``hp_add = shot * 0``: 15/35/50 hp kits all simmed an identical
      -0.161 s at Aamby and exactly 0.000 s at sea level (the only "gain" was
@@ -66,13 +67,8 @@ FI_PARTS: dict[tuple[str, str], dict[str, dict]] = {
             "forced_induction.n2o_stages": 1,
         },
     },
-    ("Nitrous Express", "NX-MICRO-15"): {
-        "param_overrides": {
-            "forced_induction.boost_type": "n2o",
-            "forced_induction.n2o_hp_per_stage": 15.0,
-            "forced_induction.n2o_stages": 1,
-        },
-    },
+    # ("Nitrous Express", "NX-MICRO-15") removed in mod audit section 74:
+    # NX sells no micro-bottle kit (seed_catalogs/phantom_parts.py).
     # Velocity Racing's Stage I kit (mod audit section 71): 6 psi on pump gas
     # (was 6.5 psi under the name "Velocity Turbo"), no intercooler in the kit.
     ("Velocity Racing", "VT-STAGE1-GSXR"): {
