@@ -94,7 +94,10 @@ HISTORY_PATH = _REPO_ROOT / "reports" / "accuracy" / "history.jsonl"
 #: 6 (2026-12-22, codebase audit G4/G9): a bike with several tests counts at
 #: the weight of its best-sourced test (it took the first bound row's), and
 #: ``generic_day`` scores the same tests as the headline.
-METRIC_VERSION = 6
+#: 7 (2026-12-22, codebase audit G5): a published test that several catalog
+#: bikes are scored on counts once, its weight split between them
+#: (``phys_weighted_sweep.share_tests``); eight tests, 17 bikes.
+METRIC_VERSION = 7
 METRIC = (
     "weighted mean |sim ET - published ET| (s) over every catalog bike bound "
     "to a published standing quarter-mile (or standing 400 m, scored at 400 m), "
@@ -105,6 +108,8 @@ METRIC = (
     "(scripts/benchmark_conditions.json; the generic day and the catalog's "
     "bike otherwise); a bike with several separately timed measured tests is "
     "scored against their source-weighted mean (phys_weighted_sweep.tests_for); "
+    "a test that several catalog bikes are scored on counts once, its weight "
+    "split between them (phys_weighted_sweep.share_tests); "
     "an estimate or owner run near the benchmark review's cut counts at the "
     "share of its source weight the review gives it (sweep_lib.review_weights)"
 )
@@ -463,10 +468,12 @@ def source_breakdown(scored):
     """The headline's tests by publisher family (``sweep_lib.source_family``):
     per family, its tests' weighted |error| and bias (``n_tests``,
     ``w_sum``, ``w_mean_abs``, ``w_bias``, each test at its own source
-    weight), and ``without``: the headline with that family's tests taken
-    out (a bike keeps its other tests, averaged the way ``scored_deltas``
-    averages them; a bike with no other test drops out). Reported, not
-    gated: it shows how much of a change in the headline is one source's."""
+    weight, split between the bikes scored on it), and ``without``: the
+    headline with that family's tests taken out (a bike keeps its other
+    tests, averaged and weighted the way ``scored_deltas`` does; a bike
+    with no other test drops out). Reported, not gated: it shows how much
+    of a change in the headline is one source's."""
+    from scripts.phys_weighted_sweep import bike_weight
     from scripts.sweep_lib import source_family
 
     def tests(s):
@@ -476,7 +483,7 @@ def source_breakdown(scored):
     for s in scored:
         for t in tests(s):
             fams.setdefault(source_family(t.get("src")), []).append(
-                (t["delta_s"], t["weight"])
+                (t["delta_s"], t["weight"] * t.get("share", 1.0))
             )
     out = {}
     for fam in sorted(fams):
@@ -488,7 +495,7 @@ def source_breakdown(scored):
                 continue
             W = sum(t["weight"] for t in keep) or 1e-9
             rest.append(
-                (sum(t["delta_s"] * t["weight"] for t in keep) / W, keep[0]["weight"])
+                (sum(t["delta_s"] * t["weight"] for t in keep) / W, bike_weight(keep))
             )
         out[fam] = {"n_tests": st.pop("n"), **st, "without": _wstats(rest)}
     return out

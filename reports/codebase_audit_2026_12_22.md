@@ -20,7 +20,8 @@ State on 22 December 2026, end of day.
 |---|---|
 | S1 to S11, S12 (compare and top-speed serialisation), C7, D8 | PR 367 |
 | G1, G2 (gates and test tier), G4, G6 to G12; the part of C9 in `run.py` | PR 373 (accuracy metric version 6, headline 0.2196 to 0.2191 s, no simulated time moved) |
-| O4, D7 | "Changed: the instant estimate is retrained" in the changelog (surrogate v2.63, with a test that fails once a tenth of the catalog has moved since training) |
+| O4, D7 | PR 375 (surrogate v2.63, with a test that fails once a tenth of the catalog has moved since training) |
+| G5 | "Changed: a published test scored on several bikes counts once" in the changelog (accuracy metric version 7, headline 0.2191 to 0.2215 s, no simulated time moved; see below) |
 | D1, D3 (the two Tier-1 keys that could never match) | PRs 369 and 372 |
 | O1 to O3 | PR 371 |
 | C1 to C6, C8, C9 | PRs 368 and 370 |
@@ -52,10 +53,27 @@ Looked at again and not changed, with the reason:
 Open: G3 (a from-scratch build plus the reseed chain does not reproduce the
 shipped database; `patch_2026_06_13_merge_manufacturers` is listed as outside
 the chain, with its reason, in `tests/test_audit_gates_2026_12_22.py`), the
-CI test database not being the shipped catalog (second half of G2), G5 (a
-published test scored on two or three catalog bikes at full weight: a
-scoring-policy question for the owner), D2, D3 (the 18 primaries), D4, D9 and
-D11 (no stock time moves).
+CI test database not being the shipped catalog (second half of G2), D2, D3
+(the 18 primaries), D4, D9 and D11 (no stock time moves).
+
+**G5, a published test counted on several bikes (metric version 7).** Eight
+tests were each scored on two or three catalog variants at full weight (17
+bikes). One pass is one piece of evidence, so its weight is now split between
+the bikes that carry it (`phys_weighted_sweep.share_tests`; the platform
+breakdown already counted such a test once). The tests that were counted
+several times are ones the simulation matches well, so the headline moves
+from 0.2191 to 0.2215 s over the same 291 bikes (bias −0.0351 to −0.0346);
+600-1000 sport 0.1749 to 0.1788, sport twins 0.1671 to 0.1736, 195 hp and up
+0.2240 to 0.2190, adventure 0.2612 to 0.2574, touring 0.1828 to 0.1690. No
+simulated time moves. This was the audit's one policy question; the owner was
+away, so it went ahead on the coordinator's word as the more honest count and
+is one constant to undo: `COUNT_SHARED_TEST_ONCE = False` in
+`scripts/phys_weighted_sweep.py`, then `make accuracy-update`. Not covered:
+five rows that copy another bike's test under their own row key (GSX-S1000GT,
+ZX-6R 2024, R15 V4, XSR900 GP, Streetfighter V4S). Those are separate
+benchmark rows. Four are labelled platform rows and already count at 0.5;
+the R15 V4 row prints the V3's 17.62 s at 118 km/h as its own instrumented
+test at full weight, which is a lead for the data lanes.
 
 ## 1. API and server
 
