@@ -157,17 +157,11 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           MOTOQUANT_DB: /tmp/ci.db
-        # Mirrors `make test-fast` + the always-on regression-snapshot guard.
-        # The full suite still gates the merge itself via the push run on main.
-        run: >
-          pytest tests/test_validation.py tests/test_scraper.py
-          tests/test_two_stroke.py tests/test_compatibility.py
-          tests/test_submodel_kaizen.py tests/test_category_dispatch.py
-          tests/test_physics_invariants.py tests/test_regression_snapshot.py
-          tests/test_docs_truth_2026_11.py tests/test_intake_review.py
-          tests/test_benchmark_review.py tests/test_benchmark_sources.py
-          tests/test_wheel_dyno_power.py tests/test_launch_clutch_heat.py
-          -q --maxfail=5
+        # `make test-fast` itself, so the two lists cannot drift apart again
+        # (six files were in the Makefile's list and not here, two the other
+        # way round). The full suite still gates the merge itself via the
+        # push run on main.
+        run: make test-fast PY=python PYTEST="python -m pytest --maxfail=5"
 
       - name: Run pytest (full suite + coverage — main pushes)
         if: github.event_name == 'push'

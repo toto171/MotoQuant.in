@@ -12,6 +12,24 @@ Owner column: **A** = the audit's own pull requests, **O** = build-optimizer
 fixes, **C** = calibration and natural-language fixes, **D** = data leads that
 need a source per bike.
 
+## Status
+
+| Rows | Where fixed |
+|---|---|
+| S1 to S12, C7, D8 | PR 367, "Audit: fix API, rate-limit, CLI and chat findings" |
+| G1, G2 (gates and test tier), G4, G6 to G12 | "Fixed: accuracy scoring and gates, December audit" in the changelog (metric version 6, headline 0.2196 to 0.2191 s) |
+| D1 | PR 369 (library dyno curves stay with their own generation) |
+| O1 to O3 | PR 371 (build optimizer) |
+| C1 to C4 | PR 368 (calibration uploads) |
+
+Open after these: G3 (a from-scratch build plus the reseed chain does not
+reproduce the shipped database; `patch_2026_06_13_merge_manufacturers` is
+listed as outside the chain with its reason in
+`tests/test_audit_gates_2026_12_22.py`), G5 (a published test scored on two
+or three catalog bikes at full weight: a scoring-policy question), the CI
+test database not being the shipped catalog (second half of G2), and the
+rows still with the lanes named in the owner column.
+
 ## 1. API and server
 
 | # | Owner | Finding | Where |
@@ -101,3 +119,33 @@ Checked and sound: optimizer never over budget, one part per slot, reported
 time equals a fresh sim to 1e-6, never worse than stock; ROI signs; SSRF guard
 (decimal/hex/octal IPv4, IPv6 forms, every redirect hop); parsers on labelled
 input; chat vs API agreement on stock/temperature/altitude/rider/parts.
+
+## 5. Physics core and sub-models
+
+Read end to end (`physics.py` run loop, tyre, clutch, wheelie, weight
+transfer, staging) and probed by perturbing every numeric config field by
+10 % on three bikes (GSX-R 1000 K5, Ninja H2R, MT-15). No defect found; two
+hints from the other passes are explained, not bugs:
+
+* **Track temperature barely moves a time.** `track_temp_c` reaches the run
+  through two paths only: the prep-compound penalty above 50 °C (the K5's VHT
+  loses grip at 70 °C: 10.162 to 10.181 s) and conduction from the tread to
+  the road through the contact patch, which is a few watts against a tyre
+  that leaves the burnout at 80 °C. From −30 to 50 °C the K5 moves by less
+  than 0.0001 s. The launch tyre temperature is the burnout's, whatever the
+  track. That is a modelling limit worth knowing when a venue's track
+  temperature is entered; changing it needs measured cold-track data, so
+  nothing was changed.
+* **Ballast can make a wheelie-limited bike quicker.** Mass added to the bike
+  (`mass_delta_kg`) sits at the bike's centre of mass, below the rider's, so
+  it lowers the combined centre and raises the wheelie ceiling. The H2R's
+  60 ft improves with every 10 kg and its quarter mile is quickest at about
+  +20 kg (9.5495 s against 9.5579 s); a K5 is slower with every kilogram.
+  Rider mass is monotone on every bike tried. Real drag bikes carry low
+  ballast for the same reason.
+
+Fields with no effect on a stock quarter mile are the ones the model does not
+claim to use (brakes, suspension damping, tyre pressures, chain geometry) or
+that only act with their feature on (two-step launch rpm, slider clutch
+engagement rpm, boost fields on an unboosted engine, wind direction with no
+wind).

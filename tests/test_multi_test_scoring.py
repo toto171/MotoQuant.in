@@ -206,7 +206,10 @@ def test_the_score_is_the_weighted_mean_of_the_tests(zrx):
     assert s["delta_s"] == pytest.approx(
         (t1["delta_s"] * t1["weight"] + t2["delta_s"] * t2["weight"]) / w
     )
-    assert s["weight"] == t1["weight"] and s["src"] == t1["src"]
+    # the bike counts at its best-sourced test's weight (codebase audit G4:
+    # it took the first row's, 0.7 for a magazine row ahead of a 1.0 test)
+    assert t1["weight"] < t2["weight"]
+    assert s["weight"] == t2["weight"] and s["src"] == t2["src"]
     traps = [t for t in s["tests"] if t["delta_trap_kmh"] is not None]
     assert s["delta_trap_kmh"] == pytest.approx(
         sum(t["delta_trap_kmh"] * t["weight"] for t in traps)
@@ -235,4 +238,4 @@ def test_the_conditions_check_compares_test_by_test(zrx):
 
 
 def test_the_metric_version_records_the_change():
-    assert METRIC_VERSION >= 4
+    assert METRIC_VERSION >= 6

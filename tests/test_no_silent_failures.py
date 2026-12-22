@@ -12,6 +12,7 @@ Tests that:
 import pytest
 
 from motoquant import MotoQuantEngine, gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
+from motoquant.engine_select import make_engine
 from motoquant.scraper.importer import spec_to_bike_config
 from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 
@@ -40,7 +41,10 @@ class TestNoSilentFailures:
         failures = []
         for spec in ALL_KNOWN_BIKES:
             cfg = spec_to_bike_config(spec)
-            result = MotoQuantEngine(cfg).run()
+            # The engine production uses: the Rust core when it is built
+            # (3 s for the catalog instead of 160 s), else the Python
+            # reference. tests/test_native_engine.py holds the two equal.
+            result = make_engine(cfg).run()
 
             # Check: either finished or whitelisted
             is_whitelisted = (

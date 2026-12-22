@@ -513,3 +513,39 @@ def test_chat_tool_arguments_inside_the_limits_pass():
             "ambient_temp_c": None,
         }
     )
+
+
+# ─── C9 (rest): a mistyped id list is a usage error, not a traceback ─────
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["sim", "--bike-id", "1", "--apply-parts", "99999,abc"],
+        ["analysis", "roi", "--bike-id", "1", "--part-ids", "1,x"],
+        ["parts", "--build-cost", "1,,2"],
+    ],
+    ids=["sim --apply-parts", "analysis roi --part-ids", "parts --build-cost"],
+)
+def test_cli_rejects_a_mistyped_id_list_in_one_line(api_mod, argv):
+    import subprocess
+    import sys
+
+    out = subprocess.run(
+        [sys.executable, "-m", "motoquant.run", "--db", os.environ["MOTOQUANT_DB"]]
+        + argv,
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    assert out.returncode == 2, out.stderr[-2000:]
+    assert "Traceback" not in out.stderr
+    assert "expected comma-separated ids" in out.stderr
+
+
+def test_cli_still_takes_a_well_formed_id_list(api_mod):
+    # an id that is well formed but not in the catalog is skipped with a
+    # warning, as before; the run itself succeeds
+    assert _cli_quarter(
+        os.environ["MOTOQUANT_DB"], "--bike-id", "1", "--apply-parts", " 99999 , 1 "
+    )

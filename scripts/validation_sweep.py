@@ -20,10 +20,16 @@ What it does
 4. Writes a machine-readable JSON report to ``reports/validation_<date>.json``
    and prints a human-readable summary to stdout.
 
-Run with::
+This file's tables (``BENCHMARKS``, ``SECOND_TESTS``, ``REFERENCE_BIKES``)
+are what the accuracy gate scores. Its own command line is the legacy,
+un-weighted sweep and is NOT the project's accuracy figure: it applies no
+holds, no test conditions and no timing convention, drops every bike slower
+than 14.9 s, and runs on the Python engine (minutes). The figure the project
+steers by is ``make accuracy`` (``scripts/accuracy_tracker.py``).
 
-    python validation_sweep.py              # writes report for today
-    python validation_sweep.py --json-only  # only writes JSON, no stdout
+Run the legacy sweep with (from the repository root)::
+
+    python -m scripts.validation_sweep --output-dir /tmp/sweep
 """
 
 from __future__ import annotations
@@ -1888,6 +1894,11 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # name doesn't appear in the CW source but the matcher's word-boundary
     # split correctly tokenizes the spec name on whitespace + dash so
     # "VTR1000 SP2" matches "VTR1000 SP2 (RC51)" (verified).
+    # 2026-12-22 (codebase audit G10): no catalog bike is scored against this
+    # row any more. The catalog's "VTR1000 SP2 (RC51)" binds its own group
+    # below, where SECOND_TESTS carries this 7/05 test with its conditions.
+    # The row stays as the archive's record of the test; its conditions row
+    # was removed so the two cannot drift apart.
     # URL: https://www.cycleworld.com/sport-rider/tech/sportbike-performance-numbers/
     (
         "Honda",
@@ -6134,6 +6145,11 @@ def main() -> None:
 
     verbose = not args.json_only
     if verbose:
+        print(
+            "NOTE: legacy un-weighted sweep (no holds, test conditions or "
+            "timing conventions).\n      The accuracy the project tracks is "
+            "`make accuracy`.\n"
+        )
         print(
             f"Validation sweep — {len(ALL_KNOWN_BIKES)} known bikes + "
             f"{len(REFERENCE_BIKES)} reference bikes"
