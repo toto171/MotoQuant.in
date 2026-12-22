@@ -218,7 +218,6 @@ UNDOCUMENTED_ROWS = {
     ("Kawasaki", "W800", 2020),
     ("BMW", "R1200GS", 2014),
     ("KTM", "690 Duke R", 2014),
-    ("Husqvarna", "Vitpilen 701", 2019),
     ("Honda", "RC30 (VFR750R)", 1989),
     ("Yamaha", "SR400", 2015),
     ("Suzuki", "V-Strom 800DE", 2023),

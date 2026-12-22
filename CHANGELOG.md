@@ -11,6 +11,17 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the Vitpilen 701 is scored on Cycle World's printed test (2026-12-22)
+- The row was zeroto60times' copy of Cycle World's February 2018 test (12.10 s,
+  no trap, year 2019). It now cites the test itself: 12.1 s at 112.6 mph
+  (181.2 km/h) on a 2018 bike, magazine tier, North-American rollout.
+- The bike Cycle World measured is the row's condition: 362 lb "full of all
+  necessary fluids" (164.2 kg) and 71.0 hp on its dyno
+  (`scripts/cycle_world_tests.json`, read twice, the second time blind).
+- The simulation runs 0.44 s quick of it (0.17 s on the generic day). Singles
+  300-500 go from 0.348 to 0.357 s and the headline from 0.2184 to 0.2190 s
+  over 291 (recorded with ALLOW_REGRESSION: truthful data).
+
 ### Fixed — nitrous rows are the kits their makers sell (2026-12-21)
 - Removed the Nitrous Express "Wet 50-Shot R1 Kit" and the Schnitz "Indian
   Market Kit". Neither maker sells them, and Schnitz's store lists only

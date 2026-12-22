@@ -3688,13 +3688,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "TriumphRat owner forum timeslip",
     ),
     ("KTM", "690 Duke R", 2014, 12.30, 0.0, "FastestLaps figure (no trap published)"),
+    # Checked against the printed test 2026-12-22 (two reads,
+    # scripts/cycle_world_tests.json): Cycle World 2/18, "The White Arrow"
+    # (Ari Henning), 12.1 sec. @ 112.6 mph, measured 71.0 hp and 362 lb
+    # "full of all necessary fluids". The row was the aggregator's copy of
+    # that figure (no trap, year 2019); the test bike is a 2018 model.
+    # URL: https://issues.cycleworld.com/article/2018/2/1/the-white-arrow
     (
         "Husqvarna",
         "Vitpilen 701",
-        2019,
+        2018,
         12.10,
-        0.0,
-        "zeroto60times aggregator (no trap published)",
+        181.2,
+        "Cycle World 2/18 (Vitpilen 701 road test)",
     ),
     (
         "Honda",
