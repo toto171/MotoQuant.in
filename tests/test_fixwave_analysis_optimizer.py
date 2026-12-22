@@ -155,10 +155,12 @@ class TestForcedInductionSlot:
     def test_nitrous_and_supercharger_never_both_selected(self, conn, repo):
         # Audit repro: bike 11 at ₹4.5L picked BOTH a 60 HP nitrous kit and a
         # supercharger; the nitrous was erased by the SC's boost_type.
+        # The NX dual-stage row (143) was removed in mod audit section 74;
+        # ZEX's 82239 (141) is the nitrous kit in the pool now.
         res = optimize_build(
             _cfg(conn, 11),
             450_000,
-            _PoolRepo(repo, [143, 140, 336, 50, 354]),
+            _PoolRepo(repo, [141, 140, 336, 50, 354]),
             bike_model_id=11,
         )
         boost = [p for p in res.parts if p.category in ("boost_kit", "nitrous")]
@@ -174,17 +176,19 @@ class TestForcedInductionSlot:
         # report that bike.
         # On the 2021-on Hayabusa: Akrapovic's system (56) is the
         # third-generation product (maker fitment, December 2026 mod audit).
+        # The nitrous kit is ZEX's 82239 (141); NX's dual-stage row (143) was
+        # removed in mod audit section 74.
         cfg = _cfg(conn, 12)
-        res = optimize_build(cfg, 400_000, _PoolRepo(repo, [143, 56]), bike_model_id=12)
-        assert sorted(p.part_id for p in res.parts) == [56, 143]
-        assert res.applied_part_ids == [56, 143]
-        na_first = _full_et(repo, cfg, [56, 143])
-        boost_first = _full_et(repo, cfg, [143, 56])
+        res = optimize_build(cfg, 400_000, _PoolRepo(repo, [141, 56]), bike_model_id=12)
+        assert sorted(p.part_id for p in res.parts) == [56, 141]
+        assert res.applied_part_ids == [56, 141]
+        na_first = _full_et(repo, cfg, [56, 141])
+        boost_first = _full_et(repo, cfg, [141, 56])
         assert na_first == pytest.approx(boost_first, abs=1e-9)
         # The exhaust's gain survives on top of the nitrous in the boost-first
-        # order too (the old bridge made it dead: [143, 56] == [143]). Tyre
+        # order too (the old bridge made it dead: [141, 56] == [141]). Tyre
         # slip on the 2026-12 physics core takes a share of every power gain.
-        assert boost_first < _full_et(repo, cfg, [143]) - 0.01
+        assert boost_first < _full_et(repo, cfg, [141]) - 0.01
         assert res.optimized_et_s == pytest.approx(round(na_first, 4), abs=1e-4)
 
 

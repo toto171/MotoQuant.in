@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68 and 69) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69 and 74) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -82,6 +82,15 @@ NX-40-DRY) already fit every R1. "Schnitz Racing NX 50-Shot Indian Market
 Kit": Schnitz Racing's own store lists thirteen nitrous kits, all from Nitrous
 Express or MPS, and none for the Royal Enfield, Yamaha or other bikes the row
 fitted.
+
+Section 74 reads Nitrous Express's whole motorcycle category (two pages, 36
+kits) and removes four rows. Three name kits NX does not sell: a "20 HP Wet
+Kit", a "Micro Bottle 15 HP Kit" and a "Dual-Stage 60 HP Kit"; NX's
+sportbike kits are sold by cylinder count (Proton, Mainline, Piranha, SSV
+and the 62000 dry kit, which takes the row NX-40-DRY). The fourth,
+"NX V-Twin Piranha Wet Nitrous Kit" (60022P), is real but printed as a
+single-nozzle kit "for 2-cylinder engines with a single carburetor", and
+every bike the row fitted is fuel injected.
 """
 
 from __future__ import annotations
@@ -411,6 +420,35 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "Schnitz Racing's own store (store.schnitzracing.com/nitrous/"
         "nitrous-kits) lists thirteen kits, all Nitrous Express or MPS, none "
         "for these bikes or the Indian market",
+    ),
+    # section 74: Nitrous Express's motorcycle category read whole (36 kits)
+    "NX-20-WET": (
+        "Nitrous Express 'NX Motorcycle 20 HP Wet Kit' (fitted 114 sport rows "
+        "from 600 cc), Rs 45,000",
+        "Nitrous Express's motorcycle category (nitrousexpress.com, both "
+        "pages, 36 kits) sells wet kits by cylinder count (Proton, Mainline, "
+        "Piranha, SSV); none is a 20 hp kit; no such kit found by a second "
+        "search",
+    ),
+    "NX-MICRO-15": (
+        "Nitrous Express 'NX Micro Bottle 15 HP Kit' (fitted 114 sport rows "
+        "from 600 cc), Rs 35,000",
+        "no micro-bottle kit in Nitrous Express's motorcycle category (both "
+        "pages, 36 kits) or by a second search",
+    ),
+    "NX-DUAL-60": (
+        "Nitrous Express 'NX Dual-Stage 60 HP Kit' (fitted 19 sport rows from "
+        "1100 cc), Rs 95,000",
+        "no dual-stage kit in Nitrous Express's motorcycle category (both "
+        "pages, 36 kits) or by a second search",
+    ),
+    "NX-60022P": (
+        "Nitrous Express 'NX V-Twin Piranha Wet Nitrous Kit' 60022P (fitted 22 "
+        "Harley-Davidson and Indian V-twins from 800 cc), USD 993.77",
+        "60022P is NX's Two Cylinder Piranha single-nozzle kit, printed "
+        "'for 2-cylinder engines with a single carburetor' (summitracing.com, "
+        "jets 15/25/35/50); every bike the row fitted is fuel injected, so it "
+        "fits none of them",
     ),
 }
 

@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the last nitrous rows checked against their makers (2026-12-22)
+- Removed three Nitrous Express rows that name kits NX does not sell: a "20
+  HP Wet Kit", a "Micro Bottle 15 HP Kit" and a "Dual-Stage 60 HP Kit". NX's
+  motorcycle catalogue, read in full, sells kits by cylinder count. Also
+  removed its 60022P "V-Twin Piranha" row: that kit is for single-carburettor
+  twins, and every bike it fitted is fuel injected (report section 74).
+- The NX "40 HP Dry Kit" is now NX's 62000 four-cylinder dry kit, fitted to
+  four-cylinder sport rows only. The NOS "Litre+" row is NOS's 03008NOS
+  four-cylinder Fogger kit. The two DynoTune rows are its 602.71 and 602.72
+  dry kits, which fit Harley-Davidson (and Victory) EFI bikes, not Indians
+  (report section 75).
+- Confirmed against the makers' pages: NX's Softail plate kit and Trask's
+  Assault and Tornado M8 turbos.
+- Fits 37,500 -> 37,178, parts 514 -> 510; stock times unchanged.
+
 ### Fixed — Velocity Hayabusa turbo and ZEX 50 hp nitrous rows are real kits (2026-12-22)
 - The "Velocity Turbo" Hayabusa row is now Velocity Racing's Stage I turbo
   kit for the 1999-2007 Hayabusa: 6 psi on pump gas as printed, and no

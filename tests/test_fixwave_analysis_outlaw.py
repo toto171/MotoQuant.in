@@ -57,7 +57,7 @@ class _PoolRepo:
         return getattr(self._repo, name)
 
 
-_POOL = [354, 31, 50, 143, 56, 359, 25]
+_POOL = [354, 31, 50, 141, 56, 359, 25]  # 141 replaces NX 143 (mod audit s. 74)
 
 
 class TestTyreCostCountsAgainstTheBudget:
@@ -98,10 +98,11 @@ class TestPricedBikeIsTheTunedBike:
     def test_setup_stock_et_equals_the_verified_build(self, conn):
         # The build contains NA parts AND a boost part; autotune's stock run
         # (the bike rebuilt by the pipeline) must be the bike optimize_build
-        # verified — same parts, same order.
+        # verified — same parts, same order. The boost part is ZEX's 82239
+        # (141); NX's dual-stage row (143) was removed in mod audit section 74.
         out = optimize_outlaw(
             _cfg(conn, 11),
-            _PoolRepo(PartsRepository(conn), [143, 56, 50]),
+            _PoolRepo(PartsRepository(conn), [141, 56, 50]),
             TireRepository(conn),
             bike_model_id=11,
             budget_inr=None,
@@ -109,8 +110,8 @@ class TestPricedBikeIsTheTunedBike:
             launch_steps=3,
         )
         build = out["build"]
-        assert {p["part_id"] for p in build["parts"]} >= {143}
+        assert {p["part_id"] for p in build["parts"]} >= {141}
         assert out["setup"]["stock"]["et_s"] == pytest.approx(
             build["optimized_et_s"], abs=1e-4
         )
-        assert build["applied_part_ids"][-1] == 143  # boost applied last
+        assert build["applied_part_ids"][-1] == 141  # boost applied last

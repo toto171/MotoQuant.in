@@ -137,13 +137,13 @@ FIXES: dict[str, dict] = {
             # ("HOLLEY-SNIPER-75-GSXR", 75) removed in mod audit section 68
             # ("NX-WET-50-R1", 50) removed in mod audit section 69
             # ("SCHNITZ-NX-50-INDIA", 50) removed in mod audit section 69
-            ("NX-60022P", 25),
+            # ("NX-60022P", 25) removed in mod audit section 74
             ("NX-62110-2.5P", 30),
             ("DT-HD-EFI-1B", 40),
             ("DT-HD-EFI-2B", 50),
         )
     },
-    "NX-DUAL-60": {"set": {"param_overrides": _nitrous(30, 2)}},
+    # "NX-DUAL-60" (30 hp x 2 stages) removed in mod audit section 74
     # 5. quickshifters: absolute shift time
     **{
         pn: {

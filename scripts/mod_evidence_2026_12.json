@@ -5920,6 +5920,58 @@
      "max": 3.4145,
      "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
     }
+   },
+   "NX-20-WET": {
+    "claimed": "Nitrous Express 'NX Motorcycle 20 HP Wet Kit' (seed.py; nitrous, wet, 20 hp shot; Rs 45,000 'NX India'; fit: sport category from 600 cc = 114 bikes incl. singles, twins, triples, V4s and a 1972 two-stroke)",
+    "search_1": "section 74, the audit: Nitrous Express's motorcycle category (nitrousexpress.com/nitrous-express/nitrous-systems/motorcycle-nitrous-systems/, pages 1 and 2, read 22 Dec 2026) lists 36 kits: billet spray bars for the 2008+ Hayabusa and ZX-14, the 2001-up Harley Softail dry plate, Moto 4, 2- and 4-cylinder dry kits (62000), and Proton, Mainline, Piranha and SSV kits by cylinder count; no 20 hp wet kit, and every wet kit is sold by cylinder count with no shot in its name.",
+    "search_2": "not found: a fresh reader given the maker and the product read NX's category page 1 and the 62000-1.0P page (jets 15, 20, 25, 50, 75, 100, 150, 200 hp, dry) and found no 20 hp wet kit; the audit read page 2.",
+    "nearest_real": "NX's 4-cylinder dry kit 62000, which takes row NX-40-DRY (one row per product per bike); NX's wet kits (Proton, Mainline, Piranha) print no shot to match",
+    "quarter_mile_gain_s": {
+     "bikes": 114,
+     "min": 0.0985,
+     "median": 0.2433,
+     "max": 0.9907,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "NX-MICRO-15": {
+    "claimed": "Nitrous Express 'NX Micro Bottle 15 HP Kit' (seed.py; nitrous, 15 hp shot; Rs 35,000 'NX India'; fit: sport category from 600 cc = 114 bikes)",
+    "search_1": "section 74, the audit: Nitrous Express's motorcycle category (nitrousexpress.com/nitrous-express/nitrous-systems/motorcycle-nitrous-systems/, pages 1 and 2, read 22 Dec 2026) lists 36 kits: billet spray bars for the 2008+ Hayabusa and ZX-14, the 2001-up Harley Softail dry plate, Moto 4, 2- and 4-cylinder dry kits (62000), and Proton, Mainline, Piranha and SSV kits by cylinder count; no micro-bottle kit (the smallest bottle is 1.0 lb).",
+    "search_2": "not found: a fresh reader given the maker and the product found no NX micro-bottle motorcycle kit.",
+    "nearest_real": "none named for these bikes; NX-40-DRY (62000) covers the four-cylinder ones",
+    "quarter_mile_gain_s": {
+     "bikes": 114,
+     "min": 0.0768,
+     "median": 0.1895,
+     "max": 0.8126,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "NX-DUAL-60": {
+    "claimed": "Nitrous Express 'NX Dual-Stage 60 HP Kit' (seed.py; nitrous, 2 stages of 30 hp; Rs 95,000 'NX India'; fit: sport category from 1100 cc = 19 bikes)",
+    "search_1": "section 74, the audit: Nitrous Express's motorcycle category (nitrousexpress.com/nitrous-express/nitrous-systems/motorcycle-nitrous-systems/, pages 1 and 2, read 22 Dec 2026) lists 36 kits: billet spray bars for the 2008+ Hayabusa and ZX-14, the 2001-up Harley Softail dry plate, Moto 4, 2- and 4-cylinder dry kits (62000), and Proton, Mainline, Piranha and SSV kits by cylinder count; no dual-stage motorcycle kit.",
+    "search_2": "not found: a fresh reader given the maker and the product found no NX dual-stage motorcycle kit.",
+    "nearest_real": "none; the four-cylinder bikes keep NX-40-DRY (62000), ZEX 82239 and NOS 03008NOS",
+    "quarter_mile_gain_s": {
+     "bikes": 19,
+     "min": 0.2138,
+     "median": 0.4641,
+     "max": 1.3412,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
+   },
+   "NX-60022P": {
+    "claimed": "Nitrous Express 'NX V-Twin Piranha Wet Nitrous Kit' 60022P (drag_essentials.py; wet, 25 hp shot, 'jetted 10-45 hp', 2.5 lb bottle, +4 kg unsourced; USD 993.77; fit: Harley-Davidson and Indian V-twins 800-1950 cc = 22 bikes, all fuel injected)",
+    "search_1": "section 74, the audit: Summit Racing's 60022P page: 'Single-nozzle system for 2-cylinder engines with a single carburetor', '2 Cylinder, Single Carburetor', jets 15/25/35/50, max 50 hp, 2.5 lb, USD 1,076.99, no bike named; NX's category page 2 lists it as 'Two Cylinder Piranha System (W/ Single Nozzle) W/2.5Lb Bottle', USD 1,076.16. NX's own kit for EFI Harleys is the 2001-up Softail dry plate (row NX-62110-2.5P).",
+    "search_2": "not found: a fresh reader found 60022P only as the single-carburettor two-cylinder kit (Summit Racing; JEGS 60022PP 'Universal', 'no longer available'), with no Harley-Davidson or Indian fuel-injected fitment and no 10-45 hp range.",
+    "nearest_real": "for the Harley-Davidson Softails, NX's dry plate kit (row NX-62110-2.5P) and DynoTune's 602.71/602.72; no NX kit for the Indian twins found",
+    "quarter_mile_gain_s": {
+     "bikes": 22,
+     "min": 0.4604,
+     "median": 0.6724,
+     "max": 2.0127,
+     "note": "each fitted bike's gain from the row on its stored catalog config; all gone"
+    }
    }
   },
   "renamed_later": {
@@ -10976,6 +11028,84 @@
     },
     "values": "shot 50 hp kept (the bottom of 82239's range); fit narrowed from 26 to the 10 fuel-injected four-cylinder sport rows from 1000 cc (V-twins, V4s, a triple and the carburetted FZR1000 EXUP and 1997-98 CBR1100XX dropped); gains 0.35-0.69 s",
     "verdict": "replaced: ZEX sells no 50 hp 1000 cc kit; its direct-port kit for four-cylinder EFI sportbikes takes the row"
+   },
+   "NX-40-DRY": {
+    "claimed": "Nitrous Express 'NX Motorcycle 40 HP Dry Kit' (seed.py; nitrous, dry, 40 hp shot; USD 416.79 after the July 2026 price refresh, which had matched NX's 62000-1.0P page on goturbo.net; fit: sport category from 800 cc = 85 bikes incl. V-twins, V4s and triples)",
+    "search_1": "section 74, the audit: NX's 62000-1.0P 'Motorcycle 4-Cylinder Dry System-1.0Lb Bottle', USD 457.41, 'a dry direct port style configuration into any Sportbike air lid', 'jetting for 15, 20, 25, 50, 75, 100, 150, and 200hp' (nitrousexpress.com); NX's category (both pages, 36 kits) has no '40 HP' kit.",
+    "search_2": "a fresh reader read the same 62000-1.0P page (USD 457.41, the same jets, no 40) and found no NX 40 hp dry kit.",
+    "renamed_to": {
+     "part_number": "NX-40-DRY",
+     "maker_part_number": "62000-1.0P",
+     "brand": "Nitrous Express",
+     "model_name": "Motorcycle 4-Cylinder Dry System-1.0Lb Bottle",
+     "price_usd": 457.41,
+     "url": "https://nitrousexpress.com/4-cyl-nitrous-systems/motorcycle-4-cylinder-dry-system-1-0lb-bottle"
+    },
+    "values": "shot 40 hp kept (between the 25 and 50 hp jets, inside 15-200); fit narrowed from 85 to the 52 four-cylinder sport rows from 800 cc; gains 0.1814-0.6318 s",
+    "verdict": "replaced: NX sells no 40 hp dry kit; its four-cylinder dry kit for any sportbike takes the row"
+   },
+   "NOS-WET-60-LITRE": {
+    "claimed": "NOS 'Wet System 60-Shot Litre+ Kit' (drag_specific.py; wet, 60 hp shot, 2 kg bottle, +5 kg unsourced; Rs 35,000 'NOS Performance'; fit: Suzuki, Yamaha, Honda or Kawasaki I4 or I3 950-1350 cc = 55 bikes)",
+    "search_1": "section 68 (21 Dec 2026), the audit: NOS's motorcycle kit for big fours is 03008NOS, 'Four-cylinder, Four stroke engines over 700cc', wet fogger, jets 36/48/60/68 hp, max 125; section 75: etektuning.com prints USD 1,699.95, the same fitment, jets and maximum, '2 lb assembled NOS blue bottle'.",
+    "search_2": "section 68's fresh reader found 03008NOS as NOS's four-cylinder motorcycle kit and no 'Litre+' kit; bdunlimited.com (stored copy) prints the same fitment, jets and maximum.",
+    "renamed_to": {
+     "part_number": "NOS-WET-60-LITRE",
+     "maker_part_number": "03008NOS",
+     "brand": "NOS",
+     "model_name": "Motorcycle/ATV 4-Stroke Fogger Wet Nitrous System, 4 cylinder",
+     "price_usd": 1699.95,
+     "url": "https://etektuning.com/i-30698424-nos-nitrous-oxide-system-motorcycle-atv-4-stroke-nitrous-system.html"
+    },
+    "values": "shot 60 hp kept (one of the kit's jets); mass kept, unsourced; fit limited to four-cylinder four-strokes (no three-cylinder row was fitted, so 55 bikes stay)",
+    "verdict": "replaced: NOS sells no 'Litre+' kit; its Fogger kit for four-cylinder four-strokes over 700 cc takes the row"
+   },
+   "DT-HD-EFI-1B": {
+    "claimed": "DynoTune 'Harley/Victory EFI Nitrous System — Single Bottle' (drag_essentials.py; 'wet_efi', 40 hp shot, max 80; USD 379; fit: Harley-Davidson and Indian V-twins = 21 bikes)",
+    "search_1": "section 75, the audit: DynoTune's own page for 602.71: 'This DynoTune dry kit will add up to an additional 80HP', 'three jet settings of 15HP, 30HP, and 40HP', 'This is a nitrous system for Harley and Victory efi motorcycles', USD 349.00; no Indian named.",
+    "search_2": "a fresh reader read the same page (602.71, dry, 15/30/40 hp jets, 'Harley and Victory efi motorcycles', USD 349.00) and DynoTune's single-bottle instructions PDF; no Indian kit found.",
+    "renamed_to": {
+     "part_number": "DT-HD-EFI-1B",
+     "maker_part_number": "602.71",
+     "brand": "DynoTune",
+     "model_name": "Harley & Victory EFI Motorcycles-Single Bottle",
+     "price_usd": 349.0,
+     "url": "https://www.dynotunenitrous.com/store/scripts/prodView.asp?idproduct=289"
+    },
+    "values": "shot 40 hp kept (the largest jet); type corrected to dry; fit narrowed to Harley-Davidson (11 bikes; the 10 Indian rows dropped); gains 0.6826-2.0182 s",
+    "verdict": "replaced: DynoTune's kit is a dry kit for Harley-Davidson and Victory EFI bikes, not Indian"
+   },
+   "DT-HD-EFI-2B": {
+    "claimed": "DynoTune 'Harley EFI Nitrous System — Twin Bottle' (drag_essentials.py; 'wet_efi', 50 hp shot, max 80; USD 599; fit: Harley-Davidson and Indian V-twins = 20 bikes)",
+    "search_1": "section 75, the audit: DynoTune's own page for 602.72: 'This DynoTune dry kit will add up to an additional 80HP', 'three jet settings of 15HP, 30HP, and 40HP', 'This is a nitrous system for Harley and Victory efi motorcycles', USD 549.00 (list USD 599.00); no Indian named.",
+    "search_2": "a fresh reader read the same page (602.72, dry, 15/30/40 hp jets, 'Harley and Victory efi motorcycles', USD 549.00) and DynoTune's single-bottle instructions PDF; no Indian kit found.",
+    "renamed_to": {
+     "part_number": "DT-HD-EFI-2B",
+     "maker_part_number": "602.72",
+     "brand": "DynoTune",
+     "model_name": "Harley & Victory EFI Motorcycles-Twin Bottles",
+     "price_usd": 549.0,
+     "url": "http://www.dynotunenitrous.com/store/scripts/prodView.asp?idproduct=290"
+    },
+    "values": "shot 50 hp kept (above the largest 40 hp jet, under the printed 80 hp maximum); type corrected to dry; fit narrowed to Harley-Davidson (10 bikes; the 10 Indian rows dropped); gains 0.8029-2.2609 s",
+    "verdict": "replaced: DynoTune's kit is a dry kit for Harley-Davidson and Victory EFI bikes, not Indian"
+   }
+  },
+  "checked": {
+   "_about": "section 75: rows whose product, price and fit the makers' pages confirm; nothing changed",
+   "NX-62110-2.5P": {
+    "read_1": "nitrousexpress.com 'Dry Nitrous Plate System for 2001-Up Harley Softail', USD 763.20-890.61 by bottle option, '10, 20, 30, 40, and 50 Horsepower'; instructions PDF 'P#62110-2.5P', jets for 10-50 hp",
+    "read_2": "the audit read NX's category page 1 (same title and price range)",
+    "verdict": "listed: 30 hp shot and USD 811.53 inside the printed ranges; fit (five M8 Softails) by NX's '2001-Up Softail', no engine named"
+   },
+   "TRASK-ASSAULT-M8": {
+    "read_1": "traskperformance.com Softail and Touring 'Assault Turbo System' pages (Stage 1 USD 6,500 'Best for 114\" or smaller', Stage 2 USD 7,800 'Designed for 117\"+', M8 Gen 1 and 2, 'M8 systems do not' include intercoolers, sold out); /pages/assault-turbo-kits: '8lbs of boost on 91 octane pump fuel'",
+    "read_2": "turbokits.com M8 Softail Assault kit: USD 6,490, '8 PSI', 'modified Garrett GT22', 2017+ Softail, ThunderMax optional (+USD 1,088.95), no intercooler",
+    "verdict": "listed: 8 psi and USD 6,490 match print, no intercooler in the row; the row's specification text ('Garrett G-series', 'ThunderMax ECM included') is wrong but writes nothing"
+   },
+   "TRASK-TORNADO-M8": {
+    "read_1": "jpcycles.com Trask Tornado Turbo Performance Kit TM-7600, USD 5,999.95, 2017-2025 Softail and Touring 107/114/117, Garrett internals, ThunderMax required (sold separately)",
+    "read_2": "tuckerspeed.com: USD 5,999.99, GT22, no intercooler on the M8",
+    "verdict": "listed: price matches print; the 6 psi boost stays unsourced (no boost printed)"
    }
   }
  },

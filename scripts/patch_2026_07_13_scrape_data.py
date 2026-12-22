@@ -29,8 +29,8 @@ parts and tires catalogs. Six independent, idempotent actions:
      (~210 of the 217 "USD-only" rows per SCRAPE_REPORT.md — 7 are
      hard-excluded, see EXCLUDE_USD_REPRICE_IDS. Since 2026-11-10 five more
      are skipped because the rows were removed from the catalog, and since
-     2026-12-15 three more, see REMOVED_FROM_CATALOG_IDS, and nine rows
-     renamed to another product, see RENAMED_IN_CATALOG_IDS: 192.)
+     2026-12-15 four more, see REMOVED_FROM_CATALOG_IDS, and twelve rows
+     renamed to another product, see RENAMED_IN_CATALOG_IDS: 188.)
 
   3. Discontinued parts — 6 Bazzaz / AEM engine-management SKUs the
      manufacturers pulled from sale (Jan 2022 / May 2023, per the scrape
@@ -154,6 +154,9 @@ REMOVED_FROM_CATALOG_IDS = {
     # almost none of the bikes they fit. The INR reprice skips these too.
     181,  # FMF 'Powercore 300cc Full' (no FMF full system for any fitted bike)
     190,  # 'Yosh' 'R-77 600cc Slip-On' (an IndiaMART replica can, Rs 2,800)
+    # section 74: NX 60022P is a single-carburettor twin kit, and every bike
+    # the row fitted is fuel injected (seed_catalogs/phantom_parts.py).
+    577,  # Nitrous Express 'V-Twin Piranha Wet Nitrous Kit'
 }
 
 # 2026-12-15: rows that now name the product their maker sells for the bike,
@@ -176,6 +179,10 @@ RENAMED_IN_CATALOG_IDS = {
     #       the 1999-2007 Hayabusa; no price printed (mod audit section 71)
     141,  # ZEX 'Motorcycle 50 HP Kit' -> ZEX 82239 EFI Sportbike Direct Port,
     #       priced from frsport.com (mod audit section 72)
+    99,  # NX '40 HP Dry Kit' -> NX 62000-1.0P, priced from NX's own page
+    #      (mod audit section 74; the scrape had matched the same kit)
+    579,  # DynoTune single-bottle kit -> 602.71, priced from DynoTune's page
+    580,  # DynoTune twin-bottle kit -> 602.72 (both mod audit section 75)
 }
 
 # ────────────────────────────────────────────────────────────────────

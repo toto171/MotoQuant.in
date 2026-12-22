@@ -131,8 +131,9 @@ def kits():
 class TestCatalogKits:
     def test_no_kit_carries_a_progressive_controller(self, kits):
         # 16 since mod audit section 68 removed Holley's Hayabusa row; 14
-        # since section 69 removed the Nitrous Express R1 and Schnitz rows
-        assert len(kits) == 14
+        # since section 69 removed the Nitrous Express R1 and Schnitz rows; 10
+        # since section 74 removed four Nitrous Express rows
+        assert len(kits) == 10
         for pn, ov, _ in kits:
             assert ov["forced_induction.boost_type"] == "n2o", pn
             assert "forced_induction.n2o_ramp_duration_s" not in ov, pn

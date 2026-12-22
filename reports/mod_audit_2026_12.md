@@ -5074,7 +5074,8 @@ This section ends the December mod audit lane before the holidays. It is a
 map for whoever picks the work up again, and it changes no data.
 
 **Where the catalog stands** (after section 72): 514 parts, 37,500
-part-bike fits.
+part-bike fits. After sections 74-75: 510 parts, 37,178 fits, 477 writing
+rows, 275 of them with an unsourced value.
 - 481 rows write a value into the simulator. 276 of them still carry at
   least one value marked unsourced (`specifications.unsourced`, section 11).
 - 14 rows carry a product mark: 12 "unverified", where the settling source
@@ -5102,20 +5103,11 @@ part-bike fits.
   Holley and Schnitz nitrous rows.
 
 **What is left, roughly in order of payoff:**
-1. **Remaining nitrous rows, unchecked:**
-   - Nitrous Express: `NX-20-WET`, `NX-40-DRY`, `NX-MICRO-15`,
-     `NX-DUAL-60`, `NX-60022P` (V-twin Piranha) and `NX-62110-2.5P`
-     (Softail plate);
-   - DynoTune's two Harley kits (`DT-HD-EFI-1B`, `DT-HD-EFI-2B`);
-   - `ZEX-35-UNI`, which matches no ZEX kit found (section 72; its nearest
-     kit is 82080);
-   - `NOS-WET-60-LITRE`, whose kind is NOS 03008NOS (section 68) but whose
-     name and part number were not rewritten.
-
-   NX's own motorcycle category (section 69) and ZEX's 2011 catalogue
-   (section 72) are the sources to start from.
-2. **Trask's M8 rows** (`TRASK-ASSAULT-M8`, `TRASK-TORNADO-M8`), against
-   Trask's Stage 1/Stage 2 pages (section 66).
+1. **Remaining nitrous rows:** done in sections 74-75, all but
+   `ZEX-35-UNI`. It matches no ZEX kit found, and its nearest kit, 82080,
+   needs a fuel-injection field to fit (section 75).
+2. **Trask's M8 rows:** done in section 75. Both are listed, at their
+   printed prices; the Tornado's boost is not printed.
 3. **Generic maker-line rows that still fit 300-400 bikes:** Rapid Bike EVO,
    Power Commander VI, K&N drop-in filters, Hyperpro suspension. Narrow each
    to its maker's catalogue by sampling, the method of sections 42-44.
@@ -5137,3 +5129,79 @@ part-bike fits.
 The working notes for every section are in the project memory files
 "motoquant-mod-*", and the evidence for each changed value is in
 `scripts/mod_evidence_2026_12.json`.
+
+## 74. Nitrous Express's motorcycle catalogue, read whole
+
+Nitrous Express's own motorcycle category was read in full: two pages, 36
+kits. It names only three bikes or bike families:
+- billet spray bars for the 2008-on Hayabusa and for the ZX-14;
+- a dry plate kit for the 2001-up Harley Softail.
+
+Every other kit is sold by cylinder count: Moto 4, the 2- and 4-cylinder
+dry kits, and the Proton, Mainline, Piranha and SSV families. A fresh reader,
+given only the maker and the products, found the same.
+
+| Row | Claimed | What NX sells | Done | Gains (s) |
+|---|---|---|---|---|
+| `NX-20-WET` | "Motorcycle 20 HP Wet Kit", 114 sport rows from 600 cc | no 20 hp wet kit; wet kits by cylinder count, no shot named | removed | 0.10-0.99 |
+| `NX-MICRO-15` | "Micro Bottle 15 HP Kit", 114 rows | no micro-bottle kit (smallest bottle 1.0 lb) | removed | 0.08-0.81 |
+| `NX-DUAL-60` | "Dual-Stage 60 HP Kit", 19 rows from 1100 cc | no dual-stage kit | removed | 0.21-1.34 |
+| `NX-60022P` | "V-Twin Piranha Wet Kit", 22 Harley-Davidson and Indian twins | 60022P is the single-nozzle Piranha "for 2-cylinder engines with a single carburetor" (Summit Racing; NX page 2, USD 1,076.16) | removed: every fitted bike is fuel injected | 0.46-2.01 |
+| `NX-40-DRY` | "40 HP Dry Kit", 85 sport rows from 800 cc | 62000-1.0P "Motorcycle 4-Cylinder Dry System", "any Sportbike air lid", jets 15-200 hp, USD 457.41 | renamed; fit 85 -> 52 four-cylinder rows; shot 40 kept (between the 25 and 50 hp jets) | 0.18-0.63 |
+
+The July 2026 scrape had already matched `NX-40-DRY` to 62000-1.0P.
+
+`NX-62110-2.5P` is listed as sold. NX's "Dry Nitrous Plate System for
+2001-Up Harley Softail" costs USD 763.20-890.61 by bottle option and is
+jetted 10-50 hp; its instructions name P#62110-2.5P. The row's 30 hp and USD
+811.53 lie inside those ranges, and it keeps its five M8 Softails (evidence
+"boost_kits", "checked").
+
+## 75. NOS's litre row, DynoTune's Harley kits and Trask's M8 turbos
+
+- **`NOS-WET-60-LITRE` is NOS 03008NOS.** Section 68 found this kit:
+  "Four-cylinder, Four stroke engines over 700cc", a wet fogger with jets of
+  36/48/60/68 hp and a 125 hp maximum. It costs USD 1,699.95 at
+  etektuning.com. The row takes its name and price and keeps its 60 hp jet.
+  Its fit is limited to four-cylinder four-strokes; no three-cylinder row was
+  fitted, so the 55 bikes stay.
+- **`DT-HD-EFI-1B` / `DT-HD-EFI-2B` are DynoTune 602.71 / 602.72.** DynoTune's
+  own pages call them dry kits, not wet. They print "This is a nitrous system
+  for Harley and Victory efi motorcycles", jets of 15/30/40 hp and "up to an
+  additional 80HP". The single kit is USD 349 and the twin USD 549 (list
+  599). The 10 Indian rows leave each fit, and the type becomes dry. The
+  twin's 50 hp is above the largest jet but under the printed 80 hp, so it
+  stays as the row's value. Gains: 0.68-2.02 s (single, 11 bikes) and
+  0.80-2.26 s (twin, 10 bikes).
+- **`TRASK-ASSAULT-M8` is listed.** Trask's Softail and Touring "Assault Turbo
+  System" pages give Stage 1 at USD 6,500 and Stage 2 at USD 7,800, M8 Gen 1
+  and 2, no intercooler on the M8, and "8lbs of boost on 91 octane pump
+  fuel". A reseller prints USD 6,490, 8 psi and a modified Garrett GT22. The
+  row's 8 psi and USD 6,490 match print. Its specification text ("Garrett
+  G-series", "ThunderMax ECM included") is wrong but writes nothing to the
+  simulator.
+- **`TRASK-TORNADO-M8` is listed.** The Tornado kit is TM-7600, USD 5,999.95,
+  for the 2017-2025 Softail and Touring with Garrett internals, and needs a
+  ThunderMax sold separately. No boost is printed, so the row's 6 psi stays
+  unsourced.
+
+Code and re-pins (sections 74-75):
+- 477 rows with a writing, 275 marked, 510 parts.
+- 10 nitrous kits (`test_nitrous_window`, floor 10 in `test_mod_physics`).
+- 19 boost and nitrous rows in `test_fixwave_data_parts`.
+- The forced-induction optimizer tests use ZEX's 82239 (141) in place of
+  the dual-stage row (143).
+- The July 2026 scrape patch skips 577 as removed and 99, 579 and 580 as
+  renamed (188 USD reprices).
+- The old patches drop the removed rows.
+- `tests/test_maker_boost_kits.py` gets `TestNitrous74And75`.
+
+DB: parts 98, 142, 143 and 577 are removed, and 99, 331, 579 and 580 are
+rewritten. Fits 37,500 -> 37,178, parts 514 -> 510. No stock time moves: the
+baselines are bit-identical and accuracy matches its baseline.
+
+With this, every nitrous and boost row has been checked against its maker
+except `ZEX-35-UNI`. No ZEX 35 hp "universal" kit was found; its nearest kit,
+ZEX's 82080 for all EFI sportbikes, is already the row `ZEX-DRY-30-SPORT`.
+Settling it means deciding which sport rows are fuel injected, which the
+catalog does not record.
