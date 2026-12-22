@@ -285,3 +285,18 @@ def test_cached_terminal_speeds_match_fresh_simulation(plausibility):
         fresh = mod.terminal_speed(specs[i])
         cached = base["terminal"][keys[i]]
         assert abs(fresh[0] - cached[0]) < 0.01 and fresh[1] == cached[1], keys[i]
+
+
+def test_every_tier1_maker_key_can_match_a_catalog_bike():
+    """A Tier-1 entry whose maker key matches no catalog maker is dead data.
+
+    ``lookup_gear_ratios`` slugs the maker with underscores ("MV Agusta" ->
+    "mv_agusta"), so a key written with a space never matched (audit D3,
+    22 Dec 2026).
+    """
+    from motoquant.scraper import gear_ratios
+    from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
+
+    slugs = {b.manufacturer.lower().strip().replace(" ", "_") for b in ALL_KNOWN_BIKES}
+    dead = [(e["mfr"], e["model"]) for e in gear_ratios._DB if e["mfr"] not in slugs]
+    assert not dead, dead

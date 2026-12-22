@@ -11,6 +11,10 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Removed — two Tier-1 gearing entries that could never match (2026-12-22)
+- The `"mv agusta"` F3 800 and `"qj motor"` SRK 400 entries in `gear_ratios` held a space in the maker key, but the lookup slugs makers with underscores. Removed, not repaired: the F3 800 has sourced gearing and the SRK 400 entry copied the Leoncino 500's ratios with no citation. New guard test in `tests/test_gearing_sanity.py`. No simulated time moves.
+- `reports/audit_data_findings_2026_12.md` records the audit's D1-D4 data findings: D4 (muscle, sport_touring and scooter fall through to the K5 grip) is left as it is, because mapping to the nearest category makes all three scored bikes worse and no document gives a figure. D2 and the D3 primary mismatches are leads that need a document per bike.
+
 ### Fixed — library dyno curves stay with their own generation (2026-12-22)
 - `get_dyno_curve` no longer lends a curve to a bike within 3 years of the
   curve's range (codebase audit D1). Seven bikes that had another engine's
