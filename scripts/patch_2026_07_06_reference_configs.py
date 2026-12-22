@@ -35,8 +35,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from motoquant.database.seed import reference_model_ids  # noqa: E402
+
 REFERENCE_TAG = "reference_litre_195p"
-REFERENCE_BIKE_IDS = (1, 2, 3)
 
 
 def apply(db_path: str) -> dict:
@@ -44,7 +45,9 @@ def apply(db_path: str) -> dict:
     conn.row_factory = sqlite3.Row
     updated = 0
     already = 0
-    for bid in REFERENCE_BIKE_IDS:
+    # Found by name: rows 1/2/3 are the reference bikes in the shipped
+    # database only (codebase audit G3).
+    for bid in reference_model_ids(conn):
         row = conn.execute(
             "SELECT id, category_tag FROM bike_configs "
             "WHERE bike_model_id=? AND is_current=1",

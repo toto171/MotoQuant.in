@@ -21,6 +21,21 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Fits 36,084 -> 35,918, parts 506 -> 504; stock times unchanged (report
   section 78).
 
+### Fixed — a database built from scratch gave four bikes another bike's data (2026-12-22)
+- Three steps of the reseed chain wrote to hard-coded row ids that only mean
+  the right bikes in the shipped `motoquant.db`. Built the way CI builds its
+  test database and run through the chain, the GSX-R 600 (2006), GSX-R 750
+  (2008) and GSX-R 1000 (2001) came out with the K5's, R1's and Hayabusa's
+  physics; built seed-first, the Ninja ZX-25R (Indonesia) became a V4. The
+  patches find their bikes by name now (`seed.reference_model_ids`). The
+  shipped file is unchanged and the chain is still a no-op on it (codebase
+  audit G3).
+- `tests/test_fresh_build_reproduces_catalog.py` (fast tier) builds a catalog
+  from scratch in both orders, runs the chain and fails when a bike's physics
+  or a part's physics values differ from the shipped file. What a fresh build
+  cannot reproduce (prices, tyres, archetypes, history) is listed in
+  `reports/codebase_audit_2026_12_22.md`.
+
 ### Changed — a published test scored on several bikes counts once (2026-12-22)
 - Eight published tests were each scored on two or three catalog variants at
   full weight (one Aprilia RS 660 pass stood for the RS 660, the Factory and

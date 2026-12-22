@@ -149,7 +149,17 @@ tire diff. The seed-source resurrection closed on July 4 (A3-15) and the July
 Rule: the change that adds a `scripts/patch_*.py` also appends it to
 `RESEED_CHAIN` in the `Makefile` (`make reseed` is the one written-out chain).
 Gate: whenever a script is added, prove the full chain idempotent again by
-running it twice.
+running it twice. `tests/test_audit_gates_2026_12_22.py` fails on a patch
+script outside the chain, and `tests/test_fresh_build_reproduces_catalog.py`
+(fast tier) builds a database from scratch, runs the chain and fails when a
+bike's physics or a part's physics values differ from the shipped file.
+
+Same trap, other shape (December 22): a patch that addresses rows by id.
+The ids are the shipped file's. In a database built from scratch the two
+reference-bike patches overwrote the GSX-R 600 (2006), GSX-R 750 (2008) and
+GSX-R 1000 (2001) with the K5, R1 and Hayabusa, and a layout mirror turned
+the Ninja ZX-25R (Indonesia) into a V4. Find a row by its name (maker and
+model, part number), never by a literal id.
 
 ### T18: A catalog bike and a reference preset do not run in the same air
 `/api/simulate` with `bike_id=1` and `python -m motoquant.run sim --bike-id 1`

@@ -16,6 +16,29 @@ from contextlib import contextmanager
 from ..defaults import gsxr1000_k5, hayabusa_gen1, yzfr1_4c8
 from .connection import MotoQuantDB
 
+#: The three hand-curated reference bikes (``defaults.py``).
+REFERENCE_FACTORIES = (gsxr1000_k5, yzfr1_4c8, hayabusa_gen1)
+
+
+def reference_model_ids(conn) -> dict:
+    """``{bike_models.id: factory}`` for the reference bikes present in the
+    database, found by manufacturer and model name the way
+    ``seed_reference_bikes`` stores them. They are rows 1 to 3 only when
+    ``db seed`` ran before ``import --known-bikes``; a database built the
+    other way round has other bikes there (codebase audit G3)."""
+    out = {}
+    for factory in REFERENCE_FACTORIES:
+        manufacturer, model_name = factory().name.split(" ", 1)
+        row = conn.execute(
+            "SELECT bm.id FROM bike_models bm "
+            "JOIN manufacturers m ON m.id = bm.manufacturer_id "
+            "WHERE m.name = ? AND bm.model_name = ?",
+            (manufacturer, model_name),
+        ).fetchone()
+        if row is not None:
+            out[row[0]] = factory
+    return out
+
 
 def seed_reference_bikes(db: MotoQuantDB):
     """Seed the 3 Phase 1 reference bikes with full provenance."""

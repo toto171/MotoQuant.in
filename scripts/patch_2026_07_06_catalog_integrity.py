@@ -629,7 +629,9 @@ BIKE_FIXES = [
 ]
 
 # Bikes whose is_current config engine_params.cylinder_config must mirror
-# the bike_models fix above: {bike_id: (old, new)}
+# the bike_models fix above: {bike_id: (old, new)}. The ids are the shipped
+# database's; a mirror is applied only to a bike whose name BIKE_FIXES
+# confirmed, so a database built from scratch (other ids) is left alone.
 CYLINDER_MIRRORS = {341: ("I2", "V2"), 273: ("I4", "V4"), 274: ("I4", "V4")}
 
 
@@ -808,6 +810,7 @@ def _fix_bikes(conn) -> tuple[int, int, list[str]]:
     changed = 0
     noop = 0
     problems: list[str] = []
+    named: set[int] = set()  # ids whose row is the bike the fix names
     for bike_id, frag, column, old, new in BIKE_FIXES:
         row = conn.execute(
             f"SELECT id, model_name, {column} AS val FROM bike_models WHERE id = ?",
@@ -818,6 +821,7 @@ def _fix_bikes(conn) -> tuple[int, int, list[str]]:
                 f"bike {bike_id} ({frag}) not found / name mismatch — skipped"
             )
             continue
+        named.add(bike_id)
         if row["val"] == new:
             noop += 1
         elif row["val"] == old:
@@ -835,6 +839,10 @@ def _fix_bikes(conn) -> tuple[int, int, list[str]]:
     # blobs (the compatibility engine enriches from bike_models first, but
     # legacy rows / the enrichment fallback read the blob).
     for bike_id, (old, new) in CYLINDER_MIRRORS.items():
+        if bike_id not in named:
+            # In a database built from scratch this id is another bike: the
+            # mirror turned a Ninja ZX-25R into a V4 (codebase audit G3).
+            continue
         row = conn.execute(
             "SELECT bc.id, bc.engine_params FROM bike_configs bc "
             "WHERE bc.bike_model_id = ? AND bc.is_current = 1",
