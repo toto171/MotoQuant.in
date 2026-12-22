@@ -155,8 +155,9 @@ class TestShippedRows:
     def test_every_drop_in_carries_the_measured_gain(self, conn):
         filters = _filters(conn)
         # 19, then 22: BMC's two race filters, Sprint's Panigale V4 P08 and
-        # MWR's KTM 390 filter in, DNA's Stage 2 kit out (section 25)
-        assert len(filters) >= 22
+        # MWR's KTM 390 filter in, DNA's Stage 2 kit out (section 25); 20 after
+        # section 78 removed K&N's Cruiser and Indian 150-400 copies
+        assert len(filters) >= 20
         for row in filters:
             p = _params(row)
             for key in ("param_overrides", "param_deltas"):

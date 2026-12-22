@@ -299,8 +299,9 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
             # 72 in SCRAPE_REPORT.md; the 'Yosh' R-77 600 replica row (id 190)
             # was removed in mod audit section 41 (REMOVED_FROM_CATALOG_IDS),
             # two duplicate Rapid Bike EVO rows in section 76 and the PCVI
-            # Stage 1/2 rows in section 77.
-            "inr_reprice": 67,
+            # Stage 1/2 rows in section 77, and K&N's Indian 150-400 filter
+            # (230) in section 78.
+            "inr_reprice": 66,
             # 210 in SCRAPE_REPORT.md; five of those rows were template-stamped
             # parts removed from the catalog on 2026-11-10, and one was a
             # phantom part removed on 2026-12-15, one more in section 36 and

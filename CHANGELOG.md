@@ -11,6 +11,23 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — a fresh build gives five full systems the mass change that ships (2026-12-22)
+- The seed's flat stock exhaust weights put five full systems (Yoshimura and
+  Akrapovič 600 cc, Yoshimura and Arrow Hayabusa, Vance & Hines Hi-Output
+  2-into-1) 0.5 kg off the shipped values, which the June 2026 patch set from
+  per-class stock weights. The seed now uses those weights; the fresh-build
+  test allows no differing part. No shipped value changes (report section 79).
+
+### Fixed — K&N's replacement filter is one row for the makes K&N lists (2026-12-22)
+- Removed the K&N "Cruiser Air Filter" and "Replacement Air Filter Indian
+  150-400" rows. K&N sells neither; both were copies of its per-bike
+  replacement filter, the "Drop-In Air Filter" row.
+- That row now fits the bikes of all three, less the 15 makes absent from
+  K&N's manufacturer list and the bikes a bike-named K&N row fits: 412 -> 441
+  bikes. 294 are checked on K&N's make pages; the rest are marked unverified.
+- Fits 36,084 -> 35,918, parts 506 -> 504; stock times unchanged (report
+  section 78).
+
 ### Fixed — a database built from scratch gave four bikes another bike's data (2026-12-22)
 - Three steps of the reseed chain wrote to hard-coded row ids that only mean
   the right bikes in the shipped `motoquant.db`. Built the way CI builds its

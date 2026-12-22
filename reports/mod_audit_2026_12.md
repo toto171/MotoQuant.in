@@ -5077,7 +5077,8 @@ map for whoever picks the work up again, and it changes no data.
 part-bike fits. After sections 74-75: 510 parts, 37,178 fits, 477 writing
 rows, 275 of them with an unsourced value. After section 76: 508 parts,
 36,570 fits, 475 writing rows, 275 marked. After section 77: 506 parts,
-36,084 fits, 473 writing rows, 275 marked.
+36,084 fits, 473 writing rows, 275 marked. After section 78: 504 parts,
+35,918 fits, 471 writing rows, 275 marked.
 - 481 rows write a value into the simulator. 276 of them still carry at
   least one value marked unsourced (`specifications.unsourced`, section 11).
 - 14 rows carry a product mark: 12 "unverified", where the settling source
@@ -5114,15 +5115,11 @@ rows, 275 of them with an unsourced value. After section 76: 508 parts,
    done in section 76 (one row, Dimsport's model list, no launch control).
    Dynojet's Power Commander done in section 77 (one PC6 row, Dynojet's
    makes, sampled dealer pages, 257 bikes unverified).
-   Left, each needing more than one row's narrowing:
-   - **K&N.** Three generic K&N filter rows overlap: `KN-DROP` (every bike
-     from 300 cc), `KN-CRUISE` (every cruiser) and `AF-KN-SM` (145-400 cc
-     four-strokes). Bike-named K&N rows (RE 650, ZX-10R, CB300R, R15 V4)
-     also overlap them. K&N sells a filter per bike (part numbers like
-     HA-, KA-, SU-, YA-, RO-), so the rows need deduping first, then a
-     per-make sample of K&N's application list.
-   - **Hyperpro** (`HPR-PROG-SPRING`, every bike from 250 cc). The row
-     writes no value into the simulator (no multiplier, delta or
+   K&N's replacement filter done in section 78 (one row, K&N's makes,
+   294 bikes checked on K&N's make pages, 147 unverified).
+   Left:
+   - **Hyperpro** (`HPR-PROG-SPRING`, every bike from 250 cc), skipped.
+     The row writes no value into the simulator (no multiplier, delta or
      override), so narrowing it moves no time and only changes the parts
      list.
    - The two Power Commander V rows (one a subset of the other).
@@ -5130,7 +5127,7 @@ rows, 275 of them with an unsourced value. After section 76: 508 parts,
      Dimsport list.
 
    Narrow each to its maker's catalogue, the method of sections 42-44 and
-   76-77.
+   76-78.
 4. **The 276 rows with unsourced values.** By category, the largest groups
    are exhausts 66, brakes 30, suspension 30, clutch kits 19, quickshifters
    19, batteries 19 and air filters 18. Most are mass changes or small power
@@ -5390,3 +5387,148 @@ Leads:
   accessories, so their fit could follow `DJ-PC6`'s.
 - The 257 unverified bikes would each need a per-bike PC6 search. Harley's
   PC6 is sold "for Harley" without a model list in the sample.
+
+## 78. K&N's replacement air filter: one row, the makes K&N lists, read by make page
+
+This is the third maker line of close-out item 3 (section 73). K&N's
+motorcycle filter had three generic rows, all typed as drop-in filters
+(the x1.015 class, section 14):
+
+| Row | Name | Fit | Price |
+|---|---|---|---|
+| `KN-DROP` (87) | "Drop-In Air Filter" | every bike from 300 cc, 412 bikes | Rs 3,790 |
+| `KN-CRUISE` (91) | "Cruiser Air Filter" | every cruiser, 48 bikes | Rs 7,200 |
+| `AF-KN-SM` (230) | "Replacement Air Filter Indian 150-400" | four-strokes of 145-400 cc, 147 bikes | Rs 4,300 |
+
+Together they reached 512 bikes. 14 of those also had a bike-named K&N
+row (`KAN-R15V4-RF`, `KAN-RE650-RF`, `KAN-CB300R-AF`, `KAN-ZX10R-AF`), so
+they had the same product twice.
+
+**What K&N sells.** K&N sells one "Replacement Air Filter" per bike,
+with part numbers by make (HA-, KA-, SU-, YA-, HD-, RO-, BA-, KT-).
+- There is no "Cruiser Air Filter". On knfilters.com, "V-Twin & Cruiser"
+  is a category, and the filters in it are per-bike parts such as HD-0910
+  and HD-9608.
+- There is no "Indian 150-400" range either. Indian-market bikes have
+  per-bike filters (BA-3717 for the Dominar 400, KT-1217 for the KTM
+  125/250/390 Duke, RO-3522 for the Meteor and Classic 350), and Indian
+  dealers list them per bike.
+- K&N's manufacturer list (knfilters.com/air-filters/search-by-manufacturer,
+  stored copy of 26 Oct 2026) has 18 of the catalog's makes. Benelli, Hero,
+  Hyosung, Jawa, Kove, Mahindra, MV Agusta, QJ Motor, TVS, Yezdi, Zontes,
+  Benda, BSA, Bimota and EBR are not on it.
+
+A fresh reader given only the url returned the same list. A second fresh
+reader searched for both product names and found neither (evidence
+"phantom_parts").
+
+**Done:**
+- `KN-CRUISE` and `AF-KN-SM` are removed (`phantom_parts.py`). They were
+  copies of K&N's per-bike filter under names K&N does not sell.
+- `KN-DROP` takes the bikes of all three rows through a models list
+  (`named_fitment.py`): 412 -> 441 bikes. Two groups go:
+  - 57 bikes of the 15 makes K&N does not list;
+  - 14 bikes a bike-named K&N row already fits (one row per product per
+    bike).
+
+  It gains 77 bikes that only the removed rows reached: bikes under 300
+  cc, and cruisers.
+- Each of the 441 models was checked against K&N's make page
+  (knfilters.com/air-filters/<make>) by two readers working blind to each
+  other. Reader 1 used .com, and .ca for BMW. Reader 2 used .co.uk and could
+  not load BMW. Results:
+
+  | Reader 1 | Reader 2 | Models |
+  |---|---|---|
+  | listed | listed | 294 |
+  | not listed | not listed | 83 |
+  | listed | unread (BMW) | 27 |
+  | variant | variant | 23 |
+  | variant | listed | 6 |
+  | variant | not listed | 4 |
+  | not listed | variant | 3 |
+  | not listed | listed | 1 |
+
+  The 294 found by both are checked (`fit_checks.py`). The other 147 stay
+  fitted and are marked unverified.
+
+  Bikes both readers missed are not removed. The make pages list several
+  hundred models, and the readers read them through a summarising tool.
+  Some misses have K&N filters at dealers: the TL1000R has SU-0015, and
+  the Ninja H2 SX has a page on knfilters.co.uk. A miss is therefore not a
+  reachable source showing absence.
+
+Gains (s, the drop-in factor on each stored config):
+
+| | Bikes | Min | Median | Max |
+|---|---|---|---|---|
+| kept by `KN-DROP` | 441 | 0.009 | 0.046 | 0.127 |
+| lost every generic K&N row | 71 | 0.019 | 0.084 | 0.110 |
+| `KN-CRUISE` (removed) | 48 | 0.030 | 0.080 | 0.114 |
+| `AF-KN-SM` (removed) | 147 | 0.056 | 0.096 | 0.127 |
+
+All three rows carried the same factor, so no kept bike's best K&N gain
+changed. The 71 bikes that lost every generic row include the 14 that keep
+their bike-named K&N filter. The other 57 keep the other makers' generic
+filters.
+
+Code and re-pins:
+- 471 rows with a writing (275 marked, unchanged); 504 parts; 20 drop-in
+  filter rows; 28 generic power rows.
+- The July 2026 scrape patch skips 91 and 230 as removed (66 INR
+  reprices). The July 2026 catalog-integrity test drops the Indian 150-400
+  filter from its stroke-gated list.
+- The optimizer swap-repair case on the Interceptor 650 now uses K&N's own
+  Interceptor filter (485, RO-6518), with the budget raised by the Rs 3,010
+  price difference.
+- `tests/test_named_fitment.py` pins the 48 bikes `KN-DROP` lost and the 77
+  it gained.
+
+DB: parts 91 and 230 are removed and 87 is rewritten. Fits 36,084 ->
+35,918, parts 506 -> 504. The baselines are bit-identical and accuracy
+matches its baseline.
+
+Leads:
+- The 83 models both readers missed. A per-model search
+  (knfilters.com/air-filters/<make>/<model>) would settle each one.
+- BMW was read once; a second read of its make page would check 27 bikes.
+- Hyperpro (`HPR-PROG-SPRING`) is skipped. It writes no value into the
+  simulator, so narrowing it moves no time.
+
+## 79. Five full systems' mass changes: the seed now gives what ships
+
+The codebase audit's fresh-build test (`tests/test_fresh_build_reproduces_catalog.py`,
+audit report 2026-12-22, row "part physics values") found five full systems
+whose mass change in the shipped database is exactly 0.5 kg away from what
+a build from scratch gives. The cause is two estimates of the stock system
+weight:
+- The seed's formula takes a flat stock weight: 10.5 kg for a full system
+  and 14 kg for a cruiser system. It subtracts the part's weight and clamps
+  the result to 1-8 kg.
+- The June 2026 fitment patch (`patch_2026_06_11_parts_fitment.py`, step P)
+  wrote per-row values with a stock weight per class: a 600 cc four ~10 kg,
+  the Hayabusa ~11 kg, and the Vance & Hines cruiser 2-into-1 ~14.5 kg. Its
+  values are the ones that ship.
+
+| Row | Part weight | Seed formula | Shipped |
+|---|---|---|---|
+| `YO-R77-600-SS` | 5.2 | -5.3 | -4.8 |
+| `AK-600-FS-TI` | 3.8 | -6.7 | -6.2 |
+| `YO-HAYA-R77-TI` | 3.8 | -6.7 | -7.2 |
+| `AR-HAYA-PR-TI` | 4.1 | -6.4 | -6.9 |
+| `VH-HO-2IN1` | 7.2 | -6.8 | -7.3 |
+
+None of these stock weights is printed by a maker, and every one of these
+mass changes is already marked unsourced (section 11). So neither number is
+better sourced than the other. The per-class figures are the more specific
+estimate, and they are what users and the accuracy figures have been using,
+so they stay.
+
+**Done:** the seed takes the June stock weights for these five rows
+(`seed.py`, `_STOCK_SYSTEM_KG`). The fresh-build test's open set
+`PART_MASS_OPEN` is now empty, so any new difference fails. No database
+value changes, so no time moves.
+
+Lead: a maker that prints both the system weight and the stock weight
+(Akrapovič's product pages give "weight vs stock" for some bikes) would let
+these become sourced values.

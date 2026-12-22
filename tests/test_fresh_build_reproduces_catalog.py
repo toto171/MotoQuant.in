@@ -70,16 +70,11 @@ RENAMED = {
     ),
 }
 
-#: Parts whose mass change in the shipped database is exactly 0.5 kg away
-#: from what the seed and the chain produce (the seed's formula gives the
-#: fresh value). Open with the mod lane; a sixth part fails.
-PART_MASS_OPEN = {
-    "AK-600-FS-TI",
-    "AR-HAYA-PR-TI",
-    "VH-HO-2IN1",
-    "YO-HAYA-R77-TI",
-    "YO-R77-600-SS",
-}
+#: Parts whose mass change in the shipped database differs from what the seed
+#: and the chain produce. Empty since mod audit section 79 gave the seed the
+#: June 2026 patch's stock-system weights for the five full systems that were
+#: 0.5 kg off; a new one fails.
+PART_MASS_OPEN: set[str] = set()
 
 
 def _reseed_chain() -> list[str]:

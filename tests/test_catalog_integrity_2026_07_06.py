@@ -173,7 +173,8 @@ STROKE_GATED_PARTS = [
     ("Healtech", "iQSE Quick Shifter Indian 200-400"),
     ("Aracer", "RC Mini X (SE Asia 150cc FI)"),
     ("Translogic", "Intellishift SE Asia 150cc"),
-    ("K&N", "Replacement Air Filter Indian 150-400"),
+    # ("K&N", "Replacement Air Filter Indian 150-400") removed in mod audit
+    # section 78, a copy of row KN-DROP
 ]
 
 TWO_STROKES = [

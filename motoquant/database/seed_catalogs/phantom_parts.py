@@ -3,7 +3,7 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69, 74, 76 and 77) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69, 74, 76, 77 and 78) found catalog rows that name a product its maker does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -481,6 +481,19 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "no Stage 2 Power Commander is sold; the same x1.038 map-device "
         "factor as the Stage 1 row, so a second copy of the Power Commander "
         "6 (row DJ-PC6)",
+    ),
+    # section 78: K&N's replacement air filter under two more names
+    "KN-CRUISE": (
+        "K&N 'Cruiser Air Filter' (fitted every cruiser, 48 bikes), Rs 7,200",
+        "K&N sells no cruiser filter of its own: its motorcycle filters are "
+        "'Replacement Air Filters', one per bike, which row KN-DROP is; one "
+        "row per product per bike",
+    ),
+    "AF-KN-SM": (
+        "K&N 'Replacement Air Filter Indian 150-400' (fitted 147 four-strokes "
+        "of 145-400 cc), Rs 4,300",
+        "the same K&N replacement filter as row KN-DROP, which keeps the "
+        "bikes K&N lists; no Indian-market range of that name is sold",
     ),
 }
 

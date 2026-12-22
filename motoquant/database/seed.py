@@ -4809,6 +4809,21 @@ def seed_tire_library(db: MotoQuantDB) -> int:
     return count
 
 
+# Stock exhaust-system weights (kg) that the June 2026 fitment patch
+# (scripts/patch_2026_06_11_parts_fitment.py, step P) used for these rows in
+# place of the flat 10.5 kg (full) / 14 kg (cruiser) below: 600 cc four ~10,
+# Hayabusa ~11, Vance & Hines cruiser 2-into-1 ~14.5. The shipped mass changes
+# are those; the seed now gives the same (mod audit section 79). Estimates,
+# still marked unsourced on each row.
+_STOCK_SYSTEM_KG = {
+    "YO-R77-600-SS": 10.0,
+    "AK-600-FS-TI": 10.0,
+    "YO-HAYA-R77-TI": 11.0,
+    "AR-HAYA-PR-TI": 11.0,
+    "VH-HO-2IN1": 14.5,
+}
+
+
 def seed_parts_catalog(db: MotoQuantDB) -> int:
     """
     Rebuilt parts catalog with fitment_rules compatibility engine.
@@ -5716,10 +5731,11 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                             8.0,
                             max(
                                 1.0,
-                                (
+                                _STOCK_SYSTEM_KG.get(
+                                    ex["pn"],
                                     14.0
                                     if "Cruiser" in ex["model"]
-                                    else (10.5 if ex["type"] == "full" else 4.5)
+                                    else (10.5 if ex["type"] == "full" else 4.5),
                                 )
                                 - ex["wt"],
                             ),
@@ -6096,22 +6112,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "availability": "in_stock",
             "retailer": "MotoParts India",
         },
-        {
-            "category": "air_filter",
-            "brand": "K&N",
-            "model_name": "K&N Cruiser Air Filter",
-            "part_number": "KN-CRUISE",
-            "specs": {"type": "drop_in", "material": "cotton"},
-            "param_deltas": {"engine.peak_power_hp": 0.5},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"categories": ["cruiser"]},
-                "description": "K&N air filter for cruisers",
-            },
-            "price_inr": 7200,
-            "availability": "in_stock",
-            "retailer": "K&N India",
-        },
+        # K&N 'Cruiser Air Filter' (KN-CRUISE): removed in mod audit section
+        # 78, a second row for K&N's replacement filter, which KN-DROP is
     ]
 
     # ══════════════════════════════════════════════════════════════
@@ -7824,14 +7826,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # 2026-07-06: the K&N "150-400" replacement (airbox drop-in, a 4T EFI-era
     # product) gets its named floor (145) + stroke gate; the generic pod
     # filters keep the wide 125 floor.
+    # K&N 'Replacement Air Filter Indian 150-400' (AF-KN-SM): removed in mod
+    # audit section 78, a third row for K&N's replacement filter (KN-DROP).
     for brand, model_suffix, hp_delta, price, extra_match in [
-        (
-            "K&N",
-            "Replacement Air Filter Indian 150-400",
-            1.2,
-            3200,
-            {"displacement_min_cc": 145, "stroke_type": 4},
-        ),
         ("DNA", "Stage 1 Filter Indian 125-400", 1.5, 4500, {}),
         ("BMC", "FM-Series Filter Small-cc", 1.0, 5200, {}),
         ("Green Filter", "Cotton Filter Small-cc", 1.3, 3800, {}),
