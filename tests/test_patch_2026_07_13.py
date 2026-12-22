@@ -308,8 +308,10 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
             # 39, the ZX-14R turbo row in section 64 (RCC's kit) and ZEX's
             # sport nitrous row in section 70 (ZEX 82080), the Velocity
             # Hayabusa turbo row in section 71 and ZEX's 50 hp row in section
-            # 72 (ZEX 82239) (RENAMED_IN_CATALOG_IDS).
-            "usd_reprice": 192,
+            # 72 (ZEX 82239) (RENAMED_IN_CATALOG_IDS). Section 74 removed NX's
+            # 60022P row and renamed its dry row (62000), and section 75
+            # renamed DynoTune's two kits: 188.
+            "usd_reprice": 188,
             "discontinued": 6,
             "fictional_brand_renames": 25,
             "tire_family_status": 48,

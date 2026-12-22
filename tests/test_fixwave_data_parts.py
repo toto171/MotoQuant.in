@@ -143,7 +143,8 @@ class TestForcedInductionPartsAreLive:
             env = EnvironmentParams(**_SEA_LEVEL_STD)
             bikes = _bike_rows(db)
             parts = _parts_where(db, "pc.name IN ('boost_kit', 'nitrous')")
-            assert len(parts) >= 20
+            # 19 since mod audit section 74 removed four Nitrous Express rows
+            assert len(parts) >= 19
             failures = []
             for part in parts:
                 fits = [b for b in bikes if is_compatible(part, b)[0]][:6]

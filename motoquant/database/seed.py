@@ -6259,54 +6259,36 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # NITROUS (8 target) — family-tier for sport 600cc+
     # ══════════════════════════════════════════════════════════════
     parts += [
-        {
-            "category": "nitrous",
-            "brand": "Nitrous Express",
-            "model_name": "NX Motorcycle 20 HP Wet Kit",
-            "part_number": "NX-20-WET",
-            "specs": {"type": "wet_kit", "hp_shot": 20},
-            "param_overrides": {
-                "forced_induction.boost_type": "n2o",
-                "forced_induction.n2o_hp_per_stage": 20.0,
-                "forced_induction.n2o_stages": 1,
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "categories": ["sport"],
-                    "displacement_min_cc": 600,
+        # NX 'Motorcycle 20 HP Wet Kit': removed in mod audit section 74; Nitrous
+        # Express sells no such kit (seed_catalogs/phantom_parts.py).
+        # NX sells no '40 HP dry kit': the row is its 62000 four-cylinder dry kit
+        # (mod audit section 74, seed_catalogs/maker_boost_kits.py).
+        replaced_seed_entry(
+            {
+                "category": "nitrous",
+                "brand": "Nitrous Express",
+                "model_name": "NX Motorcycle 40 HP Dry Kit",
+                "part_number": "NX-40-DRY",
+                "specs": {"type": "dry_kit", "hp_shot": 40},
+                "param_overrides": {
+                    "forced_induction.boost_type": "n2o",
+                    "forced_induction.n2o_hp_per_stage": 40.0,
+                    "forced_induction.n2o_stages": 1,
                 },
-                "description": "NX nitrous 20 HP kit for 600cc+ sportbikes",
-            },
-            "price_inr": 45000,
-            "availability": "import_only",
-            "retailer": "NX India",
-            "delivery_days": 45,
-        },
-        {
-            "category": "nitrous",
-            "brand": "Nitrous Express",
-            "model_name": "NX Motorcycle 40 HP Dry Kit",
-            "part_number": "NX-40-DRY",
-            "specs": {"type": "dry_kit", "hp_shot": 40},
-            "param_overrides": {
-                "forced_induction.boost_type": "n2o",
-                "forced_induction.n2o_hp_per_stage": 40.0,
-                "forced_induction.n2o_stages": 1,
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "categories": ["sport"],
-                    "displacement_min_cc": 800,
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "categories": ["sport"],
+                        "displacement_min_cc": 800,
+                    },
+                    "description": "NX nitrous 40 HP dry kit for 800cc+ sportbikes",
                 },
-                "description": "NX nitrous 40 HP dry kit for 800cc+ sportbikes",
-            },
-            "price_inr": 65000,
-            "availability": "import_only",
-            "retailer": "NX India",
-            "delivery_days": 45,
-        },
+                "price_inr": 65000,
+                "availability": "import_only",
+                "retailer": "NX India",
+                "delivery_days": 45,
+            }
+        ),
         {
             "category": "nitrous",
             "brand": "ZEX",
@@ -6930,53 +6912,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "delivery_days": 35,
             }
         ),
-        {
-            "category": "nitrous",
-            "brand": "Nitrous Express",
-            "model_name": "NX Micro Bottle 15 HP Kit",
-            "part_number": "NX-MICRO-15",
-            "specs": {"type": "micro_kit", "hp_shot": 15},
-            "param_overrides": {
-                "forced_induction.boost_type": "n2o",
-                "forced_induction.n2o_hp_per_stage": 15.0,
-                # n2o_stages defaults to 0 => hp_add = shot * 0. Without it
-                # this kit delivered zero nitrous (2026-10-24 fix wave).
-                "forced_induction.n2o_stages": 1,
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"categories": ["sport"], "displacement_min_cc": 600},
-                "description": "NX micro nitrous for 600cc+ sport bikes",
-            },
-            "price_inr": 35000,
-            "availability": "order",
-            "retailer": "NX India",
-            "delivery_days": 28,
-        },
-        {
-            "category": "nitrous",
-            "brand": "Nitrous Express",
-            "model_name": "NX Dual-Stage 60 HP Kit",
-            "part_number": "NX-DUAL-60",
-            "specs": {"type": "dual_stage", "hp_shot": 60},
-            "param_overrides": {
-                "forced_induction.boost_type": "n2o",
-                "forced_induction.n2o_hp_per_stage": 30.0,
-                "forced_induction.n2o_stages": 2,
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "categories": ["sport"],
-                    "displacement_min_cc": 1100,
-                },
-                "description": "NX dual-stage 60 HP nitrous for full drag setup",
-            },
-            "price_inr": 95000,
-            "availability": "import_only",
-            "retailer": "NX India",
-            "delivery_days": 50,
-        },
+        # NX 'Micro Bottle 15 HP Kit': removed in mod audit section 74; Nitrous
+        # Express sells no such kit (seed_catalogs/phantom_parts.py).
+        # NX 'Dual-Stage 60 HP Kit': removed in mod audit section 74; Nitrous
+        # Express sells no such kit (seed_catalogs/phantom_parts.py).
     ]
 
     # Additional Fuel Systems (8 more)
