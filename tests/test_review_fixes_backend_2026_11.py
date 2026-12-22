@@ -499,14 +499,19 @@ class TestNoSubNoiseRecommendations(unittest.TestCase):
 
 
 class TestOptimizerNeverWorseThanBestSinglePart(unittest.TestCase):
-    def test_swap_repair_falls_back_to_the_best_single_part(self):
+    def test_guard_falls_back_to_the_best_single_part(self):
         from motoquant.analysis import build_optimizer as bo
-        from motoquant.analysis.roi import compute_parts_roi
+        from motoquant.analysis.roi import compute_parts_roi, refine_build
         from motoquant.database.connection import MotoQuantDB
 
         db = MotoQuantDB(_db_path())
         try:
             cfg = db.bikes.to_config(db.bikes.get_current_config(3)["id"])
+
+            def build_et_of(parts):
+                c = db.parts.apply_multiple(bo.apply_order_ids(parts), cfg)
+                return bo.SurrogatePredictor(None).full_sim(c)[0]
+
             # 96 (Schnitzer's Hayabusa turbo) is the best single part outside
             # the stack; it stands in for The Blower Shop kit 139, removed in
             # mod audit section 61; 331 (NOS's litre kit) stands in for Holley's
@@ -517,7 +522,7 @@ class TestOptimizerNeverWorseThanBestSinglePart(unittest.TestCase):
             by = {r.part_id: r for r in ind}
             stacked = [by[i] for i in (140, 331, 408, 348)]
             pred = bo.SurrogatePredictor(None)
-            out, _ = bo._swap_repair(
+            swapped, _ = bo._swap_repair(
                 cfg,
                 stacked,
                 ind,
@@ -528,12 +533,26 @@ class TestOptimizerNeverWorseThanBestSinglePart(unittest.TestCase):
                 position_of={},
                 slot_of={},
             )
+            # The guard runs on the refined build (audit 2026-12-22 O1).
+            refined = refine_build(cfg, swapped, ind, 400000.0, db.parts, pred.full_sim)
+            guarded, _ = bo._single_part_guard(
+                cfg,
+                refined,
+                ind,
+                ind,
+                400000.0,
+                "min_et",
+                parts_repo=db.parts,
+                sim_fn=pred.full_sim,
+            )
+            out = guarded.selected
+            self.assertAlmostEqual(guarded.et_s, build_et_of(out), places=9)
 
             def build_et(parts):
                 c = db.parts.apply_multiple([r.part_id for r in parts], cfg)
                 return pred.full_sim(c)[0]
 
             best_single = min(build_et([r]) for r in ind if r.price_inr <= 400000.0)
-            self.assertLessEqual(build_et(out), best_single + 1e-9)
+            self.assertLessEqual(guarded.et_s, best_single + 1e-9)
         finally:
             db.close()

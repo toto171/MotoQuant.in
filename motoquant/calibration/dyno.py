@@ -260,26 +260,45 @@ def sae_j1349_correction_factor(
 
 
 def _col_index(header: list[str], candidates: list[str]) -> int:
-    """Return index of first matching column (case-insensitive substring). -1 if none."""
+    """Return index of first matching column (case-insensitive). -1 if none.
+
+    Candidates of up to three characters ('hp', 'ps', 'kw', 'tq', 'nm',
+    'rpm') must stand as their own token in the label: as substrings 'ps'
+    matched a 'TPS' throttle column and read 100 % throttle as 98.6 hp.
+    Longer candidates match as substrings ('power' in 'Power (kW)').
+    """
     h = [c.strip().lower() for c in header]
     for candidate in candidates:
         c = candidate.lower()
+        if len(c) <= 3:
+            token = re.compile(rf"(?<![a-z]){re.escape(c)}(?![a-z])")
+            for i, col in enumerate(h):
+                if token.search(col):
+                    return i
+            continue
         for i, col in enumerate(h):
             if c == col or c in col or col.startswith(c):
                 return i
     return -1
 
 
-def _detect_power_unit(header: list[str], col_idx: int) -> str:
-    """Infer power unit from column header text."""
+def _detect_power_unit(header: list[str], col_idx: int) -> str | None:
+    """Power unit named by the column header, or None when it names none.
+
+    A bare 'Power' returns None so the caller reads the unit from the torque
+    column (``_resolve_units``) instead of assuming kW: an unlabelled hp
+    curve read as kW was 34 % too strong.
+    """
     if col_idx < 0:
-        return "kw"
+        return None
     label = header[col_idx].lower()
-    if "hp" in label or "whp" in label or "bhp" in label or "horsepower" in label:
+    if "hp" in label or "horsepower" in label:
         return "hp"
-    if "ps" in label:
+    if re.search(r"(?<![a-z])(ps|cv|pferdest)", label):
         return "ps"
-    return "kw"  # default for unlabelled or "(kw)" headers
+    if re.search(r"(?<![a-z])w?kw(?![a-z])", label) or "kilowatt" in label:
+        return "kw"
+    return None
 
 
 def _detect_torque_unit(header: list[str], col_idx: int) -> str | None:
@@ -366,6 +385,74 @@ def _resolve_torque_unit(
     return unit
 
 
+# Unit pairs tried when the power column names no unit, in order of how
+# common they are on dyno sheets. Power/torque consistency separates three
+# groups (kW+Nm; hp+Nm, PS+Nm and kW+lb-ft within 1.4 % of each other;
+# hp+lb-ft and PS+lb-ft); inside a group the earlier pair wins.
+_UNIT_PAIRS: tuple[tuple[str, str], ...] = (
+    ("kw", "nm"),
+    ("hp", "lbft"),
+    ("hp", "nm"),
+    ("ps", "nm"),
+    ("ps", "lbft"),
+    ("kw", "lbft"),
+)
+_UNIT_PAIR_TOL = math.log(1.05)  # power and torque agree within 5 %
+_UNIT_GROUP_TOL = math.log(1.03)  # pairs this close are one group
+
+
+def _resolve_power_unit(
+    labelled_torque: str | None,
+    has_torque_col: bool,
+    rpm: np.ndarray,
+    power_raw: np.ndarray,
+    torque_raw: np.ndarray,
+    label: str,
+    metadata: dict,
+) -> tuple[str, str | None]:
+    """(power unit, torque unit) when the power column names no unit.
+
+    The torque column settles it: power = torque·ω holds for one unit pair
+    (restricted to the torque column's own unit when it names one). Without
+    a torque column to check against, or when no pair fits, the file is
+    refused (DynoParseError) rather than read as kW: hp read as kW is 34 %
+    too much power.
+    """
+    ask = (
+        f"The power column {label!r} names no unit. Name it in the header, "
+        "e.g. 'Power (hp)', 'Power (PS)' or 'Power (kW)'."
+    )
+    if not has_torque_col:
+        raise DynoParseError(ask + " (there is no torque column to check it against)")
+    pairs = [p for p in _UNIT_PAIRS if labelled_torque in (None, p[1])]
+    errs = []
+    for pu, tu in pairs:
+        ratio = _power_torque_ratio(rpm, _to_kw(power_raw, pu), _to_nm(torque_raw, tu))
+        if ratio is None:
+            raise DynoParseError(ask + " (too few rows with power and torque)")
+        errs.append((abs(math.log(ratio)), pu, tu))
+    best = min(e for e, _, _ in errs)
+    if best > _UNIT_PAIR_TOL:
+        raise DynoParseError(
+            ask + f" (power and torque disagree by {math.exp(best) - 1:.0%} "
+            "under every unit pair)"
+        )
+    # The first pair, in order of how common it is, inside the best group.
+    _err, pu, tu = next(e for e in errs if e[0] <= best + _UNIT_GROUP_TOL)
+    metadata["power_unit_inferred"] = pu
+    if labelled_torque is None:
+        metadata["torque_unit_inferred"] = tu
+    log.warning(
+        "Dyno file: power column %r names no unit; read as %s with torque in "
+        "%s (they agree within %.1f%%)",
+        label,
+        pu,
+        tu,
+        (math.exp(best) - 1) * 100,
+    )
+    return pu, tu
+
+
 def _to_kw(values: np.ndarray, unit: str) -> np.ndarray:
     if unit == "hp":
         return values * HP_TO_KW
@@ -400,6 +487,8 @@ def _parse_csv(path: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict, st
     """
     with open(path, newline="", encoding="utf-8-sig") as fh:
         all_rows = list(csv.reader(fh))
+    if not any(row and any(c.strip() for c in row) for row in all_rows):
+        raise DynoParseError("the file is empty")
 
     metadata: dict = {}
     header_idx = 0
@@ -450,22 +539,33 @@ def _parse_csv(path: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict, st
             r = float(row[rpm_col])
             if not (RPM_MIN <= r <= RPM_MAX):
                 continue
-            rpms.append(r)
-            pwrs.append(
-                float(row[pwr_col]) if pwr_col != -1 and pwr_col < len(row) else 0.0
-            )
-            torqs.append(
-                float(row[tq_col]) if tq_col != -1 and tq_col < len(row) else 0.0
-            )
+            p = float(row[pwr_col]) if pwr_col != -1 and pwr_col < len(row) else 0.0
+            q = float(row[tq_col]) if tq_col != -1 and tq_col < len(row) else 0.0
         except (ValueError, IndexError):
             continue
+        if not (math.isfinite(p) and math.isfinite(q)):
+            continue  # 'nan' / 'inf' parse as floats; they are not readings
+        rpms.append(r)
+        pwrs.append(p)
+        torqs.append(q)
 
     if len(rpms) < 5:
         raise DynoParseError("Fewer than 5 valid RPM rows after filtering.")
 
     rpm_arr = np.array(rpms)
-    pwr_arr = _to_kw(np.array(pwrs), pwr_unit)
     tq_raw = np.array(torqs)
+    if pwr_col != -1 and pwr_unit is None:
+        pwr_unit, inferred_tq = _resolve_power_unit(
+            tq_label_unit,
+            tq_col != -1,
+            rpm_arr,
+            np.array(pwrs),
+            tq_raw,
+            header[pwr_col],
+            metadata,
+        )
+        tq_label_unit = tq_label_unit or inferred_tq
+    pwr_arr = _to_kw(np.array(pwrs), pwr_unit or "kw")
     tq_unit = (
         _resolve_torque_unit(
             tq_label_unit, pwr_unit, pwr_col != -1, rpm_arr, pwr_arr, tq_raw, metadata
@@ -597,6 +697,10 @@ def _smooth_and_fill(
     """
     has_power = np.any(power_kw > 0)
     has_torque = np.any(torque_nm > 0)
+    if not (has_power or has_torque):
+        # An all-zero (or all-negative) sheet used to come back as a 0 kW
+        # curve that calibration then fitted against.
+        raise DynoParseError("the file has no positive power or torque values")
 
     if has_power and not has_torque:
         torque_nm = _nm_from_kw_and_rpm(power_kw, rpm)

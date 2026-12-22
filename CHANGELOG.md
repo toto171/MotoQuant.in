@@ -23,6 +23,16 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Fits 36,570 -> 36,084, parts 508 -> 506; stock times unchanged (report
   section 77).
 
+### Fixed — library dyno curves stay with their own generation (2026-12-22)
+- `get_dyno_curve` no longer lends a curve to a bike within 3 years of the
+  curve's range (codebase audit D1). Seven bikes that had another engine's
+  curve (Hayabusa Gen3, GSX-R 1000 K7 and K9, R1 5VY and 1KB, ZX-10R 2011,
+  Panigale V4 2025) run on their own rating.
+- Baselines bit-identical. 600-1000 cc sport 0.1733 to 0.1754 s, headline
+  0.2190 to 0.2196 s over 291 (ALLOW_REGRESSION).
+  `reports/library_curve_generations_2026_12.md`, report
+  `reports/acc_final_2026_12_22_library_curve_generations.json`.
+
 ### Fixed — the Rapid Bike EVO is one row that fits what Dimsport lists (2026-12-22)
 - The catalog had three rows for Dimsport's Rapid Bike EVO fuel controller,
   so most bikes from 250 cc had it two or three times. Two are removed; the
@@ -35,6 +45,26 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   Bike Racing, not the EVO; no simulated time moves with it (report
   section 76).
 - Fits 37,178 -> 36,570, parts 510 -> 508; stock times unchanged.
+### Fixed — calibration uploads no longer guess units (2026-12-22)
+- Dragy: a speed column whose label names no unit was read as mph, so a
+  km/h log of an 11.28 s run came back as 8.32 s at 280 km/h. The unit is
+  now read from the distance column (integrated speed must cover the logged
+  distance under one unit pair), or the file is refused with a message
+  asking for the unit. Time columns in milliseconds, knots, UTF-16 exports
+  and JSON keys such as `lap_ms` (a time, not m/s) are read correctly; a
+  1 Hz log and undecodable files now say why instead of returning no run
+  or a raw decode error (audit C1).
+- Dyno: an unlabelled power column was read as kW (+34 % for hp). The unit
+  is read from the torque column, or the file is refused when nothing
+  settles it. A `TPS` throttle column is no longer matched as power in PS;
+  empty, all-zero and NaN sheets raise a parse error (audit C2).
+- ECU logs: milliseconds vs seconds came from the first time step alone.
+  The column's unit label decides, else the median step (audit C3).
+- Auto-calibration: a fit pinned to a search bound is no longer reported
+  as converged (`params_at_bounds` lists it), and a bike whose own value is
+  outside the preset bounds (FTR 1200 S, cd 1.023) is fitted from that
+  value instead of the clipped one (audit C4).
+- Stock simulated times unchanged.
 
 ### Fixed — the last nitrous rows checked against their makers (2026-12-22)
 - Removed three Nitrous Express rows that name kits NX does not sell: a "20

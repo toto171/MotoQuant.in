@@ -15,46 +15,46 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 10.1733,
-    "trap_mph": 144.26,
+    "et_s": 10.094,
+    "trap_mph": 146.49,
     "sixty_ft_s": 1.7837,
-    "wheel_hp": 156.08
+    "wheel_hp": 169.39
    },
    "sim_build": {
-    "et_s": 10.001,
-    "trap_mph": 147.44,
-    "sixty_ft_s": 1.7688,
-    "wheel_hp": 163.14
+    "et_s": 9.9401,
+    "trap_mph": 150.09,
+    "sixty_ft_s": 1.7687,
+    "wheel_hp": 177.12
    },
    "headline_stock": {
     "row": "Sport Rider 7/11 (Cycle World sportbike-performance-numbers, timing-strip)",
     "conditions": "sport-rider-fontana-buttonwillow",
     "et_s": 10.08,
     "trap_mph": 146.08,
-    "err_et_s": 0.1063,
-    "err_trap_mph": -2.41
+    "err_et_s": 0.1327,
+    "err_trap_mph": -3.9
    },
-   "sim_wheel_gain_pct": 4.52,
+   "sim_wheel_gain_pct": 4.56,
    "stock": {
     "et_s": 9.93,
     "trap_mph": 144.14,
-    "err_et_s": 0.2433,
-    "err_trap_mph": 0.12
+    "err_et_s": 0.164,
+    "err_trap_mph": 2.35
    },
    "build": {
     "et_s": 9.4,
     "trap_mph": 154.22,
-    "err_et_s": 0.601,
-    "err_trap_mph": -6.78,
+    "err_et_s": 0.5401,
+    "err_trap_mph": -4.13,
     "sixty_ft_s": 1.62
    },
    "change": {
-    "sim_et_s": -0.1723,
+    "sim_et_s": -0.1539,
     "measured_et_s": -0.53,
-    "sim_trap_mph": 3.18,
+    "sim_trap_mph": 3.6,
     "measured_trap_mph": 10.08,
-    "err_et_s": 0.3577,
-    "err_trap_mph": -6.9
+    "err_et_s": 0.3761,
+    "err_trap_mph": -6.48
    }
   },
   {
@@ -67,9 +67,9 @@
    ],
    "parts_skipped": [
     {
-     "part_number": "DJ-PCVI-S1",
+     "part_number": "DJ-PC6",
      "reason": "slot_taken",
-     "detail": "Dynojet Power Commander PCVI Stage 1 Universal was not fitted: Termignoni Titanium Full System already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Termignoni Titanium Full System's power figure already includes an ECU map)."
+     "detail": "Dynojet Power Commander 6 (PC6) was not fitted: Termignoni Titanium Full System already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Termignoni Titanium Full System's power figure already includes an ECU map)."
     }
    ],
    "sim_stock": {
@@ -144,34 +144,34 @@
     }
    ],
    "sim_stock": {
-    "et_s": 10.0335,
-    "trap_mph": 147.66,
-    "sixty_ft_s": 1.7842,
-    "wheel_hp": 171.19
+    "et_s": 10.1351,
+    "trap_mph": 145.66,
+    "sixty_ft_s": 1.7843,
+    "wheel_hp": 164.18
    },
    "sim_build": {
-    "et_s": 9.9817,
-    "trap_mph": 149.76,
-    "sixty_ft_s": 1.7867,
-    "wheel_hp": 177.01
+    "et_s": 10.0688,
+    "trap_mph": 147.83,
+    "sixty_ft_s": 1.7868,
+    "wheel_hp": 169.81
    },
    "headline_stock": {
     "row": "Sport Rider 8/09 (Cycle World sportbike-performance-numbers, timing-strip)",
     "conditions": "sport-rider-hpcc",
     "et_s": 9.77,
     "trap_mph": 148.01,
-    "err_et_s": 0.2612,
-    "err_trap_mph": -3.48
+    "err_et_s": 0.316,
+    "err_trap_mph": -5.09
    },
-   "sim_wheel_gain_pct": 3.4,
+   "sim_wheel_gain_pct": 3.43,
    "dyno": {
     "stock_hp": 158,
     "build_hp": 165,
     "measured_gain_pct": 4.43,
-    "sim_gain_pct": 3.4,
-    "err_pp": -1.03
+    "sim_gain_pct": 3.43,
+    "err_pp": -1.0
    },
-   "sim_et_change_s": -0.0518
+   "sim_et_change_s": -0.0663
   },
   {
    "id": "cw-2007-07-zx10r-quick-fix",
