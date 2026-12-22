@@ -1406,16 +1406,11 @@ _DB: list[dict] = [
         "rear": 43,
         "primary": 1.750,
     },
-    # MV Agusta
-    {
-        "mfr": "mv agusta",
-        "model": "f3 800",
-        "year": (2014, 2025),
-        "ratios": [2.583, 2.000, 1.666, 1.400, 1.230, 1.100],
-        "front": 16,
-        "rear": 41,
-        "primary": 1.815,
-    },
+    # (An "mv agusta" F3 800 entry and a "qj motor" SRK 400 entry stood here.
+    # Their maker keys held a space, but the lookup slugs makers with
+    # underscores, so neither ever matched: audit D3, 22 Dec 2026. Both were
+    # removed rather than repaired. The F3 800 has sourced gearing, and the
+    # SRK 400 entry copied the Leoncino 500's ratios with no citation.)
     # Harley-Davidson (Milwaukee-Eight 117ci / belt drive)
     {
         "mfr": "harley-davidson",
@@ -1462,16 +1457,6 @@ _DB: list[dict] = [
         "ratios": [2.833, 2.062, 1.550, 1.272, 1.083, 0.967],
         "front": 14,
         "rear": 44,
-        "primary": 1.950,
-    },
-    # QJ Motor
-    {
-        "mfr": "qj motor",
-        "model": "srk 400",
-        "year": (2022, 2026),
-        "ratios": [2.833, 2.062, 1.550, 1.272, 1.083, 0.967],
-        "front": 14,
-        "rear": 45,
         "primary": 1.950,
     },
 ]

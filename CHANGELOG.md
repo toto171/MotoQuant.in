@@ -11,6 +11,34 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — `nl` reads the rider, altitude and gearing, and fits parts like the simulator (2026-12-22)
+- "K5 with a 200 lb rider" resolved to the Harley-Davidson Low Rider; the
+  rider's mass is now read ("80 kg rider", "a 200 lb rider", "rider weight
+  60 kg") and simulated. "At 1500 m", "altitude 1,500 m", "1.5 km
+  altitude", "humidity 80", "80 percent humidity", "16/43 gearing" and
+  "16T front 43T rear" are read; stated teeth are fitted instead of a
+  catalog sprocket. Wind with no unit, a crosswind, "N degrees" with no
+  scale and other unread input get a note instead of being dropped
+  silently (audit C6).
+- A budget in dollars or another currency is not converted at a guessed
+  rate and no longer means "no budget": parts are held back with a note (a
+  "$2000" budget fitted a Rs 1,95,000 exhaust).
+- Parts picked for a query go through `parts.build.plan_build`, so an
+  exhaust whose figure includes its own ECU map no longer stacks with a
+  flash (10.003 s vs the simulator's 10.102 s for the same build), and an
+  "ECU" request is never met by a quickshifter controller (audit C5).
+- Bike resolver: a model year in the query picks the generation covering
+  it ("zx-10r 2004", "hayabusa 2021" found nothing); ties go to the newest
+  generation; "k5", "r1" and "busa" mean the benchmarked reference bikes
+  (audit C8).
+- Autotune gearing: the sweep walks past a winning edge up to -15 %/+20 %
+  of the stock sprocket, and says so when the quickest count is at that
+  limit (it stopped at +5 teeth for 33 of 71 chain bikes, audit C9).
+- Stock simulated times unchanged.
+
+### Removed — two Tier-1 gearing entries that could never match (2026-12-22)
+- The `"mv agusta"` F3 800 and `"qj motor"` SRK 400 entries in `gear_ratios` held a space in the maker key, but the lookup slugs makers with underscores. Removed, not repaired: the F3 800 has sourced gearing and the SRK 400 entry copied the Leoncino 500's ratios with no citation. New guard test in `tests/test_gearing_sanity.py`. No simulated time moves.
+- `reports/audit_data_findings_2026_12.md` records the audit's D1-D4 data findings: D4 (muscle, sport_touring and scooter fall through to the K5 grip) is left as it is, because mapping to the nearest category makes all three scored bikes worse and no document gives a figure. D2 and the D3 primary mismatches are leads that need a document per bike.
 ### Fixed — accuracy scoring and gates, December audit (2026-12-22)
 - A bike scored against several measured tests counted at the weight of its
   first bound row. Eleven bikes have a 0.7 magazine row ahead of a 1.0
