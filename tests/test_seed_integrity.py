@@ -93,8 +93,9 @@ NESTED_CONSTRAINT_KEYS = {
 # Hayabusa); 518 -> 517: section 67 removed the TTS S 1000 RR supercharger;
 # 517 -> 516: section 68 removed Holley's Hayabusa nitrous row; 516 -> 514:
 # section 69 removed the Nitrous Express R1 and Schnitz nitrous rows; 514 ->
-# 510: section 74 removed four Nitrous Express rows.
-MIN_CATALOG_PARTS = 510
+# 510: section 74 removed four Nitrous Express rows; 510 -> 508: section 76
+# removed the Rapid Bike EVO's two duplicate rows.
+MIN_CATALOG_PARTS = 508
 
 
 @pytest.fixture(scope="module")

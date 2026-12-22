@@ -1256,32 +1256,9 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
             "retailer": "MotoParts India",
             "availability": "order",
         },
-        {
-            "category": "ecu",
-            "brand": "Rapid Bike",
-            "model_name": "Evo Piggyback",
-            "part_number": "RB-EVO",
-            "specs": {
-                "type": "piggyback",
-                "features": ["fuel_map", "ignition_map", "traction_control_ready"],
-                "connectivity": "plug_and_play",
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "stroke_type": 4,
-                    "manufacturers": [],
-                    "engine_configs": ["I1", "I2", "I4"],
-                    "displacement_min_cc": 150,
-                    "displacement_max_cc": 400,
-                    "categories": ["sport"],
-                },
-            },
-            "param_multipliers": {"engine.peak_power_hp": 1.02},
-            "price_inr": 18000,
-            "retailer": "MotoParts India",
-            "availability": "in_stock",
-        },
+        # Rapid Bike 'Evo Piggyback': removed in mod audit section 76, a third row
+        # for the Rapid Bike EVO (RB-EVO-UNIV); the EVO has no ignition map
+        # (seed_catalogs/phantom_parts.py).
         {
             "category": "ecu",
             "brand": "Rapid Bike",

@@ -378,13 +378,20 @@ class TestExpansionChambers:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Two-step without a hold rpm (Rapid Bike EVO)
+# Two-step without a hold rpm (the Rapid Bike EVO's, until mod audit section 76)
 # ─────────────────────────────────────────────────────────────────────────────
 
 
 class TestTwoStepHoldRpm:
-    def test_rapid_bike_evo_does_not_launch_a_twin_at_its_redline(self, db):
+    def test_a_two_step_without_a_hold_rpm_does_not_launch_a_twin_at_its_redline(
+        self, db
+    ):
+        # The Rapid Bike EVO carried a bare two-step; Dimsport lists no launch
+        # control for it (section 76), so no catalog row does now. The guard
+        # stays, on the EVO row with that override put back.
         evo = _parts_where(db, "p.part_number = 'RB-EVO-UNIV'")[0]
+        assert "two_step" not in (evo["param_overrides"] or "")
+        evo = {**evo, "param_overrides": json.dumps({"staging.two_step": True})}
         bike_id = db.conn.execute(
             "SELECT id FROM bike_models WHERE model_name LIKE 'Thruxton 1200 R%'"
         ).fetchone()[0]

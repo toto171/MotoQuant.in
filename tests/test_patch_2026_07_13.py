@@ -297,8 +297,9 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
         on how many were reverted — the counts SCRAPE_REPORT.md documents."""
         expected_totals = {
             # 72 in SCRAPE_REPORT.md; the 'Yosh' R-77 600 replica row (id 190)
-            # was removed in mod audit section 41 (REMOVED_FROM_CATALOG_IDS).
-            "inr_reprice": 71,
+            # was removed in mod audit section 41 (REMOVED_FROM_CATALOG_IDS),
+            # and two duplicate Rapid Bike EVO rows in section 76.
+            "inr_reprice": 69,
             # 210 in SCRAPE_REPORT.md; five of those rows were template-stamped
             # parts removed from the catalog on 2026-11-10, and one was a
             # phantom part removed on 2026-12-15, one more in section 36 and
