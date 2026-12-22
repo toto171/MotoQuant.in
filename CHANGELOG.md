@@ -23,6 +23,23 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Fits 36,570 -> 36,084, parts 508 -> 506; stock times unchanged (report
   section 77).
 
+### Changed — the instant estimate is retrained on today's catalog (2026-12-22)
+- The shipped surrogate was v2.60, trained on 15 December; the entries below
+  that name v2.61 and v2.62 never committed them (codebase audit O4). Of 547
+  catalog bikes, 222 had a stock feature vector the model was not trained on
+  and 8 were not in its data. v2.63 is the same recipe on today's catalog
+  (9,220 runs). Every stock bike against a full simulation: mean error 34.1
+  to 29.9 ms, worst 606 to 400 ms, bikes off by more than 0.1 s 27 to 17.
+- `tests/test_surrogate_numpy_artifact.py` (fast tier) fails once more than a
+  tenth of the catalog has moved since the model was trained, and when the
+  dataset the model names is not in the tree.
+- A spec that states its power peak but not its torque-peak rpm (an imported
+  or estimated bike; every catalog spec states both) took the GSX-R 1000
+  K5's 8,500 rpm: a Classic 350 entered that way ran 23.5 s for 18.6 s. The
+  torque peak is placed at the catalog's median share of the power-peak rpm
+  (0.786, two-strokes 0.895), and the validator warns about an rpm figure it
+  had to assume (D7). No catalog time moves; reference times bit-identical.
+
 ### Fixed — `nl` reads the rider, altitude and gearing, and fits parts like the simulator (2026-12-22)
 - "K5 with a 200 lb rider" resolved to the Harley-Davidson Low Rider; the
   rider's mass is now read ("80 kg rider", "a 200 lb rider", "rider weight
