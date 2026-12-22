@@ -40,6 +40,12 @@ named fitment gives ``DJ-PC6`` their bikes less the makes Dynojet does not
 list and carburetted bikes, the fit-check pass marks the bikes no sampled
 dealer page names unverified, and the PC6 loses its launch-control feature.
 
+Section 78 (K&N): the phantom pass removes the Cruiser and Indian 150-400
+filter rows, named fitment gives ``KN-DROP`` the bikes of all three less the
+makes K&N does not list and bikes with a bike-named K&N row, and the
+fit-check pass marks the models not found by both readers of K&N's make
+pages unverified.
+
 Idempotent: a second run changes nothing. Chain position: last.
 
 Usage:

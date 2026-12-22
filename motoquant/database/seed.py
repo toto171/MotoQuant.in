@@ -6073,22 +6073,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "availability": "in_stock",
             "retailer": "MotoParts India",
         },
-        {
-            "category": "air_filter",
-            "brand": "K&N",
-            "model_name": "K&N Cruiser Air Filter",
-            "part_number": "KN-CRUISE",
-            "specs": {"type": "drop_in", "material": "cotton"},
-            "param_deltas": {"engine.peak_power_hp": 0.5},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"categories": ["cruiser"]},
-                "description": "K&N air filter for cruisers",
-            },
-            "price_inr": 7200,
-            "availability": "in_stock",
-            "retailer": "K&N India",
-        },
+        # K&N 'Cruiser Air Filter' (KN-CRUISE): removed in mod audit section
+        # 78, a second row for K&N's replacement filter, which KN-DROP is
     ]
 
     # ══════════════════════════════════════════════════════════════
@@ -7801,14 +7787,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # 2026-07-06: the K&N "150-400" replacement (airbox drop-in, a 4T EFI-era
     # product) gets its named floor (145) + stroke gate; the generic pod
     # filters keep the wide 125 floor.
+    # K&N 'Replacement Air Filter Indian 150-400' (AF-KN-SM): removed in mod
+    # audit section 78, a third row for K&N's replacement filter (KN-DROP).
     for brand, model_suffix, hp_delta, price, extra_match in [
-        (
-            "K&N",
-            "Replacement Air Filter Indian 150-400",
-            1.2,
-            3200,
-            {"displacement_min_cc": 145, "stroke_type": 4},
-        ),
         ("DNA", "Stage 1 Filter Indian 125-400", 1.5, 4500, {}),
         ("BMC", "FM-Series Filter Small-cc", 1.0, 5200, {}),
         ("Green Filter", "Cotton Filter Small-cc", 1.3, 3800, {}),

@@ -482,13 +482,16 @@ class TestSwapRepairUnit:
 #     priced from the maker's dealer. At ₹42,074 the rounding rejects exhaust
 #     + K&N filter (₹42,064.77) by ₹9.23 and the knapsack settles for the
 #     fuel-system part with the filter; the swap pass finds the exhaust.
+#     Section 78 moved the Interceptor's K&N filter from the generic row (87,
+#     Rs 3,790) to K&N's own Interceptor row (485, RO-6518, Rs 6,800); the
+#     budget rises by the Rs 3,010 difference to keep the same knife edge.
 #   * Duke 390: a front and a rear sprocket each help alone but not together,
 #     so the gearing re-choice drops one and the budget it frees is never
 #     spent; swapping the rear sprocket for the fork kit is the better build.
 # (bike, budget, candidate part ids). The expected set is the brute-force
 # optimum over the same candidates, computed in the test.
 _CASES = [
-    (INTERCEPTOR, 42_074, [32, 83, 87, 89, 95, 598]),
+    (INTERCEPTOR, 45_084, [32, 83, 485, 89, 95, 598]),
     (DUKE_390, 55_603, [2, 18, 214, 215, 232, 262]),
 ]
 

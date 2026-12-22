@@ -153,8 +153,10 @@ class TestGuard:
         # (seed_catalogs/maker_lines_daytona.py); 34 after section 76 removed
         # the Rapid Bike EVO's two duplicate rows and named the bikes of the
         # third (seed_catalogs/named_fitment.py); 31 after section 77 removed
-        # the PCVI Stage 1/2 rows and named the Power Commander 6's bikes
-        assert len(generic) >= 31
+        # the PCVI Stage 1/2 rows and named the Power Commander 6's bikes; 28
+        # after section 78 removed two K&N filter copies and named the bikes
+        # of the third
+        assert len(generic) >= 28
         assert all(fits[r["part_number"]] for r in generic)
 
     def test_no_generic_row_writes_a_fixed_horsepower(self, catalog):

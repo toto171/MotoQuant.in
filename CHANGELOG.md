@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — K&N's replacement filter is one row for the makes K&N lists (2026-12-22)
+- Removed the K&N "Cruiser Air Filter" and "Replacement Air Filter Indian
+  150-400" rows. K&N sells neither; both were copies of its per-bike
+  replacement filter, the "Drop-In Air Filter" row.
+- That row now fits the bikes of all three, less the 15 makes absent from
+  K&N's manufacturer list and the bikes a bike-named K&N row fits: 412 -> 441
+  bikes. 294 are checked on K&N's make pages; the rest are marked unverified.
+- Fits 36,084 -> 35,918, parts 506 -> 504; stock times unchanged (report
+  section 78).
+
 ### Fixed — Dynojet's Power Commander is one PC6 row for the bikes Dynojet serves (2026-12-22)
 - Removed the "Power Commander PCVI Stage 1/2 Universal" rows. Dynojet sells
   no PCVI and no stages, and both were copies of the Power Commander 6 on
