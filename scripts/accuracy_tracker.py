@@ -91,7 +91,10 @@ HISTORY_PATH = _REPO_ROOT / "reports" / "accuracy" / "history.jsonl"
 #: sits within the reference fit's own uncertainty of the cut scores at the
 #: share of its source weight the review gives it
 #: (``sweep_lib.review_weights``) instead of in full or not at all.
-METRIC_VERSION = 5
+#: 6 (2026-12-22, codebase audit G4/G9): a bike with several tests counts at
+#: the weight of its best-sourced test (it took the first bound row's), and
+#: ``generic_day`` scores the same tests as the headline.
+METRIC_VERSION = 6
 METRIC = (
     "weighted mean |sim ET - published ET| (s) over every catalog bike bound "
     "to a published standing quarter-mile (or standing 400 m, scored at 400 m), "
@@ -733,7 +736,12 @@ def measure(specs=None, require_native=False):
         r = make_engine(fn()).run(use_adaptive_dt=False, max_time=26.0)
         refs[label] = round(float(r.time_quarter), 4)
     scored = scored_deltas(rows, HEADLINE_RULES)
-    generic = scored_deltas(rows, HEADLINE_RULES, conditions=CONDITIONS_GENERIC)
+    # The same tests as the headline, each on the generic day (metric
+    # version 6; without ``average=True`` the generic day scored the bound
+    # row of each bike only, 291 rows against the headline's 390 tests).
+    generic = scored_deltas(
+        rows, HEADLINE_RULES, conditions=CONDITIONS_GENERIC, average=True
+    )
     return summarize(
         scored, len(rows), n_failed, refs, engine, generic, platforms_of(specs)
     )

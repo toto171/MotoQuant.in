@@ -11,6 +11,36 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — accuracy scoring and gates, December audit (2026-12-22)
+- A bike scored against several measured tests counted at the weight of its
+  first bound row. Eleven bikes have a 0.7 magazine row ahead of a 1.0
+  instrumented test and now count at 1.0 (codebase audit G4).
+- The GSX-S1000GT row, a derived row on the GSX-S1000F's Sport Rider time,
+  carried the F test bike's scale weight and dyno power; it now runs the F's
+  test day with the catalog's own GT (G8). The conditions row
+  `honda|vtr1000 sp2|2005` named a benchmark row no catalog bike is scored
+  against and is gone (G10); a test now fails on such a row.
+- `generic_day` in the tracked baseline scores the same 390 tests as the
+  headline; it scored the 291 bound rows (G9). Accuracy metric version 6.
+- No simulated time moved. Headline 0.2196 to 0.2191 s over 291, bias −0.037
+  to −0.035 s; cruiser 1300+ 0.2093 to 0.1949, big-bore road 0.1732 to
+  0.1684, 195 hp+ 0.2270 to 0.2240, cruiser 700-1300 0.2804 to 0.2831 (the
+  V-Rod's two agreeing tests now count in full). Report
+  `reports/acc_final_2026_12_22_scoring_weights.json`.
+- The accuracy workflow's path filter listed single scripts and missed
+  `scripts/benchmark_conditions.json`, `benchmark_conditions.py` and
+  `benchmark_review.py`: an edit there could move the headline with no gate
+  firing. It now watches `scripts/**` (G1).
+- `make check` runs the four catalog gates CI runs and, with the Rust core
+  built, `make accuracy`; the pull-request test tier is `make test-fast`, so
+  CI and the local loop run the same files (G2). `make audit` fails on drift
+  (G7). The secret scan fails when `git ls-files` fails instead of passing on
+  an empty list (G11).
+- `tests/test_no_silent_failures.py` swept the catalog on the pure-Python
+  engine whatever was built: 160 s, now 6 s through `make_engine` (G6). The
+  legacy `validation_sweep.py` command line says it is not the accuracy
+  figure and points at `make accuracy` (G12).
+
 ### Fixed — library dyno curves stay with their own generation (2026-12-22)
 - `get_dyno_curve` no longer lends a curve to a bike within 3 years of the
   curve's range (codebase audit D1). Seven bikes that had another engine's

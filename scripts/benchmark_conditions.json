@@ -437,14 +437,7 @@
    "year": 2022,
    "profile": "sport-rider-fontana-buttonwillow",
    "test": "Sport Rider 1/16",
-   "measured_bike": {
-    "printed": "GSX-S1000F ('16)",
-    "issue": "1/16"
-   },
-   "set": {
-    "bike_wet_mass_kg": 215.5,
-    "wheel_power_hp": 137.8
-   }
+   "note": "The test bike was the GSX-S1000F: its scale weight and dyno power are that bike's, so the GT (a derived row) runs the F's test day with the catalog's own weight and power."
   },
   {
    "manufacturer": "Suzuki",
@@ -669,21 +662,6 @@
    "set": {
     "bike_wet_mass_kg": 214.1,
     "wheel_power_hp": 109.4
-   }
-  },
-  {
-   "manufacturer": "Honda",
-   "model": "VTR1000 SP2",
-   "year": 2005,
-   "profile": "sport-rider-hpcc",
-   "test": "Sport Rider 7/05",
-   "measured_bike": {
-    "printed": "RC51 ('05)",
-    "issue": "7/05"
-   },
-   "set": {
-    "bike_wet_mass_kg": 219.1,
-    "wheel_power_hp": 120.9
    }
   },
   {
