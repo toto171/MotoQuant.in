@@ -513,6 +513,49 @@ def _test_delta(rec, test, rules, timing, conditions):
     return sim_et, sim_trap, fell_back, tag
 
 
+#: A published test bound to several catalog rows is one piece of evidence
+#: (one Aprilia RS 660 pass scores the RS 660, the Factory and the Extrema):
+#: the bikes that carry it share its weight instead of each counting it in
+#: full (metric version 7). ``False`` restores the version-6 weights, every
+#: bike a full vote.
+COUNT_SHARED_TEST_ONCE = True
+
+
+def _test_id(test):
+    """What makes two scored tests the same published pass: the benchmark
+    row (``key``) and its time (two rows of one model year share a key)."""
+    return test["key"], round(float(test["tgt_et"]), 3)
+
+
+def bike_weight(tests):
+    """The weight a bike counts at in its class and in the headline: that of
+    its best-sourced test, times the share of its tests that is its own
+    (``share`` of a test: one over the number of bikes scored on it)."""
+    lead = max(t["weight"] for t in tests)
+    own = math.fsum(t["weight"] * t.get("share", 1.0) for t in tests)
+    return lead * own / math.fsum(t["weight"] for t in tests)
+
+
+def share_tests(scored):
+    """Split each test carried by several of the ``scored`` bikes between
+    them, in place: every test gets ``share`` (1.0 when one bike carries
+    it), every bike ``share`` (its weight over its source weight) and a
+    ``weight`` cut by it. A bike none of whose tests is shared keeps its
+    weight to the bit."""
+    carriers: dict = {}
+    for s in scored:
+        for t in s["tests"]:
+            carriers[_test_id(t)] = carriers.get(_test_id(t), 0) + 1
+    for s in scored:
+        if all(carriers[_test_id(t)] == 1 for t in s["tests"]):
+            continue
+        for t in s["tests"]:
+            t["share"] = 1.0 / carriers[_test_id(t)]
+        s["weight"] = bike_weight(s["tests"])
+        s["share"] = s["weight"] / s["src_weight"]
+    return scored
+
+
 def scored_deltas(
     rows, rules=HEADLINE_RULES, timing="row", conditions="row", average=None
 ):
@@ -528,11 +571,15 @@ def scored_deltas(
     their source-weighted mean: each test is simulated under its own timing
     convention and stated conditions, ``delta_s`` is the weighted mean of
     the tests' errors, ``delta_trap_kmh`` that of the tests that print a
-    speed, ``weight`` and ``src`` the heaviest test's (the first). ``tests``
+    speed, ``src_weight`` and ``src`` the heaviest test's (the first of them).
+    ``weight`` is what the bike counts at: ``src_weight``, cut by ``share``
+    when other bikes scored in the same call carry one of its tests (see
+    ``share_tests``; headline averaging only, so the older comparisons keep
+    one full vote per bound row). ``tests``
     lists each test's own ``key``, ``src``, ``weight``, ``tgt_et``,
     ``tgt_trap_kmh``, ``sim_et``, ``sim_trap_kmh``, ``delta_s``,
-    ``delta_trap_kmh``, ``fell_back`` and ``conditions``; ``n_tests``
-    counts them.
+    ``delta_trap_kmh``, ``fell_back``, ``conditions`` and ``share``;
+    ``n_tests`` counts them.
 
     Averaging is the headline's (metric version 4): ``average=None`` averages
     under the headline rules, each row's own timing and stated conditions,
@@ -569,6 +616,7 @@ def scored_deltas(
                     ),
                     "fell_back": fb,
                     "conditions": tag,
+                    "share": 1.0,
                 }
             )
         w_et = sum(p["weight"] for p in per)
@@ -597,6 +645,8 @@ def scored_deltas(
                 "cluster": cl,
                 "delta_s": sum(p["delta_s"] * p["weight"] for p in per) / w_et,
                 "weight": lead["weight"],
+                "src_weight": lead["weight"],
+                "share": 1.0,
                 "src": lead["src"],
                 "delta_trap_kmh": (
                     sum(p["delta_trap_kmh"] * p["weight"] for p in trap) / w_trap
@@ -609,6 +659,8 @@ def scored_deltas(
                 "tests": per,
             }
         )
+    if average and COUNT_SHARED_TEST_ONCE:
+        share_tests(out)
     return out
 
 
@@ -675,10 +727,10 @@ def conditions_delta(rows):
     def both(pairs, idx):
         picked = [p[idx] for p in pairs]
         return {
-            **wstats([(r["delta_s"], r["weight"]) for r in picked]),
+            **wstats([(r["delta_s"], r["weight"] * r["share"]) for r in picked]),
             "trap": trap_wstats(
                 [
-                    (r["delta_trap_kmh"], r["weight"])
+                    (r["delta_trap_kmh"], r["weight"] * r["share"])
                     for r in picked
                     if r["delta_trap_kmh"] is not None
                 ]

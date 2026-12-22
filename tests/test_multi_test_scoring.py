@@ -238,4 +238,73 @@ def test_the_conditions_check_compares_test_by_test(zrx):
 
 
 def test_the_metric_version_records_the_change():
-    assert METRIC_VERSION >= 6
+    assert METRIC_VERSION >= 7
+
+
+# ── one published test scored on several catalog bikes (audit G5) ───────────
+
+
+@pytest.fixture(scope="module")
+def rs660s():
+    """The three Aprilia RS 660 rows, swept the way the headline sweeps them.
+    All three are scored on MotoStatz's one RS 660 pass."""
+    out = []
+    for i, model in enumerate(("RS 660", "RS 660 Factory", "RS 660 Extrema")):
+        spec, _ = _spec_rec("Aprilia", model)
+        out.append(pws.sweep_bike(i, spec))
+    return out
+
+
+def test_a_test_shared_by_several_bikes_counts_once(rs660s):
+    scored = pws.scored_deltas(rs660s)
+    assert len(scored) == 3
+    assert len({t["key"] for s in scored for t in s["tests"]}) == 1
+    for s in scored:
+        assert s["n_tests"] == 1
+        assert s["share"] == pytest.approx(1 / 3)
+        assert s["tests"][0]["share"] == pytest.approx(1 / 3)
+        assert s["weight"] == pytest.approx(s["src_weight"] / 3)
+    # together the three bikes carry the test's one vote
+    assert sum(s["weight"] for s in scored) == pytest.approx(scored[0]["src_weight"])
+    # and the class and headline figures read the cut weight
+    head = pws.score_rows(rs660s)["overall"]
+    assert head["n"] == 3
+    assert head["w_mean_abs"] == pytest.approx(
+        sum(abs(s["delta_s"]) for s in scored) / 3, abs=1e-4
+    )
+
+
+def test_a_bike_scored_alone_keeps_its_full_weight(rs660s, zrx):
+    alone = pws.scored_deltas(rs660s[:1])[0]
+    assert alone["share"] == 1.0 and alone["weight"] == alone["src_weight"]
+    # a bike none of whose tests another bike carries is untouched, to the bit
+    mixed = pws.scored_deltas([zrx, *rs660s])
+    z = mixed[0]
+    assert z["share"] == 1.0 and z["weight"] == z["src_weight"]
+    assert all(t["share"] == 1.0 for t in z["tests"])
+
+
+def test_the_older_comparisons_keep_one_vote_per_bound_row(rs660s):
+    # the legacy rules and the uniform 1-ft timing reproduce older reports
+    for kwargs in ({"rules": "legacy"}, {"timing": "1ft"}):
+        for s in pws.scored_deltas(rs660s, **kwargs):
+            assert s["share"] == 1.0 and s["weight"] == s["src_weight"], kwargs
+
+
+def test_the_switch_restores_the_version_6_weights(rs660s, monkeypatch):
+    monkeypatch.setattr(pws, "COUNT_SHARED_TEST_ONCE", False)
+    for s in pws.scored_deltas(rs660s):
+        assert s["share"] == 1.0 and s["weight"] == s["src_weight"]
+
+
+def test_two_passes_under_one_row_key_are_two_tests():
+    a = {"key": "x|y|2020", "tgt_et": 10.5, "weight": 1.0}
+    b = {"key": "x|y|2020", "tgt_et": 10.8, "weight": 1.0}
+    scored = [
+        {"src_weight": 1.0, "weight": 1.0, "share": 1.0, "tests": [dict(a)]},
+        {"src_weight": 1.0, "weight": 1.0, "share": 1.0, "tests": [dict(b)]},
+        {"src_weight": 1.0, "weight": 1.0, "share": 1.0, "tests": [dict(a), dict(b)]},
+    ]
+    pws.share_tests(scored)
+    # each pass is carried by two bikes; the third bike owns half of each
+    assert [s["weight"] for s in scored] == pytest.approx([0.5, 0.5, 0.5])
