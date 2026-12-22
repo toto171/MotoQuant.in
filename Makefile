@@ -18,7 +18,7 @@ FAST_TESTS := tests/test_validation.py tests/test_scraper.py \
               tests/test_benchmark_conditions.py tests/test_sport_rider_tables.py \
               tests/test_measured_kerb_weights.py tests/test_power_units.py tests/test_drag_order.py tests/test_engine_geometry.py \
               tests/test_physics_invariants.py tests/test_regression_snapshot.py tests/test_audit_gates_2026_12_22.py \
-              tests/test_surrogate_numpy_artifact.py
+              tests/test_surrogate_numpy_artifact.py tests/test_fresh_build_reproduces_catalog.py
 
 .DEFAULT_GOAL := help
 
@@ -120,9 +120,13 @@ audit: ## Check headline stats (bike/part/tire counts) are in sync sitewide
 	$(PY) web/scripts/gen_bike_ids.py --check
 
 # ── Rebuilding the catalog and its caches ─────────────────────────────────
-# The catalog database is built from the curated specs by a fixed chain of
-# idempotent scripts. RESEED_DB defaults to the tracked file; point it at a
-# copy to try a change first (make reseed RESEED_DB=/tmp/mq.db).
+# The catalog's bike configs and part physics values are rebuilt from the
+# curated specs and seeds by a fixed chain of idempotent scripts
+# (tests/test_fresh_build_reproduces_catalog.py builds one from scratch and
+# compares). Prices, the tyre catalogue and its fitments, archetypes and
+# provenance history have no other source than the tracked file.
+# RESEED_DB defaults to the tracked file; point it at a copy to try a change
+# first (make reseed RESEED_DB=/tmp/mq.db).
 RESEED_DB ?= motoquant.db
 RESEED_CHAIN := patch_2026_12_15_market_splits patch_2026_12_16_duplicate_rows patch_2026_12_16_r15_v3_band \
   patch_2026_12_16_supra_gtr_split reseed_configs_from_specs \
