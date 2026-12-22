@@ -28,8 +28,8 @@ bikes carry their unrestricted claimed power, so that gain is not theirs.
 Other values a device row carries (a rev limit, launch control) are kept,
 unless the maker's page for the product does not list the feature
 (``UNLISTED_FEATURES``, section 76: the Rapid Bike EVO has no launch
-control). The rewrite itself is shared with the other measured classes
-(``class_gain.py``).
+control; section 77: nor has the Power Commander 6). The rewrite itself is
+shared with the other measured classes (``class_gain.py``).
 """
 
 from __future__ import annotations
@@ -106,6 +106,9 @@ def apply_map_device_gain(conn, *, min_id: int = 0, dry_run: bool = False) -> di
 # "rapid_bike_evo"). part_number -> (param_overrides keys, spec features).
 UNLISTED_FEATURES: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "RB-EVO-UNIV": (("staging.two_step",), ("launch_control",)),
+    # section 77: the Power Commander 6 tunes fuel and timing; Dynojet's
+    # dealers list no launch control
+    "DJ-PC6": ((), ("launch_control",)),
 }
 
 

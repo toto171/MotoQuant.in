@@ -139,9 +139,9 @@ def test_the_pass_is_idempotent_and_fixes_an_old_row():
 
 def test_evidence_holds_both_reads():
     ev = json.loads(_EVIDENCE.read_text(encoding="utf-8"))["rapid_bike_evo"]
+    paths, features = UNLISTED_FEATURES[_PN]
     assert ev["dropped"] == {
-        pn: {"param_overrides": list(p), "features": list(f)}
-        for pn, (p, f) in UNLISTED_FEATURES.items()
+        _PN: {"param_overrides": list(paths), "features": list(features)}
     }
     urls = [s["url"] for s in ev["sources"]]
     assert "https://www.dimsport.it/en/rapid-bike/rapid-bike-evo/" in urls

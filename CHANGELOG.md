@@ -11,6 +11,18 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — Dynojet's Power Commander is one PC6 row for the bikes Dynojet serves (2026-12-22)
+- Removed the "Power Commander PCVI Stage 1/2 Universal" rows. Dynojet sells
+  no PCVI and no stages, and both were copies of the Power Commander 6 on
+  every four-stroke from 400 cc.
+- The PC6 row now fits those bikes, less makes Dynojet does not list (QJ
+  Motor, Norton, Benda, Hero, BSA, Zontes) and carburetted bikes: 108 -> 336
+  bikes. 79 are checked against sampled dealer PC6 pages; the rest are
+  marked unverified.
+- The PC6 no longer lists launch control. No simulated time moves.
+- Fits 36,570 -> 36,084, parts 508 -> 506; stock times unchanged (report
+  section 77).
+
 ### Fixed — the Rapid Bike EVO is one row that fits what Dimsport lists (2026-12-22)
 - The catalog had three rows for Dimsport's Rapid Bike EVO fuel controller,
   so most bikes from 250 cc had it two or three times. Two are removed; the

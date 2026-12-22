@@ -35,6 +35,11 @@ rows, named fitment narrows ``RB-EVO-UNIV`` to Dimsport's application list,
 the fit-check pass marks its sibling names unverified, and the EVO loses the
 launch control its maker does not list (``map_devices.UNLISTED_FEATURES``).
 
+Section 77 (Dynojet): the phantom pass removes the PCVI Stage 1/2 rows,
+named fitment gives ``DJ-PC6`` their bikes less the makes Dynojet does not
+list and carburetted bikes, the fit-check pass marks the bikes no sampled
+dealer page names unverified, and the PC6 loses its launch-control feature.
+
 Idempotent: a second run changes nothing. Chain position: last.
 
 Usage:

@@ -15,7 +15,7 @@ parts and tires catalogs. Six independent, idempotent actions:
      (~72 rows, per SCRAPE_REPORT.md "72 INR India-retail". Since
      2026-12-15 rows removed from the catalog are skipped here too, see
      REMOVED_FROM_CATALOG_IDS: 71; 69 since section 76 removed two duplicate
-     Rapid Bike EVO rows.)
+     Rapid Bike EVO rows; 67 since section 77 removed the PCVI Stage rows.)
 
   2. USD-only reprice — parts priced only in USD (price_inr null) get
      converted through the project's own landed-cost helper,
@@ -162,6 +162,9 @@ REMOVED_FROM_CATALOG_IDS = {
     # (seed_catalogs/phantom_parts.py). The INR reprice skips them too.
     115,  # Rapid Bike 'EVO EFI Tuning Module'
     410,  # Rapid Bike 'Evo Piggyback'
+    # section 77: copies of the Power Commander 6, which row 408 is
+    49,  # Dynojet 'Power Commander PCVI Stage 1 Universal'
+    50,  # Dynojet 'Power Commander PCVI Stage 2 Universal'
 }
 
 # 2026-12-15: rows that now name the product their maker sells for the bike,

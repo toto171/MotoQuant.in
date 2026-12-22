@@ -5076,7 +5076,8 @@ map for whoever picks the work up again, and it changes no data.
 **Where the catalog stands** (after section 72): 514 parts, 37,500
 part-bike fits. After sections 74-75: 510 parts, 37,178 fits, 477 writing
 rows, 275 of them with an unsourced value. After section 76: 508 parts,
-36,570 fits, 475 writing rows, 275 marked.
+36,570 fits, 475 writing rows, 275 marked. After section 77: 506 parts,
+36,084 fits, 473 writing rows, 275 marked.
 - 481 rows write a value into the simulator. 276 of them still carry at
   least one value marked unsourced (`specifications.unsourced`, section 11).
 - 14 rows carry a product mark: 12 "unverified", where the settling source
@@ -5111,7 +5112,10 @@ rows, 275 of them with an unsourced value. After section 76: 508 parts,
    printed prices; the Tornado's boost is not printed.
 3. **Generic maker-line rows that still fit 300-400 bikes:** Rapid Bike EVO
    done in section 76 (one row, Dimsport's model list, no launch control).
-   Left: Power Commander VI, K&N drop-in filters, Hyperpro suspension, and
+   Dynojet's Power Commander done in section 77 (one PC6 row, Dynojet's
+   makes, sampled dealer pages, 257 bikes unverified).
+   Left: K&N drop-in filters, Hyperpro suspension, the two Power
+   Commander V rows (one a subset of the other), and
    the other Rapid Bike rows (`RB-RACING`, Easy, QS4) against the same
    Dimsport list. Narrow each to its maker's catalogue, the method of
    sections 42-44 and 76.
@@ -5293,3 +5297,84 @@ Leads:
   numbers) were not read.
 - The same list would narrow `RB-RACING` (67 sport fours and V4s, including
   Hayabusas and MV Agusta F3/F4s), `RBE-M1KRR-EASY` and `RB-QS4-USB`.
+
+## 77. Dynojet's Power Commander: one PC6 row, the makes Dynojet serves, sampled by bike
+
+This is the second maker line of close-out item 3 (section 73). Dynojet's
+fuel controller had three rows that overlapped:
+
+| Row | Name | Fit | Price |
+|---|---|---|---|
+| `DJ-PCVI-S1` (49) | "Power Commander PCVI Stage 1 Universal" | every four-stroke from 400 cc, 357 bikes | Rs 17,800, a PCV dealer page |
+| `DJ-PCVI-S2` (50) | "Power Commander PCVI Stage 2 Universal" | the same 357 bikes | Rs 17,800, the same page |
+| `DJ-PC6` (408) | "Power Commander 6 (PC6)", fuel and ignition maps, "launch_control" | I4/V4 sport and naked bikes of 400-1100 cc, 108 bikes | USD 449.99 |
+
+All three carried the map-device factor (x1.038, section 12). So 357
+bikes had the Power Commander two or three times.
+
+**What Dynojet sells.** Its current fuel controller is the Power
+Commander 6, sold per bike. Dealer pages are named
+"dynojet-power-commander-6-<make>-<model>-<years>" (RevZilla, J&P Cycles,
+Cycle Gear). Dynojet sells no "PCVI" and no Power Commander "stages". The
+PCVI rows' price and page are a Power Commander V's.
+- fortnine's PC6 page: "fuel injection tuning device", fuel and timing
+  "(where applicable)", pairs with the Autotune, Quickshifter or POD-300.
+  It lists 24 makes and no launch control.
+- Dynojet's own brand list (dynojet.com/parts, 37 brands) has no QJ Motor,
+  Norton, Benda, Hero, BSA or Zontes. Benelli, Bimota, Buell, EBR, Hyosung
+  and Kove are on it, but not on fortnine's PC6 list.
+
+A fresh reader given only the urls returned the same brand list, the same
+fortnine text and makes, and confirmed 72 of the 73 sampled dealer pages.
+The YZF-R6 2006-2007 page now serves a category page (evidence
+"named_fitment", "dynojet_pc6").
+
+**Done:**
+- `DJ-PCVI-S1` and `DJ-PCVI-S2` are removed (`phantom_parts.py`). No such
+  product is sold; they were copies of the PC6.
+- `DJ-PC6` takes their bikes through a models list (`named_fitment.py`):
+  108 -> 336 bikes. Two groups go:
+  - the six makes absent from Dynojet's brand list (10 bikes, including
+    the QJ Motor SRKs the old rule reached);
+  - eleven carburetted bikes (CBR900RR 1992-99, RC30, CBR1100XX 1997-98,
+    ZX-7R, both ZX-9Rs, ZRX1200R, FZR1000 EXUP, VMAX 1200, GSX-R 750
+    1985-87), since a fuel-injection tuner cannot fit them.
+- 79 bikes are checked: a sampled dealer PC6 page names the model with
+  years overlapping the catalog row (evidence `dealer_pages`). The other
+  257 are extrapolated from the make and marked unverified (`fit_checks.py`).
+  A page naming only a variant (V-Strom 1050 XT, Hypermotard 950 SP, 996
+  S/SPS) does not check the base model.
+- The PC6 loses its "launch_control" feature
+  (`map_devices.UNLISTED_FEATURES`); no listing read names it. It set no
+  override, so no time moves.
+
+Gains (s, the x1.038 factor on each stored config):
+
+| | Bikes | Min | Median | Max |
+|---|---|---|---|---|
+| kept by `DJ-PC6` | 336 | 0.023 | 0.094 | 0.252 |
+| lost every Dynojet row | 21 | 0.067 | 0.101 | 0.258 |
+| `DJ-PCVI-S1`/`S2` (removed) | 357 | 0.023 | 0.094 | 0.258 |
+
+The PC6 had the same factor before and after, so no kept bike's gain
+changed.
+
+Code and re-pins:
+- 473 rows with a writing (275 marked, unchanged); 506 parts.
+- 42 engine-map rows; 31 generic power rows.
+- The July 2026 scrape patch skips 49 and 50 as removed (67 INR reprices).
+- Optimizer, outlaw and quick-sim tests that used parts 49/50 now use 408.
+- New `tests/test_dynojet_pc6.py`.
+
+DB: parts 49 and 50 are removed and 408 is rewritten. Fits 36,570 ->
+36,084, parts 508 -> 506. The baselines are bit-identical and accuracy
+matches its baseline.
+
+Leads:
+- `DJ-PCV-ENTRY` (I2 300-500 cc, 25 bikes) is a subset of `DJ-PCV-SMALL`.
+  These are two Power Commander V rows on the same bikes, and Dynojet now
+  sells the PC6 for some of them (G310R, KTM 390, Ninja 400/500).
+- `DJ-AUTOTUNE` and `DJ-PCQS` (every four-stroke from 600 cc) are PC6
+  accessories, so their fit could follow `DJ-PC6`'s.
+- The 257 unverified bikes would each need a per-bike PC6 search. Harley's
+  PC6 is sold "for Harley" without a model list in the sample.

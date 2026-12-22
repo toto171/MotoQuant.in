@@ -95,7 +95,7 @@ NESTED_CONSTRAINT_KEYS = {
 # section 69 removed the Nitrous Express R1 and Schnitz nitrous rows; 514 ->
 # 510: section 74 removed four Nitrous Express rows; 510 -> 508: section 76
 # removed the Rapid Bike EVO's two duplicate rows.
-MIN_CATALOG_PARTS = 508
+MIN_CATALOG_PARTS = 506
 
 
 @pytest.fixture(scope="module")

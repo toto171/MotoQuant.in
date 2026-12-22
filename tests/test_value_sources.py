@@ -164,8 +164,9 @@ class TestShippedMarks:
         # after section 68 removed Holley's Hayabusa nitrous row; 481 after
         # section 69 removed the Nitrous Express R1 and Schnitz rows; 477
         # after section 74 removed four Nitrous Express rows; 475 after section
-        # 76 removed the Rapid Bike EVO's two duplicate rows
-        assert len(writing) == 475
+        # 76 removed the Rapid Bike EVO's two duplicate rows; 473 after
+        # section 77 removed the PCVI Stage 1/2 rows
+        assert len(writing) == 473
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
