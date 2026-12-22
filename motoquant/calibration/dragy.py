@@ -12,6 +12,15 @@ CSV C  — Dragy app export with GPS: Time, Speed, Distance, Lat, Lon [any units
 JSON   — Dragy app JSON: {"meta": {...}, "runs": [{"samples": [...]}]}
 AUTO   — unit and format auto-detected from column headers
 
+Units are read from each column's own label. A speed column whose label
+names no unit is read from its agreement with a distance column (the speed
+integrated over time must cover the logged distance); with no distance
+column to check against, the file is refused with a message asking for the
+unit, because a guess is a 35 % error (km/h read as mph: an 11.3 s run came
+out at 8.3 s and 280 km/h). A time column labelled ms (or unlabelled with
+steps of 5 or more, which no 10-25 Hz GPS logger writes in seconds) is read
+in milliseconds.
+
 Run-boundary detection
 ----------------------
 Dragy records continuously. A raw file contains:
@@ -64,7 +73,28 @@ EIGHTH_MILE_M: float = 201.168  # 1/8 mile in metres
 # Unit conversion factors
 MPH_TO_MS: float = 0.44704
 KMH_TO_MS: float = 1.0 / 3.6
+KNOT_TO_MS: float = 1852.0 / 3600.0
 FT_TO_M: float = 0.3048
+
+# Speed and distance factors to SI, by unit code.
+_SPEED_TO_MS: dict[str, float] = {
+    "mph": MPH_TO_MS,
+    "kmh": KMH_TO_MS,
+    "ms": 1.0,
+    "kn": KNOT_TO_MS,
+}
+_DIST_TO_M: dict[str, float] = {"ft": FT_TO_M, "m": 1.0}
+
+# An unlabelled speed unit is accepted from the distance column only when the
+# integrated speed matches the logged distance within this factor under ONE
+# unit pair (the nearest two pairs, m/s+m and km/h+ft, are 9.7 % apart).
+_UNIT_MATCH_TOL: float = 1.04
+# A time step this large (median) in an unlabelled column is milliseconds:
+# Dragy logs at 10-25 Hz, i.e. 0.04-0.1 s (40-100 ms) per sample.
+_UNLABELLED_MS_STEP: float = 5.0
+# Below this rate the logger cannot resolve a launch; a file that yields no
+# run at such a rate says so instead of returning an empty list.
+MIN_SAMPLE_RATE_HZ: float = 5.0
 
 # ─── Boundary-detection tuning knobs ──────────────────────────────────────
 
@@ -193,9 +223,97 @@ def _speed_unit_from_label(label: str) -> str | None:
         return "kmh"
     if "mph" in lab or "mi/h" in lab:
         return "mph"
+    if "knot" in lab or re.search(r"(^|[\s_(\[])(kn|kts?)[)\]]?$", lab):
+        return "kn"
     if "m/s" in lab or "mps" in lab or re.search(r"(^|[\s_(\[])ms[)\]]?$", lab):
         return "ms"
     return None
+
+
+def _time_unit_from_label(label: str) -> str | None:
+    """'ms' or 's' when ONE time column label names its unit, else None."""
+    lab = label.strip().lower()
+    if "msec" in lab or "millis" in lab or re.search(r"(^|[\s_(\[])ms[)\]]?$", lab):
+        return "ms"
+    if re.search(r"(^|[\s_(\[])(s|sec|secs|seconds?)[)\]]?$", lab):
+        return "s"
+    return None
+
+
+def _time_to_seconds(t_raw: np.ndarray, label: str, where: str) -> np.ndarray:
+    """Time column in seconds: by its label, else by its median step."""
+    unit = _time_unit_from_label(label)
+    if unit is None and len(t_raw) > 1:
+        steps = np.diff(t_raw)
+        steps = steps[steps > 0]
+        if len(steps) and float(np.median(steps)) >= _UNLABELLED_MS_STEP:
+            unit = "ms"
+            log.warning(
+                "Dragy %s: time column %r names no unit and steps %.0f per "
+                "sample; reading it as milliseconds",
+                where,
+                label,
+                float(np.median(steps)),
+            )
+    return t_raw / 1000.0 if unit == "ms" else t_raw
+
+
+def _infer_speed_unit(
+    t_s: np.ndarray,
+    v_raw: np.ndarray,
+    d_raw: np.ndarray | None,
+    dist_unit: str | None,
+    label: str,
+    where: str,
+) -> tuple[str, str | None]:
+    """(speed unit, distance unit) for a speed column whose label names none.
+
+    The speed integrated over time must cover the distance the logger
+    recorded: integral(v_raw) / (d_raw[-1] - d_raw[0]) equals d_factor /
+    v_factor for the true unit pair. The pair (restricted to the distance
+    column's own unit when it names one) within ``_UNIT_MATCH_TOL`` wins;
+    no pair, or two, and the file is refused (DragParseError) instead of
+    guessed: km/h read as mph moved an 11.3 s run to 8.3 s.
+    """
+    example = (
+        "'speed_kmh' or 'speed_mph'"
+        if where.startswith("JSON")
+        else "'Speed (km/h)' or 'Speed (mph)'"
+    )
+    ask = (
+        f"Dragy {where}: the speed column {label!r} names no unit. Name it "
+        f"in the column, e.g. {example}."
+    )
+    if d_raw is None or len(d_raw) < 10:
+        raise DragParseError(ask)
+    span = float(d_raw[-1] - d_raw[0])
+    integral = float(_integrate_distance(t_s, v_raw)[-1])
+    if not (span > 0 and integral > 0):
+        raise DragParseError(ask)
+    ratio = integral / span
+    d_units = [dist_unit] if dist_unit else list(_DIST_TO_M)
+    hits = [
+        (abs(math.log(ratio * vf / _DIST_TO_M[du])), su, du)
+        for su, vf in _SPEED_TO_MS.items()
+        for du in d_units
+    ]
+    close = sorted(h for h in hits if h[0] < math.log(_UNIT_MATCH_TOL))
+    if len(close) != 1:
+        raise DragParseError(
+            ask + " (the distance column does not settle it)"
+            if not close
+            else ask + " (the distance column fits more than one unit)"
+        )
+    _err, su, du = close[0]
+    log.warning(
+        "Dragy %s: speed column %r names no unit; read as %s from the "
+        "distance column (%s)",
+        where,
+        label,
+        su,
+        du,
+    )
+    return su, du
 
 
 def _dist_unit_from_label(label: str) -> str | None:
@@ -214,39 +332,27 @@ def _dist_unit_from_label(label: str) -> str | None:
 
 def _detect_csv_units(
     header: list[str], speed_col: int = -1, dist_col: int = -1
-) -> tuple[str, str, str]:
+) -> tuple[str | None, str | None, str]:
     """
-    Infer speed and distance units from the SELECTED columns' own labels.
+    Units named by the SELECTED columns' own labels.
 
-    Returns (speed_unit, dist_unit, time_unit) where each is one of:
-        speed_unit : 'mph' | 'kmh' | 'ms'
-        dist_unit  : 'ft'  | 'm'
-        time_unit  : 's'
+    Returns (speed_unit, dist_unit, time_unit): speed_unit one of 'mph',
+    'kmh', 'ms', 'kn' or None when the label names none; dist_unit 'ft',
+    'm' or None; time_unit always 's' (see ``_time_to_seconds``).
 
     Units are read from the speed / distance column label only — never from
     the joined header. A joined-header scan let an unrelated column flip the
     speed unit: 'Accel (m/s2)' next to 'Speed (mph)' made every mph value be
-    read as m/s (ET 7.05 s / 357 km/h for an 11.3 s run). With no unit in the
-    speed label the historical imperial default (mph) is kept and a warning
-    is logged so the assumption is never silent.
+    read as m/s (ET 7.05 s / 357 km/h for an 11.3 s run). An unlabelled
+    speed unit is no longer assumed to be mph: ``_infer_speed_unit`` reads
+    it from the distance column or refuses the file.
     """
     speed_unit = None
     if 0 <= speed_col < len(header):
         speed_unit = _speed_unit_from_label(header[speed_col])
-    if speed_unit is None:
-        speed_unit = "mph"  # default (older Dragy is imperial)
-        if 0 <= speed_col < len(header):
-            log.warning(
-                "Dragy CSV: speed column %r names no unit; assuming mph",
-                header[speed_col],
-            )
-
     dist_unit = None
     if 0 <= dist_col < len(header):
         dist_unit = _dist_unit_from_label(header[dist_col])
-    if dist_unit is None:
-        dist_unit = "ft"
-
     return speed_unit, dist_unit, "s"
 
 
@@ -281,6 +387,8 @@ def _to_si_velocity(values: np.ndarray, unit: str) -> np.ndarray:
         return values * MPH_TO_MS
     if unit == "kmh":
         return values * KMH_TO_MS
+    if unit == "kn":
+        return values * KNOT_TO_MS
     return values  # already m/s
 
 
@@ -601,11 +709,24 @@ def _parse_csv_body(
     if len(ts) < 10:
         raise DragParseError("CSV contains fewer than 10 valid data rows.")
 
-    t_arr = np.array(ts)
+    t_arr = _time_to_seconds(np.array(ts), header[t_col], "CSV")
+    d_raw = np.array(ds) if d_ok and ds else None
+    if speed_unit is None:
+        speed_unit, dist_unit = _infer_speed_unit(
+            t_arr, np.array(vs), d_raw, dist_unit, header[v_col], "CSV"
+        )
     v_arr = _to_si_velocity(np.array(vs), speed_unit)
-    d_arr = _to_si_distance(np.array(ds), dist_unit) if d_ok and ds else None
+    d_arr = _to_si_distance(d_raw, dist_unit or "ft") if d_raw is not None else None
 
     return t_arr, v_arr, d_arr
+
+
+def _text_encoding(path: Path) -> str:
+    """'utf-16' for a file that starts with a UTF-16 byte-order mark (some
+    phone exports), else 'utf-8-sig'."""
+    with open(path, "rb") as fh:
+        head = fh.read(2)
+    return "utf-16" if head in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
 
 
 def _parse_csv(path: Path) -> list[DragRunData]:
@@ -616,7 +737,7 @@ def _parse_csv(path: Path) -> list[DragRunData]:
     """
     metadata: dict = {}
 
-    with open(path, newline="", encoding="utf-8-sig") as fh:
+    with open(path, newline="", encoding=_text_encoding(path)) as fh:
         reader = csv.reader(fh)
 
         # Skip blank/comment lines at top; find header
@@ -662,8 +783,11 @@ def _parse_json(path: Path) -> list[DragRunData]:
     objects). A single-run file may omit "runs". Anything else raises a
     DragParseError — never an AttributeError/TypeError from deep inside.
     """
-    with open(path, encoding="utf-8-sig") as fh:
-        payload = json.load(fh)
+    try:
+        with open(path, encoding=_text_encoding(path)) as fh:
+            payload = json.load(fh)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise DragParseError(f"{path.name} is not valid JSON: {exc}") from exc
 
     if not isinstance(payload, dict):
         raise DragParseError(
@@ -699,27 +823,36 @@ def _parse_json(path: Path) -> list[DragRunData]:
                 f"JSON run {run_idx}: samples must be objects, "
                 f"got {type(first).__name__}."
             )
-        t_key = next((k for k in ["t", "time", "time_s"] if k in first), None)
-        v_keys_mph = [k for k in first if "mph" in k.lower() or k in ("v", "speed")]
-        v_keys_kmh = [k for k in first if "km" in k.lower() or "kmh" in k.lower()]
-        v_keys_ms = [
+        t_key = next(
+            (
+                k
+                for k in ["t", "time", "time_s", "t_s", "time_ms", "t_ms"]
+                if k in first
+            ),
+            None,
+        )
+        # A speed key names speed or velocity ("speed_kmh", "v_mph", "v"):
+        # any other key ending in "_ms" ("lap_ms") is a time, never m/s.
+        v_keys = [
             k
             for k in first
-            if "m/s" in k.lower() or k.lower() == "ms" or k.lower().endswith("_ms")
+            if isinstance(k, str)
+            and (
+                "speed" in k.lower()
+                or "vel" in k.lower()
+                or k.lower() == "v"
+                or k.lower().startswith("v_")
+            )
+            and "acc" not in k.lower()
         ]
 
         if t_key is None:
             raise DragParseError(f"JSON run {run_idx}: no time key found in samples.")
-
-        # Pick speed key and unit
-        if v_keys_ms:
-            v_key, v_unit = v_keys_ms[0], "ms"
-        elif v_keys_kmh:
-            v_key, v_unit = v_keys_kmh[0], "kmh"
-        elif v_keys_mph:
-            v_key, v_unit = v_keys_mph[0], "mph"
-        else:
+        if not v_keys:
             raise DragParseError(f"JSON run {run_idx}: no recognisable speed key.")
+        labelled = [k for k in v_keys if _speed_unit_from_label(k) is not None]
+        v_key = labelled[0] if labelled else v_keys[0]
+        v_unit = _speed_unit_from_label(v_key)
 
         # Distance key (optional)
         d_keys_m = [
@@ -729,7 +862,7 @@ def _parse_json(path: Path) -> list[DragRunData]:
             k for k in first if "dist_ft" in k or "distance_ft" in k or k == "d_ft"
         ]
         d_key: str | None = None
-        d_unit = "m"
+        d_unit: str | None = "m"
         if d_keys_m:
             d_key, d_unit = d_keys_m[0], "m"
         elif d_keys_ft:
@@ -759,9 +892,14 @@ def _parse_json(path: Path) -> list[DragRunData]:
         if len(ts) < 10:
             continue
 
-        t_arr = np.array(ts)
+        t_arr = _time_to_seconds(np.array(ts), t_key, f"JSON run {run_idx}")
+        d_raw = np.array(ds) if d_ok and ds else None
+        if v_unit is None:
+            v_unit, d_unit = _infer_speed_unit(
+                t_arr, np.array(vs), d_raw, d_unit, v_key, f"JSON run {run_idx}"
+            )
         v_arr = _to_si_velocity(np.array(vs), v_unit)
-        d_arr = _to_si_distance(np.array(ds), d_unit) if d_ok and ds else None
+        d_arr = _to_si_distance(d_raw, d_unit or "m") if d_raw is not None else None
 
         run_meta = {**metadata, **{k: run_obj[k] for k in run_obj if k != "samples"}}
         partial = _build_run_list(t_arr, v_arr, d_arr, str(path), run_meta)
@@ -797,6 +935,14 @@ def _build_run_list(
     # recomputed — a full-file median — for every staged window).
     detected = _detect_runs(t_arr, v_arr, sample_rate=sample_rate)
     if not detected:
+        if sample_rate < MIN_SAMPLE_RATE_HZ:
+            # Say why instead of returning no run: at 1 Hz a launch is one
+            # or two samples and the staging window is never long enough.
+            raise DragParseError(
+                f"The log is sampled at {sample_rate:.1f} Hz; timing a run "
+                f"needs at least {MIN_SAMPLE_RATE_HZ:g} Hz (Dragy logs at "
+                "10-25 Hz). Export the full-rate log."
+            )
         return []
 
     results = []
@@ -858,7 +1004,12 @@ def parse_dragy_file(path: str | Path) -> list[DragRunData]:
     if suffix == ".json":
         return _parse_json(path)
     elif suffix in {".csv", ".txt", ""}:
-        return _parse_csv(path)
+        try:
+            return _parse_csv(path)
+        except UnicodeDecodeError as exc:
+            raise DragParseError(
+                f"{path.name} is not a text CSV export (could not decode it: {exc})"
+            ) from exc
     else:
         # Try CSV first, then JSON
         try:

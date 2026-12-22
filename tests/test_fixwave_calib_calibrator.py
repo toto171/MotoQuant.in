@@ -66,14 +66,28 @@ def low_cd_case():
 # ─── 1. Bounds are honoured end to end ────────────────────────────────────
 
 
+def _search_bounds(spec, start):
+    """Declared bounds, widened to reach the bike's own value (C4, Dec 2026
+    audit: the FTR 1200 S's own cd 1.023 sat outside the presets' 0.95)."""
+    lo, hi = spec["bounds"]
+    own = calibrator._get_param(start, spec["path"])
+    return min(lo, own), max(hi, own)
+
+
 def test_local_refinement_stays_inside_declared_bounds(low_cd_case):
     start, real = low_cd_case
-    lo, hi = PRESET_AERO_ONLY[0]["bounds"]
+    lo, hi = _search_bounds(PRESET_AERO_ONLY[0], start)
     res = calibrate(start, real, PRESET_AERO_ONLY, global_search=False, local_maxiter=8)
     fitted = res.fitted_params["aero.cd"]
-    assert lo <= fitted <= hi, fitted  # old: 0.30
+    assert lo <= fitted <= hi, fitted
     applied = res.apply(start)
     assert lo <= applied.aero.cd <= hi
+    # The noisy-GPS case the bounds exist for: nothing below the declared
+    # range AND the bike's own value (the unbounded refinement reached 0.30
+    # from a 0.70 start).
+    base = gsxr1000_k5()
+    res = calibrate(base, real, PRESET_AERO_ONLY, global_search=False, local_maxiter=8)
+    assert PRESET_AERO_ONLY[0]["bounds"][0] <= res.fitted_params["aero.cd"]
 
 
 @pytest.mark.skipif(
@@ -82,7 +96,7 @@ def test_local_refinement_stays_inside_declared_bounds(low_cd_case):
 )
 def test_multi_run_refinement_stays_inside_bounds(low_cd_case):
     start, real = low_cd_case
-    lo, hi = PRESET_AERO_ONLY[0]["bounds"]
+    lo, hi = _search_bounds(PRESET_AERO_ONLY[0], start)
     res = calibrate_multi_run(start, [real, real], PRESET_AERO_ONLY)
     assert lo <= res.fitted_params["aero.cd"] <= hi
 
@@ -103,7 +117,7 @@ def test_preset_full_calibration_runs(low_cd_case):
     res = calibrate(start, real, PRESET_FULL, global_search=False, local_maxiter=2)
     assert isinstance(res, CalibrationResult)
     for spec in PRESET_FULL:
-        lo, hi = spec["bounds"]
+        lo, hi = _search_bounds(spec, start)
         assert lo <= res.fitted_params[spec["path"]] <= hi
 
 
