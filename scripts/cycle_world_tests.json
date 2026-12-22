@@ -1588,6 +1588,54 @@
     "wheel_power_hp": 166.0
    },
    "note": "A web article, not a printed test: read twice (the second read blind, given only the URL and the bike) and a third time for the timing method, which the article does not state; the label keeps 'timing-strip' from the original row because the Cycle World pass keeps each row's timing basis. 'Wet weight' is taken as full tank, as Cycle World's 2021-22 'Measured Wet Weight'. 166 hp is the CW dyno figure (Kawasaki claims about 197 hp at the crank), so it is rear-wheel power. The test bike is the SE, which the catalog's Ninja H2 SX entry covers; its own weight is the row's condition."
+  },
+  {
+   "manufacturer": "Husqvarna",
+   "model": "Vitpilen 701",
+   "year": 2018,
+   "row_before": {
+    "year": 2019,
+    "et": 12.1,
+    "trap_kmh": 0.0,
+    "source": "zeroto60times aggregator (no trap published)"
+   },
+   "issue": "20180201",
+   "issue_label": "February 2018",
+   "article": "The White Arrow: Husqvarna's avant garde return to road bikes (Ari Henning)",
+   "url": "https://issues.cycleworld.com/article/2018/2/1/the-white-arrow",
+   "printed": {
+    "first_read": {
+     "1/4 mile": "12.1 sec. @ 112.6 mph",
+     "0-60 mph": "3.6 sec.",
+     "Measured horsepower": "71.0 hp @ 8,200 rpm",
+     "Measured torque": "51.0 lb.-ft. @ 6,750 rpm",
+     "Measured weight": "362 lb.",
+     "Fuel capacity": "3.2 gal."
+    },
+    "second_read": {
+     "1/4 mile": "12.1 sec. @ 112.6 mph",
+     "0-60 mph": "3.6 sec.",
+     "Measured horsepower": "71.0 hp @ 8,200 rpm",
+     "Measured torque": "51.0 lb.-ft. @ 6,750 rpm",
+     "Measured weight": "362 lb.",
+     "Fuel capacity": "3.2 gal."
+    }
+   },
+   "reads": 2,
+   "action": "keep",
+   "printed_quarter_mile": "12.1 sec. @ 112.6 mph",
+   "row_after": {
+    "year": 2018,
+    "et": 12.1,
+    "trap_kmh": 181.2,
+    "source": "Cycle World 2/18 (Vitpilen 701 road test)"
+   },
+   "weight_basis": "full",
+   "set": {
+    "bike_wet_mass_kg": 164.2,
+    "wheel_power_hp": 71.0
+   },
+   "note": "Read from the archive's article text (WebFetch), the second time blind by a separate reader given only the bike and the issue (22 Dec 2026). 'Measured weight: 362 lb.', which the prose calls '362 pounds full of all necessary fluids': full tank, used as printed. The test bike was 'the lone homologation model in the U.S.', run at Cycle World's California test facility. The row was zeroto60times' copy of this figure, with no trap and the year 2019."
   }
  ],
  "not_found": {

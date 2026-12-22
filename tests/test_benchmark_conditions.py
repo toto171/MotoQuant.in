@@ -304,7 +304,7 @@ def test_cycle_world_measured_bikes_are_the_printed_test():
         for r in DATA["rows"]
         if r.get("measured_bike", {}).get("source") == "cycle_world_tests.json"
     ]
-    assert len(rows) == sum("set" in t for t in tests) == 27
+    assert len(rows) == sum("set" in t for t in tests) == 28
     for row in rows:
         t = by_key[(row["manufacturer"], row["model"], row["year"])]
         assert t["action"] == "keep" and t["reads"] == 2, row
@@ -335,6 +335,12 @@ def test_cycle_world_measured_bikes_are_the_printed_test():
         assert bench[key][3:] == (after["et"], after["trap_kmh"], after["source"]), t
         # a corrected label keeps the source quality and timing basis
         old = t["row_before"]["source"]
+        if "cycle world" not in old.lower():
+            # an aggregator's copy of a Cycle World figure, re-cited to the
+            # printed test (Vitpilen 701, 2/18): the magazine tier
+            assert sweep_lib.source_quality(after["source"]) == (0.7, "magazine"), t
+            assert after["et"] == t["row_before"]["et"], t
+            continue
         for fn in (
             sweep_lib.source_quality,
             sweep_lib.timing_convention_meta,
