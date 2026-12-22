@@ -190,7 +190,8 @@ def test_a_caller_inside_cloudflare_ranges_keys_on_its_own_address(on_render, ca
         _via_cloudflare(caller, i, sent_xff=f"198.51.100.{i + 1}") for i in range(3)
     ]
     assert _codes(client, headers) == [200, 200, 429]
-    assert list(ratelimit._WINDOWS) == ["t:" + caller]
+    # An IPv6 caller keys on its /64 (2026-12-22 audit).
+    assert list(ratelimit._WINDOWS) == ["t:" + ratelimit._bucket_address(caller)]
 
 
 def test_without_cloudflare_in_front_the_header_is_ignored(on_render, caplog):

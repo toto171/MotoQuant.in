@@ -21,6 +21,43 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   `reports/library_curve_generations_2026_12.md`, report
   `reports/acc_final_2026_12_22_library_curve_generations.json`.
 
+### Fixed — API and rate-limit findings of the December audit (2026-12-22)
+- `/api/simulate/distance` returned the last sample's time with the requested
+  distance when the time cap ended the run first (20 km "in 119.995 s"). It
+  now answers 422 with the distance covered, as the quarter-mile routes do.
+- One tyre id sent as both front and rear applied its grip ratio twice (the
+  simulator page sends both ids): 13.85 s where the tyre gives 10.87 s.
+- `/api/surrogate/predict` accepted `altitude_m` and ignored it.
+- `mass_delta_kg` could take a small bike's dry mass below zero and return a
+  normal result; removing more than half the bike's dry mass is now a 422.
+- A typed location matched venues by raw substring: "a" and "%" resolved to
+  the first venue, and "USA" or "Bolivia" to the track carrying the country
+  in brackets (a run on the Uyuni salt at 3,656 m). It now has to be a
+  venue's name, short name, tag or city, or whole words found in one venue.
+- Chat and the CLI ran the venues without seasonal weather (Bonneville, El
+  Mirage, Uyuni among them) on asphalt; they now keep the venue's surface,
+  as the API does. A recorded 0 °C or 0 % is no longer read as missing.
+- Rate limits: an IPv6 client keys on its /64 (rotating addresses inside one
+  bypassed every limit, the daily chat cap included); on Render a request
+  that did not come through a listed Cloudflare range keys on the first
+  public hop instead of Render's private proxy, which every visitor shares.
+- Calibration uploads are capped by the body-size middleware, so an
+  oversized file is refused before it is spooled to disk.
+- Smaller: `/api/bikes?offset=` has a ceiling (was a 500), the outlaw job's
+  `goal` is validated, the MCP server clamps `limit` to at least 1 and
+  reports a rejected argument as a tool error, and `/api/health` reports
+  `engine: "unavailable"` when a forced native core cannot load.
+- The CLI's `sim --rear-tire` copied about twenty tyre-table columns over the
+  bike's own (radius, inertia, rolling resistance, thermal): fitting a bike
+  with the tyre it already wears moved all 520 bikes that have one on file,
+  by 0.15 s on average and up to 0.87 s. It now moves grip by the ratio to
+  the OEM tyre and nothing else, the API's rule, so both give one answer.
+- Chat tools are held to the simulation routes' input limits (altitude,
+  humidity, wind, power, mass, rider, at most 30 part ids) and report an
+  out-of-range argument as an error the model can correct.
+- Compare and top-speed responses are written straight to JSON, byte-identical
+  and about 4.5 ms cheaper per request. No simulated time changes
+  (`reports/codebase_audit_2026_12_22.md`).
 ### Fixed — the Rapid Bike EVO is one row that fits what Dimsport lists (2026-12-22)
 - The catalog had three rows for Dimsport's Rapid Bike EVO fuel controller,
   so most bikes from 250 cc had it two or three times. Two are removed; the

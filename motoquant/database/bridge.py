@@ -340,12 +340,18 @@ def venue_row_to_environment(
     )
 
     if weather_row is not None:
-        env.ambient_temp_c = weather_row["ambient_temp_c"] or 25.0
-        env.relative_humidity_pct = weather_row["relative_humidity_pct"] or 50.0
-        env.barometric_pressure_hpa = weather_row["barometric_pressure_hpa"] or 1013.25
-        env.wind_speed_ms = weather_row["wind_speed_ms"] or 0.0
-        env.wind_direction_deg = weather_row["wind_direction_deg"] or 0.0
-        env.track_temp_c = weather_row["track_temp_c"] or 30.0
+        # A recorded 0 is a reading (0 °C, 0 % humidity), not a missing one:
+        # only None takes the default.
+        def reading(column: str, default: float) -> float:
+            value = weather_row[column]
+            return default if value is None else value
+
+        env.ambient_temp_c = reading("ambient_temp_c", 25.0)
+        env.relative_humidity_pct = reading("relative_humidity_pct", 50.0)
+        env.barometric_pressure_hpa = reading("barometric_pressure_hpa", 1013.25)
+        env.wind_speed_ms = reading("wind_speed_ms", 0.0)
+        env.wind_direction_deg = reading("wind_direction_deg", 0.0)
+        env.track_temp_c = reading("track_temp_c", 30.0)
 
     return env
 
