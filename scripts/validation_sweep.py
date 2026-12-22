@@ -699,7 +699,12 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         0.0,
         "Otomotif Racelogic instrumented 402m comparo vs Pulsar 200NS (Indonesia, carb)",
     ),
-    ("Yamaha", "R15 V4", 2021, 17.62, 118, "MotoStatz 2021 (instrumented)"),
+    # The "R15 V4 2021, 17.62 s @ 118, MotoStatz 2021" row stood here. MotoStatz
+    # has one R15 page (motostatz.com/yamaha-r15-top-speed-acceleration/), and
+    # it quotes 18 hp @ 10,000 and 10.4 lb-ft @ 8,500 rpm: the BS6 R15 V3's
+    # rating (Yamaha Motor India, 9 Dec 2019: 18.6 PS @ 10,000, 14.1 Nm @
+    # 8,500; the V4 is 14.2 Nm @ 7,500). The V3 row above carries that test,
+    # so this was a copy of it (codebase audit, 22 Dec 2026).
     # MT-15 INSTRUMENTED 2026-07-17 (was DERIVED 15.80 @ 130): OtoRider GPS
     # 402m test (Indonesia) — 0-100 15.8s, 402m 19.6s. Sibling XSR 155
     # (identical 155 VVA engine) measured 18.9s with a 111 km/h in-run max,

@@ -84,7 +84,10 @@ def test_the_sourced_figures_follow_the_entry():
     keys = {
         k for section in holds.values() if isinstance(section, dict) for k in section
     }
-    assert "yamaha|yzf-r15 v3|2017" in keys
+    # The V3 key appeared there only as the duplicate of the copied R15 V4
+    # MotoStatz row, removed on 22 December 2026
+    # (reports/audit_data_findings_2026_12.md); no key may name 2018.
+    assert "yamaha|yzf-r15 v4|2021" not in keys
     assert "yamaha|yzf-r15 v3|2018" not in keys
 
 

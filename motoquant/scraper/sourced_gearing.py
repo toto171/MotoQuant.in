@@ -4041,6 +4041,47 @@ SOURCED_GEARING: list[dict] = [
         "evidence": "two_sources",
         "note": "The table covers the 2023 V-Strom 1050 and 1050DE. moto-data's page for the 2023 V-Strom 1050 (not DE) still prints the 2020 set and 41/17, contradicted by MCNews, MOTORRAD and Bennetts, which say the change is on both. Each figure is read in two independent sources.",
     },
+    {
+        "bikes": [
+            ("Triumph", "Speed Twin 1200", 2021),
+        ],
+        "primary": 1.2568,
+        "ratios": [3.5, 2.5, 1.85, 1.48, 1.2963, 1.1724],
+        "front": 16,
+        "rear": 42,
+        "source": "Triumph owner's handbook 3850499-EN issue 1 (01.2024; Bonneville T100, T120, Speed Twin 1200, Speed Twin 900, Scrambler 900, Thruxton RS), specifications, Transmission Speed Twin 1200 (p.219): 6 speed constant mesh; primary drive ratio 1.26:1 (93/74); 1st 3.50:1 (49/14), 2nd 2.50:1 (45/18), 3rd 1.85:1 (37/20), 4th 1.48:1 (37/25), 5th 1.30:1 (35/27), 6th 1.17:1 (34/29); final drive ratio 2.63:1 (42/16), DID 525V11 102 links",
+        "url": "https://www.manuals.co.uk/triumph/speed-twin-1200-2024/manual?p=219",
+        "evidence": "oem_document",
+        "note": "Second read in a separate handbook, Triumph 3850307-EN issue 1 (03.2023), Speed Twin 1200 specifications pp.202-203: primary 93/74 (1.26), 49/14, 45/18, 37/20, 37/25, 35/27, 34/29, final drive 42/16 (2.63), RK 525 ZXW 102 links: https://www.manuals.co.uk/triumph/speed-twin-2023/manual?p=202 and ?p=203. Both handbooks cover the 2021-2024 bike. The row carried a Tier-1 set (primary 1.78, 2.937 ... 0.991, 17/43) that matches neither (codebase audit D3, 22 Dec 2026). Same primary and gearbox as the Bonneville T120 entry; only the final drive differs.",
+    },
+    {
+        "bikes": [
+            ("Triumph", "Rocket 3 R", 2020),
+        ],
+        "primary": 1.2456,
+        "ratios": [2.3889, 1.84, 1.4138, 1.1212, 0.9722, 0.8378],
+        "front": 0,
+        "rear": 0,
+        "final_ratio": 2.846,
+        "source": "Triumph Rocket 3 R / Rocket 3 GT owner's handbook 3855646-EN issue 1 (01.2020), Specifications, Transmission (p.174): 6 speed constant mesh; final drive type bevel geared crown wheel and pinion; primary drive ratio 1.246:1 (71/57); 1st 2.389:1 (43/18), 2nd 1.840:1 (46/25), 3rd 1.414:1 (41/29), 4th 1.121:1 (37/33), 5th 0.972:1 (35/36), 6th 0.838:1 (31/37); final drive ratio 2.846:1 (37/13)",
+        "url": "https://www.manuals.co.uk/triumph/rocket-3-gt/manual?p=174",
+        "evidence": "oem_document",
+        "note": "Second read in a separate handbook, Triumph 3850193-EN issue 1 (02.2022, Rocket 3 R and GT), specifications p.188: the same primary, gear ratios and final drive 2.846:1 (37/13): https://www.manuals.co.uk/triumph/rocket-3-r-2021/manual?p=188. Shaft drive. The row carried chain teeth 18/47 (final 2.611), primary 1.64 and gears 2.352 ... 0.843, none of which a Triumph document prints (codebase audit D5, 22 Dec 2026). The 2024 Storm R row is a separate model with no handbook read yet.",
+    },
+    {
+        "bikes": [
+            ("Triumph", "Rocket 3 Storm R (2024-2026)", 2024),
+        ],
+        "primary": 1.2456,
+        "ratios": [2.3889, 1.84, 1.4138, 1.1212, 0.9722, 0.8378],
+        "front": 0,
+        "rear": 0,
+        "final_ratio": 2.846,
+        "source": "Triumph Rocket 3 Storm R / Storm GT owner's handbook 3850803-EN issue 1 (09.2025), Specifications, Rocket 3 Storm R and Rocket 3 R Evel Knievel LE, Transmission (p.202): 6 speed constant mesh (helical 2nd-6th); bevel geared crown wheel and pinion; primary drive ratio 1.246:1 (71/57); 1st 2.389:1 (43/18), 2nd 1.840:1 (46/25), 3rd 1.414:1 (41/29), 4th 1.121:1 (37/33), 5th 0.972:1 (35/36), 6th 0.838:1 (31/37); final drive ratio 2.846:1 (37/13)",
+        "url": "https://www.manua.ls/triumph/rocket-3-storm-r-2026/manual?p=202",
+        "evidence": "oem_document",
+        "note": "Second read in the US edition, 3850803-US-EN issue 1 (09.2025), section 13.1, p.200: the same figures: https://www.manua.ls/triumph/rocket-3-storm-r-2025/manual?p=200. Both editions are one Triumph publication; the set is also printed in two separate Rocket 3 R handbooks (previous entry), so the gearbox is unchanged from 2020. A MY2025 handbook binds to the 2024-2026 row; the 2024 launch handbook was not read. The row carried gears 2.157 ... 0.755 that no Triumph document prints (codebase audit D5, 22 Dec 2026).",
+    },
 ]
 
 

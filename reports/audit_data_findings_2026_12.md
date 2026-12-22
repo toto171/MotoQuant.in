@@ -43,6 +43,16 @@ ones, with the ET change if the sibling's figure were right:
 | Tuono 660 2021 | 1.75 | 2.0513 (RS 660) | +0.005 s | +0.207 s |
 | GSX-R 1000 2001 / 2009, R1 2007, ZX-6R 2019, MT-10 SP | | | under 0.01 s | |
 
+**Speed Twin 1200 2021-2024 (sourced, 22 Dec).** Two Triumph owner's
+handbooks print the whole drivetrain for this row: 3850499-EN (01.2024,
+p.219) and 3850307-EN (03.2023, pp.202-203). Both give primary 93/74,
+gears 49/14, 45/18, 37/20, 37/25, 35/27 and 34/29, and final drive 42/16. That
+is the T120's primary and gearbox with a shorter final drive. The Tier-1 set
+the row carried (primary 1.78, gears 2.937 to 0.991, final drive 17/43) was
+wrong in every figure, not just the primary. The inSella 2023 test moves from
+−0.013 to +0.019 s. The 2019-2020 and 2025 rows still carry the Tier-1 set:
+each needs its own generation's handbook.
+
 The largest move, Road Glide 2023 (primary 1.0 against the Low Rider ST's
 1.3529, −0.35 s), is on a bike with no scored test.
 
@@ -52,6 +62,57 @@ Eight bikes run on category-default sprockets, among them the Benda LFC 700
 with 29/68 belt pulleys on a chain bike. None of the eight has a scored test,
 so fixing them changes no accuracy figure. Each one still needs a cited
 sprocket count.
+
+## D5: Rocket 3 R and Storm R gearing (sourced, 22 Dec)
+
+The Rocket 3 R row had chain teeth 18/47 with a 1.64 primary on a shaft-drive
+bike, and the Storm R had a different, uncited gear set. Three Triumph owner's
+handbooks print one gearbox for both:
+
+- 3855646-EN (01.2020, Rocket 3 R and GT), p.174.
+- 3850193-EN (02.2022, Rocket 3 R and GT), p.188.
+- 3850803-EN (09.2025, Storm R and Storm GT), p.202. The US edition
+  (3850803-US-EN) prints the same table on p.200.
+
+All three give primary 1.246 (71/57); gears 43/18, 46/25, 41/29, 37/33, 35/36
+and 31/37; and final drive 2.846 (37/13) through a bevel-geared crown wheel and
+pinion. Both rows now carry that set. The Rocket 3 R's scored tests move from
+−0.046 to −0.129 s, and the cruiser 1300+ class goes from 0.195 to 0.219 s.
+With the taller gearing the bike now runs past its 225 km/h factory top speed,
+so the top-speed mean goes from 9.6 to 9.9 km/h. The Storm R has no scored test.
+
+## A copied benchmark row: YZF-R15 V4 2021 (removed, 22 Dec)
+
+The V4 row ("MotoStatz 2021, 17.62 s at 118 km/h") had the same figures as the
+V3 row ("MotoStatz 2020"). MotoStatz has one R15 page
+(motostatz.com/yamaha-r15-top-speed-acceleration/). It quotes Yamaha's
+18 hp at 10,000 rpm and 10.4 lb-ft at 8,500 rpm, which is the BS6 R15 V3's
+rating: Yamaha Motor India's release of 9 December 2019 gives 18.6 PS at
+10,000 rpm and 14.1 Nm at 8,500 rpm. The V4 makes its 14.2 Nm at 7,500 rpm. The
+test is therefore the V3's. It stays on the V3 row, and the V4 row is removed.
+`check_benchmark_review.py --write` rewrote the holds file: the reference fit
+loses one row, so a few weighted factors move by 0.01 to 0.07. The 150-200 cc
+class goes from 0.258 s over 11 bikes to 0.288 s over 10.
+
+## Band medians and the headline
+
+The new entries move two sourced median primaries, which
+`tests/test_band_primary.py` regenerates. Four-stroke twins over 800 cc go from
+1.7878 to 1.77, used by 12 undocumented bikes. Triples over 800 cc go from
+1.634 to 1.632, used by 10. No scored bike moves by more than 0.006 s.
+
+All of these together, scored on metric version 7, take the headline from
+0.2215 s over 291 matches to 0.2227 s over 290. The bias goes from −0.0346 to
+−0.0353. The reference times stay bit-identical. Stamp:
+`reports/acc_final_2026_12_22_audit_data_fixes.json`.
+
+## D6 and D10 (leads)
+
+- **D6:** the RSV4 1100 Factory 2025 keeps a dry 168 kg where a wet 204 kg is
+  also stated. It needs a sourced kerb weight.
+- **D10:** category, `year_to` or `model_code` drift on seven rows (V-Rod
+  Muscle, Panigale V4 2025, KTM 990 RC R, Apache RTR 310, GSX-S1000GT, Yezdi
+  Adventure, Hunter 350). Each one needs a read, not a rule.
 
 ## D4: categories that fall through to the K5's grip (no change)
 

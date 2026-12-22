@@ -11,6 +11,13 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — audit data fixes: handbook gearing for the Speed Twin 1200 and Rocket 3, a copied R15 V4 row removed (2026-12-22)
+- **Speed Twin 1200 2021-2024** runs on the gearing two Triumph owner's handbooks print (3850499-EN, 01.2024, p.219; 3850307-EN, 03.2023, pp.202-203): primary 93/74, gears 49/14 45/18 37/20 37/25 35/27 34/29, final drive 42/16. The row carried an uncited Tier-1 set (primary 1.78, gears 2.937 … 0.991, 17/43) that audit D3 flagged. The inSella 2023 test moves from −0.013 to +0.019 s.
+- **Rocket 3 R 2020 and Rocket 3 Storm R 2024** run on the gearbox three Triumph handbooks print (3855646-EN 01.2020 p.174; 3850193-EN 02.2022 p.188; Storm R 3850803-EN 09.2025 p.202, with its US edition): primary 71/57, gears 43/18 46/25 41/29 37/33 35/36 31/37, bevel-gear shaft final drive 37/13 (2.846). The R had chain teeth 18/47 with a 1.64 primary, and the Storm R an uncited 2.157 … 0.755 set (audit D5). The Rocket 3 R moves from −0.046 to −0.129 s.
+- **The YZF-R15 V4 2021 benchmark row is removed.** Its "MotoStatz 2021" 17.62 s at 118 km/h copied the V3 row. MotoStatz's one R15 page quotes 18 hp at 10,000 rpm and 10.4 lb-ft at 8,500 rpm, which is the BS6 R15 V3's rating (Yamaha Motor India, 9 Dec 2019: 18.6 PS, 14.1 Nm at 8,500 rpm; the V4 is 14.2 Nm at 7,500 rpm). The run stays scored on the V3. `benchmark_holds.json` was rewritten by `check_benchmark_review.py --write`, because the reference fit loses one row.
+- The sourced median primaries follow the new entries (`tests/test_band_primary.py`): four-stroke twins over 800 cc go from 1.7878 to 1.77 (12 undocumented bikes), and triples over 800 cc from 1.634 to 1.632 (10).
+- Accuracy (metric version 7): headline 0.2215 s over 291 → 0.2227 s over 290, bias −0.0346 → −0.0353; entry 150-200 0.258 → 0.288, cruiser 1300+ 0.195 → 0.219 (ALLOW_REGRESSION: a copied row out and uncited gearing replaced by maker documents). Top-speed mean 9.6 → 9.9 km/h. Baselines are bit-identical, mod fits are unchanged at 36,084, and the reseed changes 26 config rows. Write-up: `reports/audit_data_findings_2026_12.md`.
+
 ### Changed — a published test scored on several bikes counts once (2026-12-22)
 - Eight published tests were each scored on two or three catalog variants at
   full weight (one Aprilia RS 660 pass stood for the RS 660, the Factory and
