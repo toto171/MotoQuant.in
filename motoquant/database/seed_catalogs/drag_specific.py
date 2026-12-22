@@ -115,38 +115,42 @@ def seed_drag_specific(db) -> int:
                     "delivery_days": 0,
                 }
             ),
-            {
-                "category": "nitrous",
-                "brand": "NOS",
-                "model_name": "NOS Wet System 60-Shot Litre+ Kit",
-                "part_number": "NOS-WET-60-LITRE",
-                "specs": {
-                    "shot_hp": 60,
-                    "type": "wet",
-                    "bottle_size_kg": 2.0,
-                    "fuel_type": "pump_gas",
-                },
-                "param_overrides": {
-                    "forced_induction.boost_type": "n2o",
-                    "forced_induction.n2o_hp_per_stage": 60.0,
-                    "forced_induction.n2o_stages": 1,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 5.0},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki", "Yamaha", "Honda", "Kawasaki"],
-                        "engine_configs": ["I4", "I3"],
-                        "displacement_min_cc": 950,
-                        "displacement_max_cc": 1350,
+            # The row is NOS's 03008NOS Fogger kit for four-cylinder four-strokes
+            # over 700 cc (mod audit section 75, seed_catalogs/maker_boost_kits.py).
+            replaced_seed_entry(
+                {
+                    "category": "nitrous",
+                    "brand": "NOS",
+                    "model_name": "NOS Wet System 60-Shot Litre+ Kit",
+                    "part_number": "NOS-WET-60-LITRE",
+                    "specs": {
+                        "shot_hp": 60,
+                        "type": "wet",
+                        "bottle_size_kg": 2.0,
+                        "fuel_type": "pump_gas",
                     },
-                    "description": "NOS wet 60-shot for litre-class I4 sport bikes; bolt-on fit",
-                },
-                "price_inr": 35000,
-                "availability": "order",
-                "retailer": "NOS Performance",
-                "delivery_days": 10,
-            },
+                    "param_overrides": {
+                        "forced_induction.boost_type": "n2o",
+                        "forced_induction.n2o_hp_per_stage": 60.0,
+                        "forced_induction.n2o_stages": 1,
+                    },
+                    "param_deltas": {"chassis.dry_mass_kg": 5.0},
+                    "fitment_rules": {
+                        "tier": "family",
+                        "match": {
+                            "manufacturers": ["Suzuki", "Yamaha", "Honda", "Kawasaki"],
+                            "engine_configs": ["I4", "I3"],
+                            "displacement_min_cc": 950,
+                            "displacement_max_cc": 1350,
+                        },
+                        "description": "NOS wet 60-shot for litre-class I4 sport bikes; bolt-on fit",
+                    },
+                    "price_inr": 35000,
+                    "availability": "order",
+                    "retailer": "NOS Performance",
+                    "delivery_days": 10,
+                }
+            ),
         ]
     )
 

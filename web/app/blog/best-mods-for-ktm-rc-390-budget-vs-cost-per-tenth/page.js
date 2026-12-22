@@ -257,7 +257,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'The simulator at motoquant.in/simulator runs the same physics that produced every ET in this post. It works with any of the 514 parts in the catalog and any of the 20 seeded venues, and sweeps rider weight, ambient temperature, density altitude and tire compound. The build page shows the parts-ROI ranking (cost per tenth, ET change, trap change, compatibility warning), and the Dragy upload lines your own timeslip up against the simulation. Start with the stock RC 390 and Tier 1. That is the answer for 80 percent of owners, and it costs under ₹10,000 to check.',
+    text: 'The simulator at motoquant.in/simulator runs the same physics that produced every ET in this post. It works with any of the 508 parts in the catalog and any of the 20 seeded venues, and sweeps rider weight, ambient temperature, density altitude and tire compound. The build page shows the parts-ROI ranking (cost per tenth, ET change, trap change, compatibility warning), and the Dragy upload lines your own timeslip up against the simulation. Start with the stock RC 390 and Tier 1. That is the answer for 80 percent of owners, and it costs under ₹10,000 to check.',
   },
 ];
 
@@ -378,7 +378,7 @@ export default function PostPage() {
           <div className="flex-1">
             <div className="font-display font-bold text-white mb-1">Build your own RC 390 ladder</div>
             <div className="text-white/60 text-sm">
-              Sweep rider weight, density altitude, sprocket, ECU re-flash, exhaust, tire compound and any of the 514 parts in the catalog. The simulator shows the cost per tenth on every part toggle.
+              Sweep rider weight, density altitude, sprocket, ECU re-flash, exhaust, tire compound and any of the 508 parts in the catalog. The simulator shows the cost per tenth on every part toggle.
             </div>
           </div>
           <Link

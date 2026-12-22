@@ -30,6 +30,11 @@ ProCharger's M8 Touring kit for the Road Glide (maker_boost_kits.py).
 Section 64 rewrites the "Turbo By Garrett" ZX-14R row as RCC's ZX14 Stage 1
 kit and marks Schnitzer's Hayabusa row unverified.
 
+Section 76 (Rapid Bike): the phantom pass removes the EVO's two duplicate
+rows, named fitment narrows ``RB-EVO-UNIV`` to Dimsport's application list,
+the fit-check pass marks its sibling names unverified, and the EVO loses the
+launch control its maker does not list (``map_devices.UNLISTED_FEATURES``).
+
 Idempotent: a second run changes nothing. Chain position: last.
 
 Usage:
@@ -56,6 +61,9 @@ from motoquant.database.seed_catalogs.fit_checks import (  # noqa: E402
 from motoquant.database.seed_catalogs.maker_boost_kits import (  # noqa: E402
     apply_maker_boost_kits,
     apply_replaced_boost_kits,
+)
+from motoquant.database.seed_catalogs.map_devices import (  # noqa: E402
+    apply_unlisted_features,
 )
 from motoquant.database.seed_catalogs.named_fitment import (  # noqa: E402
     apply_named_fitment,
@@ -92,6 +100,7 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         stroke = apply_four_stroke_fitment(conn, dry_run=dry_run)
         classes = apply_exhaust_class_gain(conn, dry_run=dry_run)
         named = apply_named_fitment(conn, dry_run=dry_run)
+        features = apply_unlisted_features(conn, dry_run=dry_run)
         weights = apply_printed_weights(conn, dry_run=dry_run)
         checks = apply_fit_checks(conn, dry_run=dry_run)
         marks = apply_unsourced_marks(conn, dry_run=dry_run)
@@ -110,6 +119,7 @@ def apply(db_path: str, dry_run: bool = False) -> dict:
         "class_rows_changed": classes["small"]["changed"]
         + classes["large_slip_on"]["changed"],
         "named_rows_changed": named["changed"],
+        "unlisted_features_changed": features["changed"],
         "printed_weights_changed": weights["changed"],
         "fit_checks_changed": checks["changed"],
         "marks_changed": marks["changed"],

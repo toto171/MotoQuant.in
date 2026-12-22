@@ -52,6 +52,13 @@ the bike is listed as checked or unverified.
   nothing, turned up; Termignoni's own catalogue (about 30 pages, no brand
   filter) was not read through, so they stay, unverified.
 
+* **Rapid Bike EVO fuel controller** (``RB-EVO-UNIV``, section 76).
+  Dimsport's Rapid Bike application list names a model with no years, so a
+  bike it names is checked. A bike it names only by a sibling or a market
+  name ("GB 350" for the H'ness CB350, "Z 1000 SX Ninja" for the Ninja
+  1000SX, "CMX 1100 REBEL DCT", "Thruxton/Scrambler", Factory, SE, SP and
+  World Raid variants) is unverified.
+
 Section 42 adds the 600 cc maker-line exhaust rows (``maker_lines.py``
 builds their entries): a bike is checked where a maker or dealer page names
 it, and unverified where the listing a read reported could not be found
@@ -63,6 +70,7 @@ from __future__ import annotations
 import json
 
 from .maker_lines import fit_checks as maker_line_fit_checks
+from .named_fitment import NAMED_FITMENT
 
 KEY = "fit_check"
 
@@ -260,6 +268,41 @@ FIT_CHECKS: dict[str, dict] = {
     },
 }
 
+
+# section 76: Dimsport's Rapid Bike list names a model without years; these
+# are named only by a sibling, a variant or a market name
+_RB_EVO_UNVERIFIED = {
+    "Thruxton 1200 R (2016-2022)": "'Thruxton/Scrambler', no engine size",
+    "Scrambler 1200 XE (2023-2026)": "'Thruxton/Scrambler', no engine size",
+    "H'ness CB350 (2020-2025)": "'GB 350', the same bike's Japanese name",
+    "Rebel 1100 (2021-2026)": "'CMX 1100 REBEL DCT', the DCT version",
+    "Ninja 1000SX (2020-2026)": "'Z 1000 SX Ninja', the 2011-2019 name",
+    "MT-09 Y-AMT (2024-2026)": "the MT-09 is listed, not its Y-AMT",
+    "MT-10 SP (2022-2026)": "'MT-10 / FZ-10', not the SP",
+    "Tenere 700 World Raid (2022-2026)": "'Tenere 700', not the World Raid",
+    "CBR650R E-Clutch (2024-2026)": "'CB/R 650 R', not the E-Clutch",
+    "RS 660 Extrema (2024-2025)": "'RS 660', not the Extrema",
+    "RS 660 Factory (2025)": "'RS 660', not the Factory",
+    "Tuono 660 Factory (2022-2026)": "'TUONO 660', not the Factory",
+    "Tuono V4 Factory (2025-2026)": "'Tuono V4 1100', not the 2025 Factory",
+    "Versys 1000 SE (2022-2024)": "'Versys 1000', not the SE",
+    "Norden 901 Expedition (2025)": "'NORDEN 901', not the Expedition",
+    "V-Strom 1050 (2020-2022)": "'V-Strom 1050 XT' only",
+    "V-Strom 1050 (2023-2026)": "'V-Strom 1050 XT' only",
+}
+_RB_EVO_BIKES = NAMED_FITMENT["RB-EVO-UNIV"]["add"]["models"]
+FIT_CHECKS["RB-EVO-UNIV"] = {
+    "checked": tuple(sorted(set(_RB_EVO_BIKES) - set(_RB_EVO_UNVERIFIED))),
+    "unverified": tuple(sorted(_RB_EVO_UNVERIFIED)),
+    "basis": (
+        "Dimsport's Rapid Bike application list (add-on modules by make and "
+        "model, no years printed), read twice (mod audit section 76)"
+    ),
+    "unverified_why": "; ".join(
+        f"{bike}: {why}" for bike, why in sorted(_RB_EVO_UNVERIFIED.items())
+    ),
+}
+assert set(_RB_EVO_UNVERIFIED) <= set(_RB_EVO_BIKES)
 
 FIT_CHECKS.update(maker_line_fit_checks())
 

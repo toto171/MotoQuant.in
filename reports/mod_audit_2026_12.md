@@ -5074,7 +5074,9 @@ This section ends the December mod audit lane before the holidays. It is a
 map for whoever picks the work up again, and it changes no data.
 
 **Where the catalog stands** (after section 72): 514 parts, 37,500
-part-bike fits.
+part-bike fits. After sections 74-75: 510 parts, 37,178 fits, 477 writing
+rows, 275 of them with an unsourced value. After section 76: 508 parts,
+36,570 fits, 475 writing rows, 275 marked.
 - 481 rows write a value into the simulator. 276 of them still carry at
   least one value marked unsourced (`specifications.unsourced`, section 11).
 - 14 rows carry a product mark: 12 "unverified", where the settling source
@@ -5102,23 +5104,17 @@ part-bike fits.
   Holley and Schnitz nitrous rows.
 
 **What is left, roughly in order of payoff:**
-1. **Remaining nitrous rows, unchecked:**
-   - Nitrous Express: `NX-20-WET`, `NX-40-DRY`, `NX-MICRO-15`,
-     `NX-DUAL-60`, `NX-60022P` (V-twin Piranha) and `NX-62110-2.5P`
-     (Softail plate);
-   - DynoTune's two Harley kits (`DT-HD-EFI-1B`, `DT-HD-EFI-2B`);
-   - `ZEX-35-UNI`, which matches no ZEX kit found (section 72; its nearest
-     kit is 82080);
-   - `NOS-WET-60-LITRE`, whose kind is NOS 03008NOS (section 68) but whose
-     name and part number were not rewritten.
-
-   NX's own motorcycle category (section 69) and ZEX's 2011 catalogue
-   (section 72) are the sources to start from.
-2. **Trask's M8 rows** (`TRASK-ASSAULT-M8`, `TRASK-TORNADO-M8`), against
-   Trask's Stage 1/Stage 2 pages (section 66).
-3. **Generic maker-line rows that still fit 300-400 bikes:** Rapid Bike EVO,
-   Power Commander VI, K&N drop-in filters, Hyperpro suspension. Narrow each
-   to its maker's catalogue by sampling, the method of sections 42-44.
+1. **Remaining nitrous rows:** done in sections 74-75, all but
+   `ZEX-35-UNI`. It matches no ZEX kit found, and its nearest kit, 82080,
+   needs a fuel-injection field to fit (section 75).
+2. **Trask's M8 rows:** done in section 75. Both are listed, at their
+   printed prices; the Tornado's boost is not printed.
+3. **Generic maker-line rows that still fit 300-400 bikes:** Rapid Bike EVO
+   done in section 76 (one row, Dimsport's model list, no launch control).
+   Left: Power Commander VI, K&N drop-in filters, Hyperpro suspension, and
+   the other Rapid Bike rows (`RB-RACING`, Easy, QS4) against the same
+   Dimsport list. Narrow each to its maker's catalogue, the method of
+   sections 42-44 and 76.
 4. **The 276 rows with unsourced values.** By category, the largest groups
    are exhausts 66, brakes 30, suspension 30, clutch kits 19, quickshifters
    19, batteries 19 and air filters 18. Most are mass changes or small power
@@ -5137,3 +5133,163 @@ part-bike fits.
 The working notes for every section are in the project memory files
 "motoquant-mod-*", and the evidence for each changed value is in
 `scripts/mod_evidence_2026_12.json`.
+
+## 74. Nitrous Express's motorcycle catalogue, read whole
+
+Nitrous Express's own motorcycle category was read in full: two pages, 36
+kits. It names only three bikes or bike families:
+- billet spray bars for the 2008-on Hayabusa and for the ZX-14;
+- a dry plate kit for the 2001-up Harley Softail.
+
+Every other kit is sold by cylinder count: Moto 4, the 2- and 4-cylinder
+dry kits, and the Proton, Mainline, Piranha and SSV families. A fresh reader,
+given only the maker and the products, found the same.
+
+| Row | Claimed | What NX sells | Done | Gains (s) |
+|---|---|---|---|---|
+| `NX-20-WET` | "Motorcycle 20 HP Wet Kit", 114 sport rows from 600 cc | no 20 hp wet kit; wet kits by cylinder count, no shot named | removed | 0.10-0.99 |
+| `NX-MICRO-15` | "Micro Bottle 15 HP Kit", 114 rows | no micro-bottle kit (smallest bottle 1.0 lb) | removed | 0.08-0.81 |
+| `NX-DUAL-60` | "Dual-Stage 60 HP Kit", 19 rows from 1100 cc | no dual-stage kit | removed | 0.21-1.34 |
+| `NX-60022P` | "V-Twin Piranha Wet Kit", 22 Harley-Davidson and Indian twins | 60022P is the single-nozzle Piranha "for 2-cylinder engines with a single carburetor" (Summit Racing; NX page 2, USD 1,076.16) | removed: every fitted bike is fuel injected | 0.46-2.01 |
+| `NX-40-DRY` | "40 HP Dry Kit", 85 sport rows from 800 cc | 62000-1.0P "Motorcycle 4-Cylinder Dry System", "any Sportbike air lid", jets 15-200 hp, USD 457.41 | renamed; fit 85 -> 52 four-cylinder rows; shot 40 kept (between the 25 and 50 hp jets) | 0.18-0.63 |
+
+The July 2026 scrape had already matched `NX-40-DRY` to 62000-1.0P.
+
+`NX-62110-2.5P` is listed as sold. NX's "Dry Nitrous Plate System for
+2001-Up Harley Softail" costs USD 763.20-890.61 by bottle option and is
+jetted 10-50 hp; its instructions name P#62110-2.5P. The row's 30 hp and USD
+811.53 lie inside those ranges, and it keeps its five M8 Softails (evidence
+"boost_kits", "checked").
+
+## 75. NOS's litre row, DynoTune's Harley kits and Trask's M8 turbos
+
+- **`NOS-WET-60-LITRE` is NOS 03008NOS.** Section 68 found this kit:
+  "Four-cylinder, Four stroke engines over 700cc", a wet fogger with jets of
+  36/48/60/68 hp and a 125 hp maximum. It costs USD 1,699.95 at
+  etektuning.com. The row takes its name and price and keeps its 60 hp jet.
+  Its fit is limited to four-cylinder four-strokes; no three-cylinder row was
+  fitted, so the 55 bikes stay.
+- **`DT-HD-EFI-1B` / `DT-HD-EFI-2B` are DynoTune 602.71 / 602.72.** DynoTune's
+  own pages call them dry kits, not wet. They print "This is a nitrous system
+  for Harley and Victory efi motorcycles", jets of 15/30/40 hp and "up to an
+  additional 80HP". The single kit is USD 349 and the twin USD 549 (list
+  599). The 10 Indian rows leave each fit, and the type becomes dry. The
+  twin's 50 hp is above the largest jet but under the printed 80 hp, so it
+  stays as the row's value. Gains: 0.68-2.02 s (single, 11 bikes) and
+  0.80-2.26 s (twin, 10 bikes).
+- **`TRASK-ASSAULT-M8` is listed.** Trask's Softail and Touring "Assault Turbo
+  System" pages give Stage 1 at USD 6,500 and Stage 2 at USD 7,800, M8 Gen 1
+  and 2, no intercooler on the M8, and "8lbs of boost on 91 octane pump
+  fuel". A reseller prints USD 6,490, 8 psi and a modified Garrett GT22. The
+  row's 8 psi and USD 6,490 match print. Its specification text ("Garrett
+  G-series", "ThunderMax ECM included") is wrong but writes nothing to the
+  simulator.
+- **`TRASK-TORNADO-M8` is listed.** The Tornado kit is TM-7600, USD 5,999.95,
+  for the 2017-2025 Softail and Touring with Garrett internals, and needs a
+  ThunderMax sold separately. No boost is printed, so the row's 6 psi stays
+  unsourced.
+
+Code and re-pins (sections 74-75):
+- 477 rows with a writing, 275 marked, 510 parts.
+- 10 nitrous kits (`test_nitrous_window`, floor 10 in `test_mod_physics`).
+- 19 boost and nitrous rows in `test_fixwave_data_parts`.
+- The forced-induction optimizer tests use ZEX's 82239 (141) in place of
+  the dual-stage row (143).
+- The July 2026 scrape patch skips 577 as removed and 99, 579 and 580 as
+  renamed (188 USD reprices).
+- The old patches drop the removed rows.
+- `tests/test_maker_boost_kits.py` gets `TestNitrous74And75`.
+
+DB: parts 98, 142, 143 and 577 are removed, and 99, 331, 579 and 580 are
+rewritten. Fits 37,500 -> 37,178, parts 514 -> 510. No stock time moves: the
+baselines are bit-identical and accuracy matches its baseline.
+
+With this, every nitrous and boost row has been checked against its maker
+except `ZEX-35-UNI`. No ZEX 35 hp "universal" kit was found; its nearest kit,
+ZEX's 82080 for all EFI sportbikes, is already the row `ZEX-DRY-30-SPORT`.
+Settling it means deciding which sport rows are fuel injected, which the
+catalog does not record.
+
+## 76. Rapid Bike's EVO: one row, the models Dimsport lists, no launch control
+
+This is the first maker line of close-out item 3 (section 73). The catalog
+had three rows for one product, Dimsport's Rapid Bike EVO fuel controller:
+
+| Row | Name | Fit | Price |
+|---|---|---|---|
+| `RB-EVO-UNIV` (54) | "EVO Fuel Injection Controller", launch control (`staging.two_step`) | every four-stroke from 300 cc, 403 bikes | Rs 48,500 |
+| `RB-EVO-EFI` (115) | "EVO EFI Tuning Module" | every four-stroke from 250 cc, 414 bikes | Rs 48,500, same BikeGear page |
+| `RB-EVO` (410) | "Evo Piggyback", fuel and ignition maps, "traction_control_ready" | sport singles, twins and fours of 150-400 cc, 33 bikes | Rs 48,500 |
+
+All three carried the same map-device factor (x1.038, section 12), so 432
+bikes had the EVO and most of them had it twice or three times.
+
+**What Dimsport sells.** Dimsport's EVO page lists:
+- injection on the stock injectors (up to eight), auto-adaptive from the
+  stock lambda signal;
+- multiple maps and an optional quick shifter;
+- "raising RPM limiter (up to 1000 rpm)" and removing the speed limiter.
+
+It lists no launch control, ignition control or traction control. Those
+are features of the Rapid Bike Racing module (launch control "requires
+YOUTUNE"), which is its own row, `RB-RACING`. No module is sold as "EVO EFI
+Tuning Module" or "Evo Piggyback"; dealers use such titles for the plain EVO.
+
+Dimsport's Rapid Bike application list sells add-on modules (an EVO, EVO 2
+or Easy kit, by bike) per make and model, without years:
+- 31 makes, with no Harley-Davidson, Indian, Bajaj, Hero, TVS, Jawa, Yezdi,
+  Hyosung, Mahindra, QJ Motor, Zontes, Benda, Bimota, Norton, BSA or EBR.
+- Royal Enfield's page names only the Continental GT 500.
+- MV Agusta's names only the Brutale 990 and 1090.
+- Suzuki's 14 models have no Hayabusa, B-King, GSX1400, Katana or Gixxer.
+
+A fresh reader given only the urls returned the same makes, models and
+counts for all 18 pages (evidence "named_fitment", "rapid_bike_evo").
+
+**Done:**
+- `RB-EVO-EFI` and `RB-EVO` are removed as second and third rows for the
+  same product (`phantom_parts.py`; one row per product per bike).
+- `RB-EVO-UNIV` fits the models Dimsport names (`named_fitment.py`): 403 ->
+  242 bikes. A listed model keeps every catalog generation that is fuel
+  injected; the carburetted GSX-R 750 (1985-87) and VMAX 1200 go.
+- Seven 249-296 cc bikes the list names join the row. These are the
+  Indonesian CBR250RR (three rows), ZX-25R and R25, the Ninja 300 and the
+  CRF300L Rally, which only the duplicates reached before.
+- 17 bikes named only by a sibling, variant or market name are marked
+  unverified (`fit_checks.py`). These include "Thruxton/Scrambler" (no
+  engine size), "GB 350" for the H'ness CB350, "CMX 1100 REBEL DCT",
+  "Z 1000 SX Ninja" for the Ninja 1000SX, and the Factory, SE, SP, World
+  Raid, E-Clutch and Y-AMT versions.
+- The EVO loses its launch control and its "launch_control" feature
+  (`map_devices.UNLISTED_FEATURES`). The two-step held launch at the
+  engine's peak-torque rpm, where the simulator launches anyway, so no kept
+  bike's time moves.
+
+Gains (s, the x1.038 factor on each stored config):
+
+| | Bikes | Min | Median | Max |
+|---|---|---|---|---|
+| kept by `RB-EVO-UNIV` | 242 | 0.043 | 0.096 | 0.256 |
+| dropped from `RB-EVO-UNIV` | 168 | 0.023 | 0.116 | 0.284 |
+| `RB-EVO-EFI` (removed) | 414 | 0.023 | 0.101 | 0.284 |
+| `RB-EVO` (removed) | 33 | 0.138 | 0.217 | 0.282 |
+
+Code and re-pins:
+- 475 rows with a writing (275 marked, unchanged); 508 parts.
+- 44 engine-map rows (`test_map_devices`).
+- The July 2026 scrape patch skips 115 and 410 as removed (69 INR reprices).
+- `TestTwoStepHoldRpm` keeps its guard on the EVO row with a two-step put
+  back, since no catalog row now carries a bare two-step.
+- `test_phantom_parts` matches whole part numbers (`RB-EVO` is gone,
+  `RB-EVO-UNIV` stays).
+- New `tests/test_rapid_bike_evo.py`.
+
+DB: parts 115 and 410 are removed and 54 is rewritten. Fits 37,178 ->
+36,570, parts 510 -> 508. The baselines are bit-identical and accuracy
+matches its baseline.
+
+Leads:
+- Dimsport's per-model pages (years, and EVO vs EVO 2 vs Easy part
+  numbers) were not read.
+- The same list would narrow `RB-RACING` (67 sport fours and V4s, including
+  Hayabusas and MV Agusta F3/F4s), `RBE-M1KRR-EASY` and `RB-QS4-USB`.

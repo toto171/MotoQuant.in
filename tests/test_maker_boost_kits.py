@@ -388,3 +388,84 @@ class TestVelocityAndZex82239:
         finally:
             logging.disable(logging.NOTSET)
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+# sections 74-75: Nitrous Express's 62000 dry kit, NOS's 03008NOS and
+# DynoTune's two Harley kits, each with the engines its maker names
+RENAMED_74 = {
+    # part number: (maker part number, section, shot hp, price USD, bikes)
+    "NX-40-DRY": ("62000-1.0P", 74, 40.0, 457.41, 52),
+    "NOS-WET-60-LITRE": ("03008NOS", 75, 60.0, 1699.95, 55),
+    "DT-HD-EFI-1B": ("602.71", 75, 40.0, 349.0, 11),
+    "DT-HD-EFI-2B": ("602.72", 75, 50.0, 549.0, 10),
+}
+
+
+class TestNitrous74And75:
+    @pytest.mark.parametrize("pn", sorted(RENAMED_74))
+    def test_row_is_the_makers_kit(self, db_path, bikes, pn):
+        maker_pn, section, shot, usd, n_bikes = RENAMED_74[pn]
+        row = _row(db_path, pn)
+        e = REPLACED_BOOST_KITS[pn]
+        assert (row["brand"], row["model_name"]) == (e["brand"], e["model_name"])
+        specs = json.loads(row["specifications"])
+        assert specs["maker_part_number"] == maker_pn
+        assert specs["replaced_from"]["audit"] == f"mod audit section {section}"
+        over = json.loads(row["param_overrides"])
+        assert over["forced_induction.n2o_hp_per_stage"] == shot
+        assert row["price_usd"] == usd
+        fits = [b for b in bikes if is_compatible(row, b)[0]]
+        assert len(fits) == n_bikes, len(fits)
+
+    def test_four_cylinder_kits_fit_only_fours(self, db_path, bikes):
+        for pn in ("NX-40-DRY", "NOS-WET-60-LITRE"):
+            row = _row(db_path, pn)
+            for b in bikes:
+                if is_compatible(row, b)[0]:
+                    assert b["cylinder_config"] == "I4", (pn, b["model_name"])
+
+    def test_dynotune_kits_are_dry_and_fit_only_harley_davidson(self, db_path, bikes):
+        for pn in ("DT-HD-EFI-1B", "DT-HD-EFI-2B"):
+            row = _row(db_path, pn)
+            assert json.loads(row["specifications"])["type"] == "dry_efi"
+            for b in bikes:
+                if is_compatible(row, b)[0]:
+                    assert b["manufacturer"] == "Harley-Davidson", (pn, b["model_name"])
+
+    def test_confirmed_rows_are_recorded(self):
+        ev = json.loads(_EVIDENCE.read_text())["boost_kits"]["checked"]
+        for pn in ("NX-62110-2.5P", "TRASK-ASSAULT-M8", "TRASK-TORNADO-M8"):
+            assert ev[pn]["read_1"] and ev[pn]["read_2"], pn
+            assert ev[pn]["verdict"].startswith("listed"), pn
+
+    def test_fresh_seed_carries_the_kits(self):
+        from motoquant.database.connection import MotoQuantDB
+        from motoquant.database.seed import seed_all
+
+        tmp = tempfile.mkdtemp(prefix="mq_boost_seed74_")
+        logging.disable(logging.WARNING)
+        try:
+            db = MotoQuantDB(os.path.join(tmp, "fresh.db"))
+            db.initialize()
+            seed_all(db)
+            got = {
+                r[0]: (r[1], json.loads(r[2])["maker_part_number"])
+                for r in db._conn.execute(
+                    "SELECT part_number, model_name, specifications FROM parts "
+                    f"WHERE part_number IN ({', '.join('?' for _ in RENAMED_74)})",
+                    tuple(RENAMED_74),
+                )
+            }
+            gone = db._conn.execute(
+                "SELECT COUNT(*) FROM parts WHERE part_number IN "
+                "('NX-20-WET', 'NX-MICRO-15', 'NX-DUAL-60', 'NX-60022P')"
+            ).fetchone()[0]
+            db.close()
+            assert got == {
+                pn: (REPLACED_BOOST_KITS[pn]["model_name"], RENAMED_74[pn][0])
+                for pn in RENAMED_74
+            }
+            assert gone == 0
+        finally:
+            logging.disable(logging.NOTSET)
+            shutil.rmtree(tmp, ignore_errors=True)

@@ -20,6 +20,7 @@ import importlib.util
 import json
 import logging
 import os
+import re
 import shutil
 import sqlite3
 import tempfile
@@ -108,7 +109,9 @@ class TestRemoved:
             for n, line in enumerate(path.read_text().splitlines(), 1):
                 code = line.split("#", 1)[0]
                 for pn in REMOVED_PARTS:
-                    assert pn not in code, f"{path.name}:{n} names {pn}"
+                    # whole part numbers only: RB-EVO is gone, RB-EVO-UNIV stays
+                    hit = re.search(rf"(?<![\w-]){re.escape(pn)}(?![\w-])", code)
+                    assert not hit, f"{path.name}:{n} names {pn}"
 
 
 class TestPatch:

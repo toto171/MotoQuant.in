@@ -132,7 +132,8 @@ class TestEvidence:
 class TestShippedRows:
     def test_every_engine_map_row_carries_the_measured_gain(self, conn):
         devices = _devices(conn)
-        assert len(devices) >= 46
+        # 44 since section 76 removed the Rapid Bike EVO's two duplicate rows
+        assert len(devices) >= 44
         for row in devices:
             p = _params(row)
             for key in ("param_overrides", "param_deltas"):
