@@ -200,11 +200,12 @@ class VenueRepository:
             }
             return seasonal_to_environment(venue, avg)
 
-        # Priority 4: just altitude + standard atmosphere
-        return EnvironmentParams(
-            venue_name=venue["name"],
-            altitude_m=venue["altitude_m"],
-        )
+        # Priority 4: the venue's own altitude, surface, gradient and heading
+        # in a standard atmosphere. (This used to keep the altitude only, so
+        # the venues without seasonal rows ran on asphalt whatever they are:
+        # chat and the CLI timed Bonneville and Uyuni as tarmac while the API,
+        # which reads the surface itself, timed them on salt.)
+        return venue_row_to_environment(venue)
 
     def best_da_month(self, venue_id: int) -> dict | None:
         """

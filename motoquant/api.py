@@ -123,14 +123,37 @@ app.add_middleware(
 # Request-size fuse. No legitimate JSON body is anywhere near this (chat
 # messages cap at 8,000 characters); without it a multi-megabyte body is read
 # and parsed in full on the 512 MB instance before validation rejects it. The
-# calibration uploads keep their own 25 MB cap (MAX_UPLOAD_BYTES).
+# calibration uploads carry one file of up to MAX_UPLOAD_BYTES, so they get
+# that ceiling plus room for the multipart framing and form fields. They used
+# to be exempt altogether, and the handler's own capped read runs only after
+# the framework has spooled the whole body to disk and before the rate limit
+# is consulted: a 200 MiB upload was received in full, then refused.
 MAX_REQUEST_BYTES = 256 * 1024
-_BODY_LIMIT_EXEMPT_PREFIXES = ("/api/calibrate/",)
+MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+_UPLOAD_FRAMING_SLACK_BYTES = 64 * 1024
+# The most a mass_delta_kg may take off a bike, as a share of its dry mass.
+MAX_MASS_REMOVAL_FRACTION = 0.5
+_UPLOAD_PREFIXES = ("/api/calibrate/",)
 
 
 def _too_large() -> HTTPException:
     return HTTPException(
         413, f"Request body is larger than {MAX_REQUEST_BYTES // 1024} KB"
+    )
+
+
+def _upload_too_large() -> HTTPException:
+    return HTTPException(
+        413,
+        detail={
+            "error": "upload_too_large",
+            "message": (
+                f"Upload exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB "
+                "limit. Dragy and dyno exports are text files of a few "
+                "hundred KB."
+            ),
+            "max_bytes": MAX_UPLOAD_BYTES,
+        },
     )
 
 
@@ -142,22 +165,26 @@ class _BodySizeLimit:
         self.max_bytes = max_bytes
 
     async def __call__(self, scope, receive, send):
-        if (
-            scope["type"] != "http"
-            or scope.get("method") not in ("POST", "PUT", "PATCH")
-            or scope.get("path", "").startswith(_BODY_LIMIT_EXEMPT_PREFIXES)
+        if scope["type"] != "http" or scope.get("method") not in (
+            "POST",
+            "PUT",
+            "PATCH",
         ):
             await self.app(scope, receive, send)
             return
+        max_bytes, too_large = self.max_bytes, _too_large
+        if scope.get("path", "").startswith(_UPLOAD_PREFIXES):
+            max_bytes = MAX_UPLOAD_BYTES + _UPLOAD_FRAMING_SLACK_BYTES
+            too_large = _upload_too_large
         for name, value in scope.get("headers") or ():
             if name == b"content-length":
                 try:
                     declared = int(value)
                 except ValueError:
                     declared = 0
-                if declared > self.max_bytes:
+                if declared > max_bytes:
                     response = JSONResponse(
-                        {"detail": _too_large().detail}, status_code=413
+                        {"detail": too_large().detail}, status_code=413
                     )
                     await response(scope, receive, send)
                     return
@@ -171,8 +198,8 @@ class _BodySizeLimit:
             message = await receive()
             if message.get("type") == "http.request":
                 received += len(message.get("body", b""))
-                if received > self.max_bytes:
-                    raise _too_large()
+                if received > max_bytes:
+                    raise too_large()
             return message
 
         await self.app(scope, limited_receive, send)
@@ -831,6 +858,18 @@ def _build_config(
             cfg.engine.dyno_curve.torque_nm = cfg.engine.dyno_curve.torque_nm * scale
 
     if mass_delta_kg != 0.0:
+        # The field's own floor (-100 kg) is not relative to the bike: on a
+        # 104 kg Grom it left a dry mass of 4 kg, or below zero with parts,
+        # and the run came back as a normal result. No build sheds more than
+        # half the motorcycle.
+        stock_dry = float(cfg.chassis.dry_mass_kg)
+        if mass_delta_kg < -MAX_MASS_REMOVAL_FRACTION * stock_dry:
+            raise HTTPException(
+                422,
+                f"mass_delta_kg {mass_delta_kg:g} removes more than half of this "
+                f"bike's {stock_dry:.0f} kg dry mass; the most that can be "
+                f"removed is {MAX_MASS_REMOVAL_FRACTION * stock_dry:.0f} kg.",
+            )
         cfg.chassis.dry_mass_kg += mass_delta_kg
 
     # Set rider mass in both places -- physics engine reads from chassis.rider_mass_kg
@@ -921,7 +960,9 @@ def _build_config(
     # checked for existence.
     db = _get_db() if (front_tire_id is not None or rear_tire_id is not None) else None
     if db:
-        for tire_id in (front_tire_id, rear_tire_id):
+        # By position, not by id: one tyre id sent for both ends (a tyre
+        # sold as front-or-rear) must not apply its grip ratio twice.
+        for end, tire_id in (("front", front_tire_id), ("rear", rear_tire_id)):
             if tire_id is None:
                 continue
             try:
@@ -936,9 +977,9 @@ def _build_config(
                 continue
             if trow is None:
                 raise HTTPException(404, f"Tire {tire_id} not found")
-            if tire_id == front_tire_id:
+            if end == "front":
                 _check_tire_position(tire_id, dict(trow).get("position"), "front")
-            if tire_id == rear_tire_id:
+            else:
                 _check_tire_position(tire_id, dict(trow).get("position"), "rear")
                 td = dict(trow)
                 mu = td.get("mu_peak") or td.get("pacejka_D")
@@ -1567,7 +1608,7 @@ def list_bikes(
     manufacturer: str | None = Query(None),
     category: str | None = Query(None),
     limit: int = Query(100, ge=1, le=5000),
-    offset: int = Query(0, ge=0),
+    offset: int = Query(0, ge=0, le=MAX_DB_ID),
     request: Request = None,
 ):
     def _build():
@@ -2295,10 +2336,13 @@ def _topspeed_impl(req: TopSpeedRequest, progress=None) -> TopSpeedResultDict:
         # bucket shared with /api/jobs/topspeed.
         Depends(rate_limit("topspeed", 30, 60.0)),
     ],
+    response_model=TopSpeedResultDict,
 )
-def simulate_top_speed(req: TopSpeedRequest) -> TopSpeedResultDict:
+def simulate_top_speed(req: TopSpeedRequest):
     """Synchronous top-speed simulation (see ``_topspeed_impl``)."""
-    return _topspeed_impl(req)
+    # Written straight to JSON, as /api/simulate is: the encoder walk over the
+    # time series cost 6 ms of a 19 ms request.
+    return _json_response(_topspeed_impl(req))
 
 
 class DistanceRunRequest(ConditionsRequest):
@@ -2394,15 +2438,21 @@ def simulate_distance(req: DistanceRunRequest) -> DistanceResultDict:
 
     # Terminal/trap values at the target distance, timed from the start beam
     # with the same rollout convention as every other split (2026-10 epoch,
-    # SimResult.split_at). A run that never got there (time cap) reports its
-    # last sample, as before.
+    # SimResult.split_at). A run that never got there (the time cap ended it)
+    # has no time at that distance: say so, as the quarter-mile routes do,
+    # instead of pairing the requested distance with the last sample's time
+    # (20 km "in 119.995 s").
     hit = sim.split_at(req.distance_m)
-    if hit is not None:
-        trap_time = float(hit[0])
-        trap_v = float(hit[1])
-    else:
-        trap_time = float(sim.t[-1])
-        trap_v = float(sim.v[-1])
+    if hit is None:
+        covered = float(sim.x[-1]) if len(sim.x) else 0.0
+        raise HTTPException(
+            422,
+            f"This setup covers {covered:,.0f} m of the {req.distance_m:,.0f} m "
+            f"within the {req.max_time_s:g} s time limit, so it has no time at "
+            "that distance. Raise max_time_s (up to 300) or shorten the distance.",
+        )
+    trap_time = float(hit[0])
+    trap_v = float(hit[1])
 
     result: DistanceResultDict = {
         "distance_m": req.distance_m,
@@ -2914,7 +2964,7 @@ def simulate_compare(req: CompareRequest):
 
     Rate-limited on the shared ``compare`` bucket (see ``_rl_compare``).
     """
-    return _compare_impl(req)
+    return _json_response(_compare_impl(req))
 
 
 # ─────────────────────────────────────────────────────────────────────────
@@ -2930,9 +2980,6 @@ def simulate_compare(req: CompareRequest):
 #
 # 25 MB is ~100x the largest realistic Dragy/dyno export, which are text CSVs
 # of a few hundred KB.
-MAX_UPLOAD_BYTES = 25 * 1024 * 1024
-
-
 async def _read_upload_capped(file: UploadFile) -> bytes:
     """Read an UploadFile, refusing anything over MAX_UPLOAD_BYTES.
 
@@ -2948,18 +2995,7 @@ async def _read_upload_capped(file: UploadFile) -> bytes:
             break
         total += len(chunk)
         if total > MAX_UPLOAD_BYTES:
-            raise HTTPException(
-                413,
-                detail={
-                    "error": "upload_too_large",
-                    "message": (
-                        f"Upload exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB "
-                        "limit. Dragy and dyno exports are text files of a few "
-                        "hundred KB."
-                    ),
-                    "max_bytes": MAX_UPLOAD_BYTES,
-                },
-            )
+            raise _upload_too_large()
         chunks.append(chunk)
     return b"".join(chunks)
 
@@ -3253,38 +3289,81 @@ class VenueResolveRequest(BaseModel):
         return self
 
 
+_VENUE_WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
+# A phrase shorter than this matches a venue only when it is the whole of a
+# name, short name, city or bracketed tag ("BIC", "MMRT").
+_VENUE_PHRASE_MIN_CHARS = 4
+
+
+def _venue_words(text: str | None) -> list[str]:
+    return _VENUE_WORD_RE.findall((text or "").casefold())
+
+
+def _contains_phrase(words: list[str], phrase: list[str]) -> bool:
+    n = len(phrase)
+    return any(words[k : k + n] == phrase for k in range(len(words) - n + 1))
+
+
 def _match_seeded_venue(db, location: str) -> dict | None:
-    """Return a seeded venue dict if `location` matches name/short_name/city (case-insensitive)."""
-    if not location:
+    """The seeded venue a typed location names, or None.
+
+    A venue matches when the location is its short name, its name (with or
+    without the bracketed tag), that tag ("BIC") or its city, or is a run of
+    whole words of at least four characters from its name or city ("Santa
+    Pod", "Noida") found in one venue only. The match used to be a raw SQL substring ``LIKE`` on the
+    full name: "a", "%" and "_" resolved to the first venue, and "USA",
+    "UK" or "Bolivia" to whichever track carries the country in brackets, so
+    a run "in Bolivia" was timed on the Uyuni salt at 3,656 m.
+    """
+    phrase = _venue_words(location)
+    if not phrase:
         return None
-    needle = f"%{location.strip()}%"
     try:
-        row = db.execute(
-            """SELECT * FROM venues
-               WHERE LOWER(name) LIKE LOWER(?)
-                  OR LOWER(short_name) LIKE LOWER(?)
-                  OR LOWER(city) LIKE LOWER(?)
-               ORDER BY
-                 CASE
-                   WHEN LOWER(short_name) = LOWER(?) THEN 0
-                   WHEN LOWER(name) = LOWER(?) THEN 1
-                   WHEN LOWER(city) = LOWER(?) THEN 2
-                   ELSE 3
-                 END
-               LIMIT 1""",
-            (
-                needle,
-                needle,
-                needle,
-                location.strip(),
-                location.strip(),
-                location.strip(),
-            ),
-        ).fetchone()
-        return dict(row) if row else None
+        rows = [dict(r) for r in db.execute("SELECT * FROM venues ORDER BY id")]
     except Exception as e:
         logging.getLogger(__name__).warning("Venue match query failed: %s", e)
         return None
+    best: tuple[int, dict] | None = None
+    ambiguous = False
+    long_enough = len("".join(phrase)) >= _VENUE_PHRASE_MIN_CHARS
+    for row in rows:
+        full = row.get("name") or ""
+        tag = full[full.rfind("(") + 1 : full.rfind(")")] if "(" in full else ""
+        bare = full[: full.rfind("(")] if "(" in full else full
+        country = _venue_words(row.get("country"))
+        tag_words = _venue_words(tag)
+        # The bracketed tag is either the venue's own abbreviation or its
+        # country; only the first names the venue.
+        tag_is_country = bool(tag_words) and (
+            tag_words == country
+            or "".join(tag_words) == "".join(w[0] for w in country)
+            or tag_words in (["uk"], ["usa"])
+        )
+        name_words = _venue_words(bare)
+        city_words = _venue_words(row.get("city"))
+        if phrase == _venue_words(row.get("short_name")):
+            rank = 0
+        elif phrase in (name_words, _venue_words(full)):
+            rank = 1
+        elif tag_words and not tag_is_country and phrase == tag_words:
+            rank = 1
+        elif phrase == city_words:
+            rank = 2
+        elif long_enough and (
+            _contains_phrase(name_words, phrase) or _contains_phrase(city_words, phrase)
+        ):
+            rank = 3
+        else:
+            continue
+        if best is None or rank < best[0]:
+            best = (rank, row)
+            ambiguous = False
+        elif rank == best[0] == 3:
+            # "Raceway" or "Salt" is part of several venues: it names none.
+            ambiguous = True
+    if best is None or ambiguous:
+        return None
+    return best[1]
 
 
 # Upstream HTTP errors (requests' HTTPError / ConnectionError messages) embed
@@ -3653,8 +3732,11 @@ def resolve_venue(req: VenueResolveRequest):
                 log.warning("weather lookup for venue %s failed: %s", venue["id"], exc)
 
             if latest:
-                temp_c = float(latest.get("ambient_temp_c") or 25.0)
-                humidity = float(latest.get("relative_humidity_pct") or 50.0)
+                # A recorded 0 is a reading, not a missing one.
+                temp_c = latest.get("ambient_temp_c")
+                temp_c = 25.0 if temp_c is None else float(temp_c)
+                humidity = latest.get("relative_humidity_pct")
+                humidity = 50.0 if humidity is None else float(humidity)
                 pressure = float(latest.get("barometric_pressure_hpa") or 1013.25)
                 air_density = float(latest.get("air_density_kgm3") or 0.0)
                 da_ft = float(latest.get("density_altitude_ft") or 0.0)
@@ -3848,7 +3930,10 @@ class SurrogatePredictRequest(BaseModel):
     mass_delta_kg: float = Field(0.0, ge=-100.0, le=200.0)
     aero_cd_override: float | None = Field(None, ge=0.30, le=1.20)
     tire_mu_override: float | None = Field(None, ge=0.50, le=1.80)
-    altitude_m: float = Field(0.0, ge=0.0, le=5000.0)
+    # None keeps the catalog config's own air (the default venue), as on
+    # every other simulate route. The field used to default to 0.0 and was
+    # never applied, so any altitude returned the default-venue answer.
+    altitude_m: float | None = Field(None, ge=0.0, le=5000.0)
     rider_weight_kg: float = Field(75.0, ge=40.0, le=150.0)
 
     model_config = {"populate_by_name": True}
@@ -3925,6 +4010,7 @@ def _config_from_surrogate_request(req):
         power_boost_pct=req.power_boost_pct,
         mass_delta_kg=req.mass_delta_kg,
         rider_mass_kg=req.rider_weight_kg,
+        altitude_m=req.altitude_m,
     )
     if req.aero_cd_override is not None:
         config.aero.cd = req.aero_cd_override
@@ -5192,7 +5278,7 @@ class OutlawRequest(ConditionsRequest):
     budget_inr: float | None = Field(
         None, ge=0, le=5_000_000, description="null / 0 = no limit"
     )
-    goal: str = Field("min_et")
+    goal: Literal["min_et", "max_trap"] = Field("min_et")
     rider_weight_kg: float = Field(75.0, ge=40, le=150)
     max_candidates: int | None = Field(None, ge=1, le=200)
 

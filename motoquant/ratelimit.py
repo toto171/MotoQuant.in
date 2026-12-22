@@ -421,7 +421,28 @@ def client_ip(request: Request) -> str:
     client; :func:`_render_cloudflare_client_ip` then takes the client from
     Cloudflare.
     """
-    return _client_identity(request)[0]
+    return _bucket_address(_client_identity(request)[0])
+
+
+def _bucket_address(addr: str) -> str:
+    """The address a rate-limit bucket keys on.
+
+    An IPv6 subscriber holds a whole /64 and can use any address in it, so
+    keying on the full address gave a fresh bucket per address: 120 calls from
+    ``2001:db8:aa:bb::1`` .. ``::78`` to a 30-per-minute route all passed, and
+    the same held for the daily chat cap. An IPv6 address keys on its /64; an
+    IPv4-mapped one on its IPv4 address. Anything else is returned unchanged.
+    """
+    try:
+        ip = ipaddress.ip_address(addr.strip())
+    except ValueError:
+        return addr
+    if ip.version == 4:
+        return str(ip)
+    if ip.ipv4_mapped is not None:
+        return str(ip.ipv4_mapped)
+    net = ipaddress.ip_network(f"{ip}/64", strict=False)
+    return f"{net.network_address}/64"
 
 
 def _client_identity(request: Request) -> tuple[str, str, str | None]:
@@ -445,6 +466,15 @@ def _client_identity(request: Request) -> tuple[str, str, str | None]:
     cf = _render_cloudflare_client_ip(request, seen)
     if cf:
         return cf, "cloudflare_connecting_ip", seen
+    if os.environ.get("RENDER"):
+        # Not through a listed Cloudflare edge (or without its header). The
+        # hop one trusted proxy vouches for is then Render's own private
+        # proxy, the same 10.x address for every visitor, which would put the
+        # whole site in one bucket. Key on the first public hop instead: the
+        # edge address, as the warnings above say.
+        public = _past_private_hops(request, seen)
+        if public and public != seen:
+            return public, "render_public_hop", seen
     return seen or "unknown", rule, seen
 
 
