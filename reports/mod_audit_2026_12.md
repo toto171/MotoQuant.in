@@ -5114,11 +5114,23 @@ rows, 275 of them with an unsourced value. After section 76: 508 parts,
    done in section 76 (one row, Dimsport's model list, no launch control).
    Dynojet's Power Commander done in section 77 (one PC6 row, Dynojet's
    makes, sampled dealer pages, 257 bikes unverified).
-   Left: K&N drop-in filters, Hyperpro suspension, the two Power
-   Commander V rows (one a subset of the other), and
-   the other Rapid Bike rows (`RB-RACING`, Easy, QS4) against the same
-   Dimsport list. Narrow each to its maker's catalogue, the method of
-   sections 42-44 and 76.
+   Left, each needing more than one row's narrowing:
+   - **K&N.** Three generic K&N filter rows overlap: `KN-DROP` (every bike
+     from 300 cc), `KN-CRUISE` (every cruiser) and `AF-KN-SM` (145-400 cc
+     four-strokes). Bike-named K&N rows (RE 650, ZX-10R, CB300R, R15 V4)
+     also overlap them. K&N sells a filter per bike (part numbers like
+     HA-, KA-, SU-, YA-, RO-), so the rows need deduping first, then a
+     per-make sample of K&N's application list.
+   - **Hyperpro** (`HPR-PROG-SPRING`, every bike from 250 cc). The row
+     writes no value into the simulator (no multiplier, delta or
+     override), so narrowing it moves no time and only changes the parts
+     list.
+   - The two Power Commander V rows (one a subset of the other).
+   - The other Rapid Bike rows (`RB-RACING`, Easy, QS4), against the same
+     Dimsport list.
+
+   Narrow each to its maker's catalogue, the method of sections 42-44 and
+   76-77.
 4. **The 276 rows with unsourced values.** By category, the largest groups
    are exhausts 66, brakes 30, suspension 30, clutch kits 19, quickshifters
    19, batteries 19 and air filters 18. Most are mass changes or small power
