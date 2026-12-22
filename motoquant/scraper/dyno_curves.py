@@ -1773,7 +1773,8 @@ def get_dyno_curve(
     Look up a dyno curve by manufacturer, model, year, and optional model code.
 
     Returns the matching DynoCurve generator function result, or None if not found.
-    Year matching is best-effort: if exact year not in range, tries nearest match.
+    The year must fall inside a key's own year range: a curve measured on one
+    generation is never lent to another.
     """
     mfr_lower = manufacturer.lower()
     model_lower = model.lower()
@@ -1792,12 +1793,11 @@ def get_dyno_curve(
             if mfr == mfr_lower and mdl == model_lower and yr_from <= year <= yr_to:
                 return curve_fn()
 
-    # Third try: model match with year within ±3 years of range (prevents
-    # grossly wrong curves like R1 4C8 (2007) matching a 2015 R1)
-    if year:
-        for (mfr, mdl, yr_from, yr_to, code), curve_fn in KNOWN_DYNO_CURVES.items():
-            if mfr == mfr_lower and mdl == model_lower:
-                if yr_from - 3 <= year <= yr_to + 3:
-                    return curve_fn()
-
+    # 2026-12-22 (codebase audit D1): there used to be a third try, any key
+    # of the same model within 3 years of its range. It lent each curve to the
+    # next generation: the Gen2 Hayabusa curve to the 2021 Gen3, the K5
+    # GSX-R 1000 curve to the K7 and K9, the 2008 ZX-10R curve to the 2011
+    # bike, the R1 4C8 curve to the 5VY and the 1KB, the 2018 Panigale V4
+    # curve to the 2025 bike. Those are other engines, so those bikes now take
+    # the synthetic curve built from their own rating.
     return None
