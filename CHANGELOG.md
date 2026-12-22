@@ -26,6 +26,17 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - To go back to one vote per bike: `COUNT_SHARED_TEST_ONCE = False` in
   `scripts/phys_weighted_sweep.py`, then `make accuracy-update`. The legacy
   rules and the uniform 1-ft comparison keep one vote per bound row.
+### Fixed — Dynojet's Power Commander is one PC6 row for the bikes Dynojet serves (2026-12-22)
+- Removed the "Power Commander PCVI Stage 1/2 Universal" rows. Dynojet sells
+  no PCVI and no stages, and both were copies of the Power Commander 6 on
+  every four-stroke from 400 cc.
+- The PC6 row now fits those bikes, less makes Dynojet does not list (QJ
+  Motor, Norton, Benda, Hero, BSA, Zontes) and carburetted bikes: 108 -> 336
+  bikes. 79 are checked against sampled dealer PC6 pages; the rest are
+  marked unverified.
+- The PC6 no longer lists launch control. No simulated time moves.
+- Fits 36,570 -> 36,084, parts 508 -> 506; stock times unchanged (report
+  section 77).
 
 ### Changed — the instant estimate is retrained on today's catalog (2026-12-22)
 - The shipped surrogate was v2.60, trained on 15 December; the entries below

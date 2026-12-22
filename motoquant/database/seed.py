@@ -5228,34 +5228,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             }
         )
 
-    # PCV PCVI family-tier (most Japanese bikes)
-    for stage in [1, 2]:
-        hp_delta = 4.0 + (stage - 1) * 6.0
-        price = 16000 + (stage - 1) * 8000
-        parts.append(
-            {
-                "category": "ecu",
-                "brand": "Dynojet",
-                "model_name": f"Power Commander PCVI Stage {stage} Universal",
-                "part_number": f"DJ-PCVI-S{stage}",
-                "specs": {
-                    "type": "piggyback",
-                    "stage": stage,
-                    "features": ["16x16_fuel_map", "quickshift_compatible"],
-                },
-                "param_deltas": {"engine.peak_power_hp": hp_delta},
-                "fitment_rules": {
-                    "tier": "family",
-                    # stroke_type 4 (2026-07-06): EFI piggyback — must not
-                    # match carbureted 2-strokes in the displacement band.
-                    "match": {"displacement_min_cc": 400, "stroke_type": 4},
-                    "description": f"Power Commander PCVI Stage {stage} — universal fuel map for 400cc+",
-                },
-                "price_inr": price,
-                "availability": "in_stock",
-                "retailer": "Dynojet India",
-            }
-        )
+    # Dynojet 'Power Commander PCVI Stage 1/2 Universal': removed in mod
+    # audit section 77. Dynojet sells no PCVI stages; the Power Commander 6
+    # is row DJ-PC6 (premium_universal.py), which keeps the bikes Dynojet
+    # lists it for.
 
     # Bazzaz ZFi family-tier (fuel + light traction control)
     parts.append(

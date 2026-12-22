@@ -145,8 +145,8 @@ class TestShaftBeltChainParts:
 
 # The stroke-gated part set from the 2026-07-06 patch, as (brand, name).
 STROKE_GATED_PARTS = [
-    ("Dynojet", "Power Commander PCVI Stage 1 Universal"),
-    ("Dynojet", "Power Commander PCVI Stage 2 Universal"),
+    # ("Dynojet", "Power Commander PCVI Stage 1/2 Universal") removed in mod
+    # audit section 77, copies of the Power Commander 6 (PC6) below
     ("Bazzaz", "ZFi Fuel Controller Quickshift Unit"),
     ("Rapid Bike", "EVO Fuel Injection Controller"),
     ("HealTech", "iFlash Fuel Controller Autotune"),
