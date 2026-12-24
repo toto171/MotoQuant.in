@@ -116,7 +116,9 @@ class TestNoiseFloorSelects:
             repo,
             part_ids=[289, 88, 82, 375, 376],
             bike_model_id=5,
-            min_delta_et_ms=50.0,
+            # row 82 gains 46 ms on this bike's sourced gearing (54 before it),
+            # row 88 gains 30
+            min_delta_et_ms=40.0,
         )
         assert [p.part_id for p in build.selected_parts] == [82]
 
