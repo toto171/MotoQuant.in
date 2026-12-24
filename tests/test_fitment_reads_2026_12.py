@@ -66,6 +66,11 @@ def test_the_catalog_does_what_the_reads_say(reads, catalog):
     want = defaultdict(lambda: defaultdict(set))
     for r in reads:
         want[r["part_number"]][r["decision"]].add(r["bike"])
+    # section 82 moved this bike to the row of the system the read names
+    (moved,) = [p for p in parts if p["part_number"] == "YOSH-11211AP520"]
+    anniversary = "Hayabusa 25th Anniversary (2024)"
+    assert is_compatible(moved, bikes[anniversary])[0]
+    want["YO-HAYA-R77-TI"]["checked"].remove(anniversary)
     for pn, w in want.items():
         assert w["checked"] <= set(FIT_CHECKS[pn]["checked"]), pn
         # nothing on these rows stays unverified without a reason

@@ -142,12 +142,8 @@ KEPT: dict[str, dict[str, tuple[str, str]]] = {
         _RGV250: ("listed", "Race Tech Gold Valve fork kits for the RGV250 (1991-95)"),
         _RS250: ("listed", "Race Tech Gold Valve fork kits for the RS250 (1997-02)"),
     },
-    "SH-LFX09A2": {
-        _RS250: (
-            "unverified",
-            "Shorai lists an LFX battery for the RS250 (2000-04); the model is not named",
-        ),
-    },
+    # SH-LFX09A2 left this list in mod audit section 81: it fits the bikes
+    # Yuasa lists with the battery it replaces (battery_fit.py).
     "MM-FLAME-ADV": {
         _R1250GS: (
             "listed",
@@ -196,24 +192,20 @@ DROPPED: dict[str, dict[str, str]] = {
         _RC30: "Hyperpro lists the VFR 750 F and VFR 400 RR only; " + _NONE,
         _RG500: _NONE,
     },
-    "AG-ATX12": {
-        _RC30: "Antigravity lists its ATZ10, not the ATX-12, for the RC30",
-        _RG500: "the RG500 takes a 5 Ah battery; " + _NONE,
-    },
     "VS-RJL-PAD": {_RG500: _NONE},
     "KT-DDS-RAZOR": {_RG500: _NONE},
     "KT-RDS-SPRING": {_RG500: _NONE},
-    "SH-LFX14A5": {_RG500: "the RG500 takes a 5 Ah battery; " + _NONE},
     "RZ-MIRROR-DELETE": {
         _RG500: "Rizoma lists block-off plates for modern bikes only; " + _NONE
     },
     "ZEX-DRY-30-SPORT": {_RG500: "a kit for 400-600 cc inline fours; " + _NONE},
     "HEL-BRAID-SMALLCC": {_NSR250: _NONE},
-    "SH-LFX09A2": {_NSR250: _NONE, _RGV250: _NONE},
     "AG-SMALL": {_NSR250: _NONE, _RGV250: _NONE, _RS250: _NONE},
     # NOS-WET-20-COMMUTER (NSR250R SP) left this list in mod audit section 70:
     # the row is NOS's single-cylinder four-stroke kit, so no layout reaches
-    # the two-stroke V-twin.
+    # the two-stroke V-twin. The battery rows AG-ATX12, SH-LFX14A5 and
+    # SH-LFX09A2 left it in section 81: they fit the bikes Yuasa lists with
+    # the battery each replaces, so no layout reaches these bikes.
 }
 
 # Rows named for one bike: the rule keys to drop (and set) so that the fit

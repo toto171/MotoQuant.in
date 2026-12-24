@@ -356,8 +356,13 @@ class TestModule:
         settled = set(alpha["listed"]) | set(alpha["unverified"])
         assert settled | set(alpha["removed"]) == set(BIG_FOUR_BIKES)
         # Yoshimura's Hayabusa systems stay on the Hayabusa row only
-        assert set(busa["listed"]) | set(busa["unverified"]) == set(HAYABUSAS)
-        assert busa["removed"] == {}
+        settled_busa = set(busa["listed"]) | set(busa["unverified"])
+        assert settled_busa | set(busa["removed"]) == set(HAYABUSAS)
+        # the 2021-on two are on the AT2 system's row (section 82)
+        assert set(busa["removed"]) == {
+            "Hayabusa (2021-2024)",
+            "Hayabusa 25th Anniversary (2024)",
+        }
         assert not settled & set(HAYABUSAS)
         assert kept("YO-1200-ALPHA") == ["ZRX1200R (2001-2008)"]
 
@@ -387,7 +392,7 @@ class TestModule:
                 held = o["unverified"] if "unverified" in why else o["listed"]
                 assert bike in held, (pn, bike, other)
                 n += 1
-        assert n == 54
+        assert n == 52
 
     def test_litre_fits_the_magazine_builds_need_are_kept(self):
         # scripts/build_tests.json: Cycle World's ZX-10R builds on LeoVince

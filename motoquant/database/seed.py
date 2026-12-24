@@ -6024,22 +6024,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "availability": "in_stock",
             "retailer": "SSB India",
         },
-        {
-            "category": "battery",
-            "brand": "Amaron",
-            "model_name": "Amaron Li-Ion Hi-Performance",
-            "part_number": "AM-LIION-HI",
-            "specs": {"technology": "lithium", "weight_kg": 1.2},
-            "param_deltas": {"chassis.dry_mass_kg": -2.3},
-            "fitment_rules": {
-                "tier": "category",
-                "match": {"categories": ["cruiser", "touring", "adventure"]},
-                "description": "Amaron Li-ion for cruisers & tourers",
-            },
-            "price_inr": 10000,
-            "availability": "in_stock",
-            "retailer": "Amaron India",
-        },
+        # Amaron sells no lithium two-wheeler battery (its range is the VRLA
+        # PRO RIDER): its two lithium rows are in seed_catalogs/phantom_parts.py.
     ]
 
     # ══════════════════════════════════════════════════════════════
@@ -8486,22 +8472,6 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     seg_parts.extend(
         [
             {
-                "category": "battery",
-                "brand": "Amaron",
-                "model_name": "Lithium LFP Battery 150-400cc Indian",
-                "part_number": "AMR-LFP-IN-SM",
-                "specs": {"technology": "lithium_lfp"},
-                "param_deltas": {"chassis.dry_mass_kg": -3.5},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {"displacement_min_cc": 150, "displacement_max_cc": 410},
-                    "description": "Amaron lithium LFP battery for 150-500cc Indian/SE Asia",
-                },
-                "price_inr": 7200,
-                "availability": "in_stock",
-                "retailer": "Amaron India",
-            },
-            {
                 "category": "brakes",
                 "brand": "EBC",
                 "model_name": "HH Sintered Brake Pads Indian 150-400",
@@ -8971,6 +8941,7 @@ def seed_all(db: MotoQuantDB, overwrite_existing: bool = False) -> dict:
 
 def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.adv_cruiser_exhausts import seed_adv_cruiser_exhausts
+    from .seed_catalogs.battery_fit import apply_battery_fit
     from .seed_catalogs.battery_rows import apply_battery_rows
     from .seed_catalogs.chamber_bound import apply_chamber_bound
     from .seed_catalogs.drag_essentials import seed_drag_essentials
@@ -9001,6 +8972,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.printed_weights import apply_printed_weights
     from .seed_catalogs.small_single_exhausts import apply_small_single_exhausts
     from .seed_catalogs.small_twin_exhausts import apply_small_twin_exhausts
+    from .seed_catalogs.sourced_rows import apply_sourced_rows
     from .seed_catalogs.stroke_fitment import apply_four_stroke_fitment
     from .seed_catalogs.two_stroke import seed_two_stroke
     from .seed_catalogs.universal_exhausts import apply_universal_exhausts
@@ -9140,6 +9112,13 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # (seed_catalogs/chamber_bound.py;
     # scripts/patch_2026_12_15_chamber_bound.py for existing rows).
     apply_chamber_bound(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Values a maker prints for its part (Arrow's V-Strom silencer, Trask's
+    # boost, MPS's engine cut), and Yoshimura's system for the 2021 Hayabusa
+    # (seed_catalogs/sourced_rows.py;
+    # scripts/patch_2026_12_24_sourced_values.py for existing rows).
+    n_parts += len(
+        apply_sourced_rows(db._conn, min_id=db.parts.protect_ids_upto or 0)["added"]
+    )
     # Exhausts whose maker prints the stock and product weights carry that
     # weight change (seed_catalogs/printed_weights.py;
     # scripts/patch_2026_12_15_printed_weights.py for existing rows).
@@ -9154,6 +9133,13 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # (seed_catalogs/unverified_parts.py;
     # scripts/patch_2026_12_16_unverified_parts.py for existing rows).
     apply_unverified_parts(db._conn, min_id=db.parts.protect_ids_upto or 0)
+    # Batteries sold by case size fit the bikes Yuasa lists with that size, and
+    # save the stock battery's printed weight less their own
+    # (seed_catalogs/battery_fit.py;
+    # scripts/patch_2026_12_24_sourced_values.py for existing rows).
+    n_parts += len(
+        apply_battery_fit(db._conn, min_id=db.parts.protect_ids_upto or 0)["added"]
+    )
     # Last over the parts: every row lists, in specifications["unsourced"],
     # the values it writes that are neither the product itself nor covered by
     # a source mark (seed_catalogs/value_sources.py;

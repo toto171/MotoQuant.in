@@ -147,22 +147,21 @@ class TestApply:
             shutil.rmtree(tmp, ignore_errors=True)
 
 
-# section 64: the row as shipped before it was replaced (its boost and mass
-# change stay; RCC prints neither)
+# section 64 kept the replaced row's boost and mass change; since section 82
+# the boost is the 4 psi RCC prints for the 2012-on kit, whose contents hold
+# no intercooler (the mass change stays: RCC prints none)
 ZX14_KEPT = {
     "param_overrides": {
         "forced_induction.boost_type": "turbo",
-        "forced_induction.target_boost_bar": 0.965,
+        "forced_induction.target_boost_bar": 0.276,
         "forced_induction.turbo_spool_time_s": 0.5,
-        "forced_induction.intercooler_type": "a2a",
-        "forced_induction.intercooler_effectiveness": 0.78,
     },
     "param_deltas": {"chassis.dry_mass_kg": 15.0},
 }
 
 
 class TestReplaced:
-    def test_zx14_row_is_rccs_kit_with_its_shipped_values(self, db_path, bikes):
+    def test_zx14_row_is_rccs_kit_with_its_printed_boost(self, db_path, bikes):
         assert _row(db_path, "GAR-ZX14R-TURBO") is None
         row = _row(db_path, "RCC-ZX14-S1")
         assert row is not None
@@ -174,9 +173,9 @@ class TestReplaced:
         specs = json.loads(row["specifications"])
         assert specs["replaced_from"]["part_number"] == "GAR-ZX14R-TURBO"
         assert specs["replaced_from"]["audit"] == "mod audit section 64"
-        assert "boost_source" not in specs
+        assert specs["boost_source"].startswith("RCC")
         unsourced = set(specs["unsourced"])
-        assert "forced_induction.target_boost_bar" in unsourced
+        assert "forced_induction.target_boost_bar" not in unsourced
         assert "chassis.dry_mass_kg" in unsourced
         fits = {b["model_name"] for b in bikes if is_compatible(row, b)[0]}
         assert fits == {"Ninja ZX-14R (2012-2023)"}
