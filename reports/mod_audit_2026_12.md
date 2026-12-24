@@ -5532,3 +5532,79 @@ value changes, so no time moves.
 Lead: a maker that prints both the system weight and the stock weight
 (Akrapovič's product pages give "weight vs stock" for some bikes) would let
 these become sourced values.
+
+## 80. The 473 unverified fits, read again one by one
+
+Sections 42-46, 55-60, 66 and 76-78 kept 473 part and bike pairs on 22 rows
+that no page read had named, marked unverified. Each has now been read
+again, bike by bike: the maker's own model list or product page first, then
+dealers, with the url, the page's words and the years written down
+(`scripts/mod_fitment_reads_2026_12.json`). The audit opened five of the
+cited pages itself (Termignoni's Ducati list, Dynojet's Indian index, Trask's
+turbo page, K&N UK's Ducati list, M4's 2020 S 1000 RR page) and found the
+same 16, 58, 250 and 3 entries and the same wording.
+
+The rule for each pair:
+- **Checked**: a maker's or a dealer's page names the bike for that part,
+  with years overlapping the catalog row. 185 pairs. For 86 of them the page
+  covers only part of the row's years; the years are in the reads file.
+- **Dropped**: the list that would show the bike was read and it is not
+  there, and a separate search for a dealer page naming it found none.
+  236 pairs.
+- **Still unverified**: 52 pairs, each with its reason in `fit_checks.py`. A
+  dealer names the bike against the maker's list; or only the plain model
+  is listed, for the same years; or the listing stops a year short; or the
+  list that would show it could not be read.
+
+| Row | Unverified before | Checked | Kept unverified | Dropped | Fits |
+|---|---|---|---|---|---|
+| `DJ-PC6` Dynojet Power Commander 6 | 257 | 117 | 18 | 122 | 336 -> 214 |
+| `KN-DROP` K&N replacement filter | 147 | 55 | 6 | 86 | 441 -> 355 |
+| `RB-EVO-UNIV` Rapid Bike EVO | 17 | 2 | 6 | 9 | 242 -> 233 |
+| `TRASK-VT-TURBO` | 11 | 0 | 0 | 11 | 20 -> 9 |
+| `TERM-TI-FS` Termignoni, Ducati | 10 | 2 | 4 | 4 | 30 -> 26 |
+| `DAY-TPS-150` | 5 | 1 | 4 | 0 | 8 |
+| `LV-1K-SLIP` | 4 | 2 | 2 | 0 | 23 |
+| `AK-SLIP-TI-S` | 3 | 3 | 0 | 0 | 57 |
+| `AK-1K-FS-TI` | 2 | 0 | 0 | 2 | 24 -> 22 |
+| `M4-GP-1K-TI` | 2 | 0 | 1 | 1 | 7 -> 6 |
+| `TBR-M1-SS` | 2 | 1 | 0 | 1 | 18 -> 17 |
+| `LV-R6-SLIP`, `YO-HAYA-R77-TI` | 1 each | 1 each | 0 | 0 | 12, 4 |
+| `SS-GN-CRUISE`, `TBR-M2-1K-SO` | 2 each | 0 | 2 each | 0 | 3, 25 |
+| `AR-SLIP-1K-TI`, `LV-10-TI-S`, `SAS-LRST-SLP`, `SCP-M02-38C`, `SCP-SC1R-MV-B3`, `TBR-M2-CBR600`, `VH-HO-2IN1` | 1 each | 0 | 1 each | 0 | unchanged |
+
+What the lists show:
+- **Dynojet** lists something else for 25 of the dropped bikes: a Power Vision
+  for 13 (late Harley-Davidsons, Hondas and CFMotos, two Indians) and a Power
+  Commander V or III, often discontinued, for 12 (the Buell 1125R, the 1098,
+  the B-King). It has no PC6 for any catalog Bimota, Buell, EBR, Hyosung or Moto Guzzi.
+- **K&N**'s US, UK and Chile sites list the same models; the 86 are on none
+  of those read.
+- **Dimsport** gives the 2025 RS 660 and Tuono V4, the Rebel 1100, the H'ness
+  (as the GB 350) and the CBR650R E-Clutch its Smart2, and the V-Strom 1050
+  its Easy, not the EVO.
+- **Trask**'s turbo page names no Indian, and its Sportster kit is "designed
+  for 1200cc or larger models", so the Iron 883 goes too.
+- **Termignoni** lists 16 Ducati models, none of them the four dropped. The
+  Multistrada V4 RS's racing system is Akrapovič's. The DesertX's 96482052AA,
+  which section 60 took for a silencer, is Ducati's "Racing complete exhaust
+  system", made by Termignoni. The row's rule now names its bikes.
+
+No dropped bike is left without a part of the same kind: every one keeps a
+fuel tuner, an air filter, an exhaust or a turbo kit of another maker
+(`tests/test_fitment_reads_2026_12.py`). No part's value changes, so no
+kept build's time moves.
+
+The Cycle World 1098S build test (section 15) used the PC6 as the stand-in
+for Ducati's kit ECU chip; Dynojet makes none for the 1098, so the stand-in
+is now the Rapid Bike EVO, which Dimsport lists for it. The planner skips
+either one for the exhaust's own map, so the result is the same.
+
+DB: eight rows' rules and 13 rows' marks. Fits 35,918 -> 35,682, parts 504.
+The baselines are bit-identical and accuracy matches its baseline.
+
+Leads:
+- Dynojet Power Vision 3 / 4 as its own row for the bikes it is sold for.
+- Rapid Bike Smart2 and Easy as their own rows.
+- The Trask row's name still says "Harley / Indian"; it is settled with the
+  row's boost figure in the next section.

@@ -67,9 +67,9 @@
    ],
    "parts_skipped": [
     {
-     "part_number": "DJ-PC6",
+     "part_number": "RB-EVO-UNIV",
      "reason": "slot_taken",
-     "detail": "Dynojet Power Commander 6 (PC6) was not fitted: Termignoni Titanium Full System already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Termignoni Titanium Full System's power figure already includes an ECU map)."
+     "detail": "Rapid Bike EVO Fuel Injection Controller was not fitted: Termignoni Titanium Full System already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Termignoni Titanium Full System's power figure already includes an ECU map)."
     }
    ],
    "sim_stock": {

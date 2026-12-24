@@ -68,6 +68,10 @@ the bike is listed as checked or unverified.
   readers found on K&N's make page is checked; a model one or both missed,
   or found only as a sibling, is unverified.
 
+Section 80 read every bike sections 60, 66 and 76-78 had left unverified
+again (``scripts/mod_fitment_reads_2026_12.json``): it is checked, dropped
+from the rule, or kept unverified for the reason given beside it.
+
 Section 42 adds the 600 cc maker-line exhaust rows (``maker_lines.py``
 builds their entries): a bike is checked where a maker or dealer page names
 it, and unverified where the listing a read reported could not be found
@@ -185,6 +189,7 @@ FIT_CHECKS: dict[str, dict] = {
             "848 (2008-2010)",
             "848 EVO (2011-2013)",
             "959 Panigale (2016-2019)",
+            "DesertX (2022-2026)",
             "Diavel 1260 S (2019-2022)",
             "Diavel V4 (2023-2026)",
             "Hypermotard 950 (2019-2026)",
@@ -193,6 +198,7 @@ FIT_CHECKS: dict[str, dict] = {
             "Multistrada V2 S (2022-2026)",
             "Multistrada V4 (2021-2026)",
             "Panigale V2 (2020-2024)",
+            "Panigale V2 (2025-2026)",
             "Panigale V4 (2018-2024)",
             "Panigale V4 (2025)",
             "Panigale V4R (2019-2025)",
@@ -205,12 +211,6 @@ FIT_CHECKS: dict[str, dict] = {
             "1098 (2007-2008)",
             "996 Biposto (1999-2001)",
             "999 (2003-2006)",
-            "DesertX (2022-2026)",
-            "Monster 821 (2017-2020)",
-            "Monster 937 (2021-2026)",
-            "Multistrada V4 RS (2024-2026)",
-            "Panigale V2 (2025-2026)",
-            "Scrambler 1100 (2018-2024)",
             "Streetfighter V4 SP (2022-2024)",
         ),
         "basis": (
@@ -224,14 +224,14 @@ FIT_CHECKS: dict[str, dict] = {
             "2015-2020 (96480691A), Hypermotard 950 2019-2023 (96481601A), "
             "Multistrada V4 2020-2024 (D21109440ITC), Diavel V4 2023-on "
             "(D22209440ITI, semi-full) and Diavel 1260 2020-2022 (96481862AA) "
-            "(mod audit section 60)"
+            "(mod audit section 60); DesertX 2023-2025 (96482052AA, Ducati's "
+            "'Racing complete exhaust system', made by Termignoni) and Panigale "
+            "V2 2025 (96482461BA) (mod audit section 80)"
         ),
         "unverified_why": (
-            "no Termignoni complete system was found for these: the Monster "
-            "937 (96481843AA) and DesertX (96482052AA) pages are slip-on "
-            "silencers, the 1098, 999, 996, Monster 821, Scrambler 1100, "
-            "Multistrada V4 RS, Streetfighter V4 SP and 2025 Panigale V2 turned "
-            "up nothing; Termignoni's own catalogue was not read through"
+            "1098, 996 and 999: older than Termignoni's current list of 16 "
+            "Ducati models, and no archive list could be read; Streetfighter V4 "
+            "SP: the Streetfighter V4 is listed, the SP is not named"
         ),
     },
     "TRASK-VT-TURBO": {
@@ -246,58 +246,29 @@ FIT_CHECKS: dict[str, dict] = {
             "V-Rod Muscle (2009-2017)",
             "VRSCA V-Rod (2002-2006)",
         ),
-        "unverified": (
-            "101 Scout (2025-2026)",
-            "Challenger (2020-2026)",
-            "Chief Bobber Dark Horse (2022-2026)",
-            "Chief Dark Horse (2022-2026)",
-            "Chieftain Dark Horse (2023-2026)",
-            "FTR 1200 S (2019-2024)",
-            "Iron 883 (2016-2022)",
-            "Pursuit Dark Horse (2024-2025)",
-            "Scout (2015-2024)",
-            "Scout Bobber (2025-2026)",
-            "Sport Chief (2023-2026)",
-        ),
+        "unverified": (),
         "basis": (
             "Trask's turbo systems page: Stage 1 for 88-114 cu in and 1200 cc "
             "motors, Stage 2 for 117 cu in and larger, all Delphi EFI H-D "
             "models including 2017-2026 Milwaukee 8s and 2007-2022 Evo "
             "Sportsters; the Sportster kit TM-SP2207 ('2007+ Sportster', "
             "'designed for 1200cc or larger'); Trask's V-Rod turbo kit page "
-            "(mod audit section 66)"
+            "(mod audit sections 66 and 80)"
         ),
-        "unverified_why": (
-            "no Trask turbo kit for an Indian was found and Trask's Indian / "
-            "Victory collection could not be read (the Indian items found are "
-            "an air filter and an exhaust); the Iron 883 is a 2007-on EFI "
-            "Sportster, but Trask's systems page says the Sportster kit is "
-            "designed for 1200 cc or larger"
-        ),
+        "unverified_why": "",
     },
 }
 
 
-# section 76: Dimsport's Rapid Bike list names a model without years; these
-# are named only by a sibling, a variant or a market name
+# section 76: Dimsport's Rapid Bike list names these only by the plain model;
+# section 80 found the EVO listed for the plain model's same years
 _RB_EVO_UNVERIFIED = {
-    "Thruxton 1200 R (2016-2022)": "'Thruxton/Scrambler', no engine size",
-    "Scrambler 1200 XE (2023-2026)": "'Thruxton/Scrambler', no engine size",
-    "H'ness CB350 (2020-2025)": "'GB 350', the same bike's Japanese name",
-    "Rebel 1100 (2021-2026)": "'CMX 1100 REBEL DCT', the DCT version",
-    "Ninja 1000SX (2020-2026)": "'Z 1000 SX Ninja', the 2011-2019 name",
     "MT-09 Y-AMT (2024-2026)": "the MT-09 is listed, not its Y-AMT",
     "MT-10 SP (2022-2026)": "'MT-10 / FZ-10', not the SP",
     "Tenere 700 World Raid (2022-2026)": "'Tenere 700', not the World Raid",
-    "CBR650R E-Clutch (2024-2026)": "'CB/R 650 R', not the E-Clutch",
     "RS 660 Extrema (2024-2025)": "'RS 660', not the Extrema",
-    "RS 660 Factory (2025)": "'RS 660', not the Factory",
-    "Tuono 660 Factory (2022-2026)": "'TUONO 660', not the Factory",
-    "Tuono V4 Factory (2025-2026)": "'Tuono V4 1100', not the 2025 Factory",
     "Versys 1000 SE (2022-2024)": "'Versys 1000', not the SE",
     "Norden 901 Expedition (2025)": "'NORDEN 901', not the Expedition",
-    "V-Strom 1050 (2020-2022)": "'V-Strom 1050 XT' only",
-    "V-Strom 1050 (2023-2026)": "'V-Strom 1050 XT' only",
 }
 _RB_EVO_BIKES = NAMED_FITMENT["RB-EVO-UNIV"]["add"]["models"]
 FIT_CHECKS["RB-EVO-UNIV"] = {
@@ -305,7 +276,8 @@ FIT_CHECKS["RB-EVO-UNIV"] = {
     "unverified": tuple(sorted(_RB_EVO_UNVERIFIED)),
     "basis": (
         "Dimsport's Rapid Bike application list (add-on modules by make and "
-        "model, no years printed), read twice (mod audit section 76)"
+        "model), read twice (mod audit section 76); the Ninja 1000SX and Tuono "
+        "660 Factory are named by dealers' EVO pages (mod audit section 80)"
     ),
     "unverified_why": "; ".join(
         f"{bike}: {why}" for bike, why in sorted(_RB_EVO_UNVERIFIED.items())
@@ -315,28 +287,66 @@ assert set(_RB_EVO_UNVERIFIED) <= set(_RB_EVO_BIKES)
 
 # section 77: the Power Commander 6, sampled by make
 _PC6_CHECKED = (
+    "1190 RC8 R (2009-2013)",
+    "1199 Panigale (2012-2014)",
+    "1299 Panigale (2015-2017)",
+    "450 Rally (2023-2026)",
+    "450MT (2024-2026)",
+    "450SR (2022-2026)",
+    "675SR-R (2024-2026)",
+    "690 Duke R (2012-2017)",
+    "690 SMC R (2019-2024)",
     "701 Supermoto (2016-2023)",
+    "790 Adventure (2019-2022)",
     "790 Duke (2018-2022)",
+    "800X (2023-2026)",
     "848 (2008-2010)",
+    "848 EVO (2011-2013)",
+    "890 Duke (2020-2023)",
+    "890 SMT (2023-2026)",
+    "959 Panigale (2016-2019)",
+    "996 Biposto (1999-2001)",
+    "Bonneville Bobber (2017-2024)",
+    "Bonneville T100 (2017-2020)",
+    "Bonneville T120 (2016-2026)",
+    "Breakout 117 (2023-2026)",
     "Bullet 500 (2008-2020)",
     "CB1100 (2013-2020)",
+    "CB500F (2019-2026)",
+    "CB500X (2019-2024)",
     "CB650F (2014-2016)",
     "CB650F (2017-2018)",
+    "CBR 1000RR Fireblade (2004-2007)",
     "CBR 1000RR Fireblade SP (2017-2019)",
     "CBR 600RR (2007-2012)",
     "CBR 600RR (2013-2020)",
     "CBR1000RR (2008-2012)",
+    "CBR600RR (2024-2026)",
     "CBR650R (2019-2024)",
     "CBR929RR Fireblade (2000-2001)",
     "CBR954RR Fireblade (2002-2003)",
+    "CRF1100L Africa Twin (2020-2026)",
     "CRF1100L Africa Twin Adventure Sports (2020-2026)",
     "Challenger (2020-2026)",
+    "Chief Bobber Dark Horse (2022-2026)",
+    "Chief Dark Horse (2022-2026)",
+    "Chieftain Dark Horse (2023-2026)",
     "Continental GT 650 (2018-2024)",
+    "Daytona 675 (2013-2017)",
+    "Diavel 1260 S (2019-2022)",
+    "Eliminator 450 (2024-2026)",
+    "F850GS (2018-2026)",
+    "FJR1300 (2013-2022)",
     "FZ1 Fazer (2006-2015)",
     "FZ6 Fazer (2004-2009)",
+    "Fat Bob 114 (2018-2026)",
+    "Forty-Eight (2016-2022)",
+    "GSF1250 Bandit (2007-2016)",
     "GSX-8R (2024-2026)",
     "GSX-8S (2023-2026)",
+    "GSX-R 1000 (2001-2002)",
     "GSX-R 1000 (2003-2004)",
+    "GSX-R 1000 (2007-2008)",
     "GSX-R 1000 (2009-2011)",
     "GSX-R 1000 (2017-2023)",
     "GSX-R 1000 K5/K6",
@@ -345,83 +355,182 @@ _PC6_CHECKED = (
     "GSX-R 600 (2011-2024)",
     "GSX-R 750 (2008-2010)",
     "GSX-R 750 (2011-2024)",
+    "GSX-R1000R (2026)",
+    "GSX-R750 K5 (2005-2006)",
     "GSX-S750 (2015-2021)",
+    "GSX1400 (2001-2008)",
+    "Hayabusa (2008-2012)",
     "Hayabusa (2021-2024)",
+    "Hayabusa 25th Anniversary (2024)",
     "Hayabusa GSX1300R Gen1",
     "Himalayan 411 (2016-2023)",
+    "Hypermotard 950 (2019-2026)",
+    "Interceptor 650 (2018-2024)",
+    "Iron 883 (2016-2022)",
     "K1300S (2008-2016)",
     "KLR 650 (2022-2024)",
     "Katana (2019-2024)",
+    "Leoncino 500 (2018-2026)",
+    "Low Rider S 117 (2022-2026)",
+    "Low Rider ST (2022-2026)",
+    "MT-01 (2005-2012)",
     "MT-07 (2018-2024)",
+    "MT-07 (2025-2026)",
+    "MT-09 (2021-2024)",
     "MT-09 SP (2021-2024)",
+    "MT-09 Y-AMT (2024-2026)",
     "MT-10 (2016-2021)",
+    "Monster 1200 (2014-2016)",
+    "Monster 821 (2017-2020)",
+    "Ninja 1000 (Z1000SX) (2011-2019)",
     "Ninja 1000SX (2020-2026)",
     "Ninja 500 (2024-2026)",
     "Ninja 650 (2020-2024)",
+    "Ninja H2 (2015-2023)",
+    "Ninja H2 SX (2018-2023)",
+    "Ninja H2R (2015-2026)",
+    "Ninja ZX-10R (2004-2005)",
     "Ninja ZX-10R (2006-2007)",
     "Ninja ZX-10R (2008-2010)",
     "Ninja ZX-10R (2011-2015)",
     "Ninja ZX-10R (2021-2024)",
+    "Ninja ZX-10RR (2021-2024)",
+    "Ninja ZX-12R (2000-2006)",
     "Ninja ZX-14R (2012-2023)",
     "Ninja ZX-6R (2009-2012)",
     "Ninja ZX-6R (2019-2024)",
+    "Norden 901 (2022-2026)",
+    "Panigale V2 (2020-2024)",
+    "Pursuit Dark Horse (2024-2025)",
     "R nineT (2014-2023)",
+    "R1200GS (2013-2018)",
     "RS 660 (2021-2026)",
+    "RS 660 Extrema (2024-2025)",
+    "RS 660 Factory (2025)",
+    "RSV Mille (2001-2004)",
+    "Rebel 1100 (2021-2026)",
+    "Road Glide (2023-2026)",
+    "Rocket 3 R (2020-2026)",
     "S 1000 RR (2015-2018)",
+    "SV650 (2016-2026)",
+    "SV650X (2018-2024)",
+    "Scout (2015-2024)",
+    "Scrambler 1100 (2018-2024)",
     "Scrambler Icon 800 (2015-2022)",
     "Speed Triple 1050 (2005-2010)",
     "Speed Triple 1050 (2011-2015)",
     "Speed Triple 1200 RS (2021-2024)",
     "Speed Twin 1200 (2019-2020)",
+    "Speed Twin 1200 (2021-2024)",
+    "Speed Twin 900 (2019-2024)",
+    "Street Triple 675 (2007-2012)",
+    "Street Triple 765 R (2023-2026)",
+    "Street Triple 765 RS (2020-2024)",
+    "Super Tenere XT1200Z (2014-2021)",
     "TL1000R (1998-2003)",
+    "TRK 502 (2017-2024)",
     "Tenere 700 (2019-2026)",
+    "Tenere 700 World Raid (2022-2026)",
     "Thruxton 1200 R (2016-2022)",
     "Tiger 900 Rally (2020-2026)",
+    "Tiger Sport 660 (2022-2026)",
+    "Trident 660 (2021-2026)",
+    "Tuareg 660 (2022-2026)",
+    "Tuono 1000 R (2006-2010)",
     "Tuono 660 (2021-2026)",
+    "Tuono 660 Factory (2022-2026)",
+    "V-Rod Muscle (2009-2017)",
+    "V-Strom 1050 (2020-2022)",
     "V-Strom 650 (DL650) (2012-2016)",
+    "V-Strom 650 (DL650) (2017-2023)",
     "V-Strom 800DE (2023-2026)",
+    "VFR800F Interceptor (2014-2021)",
+    "VMAX 1700 (2009-2020)",
+    "VRSCA V-Rod (2002-2006)",
     "VTR1000 SP2 (RC51) (2002-2006)",
+    "Versys 1000 (2019-2024)",
+    "Versys 1000 SE (2022-2024)",
     "Versys 650 (2015-2020)",
     "Versys 650 (2021-2024)",
+    "Vitpilen 701 (2018-2022)",
+    "Vulcan S (2015-2026)",
+    "W800 (2019-2026)",
+    "XSR700 (2018-2020)",
+    "XSR700 (2021-2024)",
+    "XSR900 (2022-2026)",
+    "YZF-R1 (2002-2003)",
+    "YZF-R1 (2004-2006)",
     "YZF-R1 (2007-2008)",
+    "YZF-R1 (2009-2014)",
+    "YZF-R1 (2015-2019)",
+    "YZF-R1 4C8",
     "YZF-R1M (2015-2023)",
     "YZF-R6 (13S) (2008-2016)",
+    "YZF-R6 (2006-2007)",
     "YZF-R6 (2017-2022)",
     "YZF-R6 (5SL) (2003-2005)",
     "YZF-R7 (2022-2026)",
+    "YZF-R9 (2025)",
     "Z 650 (2017-2024)",
+    "Z H2 (2020-2025)",
     "Z1000 (2014-2021)",
+    "Z500 (2024-2026)",
+    "Z650RS (2022-2026)",
+    "Z750 (2007-2012)",
+    "Z800 (2013-2016)",
     "Z900 (2020-2024)",
+    "Z900 (2025-2026)",
+    "Z900RS (2018-2026)",
     "ZX-6R (2024-2025)",
     "ZZR1400 (2006-2011)",
 )
-_PC6_UNLISTED_MAKES = ("Benelli", "Bimota", "Buell", "EBR", "Hyosung", "Kove")
+# section 80: fitted, not named by the list that was read
+_PC6_UNVERIFIED = {
+    "890 Adventure R (2021-2024)": "dealers name the 890 Adventure, not the R",
+    "890 Duke R (2020-2024)": "dealers name the 890 Duke, not the R",
+    "Norden 901 Expedition (2025)": "a dealer names the Norden, not the Expedition",
+    "Speed Twin 1200 RS (2024-2026)": "Dynojet lists the Speed Twin 1200, not the RS",
+    "XSR900 GP (2024-2026)": "Dynojet lists the XSR900 to 2024, not the GP",
+    "Z H2 SE (2024-2025)": "Dynojet lists the SE 2021-2023, the Z H2 to 2024",
+    "Bear 650 (2024-2025)": "one dealer against Dynojet's Royal Enfield list",
+    "Shotgun 650 (2024-2026)": "a dealer's Power Commander, V or 6 not said",
+    "Super Meteor 650 (2023-2026)": "a dealer's Power Commander, V or 6 not said",
+    "RSV4 1000 (2009-2014)": "a dealer against Dynojet's Aprilia list",
+    "F4 1000 R (2010-2018)": "a dealer against Dynojet's MV Agusta list",
+    "S1000R (2021-2024)": (
+        "one dealer's 2020-2024 title for the part Dynojet lists for 2017-18"
+    ),
+    "Scout Bobber (2025-2026)": "a dealer; Dynojet lists the Scout Bobber 2018-2024",
+    "Street Bob 114 (2021-2026)": "a dealer; Dynojet lists a Power Vision for it",
+    "Scrambler 1200 XE (2023-2026)": "a dealer; Dynojet lists the XE 2019-2022",
+    "Tracer 7 (2020-2026)": "a dealer; Dynojet lists the Tracer 700 2017-2019",
+    "V-Strom 1050 (2023-2026)": "a dealer; Dynojet lists the V-Strom 1050 to 2022",
+    "Ninja ZX-6R (2003-2004)": (
+        "Dynojet's 2003 and 2004 pages count three products that did not load"
+    ),
+}
 _PC6_BIKES = NAMED_FITMENT["DJ-PC6"]["add"]["models"]
 FIT_CHECKS["DJ-PC6"] = {
     "checked": tuple(sorted(_PC6_CHECKED)),
-    "unverified": tuple(sorted(set(_PC6_BIKES) - set(_PC6_CHECKED))),
+    "unverified": tuple(sorted(_PC6_UNVERIFIED)),
     "basis": (
         "a dealer Power Commander 6 page for the bike (RevZilla, J&P Cycles "
         "or Cycle Gear 'dynojet-power-commander-6-<make>-<model>-<years>'; "
-        "years overlapping the catalog row), sampled by make (mod audit "
-        "section 77)"
+        "years overlapping the catalog row; mod audit section 77), or "
+        "Dynojet's own US or UK page, a dealer's page or a dealer's fitment "
+        "list naming it (mod audit section 80)"
     ),
-    "unverified_why": (
-        "extrapolated from the make: Dynojet sells the PC6 per bike and no "
-        "page for this model turned up in the per-make sample; "
-        + ", ".join(_PC6_UNLISTED_MAKES)
-        + " are on Dynojet's brand list but not on fortnine's PC6 make list; "
-        "variant-only pages (V-Strom 1050 XT, Hypermotard 950 SP, 996 S/SPS) "
-        "do not check the base model; the YZF-R6 (2006-2007) page a search "
-        "returned now serves a category page"
+    "unverified_why": "; ".join(
+        f"{bike}: {why}" for bike, why in sorted(_PC6_UNVERIFIED.items())
     ),
 }
-assert set(_PC6_CHECKED) <= set(_PC6_BIKES)
+assert set(_PC6_CHECKED) | set(_PC6_UNVERIFIED) == set(_PC6_BIKES)
 
 # section 78: K&N's replacement filter, read from K&N's make pages
 _KN_CHECKED = (
     "101 Scout (2025-2026)",
     "1098 (2007-2008)",
+    "1125R (2008-2010)",
     "1190 RC8 R (2009-2013)",
     "1199 Panigale (2012-2014)",
     "1290 Super Adventure R (2021-2026)",
@@ -442,6 +551,7 @@ _KN_CHECKED = (
     "690 SMC R (2019-2024)",
     "700CL-X Sport (2022-2026)",
     "701 Supermoto (2016-2023)",
+    "750 H2 Mach IV (1972-1975)",
     "790 Adventure (2019-2022)",
     "790 Duke (2018-2022)",
     "800MT Sport (2022-2026)",
@@ -459,6 +569,7 @@ _KN_CHECKED = (
     "Bonneville T100 (2021-2026)",
     "Bonneville T120 (2016-2026)",
     "Bullet 350 (2023-2026)",
+    "Bullet 500 (2008-2020)",
     "CB1000 Hornet (2025-2026)",
     "CB1000 Hornet SP (2025-2026)",
     "CB1000R (2021-2024)",
@@ -481,16 +592,19 @@ _KN_CHECKED = (
     "CBR1000RR-R Fireblade SP (2024-2025)",
     "CBR1100XX Super Blackbird (1997-1998)",
     "CBR150R (Indonesia) (2021-2026)",
+    "CBR250RR (Indonesia) (2017-2019)",
     "CBR300R (2014-2018)",
     "CBR500R (2022-2026)",
     "CBR600RR (2024-2026)",
     "CBR650R (2019-2024)",
+    "CBR650R E-Clutch (2024-2026)",
     "CBR900RR (1998-1999)",
     "CBR900RR Fireblade (1992-1995)",
     "CBR929RR Fireblade (2000-2001)",
     "CBR954RR Fireblade (2002-2003)",
     "CL500 (2023-2026)",
     "CMX500 Rebel (2017-2026)",
+    "CR500R (1989-2001)",
     "CRF1100L Africa Twin (2020-2026)",
     "CRF1100L Africa Twin Adventure Sports (2020-2026)",
     "CRF250L (2021-2024)",
@@ -500,6 +614,7 @@ _KN_CHECKED = (
     "Chief Dark Horse (2022-2026)",
     "Chieftain Dark Horse (2023-2026)",
     "Classic 350 (2021-2026)",
+    "Classic 350 Halcyon (2024-2025)",
     "Daytona 675 (2013-2017)",
     "Daytona 955i (2002-2005)",
     "DesertX (2022-2026)",
@@ -510,13 +625,23 @@ _KN_CHECKED = (
     "Duke 250 (2017-2023)",
     "Duke 390 (2013-2016)",
     "Duke 390 (2017-2023)",
+    "Eliminator 450 (2024-2026)",
     "Exciter 150 (Vietnam) (2015-2020)",
+    "F 900 GS (2024-2026)",
+    "F 900 XR (2020-2026)",
+    "F850GS (2018-2026)",
+    "F900R (2020-2026)",
     "FJR1300 (2013-2022)",
     "FTR 1200 S (2019-2024)",
     "FZ1 Fazer (2006-2015)",
     "FZ6 Fazer (2004-2009)",
     "FZR1000 EXUP (1989-1995)",
+    "Fat Bob 114 (2018-2026)",
     "Forty-Eight (2016-2022)",
+    "G 310 RR (2024-2025)",
+    "G310GS (2017-2026)",
+    "G310R (2017-2026)",
+    "G310RR (2021-2026)",
     "GSF1250 Bandit (2007-2016)",
     "GSX-8R (2024-2026)",
     "GSX-8S (2023-2026)",
@@ -542,6 +667,7 @@ _KN_CHECKED = (
     "GSX-S950 (2022-2026)",
     "GT750 'Water Buffalo' (1971-1977)",
     "Goan Classic 350 (2024-2025)",
+    "HP4 Race (2017-2018)",
     "Hayabusa (2008-2012)",
     "Hayabusa (2021-2024)",
     "Hayabusa 25th Anniversary (2024)",
@@ -551,21 +677,29 @@ _KN_CHECKED = (
     "Hypermotard 698 Mono (2024-2026)",
     "Hypermotard 950 (2019-2026)",
     "Iron 883 (2016-2022)",
+    "K1300S (2008-2016)",
+    "K1600 GT (2022-2026)",
     "KLR 650 (2022-2024)",
     "KLX300 (2021-2026)",
     "Katana (2019-2024)",
+    "M 1000 R (2023-2026)",
+    "M 1000 RR (2025)",
+    "M 1000 XR (2024-2026)",
+    "M1000RR (2021-2024)",
     "MT-01 (2005-2012)",
     "MT-03 (2020-2025)",
     "MT-07 (2018-2024)",
     "MT-07 (2025-2026)",
     "MT-09 (2021-2024)",
     "MT-09 SP (2021-2024)",
+    "MT-09 Y-AMT (2024-2026)",
     "MT-10 (2016-2021)",
     "MT-10 SP (2022-2026)",
     "Meteor 350 (2020-2026)",
     "Monster 1200 (2014-2016)",
     "Monster 1200 (2017-2021)",
     "Monster 821 (2017-2020)",
+    "Monster 937 (2021-2026)",
     "Multistrada V2 S (2022-2026)",
     "Multistrada V4 (2021-2026)",
     "Multistrada V4 RS (2024-2026)",
@@ -584,11 +718,13 @@ _KN_CHECKED = (
     "Ninja H2 SX SE+ (2024-2026)",
     "Ninja RR Mono 250 (Indonesia) (2014-2017)",
     "Ninja ZX-12R (2000-2006)",
+    "Ninja ZX-14R (2012-2023)",
     "Ninja ZX-4R (2024-2026)",
     "Ninja ZX-4RR (2023-2026)",
     "Ninja ZX-6R (2003-2004)",
     "Ninja ZX-6R (2009-2012)",
     "Ninja ZX-6R (2019-2024)",
+    "Ninja ZX-7R (2000-2003)",
     "Ninja ZX-9R (2000-2003)",
     "Norden 901 (2022-2026)",
     "Norden 901 Expedition (2025)",
@@ -597,10 +733,21 @@ _KN_CHECKED = (
     "Panigale V4 (2018-2024)",
     "Panigale V4 (2025)",
     "Panigale V4R (2019-2025)",
+    "Pulsar 150 (2009-2023)",
+    "Pulsar 200 (2007-2012)",
+    "Pulsar 220F (2007-2024)",
     "Pulsar NS 200 (2017-2024)",
     "Pulsar NS200 (2012-2016)",
     "Pulsar NS200 BS6 (2020-2026)",
     "Pursuit Dark Horse (2024-2025)",
+    "R 12 nineT (2024-2026)",
+    "R 1250 GS (2019-2025)",
+    "R 1250 RT (2021-2024)",
+    "R 1300 GS (2024-2026)",
+    "R 1300 R (2025-2026)",
+    "R 18 (2020-2026)",
+    "R nineT (2014-2023)",
+    "R1200GS (2013-2018)",
     "RC 200 (2022-2024)",
     "RC 390 (2022-2024)",
     "RC 390 Gen 3 (2024-2026)",
@@ -608,12 +755,18 @@ _KN_CHECKED = (
     "RS 457 (2024-2026)",
     "RS 660 (2021-2026)",
     "RS 660 Extrema (2024-2025)",
+    "RS 660 Factory (2025)",
     "RSV Mille (2001-2004)",
     "RSV4 1000 (2009-2014)",
     "RSV4 1100 Factory FW1A (2025-2026)",
     "RSV4 Factory (2021-2024)",
+    "Raider R150 Fi (2017-2026)",
     "Rebel 1100 (2021-2026)",
     "Road Glide (2023-2026)",
+    "S 1000 RR (2015-2018)",
+    "S 1000 RR (2019-2024)",
+    "S1000R (2021-2024)",
+    "S1000XR (2020-2026)",
     "SR400 (2014-2020)",
     "SV650 (2016-2026)",
     "SV650X (2018-2024)",
@@ -625,6 +778,8 @@ _KN_CHECKED = (
     "Scrambler 400X (2023-2026)",
     "Scrambler Icon 800 (2015-2022)",
     "Speed 400 (2023-2024)",
+    "Speed Triple 1050 (2005-2010)",
+    "Speed Triple 1050 (2011-2015)",
     "Speed Triple 1200 RR (2022-2026)",
     "Speed Triple 1200 RS (2021-2024)",
     "Speed Twin 1200 (2019-2020)",
@@ -633,14 +788,18 @@ _KN_CHECKED = (
     "Speed Twin 1200 RS (2024-2026)",
     "Speed Twin 900 (2019-2024)",
     "Sport Chief (2023-2026)",
+    "Sprint ST 955i (2003-2004)",
+    "Street Triple 675 (2007-2012)",
     "Street Triple 765 R (2023-2026)",
     "Street Triple 765 RS (2020-2024)",
     "Streetfighter V2 (2022-2025)",
     "Streetfighter V4 (2020-2024)",
+    "Streetfighter V4 SP (2022-2024)",
     "Streetfighter V4S (2024-2025)",
     "Super Tenere XT1200Z (2014-2021)",
     "Svartpilen 250 (2024-2026)",
     "Svartpilen 401 (2020-2024)",
+    "TL1000R (1998-2003)",
     "Tenere 700 (2019-2026)",
     "Tenere 700 World Raid (2022-2026)",
     "Thruxton 1200 R (2016-2022)",
@@ -670,6 +829,7 @@ _KN_CHECKED = (
     "VMAX 1200 (1985-2007)",
     "VMAX 1700 (2009-2020)",
     "VRSCA V-Rod (2002-2006)",
+    "VTR1000 SP2 (RC51) (2002-2006)",
     "Versys 1000 (2019-2024)",
     "Versys 1000 SE (2022-2024)",
     "Versys 650 (2015-2020)",
@@ -683,7 +843,9 @@ _KN_CHECKED = (
     "XSR700 (2018-2020)",
     "XSR700 (2021-2024)",
     "XSR900 (2022-2026)",
+    "XSR900 GP (2024-2026)",
     "Y15ZR (Malaysia) (2015-2020)",
+    "Y15ZR V2 (Malaysia) (2021-2026)",
     "YZF-R1 (2002-2003)",
     "YZF-R1 (2004-2006)",
     "YZF-R1 (2007-2008)",
@@ -700,6 +862,7 @@ _KN_CHECKED = (
     "YZF-R6 (2017-2022)",
     "YZF-R6 (5SL) (2003-2005)",
     "YZF-R7 (2022-2026)",
+    "YZF-R9 (2025)",
     "Z 650 (2017-2024)",
     "Z1000 (2014-2021)",
     "Z400 (2019-2026)",
@@ -715,25 +878,31 @@ _KN_CHECKED = (
     "ZX-9R Ninja (1994-1997)",
     "ZZR1400 (2006-2011)",
 )
+# section 80: a dealer names a K&N filter for these; K&N's lists do not
+_KN_UNVERIFIED = {
+    "390 Adventure SW (2024-2025)": "a dealer's KT-1217 list, seen once; not on K&N's",
+    "Bonneville Bobber (2017-2024)": "one dealer's TB-9016 page (2016-20)",
+    "Pulsar RS 200 (2015-2024)": "two Indian dealers' titles (BA-3717)",
+    "Street Bob 114 (2021-2026)": "K&N lists the 107 and the 117; a dealer a 2021 one",
+    "Thunderbird 350 (2012-2019)": "Indian dealers' titles (RO-5010)",
+    "X440 (2023-2026)": "one Indian dealer (KT-1217)",
+}
 _KN_BIKES = NAMED_FITMENT["KN-DROP"]["add"]["models"]
 FIT_CHECKS["KN-DROP"] = {
     "checked": tuple(sorted(_KN_CHECKED)),
-    "unverified": tuple(sorted(set(_KN_BIKES) - set(_KN_CHECKED))),
+    "unverified": tuple(sorted(_KN_UNVERIFIED)),
     "basis": (
         "K&N's make pages (knfilters.com/air-filters/<make>, model links "
         "without years), read by two readers: a model both found is checked "
-        "(mod audit section 78)"
+        "(mod audit section 78); the rest were read again on K&N's model lists "
+        "(US, UK and Chile sites) and model pages and at dealers, and a bike "
+        "one of them names is checked (mod audit section 80)"
     ),
-    "unverified_why": (
-        "one reader or both did not find the model on K&N's make page, found "
-        "only a sibling or variant, or could not load the page (BMW, read "
-        "once from knfilters.ca); the pages list several hundred models and "
-        "were read through a summarising tool, so a miss is not proof K&N "
-        "sells no filter for the bike (the TL1000R, missed by both, has K&N "
-        "SU-0015 at dealers)"
+    "unverified_why": "; ".join(
+        f"{bike}: {why}" for bike, why in sorted(_KN_UNVERIFIED.items())
     ),
 }
-assert set(_KN_CHECKED) <= set(_KN_BIKES)
+assert set(_KN_CHECKED) | set(_KN_UNVERIFIED) == set(_KN_BIKES)
 
 FIT_CHECKS.update(maker_line_fit_checks())
 

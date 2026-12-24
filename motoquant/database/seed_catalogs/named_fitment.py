@@ -216,6 +216,29 @@ EBR) and the bikes a bike-named K&N row already fits: 441 bikes. A model both
 readers of K&N's make pages found is checked; the rest are unverified, since
 a summarised read of a make page of several hundred models is not proof of
 absence (``fit_checks.py``).
+
+Section 80 settles the bikes sections 60, 66 and 76-78 left unverified. Each
+was read again for the maker's own model list or a dealer's page naming the
+bike, by a reader that logged the url and the words for every bike
+(``scripts/mod_fitment_reads_2026_12.json``). A bike a page names stays,
+checked; a bike absent from the list goes; a bike stays unverified where a
+dealer names it against the maker's list, where only its plain sibling is
+listed, or where the list that would show it could not be read:
+
+* **Dynojet Power Commander 6**: 122 of 336 bikes go. For about 25 of
+  them Dynojet lists a Power Vision or an older Power Commander instead.
+* **K&N replacement air filter**: 86 of 441 go, absent from K&N's model lists
+  on two of its country sites.
+* **Rapid Bike EVO**: 9 of 242 go; Dimsport lists the Smart2 or the Easy, not
+  the EVO, for their years.
+* **Trask turbo systems**: the ten Indians and the Iron 883 go. Trask's
+  systems page names Harley-Davidsons only, and its Sportster kit is for
+  1200 cc or larger.
+* **Termignoni Ducati full system** (``TERM-TI-FS``) fitted every Ducati from
+  800 cc. The Monster 821, Monster 937, Scrambler 1100 and Multistrada V4 RS
+  go: Termignoni's own list of 16 Ducati models has none of them, and dealers
+  sell only silencers (or, for the V4 RS, an Akrapovič system). The rule now
+  names its bikes, so a new Ducati does not take the row unread.
 """
 
 from __future__ import annotations
@@ -249,7 +272,7 @@ _NS200 = [
 ]
 
 # section 66: the bikes Trask's turbo systems are listed for (M8, Evo
-# Sportster, V-Rod), and the Indian bikes kept unverified (fit_checks.py)
+# Sportster, V-Rod); section 80 dropped the Indians and the Iron 883
 _TRASK_TURBO_BIKES = [
     "Fat Bob 114 (2018-2026)",
     "Street Bob 114 (2021-2026)",
@@ -258,19 +281,8 @@ _TRASK_TURBO_BIKES = [
     "Breakout 117 (2023-2026)",
     "Road Glide (2023-2026)",
     "Forty-Eight (2016-2022)",
-    "Iron 883 (2016-2022)",
     "VRSCA V-Rod (2002-2006)",
     "V-Rod Muscle (2009-2017)",
-    "Scout (2015-2024)",
-    "Scout Bobber (2025-2026)",
-    "101 Scout (2025-2026)",
-    "FTR 1200 S (2019-2024)",
-    "Chief Dark Horse (2022-2026)",
-    "Chief Bobber Dark Horse (2022-2026)",
-    "Sport Chief (2023-2026)",
-    "Chieftain Dark Horse (2023-2026)",
-    "Pursuit Dark Horse (2024-2025)",
-    "Challenger (2020-2026)",
 ]
 
 # section 76: the models Dimsport's Rapid Bike application list names (by
@@ -281,7 +293,6 @@ _RAPID_BIKE_EVO_BIKES = [
     "RS 457 (2024-2026)",
     "RS 660 (2021-2026)",
     "RS 660 Extrema (2024-2025)",
-    "RS 660 Factory (2025)",
     "RSV4 1100 Factory FW1A (2025-2026)",
     "RSV4 Factory (2021-2024)",
     "Shiver 900 (2017-2024)",
@@ -289,7 +300,6 @@ _RAPID_BIKE_EVO_BIKES = [
     "Tuono 660 (2021-2026)",
     "Tuono 660 Factory (2022-2026)",
     "Tuono V4 1100 (2021-2024)",
-    "Tuono V4 Factory (2025-2026)",
     # BMW
     "F 900 GS (2024-2026)",
     "F 900 XR (2020-2026)",
@@ -371,17 +381,14 @@ _RAPID_BIKE_EVO_BIKES = [
     "CBR500R (2022-2026)",
     "CBR600RR (2024-2026)",
     "CBR650R (2019-2024)",
-    "CBR650R E-Clutch (2024-2026)",
     "CL500 (2023-2026)",
     "CMX500 Rebel (2017-2026)",
     "CRF1100L Africa Twin (2020-2026)",
     "CRF1100L Africa Twin Adventure Sports (2020-2026)",
     "CRF300L Rally (2021-2026)",
-    "H'ness CB350 (2020-2025)",
     "NC750X (2021-2026)",
     "NT1100 (2022-2026)",
     "NX500 (2024-2026)",
-    "Rebel 1100 (2021-2026)",
     "X-ADV 750 (2021-2026)",
     "XL750 Transalp (2023-2026)",
     # Husqvarna
@@ -474,8 +481,6 @@ _RAPID_BIKE_EVO_BIKES = [
     "GSX-S750 (2015-2021)",
     "SV650 (2016-2026)",
     "SV650X (2018-2024)",
-    "V-Strom 1050 (2020-2022)",
-    "V-Strom 1050 (2023-2026)",
     "V-Strom 650 (DL650) (2012-2016)",
     "V-Strom 650 (DL650) (2017-2023)",
     # Triumph
@@ -484,7 +489,6 @@ _RAPID_BIKE_EVO_BIKES = [
     "Bonneville T120 (2016-2026)",
     "Daytona 660 (2024-2025)",
     "Daytona 675 (2013-2017)",
-    "Scrambler 1200 XE (2023-2026)",
     "Speed Triple 1050 (2005-2010)",
     "Speed Triple 1050 (2011-2015)",
     "Speed Triple 1200 RR (2022-2026)",
@@ -492,7 +496,6 @@ _RAPID_BIKE_EVO_BIKES = [
     "Street Triple 675 (2007-2012)",
     "Street Triple 765 R (2023-2026)",
     "Street Triple 765 RS (2020-2024)",
-    "Thruxton 1200 R (2016-2022)",
     "Tiger 1200 GT Pro (2022-2026)",
     "Tiger 900 GT Pro (2024-2026)",
     "Tiger 900 Rally (2020-2026)",
@@ -541,101 +544,43 @@ _RAPID_BIKE_EVO_BIKES = [
 # fitment as the maker's list states it ("fits"), and the pages read ("urls").
 _DYNOJET_PC6_BIKES = [
     # Aprilia
-    "RS 457 (2024-2026)",
     "RS 660 (2021-2026)",
     "RS 660 Extrema (2024-2025)",
     "RS 660 Factory (2025)",
     "RSV Mille (2001-2004)",
     "RSV4 1000 (2009-2014)",
-    "RSV4 1100 Factory FW1A (2025-2026)",
-    "RSV4 Factory (2021-2024)",
-    "Shiver 900 (2017-2024)",
     "Tuareg 660 (2022-2026)",
     "Tuono 1000 R (2006-2010)",
-    "Tuono 457 (2025-2026)",
     "Tuono 660 (2021-2026)",
     "Tuono 660 Factory (2022-2026)",
-    "Tuono V4 1100 (2021-2024)",
-    "Tuono V4 Factory (2025-2026)",
     # BMW
-    "F 900 GS (2024-2026)",
-    "F 900 XR (2020-2026)",
     "F850GS (2018-2026)",
-    "F900R (2020-2026)",
-    "HP4 Race (2017-2018)",
     "K1300S (2008-2016)",
-    "K1600 GT (2022-2026)",
-    "M 1000 R (2023-2026)",
-    "M 1000 RR (2025)",
-    "M 1000 XR (2024-2026)",
-    "M1000RR (2021-2024)",
-    "R 12 nineT (2024-2026)",
-    "R 1250 GS (2019-2025)",
-    "R 1250 RT (2021-2024)",
-    "R 1300 GS (2024-2026)",
-    "R 1300 R (2025-2026)",
-    "R 18 (2020-2026)",
     "R nineT (2014-2023)",
     "R1200GS (2013-2018)",
     "S 1000 RR (2015-2018)",
-    "S 1000 RR (2019-2024)",
     "S1000R (2021-2024)",
-    "S1000XR (2020-2026)",
     # Benelli
-    "502C (2020-2025)",
     "Leoncino 500 (2018-2026)",
-    "TNT 600i (2014-2024)",
     "TRK 502 (2017-2024)",
-    # Bimota
-    "Tesi 1D (1991-1995)",
-    "Tesi H2 (2021-2026)",
-    # Buell
-    "1125R (2008-2010)",
-    "XB12R Firebolt (2004-2010)",
     # CFMoto
-    "1250TR-G (2021-2026)",
     "450MT (2024-2026)",
-    "450NK (2024-2026)",
     "450SR (2022-2026)",
-    "650NK (2023-2026)",
     "675SR-R (2024-2026)",
-    "700CL-X Sport (2022-2026)",
-    "800MT Sport (2022-2026)",
-    "800NK (2023-2026)",
     # Ducati
-    "1098 (2007-2008)",
     "1199 Panigale (2012-2014)",
     "1299 Panigale (2015-2017)",
     "848 (2008-2010)",
     "848 EVO (2011-2013)",
     "959 Panigale (2016-2019)",
     "996 Biposto (1999-2001)",
-    "999 (2003-2006)",
-    "DesertX (2022-2026)",
     "Diavel 1260 S (2019-2022)",
-    "Diavel V4 (2023-2026)",
-    "Hypermotard 698 Mono (2024-2026)",
     "Hypermotard 950 (2019-2026)",
     "Monster 1200 (2014-2016)",
-    "Monster 1200 (2017-2021)",
     "Monster 821 (2017-2020)",
-    "Monster 937 (2021-2026)",
-    "Multistrada V2 S (2022-2026)",
-    "Multistrada V4 (2021-2026)",
-    "Multistrada V4 RS (2024-2026)",
     "Panigale V2 (2020-2024)",
-    "Panigale V2 (2025-2026)",
-    "Panigale V4 (2018-2024)",
-    "Panigale V4 (2025)",
-    "Panigale V4R (2019-2025)",
     "Scrambler 1100 (2018-2024)",
     "Scrambler Icon 800 (2015-2022)",
-    "Streetfighter V2 (2022-2025)",
-    "Streetfighter V4 (2020-2024)",
-    "Streetfighter V4 SP (2022-2024)",
-    "Streetfighter V4S (2024-2025)",
-    # EBR
-    "1190RX (2014-2016)",
     # Harley-Davidson
     "Breakout 117 (2023-2026)",
     "Fat Bob 114 (2018-2026)",
@@ -643,74 +588,45 @@ _DYNOJET_PC6_BIKES = [
     "Iron 883 (2016-2022)",
     "Low Rider S 117 (2022-2026)",
     "Low Rider ST (2022-2026)",
-    "Nightster (2022-2026)",
-    "Pan America 1250 (2021-2026)",
     "Road Glide (2023-2026)",
-    "Sportster S (2021-2024)",
     "Street Bob 114 (2021-2026)",
     "V-Rod Muscle (2009-2017)",
     "VRSCA V-Rod (2002-2006)",
-    "X440 (2023-2026)",
     # Honda
-    "CB1000 Hornet (2025-2026)",
-    "CB1000 Hornet SP (2025-2026)",
-    "CB1000R (2021-2024)",
     "CB1100 (2013-2020)",
     "CB500F (2019-2026)",
     "CB500X (2019-2024)",
     "CB650F (2014-2016)",
     "CB650F (2017-2018)",
-    "CB650R (2021-2025)",
-    "CB750 Hornet (2023-2026)",
     "CBR 1000RR Fireblade (2004-2007)",
     "CBR 1000RR Fireblade SP (2017-2019)",
     "CBR 600RR (2007-2012)",
     "CBR 600RR (2013-2020)",
     "CBR1000RR (2008-2012)",
-    "CBR1000RR-R Fireblade SP (2020-2023)",
-    "CBR1000RR-R Fireblade SP (2024-2025)",
-    "CBR500R (2022-2026)",
     "CBR600RR (2024-2026)",
     "CBR650R (2019-2024)",
-    "CBR650R E-Clutch (2024-2026)",
     "CBR929RR Fireblade (2000-2001)",
     "CBR954RR Fireblade (2002-2003)",
-    "CL500 (2023-2026)",
-    "CMX500 Rebel (2017-2026)",
     "CRF1100L Africa Twin (2020-2026)",
     "CRF1100L Africa Twin Adventure Sports (2020-2026)",
-    "NC750X (2021-2026)",
-    "NT1100 (2022-2026)",
-    "NX500 (2024-2026)",
-    "RC213V-S (2015-2016)",
     "Rebel 1100 (2021-2026)",
     "VFR800F Interceptor (2014-2021)",
     "VTR1000 SP2 (RC51) (2002-2006)",
-    "X-ADV 750 (2021-2026)",
-    "XL750 Transalp (2023-2026)",
     # Husqvarna
     "701 Supermoto (2016-2023)",
     "Norden 901 (2022-2026)",
     "Norden 901 Expedition (2025)",
     "Vitpilen 701 (2018-2022)",
-    # Hyosung
-    "GT650R (2010-2017)",
     # Indian
-    "101 Scout (2025-2026)",
     "Challenger (2020-2026)",
     "Chief Bobber Dark Horse (2022-2026)",
     "Chief Dark Horse (2022-2026)",
     "Chieftain Dark Horse (2023-2026)",
-    "FTR 1200 S (2019-2024)",
     "Pursuit Dark Horse (2024-2025)",
     "Scout (2015-2024)",
     "Scout Bobber (2025-2026)",
-    "Sport Chief (2023-2026)",
     # KTM
     "1190 RC8 R (2009-2013)",
-    "1290 Super Adventure R (2021-2026)",
-    "1290 Super Duke R (2022-2024)",
-    "1390 Super Duke R EVO (2024-2026)",
     "690 Duke R (2012-2017)",
     "690 SMC R (2019-2024)",
     "790 Adventure (2019-2022)",
@@ -719,19 +635,15 @@ _DYNOJET_PC6_BIKES = [
     "890 Duke (2020-2023)",
     "890 Duke R (2020-2024)",
     "890 SMT (2023-2026)",
-    "990 Duke (2024-2026)",
-    "990 RC R (2025)",
     # Kawasaki
     "Eliminator 450 (2024-2026)",
     "KLR 650 (2022-2024)",
     "Ninja 1000 (Z1000SX) (2011-2019)",
     "Ninja 1000SX (2020-2026)",
-    "Ninja 1100SX (2025-2026)",
     "Ninja 500 (2024-2026)",
     "Ninja 650 (2020-2024)",
     "Ninja H2 (2015-2023)",
     "Ninja H2 SX (2018-2023)",
-    "Ninja H2 SX SE+ (2024-2026)",
     "Ninja H2R (2015-2026)",
     "Ninja ZX-10R (2004-2005)",
     "Ninja ZX-10R (2006-2007)",
@@ -765,40 +677,21 @@ _DYNOJET_PC6_BIKES = [
     "ZZR1400 (2006-2011)",
     # Kove
     "450 Rally (2023-2026)",
-    "450RR (2023-2026)",
     "800X (2023-2026)",
     # MV Agusta
-    "Brutale 1000 RR (2019-2024)",
-    "Brutale 1000 RR Assen (2024-2025)",
-    "Brutale 800 Dragster (2016-2023)",
-    "Dragster 800 RR (2018-2026)",
-    "F3 800 (2014-2025)",
-    "F3 RR (2024-2026)",
     "F4 1000 R (2010-2018)",
-    "F4 RC (2017-2019)",
-    "Superveloce 1000 Serie Oro (2025)",
-    # Moto Guzzi
-    "V100 Mandello S (2022-2026)",
-    "V85 TT (2019-2026)",
     # Royal Enfield
     "Bear 650 (2024-2025)",
     "Bullet 500 (2008-2020)",
-    "Classic 650 (2025-2026)",
     "Continental GT 650 (2018-2024)",
-    "Guerrilla 450 (2024-2026)",
     "Himalayan 411 (2016-2023)",
-    "Himalayan 450 (2024)",
     "Interceptor 650 (2018-2024)",
-    "Scram 411 (2022-2026)",
-    "Scram 440 (2025-2026)",
     "Shotgun 650 (2024-2026)",
     "Super Meteor 650 (2023-2026)",
     # Suzuki
-    "B-King (2008-2012)",
     "GSF1250 Bandit (2007-2016)",
     "GSX-8R (2024-2026)",
     "GSX-8S (2023-2026)",
-    "GSX-8T (2025-2026)",
     "GSX-R 1000 (2001-2002)",
     "GSX-R 1000 (2003-2004)",
     "GSX-R 1000 (2007-2008)",
@@ -812,11 +705,7 @@ _DYNOJET_PC6_BIKES = [
     "GSX-R 750 (2011-2024)",
     "GSX-R1000R (2026)",
     "GSX-R750 K5 (2005-2006)",
-    "GSX-S1000 (2021-2024)",
-    "GSX-S1000GT (2022-2026)",
-    "GSX-S1000GX (2024-2026)",
     "GSX-S750 (2015-2021)",
-    "GSX-S950 (2022-2026)",
     "GSX1400 (2001-2008)",
     "Hayabusa (2008-2012)",
     "Hayabusa (2021-2024)",
@@ -834,35 +723,24 @@ _DYNOJET_PC6_BIKES = [
     # Triumph
     "Bonneville Bobber (2017-2024)",
     "Bonneville T100 (2017-2020)",
-    "Bonneville T100 (2021-2026)",
     "Bonneville T120 (2016-2026)",
-    "Daytona 660 (2024-2025)",
     "Daytona 675 (2013-2017)",
-    "Daytona 955i (2002-2005)",
     "Rocket 3 R (2020-2026)",
-    "Rocket 3 Storm R (2024-2026)",
     "Scrambler 1200 XE (2023-2026)",
     "Speed Triple 1050 (2005-2010)",
     "Speed Triple 1050 (2011-2015)",
-    "Speed Triple 1200 RR (2022-2026)",
     "Speed Triple 1200 RS (2021-2024)",
     "Speed Twin 1200 (2019-2020)",
     "Speed Twin 1200 (2021-2024)",
-    "Speed Twin 1200 (2025-2026)",
     "Speed Twin 1200 RS (2024-2026)",
     "Speed Twin 900 (2019-2024)",
-    "Sprint ST 955i (2003-2004)",
     "Street Triple 675 (2007-2012)",
     "Street Triple 765 R (2023-2026)",
     "Street Triple 765 RS (2020-2024)",
     "Thruxton 1200 R (2016-2022)",
-    "Tiger 1200 GT Pro (2022-2026)",
-    "Tiger 900 GT Pro (2024-2026)",
     "Tiger 900 Rally (2020-2026)",
     "Tiger Sport 660 (2022-2026)",
-    "Tiger Sport 800 (2025-2026)",
     "Trident 660 (2021-2026)",
-    "Trident 800 (2026)",
     # Yamaha
     "FJR1300 (2013-2022)",
     "FZ1 Fazer (2006-2015)",
@@ -874,12 +752,10 @@ _DYNOJET_PC6_BIKES = [
     "MT-09 SP (2021-2024)",
     "MT-09 Y-AMT (2024-2026)",
     "MT-10 (2016-2021)",
-    "MT-10 SP (2022-2026)",
     "Super Tenere XT1200Z (2014-2021)",
     "Tenere 700 (2019-2026)",
     "Tenere 700 World Raid (2022-2026)",
     "Tracer 7 (2020-2026)",
-    "Tracer 9 GT (2021-2026)",
     "VMAX 1700 (2009-2020)",
     "XSR700 (2018-2020)",
     "XSR700 (2021-2024)",
@@ -911,7 +787,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "RSV4 1000 (2009-2014)",
     "RSV4 1100 Factory FW1A (2025-2026)",
     "RSV4 Factory (2021-2024)",
-    "Shiver 900 (2017-2024)",
     "Tuareg 660 (2022-2026)",
     "Tuono 1000 R (2006-2010)",
     "Tuono 457 (2025-2026)",
@@ -948,30 +823,18 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "S1000R (2021-2024)",
     "S1000XR (2020-2026)",
     # Bajaj
-    "Avenger Cruise 220 (2015-2024)",
-    "Avenger Street 160 (2016-2020)",
-    "Avenger Street 220 (2015-2024)",
-    "Dominar 250 (2020-2024)",
     "Dominar 400 (2019-2024)",
     "Pulsar 150 (2009-2023)",
     "Pulsar 200 (2007-2012)",
     "Pulsar 220F (2007-2024)",
-    "Pulsar F250 (2021-2024)",
-    "Pulsar N150 (2022-2026)",
-    "Pulsar N160 (2023-2024)",
-    "Pulsar N250 (2021-2024)",
     "Pulsar NS 200 (2017-2024)",
-    "Pulsar NS160 (2017-2024)",
     "Pulsar NS200 (2012-2016)",
     "Pulsar NS200 BS6 (2020-2026)",
-    "Pulsar NS400Z (2024-2026)",
-    "Pulsar P150 (2023-2024)",
     "Pulsar RS 200 (2015-2024)",
     # Buell
     "1125R (2008-2010)",
     "XB12R Firebolt (2004-2010)",
     # CFMoto
-    "1250TR-G (2021-2026)",
     "300NK (2024-2026)",
     "300SR (2024-2026)",
     "450MT (2024-2026)",
@@ -989,8 +852,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "848 (2008-2010)",
     "848 EVO (2011-2013)",
     "959 Panigale (2016-2019)",
-    "996 Biposto (1999-2001)",
-    "999 (2003-2006)",
     "DesertX (2022-2026)",
     "Diavel 1260 S (2019-2022)",
     "Diavel V4 (2023-2026)",
@@ -1015,30 +876,20 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "Streetfighter V4 SP (2022-2024)",
     "Streetfighter V4S (2024-2025)",
     # Harley-Davidson
-    "Breakout 117 (2023-2026)",
     "Fat Bob 114 (2018-2026)",
     "Forty-Eight (2016-2022)",
     "Iron 883 (2016-2022)",
-    "Low Rider S 117 (2022-2026)",
-    "Low Rider ST (2022-2026)",
-    "Nightster (2022-2026)",
-    "Pan America 1250 (2021-2026)",
     "Road Glide (2023-2026)",
-    "Sportster S (2021-2024)",
     "Street Bob 114 (2021-2026)",
     "V-Rod Muscle (2009-2017)",
     "VRSCA V-Rod (2002-2006)",
     "X440 (2023-2026)",
     # Honda
-    "CB Hornet 160R (2016-2022)",
     "CB1000 Hornet (2025-2026)",
     "CB1000 Hornet SP (2025-2026)",
     "CB1000R (2021-2024)",
     "CB1100 (2013-2020)",
-    "CB150R StreetFire (Indonesia) (2017-2024)",
-    "CB200X (2022-2026)",
     "CB300F (2022-2025)",
-    "CB350RS (2021-2025)",
     "CB400X (2023-2026)",
     "CB500F (2019-2026)",
     "CB500X (2019-2024)",
@@ -1057,8 +908,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "CBR1100XX Super Blackbird (1997-1998)",
     "CBR150R (Indonesia) (2021-2026)",
     "CBR250RR (Indonesia) (2017-2019)",
-    "CBR250RR SP (Indonesia) (2020-2022)",
-    "CBR250RR SP (Indonesia) (2023-2026)",
     "CBR300R (2014-2018)",
     "CBR500R (2022-2026)",
     "CBR600RR (2024-2026)",
@@ -1068,7 +917,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "CBR900RR Fireblade (1992-1995)",
     "CBR929RR Fireblade (2000-2001)",
     "CBR954RR Fireblade (2002-2003)",
-    "CL250 (2023-2026)",
     "CL500 (2023-2026)",
     "CMX500 Rebel (2017-2026)",
     "CR500R (1989-2001)",
@@ -1076,27 +924,13 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "CRF1100L Africa Twin Adventure Sports (2020-2026)",
     "CRF250L (2021-2024)",
     "CRF300L Rally (2021-2026)",
-    "H'ness CB350 (2020-2025)",
-    "Hornet 2.0 (2020-2026)",
     "NC750X (2021-2026)",
-    "NS400R (1985-1987)",
     "NT1100 (2022-2026)",
     "NX500 (2024-2026)",
-    "RC213V-S (2015-2016)",
-    "RC30 (VFR750R) (1988-1992)",
-    "RS150R (Malaysia) (2017-2026)",
     "Rebel 1100 (2021-2026)",
-    "SP 160 (2024-2025)",
-    "SP160 (2023-2026)",
-    "Sonic 150R (Indonesia) (2015-2022)",
-    "Supra GTR 150 (Indonesia) (2016-2018)",
-    "Supra GTR 150 (Indonesia) (2019-2024)",
-    "Unicorn (2020-2026)",
     "VFR800F Interceptor (2014-2021)",
     "VTR1000 SP2 (RC51) (2002-2006)",
-    "Winner X (Vietnam) (2019-2026)",
     "X-ADV 750 (2021-2026)",
-    "X-Blade 160 (2018-2024)",
     "XL750 Transalp (2023-2026)",
     # Husqvarna
     "701 Supermoto (2016-2023)",
@@ -1122,7 +956,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "1290 Super Adventure R (2021-2026)",
     "1290 Super Duke R (2022-2024)",
     "1390 Super Duke R EVO (2024-2026)",
-    "160 Duke (2025-2026)",
     "250 Adventure (2020-2026)",
     "390 Adventure (2020-2026)",
     "390 Adventure SW (2024-2025)",
@@ -1136,7 +969,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "890 Duke R (2020-2024)",
     "890 SMT (2023-2026)",
     "990 Duke (2024-2026)",
-    "990 RC R (2025)",
     "Duke 200 (2017-2023)",
     "Duke 250 (2017-2023)",
     "Duke 390 (2013-2016)",
@@ -1148,7 +980,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "750 H2 Mach IV (1972-1975)",
     "Eliminator 450 (2024-2026)",
     "KLR 650 (2022-2024)",
-    "KLX 230 (2020-2026)",
     "KLX300 (2021-2026)",
     "Ninja 1000 (Z1000SX) (2011-2019)",
     "Ninja 1000SX (2020-2026)",
@@ -1160,11 +991,9 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "Ninja H2 (2015-2023)",
     "Ninja H2 SX (2018-2023)",
     "Ninja H2 SX SE+ (2024-2026)",
-    "Ninja H2R (2015-2026)",
     "Ninja RR Mono 250 (Indonesia) (2014-2017)",
     "Ninja ZX-12R (2000-2006)",
     "Ninja ZX-14R (2012-2023)",
-    "Ninja ZX-25R (Indonesia) (2020-2026)",
     "Ninja ZX-4R (2024-2026)",
     "Ninja ZX-4RR (2023-2026)",
     "Ninja ZX-6R (2003-2004)",
@@ -1176,13 +1005,8 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "Versys 1000 SE (2022-2024)",
     "Versys 650 (2015-2020)",
     "Versys 650 (2021-2024)",
-    "Versys-X 300 (2017-2024)",
     "Vulcan S (2015-2026)",
-    "W230 (2024-2026)",
-    "W800 (2019-2026)",
     "Z 650 (2017-2024)",
-    "Z H2 (2020-2025)",
-    "Z H2 SE (2024-2025)",
     "Z1000 (2014-2021)",
     "Z400 (2019-2026)",
     "Z500 (2024-2026)",
@@ -1197,27 +1021,17 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "ZX-9R Ninja (1994-1997)",
     "ZZR1400 (2006-2011)",
     # Moto Guzzi
-    "V100 Mandello S (2022-2026)",
     "V85 TT (2019-2026)",
-    # Norton
-    "Commando 961 SP (2023-2026)",
-    "V4SV (2022-2026)",
     # Royal Enfield
     "Bullet 350 (2023-2026)",
     "Bullet 500 (2008-2020)",
     "Classic 350 (2021-2026)",
     "Classic 350 Halcyon (2024-2025)",
-    "Classic 650 (2025-2026)",
     "Goan Classic 350 (2024-2025)",
-    "Guerrilla 450 (2024-2026)",
     "Himalayan 411 (2016-2023)",
-    "Himalayan 450 (2024)",
     "Hunter 350 (2022-2026)",
     "Meteor 350 (2020-2026)",
     "Scram 411 (2022-2026)",
-    "Scram 440 (2025-2026)",
-    "Shotgun 650 (2024-2026)",
-    "Super Meteor 650 (2023-2026)",
     "Thunderbird 350 (2012-2019)",
     # Suzuki
     "B-King (2008-2012)",
@@ -1244,18 +1058,12 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "GSX-S1000GX (2024-2026)",
     "GSX-S750 (2015-2021)",
     "GSX-S950 (2022-2026)",
-    "GSX1400 (2001-2008)",
     "GT750 'Water Buffalo' (1971-1977)",
-    "Gixxer 155 (2014-2024)",
-    "Gixxer 250 (2019-2025)",
-    "Gixxer SF 150 (2019-2026)",
-    "Gixxer SF 250 (2019-2025)",
     "Hayabusa (2008-2012)",
     "Hayabusa (2021-2024)",
     "Hayabusa 25th Anniversary (2024)",
     "Hayabusa GSX1300R Gen1",
     "Katana (2019-2024)",
-    "RG500 Gamma (1985-1987)",
     "Raider R150 Fi (2017-2026)",
     "SV650 (2016-2026)",
     "SV650X (2018-2024)",
@@ -1265,21 +1073,16 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "V-Strom 650 (DL650) (2012-2016)",
     "V-Strom 650 (DL650) (2017-2023)",
     "V-Strom 800DE (2023-2026)",
-    "V-Strom SX 250 (2022-2026)",
     # Triumph
     "Bonneville Bobber (2017-2024)",
     "Bonneville T100 (2017-2020)",
     "Bonneville T100 (2021-2026)",
     "Bonneville T120 (2016-2026)",
-    "Daytona 660 (2024-2025)",
     "Daytona 675 (2013-2017)",
     "Daytona 955i (2002-2005)",
-    "Rocket 3 R (2020-2026)",
-    "Rocket 3 Storm R (2024-2026)",
     "Scrambler 1200 XE (2023-2026)",
     "Scrambler 400X (2023-2026)",
     "Speed 400 (2023-2024)",
-    "Speed T4 (2024-2026)",
     "Speed Triple 1050 (2005-2010)",
     "Speed Triple 1050 (2011-2015)",
     "Speed Triple 1200 RR (2022-2026)",
@@ -1294,7 +1097,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "Street Triple 765 R (2023-2026)",
     "Street Triple 765 RS (2020-2024)",
     "Thruxton 1200 R (2016-2022)",
-    "Tiger 1200 GT Pro (2022-2026)",
     "Tiger 900 GT Pro (2024-2026)",
     "Tiger 900 Rally (2020-2026)",
     "Tiger Sport 660 (2022-2026)",
@@ -1302,16 +1104,11 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "Trident 660 (2021-2026)",
     "Trident 800 (2026)",
     # Yamaha
-    "Aerox 155 (SE Asia) (2020-2026)",
     "Exciter 150 (Vietnam) (2015-2020)",
     "FJR1300 (2013-2022)",
-    "FZ-S FI V3 (2019-2026)",
-    "FZ-X (2021-2024)",
     "FZ1 Fazer (2006-2015)",
-    "FZ25 (2017-2023)",
     "FZ6 Fazer (2004-2009)",
     "FZR1000 EXUP (1989-1995)",
-    "FZS 25 (2023-2024)",
     "MT-01 (2005-2012)",
     "MT-03 (2020-2025)",
     "MT-07 (2018-2024)",
@@ -1321,14 +1118,7 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "MT-09 Y-AMT (2024-2026)",
     "MT-10 (2016-2021)",
     "MT-10 SP (2022-2026)",
-    "MT-15 (Indonesia) (2019-2024)",
-    "MT-15 V1 (2019-2020)",
-    "MT-15 V2 (2021-2024)",
-    "MT-25 (2014-2026)",
     "RD350 (1973-1975)",
-    "RD400 Daytona (1976-1979)",
-    "RD500LC (1984-1986)",
-    "RZV500R (Japan) (1984-1986)",
     "SR400 (2014-2020)",
     "Super Tenere XT1200Z (2014-2021)",
     "Tenere 700 (2019-2026)",
@@ -1337,7 +1127,6 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "Tracer 9 GT (2021-2026)",
     "VMAX 1200 (1985-2007)",
     "VMAX 1700 (2009-2020)",
-    "XSR155 (2019-2026)",
     "XSR700 (2018-2020)",
     "XSR700 (2021-2024)",
     "XSR900 (2022-2026)",
@@ -1361,6 +1150,37 @@ _KN_REPLACEMENT_FILTER_BIKES = [
     "YZF-R6 (5SL) (2003-2005)",
     "YZF-R7 (2022-2026)",
     "YZF-R9 (2025)",
+]
+
+# section 80: the Ducatis a Termignoni complete system is listed for, and
+# four kept unverified (fit_checks.py)
+_TERMIGNONI_DUCATI_BIKES = [
+    "848 (2008-2010)",
+    "848 EVO (2011-2013)",
+    "959 Panigale (2016-2019)",
+    "996 Biposto (1999-2001)",
+    "999 (2003-2006)",
+    "1098 (2007-2008)",
+    "1199 Panigale (2012-2014)",
+    "1299 Panigale (2015-2017)",
+    "DesertX (2022-2026)",
+    "Diavel 1260 S (2019-2022)",
+    "Diavel V4 (2023-2026)",
+    "Hypermotard 950 (2019-2026)",
+    "Monster 1200 (2014-2016)",
+    "Monster 1200 (2017-2021)",
+    "Multistrada V2 S (2022-2026)",
+    "Multistrada V4 (2021-2026)",
+    "Panigale V2 (2020-2024)",
+    "Panigale V2 (2025-2026)",
+    "Panigale V4 (2018-2024)",
+    "Panigale V4 (2025)",
+    "Panigale V4R (2019-2025)",
+    "Scrambler Icon 800 (2015-2022)",
+    "Streetfighter V2 (2022-2025)",
+    "Streetfighter V4 (2020-2024)",
+    "Streetfighter V4 SP (2022-2024)",
+    "Streetfighter V4S (2024-2025)",
 ]
 
 NAMED_FITMENT: dict[str, dict] = {
@@ -1753,7 +1573,7 @@ NAMED_FITMENT: dict[str, dict] = {
     # Evo Sportster Harley-Davidsons, and the V-Rod
     "TRASK-VT-TURBO": {
         "add": {
-            "manufacturers": ["Harley-Davidson", "Indian"],
+            "manufacturers": ["Harley-Davidson"],
             "models": _TRASK_TURBO_BIKES,
         },
         "fits": (
@@ -1763,13 +1583,33 @@ NAMED_FITMENT: dict[str, dict] = {
             "Evo Sportsters' (Sportster kit 'designed for 1200cc or larger', "
             "product page '2007+ Sportster'); a V-Rod turbo kit page. None "
             "named for the Revolution Max Sportster S, Nightster or Pan "
-            "America; no Indian turbo kit found"
+            "America, the 883 cc Sportster or any Indian"
         ),
         "urls": [
             "https://traskperformance.com/pages/trask-turbo-systems",
             "https://traskperformance.com/products/trask-sportster-turbo",
             "https://traskperformance.com/pages/sportster-turbo-kits",
             "https://www.traskperformance.com/pages/v-rod-turbo-kits",
+        ],
+    },
+    # section 80: Termignoni's complete systems are sold per Ducati
+    "TERM-TI-FS": {
+        "add": {
+            "manufacturers": ["Ducati"],
+            "models": _TERMIGNONI_DUCATI_BIKES,
+        },
+        "fits": (
+            "Termignoni complete exhaust systems for Ducati, its own or made "
+            "for Ducati Performance, by bike. None for the Monster 821 and 937 "
+            "(silencers only), the Scrambler 1100 (a racing manifold and "
+            "silencers, sold apart) or the Multistrada V4 RS (Ducati's system "
+            "is made by Akrapovič)"
+        ),
+        "urls": [
+            "https://www.termignoni.it/en/ducati/",
+            "https://www.ducati.com/us/en/accessories/ACC012325",
+            "https://www.omniaracing.net/en/termignoni-racing-titanium-full-"
+            "exhaust-system-ducati-panigale-v2v2s-2025-p-671186.html",
         ],
     },
     # section 76: Rapid Bike's add-on modules are sold per model; Dimsport's
@@ -1780,9 +1620,9 @@ NAMED_FITMENT: dict[str, dict] = {
         "add": {"models": _RAPID_BIKE_EVO_BIKES},
         "drop": {"displacement_min_cc": 300},
         "fits": (
-            "Rapid Bike EVO fuel controller (Dimsport; EVO, EVO 2 or Easy kit "
-            "by bike): the models Dimsport's Rapid Bike application list names "
-            "under 31 makes, without years. None for Harley-Davidson, Indian, "
+            "Rapid Bike EVO fuel controller (Dimsport; EVO or EVO 2 by bike): "
+            "the models Dimsport's Rapid Bike application list names under 31 "
+            "makes. None for Harley-Davidson, Indian, "
             "Bajaj, Hero, TVS, Jawa, Yezdi, Hyosung, Mahindra, QJ Motor, "
             "Zontes, Benda, Bimota, Norton, BSA or EBR; Royal Enfield's list "
             "names the Continental GT 500 only, MV Agusta's the Brutale 990 "
@@ -1824,10 +1664,10 @@ NAMED_FITMENT: dict[str, dict] = {
         },
         "fits": (
             "Dynojet Power Commander 6 fuel-injection tuner, sold per bike: "
-            "the fuel-injected four-strokes from 400 cc of the makes on "
-            "Dynojet's brand list (dealer PC6 pages sampled by make). None "
+            "the bikes Dynojet's own pages or a dealer's PC6 page names. None "
             "for QJ Motor, Norton, Benda, Hero, BSA or Zontes (not on "
-            "Dynojet's brand list); carburetted bikes (CBR900RR 1992-99, "
+            "Dynojet's brand list), nor for the catalog's Bimota, Buell, EBR, "
+            "Hyosung or Moto Guzzi bikes; carburetted bikes (CBR900RR 1992-99, "
             "RC30, CBR1100XX 1997-98, ZX-7R, ZX-9R, ZRX1200R, FZR1000 EXUP, "
             "VMAX 1200, GSX-R 750 1985-87) take no fuel-injection tuner"
         ),
@@ -1843,9 +1683,8 @@ NAMED_FITMENT: dict[str, dict] = {
         "add": {"models": _KN_REPLACEMENT_FILTER_BIKES},
         "drop": {"displacement_min_cc": 300},
         "fits": (
-            "K&N replacement (drop-in) air filter, sold per bike: the bikes of "
-            "the makes on K&N's manufacturer list that the three generic K&N "
-            "rows reached. None for Benelli, Hero, Hyosung, Jawa, Kove, "
+            "K&N replacement (drop-in) air filter, sold per bike: the bikes "
+            "K&N's model lists or a K&N dealer's page names. None for Benelli, Hero, Hyosung, Jawa, Kove, "
             "Mahindra, MV Agusta, QJ Motor, TVS, Yezdi, Zontes, Benda, BSA, "
             "Bimota or EBR (not on K&N's list); bikes with a bike-named K&N "
             "row (R15 V4, RE 650s, CB300R, ZX-10R) take that row"

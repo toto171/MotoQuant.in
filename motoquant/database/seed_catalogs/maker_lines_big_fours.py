@@ -71,7 +71,6 @@ HAYABUSAS: tuple[str, ...] = BIG_FOUR_BIKES[:4]
 
 _NONE = "neither read found a Yoshimura exhaust for it"
 _BUSA_ROW = "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)"
-_BUSA_ROW_U = "row YO-HAYA-R77-TI holds it as unverified (section 45)"
 
 BIG_FOUR_LINES: dict[str, dict] = {
     "YO-HAYA-R77-TI": {
@@ -95,13 +94,12 @@ BIG_FOUR_LINES: dict[str, dict] = {
                 "full exhaust 11211AP520; HEPTA FORCE full exhaust "
                 "110-592-A0xx0, Hayabusa 2021 on (instruction sheet)"
             ),
-        },
-        "unverified": {
             _BUSA_25: (
-                "the full-system listings name the Hayabusa 2022-2024, not the "
-                "25th Anniversary edition"
+                "AT2 stainless full exhaust 11211AP520, Hayabusa 25th "
+                "Anniversary Edition 2024"
             ),
         },
+        "unverified": {},
         "removed": {},
         "urls": [
             "https://nicecycle.com/Suzuki-GSX1300R-Hayabusa-Yoshimura-Exhaust-p/"
@@ -117,6 +115,7 @@ BIG_FOUR_LINES: dict[str, dict] = {
             "exhaust-w-stainless-muffler-11211ap520",
             "https://www.yoshimura-jp.com/wp/wp-content/uploads/2025/06/"
             "110-592-A0xx0-Hayabusa21-フルエキHEPTA-FORCE-取扱説明書-1.pdf",
+            "https://www.cyclegear.com/parts/yoshimura-at2-race-exhaust-system-suzuki-hayabusa-2022",
         ],
     },
     "YO-1200-ALPHA": {
@@ -136,7 +135,7 @@ BIG_FOUR_LINES: dict[str, dict] = {
             _BUSA_1: _BUSA_ROW,
             _BUSA_08: _BUSA_ROW,
             _BUSA_21: _BUSA_ROW,
-            _BUSA_25: _BUSA_ROW_U,
+            _BUSA_25: _BUSA_ROW,
             _FJR: "Yoshimura lists the R-77 slip-on only (FJR1300A 2013-2022)",
             _BANDIT: (
                 "Yoshimura lists slip-ons only (R-77, TRS, RS-3, HEPTA FORCE) "
