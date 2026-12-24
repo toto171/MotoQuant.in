@@ -11,6 +11,16 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — parts fit only the bikes a maker's or dealer's page names (2026-12-24)
+- Read again, bike by bike, the 473 part and bike pairs the audit had kept as
+  unverified. 185 are now checked, 236 are dropped and 52 stay unverified with
+  a reason each (`scripts/mod_fitment_reads_2026_12.json`).
+- Mostly the Dynojet Power Commander 6 (336 -> 214 bikes) and K&N's
+  replacement filter (441 -> 355). Trask's turbo loses the Indians and the
+  Iron 883, Termignoni's Ducati system four bikes, the Rapid Bike EVO nine.
+- Fits 35,918 -> 35,682; no part value or stock time changes (report section
+  80).
+
 ### Fixed — a fresh build gives five full systems the mass change that ships (2026-12-22)
 - The seed's flat stock exhaust weights put five full systems (Yoshimura and
   Akrapovič 600 cc, Yoshimura and Arrow Hayabusa, Vance & Hines Hi-Output

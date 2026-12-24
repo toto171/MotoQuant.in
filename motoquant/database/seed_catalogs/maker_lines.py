@@ -50,6 +50,10 @@ the three generic sport slip-on rows, from ``maker_lines_slipons.py``;
 section 45: Yoshimura's two full-system rows for inline fours over 1,150 cc,
 from ``maker_lines_big_fours.py``; section 46: Daytona's 150 cc exhaust row,
 from ``maker_lines_daytona.py`` (each entry there names its section).
+
+Section 80 read the bikes sections 42-46 had left unverified again: nine moved
+to ``listed`` and four to ``removed`` (their notes say section 80), and the
+others stay unverified.
 """
 
 from __future__ import annotations
@@ -342,14 +346,9 @@ MAKER_LINES: dict[str, dict] = {
             _CBR600_24: "LV One Evo slip-on, CBR600RR 2024-2026",
             _GSXR600_0607: "GP Style 1811-2782, GSX-R 600 2006-2007",
             _GSXR600_0810: "GP Pro Evo II slip-on, GSX-R600/750 2008-2010",
+            _GSXR600_11: "Factory S 8525S (carbon) and 8526S (steel), GSX-R 600 2011-2016",
         },
-        "unverified": {
-            _GSXR600_11: (
-                "one read reported a LeoVince Factory S for the GSX-R600 "
-                "2011-2017; no page naming it was found again (LeoVince sells "
-                "a Factory S for the 2013-2017 ZX-6R)"
-            ),
-        },
+        "unverified": {},
         "removed": {
             _CBR650R: (
                 "LeoVince lists the LV-14 R full system for it and no "
@@ -381,6 +380,8 @@ MAKER_LINES: dict[str, dict] = {
             "650-r-2019-2025",
             "https://www.leovince.com/en-au/product/14300e-lv-pro-honda-cb-650-r-"
             "neo-sports-cafe-2019-2023-2",
+            "https://em-moto.com/en/8525s.html",
+            "https://www.centroricambiamato.com/shop/marmitta-leovince-factory-s-inox-carbonio-8526s",
         ],
     },
 }

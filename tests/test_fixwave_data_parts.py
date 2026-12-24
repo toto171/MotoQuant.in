@@ -443,7 +443,8 @@ class TestFitment:
         cats = {p["category_name"] for p in db.parts.list_compatible_for_bike(3)}
         assert "boost_kit" in cats
 
-    def test_trask_turbo_reaches_m8_and_thunderstroke_big_twins(self, db):
+    def test_trask_turbo_reaches_the_m8_big_twins_and_no_indian(self, db):
+        # Trask's turbo page names Harley-Davidsons only (mod audit section 80)
         trask = _parts_where(db, "p.part_number = 'TRASK-VT-TURBO'")[0]
         big = [
             b
@@ -452,8 +453,11 @@ class TestFitment:
             and b["cylinder_config"] == "V2"
             and 1750 < (b["displacement_cc"] or 0) <= 1950
         ]
-        assert len(big) >= 12
-        assert all(is_compatible(trask, b)[0] for b in big)
+        makes = [b["manufacturer"] for b in big if is_compatible(trask, b)[0]]
+        assert makes == [
+            b["manufacturer"] for b in big if b["manufacturer"] == "Harley-Davidson"
+        ]
+        assert len(makes) >= 6
 
     def test_search_for_unknown_bike_returns_nothing(self, db):
         """Old: the whole catalog (593 parts) came back as 'compatible'."""

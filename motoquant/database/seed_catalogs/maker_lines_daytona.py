@@ -238,9 +238,12 @@ DAYTONA_LINES: dict[str, dict] = {
                 "accessories (2019); GP Taper muffler for the MT-15 / R15 VVA "
                 "(dealer)"
             ),
+            _MT15_V1: (
+                "Daytona GP Taper DB Killer among Yamaha Indonesia's official "
+                "MT-15 accessories, 2019 (two press lists; the same bike)"
+            ),
         },
         "unverified": {
-            _MT15_V1: _INDONESIAN_MT15,
             _MT15_V2: _INDONESIAN_MT15,
             _XSR155: (
                 "Daytona GP Taper XSR 155, Yamaha part 90798-C0284 (dealer "
@@ -323,6 +326,8 @@ DAYTONA_LINES: dict[str, dict] = {
             "https://japan.webike.net/products/25937123.html",
             "https://www.webike.id/en/br/daytona-177",
             "https://www.tokopedia.com/find/knalpot-daytona-vixion",
+            "https://terasbiker.com/2019/03/12/nih-daftar-20-aksesoris-resmi-yamaha-mt-15-yang-bikin-ganteng-maksimal/",
+            "https://www.liputan6.com/otomotif/read/3913813/deretan-obat-ganteng-resmi-untuk-yamaha-mt-15",
         ],
     },
 }

@@ -3,13 +3,13 @@ reports/mod_audit_2026_12.md).
 
 * the PC6 is one row: the made-up "PCVI Stage 1/2" copies are removed
   (``phantom_parts.py``);
-* it fits the fuel-injected four-strokes from 400 cc of the makes on
-  Dynojet's brand list (``named_fitment.py``), checked where a sampled dealer
-  PC6 page names the bike and unverified elsewhere (``fit_checks.py``);
+* it fits the bikes Dynojet's own pages or a dealer's PC6 page names
+  (``named_fitment.py``, section 80), and a few unverified ones, each with
+  its reason (``fit_checks.py``);
 * it carries no launch control, which no Dynojet listing read names
   (``map_devices.UNLISTED_FEATURES``), in the shipped catalog and a fresh
   seed;
-* the evidence file holds both reads and a dealer page per checked bike.
+* the evidence holds both reads and a page per checked bike.
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from motoquant.database.seed_catalogs.phantom_parts import REMOVED_PARTS
 _REPO = Path(__file__).resolve().parent.parent
 _SHIPPED_DB = _REPO / "motoquant.db"
 _EVIDENCE = _REPO / "scripts" / "mod_evidence_2026_12.json"
+_READS = _REPO / "scripts" / "mod_fitment_reads_2026_12.json"
 _PN = "DJ-PC6"
 _REMOVED = ("DJ-PCVI-S1", "DJ-PCVI-S2")
 _NOT_DYNOJET = ("QJ Motor", "Norton", "Benda", "Hero", "BSA", "Zontes")
@@ -103,7 +104,7 @@ def test_the_pc6_is_one_row(shipped, fresh):
 def test_the_pc6_fits_dynojets_makes_and_no_carburetted_bike(shipped, fresh):
     rows, makes = shipped
     models = NAMED_FITMENT[_PN]["add"]["models"]
-    assert len(models) == len(set(models)) == 336
+    assert len(models) == len(set(models)) == 214
     for row in (rows[_PN], fresh[_PN]):
         match = _j(row["fitment_rules"])["match"]
         assert match["models"] == models
@@ -114,10 +115,10 @@ def test_the_pc6_fits_dynojets_makes_and_no_carburetted_bike(shipped, fresh):
     assert not {makes[m] for m in models} & set(_NOT_DYNOJET)
     assert not set(_CARBURETTED) & set(models)
     checks = FIT_CHECKS[_PN]
-    assert (len(checks["checked"]), len(checks["unverified"])) == (79, 257)
-    # a variant-only dealer page does not check the base model
-    assert "V-Strom 1050 (2020-2022)" in checks["unverified"]
-    assert "YZF-R6 (2006-2007)" in checks["unverified"]
+    assert (len(checks["checked"]), len(checks["unverified"])) == (196, 18)
+    # Dynojet's V-Strom 1050 page stops at 2022; a dealer alone runs it to 2025
+    assert "V-Strom 1050 (2020-2022)" in checks["checked"]
+    assert "V-Strom 1050 (2023-2026)" in checks["unverified"]
 
 
 def test_the_pc6_has_no_launch_control(shipped, fresh):
@@ -135,7 +136,14 @@ def test_evidence_holds_both_reads_and_a_page_per_checked_bike():
     d = json.loads(_EVIDENCE.read_text(encoding="utf-8"))
     ev = d["dynojet_pc6"]
     checked = set(FIT_CHECKS[_PN]["checked"])
-    assert set(ev["dealer_pages"]) == checked
+    reads = json.loads(_READS.read_text(encoding="utf-8"))["rows"]
+    read = {
+        r["bike"]
+        for r in reads
+        if r["part_number"] == _PN and r["decision"] == "checked"
+    }
+    assert not read & set(ev["dealer_pages"])
+    assert set(ev["dealer_pages"]) | read == checked
     for bike, url in ev["dealer_pages"].items():
         assert "dynojet-power-commander-6-" in url, bike
     assert ev["dropped"] == {
