@@ -10,7 +10,7 @@ Uses scipy.optimize.differential_evolution (global, derivative-free) for the
 first coarse pass, followed by scipy.optimize.minimize(method='Nelder-Mead')
 for local refinement.  Both stages honour each spec's declared ``bounds``
 (the refinement is bounded Nelder-Mead). A bike whose own value lies outside
-a spec's bounds (the FTR 1200 S has cd 1.023 against the presets' 0.95) has
+a spec's bounds (the FTR 1200 S has cd 0.965 against the presets' 0.95) has
 those bounds widened to reach it, so the fit starts from the real config and
 "no change" stays a possible answer. A fitted value pinned to a bound is
 listed in ``params_at_bounds`` and the result is not reported as converged:

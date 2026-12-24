@@ -181,6 +181,14 @@ SUZUKI_GSXR1000_L7 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 202 (Suzuki's 202 PS). Suzuki GSX-R1000
         # press information (suzuki.gr PDF) 'Max output 148.6kw / 13,200rpm (202ps)',
         # 117.6 Nm @ 10,800; moto-data the same. 148.6 kW = 199.3 hp.
+        "rated_power": {
+            "kw": 148.6,
+            "reads": [
+                "Suzuki global news release, 4 Oct 2016 ('Main specification (for European specification)', GSX-R1000 and GSX-R1000R): 'Maximum output: 148.6kW (202ps)/13,200rpm [...] Maximum torque: 117.6Nm (12.0kgfm)/10,800rpm' (https://www.globalsuzuki.com/globalnews/2016/1004.html)",
+                "Motorrad & Reisen Datenbank (Baujahr 2020): '202 PS ( 149 kW ) bei 13.200 U/min [...] 118 Nm bei 10.800 U/min' (https://www.motorradundreisen.de/motorraddatenbank/suzuki/gsx-r1000-10462.html)",
+            ],
+            "note": "Suzuki contradicts itself: its digital library prints 145 kW (197 PS). The European launch figure is kept, as elsewhere in the catalog",
+        },
         "peak_power_hp": 199.3,
         "peak_power_rpm": 13200,
         "peak_torque_nm": 117.6,
@@ -227,6 +235,13 @@ SUZUKI_HAYABUSA_GEN2 = spec_from_dict(
         # 155 Nm @ 7,200 (suzukicycles.org '194 hp (145 kW)'; Motorrad & Reisen '197 PS
         # (145 kW)'). 145 kW = 194.4 hp. The litre-sport line moved to 194 hp with this
         # fix (category_profiles.LITRE_SPORT_MIN_HP), so the bike keeps its class.
+        "rated_power": {
+            "kw": 145.0,
+            "reads": [
+                "Suzuki Digital Library (2008 Hayabusa): 'Maximum power 145kW(197PS) / 9,500rpm [...] Maximum torque 155N-m / 7,200rpm' (https://www.globalsuzuki.com/motorcycle/smgs/digital-archive/2_bike/sports_078.php)",
+                "Motorrad & Reisen Datenbank: '197 PS ( 145 kW ) bei 9.500 U/min [...] 155 Nm bei 7.200 U/min' (https://www.motorradundreisen.de/motorraddatenbank/suzuki/gsx-1300-r-hayabusa-23311.html)",
+            ],
+        },
         "peak_power_hp": 194.4,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 155.0,
@@ -331,6 +346,13 @@ YAMAHA_R1_2015 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 200 (Yamaha's 200 PS). Yamaha global news
         # 4 Nov 2014 '147.1kW (200PS)/ 13,500r/min', '112.4N·m (11.5kgf·m)/
         # 11,500r/min'; moto-data the same. 147.1 kW = 197.3 hp.
+        "rated_power": {
+            "kw": 147.1,
+            "reads": [
+                "Yamaha Motor news release, 4 Nov 2014 (2015 Europe model): 'Maximum Output 147.1kW (200PS)/ 13,500r/min [...] Maximum Torque 112.4N･m (11.5kgf･m)/ 11,500r/min' (https://global.yamaha-motor.com/news/2014/1104/yzf-r1.html)",
+                "Motorrad & Reisen Datenbank (R1): '200 PS ( 147 kW ) bei 13.500 U/min [...] 113 Nm bei 11.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/yamaha/r1-10936.html)",
+            ],
+        },
         "peak_power_hp": 197.3,
         "peak_power_rpm": 13500,
         "peak_torque_nm": 112.4,
@@ -608,6 +630,14 @@ KAWASAKI_ZX10R_2011 = spec_from_dict(
         # Kawasaki static rating 147.1 kW {200.1 PS} / 13,000 rpm, 114.3 N·m / 11,500
         # rpm (visordown 2011 review spec box; moto-data 147 kW, 114.3 Nm @ 11,500).
         # 147.1 kW = 197.3 hp; the simulator adds ram air itself.
+        "rated_power": {
+            "kw": 147.1,
+            "reads": [
+                "Motorrad & Reisen Datenbank (Baujahr 2011, same kW for 2012 and 2014): '200 PS ( 147,1 kW ) bei 13.000 U/min [...] 112 Nm bei 11.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/ninja-zx-10r-10301.html)",
+                "motofichas.com (2011): '200 CV (147,10 kW) a 13.000 rpm [...] 114.3 Nm a 11.500 rpm' (https://www.motofichas.com/marcas/kawasaki/ninja-zx-10r-2011)",
+            ],
+            "weak": "no Kawasaki document; databases",
+        },
         "peak_power_hp": 197.3,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 114.3,
@@ -654,6 +684,13 @@ KAWASAKI_ZX10R_2021 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 213 (the ram-air PS figure, 156.8 kW).
         # Static 149.3 kW @ 13,200 rpm, 114.9 Nm @ 11,400 (moto-data; MCNews ?p=321051
         # '200 hp at 13,200 rpm', '114.9 Nm at 11,400 rpm'). 149.3 kW = 200.2 hp.
+        "rated_power": {
+            "kw": 149.3,
+            "reads": [
+                "Kawasaki Australia, 2023 Ninja ZX-10R page: 'Maximum Power | 149.3 kW {203 PS} / 13,200 rpm [...] Maximum Torque | 114.9 Nm {11.7 kgfm} / 11,400 rpm' (https://www.kawasaki.com.au/en-au/motorcycle/ninja/supersport/ninja-zx-10r/2023-ninja-zx-10r)",
+                "Motorrad & Reisen Datenbank: '203 PS ( 149 kW ) bei 13.200 U/min [...] 114 Nm bei 11.400 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/ninja-zx-10r-10301.html)",
+            ],
+        },
         "peak_power_hp": 200.2,
         "peak_power_rpm": 13200,
         "peak_torque_nm": 114.9,
@@ -761,7 +798,14 @@ KAWASAKI_H2R_2015 = spec_from_dict(
         # 2026-12 intake-review fix: Kawasaki rates the H2R at "228.0 kW
         # {310 PS} / 14,000 rpm" (240.0 kW {326 PS} with ram air), Kawasaki
         # UK model page; 310 was the PS figure. 228.0 kW = 305.8 hp.
-        "peak_power_hp": 305.8,
+        "rated_power": {
+            "kw": 228.0,
+            "reads": [
+                "Kawasaki UK, Ninja H2R 2026 page: 'Maximum power | 228.0 kW {310 PS} / 14,000 rpm [...] Maximum torque | 165.0 N•m {16.8 kgf•m} / 12,500 rpm' (https://www.kawasaki.co.uk/en/Motorcycles/Hypersport/Ninja_H2R_2026.html)",
+                "Motorrad & Reisen Datenbank: '310 PS ( 228 kW ) bei 14.000 U/min [...] 165 Nm bei 12.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/ninja-h2r-11368.html)",
+            ],
+        },
+        "peak_power_hp": 305.7,
         "peak_power_rpm": 14000,
         "peak_torque_nm": 165.0,
         "peak_torque_rpm": 12500,
@@ -855,6 +899,13 @@ BMW_S1000RR_2015 = spec_from_dict(
         "cylinders": 4,
         # 2026-12 litre-sport 195+ audit: was 199 (BMW's 199 PS). 146 kW @ 13,500 rpm,
         # 113 Nm @ 10,500 (MCNews ?p=45928; moto-data the same). 146 kW = 195.8 hp.
+        "rated_power": {
+            "kw": 146.0,
+            "reads": [
+                "BMW Motorrad Switzerland, S 1000 RR price list January 2017 (maker PDF, German): 'Nennleistung: 146 kW (199 PS) bei 13'500 U/min [...] Maximales Drehmoment: 113 Nm bei 10'500 U/min' (https://www.bmw-motorrad.ch/content/dam/bmwmotorradnsc/marketCH/bmw-motorrad_ch/downloads/bikes_2017/prices_2017_de/S1000RR_de_2017.pdf.asset.1489588693682.pdf)",
+                "Motorrad & Reisen Datenbank: '199 PS ( 146 kW ) bei 13.500 U/min [...] 113 Nm bei 10.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/bmw/s-1000-rr-10564.html)",
+            ],
+        },
         "peak_power_hp": 195.8,
         "peak_power_rpm": 13500,
         "peak_torque_nm": 113.0,
@@ -899,6 +950,14 @@ BMW_S1000RR_2023 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 210 hp @ 13,750. BMW press release
         # T0286297EN (6 Nov 2018) '152 kW (207 hp) ... at 13 500 rpm', '113 Nm at 11 000
         # rpm'; motorradonline '152/207 kW/PS bei 13.500/min'. 152 kW = 203.8 hp.
+        "rated_power": {
+            "kw": 152.0,
+            "reads": [
+                "BMW Group press kit PDF, S 1000 RR, 11/2018 (maker): 'Increased output and torque: 152 kW (207 hp) (in the USA: 151 kW (205 hp)) at 13 500 rpm and 113 Nm at 11 000 rpm.' (https://www.press.bmwgroup.com/belux/article/attachment/T0286385FR/417500)",
+                "Motorrad & Reisen Datenbank: '207 PS ( 152 kW ) bei 13.500 U/min [...] 113 Nm bei 11.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/bmw/s-1000-rr-10564.html)",
+            ],
+            "note": "2019-2022; BMW prints 151 kW for the US and 154 kW at 13,750 rpm from 2023",
+        },
         "peak_power_hp": 203.8,
         "peak_power_rpm": 13500,
         "peak_torque_nm": 113.0,
@@ -946,6 +1005,13 @@ DUCATI_1098 = spec_from_dict(
         "stroke_mm": 64.7,
         "compression_ratio": 12.5,
         "cylinders": 2,
+        "rated_power": {
+            "kw": 119.3,
+            "reads": [
+                "Ducati Superbike 1098 Testastretta Evoluzione technical data sheet (Italian/English press data PDF, 848/1098): '160cv - 119.3kw @ 9750 giri/min / 160hp - 119.3kw @ 9750rpm [...] 12,5kgm - 123Nm @ 8000 giri/min / 90.4lb-ft 123Nm @ 8000rpm' (https://www.motorrad-news.com/wp-content/uploads/2007/11/ducati-848-1098-data.pdf)",
+                "MOTORRAD (motorradonline.de), Fahrbericht Ducati 1098/1098 S: 'Nennleistung [...] 119,3 kW (162 PS) bei 9750/min [...] Max. Drehmoment 125 Nm bei 8000/min' (https://www.motorradonline.de/supersportler/fahrbericht-ducati-1098-1098-s-hoehenflug-der-neuen-ducati/)",
+            ],
+        },
         "peak_power_hp": 160.0,
         "peak_power_rpm": 9750,
         "peak_torque_nm": 123.0,
@@ -987,6 +1053,14 @@ DUCATI_PANIGALE_V4 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 214 (Ducati's 214 CV). Ducati spec sheet
         # (J&P Cycles PDF) 'Power 157.5 kW (214 hp) @ 13,000 rpm', 'Torque 124.0 Nm @
         # 10,000 rpm'; moto-data the same. 157.5 kW = 211.2 hp.
+        "rated_power": {
+            "kw": 157.5,
+            "reads": [
+                "Ducati spec sheet (maker's table for Panigale V4 / V4 S / V4 Speciale, PDF hosted by JP Cycles): 'Power 157.5 kW (214 hp) @ 13,000 rpm [...] Torque 124.0 Nm (91.5 lb-ft) @ 10,000 rpm [...] STANDARD Euro 4' (https://www.jpcycles.com/assets/0002/1363/Ducati_Panigale_V4_specs.pdf)",
+                "motofichas.com (Panigale V4/S/SP 2021): 'Potencia máxima declarada [...] 214 CV (157,40 kW) a 13.000 rpm [...] Par máximo declarado [...] 124 Nm a 10.000 rpm' (https://www.motofichas.com/marcas/ducati/panigale-v4-2021)",
+            ],
+            "note": "2018-2021; the 2022 catalogue prints 158.5 kW (0.6 % more)",
+        },
         "peak_power_hp": 211.2,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 124.0,
@@ -1037,7 +1111,14 @@ APRILIA_RSV4_2022 = spec_from_dict(
         # & Reisen '217 PS (159,6 kW) bei 13.000 U/min', '125 Nm bei 10.500'; Aprilia
         # via Visordown '217 HP at 13,000 rpm', '92lb-ft at 10,500 rpm'. 159.6 kW =
         # 214.0 hp.
-        "peak_power_hp": 214.0,
+        "rated_power": {
+            "kw": 159.5,
+            "reads": [
+                "Aprilia Germany (maker data sheet 'Technische Daten RSV4 1100 Factory', STAND, APRIL 2021): '159,5 kW (217 PS) bei 13.000 U/min [...] 125 Nm bei 10.500 U/min [...] Euro 5' (https://wlassets.aprilia.com/wlassets/aprilia/de/tech_spec/2022/APRILIA_Technische-Daten_2021-04_RSV4-1100-Factory/original/APRILIA_Technische-Daten_2021-04_RSV4-1100-Factory.pdf?1644503605604=)",
+                "Motorrad & Reisen Motorraddatenbank: '217 PS ( 160 kW ) bei 13.000 U/min [...] 125 Nm bei 10.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/aprilia/rsv4-1100-factory-11247.html)",
+            ],
+        },
+        "peak_power_hp": 213.9,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 125.0,
         "peak_torque_rpm": 10500,
@@ -1129,6 +1210,13 @@ KAWASAKI_ZX14R_2012 = spec_from_dict(
         # Europe 147.2 kW @ 10,000 rpm (154.5 kW with ram air), 162.5 Nm @ 7,500
         # (Asphalt & Rubber 2012 launch story; bikesales '200hp (147kW) at 10,000rpm and
         # 162Nm'). 147.2 kW = 197.4 hp.
+        "rated_power": {
+            "kw": 147.2,
+            "reads": [
+                "Kawasaki Australia model page (2024 ZX-14R SE 40th Anniversary): 'Maximum Power | 147.2 kW {200 PS} / 10,000 rpm [...] Maximum Torque | 158.2 Nm {16.1 kgfm} / 7,500 rpm' (https://kawasaki.com.au/en-au/motorcycle/ninja/supersport/ninja-zx-14r/2024-ninja-zx-14r-se-40th-anniversary-edition)",
+                "Moto.it listino (ZZR 1400 ABS, 2012-15): 'Potenza | 200 CV - 147,2 kW - 10.000 rpm [...] Coppia | 16,6 kgm - 162,5 Nm - 7.500 rpm' (https://www.moto.it/listino/kawasaki/zzr-1400/zzr-1400-abs-2012-15/5vl4TT)",
+            ],
+        },
         "peak_power_hp": 197.4,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 162.5,
@@ -1226,6 +1314,14 @@ KAWASAKI_ZX10RR_2021 = spec_from_dict(
         # ram-air PS figure on the base ZX-10R's rpm). Static 150 kW @ 14,000 rpm, 111.8
         # Nm @ 11,700 (moto-data RR 2021; MCNews ?p=321051 '201 hp at 14,000 rpm',
         # '111.8 Nm at 11,700 rpm'). 150 kW = 201.2 hp.
+        "rated_power": {
+            "kw": 150.0,
+            "reads": [
+                "motorcyclespecs.co.za (2021): 'Max Power | 150 kW / 204 hp @ 14000 rpm [...] Max Torque | 111.8 Nm / 82.4 lb-ft @ 11700 rpm' (https://www.motorcyclespecs.co.za/model/kawasaki/kawasaki_zx10RR_21.html)",
+                "Motorrad & Reisen Datenbank (Baujahr 2021, identical for 2022, 2023, 2024): '204 PS ( 150 kW ) bei 14.000 U/min [...] 111 Nm bei 11.700 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/ninja-zx-10rr-2021-2022-2023-2024-3445.html)",
+            ],
+            "weak": "no Kawasaki document; databases",
+        },
         "peak_power_hp": 201.2,
         "peak_power_rpm": 14000,
         "peak_torque_nm": 111.8,
@@ -1321,6 +1417,13 @@ YAMAHA_R1M_2015 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 200 hp / 113.0 Nm. Yamaha global news 4
         # Nov 2014 rates R1 and R1M alike: '147.1kW (200PS)/ 13,500r/min', '112.4N·m /
         # 11,500r/min'; moto-data the same. 147.1 kW = 197.3 hp.
+        "rated_power": {
+            "kw": 147.1,
+            "reads": [
+                "Yamaha Motor news release, 4 Nov 2014 (2015 Europe model, table covers YZF-R1 and [YZF-R1M]): 'Maximum Output 147.1kW (200PS)/ 13,500r/min [...] Maximum Torque 112.4N･m (11.5kgf･m)/ 11,500r/min' (https://global.yamaha-motor.com/news/2014/1104/yzf-r1.html)",
+                "Motorrad & Reisen Datenbank (YZF-R1M, Baujahr 2015): '200 PS ( 147,1 kW ) bei 13.500 U/min [...] 112,4 Nm bei 11.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/yamaha/yzf-r1m-26467.html)",
+            ],
+        },
         "peak_power_hp": 197.3,
         "peak_power_rpm": 13500,
         "peak_torque_nm": 112.4,
@@ -1653,6 +1756,13 @@ BMW_M1000RR_2021 = spec_from_dict(
         # 113 Nm @ 11,000 (Cycle News 2021 first look; moto-data the same). The 2023
         # model kept 156 kW (motorradonline 2023: 'bleibt ... bei maximal 212 PS (156
         # kW)'). 156 kW = 209.2 hp.
+        "rated_power": {
+            "kw": 156.0,
+            "reads": [
+                "BMW Group press release, new M 1000 RR (maker, 10/2022, MY2023): 'As before, its peak output is 156 kW (212 hp) at 14,500 rpm. [...] Maximum torque 113 Nm at 11,000 rpm.' (https://www.press.bmwgroup.com/global/article/detail/T0404215EN/the-new-bmw-m-1000-rr?language=en)",
+                "Motorrad & Reisen Datenbank: '212 PS ( 156 kW ) bei 14.500 U/min [...] 113 Nm bei 11.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/bmw/m-1000-rr-11315.html)",
+            ],
+        },
         "peak_power_hp": 209.2,
         "peak_power_rpm": 14500,
         "peak_torque_nm": 113.0,
@@ -1796,6 +1906,13 @@ DUCATI_STREETFIGHTER_V4 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 208 hp, torque @ 8,750. 153 kW (208 CV) @
         # 12,750 rpm, 123 Nm @ 11,500 (MCNews ?p=284980; moto-data the same). 153 kW =
         # 205.2 hp.
+        "rated_power": {
+            "kw": 153.0,
+            "reads": [
+                "Ducati Italian catalogue 'Streetfighter V4 / V4 S', Novembre 2019 (maker PDF hosted by Moto.it): 'Potenza 208 CV (153 kW)@ 12.750 giri/min [...] Coppia 12,5kgm(123Nm)@11.500giri/min [...] Standard Euro 4' (https://asset.moto.it/pricelist/moto/149a90ef088491f247253fd838aec2eb/brochure.pdf)",
+                "motofichas.com (Streetfighter V4/S 2020): '208 CV (152,98 kW) a 12.750 rpm [...] 123 Nm a 11.500 rpm' (https://www.motofichas.com/marcas/ducati/streetfighter-v4-s-2020)",
+            ],
+        },
         "peak_power_hp": 205.2,
         "peak_power_rpm": 12750,
         "peak_torque_nm": 123.0,
@@ -1942,6 +2059,14 @@ KTM_1290_SUPERDUKE_R = spec_from_dict(
         # (Motorrad & Reisen, Baujahr 2021-2022). 132 kW = 177.0 hp; the entry
         # carried the PS figure at 9,000 rpm, which put 142.4 Nm at the power
         # peak, above its own peak torque (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 132.0,
+            "reads": [
+                "Dutch vehicle register (RDW), type-approval record: '132,00 kW (180 pk)'",
+                "Motorrad & Reisen Datenbank: '180 PS ( 132 kW ) bei 9.500 U/min [...] 140 Nm bei 8.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/ktm/1290-super-duke-r-10982.html)",
+            ],
+            "weak": "no KTM document with kW; the first read is the Dutch vehicle register",
+        },
         "peak_power_hp": 177.0,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 140.0,
@@ -2179,6 +2304,13 @@ MV_AGUSTA_BRUTALE_1000_RR = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 208 hp @ 13,450. MV Agusta Brutale 1000 RR
         # MY21/22 and MY24 sheets '153,0 kW (208 hp) at 13.000 r.p.m.', '116,5 Nm at
         # 11.000'; moto-data 2020 and Cycle News 2020 the same. 153 kW = 205.2 hp.
+        "rated_power": {
+            "kw": 153.0,
+            "reads": [
+                "MV Agusta (maker spec sheet PDF, headed MY 21/22 - 08/06/21): 'Max. power - r.p.m. (at the crankshaft) 153,0 kW (208 hp) at 13.000 r.p.m. [...] Max. torque - r.p.m. 116,5 Nm (11,9 kgm) at 11.000 r.p.m.' (https://mvagusta.com/media/645757b2-f73e-4744-a86f-a66856965058/Brutale_1000_RR_my22_en.pdf)",
+                "Motorrad & Reisen Motorraddatenbank: '208 PS ( 153 kW ) bei 13.000 U/min [...] 116 Nm bei 11.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/mv-agusta/brutale-1000-rr-11547.html)",
+            ],
+        },
         "peak_power_hp": 205.2,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 116.5,
@@ -3144,9 +3276,16 @@ KAWASAKI_ZX6R_636_2003 = spec_from_dict(
         "stroke_mm": 43.8,
         "compression_ratio": 13.0,
         "cylinders": 4,
-        "peak_power_hp": 120.0,
-        "peak_power_rpm": 14500,
-        "peak_torque_nm": 66.0,
+        "rated_power": {
+            "kw": 87.0,
+            "reads": [
+                "Kawasaki Ninja ZX-6R / ZX-6RR service manual (ZX636-B1, ZX600-K1), General Specifications p. 1-9, hosted on SlideShare: 'Maximum horsepower 87.0 kW (118 PS) @13 000 r/min (rpm), [...] (AU) 84.2 kW (114 PS) @12 000 r/min (rpm), (FR) 78.2 kW (106 PS) @12 500 r/min (rpm), (US), (CAL), (CA) – – – [...] Maximum torque 67.0 N·m (6.8 kgf·m, 49 ft·lb) @11 000 r/min (rpm)' (https://www.slideshare.net/slideshow/2003-kawasaki-ninja-zx6r-zx636b1-service-repair-manualpdf/265608311)",
+                "moto.it, Kawasaki 2003, ZX-6R & ZX-6RR, data sheet (2 Sept 2002): 'Potenza 118 cv 87 kw 13.000 rpm' (https://www.moto.it/news/kawasaki-2003-zx-6r---zx-6rr-66.html)",
+            ],
+        },
+        "peak_power_hp": 116.7,
+        "peak_power_rpm": 13000,
+        "peak_torque_nm": 67.0,
         "peak_torque_rpm": 11000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -3348,8 +3487,15 @@ DUCATI_1199_PANIGALE = spec_from_dict(
         "stroke_mm": 60.8,
         "compression_ratio": 13.0,
         "cylinders": 2,
-        "peak_power_hp": 195.0,
-        "peak_power_rpm": 11000,
+        "rated_power": {
+            "kw": 143.0,
+            "reads": [
+                "Ducati Superbike 1199 Panigale S owner's manual, p. 235 (host lists it for the 2013 1199 Panigale ABS too): 'Max crankshaft power (95/1/EC), kW/HP: 143 kW/195 HP at 10,750 rpm [...] Max torque at crankshaft (95/1/EC): 132 Nm / 13.5 kgm / 98.1 lb-ft at 9000 rpm' (https://www.manualslib.com/manual/857757/Ducati-Superbike-1199-Panigale-S.html?page=236)",
+                "Motorrad & Reisen, Ducati 1199 Panigale, Baujahr 2011-2014 (same line each year): '195 PS ( 144 kW ) bei 10.750 U/min' (https://www.motorradundreisen.de/motorraddatenbank/ducati/1199-panigale-10895.html)",
+            ],
+        },
+        "peak_power_hp": 191.8,
+        "peak_power_rpm": 10750,
         "peak_torque_nm": 132.0,
         "peak_torque_rpm": 9000,
         "fuel_system": "fi",
@@ -3441,13 +3587,20 @@ HARLEY_VROD_MUSCLE = spec_from_dict(
         "stroke_mm": 72.0,
         "compression_ratio": 11.3,
         "cylinders": 2,
-        "peak_power_hp": 122.0,
-        "peak_power_rpm": 8250,
+        "rated_power": {
+            "kw": 89.0,
+            "reads": [
+                "Harley-Davidson EU media site, model year 2015, V-Rod Muscle specifications (maker): 'Power | 119 HP/89 kW @ 8000 rpm [...] Engine Torque | 115 Nm/84.8ft lb @ 6500 rpm' (https://my2015.h-dmediakit.com/eu/motorcycles/v-rod/v-rod-muscle.html)",
+                "Dueruote (Italian magazine data page, V-Rod VRSCF Muscle ABS, registered 2010-2013): 'Potenza | 89 kW (121 CV) / 8000 rpm [...] Coppia | 115 Nm (11,7 kgm) / 6500 rpm' (https://www.dueruote.it/moto-scooter/harley-davidson/harley-davidson-v-rod-vrscf-muscle-abs-3079-2/)",
+            ],
+        },
+        "peak_power_hp": 119.3,
+        "peak_power_rpm": 8000,
         # Was 128 Nm @ 6500. H-D 2009 VRSCF: 85 ft-lb (115 Nm) @ 7,000 rpm,
         # 122 hp @ 8,250 rpm (totalmotorcycle.com 2009 VRSCF spec page;
         # 1000ps.com lists 115 Nm).
         "peak_torque_nm": 115.0,
-        "peak_torque_rpm": 7000,
+        "peak_torque_rpm": 6500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -3488,9 +3641,16 @@ HARLEY_SPORTSTER_S = spec_from_dict(
         "stroke_mm": 78.0,
         "compression_ratio": 12.0,
         "cylinders": 2,
-        "peak_power_hp": 121.0,
+        "rated_power": {
+            "kw": 90.0,
+            "reads": [
+                "Harley-Davidson (maker, EU English site, Sportster S): '121 HP / 90 kW @ 7500 rpm [...] Engine Torque Testing Method EC 134/2014 [...] Engine Torque (rpm) 6000' (https://www.harley-davidson.com/eu/en/motorcycles/sportster-s.)",
+                "Motorrad & Reisen Motorraddatenbank: '122 PS ( 90 kW ) bei 7.500 U/min [...] 125 Nm bei 6.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/harley-davidson/sportster-s-11620.html)",
+            ],
+        },
+        "peak_power_hp": 120.7,
         "peak_power_rpm": 7500,
-        "peak_torque_nm": 127.0,
+        "peak_torque_nm": 125.0,
         "peak_torque_rpm": 6000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -3527,9 +3687,17 @@ INDIAN_FTR1200 = spec_from_dict(
         "stroke_mm": 67.0,
         "compression_ratio": 12.5,
         "cylinders": 2,
-        "peak_power_hp": 123.0,
+        "rated_power": {
+            "kw": 89.5,
+            "reads": [
+                "inSella road test 2019 (table 'Dati tecnici dichiarati dalla casa', FTR 1200 S): 'Potenza CV(kW)/giri | 120(89,5)/ 8.250' (https://www.insella.it/prova/indian-ftr-1200-s-2019)",
+                "Bennetts BikeSocial (FTR1200 / FTR1200S launch, October 2018): '120bhp (90kW) @ 8250rpm [...] 85lb-ft (115Nm) @ 6000rpm' (https://www.bennetts.co.uk/bikesocial/news-and-views/news/2018/october/indian-2019-ftr1200-ftr1200s)",
+            ],
+            "note": "launch rating, as both tests; the European Euro 5 bike (2021 on) is 92 kW in ADAC's table",
+        },
+        "peak_power_hp": 120.0,
         "peak_power_rpm": 8250,
-        "peak_torque_nm": 120.0,
+        "peak_torque_nm": 115.0,
         "peak_torque_rpm": 6000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -3564,7 +3732,10 @@ INDIAN_FTR1200 = spec_from_dict(
         # 1.3x the drag of the quarter-mile tests, so the smaller value is
         # kept (reports/top_end_leads_2026_12.md section 8). The frontal
         # area is not measured: cd carries the fitted drag area.
-        "cd": 1.023,
+        # 24 December 2026: refitted to the same trap, 0.532 -> 0.502 m^2, when
+        # the rating went from 123 to Indian's 120 hp (reports/rated_power_2026_12.md
+        # section 15).
+        "cd": 0.965,
         "frontal_area_m2": 0.52,
     },
     source_name="spec_sheet",
@@ -3584,7 +3755,15 @@ INDIAN_SCOUT = spec_from_dict(
         "stroke_mm": 73.6,
         "compression_ratio": 10.7,
         "cylinders": 2,
-        "peak_power_hp": 100.0,
+        "rated_power": {
+            "kw": 74.7,
+            "reads": [
+                "Total Motorcycle (2015 Indian Scout, maker's US and Canadian spec tables): 'Horsepower 100 hp at 8100 rpm [...] Horsepower (HP) 100 (74.7 kW) [...] Peak Torque (J1349 ft-lbs) 72.2 ft-lbs. (97.7 Nm) [...] Peak Torque RPM 5900 rpm' (https://www.totalmotorcycle.com/motorcycles/2015/2015-Indian-Scout)",
+                "inSella (Indian Motorcycle Scout 2015 data page): 'Potenza | 101,56/74,70 CV/kW [...] Coppia | 97.7 Nm a 5900 giri min' (https://www.insella.it/fuori-listino-moto/indian-motorcycle-scout/2015)",
+            ],
+            "note": "US rating, as the test; European Euro 5 bikes are 70 kW, year of the change unsettled",
+        },
+        "peak_power_hp": 100.2,
         "peak_power_rpm": 8100,
         "peak_torque_nm": 98.0,
         "peak_torque_rpm": 5900,
@@ -3680,9 +3859,17 @@ KTM_DUKE_200_2017 = spec_from_dict(
         # inconsistent (the torque at the power peak would exceed peak torque).
         # KTM rating 25 PS (24.7 hp) @ 10,000 rpm / 19.3 Nm @ 8,000 rpm
         # (rushlane.com BS6 KTM Duke & RC launch spec table, 2020).
-        "peak_power_hp": 24.7,
+        "rated_power": {
+            "kw": 19.0,
+            "reads": [
+                "KTM international site, 2023 KTM 200 Duke (maker): 'Boasting 19 kW (26 hp), it's the most powerful 4-stroke option in its class. [...] Torque 19.5 Nm' (https://www.ktm.com/en-do/models/naked-bike/2023-ktm-200-duke.html)",
+                "motorcyclespecs.co.za, 200 Duke / ABS 2018 - 19: 'Max Power | 19 kW / 26 hp @ 10000 rpm [...] Max Torque | 20 Nm / 14.75 lb-ft @ 6800 rpm' (https://www.motorcyclespecs.co.za/model/ktm/ktm_200_duke_18.html)",
+            ],
+            "note": "export rating; KTM India prints 25 PS (18.4 kW) for the Indian bike",
+        },
+        "peak_power_hp": 25.5,
         "peak_power_rpm": 10000,
-        "peak_torque_nm": 19.3,
+        "peak_torque_nm": 19.5,
         "peak_torque_rpm": 8000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -3721,6 +3908,13 @@ KTM_DUKE_390_2017 = spec_from_dict(
         # 9,000). The entry carried 8,000 / 6,500 rpm, which no KTM figure
         # prints, and 43.5 hp, which is the 44 PS read as hp (32 kW is
         # 42.9 hp). reports/ktm_373_ratings_2026_12.md.
+        "rated_power": {
+            "kw": 32.0,
+            "reads": [
+                "Motorrad (motorradonline.de), 390 Duke 2017: '32 kW (44 PS) bei 9000/min, 37 Nm bei 7000/min' (https://www.motorradonline.de/naked-bike/ktm-390-duke-2017-familientreue/)",
+                "Motorrad & Reisen Motorraddatenbank (per year, Baujahr 2017 to 2023): '44 PS ( 32 kW ) bei 9.000 U/min [...] 37 Nm bei 7.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/ktm/390-duke-10699.html)",
+            ],
+        },
         "peak_power_hp": 42.9,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 37.0,
@@ -3763,7 +3957,14 @@ KTM_RC_390_2022 = spec_from_dict(
         # RC 390: In Modena gefahren', 4 Sep 2021, the 2022 bike's launch).
         # The entry carried 8,000 / 6,500 rpm and 43.5 hp; 44 PS is 43.4 hp.
         # reports/ktm_373_ratings_2026_12.md.
-        "peak_power_hp": 43.4,
+        "rated_power": {
+            "kw": 32.0,
+            "reads": [
+                "KTM India, RC 390 product page (maker): 'The KTM RC 390 delivers a maximum power output of 32 kW (43.5 PS) at 9,000 rpm. [...] The KTM RC 390 produces a maximum torque of 37 Nm at 7,000 rpm.' (https://www.ktm.com/en-in/models/supersport/ktm-rc-390)",
+                "Le Repaire des Motards, fiche technique RC 390 (Modèle 2022): '44 ch (32 kW) à 9.000 tours/minute [...] 37 Nm à 7.000 tours/minute' (https://www.lerepairedesmotards.com/technique/fiches/tech-ktm-rc-390.php)",
+            ],
+        },
+        "peak_power_hp": 42.9,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 37.0,
         "peak_torque_rpm": 7000,
@@ -3809,7 +4010,14 @@ KTM_DUKE_250_2017 = spec_from_dict(
         # 9,000 rpm / 24 Nm @ 7,500 rpm (rushlane.com BS6 KTM Duke & RC
         # launch spec table, 2020; the 2017 launch figure was 31.3 PS @ 9,000
         # / 24 Nm @ 7,250).
-        "peak_power_hp": 29.6,
+        "rated_power": {
+            "kw": 22.0,
+            "reads": [
+                "KTM India, 250 Duke page (maker, older version of the page): 'With 22 kW (30 hp) for an extremely lightweight craftsmanship, it does just that. [...] Torque 24' (https://www.ktm.com/en-in/models/naked-bike/ktm-250-duke.html)",
+                "Moto.it listino, 250 Duke ABS (2017): 'Potenza | 30 CV - 22 kW - 9.000 rpm [...] Coppia | 24 Nm - 7.250 rpm' (https://www.moto.it/listino/ktm/250-duke/250-duke-abs-2017/8rk1xj)",
+            ],
+        },
+        "peak_power_hp": 29.5,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 24.0,
         "peak_torque_rpm": 7500,
@@ -3934,10 +4142,18 @@ BAJAJ_PULSAR_RS200_2015 = spec_from_dict(
         "stroke_mm": 57.3,
         "compression_ratio": 10.5,
         "cylinders": 1,
-        "peak_power_hp": 24.2,
-        "peak_power_rpm": 9000,
-        "peak_torque_nm": 18.3,
-        "peak_torque_rpm": 6500,
+        "rated_power": {
+            "kw": 18.0,
+            "reads": [
+                "Bajaj Auto, Pulsar RS 200 owner's manual, BS IV (maker PDF): 'Max. Net Power : 18 KW at 9750 RPM [...] Max. Net Torque : 18.6 Nm at 8000 RPM' (https://www.bajajauto.com/pdf/pulsar_rs_200.pdf)",
+                "Modenas (Malaysian seller of the rebadged RS200), product page: 'Max Power 18 kW (24.5 PS) @ 9750 rpm [...] Max Torque 18.7 Nm @ 8000 rpm' (https://modenas.my/product/pulsar/pulsar-rs200-1)",
+            ],
+            "weak": "the second read repeats the maker's text",
+        },
+        "peak_power_hp": 24.1,
+        "peak_power_rpm": 9750,
+        "peak_torque_nm": 18.6,
+        "peak_torque_rpm": 8000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -3973,10 +4189,17 @@ BAJAJ_DOMINAR_400_2019 = spec_from_dict(
         "stroke_mm": 74.0,
         "compression_ratio": 11.5,
         "cylinders": 1,
-        "peak_power_hp": 40.0,
-        "peak_power_rpm": 8000,
+        "rated_power": {
+            "kw": 29.4,
+            "reads": [
+                "Bajaj Auto press release, 25 Oct 2021 (maker PDF): 'Max Power 29.4 kW (40 PS) @ 8800 rpm [...] Max Torque 35 Nm @ 6500 rpm' (https://www.bajajauto.com/-/media/images/bajajauto/media-kit/press-release/2021/oct-25/bajaj-auto-launches-the-new-dominar-400-with-factoryfitted-touring-accessories-at--217-lacs.pdf)",
+                "motorcyclespecs.co.za, Bajaj Dominar 400: '29.4 kW / 40 Hp @ 8800 rpm [...] 35 Nm / 25.8 lb-ft @6500 rpm' (https://www.motorcyclespecs.co.za/model/Baiai/bajaj-dominar-400-2023.html)",
+            ],
+        },
+        "peak_power_hp": 39.4,
+        "peak_power_rpm": 8800,
         "peak_torque_nm": 35.0,
-        "peak_torque_rpm": 6250,
+        "peak_torque_rpm": 6500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -4095,7 +4318,15 @@ TVS_APACHE_RR_310_2018 = spec_from_dict(
         "stroke_mm": 62.0,
         "compression_ratio": 12.2,
         "cylinders": 1,
-        "peak_power_hp": 34.2,
+        "rated_power": {
+            "kw": 25.0,
+            "reads": [
+                "TVS, Apache RR 310 BS VI brochure (maker PDF): 'Sport and Track mode -25 kW @ 9700 engine rpm (34 PS @ 9700 engine rpm) [...] Sport and Track mode - 27.3 Nm @ 7700 engine rpm' (https://www.tvsapache.com/rr310/src/pdf/Apache-RR-310-BSVI-Brochure.pdf)",
+                "motorcyclespecs.co.za, TVS Apache RR 310 (2019): '25 kW / 34 hp @ 9700 rpm [...] 27.3 Nm / 20.1 lb-ft @ 7700 rpm' (https://www.motorcyclespecs.co.za/model/TVS/TVS_Apache_RR_310_19.html)",
+            ],
+            "note": "to mid-2024; the September 2024 update is 28 kW",
+        },
+        "peak_power_hp": 33.5,
         "peak_power_rpm": 9700,
         "peak_torque_nm": 27.3,
         "peak_torque_rpm": 7700,
@@ -4133,6 +4364,14 @@ TVS_APACHE_RTR_200_4V_2016 = spec_from_dict(
         # Rating: TVS's figures for the carburetted 2016 bike (BikeWale, 21 Jan
         # 2016): "20.21bhp at 8500rpm and a peak torque of 18.1Nm at 7000rpm".
         # The entry carried 16.8 Nm @ 6,000 (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 15.09,
+            "reads": [
+                "TVS web page (tvsapache.com/rtr-2004vseries.aspx): '15.09 kW @ 8500 rpm', '18.1 ± 0.5 Nm @ 7000 ± 300 rpm'",
+                "OtomotifNet / GridOto (Indonesia): '15,09 kW (20,5 PS) / 8.500 rpm (karburator)'",
+            ],
+            "note": "BS IV carburettor bike, as the Indonesian test; the later BS VI bike is 15.32 kW at 9,000 rpm (1.5 % more)",
+        },
         "peak_power_hp": 20.2,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 18.1,
@@ -4250,10 +4489,17 @@ ROYAL_ENFIELD_CONTINENTAL_GT_650_2018 = spec_from_dict(
         "stroke_mm": 67.8,  # was 58.0
         "compression_ratio": 9.5,  # was 9.0
         "cylinders": 2,
-        "peak_power_hp": 47.2,
+        "rated_power": {
+            "kw": 34.9,
+            "reads": [
+                "Royal Enfield Continental GT 650 owner's manual, Euro IV, UK, part no. RAM00006/A, April '19, p. 18: 'Max Power [...] 34.9 kw @ 7250 rpm [...] Max Torque [...] 52.3 Nm @ 5150 rpm' (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-continental-gt-650-owners-manual-euro-4-uk.pdf)",
+                "moto.it, test of Continental GT 650 and Interceptor 650, data sheet: '47 cv 35 kw 7.250 rpm' (https://www.moto.it/prove/royal-enfield-continental-gt-650-e-interceptor-650-il-sequel.html)",
+            ],
+        },
+        "peak_power_hp": 46.8,
         "peak_power_rpm": 7250,
-        "peak_torque_nm": 52.0,
-        "peak_torque_rpm": 5250,
+        "peak_torque_nm": 52.3,
+        "peak_torque_rpm": 5150,
         "fuel_system": "fi",
         "cooling": "air/oil",  # air/oil-cooled twin (was mislabelled liquid)
         "valve_config": "sohc",
@@ -4301,10 +4547,17 @@ ROYAL_ENFIELD_INTERCEPTOR_650_2018 = spec_from_dict(
         "stroke_mm": 67.8,  # was 58.0
         "compression_ratio": 9.5,  # was 9.0
         "cylinders": 2,
-        "peak_power_hp": 47.2,
+        "rated_power": {
+            "kw": 34.9,
+            "reads": [
+                "Royal Enfield Interceptor 650 owner's manual, Euro IV, UK, part no. RAM00010/A, April '19, p. 18: 'Max Power [...] 34.9 kw @ 7250 rpm [...] Max Torque [...] 52.3 Nm @ 5150 rpm' (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-interceptor-650-owners-manual-euro-4-uk.pdf)",
+                "moto.it, test of Continental GT 650 and Interceptor 650, data sheet: '47 cv 35 kw 7.250 rpm' (https://www.moto.it/prove/royal-enfield-continental-gt-650-e-interceptor-650-il-sequel.html)",
+            ],
+        },
+        "peak_power_hp": 46.8,
         "peak_power_rpm": 7250,
-        "peak_torque_nm": 52.0,
-        "peak_torque_rpm": 5250,
+        "peak_torque_nm": 52.3,
+        "peak_torque_rpm": 5150,
         "fuel_system": "fi",
         "cooling": "air/oil",  # air/oil-cooled twin (was mislabelled liquid)
         "valve_config": "sohc",
@@ -4352,6 +4605,13 @@ ROYAL_ENFIELD_HIMALAYAN_450_2024 = spec_from_dict(
         "stroke_mm": 81.5,
         "compression_ratio": 10.5,
         "cylinders": 1,
+        "rated_power": {
+            "kw": 29.44,
+            "reads": [
+                "Royal Enfield, Himalayan 450 updated technical specifications India (maker PDF): 'MAXIMUM POWER 40.02 PS (29.44 KW) @8000 RPM [...] MAXIMUM TORQUE 40 NM @5500 RPM' (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-himalayan-450-updated-technical-specifications-india.pdf)",
+                "Motorrad & Reisen Datenbank, Himalayan 450: '40 PS ( 29,4 kW ) bei 8.000 U/min [...] 40 Nm bei 5.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/royal-enfield/himalayan-450-11996.html)",
+            ],
+        },
         "peak_power_hp": 39.5,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 40.0,
@@ -4516,7 +4776,14 @@ YAMAHA_MT15_INDONESIA_2019 = spec_from_dict(
         "stroke_mm": 58.7,
         "compression_ratio": 11.6,
         "cylinders": 1,
-        "peak_power_hp": 19.04,  # 14.2 kW
+        "rated_power": {
+            "kw": 14.2,
+            "reads": [
+                "Yamaha Indonesia product page (MT-15): 'Daya Maksimum | : | 14,2 kW/ 10.000 rpm [...] Torsi Maksimum | : | 14,7 Nm/ 8.500 rpm' (https://www.yamaha-motor.co.id/product/mt15/)",
+                "GridOto (January 2019 launch spec table): 'Daya maksimum | 14.2 kW/ 10000 rpm [...] Torsi maksimum | 14.7 Nm/ 8500 rpm' (https://www.gridoto.com/read/221607026/spesifikasi-mesin-lengkap-yamaha-mt-15-terbaru-di-indonesia)",
+            ],
+        },
+        "peak_power_hp": 19.0,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 14.7,
         "peak_torque_rpm": 8500,
@@ -4609,9 +4876,16 @@ HONDA_CBR250R_2011 = spec_from_dict(
         # 2011/2012 bike prints 26.4 PS (19.4 kW = 26.0 hp). The entry carried
         # 26 hp @ 8,000 and 22.6 Nm @ 6,500, 23.1 Nm at the power peak, above its
         # own peak torque (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 19.4,
+            "reads": [
+                "Honda Europe CBR250R press pack (maker), dated 12 November 2012: 'Max. Power Output: 19.4kW / 8500min-1 (95/1/EC) [...] Max. Torque: 23.8Nm / 7000min-1 (95/1/EC)' (https://hondanews.eu/eu/en/cars/media/pressreleases/34818/cbr250r-press-pack)",
+                "Bennetts BikeSocial, CBR250R 2011-2013 review: '26bhp (19.4kW) @ 8500rpm [...] 17.6lb-ft (23.8Nm) @ 7000rpm' (https://www.bennetts.co.uk/bikesocial/reviews/bikes/honda/honda-cbr250r-2011-2013-review-used-guide)",
+            ],
+        },
         "peak_power_hp": 26.0,
         "peak_power_rpm": 8500,
-        "peak_torque_nm": 23.0,
+        "peak_torque_nm": 23.8,
         "peak_torque_rpm": 7000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -4647,10 +4921,18 @@ HONDA_CB300R_2019 = spec_from_dict(
         "stroke_mm": 63.0,
         "compression_ratio": 10.7,
         "cylinders": 1,
-        "peak_power_hp": 30.5,
-        "peak_power_rpm": 8500,
+        "rated_power": {
+            "kw": 22.9,
+            "reads": [
+                "Honda India CB300R brochure (2023): 'Max engine output [...] 22.9 kW @ 9000 rpm [...] Max torque [...] 27.5 N-m @ 7500 rpm' (https://edge.sitecorecloud.io/hondamotorc388f-hmsi8ece-prodb777-e813/media/Project/HONDA2WI/honda2wheelersindia/motorcycle/CB300R/Brochure/CB300R_Brochure2023A.pdf)",
+                "Rushlane (January 2022, BS6 specs): 'In its BS6 format, the engine delivers max power of 22.9 kW / 30.7 hp @ 9,000 rpm.' (https://www.rushlane.com/2022-honda-cb300r-bs6-specs-leak-launch-12419725.html)",
+            ],
+            "note": "Indian BS6 bike; Honda Europe's 2018 kit prints 23.1 kW at 8,500 rpm (0.9 % more), the Indian BS4 bike 30.45 PS with no kW",
+        },
+        "peak_power_hp": 30.7,
+        "peak_power_rpm": 9000,
         "peak_torque_nm": 27.5,
-        "peak_torque_rpm": 6100,
+        "peak_torque_rpm": 7500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -4749,7 +5031,14 @@ KAWASAKI_NINJA_300_2013 = spec_from_dict(
         # 11,000 needs 25 Nm there). Kawasaki rating 39 PS (38.5 hp) @ 11,000
         # rpm / 27.0 Nm @ 10,000 rpm (1000ps.com 2013 Ninja 300 spec;
         # iamabiker spec sheet 38.45 hp @ 11,000 / 27 Nm @ 10,000).
-        "peak_power_hp": 38.5,
+        "rated_power": {
+            "kw": 29.0,
+            "reads": [
+                "Total Motorcycle, 2013 Ninja 300R, UK specification block (maker table): 'Maximum power 29.0 kW {39 PS} / 11,000 rpm [...] Maximum torque 27.0 N.m {2.8 kgf.m} / 10,000 rpm' (https://www.totalmotorcycle.com/motorcycles/2013models/2013-Kawasaki-Ninja300R)",
+                "inSella, Primo contatto Kawasaki Ninja 300 (2013): 'Potenza CV (kW)/giri | 39 (29) - 11000' (https://www.insella.it/primo_contatto/kawasaki-ninja-300-2013)",
+            ],
+        },
+        "peak_power_hp": 38.9,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 27.0,
         "peak_torque_rpm": 10000,
@@ -4905,7 +5194,14 @@ TRIUMPH_SPEED_400_2023 = spec_from_dict(
         "stroke_mm": 64.0,
         "compression_ratio": 11.0,
         "cylinders": 1,
-        "peak_power_hp": 39.5,
+        "rated_power": {
+            "kw": 29.4,
+            "reads": [
+                "Triumph UK, Speed 400 2024 page: 'Max Power EC | 40 PS / 39.5 bhp (29.4 kW) @ 8,000 rpm [...] Max Torque EC | 37.5 Nm @ 6,500 rpm' (https://www.triumphmotorcycles.co.uk/motorcycles/classic/speed-400/speed-400-2024)",
+                "Motorrad & Reisen Motorraddatenbank (Baujahr 2023 and 2024): '40 PS ( 29,4 kW ) bei 8.000 U/min [...] 37 Nm bei 6.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/triumph/speed-400-11961.html)",
+            ],
+        },
+        "peak_power_hp": 39.4,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 37.5,
         "peak_torque_rpm": 6500,
@@ -5242,7 +5538,14 @@ YAMAHA_VMAX_2009 = spec_from_dict(
         "stroke_mm": 66.0,
         "compression_ratio": 11.3,
         "cylinders": 4,
-        "peak_power_hp": 197.0,
+        "rated_power": {
+            "kw": 147.2,
+            "reads": [
+                "Yamaha Motor Communication Plaza (2008 VMAX, production model): 'Maximum power output: 147.2 kW / 9,000r/min [...] Maximum torque: 166.8 N･m / 6,500r/min' (https://global.yamaha-motor.com/showroom/cp/collection/vmax/)",
+                "Moto.it listino (VMAX Carbon, 2015-16): '200 CV - 147,2 kW - 9.000 rpm [...] 17 kgm - 166,8 Nm - 6.500 rpm' (https://www.moto.it/listino/yamaha/vmax/vmax-carbon-2015-16/E5RjQn)",
+            ],
+        },
+        "peak_power_hp": 197.4,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 166.8,
         "peak_torque_rpm": 6500,
@@ -5352,7 +5655,14 @@ HONDA_CBR500R_2022 = spec_from_dict(
         "stroke_mm": 66.8,
         "compression_ratio": 10.7,
         "cylinders": 2,
-        "peak_power_hp": 47.0,
+        "rated_power": {
+            "kw": 35.0,
+            "reads": [
+                "Honda Europe press kit (24YM CBR500R): 'Max. Power Output | 35kW @ 8,600rpm [...] Max. Torque | 43Nm @ 6,500rpm' (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/452840/24ym-honda-cbr500r)",
+                "Motorrad & Reisen Motorraddatenbank: '48 PS ( 35 kW ) bei 8.600 U/min [...] 43 Nm bei 6.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/honda/cbr500r-10697.html#b2022)",
+            ],
+        },
+        "peak_power_hp": 46.9,
         "peak_power_rpm": 8600,
         "peak_torque_nm": 43.2,
         "peak_torque_rpm": 6500,
@@ -5391,7 +5701,15 @@ HONDA_REBEL_1100_2021 = spec_from_dict(
         "stroke_mm": 81.4,
         "compression_ratio": 10.1,
         "cylinders": 2,
-        "peak_power_hp": 86.0,
+        "rated_power": {
+            "kw": 64.0,
+            "reads": [
+                "Honda EU press release, 21YM CMX1100 Rebel: '64kW at7,000rpm [...] 98Nm at 4,750rpm' (https://hondanews.eu/eu/fi/motorcycles/media/pressreleases/320598/21ym-cmx1100-rebel)",
+                "Motorrad & Reisen Datenbank: '87 PS ( 64 kW ) bei 7.000 U/min [...] 98 Nm bei 4.750 U/min' (https://www.motorradundreisen.de/motorraddatenbank/honda/cmx1100-rebel-11294.html)",
+            ],
+            "note": "2021-2024 bike, as the test; 2025-26 is 65 kW at 7,250 rpm (1.6 % more)",
+        },
+        "peak_power_hp": 85.8,
         "peak_power_rpm": 7000,
         "peak_torque_nm": 98.0,
         "peak_torque_rpm": 4750,
@@ -5437,6 +5755,14 @@ KAWASAKI_ZX4RR_2023 = spec_from_dict(
         # with ram air; the simulator adds ram air itself), "39.0 N.m / 13,000
         # rpm". The entry carried 77 hp (the PS figure) and 37.2 Nm @ 11,000
         # (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 57.0,
+            "reads": [
+                "Kawasaki UK model page (2025): 'Maximum power | 57.0 kW {77 PS} / 14,500 rpm [...] Maximum torque | 39.0 N•m {4.0 kgf•m} / 13,000 rpm' (https://www.kawasaki.co.uk/en/Motorcycles/Supersport_Sport/ninja_zx-4rr_2025.html)",
+                "Le Repaire des Motards, fiche technique (ZX-4R / ZX-4RR): '77 ch (57 kW) à 14.500 tours/minute, 80 ch (58,7 kW) avec RAM Air [...] 39 Nm à 13.000 tours/minute' (https://www.lerepairedesmotards.com/technique/fiches/tech-kawasaki-ninja-zx-4r-4rr.php)",
+            ],
+            "note": "European static figure; Kawasaki Australia prints 55 kW static",
+        },
         "peak_power_hp": 76.4,
         "peak_power_rpm": 14500,
         "peak_torque_nm": 39.0,
@@ -5477,6 +5803,13 @@ KAWASAKI_Z_H2_2020 = spec_from_dict(
         "stroke_mm": 55.0,
         "compression_ratio": 11.2,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 147.1,
+            "reads": [
+                "Kawasaki Europe brochure 'Supernaked 2020' (20MY): '147.1 kW {200 PS} / 11,000 rpm [...] 137 N•m {14 kgf•m} / 8,500 rpm' (https://storage.kawasaki.eu/repository/be/nl-BE/Brochures_2020/20MY_Supernaked_brochure-web.pdf)",
+                "Motorrad & Reisen Datenbank: 'Leistung: 200 PS ( 147 kW ) bei 11.000 U/min [...] Drehmoment: 137 Nm bei 8.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/z-h2-2020-2025-4774.html)",
+            ],
+        },
         "peak_power_hp": 197.3,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 137.3,
@@ -5718,6 +6051,14 @@ DUCATI_PANIGALE_V4R_2019 = spec_from_dict(
         # rpm, 112 Nm @ 11,500 (Cycle News 4 Nov 2018 '221 hp (162 kW) at 15,250 rpm';
         # motorcyclespecs the same). 162 kW = 217.2 hp. The Euro 5 bike (2021+) is 160.4
         # kW @ 15,500 / 111.3 Nm @ 12,000 (Ducati scheda): this row spans both.
+        "rated_power": {
+            "kw": 162.0,
+            "reads": [
+                "Roadracing World (prints Ducati's press release, 'EU homologation values'): '221 hp (162 kW) at 15,250 rpm and 112 Nm of torque at 11,500 rpm (EU homologation values)' (https://www.roadracingworld.com/news/ducati-introduces-advanced-aero-panigale-v4-r/)",
+                "motofichas.com (Panigale V4 R 2019-2020): 'Potencia máxima declarada: 221 CV (162,55 kW) a 15.250 rpm [...] Par máximo declarado: 112 Nm a 11.500 rpm' (https://www.motofichas.com/marcas/ducati/panigale-v4-r-2019)",
+            ],
+            "note": "2019-2020; the 2023 sheet prints 160.4 kW (1 % less)",
+        },
         "peak_power_hp": 217.2,
         "peak_power_rpm": 15250,
         "peak_torque_nm": 112.0,
@@ -5761,7 +6102,14 @@ DUCATI_DIAVEL_V4_2023 = spec_from_dict(
         "stroke_mm": 53.5,
         "compression_ratio": 14.0,
         "cylinders": 4,
-        "peak_power_hp": 165.7,
+        "rated_power": {
+            "kw": 123.5,
+            "reads": [
+                "Ducati (maker, international site, Diavel V4 tech specs): '168 hp (123.5 kW) @ 10,750 rpm [...] 126 Nm (12.8 kgm, 93 lb ft) @ 7,500 rpm' (https://www.ducati.com/ww/en/bikes/diavel/diavel-v4/insights?tab=Tech+Specs)",
+                "motofichas.com (Diavel V4 2023-2024): '168 CV (123,56 kW) a 10.750 rpm [...] 126 Nm a 7.500 rpm' (https://www.motofichas.com/marcas/ducati/diavel-v4-2023)",
+            ],
+        },
+        "peak_power_hp": 165.6,
         "peak_power_rpm": 10750,
         "peak_torque_nm": 126.0,
         "peak_torque_rpm": 7500,
@@ -5800,7 +6148,15 @@ DUCATI_SCRAMBLER_1100_2018 = spec_from_dict(
         "stroke_mm": 71.5,
         "compression_ratio": 11.0,
         "cylinders": 2,
-        "peak_power_hp": 86.0,
+        "rated_power": {
+            "kw": 63.0,
+            "reads": [
+                "Ducati Scrambler 1100 owner's manual 2018 (Italian PDF hosted by moto.it): 'Potenza** 86 CV (63 kW) a 7.500 giri/minuto [...] Coppia 9,0 kgm (88 Nm) a 4.750 giri/minuto' (https://asset.moto.it/pricelist/moto/b50fc56dd836e0c344f8c46a6195c11b/manuale_scrambler_1100_2018.pdf)",
+                "inSella, Ducati Scrambler 1100 2018 data sheet: 'Potenza: 85,65/63,00 CV/kW [...] Coppia: 88 Nm a 4750 giri min' (https://www.insella.it/fuori-listino-moto/ducati-scrambler-1100/2018)",
+            ],
+            "note": "2018-2019; the 2020-on manuals print a type-approval 62.3 kW at 7,250 rpm (1.1 % less)",
+        },
+        "peak_power_hp": 84.5,
         "peak_power_rpm": 7500,
         "peak_torque_nm": 88.0,
         "peak_torque_rpm": 4750,
@@ -5846,7 +6202,15 @@ TRIUMPH_ROCKET_3_2020 = spec_from_dict(
         "stroke_mm": 85.9,
         "compression_ratio": 10.8,
         "cylinders": 3,
-        "peak_power_hp": 165.0,
+        "rated_power": {
+            "kw": 123.0,
+            "reads": [
+                "Triumph media site, all-new Rocket 3 R and Rocket 3 GT release, specification table (maker, 2019): 'Maximum Power | 167PS /165 bhp (123 kW) @ 6,000rpm [...] Maximum Torque | 221Nm @ 4,000rpm' (https://triumph-mediakits.com/en/news-articles/all-new-2019-triumph-rocket-3-r-and-rocket-3-gt.html)",
+                "Motorrad & Reisen Datenbank (2021, 2022 and 2023 entries): '167 PS ( 123 kW ) bei 6.000 U/min [...] 221 Nm bei 4.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/triumph/rocket-3-r-11277.html)",
+            ],
+            "note": "the Storm R (134 kW) is its own row",
+        },
+        "peak_power_hp": 164.9,
         "peak_power_rpm": 6000,
         "peak_torque_nm": 221.0,
         "peak_torque_rpm": 4000,
@@ -5982,7 +6346,14 @@ BMW_R1250GS_2019 = spec_from_dict(
         "stroke_mm": 76.0,
         "compression_ratio": 12.5,
         "cylinders": 2,
-        "peak_power_hp": 136.0,
+        "rated_power": {
+            "kw": 100.0,
+            "reads": [
+                "BMW Group press kit PDF, R 1250 GS, 01/2019 (maker): 'Output kW/bhp 100/136 [...] at engine speed rpm 7,750 [...] Torque Nm 143 [...] at engine speed rpm 6,250' (https://www.press.bmwgroup.com/india/article/attachment/T0291518EN/432795)",
+                "Motorrad & Reisen Datenbank: '136 PS ( 100 kW ) bei 7.750 U/min [...] 143 Nm bei 6.250 U/min' (https://www.motorradundreisen.de/motorraddatenbank/bmw/r-1250-gs-11335.html)",
+            ],
+        },
+        "peak_power_hp": 134.1,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 143.0,
         "peak_torque_rpm": 6250,
@@ -6024,6 +6395,13 @@ BMW_M1000R_2023 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 207 hp, torque @ 11,000. BMW Motorrad UK
         # and AU technical data '154 kW (210 hp) at 13,750 rpm', '113 Nm at 11,100 rpm';
         # MCNews ?p=402109 154 kW @ 13,750 (torque @ 11,000). 154 kW = 206.5 hp.
+        "rated_power": {
+            "kw": 154.0,
+            "reads": [
+                "BMW Group press kit PDF, M 1000 R, 10/2022 (maker, German): 'Seine Spitzenleistung beträgt 154 kW (210 PS) bei 13750 min-1 [...] Das maximale Drehmoment von 113 Nm wird bei 11000 min-1' (https://www.press.bmwgroup.com/deutschland/article/attachment/T0404210DE/570896)",
+                "Motorrad & Reisen Datenbank: '210 PS ( 155 kW ) bei 13.750 U/min [...] 113 Nm bei 11.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/bmw/m-1000-r-11842.html)",
+            ],
+        },
         "peak_power_hp": 206.5,
         "peak_power_rpm": 13750,
         "peak_torque_nm": 113.0,
@@ -6510,7 +6888,14 @@ BAJAJ_PULSAR_NS200_2012 = spec_from_dict(
         "stroke_mm": 49.0,
         "compression_ratio": 10.8,
         "cylinders": 1,
-        "peak_power_hp": 23.5,
+        "rated_power": {
+            "kw": 17.2,
+            "reads": [
+                "Bikez, 2012 Bajaj Pulsar 200 NS: 'Power output 23.5 HP (17.2 kW) @ 9500 RPM [...] Torque 18.3 Nm (1.9 kgf-m or 13.5 ft.lbs) @ 8000 RPM' (https://bikez.com/motorcycles/bajaj_pulsar_200_ns_2012.php)",
+                "BikeAdvice.in, 2020 Pulsar NS200 BS6 specs: 'For reference the current NS200 produces 17.28 kw (23.5 PS) of power at 9500 rpm. [...] the current Pulsar NS200 churns 18.3 Nm at 8000 rpm' (https://bikeadvice.in/?p=65180)",
+            ],
+        },
+        "peak_power_hp": 23.1,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 18.3,
         "peak_torque_rpm": 8000,
@@ -6590,7 +6975,15 @@ BAJAJ_PULSAR_N250_2021 = spec_from_dict(
         "stroke_mm": 61.2,
         "compression_ratio": 10.8,
         "cylinders": 1,
-        "peak_power_hp": 24.5,
+        "rated_power": {
+            "kw": 18.0,
+            "reads": [
+                "Bajaj, international site, Pulsar N250 page (maker): 'Max Power: 18 kW (24.5 PS) @ 8750 rpm [...] Max Torque: 21.5 Nm @ 6500 rpm' (https://cdn.globalbajaj.com/Brands/Pulsar/Pulsar-N250)",
+                "Amba Bajaj (authorised Bajaj dealer, Bangalore), Pulsar N250 page: 'Max Power: 18 kW (24.5 PS) @ 8750 rpm [...] Max Torque: 21.5 Nm @ 6500 rpm' (https://ambabajaj.com/?p=3174)",
+            ],
+            "weak": "the second read repeats the maker's text",
+        },
+        "peak_power_hp": 24.1,
         "peak_power_rpm": 8750,
         "peak_torque_nm": 21.5,
         "peak_torque_rpm": 6500,
@@ -6629,7 +7022,15 @@ BAJAJ_PULSAR_F250_2021 = spec_from_dict(
         "stroke_mm": 61.2,
         "compression_ratio": 10.8,
         "cylinders": 1,
-        "peak_power_hp": 24.5,
+        "rated_power": {
+            "kw": 18.0,
+            "reads": [
+                "Amba Bajaj (authorised Bajaj dealer, Bangalore), Pulsar F250 page: 'Max Power 18 kW (24.5 PS) @ 8750 rpm [...] Max Torque 21.5 Nm @ 6500 rpm' (https://ambabajaj.com/?p=3162)",
+                "Bajaj, international site, Pulsar N250 page (maker; sister model with the same engine and the same owner's manual): 'Max Power: 18 kW (24.5 PS) @ 8750 rpm [...] Max Torque: 21.5 Nm @ 6500 rpm' (https://cdn.globalbajaj.com/Brands/Pulsar/Pulsar-N250)",
+            ],
+            "weak": "Bajaj prints 24.5 PS for the F250 and the kW only for the N250, which shares its engine and owner's manual; the F250 kW is a dealer's",
+        },
+        "peak_power_hp": 24.1,
         "peak_power_rpm": 8750,
         "peak_torque_nm": 21.5,
         "peak_torque_rpm": 6500,
@@ -6798,7 +7199,15 @@ YAMAHA_FZ25_2017 = spec_from_dict(
         "stroke_mm": 58.0,
         "compression_ratio": 9.8,
         "cylinders": 1,
-        "peak_power_hp": 20.6,
+        "rated_power": {
+            "kw": 15.3,
+            "reads": [
+                "Motorrad & Reisen Motorraddatenbank: '20,9 PS ( 15,3 kW ) bei 8.000 U/min [...] 20 Nm bei 6.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/yamaha/fz-25-25747.html#b2018)",
+                "Bikez (2018 Yamaha FZ 25): 'Output 20.9 HP (15.3 kW))) @ 8000 RPM [...] Torque 20.0 Nm (2.0 kgf-m or 14.8 ft.lbs) @ 6000 RPM' (https://bikez.com/motorcycles/yamaha_fz_25_2018.php)",
+            ],
+            "weak": "both kW reads are databases; Yamaha India prints PS only",
+        },
+        "peak_power_hp": 20.5,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 20.1,
         "peak_torque_rpm": 6000,
@@ -6879,9 +7288,18 @@ YAMAHA_R15_V2_2011 = spec_from_dict(
         "stroke_mm": 58.7,
         "compression_ratio": 10.4,
         "cylinders": 1,
-        "peak_power_hp": 17.0,
+        "rated_power": {
+            "kw": 12.2,
+            "reads": [
+                "Yamaha Indonesia press release, April 2014 (maker): 'Daya maksimum : 16,59 PS (12,2 kW) / 8.500 rpm [...] Torsi maksimum : 14,5 Nm / 7.500 rpm' (https://www.yamaha-motor.co.id/archives/news/corporate/2014/04/446/)",
+                "detikOto, 'Menyiksa Yamaha R15' (test): 'Tenaga : 16,59 PS (12,2 kW) / 8.500 rpm [...] Torsi : 14,5 Nm / 7.500 rpm' (https://oto.detik.com/ototest-motor/d-2577859/menyiksa-yamaha-r15)",
+            ],
+            "note": "Indonesian bike, as the test",
+            "weak": "the second read repeats the maker's text",
+        },
+        "peak_power_hp": 16.4,
         "peak_power_rpm": 8500,
-        "peak_torque_nm": 15.0,
+        "peak_torque_nm": 14.5,
         "peak_torque_rpm": 7500,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -7025,7 +7443,14 @@ YAMAHA_MT03_2020 = spec_from_dict(
         "stroke_mm": 44.1,
         "compression_ratio": 11.2,
         "cylinders": 2,
-        "peak_power_hp": 42.0,
+        "rated_power": {
+            "kw": 30.9,
+            "reads": [
+                "Total Motorcycle, 2020 MT-03, European specification block (copy of the maker table): 'Maximum power 30.9kW (42.0PS) @ 10750 rpm [...] Maximum Torque 29.6Nm 3.0kgf+m) @ 9000 rpm' (https://www.totalmotorcycle.com/motorcycles/2020/2020-yamaha-mt03)",
+                "Moto.it listino, MT-03 (2022 - 24), Euro 5: 'Potenza | 42 CV - 30,9 kW - 10.750 rpm [...] Coppia | 3 kgm - 29,6 Nm - 9.000 rpm' (https://www.moto.it/listino/yamaha/mt-03/mt-03-2022-23/EY3rIW)",
+            ],
+        },
+        "peak_power_hp": 41.4,
         "peak_power_rpm": 10750,
         "peak_torque_nm": 29.6,
         "peak_torque_rpm": 9000,
@@ -7103,6 +7528,14 @@ HONDA_CB350RS_2021 = spec_from_dict(
         "stroke_mm": 90.5,
         "compression_ratio": 9.5,
         "cylinders": 1,
+        "rated_power": {
+            "kw": 15.5,
+            "reads": [
+                "Honda India CB350RS brochure (maker PDF): 'Net power (kW@rpm) [...] 15.5 kW @5500 [...] Maximum torque (N-m @ rpm) [...] 30 N-m @3000' (https://edge.sitecorecloud.io/hondamotorc388f-hmsi8ece-prodb777-e813/media/Project/HONDA2WI/honda2wheelersindia/motorcycle/CB350-RS/Brochure/CB350_RS_Brochure.pdf)",
+                "Punekar News, CB350RS launch report (Feb 2021): 'which produces max power of 15.5 kW@5500 rpm [...] It delivers a category leading max torque of 30 Nm@3000 rpm' (https://www.punekarnews.in/?p=82180)",
+            ],
+            "weak": "the second read repeats the maker's text",
+        },
         "peak_power_hp": 20.8,
         "peak_power_rpm": 5500,
         "peak_torque_nm": 30.0,
@@ -7143,7 +7576,15 @@ HONDA_CB300F_2022 = spec_from_dict(
         "stroke_mm": 64.7,
         "compression_ratio": 10.7,
         "cylinders": 1,
-        "peak_power_hp": 24.5,
+        "rated_power": {
+            "kw": 18.0,
+            "reads": [
+                "Motown India (August 2022 launch, Honda spec table): 'Max. Engine Output | 18kW (24hp) @ 7500 rpm [...] Max. Torque | 25.6 N-m @ 5500 rpm' (https://www.motownindia.com/Bureau/Auto-Pit-Bikes/1163/All-new-Honda-CB300F-launched-at-Rs-225-lakh-onward-Motown-India-Bureau)",
+                "Honda India product page (CB300F): '18 kW @7500 rpm [...] 25.9 Nm @5500 rpm' (https://honda2wheelersindia.com/motorcycle/CB-300F)",
+            ],
+            "note": "petrol bike; the 2024 flex-fuel version is 18.3 kW in the press",
+        },
+        "peak_power_hp": 24.1,
         "peak_power_rpm": 7500,
         "peak_torque_nm": 25.6,
         "peak_torque_rpm": 5500,
@@ -7183,10 +7624,17 @@ SUZUKI_GIXXER_SF_250_2019 = spec_from_dict(
         "stroke_mm": 54.9,
         "compression_ratio": 10.7,
         "cylinders": 1,
-        "peak_power_hp": 26.5,
+        "rated_power": {
+            "kw": 19.49,
+            "reads": [
+                "Suzuki Philippines product page (Gixxer SF 250): 'MAX POWER [...] 19.49 KW / 9,300 RPM [...] Max Torque [...] 22.6 NM / 7,500 rpm' (https://mc.suzuki.com.ph/motorcycles/backbone/gixxer-sf-250/)",
+                "Motorrad & Reisen Motorraddatenbank: '26,5 PS ( 19,3 kW ) bei 9.300 U/min [...] 22 Nm bei 7.300 U/min' (https://www.motorradundreisen.de/motorraddatenbank/suzuki/gixxer-sf-250-23230.html#b2022)",
+            ],
+        },
+        "peak_power_hp": 26.1,
         "peak_power_rpm": 9300,
-        "peak_torque_nm": 22.2,
-        "peak_torque_rpm": 7300,
+        "peak_torque_nm": 22.6,
+        "peak_torque_rpm": 7500,
         "fuel_system": "fi",
         "cooling": "oil",
         "valve_config": "sohc",
@@ -7222,10 +7670,17 @@ SUZUKI_GIXXER_250_2019 = spec_from_dict(
         "stroke_mm": 54.9,
         "compression_ratio": 10.7,
         "cylinders": 1,
-        "peak_power_hp": 26.5,
+        "rated_power": {
+            "kw": 19.49,
+            "reads": [
+                "Suzuki Philippines product page (Gixxer 250): 'MAX POWER [...] 19.49 KW / 9,300 RPM [...] Max Torque [...] 22.6 NM / 7,500 RPM' (https://mc.suzuki.com.ph/motorcycles/backbone/gixxer-250/)",
+                "Motorrad & Reisen Motorraddatenbank: 'Leistung 26,5 PS ( 19,5 kW ) bei 9.300 U/min [...] Drehmoment 22 Nm bei 7.300 U/min' (https://www.motorradundreisen.de/motorraddatenbank/suzuki/gixxer-250-23723.html#b2024)",
+            ],
+        },
+        "peak_power_hp": 26.1,
         "peak_power_rpm": 9300,
-        "peak_torque_nm": 22.2,
-        "peak_torque_rpm": 7300,
+        "peak_torque_nm": 22.6,
+        "peak_torque_rpm": 7500,
         "fuel_system": "fi",
         "cooling": "oil",
         "valve_config": "sohc",
@@ -7305,8 +7760,16 @@ HYOSUNG_GT250R_2008 = spec_from_dict(
         "stroke_mm": 48.8,
         "compression_ratio": 10.3,
         "cylinders": 2,
-        "peak_power_hp": 28.0,
-        "peak_power_rpm": 10000,
+        "rated_power": {
+            "kw": 21.0,
+            "reads": [
+                "Hyosung EFi range brochure (maker, hosted by manualmachine.com), GT250R EFi: 'Max Power [...] 21kW @ 10500r pm [...] Max Torque [...] 22Nm @ 8 000rpm' (https://manualmachine.com/hyosung/gt250efi/24003221-brochure)",
+                "Motorrad & Reisen Motorraddatenbank, GT 250 R (Baujahr 2009): '28,8 PS ( 21 kW ) bei 10.500 U/min [...] 22 Nm bei 8.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/hyosung/gt-250-r-28658.html)",
+            ],
+            "note": "EFi bike to 2013; 2014-16 prints read 19.7 to 20.6 kW, unconfirmed",
+        },
+        "peak_power_hp": 28.2,
+        "peak_power_rpm": 10500,
         "peak_torque_nm": 22.0,
         "peak_torque_rpm": 8000,
         "fuel_system": "fi",
@@ -7504,7 +7967,14 @@ RE_CLASSIC_350_J_2021 = spec_from_dict(
         "stroke_mm": 85.8,
         "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 20.2,
+        "rated_power": {
+            "kw": 14.87,
+            "reads": [
+                "Royal Enfield, Classic 350 technical specifications India (maker PDF): 'MAXIMUM POWER 20.2 BHP @ 6100 RPM (14.87 KW) [...] MAXIMUM TORQUE 27 NM @ 4000 RPM' (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-classic-350-technical-speifications-india.pdf)",
+                "Motorrad & Reisen Datenbank, Classic 350: '20,2 PS ( 14,9 kW ) bei 6.100 U/min [...] 27 Nm bei 4.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/royal-enfield/classic-350-11658.html)",
+            ],
+        },
+        "peak_power_hp": 19.9,
         "peak_power_rpm": 6100,
         "peak_torque_nm": 27.0,
         "peak_torque_rpm": 4000,
@@ -7544,7 +8014,14 @@ RE_METEOR_350_2020 = spec_from_dict(
         "stroke_mm": 85.8,
         "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 20.2,
+        "rated_power": {
+            "kw": 14.87,
+            "reads": [
+                "Royal Enfield, Meteor 350 technical specifications UK (maker PDF): 'Maximum power (kw/bhp-rpm) 14.87kW@6100 rpm [...] Maximum torque (Nm @ rpm) 27Nm@4000 rpm' (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-meteor-350-technical_specifications_uk.pdf)",
+                "Motorrad & Reisen Datenbank, Meteor 350: '20 PS ( 15 kW ) bei 6.100 U/min [...] 27 Nm bei 4.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/royal-enfield/meteor-350-11171.html)",
+            ],
+        },
+        "peak_power_hp": 19.9,
         "peak_power_rpm": 6100,
         "peak_torque_nm": 27.0,
         "peak_torque_rpm": 4000,
@@ -7610,7 +8087,14 @@ RE_HUNTER_350_2022 = spec_from_dict(
         "stroke_mm": 85.8,
         "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 20.2,
+        "rated_power": {
+            "kw": 14.87,
+            "reads": [
+                "Royal Enfield, Hunter 350 technical specifications (maker PDF): 'MAXIMUM POWER 20.2 BHP @ 6100 RPM (14.87 KW) [...] MAXIMUM TORQUE 27 NM @ 4000 RPM' (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-technical-specifications-new-hunter-350.pdf)",
+                "Motorrad & Reisen Datenbank, Hunter 350: '20,2 PS ( 14,9 kW ) bei 6.100 U/min [...] 27 Nm bei 4.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/royal-enfield/hunter-350-11794.html)",
+            ],
+        },
+        "peak_power_hp": 19.9,
         "peak_power_rpm": 6100,
         "peak_torque_nm": 27.0,
         "peak_torque_rpm": 4000,
@@ -7736,10 +8220,18 @@ RE_HIMALAYAN_411_2016 = spec_from_dict(
         "stroke_mm": 86.0,
         "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 24.3,
+        "rated_power": {
+            "kw": 17.88,
+            "reads": [
+                "Royal Enfield, Himalayan BS VI technical specifications India (maker PDF): 'Maximum power 24.3 bhp (17.88kw) @ 6500 rpm [...] Maximum torque 32 Nm @ 4000 - 4500 rpm' (https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/himalayan/specifications/himalayan-bs-VI.pdf)",
+                "Motorrad & Reisen Datenbank, Himalayan: '24 PS ( 18 kW ) bei 6.500 U/min [...] 32 Nm bei 4.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/royal-enfield/himalayan-2016-2017-2018-2019-2020-3145.html)",
+            ],
+            "note": "BS VI figure; the BS III/IV manuals print 18.02 kW, 0.8 % more",
+        },
+        "peak_power_hp": 24.0,
         "peak_power_rpm": 6500,
         "peak_torque_nm": 32.0,
-        "peak_torque_rpm": 4000,
+        "peak_torque_rpm": 4250,
         "fuel_system": "fi",
         "cooling": "air",
         "valve_config": "sohc",
@@ -7780,10 +8272,17 @@ RE_SCRAM_411_2022 = spec_from_dict(
         # Rating: Royal Enfield "24.3BHP(17.88KW)@6500RPM", "32NM 4000-4500RPM".
         # 17.88 kW is 24.0 hp (24.3 is its PS figure, printed as bhp)
         # (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 17.88,
+            "reads": [
+                "Royal Enfield, Scram 411 specifications (maker PDF): 'MAXIMUM POWER 24.3BHP(17.88KW)@6500RPM [...] MAXIMUM TORQUE 32NM@4250±250RPM' (https://www.royalenfield.com/content/dam/royal-enfield/scram/specifications/scram-411-specifications.pdf)",
+                "Motorrad & Reisen Datenbank, Scram 411: '24 PS ( 18 kW ) bei 6.500 U/min [...] 32 Nm bei 4.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/royal-enfield/scram-411-2022-4013.html)",
+            ],
+        },
         "peak_power_hp": 24.0,
         "peak_power_rpm": 6500,
         "peak_torque_nm": 32.0,
-        "peak_torque_rpm": 4000,
+        "peak_torque_rpm": 4250,
         "fuel_system": "fi",
         "cooling": "air",
         "valve_config": "sohc",
@@ -7871,6 +8370,13 @@ RE_GUERRILLA_450_2024 = spec_from_dict(
         # Rating: Royal Enfield "Maximum Power 29.44 kW @ 8000 rpm", "Maximum
         # Torque 40 Nm @ 5500 rpm". 29.44 kW = 39.5 hp; the entry carried the
         # 40.02 PS figure (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 29.44,
+            "reads": [
+                "Royal Enfield, Guerrilla 450 technical specification UK (maker PDF): 'Maximum Power 29.44kW @ 8000 rpm [...] Maximum Torque 40 Nm @ 5500 rpm' (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-guerrilla-450-technical-specification-uk-english.pdf)",
+                "Motorrad & Reisen Datenbank, Guerrilla 450: '40 PS ( 29,4 kW ) bei 8.000 U/min [...] 40 Nm bei 5.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/royal-enfield/guerrilla-450-12092.html)",
+            ],
+        },
         "peak_power_hp": 39.5,
         "peak_power_rpm": 8000,
         "peak_torque_nm": 40.0,
@@ -8151,10 +8657,17 @@ BENELLI_302R_2017 = spec_from_dict(
         "stroke_mm": 45.2,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 38.0,
-        "peak_power_rpm": 11500,
-        "peak_torque_nm": 26.5,
-        "peak_torque_rpm": 10000,
+        "rated_power": {
+            "kw": 28.0,
+            "reads": [
+                "Benelli 'Scheda tecnica / Technical data' M.Y. 2017, 302R ABS (maker PDF hosted by moto.it): 'POTENZA MASSIMA 28 kW (38 Cv) @ 10000 rpm [...] COPPIA MASSIMA 27,4 Nm (2,8 kgm) @ 9000 rpm' (https://asset.moto.it/pricelist/moto/654f79c18be85d69028981866a8b3a26/benelli-302r_r01_20160927_2017.pdf%7D)",
+                "Motorrad & Reisen Motorraddatenbank, BN 302R (Baujahr 2020): '38 PS ( 28 kW ) bei 11.000 U/min [...] 25 Nm bei 9.750 U/min' (https://www.motorradundreisen.de/motorraddatenbank/benelli/bn-302r-11395.html)",
+            ],
+        },
+        "peak_power_hp": 37.5,
+        "peak_power_rpm": 10000,
+        "peak_torque_nm": 27.4,
+        "peak_torque_rpm": 9000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -8491,7 +9004,14 @@ BMW_G310GS_2017 = spec_from_dict(
         "stroke_mm": 62.1,
         "compression_ratio": 10.6,
         "cylinders": 1,
-        "peak_power_hp": 34.0,
+        "rated_power": {
+            "kw": 25.0,
+            "reads": [
+                "BMW Group press kit, G 310 GS 10/2020 (maker PDF, India): 'Power kW/HP 25/34 [...] at rotational speed rpm 9500 [...] Torque Nm 28 [...] at rotational speed rpm 7500' (https://www.press.bmwgroup.com/india/article/attachment/T0365135EN/518418)",
+                "Motorrad & Reisen Motorraddatenbank (per year, Baujahr 2017 to 2025): '34 PS ( 25 kW ) bei 9.500 U/min [...] 28 Nm bei 7.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/bmw/g-310-gs-11145.html)",
+            ],
+        },
+        "peak_power_hp": 33.5,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 28.0,
         "peak_torque_rpm": 7500,
@@ -8606,7 +9126,14 @@ APRILIA_RS457_2024 = spec_from_dict(
         "stroke_mm": 61.1,
         "compression_ratio": 13.1,
         "cylinders": 2,
-        "peak_power_hp": 47.6,
+        "rated_power": {
+            "kw": 35.0,
+            "reads": [
+                "Aprilia, 'RS 457 - TECHNICAL SPECIFICATION' sheet 2024 (maker PDF on Aprilia's own server): 'MAX. POWER 47,6 CV (35 kW) a 9.400 giri/min [...] MAX. TORQUE 43,5 Nm a 6.700 giri/min' (https://wlassets.aprilia.com/wlassets/aprilia/master/tech_spec/2024/RS_457_technical_sheet_EN/original/RS_457_technical_sheet_EN.pdf?1720431295827=)",
+                "Moto.it listino, RS 457 (2024 - 26): 'Potenza | 47,6 CV - 35 kW - 9.400 rpm [...] Coppia | 43,5 Nm - 6.700 rpm' (https://www.moto.it/listino/aprilia/rs-457/rs-457-2024/2jeE8w)",
+            ],
+        },
+        "peak_power_hp": 46.9,
         "peak_power_rpm": 9400,
         "peak_torque_nm": 43.5,
         "peak_torque_rpm": 6700,
@@ -8693,7 +9220,14 @@ KTM_DUKE_390_2013 = spec_from_dict(
         "stroke_mm": 60.0,
         "compression_ratio": 12.6,
         "cylinders": 1,
-        "peak_power_hp": 43.0,
+        "rated_power": {
+            "kw": 32.0,
+            "reads": [
+                "Motorrad & Reisen Motorraddatenbank (Baujahr 2014): '44 PS ( 32 kW ) bei 9.500 U/min [...] 35 Nm bei 7.250 U/min' (https://www.motorradundreisen.de/motorraddatenbank/ktm/390-duke-10699.html)",
+                "Moto.it listino, 390 Duke ABS (2012 - 16): '44 CV - 32 kW - 9.500 rpm [...] 35 Nm - 7.250 rpm' (https://www.moto.it/listino/ktm/390-duke/390-duke-abs-2012-16/cjNRh2)",
+            ],
+        },
+        "peak_power_hp": 42.9,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 35.0,
         "peak_torque_rpm": 7250,
@@ -8820,10 +9354,17 @@ HONDA_CBR954RR_2002 = spec_from_dict(
         "stroke_mm": 54.0,
         "compression_ratio": 11.5,
         "cylinders": 4,
-        "peak_power_hp": 154.0,
+        "rated_power": {
+            "kw": 111.0,
+            "reads": [
+                "Honda Motor Europe (North) GmbH (Honda Germany), 'Modellgeschichte 1992-2008', Fireblade history PDF, section 2002/2003 (954 cm³): 'Leistung 150 PS (111 kW) bei 11250/min, max. Drehmoment 104 Nm bei 9500/min, 6 Gänge.' (https://de.honda.de/globalimages/pdf/de/mc/FIREBLADE_HISTORY_0208.pdf)",
+                "Dutch vehicle register (RDW), type-approval record: '111,00 kW (151 pk)'",
+            ],
+        },
+        "peak_power_hp": 148.9,
         "peak_power_rpm": 11250,
-        "peak_torque_nm": 105.0,
-        "peak_torque_rpm": 8500,
+        "peak_torque_nm": 104.0,
+        "peak_torque_rpm": 9500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -8858,9 +9399,16 @@ HONDA_VTR1000_SP2_2002 = spec_from_dict(
         "stroke_mm": 63.6,
         "compression_ratio": 10.8,
         "cylinders": 2,
-        "peak_power_hp": 133.0,
-        "peak_power_rpm": 9500,
-        "peak_torque_nm": 105.0,
+        "rated_power": {
+            "kw": 99.0,
+            "reads": [
+                "Honda VTR1000 SP-2 press release with specifications, issued for Blue Wing Honda (Honda New Zealand), reprinted by Silver Bullet, 29 March 2002: 'Max. Power Output 99kW/10,000rpm [...] Max. Torque 102Nm/8,000rpm' (https://hazel.silver-bullet.co.nz/news.php?id=1439)",
+                "MOTORRAD (motorradonline.de), Fahrbericht Honda VTR 1000 SP-2: 'Nennleistung 99 kW (135 PS) bei 10 000/min [...] Max. Drehmoment 102 Nm (10,4 kpm) bei 8000/min' (https://www.motorradonline.de/supersportler/fahrbericht-honda-vtr-1000-sp-2-spiel-2/)",
+            ],
+        },
+        "peak_power_hp": 132.8,
+        "peak_power_rpm": 10000,
+        "peak_torque_nm": 102.0,
         "peak_torque_rpm": 8000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -8942,7 +9490,14 @@ HONDA_CB500F_2019 = spec_from_dict(
         "stroke_mm": 66.8,
         "compression_ratio": 10.7,
         "cylinders": 2,
-        "peak_power_hp": 47.0,
+        "rated_power": {
+            "kw": 35.0,
+            "reads": [
+                "Honda Europe press kit (2019 CB500F): 'Max. Power Output | 35kW @ 8600rpm [...] Max. Torque | 43Nm @ 6500rpm' (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/155718/2019-honda-cb500f)",
+                "Motorrad & Reisen Motorraddatenbank: '48 PS ( 35 kW ) bei 8.600 U/min [...] 43 Nm bei 6.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/honda/cb500f-10761.html#b2019)",
+            ],
+        },
+        "peak_power_hp": 46.9,
         "peak_power_rpm": 8600,
         "peak_torque_nm": 43.0,
         "peak_torque_rpm": 6500,
@@ -8991,7 +9546,14 @@ HONDA_AFRICA_TWIN_1100_2020 = spec_from_dict(
         "stroke_mm": 81.5,
         "compression_ratio": 10.1,
         "cylinders": 2,
-        "peak_power_hp": 101.0,
+        "rated_power": {
+            "kw": 75.0,
+            "reads": [
+                "Honda EU press release, 2020 Honda Africa Twin: 'Max. Power Output 75kW at 7,500rpm [...] Max. Torque 105Nm at 6,250rpm' (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/186737/2020-honda-africa-twin)",
+                "Motorrad & Reisen Datenbank: '102 PS ( 75 kW ) bei 7.500 U/min [...] 105 Nm bei 6.250 U/min' (https://www.motorradundreisen.de/motorraddatenbank/honda/crf1100l-africa-twin-11193.html)",
+            ],
+        },
+        "peak_power_hp": 100.6,
         "peak_power_rpm": 7500,
         "peak_torque_nm": 105.0,
         "peak_torque_rpm": 6250,
@@ -9032,7 +9594,14 @@ HONDA_CB1100_2013 = spec_from_dict(
         "stroke_mm": 67.2,
         "compression_ratio": 9.5,
         "cylinders": 4,
-        "peak_power_hp": 89.0,
+        "rated_power": {
+            "kw": 66.0,
+            "reads": [
+                "Honda Europe press pack (2013 CB1100): 'Max. Power Output: 66kW/7,500rpm (95/1/EC) [...] Max. Torque: 93Nm/5,000rpm (95/1/EC)' (https://hondanews.eu/eu/en/motorcycles/media/pressreleases/34713/cb1100-press-pack)",
+                "Motorrad & Reisen Datenbank (CB1100, Baujahr 2013): '90 PS ( 66 kW ) bei 7.500 U/min [...] 93 Nm bei 5.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/honda/cb-1100-10683.html)",
+            ],
+        },
+        "peak_power_hp": 88.5,
         "peak_power_rpm": 7500,
         "peak_torque_nm": 93.0,
         "peak_torque_rpm": 5000,
@@ -9395,10 +9964,17 @@ KAWASAKI_ZX7R_2003 = spec_from_dict(
         "stroke_mm": 44.7,
         "compression_ratio": 11.5,
         "cylinders": 4,
-        "peak_power_hp": 122.0,
+        "rated_power": {
+            "kw": 90.0,
+            "reads": [
+                "Kawasaki ZX-7R / ZX-7RR Motorcycle Service Manual (ZX750-N1/N2, ZX750-P1 to P4), General Specifications, p. 1-10: 'ZX750-P1, P2, P3, P4 [...] Maximum horsepower [...] 90 kW (122 PS) @11 800 r/min (rpm) [...] (US) – [...] Maximum torque [...] 78 N-m (8.0 kg-m, 57.9 ft-lb) @9 300 r/min (rpm)' (https://manualmachine.com/kawasaki/zx7r/7768549-service-manual/)",
+                "Motorrad & Reisen, Baujahr 2001: '122 PS ( 89,1 kW ) bei 11.800 U/min [...] 78 Nm bei 9.300 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/zx-7r-ninja-18823.html)",
+            ],
+        },
+        "peak_power_hp": 120.7,
         "peak_power_rpm": 11800,
-        "peak_torque_nm": 80.0,
-        "peak_torque_rpm": 9500,
+        "peak_torque_nm": 78.0,
+        "peak_torque_rpm": 9300,
         "fuel_system": "carb",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -9631,7 +10207,14 @@ KAWASAKI_VERSYS_1000_2019 = spec_from_dict(
         "stroke_mm": 56.0,
         "compression_ratio": 10.3,
         "cylinders": 4,
-        "peak_power_hp": 120.0,
+        "rated_power": {
+            "kw": 88.2,
+            "reads": [
+                "Kawasaki Australia, 2024 Versys 1000 S page: 'Maximum Power | 88.2 kW {120 PS} / 9,000 rpm [...] Maximum Torque | 102.0 Nm {10.4 kgfm} / 7,500 rpm' (https://www.kawasaki.com.au/en-au/motorcycle/versys/adventure-touring/versys-1000/2024-versys-1000-s)",
+                "Motorrad & Reisen Datenbank: '120 PS ( 88 kW ) bei 9.000 U/min [...] 102 Nm bei 7.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/versys-1000-10923.html)",
+            ],
+        },
+        "peak_power_hp": 118.3,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 102.0,
         "peak_torque_rpm": 7500,
@@ -9767,7 +10350,15 @@ KAWASAKI_Z400_2019 = spec_from_dict(
         "stroke_mm": 51.8,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 45.0,
+        "rated_power": {
+            "kw": 35.0,
+            "reads": [
+                "motor-fan.jp, Z400 for Japan, 2025 model (article 143630): '35kW (48PS) / 10,000rpm'",
+                "c8software.com.au, Kawasaki Australia 2023 Z400 catalogue: '35.0 kW {48 PS} / 10,000 rpm'",
+            ],
+            "note": "full-power type, as the MotoStatz bike ('a claimed 48 horsepower'); the European A2 type is 33.4 kW, Kawasaki Canada printed 36 kW for 2020",
+        },
+        "peak_power_hp": 46.9,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 38.0,
         "peak_torque_rpm": 8000,
@@ -9957,6 +10548,13 @@ SUZUKI_VSTROM_1050_2020 = spec_from_dict(
         # Rating: Suzuki Hungary V-Strom 1050 product information "79.0kW /
         # 8,500rpm"; moto-data.net dl-1050-v-strom-2023 "107.4 hp / 79 kW @ 8500
         # rpm". 79 kW x 1.341 = 105.9 hp (107 is PS).
+        "rated_power": {
+            "kw": 79.0,
+            "reads": [
+                "Suzuki global news release, V-Strom 1050 (globalnews/2019/1106): 'Maximum output | 79kW/8,500rpm [...] Maximum torque | 100Nm/6,000rpm' (https://www.globalsuzuki.com/globalnews/2019/1106.html)",
+                "Motorrad & Reisen Datenbank: '107 PS ( 79 kW ) bei 8.500 U/min [...] 100 Nm bei 6.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/suzuki/v-strom-1050-11324.html)",
+            ],
+        },
         "peak_power_hp": 105.9,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 100.0,
@@ -10005,6 +10603,14 @@ SUZUKI_VSTROM_1050_2023 = spec_from_dict(
         # 106 hp / 79 kW at 8500 rpm" (same for 2023 and the earlier bike);
         # moto-data.net dl-1050-v-strom-2023 "107.4 hp / 79 kW @ 8500 rpm".
         # 79 kW x 1.341 = 105.9 hp (107 is PS).
+        "rated_power": {
+            "kw": 79.0,
+            "reads": [
+                "Suzuki Motorcycles Australia, V-Strom 1050 2024 page: '79kW/8,500rpm maximum power [...] 100nM/6,000rpm' (https://suzukimotorcycles.com.au/range/road/adventure-touring/v-strom-1050/)",
+                "Motorrad & Reisen (model-year 2025 article): '107 PS (79 kW) bei 8.500 U/min [...] 100 Nm bei 6.000 U/min' (https://www.motorradundreisen.de/motorraeder/suzuki-v-strom-1050-1050de-anstrich-modelljahr-2025/8968/)",
+            ],
+            "note": "Suzuki prints 78 kW for 2026 (1.3 % less)",
+        },
         "peak_power_hp": 105.9,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 100.0,
@@ -10045,6 +10651,14 @@ SUZUKI_BKING_2008 = spec_from_dict(
         "stroke_mm": 65.0,
         "compression_ratio": 12.5,
         "cylinders": 4,
+        "rated_power": {
+            "kw": 135.0,
+            "reads": [
+                "Dueruote.it, technical sheet (registered 2007-2011): '135 kW (183,5 CV) / 9500 rpm [...] 146 Nm (14,9 kgm) / 7200 rpm' (https://dueruote.it/moto-scooter/suzuki/suzuki-gsx-b-king-1300-bk/)",
+                "Motorrad & Reisen Datenbank (Baujahr 2008, same for 2007 and 2009): '184 PS ( 135 kW ) bei 9.500 U/min [...] 146 Nm bei 7.200 U/min' (https://www.motorradundreisen.de/motorraddatenbank/suzuki/b-king-10034.html)",
+            ],
+            "weak": "no Suzuki document; databases and magazines",
+        },
         "peak_power_hp": 181.0,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 146.0,
@@ -10184,6 +10798,13 @@ BMW_R1200GS_2013 = spec_from_dict(
         # Rating: moto-data.net r-1200gs-lc-2013 "92 kW / 125 hp @ 7750 rpm";
         # soymotero.net r-1200-gs-2013 "Potencia kW/CV 92/125 a 7.750 rpm". 92 kW x
         # 1.341 = 123.4 hp (125 is PS).
+        "rated_power": {
+            "kw": 92.0,
+            "reads": [
+                "BMW Group press kit PDF, R 1200 GS, 10/2012, MY2013 (maker): 'Output kW/bhp 92/125 [...] at engine speed rpm 7750 [...] Torque Nm 125 [...] at engine speed rpm 6500' (https://www.press.bmwgroup.com/global/article/attachment/T0132324EN/387552)",
+                "Motorrad & Reisen Datenbank: '125 PS ( 92 kW ) bei 7.750 U/min [...] 125 Nm bei 6.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/bmw/r-1200-gs-10012.html)",
+            ],
+        },
         "peak_power_hp": 123.4,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 125.0,
@@ -10316,6 +10937,13 @@ BMW_F850GS_2018 = spec_from_dict(
         # Rating: BMW Motorrad Malaysia F 850 GS technical data "70 kW (95 hp) at
         # 8,250 rpm" (bmw-motorrad.com.my); motorradundreisen.de "95 PS (70 kW) bei
         # 8.250". 70 kW x 1.341 = 93.9 hp (95 is PS).
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "BMW Group press release, new F 750 GS / F 850 GS, 7 November 2017 (maker): 'F 850 GS: 70 kW (95 hp) at 8250 rpm and 92 Nm at 6250 rpm.' (https://newsroom.bmwgroup.com/global/the-new-bmw-f-750-gs-and-f-850-gs)",
+                "Motorrad & Reisen Datenbank: '95 PS ( 70 kW ) bei 8.250 U/min [...] 92 Nm bei 6.250 U/min' (https://www.motorradundreisen.de/motorraddatenbank/bmw/f-850-gs-11153.html)",
+            ],
+        },
         "peak_power_hp": 93.9,
         "peak_power_rpm": 8250,
         "peak_torque_nm": 92.0,
@@ -10539,6 +11167,14 @@ DUCATI_MULTISTRADA_V4_2021 = spec_from_dict(
         # 10,500 rpm" (ducati.com/ca/en/news/ducati-presents-the-new-multistrada-v4-
         # ruling-all-roads-has-never-been-so-easy); mcnews.com.au/?p=318591 "170 hp
         # (125 kW) @ 10,500 rpm". 125 kW x 1.341 = 167.6 hp (170 is CV).
+        "rated_power": {
+            "kw": 125.0,
+            "reads": [
+                "Ducati (maker, international site, Multistrada V4, current model): 'Power 125 kW (170 hp) @ 10,750 rpm [...] Torque 124 Nm (12,6 kgm) @ 9,000 rpm' (https://www.ducati.com/ww/en/bikes/multistrada/multistrada-v4)",
+                "Motorrad & Reisen Motorraddatenbank: '170 PS ( 125 kW ) bei 10.750 U/min [...] 124 Nm bei 9.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/ducati/multistrada-v4-11377.html)",
+            ],
+            "note": "rpm and torque are the 2021-2024 bike's (10,500 rpm, 125 Nm at 8,750); 2025-26 is 10,750 rpm and 124 Nm at 9,000, same kW",
+        },
         "peak_power_hp": 167.6,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 125.0,
@@ -11213,7 +11849,15 @@ HARLEY_VROD_2002 = spec_from_dict(
         "stroke_mm": 72.0,
         "compression_ratio": 11.3,
         "cylinders": 2,
-        "peak_power_hp": 115.0,
+        "rated_power": {
+            "kw": 86.0,
+            "reads": [
+                "Dutch vehicle register (RDW), type-approval record: '86,00 kW (117 pk)'",
+                "Dueruote (Italian magazine data page, V-Rod VRSCA, registered 2003-2006): 'Potenza | 86 kW (116,9 CV) / 8500 rpm [...] Coppia | 105 Nm (10,6 kgm) / 6600 rpm' (https://www.dueruote.it/moto-scooter/harley-davidson/harley-davidson-v-rod-vrsca-896-2/)",
+            ],
+            "weak": "no Harley-Davidson document with kW; the first read is the Dutch vehicle register",
+        },
+        "peak_power_hp": 115.3,
         "peak_power_rpm": 8250,
         "peak_torque_nm": 100.0,
         "peak_torque_rpm": 7000,
@@ -11559,6 +12203,13 @@ HUSQVARNA_VITPILEN_701_2018 = spec_from_dict(
         # Rating: "75 PS ( 55 kW ) bei 8.500 U/min", "72 Nm bei 6.750 U/min"
         # (Motorrad & Reisen, Baujahr 2018-2022). 55 kW = 73.8 hp; the entry
         # carried the PS figure (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 55.0,
+            "reads": [
+                "Motorrad & Reisen Motorraddatenbank (per year, Baujahr 2018 to 2022): '75 PS ( 55 kW ) bei 8.500 U/min [...] 72 Nm bei 6.750 U/min' (https://www.motorradundreisen.de/motorraddatenbank/husqvarna/vitpilen-701-11159.html)",
+                "Moto.it listino, Vitpilen 701 (2018 - 19): 'Potenza | 75 CV - 55 kW - 8.500 rpm [...] Coppia | 7,34 kgm - 72 Nm - 6.750 rpm' (https://www.moto.it/listino/husqvarna/vitpilen-701/vitpilen-701-2018-19/Ji34m9)",
+            ],
+        },
         "peak_power_hp": 73.8,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 72.0,
@@ -12486,7 +13137,15 @@ YAMAHA_RD350_1974 = spec_from_dict(
         "stroke_mm": 54.0,
         "compression_ratio": 6.6,
         "cylinders": 2,
-        "peak_power_hp": 39.0,
+        "rated_power": {
+            "kw": 28.5,
+            "reads": [
+                "Motorrad & Reisen Datenbank, RD 350 (6-speed): '39 PS ( 28,5 kW ) bei 7.500 U/min [...] 37,5 Nm bei 7.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/yamaha/rd-350-6-speed-25950.html)",
+                "motorcyclespecs.co.za: '39 hp / 28.5 kW @ 7500 rpm [...] 24.1 lb-ft / 32.6 Nm @ 7000 rpm' (https://www.motorcyclespecs.co.za/model/yamaha/yamaha_rd350%2073.htm)",
+            ],
+            "weak": "two databases; their torque figures differ",
+        },
+        "peak_power_hp": 38.2,
         "peak_power_rpm": 7500,
         # Torque left as-is (unsourced, open): motorcyclespecs' 24.1 lb-ft /
         # 32.6 Nm @ 7,000 cannot be adopted — it is inconsistent with the
@@ -12582,7 +13241,14 @@ YAMAHA_RD500LC_1984 = spec_from_dict(
         "stroke_mm": 50.0,
         "compression_ratio": 6.6,
         "cylinders": 4,
-        "peak_power_hp": 87.0,
+        "rated_power": {
+            "kw": 65.0,
+            "reads": [
+                "Motorrad & Reisen Datenbank: '88,4 PS ( 65 kW ) bei 9.500 U/min [...] 66,7 Nm bei 8.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/yamaha/rd-500-lc-25962.html)",
+                "MOTORRAD, Kultbike Yamaha RD 500 LC (motorradonline.de): '65 kW (88 PS) bei 9500/min, 67 Nm bei 8500/min' (https://www.motorradonline.de/klassiker/kultbike-yamaha-rd-500-lc-vierzylinder-rennmotor-fuer-die-strasse/)",
+            ],
+        },
+        "peak_power_hp": 87.2,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 67.0,
         "peak_torque_rpm": 8500,
@@ -12835,15 +13501,23 @@ SUZUKI_RGV250_VJ22_1992 = spec_from_dict(
         "stroke_mm": 50.6,
         "compression_ratio": 7.5,
         "cylinders": 2,
-        "peak_power_hp": 62.0,  # export-spec; JP was 45 HP — AUDIT 2026-04-28: corrected 60→62hp per Wikipedia RGV250 article citing 1990 export spec
-        "peak_power_rpm": 10500,
+        "rated_power": {
+            "kw": 45.3,
+            "reads": [
+                "Motorrad & Reisen Datenbank, RGV 250 Gamma (International), VJ22A: '62 PS ( 45,3 kW ) bei 11.000 U/min [...] 39,2 Nm bei 11.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/suzuki/suzuki-rgv-250-gamma-international-29882.html)",
+                "Moto.it listino, RGV 250 (1989 - 97): 'Potenza | 62 CV - 45,6 kW - 11.000 rpm [...] Coppia | 4 kgm - 39,2 Nm - 11.000 rpm' (https://www.moto.it/listino/suzuki/rgv-250/rgv-250-1989-97/OzPGVJ)",
+            ],
+            "note": "full-power export VJ22A; the German version is 41 kW",
+        },
+        "peak_power_hp": 60.7,
+        "peak_power_rpm": 11000,
         "peak_torque_nm": 42.0,
         "peak_torque_rpm": 9500,
         "fuel_system": "carb",
         "cooling": "liquid",
         "valve_config": "2T_reed",
         "stroke_type": 2,
-        "tuned_rpm": 10500,
+        "tuned_rpm": 11000,
         "expansion_chamber": True,
         "reed_valve": True,
         "powervalve": True,  # AETC (Auto Exhaust Timing Control)
@@ -12995,7 +13669,15 @@ KAWASAKI_H2_MACH_IV_1973 = spec_from_dict(
         "stroke_mm": 63.0,
         "compression_ratio": 6.8,
         "cylinders": 3,  # inline-triple
-        "peak_power_hp": 74.0,
+        "rated_power": {
+            "kw": 54.0,
+            "reads": [
+                "MOTORRAD, Finale Kawasaki 750 H2: 'Nennleistung 54 kW (74 PS) bei 6800/min, Max. Drehmoment 78 Nm bei 6500/min'",
+                "MCNews.com.au, 1972 table: 'Power | 74 hp (55 kW) @ 6800 rpm', 'Torque | 77.4 Nm @ 6500 rpm' (the same 74 PS, 54.4 kW, rounded up)",
+            ],
+            "note": "1972 bike, as the test; later bikes are 71 PS, from 1973 or 1974 (sources disagree)",
+        },
+        "peak_power_hp": 72.4,
         "peak_power_rpm": 6800,
         "peak_torque_nm": 78.0,
         "peak_torque_rpm": 6500,
@@ -14074,10 +14756,17 @@ TVS_APACHE_RTR_310_2024 = spec_from_dict(
         "stroke_mm": 76.8,
         "compression_ratio": 11.0,
         "cylinders": 1,
-        "peak_power_hp": 35.2,
-        "peak_power_rpm": 9100,
-        "peak_torque_nm": 27.9,
-        "peak_torque_rpm": 6100,
+        "rated_power": {
+            "kw": 26.16,
+            "reads": [
+                "TVS Motor Malta, RTR 310 page (maker site, © TVS Motor Company): 'Maximum Power | 35.6CV at 9,700 rpm [...] Maximum Torque | 28.7Nm at 6,650 rpm [...] With a maximum output of 26.16 kW at 9,700 rpm, the RTR 310 is fully approved for category A2 driving licenses' (https://malta.tvsmotor.com/en/products/tvs-rtr-310-mt)",
+                "Motorrad & Reisen Datenbank, TVS Apache RTR 310: '35,6 PS ( 26,2 kW ) bei 9.700 U/min [...] 28,7 Nm bei 6.650 U/min' (https://www.motorradundreisen.de/motorraddatenbank/tvs/apache-rtr-310-32705.html)",
+            ],
+        },
+        "peak_power_hp": 35.1,
+        "peak_power_rpm": 9700,
+        "peak_torque_nm": 28.7,
+        "peak_torque_rpm": 6650,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "sohc",
@@ -14427,7 +15116,16 @@ HONDA_CBR900RR_FIREBLADE_1992 = spec_from_dict(
         "stroke_mm": 57.8,
         "compression_ratio": 10.2,
         "cylinders": 4,
-        "peak_power_hp": 124.0,
+        "rated_power": {
+            "kw": 91.0,
+            "reads": [
+                "Honda Motor Europe (North) GmbH (Honda Germany), 'Modellgeschichte 1992-2008', Fireblade history PDF, sections 1992/93 and 1994/95: 'Leistung 124 PS bei 10500/min' (https://de.honda.de/globalimages/pdf/de/mc/FIREBLADE_HISTORY_0208.pdf)",
+                "Dutch vehicle register (RDW), type-approval record: '91,00 kW (124 pk)'",
+            ],
+            "note": "Honda prints 124 PS and no kW; the kW is the Dutch vehicle register's (RDW)",
+            "weak": "the kW is from the Dutch vehicle register",
+        },
+        "peak_power_hp": 122.0,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 90.0,
         "peak_torque_rpm": 8500,
@@ -14588,9 +15286,16 @@ KAWASAKI_ZX9R_NINJA_1994 = spec_from_dict(
         "stroke_mm": 54.0,
         "compression_ratio": 11.5,
         "cylinders": 4,
-        "peak_power_hp": 147.0,
-        "peak_power_rpm": 11000,
-        "peak_torque_nm": 100.0,
+        "rated_power": {
+            "kw": 102.0,
+            "reads": [
+                "Kawasaki Ninja ZX-9R Motorcycle Service Manual (ZX900-B), General Specifications, p. 1-6: 'ZX900-B1 [...] Maximum horsepower [...] 102 kW (139 PS) @10 500 r/min (rpm) [...] (UK) 92 kW (125 PS) @10 500 r/min (rpm)(ISO), (US) --- [...] Maximum torque [...] 96 N-m(9.8 kg-m, 70.9 ft-lb) @9 000 r/min(rpm) [...] ZX900-B3 [...] (UK)102kW(139 PS) @10 500 r/min(rpm)' (https://www.scribd.com/document/688197352/kawasaki-zx-9r-zx900-b14-94-a-97-service-manual-558454929f672)",
+                "BikeBros (Japan), Ninja ZX-9R 1995 model: '最高出力(kW) 102 [...] 最高出力(PS) 139 [...] 最高出力回転数(rpm) 10500 [...] 最大トルク(N・m) 96 [...] 最大トルク回転数(rpm) 9000' (https://bikebros.co.jp/catalog/4/71_6/11956/)",
+            ],
+        },
+        "peak_power_hp": 136.8,
+        "peak_power_rpm": 10500,
+        "peak_torque_nm": 96.0,
         "peak_torque_rpm": 9000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -14625,8 +15330,17 @@ HONDA_RC30_VFR750R_1988 = spec_from_dict(
         "stroke_mm": 48.6,
         "compression_ratio": 11.0,
         "cylinders": 4,
-        "peak_power_hp": 118.0,
-        "peak_power_rpm": 11500,
+        "rated_power": {
+            "kw": 82.0,
+            "reads": [
+                "Honda Italia, Honda Story, 'Gli anni '80' (PDF, Honda's own model history), data sheet '1987 VFR750R/RC 30': '1987 VFR750R/RC 30 [...] Potenza max 112 CV a 11000 giri/minuto [...] Coppia max 7,1 Kgm a 10500 giri/minuto' (https://www.honda.it/motorcycles/experience-honda/azienda/honda-story/_jcr_content/par1/textcolumnwithimagem_0/textColumn/richtextdownload_1/file.res/gli_anni_80.pdf)",
+                "MOTORRAD (motorradonline.de), Finale, Honda VFR 750 R, technical data: '82 kW (112 PS) bei 11 000/min' (https://www.motorradonline.de/test/finale-honda-vfr-750-r.324303.html)",
+            ],
+            "note": "Honda prints 112 CV and no kW; the kW is MOTORRAD's. Honda's 7.1 kgm torque is below what 82 kW needs at 11,000 rpm, so the torque stays as it was",
+            "weak": "the kW is a magazine's",
+        },
+        "peak_power_hp": 110.0,
+        "peak_power_rpm": 11000,
         "peak_torque_nm": 76.0,
         "peak_torque_rpm": 9500,
         "fuel_system": "fi",
@@ -14661,6 +15375,14 @@ TRIUMPH_DAYTONA_955I_2002 = spec_from_dict(
         "stroke_mm": 65.0,
         "compression_ratio": 12.0,
         "cylinders": 3,
+        "rated_power": {
+            "hp": 147.0,
+            "hp_only": "Triumph's service manual prints 149 PS (147 bhp) and no kW; MOTORRAD's '108 kW (147 PS)' reads the bhp as PS",
+            "reads": [
+                "Triumph Daytona 955i and Speed Triple 955cc Service Manual, Full Specification, p. 1.14: 'Daytona 955i [...] Max. Power [...] 149 PS @ 10700 RPM [...] Max. Torque [...] 100 Nm @ 8200 RPM' (https://manualmachine.com/triumph/daytona955i2002/209120-service-manual)",
+                "Total Motorcycle, 2004 Triumph Daytona 955i (Triumph specification text): 'PERFORMANCE (Measured at crankshaft to DIN 70020) [...] Maximum Power 149PS (147bhp) at 10,700rpm [...] Maximum Torque 100Nm (74ft.lbf) at 8,200rpm' (https://www.totalmotorcycle.com/photos/2004models/2004models-Triumph-Daytona955i.htm)",
+            ],
+        },
         "peak_power_hp": 147.0,
         # 2026-10 epoch: was 147 hp @ 9000 / 107 Nm @ 7500 (inconsistent:
         # needs 116 Nm at the power peak). 2002 redesign: 147 crankshaft hp @
@@ -14709,6 +15431,14 @@ YAMAHA_SR400_2014 = spec_from_dict(
         # prints the same 23,2 CV at 6500. The entry carried 20 hp @ 5,500 and
         # 33 Nm @ 4,000, which no Yamaha figure prints and which put torque at
         # the power peak at 0.79 of peak torque (reports/engine_ratings_2026_12.md).
+        "rated_power": {
+            "kw": 17.1,
+            "reads": [
+                "Yamaha Italy SR400 brochure (maker PDF, hosted by moto.it): 'Potenza massima 17,1 kW (23,2CV) @ 6.500 giri/min [...] Coppia massima 27,4 Nm (2,8 kg-m) @ 3.000 giri/min' (https://asset.moto.it/pricelist/moto/f0e2eee7d12f244d55d32d366de88db9/brochure.pdf)",
+                "motofichas, SR400 2014: '23.2 CV (17,06 kW) a 6.500 rpm [...] 27.4 Nm a 3.000 rpm' (https://www.motofichas.com/marcas/yamaha/sr400)",
+            ],
+            "note": "European bike; Yamaha Japan prints 19 kW for 2014",
+        },
         "peak_power_hp": 22.9,
         "peak_power_rpm": 6500,
         "peak_torque_nm": 27.4,

@@ -74,8 +74,10 @@ def test_catalog_market_from_name_and_entry():
 
 
 def test_market_rule_fires_on_the_indonesian_r15m_test():
-    rules = {f["rule"] for f in gate.findings().values()}
-    assert {"market", "engine"} <= rules
+    # The shipped catalog has no engine-rule finding since the Nightster took
+    # its maker's rating (24 December 2026); the rule itself is exercised by
+    # test_engine_rule_catches_the_old_t100_row below.
+    assert "market" in {f["rule"] for f in gate.findings().values()}
     assert any(
         f["rule"] == "market" and f["bike"].startswith("Yamaha|YZF-R15M|")
         for f in gate.findings().values()
