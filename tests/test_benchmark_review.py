@@ -256,7 +256,9 @@ def test_no_measured_row_is_held(shipped):
 def test_known_impossible_rows_are_held(shipped):
     # 22.5 s at 115 km/h is a mean speed of 64 km/h: a "0-100 x 1.6" time
     # next to a real top speed.
-    classic = shipped["results"]["royal enfield|classic 350|2021"]
+    # (The Classic 350 itself binds OtoRider's measured test since
+    # 2026-12-24; the Goan Classic still borrows the derived row.)
+    classic = shipped["results"]["royal enfield|goan classic 350|2024"]
     assert classic["status"] == "held" and "ratio" in classic["failed"]
     # 13.5 s at 201 km/h for 58 hp: the trap column holds a top speed.
     nc = shipped["results"]["honda|nc750x|2021"]

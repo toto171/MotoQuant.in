@@ -108,8 +108,9 @@ def test_each_catalog_bike_is_scored_on_both_tests():
     assert _tests("Kawasaki", "Z 650") == [(13.10, 165.6)]
     assert _tests("Honda", "CB650F") == [(12.50, 177.5)]
     assert _tests("Suzuki", "Gixxer SF 250") == [(16.70, 124.6)]
-    # the naked Gixxer 250 keeps its own (derived) row
-    assert _tests("Suzuki", "Gixxer 250") == [(16.10, 126)]
+    # the naked Gixxer 250 keeps its own row (BikeDekho's test of it since
+    # 2026-12-24, a derived figure before)
+    assert _tests("Suzuki", "Gixxer 250") == [(16.98, 119.9)]
     assert _tests("Royal Enfield", "Meteor 350") == [(19.10, 110.1)]
     # the Meteor 350 test does not reach the 650 twin of the same name
     assert (19.10, 110.1) not in _tests("Royal Enfield", "Super Meteor 650")

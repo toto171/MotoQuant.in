@@ -165,12 +165,18 @@ SAME_PLATFORM_FALLBACKS: dict[tuple, frozenset] = {
     ("kawasaki", "z h2 se"): frozenset({("z h2", 2020)}),
     # The 25th Anniversary is a Gen3 (2021+) Hayabusa. It borrowed the 2021
     # Gen3 row until 2026-12-02, when that row was removed (it cited a
-    # "Sport Rider 2021" test that does not exist). Add the entry back when a
-    # measured Gen3 test is in the corpus; it must not fall to the 2008 Gen2
-    # row.
+    # "Sport Rider 2021" test that does not exist). Back since 2026-12-24,
+    # when Bennetts BikeSocial's 2021 launch test became the Gen3 row; it
+    # must not fall to the 2008 Gen2 row.
+    ("suzuki", "hayabusa 25th anniversary"): frozenset({("hayabusa", 2021)}),
     # Halcyon is a Classic 350 trim; the Goan is the Classic-350-based bobber
-    # (same J-series 349 cc + frame). The bound row is DERIVED (w 0.1).
-    ("royal enfield", "classic 350 halcyon"): frozenset({("classic 350", 2021)}),
+    # (same J-series 349 cc + frame). The 2021 row is DERIVED (w 0.1); the
+    # Halcyon, a paint and trim version, also borrows OtoRider's measured
+    # 2022 test of the Classic 350 (the higher weight wins). The Goan (other
+    # wheels, tyres and riding position) keeps the derived row alone.
+    ("royal enfield", "classic 350 halcyon"): frozenset(
+        {("classic 350", 2021), ("classic 350", 2022)}
+    ),
     ("royal enfield", "goan classic 350"): frozenset({("classic 350", 2021)}),
     # Same 1099 cc V4 + chassis family as the 2021 RSV4 1100 Factory.
     ("aprilia", "rsv4 1100 factory fw1a"): frozenset({("rsv4 factory", 2021)}),
@@ -640,6 +646,13 @@ def source_weight(src: str) -> float:
 # reading: the sim is 0.02 s quick of them on average timed from first
 # motion and 0.31 s quick with the rollout (reports/insella_tests_2026_12.md).
 #
+# Two more outlets are timed from first motion since 2026-12-24
+# (scripts/duet_measured_tests.json, reports/duet_measured_tests_2026_12.md).
+# ZigWheels and BikeDekho (India, one test team) name a Racelogic VBox in
+# their road tests and state no rollout setting: the device default, as for
+# the Indonesian tests. Bennetts BikeSocial's runway tests name an on-board
+# GPS datalogger and no start beam: the same basis as inSella's.
+#
 # Dragy (MotoStatz's device — https://motostatz.com/how-we-test-motorcycles/)
 # reports distance ETs (1/8, 1/4 mile) with the 1-ft rollout applied: owner
 # reports comparing Dragy with track timeslips agree to ~0.01 s on the ET
@@ -705,11 +718,25 @@ _STRIP_TOKENS = (
 _RACELOGIC_TOKENS = ("racelogic", "race logic", "vbox", "v-box", "performance box")
 # Outlets whose runs are documented as Racelogic tests in Indonesia.
 _INDONESIA_TOKENS = ("indonesia", "otomotif", "otorider", "tmcblog", "gridoto")
+# The CarDekho group's Indian test team (ZigWheels, BikeDekho): its road
+# tests name a Racelogic VBox in 2017 ("Strapping on our VBox equipment",
+# Pulsar NS 200 road test), 2018 ("Putting the 250 Duke through the VBox
+# performance test") and 2021 ("our V-BOX testing data"), and state no
+# rollout setting anywhere, so its rows take the device default like the
+# Indonesian Racelogic tests, whether or not the page itself names the meter
+# (a page that names none is weighed as a magazine test, 0.7, by its label).
+_INDIA_VBOX_OUTLET_TOKENS = ("zigwheels", "bikedekho")
 # Dragy (directly, or MotoStatz, whose methodology page names Dragy).
 _DRAGY_TOKENS = ("dragy", "motostatz")
 # Outlets that time their runs with an on-board logger from standstill, on
 # the road or a test track (no start beam): first motion.
 _ONBOARD_LOGGER_TOKENS = ("insella",)
+# Bennetts BikeSocial's tests by its professional tester on a runway: the
+# pages name an on-board GPS datalogger ("2D GPS datalogger", Sywell
+# Aerodrome, 2021 Hayabusa) and no start beam, so they are timed from first
+# motion on the same basis as inSella's. Kept apart from the inSella tokens,
+# which also name that source's family and its 400 m rows.
+_RUNWAY_LOGGER_TOKENS = ("bennetts",)
 # North-American magazines (rollout is the N.A. publication convention).
 _NA_MAGAZINE_TOKENS = (
     "cycle world",
@@ -729,13 +756,14 @@ def timing_convention_meta(src: str) -> tuple[str, str]:
 
     * ``label`` — the source label states the convention explicitly;
     * ``strip_beam`` — a drag-strip timing-light / timeslip figure;
-    * ``device_default`` — a Racelogic test from an Indonesian outlet with no
+    * ``device_default`` — a Racelogic test from an Indonesian outlet, or a
+      test by the ZigWheels / BikeDekho team (Racelogic VBox), with no
       documented rollout setting (device default = first motion);
     * ``device_default_reported`` — a Dragy figure (rollout applied to
       distance ETs per owner reports, no official statement);
     * ``onboard_logger`` — a magazine that times its runs with an on-board
-      logger from standstill on the road or a test track, no start beam
-      (inSella);
+      logger from standstill on the road, a test track or a runway, no start
+      beam (inSella; Bennetts BikeSocial's GPS datalogger tests);
     * ``na_magazine`` — a North-American magazine test (the N.A. convention);
     * ``derived`` — a DERIVED / estimated figure: no timed run exists, so the
       convention is moot and the default applies;
@@ -754,7 +782,9 @@ def timing_convention_meta(src: str) -> tuple[str, str]:
         k in s for k in _INDONESIA_TOKENS
     ):
         return (TIMING_FIRST_MOTION, "device_default")
-    if any(k in s for k in _ONBOARD_LOGGER_TOKENS):
+    if any(k in s for k in _INDIA_VBOX_OUTLET_TOKENS):
+        return (TIMING_FIRST_MOTION, "device_default")
+    if any(k in s for k in _ONBOARD_LOGGER_TOKENS + _RUNWAY_LOGGER_TOKENS):
         return (TIMING_FIRST_MOTION, "onboard_logger")
     if any(k in s for k in _DRAGY_TOKENS):
         return (TIMING_ROLLOUT_1FT, "device_default_reported")
@@ -931,6 +961,8 @@ SOURCE_FAMILIES = (
     ("Motorcycle Consumer News", ("motorcycle consumer",)),
     ("MCN", ("mcn",)),
     ("Indonesian press", _INDONESIA_TOKENS),
+    ("ZigWheels and BikeDekho", _INDIA_VBOX_OUTLET_TOKENS),
+    ("Bennetts BikeSocial", _RUNWAY_LOGGER_TOKENS),
     ("MotoStatz and other Dragy runs", _DRAGY_TOKENS),
     ("owner timeslips", ("owner", "timeslip")),
 )

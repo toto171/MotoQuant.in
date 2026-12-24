@@ -455,6 +455,8 @@ def swept():
     ]
     rows = [pws.sweep_bike(i, _spec(*p)) for i, p in enumerate(picks)]
     # one bike whose row states nothing: the first bound bike without a tag
+    # and with one test (a bike with several is averaged over them in the
+    # headline and scored on its bound row alone on the generic day)
     bm = pws._bench_map()
     for spec in ALL_KNOWN_BIKES:
         rec = {
@@ -464,7 +466,11 @@ def swept():
             "year_to": spec.year_to,
         }
         hit = pws.bind(rec, bm, with_key=True)
-        if hit is not None and hit[4] not in bc.load_conditions():
+        if (
+            hit is not None
+            and hit[4] not in bc.load_conditions()
+            and len(pws.tests_for(rec, bm)) == 1
+        ):
             rows.append(pws.sweep_bike(len(rows), spec))
             break
     return rows
