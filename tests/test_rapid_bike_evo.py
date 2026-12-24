@@ -93,7 +93,7 @@ def test_the_evo_has_no_launch_control(shipped, fresh):
 
 def test_the_evo_fits_dimsports_list_with_marks(shipped, fresh):
     models = NAMED_FITMENT[_PN]["add"]["models"]
-    assert len(models) == len(set(models)) == 233
+    assert len(models) == len(set(models)) == 244
     for row in (shipped[_PN], fresh):
         rules = _j(row["fitment_rules"])
         assert rules["match"]["models"] == models

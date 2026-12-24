@@ -10,8 +10,10 @@ for inline fours over 1,150 cc:
   1,150-1,350 cc: 12 bikes, from the 1985 VMAX 1200 to the 2026 Norton
   V4SV. Yoshimura sells an Alpha T Works full system, but for litre
   superbikes (the July 2026 scrape's RevZilla page), not for these bikes.
-* **YO-HAYA-R77-TI** ("R-77 Hayabusa Full Titanium") fits the four
-  Hayabusa rows.
+* **YO-HAYA-R77-TI** ("R-77 Hayabusa Full Titanium") fitted the
+  four Hayabusa rows; since section 82 the 2021-on two are on the row of
+  Yoshimura's AT2 system (sourced_rows.py), which prints a much larger
+  weight saving.
 
 Each fitted bike was read twice: by the audit (Yoshimura R&D's and
 Yoshimura Japan's pages, dealer listings, current or closeout) and by a fresh
@@ -73,14 +75,18 @@ HAYABUSAS: tuple[str, ...] = BIG_FOUR_BIKES[:4]
 
 _NONE = "neither read found a Yoshimura exhaust for it"
 _BUSA_ROW = "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)"
+_AT2_ROW = (
+    "Yoshimura's AT2 full system 11211AP520 for the 2021-on bike is a row of "
+    "its own (section 82; it saves 12.9 kg)"
+)
 
 BIG_FOUR_LINES: dict[str, dict] = {
     "YO-HAYA-R77-TI": {
         "section": SECTION,
         "kind": "Yoshimura full system",
         "model_name": (
-            "Full System Hayabusa (RS-3, R55, Tri-Oval Cyclone, R-77, AT2 or "
-            "HEPTA FORCE, by generation)"
+            "Full System Hayabusa 1999-2020 (RS-3, R55 or Tri-Oval Cyclone, by "
+            "generation)"
         ),
         "listed": {
             _BUSA_1: (
@@ -91,18 +97,12 @@ BIG_FOUR_LINES: dict[str, dict] = {
                 "R55 race full system, Hayabusa 2008-2021; Tri-Oval titanium "
                 "Cyclone full system 110-509-8980, GSX1300R Hayabusa 2008-2017"
             ),
-            _BUSA_21: (
-                "R-77 dual race full system, Hayabusa 2022-2024; AT2 stainless "
-                "full exhaust 11211AP520; HEPTA FORCE full exhaust "
-                "110-592-A0xx0, Hayabusa 2021 on (instruction sheet)"
-            ),
-            _BUSA_25: (
-                "AT2 stainless full exhaust 11211AP520, Hayabusa 25th "
-                "Anniversary Edition 2024"
-            ),
         },
         "unverified": {},
-        "removed": {},
+        "removed": {
+            _BUSA_21: _AT2_ROW,
+            _BUSA_25: _AT2_ROW,
+        },
         "urls": [
             "https://nicecycle.com/Suzuki-GSX1300R-Hayabusa-Yoshimura-Exhaust-p/"
             "yoshimura438-2.htm",
@@ -136,8 +136,8 @@ BIG_FOUR_LINES: dict[str, dict] = {
         "removed": {
             _BUSA_1: _BUSA_ROW,
             _BUSA_08: _BUSA_ROW,
-            _BUSA_21: _BUSA_ROW,
-            _BUSA_25: _BUSA_ROW,
+            _BUSA_21: _AT2_ROW,
+            _BUSA_25: _AT2_ROW,
             _FJR_13: "Yoshimura lists the R-77 slip-on only (FJR1300A 2013-2022)",
             _FJR_16: "Yoshimura lists the R-77 slip-on only (FJR1300A 2013-2022)",
             _BANDIT: (

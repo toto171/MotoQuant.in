@@ -31,8 +31,8 @@ parts and tires catalogs. Six independent, idempotent actions:
      (~210 of the 217 "USD-only" rows per SCRAPE_REPORT.md — 7 are
      hard-excluded, see EXCLUDE_USD_REPRICE_IDS. Since 2026-11-10 five more
      are skipped because the rows were removed from the catalog, and since
-     2026-12-15 four more, see REMOVED_FROM_CATALOG_IDS, and twelve rows
-     renamed to another product, see RENAMED_IN_CATALOG_IDS: 188.)
+     2026-12-15 four more, see REMOVED_FROM_CATALOG_IDS, and the rows
+     renamed to another product, see RENAMED_IN_CATALOG_IDS: 186.)
 
   3. Discontinued parts — 6 Bazzaz / AEM engine-management SKUs the
      manufacturers pulled from sale (Jan 2022 / May 2023, per the scrape
@@ -195,6 +195,10 @@ RENAMED_IN_CATALOG_IDS = {
     #      (mod audit section 74; the scrape had matched the same kit)
     579,  # DynoTune single-bottle kit -> 602.71, priced from DynoTune's page
     580,  # DynoTune twin-bottle kit -> 602.72 (both mod audit section 75)
+    84,  # Antigravity 'ATX30 RE-START' -> ATX30-HD, priced from Antigravity's
+    #      page (mod audit section 81)
+    534,  # Antigravity R1 battery -> ATZ10-RS, the 2004-2014 R1's, priced from
+    #       Antigravity's page (mod audit section 81)
 }
 
 # ────────────────────────────────────────────────────────────────────

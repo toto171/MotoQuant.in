@@ -550,6 +550,36 @@
    "et_s": 10.61,
    "trap_mph": 130.15,
    "note": "Added 2026-12-15 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree)."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "999",
+   "year": 2005,
+   "printed": "999 ('05)",
+   "issue": "7/05, 12/05",
+   "et_s": 10.43,
+   "trap_mph": 135.0,
+   "note": "Added 2026-12-24 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree). Until then a second test of the entry 999 (2003-2006); it became a bound row when that entry was split by model year."
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "1190 RC8 R",
+   "year": 2012,
+   "printed": "RC8R ('12)",
+   "issue": "9/12",
+   "et_s": 10.47,
+   "trap_mph": 137.3,
+   "note": "Added 2026-12-24 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree). Until then a second test of the entry 1190 RC8 R (2009-2013); it became a bound row when that entry was split by model year."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R750 K6",
+   "year": 2006,
+   "printed": "GSX-R750 ('06)",
+   "issue": "12/06",
+   "et_s": 10.443,
+   "trap_mph": 135.6,
+   "note": "Added 2026-12-24 from scripts/sport_rider_tables.json (the whole table transcribed twice, independently, on 8 December 2026; both reads agree). Until then a second test of the entry GSX-R750 K5 (2005-2006); it became a bound row when that entry was split by model year."
   }
  ]
 }

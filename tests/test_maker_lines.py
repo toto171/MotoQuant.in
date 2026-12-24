@@ -329,18 +329,18 @@ class TestModule:
         assert {section(pn) for pn in MAKER_LINES} == set(_SECTIONS)
         assert set(_WAS) == set(_WINDOWS) == set(MAKER_LINES)
 
-    def test_litre_rows_settle_the_42_bikes(self):
+    def test_litre_rows_settle_the_44_bikes(self):
         litre = [pn for pn in MAKER_LINES if section(pn) == "mod audit section 43"]
-        assert len(litre) == 7 and len(set(LITRE_BIKES)) == 42
+        assert len(litre) == 7 and len(set(LITRE_BIKES)) == 44
         for pn in litre:
             e = MAKER_LINES[pn]
             settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
             assert settled == set(LITRE_BIKES), pn
 
-    def test_slipon_rows_settle_the_87_bikes(self):
+    def test_slipon_rows_settle_the_91_bikes(self):
         rows = [pn for pn in MAKER_LINES if section(pn) == "mod audit section 44"]
         assert sorted(rows) == ["AK-SLIP-TI-S", "LV-10-TI-S", "TBR-M1-SS"]
-        assert len(SLIPON_BIKES) == len(set(SLIPON_BIKES)) == 87
+        assert len(SLIPON_BIKES) == len(set(SLIPON_BIKES)) == 91
         # the 42 litre bikes are among them
         assert set(LITRE_BIKES) <= set(SLIPON_BIKES)
         for pn in rows:
@@ -348,16 +348,21 @@ class TestModule:
             settled = set(e["listed"]) | set(e["unverified"]) | set(e["removed"])
             assert settled == set(SLIPON_BIKES), pn
 
-    def test_big_four_rows_settle_the_12_bikes(self):
+    def test_big_four_rows_settle_the_13_bikes(self):
         rows = [pn for pn in MAKER_LINES if section(pn) == "mod audit section 45"]
         assert sorted(rows) == ["YO-1200-ALPHA", "YO-HAYA-R77-TI"]
-        assert len(BIG_FOUR_BIKES) == len(set(BIG_FOUR_BIKES)) == 12
+        assert len(BIG_FOUR_BIKES) == len(set(BIG_FOUR_BIKES)) == 13
         alpha, busa = MAKER_LINES["YO-1200-ALPHA"], MAKER_LINES["YO-HAYA-R77-TI"]
         settled = set(alpha["listed"]) | set(alpha["unverified"])
         assert settled | set(alpha["removed"]) == set(BIG_FOUR_BIKES)
         # Yoshimura's Hayabusa systems stay on the Hayabusa row only
-        assert set(busa["listed"]) | set(busa["unverified"]) == set(HAYABUSAS)
-        assert busa["removed"] == {}
+        settled_busa = set(busa["listed"]) | set(busa["unverified"])
+        assert settled_busa | set(busa["removed"]) == set(HAYABUSAS)
+        # the 2021-on two are on the AT2 system's row (section 82)
+        assert set(busa["removed"]) == {
+            "Hayabusa (2021-2024)",
+            "Hayabusa 25th Anniversary (2024)",
+        }
         assert not settled & set(HAYABUSAS)
         assert kept("YO-1200-ALPHA") == ["ZRX1200R (2001-2008)"]
 
@@ -387,7 +392,7 @@ class TestModule:
                 held = o["unverified"] if "unverified" in why else o["listed"]
                 assert bike in held, (pn, bike, other)
                 n += 1
-        assert n == 54
+        assert n == 52
 
     def test_litre_fits_the_magazine_builds_need_are_kept(self):
         # scripts/build_tests.json: Cycle World's ZX-10R builds on LeoVince

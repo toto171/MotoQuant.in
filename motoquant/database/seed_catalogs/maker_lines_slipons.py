@@ -532,9 +532,13 @@ SLIPON_LINES: dict[str, dict] = {
             _Z1000: "dual S1R carbon slip-on, Z-1000 2010-2016",
             _GSXR750_K5: "M-2 flange-on, GSX-R750 2000-2005 (two dealers)",
         },
-        "unverified": {},
+        "unverified": {
+            _GSXR750_K6: (
+                "the read of 24 December 2026 notes an M-2 of its own for the "
+                "2006-2007 bike; no page kept"
+            ),
+        },
         "removed": {
-            _GSXR750_K6: "Two Brothers lists the GSX-R750 2000-2005 only",
             _MT10SP: (
                 "dealers list the dB Pro and S1R for the MT-10 to 2021 or 2025, "
                 "none for the SP (section 80)"

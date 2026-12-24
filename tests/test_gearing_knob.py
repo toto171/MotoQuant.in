@@ -160,7 +160,8 @@ def test_shaft_belt_specs_keep_zero_sprockets_and_table_ratio():
 
 def test_r1250gs_gets_real_bevel_ratio():
     """The flagship case: BMW R 1250 GS (Tier-1 lookup returns 0/0 shaft)
-    must run its real ~2.91 bevel, not K5's 2.471 chain fabrication."""
+    must run its real gearing, not K5's 2.471 chain fabrication. The rider's
+    manual prints a 1.061 (35/33) output stage before the 2.91 (32/11) bevel."""
     from motoquant.scraper.importer import spec_to_bike_config
     from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES
 
@@ -170,7 +171,7 @@ def test_r1250gs_gets_real_bevel_ratio():
         if s.manufacturer == "BMW" and s.model_name == "R 1250 GS"
     )
     cfg = spec_to_bike_config(spec)
-    assert cfg.drivetrain.final_ratio == pytest.approx(2.91)
+    assert cfg.drivetrain.final_ratio == pytest.approx(35 / 33 * 32 / 11, abs=1e-3)
 
 
 def test_chain_bikes_unaffected_by_sentinel_fix():

@@ -147,22 +147,21 @@ class TestApply:
             shutil.rmtree(tmp, ignore_errors=True)
 
 
-# section 64: the row as shipped before it was replaced (its boost and mass
-# change stay; RCC prints neither)
+# section 64 kept the replaced row's boost and mass change; since section 82
+# the boost is the 4 psi RCC prints for the 2012-on kit, whose contents hold
+# no intercooler (the mass change stays: RCC prints none)
 ZX14_KEPT = {
     "param_overrides": {
         "forced_induction.boost_type": "turbo",
-        "forced_induction.target_boost_bar": 0.965,
+        "forced_induction.target_boost_bar": 0.276,
         "forced_induction.turbo_spool_time_s": 0.5,
-        "forced_induction.intercooler_type": "a2a",
-        "forced_induction.intercooler_effectiveness": 0.78,
     },
     "param_deltas": {"chassis.dry_mass_kg": 15.0},
 }
 
 
 class TestReplaced:
-    def test_zx14_row_is_rccs_kit_with_its_shipped_values(self, db_path, bikes):
+    def test_zx14_row_is_rccs_kit_with_its_printed_boost(self, db_path, bikes):
         assert _row(db_path, "GAR-ZX14R-TURBO") is None
         row = _row(db_path, "RCC-ZX14-S1")
         assert row is not None
@@ -174,9 +173,9 @@ class TestReplaced:
         specs = json.loads(row["specifications"])
         assert specs["replaced_from"]["part_number"] == "GAR-ZX14R-TURBO"
         assert specs["replaced_from"]["audit"] == "mod audit section 64"
-        assert "boost_source" not in specs
+        assert specs["boost_source"].startswith("RCC")
         unsourced = set(specs["unsourced"])
-        assert "forced_induction.target_boost_bar" in unsourced
+        assert "forced_induction.target_boost_bar" not in unsourced
         assert "chassis.dry_mass_kg" in unsourced
         fits = {b["model_name"] for b in bikes if is_compatible(row, b)[0]}
         assert fits == {"Ninja ZX-14R (2012-2023)"}
@@ -239,7 +238,7 @@ class TestReplaced:
 # section 70: nitrous rows written as the kit their maker sells
 NITROUS = {
     # part number: (maker part number, shot kept, bikes fitted)
-    "NOS-WET-20-COMMUTER": ("03001NOS", 20.0, 18),
+    "NOS-WET-20-COMMUTER": ("03001NOS", 20.0, 20),
     "NOS-WET-40-MID": ("03003NOS", 40.0, 25),
     "ZEX-DRY-30-SPORT": ("82080", 30.0, 20),
 }
@@ -395,7 +394,7 @@ class TestVelocityAndZex82239:
 RENAMED_74 = {
     # part number: (maker part number, section, shot hp, price USD, bikes)
     "NX-40-DRY": ("62000-1.0P", 74, 40.0, 457.41, 52),
-    "NOS-WET-60-LITRE": ("03008NOS", 75, 60.0, 1699.95, 55),
+    "NOS-WET-60-LITRE": ("03008NOS", 75, 60.0, 1699.95, 56),
     "DT-HD-EFI-1B": ("602.71", 75, 40.0, 349.0, 11),
     "DT-HD-EFI-2B": ("602.72", 75, 50.0, 549.0, 10),
 }

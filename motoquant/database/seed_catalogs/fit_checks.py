@@ -232,9 +232,10 @@ FIT_CHECKS: dict[str, dict] = {
             "V2 2025 (96482461BA) (mod audit section 80)"
         ),
         "unverified_why": (
-            "1098, 996 and 999: older than Termignoni's current list of 16 "
+            "1098 (2007-2008), 996 Biposto (1999-2001), 999 (2003-2004) and "
+            "999 (2005-2006): older than Termignoni's current list of 16 "
             "Ducati models, and no archive list could be read; Streetfighter V4 "
-            "SP: the Streetfighter V4 is listed, the SP is not named"
+            "SP (2022-2024): the Streetfighter V4 is listed, the SP is not named"
         ),
     },
     "TRASK-VT-TURBO": {

@@ -14163,7 +14163,9 @@ YAMAHA_RD500LC_1984 = spec_from_dict(
         # 2.226 x 0.960 x 38/15 = 5.41:1 puts the published 238 km/h at
         # ~10,300 rpm, just past the 9,500 power peak, as a road bike is
         # geared.
-        "gear_ratios": [2.250, 1.685, 1.363, 1.166, 1.043, 0.960],
+        # First gear 2.400 and sixth 0.958 from Yamaha's 1984 service
+        # manual (2026-12-24; sourced_gearing.py). It was 2.250.
+        "gear_ratios": [2.400, 1.684, 1.363, 1.166, 1.043, 0.958],
         "primary_ratio": 2.226,
         "front_sprocket": 15,
         "rear_sprocket": 38,

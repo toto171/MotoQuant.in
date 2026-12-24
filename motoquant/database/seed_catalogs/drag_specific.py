@@ -295,7 +295,7 @@ def seed_drag_specific(db) -> int:
                 },
                 "param_overrides": {
                     "forced_induction.boost_type": "turbo",
-                    "forced_induction.target_boost_bar": 0.517,  # 7.5 psi
+                    "forced_induction.target_boost_bar": 0.552,  # 8 psi (section 82)
                     "forced_induction.turbo_spool_time_s": 0.55,
                     "forced_induction.intercooler_type": "a2w",  # liquid
                 },

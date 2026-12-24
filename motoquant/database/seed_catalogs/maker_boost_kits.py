@@ -190,6 +190,22 @@ REPLACED_BOOST_KITS: dict[str, dict] = {
             "RCC Turbos Kawasaki ZX14 Stage 1 Turbo System RCC-ZX14-S1, for the "
             "2006-2026 Kawasaki ZX14 / ZX-14R"
         ),
+        # section 82: RCC's product page prints the boost by generation; the
+        # row fits the 2012-on bike. No intercooler in the kit's contents.
+        "overrides": {
+            "forced_induction.target_boost_bar": round(4 * PSI_TO_BAR, 3),
+            "forced_induction.intercooler_type": None,
+            "forced_induction.intercooler_effectiveness": None,
+        },
+        "specs": {
+            "boost_psi": 4.0,
+            "boost_source": (
+                "RCC prints 4 psi for the 2012-2025 ZX-14R and 6 psi for the "
+                "2006-2011 bike, 260 hp at the wheel on the stock engine"
+            ),
+            "intercooler": "none in the kit contents",
+        },
+        "sourced": ["forced_induction.target_boost_bar"],
         "price_usd": 6100.0,
         "retailer": "RCC Turbos (USA)",
         "retailer_url": (

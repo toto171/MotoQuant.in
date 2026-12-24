@@ -104,7 +104,7 @@ def test_the_pc6_is_one_row(shipped, fresh):
 def test_the_pc6_fits_dynojets_makes_and_no_carburetted_bike(shipped, fresh):
     rows, makes = shipped
     models = NAMED_FITMENT[_PN]["add"]["models"]
-    assert len(models) == len(set(models)) == 214
+    assert len(models) == len(set(models)) == 225
     for row in (rows[_PN], fresh[_PN]):
         match = _j(row["fitment_rules"])["match"]
         assert match["models"] == models
@@ -115,7 +115,7 @@ def test_the_pc6_fits_dynojets_makes_and_no_carburetted_bike(shipped, fresh):
     assert not {makes[m] for m in models} & set(_NOT_DYNOJET)
     assert not set(_CARBURETTED) & set(models)
     checks = FIT_CHECKS[_PN]
-    assert (len(checks["checked"]), len(checks["unverified"])) == (196, 18)
+    assert (len(checks["checked"]), len(checks["unverified"])) == (207, 18)
     # Dynojet's V-Strom 1050 page stops at 2022; a dealer alone runs it to 2025
     assert "V-Strom 1050 (2020-2022)" in checks["checked"]
     assert "V-Strom 1050 (2023-2026)" in checks["unverified"]

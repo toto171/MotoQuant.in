@@ -562,13 +562,11 @@
    "bike": "GSX-R750 K6 (2006-2007)",
    "decision": "checked",
    "verdict": "listed",
-   "years_listed": "2004-2005 (one part); 2006-2010 (another part)",
+   "years_listed": "2006-2010",
    "source": "Dynojet (maker) product page, Fitments section",
-   "url": "https://www.dynojet.com/power-commander-6-for-2004-2005-suzuki-gsx-r750-1/",
-   "quote": "Power Commander 6 for 2004-2005 Suzuki GSX-R750 [...] PC6-20044",
-   "second_url": "https://dynojet.co.uk/products/pc6-20044",
-   "second_quote": "Power Commander 6 for Suzuki GSX-R750 2004-05",
-   "note": "Both years are listed but under two part numbers and two generations: 2005 (K5) = PC6-20044; 2006 (K6) = PC6-20006, \"Power Commander 6 for 2006-2010 Suzuki GSX-R750\" (dynojet.com/power-commander-6-for-2006-2010-suzuki-gsx-r750-1/). Second read is Dynojet UK."
+   "url": "https://www.dynojet.com/power-commander-6-for-2006-2010-suzuki-gsx-r750-1/",
+   "quote": "Power Commander 6 for 2006-2010 Suzuki GSX-R750",
+   "note": "PC6-20006; the 2004-2005 bike takes PC6-20044."
   },
   {
    "part_number": "DJ-PC6",
@@ -5794,13 +5792,11 @@
    "bike": "GSX-R750 K6 (2006-2007)",
    "decision": "checked",
    "verdict": "listed",
-   "years_listed": "2005; 2006",
-   "source": "Akrapovic website, GSX-R750 2005 products",
-   "url": "https://www.akrapovic.com/en/moto/products/Suzuki/GSX-R750/2005?brandId=37&modelId=248&yearId=1268",
-   "quote": "Discontinued Suzuki GSX-R750 2005 Slip-On Line (Titanium) S-S7BO3-HT EC",
-   "second_url": "https://www.akrapovic.com/en/moto/products/Suzuki/GSX-R750/2006?brandId=37&modelId=248&yearId=1270",
-   "second_quote": "Suzuki GSX-R750 2006 Slip-On Line (Carbon) GSX-R 750 S-S6SO5-TC",
-   "note": "ONE PUBLISHER. Four 2005 slip-ons, all discontinued. The 2006 bike takes different part numbers (S-S6SO3 / S-S6SO5), so 2005 and 2006 are different exhausts."
+   "years_listed": "2006",
+   "source": "Akrapovic website, GSX-R750 2006 products",
+   "url": "https://www.akrapovic.com/en/moto/products/Suzuki/GSX-R750/2006?brandId=37&modelId=248&yearId=1270",
+   "quote": "Suzuki GSX-R750 2006 Slip-On Line (Carbon) GSX-R 750 S-S6SO5-TC",
+   "note": "ONE PUBLISHER. The 2005 bike takes other part numbers (S-S7BO3), so 2005 and 2006 are different exhausts."
   },
   {
    "part_number": "AK-1K-FS-TI",
@@ -5894,7 +5890,7 @@
   {
    "part_number": "TBR-M1-SS",
    "bike": "GSX-R750 K6 (2006-2007)",
-   "decision": "checked",
+   "decision": "unverified",
    "verdict": "listed",
    "years_listed": "2000-2005",
    "source": "J&P Cycles",
@@ -5902,7 +5898,7 @@
    "quote": "Two Brothers M2 Black Series Bolt-On Exhaust Suzuki GSXR 750 2000-2005",
    "second_url": "https://sportbiketrackgear.com/two-brothers-suzuki-gsx-r750-00-05-m-2-flange-on-exhaust",
    "second_quote": "Two Brothers Suzuki GSX-R750 00-05 M-2 Flange On Exhaust",
-   "note": "PARTIAL YEARS: covers 2005, not 2006 (the 2006-2007 bike has its own M-2). M-2 flange-on / bolt-on; discontinued at J&P. twobros.com shows only a \"Back soon\" page, so the maker's list could not be read."
+   "note": "The page covers 2000-2005. The reader noted that the 2006-2007 bike has its own M-2; no page for it was kept."
   },
   {
    "part_number": "TBR-M1-SS",
@@ -5969,12 +5965,13 @@
   {
    "part_number": "LV-10-TI-S",
    "bike": "GSX-R750 K6 (2006-2007)",
-   "decision": "unverified",
-   "verdict": "no readable list",
+   "decision": "checked",
+   "verdict": "listed",
    "source": "LeoVince booklet 7906 (GP Style)",
    "url": "https://static.leovince.com/products/booklets/7906_booklet.pdf",
    "quote": "SUZUKI GSX-R 750 i.e. ('06/'07)",
-   "note": "ONE PUBLISHER. Nothing found for the 2004-2005 (K4/K5) bike. The nearest is the GP Style for the 2006-2007 GSX-R750, which is the next generation. LeoVince's bike selector is script-built and could not be read, so absence is not proven. A separate search for any dealer page naming this bike found only sister models or other years."
+   "note": "ONE PUBLISHER, the maker's own fitting booklet.",
+   "years_listed": "2006-2007"
   },
   {
    "part_number": "LV-R6-SLIP",

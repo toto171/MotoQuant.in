@@ -44,13 +44,15 @@ def catalog(reads):
 
 
 def test_every_read_has_a_page_and_its_words(reads):
+    # 185, 52 and 236 of 473 when read; the bikes split by model year on
+    # 24 December 2026 carry their pair's read on each row
     assert Counter(r["decision"] for r in reads) == {
-        "checked": 185,
-        "unverified": 52,
-        "dropped": 236,
+        "checked": 196,
+        "unverified": 54,
+        "dropped": 244,
     }
     pairs = [(r["part_number"], r["bike"]) for r in reads]
-    assert len(set(pairs)) == len(pairs) == 473
+    assert len(set(pairs)) == len(pairs) == 494
     for r in reads:
         assert r["url"].startswith("https://"), r["bike"]
         assert r["quote"], r["bike"]
@@ -66,6 +68,11 @@ def test_the_catalog_does_what_the_reads_say(reads, catalog):
     want = defaultdict(lambda: defaultdict(set))
     for r in reads:
         want[r["part_number"]][r["decision"]].add(r["bike"])
+    # section 82 moved this bike to the row of the system the read names
+    (moved,) = [p for p in parts if p["part_number"] == "YOSH-11211AP520"]
+    anniversary = "Hayabusa 25th Anniversary (2024)"
+    assert is_compatible(moved, bikes[anniversary])[0]
+    want["YO-HAYA-R77-TI"]["checked"].remove(anniversary)
     for pn, w in want.items():
         assert w["checked"] <= set(FIT_CHECKS[pn]["checked"]), pn
         # nothing on these rows stays unverified without a reason

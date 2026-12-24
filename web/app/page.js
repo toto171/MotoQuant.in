@@ -10,7 +10,7 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "569 bikes" / "504 parts" / "254 tires" /
+ * (`num: N, label: 'BIKES'`), the "569 bikes" / "505 parts" / "254 tires" /
  * "20 venues" / "319 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS.
  * TOP10 is computed from the sweep data (lib/topTen.js).
  */
@@ -81,7 +81,7 @@ const TOP10 = topTen(accuracyData);
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
   { num: 569, label: 'BIKES' },
-  { num: 504, label: 'PARTS' },
+  { num: 505, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
 ];

@@ -1428,6 +1428,16 @@ NAMED_FITMENT: dict[str, dict] = {
             "2024-675-800-rr",
         ],
     },
+    # section 82: Zard's page is for the 2020-2023 Rocket 3 and "does not fit
+    # with E5+ models"; the Storm (24-26) has its own kit
+    "ZTPH502SSR": {
+        "add": {"models": ["Rocket 3 R (2020-2026)"]},
+        "fits": "Zard slip-on kit for the Triumph Rocket 3 2020-2023 (ZTP502S10SCR)",
+        "urls": [
+            "https://officineitalianezard.it/en/rocket-3/209-rocket-3-exhaust-"
+            "slip-on-kit-20-23.html",
+        ],
+    },
     "REM-R1250GS-SLP": {
         "add": {"models": ["R 1250 GS (2019-2025)"]},
         "fits": "Remus R 1250 GS slip-on: R 1200 GS / R 1250 GS / Adventure",

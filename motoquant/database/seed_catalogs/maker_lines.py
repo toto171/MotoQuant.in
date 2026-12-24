@@ -460,7 +460,9 @@ def specifications(pn: str, specs: dict, model_name: str) -> dict:
         "not_listed": sorted(e["removed"]),
     }
     if e["model_name"] and model_name != e["model_name"]:
-        mark["model_name_was"] = model_name
+        # a row renamed twice keeps the name it was catalogued under
+        was = (specs.get(KEY) or {}).get("model_name_was")
+        mark["model_name_was"] = was or model_name
     elif e["model_name"]:
         mark["model_name_was"] = (specs.get(KEY) or {}).get("model_name_was")
     out[KEY] = {k: v for k, v in mark.items() if v is not None}

@@ -86,10 +86,10 @@ FI_PARTS: dict[tuple[str, str], dict[str, dict]] = {
     # Garrett sells no motorcycle turbo kit (seed_catalogs/phantom_parts.py).
     # ("TTS Supercharger", "TTS-SC-S1000RR") removed in mod audit section 67:
     # TTS sells no BMW kit (seed_catalogs/phantom_parts.py).
-    ("Trask Performance", "TRASK-VT-TURBO"): {  # 7.5 psi, liquid IC
+    ("Trask Performance", "TRASK-VT-TURBO"): {  # 8 psi, liquid IC
         "param_overrides": {
             "forced_induction.boost_type": "turbo",
-            "forced_induction.target_boost_bar": 0.517,
+            "forced_induction.target_boost_bar": 0.552,  # mod audit section 82
             "forced_induction.turbo_spool_time_s": 0.55,
             "forced_induction.intercooler_type": "a2w",
         },

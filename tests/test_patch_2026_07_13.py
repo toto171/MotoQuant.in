@@ -313,8 +313,9 @@ class TestScrapeDataPatchMutates(unittest.TestCase):
             # Hayabusa turbo row in section 71 and ZEX's 50 hp row in section
             # 72 (ZEX 82239) (RENAMED_IN_CATALOG_IDS). Section 74 removed NX's
             # 60022P row and renamed its dry row (62000), and section 75
-            # renamed DynoTune's two kits: 188.
-            "usd_reprice": 188,
+            # renamed DynoTune's two kits: 188. Section 81 gave two
+            # Antigravity rows the battery Antigravity sells: 186.
+            "usd_reprice": 186,
             "discontinued": 6,
             "fictional_brand_renames": 25,
             "tire_family_status": 48,

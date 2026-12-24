@@ -749,6 +749,8 @@ DROPPED = {
         "YZF-R1 (2007-2008)",
     },
     "REM-R1250GS-SLP": {"R 1250 RT (2021-2024)"},
+    # section 82: Zard's kit is for 2020-2023, not the Euro 5+ Storm
+    "ZTPH502SSR": {"Rocket 3 Storm R (2024-2026)"},
     "DNA-M1KRR-AF": {
         "S 1000 RR (2015-2018)",
         "M 1000 RR (2025)",

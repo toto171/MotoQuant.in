@@ -15,7 +15,8 @@ printed change) split into two groups by the size of the bike:
   stock exhaust is a large part of its restriction (noise and emission rules
   are written per bike, not per horsepower). Without Akrapovič's own tables
   (Ninja 400, CFMOTO 450) the median is +6.1 %.
-* slip-ons on bikes from 80 hp (the smallest tested is the Moto Guzzi V85 TT):
+* slip-ons on bikes from 80 hp (the smallest tested is the 2019 Moto Guzzi V85
+  TT; its later years, rated up to 4 hp less, count with it):
   seven bikes from 80 to 188 hp, -2.0 % to +2.6 %, median +0.7 %
   (``LARGE_SLIP_ON_TESTS``). Six are Akrapovič's own tables; the one
   independent test, MOTORRAD's 13 silencers on one R 1200 GS, averages -2.0 %,
