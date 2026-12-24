@@ -112,6 +112,12 @@ class TestEvidence:
         assert ev["url"].startswith("https://")
         assert ev["read_1"] == ev["read_2_blind"], pn
         r = ev["read_1"]
+        if "saving" in e:
+            # the page prints the change itself (section 82)
+            assert (r["saving"], r["unit"]) == (e["saving"], e["unit"])
+            assert r.get("product") == e.get("product")
+            assert r["saving"] < 0
+            return
         assert (r["stock"], r["product"], r["unit"]) == (
             e["stock"],
             e["product"],
@@ -166,7 +172,8 @@ class TestShipped:
         row = _row(sqlite3.connect(db_path), pn)
         specs = _j(row["specifications"])
         assert _j(row["param_deltas"])[_MASS] == mass_change_kg(pn)
-        assert specs["weight_kg"] == product_kg(pn)
+        # a page that prints the saving alone gives no product weight
+        assert specs.get("weight_kg") == product_kg(pn)
         assert specs["weight_source"] == source_text(pn)
         assert _MASS not in unsourced_paths(row)
         assert _MASS not in specs.get("unsourced", [])

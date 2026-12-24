@@ -96,8 +96,9 @@ NESTED_CONSTRAINT_KEYS = {
 # 510: section 74 removed four Nitrous Express rows; 510 -> 508: section 76
 # removed the Rapid Bike EVO's two duplicate rows; 508 -> 506: section 77
 # removed the PCVI Stage 1/2 rows; 506 -> 504: section 78 removed two K&N
-# filter copies.
-MIN_CATALOG_PARTS = 504
+# filter copies; 504 -> 505: sections 81-82 removed Amaron's two lithium rows
+# and added two R1 batteries and Yoshimura's AT2 system for the Hayabusa.
+MIN_CATALOG_PARTS = 505
 
 
 @pytest.fixture(scope="module")

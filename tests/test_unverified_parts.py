@@ -278,11 +278,13 @@ class TestShippedRows:
 
 
 class TestPatch:
-    def test_runs_last_and_is_idempotent(self, db_path):
+    def test_runs_late_and_is_idempotent(self, db_path):
         text = _MAKEFILE.read_text()
         chain = text.split("RESEED_CHAIN :=", 1)[1].split("\n\n", 1)[0]
         names = chain.replace("\\", " ").split()
-        assert names[-1] == _NAME
+        # last until the sourced-values patch (sections 81-82), which changes
+        # none of these rows
+        assert names[-2:] == [_NAME, "patch_2026_12_24_sourced_values"]
         res = _load_patch().apply(db_path)
         assert all(v == [] for v in res.values()), res
 

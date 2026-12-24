@@ -28,6 +28,14 @@ Interceptor 650 and Continental GT 650, after its fit was narrowed to those
 two bikes: S&S prints the stock pair at 22.4 lb, its US-compliant set (the
 row's 1740024/B) at 10.8 lb and its race-only set at 9 lb.
 
+Section 82 adds seven rows from the Duet reads. Four of their pages print the
+saving and no stock weight: such an entry has ``saving`` instead of
+``stock``, taken as printed, and ``product`` where the page prints it. Zard's
+Rocket 3 kit is for the 2020-2023 bike ("does not fit with E5+ models"), so
+the row leaves the 2024 Storm R, for which Zard sells another kit. The
+Hayabusa row that stood for five Yoshimura systems gives the 2021-on bikes
+to a row of their own, Yoshimura's AT2 stainless full system 11211AP520.
+
 ``scripts/patch_2026_12_15_printed_weights.py`` writes the same values to an
 existing database. Idempotent.
 """
@@ -121,6 +129,61 @@ PRINTED_WEIGHTS: dict[str, dict] = {
         "product": 10.8,
         "bikes": ("Interceptor 650", "Continental GT 650"),
     },
+    # section 82
+    "LV-14444E": {
+        "maker": "LeoVince",
+        "code": "14444EU",
+        "unit": "kg",
+        "saving": -0.35,
+        "product": 2.55,
+        "bikes": ("800NK",),
+    },
+    "MISTRAL-V85TT-E5": {
+        "maker": "Mistral (Stein-Dinse)",
+        "code": "MGH-V85TT-ICS-E5",
+        "unit": "kg",
+        "saving": -2.3,
+        "bikes": ("V85 TT",),
+    },
+    "REM-R1250GS-SLP": {
+        "maker": "Remus (Cycle Gear)",
+        "code": "Remus 8 2.0",
+        "unit": "lb",
+        "saving": -2.0,
+        "bikes": ("R 1250 GS",),
+    },
+    "TBR-S1R-R3": {
+        "maker": "Two Brothers Racing (RevZilla)",
+        "code": "S1R",
+        "unit": "lb",
+        "stock": 6.0,
+        "product": 3.25,
+        "bikes": ("YZF-R3", "MT-03"),
+    },
+    "YOSH-19450BP520": {
+        "maker": "Yoshimura R&D",
+        "code": "19450BP520",
+        "unit": "lb",
+        "stock": 8.4,
+        "product": 4.7,
+        "bikes": ("450NK", "450SR"),
+    },
+    "ZTPH502SSR": {
+        "maker": "Zard",
+        "code": "ZTP502S10SCR",
+        "unit": "kg",
+        "stock": 12.5,
+        "product": 5.5,
+        "bikes": ("Rocket 3 R",),
+    },
+    "YOSH-11211AP520": {
+        "maker": "Yoshimura R&D",
+        "code": "11211AP520",
+        "unit": "lb",
+        "stock": 42.8,
+        "product": 14.3,
+        "bikes": ("Hayabusa (2021-2024)", "Hayabusa 25th Anniversary"),
+    },
 }
 
 
@@ -130,18 +193,30 @@ def _kg(entry: dict, key: str) -> float:
 
 
 def mass_change_kg(part_number: str) -> float:
-    """The printed weight change, kg, rounded to 0.1 kg."""
+    """The printed weight change, kg, rounded to 0.1 kg (a printed saving in
+    kg is kept as printed)."""
     e = PRINTED_WEIGHTS[part_number]
+    if "saving" in e:
+        return e["saving"] if e["unit"] == "kg" else round(_kg(e, "saving"), 1)
     return round(_kg(e, "product") - _kg(e, "stock"), 1)
 
 
-def product_kg(part_number: str) -> float:
-    return round(_kg(PRINTED_WEIGHTS[part_number], "product"), 1)
+def product_kg(part_number: str) -> float | None:
+    """The product's printed weight, or None where the page prints none."""
+    e = PRINTED_WEIGHTS[part_number]
+    if "product" not in e:
+        return None
+    return e["product"] if e["unit"] == "kg" else round(_kg(e, "product"), 1)
 
 
 def source_text(part_number: str) -> str:
     e = PRINTED_WEIGHTS[part_number]
     u = e["unit"]
+    if "saving" in e:
+        return (
+            f"{e['maker']} prints {e['code']} {-e['saving']:g} {u} lighter than "
+            "stock (mod audit Dec 2026)"
+        )
     return (
         f"{e['maker']} prints stock {e['stock']:g} {u} / {e['code']} "
         f"{e['product']:g} {u} (mod audit Dec 2026)"
@@ -176,7 +251,10 @@ def apply_printed_weights(conn, *, min_id: int = 0, dry_run: bool = False) -> di
         new_specs = dict(specs)
         new_deltas = dict(deltas)
         new_deltas[_MASS] = mass_change_kg(pn)
-        new_specs["weight_kg"] = product_kg(pn)
+        if product_kg(pn) is None:
+            new_specs.pop("weight_kg", None)
+        else:
+            new_specs["weight_kg"] = product_kg(pn)
         new_specs["weight_source"] = source_text(pn)
         if new_specs == specs and new_deltas == deltas:
             unchanged.append(pn)

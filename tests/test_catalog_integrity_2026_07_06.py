@@ -260,7 +260,7 @@ class TestModelNameLeaks:
         for brand, name in [
             ("Arrow", "Full System Ducati Panigale V4R (1103cc)"),
             ("Power Commander", "V Ducati Panigale V4R (1103cc)"),
-            ("Shorai", "LFX Lithium Battery Ducati Panigale V4R (1103cc)"),
+            ("Shorai", "LFX14A2-BS12 Lithium Battery Ducati Panigale V4 (1103cc)"),
         ]:
             part = _part_id(conn, brand, name)
             assert not _matches(repo, bike, part), f"leak: {brand} {name}"

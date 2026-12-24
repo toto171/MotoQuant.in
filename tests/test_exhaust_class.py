@@ -55,6 +55,7 @@ from motoquant.database.seed_catalogs.exhaust_class import (
     apply_exhaust_class_gain,
 )
 from motoquant.database.seed_catalogs.maker_dyno import MAKER_DYNO
+from motoquant.database.seed_catalogs.sourced_rows import ADDED_ROWS
 from motoquant.parts import is_compatible
 
 _REPO = Path(__file__).resolve().parent.parent
@@ -362,9 +363,12 @@ class TestShippedRows:
         # found six of them to be slip-ons (Norden 901, Rebel 1100; KTM 1290
         # Super Adventure, R 1200 GS, V85 TT, Chief); 6 fixed since section 39
         # removed Arrow's "Indian 400cc" system; 10 by layout since section
-        # 41 removed the "MivaCorp" 600 system
+        # 41 removed the "MivaCorp" 600 system; Yoshimura's AT2 system for
+        # the 2021 Hayabusa carries the gain its page prints (section 82)
+        printed = [r for r in fulls if r["part_number"] in ADDED_ROWS]
+        assert [r["part_number"] for r in printed] == ["YOSH-11211AP520"]
         assert len(fixed) >= 6 and len(by_layout) == 10
-        assert len(fixed) + len(by_layout) == len(fulls)
+        assert len(fixed) + len(by_layout) + len(printed) == len(fulls)
 
 
 class TestThroughTheSimulator:

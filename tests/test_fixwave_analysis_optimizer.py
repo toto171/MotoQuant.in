@@ -309,8 +309,9 @@ class TestNextUpgrade:
 class TestCandidateDiscovery:
     def test_optimizer_discovers_every_compatible_part(self, conn, repo):
         compatible = repo.search(bike_model_id=3, limit=10**6)
-        # 149 since mod audit section 61 removed three generic boost kits
-        assert len(compatible) > 140
+        # 149 since mod audit section 61 removed three generic boost kits;
+        # 138 since section 81 fits batteries by their case size
+        assert len(compatible) > 130
         pool = _PoolRepo(repo, [354])
         optimize_build(_cfg(conn, 3), 10_000, pool, bike_model_id=3)
         assert len(pool.discovered) == len(compatible)

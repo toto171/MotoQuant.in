@@ -5078,7 +5078,8 @@ part-bike fits. After sections 74-75: 510 parts, 37,178 fits, 477 writing
 rows, 275 of them with an unsourced value. After section 76: 508 parts,
 36,570 fits, 475 writing rows, 275 marked. After section 77: 506 parts,
 36,084 fits, 473 writing rows, 275 marked. After section 78: 504 parts,
-35,918 fits, 471 writing rows, 275 marked.
+35,918 fits, 471 writing rows, 275 marked. After section 82: 505 parts,
+34,867 fits, 472 writing rows, 255 marked.
 - 481 rows write a value into the simulator. 276 of them still carry at
   least one value marked unsourced (`specifications.unsourced`, section 11).
 - 14 rows carry a product mark: 12 "unverified", where the settling source
@@ -5606,5 +5607,136 @@ The baselines are bit-identical and accuracy matches its baseline.
 Leads:
 - Dynojet Power Vision 3 / 4 as its own row for the bikes it is sold for.
 - Rapid Bike Smart2 and Easy as their own rows.
-- The Trask row's name still says "Harley / Indian"; it is settled with the
-  row's boost figure in the next section.
+- The Trask row's name still says "Harley / Indian"; section 82 settles it
+  with the row's boost figure.
+
+## 81. Batteries sold by case size: the bikes that carry the size, the weight they save
+
+A lithium battery replaces one lead-acid case size, and it saves that
+battery's weight less its own. Eleven rows named a size or a bike, fitted
+every bike of an engine class and wrote an unsourced saving. Shorai's
+LFX21A6 fitted 67 fours; none carries a battery that size, and the 3.2 kg it
+took off a 2015 R1 is more than the R1's own battery weighs (2.1 kg).
+
+Two sources settle such a row, each read twice
+(`scripts/mod_evidence_2026_12.json`, "battery_fit"):
+- **Which bikes**: Yuasa's 2023 application guide prints the stock battery
+  by model and year. A bike redesigned after 2022 is left out.
+- **How much**: the maker's page prints the lithium battery's weight, Yuasa's
+  catalogue the lead-acid one's (with acid).
+
+| Row | Replaces (kg) | Its weight | Fits | Mass change was | is |
+|---|---|---|---|---|---|
+| `SH-LFX09A2` Shorai LFX09A2-BS12 | YTX7A-BS (2.6) | 0.6 | 74 -> 1 (KLX 230) | -2.2 | -2.0 |
+| `SH-LFX14A5` Shorai LFX14A5-BS12 | YTX14AH-BS (4.9) | 1.1 | 35 -> 1 (Indian Scout) | -2.8 | -3.8 |
+| `SH-LFX21A6` Shorai LFX21A6-BS12 | YTX20CH-BS (6.1) | 1.4 | 67 -> 1 (Rocket 3 R) | -3.2 | -4.7 |
+| `EX-ETX36A` EarthX ETX36C | YTX20CH-BS (6.1) | 1.8 | 4 -> 1 (Rocket 3 R) | -3.9 | -4.3 |
+| `AG-ATX12` Antigravity ATX12-RS | YTX12-BS (4.2) | 1.2 | 30 -> 14 | -3.2 | -3.0 |
+| `AG-ATX20` Antigravity ATX20-RS | YTX20HL-BS (6.3) | 1.7 | 62 -> 1 (V-Rod Muscle) | -3.8 | -4.6 |
+| `AG-ATX30` Antigravity ATX30-HD | YIX30L (9.9) | 3.5 | 283 -> 1 (Road Glide) | -2.2 | -6.4 |
+| `SHR-HAYABUSA-LFX` Shorai LFX14A1-BS12 | YT12A-BS (3.5) | 0.9 | 1 (1999-2007) | -2.85 | -2.6 |
+| `SHR-PANIV4R-LFX` Shorai LFX14A2-BS12 | YT9B-BS (3.4) | 0.7 | 2 -> 1 (Panigale V4 2018-2024) | -2.1 | -2.7 |
+| `AGV-R1-RESTART` Antigravity ATZ10-RS | YTZ10S (3.2) | 1.2 | 7 -> 4 (R1 2004-2014) | -2.2 | -2.0 |
+| `AGV-R1-AT12BS` Antigravity AT12-BS-RS (new) | YT12B-BS (4.1) | 1.1 | 1 (R1 2002-2003) | | -3.0 |
+| `AGV-R1-ATZ7` Antigravity ATZ7-RS (new) | YTZ7S (2.1) | 0.6 | 2 (R1 2015-2019, R1M) | | -1.5 |
+| `EXD-RE650-IND` Exide Xplore XLTX14 | YTX14-BS (4.6) | 5.0 | 6 -> 2 (Interceptor / Continental GT 650) | +0.85 | +0.4 |
+
+What the pages corrected:
+- Antigravity's ATX30-HD has no RE-START function and costs USD 629.99; the
+  ATX30-RS is another, lighter battery. EarthX lists an ETX36C and an ETX36D
+  and no ETX36A.
+- Antigravity advises against its RE-START batteries on V-twins over 103
+  cubic inches, so `AG-ATX20` skips the big twins with a 20 Ah battery.
+- Shorai's Panigale battery goes on the V4. Ducati's V4 R has a lithium
+  battery as standard, so the row named for it saved nothing there.
+- Yamaha has given the R1 three battery sizes, so one row becomes three.
+
+**Two rows removed.** Amaron's "Li-Ion Hi-Performance" (134 bikes) and
+"Lithium LFP Battery 150-400cc Indian" (140 bikes): Amaron's two-wheeler
+page, read twice, has one range, the lead-acid PRO RIDER, and a second
+search found no Amaron lithium battery on any dealer's page.
+
+No bike is left without a battery to choose
+(`tests/test_battery_fit.py`). The bikes a size row no longer fits keep the
+range rows (Shorai LFX Sport, SSB Ultra, Antigravity small-case, Ballistic
+EVO3), whose savings stay marked unsourced.
+
+A battery is worth hundredths: the Rocket 3 R gains 0.022 s (was 0.015), the
+Road Glide 0.063 s (0.022), the 2015 R1 0.002 s (0.004).
+
+Leads:
+- The range rows save more than the stock battery weighs on bikes with a
+  YTZ7S (2.1 kg) or smaller. They need the size each bike carries.
+- Yuasa's guide could fill a "stock battery" field per bike, which would
+  settle the range rows at once.
+
+## 82. Values their makers print: seven weights, two power gains, three boosts, two shift kits
+
+A search for all 385 unsourced values found a published figure for 36.
+The audit opened each page again before writing its value; the other 349 stay
+marked unsourced (`specifications["unsourced"]`). The batteries among the 36
+are section 81's.
+
+**Weights** (`printed_weights.py`):
+
+| Row | Page prints | Mass change was | is |
+|---|---|---|---|
+| `LV-14444E` LeoVince, 800NK | 2.55 kg, 0.35 kg under the OEM | -2.5 | -0.35 |
+| `MISTRAL-V85TT-E5` Mistral, V85 TT | 2.3 kg under the original | -2.0 | -2.3 |
+| `REM-R1250GS-SLP` Remus, R 1250 GS | 2 lb saved | -2.5 | -0.9 |
+| `TBR-S1R-R3` Two Brothers, R3 / MT-03 | 6 lb stock, 3.25 lb | -2.5 | -1.2 |
+| `YOSH-19450BP520` Yoshimura, 450NK / 450SR | 8.4 lb stock, 4.7 lb | -2.0 | -1.7 |
+| `ZTPH502SSR` Zard, Rocket 3 R | 5.5 kg, 7 kg saved | -8.0 | -7.0 |
+| `YOSH-11211AP520` Yoshimura AT2, Hayabusa 2021 on (new) | 42.8 lb stock, 14.3 lb | -7.2 | -12.9 |
+
+LeoVince's row had taken the silencer's own weight for its saving. Zard's
+kit "does not fit with E5+ models", so it leaves the 2024 Rocket 3 Storm R,
+for which Zard sells another.
+
+**Power.** Two dealers print Arrow's figures for the V-Strom 650 silencer:
++3.5 hp and +2.35 Nm (was +3.2 and +2.0, unsourced). Yoshimura prints "almost
+4%" power and "over 2%" torque for its AT2 full system on the 2021-on
+Hayabusa, so that system is a row of its own, and the row that stands for
+Yoshimura's other Hayabusa systems keeps the 1999-2020 bikes.
+
+**Boost.** RCC's Stage 1 kit for the 2012-on ZX-14R runs 4 psi with no
+intercooler, on a stock engine. The row wrote 14 psi and an intercooler, both
+carried over from the kit it replaced (section 64). Its gain falls from
+0.714 s to 0.438 s. Trask presets its two Harley turbos at 8 psi: the M8
+Assault already wrote that, the V-twin system wrote 7.5 psi. The latter's
+name drops "Indian" (section 80).
+
+**Air shifters.** MPS prints how long its boxes cut the engine: 60 ms on the
+button kit, 75 ms to start with on the automatic, never under 50. The rows
+wrote 55 and 40 ms for the whole shift. A shift cannot be shorter than the
+cut, so they now write the cut. The rest of the shift is not published and
+the values stay marked.
+
+Simulated gain, before and after:
+
+| Part | Bike | was (s) | is (s) |
+|---|---|---|---|
+| RCC Stage 1 turbo | Ninja ZX-14R (2012-2023) | 0.714 | 0.438 |
+| Trask V-twin turbo | Fat Bob 114 | 1.400 | 1.451 |
+| MPS automatic air shifter | Hayabusa Gen1 | 0.111 | 0.072 |
+| MPS button air shifter | Hayabusa Gen1 | 0.094 | 0.089 |
+| Yoshimura full system | Hayabusa (2021-2024) | 0.168 | 0.141 |
+| Two Brothers S1R | YZF-R3 | 0.305 | 0.284 |
+| LeoVince LV One | 800NK | 0.036 | 0.021 |
+| Arrow silencer | V-Strom 650 | 0.142 | 0.154 |
+| Remus slip-on | R 1250 GS | 0.031 | 0.022 |
+
+DB: parts 504 -> 505, fits 35,682 -> 34,867. 472 rows write a value, 255 of
+them marked (was 275). Stock bikes do not move: the baselines are
+bit-identical and accuracy matches its baseline.
+
+Printed but not used:
+- Two Brothers' Vulcan S system, +6.24 hp: the page still does not say if a
+  fuel tune was fitted (section 30).
+- TYGA's RGV250 exhausts, +4.7 hp: only in a chart image, read once. The
+  row's +8 hp stays marked.
+- Yoshimura's R-77 600 row and five more maker-line rows: the maker prints a
+  saving per bike and the row writes one for all.
+- MPS's RSR module: 0 to 150 ms with no setting printed.
+- DNA's Stage 2 kit and Galfer's Wave rotor: one bike each, close to what
+  the rows write.
