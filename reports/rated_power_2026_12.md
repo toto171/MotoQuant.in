@@ -910,3 +910,72 @@ at 120 hp (0.532 to 0.502 m2). The JL chamber row for the RD350 is capped at
 a fixed share of its smallest bike's rating and follows it (+8.63 to
 +8.45 hp). The surrogate was retrained (v2.64), because 99 of 547 bikes had moved since v2.63. Report
 `reports/acc_final_2026_12_24_rated_power.json`.
+
+## 16. Split by year: the twenty rows section 15 left (24 December 2026)
+
+Section 15 left rows whose maker changed the rating inside the row's years by
+more than 2 %, and the gearing reads of the same day added two whose gearbox
+changed (FJR1300, five gears to six in 2016) or whose engine did (GSX-R750,
+K5 and K6). Twenty rows are now 42. The old row keeps its id and the first
+generation's years; `scripts/patch_2026_12_15_market_splits.py` adds the rest.
+The catalog has 569 bikes (547 before) on 566 specs.
+
+| Bike | Generations and rating in hp (kW x 1.341) |
+|---|---|
+| BMW S1000XR | 2020-2023 162.3; 2024-2026 167.6 |
+| Moto Guzzi V85 TT | 2019-2020 79.1; 2021-2023 75.1; 2024-2026 78.9 |
+| Triumph Tiger 900 Rally | 2020-2023 93.9; Rally Pro 2024-2026 106.6 |
+| Ducati Streetfighter V4S | 2024 205.2; 2025 211.1 |
+| Kawasaki Ninja H2 | 2015-2016 197.4; 2017-2018 202.2; 2019-2023 228.0 |
+| Suzuki SV650X | 2018-2020 75.1; 2021-2024 72.4 |
+| Suzuki GSX-S750 | 2015-2016 104.6 (the GSR750 engine); 2017-2021 112.6 |
+| Aprilia Tuono 1000 R | 2006 131.4; 2007-2010 136.8 |
+| Ducati 999 | 2003-2004 122.0; 2005-2006 138.1 |
+| KTM 1190 RC8 R | 2009-2010 167.6; 2011-2013 173.0 |
+| Husqvarna 701 Supermoto | 2016 65.7; 2017-2023 73.8 |
+| KTM 390 Adventure | 2020-2024 42.9; 2025-2026 44.3 |
+| KTM 690 Duke R | 2012-2015 69.1; 2016-2017 73.8 |
+| Bajaj Pulsar NS400Z | 2024 39.5; 2025-2026 42.4 |
+| Hero Xpulse 200 | 2019 18.1; 2020-2021 17.8; 200 4V 2022-2025 18.9 |
+| Hero XPulse 200T | 2021-2022 17.8; 200T 4V 2023-2026 18.9 |
+| Bajaj Pulsar NS 200 | now ends in 2020, where the BS VI row starts |
+| Ducati Panigale V4R | 2019-2022 217.2; 2023-2025 215.1 |
+| Suzuki GSX-R750 | K5 2005 145.9; K6 2006-2007 147.9 |
+| Yamaha FJR1300 | 2013-2015 144.2, five gears; 2016-2022 144.2, six gears |
+
+**Tests follow the bike they rode.** The 2005 999 (Sport Rider 7/05), the 2012
+RC8 R (9/12) and the 2006 GSX-R750 (12/06, with Motorcyclist 6/06 as its second
+test) were second tests of the older row and now score rows of their own. The
+2007 Tuono and the 2018 701 Supermoto tests move to the later row. The two
+XPulse estimates come from a road test of the 4V bike and move with it; the
+reviewer holds both, as before. Scored bikes: 290 to 293.
+
+| Test | Before | Now |
+|---|---|---|
+| Ducati 999, 2003 | +0.064 (with the 2005 test) | +0.170 s |
+| Ducati 999, 2005 | on the 2003 row | -0.129 s |
+| KTM 1190 RC8 R, 2010 | -0.085 (with the 2012 test) | -0.015 s |
+| KTM 1190 RC8 R, 2012 | on the 2009 row | -0.191 s |
+| GSX-R750, 2004-2005 | -0.096 (with the 2006 tests) | +0.052 s |
+| GSX-R750, 2006 | on the K5 row | -0.161 s |
+| Aprilia Tuono 1000 R, 2007 | -0.081 | -0.120 s |
+
+These tests carry the test bike's own dyno power, so the new rating moves only
+the shape of the curve (and the gearing, for the GSX-R750).
+
+**Parts.** The bike-named parts data (`fit_checks.py`, `named_fitment.py`,
+`maker_lines*.py` and their evidence files) names the new rows. Where a maker's
+page was on file and lists years, the new rows follow it: Akrapovič's slip-on
+drops the 2015-2016 GSX-S750, Two Brothers' drops the K6 and LeoVince's lists
+the K6. Everywhere else a new generation keeps the old row's fits, which no
+page was read again for: a lead for the parts work.
+
+**Other corrections in the same change.** The 2011 GSX-R750's power peak is at
+13,200 rpm, as the Suzuki archive read on that row prints (12,800 was stored).
+The RSV4 1100 Factory of 2025 loses its unsourced 168 kg dry weight; Aprilia
+prints 204 kg wet. The Apache RTR 310 is a naked and the GSX-S1000GT a sport
+tourer in the specs too, and the 990 RC R a sport bike in the database (audit
+item D10). The V-Rod Muscle's two labels are left as they were.
+
+**Still open.** The Rocket 3 Storm R's rev limit, a split of the Yezdi
+Adventure, and the 990 RC R's year: KTM sells it as a 2026 model.

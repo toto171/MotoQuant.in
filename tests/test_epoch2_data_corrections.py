@@ -24,9 +24,10 @@ from scripts.validation_sweep import BENCHMARKS  # noqa: E402
 
 
 def _spec(model):
+    """The bike's spec, of its first model years where the row was split."""
     hits = [s for s in ALL_KNOWN_BIKES if s.model_name == model]
-    assert len(hits) == 1, (model, len(hits))
-    return hits[0]
+    assert hits, model
+    return min(hits, key=lambda s: s.year_from)
 
 
 def _row(mfr, model, year):
@@ -45,14 +46,15 @@ GEARING = {
     ),
     "Ninja 400": (2.219, [2.929, 2.056, 1.619, 1.333, 1.154, 1.037], 14, 41),
     "690 Duke R": (2.194, [2.500, 1.750, 1.333, 1.095, 0.957, 0.870], 16, 40),
-    "RD500LC": (2.226, [2.250, 1.685, 1.363, 1.166, 1.043, 0.960], 15, 38),
+    # Yamaha's 1984 service manual, first gear 2.400 (2026-12-24)
+    "RD500LC": (2.226, [2.400, 1.684, 1.363, 1.166, 1.043, 0.958], 15, 38),
 }
 
 # model -> primary only (cassette left as-is, documented open)
 PRIMARY_ONLY = {
     "Vitpilen 701": 2.194,
     "701 Supermoto": 2.194,
-    "RD350": 3.490,
+    "RD350": 2.869,  # Yamaha's RD350(B) supplement; was 3.490
     "750 H2 Mach IV": 2.085,
 }
 
@@ -87,8 +89,9 @@ def test_primary_no_longer_the_tier2_default(model):
         ("Ninja ZX-25R (Indonesia)", 2.900 * 2.929 * 48 / 14, 1e-9),
         # Kawasaki official: 2.219 x 2.929 x 2.929
         ("Ninja 400", 2.219 * 2.929 * 41 / 14, 1e-9),
-        # period road-test overall ratios (motorcyclespecs)
-        ("RD350", 19.86, 0.005),
+        # period road-test overall ratios (motorcyclespecs); the RD350's
+        # 19.86 is 1 % over Yamaha's own 2.869 x 2.571 x 40/15
+        ("RD350", 19.86, 0.011),
         ("750 H2 Mach IV", 12.75, 0.005),
     ],
 )
@@ -141,8 +144,8 @@ def test_rated_power_and_torque_corrections():
     n4 = _spec("Ninja 400")
     assert (n4.peak_power_hp, n4.peak_torque_nm) == (48.3, 38.0)
     duke = _spec("690 Duke R")
-    assert (duke.peak_power_hp, duke.peak_power_rpm) == (70.0, 7500)
-    assert (duke.peak_torque_nm, duke.peak_torque_rpm) == (69.8, 6550)
+    assert (duke.peak_power_hp, duke.peak_power_rpm) == (69.1, 7500)
+    assert (duke.peak_torque_nm, duke.peak_torque_rpm) == (70.0, 5500)
     assert _spec("YZF-R25 (Indonesia)").peak_torque_nm == 22.6
 
 

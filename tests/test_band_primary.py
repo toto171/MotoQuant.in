@@ -93,7 +93,8 @@ def test_band_primary_reaches_only_undocumented_tier2_bikes():
             assert primary == float(sourced["primary"]), spec.model_name
         elif spec.primary_ratio:
             assert primary == float(spec.primary_ratio), spec.model_name
-    assert reached > 100
+    # Falls as gearboxes get sourced: 100 after batch 22 (2026-12-24).
+    assert reached > 80
 
 
 def test_small_single_gets_a_small_single_primary():

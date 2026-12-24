@@ -2,9 +2,9 @@
  "about": "Intake-review findings on the curated catalog, pinned so a new one fails CI. Regenerate with `python scripts/check_intake_review.py --write-baseline`.",
  "counts": {
   "dry-mass-from-kerb-only-oem": 2,
-  "gear-set-of-another-engine": 6,
-  "gear-set-shared-across-engines": 42,
-  "mass-off-peers": 5,
+  "gear-set-of-another-engine": 3,
+  "gear-set-shared-across-engines": 31,
+  "mass-off-peers": 6,
   "power-figures-of-another-engine": 4,
   "power-to-weight-high": 2,
   "primary-of-another-engine": 1
@@ -13,19 +13,13 @@
   "BMW|HP4 Race|2017-2018": [
    "power-to-weight-high"
   ],
-  "BMW|R 1250 RT|2021-2024": [
-   "gear-set-of-another-engine"
+  "BMW|K1300S|2008-2016": [
+   "mass-off-peers"
   ],
   "Bajaj|Avenger Cruise 220|2015-2024": [
    "gear-set-shared-across-engines"
   ],
   "Bajaj|Avenger Street 220|2015-2024": [
-   "gear-set-shared-across-engines"
-  ],
-  "Bajaj|Dominar 250|2020-2024": [
-   "gear-set-shared-across-engines"
-  ],
-  "Bajaj|Dominar 400|2019-2024": [
    "gear-set-shared-across-engines"
   ],
   "Bajaj|Pulsar 200|2007-2012": [
@@ -49,13 +43,7 @@
   "Benelli|302R|2017-2022": [
    "gear-set-shared-across-engines"
   ],
-  "Benelli|502C|2020-2025": [
-   "gear-set-shared-across-engines"
-  ],
   "Benelli|Imperiale 400|2019-2024": [
-   "gear-set-shared-across-engines"
-  ],
-  "Benelli|Leoncino 500|2018-2026": [
    "gear-set-shared-across-engines"
   ],
   "Benelli|TNT 300|2018-2022": [
@@ -67,16 +55,10 @@
   "CFMoto|1250TR-G (2021-2026)|2021-2026": [
    "gear-set-shared-across-engines"
   ],
-  "CFMoto|450MT|2024-2026": [
-   "gear-set-of-another-engine"
-  ],
   "CFMoto|700CL-X Sport|2022-2026": [
    "gear-set-of-another-engine"
   ],
   "Honda|CB200X|2022-2026": [
-   "gear-set-shared-across-engines"
-  ],
-  "Honda|CB350RS|2021-2025": [
    "gear-set-shared-across-engines"
   ],
   "Honda|H'ness CB350|2020-2025": [
@@ -85,16 +67,11 @@
   "Honda|X-Blade 160|2018-2024": [
    "gear-set-shared-across-engines"
   ],
-  "Husqvarna|Norden 901|2022-2026": [
-   "gear-set-shared-across-engines"
-  ],
-  "Husqvarna|Vitpilen 701|2018-2022": [
-   "gear-set-shared-across-engines"
-  ],
   "Indian Motorcycle|Pursuit Dark Horse|2024-2025": [
    "mass-off-peers"
   ],
   "KTM|160 Duke (2025-2026)|2025-2026": [
+   "gear-set-of-another-engine",
    "primary-of-another-engine"
   ],
   "Kawasaki|Ninja H2 SX (2018-2023)|2018-2023": [
@@ -119,29 +96,17 @@
    "dry-mass-from-kerb-only-oem",
    "gear-set-shared-across-engines"
   ],
-  "QJ Motor|SRK 400|2022-2026": [
-   "gear-set-shared-across-engines"
-  ],
   "QJ Motor|SRK 800 RC (2023-2026)|2023-2026": [
    "gear-set-shared-across-engines"
   ],
   "QJ Motor|SRK 921 (2025-2026)|2025-2026": [
    "gear-set-shared-across-engines"
   ],
-  "Suzuki|GSX-R 1000|2009-2011": [
-   "gear-set-shared-across-engines"
-  ],
-  "Suzuki|GSX-R 750 (2011-2024)|2011-2024": [
-   "gear-set-of-another-engine"
-  ],
   "Suzuki|GSX-R1000R (2026)|2026-2026": [
    "gear-set-shared-across-engines"
   ],
   "Suzuki|GSX-R125|2017-2026": [
    "power-figures-of-another-engine"
-  ],
-  "Suzuki|GSX-R750 K5|2005-2006": [
-   "gear-set-of-another-engine"
   ],
   "Suzuki|GSX-S1000GX|2024-2026": [
    "gear-set-shared-across-engines"
@@ -163,12 +128,6 @@
   ],
   "Yamaha|MT-125|2020-2026": [
    "power-figures-of-another-engine"
-  ],
-  "Yamaha|RD350|1973-1975": [
-   "gear-set-shared-across-engines"
-  ],
-  "Yamaha|RD400 Daytona|1976-1979": [
-   "gear-set-shared-across-engines"
   ],
   "Yamaha|XSR125|2021-2026": [
    "power-figures-of-another-engine"

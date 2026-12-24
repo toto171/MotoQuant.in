@@ -1300,3 +1300,57 @@ therefore is not gearing. It matches the logger-splits finding: the
 Indonesian Racelogic tests lose their time past 100 m, a drag- or
 power-at-speed gap (`reports/logger_splits_2026_12.md`). With the gearing
 now real, that gap is ready for the retune the gearing rule was waiting for.
+
+### Batch 22: scored bikes still on placeholder gearing (24 December 2026)
+
+The owner had the 57 scored rows without a sourced gearbox, and ten rows whose
+sourced primary disagreed with their specification, read outside the
+repository: gears, primary and final drive from maker documents, with quotes
+and links. 51 entries joined `sourced_gearing.py`, and the later generations
+split off the same day (`reports/rated_power_2026_12.md` section 16) share the
+entries of their engine. Sourced bikes: 417 of 566 catalog specs; 268 of the
+293 scored runs are on sourced gearing.
+
+**Gear counts corrected.** The FZR1000 EXUP has five gears (six were stored);
+the Pulsar NS 200 (2017) and RS 200 have six (five were stored).
+
+**What the real boxes show.** Most runs move by less than 0.05 s. The larger
+moves:
+
+| Bike | Before | Now | Why |
+|---|---|---|---|
+| TVS Apache RR 310 | +0.066 | -0.519 s | primary 3.08 (2.0 stored) shortens every gear by about half |
+| Yamaha RD500LC | +0.441 | +1.032 s | the real first gear is 2.400 (2.250 stored) |
+| Bajaj Pulsar RS 200 | +1.251 | +0.702 s | six short gears for five tall ones |
+| Bajaj Pulsar NS 200 (2017) | +1.465 | +0.971 s | the same box |
+| Honda CB350RS | +0.087 | +0.393 s | Honda's box is about 30 % taller |
+| Yamaha RD350 | +0.090 | -0.146 s | maker box, final drive and primary |
+| TVS Apache RTR 310 | -0.420 | -0.609 s | as the RR 310 |
+| Yamaha XSR155 | +0.008 | -0.152 s | 48-tooth rear sprocket (42 stored) |
+| Benelli Leoncino 500 | -0.796 | -0.675 s | |
+
+The placeholders of the RR 310, RD500LC and CB350RS hid errors that are now in
+the open. The RD500LC's is the simulation's own: with the wide step from first
+to second, its narrow two-stroke curve leaves the engine short of power on
+both sides of the shift, and the run hangs near 100 km/h for two seconds. That
+points at the two-stroke curve above the power peak, not at the gearbox.
+
+Weighted ET error goes from 0.2207 s over 290 runs to 0.2234 s over 293 (bias
+-0.0344 to -0.0357 s), recorded in
+`reports/acc_final_2026_12_24_splits_gearing.json` together with the row
+splits. Singles of 300 to 500 cc go from 0.352 to 0.381 s and two-strokes from
+0.294 to 0.416 s; mid twins of 500 to 700 cc improve from 0.408 to 0.396 s and
+the 150 to 200 cc class from 0.273 to 0.265 s.
+
+**Not found** (no document with a full set): Bajaj Pulsar F250, N250, NS200
+BS6 and NS400Z, Benelli 302R, Harley-Davidson V-Rod Muscle, Hyosung GT250R,
+KTM 990 RC R, Kawasaki 750 H2 and Yamaha Tracer 7. The 2015-2016 GSX-S750 has
+only part of its set in documents, so its specification carries the GSR750's
+box and it is not counted as sourced. The 2007 YZF-R1 was read and is left
+out: it is the catalog twin of the pinned reference bike.
+
+**Rev limit.** The 2025 MT-07's owner's manual starts the red zone at
+10,500 rpm, 1.20 times its rated speed. As the fifth sourced twin of 500 to
+700 cc it moves that class's median, so the factor for bikes without a sourced
+limit goes from 1.08 to 1.11 (`importer.MID_TWIN_REDLINE_FACTOR`). The scored
+twins it touches get 0.03 to 0.04 s quicker.

@@ -67,7 +67,7 @@ _TQ = "engine.peak_torque_nm"
 
 # part -> how many catalog bikes it fits (as before its removal)
 N_FITTED = {
-    "RB-SHORTY-IN": 61,
+    "RB-SHORTY-IN": 64,
     "KH-EX-NS200-FULL": 4,
     "TFC-APACHE310-FULL": 1,
     "DYS-XTREME160-FULL": 1,
@@ -282,9 +282,13 @@ class TestPatch:
         text = _MAKEFILE.read_text()
         chain = text.split("RESEED_CHAIN :=", 1)[1].split("\n\n", 1)[0]
         names = chain.replace("\\", " ").split()
-        # last until the sourced-values patch (sections 81-82), which changes
-        # none of these rows
-        assert names[-2:] == [_NAME, "patch_2026_12_24_sourced_values"]
+        # last until the sourced-values patch (sections 81-82) and the bike
+        # labels, which change none of these rows
+        assert names[-3:] == [
+            _NAME,
+            "patch_2026_12_24_sourced_values",
+            "patch_2026_12_24_catalog_labels",
+        ]
         res = _load_patch().apply(db_path)
         assert all(v == [] for v in res.values()), res
 
@@ -365,8 +369,9 @@ def test_fresh_seed_carries_the_rows_and_the_mark():
 # catalog bikes fitted, and the evidence section that holds its reads
 # KW-C1-KIT 317 -> 319: the Speed Twin 1200 split (2026-12-21) adds two rows it fits;
 # 319 -> 321: the Versys 650 and V-Strom 650 splits (2026-12-21) add two more;
-# 321 -> 322: the Monster 1200 split (2026-12-21) adds one; 322 -> 323: the XSR700 split.
-UNSETTLED_FITTED = {"AR-RE650-FS": 6, "KW-C1-KIT": 323, "SCH-TURBO-HAYA": 4}
+# 321 -> 322: the Monster 1200 split (2026-12-21) adds one; 322 -> 323: the XSR700 split;
+# 323 -> 338: the twenty splits of 2026-12-24.
+UNSETTLED_FITTED = {"AR-RE650-FS": 6, "KW-C1-KIT": 338, "SCH-TURBO-HAYA": 4}
 UNSETTLED_EVIDENCE = {
     "AR-RE650-FS": "re650_exhausts",
     "KW-C1-KIT": "boost_kits",

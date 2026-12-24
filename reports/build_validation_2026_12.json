@@ -144,14 +144,14 @@
     }
    ],
    "sim_stock": {
-    "et_s": 10.1351,
-    "trap_mph": 145.66,
+    "et_s": 10.1282,
+    "trap_mph": 144.67,
     "sixty_ft_s": 1.7843,
     "wheel_hp": 164.18
    },
    "sim_build": {
-    "et_s": 10.0688,
-    "trap_mph": 147.83,
+    "et_s": 10.0695,
+    "trap_mph": 146.74,
     "sixty_ft_s": 1.7868,
     "wheel_hp": 169.81
    },
@@ -160,8 +160,8 @@
     "conditions": "sport-rider-hpcc",
     "et_s": 9.77,
     "trap_mph": 148.01,
-    "err_et_s": 0.316,
-    "err_trap_mph": -5.09
+    "err_et_s": 0.3129,
+    "err_trap_mph": -4.57
    },
    "sim_wheel_gain_pct": 3.43,
    "dyno": {
@@ -171,7 +171,7 @@
     "sim_gain_pct": 3.43,
     "err_pp": -1.0
    },
-   "sim_et_change_s": -0.0663
+   "sim_et_change_s": -0.0587
   },
   {
    "id": "cw-2007-07-zx10r-quick-fix",
@@ -221,14 +221,14 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 14.6442,
-    "trap_mph": 91.99,
-    "sixty_ft_s": 1.9236,
+    "et_s": 14.3927,
+    "trap_mph": 92.28,
+    "sixty_ft_s": 1.9228,
     "wheel_hp": 36.47
    },
    "sim_build": {
-    "et_s": 13.8598,
-    "trap_mph": 97.79,
+    "et_s": 13.642,
+    "trap_mph": 97.67,
     "sixty_ft_s": 1.9198,
     "wheel_hp": 44.66
    },
@@ -237,23 +237,23 @@
    "stock": {
     "et_s": 14.82,
     "trap_mph": 86.35,
-    "err_et_s": -0.1758,
-    "err_trap_mph": 5.64
+    "err_et_s": -0.4273,
+    "err_trap_mph": 5.93
    },
    "build": {
     "et_s": 13.91,
     "trap_mph": 92.3,
-    "err_et_s": -0.0502,
-    "err_trap_mph": 5.49,
+    "err_et_s": -0.268,
+    "err_trap_mph": 5.37,
     "sixty_ft_s": null
    },
    "change": {
-    "sim_et_s": -0.7844,
+    "sim_et_s": -0.7507,
     "measured_et_s": -0.91,
-    "sim_trap_mph": 5.8,
+    "sim_trap_mph": 5.39,
     "measured_trap_mph": 5.95,
-    "err_et_s": 0.1256,
-    "err_trap_mph": -0.15
+    "err_et_s": 0.1593,
+    "err_trap_mph": -0.56
    }
   },
   {

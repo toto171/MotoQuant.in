@@ -281,8 +281,8 @@ SUZUKI_GSXR750_L1_2011 = spec_from_dict(
             ],
         },
         "peak_power_hp": 147.9,
-        "peak_power_rpm": 12800,
-        "peak_torque_nm": 86.0,
+        "peak_power_rpm": 13200,  # was 12,800; the archive read above
+        "peak_torque_nm": 86.3,
         "peak_torque_rpm": 11200,
         "fuel_system": "fi",
         "cooling": "liquid",

@@ -42,7 +42,9 @@ def _h2():
     hits = [
         s
         for s in ALL_KNOWN_BIKES
-        if s.manufacturer == "Kawasaki" and s.model_name == "Ninja H2"
+        if s.manufacturer == "Kawasaki"
+        and s.model_name == "Ninja H2"
+        and s.year_from == 2015  # the rating the bounds below were published for
     ]
     assert len(hits) == 1
     return hits[0]

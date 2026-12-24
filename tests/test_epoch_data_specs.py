@@ -23,10 +23,18 @@ logging.getLogger("motoquant").setLevel(logging.ERROR)
 DOCUMENTED_INCONSISTENT = {("Yamaha", "RD400 Daytona")}
 
 
+#: Several catalog rows under one name; the corrections below are on the first.
+SPLIT_BY_YEAR = {("Kawasaki", "Ninja H2")}
+
+
 def _spec(mfr, model):
+    """The spec; for a bike split by model year, its first generation."""
     hits = [
         s for s in ALL_KNOWN_BIKES if s.manufacturer == mfr and s.model_name == model
     ]
+    if (mfr, model) in SPLIT_BY_YEAR:
+        assert len(hits) > 1, (mfr, model)
+        return min(hits, key=lambda s: s.year_from)
     assert len(hits) == 1, (mfr, model, len(hits))
     return hits[0]
 
