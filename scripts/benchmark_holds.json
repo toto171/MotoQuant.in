@@ -1,7 +1,7 @@
 {
  "about": "Benchmark bindings flagged by scripts/benchmark_review.py. 'held': estimates and owner runs that contradict the measured corpus; sweep_lib.bind_benchmark_for_record skips them, so the bike has no benchmark until a measured test replaces the row. 'weighted': estimates and owner runs whose score sits within the reference fit's own uncertainty of the cut; they score at 'factor' times their source weight, the probability under that uncertainty that they pass. 'advisory': measured rows that sit far from the corpus; they still score, and the catalog entry is the thing to check. Keys are manufacturer|model|year_from in lower case. 'outliers': measured tests far from the other measured tests of the same engine (scripts/outlier_review.py); keyed by row (manufacturer|model|year[|test id] @ time), each is left out of binding and scoring, and the bike keeps its other tests. Regenerate with `python scripts/check_benchmark_review.py --write`.",
  "z_limit": 3.5,
- "n_reference": 191,
+ "n_reference": 190,
  "factor_tolerance": 0.1,
  "held": {
   "hero|xpulse 200t|2021": "21.60 s at 120 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+3.5 spreads); the finish-line speed is too high for the time (+12.6 spreads)",
@@ -11,7 +11,8 @@
   "honda|nc750x|2021": "13.50 s at 201 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+7.4 spreads); the finish-line speed is too high for the time (+14.7 spreads)",
   "kawasaki|z h2 se|2024": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
   "kawasaki|z h2|2020": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
-  "royal enfield|goan classic 350|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.0 spreads); the finish-line speed is too high for the time (+12.4 spreads)",
+  "royal enfield|classic 350 halcyon|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.0 spreads); the finish-line speed is too high for the time (+12.4 spreads)",
+  "royal enfield|goan classic 350|2024": "22.50 s at 115 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+3.9 spreads); the finish-line speed is too high for the time (+12.4 spreads)",
   "yamaha|tracer 7|2020": "12.40 s at 195 km/h: the finish-line speed is too high for the time (+6.7 spreads)"
  },
  "weighted": {
@@ -44,10 +45,10 @@
   "benelli|302r|2017": "15.80 s at 120 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.8 spreads); the finish-line speed is too low for the time (-3.8 spreads)"
  },
  "outlier_k": 5.0,
- "outlier_spread_s": 0.251,
+ "outlier_spread_s": 0.258,
  "outliers": {
   "yamaha|mt-15 (indonesia)|2019 @ 19.60": {
-   "reason": "19.60 s: the sim is 2.30 s quicker on this test than on the median of the 5 other measured tests of the same engine (Yamaha 58 x 59 mm single), 9.2 spreads of 0.251 s (cut 5)",
+   "reason": "19.60 s: the sim is 2.30 s quicker on this test than on the median of the 5 other measured tests of the same engine (Yamaha 58 x 59 mm single), 8.9 spreads of 0.258 s (cut 5)",
    "bikes": [
     "Yamaha MT-15 (Indonesia) (2019)"
    ],

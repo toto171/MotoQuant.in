@@ -170,13 +170,12 @@ SAME_PLATFORM_FALLBACKS: dict[tuple, frozenset] = {
     # must not fall to the 2008 Gen2 row.
     ("suzuki", "hayabusa 25th anniversary"): frozenset({("hayabusa", 2021)}),
     # Halcyon is a Classic 350 trim; the Goan is the Classic-350-based bobber
-    # (same J-series 349 cc + frame). The 2021 row is DERIVED (w 0.1); the
-    # Halcyon, a paint and trim version, also borrows OtoRider's measured
-    # 2022 test of the Classic 350 (the higher weight wins). The Goan (other
-    # wheels, tyres and riding position) keeps the derived row alone.
-    ("royal enfield", "classic 350 halcyon"): frozenset(
-        {("classic 350", 2021), ("classic 350", 2022)}
-    ),
+    # (same J-series 349 cc + frame). The bound row is DERIVED (w 0.1). They
+    # do not borrow OtoRider's measured 2022 Classic 350 test yet: the two
+    # entries simulate 0.6 s quicker than the Classic 350 they are trims of,
+    # a catalog difference to settle first (scripts/duet_measured_tests.json,
+    # leads).
+    ("royal enfield", "classic 350 halcyon"): frozenset({("classic 350", 2021)}),
     ("royal enfield", "goan classic 350"): frozenset({("classic 350", 2021)}),
     # Same 1099 cc V4 + chassis family as the 2021 RSV4 1100 Factory.
     ("aprilia", "rsv4 1100 factory fw1a"): frozenset({("rsv4 factory", 2021)}),
