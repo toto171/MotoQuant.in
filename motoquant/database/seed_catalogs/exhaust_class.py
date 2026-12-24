@@ -38,7 +38,7 @@ from .class_gain import apply_class_gain, median_by_bike
 from .maker_dyno import MAKER_DYNO
 
 # Catalog peak power (hp) of the largest small bike and the smallest big bike
-# that were tested: CFMOTO 450SR (2022-2026) and Moto Guzzi V85 TT (2019-2026).
+# that were tested: CFMOTO 450SR (2022-2026) and Moto Guzzi V85 TT (2019-2020).
 # Defined with the fitment bands (parts/power_bands.py), which split a
 # universal exhaust's row at the same bounds (section 39).
 SMALL_MAX_HP: float = power_bands.SMALL_MAX_HP

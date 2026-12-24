@@ -260,14 +260,14 @@ SOURCED_REV_LIMITS: list[dict] = [
         "note": "Read on the 2008 FZ1-S, inside the catalog entry's 2006-2015 span with the same 150 PS rating; the FZ1-SX manual of October 2007 (3C3-28199-22) prints the same. The 2006 manual itself was not read.",
     },
     {
-        "bikes": [("Yamaha", "FJR1300", 2013)],
+        "bikes": [("Yamaha", "FJR1300", 2013), ("Yamaha", "FJR1300", 2016)],
         "rpm": 9000,
         "kind": "red_zone",
         "source": "Yamaha FJR1300AE owner's manual, 1st edition April 2015 (2PD-28199-EH), Tachometer (manualmachine.com copy)",
         "url": "https://manualmachine.com/yamaha/fjr1300ae/10878834-user-manual",
         "quote": "Red zone: 9000 r/min and above",
         "evidence": "oem_document",
-        "note": "Read on the 2016 FJR1300AE, inside the catalog entry's 2013-2022 span with the same 146 PS rating; the first FJR1300 manual of July 2004 prints the same red zone.",
+        "note": "Read on the 2016 FJR1300AE; the 2013-2015 five-speed bike has the same engine and 146 PS rating; the first FJR1300 manual of July 2004 prints the same red zone.",
     },
     {
         "bikes": [("Yamaha", "MT-01", 2005)],
@@ -634,7 +634,11 @@ SOURCED_REV_LIMITS: list[dict] = [
         "note": "Both manuals light the rpm warning above 10,000. The US G 310 GS manual rates 25 kW at 9,250 rpm, the G 310 R manual at 9,500.",
     },
     {
-        "bikes": [("Suzuki", "SV650", 2016), ("Suzuki", "SV650X", 2018)],
+        "bikes": [
+            ("Suzuki", "SV650", 2016),
+            ("Suzuki", "SV650X", 2018),
+            ("Suzuki", "SV650X", 2021),
+        ],
         "rpm": 10000,
         "kind": "max_engine_speed",
         "source": "Suzuki SV650/SV650X owner's manual 99011-18K55-01A (Europe and Oceania), maximum engine speed recommendation",
@@ -720,6 +724,16 @@ SOURCED_REV_LIMITS: list[dict] = [
         "sibling_of": ("Honda", "X-ADV 750", 2021),
         "note": "Same 745 cc twin and rating (43.1 kW at 6,750 rpm) as the X-ADV, with its own press kit. Motorcycle.com reprints Honda's sentence.",
     },
+    {
+        "bikes": [("Yamaha", "MT-07 (2025-2026)", 2025)],
+        "rpm": 10500,
+        "kind": "red_zone",
+        "source": "Yamaha Motor Europe, MT-07 owner's manual D66-F8199-E0, 1st edition September 2024 (MTN690 and MTN690-U), Tachometer",
+        "url": "https://cdn2.yamaha-motor.eu/prod/owner-manuals/Motorcycles/PD66F8199E0E.pdf",
+        "quote": "Red zone: 10500 r/min and above",
+        "evidence": "oem_document",
+        "note": "The start of the red zone, not the fuel cut, which BikeReview (Australia) puts at 'around 11,000rpm'. European manual of the 2025 bike; no 2026 manual was found. The earlier MT-07 prints 10,000.",
+    },
 ]
 
 # Found and not used.
@@ -728,11 +742,6 @@ HELD: list[dict] = [
         "bike": ("Moto Guzzi", "V85 TT", 2019),
         "found": "Rider Magazine, 2019 V85 TT first ride (4 April 2019): 'At the other end of the rev scale is a 7,800-rpm limiter'",
         "why": "Contradicted by tests of the same 2019 bike: Cycle World's dyno run peaks at 7,980 rpm (66.71 hp) and inSella, whose test the entry is scored on, writes that it pulls 'almeno fino agli 8.000'. A reader of the Rider page says the limit is set low until the first service. The derived 8,525 rpm stays until a maker document prints the figure.",
-    },
-    {
-        "bike": ("Yamaha", "MT-07 (2025-2026)", 2025),
-        "found": "No figure: its owner's manual (MTN690, BLW-28199-E0, September 2024) did not load from Yamaha Motor Europe, and only its cover is on manuals.dk",
-        "why": "The 689 cc twin's printed red zone changed between model years (Tenere 700: 10,000 in 2019, 9,400 from 2022), so the new-frame, ride-by-wire 2025 bike does not take a sibling's figure.",
     },
     {
         "bike": ("Suzuki", "B-King", 2008),
@@ -755,9 +764,9 @@ HELD: list[dict] = [
         "why": "Read on the 2000 bike, before the 2001 update the catalog entry starts with.",
     },
     {
-        "bike": ("KTM", "1190 RC8 R", 2009),
+        "bike": ("KTM", "1190 RC8 R", 2011),
         "found": "Cycle World 7/2012 RC8 R test: its '10,500-rpm rev limit'",
-        "why": "Read on the 2012 bike; the RC8 R was re-rated in 2011 and the catalog entry starts in 2009.",
+        "why": "Read on the 2012 bike, which has its own entry since the row was split at KTM's 2011 re-rating (24 December 2026). Only 250 rpm above the rated 10,250; it waits for a second read with a link to the page.",
     },
     {
         "bike": ("Triumph", "Rocket 3 Storm R (2024-2026)", 2024),

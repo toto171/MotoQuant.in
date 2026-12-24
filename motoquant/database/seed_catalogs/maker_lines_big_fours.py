@@ -42,7 +42,8 @@ _BUSA_1 = "Hayabusa GSX1300R Gen1"
 _BUSA_08 = "Hayabusa (2008-2012)"
 _BUSA_21 = "Hayabusa (2021-2024)"
 _BUSA_25 = "Hayabusa 25th Anniversary (2024)"
-_FJR = "FJR1300 (2013-2022)"
+_FJR_13 = "FJR1300 (2013-2015)"
+_FJR_16 = "FJR1300 (2016-2022)"
 _BANDIT = "GSF1250 Bandit (2007-2016)"
 _BKING = "B-King (2008-2012)"
 _K1300S = "K1300S (2008-2016)"
@@ -58,7 +59,8 @@ BIG_FOUR_BIKES: tuple[str, ...] = (
     _BUSA_08,
     _BUSA_21,
     _BUSA_25,
-    _FJR,
+    _FJR_13,
+    _FJR_16,
     _BANDIT,
     _BKING,
     _K1300S,
@@ -136,7 +138,8 @@ BIG_FOUR_LINES: dict[str, dict] = {
             _BUSA_08: _BUSA_ROW,
             _BUSA_21: _BUSA_ROW,
             _BUSA_25: _BUSA_ROW,
-            _FJR: "Yoshimura lists the R-77 slip-on only (FJR1300A 2013-2022)",
+            _FJR_13: "Yoshimura lists the R-77 slip-on only (FJR1300A 2013-2022)",
+            _FJR_16: "Yoshimura lists the R-77 slip-on only (FJR1300A 2013-2022)",
             _BANDIT: (
                 "Yoshimura lists slip-ons only (R-77, TRS, RS-3, HEPTA FORCE) "
                 "for the Bandit 1250 / GSX1250FA"

@@ -236,7 +236,7 @@ class TestClasses:
     def test_bounds_are_the_catalog_power_of_the_test_bikes(self, bikes):
         hp = {b["model_name"]: b["peak_power_hp"] for b in bikes}
         assert hp["450SR (2022-2026)"] == SMALL_MAX_HP
-        assert hp["V85 TT (2019-2026)"] == LARGE_MIN_HP
+        assert hp["V85 TT (2019-2020)"] == LARGE_MIN_HP
 
     def test_class_lists_are_what_the_catalog_fitment_gives(self, conn, bikes):
         small, large_slip = set(), set()

@@ -11,6 +11,28 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — twenty bikes split by model year, 51 more real gearboxes (2026-12-24)
+- Twenty catalog rows covered two or three ratings (or, for the FJR1300 and
+  GSX-R750 K5/K6, two gearboxes or engines). They are 42 rows now: 569 bikes,
+  547 before. Among them the Ninja H2 (197, 202 and 228 hp), the V85 TT, the
+  999, the 1190 RC8 R and the Xpulse 200 (reports/rated_power_2026_12.md
+  section 16).
+- Each published test scores the generation it rode. The 2005 999, 2012 RC8 R
+  and 2006 GSX-R750 tests, second tests of an older row before, score rows of
+  their own.
+- Gearboxes, primaries and sprockets of 50 scored bikes come from maker
+  documents: 268 of 293 scored runs are on sourced gearing
+  (reports/gearing_sourcing_2026_12.md, batch 22). The FZR1000 has five gears,
+  the Pulsar NS 200 and RS 200 six.
+- The 2025 MT-07's red zone starts at 10,500 rpm by its manual; the factor for
+  500-700 cc twins without a sourced limit goes 1.08 -> 1.11.
+- RSV4 1100 Factory 2025: the unsourced 168 kg dry weight is gone (Aprilia
+  prints 204 kg wet). The 990 RC R is filed as a sport bike, the Apache RTR 310
+  as a naked and the GSX-S1000GT as a sport tourer everywhere.
+- Headline 0.2207 s over 290 -> 0.2234 s over 293, bias -0.0344 -> -0.0357 s:
+  placeholder gearing had hidden errors, most of all on the RR 310, the CB350RS
+  and the RD500LC. Baselines bit-identical.
+
 ### Changed — 121 more ratings carry their maker's kW (2026-12-24)
 - The scored catalog rows that had never been read, and the ones left open
   because their sources disagreed, now carry `rated_power` with two reads

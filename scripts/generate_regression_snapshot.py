@@ -55,7 +55,7 @@ CATALOG_SAMPLE: list[tuple[str, int, str]] = [
     ("S 1000 RR (2015-2018)", 2015, "litre_sport"),
     ("Panigale V4 (2018-2024)", 2018, "litre_sport"),
     ("RSV4 1000 (2009-2014)", 2009, "litre_sport"),
-    ("Ninja H2 (2015-2023)", 2015, "litre_super"),
+    ("Ninja H2 (2015-2016)", 2015, "litre_super"),
     ("GSX-R 600 (2006-2007)", 2006, "sport_600_1000"),
     ("Ninja ZX-6R (2003-2004)", 2003, "sport_600_1000"),
     ("CBR 600RR (2007-2012)", 2007, "sport_600_1000"),

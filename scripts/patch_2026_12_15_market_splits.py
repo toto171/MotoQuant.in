@@ -34,6 +34,14 @@ test scored on them:
   section 14): Yamaha rated the 2018-2020 bike 55.0 kW at 9,000 rpm and the
   2021 Euro 5 bike 54.0 kW at 8,750; the row carried the earlier figure (as
   PS-as-hp), and MotoStatz's test bike is a 2022. Now 2018-2020 and 2021-2024.
+* Twenty rows whose maker changed the rating or the gearbox inside the row's
+  years (added 2026-12-24, reports/rated_power_2026_12.md section 16): S1000XR,
+  V85 TT, Tiger 900 Rally, Streetfighter V4S, Ninja H2, SV650X, GSX-S750,
+  Tuono 1000 R, 999, 1190 RC8 R, 701 Supermoto, 390 Adventure, 690 Duke R,
+  Pulsar NS400Z, Xpulse 200, XPulse 200T, Panigale V4R, GSX-R750 K5 (the 2006
+  bike is the K6, another engine) and FJR1300 (five gears to 2015, six from
+  2016) get 22 later rows; Pulsar NS 200 only ends at 2020, where the BS VI
+  row starts.
 
 This patch:
 
@@ -76,15 +84,37 @@ from patch_2026_12_01_new_models import fill_fitments  # noqa: E402
 from motoquant.database import MotoQuantDB  # noqa: E402
 from motoquant.scraper.importer import import_batch  # noqa: E402
 from motoquant.scraper.known_bikes import (  # noqa: E402
+    APRILIA_TUONO_1000_V2_2007,
+    BAJAJ_PULSAR_NS400Z_2025,
+    BMW_S1000XR_2024,
+    DUCATI_999_2005,
     DUCATI_MONSTER_1200_2017,
+    DUCATI_PANIGALE_V4R_2023,
+    DUCATI_STREETFIGHTER_V4S_2025,
+    HERO_XPULSE_200_4V_2022,
+    HERO_XPULSE_200_2020,
+    KAWASAKI_H2_2017,
+    KAWASAKI_H2_2019,
     KAWASAKI_VERSYS_650_2021,
+    KTM_390_ADVENTURE_2025,
+    KTM_690_DUKE_R_2016,
+    KTM_RC8R_2011,
+    MOTO_GUZZI_V85_TT_2021,
+    MOTO_GUZZI_V85_TT_2024,
+    SUZUKI_GSXR750_K6,
     SUZUKI_VSTROM_650_2017,
     SUZUKI_VSTROM_1050_2023,
     TRIUMPH_SPEED_TWIN_1200_2021,
     TRIUMPH_SPEED_TWIN_1200_2025,
+    TRIUMPH_TIGER_900_RALLY_PRO_2024,
+    YAMAHA_FJR1300_2016,
 )
 from motoquant.scraper.known_bikes_extended import (  # noqa: E402
+    HERO_XPULSE_200T_4V_2023,
     HONDA_CB650F_2017,
+    HUSQVARNA_701_SUPERMOTO_2017,
+    SUZUKI_GSXS750_2017,
+    SUZUKI_SV650X_2021,
     TRIUMPH_BONNEVILLE_T100_2021,
     YAMAHA_XSR700_2021,
 )
@@ -104,6 +134,27 @@ RENAMES = (
     ),
     ("Ducati", "Monster 1200 (2014-2021)", "Monster 1200 (2014-2016)", 2016),
     ("Yamaha", "XSR700 (2018-2024)", "XSR700 (2018-2020)", 2020),
+    # 24 December 2026, reports/rated_power_2026_12.md section 16
+    ("BMW", "S1000XR (2020-2026)", "S1000XR (2020-2023)", 2023),
+    ("Moto Guzzi", "V85 TT (2019-2026)", "V85 TT (2019-2020)", 2020),
+    ("Triumph", "Tiger 900 Rally (2020-2026)", "Tiger 900 Rally (2020-2023)", 2023),
+    ("Ducati", "Streetfighter V4S (2024-2025)", "Streetfighter V4S (2024)", 2024),
+    ("Kawasaki", "Ninja H2 (2015-2023)", "Ninja H2 (2015-2016)", 2016),
+    ("Suzuki", "SV650X (2018-2024)", "SV650X (2018-2020)", 2020),
+    ("Suzuki", "GSX-S750 (2015-2021)", "GSX-S750 (2015-2016)", 2016),
+    ("Aprilia", "Tuono 1000 R (2006-2010)", "Tuono 1000 R (2006)", 2006),
+    ("Ducati", "999 (2003-2006)", "999 (2003-2004)", 2004),
+    ("KTM", "1190 RC8 R (2009-2013)", "1190 RC8 R (2009-2010)", 2010),
+    ("Husqvarna", "701 Supermoto (2016-2023)", "701 Supermoto (2016)", 2016),
+    ("KTM", "390 Adventure (2020-2026)", "390 Adventure (2020-2024)", 2024),
+    ("KTM", "690 Duke R (2012-2017)", "690 Duke R (2012-2015)", 2015),
+    ("Bajaj", "Pulsar NS400Z (2024-2026)", "Pulsar NS400Z (2024)", 2024),
+    ("Hero", "Xpulse 200 (2019-2025)", "Xpulse 200 (2019)", 2019),
+    ("Hero", "XPulse 200T (2021-2026)", "XPulse 200T (2021-2022)", 2022),
+    ("Bajaj", "Pulsar NS 200 (2017-2024)", "Pulsar NS 200 (2017-2020)", 2020),
+    ("Ducati", "Panigale V4R (2019-2025)", "Panigale V4R (2019-2022)", 2022),
+    ("Suzuki", "GSX-R750 K5 (2005-2006)", "GSX-R750 K5 (2005)", 2005),
+    ("Yamaha", "FJR1300 (2013-2022)", "FJR1300 (2013-2015)", 2015),
 )
 
 NEW_SPECS = (
@@ -116,6 +167,29 @@ NEW_SPECS = (
     SUZUKI_VSTROM_650_2017,
     DUCATI_MONSTER_1200_2017,
     YAMAHA_XSR700_2021,
+    # 24 December 2026
+    BMW_S1000XR_2024,
+    MOTO_GUZZI_V85_TT_2021,
+    MOTO_GUZZI_V85_TT_2024,
+    TRIUMPH_TIGER_900_RALLY_PRO_2024,
+    DUCATI_STREETFIGHTER_V4S_2025,
+    KAWASAKI_H2_2017,
+    KAWASAKI_H2_2019,
+    SUZUKI_SV650X_2021,
+    SUZUKI_GSXS750_2017,
+    APRILIA_TUONO_1000_V2_2007,
+    DUCATI_999_2005,
+    KTM_RC8R_2011,
+    HUSQVARNA_701_SUPERMOTO_2017,
+    KTM_390_ADVENTURE_2025,
+    KTM_690_DUKE_R_2016,
+    BAJAJ_PULSAR_NS400Z_2025,
+    HERO_XPULSE_200_2020,
+    HERO_XPULSE_200_4V_2022,
+    HERO_XPULSE_200T_4V_2023,
+    DUCATI_PANIGALE_V4R_2023,
+    SUZUKI_GSXR750_K6,
+    YAMAHA_FJR1300_2016,
 )
 
 #: The importer writes "Scraped at <spec.scraped_at>" into each provenance

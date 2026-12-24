@@ -8,7 +8,7 @@ import { OG_IMAGE } from '../StructuredData';
 export const metadata = {
   title: { absolute: 'Whitepaper: the physics behind MotoQuant' },
   description:
-    'How the MotoQuant quarter-mile simulator works: 15 sub-models, RK4 integration at 1 ms, and validation against 316 published tests weighted by source quality.',
+    'How the MotoQuant quarter-mile simulator works: 15 sub-models, RK4 integration at 1 ms, and validation against 319 published tests weighted by source quality.',
   alternates: { canonical: 'https://motoquant.in/whitepaper' },
   keywords: [
     'motoquant whitepaper',
@@ -28,7 +28,7 @@ export const metadata = {
   },
 };
 
-const ABSTRACT = `MotoQuant predicts motorcycle quarter-mile drag-racing elapsed times from first principles. The model couples 15 independent sub-models through a fixed-step fourth-order Runge–Kutta integrator running at one-millisecond resolution: engine torque (Willans friction), rear-tyre grip with load sensitivity and thermal evolution, gear-shift and clutch slip dynamics, weight transfer and rider centre-of-gravity shift, aerodynamic drag with per-bike Cd × A, environmental conditions (density altitude, surface μ, ambient temp), and parasitic loss budget. In the 15 December 2026 sweep the model is checked against 311 published standing-start tests, weighted by source quality (290 matches to catalog bikes), across a cylinder-aware 16-cluster taxonomy, each simulated under the test conditions its source states. Overall weighted bias is −0.034 s and the weighted mean absolute error is 0.22 s. Litre sport bikes, where most benchmarks come from instrumented magazine tests, are off by 0.18 to 0.23 s on average (weighted); across the ten cleanest validated runs the mean absolute error is ±0.005 s. CI holds three reference baselines (GSX-R 1000 K5, YZF-R1 4C8 and Suzuki Hayabusa Gen1) exactly to the fourth decimal place; they move only in a deliberate accuracy pass backed by a full sweep.`;
+const ABSTRACT = `MotoQuant predicts motorcycle quarter-mile drag-racing elapsed times from first principles. The model couples 15 independent sub-models through a fixed-step fourth-order Runge–Kutta integrator running at one-millisecond resolution: engine torque (Willans friction), rear-tyre grip with load sensitivity and thermal evolution, gear-shift and clutch slip dynamics, weight transfer and rider centre-of-gravity shift, aerodynamic drag with per-bike Cd × A, environmental conditions (density altitude, surface μ, ambient temp), and parasitic loss budget. In the 15 December 2026 sweep the model is checked against 311 published standing-start tests, weighted by source quality (290 matches to catalog bikes), across a cylinder-aware 16-cluster taxonomy, each simulated under the test conditions its source states. Overall weighted bias is −0.036 s and the weighted mean absolute error is 0.22 s. Litre sport bikes, where most benchmarks come from instrumented magazine tests, are off by 0.18 to 0.23 s on average (weighted); across the ten cleanest validated runs the mean absolute error is ±0.005 s. CI holds three reference baselines (GSX-R 1000 K5, YZF-R1 4C8 and Suzuki Hayabusa Gen1) exactly to the fourth decimal place; they move only in a deliberate accuracy pass backed by a full sweep.`;
 
 const SECTIONS = [
   {
@@ -82,7 +82,7 @@ const SECTIONS = [
     n: '4',
     title: 'Validation methodology',
     body: [
-      'The 15 December 2026 sweep benchmarks against 311 published standing-start elapsed times (290 matched to a catalog bike) where the bike, year range, and venue conditions are unambiguous. Most are quarter-mile times; inSella\'s Italian road tests time a standing 400 m from rest, and the sim is scored over the same 400 m from first motion. An automated review holds 14 further matches: estimates, owner runs and citations nobody can find in print or online whose time or finish-line speed is more than 3.5 robust standard deviations from what the measured tests show for that power-to-weight ratio, beyond the uncertainty of that fit, or whose time and speed the same source also gives for a different bike. Nine more sit within the fit\'s own uncertainty of that cut (about a third of a standard deviation) and are scored at the probability that they pass, between 0.13 and 0.96 of their source weight, so that a correction to unrelated bikes that nudges the fit no longer flips them in or out (reports/benchmark_review_stability_2026_12.md). It also holds one measured test that sits more than five group spreads from the other measured tests of the same engine, each bike simulated (OtoRider\'s 19.6 s MT-15, 1.5 s from the five others; reports/platform_outliers_2026_12.md). Each source is graded by quality and weighted by grade:',
+      'The 15 December 2026 sweep benchmarks against 311 published standing-start elapsed times (293 matched to a catalog bike) where the bike, year range, and venue conditions are unambiguous. Most are quarter-mile times; inSella\'s Italian road tests time a standing 400 m from rest, and the sim is scored over the same 400 m from first motion. An automated review holds 14 further matches: estimates, owner runs and citations nobody can find in print or online whose time or finish-line speed is more than 3.5 robust standard deviations from what the measured tests show for that power-to-weight ratio, beyond the uncertainty of that fit, or whose time and speed the same source also gives for a different bike. Nine more sit within the fit\'s own uncertainty of that cut (about a third of a standard deviation) and are scored at the probability that they pass, between 0.13 and 0.96 of their source weight, so that a correction to unrelated bikes that nudges the fit no longer flips them in or out (reports/benchmark_review_stability_2026_12.md). It also holds one measured test that sits more than five group spreads from the other measured tests of the same engine, each bike simulated (OtoRider\'s 19.6 s MT-15, 1.5 s from the five others; reports/platform_outliers_2026_12.md). Each source is graded by quality and weighted by grade:',
     ],
     list: {
       title: 'Source-quality weights',
@@ -106,27 +106,27 @@ const SECTIONS = [
     table: {
       head: ['Cluster', 'N', 'Weighted bias', 'Weighted |Δ|'],
       rows: [
-        ['Litre Sport ≥195 hp',          '24',  '−0.080 s', '0.219 s'],
-        ['Litre Sport 600–1000 (I4/I3)', '81',  '+0.003 s', '0.178 s'],
-        ['Sport Twin 600–1300',          '49',  '−0.022 s', '0.174 s'],
-        ['Mid-Twin 500–700',             '10',  '−0.031 s', '0.408 s'],
-        ['Mid-Twin 300–500',             '12',  '−0.132 s', '0.275 s'],
-        ['Single 300–500',               '21',  '−0.055 s', '0.352 s'],
-        ['Entry 200–300',                '17',  '−0.045 s', '0.168 s'],
-        ['Entry 150–200',                '10',  '+0.051 s', '0.273 s'],
+        ['Litre Sport ≥195 hp',          '24',  '−0.078 s', '0.218 s'],
+        ['Litre Sport 600–1000 (I4/I3)', '81',  '+0.002 s', '0.178 s'],
+        ['Sport Twin 600–1300',          '51',  '−0.029 s', '0.173 s'],
+        ['Mid-Twin 500–700',             '10',  '−0.043 s', '0.396 s'],
+        ['Mid-Twin 300–500',             '12',  '−0.127 s', '0.276 s'],
+        ['Single 300–500',               '21',  '−0.052 s', '0.381 s'],
+        ['Entry 200–300',                '17',  '−0.047 s', '0.165 s'],
+        ['Entry 150–200',                '10',  '+0.029 s', '0.265 s'],
         ['Small-cc I4 screamer',         '2',   '−0.048 s', '0.232 s'],
-        ['Two-stroke',                   '9',   '+0.186 s', '0.294 s'],
+        ['Two-stroke',                   '9',   '+0.260 s', '0.416 s'],
         ['Cruiser 1300+',                '4',   '−0.219 s', '0.219 s'],
-        ['Adventure 700+',               '18',  '−0.192 s', '0.258 s'],
+        ['Adventure 700+',               '18',  '−0.191 s', '0.257 s'],
         ['Big-bore road 1100+',          '9',   '+0.054 s', '0.167 s'],
-        ['Cruiser 700–1300',             '10',  '+0.038 s', '0.273 s'],
-        ['Touring',                      '5',   '+0.083 s', '0.170 s'],
-        ['Commuter <150',                '9',   '−0.258 s', '0.284 s'],
-        ['All clusters · weighted',      '290', '−0.034 s', '0.22 s'],
+        ['Cruiser 700–1300',             '10',  '+0.034 s', '0.278 s'],
+        ['Touring',                      '6',   '+0.029 s', '0.180 s'],
+        ['Commuter <150',                '9',   '−0.248 s', '0.275 s'],
+        ['All clusters · weighted',      '293', '−0.036 s', '0.22 s'],
       ],
     },
     body: [
-      'The most accurate clusters are the 200–300 cc entry bikes (−0.045 s weighted bias, 0.168 s weighted MAE over 17 matches), the 600–1000 cc fours and triples (+0.003 s, 0.178 s over 81) and the sport twins (−0.022 s, 0.174 s over 49). The 195 hp and up group (−0.080 s, 0.219 s over 24) is wider since its Cycle World rows became the printed tests (December 2026), and since the Cycle World citations that are in neither print nor a readable web copy were downweighted or, where one figure was given for two different bikes, held: the 2019–2022 Cycle World tests run 0.3 to 0.57 s slower than the sim with the trap speed close, and nothing printed says how they were timed; Sport Rider\'s 2015–2016 superbike tests run 0.13 to 0.32 s slower than the sim as well. All three sit within the spread that one magazine shows between its own tests of the same model: in Sport Rider the Honda CBR1000RR ran 9.73 s in 2008, 10.20 s in 2012 and 10.33 s in 2014. Across the ten cleanest validated runs the mean absolute error is ±0.005 s. Overall weighted bias is −0.034 s, so the model runs slightly quick on average (on the tests other than the road-logger sources, which run slower than the sim past 100 m, the bias is +0.001 s), and 160 of the 290 matched benchmarks fall within ±0.20 s (91 within ±0.10 s, 44 within ±0.05 s). Where a source states how its test was run (186 tests: the track altitude and altitude correction of Sport Rider and Cycle World, the tester\'s weight in nine Indonesian tests and the test bike\'s dyno power in eleven, for 127 Sport Rider tests and 27 Cycle World tests the test bike\'s own scale weight and dyno power, or the dyno power alone where the printed weight cannot be used, and for 16 Motorcyclist tests at Los Angeles County Raceway the track altitude, sea-level correction and scale weight), the bike is simulated that way; scored on one generic sea-level day with the catalog\'s bike instead, every match together gives 0.246 s. A bike that was timed in separate sessions is scored against the weighted mean of its tests, because one pass carries about 0.15 s of noise of its own (reports/noise_floor_2026_12.md). The rest of the error has two sources. One is benchmark quality: the small-cc clusters include derived benchmarks with a declared ±0.7 s uncertainty, and two instrumented tests of the same 157 cc engine differ by 2.3 s (the slower one is now held as an outlier of its engine). The other is the model and its catalog data: big-bore road bikes run about 0.07 s slow, adventure bikes and big cruisers about 0.2 s quick, and upright 300–700 cc twins and singles miss both ways (inSella\'s standing 400 m tests of the Benelli 480s, the Rebel 480 and the SR400 run 0.6 to 1.2 s quick, and over the 400 to 1000 m that follow the sim was 0.81 s quick on average across that batch of tests before the December 2026 rev-limit change, which points at drag or power at speed on upright bikes; Otomotif\'s Racelogic tests of the Rebel 480, Z800, Himalayan 411 and Interceptor 648 print times up to 0.4 s quicker than inSella\'s tests of the same bikes), and many small bikes still run a generic primary gear ratio (reports/gearing_experiment_2026_11_10.md).',
+      'The most accurate clusters are the 200–300 cc entry bikes (−0.047 s weighted bias, 0.165 s weighted MAE over 17 matches), the 600–1000 cc fours and triples (+0.002 s, 0.178 s over 81) and the sport twins (−0.029 s, 0.173 s over 51). The 195 hp and up group (−0.078 s, 0.218 s over 24) is wider since its Cycle World rows became the printed tests (December 2026), and since the Cycle World citations that are in neither print nor a readable web copy were downweighted or, where one figure was given for two different bikes, held: the 2019–2022 Cycle World tests run 0.3 to 0.57 s slower than the sim with the trap speed close, and nothing printed says how they were timed; Sport Rider\'s 2015–2016 superbike tests run 0.13 to 0.32 s slower than the sim as well. All three sit within the spread that one magazine shows between its own tests of the same model: in Sport Rider the Honda CBR1000RR ran 9.73 s in 2008, 10.20 s in 2012 and 10.33 s in 2014. Across the ten cleanest validated runs the mean absolute error is ±0.005 s. Overall weighted bias is −0.036 s, so the model runs slightly quick on average (on the tests other than the road-logger sources, which run slower than the sim past 100 m, the bias is +0.001 s), and 162 of the 293 matched benchmarks fall within ±0.20 s (87 within ±0.10 s, 46 within ±0.05 s). Where a source states how its test was run (186 tests: the track altitude and altitude correction of Sport Rider and Cycle World, the tester\'s weight in nine Indonesian tests and the test bike\'s dyno power in eleven, for 127 Sport Rider tests and 27 Cycle World tests the test bike\'s own scale weight and dyno power, or the dyno power alone where the printed weight cannot be used, and for 16 Motorcyclist tests at Los Angeles County Raceway the track altitude, sea-level correction and scale weight), the bike is simulated that way; scored on one generic sea-level day with the catalog\'s bike instead, every match together gives 0.246 s. A bike that was timed in separate sessions is scored against the weighted mean of its tests, because one pass carries about 0.15 s of noise of its own (reports/noise_floor_2026_12.md). The rest of the error has two sources. One is benchmark quality: the small-cc clusters include derived benchmarks with a declared ±0.7 s uncertainty, and two instrumented tests of the same 157 cc engine differ by 2.3 s (the slower one is now held as an outlier of its engine). The other is the model and its catalog data: big-bore road bikes run about 0.07 s slow, adventure bikes and big cruisers about 0.2 s quick, and upright 300–700 cc twins and singles miss both ways (inSella\'s standing 400 m tests of the Benelli 480s, the Rebel 480 and the SR400 run 0.6 to 1.2 s quick, and over the 400 to 1000 m that follow the sim was 0.81 s quick on average across that batch of tests before the December 2026 rev-limit change, which points at drag or power at speed on upright bikes; Otomotif\'s Racelogic tests of the Rebel 480, Z800, Himalayan 411 and Interceptor 648 print times up to 0.4 s quicker than inSella\'s tests of the same bikes), and many small bikes still run a generic primary gear ratio (reports/gearing_experiment_2026_11_10.md).',
     ],
   },
   {
@@ -153,13 +153,13 @@ const SECTIONS = [
     n: '7',
     title: 'Reproducibility',
     body: [
-      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 547-bike catalog, the 504-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
+      'MotoQuant is open to external audit. The simulator code, all sub-model coefficients, the 569-bike catalog, the 504-part library, and every venue\'s seasonal weather profile are inspectable. Every parts ROI calculation is deterministic for a given bike configuration and venue conditions. We publish:',
     ],
     list: {
       title: '',
       items: [
         'reports/ directory with full validation sweeps (JSON + Markdown summaries), one report per release',
-        'tests/: about 6,200 tests covering catalog integrity, physics, API, and silent-failure detection across all 547 bikes',
+        'tests/: about 6,200 tests covering catalog integrity, physics, API, and silent-failure detection across all 569 bikes',
         '/docs/validation: the complete benchmark table with per-bike sources',
         '/validation: the interactive real-vs-simulated accuracy explorer',
         'CLAUDE.md: the project diary, with every design decision and trade-off recorded chronologically',
@@ -322,7 +322,7 @@ export default function WhitepaperPage() {
             </p>
 
             {/* Top-level stats — timing-board tiles, regenerated from the
-                22 December 2026 sweep (reports/acc_final_2026_12_24_rated_power.json): 317 benchmarks,
+                22 December 2026 sweep (reports/acc_final_2026_12_24_splits_gearing.json): 317 benchmarks,
                 291 matches, weighted bias −0.035 s. Same corpus as /features and
                 /docs/validation. */}
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -330,7 +330,7 @@ export default function WhitepaperPage() {
                 { seg: '15', label: 'Sub-models' },
                 { seg: '541', label: 'Catalog bikes' },
                 { seg: '290', label: 'Weighted benchmarks' },
-                { seg: '−0.034', post: 's', label: 'Weighted bias' },
+                { seg: '−0.036', post: 's', label: 'Weighted bias' },
               ].map(t => (
                 <div key={t.label} className="card p-4">
                   <div className="flex items-end justify-center gap-1">

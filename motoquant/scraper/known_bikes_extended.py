@@ -136,7 +136,11 @@ APRILIA_RSV4_FACTORY_FW1A_2025 = spec_from_dict(
         "front_sprocket": 16,
         "rear_sprocket": 41,
         "chain_pitch": "525",
-        "dry_mass_kg": 168.0,
+        # Aprilia's 2025 RSV4 Factory technical sheet (international and Austrian
+        # editions): 'WET WEIGHT* 204 Kg', '*According to guideline VO (EU)
+        # 168/2013 with all fluids, with standard equipment and fuelled with at
+        # least 90% of usable tank volume'. No Aprilia sheet prints a dry weight;
+        # the 168 kg that stood here had no source.
         "wet_mass_kg": 204.0,
         "wheelbase_mm": 1439.0,
         "front_tire_size": "120/70ZR17",
@@ -3750,16 +3754,24 @@ HERO_XPULSE_200T_2021 = spec_from_dict(
         "model_name": "XPulse 200T",
         "model_code": "HH200T",
         "year_from": 2021,
-        "year_to": 2026,
+        "year_to": 2022,
         "category": "adventure",
         "displacement_cc": 199.6,
         "bore_mm": 65.5,
         "stroke_mm": 59.2,
         "compression_ratio": 10.0,
         "cylinders": 1,
-        "peak_power_hp": 17.85,  # 18.1 PS @ 8500 rpm = 17.85 hp
+        "rated_power": {
+            "kw": 13.3,
+            "reads": [
+                "Hero MotoCorp Xpulse 200T owner's manual (February 2021): '13.3 kW @ 8500 r/min', '16.15 N-m @ 6500 r/min'",
+                "BikeAdvice, BS6 Xpulse 200 (same engine): '17.8 bhp of peak power at 8500 rpm' (13.3 kW)",
+            ],
+            "note": "two-valve, 2021-2022; the 200T 4V is 14.1 kW (next entry)",
+        },
+        "peak_power_hp": 17.8,
         "peak_power_rpm": 8500,
-        "peak_torque_nm": 17.35,
+        "peak_torque_nm": 16.15,
         "peak_torque_rpm": 6500,
         "fuel_system": "fi",
         "cooling": "air",
@@ -3781,6 +3793,51 @@ HERO_XPULSE_200T_2021 = spec_from_dict(
         "front_tire_size": "100/90-17",
         "rear_tire_size": "130/70-17",
         "cd": 0.86,  # upright ADV + windscreen, ref RE Himalayan 411
+        "frontal_area_m2": 0.47,
+    },
+    source_name="spec_sheet",
+)
+
+
+HERO_XPULSE_200T_4V_2023 = spec_from_dict(
+    {
+        # The four-valve 200T. Kerb weight 155 kg, 1,400 mm, tyres and gearing: Hero's
+        # June 2023 owner's manual. Figures not named here are the earlier entry's.
+        "manufacturer": "Hero",
+        "model_name": "XPulse 200T 4V",
+        "model_code": "HH200T4V",
+        "year_from": 2023,
+        "year_to": 2026,
+        "category": "adventure",
+        "displacement_cc": 199.6,
+        "bore_mm": 65.5,
+        "stroke_mm": 59.2,
+        "compression_ratio": 10.0,
+        "cylinders": 1,
+        "rated_power": {
+            "kw": 14.1,
+            "reads": [
+                "Hero MotoCorp XPulse 200T 4V owner's manual (June 2023): '14.1 kW @ 8500 r/min', '17.35 N-m @ 6500 r/min'",
+                "Motorrad & Reisen datenbank XPulse 200T 2024: '19,1 PS ( 14 kW ) bei 8.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 18.9,
+        "peak_power_rpm": 8500,
+        "peak_torque_nm": 17.35,
+        "peak_torque_rpm": 6500,
+        "fuel_system": "fi",
+        "cooling": "air",
+        "valve_config": "dohc",
+        "gears": 5,
+        "gear_ratios": [2.916, 1.875, 1.35, 1.043, 0.88],
+        "front_sprocket": 13,
+        "rear_sprocket": 42,
+        "chain_pitch": "428",
+        "wet_mass_kg": 155.0,
+        "wheelbase_mm": 1400.0,
+        "front_tire_size": "100/80-17",
+        "rear_tire_size": "130/70R17",
+        "cd": 0.86,
         "frontal_area_m2": 0.47,
     },
     source_name="spec_sheet",
@@ -5403,28 +5460,38 @@ SUZUKI_GSXS750_2015 = spec_from_dict(
         "model_name": "GSX-S750",
         "model_code": "L7",
         "year_from": 2015,
-        "year_to": 2021,
+        "year_to": 2016,
         "category": "naked",
         "displacement_cc": 749,
-        "bore_mm": 70.0,
-        "stroke_mm": 48.7,
-        "compression_ratio": 12.0,
+        "bore_mm": 72.0,
+        "stroke_mm": 46.0,
+        "compression_ratio": 12.3,
         "cylinders": 4,
-        "peak_power_hp": 114.0,  # 114 hp @ 10,500 rpm per Suzuki EU spec
-        "peak_power_rpm": 10500,
-        "peak_torque_nm": 81.0,  # 81 Nm @ 9,000 rpm per Suzuki EU spec
+        "rated_power": {
+            "kw": 78.0,
+            "reads": [
+                "Suzuki GSX-S750 press information 2017 (suzuki.gr), GSR750 column: '78kW/10,000rpm', '80Nm/9,000rpm'",
+                "Motorrad & Reisen datenbank GSX-S750 2015: '106 PS ( 77,4 kW ) bei 10.000 U/min'",
+            ],
+            "note": "2015-2016, the GSR750 sold in the US as GSX-S750; 84 kW from 2017 (next entry)",
+        },
+        "peak_power_hp": 104.6,
+        "peak_power_rpm": 10000,
+        "peak_torque_nm": 80.0,
         "peak_torque_rpm": 9000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        # GSX-S750 (GSR750) 6-speed cassette per Suzuki service manual
-        # 99500-36160-03E.  Ratios are distinct from GSX-R750 K5/K6 unit.
-        # Verified via multiple UK owners' forum transmission teardowns +
-        # Suzuki parts microfiche gears listing.
-        "gear_ratios": [2.615, 1.882, 1.500, 1.261, 1.103, 0.966],
-        "front_sprocket": 16,
-        "rear_sprocket": 45,
+        # 2026-12-24: the GSR750 gearbox. Suzuki prints primary 1.857 (78/42) and
+        # final 2.470 (42/17) for the GSR750. Its 2015-2016 parts lists give the
+        # tooth counts of some gears, which rule out the 2017 bike's sixth (31/27)
+        # and match the GSX-R750 K4 box used here. No document prints the whole
+        # set, so it is not in sourced_gearing.py.
+        "primary_ratio": 1.857,
+        "gear_ratios": [2.785, 2.052, 1.681, 1.450, 1.304, 1.181],
+        "front_sprocket": 17,
+        "rear_sprocket": 42,
         "chain_pitch": "520",  # 520-pitch per Suzuki spec sheet
         # 2026-12 kerb-weight fix: replaces the 193 kg previously stored as dry mass,
         # which is not a figure the manufacturer publishes. Source: Total Motorcycle
@@ -5436,6 +5503,53 @@ SUZUKI_GSXS750_2015 = spec_from_dict(
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
         "cd": 0.64,  # upright naked, windscreen absent; similar to MT-09
+        "frontal_area_m2": 0.51,
+    },
+    source_name="spec_sheet",
+)
+
+
+SUZUKI_GSXS750_2017 = spec_from_dict(
+    {
+        # The 2017 GSX-S750. Bore and stroke, 12.3:1, 213 kg curb mass (ABS) and 1,455
+        # mm: Suzuki's 2017 press information. Figures not named here are the earlier
+        # entry's.
+        "manufacturer": "Suzuki",
+        "model_name": "GSX-S750",
+        "model_code": "L7",
+        "year_from": 2017,
+        "year_to": 2021,
+        "category": "naked",
+        "displacement_cc": 749,
+        "bore_mm": 72.0,
+        "stroke_mm": 46.0,
+        "compression_ratio": 12.3,
+        "cylinders": 4,
+        "rated_power": {
+            "kw": 84.0,
+            "reads": [
+                "Suzuki GSX-S750 press information 2017 (suzuki.gr): '84kW/10,500rpm', '81Nm/9,000rpm', 'For European spec.'",
+                "Motorrad & Reisen datenbank GSX-S750 2021: '114 PS ( 84 kW ) bei 10.500 U/min'",
+            ],
+            "note": "European rating; the Japanese bike is 83 kW",
+        },
+        "peak_power_hp": 112.6,
+        "peak_power_rpm": 10500,
+        "peak_torque_nm": 81.0,
+        "peak_torque_rpm": 9000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.615, 1.882, 1.5, 1.261, 1.103, 0.966],
+        "front_sprocket": 16,
+        "rear_sprocket": 45,
+        "chain_pitch": "520",
+        "wet_mass_kg": 213.0,
+        "wheelbase_mm": 1455.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "180/55ZR17",
+        "cd": 0.64,
         "frontal_area_m2": 0.51,
     },
     source_name="spec_sheet",
@@ -7098,17 +7212,25 @@ SUZUKI_SV650X_2018 = spec_from_dict(
         "model_name": "SV650X",
         "model_code": "SV650X-K8",
         "year_from": 2018,
-        "year_to": 2024,
+        "year_to": 2020,
         "category": "sport",
         "displacement_cc": 645,
         "bore_mm": 81.0,
         "stroke_mm": 62.6,
         "compression_ratio": 11.2,
         "cylinders": 2,
-        "peak_power_hp": 75.0,  # 75 hp @ 8500 rpm — Suzuki EU homologation
+        "rated_power": {
+            "kw": 56.0,
+            "reads": [
+                "Suzuki SV650X press information, November 2017 (suzuki.gr): '56.0kW / 8500rpm', '64Nm / 8100rpm'",
+                "MCNews.com.au 2018 SV650X: '56.0kW / 75hp at 8,500rpm and 64Nm of torque at 8,100rpm'",
+            ],
+            "note": "2018-2020; 54 kW from 2021 (next entry)",
+        },
+        "peak_power_hp": 75.1,
         "peak_power_rpm": 8500,
-        "peak_torque_nm": 64.0,  # 64 Nm @ 6800 rpm — Suzuki EU spec
-        "peak_torque_rpm": 6800,
+        "peak_torque_nm": 64.0,
+        "peak_torque_rpm": 8100,
         "fuel_system": "fi",  # SDTV (Suzuki Dual-Throttle Valve)
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -7130,6 +7252,52 @@ SUZUKI_SV650X_2018 = spec_from_dict(
         "rear_tire_size": "160/60ZR17",
         "cd": 0.52,  # café-racer with bikini fairing + clip-ons
         "frontal_area_m2": 0.48,  # smaller frontal area than naked SV650 (lower bars)
+    },
+    source_name="spec_sheet",
+)
+
+
+SUZUKI_SV650X_2021 = spec_from_dict(
+    {
+        # The Euro 5 bike. Rated rpm from Motorrad & Reisen; torque kept from the 2018
+        # bike. Figures not named here are the earlier entry's.
+        "manufacturer": "Suzuki",
+        "model_name": "SV650X",
+        "model_code": "SV650X-K8",
+        "year_from": 2021,
+        "year_to": 2024,
+        "category": "sport",
+        "displacement_cc": 645,
+        "bore_mm": 81.0,
+        "stroke_mm": 62.6,
+        "compression_ratio": 11.2,
+        "cylinders": 2,
+        "rated_power": {
+            "kw": 54.0,
+            "reads": [
+                "Suzuki Germany SV650X page: the 35 kW version can be upgraded 'auf 54 kW'; Suzuki UK prints '73PS'",
+                "Motorrad & Reisen datenbank SV650X 2021, 2022 and 2024: '73 PS ( 54 kW ) bei 8.500 U/min'",
+            ],
+            "note": "the change year rests on the second read; Suzuki's pages prove 2018 and 2024",
+        },
+        "peak_power_hp": 72.4,
+        "peak_power_rpm": 8500,
+        "peak_torque_nm": 64.0,
+        "peak_torque_rpm": 8100,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.461, 1.777, 1.38, 1.125, 0.961, 0.851],
+        "front_sprocket": 15,
+        "rear_sprocket": 45,
+        "chain_pitch": "525",
+        "wet_mass_kg": 198.0,
+        "wheelbase_mm": 1445.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "160/60ZR17",
+        "cd": 0.52,
+        "frontal_area_m2": 0.48,
     },
     source_name="spec_sheet",
 )
@@ -8473,7 +8641,7 @@ SUZUKI_GSXS1000GT_2022 = spec_from_dict(
         "model_code": "S1000GT",
         "year_from": 2022,
         "year_to": 2026,
-        "category": "sport",  # sport-tourer — sport bias for
+        "category": "sport_touring",  # sport-tourer — sport bias for
         # category-aero defaults (litre-class
         # full-fairing per CLAUDE.md taxonomy)
         "displacement_cc": 999,
@@ -9158,21 +9326,25 @@ HUSQVARNA_701_SUPERMOTO_2016 = spec_from_dict(
         "model_name": "701 Supermoto",
         "model_code": "701-SM",
         "year_from": 2016,
-        "year_to": 2023,
+        "year_to": 2016,
         "category": "naked",
         "displacement_cc": 692.7,
         "bore_mm": 105.0,
         "stroke_mm": 80.0,
         "compression_ratio": 12.8,
         "cylinders": 1,
-        "peak_power_hp": 74.0,  # 55 kW @ 8500 rpm — Husqvarna
-        # spec; peaks slightly higher
-        # than KTM 690 SMC R (8000 rpm)
-        # due to less restrictive
-        # airbox/exhaust
-        "peak_power_rpm": 8500,
-        "peak_torque_nm": 72.0,
-        "peak_torque_rpm": 6750,
+        "rated_power": {
+            "kw": 49.0,
+            "reads": [
+                "Moto.it listino 701 Supermoto (2016): '67 CV - 49 kW - 7.000 rpm', '67 Nm - 6.500 rpm'",
+                "Motorrad & Reisen datenbank 701 Supermoto 2016: '67 PS ( 48,9 kW ) bei 7.000 U/min', '67 Nm'",
+            ],
+            "note": "2016; 55 kW from 2017 (next entry)",
+        },
+        "peak_power_hp": 65.7,
+        "peak_power_rpm": 7000,
+        "peak_torque_nm": 67.0,
+        "peak_torque_rpm": 6500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "sohc",  # pre-2017 LC4 — SOHC
@@ -9199,6 +9371,53 @@ HUSQVARNA_701_SUPERMOTO_2016 = spec_from_dict(
         "rear_tire_size": "160/60ZR17",
         "cd": 0.78,  # supermoto same Cd as SMC R
         "frontal_area_m2": 0.49,  # Husky slimmer tank, 1 cm² less
+    },
+    source_name="spec_sheet",
+)
+
+
+HUSQVARNA_701_SUPERMOTO_2017 = spec_from_dict(
+    {
+        # The 2017 engine. Dry weight 145 kg: Moto.it's 2017-19 entry prints the same.
+        # Figures not named here are the earlier entry's.
+        "manufacturer": "Husqvarna",
+        "model_name": "701 Supermoto",
+        "model_code": "701-SM",
+        "year_from": 2017,
+        "year_to": 2023,
+        "category": "naked",
+        "displacement_cc": 692.7,
+        "bore_mm": 105.0,
+        "stroke_mm": 80.0,
+        "compression_ratio": 12.8,
+        "cylinders": 1,
+        "rated_power": {
+            "kw": 55.0,
+            "reads": [
+                "Husqvarna 701 Supermoto / Enduro bike folder 2022: '55 kW (74 hp) @ 8,000 rpm'",
+                "MCNews.com.au 2017 701 Supermoto (maker text): '74 hp (55kW) at 8,000 rpm and torque of 71.0 Nm at 6,750 rpm'",
+            ],
+            "note": "torque is the 2017-2020 bike's; from 2021 Husqvarna prints 73.5 Nm at 6,500 rpm",
+        },
+        "peak_power_hp": 73.8,
+        "peak_power_rpm": 8000,
+        "peak_torque_nm": 71.0,
+        "peak_torque_rpm": 6750,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "sohc",
+        "gears": 6,
+        "gear_ratios": [2.833, 1.937, 1.5, 1.227, 1.043, 0.912],
+        "primary_ratio": 2.194,
+        "front_sprocket": 16,
+        "rear_sprocket": 42,
+        "chain_pitch": "520",
+        "dry_mass_kg": 145.0,
+        "wheelbase_mm": 1493.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "160/60ZR17",
+        "cd": 0.78,
+        "frontal_area_m2": 0.49,
     },
     source_name="spec_sheet",
 )
@@ -12017,6 +12236,7 @@ EXTENDED_BIKES = [
     # ── Daily improvement run 2026-05-17 (Sunday — Catalog A1 twelfth pass) ──
     BAJAJ_PULSAR_N150_2022,
     HERO_XPULSE_200T_2021,
+    HERO_XPULSE_200T_4V_2023,
     BAJAJ_AVENGER_160_2016,
     # ── Daily improvement run 2026-05-18 (Monday — Catalog A1) ──
     KAWASAKI_NINJA_500_2024,
@@ -12050,6 +12270,7 @@ EXTENDED_BIKES = [
     KTM_890_DUKE_2020,
     HONDA_CB500X_2019,
     SUZUKI_GSXS750_2015,
+    SUZUKI_GSXS750_2017,
     # ── Daily improvement run 2026-05-20 (Tuesday — Catalog A1) ──
     YAMAHA_MT09_SP_2021,
     KTM_890_SMT_2023,
@@ -12083,6 +12304,7 @@ EXTENDED_BIKES = [
     HONDA_CB650F_2014,
     HONDA_CB650F_2017,
     SUZUKI_SV650X_2018,
+    SUZUKI_SV650X_2021,
     YAMAHA_XSR155_2019,
     # ── Daily improvement run 2026-05-21 (Thursday — Catalog A1) ──
     HONDA_MONKEY_125_2022,
@@ -12119,6 +12341,7 @@ EXTENDED_BIKES = [
     # ── Daily improvement run 2026-05-21 (Thursday — Catalog A1 ninth pass) ──
     KTM_690_SMC_R_2019,
     HUSQVARNA_701_SUPERMOTO_2016,
+    HUSQVARNA_701_SUPERMOTO_2017,
     SUZUKI_V_STROM_SX_250_2022,
     # ── Daily improvement run 2026-05-21 (Thursday — Catalog A1 tenth pass) ──
     TVS_NTORQ_125_RACE_XP_2021,

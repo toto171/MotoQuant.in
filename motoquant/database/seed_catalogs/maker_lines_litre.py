@@ -77,7 +77,9 @@ _ZX10_0810 = "Ninja ZX-10R (2008-2010)"
 _ZX10_1115 = "Ninja ZX-10R (2011-2015)"
 _ZX10_21 = "Ninja ZX-10R (2021-2024)"
 _ZX10RR = "Ninja ZX-10RR (2021-2024)"
-_H2 = "Ninja H2 (2015-2023)"
+_H2_15 = "Ninja H2 (2015-2016)"
+_H2_17 = "Ninja H2 (2017-2018)"
+_H2_19 = "Ninja H2 (2019-2023)"
 _H2R = "Ninja H2R (2015-2026)"
 _H2SX = "Ninja H2 SX (2018-2023)"
 _ZH2 = "Z H2 SE (2024-2025)"
@@ -126,7 +128,9 @@ LITRE_BIKES: tuple[str, ...] = (
     _ZX10_1115,
     _ZX10_21,
     _ZX10RR,
-    _H2,
+    _H2_15,
+    _H2_17,
+    _H2_19,
     _H2R,
     _H2SX,
     _ZH2,
@@ -193,7 +197,9 @@ LITRE_LINES: dict[str, dict] = {
             _ZX10_1115: "R-77 slip-ons and 3/4 system only",
             _ZX10_21: "AT2 3/4 system only (no headers)",
             _ZX10RR: "AT2 3/4 system only (no headers)",
-            _H2: _NONE,
+            _H2_15: _NONE,
+            _H2_17: _NONE,
+            _H2_19: _NONE,
             _H2R: _NONE,
             _H2SX: "Alpha slip-on 14210BM520 only",
             _ZH2: _NONE,
@@ -285,7 +291,9 @@ LITRE_LINES: dict[str, dict] = {
                 "its picture is a 2010 ZX-10R)"
             ),
             _ZX10_1115: _SLIP,
-            _H2: _NONE,
+            _H2_15: _NONE,
+            _H2_17: _NONE,
+            _H2_19: _NONE,
             _H2R: _NONE,
             _H2SX: _NONE,
             _ZH2: _NONE,
@@ -361,7 +369,9 @@ LITRE_LINES: dict[str, dict] = {
             _ZX10_1115: _SLIP,
             _ZX10_21: "dB Pro slip-on only",
             _ZX10RR: _NONE,
-            _H2: _NONE,
+            _H2_15: _NONE,
+            _H2_17: _NONE,
+            _H2_19: _NONE,
             _H2R: _NONE,
             _H2SX: _NONE,
             _ZH2: _NONE,
@@ -435,7 +445,9 @@ LITRE_LINES: dict[str, dict] = {
             ),
             _ZX10_21: "Evolution S-K10E10-RC (titanium headers), ZX-10R/RR 2021-2025",
             _ZX10RR: "Evolution S-K10E10-RC (titanium headers), ZX-10R/RR 2021-2025",
-            _H2: "Evolution Line full system S-K10E3-HX2C, Ninja H2 / H2R 15-20",
+            _H2_15: "Evolution Line full system S-K10E3-HX2C, Ninja H2 / H2R 15-20",
+            _H2_17: "Evolution Line full system S-K10E3-HX2C, Ninja H2 / H2R 15-20",
+            _H2_19: "Evolution Line full system S-K10E3-HX2C, Ninja H2 / H2R 15-20",
             _H2R: "Evolution Line full system S-K10E3-HX2C, Ninja H2 / H2R 15-20",
             _S1K_15: "Evolution exhaust system, S1000RR 2015-2018",
             _S1K_19: "Evolution exhaust system, S1000R/RR / M1000R/RR 2019-2026",
@@ -572,7 +584,9 @@ LITRE_LINES: dict[str, dict] = {
             _R1_0203: _NONE,
             _ZX10_0405: _NONE,
             _ZX10_0810: "a Race-Tech silencer page names the ZX-10R without years",
-            _H2: _NONE,
+            _H2_15: _NONE,
+            _H2_17: _NONE,
+            _H2_19: _NONE,
             _H2R: _NONE,
             _H2SX: _NONE,
             _ZH2: _NONE,
@@ -673,7 +687,9 @@ LITRE_LINES: dict[str, dict] = {
         "removed": {
             _RRR_20: _NONE,
             _RRR_24: _NONE,
-            _H2: _NONE,
+            _H2_15: _NONE,
+            _H2_17: _NONE,
+            _H2_19: _NONE,
             _H2R: _NONE,
             _H2SX: _NONE,
             _ZH2: _NONE,
@@ -778,7 +794,9 @@ LITRE_LINES: dict[str, dict] = {
             _RRR_24: "LeoVince lists the CBR1000RR-R 2020-2023 only",
             _ZX10_0405: _NONE,
             _ZX10_0810: _NONE,
-            _H2: _NONE,
+            _H2_15: _NONE,
+            _H2_17: _NONE,
+            _H2_19: _NONE,
             _H2R: _NONE,
             _H2SX: _NONE,
             _TESI: _NONE,

@@ -733,7 +733,7 @@ KAWASAKI_H2_2015 = spec_from_dict(
         "model_name": "Ninja H2",
         "model_code": "ZXT00X",
         "year_from": 2015,
-        "year_to": 2023,
+        "year_to": 2016,
         "category": "sport",
         "displacement_cc": 998,
         "bore_mm": 76.0,
@@ -752,6 +752,14 @@ KAWASAKI_H2_2015 = spec_from_dict(
         # Kawasaki 2015 Ninja H2 press kit (moto.it asset) '147.2 kW {200 PS} / 11,000
         # min-1' static; iamabiker 2014 spec sheet the same. 147.2 kW = 197.4 hp; the
         # simulator adds ram air itself.
+        "rated_power": {
+            "kw": 147.2,
+            "reads": [
+                "Kawasaki 2015 Ninja H2 press kit (moto.it copy): '147.2 kW {200 PS} / 11,000 min-1' static, '133.5 N.m / 10,500 min-1'",
+                "Motorrad & Reisen datenbank Ninja H2 2015: '200 PS ( 147,1 kW )'",
+            ],
+            "note": "2015-2016, static (2016 on the second read's yearly entries); 150.8 kW for 2017-2018 and 170 kW from 2019 (next entries)",
+        },
         "peak_power_hp": 197.4,
         "peak_power_rpm": 11000,  # static and ram-air peaks alike (2015 claim)
         "peak_torque_nm": 133.5,
@@ -768,6 +776,98 @@ KAWASAKI_H2_2015 = spec_from_dict(
         # which is not a figure the manufacturer publishes. Source: Kawasaki 2015MY
         # Ninja H2 press information (press kit hosted by moto.it) "Curb mass 238 kg"
         # (https://asset.moto.it/pricelist/moto/af2988c76bda4343bcfbc4cab4afc019/presskit-kawasaki-h2-2015.pdf).
+        "wet_mass_kg": 238.0,
+        "wheelbase_mm": 1455.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "200/55ZR17",
+        "cd": 0.63,
+        "frontal_area_m2": 0.48,
+    },
+    source_name="spec_sheet",
+)
+
+
+KAWASAKI_H2_2017 = spec_from_dict(
+    {
+        # The 2017 Euro 4 bike, static figure (158.3 kW with ram air). Figures not
+        # named here are the earlier entry's.
+        "manufacturer": "Kawasaki",
+        "model_name": "Ninja H2",
+        "model_code": "ZXT00X",
+        "year_from": 2017,
+        "year_to": 2018,
+        "category": "sport",
+        "displacement_cc": 998,
+        "bore_mm": 76.0,
+        "stroke_mm": 55.0,
+        "compression_ratio": 8.5,
+        "cylinders": 4,
+        "rated_power": {
+            "kw": 150.8,
+            "reads": [
+                "Total Motorcycle 2017 Ninja H2 (reprints Kawasaki's EU table): '150.8 kW {205 PS} / 11,000 rpm' static",
+                "Moto.it listino Ninja H2 (2017-18): '205 CV - 150,8 kW - 11.000 rpm'",
+            ],
+        },
+        "peak_power_hp": 202.2,
+        "peak_power_rpm": 11000,
+        "peak_torque_nm": 133.5,
+        "peak_torque_rpm": 10000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.461, 1.941, 1.647, 1.44, 1.296, 1.185],
+        "front_sprocket": 17,
+        "rear_sprocket": 43,
+        "chain_pitch": "520",
+        "wet_mass_kg": 238.0,
+        "wheelbase_mm": 1455.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "200/55ZR17",
+        "cd": 0.63,
+        "frontal_area_m2": 0.48,
+    },
+    source_name="spec_sheet",
+)
+
+
+KAWASAKI_H2_2019 = spec_from_dict(
+    {
+        # The 2019 engine, static figure. Kawasaki Australia's 2024 sheet prints the
+        # 2015 bike's 238 kg kerb, 1,455 mm wheelbase, 8.5:1 compression and gearing.
+        # Figures not named here are the earlier entry's.
+        "manufacturer": "Kawasaki",
+        "model_name": "Ninja H2",
+        "model_code": "ZXT00X",
+        "year_from": 2019,
+        "year_to": 2023,
+        "category": "sport",
+        "displacement_cc": 998,
+        "bore_mm": 76.0,
+        "stroke_mm": 55.0,
+        "compression_ratio": 8.5,
+        "cylinders": 4,
+        "rated_power": {
+            "kw": 170.0,
+            "reads": [
+                "Kawasaki Australia Ninja H2 specification sheet 2024: '170.0 kW {231 PS} / 11,500 rpm' static, '141.7 Nm / 11,000 rpm'",
+                "MOTORRAD, Intermot 2018 report on the 2019 bike: '231 PS (170 kW) bei 11.500/min'",
+            ],
+            "note": "static; 178.5 kW with ram air",
+        },
+        "peak_power_hp": 228.0,
+        "peak_power_rpm": 11500,
+        "peak_torque_nm": 141.7,
+        "peak_torque_rpm": 11000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.461, 1.941, 1.647, 1.44, 1.296, 1.185],
+        "front_sprocket": 17,
+        "rear_sprocket": 43,
+        "chain_pitch": "520",
         "wet_mass_kg": 238.0,
         "wheelbase_mm": 1455.0,
         "front_tire_size": "120/70ZR17",
@@ -1153,7 +1253,7 @@ KTM_RC8R = spec_from_dict(
         "model_name": "1190 RC8 R",
         "model_code": "RC8R",
         "year_from": 2009,
-        "year_to": 2013,
+        "year_to": 2010,
         "category": "sport",
         # 2026-12 gearing batch 14: the RC8 R engine is 1195 cc, 105 x 69 mm
         # (KTM 1190 RC8 R 2009 owner's manual, technical data - engine,
@@ -1164,9 +1264,17 @@ KTM_RC8R = spec_from_dict(
         "stroke_mm": 69.0,
         "compression_ratio": 13.5,
         "cylinders": 2,
-        "peak_power_hp": 178.0,
-        "peak_power_rpm": 10000,
-        "peak_torque_nm": 130.0,
+        "rated_power": {
+            "kw": 125.0,
+            "reads": [
+                "MOTORRAD, KTM RC8 R (2009): '125,0 kW (170 PS) bei 10250/min', '123 Nm bei 8000/min'",
+                "Total Motorcycle 2009 RC8 R (KTM wording): 'Performance (homologated) 125 kW @ 10250 rpm'",
+            ],
+            "note": "2009-2010, KTM's advertised figure; the type approval in the Dutch vehicle register is 121 kW. 129 kW from 2011 (next entry)",
+        },
+        "peak_power_hp": 167.6,
+        "peak_power_rpm": 10250,
+        "peak_torque_nm": 123.0,
         "peak_torque_rpm": 8000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -1187,6 +1295,53 @@ KTM_RC8R = spec_from_dict(
         "frontal_area_m2": 0.48,
     },
     source_name="scraped_confirmed",
+)
+
+
+KTM_RC8R_2011 = spec_from_dict(
+    {
+        # The 2011 engine (twin plugs). Kerb weight kept from Sport Rider's 2010 bike;
+        # its 2012 table contradicts itself (450 lb wet, 447 lb with an empty tank).
+        # Figures not named here are the earlier entry's.
+        "manufacturer": "KTM",
+        "model_name": "1190 RC8 R",
+        "model_code": "RC8R",
+        "year_from": 2011,
+        "year_to": 2013,
+        "category": "sport",
+        "displacement_cc": 1195,
+        "bore_mm": 105.0,
+        "stroke_mm": 69.0,
+        "compression_ratio": 13.5,
+        "cylinders": 2,
+        "rated_power": {
+            "kw": 129.0,
+            "reads": [
+                "MOTORRAD / PS, 2011 RC8 R: '129 kW (175 PS) bei 10 250/min', '127 Nm bei 8000/min'",
+                "Total Motorcycle 2011-2013 RC8 R (KTM wording): '129 kW'",
+            ],
+            "note": "KTM's advertised figure; the type approval in the Dutch and Swiss registers is 125 kW",
+        },
+        "peak_power_hp": 173.0,
+        "peak_power_rpm": 10250,
+        "peak_torque_nm": 127.0,
+        "peak_torque_rpm": 8000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.5, 1.842, 1.545, 1.333, 1.208, 1.1],
+        "front_sprocket": 16,
+        "rear_sprocket": 42,
+        "chain_pitch": "525",
+        "wet_mass_kg": 199.1,
+        "wheelbase_mm": 1433.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "190/55ZR17",
+        "cd": 0.68,
+        "frontal_area_m2": 0.48,
+    },
+    source_name="spec_sheet",
 )
 
 # ────────────────────────────────────────────────────────
@@ -4095,24 +4250,32 @@ BAJAJ_PULSAR_NS200_2017 = spec_from_dict(
         "model_name": "Pulsar NS 200",
         "model_code": "2017",
         "year_from": 2017,
-        "year_to": 2024,
+        "year_to": 2020,
         "category": "naked",
         "displacement_cc": 199,
         "bore_mm": 66.0,
         "stroke_mm": 57.3,
         "compression_ratio": 10.5,
         "cylinders": 1,
-        "peak_power_hp": 24.2,
-        "peak_power_rpm": 9000,
+        "rated_power": {
+            "kw": 17.28,
+            "reads": [
+                "BikeAdvice, BS4 Pulsar NS200: '17.28 kw (23.5 PS) of power at 9500 rpm'",
+                "Bajaj Pulsar NS 200 BS IV owner's manual: '23.5 PS at 9500 RPM', '18.3 Nm at 8000 RPM'",
+            ],
+            "note": "BS IV bike, 2017 to early 2020; the BS VI bike (18 kW) is its own entry",
+        },
+        "peak_power_hp": 23.2,
+        "peak_power_rpm": 9500,
         "peak_torque_nm": 18.3,
-        "peak_torque_rpm": 6500,
+        "peak_torque_rpm": 8000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
-        "gears": 5,
-        "gear_ratios": [3.083, 1.947, 1.435, 1.143, 0.971],
-        "front_sprocket": 16,
-        "rear_sprocket": 48,
+        "gears": 6,  # 2026-12: was 5; the maker's manuals print six (sourced_gearing.py)
+        "gear_ratios": [2.833, 2.067, 1.556, 1.238, 1.045, 0.916],
+        "front_sprocket": 14,
+        "rear_sprocket": 40,
         "chain_pitch": "520",
         # 2026-12 kerb-weight fix: the 160 kg previously stored as dry mass is the
         # published kerb figure. Source: Bajaj Auto India Pulsar NS200 specifications
@@ -4157,10 +4320,10 @@ BAJAJ_PULSAR_RS200_2015 = spec_from_dict(
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
-        "gears": 5,
-        "gear_ratios": [3.083, 1.947, 1.435, 1.143, 0.971],
-        "front_sprocket": 16,
-        "rear_sprocket": 48,
+        "gears": 6,  # 2026-12: was 5; the maker's manuals print six (sourced_gearing.py)
+        "gear_ratios": [2.833, 2.067, 1.556, 1.238, 1.045, 0.917],
+        "front_sprocket": 14,
+        "rear_sprocket": 40,
         "chain_pitch": "520",
         # 2026-12 kerb-weight fix: the 165 kg previously stored as dry mass is the
         # published kerb figure. Source: BikeDekho spec page, Bajaj Pulsar RS 200
@@ -6040,7 +6203,7 @@ DUCATI_PANIGALE_V4R_2019 = spec_from_dict(
         "model_name": "Panigale V4R",
         "model_code": "2019",
         "year_from": 2019,
-        "year_to": 2025,
+        "year_to": 2022,
         "category": "sport",
         "displacement_cc": 998,
         "bore_mm": 81.0,
@@ -6079,6 +6242,53 @@ DUCATI_PANIGALE_V4R_2019 = spec_from_dict(
         "wheelbase_mm": 1471.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "200/55ZR17",
+        "cd": 0.62,
+        "frontal_area_m2": 0.42,
+    },
+    source_name="spec_sheet",
+)
+
+
+DUCATI_PANIGALE_V4R_2023 = spec_from_dict(
+    {
+        # The 2023 (Euro 5) bike with its own gear set. Kerb weight 193.5 kg, 14.0:1,
+        # 1,471 mm, tyres and gearing: the same Ducati sheet. Figures not named here
+        # are the earlier entry's.
+        "manufacturer": "Ducati",
+        "model_name": "Panigale V4R",
+        "model_code": "2023",
+        "year_from": 2023,
+        "year_to": 2025,
+        "category": "sport",
+        "displacement_cc": 998,
+        "bore_mm": 81.0,
+        "stroke_mm": 48.4,
+        "compression_ratio": 14.0,
+        "cylinders": 4,
+        "rated_power": {
+            "kw": 160.4,
+            "reads": [
+                "Ducati MY23 Panigale V4 R technical specification (4troxoi.gr copy): '160.4 kW (218 hp) @ 15,500 rpm', '111.3 Nm (82 lb-ft) @ 12,000 rpm'",
+                "Le Repaire des Motards Panigale V4 R: '218 ch (160.4 kW) à 15.500 tr/min', '111.3 Nm à 12.000 tr/min'",
+            ],
+            "note": "European rating; Ducati prints 152.2 kW at 13,500 rpm for the USA, Canada and Mexico",
+        },
+        "peak_power_hp": 215.1,
+        "peak_power_rpm": 15500,
+        "peak_torque_nm": 111.3,
+        "peak_torque_rpm": 12000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.466, 2.066, 1.762, 1.545, 1.38, 1.26],
+        "front_sprocket": 15,
+        "rear_sprocket": 42,
+        "chain_pitch": "520",
+        "wet_mass_kg": 193.5,
+        "wheelbase_mm": 1471.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "200/60ZR17",
         "cd": 0.62,
         "frontal_area_m2": 0.42,
     },
@@ -6296,13 +6506,21 @@ TRIUMPH_TIGER_900_2020 = spec_from_dict(
         "model_name": "Tiger 900 Rally",
         "model_code": "2020",
         "year_from": 2020,
-        "year_to": 2026,
+        "year_to": 2023,
         "category": "adventure",
         "displacement_cc": 888,
         "bore_mm": 78.0,
         "stroke_mm": 62.1,
         "compression_ratio": 11.27,
         "cylinders": 3,
+        "rated_power": {
+            "kw": 70.0,
+            "reads": [
+                "Triumph UK, Tiger 900 2023 engine page: '95 PS (70kW) @ 8,750 rpm', '87 Nm @ 7,250 rpm'",
+                "Motorrad & Reisen datenbank Tiger 900 Rally Pro 2020: '95 PS ( 70 kW ) bei 8.750 U/min'",
+            ],
+            "note": "2020-2023; the 2024 Rally Pro is 79.5 kW (next entry)",
+        },
         "peak_power_hp": 93.9,
         "peak_power_rpm": 8750,
         "peak_torque_nm": 87.0,
@@ -6322,6 +6540,53 @@ TRIUMPH_TIGER_900_2020 = spec_from_dict(
         # Replaces 228 kg, which is the MY24 Rally Pro wet weight (a different variant).
         "dry_mass_kg": 196.0,
         "raw_data": {"dry_mass_label": "Dry Weight"},
+        "wheelbase_mm": 1551.0,
+        "front_tire_size": "90/90R21",
+        "rear_tire_size": "150/70R17",
+        "cd": 0.85,
+        "frontal_area_m2": 0.56,
+    },
+    source_name="spec_sheet",
+)
+
+
+TRIUMPH_TIGER_900_RALLY_PRO_2024 = spec_from_dict(
+    {
+        # The 2024 engine. Triumph sells only the Rally Pro from 2024, no plain Rally.
+        # Compression 13.0:1, "503 lb (228 kg)" wet and 1551 mm: Triumph's 2024 Tiger
+        # 900 Rally Pro page. Gearing keeps the 2020 handbook's; no 2024 handbook
+        # read. Figures not named here are the earlier entry's.
+        "manufacturer": "Triumph",
+        "model_name": "Tiger 900 Rally Pro",
+        "model_code": "2024",
+        "year_from": 2024,
+        "year_to": 2026,
+        "category": "adventure",
+        "displacement_cc": 888,
+        "bore_mm": 78.0,
+        "stroke_mm": 62.1,
+        "compression_ratio": 13.0,
+        "cylinders": 3,
+        "rated_power": {
+            "kw": 79.5,
+            "reads": [
+                "Triumph media site, 2024 Tiger 900 range: '108 PS / 106.5 bhp (79.5 kW) @ 9,500 rpm', '90 Nm (66 ft lb) @ 6,850 rpm'",
+                "Motorrad & Reisen datenbank Tiger 900 Rally Pro 2024-2026: '108 PS ( 79,5 kW ) bei 9.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 106.6,
+        "peak_power_rpm": 9500,
+        "peak_torque_nm": 90.0,
+        "peak_torque_rpm": 6850,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.615, 1.952, 1.555, 1.285, 1.096, 0.952],
+        "front_sprocket": 16,
+        "rear_sprocket": 44,
+        "chain_pitch": "525",
+        "wet_mass_kg": 228.0,
         "wheelbase_mm": 1551.0,
         "front_tire_size": "90/90R21",
         "rear_tire_size": "150/70R17",
@@ -7062,14 +7327,23 @@ BAJAJ_PULSAR_NS400Z_2024 = spec_from_dict(
         "model_name": "Pulsar NS400Z",
         "model_code": "NS400Z",
         "year_from": 2024,
-        "year_to": 2026,
+        "year_to": 2024,
         "category": "naked",
         "displacement_cc": 373.3,
         "bore_mm": 89.0,
         "stroke_mm": 60.0,
         "compression_ratio": 12.5,
         "cylinders": 1,
-        "peak_power_hp": 40.0,
+        "rated_power": {
+            "hp": 39.5,
+            "hp_only": "Bajaj's launch documents print PS only: 40 PS = 39.5 hp",
+            "reads": [
+                "Bajaj press release, 3 May 2024: 'Max. Power (PS @ rpm) 40 @ 8800', 'Max. Torque (Nm @ rpm) 35 @ 6500'",
+                "Motorrad & Reisen datenbank Pulsar NS400Z 2024: '40 PS ( 29,2 kW ) bei 8.800 U/min'",
+            ],
+            "note": "launch bike, 2024 to mid-2025; 31.63 kW after that (next entry)",
+        },
+        "peak_power_hp": 39.5,
         "peak_power_rpm": 8800,
         "peak_torque_nm": 35.0,
         "peak_torque_rpm": 6500,
@@ -7086,6 +7360,52 @@ BAJAJ_PULSAR_NS400Z_2024 = spec_from_dict(
         # (bajajauto.com/en-lk) "Kerb Weight - 174 Kg"
         # (https://www.bajajauto.com/en-lk/bikes/pulsar-ns400z). Bajaj Sri Lanka page;
         # the Indian brochure table carries the same model.
+        "wet_mass_kg": 174.0,
+        "wheelbase_mm": 1355.0,
+        "front_tire_size": "110/70-17",
+        "rear_tire_size": "140/70-17",
+        "cd": 0.78,
+        "frontal_area_m2": 0.55,
+    },
+    source_name="spec_sheet",
+)
+
+
+BAJAJ_PULSAR_NS400Z_2025 = spec_from_dict(
+    {
+        # The mid-2025 update: 43 PS on the same 373 cc engine. Figures not named here
+        # are the earlier entry's.
+        "manufacturer": "Bajaj",
+        "model_name": "Pulsar NS400Z",
+        "model_code": "NS400Z",
+        "year_from": 2025,
+        "year_to": 2026,
+        "category": "naked",
+        "displacement_cc": 373.3,
+        "bore_mm": 89.0,
+        "stroke_mm": 60.0,
+        "compression_ratio": 12.5,
+        "cylinders": 1,
+        "rated_power": {
+            "kw": 31.63,
+            "reads": [
+                "Bajaj Pulsar NS400Z owner's manual Rev. 03 (July 2025): '31.63 kW (43 PS) at 9000 rpm', '35 Nm at 7500 rpm'",
+                "Motofichas Pulsar NS400Z: '43 CV (31,63 kW) a 9.000 rpm'",
+            ],
+            "note": "mid-2025 to mid-2026; from August 2026 Bajaj's manual prints 349 cc and 29.86 kW",
+        },
+        "peak_power_hp": 42.4,
+        "peak_power_rpm": 9000,
+        "peak_torque_nm": 35.0,
+        "peak_torque_rpm": 7500,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.714, 1.938, 1.526, 1.261, 1.091, 0.958],
+        "front_sprocket": 15,
+        "rear_sprocket": 40,
+        "chain_pitch": "520",
         "wet_mass_kg": 174.0,
         "wheelbase_mm": 1355.0,
         "front_tire_size": "110/70-17",
@@ -7918,16 +8238,24 @@ HERO_XPULSE_200_2019 = spec_from_dict(
         "model_name": "Xpulse 200",
         "model_code": "Xpulse200",
         "year_from": 2019,
-        "year_to": 2025,
+        "year_to": 2019,
         "category": "adventure",
         "displacement_cc": 199.6,
         "bore_mm": 65.5,
         "stroke_mm": 59.3,
         "compression_ratio": 9.6,
         "cylinders": 1,
+        "rated_power": {
+            "kw": 13.5,
+            "reads": [
+                "Hero MotoCorp export page (en-tz), Xpulse 200: 'Max Power 13.5kw/18.1 bhp @ 8000 rpm', '17.1 Nm @ 6500 rpm'",
+                "BikeAdvice, 2019 fuel-injected bike: '18.14 bhp of power at 8000 rpm' (13.5 kW)",
+            ],
+            "note": "2019 BS IV two-valve; BS VI (2020) and four-valve (2022) bikes are the next entries",
+        },
         "peak_power_hp": 18.1,
-        "peak_power_rpm": 8500,
-        "peak_torque_nm": 17.35,
+        "peak_power_rpm": 8000,
+        "peak_torque_nm": 17.1,
         "peak_torque_rpm": 6500,
         "fuel_system": "fi",
         "cooling": "oil",
@@ -7949,6 +8277,97 @@ HERO_XPULSE_200_2019 = spec_from_dict(
         "rear_tire_size": "120/80-18",
         "cd": 0.86,
         "frontal_area_m2": 0.60,
+    },
+    source_name="spec_sheet",
+)
+
+
+HERO_XPULSE_200_2020 = spec_from_dict(
+    {
+        # The BS VI two-valve bike. Kerb weight kept from the 2019 launch figure.
+        # Figures not named here are the earlier entry's.
+        "manufacturer": "Hero",
+        "model_name": "Xpulse 200",
+        "model_code": "Xpulse200",
+        "year_from": 2020,
+        "year_to": 2021,
+        "category": "adventure",
+        "displacement_cc": 199.6,
+        "bore_mm": 65.5,
+        "stroke_mm": 59.3,
+        "compression_ratio": 9.6,
+        "cylinders": 1,
+        "rated_power": {
+            "kw": 13.3,
+            "reads": [
+                "Hero MotoCorp Xpulse 200 owner's manual (June 2020): '13.3 kW @ 8500 r/min', '16.45 N-m @ 6500 r/min'",
+                "BikeAdvice, BS6 Xpulse 200: '17.8 bhp of peak power at 8500 rpm' (13.3 kW)",
+            ],
+        },
+        "peak_power_hp": 17.8,
+        "peak_power_rpm": 8500,
+        "peak_torque_nm": 16.45,
+        "peak_torque_rpm": 6500,
+        "fuel_system": "fi",
+        "cooling": "oil",
+        "valve_config": "sohc",
+        "gears": 5,
+        "gear_ratios": [2.833, 1.875, 1.43, 1.16, 0.95],
+        "front_sprocket": 14,
+        "rear_sprocket": 50,
+        "chain_pitch": "428",
+        "wet_mass_kg": 154.0,
+        "wheelbase_mm": 1410.0,
+        "front_tire_size": "90/90-21",
+        "rear_tire_size": "120/80-18",
+        "cd": 0.86,
+        "frontal_area_m2": 0.6,
+    },
+    source_name="spec_sheet",
+)
+
+
+HERO_XPULSE_200_4V_2022 = spec_from_dict(
+    {
+        # The four-valve engine (from late 2021), with its own gearbox. Kerb weight
+        # 159 kg (standard), 10:1, 1,410 mm and the gearing: Hero's August 2023
+        # owner's manual. Figures not named here are the earlier entry's.
+        "manufacturer": "Hero",
+        "model_name": "Xpulse 200 4V",
+        "model_code": "Xpulse2004V",
+        "year_from": 2022,
+        "year_to": 2025,
+        "category": "adventure",
+        "displacement_cc": 199.6,
+        "bore_mm": 65.5,
+        "stroke_mm": 59.3,
+        "compression_ratio": 10.0,
+        "cylinders": 1,
+        "rated_power": {
+            "kw": 14.1,
+            "reads": [
+                "Hero MotoCorp XPulse 200 4V owner's manual (August 2023): '14.1 kW @ 8500 r/min', '17.35 N-m @ 6500 r/min'",
+                "Motorrad & Reisen datenbank Xpulse 200 4V 2026: '19,2 PS ( 14,1 kW ) bei 8.500 U/min'",
+            ],
+        },
+        "peak_power_hp": 18.9,
+        "peak_power_rpm": 8500,
+        "peak_torque_nm": 17.35,
+        "peak_torque_rpm": 6500,
+        "fuel_system": "fi",
+        "cooling": "oil",
+        "valve_config": "sohc",
+        "gears": 5,
+        "gear_ratios": [2.916, 1.875, 1.35, 1.043, 0.88],
+        "front_sprocket": 13,
+        "rear_sprocket": 45,
+        "chain_pitch": "428",
+        "wet_mass_kg": 159.0,
+        "wheelbase_mm": 1410.0,
+        "front_tire_size": "90/90-21",
+        "rear_tire_size": "120/80-18",
+        "cd": 0.86,
+        "frontal_area_m2": 0.6,
     },
     source_name="spec_sheet",
 )
@@ -9259,14 +9678,22 @@ KTM_390_ADVENTURE_2020 = spec_from_dict(
         "model_name": "390 Adventure",
         "model_code": "390Adv",
         "year_from": 2020,
-        "year_to": 2026,
+        "year_to": 2024,
         "category": "adventure",
         "displacement_cc": 373.2,
         "bore_mm": 89.0,
         "stroke_mm": 60.0,
         "compression_ratio": 12.6,
         "cylinders": 1,
-        "peak_power_hp": 43.0,
+        "rated_power": {
+            "kw": 32.0,
+            "reads": [
+                "Motorrad & Reisen datenbank 390 Adventure 2020-2024: '44 PS ( 32 kW ) bei 9.000 U/min', '37 Nm bei 7.000 U/min'",
+                "Moto.it listino 390 Adventure (2022-24): '43,5 CV - 32 kW', '37 Nm - 7.000 rpm'",
+            ],
+            "note": "373 cc, 2020-2024; the 2025 bike is 399 cc (next entry)",
+        },
+        "peak_power_hp": 42.9,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 37.0,
         "peak_torque_rpm": 7000,
@@ -9285,6 +9712,55 @@ KTM_390_ADVENTURE_2020 = spec_from_dict(
         "wheelbase_mm": 1430.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "130/80-17",
+        "cd": 0.82,
+        "frontal_area_m2": 0.58,
+    },
+    source_name="spec_sheet",
+)
+
+
+KTM_390_ADVENTURE_2025 = spec_from_dict(
+    {
+        # The 399 cc bike, in its R form. Displacement, 89 x 64 mm, wheelbase and
+        # tyres: KTM's 2025 sheet; "Weight fully fueled 176 kg": ktm.com. KTM's sheet
+        # prints no ratios: the gear set and primary are the 2024 390 Duke's (same
+        # engine), not read for this bike. Figures not named here are the earlier
+        # entry's.
+        "manufacturer": "KTM",
+        "model_name": "390 Adventure",
+        "model_code": "390Adv",
+        "year_from": 2025,
+        "year_to": 2026,
+        "category": "adventure",
+        "displacement_cc": 398.7,
+        "bore_mm": 89.0,
+        "stroke_mm": 64.0,
+        "compression_ratio": 12.6,
+        "cylinders": 1,
+        "rated_power": {
+            "kw": 33.0,
+            "reads": [
+                "KTM technical information sheet 2025, 390 Adventure R / X (moto.it copy): '45PS / 33KW @ 8,500rpm', '39Nm @ 7,000rpm'",
+                "Le Repaire des Motards 390 Adventure R 2025: '44,9 ch (33 kW) à 8.500 tours/minute'",
+            ],
+        },
+        "peak_power_hp": 44.3,
+        "peak_power_rpm": 8500,
+        "peak_torque_nm": 39.0,
+        "peak_torque_rpm": 7000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.667, 1.857, 1.421, 1.143, 0.957, 0.84],
+        "primary_ratio": 2.606,
+        "front_sprocket": 15,
+        "rear_sprocket": 45,
+        "chain_pitch": "520",
+        "wet_mass_kg": 176.0,
+        "wheelbase_mm": 1481.0,
+        "front_tire_size": "90/90R21",
+        "rear_tire_size": "140/80R18",
         "cd": 0.82,
         "frontal_area_m2": 0.58,
     },
@@ -9821,7 +10297,7 @@ YAMAHA_FJR1300_2013 = spec_from_dict(
         "model_name": "FJR1300",
         "model_code": "RP23",
         "year_from": 2013,
-        "year_to": 2022,
+        "year_to": 2015,
         "category": "touring",
         "displacement_cc": 1298.0,
         "bore_mm": 79.0,
@@ -9846,8 +10322,8 @@ YAMAHA_FJR1300_2013 = spec_from_dict(
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
-        "gears": 6,
-        "gear_ratios": [2.571, 1.667, 1.286, 1.040, 0.888, 0.777],
+        "gears": 5,
+        "gear_ratios": [2.529, 1.773, 1.348, 1.077, 0.929],
         "front_sprocket": 0,
         "rear_sprocket": 0,
         "chain_pitch": "shaft",
@@ -9861,6 +10337,53 @@ YAMAHA_FJR1300_2013 = spec_from_dict(
         "rear_tire_size": "180/55ZR17",
         "cd": 0.78,
         "frontal_area_m2": 0.60,
+    },
+    source_name="spec_sheet",
+)
+
+
+YAMAHA_FJR1300_2016 = spec_from_dict(
+    {
+        # The 2016 update: a six-speed gearbox in place of the five-speed, same engine
+        # (Yamaha Motor Japan, 2016 model release). Figures not named here are the
+        # earlier entry's.
+        "manufacturer": "Yamaha",
+        "model_name": "FJR1300",
+        "model_code": "RP23",
+        "year_from": 2016,
+        "year_to": 2022,
+        "category": "touring",
+        "displacement_cc": 1298.0,
+        "bore_mm": 79.0,
+        "stroke_mm": 66.2,
+        "compression_ratio": 10.8,
+        "cylinders": 4,
+        "rated_power": {
+            "kw": 107.5,
+            "reads": [
+                "Yamaha Motor Europe 2018 FJR1300AE factsheet (engine as 2013): '107.5kW (146.2PS) @ 8,000 rpm'",
+                "Motorrad & Reisen FJR1300 2013-2020: '146 PS (107 kW) bei 8.000'",
+            ],
+        },
+        "peak_power_hp": 144.2,
+        "peak_power_rpm": 8000,
+        "peak_torque_nm": 138.0,
+        "peak_torque_rpm": 7000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.5, 1.722, 1.35, 1.111, 0.963, 0.846],
+        "front_sprocket": 0,
+        "rear_sprocket": 0,
+        "chain_pitch": "shaft",
+        "final_drive": "shaft",
+        "wet_mass_kg": 289.0,
+        "wheelbase_mm": 1545.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "180/55ZR17",
+        "cd": 0.78,
+        "frontal_area_m2": 0.6,
     },
     source_name="spec_sheet",
 )
@@ -10690,12 +11213,12 @@ SUZUKI_GSXR750_K5 = spec_from_dict(
         "model_name": "GSX-R750 K5",
         "model_code": "GR7EA",
         "year_from": 2005,
-        "year_to": 2006,
+        "year_to": 2005,
         "category": "sport",
         "displacement_cc": 749.0,
-        "bore_mm": 70.0,
-        "stroke_mm": 48.7,
-        "compression_ratio": 12.5,
+        "bore_mm": 72.0,
+        "stroke_mm": 46.0,
+        "compression_ratio": 12.3,
         "cylinders": 4,
         "rated_power": {
             "kw": 108.8,
@@ -10705,14 +11228,14 @@ SUZUKI_GSXR750_K5 = spec_from_dict(
             ],
         },
         "peak_power_hp": 145.9,
-        "peak_power_rpm": 13200,
-        "peak_torque_nm": 86.0,
+        "peak_power_rpm": 12800,
+        "peak_torque_nm": 86.3,
         "peak_torque_rpm": 11200,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        "gear_ratios": [2.785, 2.052, 1.714, 1.500, 1.347, 1.208],
+        "gear_ratios": [2.785, 2.052, 1.681, 1.45, 1.304, 1.181],
         "front_sprocket": 17,
         "rear_sprocket": 43,
         "chain_pitch": "525",
@@ -10723,6 +11246,52 @@ SUZUKI_GSXR750_K5 = spec_from_dict(
         # in the table is the next generation. Replaces the 163 kg this entry
         # stored as dry mass. scripts/measured_kerb_weights.json.
         "wet_mass_kg": 196.9,
+        "wheelbase_mm": 1400.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "180/55ZR17",
+        "cd": 0.58,
+        "frontal_area_m2": 0.47,
+    },
+    source_name="spec_sheet",
+)
+
+
+SUZUKI_GSXR750_K6 = spec_from_dict(
+    {
+        # The 2006 engine and frame: 70 x 48.7 mm, 12.5:1 (Total Motorcycle, moto-
+        # data). Kerb weight: Sport Rider's '06 test bike on a scale with a full tank,
+        # 440 lb (issue 12/06). Figures not named here are the earlier entry's.
+        "manufacturer": "Suzuki",
+        "model_name": "GSX-R750 K6",
+        "model_code": "GR7FA",
+        "year_from": 2006,
+        "year_to": 2007,
+        "category": "sport",
+        "displacement_cc": 749.0,
+        "bore_mm": 70.0,
+        "stroke_mm": 48.7,
+        "compression_ratio": 12.5,
+        "cylinders": 4,
+        "rated_power": {
+            "kw": 110.3,
+            "reads": [
+                "suzukicycles.org GSX-R750 K6 / K7: '150 hp (110.3 kW) @ 13 200 rpm', '86.3 Nm @ 11 200 rpm'",
+                "Bennetts GSX-R750 K6/K7 buying guide: '147.9bhp @ 13,300rpm' (110.3 kW)",
+            ],
+        },
+        "peak_power_hp": 147.9,
+        "peak_power_rpm": 13200,
+        "peak_torque_nm": 86.3,
+        "peak_torque_rpm": 11200,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.785, 2.052, 1.714, 1.5, 1.347, 1.208],
+        "front_sprocket": 17,
+        "rear_sprocket": 45,
+        "chain_pitch": "525",
+        "wet_mass_kg": 199.6,
         "wheelbase_mm": 1400.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "180/55ZR17",
@@ -10975,7 +11544,7 @@ BMW_S1000XR_2020 = spec_from_dict(
         "model_name": "S1000XR",
         "model_code": "K69",
         "year_from": 2020,
-        "year_to": 2026,
+        "year_to": 2023,
         "category": "adventure",
         "displacement_cc": 999.0,
         "bore_mm": 80.0,
@@ -10985,6 +11554,14 @@ BMW_S1000XR_2020 = spec_from_dict(
         # Rating: BMW Motorrad Australia 2020 S 1000 XR launch data, "Output 121/165
         # kW/hp at 11,000 rpm" (mcnews.com.au/?p=287415); moto-data.net s-1000xr-2020
         # "121 kW / 165 hp @ 11000". 121 kW x 1.341 = 162.3 hp (165 is PS).
+        "rated_power": {
+            "kw": 121.0,
+            "reads": [
+                "BMW Motorrad Canada, S 1000 XR product information 2020: '121 kW (165 ch) à 11 000 tr/min', '114 Nm à 9 250 tr/min'",
+                "Motorrad & Reisen datenbank S 1000 XR 2020: '165 PS ( 121 kW ) bei 11.000 U/min'",
+            ],
+            "note": "2020-2023; 125 kW from 2024 (next entry)",
+        },
         "peak_power_hp": 162.3,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 114.0,
@@ -11011,6 +11588,53 @@ BMW_S1000XR_2020 = spec_from_dict(
     source_name="spec_sheet",
 )
 
+
+BMW_S1000XR_2024 = spec_from_dict(
+    {
+        # The 2024 update: 4 kW more at the same rpm, same torque. Kerb weight,
+        # wheelbase and the 17/45 chain drive: BMW Motorrad UK technical data ("227 kg
+        # ... road ready, fully fuelled", "1,541 mm", "Chain 525 17/45"). Figures not
+        # named here are the earlier entry's.
+        "manufacturer": "BMW",
+        "model_name": "S1000XR",
+        "model_code": "K69",
+        "year_from": 2024,
+        "year_to": 2026,
+        "category": "adventure",
+        "displacement_cc": 999.0,
+        "bore_mm": 80.0,
+        "stroke_mm": 49.7,
+        "compression_ratio": 12.5,
+        "cylinders": 4,
+        "rated_power": {
+            "kw": 125.0,
+            "reads": [
+                "BMW Group press release, new S 1000 XR (2024): '125 kW (170 hp) at 11,000 rpm (previously 121 kW (165 hp))'",
+                "Motorrad & Reisen datenbank S 1000 XR 2024-2026: '170 PS ( 125,1 kW ) bei 11.000 U/min'",
+            ],
+        },
+        "peak_power_hp": 167.6,
+        "peak_power_rpm": 11000,
+        "peak_torque_nm": 114.0,
+        "peak_torque_rpm": 9250,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.647, 2.091, 1.727, 1.5, 1.333, 1.2],
+        "front_sprocket": 17,
+        "rear_sprocket": 45,
+        "chain_pitch": "525",
+        "wet_mass_kg": 227.0,
+        "wheelbase_mm": 1541.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "190/55ZR17",
+        "cd": 0.78,
+        "frontal_area_m2": 0.56,
+    },
+    source_name="spec_sheet",
+)
+
 # ── Ducati (worldwide) ──────────────────────────────────
 DUCATI_999_2003 = spec_from_dict(
     {
@@ -11018,16 +11642,24 @@ DUCATI_999_2003 = spec_from_dict(
         "model_name": "999",
         "model_code": "999",
         "year_from": 2003,
-        "year_to": 2006,
+        "year_to": 2004,
         "category": "sport",
         "displacement_cc": 998.0,
         "bore_mm": 100.0,
         "stroke_mm": 63.5,
         "compression_ratio": 11.4,
         "cylinders": 2,
-        "peak_power_hp": 140.0,
-        "peak_power_rpm": 9750,
-        "peak_torque_nm": 108.0,
+        "rated_power": {
+            "kw": 91.0,
+            "reads": [
+                "Ducati Superbike 999 owner's manual 2003: 'kW/CV: 91/124 a 9.500 min-1', '102 Nm a 8.000 min-1'",
+                "Motorrad & Reisen datenbank 999 2003: '124 PS ( 90,5 kW ) bei 9.500 U/min'",
+            ],
+            "note": "2003-2004; 103 kW from 2005 (next entry)",
+        },
+        "peak_power_hp": 122.0,
+        "peak_power_rpm": 9500,
+        "peak_torque_nm": 102.0,
         "peak_torque_rpm": 8000,
         "fuel_system": "fi",
         "cooling": "liquid",
@@ -11041,6 +11673,53 @@ DUCATI_999_2003 = spec_from_dict(
         # (issue 4/03, 10/03) on a scale with a full tank, 468 lb. Replaces the 186 kg
         # this entry stored as dry mass. scripts/measured_kerb_weights.json.
         "wet_mass_kg": 212.3,
+        "wheelbase_mm": 1420.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "190/50ZR17",
+        "cd": 0.58,
+        "frontal_area_m2": 0.48,
+    },
+    source_name="spec_sheet",
+)
+
+
+DUCATI_999_2005 = spec_from_dict(
+    {
+        # The 2005 engine: 140 PS. Kerb weight: Sport Rider's '05 test bike on a scale
+        # with a full tank, 478 lb (issue 7/05). Torque is Ducati's 11.1 kgm. Figures
+        # not named here are the earlier entry's.
+        "manufacturer": "Ducati",
+        "model_name": "999",
+        "model_code": "999",
+        "year_from": 2005,
+        "year_to": 2006,
+        "category": "sport",
+        "displacement_cc": 998.0,
+        "bore_mm": 100.0,
+        "stroke_mm": 63.5,
+        "compression_ratio": 11.4,
+        "cylinders": 2,
+        "rated_power": {
+            "kw": 103.0,
+            "reads": [
+                "Total Motorcycle 2005 and 2006 Superbike 999 (reprints Ducati's table): '103 kw – 140 hp @ 9750 rpm', '11.1 kgm @ 8000 rpm'",
+                "Motorrad & Reisen datenbank 999 2005: '140 PS ( 102,2 kW )'",
+            ],
+            "note": "Ducati's advertised figure, as elsewhere in the catalog; its 2005-2006 owner's manuals print a type-approval 100 kW",
+        },
+        "peak_power_hp": 138.1,
+        "peak_power_rpm": 9750,
+        "peak_torque_nm": 108.9,
+        "peak_torque_rpm": 8000,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.466, 1.765, 1.35, 1.091, 0.958, 0.846],
+        "front_sprocket": 15,
+        "rear_sprocket": 38,
+        "chain_pitch": "525",
+        "wet_mass_kg": 216.8,
         "wheelbase_mm": 1420.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
@@ -11387,17 +12066,26 @@ APRILIA_TUONO_1000_V2_2006 = spec_from_dict(
         "model_name": "Tuono 1000 R",
         "model_code": "RP",
         "year_from": 2006,
-        "year_to": 2010,
+        "year_to": 2006,
         "category": "naked",
         "displacement_cc": 998.0,
         "bore_mm": 100.0,
         "stroke_mm": 63.5,
         "compression_ratio": 11.8,
         "cylinders": 2,
-        "peak_power_hp": 139.0,
+        "rated_power": {
+            "kw": 98.0,
+            "reads": [
+                "Aprilia press release (Total Motorcycle reprint): '98 kW (133 HP) at 9,500 rpm', '102 Nm at 8,750 rpm'",
+                "Motorrad & Reisen datenbank Tuono 1000 R 2006: '133 PS ( 97,1 kW ) bei 9.500 U/min', '102 Nm'",
+            ],
+            "weak": "the maker's text is a reprint filed under the 2008 page",
+            "note": "2006; 102 kW from 2007 (next entry)",
+        },
+        "peak_power_hp": 131.4,
         "peak_power_rpm": 9500,
-        "peak_torque_nm": 107.0,
-        "peak_torque_rpm": 7250,
+        "peak_torque_nm": 102.0,
+        "peak_torque_rpm": 8750,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -11409,6 +12097,51 @@ APRILIA_TUONO_1000_V2_2006 = spec_from_dict(
         # Measured kerb weight: Sport Rider put its Tuono R '07 test bike
         # (issue 09/07) on a scale with a full tank, 472 lb. Replaces the 186 kg
         # this entry stored as dry mass. scripts/measured_kerb_weights.json.
+        "wet_mass_kg": 214.1,
+        "wheelbase_mm": 1415.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "190/50ZR17",
+        "cd": 0.75,
+        "frontal_area_m2": 0.54,
+    },
+    source_name="spec_sheet",
+)
+
+
+APRILIA_TUONO_1000_V2_2007 = spec_from_dict(
+    {
+        # The 2007 engine update. Sport Rider weighed and tested this one. Figures not
+        # named here are the earlier entry's.
+        "manufacturer": "Aprilia",
+        "model_name": "Tuono 1000 R",
+        "model_code": "RP",
+        "year_from": 2007,
+        "year_to": 2010,
+        "category": "naked",
+        "displacement_cc": 998.0,
+        "bore_mm": 100.0,
+        "stroke_mm": 63.5,
+        "compression_ratio": 11.8,
+        "cylinders": 2,
+        "rated_power": {
+            "kw": 102.0,
+            "reads": [
+                "Aprilia Tuono 1000 R brochure (2007 power chart): '102 kW (139 CV) a 9.500 giri/minuto', '107 Nm a 8.500 giri/minuto'",
+                "MOTORRAD, Tuono 1000 R Factory: '102,0 kW (139 PS) bei 9500/min', '107 Nm bei 8500/min'",
+            ],
+        },
+        "peak_power_hp": 136.8,
+        "peak_power_rpm": 9500,
+        "peak_torque_nm": 107.0,
+        "peak_torque_rpm": 8500,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.5, 1.812, 1.444, 1.217, 1.066, 0.958],
+        "front_sprocket": 16,
+        "rear_sprocket": 42,
+        "chain_pitch": "525",
         "wet_mass_kg": 214.1,
         "wheelbase_mm": 1415.0,
         "front_tire_size": "120/70ZR17",
@@ -11977,7 +12710,7 @@ KTM_690_DUKE_2012 = spec_from_dict(
         "model_name": "690 Duke R",
         "model_code": "690Duke",
         "year_from": 2012,
-        "year_to": 2017,
+        "year_to": 2015,
         "category": "naked",
         "displacement_cc": 690.0,
         "bore_mm": 102.0,
@@ -11994,10 +12727,18 @@ KTM_690_DUKE_2012 = spec_from_dict(
         # fuel approx. 149.5 kg". The old cassette [2.833, 1.937, 1.500,
         # 1.227, 1.043, 0.912] had no source and no primary was set (the
         # importer used the Tier-2 1.85).
-        "peak_power_hp": 70.0,
+        "rated_power": {
+            "kw": 51.5,
+            "reads": [
+                "MOTORRAD, 690 Duke R test (February 2013): '51,5 kW (70 PS) bei 7500/min', '70 Nm bei 5500/min'",
+                "Moto.it listino 690 Duke R (2010-15): '70,1 CV - 51,5 kW - 7.500 rpm'",
+            ],
+            "note": "2012-2015; 55 kW from 2016 (next entry)",
+        },
+        "peak_power_hp": 69.1,
         "peak_power_rpm": 7500,
-        "peak_torque_nm": 69.8,
-        "peak_torque_rpm": 6550,
+        "peak_torque_nm": 70.0,
+        "peak_torque_rpm": 5500,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "sohc",
@@ -12008,6 +12749,55 @@ KTM_690_DUKE_2012 = spec_from_dict(
         "rear_sprocket": 40,
         "chain_pitch": "520",
         "dry_mass_kg": 149.5,
+        "wheelbase_mm": 1466.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "160/60ZR17",
+        "cd": 0.76,
+        "frontal_area_m2": 0.52,
+    },
+    source_name="spec_sheet",
+)
+
+
+KTM_690_DUKE_R_2016 = spec_from_dict(
+    {
+        # The 2016 engine. 105 x 80 mm, 12.6:1, "Peso en seco 147.5 Kg", 1,466 mm and
+        # the unchanged gearing (36/79; 14/35 16/28 21/28 21/23 23/22 23/20; 16/40):
+        # motofichas.com, 690 Duke R 2016. Figures not named here are the earlier
+        # entry's.
+        "manufacturer": "KTM",
+        "model_name": "690 Duke R",
+        "model_code": "690Duke",
+        "year_from": 2016,
+        "year_to": 2017,
+        "category": "naked",
+        "displacement_cc": 692.7,
+        "bore_mm": 105.0,
+        "stroke_mm": 80.0,
+        "compression_ratio": 12.6,
+        "cylinders": 1,
+        "rated_power": {
+            "kw": 55.0,
+            "reads": [
+                "Motorrad & Reisen datenbank 690 Duke R 2017: '74,8 PS ( 55 kW )'",
+                "Moto.it listino 690 Duke R (2016-17): '75 CV - 55,2 kW - 8.000 rpm', '74 Nm - 6.500 rpm'",
+            ],
+            "note": "no KTM document with a kW figure for the R could be opened",
+        },
+        "peak_power_hp": 73.8,
+        "peak_power_rpm": 8000,
+        "peak_torque_nm": 74.0,
+        "peak_torque_rpm": 6500,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "sohc",
+        "gears": 6,
+        "gear_ratios": [2.5, 1.75, 1.333, 1.095, 0.957, 0.87],
+        "primary_ratio": 2.194,
+        "front_sprocket": 16,
+        "rear_sprocket": 40,
+        "chain_pitch": "520",
+        "dry_mass_kg": 147.5,
         "wheelbase_mm": 1466.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "160/60ZR17",
@@ -12109,7 +12899,7 @@ MOTO_GUZZI_V85_TT_2019 = spec_from_dict(
         "model_name": "V85 TT",
         "model_code": "V85TT",
         "year_from": 2019,
-        "year_to": 2026,
+        "year_to": 2020,
         "category": "adventure",
         "displacement_cc": 853.0,
         "bore_mm": 84.0,
@@ -12120,6 +12910,14 @@ MOTO_GUZZI_V85_TT_2019 = spec_from_dict(
         # moto-guzzi-v85-tt-specs-tech-and-video); motorcyclespecs.co.za
         # Moto_Guzzi_V85TT_19 "80 hp / 59 kW @ 7750 rpm". 59 kW x 1.341 = 79.1 hp
         # (80 is CV).
+        "rated_power": {
+            "kw": 59.0,
+            "reads": [
+                "Moto Guzzi V85 TT technical specification PDF 2020 (Euro 4): '80 CV (59 kW) - 7.750 rpm', '80 Nm - 5.000 rpm'",
+                "Moto.it listino V85 TT (2019-20): '80 CV - 59 kW - 7.750 rpm'",
+            ],
+            "note": "2019-2020 (Euro 4); 56 kW from 2021 and 58.8 kW from 2024 (next entries)",
+        },
         "peak_power_hp": 79.1,
         "peak_power_rpm": 7750,
         "peak_torque_nm": 80.0,
@@ -12139,6 +12937,98 @@ MOTO_GUZZI_V85_TT_2019 = spec_from_dict(
         # (https://www.1000ps.com/en-gb/model/9251/moto-guzzi-v85-tt/2019). 1000PS lists
         # 230 kg from 2022.
         "wet_mass_kg": 229.0,
+        "wheelbase_mm": 1530.0,
+        "front_tire_size": "110/80R19",
+        "rear_tire_size": "150/70R17",
+        "cd": 0.85,
+        "frontal_area_m2": 0.58,
+    },
+    source_name="spec_sheet",
+)
+
+
+MOTO_GUZZI_V85_TT_2021 = spec_from_dict(
+    {
+        # The Euro 5 bike: less peak power, more torque. Kerb weight: 1000PS lists 230
+        # kg from 2022. Figures not named here are the earlier entry's.
+        "manufacturer": "Moto Guzzi",
+        "model_name": "V85 TT",
+        "model_code": "V85TT",
+        "year_from": 2021,
+        "year_to": 2023,
+        "category": "adventure",
+        "displacement_cc": 853.0,
+        "bore_mm": 84.0,
+        "stroke_mm": 77.0,
+        "compression_ratio": 10.5,
+        "cylinders": 2,
+        "rated_power": {
+            "kw": 56.0,
+            "reads": [
+                "Moto Guzzi V85 TT technical specification PDF 2021 (Euro 5): '76 CV (56 kW) - 7.500 rpm', '82 Nm - 5.000 rpm'",
+                "Moto.it listino V85 TT (2021-23): '76 CV - 56 kW - 7.500 rpm'",
+            ],
+        },
+        "peak_power_hp": 75.1,
+        "peak_power_rpm": 7500,
+        "peak_torque_nm": 82.0,
+        "peak_torque_rpm": 5000,
+        "fuel_system": "fi",
+        "cooling": "air",
+        "valve_config": "ohv",
+        "gears": 6,
+        "gear_ratios": [2.437, 1.706, 1.296, 1.058, 0.903, 0.8],
+        "front_sprocket": 0,
+        "rear_sprocket": 0,
+        "chain_pitch": "shaft",
+        "final_drive": "shaft",
+        "wet_mass_kg": 230.0,
+        "wheelbase_mm": 1530.0,
+        "front_tire_size": "110/80R19",
+        "rear_tire_size": "150/70R17",
+        "cd": 0.85,
+        "frontal_area_m2": 0.58,
+    },
+    source_name="spec_sheet",
+)
+
+
+MOTO_GUZZI_V85_TT_2024 = spec_from_dict(
+    {
+        # The 2024 update. Kerb weight: Moto Guzzi's 2024 sheet, "Peso in ordine di
+        # marcia 230 Kg". Figures not named here are the earlier entry's.
+        "manufacturer": "Moto Guzzi",
+        "model_name": "V85 TT",
+        "model_code": "V85TT",
+        "year_from": 2024,
+        "year_to": 2026,
+        "category": "adventure",
+        "displacement_cc": 853.0,
+        "bore_mm": 84.0,
+        "stroke_mm": 77.0,
+        "compression_ratio": 10.5,
+        "cylinders": 2,
+        "rated_power": {
+            "kw": 58.8,
+            "reads": [
+                "Moto Guzzi V85 TT scheda tecnica 2024: '80 CV (58,8 kW) a 7.750 giri/min', '83 Nm a 5.100 giri/min'",
+                "Moto.it listino V85 TT (2024-26): '80 CV - 58,8 kW - 7.750 rpm'",
+            ],
+        },
+        "peak_power_hp": 78.9,
+        "peak_power_rpm": 7750,
+        "peak_torque_nm": 83.0,
+        "peak_torque_rpm": 5100,
+        "fuel_system": "fi",
+        "cooling": "air",
+        "valve_config": "ohv",
+        "gears": 6,
+        "gear_ratios": [2.437, 1.706, 1.296, 1.058, 0.903, 0.8],
+        "front_sprocket": 0,
+        "rear_sprocket": 0,
+        "chain_pitch": "shaft",
+        "final_drive": "shaft",
+        "wet_mass_kg": 230.0,
         "wheelbase_mm": 1530.0,
         "front_tire_size": "110/80R19",
         "rear_tire_size": "150/70R17",
@@ -14115,7 +15005,7 @@ DUCATI_STREETFIGHTER_V4S_2024 = spec_from_dict(
         "manufacturer": "Ducati",
         "model_name": "Streetfighter V4S",
         "year_from": 2024,
-        "year_to": 2025,
+        "year_to": 2024,
         "category": "naked",
         "displacement_cc": 1103,
         "bore_mm": 81.0,
@@ -14125,6 +15015,14 @@ DUCATI_STREETFIGHTER_V4S_2024 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: was 208 (Ducati's 208 CV). 153 kW @ 13,000
         # rpm, 123 Nm @ 9,500 (MCNews ?p=403515; moto-data SF V4 S 2023 the same). 153
         # kW = 205.2 hp.
+        "rated_power": {
+            "kw": 153.0,
+            "reads": [
+                "Ducati Streetfighter V4 / V4 S catalogue (October 2020): '208 HP (153 kW) @ 13,000 rpm', '123Nm @ 9,500rpm'",
+                "Motorrad & Reisen datenbank Streetfighter V4 S 2024: '208 PS ( 153 kW ) bei 13.000 U/min'",
+            ],
+            "note": "2024, the first generation's last year; the 2025 bike is 157.4 kW (next entry)",
+        },
         "peak_power_hp": 205.2,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 123.0,
@@ -14144,6 +15042,53 @@ DUCATI_STREETFIGHTER_V4S_2024 = spec_from_dict(
         "wheelbase_mm": 1418.0,
         "front_tire_size": "120/70ZR17",
         "rear_tire_size": "190/50ZR17",
+        "cd": 0.75,
+        "frontal_area_m2": 0.48,
+    },
+    source_name="spec_sheet",
+)
+
+
+DUCATI_STREETFIGHTER_V4S_2025 = spec_from_dict(
+    {
+        # The second generation. Ducati prints "189 kg (417 lb)" wet with no fuel;
+        # 11.8 kg fills its 16 L tank (the V2 rule above in known_bikes_2026_jpeu.py).
+        # Wheelbase 1,496 mm, rear tyre 200/60 ZR17 and the gear set: the same page.
+        # Figures not named here are the earlier entry's.
+        "manufacturer": "Ducati",
+        "model_name": "Streetfighter V4S",
+        "year_from": 2025,
+        "year_to": 2025,
+        "category": "naked",
+        "displacement_cc": 1103,
+        "bore_mm": 81.0,
+        "stroke_mm": 53.5,
+        "compression_ratio": 14.0,
+        "cylinders": 4,
+        "rated_power": {
+            "kw": 157.4,
+            "reads": [
+                "Ducati Streetfighter V4 S 2025 (ducati.com): '157.4 kW (214 hp) @ 13,500 rpm', '120.0 Nm (88.5 lb-ft) @ 11,250 rpm'",
+                "Motorrad & Reisen datenbank Streetfighter V4 S 2025: '214 PS ( 157,5 kW ) bei 13.500 U/min'",
+            ],
+            "note": "European rating; Ducati prints 150.7 kW for the USA, Canada and Mexico",
+        },
+        "peak_power_hp": 211.1,
+        "peak_power_rpm": 13500,
+        "peak_torque_nm": 120.0,
+        "peak_torque_rpm": 11250,
+        "fuel_system": "fi",
+        "cooling": "liquid",
+        "valve_config": "dohc",
+        "gears": 6,
+        "gear_ratios": [2.357, 1.894, 1.531, 1.286, 1.118, 0.981],
+        "front_sprocket": 17,
+        "rear_sprocket": 42,
+        "chain_pitch": "525",
+        "wet_mass_kg": 200.8,
+        "wheelbase_mm": 1496.0,
+        "front_tire_size": "120/70ZR17",
+        "rear_tire_size": "200/60ZR17",
         "cd": 0.75,
         "frontal_area_m2": 0.48,
     },
@@ -14750,7 +15695,7 @@ TVS_APACHE_RTR_310_2024 = spec_from_dict(
         "model_name": "Apache RTR 310",
         "year_from": 2024,
         "year_to": 2025,
-        "category": "sport",
+        "category": "naked",
         "displacement_cc": 313,
         "bore_mm": 72.0,
         "stroke_mm": 76.8,
@@ -15258,10 +16203,10 @@ YAMAHA_FZR1000_EXUP_1989 = spec_from_dict(
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
-        "gears": 6,
-        "gear_ratios": [2.615, 1.947, 1.526, 1.222, 1.023, 0.880],
+        "gears": 5,  # 2026-12: was 6; Yamaha's 1989 table prints five (sourced_gearing.py)
+        "gear_ratios": [2.571, 1.778, 1.381, 1.174, 1.037],
         "front_sprocket": 17,
-        "rear_sprocket": 43,
+        "rear_sprocket": 47,
         "chain_pitch": "520",
         "dry_mass_kg": 214.0,
         "wheelbase_mm": 1420.0,
@@ -15561,6 +16506,8 @@ ALL_KNOWN_BIKES = [
     KAWASAKI_ZX14R_2012,
     KAWASAKI_ZZR1400_2006,
     KAWASAKI_H2_2015,
+    KAWASAKI_H2_2017,
+    KAWASAKI_H2_2019,
     KAWASAKI_H2R_2015,
     KAWASAKI_Z1000_2014,
     KAWASAKI_Z900_2020,
@@ -15644,6 +16591,7 @@ ALL_KNOWN_BIKES = [
     # ── KTM ──────────────────────────────────────
     KTM_890_DUKE_R,
     KTM_RC8R,
+    KTM_RC8R_2011,
     KTM_1290_SUPERDUKE_R,
     # ── International Expansion (April 2026) ─────────
     # Yamaha
@@ -15664,12 +16612,14 @@ ALL_KNOWN_BIKES = [
     SUZUKI_KATANA_2019,
     # Ducati
     DUCATI_PANIGALE_V4R_2019,
+    DUCATI_PANIGALE_V4R_2023,
     DUCATI_DIAVEL_V4_2023,
     DUCATI_SCRAMBLER_1100_2018,
     # Triumph
     TRIUMPH_ROCKET_3_2020,
     TRIUMPH_TRIDENT_660_2021,
     TRIUMPH_TIGER_900_2020,
+    TRIUMPH_TIGER_900_RALLY_PRO_2024,
     # BMW
     BMW_R1250GS_2019,
     BMW_M1000R_2023,
@@ -15697,6 +16647,7 @@ ALL_KNOWN_BIKES = [
     BAJAJ_PULSAR_N250_2021,
     BAJAJ_PULSAR_F250_2021,
     BAJAJ_PULSAR_NS400Z_2024,
+    BAJAJ_PULSAR_NS400Z_2025,
     # TVS
     TVS_RONIN_225_2022,
     # Yamaha (India)
@@ -15722,6 +16673,8 @@ ALL_KNOWN_BIKES = [
     HERO_KARIZMA_R_2003,
     HERO_KARIZMA_XMR_210_2023,
     HERO_XPULSE_200_2019,
+    HERO_XPULSE_200_2020,
+    HERO_XPULSE_200_4V_2022,
     # Royal Enfield (India)
     RE_CLASSIC_350_J_2021,
     RE_METEOR_350_2020,
@@ -15761,6 +16714,7 @@ ALL_KNOWN_BIKES = [
     # KTM (India)
     KTM_DUKE_390_2013,
     KTM_390_ADVENTURE_2020,
+    KTM_390_ADVENTURE_2025,
     # ── Phase 4+ Worldwide 300cc+ Expansion (April 2026) ──────────────
     # Honda (worldwide)
     HONDA_CBR929RR_2000,
@@ -15776,6 +16730,7 @@ ALL_KNOWN_BIKES = [
     YAMAHA_FZ1_2006,
     YAMAHA_FZ6_2004,
     YAMAHA_FJR1300_2013,
+    YAMAHA_FJR1300_2016,
     YAMAHA_MT01_2005,
     YAMAHA_SUPER_TENERE_1200_2014,
     # Kawasaki (worldwide)
@@ -15796,6 +16751,7 @@ ALL_KNOWN_BIKES = [
     SUZUKI_VSTROM_1050_2023,
     SUZUKI_BKING_2008,
     SUZUKI_GSXR750_K5,
+    SUZUKI_GSXR750_K6,
     # BMW (worldwide)
     BMW_K1300S_2008,
     BMW_R1200GS_2013,
@@ -15803,8 +16759,10 @@ ALL_KNOWN_BIKES = [
     BMW_F900R_2020,
     BMW_F850GS_2018,
     BMW_S1000XR_2020,
+    BMW_S1000XR_2024,
     # Ducati (worldwide)
     DUCATI_999_2003,
+    DUCATI_999_2005,
     DUCATI_848_EVO_2011,
     DUCATI_HYPERMOTARD_950_2019,
     DUCATI_MULTISTRADA_V4_2021,
@@ -15814,6 +16772,7 @@ ALL_KNOWN_BIKES = [
     # Aprilia (worldwide)
     APRILIA_RSV_MILLE_2001,
     APRILIA_TUONO_1000_V2_2006,
+    APRILIA_TUONO_1000_V2_2007,
     # Triumph (worldwide)
     TRIUMPH_SPRINT_ST_955_2003,
     TRIUMPH_BONNEVILLE_T120_2016,
@@ -15832,10 +16791,13 @@ ALL_KNOWN_BIKES = [
     INDIAN_CHIEF_2022,
     # KTM (worldwide)
     KTM_690_DUKE_2012,
+    KTM_690_DUKE_R_2016,
     KTM_790_DUKE_2018,
     KTM_1290_SUPER_ADV_R_2021,
     # Moto Guzzi
     MOTO_GUZZI_V85_TT_2019,
+    MOTO_GUZZI_V85_TT_2021,
+    MOTO_GUZZI_V85_TT_2024,
     # Husqvarna (worldwide)
     HUSQVARNA_NORDEN_901_2022,
     HUSQVARNA_VITPILEN_701_2018,
@@ -15896,6 +16858,7 @@ ALL_KNOWN_BIKES = [
     HONDA_CBR1000RR_R_FIREBLADE_SP_2024,
     DUCATI_PANIGALE_V4_2025,
     DUCATI_STREETFIGHTER_V4S_2024,
+    DUCATI_STREETFIGHTER_V4S_2025,
     YAMAHA_YZF_R9_2025,
     BMW_M1000RR_2025,
     APRILIA_RS660_FACTORY_2025,
