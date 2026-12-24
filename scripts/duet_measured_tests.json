@@ -2026,15 +2026,15 @@
   }
  ],
  "leads": [
-  "Moto Guzzi V85 TT: three tests of the 2019-2023 bike agree (inSella 13,9 s; Dueruote 14,0 and 13,5 s), and inSella's 2024 V85 Strada, with variable valve timing, ran 12,8 s. The catalog has one entry, 2019-2026: a split at 2024 would stop the 2019 test scoring the later bike.",
+  "Moto Guzzi V85 TT: three tests of the 2019-2023 bike agree (inSella 13,9 s; Dueruote 14,0 and 13,5 s), and inSella's 2024 V85 Strada, with variable valve timing, ran 12,8 s. The catalog entry was split by year on 24 December 2026 (2019-2020, 2021-2023, 2024-2026), so the 2019 test no longer scores the later bikes. The 2024-2026 row has no test: the Strada is the road version of the V85 TT (cast wheels, less bodywork), a variant, and would need a platform-sibling entry to score it.",
   "Kawasaki 750 H2: Cycle World's March 1975 test (13.06 s) is of the later 71 bhp version; the catalog has one entry at 74 hp.",
-  "Honda RC30: the sim is 0.8 to 1.0 s quick of both printed Cycle World tests (catalog 110 hp since the 24 December rating pass; the panels give a claimed 112 bhp) with a finish speed within a few km/h. The text blames an 80-mph first gear: the launch, not the power, is the gap.",
+  "Honda RC30: the sim is 0.8 to 1.1 s quick of both printed Cycle World tests (catalog 110 hp since the 24 December rating pass; the panels give a claimed 112 bhp) with a finish speed within a few km/h. The text blames an 80-mph first gear: the launch, not the power, is the gap.",
   "Honda NS400R: Motosprint's 12,06 s at 178,133 km/h against the 13.03 s @ 164.2 km/h the bike is scored on; neither is traced to an issue.",
   "Motorcycle Consumer News Performance Index (Winter 14/15) lists an R1200GS '13 test (8/13, 11.8 s @ 116.69 mph) and a Versys 650 '12 test (6/12, 12.66 s @ 100.62 mph). Read once only, and the R1200GS row repeats its neighbours' power and weight cells: not used.",
   "BikeDekho's 15 July 2020 table also prints a Dominar 250 quarter mile (17.70 s @ 118.46 km/h); the catalog's Dominar 250 has no test. Read once here and not in the results: not used.",
   "The three UK MCN rows (ZZR1400 2006, Ninja H2 2015, Diavel V4 2023) are by the tester whose Bennetts pages name an on-board GPS datalogger. If their MCN pages name it too, they belong on first motion like the Bennetts rows.",
   "Royal Enfield Classic 350 Halcyon and Goan Classic 350 simulate 0.6 s quicker than the Classic 350 they are trims of (18.4 against 19.0 s from first motion): the three catalog entries disagree on something other than paint. Until that is settled they keep the derived 2021 row (held) and do not borrow OtoRider's measured test, which would put the Halcyon 1.4 s quick.",
-  "Two-stroke 250s: the sim is 0.9 to 1.0 s slow of InMoto's RS 250 and RGV250 tests over 400 m while its speed at 400 m is within 3 km/h of the printed one: the time is lost early in the run, not in power.",
+  "Two-stroke 250s: the sim is 1.0 to 1.2 s slow of InMoto's RS 250 and RGV250 tests over 400 m while its speed at 400 m is within 3 km/h of the printed one: the time is lost early in the run, not in power.",
   "Kawasaki 750 H2: Cycle World's 12.72 s @ 103.8 mph and the 12.0 s the bike was scored on are 0.7 s apart for the same model year; the 12.0 s row is cited through Wikipedia and has no speed."
  ]
 }

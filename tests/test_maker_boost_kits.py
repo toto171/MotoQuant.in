@@ -238,7 +238,7 @@ class TestReplaced:
 # section 70: nitrous rows written as the kit their maker sells
 NITROUS = {
     # part number: (maker part number, shot kept, bikes fitted)
-    "NOS-WET-20-COMMUTER": ("03001NOS", 20.0, 18),
+    "NOS-WET-20-COMMUTER": ("03001NOS", 20.0, 20),
     "NOS-WET-40-MID": ("03003NOS", 40.0, 25),
     "ZEX-DRY-30-SPORT": ("82080", 30.0, 20),
 }
@@ -394,7 +394,7 @@ class TestVelocityAndZex82239:
 RENAMED_74 = {
     # part number: (maker part number, section, shot hp, price USD, bikes)
     "NX-40-DRY": ("62000-1.0P", 74, 40.0, 457.41, 52),
-    "NOS-WET-60-LITRE": ("03008NOS", 75, 60.0, 1699.95, 55),
+    "NOS-WET-60-LITRE": ("03008NOS", 75, 60.0, 1699.95, 56),
     "DT-HD-EFI-1B": ("602.71", 75, 40.0, 349.0, 11),
     "DT-HD-EFI-2B": ("602.72", 75, 50.0, 549.0, 10),
 }

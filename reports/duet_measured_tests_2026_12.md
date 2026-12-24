@@ -19,12 +19,16 @@ it to the rows in `scripts/validation_sweep.py`.
 * Two rows that scored a bike on another bike's time are gone (Versys 1000
   and Versys 1000 SE), and the RD500LC's Cycle figure, a Japanese-market
   RZV500R, gave way to Motociclismo's test of the European bike (section 5).
-* No simulated time moved. The 264 bikes whose tests did not change score
-  0.2176 s before and after. The headline went from **0.2207 s over 290 to
-  0.2354 s over 294** (bias -0.0344 to -0.0471 s), because the 26 bikes whose
-  tests changed now count at a combined weight of 16.8 instead of 8.9, and
-  the simulation is further from their measured tests (0.436 s) than it was
-  from their estimates (0.301 s). Section 6 has the classes.
+* The figures below are on the catalog as split by model year the same day
+  (PR 385). Each test sits on the row of its own model year: Cycle World's
+  2016 701 Supermoto on the 2016 row, ZigWheels' 2017 Pulsar NS 200 on the
+  2017-2020 row.
+* No simulated time moved. The 266 bikes whose tests did not change score
+  0.2191 s before and after. The headline went from **0.2234 s over 293 to
+  0.2411 s over 297** (bias -0.0357 to -0.0495 s), because the 26 bikes whose
+  tests changed now count at a combined weight of 16.1 instead of 8.4, and
+  the simulation is further from their measured tests (0.498 s) than it was
+  from their estimates (0.319 s). Section 6 has the classes.
 
 ## 2. One rule per publication
 
@@ -58,14 +62,14 @@ stated conditions, minus the printed time.
 | Bike (row year) | Publication | Printed | Distance | Timing | Weight | sim - test (s) |
 |---|---|---|---|---|---|---|
 | Suzuki RG500 (1985) | Motociclismo (Italy) | 11.402 s @ 191.490 km/h | 400 m | rollout 1ft (undocumented) | 1.0 | -0.33 |
-| Suzuki RG500 (1986) | Motosprint (Italy) | 11.23 s @ 193.909 km/h | 400 m | rollout 1ft (undocumented) | 0.7 | -0.26 |
-| BMW R 1250 GS (2023) | Bennetts BikeSocial (tester Bruce Dunn) | 11.22 s @ 123.5mph | 402 m | first motion (onboard logger) | 1.0 | +0.24 |
-| BMW R 1250 GS (2021) | Cycle World | 12.02 s @ 117.19 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.74 |
-| BMW R 1250 GS (2019) | inSella (Italy) | 11.3 s | 400 m | first motion (onboard logger) | 1.0 | +0.11 |
+| Suzuki RG500 (1986) | Motosprint (Italy) | 11.23 s @ 193.909 km/h | 400 m | rollout 1ft (undocumented) | 0.7 | -0.27 |
+| BMW R 1250 GS (2023) | Bennetts BikeSocial (tester Bruce Dunn) | 11.22 s @ 123.5mph | 402 m | first motion (onboard logger) | 1.0 | +0.30 |
+| BMW R 1250 GS (2021) | Cycle World | 12.02 s @ 117.19 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.68 |
+| BMW R 1250 GS (2019) | inSella (Italy) | 11.3 s | 400 m | first motion (onboard logger) | 1.0 | +0.18 |
 | BMW R1200GS (2014) | Cycle World | 11.07 s @ 119.44 mph | 402 m | rollout 1ft (na magazine) | 0.7 | +0.18 |
 | Royal Enfield Classic 350 (2022) | OtoRider | 19.8 s | 402 m | first motion (device default) | 1.0 | -0.72 |
-| Bajaj Dominar 400 (2019) | ZigWheels | 15.53 s @ 134.48kmph | 402 m | first motion (device default) | 0.7 | -0.38 |
-| Bajaj Pulsar NS 200 (2017) | ZigWheels (India) | 18.35 s @ 112.90kmph | 402 m | first motion (device default) | 1.0 | -0.79 |
+| Bajaj Dominar 400 (2019) | ZigWheels | 15.53 s @ 134.48kmph | 402 m | first motion (device default) | 0.7 | -0.50 |
+| Bajaj Pulsar NS 200 (2017) | ZigWheels (India) | 18.35 s @ 112.90kmph | 402 m | first motion (device default) | 1.0 | -1.34 |
 | Benelli TNT 600i (2014) | inSella (Italy) | 13.2 s | 400 m | first motion (onboard logger) | 1.0 | -0.63 |
 | Honda CB 300R (2019) | ZigWheels | 15.57 s @ 132.21kmph | 402 m | first motion (device default) | 0.7 | -0.25 |
 | KTM Duke 250 (2018) | BikeDekho (India) | 16.45 s @ 124.97kmph | 402 m | first motion (device default) | 1.0 | -0.59 |
@@ -77,17 +81,17 @@ stated conditions, minus the printed time.
 | Honda CBR 250R (2013) | Cycle World | 15.96 s @ 77.69 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.23 |
 | Honda CBR 250R (2011) | Motorcycle Consumer News | 16.32 s @ 75.83 mph | 402 m | rollout 1ft (na magazine) | 1.0 | -0.08 |
 | Honda CBR 250R (2011) | inSella (Italy) | 16.5 s | 400 m | first motion (onboard logger) | 1.0 | -0.51 |
-| Honda RC30 (VFR750R) (1990) | Cycle World | 12.07 s @ 124.13 mph | 402 m | rollout 1ft (strip beam) | 0.7 | -1.01 |
-| Honda RC30 (VFR750R) (1988) | Cycle World | 11.84 s @ 120 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.78 |
+| Honda RC30 (VFR750R) (1990) | Cycle World | 12.07 s @ 124.13 mph | 402 m | rollout 1ft (strip beam) | 0.7 | -1.05 |
+| Honda RC30 (VFR750R) (1988) | Cycle World | 11.84 s @ 120 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.82 |
 | Kawasaki 750 H2 Mach IV (1972) | Cycle World | 12.72 s @ 103.80 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.95 |
-| Triumph Thruxton 1200 R (2016) | Cycle World | 11.66 s @ 115.45 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.09 |
-| Yamaha RD500LC (1984) | Motociclismo (Italy) | 11.955 s @ 183.673 km/h | 400 m | rollout 1ft (undocumented) | 0.7 | +0.21 |
-| Husqvarna 701 Supermoto (2016) | Cycle World | 12.50 s @ 105.39 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.52 |
+| Triumph Thruxton 1200 R (2016) | Cycle World | 11.66 s @ 115.45 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.07 |
+| Yamaha RD500LC (1984) | Motociclismo (Italy) | 11.955 s @ 183.673 km/h | 400 m | rollout 1ft (undocumented) | 0.7 | +0.80 |
+| Husqvarna 701 Supermoto (2016) | Cycle World | 12.50 s @ 105.39 mph | 402 m | rollout 1ft (na magazine) | 0.7 | -0.48 |
 | Bajaj Pulsar F250 (2021) | ZigWheels | 17.19 s | 402 m | first motion (device default) | 0.7 | -0.30 |
-| Suzuki RGV250 Gamma (1991) | InMoto (Italy) | 12.6 s @ 167,8 Km/h | 400 m | rollout 1ft (undocumented) | 0.7 | +0.91 |
+| Suzuki RGV250 Gamma (1991) | InMoto (Italy) | 12.6 s @ 167,8 Km/h | 400 m | rollout 1ft (undocumented) | 0.7 | +1.18 |
 | Suzuki Hayabusa (2021) | Bennetts BikeSocial (tester Bruce Dunn) | 9.89 s @ 146.3mph | 402 m | first motion (onboard logger) | 1.0 | +0.44 |
 | Suzuki Hayabusa (2021) | Young Machine | 10.017 s | 400 m | rollout 1ft (undocumented) | 0.7 | +0.01 |
-| Kawasaki Versys 650 (2015) | Otomotif / Otomotifnet | 13.9 s | 402 m | first motion (device default) | 1.0 | -0.68 |
+| Kawasaki Versys 650 (2015) | Otomotif / Otomotifnet | 13.9 s | 402 m | first motion (device default) | 1.0 | -0.71 |
 
 Conditions the pages state are in `scripts/benchmark_conditions.json` (12
 new rows): the test bike's dyno power for eight Cycle World tests, with the
@@ -158,35 +162,39 @@ variant or market by the results themselves and are not listed.
 ## 6. Accuracy
 
 Weighted sweep, metric version 7, `reports/acc_final_2026_12_24_duet_measured_tests.json`
-against `reports/acc_final_2026_12_24_rated_power.json`. Reference times
+against `reports/acc_final_2026_12_24_splits_gearing.json`. Reference times
 bit-identical (10.0798 / 10.1155 / 10.0834 s).
 
 | | Before | After |
 |---|---|---|
-| Headline | 0.2207 s over 290 | 0.2354 s over 294 |
-| Bias | -0.0344 s | -0.0471 s |
-| Summed weight | 237.2 | 248.0 |
-| 264 bikes with unchanged tests | 0.2176 s | 0.2176 s |
-| 26 bikes whose tests changed | 0.301 s at weight 8.9 | 0.436 s at weight 16.8 |
-| 4 bikes scored for the first time | | 0.479 s at weight 2.9 |
-| Bikes on a measured test (weight 0.7 or more) | 220 | 237 |
-| Finish-speed error | 3.85 km/h | 3.93 km/h |
-| Within 0.10 / 0.20 s | 91 / 160 | 87 / 156 |
+| Headline | 0.2234 s over 293 | 0.2411 s over 297 |
+| Bias | -0.0357 s | -0.0495 s |
+| Summed weight | 240.1 | 250.9 |
+| 266 bikes with unchanged tests | 0.2191 s | 0.2191 s |
+| 26 bikes whose tests or weights changed | 0.319 s at weight 8.4 | 0.498 s at weight 16.1 |
+| 5 bikes scored for the first time | | 0.502 s at weight 3.6 |
+| Bikes on a measured test (weight 0.7 or more) | 223 | 240 |
+| Finish-speed error | 3.85 km/h | 3.92 km/h |
+| Within 0.10 / 0.20 s | 87 / 162 | 83 / 158 |
 | Tests run under stated conditions | 187 | 199 |
-| Generic day throughout | 0.2424 s | 0.2544 s |
-| Pass noise (tests of one bike) | 0.180 s over 141 pairs | 0.210 s over 166 pairs |
+| Generic day throughout | 0.2479 s | 0.2589 s |
+| Pass noise (tests of one bike) | 0.181 s over 137 pairs | 0.211 s over 162 pairs |
+
+The fifth first-time bike is the 2016 701 Supermoto: Cycle World's test of
+the 2016 bike scores the 2016 row, and the 2017-2023 row, which had been
+scored on an aggregator's copy of that test, is no longer scored.
 
 | Class | n | Before (s) | After (s) | What moved it |
 |---|---|---|---|---|
-| two-stroke | 9 | 0.2944 | 0.4737 | RS 250 +1.02 and RGV250 +0.91 on InMoto's tests (estimates counted 0.02 and 0.07 before); 750 H2 -0.49 on two tests |
-| mid-twin-500-700 | 10 | 0.4082 | 0.4613 | Versys 650 -0.68 on Otomotif's test (aggregator -0.08 at half weight before) |
-| entry-200-300 | 17 | 0.1675 | 0.2171 | CB300R, FZ25, Pulsar F250, Gixxer 250 on Indian tests; second tests of the Duke 250 and CBR250R |
-| entry-150-200 | 10 | 0.2729 | 0.3215 | Pulsar NS 200 -0.79 on ZigWheels' VBox test (estimate +1.47 at weight 0.1 before) |
-| single-300-500 | 21 to 23 | 0.3521 | 0.3703 | Classic 350 -0.72 and Dominar 400 -0.38 scored for the first time; 701 Supermoto -0.52 |
+| two-stroke | 9 | 0.4157 | 0.5911 | RS 250 +1.02 and RGV250 +1.18 on InMoto's tests (estimates counted 0.02 and 0.06 before); 750 H2 -0.49 on two tests; RD500LC +0.80 on Motociclismo's test (+1.03 on the Cycle figure) |
+| entry-150-200 | 10 | 0.2648 | 0.3871 | 2017-2020 Pulsar NS 200 -1.34 on ZigWheels' VBox test (estimate +0.97 at weight 0.1 before) |
+| mid-twin-500-700 | 10 | 0.3961 | 0.4517 | Versys 650 -0.71 on Otomotif's test (aggregator -0.11 at half weight before) |
+| entry-200-300 | 17 | 0.1654 | 0.2164 | CB300R, FZ25, Pulsar F250, Gixxer 250 on Indian tests; second tests of the Duke 250 and CBR250R |
+| single-300-500 | 21 to 23 | 0.3813 | 0.4011 | Classic 350 -0.72 and Dominar 400 -0.50 scored for the first time; 2016 701 Supermoto -0.48 |
 | big-road-1100+ | 9 to 11 | 0.1666 | 0.1878 | 2021 Hayabusa +0.26 on two tests, 25th Anniversary +0.44 |
-| litre-sport-600-1000 | 81 | 0.1778 | 0.1864 | RC30 -0.89 on two Cycle World tests; TNT 600i -0.63 on inSella's |
-| adventure | 18 | 0.2581 | 0.2502 | R 1250 GS -0.06 on three tests at full weight |
-| sport-twin-600-1300 | 49 | 0.1741 | 0.1670 | Continental GT 650 +0.06, Thruxton 1200 R -0.09 on Cycle World's tests |
+| litre-sport-600-1000 | 81 | 0.1778 | 0.1865 | RC30 -0.93 on two Cycle World tests; TNT 600i -0.63 on inSella's |
+| adventure | 18 | 0.2568 | 0.2446 | R 1250 GS +0.00 on three tests at full weight |
+| sport-twin-600-1300 | 51 | 0.1732 | 0.1662 | Continental GT 650 +0.06, Thruxton 1200 R -0.07 on Cycle World's tests |
 
 The other seven classes did not move. The class noise floors rose with the
 pass noise (new second tests are further apart than the Sport Rider repeats
@@ -195,8 +203,13 @@ that set it before: the CBR250R's six tests span 0.66 s, the 750 H2's two
 classes whose error did not change.
 
 By source family, the new ones: ZigWheels and BikeDekho 7 tests, bias
--0.40 s, error 0.48 s; Bennetts 3 scored bikes, +0.34 s. Both are small
-samples. The headline without ZigWheels and BikeDekho is 0.2305 s.
+-0.51 s, error 0.59 s; Bennetts 3 scored bikes, +0.37 s. Both are small
+samples. The headline without ZigWheels and BikeDekho is 0.2338 s.
+
+The Pulsar NS 200 is the widest miss among the new tests. Otomotif timed
+the 2012 bike at 17.3 s and the simulation matches it; ZigWheels timed the
+2017 bike at 18.35 s. Two measured tests of nominally the same machine are a
+second apart, and the 2017-2020 row has only the slower one.
 
 ## 7. What could not be re-read
 
@@ -218,13 +231,13 @@ page scan or a site that cannot be opened from the cloud container:
 
 ## 8. Leads
 
-* Moto Guzzi V85 TT: three tests of the 2019-2023 bike agree (inSella 13,9 s; Dueruote 14,0 and 13,5 s), and inSella's 2024 V85 Strada, with variable valve timing, ran 12,8 s. The catalog has one entry, 2019-2026: a split at 2024 would stop the 2019 test scoring the later bike.
+* Moto Guzzi V85 TT: three tests of the 2019-2023 bike agree (inSella 13,9 s; Dueruote 14,0 and 13,5 s), and inSella's 2024 V85 Strada, with variable valve timing, ran 12,8 s. The catalog entry was split by year on 24 December 2026 (2019-2020, 2021-2023, 2024-2026), so the 2019 test no longer scores the later bikes. The 2024-2026 row has no test: the Strada is the road version of the V85 TT (cast wheels, less bodywork), a variant, and would need a platform-sibling entry to score it.
 * Kawasaki 750 H2: Cycle World's March 1975 test (13.06 s) is of the later 71 bhp version; the catalog has one entry at 74 hp.
-* Honda RC30: the sim is 0.8 to 1.0 s quick of both printed Cycle World tests (catalog 110 hp since the 24 December rating pass; the panels give a claimed 112 bhp) with a finish speed within a few km/h. The text blames an 80-mph first gear: the launch, not the power, is the gap.
+* Honda RC30: the sim is 0.8 to 1.1 s quick of both printed Cycle World tests (catalog 110 hp since the 24 December rating pass; the panels give a claimed 112 bhp) with a finish speed within a few km/h. The text blames an 80-mph first gear: the launch, not the power, is the gap.
 * Honda NS400R: Motosprint's 12,06 s at 178,133 km/h against the 13.03 s @ 164.2 km/h the bike is scored on; neither is traced to an issue.
 * Motorcycle Consumer News Performance Index (Winter 14/15) lists an R1200GS '13 test (8/13, 11.8 s @ 116.69 mph) and a Versys 650 '12 test (6/12, 12.66 s @ 100.62 mph). Read once only, and the R1200GS row repeats its neighbours' power and weight cells: not used.
 * BikeDekho's 15 July 2020 table also prints a Dominar 250 quarter mile (17.70 s @ 118.46 km/h); the catalog's Dominar 250 has no test. Read once here and not in the results: not used.
 * The three UK MCN rows (ZZR1400 2006, Ninja H2 2015, Diavel V4 2023) are by the tester whose Bennetts pages name an on-board GPS datalogger. If their MCN pages name it too, they belong on first motion like the Bennetts rows.
 * Royal Enfield Classic 350 Halcyon and Goan Classic 350 simulate 0.6 s quicker than the Classic 350 they are trims of (18.4 against 19.0 s from first motion): the three catalog entries disagree on something other than paint. Until that is settled they keep the derived 2021 row (held) and do not borrow OtoRider's measured test, which would put the Halcyon 1.4 s quick.
-* Two-stroke 250s: the sim is 0.9 to 1.0 s slow of InMoto's RS 250 and RGV250 tests over 400 m while its speed at 400 m is within 3 km/h of the printed one: the time is lost early in the run, not in power.
+* Two-stroke 250s: the sim is 1.0 to 1.2 s slow of InMoto's RS 250 and RGV250 tests over 400 m while its speed at 400 m is within 3 km/h of the printed one: the time is lost early in the run, not in power.
 * Kawasaki 750 H2: Cycle World's 12.72 s @ 103.8 mph and the 12.0 s the bike was scored on are 0.7 s apart for the same model year; the 12.0 s row is cited through Wikipedia and has no speed.

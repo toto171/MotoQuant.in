@@ -225,6 +225,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         219.3,
         "Cycle World 7/04 (2004 model, timing-strip)",
     ),
+    # Sport Rider, "GSX-R750 ('06)", 12/06: 10.443 @ 135.6 mph.
+    (
+        "Suzuki",
+        "GSX-R750 K6",
+        2006,
+        10.443,
+        218.2,
+        "Sport Rider 12/06, GSX-R750 ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     # BMW
     # Removed 2026-12-10: S 1000 RR 2015 ('Cycle World 2015', 9.9 s @ 240
     # km/h). GPS (VBox) runs on the NAS Lemoore runway with a race-kit ECU and
@@ -2014,6 +2023,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         215,
         "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2003)",
     ),
+    # Sport Rider, "999 ('05)", 7/05, 12/05: 10.43 @ 135.0 mph.
+    (
+        "Ducati",
+        "999",
+        2005,
+        10.43,
+        217.3,
+        "Sport Rider 7/05, 999 ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+    ),
     # ── end 2026-05-30 fourth pass ──
     # ── 2026-05-31 benchmark-import agent ─────────────────────────────────────
     # Two high-confidence instrumented benchmarks. Both from the Cycle World
@@ -2158,6 +2176,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         10.06,
         231,
         "Cycle World 2010 (Sport Rider sportbike-performance-numbers, timing-strip 2010)",
+    ),
+    # Sport Rider, "RC8R ('12)", 9/12: 10.47 @ 137.3 mph.
+    (
+        "KTM",
+        "1190 RC8 R",
+        2012,
+        10.47,
+        221.0,
+        "Sport Rider 9/12, RC8R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
     ),
     # Kawasaki Ninja 1000 '11 → catalog "Ninja 1000 (Z1000SX)" covers
     # 2011-2019. CW timing strip: 11.30s @ 123.46 mph (~198.7 km/h).
@@ -3528,23 +3555,23 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         175.9,
         "Cycle World Issue 3 2022 (Nightster comparison)",
     ),
-    # Hero Xpulse 200 (199.6cc single ADV, 2019-2025) — DERIVED (0.1). Autocar
+    # Hero Xpulse 200 4V (199.6cc single ADV, 2022-2025) — DERIVED (0.1). Autocar
     # India 0-100 km/h 13.5s (4V) ×1.6 ~= 21.6s; 19hp ADV single, top ~123 km/h.
     # URL: https://www.autocarindia.com/bike-reviews/hero-xpulse-200-4v-review-test-ride-422843
     (
         "Hero",
-        "Xpulse 200",
-        2019,
+        "Xpulse 200 4V",
+        2022,
         21.60,
         123,
         "DERIVED (0-100 13.5s x1.6 4V, Autocar India; top ~123 km/h)",
     ),
-    # Hero XPulse 200T (199.6cc single ADV-touring, 2021-2026) — DERIVED (0.1).
+    # Hero XPulse 200T 4V (199.6cc single ADV-touring, 2023-2026) — DERIVED (0.1).
     # Xpulse 200 touring variant, same 19hp single.
     (
         "Hero",
-        "XPulse 200T",
-        2021,
+        "XPulse 200T 4V",
+        2023,
         21.60,
         120,
         "DERIVED (XPulse 200 platform, touring variant)",
@@ -5047,7 +5074,7 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
     ),
     (
         "Suzuki",
-        "GSX-R750 K5",
+        "GSX-R750 K6",
         2006,
         10.47,
         217.6,
@@ -5692,16 +5719,6 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         "Sport Rider 6/08, GSX-R1000 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
         "sport rider 6/08",
     ),
-    # Sport Rider, "GSX-R750 ('06)", 12/06: 10.443 @ 135.6 mph.
-    (
-        "Suzuki",
-        "GSX-R750 K5",
-        2006,
-        10.443,
-        218.2,
-        "Sport Rider 12/06, GSX-R750 ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
-        "sport rider 12/06",
-    ),
     # Sport Rider, "TL1000R ('98)", 10/98: 10.76 @ 129.14 mph.
     (
         "Suzuki",
@@ -6042,16 +6059,6 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         "Sport Rider 1/16, Ninja 1000 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
         "sport rider 1/16",
     ),
-    # Sport Rider, "999 ('05)", 7/05, 12/05: 10.43 @ 135.0 mph.
-    (
-        "Ducati",
-        "999",
-        2005,
-        10.43,
-        217.3,
-        "Sport Rider 7/05, 999 ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
-        "sport rider 7/05",
-    ),
     # ── Sport Rider rows left unpaired by a spelling difference (2026-12-16,
     # reports/second_tests_2026_12_16.md). Each pass's dyno and weight row is
     # printed under another spelling ("Z1000 ABS ('14)", "RC8 R ('12)") or as
@@ -6068,17 +6075,6 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         202.9,
         "Sport Rider 7/14, Z 1000 ABS ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
         "sport rider 7/14",
-    ),
-    # Sport Rider, "RC8R ('12)", 9/12: 10.47 @ 137.3 mph. The bound row is
-    # the same magazine's 5/10 test of the 2010 RC8 R.
-    (
-        "KTM",
-        "1190 RC8 R",
-        2012,
-        10.47,
-        221.0,
-        "Sport Rider 9/12, RC8R ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
-        "sport rider 9/12",
     ),
     # Sport Rider, "1098S ('07)", 9/07: 10.015 @ 143.94 mph. The S is the
     # 1098 with Ohlins suspension and forged wheels: same engine, rating and

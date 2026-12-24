@@ -99,6 +99,8 @@ CRANK_CLUTCH = {
     ("BMW", "R 12 nineT", 2024),
     ("BMW", "R 18", 2020),
     ("Moto Guzzi", "V85 TT", 2019),
+    ("Moto Guzzi", "V85 TT", 2021),
+    ("Moto Guzzi", "V85 TT", 2024),
 }
 
 

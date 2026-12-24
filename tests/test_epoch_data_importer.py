@@ -148,12 +148,18 @@ CHAIN_EXCEPTIONS = [
 
 @pytest.mark.parametrize("mfr,model", SHAFT)
 def test_shaft_bikes_run_shaft_drive(mfr, model):
-    d = spec_to_bike_config(_spec(mfr, model)).drivetrain
-    assert d.drive_type == DRIVE_SHAFT
-    assert d.chain_pitch is None
-    assert d.drivetrain_efficiency() == pytest.approx(
-        d.primary_efficiency * d.trans_efficiency_per_mesh * d.shaft_efficiency
-    )
+    # Every generation of a bike split by model year.
+    specs = [
+        s for s in ALL_KNOWN_BIKES if (s.manufacturer, s.model_name) == (mfr, model)
+    ]
+    assert specs, (mfr, model)
+    for spec in specs:
+        d = spec_to_bike_config(spec).drivetrain
+        assert d.drive_type == DRIVE_SHAFT
+        assert d.chain_pitch is None
+        assert d.drivetrain_efficiency() == pytest.approx(
+            d.primary_efficiency * d.trans_efficiency_per_mesh * d.shaft_efficiency
+        )
 
 
 @pytest.mark.parametrize("mfr,model", BELT)
@@ -215,7 +221,7 @@ def test_drive_type_is_live_in_the_sim():
     a dead field between the importer and the loop)."""
     from motoquant.physics import MotoQuantEngine
 
-    cfg = spec_to_bike_config(_spec("Yamaha", "FJR1300"))
+    cfg = spec_to_bike_config(_spec("Yamaha", "FJR1300", 2013))
     assert cfg.drivetrain.drive_type == DRIVE_SHAFT
     et_shaft = (
         MotoQuantEngine(cfg).run(use_adaptive_dt=False, max_time=26.0).time_quarter

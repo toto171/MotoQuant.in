@@ -28,12 +28,35 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - Removed: the Versys 1000 and Versys 1000 SE rows, whose 12.96 s is Motorcycle
   Consumer News's 2007 Versys 650 test, and the RD500LC's Cycle figure, a
   Japanese-market RZV500R (now Motociclismo's 1984 test).
-- No simulated time moved; baselines bit-identical. Headline 0.2207 s over
-  290 -> 0.2354 s over 294 (bias -0.0344 -> -0.0471 s): the 264 bikes with
-  unchanged tests stay at 0.2176 s, and the bikes now on measured tests count
-  for more and miss by more. Two-stroke 0.294 -> 0.474 s, mid twins 500-700
-  0.408 -> 0.461 s, entry 200-300 0.168 -> 0.217 s
-  (reports/duet_measured_tests_2026_12.md).
+- No simulated time moved; baselines bit-identical. Headline 0.2234 s over
+  293 -> 0.2411 s over 297 (bias -0.0357 -> -0.0495 s): the 266 bikes with
+  unchanged tests stay at 0.2191 s, and the bikes now on measured tests count
+  for more and miss by more. Two-stroke 0.416 -> 0.591 s, entry 150-200
+  0.265 -> 0.387 s, mid twins 500-700 0.396 -> 0.452 s, entry 200-300
+  0.165 -> 0.216 s (reports/duet_measured_tests_2026_12.md).
+
+### Changed — twenty bikes split by model year, 51 more real gearboxes (2026-12-24)
+- Twenty catalog rows covered two or three ratings (or, for the FJR1300 and
+  GSX-R750 K5/K6, two gearboxes or engines). They are 42 rows now: 569 bikes,
+  547 before. Among them the Ninja H2 (197, 202 and 228 hp), the V85 TT, the
+  999, the 1190 RC8 R and the Xpulse 200 (reports/rated_power_2026_12.md
+  section 16).
+- Each published test scores the generation it rode. The 2005 999, 2012 RC8 R
+  and 2006 GSX-R750 tests, second tests of an older row before, score rows of
+  their own.
+- Gearboxes, primaries and sprockets of 50 scored bikes come from maker
+  documents: 268 of 293 scored runs are on sourced gearing
+  (reports/gearing_sourcing_2026_12.md, batch 22). The FZR1000 has five gears,
+  the Pulsar NS 200 and RS 200 six.
+- The 2025 MT-07's red zone starts at 10,500 rpm by its manual; the factor for
+  500-700 cc twins without a sourced limit goes 1.08 -> 1.11.
+- RSV4 1100 Factory 2025: the unsourced 168 kg dry weight is gone (Aprilia
+  prints 204 kg wet). The 990 RC R is filed as a sport bike, the Apache RTR 310
+  as a naked and the GSX-S1000GT as a sport tourer everywhere.
+- Headline 0.2207 s over 290 -> 0.2234 s over 293, bias -0.0344 -> -0.0357 s:
+  placeholder gearing had hidden errors, most of all on the RR 310, the CB350RS
+  and the RD500LC. Baselines bit-identical; browser surrogate retrained as
+  v2.65.
 
 ### Fixed — batteries fit by case size; 14 more part values are the makers' own (2026-12-24)
 - A battery sold for one case size now fits only the bikes Yuasa lists with

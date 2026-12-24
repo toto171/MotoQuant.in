@@ -42,7 +42,7 @@ _ISSUE_CELL = {
 _POWER_ONLY = {
     ("Kawasaki", "Ninja ZX-14R", 2012, "sport rider 6/12"),
     ("Yamaha", "YZF-R6 (13S)", 2008, "sport rider 4/08"),
-    ("KTM", "1190 RC8 R", 2012, "sport rider 9/12"),
+    ("KTM", "1190 RC8 R", 2012, None),
 }
 
 
@@ -68,10 +68,12 @@ def test_the_batches_are_the_seventy_five_tests():
     # 848's row became a bound row when its entry was renamed "848"
     # (2026-12-16), so 41 of the 42 stay second tests. Three second tests
     # whose dyno row is printed under another spelling or as the S variant
-    # (Z1000 7/14, RC8 R 9/12, 1098 9/07) joined on 2026-12-16.
+    # (Z1000 7/14, RC8 R 9/12, 1098 9/07) joined on 2026-12-16. Three second tests became
+    # bound rows on 2026-12-24, when the 2005 999, the 2012 RC8 R and the 2006
+    # GSX-R750 got catalog rows of their own.
     assert len(rows) == 75
     assert len({bc.row_key(r[0], r[1], r[2], r[6]) for r in rows}) == 75
-    assert len([r for r in rows if r[6] is None]) == 8
+    assert len([r for r in rows if r[6] is None]) == 11
 
 
 def test_every_row_is_the_table_cell():

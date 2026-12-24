@@ -12,11 +12,6 @@
    "detail": "27 hp @ 8000, 23.5 Nm @ 6500: 24.0 Nm at the power peak, 1.023 x peak torque"
   },
   {
-   "key": "Bajaj|Pulsar NS 200|2017|torque-at-power-peak-above-peak-torque",
-   "why": "Not settled by a maker document yet.",
-   "detail": "24.2 hp @ 9000, 18.3 Nm @ 6500: 19.1 Nm at the power peak, 1.046 x peak torque"
-  },
-  {
    "key": "Ducati|Hypermotard 950|2019|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "112.6 hp @ 9000, 96 Nm @ 7250 vs Ducati Multistrada V2 S (2022-2026) 113 hp @ 9000, 96 Nm @ 7750: same engine and figures, different rpm"
@@ -25,6 +20,16 @@
    "key": "Ducati|Multistrada V2 S|2022|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "113 hp @ 9000, 96 Nm @ 7750 vs Ducati Hypermotard 950 (2019-2026) 112.6 hp @ 9000, 96 Nm @ 7250: same engine and figures, different rpm"
+  },
+  {
+   "key": "Ducati|Panigale V4R|2019|engine-family-rpm",
+   "why": "Two generations, each at Ducati's own figures: 162 kW at 15,250 rpm to 2022, 160.4 kW at 15,500 rpm from 2023.",
+   "detail": "217.2 hp @ 15250, 112 Nm @ 11500 vs Ducati Panigale V4R (2023-2025) 215.1 hp @ 15500, 111.3 Nm @ 12000: same engine and figures, different rpm"
+  },
+  {
+   "key": "Ducati|Panigale V4R|2023|engine-family-rpm",
+   "why": "Two generations, each at Ducati's own figures: 162 kW at 15,250 rpm to 2022, 160.4 kW at 15,500 rpm from 2023.",
+   "detail": "215.1 hp @ 15500, 111.3 Nm @ 12000 vs Ducati Panigale V4R (2019-2022) 217.2 hp @ 15250, 112 Nm @ 11500: same engine and figures, different rpm"
   },
   {
    "key": "Ducati|Streetfighter V4 SP|2022|engine-family-rpm",
@@ -39,7 +44,7 @@
   {
    "key": "Ducati|Streetfighter V4|2020|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "205.2 hp @ 12750, 123 Nm @ 11500 vs Ducati Streetfighter V4S (2024-2025) 205.2 hp @ 13000, 123 Nm @ 9500: same engine and figures, different rpm"
+   "detail": "205.2 hp @ 12750, 123 Nm @ 11500 vs Ducati Streetfighter V4S (2024-2024) 205.2 hp @ 13000, 123 Nm @ 9500: same engine and figures, different rpm"
   },
   {
    "key": "Harley-Davidson|Fat Bob 114 (2018-2026)|2018|engine-family-rpm",
@@ -210,16 +215,6 @@
    "key": "Suzuki|GSX-S950 (2022-2026)|2022|torque-fraction-below-verified",
    "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
    "detail": "93.9 hp @ 9250, 92 Nm @ 7250: torque at the power peak 0.786 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
-  },
-  {
-   "key": "Suzuki|SV650X|2018|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "75 hp @ 8500, 64 Nm @ 6800 vs Suzuki SV650 (2016-2026) 75.1 hp @ 8500, 64 Nm @ 8100: same engine and figures, different rpm"
-  },
-  {
-   "key": "Suzuki|SV650|2016|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "75.1 hp @ 8500, 64 Nm @ 8100 vs Suzuki SV650X (2018-2024) 75 hp @ 8500, 64 Nm @ 6800: same engine and figures, different rpm"
   },
   {
    "key": "Triumph|Speed Twin 900|2019|power-at-torque-peak-above-peak-power",

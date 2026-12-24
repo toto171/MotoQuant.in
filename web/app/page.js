@@ -10,8 +10,8 @@
  * can I trust the numbers · open source · FAQ.
  *
  * Stat-audit shapes preserved (scripts/audit_headline_stats.py): STATS
- * (`num: N, label: 'BIKES'`), the "547 bikes" / "505 parts" / "254 tires" /
- * "20 venues" / "325 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS.
+ * (`num: N, label: 'BIKES'`), the "569 bikes" / "505 parts" / "254 tires" /
+ * "20 venues" / "328 benchmarks" phrasing, ACCURACY_TILES, HONEST_CLUSTERS.
  * TOP10 is computed from the sweep data (lib/topTen.js).
  */
 
@@ -30,7 +30,7 @@ import { topTen } from '../lib/topTen';
 
 const HOME_TITLE = 'Motorcycle quarter-mile and drag race simulator | MotoQuant';
 const HOME_DESCRIPTION =
-  "Free quarter-mile simulator for 547 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
+  "Free quarter-mile simulator for 569 motorcycles. See your bike's time and finish-line speed, then find the parts worth buying, priced in rupees.";
 
 export const metadata = {
   title: { absolute: HOME_TITLE },
@@ -67,10 +67,10 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
 // shown in full on /docs/validation.
 const HONEST_CLUSTERS = [
-  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0797, mae: 0.219, n: 24 },
-  { name: 'Sport bikes, 600–1000 cc', bias: -0.0078, mae: 0.1864, n: 81 },
-  { name: 'Sport twins, 600–1300 cc', bias: -0.021, mae: 0.167, n: 49 },
-  { name: 'All bikes, weighted overall', bias: -0.0471, mae: 0.2354, n: 294 },
+  { name: 'Litre sport bikes, 195 hp and up', bias: -0.0782, mae: 0.2176, n: 24 },
+  { name: 'Sport bikes, 600–1000 cc', bias: -0.0086, mae: 0.1865, n: 81 },
+  { name: 'Sport twins, 600–1300 cc', bias: -0.0286, mae: 0.1662, n: 51 },
+  { name: 'All bikes, weighted overall', bias: -0.0495, mae: 0.2411, n: 297 },
 ];
 
 // The ten smallest differences among benchmarks that are not derived
@@ -80,7 +80,7 @@ const TOP10 = topTen(accuracyData);
 
 // What the catalog holds (synced to motoquant.db by audit_headline_stats.py).
 const STATS = [
-  { num: 547, label: 'BIKES' },
+  { num: 569, label: 'BIKES' },
   { num: 505, label: 'PARTS' },
   { num: 254, label: 'TIRES' },
   { num: 20,  label: 'VENUES' },
@@ -90,9 +90,9 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '87',      label: 'within 0.10 s' },
-  { num: '156',     label: 'within 0.20 s' },
-  { num: '±0.005 s', label: 'average error, 10 best' },
+  { num: '83',      label: 'within 0.10 s' },
+  { num: '158',     label: 'within 0.20 s' },
+  { num: '±0.004 s', label: 'average error, 10 best' },
 ];
 
 const TASKS = [
@@ -125,7 +125,7 @@ const TASKS = [
 const STEPS = [
   {
     title: 'Pick your bike',
-    body: 'Choose from 547 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
+    body: 'Choose from 569 bikes, from a Pulsar NS200 to a Hayabusa. Each has its own gearing, weight, aerodynamics and power curve.',
   },
   {
     title: 'Say where you are racing',
@@ -190,12 +190,12 @@ export default function HomePage() {
                   Open the simulator
                 </Link>
                 <Link href="/bikes" className="btn-ghost">
-                  Browse 547 bikes
+                  Browse 569 bikes
                 </Link>
               </div>
 
               <p className="mt-5 text-sm text-white/60">
-                Checked against 325 published tests.
+                Checked against 328 published tests.
               </p>
             </div>
 
@@ -252,7 +252,7 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Accuracy"
               title="Can I trust the numbers?"
-              lede="For sport bikes, yes. Across 294 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.24 s on average, and by less on sport bikes. Every miss is published."
+              lede="For sport bikes, yes. Across 297 matches with published tests (Cycle World, Sport Rider, MotoStatz Dragy runs and others), the simulator is off by 0.24 s on average, and by less on sport bikes. Every miss is published."
             />
 
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">

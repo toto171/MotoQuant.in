@@ -796,8 +796,9 @@ TORQUE_PEAK_RPM_SHARE_2T = 0.895
 # sourced_rev_limits.py: rev limiters read on Otomotif dynos, Yamaha
 # owner's-manual red zones, BMW and Suzuki maximum engine speeds and a
 # magazine redline. Under 500 cc, 12 engines: median x1.15 (x1.08-x1.18,
-# the Duke 390 x1.30 on the catalog's own peak rpm). From 500 cc, 4 twins:
-# median x1.08 (RE 650 x1.03, Tenere 700 x1.04, MT-07 x1.11, SV650 x1.18):
+# the Duke 390 x1.30 on the catalog's own peak rpm). From 500 cc, 5 twins:
+# median x1.11 (RE 650 x1.03, Tenere 700 x1.04, MT-07 x1.11, SV650 x1.18, the
+# 2025 MT-07 x1.20; x1.08 until the last joined on 2026-12-24):
 # the spread is wide (the held Z650 limiter would be x1.31), so a sourced
 # entry matters more here than the factor does.
 # The previous x1.30 / x1.32 put the limit 13-28 % too high, so the
@@ -805,7 +806,7 @@ TORQUE_PEAK_RPM_SHARE_2T = 0.895
 # 10 km/h fast. tests/test_sourced_rev_limits.py keeps each factor within
 # 0.03 of its class median. See reports/rev_limits_small_bikes_2026_12.md.
 SMALL_4T_REDLINE_FACTOR = 1.15  # singles / twins under 500 cc
-MID_TWIN_REDLINE_FACTOR = 1.08  # singles / twins 500-700 cc
+MID_TWIN_REDLINE_FACTOR = 1.11  # singles / twins 500-700 cc
 
 # The same rule from 700 cc (checked 2026-12-15 on 23 sourced road and sport
 # bikes and 11 cruisers and tourers, reports/rev_limits_big_bikes_2026_12.md):
@@ -886,7 +887,7 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
         #     REDLINE_FACTOR, calibrated on printed and measured limits)
         #   600cc inline-4 (R6, CBR600, ZX-6R): ×1.14
         #   Single / twin under 700 cc: SMALL_4T_REDLINE_FACTOR (×1.15) under
-        #     500 cc, MID_TWIN_REDLINE_FACTOR (×1.08) from 500 cc, both
+        #     500 cc, MID_TWIN_REDLINE_FACTOR (×1.11) from 500 cc, both
         #     calibrated on printed and measured limits (see the constants)
         #   Two-stroke: ×1.18-1.26 (narrow band; over-rev kills power fast
         #     once out of expansion-chamber resonance)
@@ -900,7 +901,7 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
         elif cc < 500 and cyls <= 2:
             redline_factor = SMALL_4T_REDLINE_FACTOR  # small singles / twins
         elif cc < 700 and cyls <= 2:
-            # 2026-12-15: 1.32 -> 1.08. The April 2026 raise from 1.22 assumed
+            # 2026-12-15: 1.32 -> 1.08 (1.11 since 2026-12-24). The April 2026 raise from 1.22 assumed
             # 10,500-11,000 rpm limits at 8,000-8,500 rpm peaks; the printed
             # ones are lower (MT-07 red zone 10,000 at 9,000, Tenere 700
             # 9,400, SV650 10,000 at 8,500, RE 650 redline 7,500 at 7,250).
@@ -1098,24 +1099,26 @@ def _build_chassis_from_spec(spec: BikeSpec) -> ChassisParams:
 # when the two drift apart. Keys: (stroke, cylinder group 1/2/3+, displacement
 # upper edge in cc, 9999 = no edge).
 _SOURCED_PRIMARY_BANDS: dict[tuple[int, int, int], float] = {
-    (4, 1, 200): 3.2604,
-    (4, 1, 300): 2.808,
-    (4, 1, 500): 2.5865,
+    (2, 2, 300): 2.565,
+    (4, 1, 200): 3.25,
+    (4, 1, 300): 2.8075,
+    (4, 1, 500): 2.6364,
     (4, 1, 800): 2.1944,
     (4, 2, 300): 2.9123,
-    (4, 2, 500): 2.0587,
-    (4, 2, 800): 2.05,
+    (4, 2, 500): 2.0697,
+    (4, 2, 800): 1.9875,
     (4, 2, 9999): 1.77,
-    (4, 3, 800): 1.9,
+    (4, 3, 800): 1.895,
     (4, 3, 9999): 1.632,
 }
 _SOURCED_PRIMARY_BY_STROKE_CC: dict[tuple[int, int], float] = {
-    (2, 300): 2.6864,
-    (4, 200): 3.2604,
-    (4, 300): 2.808,
+    (2, 300): 2.565,
+    (2, 500): 2.481,
+    (4, 200): 3.25,
+    (4, 300): 2.8075,
     (4, 500): 2.312,
-    (4, 800): 1.955,
-    (4, 9999): 1.6591,
+    (4, 800): 1.925,
+    (4, 9999): 1.652,
 }
 _SOURCED_PRIMARY_BY_STROKE: dict[int, float] = {2: 2.565, 4: 1.85}
 _PRIMARY_BAND_EDGES_CC = (200, 300, 500, 800)

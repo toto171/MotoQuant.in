@@ -758,7 +758,6 @@
    "manufacturer": "KTM",
    "model": "1190 RC8 R",
    "year": 2012,
-   "test_id": "sport rider 9/12",
    "profile": "sport-rider-fontana-buttonwillow",
    "test": "Sport Rider 9/12",
    "measured_bike": {
@@ -1282,7 +1281,7 @@
   },
   {
    "manufacturer": "Suzuki",
-   "model": "GSX-R750 K5",
+   "model": "GSX-R750 K6",
    "year": 2006,
    "test_id": "motorcyclist",
    "profile": "motorcyclist-lacr",
@@ -2615,9 +2614,8 @@
   },
   {
    "manufacturer": "Suzuki",
-   "model": "GSX-R750 K5",
+   "model": "GSX-R750 K6",
    "year": 2006,
-   "test_id": "sport rider 12/06",
    "profile": "sport-rider-hpcc",
    "test": "Sport Rider 12/06",
    "measured_bike": {
@@ -3192,7 +3190,6 @@
    "manufacturer": "Ducati",
    "model": "999",
    "year": 2005,
-   "test_id": "sport rider 7/05",
    "profile": "sport-rider-hpcc",
    "test": "Sport Rider 7/05",
    "measured_bike": {

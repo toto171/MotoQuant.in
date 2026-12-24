@@ -283,3 +283,16 @@ Report: `reports/acc_final_2026_12_21_xadv_rev_limit.json`.
 Leads: the X-ADV is still 0.42 s quick (its drag figure is uncited and its
 dual-clutch launch is not modelled); a Piaggio document that prints the V85
 TT's limit.
+
+## The 2025 MT-07 and the RC8 R (24 December 2026)
+
+The 2025 MT-07's owner's manual was read (D66-F8199-E0, first edition of
+September 2024, Tachometer): "Red zone: 10500 r/min and above". The entry is
+no longer held. It is 1.20 times the rated 8,750 rpm and moves the median of
+the sourced 500 to 700 cc twins from 1.08 to 1.11, which is now the factor for
+the rest of that class.
+
+The 1190 RC8 R's row was split at KTM's 2011 re-rating, so the reason its
+figure was held (Cycle World 7/2012 rode the later engine) is gone. The figure
+stays held for the 2011-2013 row until it is read again with a link: it is
+only 250 rpm above the rated speed.

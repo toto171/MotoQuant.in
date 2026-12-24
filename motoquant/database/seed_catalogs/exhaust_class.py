@@ -15,7 +15,8 @@ printed change) split into two groups by the size of the bike:
   stock exhaust is a large part of its restriction (noise and emission rules
   are written per bike, not per horsepower). Without Akrapovič's own tables
   (Ninja 400, CFMOTO 450) the median is +6.1 %.
-* slip-ons on bikes from 80 hp (the smallest tested is the Moto Guzzi V85 TT):
+* slip-ons on bikes from 80 hp (the smallest tested is the 2019 Moto Guzzi V85
+  TT; its later years, rated up to 4 hp less, count with it):
   seven bikes from 80 to 188 hp, -2.0 % to +2.6 %, median +0.7 %
   (``LARGE_SLIP_ON_TESTS``). Six are Akrapovič's own tables; the one
   independent test, MOTORRAD's 13 silencers on one R 1200 GS, averages -2.0 %,
@@ -38,7 +39,7 @@ from .class_gain import apply_class_gain, median_by_bike
 from .maker_dyno import MAKER_DYNO
 
 # Catalog peak power (hp) of the largest small bike and the smallest big bike
-# that were tested: CFMOTO 450SR (2022-2026) and Moto Guzzi V85 TT (2019-2026).
+# that were tested: CFMOTO 450SR (2022-2026) and Moto Guzzi V85 TT (2019-2020).
 # Defined with the fitment bands (parts/power_bands.py), which split a
 # universal exhaust's row at the same bounds (section 39).
 SMALL_MAX_HP: float = power_bands.SMALL_MAX_HP
