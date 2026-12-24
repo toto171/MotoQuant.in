@@ -83,6 +83,7 @@ from motoquant.database.seed_catalogs.full_systems import (
 )
 from motoquant.database.seed_catalogs.maker_dyno import MAKER_DYNO
 from motoquant.database.seed_catalogs.map_devices import MAP_DEVICE_GAIN
+from motoquant.database.seed_catalogs.sourced_rows import ADDED_ROWS
 from motoquant.parts import is_compatible
 from motoquant.parts.build import SKIP_SLOT_TAKEN, plan_build
 
@@ -249,6 +250,8 @@ class TestClasses:
         i4, twin_triple, litre = set(), set(), set()
         for r in _rows(conn):
             if exclusive_slot(r) not in _SLOTS or r["part_number"] in MAKER_DYNO:
+                continue
+            if r["part_number"] in ADDED_ROWS:  # its page prints its own gain
                 continue
             if _type(r) not in FULL_TYPES or r["part_number"] in LAYOUT_CODED_WRONG:
                 continue

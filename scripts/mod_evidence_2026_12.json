@@ -2786,6 +2786,33 @@
     "section_31": "Renamed to SC-Project's Oval pair Y09A-12C (exhaust_identity.py). Section 19 had kept every R1 on the strength of SC-Project's 2015-2016 R1 page; SC-Project sells no exhaust for the R1 before 2009 and no full system for any R1 of 1998-2014, so the row now fits the 2009-2014 R1 only."
    },
    {
+    "part_number": "ZTPH502SSR",
+    "fits": "Zard slip-on kit for the Triumph Rocket 3 2020-2023 (ZTP502S10SCR)",
+    "rule_adds": {
+     "models": [
+      "Rocket 3 R (2020-2026)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Rocket 3 R (2020-2026)",
+     "Rocket 3 Storm R (2024-2026)"
+    ],
+    "catalog_bikes_after": [
+     "Rocket 3 R (2020-2026)"
+    ],
+    "dropped": [
+     "Rocket 3 Storm R (2024-2026)"
+    ],
+    "sources": [
+     {
+      "url": "https://officineitalianezard.it/en/rocket-3/209-rocket-3-exhaust-slip-on-kit-20-23.html",
+      "read_1": "Duet task 4: for 2020-2023, code ZTP502S10SCR; does not fit Euro 5+ models or those with two lambda probes; the 2024-on Storm has its own kit",
+      "read_2": "'Year 2020-2023'; 'This slip-on kit does not fit with E5+ models and models equipped with 2 lambda probes'; the Storm (24-26) has its own kit",
+      "read_2_by": "the audit opening the page again"
+     }
+    ]
+   },
+   {
     "part_number": "REM-R1250GS-SLP",
     "fits": "Remus R 1250 GS slip-on: R 1200 GS / R 1250 GS / Adventure",
     "rule_adds": {
@@ -9794,6 +9821,18 @@
      "max": 0.1269,
      "bikes": 147
     }
+   },
+   "AM-LIION-HI": {
+    "claimed": "Amaron 'Li-Ion Hi-Performance' (seed.py; -2.3 kg; Rs 10,000; 134 bikes)",
+    "search_1": "Duet task 4: amaron.com/two-wheelers names one range, PRO RIDER, 'VRLA two-wheeler battery'; no lithium on it or on Amaron's R15 V4 and CB300R battery pages",
+    "search_2": "not found: the audit opened amaron.com/two-wheelers again (PRO RIDER only, VRLA) and searched for an Amaron lithium starter battery; Flipkart, Moglix and L&T SuFin list lead-acid AP-BT batteries only",
+    "nearest_real": "Amaron's lead-acid PRO RIDER; the bikes keep Shorai's and SSB's lithium rows"
+   },
+   "AMR-LFP-IN-SM": {
+    "claimed": "Amaron 'Lithium LFP Battery 150-400cc Indian' (seed.py; -3.5 kg; Rs 7,200; 140 bikes)",
+    "search_1": "Duet task 4: amaron.com/two-wheelers names one range, PRO RIDER, 'VRLA two-wheeler battery'; no lithium on it or on Amaron's R15 V4 and CB300R battery pages",
+    "search_2": "not found: the audit opened amaron.com/two-wheelers again (PRO RIDER only, VRLA) and searched for an Amaron lithium starter battery; Flipkart, Moglix and L&T SuFin list lead-acid AP-BT batteries only",
+    "nearest_real": "Amaron's lead-acid PRO RIDER; Yuasa's batteries for such bikes weigh 1.6 to 2.6 kg, so 3.5 kg off is impossible"
    }
   },
   "renamed_later": {
@@ -10185,6 +10224,178 @@
     ],
     "mass_was": -3.5,
     "note": "section 54: S&S's page prints the weights in pounds and kilograms (10.1 / 4.9 / 4 kg) with no part number; the row is the US-compliant set (1740024/B, the version Royal Enfield sells as 1990462). The race-only set (9 lb) would be -6.1 kg. Royal Enfield's page claims a 20% weight reduction, which does not match S&S's figures (52%); the row takes S&S's. Both reads were stored copies of the page."
+   },
+   "LV-14444E": {
+    "section": "mod audit section 82",
+    "code": "14444EU",
+    "bike_line": "CF Moto 800NK Advanced / Sport 2023-2024",
+    "url": "https://www.leovince.com/en-ie/product/14444eu-lv-one-evo-cf-moto-800nk-advanced-sport-2023-2024",
+    "printed": "2.55 kg, -0.35 kg vs the OEM",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "saving": -0.35,
+     "product": 2.55,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "saving": -0.35,
+     "product": 2.55,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "800NK (2023-2026)"
+    ],
+    "mass_was": -2.5,
+    "url_2": "https://www.motostorm.it/en/accessories/exhaust/leovince-one-evo-cf-moto-800nk-advancedsport.html",
+    "note": "the row's 2.5 kg was the silencer's own weight"
+   },
+   "MISTRAL-V85TT-E5": {
+    "section": "mod audit section 82",
+    "code": "MGH-V85TT-ICS-E5",
+    "bike_line": "Moto Guzzi V85 TT Euro 5 (2021-2022)",
+    "url": "https://www.stein-dinse.com/en/mistral-exhaust-conical-stainless-steel-matt-euro5/item-1-1516651.html",
+    "printed": "weight saving of 2.3 kg compared to the original exhaust",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "saving": -2.3,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "saving": -2.3,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "V85 TT (2019-2026)"
+    ],
+    "mass_was": -2.0,
+    "note": "one publisher, the dealer's copy of the maker's text"
+   },
+   "REM-R1250GS-SLP": {
+    "section": "mod audit section 82",
+    "code": "Remus 8 2.0",
+    "bike_line": "BMW R1200GS / R1250GS / Adventure 2013-2024",
+    "url": "https://www.cyclegear.com/parts/remus-8-20-slip-on-exhaust-bmw-r1200gs-r1250gs-adventure",
+    "printed": "Weight reduction of 2 lbs",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "saving": -2.0,
+     "unit": "lb"
+    },
+    "read_2_blind": {
+     "saving": -2.0,
+     "unit": "lb"
+    },
+    "fitted_bikes": [
+     "R 1250 GS (2019-2025)"
+    ],
+    "mass_was": -2.5,
+    "url_2": "https://www.motorcycleparts-hornig.com/BMW-R-1250-GS/Exhausts/Remus-8-2.html",
+    "note": "Hornig: 'almost 1 kilo lighter than the original'. +3.6 hp / +4.7 Nm on the same page stay unused, no stock figure (section 30)"
+   },
+   "TBR-S1R-R3": {
+    "section": "mod audit section 82",
+    "code": "S1R",
+    "bike_line": "Yamaha R3 2015-2024",
+    "url": "https://www.revzilla.com/motorcycle/two-brothers-s1r-slip-on-exhaust-yamaha-r3-2015-2017",
+    "printed": "Weight (lb): stock 6, Two Brothers 3.25",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "stock": 6.0,
+     "product": 3.25,
+     "change": -2.75,
+     "unit": "lb"
+    },
+    "read_2_blind": {
+     "stock": 6.0,
+     "product": 3.25,
+     "change": -2.75,
+     "unit": "lb"
+    },
+    "fitted_bikes": [
+     "MT-03 (2020-2025)",
+     "YZF-R3 (2015-2022)"
+    ],
+    "mass_was": -2.5,
+    "url_2": "https://www.twobros.com/products/yamaha-r3-2015-2024-s1r-standard-carbon-slip-on-part-number-005-4160405-s1",
+    "note": "Two Brothers lists the S1R for 'Yamaha R3 (2015-2024) / MT03 (2020-2021)'. The table's power line (37.59 to 38.36 hp) stays unused: the row keeps the small-bike class gain"
+   },
+   "YOSH-19450BP520": {
+    "section": "mod audit section 82",
+    "code": "19450BP520",
+    "bike_line": "2023-24 CF Moto 450SS/NK",
+    "url": "https://motorsportsnewswire.com/?p=186995",
+    "printed": "Stock muffler: 8.4 Lbs., Yoshimura AT-2 slip-on: 4.7Lbs.",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "stock": 8.4,
+     "product": 4.7,
+     "change": -3.7,
+     "unit": "lb"
+    },
+    "read_2_blind": {
+     "stock": 8.4,
+     "product": 4.7,
+     "change": -3.7,
+     "unit": "lb"
+    },
+    "fitted_bikes": [
+     "450NK (2024-2026)",
+     "450SR (2022-2026)"
+    ],
+    "mass_was": -2.0,
+    "note": "the 450SR is sold in the US as the 450SS"
+   },
+   "ZTPH502SSR": {
+    "section": "mod audit section 82",
+    "code": "ZTP502S10SCR",
+    "bike_line": "Triumph Rocket 3 2020-2023",
+    "url": "https://officineitalianezard.it/en/rocket-3/209-rocket-3-exhaust-slip-on-kit-20-23.html",
+    "printed": "ZARD exhaust weight: 5.5 kg, Weight saving: -7 kg",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "stock": 12.5,
+     "product": 5.5,
+     "change": -7.0,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 12.5,
+     "product": 5.5,
+     "change": -7.0,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "Rocket 3 R (2020-2026)"
+    ],
+    "mass_was": -8.0,
+    "url_2": "https://www.rideapart.com/news/534429/triumph-rocket3-zard-slip-on/",
+    "note": "the stock 12.5 kg is RideApart's, equal to Zard's 5.5 + 7"
+   },
+   "YOSH-11211AP520": {
+    "section": "mod audit section 82",
+    "code": "11211AP520",
+    "bike_line": "Suzuki Hayabusa 2022-2026",
+    "url": "https://www.yoshimura-rd.com/products/hayabusa-at2-stainless-full-exhaust-w-stainless-muffler-11211ap520",
+    "printed": "Stock exhaust system: 42.8 Lbs. VS Yoshimura AT2 full system: 14.3 Lbs.",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "stock": 42.8,
+     "product": 14.3,
+     "change": -28.5,
+     "unit": "lb"
+    },
+    "read_2_blind": {
+     "stock": 42.8,
+     "product": 14.3,
+     "change": -28.5,
+     "unit": "lb"
+    },
+    "fitted_bikes": [
+     "Hayabusa (2021-2024)",
+     "Hayabusa 25th Anniversary (2024)"
+    ],
+    "mass_was": null,
+    "note": "Yoshimura Japan prints 20.5 kg for the stock system"
    }
   },
   "not_applied": {
@@ -12976,17 +13187,18 @@
   "rows": {
    "YO-HAYA-R77-TI": {
     "model_name_was": "R-77 Hayabusa Full Titanium",
-    "model_name": "Full System Hayabusa (RS-3, R55, Tri-Oval Cyclone, R-77, AT2 or HEPTA FORCE, by generation)",
+    "model_name": "Full System Hayabusa 1999-2020 (RS-3, R55 or Tri-Oval Cyclone, by generation)",
     "kind": "Yoshimura full system",
     "fit_was": "Suzuki sport inline fours of 1,299-1,341 cc: the four Hayabusa rows",
     "listed": {
      "Hayabusa GSX1300R Gen1": "RS-3 full exhaust system YOSHIMURA438-2, GSX1300R Hayabusa 1999-2007 (dealer, closeout)",
-     "Hayabusa (2008-2012)": "R55 race full system, Hayabusa 2008-2021; Tri-Oval titanium Cyclone full system 110-509-8980, GSX1300R Hayabusa 2008-2017",
-     "Hayabusa (2021-2024)": "R-77 dual race full system, Hayabusa 2022-2024; AT2 stainless full exhaust 11211AP520; HEPTA FORCE full exhaust 110-592-A0xx0, Hayabusa 2021 on (instruction sheet)",
-     "Hayabusa 25th Anniversary (2024)": "AT2 stainless full exhaust 11211AP520, Hayabusa 25th Anniversary Edition 2024"
+     "Hayabusa (2008-2012)": "R55 race full system, Hayabusa 2008-2021; Tri-Oval titanium Cyclone full system 110-509-8980, GSX1300R Hayabusa 2008-2017"
     },
     "unverified": {},
-    "removed": {},
+    "removed": {
+     "Hayabusa (2021-2024)": "Yoshimura's AT2 full system 11211AP520 for the 2021-on bike is a row of its own (section 82; it saves 12.9 kg)",
+     "Hayabusa 25th Anniversary (2024)": "Yoshimura's AT2 full system 11211AP520 for the 2021-on bike is a row of its own (section 82; it saves 12.9 kg)"
+    },
     "urls": [
      "https://nicecycle.com/Suzuki-GSX1300R-Hayabusa-Yoshimura-Exhaust-p/yoshimura438-2.htm",
      "https://www.revzilla.com/motorcycle/yoshimura-r55-race-exhaust-system-suzuki-hayabusa-2008-2015",
@@ -12997,17 +13209,24 @@
      "https://www.yoshimura-jp.com/wp/wp-content/uploads/2025/06/110-592-A0xx0-Hayabusa21-フルエキHEPTA-FORCE-取扱説明書-1.pdf",
      "https://www.cyclegear.com/parts/yoshimura-at2-race-exhaust-system-suzuki-hayabusa-2022"
     ],
-    "removed_fit_gain_s": {},
-    "removed_fit_gain_summary_s": {
-     "bikes": 0
+    "removed_fit_gain_s": {
+     "Hayabusa (2021-2024)": 0.168,
+     "Hayabusa 25th Anniversary (2024)": 0.168
     },
-    "kept_fit_gain_summary_s": {
-     "bikes": 4,
-     "min": 0.127,
-     "median": 0.135,
+    "removed_fit_gain_summary_s": {
+     "bikes": 2,
+     "min": 0.168,
+     "median": 0.168,
      "max": 0.168
     },
-    "removed_as_covered_by_another_row": 0
+    "kept_fit_gain_summary_s": {
+     "bikes": 2,
+     "min": 0.127,
+     "median": 0.1315,
+     "max": 0.136
+    },
+    "removed_as_covered_by_another_row": 2,
+    "section_82": "Section 82 (24 Dec 2026) moved the 2021-on two bikes to row YOSH-11211AP520, Yoshimura's AT2 full system with its printed gain and weights."
    },
    "YO-1200-ALPHA": {
     "model_name_was": "1200cc Alpha Full Ti",
@@ -13021,8 +13240,8 @@
     "removed": {
      "Hayabusa GSX1300R Gen1": "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)",
      "Hayabusa (2008-2012)": "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)",
-     "Hayabusa (2021-2024)": "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)",
-     "Hayabusa 25th Anniversary (2024)": "Yoshimura's full system for it is row YO-HAYA-R77-TI (section 45)",
+     "Hayabusa (2021-2024)": "Yoshimura's AT2 full system 11211AP520 for the 2021-on bike is a row of its own (section 82; it saves 12.9 kg)",
+     "Hayabusa 25th Anniversary (2024)": "Yoshimura's AT2 full system 11211AP520 for the 2021-on bike is a row of its own (section 82; it saves 12.9 kg)",
      "FJR1300 (2013-2022)": "Yoshimura lists the R-77 slip-on only (FJR1300A 2013-2022)",
      "GSF1250 Bandit (2007-2016)": "Yoshimura lists slip-ons only (R-77, TRS, RS-3, HEPTA FORCE) for the Bandit 1250 / GSX1250FA",
      "B-King (2008-2012)": "Yoshimura lists slip-ons only (TRC, Oval) for the B-King",
@@ -13079,8 +13298,6 @@
    "YO-HAYA-R77-TI": {
     "checked": [
      "Hayabusa (2008-2012)",
-     "Hayabusa (2021-2024)",
-     "Hayabusa 25th Anniversary (2024)",
      "Hayabusa GSX1300R Gen1"
     ],
     "unverified": []
@@ -13459,12 +13676,6 @@
      "listing": "Race Tech Gold Valve fork kits for the RS250 (1997-02)"
     }
    },
-   "SH-LFX09A2": {
-    "RS250 (1995-2002)": {
-     "status": "unverified",
-     "listing": "Shorai lists an LFX battery for the RS250 (2000-04); the model is not named"
-    }
-   },
    "MM-FLAME-ADV": {
     "R 1250 GS (2019-2025)": {
      "status": "listed",
@@ -13528,10 +13739,6 @@
     "RC30 (VFR750R) (1988-1992)": "Hyperpro lists the VFR 750 F and VFR 400 RR only; neither read found a listing for the bike",
     "RG500 Gamma (1985-1987)": "neither read found a listing for the bike"
    },
-   "AG-ATX12": {
-    "RC30 (VFR750R) (1988-1992)": "Antigravity lists its ATZ10, not the ATX-12, for the RC30",
-    "RG500 Gamma (1985-1987)": "the RG500 takes a 5 Ah battery; neither read found a listing for the bike"
-   },
    "VS-RJL-PAD": {
     "RG500 Gamma (1985-1987)": "neither read found a listing for the bike"
    },
@@ -13541,9 +13748,6 @@
    "KT-RDS-SPRING": {
     "RG500 Gamma (1985-1987)": "neither read found a listing for the bike"
    },
-   "SH-LFX14A5": {
-    "RG500 Gamma (1985-1987)": "the RG500 takes a 5 Ah battery; neither read found a listing for the bike"
-   },
    "RZ-MIRROR-DELETE": {
     "RG500 Gamma (1985-1987)": "Rizoma lists block-off plates for modern bikes only; neither read found a listing for the bike"
    },
@@ -13552,10 +13756,6 @@
    },
    "HEL-BRAID-SMALLCC": {
     "NSR250R SP (1990-1993)": "neither read found a listing for the bike"
-   },
-   "SH-LFX09A2": {
-    "NSR250R SP (1990-1993)": "neither read found a listing for the bike",
-    "RGV250 Gamma (1991-1996)": "neither read found a listing for the bike"
    },
    "AG-SMALL": {
     "NSR250R SP (1990-1993)": "neither read found a listing for the bike",
@@ -17893,5 +18093,433 @@
    "BMW was read once (knfilters.ca); a second read of knfilters.com/air-filters/bmw would check 27 bikes.",
    "Hyperpro HPR-PROG-SPRING writes no sim value: narrowing it moves no time (skipped)."
   ]
+ },
+ "battery_fit": {
+  "_about": "Section 81 (24 Dec 2026). Batteries sold by case size: the stock battery each catalog bike carries, from Yuasa's 2023 application guide, and the printed weights of both batteries. read_1 by the owner's Duet task 4 for the battery weights and by the audit's size-first query for the bikes; read_2 by the audit opening each page again, and by a bike-first query of the guide.",
+  "stock_kg": {
+   "url": "https://oleje-pema.cz/products/2/034744/yuasa-catalogue.pdf",
+   "read_1": {
+    "YTX7A-BS": 2.6,
+    "YTX12-BS": 4.2,
+    "YTX14-BS": 4.6,
+    "YTX14AH-BS": 4.9,
+    "YTX20HL-BS": 6.3,
+    "YTX20CH-BS": 6.1,
+    "YIX30L": 9.9,
+    "YT12A-BS": 3.5,
+    "YT12B-BS": 4.1,
+    "YT9B-BS": 3.4,
+    "YTZ10S": 3.2,
+    "YTZ7S": 2.1
+   },
+   "read_2": {
+    "YTX7A-BS": 2.6,
+    "YTX12-BS": 4.2,
+    "YTX14-BS": 4.6,
+    "YTX14AH-BS": 4.9,
+    "YTX20HL-BS": 6.3,
+    "YTX20CH-BS": 6.1,
+    "YIX30L": 9.9,
+    "YT12A-BS": 3.5,
+    "YT12B-BS": 4.1,
+    "YT9B-BS": 3.4,
+    "YTZ10S": 3.2,
+    "YTZ7S": 2.1
+   }
+  },
+  "guide": {
+   "url": "https://www.yuasabatteries.com/wp-content/uploads/2022/12/2023-Application-Guide-.x26360.pdf",
+   "bikes": {
+    "KLX 230 (2020-2026)": "YTX7A-BS",
+    "Scout (2015-2024)": "YTX14AH-BS",
+    "Rocket 3 R (2020-2026)": "YTX20CH-BS",
+    "B-King (2008-2012)": "YTX12-BS",
+    "CBR1100XX Super Blackbird (1997-1998)": "YTX12-BS",
+    "GSX-R 1000 (2001-2002)": "YTX12-BS",
+    "GSX-R 1000 (2003-2004)": "YTX12-BS",
+    "Hayabusa (2008-2012)": "YTX12-BS",
+    "Ninja ZX-7R (2000-2003)": "YTX12-BS",
+    "RSV Mille (2001-2004)": "YTX12-BS",
+    "Speed Triple 1050 (2005-2010)": "YTX12-BS",
+    "Tuono 1000 R (2006-2010)": "YTX12-BS",
+    "V-Strom 650 (DL650) (2012-2016)": "YTX12-BS",
+    "V-Strom 650 (DL650) (2017-2023)": "YTX12-BS",
+    "Versys 650 (2015-2020)": "YTX12-BS",
+    "W800 (2019-2026)": "YTX12-BS",
+    "ZX-9R Ninja (1994-1997)": "YTX12-BS",
+    "V-Rod Muscle (2009-2017)": "YTX20HL-BS",
+    "Road Glide (2023-2026)": "YIX30L",
+    "Hayabusa GSX1300R Gen1": "YT12A-BS",
+    "Panigale V4 (2018-2024)": "YT9B-BS",
+    "YZF-R1 (2004-2006)": "YTZ10S",
+    "YZF-R1 (2007-2008)": "YTZ10S",
+    "YZF-R1 (2009-2014)": "YTZ10S",
+    "YZF-R1 4C8": "YTZ10S",
+    "YZF-R1 (2002-2003)": "YT12B-BS",
+    "YZF-R1 (2015-2019)": "YTZ7S",
+    "YZF-R1M (2015-2023)": "YTZ7S",
+    "Continental GT 650 (2018-2024)": "YTX14-BS",
+    "Interceptor 650 (2018-2024)": "YTX14-BS"
+   },
+   "note": "GSX-R 1000 '01-'04 and V-Rod '07-'17 were also read twice for section 12 ('bounds')"
+  },
+  "rows": {
+   "SH-LFX09A2": {
+    "code": "LFX09A2-BS12",
+    "case": "YTX7A-BS",
+    "kg_read_1": 0.62,
+    "kg_read_2": 0.62,
+    "urls": [
+     "https://shoraipower.com/en/battery-specifications",
+     "https://www.batterystuff.com/powersports-batteries/LFX09A2-BS12.html"
+    ],
+    "fit_was": 74,
+    "bikes": [
+     "KLX 230 (2020-2026)"
+    ],
+    "mass_was": -2.2,
+    "mass_is": -2.0
+   },
+   "SH-LFX14A5": {
+    "code": "LFX14A5-BS12",
+    "case": "YTX14AH-BS",
+    "kg_read_1": 1.07,
+    "kg_read_2": 1.07,
+    "urls": [
+     "https://shoraipower.com/en/battery-specifications",
+     "https://batterystuff.com/batteries/lfx14a5-bs12.html"
+    ],
+    "fit_was": 35,
+    "bikes": [
+     "Scout (2015-2024)"
+    ],
+    "mass_was": -2.8,
+    "mass_is": -3.8,
+    "note": "BatteryStuff: replaces YTX14AH; the guide prints 'Scout, Bobber '15-'22 YTX14AH'"
+   },
+   "SH-LFX21A6": {
+    "code": "LFX21A6-BS12",
+    "case": "YTX20CH-BS",
+    "kg_read_1": 1.36,
+    "kg_read_2": 1.36,
+    "urls": [
+     "https://shoraipower.com/en/battery-specifications",
+     "https://batterystuff.com/batteries/lfx21a6-bs12.html"
+    ],
+    "fit_was": 67,
+    "bikes": [
+     "Rocket 3 R (2020-2026)"
+    ],
+    "mass_was": -3.2,
+    "mass_is": -4.7,
+    "note": "BatteryStuff: replaces YTX20CH, YTX16-BS; no catalog bike carries a YTX16-BS"
+   },
+   "EX-ETX36A": {
+    "code": "ETX36C",
+    "case": "YTX20CH-BS",
+    "kg_read_1": 1.8,
+    "kg_read_2": 1.8,
+    "urls": [
+     "https://earthxbatteries.com/list-of-earthx-lithium-battery-models/",
+     "https://www.batterymart.com/p-ltx36c-earthx-etx36c-battery.html"
+    ],
+    "fit_was": 4,
+    "bikes": [
+     "Rocket 3 R (2020-2026)"
+    ],
+    "mass_was": -3.9,
+    "mass_is": -4.3,
+    "note": "EarthX's list has the ETX36C and ETX36D (3.9 lb) and no ETX36A; BatteryMart lists YTX20CH among the sizes the ETX36C replaces"
+   },
+   "AG-ATX12": {
+    "code": "ATX12-RS",
+    "case": "YTX12-BS",
+    "kg_read_1": 1.2,
+    "kg_read_2": 1.2,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atx12-rs/"
+    ],
+    "fit_was": 30,
+    "bikes": [
+     "B-King (2008-2012)",
+     "CBR1100XX Super Blackbird (1997-1998)",
+     "GSX-R 1000 (2001-2002)",
+     "GSX-R 1000 (2003-2004)",
+     "Hayabusa (2008-2012)",
+     "Ninja ZX-7R (2000-2003)",
+     "RSV Mille (2001-2004)",
+     "Speed Triple 1050 (2005-2010)",
+     "Tuono 1000 R (2006-2010)",
+     "V-Strom 650 (DL650) (2012-2016)",
+     "V-Strom 650 (DL650) (2017-2023)",
+     "Versys 650 (2015-2020)",
+     "W800 (2019-2026)",
+     "ZX-9R Ninja (1994-1997)"
+    ],
+    "mass_was": -3.2,
+    "mass_is": -3.0
+   },
+   "AG-ATX20": {
+    "code": "ATX20-RS",
+    "case": "YTX20HL-BS",
+    "kg_read_1": 1.72,
+    "kg_read_2": 1.72,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atx20-rs/"
+    ],
+    "fit_was": 62,
+    "bikes": [
+     "V-Rod Muscle (2009-2017)"
+    ],
+    "mass_was": -3.8,
+    "mass_is": -4.6,
+    "note": "Antigravity does not recommend the RE-START battery for V-twins over 103 cu in, so the Harley-Davidson and Indian big twins with a 20 Ah battery are left out; the V-Rod is 1250 cc"
+   },
+   "AG-ATX30": {
+    "code": "ATX30-HD",
+    "case": "YIX30L",
+    "kg_read_1": 3.54,
+    "kg_read_2": 3.54,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/automotive/atx30-hd/"
+    ],
+    "fit_was": 283,
+    "bikes": [
+     "Road Glide (2023-2026)"
+    ],
+    "mass_was": -2.2,
+    "mass_is": -6.4,
+    "note": "the page: the HD 'do[es] not have our RE-START'; the RE-START version is the ATX30-RS (2.6 kg)"
+   },
+   "SHR-HAYABUSA-LFX": {
+    "code": "LFX14A1-BS12",
+    "case": "YT12A-BS",
+    "kg_read_1": 0.92,
+    "kg_read_2": 0.92,
+    "urls": [
+     "https://shoraipower.com/en/battery-specifications",
+     "https://motowheels.com/pdf/56319"
+    ],
+    "fit_was": 1,
+    "bikes": [
+     "Hayabusa GSX1300R Gen1"
+    ],
+    "mass_was": -2.85,
+    "mass_is": -2.6,
+    "note": "Shorai's guide names the LFX14A1 as the direct replacement for the 1999-2007 Hayabusa"
+   },
+   "SHR-PANIV4R-LFX": {
+    "code": "LFX14A2-BS12",
+    "case": "YT9B-BS",
+    "kg_read_1": 0.7,
+    "kg_read_2": 0.7,
+    "urls": [
+     "https://shoraipower.com/en/battery-specifications",
+     "https://motowheels.com/i-6922511-shorai-lithium-iron-lifepo4-battery-lfx14a2-bs12.html"
+    ],
+    "fit_was": 2,
+    "bikes": [
+     "Panigale V4 (2018-2024)"
+    ],
+    "mass_was": -2.1,
+    "mass_is": -2.7,
+    "note": "Yuasa lists the YT9B-BS for the standard Panigale V4 and the V4S / V4R ('18-UP); Ducati's V4 R data sheet lists a lithium-ion battery as standard, so the row is the V4's. The 2025 V4 is a new bike the 2023 guide cannot cover"
+   },
+   "AGV-R1-RESTART": {
+    "code": "ATZ10-RS",
+    "case": "YTZ10S",
+    "kg_read_1": 1.17,
+    "kg_read_2": 1.17,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz10-rs/"
+    ],
+    "fit_was": 7,
+    "bikes": [
+     "YZF-R1 (2004-2006)",
+     "YZF-R1 (2007-2008)",
+     "YZF-R1 (2009-2014)",
+     "YZF-R1 4C8"
+    ],
+    "mass_was": -2.2,
+    "mass_is": -2.0
+   },
+   "AGV-R1-AT12BS": {
+    "code": "AT12BS-RS",
+    "case": "YT12B-BS",
+    "kg_read_1": 1.06,
+    "kg_read_2": 1.06,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/at12-bs-rs",
+     "https://www.sportbiketrackgear.com/antigravity-at12bs-yamaha-yzf-r1-98-03-lithium-ion-battery/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "YZF-R1 (2002-2003)"
+    ],
+    "mass_was": null,
+    "mass_is": -3.0
+   },
+   "AGV-R1-ATZ7": {
+    "code": "ATZ7-RS",
+    "case": "YTZ7S",
+    "kg_read_1": 0.6,
+    "kg_read_2": 0.6,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz7-rs/",
+     "https://www.sportbiketrackgear.com/antigravity-atz7-yamaha-yzf-r1-15-18-lithium-ion-battery/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "YZF-R1 (2015-2019)",
+     "YZF-R1M (2015-2023)"
+    ],
+    "mass_was": null,
+    "mass_is": -1.5
+   },
+   "EXD-RE650-IND": {
+    "code": "Xplore XLTX14",
+    "case": "YTX14-BS",
+    "kg_read_1": 5.0,
+    "kg_read_2": 5.0,
+    "urls": [
+     "https://www.exidecare.com/brand/exide-xplore",
+     "https://www.batteryboss.in/battery/exide-xplore-xltx14-14ah"
+    ],
+    "fit_was": 6,
+    "bikes": [
+     "Continental GT 650 (2018-2024)",
+     "Interceptor 650 (2018-2024)"
+    ],
+    "mass_was": 0.85,
+    "mass_is": 0.4,
+    "note": "Exide lists no 'Industrial' battery; the XLTX14 is the YTX14-BS size (150 x 87 x 146 mm), which Yuasa lists for the Interceptor 650 and Continental GT 650. The row's own shop link names the XLTX-14 for both"
+   }
+  },
+  "leads": [
+   "BMW R 18: the guide prints GYZ32HL / YIX30L-BS under a row labelled '2500 R18'",
+   "Antigravity's ATX12-RS also replaces the YTX14-BS (4.6 kg, -3.4 kg)",
+   "generic rows SH-LFX-SPORT, SSB-ULTRA, AG-SMALL and BL-EVO3 name a range, not a battery: their savings stay unsourced, and exceed the battery of bikes that carry a YTZ7S (2.1 kg) or smaller",
+   "Triumph Rocket 3 Storm R (2024 on) is not in the 2023 guide"
+  ]
+ },
+ "sourced_rows": {
+  "_about": "Section 82. Printed figures other than weights. read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind).",
+  "AR-VS650-SLIP": {
+   "urls": [
+    "https://www.brixiamoto.com/en/arrow-motorcycle-exhaust-silencer-72622akn-71677kz-1693490.html",
+    "https://www.motorcycleraceparts.co.uk/suzuki-dl650-v-strom-arrow-exhaust-with-aluminium-carbon-silencer"
+   ],
+   "read_1": {
+    "hp": 3.5,
+    "nm": 2.35
+   },
+   "read_2": {
+    "hp": 3.5,
+    "nm": 2.35
+   },
+   "note": "66.00 to 69.5 hp at 8900 rpm, 2017-2020 bike, with an Arrow link pipe; the 2012-2016 bike has the same engine"
+  },
+  "TRASK-ASSAULT-M8": {
+   "urls": [
+    "https://traskperformance.com/pages/assault-turbo-kits",
+    "https://hotbike.com/?p=6131"
+   ],
+   "read_1": {
+    "psi": 8
+   },
+   "read_2": {
+    "psi": 8
+   }
+  },
+  "TRASK-VT-TURBO": {
+   "urls": [
+    "https://traskperformance.com/pages/trask-turbo-systems",
+    "https://hotbike.com/?p=895"
+   ],
+   "read_1": {
+    "psi": 8
+   },
+   "read_2": {
+    "psi": 8
+   },
+   "note": "no Indian on Trask's list (section 80)"
+  },
+  "RCC-ZX14-S1": {
+   "urls": [
+    "https://rccturbos.com/products/current-turbo-kits/kawasaki-zx14/kawasaki-zx14-stage-1-turbo-system",
+    "https://store.schnitzracing.com/turbo-kit-stage-1-kawasaki-zx14r-12-26/?sku=RCC-ZX14-S1-GEN2"
+   ],
+   "read_1": {
+    "psi": 4
+   },
+   "read_2": {
+    "psi": 4
+   },
+   "note": "4 psi for 2012-2025, 6 psi for 2006-2011; 260 hp at the wheel on the stock engine; no intercooler in the contents or options. Applied in maker_boost_kits.py"
+  },
+  "MPS-AS-KILL": {
+   "urls": [
+    "https://www.mpsracing.com/instructions/MPS/Sport_Air_Shift_NewKills.pdf"
+   ],
+   "read_1": {
+    "kill_ms": 60,
+    "range_ms": [
+     10,
+     100
+    ]
+   },
+   "read_2": {
+    "kill_ms": 60,
+    "range_ms": [
+     10,
+     100
+    ]
+   },
+   "note": "'Kill time is the amount of time the engine stays dead between gears during a shift.' Fixed 25 ms delay from air valve to kill"
+  },
+  "MPS-AS-AUTO": {
+   "urls": [
+    "https://www.mpsracing.com/instructions/MPS/Auto_Sport_Air_Shift.pdf"
+   ],
+   "read_1": {
+    "kill_ms": 75,
+    "range_ms": [
+     50,
+     100
+    ]
+   },
+   "read_2": {
+    "kill_ms": 75,
+    "range_ms": [
+     50,
+     100
+    ]
+   },
+   "note": "'We generally start at around 75 ms. of kill time.'"
+  },
+  "YOSH-11211AP520": {
+   "urls": [
+    "https://www.yoshimura-rd.com/products/hayabusa-at2-stainless-full-exhaust-w-stainless-muffler-11211ap520"
+   ],
+   "read_1": {
+    "hp_pct": 4,
+    "torque_pct": 2
+   },
+   "read_2": {
+    "hp_pct": 4,
+    "torque_pct": 2
+   },
+   "note": "'Max HP was boosted by almost 4% and max torque was enhanced by over 2%'; no tune mentioned. Akrapovic's table for the same bike: +4.3 %"
+  },
+  "not_applied": {
+   "TBR-VULCAN-S-M2": "+6.24 hp (56.24 to 62.48): the page still does not say whether a fuel tune was fitted, so it stays a lead (section 30)",
+   "TYGA-EXCS-0010": "+4.7 hp (58.3 to 63.0) is printed only in a dyno chart image; one reader, and the audit could not open the image. The row keeps +8 hp, unsourced",
+   "DNA-S2": "+1.2 % power and +3.5 % torque on one bike; the row stands for 363",
+   "GF-DF-WAVE-F": "-0.9 kg on one bike, near the row's -0.8; the row stands for 78",
+   "YO-R77-600-SS": "R6 -10.7 lb, GSX-R600 -6.9 lb, ZX-6R -10.8 lb (a 3/4 system for the 2019-on bike the row does not fit): two usable bikes of 13, median near the row's -4.8 kg",
+   "YO-R77-1K-SS": "GSX-R1000 -8.7 lb; the R1 and ZX-10R figures are 3/4 systems on the stock headers",
+   "one figure per bike": "AK-SLIP-TI-S, LV-10-TI-S, M4-GP-1K-TI, TBR-M1-SS, TBR-M2-1K-FS, YSM-GSXR1K-RACE: the makers print a saving per bike and a row writes one; fewer than three fitted bikes were found for each",
+   "MPS-AS-RSR": "the module's range is 0-150 ms with no setting printed"
+  }
  }
 }

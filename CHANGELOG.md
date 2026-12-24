@@ -35,6 +35,20 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   0.408 -> 0.461 s, entry 200-300 0.168 -> 0.217 s
   (reports/duet_measured_tests_2026_12.md).
 
+### Fixed — batteries fit by case size; 14 more part values are the makers' own (2026-12-24)
+- A battery sold for one case size now fits only the bikes Yuasa lists with
+  that size, and saves the printed difference between the two batteries
+  (`battery_fit.py`). Shorai's LFX21A6 goes from 67 bikes to one, Antigravity's
+  ATX30 from 283 to one. The R1 gets three batteries, one per size Yamaha has
+  used. Amaron's two lithium rows are removed: it sells none.
+- Printed weights for six exhausts, and Yoshimura's AT2 full system for the
+  2021-on Hayabusa as a row of its own (-12.9 kg, +4% power).
+- RCC's ZX-14R turbo kit runs the 4 psi RCC prints, not 14 psi with an
+  intercooler: its gain falls from 0.71 s to 0.44 s. Trask's V-twin system
+  runs 8 psi. MPS's air shifters take at least their 60 and 75 ms engine cut.
+- Parts 504 -> 505, fits 35,682 -> 34,867, parts with an unsourced value
+  275 -> 255; no stock time changes (report sections 81-82).
+
 ### Changed — 121 more ratings carry their maker's kW (2026-12-24)
 - The scored catalog rows that had never been read, and the ones left open
   because their sources disagreed, now carry `rated_power` with two reads

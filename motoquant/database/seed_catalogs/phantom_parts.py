@@ -495,6 +495,18 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "the same K&N replacement filter as row KN-DROP, which keeps the "
         "bikes K&N lists; no Indian-market range of that name is sold",
     ),
+    # section 81: Amaron sells no lithium two-wheeler battery
+    "AM-LIION-HI": (
+        "Amaron 'Li-Ion Hi-Performance' battery (fitted 134 bikes), Rs 10,000",
+        "Amaron's two-wheeler page names one range, PRO RIDER, a 'VRLA "
+        "two-wheeler battery'; no lithium battery there or in a second search",
+    ),
+    "AMR-LFP-IN-SM": (
+        "Amaron 'Lithium LFP Battery 150-400cc Indian' (fitted 140 bikes), Rs 7,200",
+        "Amaron's two-wheeler page names one range, PRO RIDER, a 'VRLA "
+        "two-wheeler battery'; the 3.5 kg it took off is also more than the "
+        "1.6-2.6 kg batteries of these bikes weigh",
+    ),
 }
 
 

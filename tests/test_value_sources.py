@@ -166,8 +166,10 @@ class TestShippedMarks:
         # after section 74 removed four Nitrous Express rows; 475 after section
         # 76 removed the Rapid Bike EVO's two duplicate rows; 473 after
         # section 77 removed the PCVI Stage 1/2 rows; 471 after section 78
-        # removed K&N's Cruiser and Indian 150-400 filter rows
-        assert len(writing) == 471
+        # removed K&N's Cruiser and Indian 150-400 filter rows; 472 after
+        # sections 81 and 82 (two Amaron rows out, two R1 batteries and
+        # Yoshimura's AT2 system for the Hayabusa in)
+        assert len(writing) == 472
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -199,8 +201,11 @@ class TestShippedMarks:
         # section 67 removed the TTS S 1000 RR supercharger (unsourced mass);
         # 278 after section 68 removed Holley's Hayabusa nitrous row; 276
         # after section 69 removed two more nitrous rows (unsourced mass); 275
-        # after section 74 removed NX's 60022P row (unsourced mass)
-        assert len(marked) == 275
+        # after section 74 removed NX's 60022P row (unsourced mass); 255
+        # after sections 81-82: eleven batteries and six exhausts have their
+        # weight change printed, the V-Strom 650 silencer its gain, and
+        # Amaron's two rows are gone
+        assert len(marked) == 255
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -212,8 +217,9 @@ class TestShippedMarks:
         # removed two carburettor rows; 42 after section 37; 41 after section 38;
         # 39 after section 39 (four flat-hp generic exhausts out, the two
         # between-band rows carry the unsourced stand-in); 45 after section 52
-        # restored Two Brothers' VMAX row and five two-stroke rows
-        assert len(power) == 45
+        # restored Two Brothers' VMAX row and five two-stroke rows; 44 since
+        # Arrow's V-Strom 650 silencer has a printed gain (section 82)
+        assert len(power) == 44
 
     def test_class_gains_and_maker_tables_are_not_marked_for_power(self, conn):
         for row in _rows(conn):
@@ -293,7 +299,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 275
+            assert res["marks_changed"] == 255
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):
@@ -330,7 +336,7 @@ class TestPatchAndSeed:
             logging.disable(logging.NOTSET)
         for row in rows:
             assert _mark(row) == unsourced_paths(row), row["part_number"]
-        assert sum(1 for r in rows if _mark(r)) >= 275
+        assert sum(1 for r in rows if _mark(r)) >= 255
         # the fresh seed holds only the reference bikes, so check the rule
         x = next(r for r in rows if r["part_number"] == _XTREME)
         assert "chain_pitch" not in json.loads(x["fitment_rules"])["match"]
