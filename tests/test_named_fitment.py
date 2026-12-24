@@ -809,6 +809,8 @@ DROPPED = {
     "RB-EVO-UNIV": _RB_EVO_DROPPED,
     "DJ-PC6": _PC6_DROPPED,
     "KN-DROP": _KN_DROPPED,
+    # section 84: Arrow lists a full system for the 2025-on V4 only
+    "ARR-PANI-V4R-FULL": {"Panigale V4 (2018-2024)", "Panigale V4R (2019-2025)"},
 }
 # Bikes a row gained: the MWR filter's 375 cc floor left out every 373 cc
 # KTM 390 and both Husqvarna 401s (section 26). Each is a KTM 390 MWR lists
@@ -932,7 +934,7 @@ for _pn, _lost in _SECTION_80_DROPPED.items():
     if _pn in GAINED:
         GAINED[_pn] = _gained - _lost
 # A row whose name names one generation of a model (section 31).
-NAMED_GENERATION = {"SCP-R1-FULL": "(2009-2014)"}
+NAMED_GENERATION = {"SCP-R1-FULL": "(2009-2014)", "ARR-PANI-V4R-FULL": "(2025)"}
 
 OTHER_PART_FROM_MAKER = {
     ("DNA-M1KRR-AF", "M 1000 RR (2025)"),

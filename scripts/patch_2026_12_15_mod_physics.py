@@ -85,6 +85,7 @@ def _nitrous(shot_hp: float, stages: int = 1) -> dict:
 
 # part_number -> the fix. "drop": param paths to remove from each param dict;
 # "set": paths to write; "category": the category to file the part under.
+# Twelve rows left with mod audit section 83 (no such product, or a copy).
 FIXES: dict[str, dict] = {
     # 1. steering dampers
     "GPR-STV-RE650": {
@@ -103,21 +104,13 @@ FIXES: dict[str, dict] = {
         for pn in (
             "YSS-R15V4-REAR",
             "KYB-NS200-REAR",
-            "SHW-RE650-REAR",
             "OHL-R1-REAR",
             "KTH-HAYABUSA-REAR",
             "YSS-APACHE310-REAR",
-            "KYB-GSXR1K-REAR",
-            "AND-PANIV4R-REAR",
             "SHW-ZX10R-REAR",
         )
     },
     # 3. lowering products: CoG drop = half the stated rear drop
-    "GF-LOWER-KIT": {
-        "drop": {"param_multipliers": [_COG]},
-        "set": {"param_deltas": {_COG: -15.0}},
-        "category": "lowering_kit",
-    },
     "BR-LOWER-LINK": {
         "drop": {"param_multipliers": [_COG]},
         "set": {"param_deltas": {_COG: -12.5}},
@@ -152,13 +145,8 @@ FIXES: dict[str, dict] = {
         }
         for pn, ms in (
             ("HT-IQSE-IN", 60),  # 100 - 40
-            ("TL-INT-SEA", 65),  # 100 - 35
-            ("DJ-QEM-ENTRY", 70),  # 100 - 30
-            ("TRG-R1-QS", 50),  # stated shift_time_ms
-            ("HT-IO-HAYABUSA-QS", 55),
-            ("SPE-GSXR1K-QS", 52),
+            ("SPE-GSXR1K-QS", 52),  # stated shift_time_ms
             ("NSF-PANIV4R-QS", 54),
-            ("TRG-M1KRR-QS", 51),
         )
     },
     # 6. fuel hardware: no power of its own
@@ -169,9 +157,6 @@ FIXES: dict[str, dict] = {
             "ID-1000X",
             "WAL-450-PUMP",
             "RAD-SURGE-TANK",
-            "BSH-R1-PUMP",
-            "ARO-GSXR1K-RAIL",
-            "BSH-PANIV4R-PUMP",
         )
     },
     "ID-ID725-x4": {"drop": {"param_multipliers": [_HP]}},

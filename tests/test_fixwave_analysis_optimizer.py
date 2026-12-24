@@ -101,7 +101,7 @@ class TestCombinedBuildIsFullSim:
         res = optimize_build(
             cfg,
             60_000,
-            _PoolRepo(repo, [13, 408, 359, 289, 88, 11, 354]),
+            _PoolRepo(repo, [13, 408, 82, 289, 88, 11]),
             profile="street_legal",
             bike_model_id=5,
             surrogate=surrogate,
@@ -121,7 +121,7 @@ class TestCombinedBuildIsFullSim:
 
 # ─────────────────────── feature-blind fallback ───────────────────────
 class TestFeatureBlindFallback:
-    @pytest.mark.parametrize("part_id,bike_id", [(548, 1), (546, 2), (550, 49)])
+    @pytest.mark.parametrize("part_id,bike_id", [(548, 1), (549, 58)])
     def test_blind_plus_visible_part_is_full_simmed(
         self, conn, repo, surrogate, part_id, bike_id
     ):
@@ -160,7 +160,7 @@ class TestForcedInductionSlot:
         res = optimize_build(
             _cfg(conn, 11),
             450_000,
-            _PoolRepo(repo, [141, 140, 336, 408, 354]),
+            _PoolRepo(repo, [141, 140, 336, 408, 88]),
             bike_model_id=11,
         )
         boost = [p for p in res.parts if p.category in ("boost_kit", "nitrous")]
@@ -196,13 +196,14 @@ class TestForcedInductionSlot:
 class TestSlotStacking:
     def test_quickshifter_module_in_ecu_category_does_not_stack(self, conn, repo):
         # HealTech QS module (117, filed under 'ecu') stacked with a real QS
-        # (359): its absolute 60 ms override replaced 48 ms -> ₹33,951 spent
-        # on a regression.
+        # (359, removed in mod audit section 83; Dynojet's DJ-PCQS, 82, now):
+        # its absolute 60 ms override replaced 48 ms -> ₹33,951 spent on a
+        # regression.
         res = optimize_build(
-            _cfg(conn, 5), 150_000, _PoolRepo(repo, [359, 117]), bike_model_id=5
+            _cfg(conn, 5), 150_000, _PoolRepo(repo, [82, 117]), bike_model_id=5
         )
         ids = {p.part_id for p in res.parts}
-        assert not {359, 117} <= ids
+        assert not {82, 117} <= ids
 
     def test_fuel_and_bodywork_parts_one_per_slot(self, conn, repo):
         from motoquant.analysis.roi import part_slot
@@ -233,12 +234,13 @@ class TestBuildNeverWorseThanItsParts:
         # rear 50T (31), each ~-0.11 s alone; together (+39% final drive) the
         # turbo build verified 0.83 s slower than the turbo alone. (The audit's
         # turbo, HKS's generic kit 137, left the catalog in mod audit section
-        # 61; Schnitzer's Hayabusa turbo kit 96 stands in.)
+        # 61; RCC's 2008-2020 Hayabusa turbo kit 96 stands in, at ₹4.9 lakh
+        # since section 84.)
         cfg = _cfg(conn, 11)
         cfg.tires.mu_peak = 1.92
         res = optimize_build(
             cfg,
-            400_000,
+            600_000,
             _PoolRepo(repo, [96, 31, 274]),
             profile="full_race",
             bike_model_id=11,
@@ -261,7 +263,7 @@ class TestVerifiedRoiMetrics:
         res = optimize_build(
             _cfg(conn, 11),
             450_000,
-            _PoolRepo(repo, [408, 354, 56, 25]),
+            _PoolRepo(repo, [408, 88, 56, 25]),
             profile="street_legal",
             bike_model_id=11,
             surrogate=surrogate,
@@ -310,9 +312,10 @@ class TestCandidateDiscovery:
     def test_optimizer_discovers_every_compatible_part(self, conn, repo):
         compatible = repo.search(bike_model_id=3, limit=10**6)
         # 149 since mod audit section 61 removed three generic boost kits;
-        # 138 since section 81 fits batteries by their case size
-        assert len(compatible) > 130
-        pool = _PoolRepo(repo, [354])
+        # 138 since section 81 fits batteries by their case size; 125 since
+        # section 83 removed parts their makers do not sell
+        assert len(compatible) > 120
+        pool = _PoolRepo(repo, [88])
         optimize_build(_cfg(conn, 3), 10_000, pool, bike_model_id=3)
         assert len(pool.discovered) == len(compatible)
         # This bike has fewer compatible parts (158) than the old cap of 200
@@ -336,7 +339,7 @@ class TestNativeScoring:
         res = optimize_build(
             _cfg(conn, 5),
             60_000,
-            _PoolRepo(repo, [13, 408, 359, 88]),
+            _PoolRepo(repo, [13, 408, 82, 88]),
             bike_model_id=5,
             surrogate=surrogate,
             surrogate_source="numpy",

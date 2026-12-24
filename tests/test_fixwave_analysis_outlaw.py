@@ -57,7 +57,8 @@ class _PoolRepo:
         return getattr(self._repo, name)
 
 
-_POOL = [354, 31, 50, 141, 56, 359, 25]  # 141 replaces NX 143 (mod audit s. 74)
+# 141 replaces NX 143 (mod audit s. 74); 88 and 82 replace 354 and 359 (s. 83)
+_POOL = [88, 31, 50, 141, 56, 82, 25]
 
 
 class TestTyreCostCountsAgainstTheBudget:

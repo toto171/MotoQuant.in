@@ -149,14 +149,12 @@ LARGE_SLIP_ON_POWER_SOURCE = (
 # Enfield 350 exhaust).
 SMALL_EXHAUSTS: frozenset[str] = frozenset(
     {
-        "AR-RE650-FS",
         "RB-SHORTY-IN",
         "AKR-SO-KTM390",
         "DAY-TPS-150",
         "YOSHI-TRC-ZX25R",
         "AR-GP1R-CBR250",
         "ZRD-CONICAL-RE",
-        "VH-ELIM-X440",
         "SS-GN-RE650-V2",
         "GPR-EVO4-HIM",
         "TBR-S1R-R3",
@@ -215,7 +213,7 @@ LARGE_SLIP_ONS: frozenset[str] = frozenset(
         "TBR-REBEL1100-M2",
         "SS-FTR1200-SLIP",
         "TBR-HAYABUSA-SLP",
-        "HPC-M1KRR-SLP",
+        "LEO-RSV4-LVONE",
         "REM-R1250GS-SLP",
         "SAS-LRST-SLP",
         "SCP-T25A-102C",

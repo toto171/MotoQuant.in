@@ -98,7 +98,8 @@ NESTED_CONSTRAINT_KEYS = {
 # removed the PCVI Stage 1/2 rows; 506 -> 504: section 78 removed two K&N
 # filter copies; 504 -> 505: sections 81-82 removed Amaron's two lithium rows
 # and added two R1 batteries and Yoshimura's AT2 system for the Hayabusa.
-MIN_CATALOG_PARTS = 505
+# 505 -> 470: section 83 removed 35 parts their makers do not sell.
+MIN_CATALOG_PARTS = 470
 
 
 @pytest.fixture(scope="module")

@@ -497,7 +497,6 @@ LITRE_SUPERBIKE_FULL_SYSTEMS: frozenset[str] = frozenset(
         "YSM-GSXR1K-RACE",
         "TRM-ZX10R-FULL",
         "ARR-PANI-V4R-FULL",
-        "LEO-RSV4-LVONE",
         # (SC-Project's two generic 1000 cc systems were removed and its R1
         # row is a pair of slip-ons since section 31)
     }

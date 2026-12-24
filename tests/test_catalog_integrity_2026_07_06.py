@@ -172,7 +172,7 @@ STROKE_GATED_PARTS = [
     ("Race Dynamics", "PowerTRONIC V4 Piggyback (Indian 200-400cc FI)"),
     ("Healtech", "iQSE Quick Shifter Indian 200-400"),
     ("Aracer", "RC Mini X (SE Asia 150cc FI)"),
-    ("Translogic", "Intellishift SE Asia 150cc"),
+    # ("Translogic", "Intellishift SE Asia 150cc") removed in mod audit section 83
     # ("K&N", "Replacement Air Filter Indian 150-400") removed in mod audit
     # section 78, a copy of row KN-DROP
 ]
@@ -258,7 +258,7 @@ class TestModelNameLeaks:
     def test_streetfighter_v4_no_panigale_v4r_parts(self, conn, repo):
         bike = _bike_id(conn, "Ducati", "Streetfighter V4 (2020")
         for brand, name in [
-            ("Arrow", "Full System Ducati Panigale V4R (1103cc)"),
+            ("Arrow", "Competition Full System Ducati Panigale V4 2025 (71253CP)"),
             ("Power Commander", "V Ducati Panigale V4R (1103cc)"),
             ("Shorai", "LFX14A2-BS12 Lithium Battery Ducati Panigale V4 (1103cc)"),
         ]:
@@ -275,7 +275,7 @@ class TestModelNameLeaks:
         bike = _bike_id(conn, "Suzuki", "GSX-S1000GT")
         for brand, name in [
             ("Woolich Racing", "GSX-R 1000 K5 Stage 1 Flash"),
-            ("Schnitz", "RS-3 Wheelie Bar (GSX-R 1000)"),
+            ("Pingel", "Wheelie Bar Suzuki GSX-R1000"),
         ]:
             part = _part_id(conn, brand, name)
             assert not _matches(repo, bike, part), f"leak: {brand} {name}"
@@ -289,7 +289,6 @@ class TestModelNameLeaks:
         bike = _bike_id(conn, "KTM", "390 Adventure (2020")
         for brand, name in [
             ("Akrapovic", "Slip-On Line Duke 390 / RC 390"),
-            ("Carbonin", "Carbon Fiber Race Fairing KTM RC 390"),
             ("Race Dynamics", "RD Duke 390 ECU Tune"),
         ]:
             part = _part_id(conn, brand, name)

@@ -24,7 +24,8 @@ twice (``scripts/mod_evidence_2026_12.json``, "filter_types").
   row's own retailer page (MWR MC-050-15) says it "is perfectly
   interchangeable with the original, does not require modifications". Both
   are drop-in elements and carry the drop-in class gain.
-* **DNA Stage 2** (``DNA-S2``, ``DNA-STAGE2-I4``). DNA's Stage 2 kit is
+* **DNA Stage 2** (``DNA-S2``, and an inline-four row removed in section
+  83, ``phantom_parts.py``). DNA's Stage 2 kit is
   "designed to replace the stock air filter and the stock plastic air box
   intake cover" and "eliminates the O.E.M. intake snorkel": an airbox-lid
   kit, not a drop-in element. ``DNA-S2`` was typed drop-in and so carried
@@ -32,7 +33,6 @@ twice (``scripts/mod_evidence_2026_12.json``, "filter_types").
   lid-kit test was found, so it keeps the same factor as a stand-in, now
   marked unsourced like the other lid kits (its catalog entry's flat +1.5 hp
   would be +6 % on a 24 hp single, the problem the drop-in class fixed).
-  ``DNA-STAGE2-I4`` was typed as a foam cone; its labelled value is kept.
 
 The old type is kept in ``specifications["type_was"]``.
 """
@@ -54,7 +54,6 @@ FILTER_TYPES: dict[str, tuple[str, str]] = {
     "BMC-RACE": ("race_kit", DROP_IN),
     "BMC-RFD180-GSXR": ("race_cone", DROP_IN),
     "DNA-S2": (DROP_IN, AIRBOX_KIT),
-    "DNA-STAGE2-I4": ("cone", AIRBOX_KIT),
     "SPRINT-P08-PANI": ("race_cone", DROP_IN),
     "MWR-PRO-KTM390": ("cone", DROP_IN),
 }
@@ -67,12 +66,6 @@ FILTER_IDENTITY: dict[str, tuple[str, str | None, tuple[str, ...]]] = {
         "BMC FM529/04RACE race panel filter for the 2008-2020 Hayabusa; "
         "fits the stock airbox in place of the original element",
         ("diameter_mm", "flow_improvement"),
-    ),
-    "DNA-STAGE2-I4": (
-        "Stage 2 Intake Kit I4 600+",
-        "DNA Stage 2 kit: filter plus airbox intake cover, snorkel removed; "
-        "+3.2% peak power, unsourced",
-        ("diameter_mm",),
     ),
     "SPRINT-P08-PANI": (
         "P08 Ducati V4 Panigale",

@@ -78,8 +78,8 @@ def _post(path, body):
     return client.post(path, json=body)
 
 
-# Part 48 adds +10 hp; part 354 multiplies power by 1.032. They do not commute.
-_ECU, _FILTER = 48, 354
+# Part 48 adds +10 hp; part 88 multiplies power by 1.015. They do not commute.
+_ECU, _FILTER = 48, 88
 _PLACE = {"bike_id": 3, "location": "Lonavala", "lat": 18.75, "lon": 73.4}
 
 

@@ -86,10 +86,10 @@ KEPT: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "KT-DDS-RAZOR": {
+        # the row is K-Tech's 35DDS Pro since section 84 (product_names.py)
         _RC30: (
-            "unverified",
-            "K-Tech lists its 35DDS Pro rear shock for the VFR750 RC30 "
-            "(1987-1993); the DDS Razor is not named",
+            "listed",
+            "K-Tech lists its 35DDS Pro rear shock for the VFR750 RC30 (1987-1993)",
         ),
     },
     "KT-RDS-SPRING": {
@@ -182,10 +182,7 @@ _I4 = "an inline-four part (its name or rule says I4); " + _NONE
 # part_number -> bike -> why the fit goes when the layout is corrected
 DROPPED: dict[str, dict[str, str]] = {
     "STM-SLP-I4": {_RC30: _I4},
-    "DNA-STAGE2-I4": {_RC30: _I4},
     "HEALTECH-IQSE1-I4": {_RC30: _I4},
-    "DJ-QEM-I4": {_RC30: _I4},
-    "RB-QS4-USB": {_RC30: _I4},
     "AN-MISANO-FK": {_RC30: "Andreani lists the VFR 750 F (1994-97) only; " + _NONE},
     "YSS-MX456": {_RC30: "YSS lists the VFR 750 F (1990-95) only; " + _NONE},
     "HP-STREETBOX": {
@@ -205,7 +202,8 @@ DROPPED: dict[str, dict[str, str]] = {
     # the row is NOS's single-cylinder four-stroke kit, so no layout reaches
     # the two-stroke V-twin. The battery rows AG-ATX12, SH-LFX14A5 and
     # SH-LFX09A2 left it in section 81: they fit the bikes Yuasa lists with
-    # the battery each replaces, so no layout reaches these bikes.
+    # the battery each replaces, so no layout reaches these bikes. DNA-STAGE2-I4
+    # and DJ-QEM-I4 were removed in section 83 (phantom_parts.py).
 }
 
 # Rows named for one bike: the rule keys to drop (and set) so that the fit

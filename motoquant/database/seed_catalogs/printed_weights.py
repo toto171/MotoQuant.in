@@ -184,6 +184,22 @@ PRINTED_WEIGHTS: dict[str, dict] = {
         "product": 14.3,
         "bikes": ("Hayabusa (2021-2024)", "Hayabusa 25th Anniversary"),
     },
+    # section 84
+    "LEO-RSV4-LVONE": {
+        "maker": "LeoVince",
+        "code": "8439S",
+        "unit": "kg",
+        "saving": -7.74,
+        "bikes": ("RSV4 1000",),
+    },
+    "YOSHI-TRC-ZX25R": {
+        "maker": "Yoshimura Japan",
+        "code": "110-238-8180",
+        "unit": "kg",
+        "stock": 8.6,
+        "product": 4.1,
+        "bikes": ("Ninja ZX-25R",),
+    },
 }
 
 

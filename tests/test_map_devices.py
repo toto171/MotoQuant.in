@@ -40,6 +40,7 @@ from motoquant.database.parts_repo import enrich_bike_row_for_fitment
 from motoquant.database.seed_catalogs.map_devices import (
     MAP_DEVICE_GAIN,
     MAP_DEVICE_TESTS,
+    UNLISTED_FEATURES,
     apply_map_device_gain,
     is_map_device,
     sourced_params,
@@ -153,8 +154,12 @@ class TestShippedRows:
         assert len(woolich) == 5
         for r in woolich:
             o = _params(r)["param_overrides"]
-            assert o["staging.two_step"] is True
-            assert o["staging.launch_rpm"] == 8500
+            if r["part_number"] in UNLISTED_FEATURES:
+                # section 84: Woolich lists no launch control for these years
+                assert "staging.two_step" not in o and "staging.launch_rpm" not in o
+            else:
+                assert o["staging.two_step"] is True
+                assert o["staging.launch_rpm"] == 8500
             assert o["engine.redline_rpm"] >= 11200
 
     def test_sourced_params_only_touches_power(self):

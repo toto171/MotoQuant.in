@@ -7442,6 +7442,41 @@
       "Streetfighter V4 SP (2022-2024)"
      ]
     }
+   },
+   {
+    "part_number": "ARR-PANI-V4R-FULL",
+    "fits": "Arrow Competition full system 71253CP: Ducati Panigale V4 / V4 S from 2025. None for the V4 R or the 2018-2024 V4 (two silencer kits, 71161PK and 71162PK)",
+    "rule_adds": {
+     "models": [
+      "Panigale V4 (2025)"
+     ]
+    },
+    "catalog_bikes_before": [
+     "Panigale V4 (2018-2024)",
+     "Panigale V4R (2019-2025)",
+     "Panigale V4 (2025)"
+    ],
+    "catalog_bikes_after": [
+     "Panigale V4 (2025)"
+    ],
+    "dropped": [
+     "Panigale V4 (2018-2024)",
+     "Panigale V4R (2019-2025)"
+    ],
+    "sources": [
+     {
+      "url": "https://www.arrow.it/en/assembled/1616/Ducati-Panigale-V4-2018-2019",
+      "read_1": "Duet task 4 (23 Dec 2026), in a browser: the 2018-2024 Panigale V4 page offers two silencer kits, 71161PK and 71162PK ('FULL TITANIUM half system'), and no full system; none for the V4 R",
+      "read_2": "arrow.it's own pages show no products to the fetcher; two searches (24 Dec 2026) for an Arrow Panigale V4 R or 2018-2024 V4 full system found none",
+      "read_2_by": "the audit, not blind"
+     },
+     {
+      "url": "https://www.accessoryinternational.com/product/arrow-71253cp-competition-racing-full-exhaust.html",
+      "read_1": "Duet task 4 (23 Dec 2026): full Arrow systems exist for the 2025-on V4 1100 (71253CP / CPRR, 71163PKR)",
+      "read_2": "'71253CP' Competition racing full exhaust, titanium, for the Ducati Panigale V4 2025",
+      "read_2_by": "the audit, not blind"
+     }
+    ]
    }
   ],
   "leads": {
@@ -8989,14 +9024,6 @@
     "after": "x1.015 kept as a stand-in, marked unsourced",
     "note": "a lid kit leaves the drop-in class; no isolated lid-kit test was found (section 6). Its catalog entry's flat +1.5 hp would be +6 % on a 24 hp single (0.39 s on the Scram 411), so the factor is kept, labelled"
    },
-   "DNA-STAGE2-I4": {
-    "type_was": "cone",
-    "type": "airbox_kit",
-    "source": "dna_stage2_cyclegear",
-    "before": "x1.032, unsourced",
-    "after": "x1.032, unsourced (unchanged)",
-    "note": "renamed from 'Stage 2 Sport Cone Filter'"
-   },
    "SPRINT-P08-PANI": {
     "type_was": "race_cone",
     "type": "drop_in",
@@ -9017,7 +9044,20 @@
   "leads": [
    "MWR-PRO-KTM390 fitment: fixed in section 26 (named_fitment): the 375 cc floor missed every 373 cc KTM 390 and both Husqvarna 401s.",
    "K&N RC-2910 'Power Kit' for the R1 (KN-RC2910-R1): removed in section 27; no K&N part RC-2910 exists that either search found, and K&N's R1 elements are YA- numbers."
-  ]
+  ],
+  "settled_later": {
+   "DNA-STAGE2-I4": {
+    "record": {
+     "type_was": "cone",
+     "type": "airbox_kit",
+     "source": "dna_stage2_cyclegear",
+     "before": "x1.032, unsourced",
+     "after": "x1.032, unsourced (unchanged)",
+     "note": "renamed from 'Stage 2 Sport Cone Filter'"
+    },
+    "now": "section 83: removed (phantom_parts.rows)"
+   }
+  }
  },
  "phantom_parts": {
   "_about": "Section 27. Parts rows naming a product its maker does not sell. search_1: the auditor's WebSearch/WebFetch; search_2: a fresh reader (sonnet) given only the maker, product and bike. Both found no such product, so the rows are removed (coordinator's call, 15 Dec 2026, following the owner's 1 Dec rule for phantom bikes; reversible from git). Where a search found a real product from the same maker under another name, the row is renamed instead (section 28, seed_catalogs/exhaust_identity.py). Section 28 adds AKR-CB350-FULL: the related product found (a GB350S slip-on) fits no catalog bike, so the row is removed rather than renamed. Section 29 adds ten rows from the ADV / cruiser exhaust catalog (adv_cruiser_exhausts.py), each searched by the auditor and by a fresh reader given only maker, product and bike. Section 31 adds three SC-Project rows checked against SC-Project's own shop and dealer sites (shop.sc-project.com, dealer.sc-project.com). Section 33 adds 15 rows of the two-stroke catalog (two_stroke.py; reeds, heads, ignitions, jet kits, a power-valve controller): each of its 42 rows was searched by two fresh readers in separate runs, each given only maker, product and bike, and the auditor searched again where both were thin. The rest of the sweep is in two_stroke_sweep. Section 52 re-checked the 26 small-maker removals of sections 29, 33 and 34 for a readable source (each row's 'recheck'): twenty stay removed; four come back unverified and two come back as the real product, all six now under 'unverified_parts'.",
@@ -9833,6 +9873,299 @@
     "search_1": "Duet task 4: amaron.com/two-wheelers names one range, PRO RIDER, 'VRLA two-wheeler battery'; no lithium on it or on Amaron's R15 V4 and CB300R battery pages",
     "search_2": "not found: the audit opened amaron.com/two-wheelers again (PRO RIDER only, VRLA) and searched for an Amaron lithium starter battery; Flipkart, Moglix and L&T SuFin list lead-acid AP-BT batteries only",
     "nearest_real": "Amaron's lead-acid PRO RIDER; Yuasa's batteries for such bikes weigh 1.6 to 2.6 kg, so 3.5 kg off is impossible"
+   },
+   "TRG-M1KRR-QS": {
+    "claimed": "Translogic 'Quickshifter BMW M1000RR' (fitted 6 BMW fours), USD 484",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Translogic's fitment list read: no M 1000 RR; its only S1000RR entry is TLS-QSXi-O-DCS, 2008-2016",
+    "search_2": "not found: the list read again, S1000RR 2008-16 only; WRS sells it to 2022 and names no M 1000 RR",
+    "nearest_real": "Translogic Intellishift for the S1000RR 2008-2016, a bike whose catalog rows start in 2015 (row TL-INTELLI-I4)"
+   },
+   "TRG-R1-QS": {
+    "claimed": "Translogic 'Quickshifter Yamaha YZF-R1' (fitted 7 R1 rows), USD 484",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Translogic's product pages show one current quickshifter, the Intellishift (QSXi DCS); the R1 to 2017 is on its fitment list",
+    "search_2": "not found as a product of its own: the same list read again: the R1 kit is the Intellishift QSXi, GBP 374.99 / 399.99 before VAT",
+    "nearest_real": "row TL-INTELLI-I4"
+   },
+   "TL-INT-SEA": {
+    "claimed": "Translogic 'Intellishift SE Asia 150cc' (fitted 38 bikes of 140-165 cc), USD 484",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Translogic's fitment list read: no SE Asian 150 cc bike; smallest entries Duke/RC 125-390, CBR250R/RR, Ninja 250R",
+    "search_2": "not found: the list read again in full, nothing for a 150 cc bike",
+    "nearest_real": "Translogic Intellishift for the KTM 125-390 (row TL-INTELLI-I4)"
+   },
+   "TL-QS3-BD": {
+    "claimed": "Translogic 'QS Pro III Bidirectional' (fitted 332 bikes from 500 cc), Rs 38,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): no 'QS Pro III' on Translogic's quickshifter, products, parts or manuals pages; QS PRO is Annitori's",
+    "search_2": "not found: Translogic sells the Intellishift QSXi DCS, by bike",
+    "nearest_real": "row TL-INTELLI-I4"
+   },
+   "QS-BON-10": {
+    "claimed": "Bonamici 'Racing Quick Shifter' (fitted 56 bikes), USD 130",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Bonamici's product menu and B2B home page read: no quickshifter; dealers sell a gear lever for use with one",
+    "search_2": "not found: only rearsets and gear levers made to work with a quickshifter",
+    "nearest_real": "none from this maker"
+   },
+   "DJ-QEM-ENTRY": {
+    "claimed": "Dynojet 'QEM Entry Twins 300-500' (fitted 27 twins), USD 125",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): the QEM modules found are per bike (QEM-10 CBR600RR/1000RR, QEM-15 R6/R1, QEM-17 ZX-10R) and need a Power Commander V",
+    "search_2": "not found: dealers list the module for the Hayabusa / B-King, R6 / R1, GSX-R600 to 1000, ZX-6R, ZX-10R and CBR600RR / 1000RR only",
+    "nearest_real": "row DJ-PCQS (the module itself)"
+   },
+   "DJ-QEM-I4": {
+    "claimed": "Dynojet 'QEM Quickshifter Universal I4' (fitted 86 inline fours), USD 125",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): no 'universal I4' QEM; the modules are per bike and need a Power Commander V",
+    "search_2": "not found as a product of its own: the product sold is the 'Power Commander Quick Shifter Expansion Module', USD 199.99 (R6 / R1) and 247.76 (Hayabusa / B-King) at RevZilla",
+    "nearest_real": "row DJ-PCQS"
+   },
+   "HT-IO-HAYABUSA-QS": {
+    "claimed": "HealTech 'iO Quickshifter Suzuki Hayabusa' (fitted the Hayabusa Gen1), USD 340",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): HealTech's full product menu read: the quickshifter is the 'QuickShifter easy (iQSE)'",
+    "search_2": "not found as a product of its own: the product sold for the Hayabusa 1999-2020 is the HealTech QuickShifter Easy, USD 381.99 (sportbiketrackgear.com)",
+    "nearest_real": "row HEALTECH-IQSE1-I4"
+   },
+   "BAR-PANIV4R-SIN": {
+    "claimed": "Barnett 'Sintered Clutch Kit Ducati Panigale V4R' (fitted the Panigale V4 rows), Rs 14,200",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Barnett's V4 / V4S page read: Kevlar kit 306-25-10008 and springs 501-48-03125; no sintered kit, no V4 R",
+    "search_2": "not found: Newfren and Ducabike make V4 R dry-clutch plates, Barnett does not",
+    "nearest_real": "Barnett 306-25-10008 (Kevlar, V4 / V4S)"
+   },
+   "EBC-CARBON": {
+    "claimed": "EBC 'Pro-Lite Carbon Clutch Kit' (fitted 412 bikes from 300 cc), USD 150",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): ebcbrakes.com clutch pages read: the carbon kit is DRCF, off-road; no 'Pro-Lite' clutch",
+    "search_2": "not found: DRCF kits are sold for motocross and enduro bikes only",
+    "nearest_real": "EBC SRK (rows EBC-R1-CK-HD, EBC-GSXR1K-CK-HD) and CK (row EBC-CK-SPORT)"
+   },
+   "HINSON-BTL-KTM-390": {
+    "claimed": "Hinson 'BTL Slipper KTM 390 / Husqvarna 401' (fitted the 390 Duke Gen 3), USD 1,150",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Hinson's catalogue PDF and BTL pages read: KTM entries are off-road models",
+    "search_2": "not found: BTL kits are for 250-500 cc KTM / Husqvarna off-road bikes; the KTM 390 slipper clutch sold is STM's",
+    "nearest_real": "an STM slipper clutch for the KTM 390 (not in the catalog)"
+   },
+   "HN-BILLET-1K": {
+    "claimed": "Hinson 'Billet Clutch Cover Kit 1000cc+' with a slipper ratio (fitted 22 bikes), USD 200",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): the Billetproof cover's full fitment list and Hinson's catalogue read: no 1000 cc street bike",
+    "search_2": "not found: Billetproof covers are sold for motocross and enduro bikes",
+    "nearest_real": "none"
+   },
+   "CBN-CF-RC390": {
+    "claimed": "Carbonin 'Carbon Fiber Race Fairing KTM RC 390' (fitted 2 RC 390s), Rs 48,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): shop.carbonin.com read: Aprilia, BMW, Ducati, Honda, Kawasaki, MV Agusta, Suzuki, Triumph, Yamaha",
+    "search_2": "not found: no Carbonin part for any KTM",
+    "nearest_real": "none"
+   },
+   "HPC-M1KRR-SLP": {
+    "claimed": "HP Corse 'Slip-On BMW M1000RR' (fitted 6 BMW fours), Rs 1,55,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): hpcorse.com/en/12-bmw read in full: no M 1000 RR",
+    "search_2": "not found on HP Corse's site or at dealers",
+    "nearest_real": "none for a catalog bike"
+   },
+   "VH-ELIM-X440": {
+    "claimed": "Vance & Hines 'Eliminator Slip-On HD X440', Rs 22,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): the Eliminator 300 (16312 / 46312) fitment table read: M8 Softails only",
+    "search_2": "not found: no Vance & Hines exhaust for the X440",
+    "nearest_real": "none"
+   },
+   "BYB-HAYABUSA-330": {
+    "claimed": "ByBre 'Sintered Brake Rotors 330mm Suzuki Hayabusa', Rs 8,500",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): ByBre's launch notice ('under 600 cc') and Suzuki's Hayabusa page (320 mm discs) read",
+    "search_2": "not found: Hayabusa rotors are sold by Brembo, Galfer, Braking and Moto-Master",
+    "nearest_real": "none"
+   },
+   "GLF-M1KRR-280": {
+    "claimed": "Goldfren 'Brake Rotor 280mm BMW M1000RR' (fitted 6 BMW fours), Rs 7,200",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): BMW's technical data read (320 / 220 mm); Goldfren's BMW section shows pads only",
+    "search_2": "not found: no Goldfren rotor for the bike",
+    "nearest_real": "none"
+   },
+   "AND-PANIV4R-REAR": {
+    "claimed": "Andreani 'Rear Shock Ducati Panigale V4R' (fitted the Panigale V4 rows), Rs 78,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): andreanimhs.com's Panigale V4 shock list read: Öhlins DU 568, DU 468 and AG 2568",
+    "search_2": "not found: Öhlins and Bitubo shocks only",
+    "nearest_real": "Öhlins DU 468"
+   },
+   "KT-35R-COIL": {
+    "claimed": "K-Tech '35R Coilover Kit' (fitted 319 bikes from 600 cc), Rs 65,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): ktechsuspension.com/road-rear-suspension and the 2019 road catalogue read: no '35R'",
+    "search_2": "not found: the nearest names are 35DDS Pro and 35DDS Lite",
+    "nearest_real": "K-Tech 35DDS Pro (row KT-DDS-RAZOR)"
+   },
+   "KYB-GSXR1K-REAR": {
+    "claimed": "KYB 'Rear Shock Suzuki GSX-R1000' (fitted 7 GSX-R1000s), Rs 42,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): the catalogue read to the end: SK003S / SK003D fork seals 2001-2008 only",
+    "search_2": "not found: seal heads and service parts for the original shock only",
+    "nearest_real": "none"
+   },
+   "SHW-RE650-REAR": {
+    "claimed": "Showa 'Rear Shock Royal Enfield Interceptor 650' (fitted 6 bikes), Rs 18,500",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Showa's (Astemo) aftermarket pages for the Americas and Europe read: nothing for Royal Enfield",
+    "search_2": "not found: Interceptor 650 shocks are sold by YSS, Öhlins, K-Tech and Bitubo",
+    "nearest_real": "none"
+   },
+   "ARO-GSXR1K-RAIL": {
+    "claimed": "Aeromotive 'EFI Fuel Rail Kit Suzuki GSX-R1000' (fitted 7 GSX-R1000s), Rs 18,500",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Aeromotive's Tuner & Modified page read: no Suzuki, no motorcycle",
+    "search_2": "not found: the GSX-R1000 billet rail sold is RCC Turbos'",
+    "nearest_real": "none from this maker"
+   },
+   "BSH-PANIV4R-PUMP": {
+    "claimed": "Bosch 'High-Flow Fuel Pump Ducati Panigale V4R' (fitted the Panigale V4 rows), Rs 8,500",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): bosch-motorsport.com's fuel-pump page read: no motorcycle",
+    "search_2": "not found",
+    "nearest_real": "none"
+   },
+   "BSH-R1-PUMP": {
+    "claimed": "Bosch 'High-Flow Fuel Pump Yamaha YZF-R1' (fitted 7 R1 rows), Rs 8,200",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): bosch-motorsport.com's fuel-pump page read: no motorcycle",
+    "search_2": "not found",
+    "nearest_real": "none"
+   },
+   "GF-LOWER-KIT": {
+    "claimed": "Galfer 'Lowering Kit Rear' (fitted 78 sport fours), Rs 35,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): galfer.com's product types read: brakes only",
+    "search_2": "not found: lowering links are sold by Brock's, Soupy's and others",
+    "nearest_real": "none from this maker; the catalog's other lowering rows stay"
+   },
+   "IRC-520-120-PS": {
+    "claimed": "IRC '520 Chain Pro Street 120L' (fitted 268 bikes), Rs 8,500",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Dennis Kirk's IRC brand page read: tyres and tubes only",
+    "search_2": "not found: D.I.D sells the 'Pro-Street' VX3",
+    "nearest_real": "row DID-520VX3-120"
+   },
+   "RAD-HAYABUSA-REG": {
+    "claimed": "Radium Engineering 'Fuel Pressure Regulator Suzuki Hayabusa', Rs 12,500",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Radium's product page and Eurosport Tuning's page read: no motorcycle",
+    "search_2": "not found: the Hayabusa regulator sold is RCC Turbos' rising-rate one",
+    "nearest_real": "none from this maker"
+   },
+   "RAD-M1KRR-REG": {
+    "claimed": "Radium Engineering 'Fuel Pressure Regulator BMW M1000RR' (fitted 6 BMW fours), Rs 12,800",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Radium's product page and Eurosport Tuning's page read: no motorcycle",
+    "search_2": "not found",
+    "nearest_real": "none"
+   },
+   "DNA-STAGE2-I4": {
+    "claimed": "DNA 'Stage 2 Intake Kit I4 600+' (fitted 86 inline fours), Rs 6,800",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): DNA's Stage 2 & 3 lists read for four makes: Kawasaki Ninja 250 R only; no GSX-R; no R6 or R1; Honda 'CB F' and 'CBR R' without a displacement",
+    "search_2": "not found for any inline four; DNA Stage 2 kits exist for twins and the MT-09",
+    "nearest_real": "row DNA-S2"
+   },
+   "BR-DRAG-14": {
+    "claimed": "Brock's 'Drag Bar 14-inch' wheelie bar (fitted 4 Hayabusas), Rs 75,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): the buyers guide read: the only mention is an exhaust 'designed for use without wheelie bars'",
+    "search_2": "not found; Pingel sells the Hayabusa wheelie bar",
+    "nearest_real": "row MPS-HBUSA-WB (Pingel's Hayabusa bar)"
+   },
+   "SCH-WB-6IN": {
+    "claimed": "Schnitzer '6 inch Competition Wheelie Bar' (fitted 26 bikes), Rs 38,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): store.schnitzracing.com read: no wheelie bar",
+    "search_2": "not found from either maker; Pingel's wheelie bars are sold per bike",
+    "nearest_real": "Pingel's per-bike bars (rows MPS-HBUSA-WB, SCH-RS3-GSX, OE-WHEELIE-RV)"
+   },
+   "VD-WB-4IN": {
+    "claimed": "Voodoo Industries '4 inch Wheelie Bar Kit' (fitted 80 bikes), Rs 28,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): MotoSport's Voodoo brand page read: no wheelie bar",
+    "search_2": "not found",
+    "nearest_real": "Pingel's per-bike bars"
+   },
+   "AR-RE650-FS": {
+    "claimed": "Arrow 'RE 650 Full System' (fitted 6 Royal Enfield 650 twins), Rs 62,000",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): arrow.it's brand selector read in the browser (section 54 could not read it): Piaggio, QJMOTOR, Rieju, Sherco, no Royal Enfield",
+    "search_2": "not found: section 54's two searches (Royal Enfield's 2026 accessory catalogue, Cafe Twin, ARH Custom)",
+    "nearest_real": "Zard and S&S exhausts for the 650 twins (row SS-GN-RE650-V2)",
+    "section_54": {
+     "claimed": "Arrow 'RE 650 Full System' (seed.py; small exhaust class x1.053; Rs 62,000 'Superbike India', no product name, code or web address; fit: every Royal Enfield twin of 640-660 cc, six bikes)",
+     "search_1": "the audit, 16 Dec 2026: Royal Enfield's 2026 UK accessory catalogue lists one Arrow product, the Himalayan 450 Rally silencer KXA00408 / KXA00454 'co-developed with Arrow Special Parts', and no exhaust for any 650; Cafe Twin's Interceptor / Continental GT 650 exhaust filter, 20 items (Zard, Mass, Ixil, S&S, universal parts), no Arrow, though Cafe Twin sells Arrow's Himalayan silencer; ARH Custom's Royal Enfield exhausts, 7 items (S&S, V-Performance); the UK Arrow distributor's collection shows no Royal Enfield; web searches for Arrow with each 650 model found none.",
+     "search_2": "not found, with a caveat: a fresh reader given only the maker and the bikes, 16 Dec 2026: arrow.it could not be read (robots.txt unreachable); Arrow's only Royal Enfield product found is the Himalayan 450 Rally silencer; Royal Enfield's 2026 catalogue (first 100,000 of 120,000 characters) and Cafe Twin's results show no Arrow for a 650; searches with each 650 model found none.",
+     "not_read": "arrow.it, Arrow's own catalogue (robots.txt could not be read, twice); Cycle Gear's 2023 Interceptor 650 page counts one 'Arrow Exhaust' item in its brand filter that the page did not show (its visible exhausts: LeoVince Classic Racer, S&S Qualifier)",
+     "verdict": "unverified: the row stays with its fit and values. Absence was shown by Royal Enfield's catalogue and two dealers' lists, but the source that would settle it, Arrow's catalogue, could not be read (coordinator's rule: an unreachable settling source only marks unverified).",
+     "quarter_mile_gain_s": {
+      "Continental GT 650 (2018-2024)": 0.2805,
+      "Interceptor 650 (2018-2024)": 0.2824,
+      "Shotgun 650 (2024-2026)": 0.2864,
+      "Bear 650 (2024-2025)": 0.2664,
+      "Classic 650 (2025-2026)": 0.2845,
+      "Super Meteor 650 (2023-2026)": 0.285
+     }
+    }
+   },
+   "BAR-REED-RX": {
+    "claimed": "Barikit 'Reed Kit RX100 / RX135' (fitted 3 bikes), Rs 3,500",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): the catalogue's reed section read page by page (section 52 could not read barikit.com): DT125R, TZR125, TZM150, DTR200, DT250 and RD350 only",
+    "search_2": "not found: section 52's searches (scooter engines and the YFZ350)",
+    "nearest_real": "Barikit's cut-to-size carbon plates PLA-01 / PLA-02, which name no bike",
+    "section_52": {
+     "claimed": "Barikit 'Reed Kit RX100 / RX135' (two_stroke.py; {\"engine.peak_power_hp\": 1.02})",
+     "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: Barikit reeds listed for scooters (Minarelli AM6, Derbi, Piaggio NRG); no RX100 / RX135 kit",
+     "search_2": "not found: fresh reader B, same brief, separate run: Barikit reeds for scooter engines; no RX kit; the RX-135 kit found is Moto Tassinari V4144-1 VForce4",
+     "nearest_real": "Moto Tassinari VForce 4 V4144-1 for the RX-135 (another maker)",
+     "recheck": {
+      "audit": "section 52 (16 Dec 2026)",
+      "read": [
+       "web results: Barikit reeds for scooter engines and carbon reeds for the Yamaha YFZ350 Banshee"
+      ],
+      "not_read": [
+       "barikit.com (refused to automated reads)"
+      ],
+      "verdict": "unverified: the maker's catalogue could not be read"
+     }
+    }
+   },
+   "MT-VF3-GP250": {
+    "claimed": "Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250' (fitted 2 bikes)",
+    "audit": "mod audit section 83",
+    "search_1": "Duet task 4 (23 Dec 2026): Honda pages: CR80/85, CR125, CR250, CR500, RS125, TRX250; Suzuki pages: RM65 to RM250, RMX250 (section 52 could not read them)",
+    "search_2": "not found: section 52's two blind readers; the V301C page read again names the Honda RS125 and Husqvarna CR125",
+    "nearest_real": "V301C for the Honda RS125 GP bike (discontinued), not a catalog bike",
+    "section_52": {
+     "claimed": "Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250' (two_stroke.py; {\"engine.peak_power_hp\": 1.03})",
+     "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: VForce 3 listings found are for Honda CR, Suzuki RM, Yamaha YZ, KTM; RevZilla's 'Suzuki/Yamaha 250cc 1996-2022' kit names RM250 / YZ250-type bikes. Auditor's search: RevZilla VForce 3 pages for YZ250, KX250, RM125, CR250R, CR125R, KTM 200-300, TM EN 250 only.",
+     "search_2": "not found: fresh reader B, same brief, separate run: no RGV250 / NSR250 VForce 3; the 250 kit is for motocross bikes",
+     "nearest_real": "none",
+     "recheck": {
+      "audit": "section 52 (16 Dec 2026)",
+      "read": [
+       "Moto Tassinari's VForce3 product list: part numbers only (Honda 11, Suzuki 7, Aprilia none)"
+      ],
+      "not_read": [
+       "mototassinari.com per-make filters and catalogue search (refused to automated reads)",
+       "dealer fitment tables (load by script)"
+      ],
+      "verdict": "unverified: the list that would settle the RGV250 / NSR250 fit could not be read"
+     }
+    }
    }
   },
   "renamed_later": {
@@ -10396,6 +10729,52 @@
     ],
     "mass_was": null,
     "note": "Yoshimura Japan prints 20.5 kg for the stock system"
+   },
+   "LEO-RSV4-LVONE": {
+    "section": "mod audit section 84",
+    "code": "8439S",
+    "bike_line": "Aprilia RSV4 2009-2015",
+    "url": "https://leovince.com/ja-jp/product/8439s-factory-s-aprilia-rsv4-2009-2015",
+    "printed": "'2.42 kg', '-7.74 kg vs the OEM'",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "saving": -7.74,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "saving": -7.74,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "RSV4 1000 (2009-2014)"
+    ],
+    "mass_was": -3.9,
+    "note": "the page prints the slip-on 2.42 kg and the saving, no stock weight"
+   },
+   "YOSHI-TRC-ZX25R": {
+    "section": "mod audit section 84",
+    "code": "110-238-8180",
+    "bike_line": "Kawasaki Ninja ZX-25R 2021-2022",
+    "url": "https://yoshimura-jp.com/product/n-120084?lang=en",
+    "printed": "'Weight(STD8.6kg)' '4.1kg'",
+    "reads_by": "read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind)",
+    "read_1": {
+     "stock": 8.6,
+     "product": 4.1,
+     "change": -4.5,
+     "unit": "kg"
+    },
+    "read_2_blind": {
+     "stock": 8.6,
+     "product": 4.1,
+     "change": -4.5,
+     "unit": "kg"
+    },
+    "fitted_bikes": [
+     "Ninja ZX-25R (Indonesia) (2020-2026)"
+    ],
+    "mass_was": -2.2,
+    "note": "Yoshimura's 2023-24 systems print 9.1 kg stock; the catalog row covers 2020-2026"
    }
   },
   "not_applied": {
@@ -13618,8 +13997,8 @@
    },
    "KT-DDS-RAZOR": {
     "RC30 (VFR750R) (1988-1992)": {
-     "status": "unverified",
-     "listing": "K-Tech lists its 35DDS Pro rear shock for the VFR750 RC30 (1987-1993); the DDS Razor is not named"
+     "status": "listed",
+     "listing": "K-Tech lists its 35DDS Pro rear shock for the VFR750 RC30 (1987-1993)"
     }
    },
    "KT-RDS-SPRING": {
@@ -13717,16 +14096,7 @@
    "STM-SLP-I4": {
     "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
    },
-   "DNA-STAGE2-I4": {
-    "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
-   },
    "HEALTECH-IQSE1-I4": {
-    "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
-   },
-   "DJ-QEM-I4": {
-    "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
-   },
-   "RB-QS4-USB": {
     "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
    },
    "AN-MISANO-FK": {
@@ -13834,6 +14204,32 @@
    "kept_by_name": 22,
    "kept_by_rule_fix": 4,
    "dropped": 24
+  },
+  "settled_later": {
+   "KT-DDS-RAZOR": {
+    "record": {
+     "RG500 Gamma (1985-1987)": "neither read found a listing for the bike"
+    },
+    "now": "section 84: the row is the 35DDS Pro now, which K-Tech lists for the RC30"
+   },
+   "DNA-STAGE2-I4": {
+    "record": {
+     "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
+    },
+    "now": "section 83: removed (phantom_parts.rows)"
+   },
+   "DJ-QEM-I4": {
+    "record": {
+     "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
+    },
+    "now": "section 83: removed (phantom_parts.rows)"
+   },
+   "RB-QS4-USB": {
+    "record": {
+     "RC30 (VFR750R) (1988-1992)": "an inline-four part (its name or rule says I4); neither read found a listing for the bike"
+    },
+    "now": "section 84: Bazzaz's quickshifter, fitted by a dealer's list without the RC30"
+   }
   }
  },
  "small_single_exhausts": {
@@ -14156,39 +14552,6 @@
      "verdict": "unverified: the maker sells a V-Max full system; which V-Max it fits is not shown. Restored as 'V-Max Full System VMAX 1700', fit on the V4 layout the VMAX has carried since the layout fix (the old I4 window no longer matched it)"
     }
    },
-   "MT-VF3-GP250": {
-    "claimed": "Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250' (two_stroke.py; {\"engine.peak_power_hp\": 1.03})",
-    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: VForce 3 listings found are for Honda CR, Suzuki RM, Yamaha YZ, KTM; RevZilla's 'Suzuki/Yamaha 250cc 1996-2022' kit names RM250 / YZ250-type bikes. Auditor's search: RevZilla VForce 3 pages for YZ250, KX250, RM125, CR250R, CR125R, KTM 200-300, TM EN 250 only.",
-    "search_2": "not found: fresh reader B, same brief, separate run: no RGV250 / NSR250 VForce 3; the 250 kit is for motocross bikes",
-    "nearest_real": "none",
-    "recheck": {
-     "audit": "section 52 (16 Dec 2026)",
-     "read": [
-      "Moto Tassinari's VForce3 product list: part numbers only (Honda 11, Suzuki 7, Aprilia none)"
-     ],
-     "not_read": [
-      "mototassinari.com per-make filters and catalogue search (refused to automated reads)",
-      "dealer fitment tables (load by script)"
-     ],
-     "verdict": "unverified: the list that would settle the RGV250 / NSR250 fit could not be read"
-    }
-   },
-   "BAR-REED-RX": {
-    "claimed": "Barikit 'Reed Kit RX100 / RX135' (two_stroke.py; {\"engine.peak_power_hp\": 1.02})",
-    "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: Barikit reeds listed for scooters (Minarelli AM6, Derbi, Piaggio NRG); no RX100 / RX135 kit",
-    "search_2": "not found: fresh reader B, same brief, separate run: Barikit reeds for scooter engines; no RX kit; the RX-135 kit found is Moto Tassinari V4144-1 VForce4",
-    "nearest_real": "Moto Tassinari VForce 4 V4144-1 for the RX-135 (another maker)",
-    "recheck": {
-     "audit": "section 52 (16 Dec 2026)",
-     "read": [
-      "web results: Barikit reeds for scooter engines and carbon reeds for the Yamaha YFZ350 Banshee"
-     ],
-     "not_read": [
-      "barikit.com (refused to automated reads)"
-     ],
-     "verdict": "unverified: the maker's catalogue could not be read"
-    }
-   },
    "RDS-JET-RX": {
     "claimed": "RD Stuff 'Performance Jet Kit RX100 / RX135' (two_stroke.py; {\"engine.peak_power_hp\": 1.018})",
     "search_1": "section 33 (15 Dec), fresh reader A given only maker, product and bike: no company 'RD Stuff' found",
@@ -14267,28 +14630,14 @@
     }
    }
   },
-  "unsettled": {
-   "AR-RE650-FS": {
-    "claimed": "Arrow 'RE 650 Full System' (seed.py; small exhaust class x1.053; Rs 62,000 'Superbike India', no product name, code or web address; fit: every Royal Enfield twin of 640-660 cc, six bikes)",
-    "search_1": "the audit, 16 Dec 2026: Royal Enfield's 2026 UK accessory catalogue lists one Arrow product, the Himalayan 450 Rally silencer KXA00408 / KXA00454 'co-developed with Arrow Special Parts', and no exhaust for any 650; Cafe Twin's Interceptor / Continental GT 650 exhaust filter, 20 items (Zard, Mass, Ixil, S&S, universal parts), no Arrow, though Cafe Twin sells Arrow's Himalayan silencer; ARH Custom's Royal Enfield exhausts, 7 items (S&S, V-Performance); the UK Arrow distributor's collection shows no Royal Enfield; web searches for Arrow with each 650 model found none.",
-    "search_2": "not found, with a caveat: a fresh reader given only the maker and the bikes, 16 Dec 2026: arrow.it could not be read (robots.txt unreachable); Arrow's only Royal Enfield product found is the Himalayan 450 Rally silencer; Royal Enfield's 2026 catalogue (first 100,000 of 120,000 characters) and Cafe Twin's results show no Arrow for a 650; searches with each 650 model found none.",
-    "not_read": "arrow.it, Arrow's own catalogue (robots.txt could not be read, twice); Cycle Gear's 2023 Interceptor 650 page counts one 'Arrow Exhaust' item in its brand filter that the page did not show (its visible exhausts: LeoVince Classic Racer, S&S Qualifier)",
-    "verdict": "unverified: the row stays with its fit and values. Absence was shown by Royal Enfield's catalogue and two dealers' lists, but the source that would settle it, Arrow's catalogue, could not be read (coordinator's rule: an unreachable settling source only marks unverified).",
-    "quarter_mile_gain_s": {
-     "Continental GT 650 (2018-2024)": 0.2805,
-     "Interceptor 650 (2018-2024)": 0.2824,
-     "Shotgun 650 (2024-2026)": 0.2864,
-     "Bear 650 (2024-2025)": 0.2664,
-     "Classic 650 (2025-2026)": 0.2845,
-     "Super Meteor 650 (2023-2026)": 0.285
-    }
-   }
-  },
   "leads": [
    "S&S's race-only set (550-1101, 9 lb against 22.4 lb stock) would be -6.1 kg; the catalog row is the 50-state set.",
    "If arrow.it becomes readable, settle AR-RE650-FS: remove it if Arrow lists no Royal Enfield 650 product.",
    "Other real Interceptor / Continental GT 650 exhausts not in the catalog: Zard 2-into-1 and Flat Track systems, Mass Hot Rod, Ixil Ironhead, LeoVince Classic Racer (15007U), S&S Qualifier 2-into-1 (550-1029 / 550-1031)."
-  ]
+  ],
+  "settled_later": {
+   "AR-RE650-FS": "section 83: Arrow's own brand list was read and names no Royal Enfield; the row is in phantom_parts.rows"
+  }
  },
  "gn_slip_ons": {
   "_about": "Section 55 (16 Dec 2026): S&S Grand National slip-on row SS-GN-RE (seed.py; +3.5 hp / +2.5 Nm, unsourced; fit: Harley-Davidson and Indian V-twins from 800 cc). read_1: the audit's WebFetch; search_2: a fresh reader (sonnet) given only the maker, the product line and the 23 bikes, who searched on its own; read_2 of each url (named_fitment rows): a fresh reader given only the urls. A bike goes when neither search found a listing for it; the FTR goes under the one-row-per-product rule. Applied by named_fitment.py.",
@@ -14949,13 +15298,6 @@
     "search_2": "the fresh reader: no 'C-1' product found; the same 2014 HDBlower report (Rotrex C15, Big Twins, 'sport bike' kits mentioned but not named); kraftwerksusa.com refused the read (robots.txt).",
     "not_read": "kraftwerksusa.com (robots.txt refused automated reads); the dealer's Twin Cam kit page (error)",
     "verdict": "unverified: the product named is not found and Kraftwerks' known motorcycle kit fits no catalog bike, but Kraftwerks' own catalogue could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
-   },
-   "SCH-TURBO-HAYA": {
-    "claimed": "Schnitzer 'Turbo Kit Hayabusa' (seed.py; boost_kit, turbo 0.827 bar (12 psi), +13 kg unsourced; Rs 3,50,000 'TurboKit India'; fit: Suzuki I4 1299-1341 cc sport = Hayabusa Gen1, 2008-2012, 2021-2024, 25th Anniversary)",
-    "search_1": "section 64 (21 Dec 2026), the audit: searches for Schnitz Racing and Hayabusa found Schnitz's nitrous intake manifold (bbracingllc.com), Lectron throttle bodies and a tail-section bolt kit (cycledrag.com), no turbo kit; the Hayabusa turbo kits found are RCC's Stage 1 and 2 (turbokits.com), HTP's HyperBusa and DME Racing's side-mount kit. The July 2026 parts scrape noted no brand named 'Schnitzer' sells Hayabusa turbos and guessed Schnitz Racing (its 'Stage 1/2/Ultra' are RCC's kit names).",
-    "search_2": "the fresh reader (section 63 reader, given maker and product): not found for either maker; AC Schnitzer results show BMW accessories only (K1200R, R nineT), nothing for Suzuki; Schnitz Racing results show a Hayabusa tail bolt kit and a Pro Street drag bike, no turbo kit.",
-    "not_read": "schnitzracing.com (returned only the title 'Schnitz Motorsports, Inc.'); AC Schnitzer's own shop (not opened)",
-    "verdict": "unverified: no Schnitzer or Schnitz Hayabusa turbo kit found, but neither maker's own catalogue was read through, so the row stays with its fit and values (coordinator's reachability rule)"
    }
   },
   "leads": [
@@ -15112,6 +15454,20 @@
     },
     "values": "shot 50 hp kept (above the largest 40 hp jet, under the printed 80 hp maximum); type corrected to dry; fit narrowed to Harley-Davidson (10 bikes; the 10 Indian rows dropped); gains 0.8029-2.2609 s",
     "verdict": "replaced: DynoTune's kit is a dry kit for Harley-Davidson and Victory EFI bikes, not Indian"
+   },
+   "SCH-TURBO-HAYA": {
+    "claimed": "Schnitzer 'Turbo Kit Hayabusa' (seed.py; boost_kit, turbo 0.827 bar (12 psi), +13 kg unsourced; Rs 3,50,000 'TurboKit India'; fit: Suzuki I4 1299-1341 cc sport = Hayabusa Gen1, 2008-2012, 2021-2024, 25th Anniversary)",
+    "search_1": "section 64 (21 Dec 2026), the audit: searches for Schnitz Racing and Hayabusa found Schnitz's nitrous intake manifold (bbracingllc.com), Lectron throttle bodies and a tail-section bolt kit (cycledrag.com), no turbo kit; the Hayabusa turbo kits found are RCC's Stage 1 and 2 (turbokits.com), HTP's HyperBusa and DME Racing's side-mount kit. The July 2026 parts scrape noted no brand named 'Schnitzer' sells Hayabusa turbos and guessed Schnitz Racing (its 'Stage 1/2/Ultra' are RCC's kit names). Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: no \"Schnitzer\" motorcycle turbo kit was found. The likely origin is Schnitz Racing (US dealer), which sells RCC Turbos' Hayabusa kits under RCC part numbers (RCC-BUSA99-S1, RCC-BUSA08-S1). None of the RCC Stage 1 Hayabusa kits lists an intercooler, so an effectiveness does not apply to them as sold. Opened: Schnitz Racing Stage 1 pages for Hayabusa 99-07, 08-20 and 22-26, its street/strip 99-07 page, its Hayabusa turbo category page, rccturbos.com Hayabusa 2008-2020 Stage 1 page, turbokits.com RCC Hayabusa Stage 1 page.",
+    "search_2": "the fresh reader (section 63 reader, given maker and product): not found for either maker; AC Schnitzer results show BMW accessories only (K1200R, R nineT), nothing for Suzuki; Schnitz Racing results show a Hayabusa tail bolt kit and a Pro Street drag bike, no turbo kit. Section 84 (24 Dec 2026): Schnitz Racing's store page for the kit read: RCC-BUSA08-S1, USD 5,300, 2008-2020 Hayabusa, 'we recommend only running 4 psi of boost as a bolt on kit', 230 hp on pump fuel; no intercooler in the contents",
+    "renamed_to": {
+     "part_number": "RCC-BUSA08-S1",
+     "brand": "RCC Turbos",
+     "model_name": "Stage 1 Turbo Kit Hayabusa (2008-2020)",
+     "price_usd": 5300.0,
+     "url": "https://store.schnitzracing.com/turbo-kit-stage-1-suzuki-hayabusa-08-20/"
+    },
+    "values": "boost 0.827 bar (12 psi) -> 0.276 bar (4 psi, printed); intercooler dropped; +13 kg kept, unsourced; fit four Hayabusa rows -> the 2008-2012 (RCC sells other kits for the first and third generation); quarter-mile gain on it 0.698 -> 0.400 s",
+    "verdict": "replaced: the Hayabusa turbo kits Schnitz Racing sells are RCC's"
    }
   },
   "checked": {
@@ -18520,6 +18876,377 @@
    "YO-R77-1K-SS": "GSX-R1000 -8.7 lb; the R1 and ZX-10R figures are 3/4 systems on the stock headers",
    "one figure per bike": "AK-SLIP-TI-S, LV-10-TI-S, M4-GP-1K-TI, TBR-M1-SS, TBR-M2-1K-FS, YSM-GSXR1K-RACE: the makers print a saving per bike and a row writes one; fewer than three fitted bikes were found for each",
    "MPS-AS-RSR": "the module's range is 0-150 ms with no setting printed"
+  }
+ },
+ "product_leads": {
+  "_about": "Sections 83 and 84. The owner's Duet read for task 4 (23 Dec 2026) could not find 81 rows' products under the names they carry; the audit searched each a second time (24 Dec 2026). Rows no maker sells are in phantom_parts.rows; rows whose settling source could not be read are 'unsettled' here (seed_catalogs/unverified_parts.py UNSETTLED_PARTS); rows a real product stands behind are 'renamed' here (seed_catalogs/product_names.py) and 'exhausts' (exhaust_identity.py); the Hayabusa turbo kit is in boost_kits.replaced. read_2 is the audit's own page read, not a blind one.",
+  "unsettled": {
+   "SLX-NS200-ORG": {
+    "claimed": "Surflex 'Organic Clutch Kit Bajaj Pulsar NS200 (200cc)' (clutch.engage_rpm 80, chassis.dry_mass_kg 0.2)",
+    "search_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND for the Pulsar NS200. surflex.it could not be read (its robots file was unreachable). Searches for a Surflex kit for this bike returned no maker or dealer page. No engagement rpm found.",
+    "search_2": "the audit (24 Dec 2026): no Surflex clutch kit for the Pulsar NS200 found by two searches; no dealer page names one",
+    "not_read": "surflex.it (its robots.txt could not be read)",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "SLX-RE650-ORG": {
+    "claimed": "Surflex 'Organic Clutch Kit Royal Enfield Interceptor 650 (650cc)' (clutch.engage_rpm 100, chassis.dry_mass_kg 0.35)",
+    "search_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND for the Interceptor 650. surflex.it could not be read (its robots file was unreachable). Searches for a Surflex kit for this bike returned no maker or dealer page. No engagement rpm found.",
+    "search_2": "the audit (24 Dec 2026): no Surflex clutch kit for a Royal Enfield 650 twin found by two searches; no dealer page names one",
+    "not_read": "surflex.it (its robots.txt could not be read)",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "PCR-PANIV4R-AF": {
+    "claimed": "Pipercross 'Air Filter Ducati Panigale V4R (1103cc)' (chassis.dry_mass_kg -0.35, engine.peak_power_hp 1.015, engine.peak_torque_nm 1.015)",
+    "search_1": "Duet task 4 (23 Dec 2026): NO SUCH FITMENT FOUND: no Pipercross filter for the Panigale V4 or V4 R was found. Two searches, one on Pipercross's own site and one open, returned other Pipercross MPX filters and only BMC, MWR, DNA and K&N filters for the V4. BLOCKED: pipercross.com product pages would not load (two tried), so its application list was not read. No weight to record.",
+    "search_2": "the audit (24 Dec 2026): no Pipercross filter for the Panigale V4 or V4 R found by two searches; the V4 filters found are BMC's, MWR's, DNA's, K&N's and Sprint Filter's",
+    "not_read": "pipercross.com's product pages would not load, so its application list was not read",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "YSS-APACHE310-REAR": {
+    "claimed": "YSS 'Rear Shock TVS Apache RR 310 (312cc)' (chassis.dry_mass_kg 0.22)",
+    "search_1": "Duet task 4 (23 Dec 2026): EPM Performance (YSS dealer), MU456 for BMW G 310 R (https://epmperformance.com/products/mu456-reservoir-shock-bmw-g-310-r-2015-2018): \"MU456 Reservoir Shock [...] 2015–2018 BMW G 310 R [...] MU456-300TRWL70I-888\"; NO SUCH FITMENT FOUND: no YSS shock listed for the TVS Apache RR 310 in searches or on the Indian importer's YSS collection text (LRL Motors), though that page loaded without its product list. YSS does make shocks for the related BMW G 310 R (quoted) and G 310 GS, but those are sister models, not the RR 310. No weight printed.",
+    "search_2": "the audit (24 Dec 2026): no YSS shock for the TVS Apache RR 310 found by two searches; YSS lists shocks for the related BMW G 310 R (MU456) and G 310 GS",
+    "not_read": "YSS's Indian importer's product list (LRL Motors) loaded without its products",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "KYB-NS200-REAR": {
+    "claimed": "KYB 'Rear Shock Bajaj Pulsar NS200 (200cc)' (chassis.dry_mass_kg 0.25)",
+    "search_1": "Duet task 4 (23 Dec 2026): NO SUCH FITMENT: KYB Europe's 2026 motorcycle catalogue (https://kyb-europe.com/wp-content/uploads/2026/04/Motorcycle-Catalogue-ENG.pdf, read to the end) has no Bajaj, Pulsar or NS200 entry and prints no shock weights. Searches for a KYB NS200 shock return other brands, mainly Endurance. KYB's India or Latin America ranges, if any, were not readable. No weight found for the stock NS200 shock.",
+    "search_2": "the audit (24 Dec 2026): KYB Europe's 2026 motorcycle catalogue, read to the end, has no Bajaj; the Pulsar NS200 shocks two searches found are other brands', mainly Endurance's",
+    "not_read": "KYB's ranges for India and Latin America",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "NSF-PANIV4R-QS": {
+    "claimed": "Nextshift 'Quickshifter Ducati Panigale V4R (1103cc) — Indian-Made' (drivetrain.quickshifter True, drivetrain.total_shift_time_ms 54.0, chassis.dry_mass_kg 0.16)",
+    "search_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: three searches (standard and extended) found no motorcycle quickshifter maker called Nextshift; the name returned only unrelated companies. No page to read, so no figure.",
+    "search_2": "the audit (24 Dec 2026): no motorcycle quickshifter maker called Nextshift found by two searches",
+    "not_read": "the row's own site (nextshift.in) did not answer",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "GPTECH-QS-V4": {
+    "claimed": "GP-Tech 'Quickshifter Ducati V4' (drivetrain.quickshifter True, drivetrain.total_shift_time_ms 52)",
+    "search_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: three searches (standard and extended) for a GP-Tech / GPTech quickshifter for the Ducati V4 returned no such maker's product or page; results were other brands (Cordona, Domino/Tommaselli, IRC, HM, GP Racing). No figure to record; no maker page could be opened.",
+    "search_2": "the audit (24 Dec 2026): no GP-Tech quickshifter for a Ducati V4 found by two searches; the V4 quickshifters found are Cordona's and Domino / Tommaselli's",
+    "not_read": "no page of the maker could be opened; the row names no web address",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "SPE-GSXR1K-QS": {
+    "claimed": "SP Engineering 'Quickshifter Suzuki GSX-R1000 (999cc)' (drivetrain.quickshifter True, drivetrain.total_shift_time_ms 52.0, chassis.dry_mass_kg 0.14)",
+    "search_1": "Duet task 4 (23 Dec 2026): SP Electronics FAQ (maker) (https://spelectronics.it/en/faqs-english/): \"For example, the EQS DTI allows you to adjust the cut-off time from 50 to 80 milliseconds with precision of 3 milliseconds.\"; PRODUCT NOT FOUND: no quickshifter maker called 'SP Engineering' was found. The likely intended maker is SP Electronics (Italy), but no page for a GSX-R1000 kit of theirs could be read (the La Becanerie listing now shows other products). Its FAQ prints an adjustable cut-off range for one model, the EQS DTI (3/4-cylinder injection), in read 1; no default. Re-point the row before using it. Figure is ignition/fuel-cut (kill) time, not the whole shift.",
+    "search_2": "the audit (24 Dec 2026): no quickshifter maker called SP Engineering found by two searches; SP Electronics (Italy) makes quickshifters, and HealTech's is listed for the GSX-R1000",
+    "not_read": "SP Electronics' product list for the GSX-R1000; the row names no web address",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "HM-QS-VT": {
+    "claimed": "HM Quickshifter 'V-Twin Cruiser 1000cc+' (drivetrain.quickshifter True, drivetrain.total_shift_time_ms 70)",
+    "search_1": "Duet task 4 (23 Dec 2026): HM Quickshifter, HM Plus SS User's Guide p.12 (maker's guide hosted by Spears) (https://spearsenterprises.com/wp-content/uploads/2020/09/HM-Plus-SS-User-Guide.pdf): \"The display will flash the Kill Time in milliseconds in the range of 30 to 150 [...] A kill time of 60 is considered optimal for a typical superbike with a \"slick\" gearbox.\"; Bennetts BikeSocial, HM Quickshifter Plus on a Yamaha Niken (https://bennetts.co.uk/bikesocial/reviews/products/motorcycle-technology/motorcycle-quickshifters-are-they-safe-how-work): \"Out of the box, the kit comes with a sensitivity of 50% and a kill time of 60ms\"; PRODUCT NOT FOUND: no HM 'V-Twin Cruiser 1000cc+' kit was found (Harley's own quickshifter came up instead). HM prints no separate V-twin figure in the guide read; its general figure is in read 1 and is for a superbike gearbox, so it must not be used for a cruiser. Figure is ignition/fuel-cut (kill) time, not the whole shift. hmquickshifter.com pages refused to load.",
+    "search_2": "the audit (24 Dec 2026): no HM quickshifter kit for a V-twin cruiser found by two searches; the kits found are for sport bikes, and Dynojet lists a stand-alone quickshifter for the Indian Scout 2015-2019",
+    "not_read": "hmquickshifter.com's pages refused to load",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "FCC-TD-RE650": {
+    "claimed": "FCC 'Twin Disc Clutch RE 650' (clutch.plate_count 10, clutch.mu_static 0.52)",
+    "search_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: no FCC twin disc clutch for the Royal Enfield 650 turned up. No friction coefficient is printed. Opened: MotardInn/TradeInn FCC list (no twin disc, no Royal Enfield; the list shown was partial), the Royal Enfield OE 650 friction disc kit page at enfieldandactivazone.com (brand Royal Enfield, wet multi-plate, no FCC mention, no coefficient). The 650 uses a wet multi-plate slip/assist clutch, not a twin disc.",
+    "search_2": "the audit (24 Dec 2026): no FCC twin-disc clutch for a Royal Enfield 650 twin found by two searches; the bike has a wet multi-plate slip-assist clutch, and Rekluse sells the RadiusX and TorqDrive for it",
+    "not_read": "FCC's own aftermarket list (a dealer's FCC list was read in part)",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "MR-DRAG-VALVE": {
+    "claimed": "MaxRace 'Drag Fork Valves' (chassis.dry_mass_kg -0.6)",
+    "search_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: two searches for MaxRace (and \"Max Race\") drag fork valves returned only other makers (Race Tech Gold Valves, Teknik, Penske), no MaxRace maker page and no dealer, so there was no page to open. A valve kit swaps small pistons and shims inside the fork, so a 0.6 kg saving is hard to believe.",
+    "search_2": "the audit (24 Dec 2026): no maker called MaxRace found by two searches; the drag fork valves found are Race Tech's, K-Tech's and Penske's",
+    "not_read": "no page of the maker was found; the row names no web address",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "HDM-SKID-ADV": {
+    "claimed": "Heddingham 'Aluminum Skid Plate ADV' (chassis.dry_mass_kg 1.5)",
+    "search_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: no \"Heddingham\" skid plate or maker was found; searches returned SW-Motech, AltRider, Touratech and KTM plates. Lead, a real product: SW-Motech engine guard for the KTM 1290 / 1390 Super Adventure (21-) prints \"Total Weight: appr. 3,7 kg / appr. 8.2 lb\" (fc-moto.com; whether that includes packing, and the weight of any stock plate it replaces, are not stated).",
+    "search_2": "the audit (24 Dec 2026): no maker called Heddingham found by two searches; the skid plates found are SW-Motech's, AltRider's and Touratech's",
+    "not_read": "no page of the maker was found; the row names no web address",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   },
+   "LIP-520-120-STD": {
+    "claimed": "LIPL (Lipi) 'LIPL 520 Chain Standard 120L' (chassis.dry_mass_kg 0.33)",
+    "search_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: no motorcycle chain brand \"LIPL\" or \"Lipi\" was found. Opened: IndiaMART motorcycle chain listing (names DID, Rolan, DAP, SKSP, Hero Rockman; no LIPL or Lipi). Searches returned only D.I.D, JT, Rolon and RK chains. For scale only, unsealed 520 chains from known makers: D.I.D 520NZ \"Weight (100L): 3.54 lbs\"; RK 520 14.9 g per link. These are not stand-ins for the row's product.",
+    "search_2": "the audit (24 Dec 2026): no chain brand called LIPL or Lipi found by two searches; IndiaMART's motorcycle chain page names DID, Rolon, DAP, SKSP and Hero Rockman",
+    "not_read": "the seller pages of Indian marketplaces; the row names no web address",
+    "verdict": "unverified: the source that would settle it could not be read, so the row stays with its fit and values (coordinator's reachability rule)"
+   }
+  },
+  "renamed": {
+   "TL-INTELLI-I4": {
+    "claimed": "Translogic 'IntelliShift Sport I4' (drivetrain.quickshifter True, drivetrain.total_shift_time_ms 55)",
+    "read_1": "Duet task 4 (23 Dec 2026): Translogic, Intellishift Quickshifter page (maker) (https://translogicuk.com/quickshifters.php): \"Easily adjustable shift force and interrupt durations.\"; NO MAKER FIGURE: Translogic prints no interrupt time in ms. Its adjusters are described only as relative positions with a factory-default mark. Opened: translogicuk.com quickshifters, quickshifter, products, parts, information and manuals pages, the QSXi manual (hosted by Thorn), Dynojet's 4-139 and 4-140 guides (which name the unit QSXi). Manual downloads on translogicuk.com need a serial number, so the iS2/iS3/iS4 manuals were not read.",
+    "read_2": "the audit (24 Dec 2026): Translogic's one current quickshifter; its list names bikes of every layout, not inline fours only",
+    "renamed_to": {
+     "brand": "Translogic",
+     "model_name": "Intellishift Quickshifter (QSXi, by bike)"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://translogicuk.com/quickshifters.php"
+    ]
+   },
+   "RB-QS4-USB": {
+    "claimed": "RapidBike 'QS4 USB Quickshifter' (drivetrain.quickshifter True, drivetrain.total_shift_time_ms 60)",
+    "read_1": "Duet task 4 (23 Dec 2026): OEMcycle (dealer), Bazzaz QS4 USB Stand Alone Plug and Play Quick Shifter (https://www.oemcycle.com/product/4459/bazzaz-qs4-usb-stand-alone-plug-and-play-quick-shifter?variantid=36722): \"Gear dependent kill times for smooth upshifts in every gear. Adjustable in 5ms increments (0-125ms range)\"; alpha Technik (dealer), Rapid Bike Quickshifter (https://alphatechnik.com/rapid-bike-quickshifter/ds-k27-sw-gear): \"allowing gear changes to be reduced to as little as 20 milliseconds\"; PRODUCT NOT FOUND under this maker: 'QS4 USB' is a Bazzaz product, not Rapid Bike (Dimsport). For the Bazzaz QS4 USB a dealer prints only the adjustable range 0-125 ms (read 1); the Bazzaz Z-FI manual says \"Cut times are longer in lower gears and are set at the factory to recommended starting values.\" without giving them. If the row is re-branded to Bazzaz, 0-125 is a range, not a default. Rapid Bike's own quickshifter (K27-SW-GEAR) is a different part and carries only the best-case line in read 2. Opened: Bazzaz Z-FI manual, QS4 CBR600RR and QS4USB RSV4 install guides, RevZilla QS4 page; rapidbike.com EVO page, Dimsport shift-assist pages.",
+    "read_2": "the audit (24 Dec 2026): the QS4 USB is Bazzaz's; Rapid Bike's quickshifter is another product",
+    "renamed_to": {
+     "brand": "Bazzaz",
+     "model_name": "QS4 USB Stand-Alone Quickshifter (by bike)"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://www.oemcycle.com/product/4459/bazzaz-qs4-usb-stand-alone-plug-and-play-quick-shifter?variantid=36722",
+     "https://www.revzilla.com/motorcycle/bazzaz-qs4-quick-shifter",
+     "https://www.revzilla.com/motorcycle/bazzaz-qs4-quick-shifter-suzuki-gsxr1000gsx1300r-hayabusa"
+    ]
+   },
+   "QS-HM-4": {
+    "claimed": "HM 'QS Mid-Range' (drivetrain.quickshifter True, drivetrain.total_shift_time_ms 70.0)",
+    "read_1": "Duet task 4 (23 Dec 2026): HM Quickshifter, HM Plus SS User's Guide p.12 (maker's guide hosted by Spears) (https://spearsenterprises.com/wp-content/uploads/2020/09/HM-Plus-SS-User-Guide.pdf): \"The display will flash the Kill Time in milliseconds in the range of 30 to 150 [...] A kill time of 60 is considered optimal for a typical superbike with a \"slick\" gearbox.\"; Bennetts BikeSocial, HM Quickshifter Plus on a Yamaha Niken (https://bennetts.co.uk/bikesocial/reviews/products/motorcycle-technology/motorcycle-quickshifters-are-they-safe-how-work): \"Out of the box, the kit comes with a sensitivity of 50% and a kill time of 60ms\"; PRODUCT NOT FOUND under the name 'QS Mid-Range'. HM's line is Super Lite, Plus and Plus SS; the middle one is HM Plus. IF the row is meant as HM Plus: 60 ms out of the box (Bennetts, on a Yamaha Niken), adjustable 30-150 ms and 60 'considered optimal for a typical superbike' (maker's guide, for the Plus SS). Left unsourced only because the product is not named. Figure is ignition/fuel-cut (kill) time, not the whole shift. hmquickshifter.com pages refused to load.",
+    "read_2": "the audit (24 Dec 2026): HM's line is the Super Lite (row HM-QS-SLT), the Plus and the Plus SS; no 'Mid-Range'",
+    "renamed_to": {
+     "brand": "HM Quickshifter",
+     "model_name": "Quickshifter Plus"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://spearsenterprises.com/wp-content/uploads/2020/09/HM-Plus-SS-User-Guide.pdf",
+     "https://bennetts.co.uk/bikesocial/reviews/products/motorcycle-technology/motorcycle-quickshifters-are-they-safe-how-work"
+    ]
+   },
+   "EBC-GSXR1K-CK-HD": {
+    "claimed": "EBC 'CK Heavy-Duty Clutch Kit Suzuki GSX-R1000 (999cc)' (clutch.engage_rpm 160, chassis.dry_mass_kg 0.4)",
+    "read_1": "Duet task 4 (23 Dec 2026): NO SUCH KIT NAME: EBC sells no \"CK Heavy-Duty\" kit; CK is friction plates only, and its heavy-duty sportbike kits with springs are SRK / SRC. Opened: ebcbrakes.com CK, CSK, SRK and DRC pages, JP Cycles SRK85 (GSX-R1000 05-08), Sportbike Track Gear SRK (R1 07-08), FortNine CK page. No engagement rpm is printed. What EBC does print: its heavy-duty springs give 10-15% more clamp pressure.",
+    "read_2": "the audit (24 Dec 2026): EBC sells no 'CK Heavy-Duty' kit: CK is friction plates only; the heavy-duty sportbike kit with springs is the SRK",
+    "renamed_to": {
+     "brand": "EBC",
+     "model_name": "SRK Race / Sport Clutch Kit Suzuki GSX-R1000"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://www.revzilla.com/motorcycle/ebc-srk-race-sport-series-clutch-kit-kawasaki-suzuki-2000-2006"
+    ]
+   },
+   "EBC-R1-CK-HD": {
+    "claimed": "EBC 'CK Heavy-Duty Clutch Kit Yamaha YZF-R1 (998cc)' (clutch.engage_rpm 150, chassis.dry_mass_kg 0.42)",
+    "read_1": "Duet task 4 (23 Dec 2026): NO SUCH KIT NAME: EBC sells no \"CK Heavy-Duty\" kit; CK is friction plates only, and its heavy-duty sportbike kits with springs are SRK / SRC. Opened: ebcbrakes.com CK, CSK, SRK and DRC pages, JP Cycles SRK85 (GSX-R1000 05-08), Sportbike Track Gear SRK (R1 07-08), FortNine CK page. No engagement rpm is printed. What EBC does print: its heavy-duty springs give 10-15% more clamp pressure.",
+    "read_2": "the audit (24 Dec 2026): EBC sells no 'CK Heavy-Duty' kit: CK is friction plates only; the heavy-duty sportbike kit with springs is the SRK",
+    "renamed_to": {
+     "brand": "EBC",
+     "model_name": "SRK Race / Sport Clutch Kit Yamaha YZF-R1"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://www.cyclegear.com/parts/ebc-srk-racesport-series-clutch-kit-yamaha-2004-2015"
+    ]
+   },
+   "YY-DRAG-SLP": {
+    "claimed": "Yoyodyne 'Drag Slipper Kit' (clutch.slipper_ratio 0.25)",
+    "read_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: Yoyodyne lists no drag slipper kit. Its home page says it supplies parts for \"road racing and drag racing motorcycles\", but its Hayabusa slipper clutch page says it is \"Not a drag race type slipper\" (https://www.yoyodyneti.com/product-p/t14903.htm). No slip ratio or back-torque figure is printed; Yoyodyne gives only spring-retainer height steps to set the slip. Opened: yoyodyneti.com home, Hayabusa, Hayabusa Radical (car use), R1 2015 and Panigale 1299 pages; Accessory International T22603; Motorcyclist RC390 test.",
+    "read_2": "the audit (24 Dec 2026): Yoyodyne's drag clutch is the DR1: extra plates and a spring for more torque capacity, no figure printed; its Hayabusa slipper is 'Not a drag race type slipper'",
+    "renamed_to": {
+     "brand": "Yoyodyne",
+     "model_name": "DR1 Drag Race Clutch Suzuki Hayabusa / B-King (T14911C)"
+    },
+    "values_dropped": {
+     "clutch.slipper_ratio": 0.25
+    },
+    "urls": [
+     "https://www.accessoryinternational.com/product/yoyodyne-t14911c-dr1-clutch.html",
+     "https://www.yoyodyneti.com/product-p/t14903.htm"
+    ]
+   },
+   "PG-WING-CARBON": {
+    "claimed": "Puig 'Carbon Winglets' (chassis.dry_mass_kg -0.4, aero.cd 1.01, aero.frontal_area_m2 0.97)",
+    "read_1": "Duet task 4 (23 Dec 2026): Puig, D12 winglets news page (https://puighitechparts.de/en/noticias/news/productswingletspuig-d12): \"generating up to 4.4 kg of aerodynamic downforce on the front axle.\"; Puig, Frontal spoiler GP page (same maker) (https://puigusa.com/en/tuning-motos/spoilers/frontal-spoiler-gp): \"An aerodynamic study has been carried out demonstrating a downforce generation of 5.9 kg at 240 km/h.\"; PRODUCT NOT FOUND in carbon: the Puig winglet pages read describe 3 mm ABS (GP front spoiler) and 4 mm acrylic (race side spoilers, D12), with a carbon-look finish only. No Cd is printed. DOWNFORCE (not Cd): 5.9 kg at 240 km/h (GP spoiler); up to 4.4 kg (D12); test sheets print \"7,8 Kg/f (Top Speed)\" for the CBR1000RR-R GP spoiler ref. 20508 and \"1,7 Kg DOWNFORCE (Top Speed)\" for the CB750 Hornet side spoilers ref. 21533. DRAG: those two sheets plot \"DRAG FORCE [N]\" with and without the spoilers against speed, but as a curve with no number printed. Puig says the D12 works without compromising the overall drag coefficient. Motorrad repeats about 3.5 kg at 200 km/h and up to about 8 kg at 300 km/h.",
+    "read_2": "the audit (24 Dec 2026): Puig's spoilers are ABS or acrylic with a carbon look; it prints downforce (1.7 to 7.8 kg at top speed, by bike) and no drag or weight saving",
+    "renamed_to": {
+     "brand": "Puig",
+     "model_name": "Downforce Side Spoilers (by bike)"
+    },
+    "values_dropped": {
+     "aero.cd": 1.01,
+     "aero.frontal_area_m2": 0.97,
+     "chassis.dry_mass_kg": -0.4
+    },
+    "urls": [
+     "https://puighitechparts.de/en/noticias/news/productswingletspuig-d12",
+     "https://puigusa.com/en/tuning-motos/spoilers/frontal-spoiler-gp"
+    ]
+   },
+   "PUIG-RACE-IN-SPT": {
+    "claimed": "Puig 'Race Windscreen Indian 200-400 Sport' (aero.cd -0.015)",
+    "read_1": "Duet task 4 (23 Dec 2026): Puig test sheet, racing screen Yamaha YZF-R3, ref. 7649 (https://puig.tv/uploads/2024/11/07/9af610123fd0a5be937bdb3545a0e814.pdf): \"Without losing Cx\"; Same Puig sheet, hosted by RevZilla (https://www.revzilla.com/assets/0001/7409/puig_racing_windscreen_yamaha_r320152017.pdf): \"Without losing Cx\"; NO SUCH FITMENT as worded: \"Indian 200-400 Sport\" is a class, not a bike. No Cd is printed. Puig's racing screen sheets (YZF-R3 ref. 7649, ZX-10R ref. 8912, MT-10 ref. 8917), all at 150 km/h, claim less wind pressure on the rider \"Without losing Cx\", that is an unchanged drag coefficient, not a lower one. The R3 sheet prints \"The total dissipated pressure with puig screen is equivalent to 914 gf.\", which is load on the rider, not a Cd change. This does not support a Cd reduction.",
+    "read_2": "the audit (24 Dec 2026): Puig sells racing screens per bike, none for a class; its test sheets print less wind pressure on the rider 'Without losing Cx', an unchanged drag coefficient",
+    "renamed_to": {
+     "brand": "Puig",
+     "model_name": "Z-Racing Windscreen 200-400 cc (by bike)"
+    },
+    "values_dropped": {
+     "aero.cd": -0.015
+    },
+    "urls": [
+     "https://puig.tv/uploads/2024/11/07/9af610123fd0a5be937bdb3545a0e814.pdf",
+     "https://www.revzilla.com/assets/0001/7409/puig_racing_windscreen_yamaha_r320152017.pdf"
+    ]
+   },
+   "MPS-HBUSA-WB": {
+    "claimed": "MPS Racing 'Hayabusa Wheelie Bar' (wheelie.wheelie_bar True, chassis.dry_mass_kg 4.5)",
+    "read_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: no MPS Racing Hayabusa wheelie bar page was found. Opened: MPS racer price list 2024 PDF (the only match is \"M P S Video - Wheelie-Bar Mix One\") and the MPS \"D&G Wheelie Bar Wheels\" page (part 6-0044, wheels only, no weight). MPS's script-built shop was not browsed. Lead: Pingel does sell bike-specific motorcycle wheelie bars (its Hayabusa, GSXR and GSXR1000 wheelie bar pages were opened) but the text of those pages prints no weight or length. The only printed wheelie bar weight met was a mini-bike part, Go Powersports DRAGSTER-WB (\"4lb\"), which is not comparable.",
+    "read_2": "the audit (24 Dec 2026): MPS lists wheelie-bar wheels only; Pingel sells the Hayabusa bar (pages for the first and the 2008-on bike)",
+    "renamed_to": {
+     "brand": "Pingel",
+     "model_name": "Wheelie Bar Suzuki Hayabusa"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://www.pingelonline.com/wheelie-bars/GSX13R.asp",
+     "https://www.pingelonline.com/wheelie-bars/gsx13r08.asp"
+    ]
+   },
+   "SCH-RS3-GSX": {
+    "claimed": "Schnitz 'RS-3 Wheelie Bar (GSX-R 1000)' (wheelie.wheelie_bar True, chassis.dry_mass_kg 4.2)",
+    "read_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: no Schnitz RS-3 wheelie bar was found. Opened: store.schnitzracing.com home page (30 categories, none for wheelie bars) and its GSX-R1000 suspension page (no wheelie bar in the part read). Lead: Pingel does sell bike-specific motorcycle wheelie bars (its Hayabusa, GSXR and GSXR1000 wheelie bar pages were opened) but the text of those pages prints no weight or length. The only printed wheelie bar weight met was a mini-bike part, Go Powersports DRAGSTER-WB (\"4lb\"), which is not comparable.",
+    "read_2": "the audit (24 Dec 2026): Schnitz Racing's store has no wheelie bar and no 'RS-3' was found; Pingel sells GSX-R1000 bars by year",
+    "renamed_to": {
+     "brand": "Pingel",
+     "model_name": "Wheelie Bar Suzuki GSX-R1000"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://pingelonline.com/wheelie-bars/gsxr1007.asp",
+     "http://www.pingelonline.com/wheelie-bars/gsxr1009.asp"
+    ]
+   },
+   "OE-WHEELIE-RV": {
+    "claimed": "Orient Express 'Wheelie Bar (R1/V-Max)' (wheelie.wheelie_bar True, chassis.dry_mass_kg 4.8)",
+    "read_1": "Duet task 4 (23 Dec 2026): PRODUCT NOT FOUND: no Orient Express wheelie bar page was found. Opened: orientexpressracing.com about page (18 product categories, no wheelie bars). Site searches of orientexpress.com returned none. The shop's full catalogue was not browsed. Lead: Pingel does sell bike-specific motorcycle wheelie bars (its Hayabusa, GSXR and GSXR1000 wheelie bar pages were opened) but the text of those pages prints no weight or length. The only printed wheelie bar weight met was a mini-bike part, Go Powersports DRAGSTER-WB (\"4lb\"), which is not comparable.",
+    "read_2": "the audit (24 Dec 2026): Orient Express's eighteen product categories have no wheelie bar; Pingel sells the R1's (its page names the 2002 bike)",
+    "renamed_to": {
+     "brand": "Pingel",
+     "model_name": "Wheelie Bar Yamaha YZF-R1"
+    },
+    "values_dropped": {},
+    "urls": [
+     "http://www.pingelonline.com/wheelie-bars/yzfr.asp"
+    ]
+   },
+   "DAI-530-120-VX2": {
+    "claimed": "Daido Kogyo '530 Chain VX2 O-Ring 120L' (chassis.dry_mass_kg 0.38)",
+    "read_1": "Duet task 4 (23 Dec 2026): D.I.D (didchain.com), 530VX3 (https://www.didchain.com/products/530vx3): \"Weight (100L): 4.29 lbs\"; Vital MX product guide, 530VX3 (https://www.vitalmx.com/product/guide/chains/d-i-d/530vx3-x-ring-10936): \"Weight (100L): 4.29 lbs\"; PRODUCT NOT FOUND as \"530VX2\": D.I.D's 2023 catalogue lists 530ZVM-X2, 530VX3, 530VO, 530NZ and 530, no 530VX2. D.I.D's VX chains are X-ring, not O-ring; its O-ring 530 is the 530VO (\"Weight (100L): 4.39 lbs\"). PART WEIGHT ONLY: figures quoted are for the current 530VX3. The row names no bike, so there is no stock chain weight to subtract. For scale, against D.I.D's own unsealed 530NZ (\"Weight (100L): 4.07 lbs\") the 530VX3 is 4.29 - 4.07 = 0.22 lb heavier per 100 links, 0.264 lb (about 0.12 kg) for 120 links; the 530VO is 0.32 lb per 100 links, 0.384 lb (about 0.17 kg). Most 530 bikes leave the factory with a sealed chain already, so the change could be close to zero.",
+    "read_2": "the audit (24 Dec 2026): D.I.D's catalogue has no 530VX2; its VX chains are X-ring, and the current one is the 530VX3 (4.29 lb per 100 links)",
+    "renamed_to": {
+     "brand": "D.I.D",
+     "model_name": "530VX3 X-Ring Chain 120L"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://www.didchain.com/products/530vx3"
+    ]
+   },
+   "BR-RCS-1516": {
+    "claimed": "Brembo 'RCS 15x16 Master Cylinder' (chassis.dry_mass_kg -0.25)",
+    "read_1": "Duet task 4 (23 Dec 2026): Motostorm (dealer), Brembo 15RCS 110A26330 (https://www.motostorm.it/en/accessories/lights/brembo-front-radial-brake-master-cylinder-15rcs-110a26330.html): \"Weight: Approximately 351 grams\"; Brembo, bremboparts.com, RCS 110A26350 (the 16 mm version) (https://www.bremboparts.com/europe/en/catalogue-bike/brakemastercylinder/110A26350): \"Piston diameter [...] 16mm [...] Lever ratio [...] 16-18mm\"; PART WEIGHT ONLY: a dealer prints about 351 g for the Brembo 15 RCS (110.A263.30). NO SUCH VERSION FOUND: the 15 RCS is adjustable 18-20 mm, not 15x16. The Brembo RCS with a 16 mm setting is 110.A263.50, 16 mm piston and 16-18 mm ratio, a clutch master cylinder (Brembo lists it under both headings); its page prints no weight. Brembo prints 450 g for the sister 17 mm RCS, 110.A263.40, and 19 mm, 110.A263.10, against the 350 g that dealers print, so the two figures may count different parts (reservoir kit, lever). No stock master cylinder weight was found, and the row names no bike.",
+    "read_2": "the audit (24 Dec 2026): no 15x16 RCS is sold: the 15 mm RCS has an 18-20 mm adjustable ratio",
+    "renamed_to": {
+     "brand": "Brembo",
+     "model_name": "15 RCS Radial Brake Master Cylinder (110.A263.30)"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://www.motostorm.it/en/accessories/lights/brembo-front-radial-brake-master-cylinder-15rcs-110a26330.html"
+    ]
+   },
+   "EBC-GG-PAD": {
+    "claimed": "EBC 'GG Organic Pads' (chassis.dry_mass_kg -0.1)",
+    "read_1": "Duet task 4 (23 Dec 2026): EBC Brakes, organic motorcycle brake pads (https://ebcbrakes.com/products/organic-motorcycle-brakes/): \"With a GG rated friction rating, technically this material has a lower rating for brake power over sintered pads\"; PRODUCT NOT FOUND: EBC has no pad range called GG. GG is a friction rating that EBC gives its organic DMX street compound. EBC's organic motorcycle ranges are the FA/DMX street pads and the TT enduro pads. No weight printed on the pages read. Looked at: ebcbrakes.com organic pads page, EBC UK pad buyers guide 203 (first 100,000 characters only).",
+    "read_2": "the audit (24 Dec 2026): GG is the friction rating EBC gives its organic compound, not a pad range; the organic street range is the FA series",
+    "renamed_to": {
+     "brand": "EBC",
+     "model_name": "FA Series Organic Pads"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://ebcbrakes.com/products/organic-motorcycle-brakes/"
+    ]
+   },
+   "GF-SD-SOLID": {
+    "claimed": "Galfer 'SD Solid Rotor' (chassis.dry_mass_kg -0.4)",
+    "read_1": "Duet task 4 (23 Dec 2026): MotoSport (dealer), Galfer Solid Mount Brake Rotor - Front (https://www.motosport.com/galfer-solid-mount-brake-rotor-front): \"DF022W\"; PRODUCT NAME NOT FOUND: no Galfer rotor series with an SD number was found. Galfer's solid-mount rotors carry DF numbers (DF022W, DF080W, DF702W and others). No weight is printed for them on the pages read. The row names no bike, so there is no one stock rotor. Looked at: MotoSport solid mount and solid mount Superlight pages (\"reduced unsprung weight\", no figure), MotorcycleID solid mount page, Galfer Racing 2025 catalogue (prints weights for its DF discs, no SD discs).",
+    "read_2": "the audit (24 Dec 2026): Galfer has no SD series; its solid-mount rotors carry DF numbers",
+    "renamed_to": {
+     "brand": "Galfer",
+     "model_name": "Standard Solid Mount Front Rotor (DF series, by bike)"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://www.motosport.com/galfer-solid-mount-brake-rotor-front"
+    ]
+   },
+   "KT-DDS-RAZOR": {
+    "claimed": "K-Tech 'DDS Razor Rear Shock' (chassis.dry_mass_kg -1.1)",
+    "read_1": "Duet task 4 (23 Dec 2026): Sportbike Track Gear (dealer), K-Tech S1000RR 2015-2018 DDS Lite (https://www.sportbiketrackgear.com/k-tech-bmw-s1000rr-15-18-35dds-lite-rear-shock/): \"SKU Weight (kg) | 4.500000\"; Sportbike Track Gear (dealer), K-Tech FZ-07/MT-07 Razor-R Lite (https://www.sportbiketrackgear.com/k-tech-yamaha-fz-07-15-18-razor-r-lite-rear-shock/): \"Weight Lbs | 6.61 [...] Weight (Kgs) | 3\"; PRODUCT NOT FOUND under this name: DDS (Lite, Pro) and Razor (Razor, Lite, R, RR) are separate K-Tech shock families; the maker lists no \"DDS Razor\". The printed figures are round \"SKU weights\" (the same 4.5 kg is printed for the Panigale V4 DDS Lite), so they are most likely boxed weights and must not be subtracted from the stock weight.",
+    "read_2": "the audit (24 Dec 2026): DDS and Razor are two K-Tech shock families; no 'DDS Razor' is on its range page",
+    "renamed_to": {
+     "brand": "K-Tech",
+     "model_name": "35DDS Pro Rear Shock"
+    },
+    "values_dropped": {},
+    "urls": [
+     "https://ktechsuspension.com/road-rear-suspension"
+    ]
+   },
+   "SR-REARSETS-UNI": {
+    "claimed": "Sato Racing 'Rearsets (Universal)' (chassis.dry_mass_kg -0.5)",
+    "read_1": "Duet task 4 (23 Dec 2026): NO SUCH FITMENT: Sato Racing sells no universal rearset; every entry on its rear set index is for a named model. No weight, for the kits or the stock parts, is printed on the index page or on its GSX-R1000/R ('17-'26) page.",
+    "read_2": "the audit (24 Dec 2026): Sato Racing sells no universal rear set; every kit names a model",
+    "renamed_to": {
+     "brand": "Sato Racing",
+     "model_name": "Rear Sets (by bike)"
+    },
+    "values_dropped": {},
+    "urls": []
+   }
+  },
+  "exhausts": {
+   "LEO-RSV4-LVONE": {
+    "type": "slip_on",
+    "url": "https://leovince.com/ja-jp/product/8439s-factory-s-aprilia-rsv4-2009-2015",
+    "read_1": "Duet task 4 (23 Dec 2026): NO SUCH FITMENT: LeoVince's LV One (carbon fibre) line page, https://www.leovince.com/en-lv/line/leovince-lv-one-carbon-fiber, is 'AVAILABLE FOR' Honda and Yamaha only, and no LV One or LV One EVO for the RSV4 was found (the LV One EVO for Aprilia is the RS4 125). What LeoVince does sell for the RSV4, with its printed saving: Factory S 8439S, RSV4 2009-2015, https://leovince.com/ja-jp/product/8439s-factory-s-aprilia-rsv4-2009-2015, '2.42 kg' [...] '-7.74 kg vs the OEM'; LV-10 15234U, RSV4 1000 RF 2017-2018, https://www.leovince.com/en-us/product/1811-3881-lv-10-aprilia-rsv4-1000-rf-2017-2018, '3.44 lb' [...] '-9.06 lb vs the OEM'. If the catalogue entry is renamed to one of those, that figure can be used. LeoVince's RSV4 R bike page showed no product list when fetched.",
+    "read_2_blind": "the audit's second read (24 Dec 2026, not blind): Factory S slip-on 8439S, RSV4 2009-2015; 2.42 kg, '-7.74 kg vs the OEM'; discontinued",
+    "effect": "full system -> slip-on; litre-superbike full-system class (with map) -> big slip-on class x1.007; mass -7.74 kg as printed (RSV4 1000: 0.068 -> 0.033 s)"
+   },
+   "YOSHI-TRC-ZX25R": {
+    "type": "full_system",
+    "url": "https://yoshimura-jp.com/product/n-120084?lang=en",
+    "read_1": "Duet task 4 (23 Dec 2026): NO SUCH FITMENT: no Yoshimura TRC slip-on for the ZX-25R was found. TRC is a Yoshimura USA muffler (RevZilla's TRC slip-on page names no ZX-25R); the ZX-25R systems come from Yoshimura Japan and are all FULL systems. Their printed weights, in case the entry is changed to one of them: R-77S titanium (110-238-8180), ZX-25R 2021-2022, https://yoshimura-jp.com/product/n-120084?lang=en, 'Weight(STD8.6kg)' [...] '4.1kg'; HEPTA FORCE TSS titanium race system (150-247-A28G0), https://www.yoshimura-jp.com/product/n-121568?lang=en, stock 8.6 kg (2021-22) or 9.1 kg (2023-24) against 3.9 kg; HEPTA FORCE TSS stainless, https://www.yoshimura-jp.com/product/n-121571?lang=en, 5.1-5.3 kg against the same stock weights. Also opened: two RideApart articles on Yoshimura ZX-25R exhausts (HEPTA FORCE only).",
+    "read_2_blind": "the audit's second read (24 Dec 2026, not blind): R-77S titanium full system 110-238-8180, ZX-25R 2021-2022; 'Weight(STD8.6kg)' 4.1 kg",
+    "effect": "slip-on -> full system; the small-exhaust class x1.053 covers both kinds and stays; mass from the printed weights (0.295 -> 0.328 s)"
+   },
+   "ARR-PANI-V4R-FULL": {
+    "type": "full_system",
+    "url": "https://www.accessoryinternational.com/product/arrow-71253cp-competition-racing-full-exhaust.html",
+    "read_1": "Duet task 4 (23 Dec 2026): NO SUCH FITMENT: Arrow lists no full system for the V4 R. Its Panigale V4 2018/2024 page (opened in the browser) offers only two silencer kits, 71161PK (steel link pipes) and 71162PK (titanium link pipes, 'FULL TITANIUM half system'); full Arrow systems exist for the 2025-on V4 1100 (71253CP/CPRR, 71163PKR), a different bike. The read above is the weight of the 71162PK half system only, with no stock weight, so no mass change is printed. Also opened: brixiamoto.com page for 71163PKR ('PANIGALE V4 1100 2025-2026', no V4 R, no weight). Searches of arrow.it, omniaracing, motostorm, accessoryinternational and ducperformance showed no V4 R full system.",
+    "read_2_blind": "the audit's second read (24 Dec 2026, not blind): 71253CP Competition full system, titanium, for the Panigale V4 / V4 S 2025 on; no weight printed",
+    "effect": "still a full system; fit three Panigales -> the 2025 V4 (0.041 s, unchanged there)"
+   },
+   "GPR-EVO4-HIM": {
+    "type": "slip-on",
+    "url": "https://www.brixiamoto.com/en/gpr-motorcycle-exhaust-silencer-e5-roy-9-cat-fne5-1598475.html",
+    "read_1": "Duet task 4 (23 Dec 2026): PART WEIGHT ONLY: 1.75-1.8 kg, for a sister model. No page prints the stock Himalayan silencer weight or a saving. NO SUCH FITMENT as named: GPR's silencers found for the Himalayan are Albus Evo4, Furore Evo4, Powercone Evo, Ghisa, Satinox and (450) Dune / Cut-Box; no 'GP Evo4' for the 411 or 450 was found. Also opened: gprexhaustsdirect.com Powercone Evo Himalayan 410 2021-2024 ('Weight: 1.7 kg (3.75 lbs)'), tripleclampmoto.ca Dune Triovale titanium Himalayan 450 ('Weight: 1.4kg or 3.09 lbs'), motoblouz.com GP Evo4 Titanium (Yamaha fitments only, 'approximately 1.75 kg'). The 411 and the 450 are different bikes and would need separate rows.",
+    "read_2_blind": "the audit's second read (24 Dec 2026, not blind): GPR silencers for the Himalayan: Furore Evo4, Albus Evo4 and Powercone Evo for the 411, Dune for the 450; 1.8 kg for the Furore Evo4, no saving printed",
+    "effect": "still a slip-on, same bikes and class; only the name changes"
+   }
+  },
+  "features_dropped": {
+   "WR-GSXR-K5-S1, WR-GSXR-K5-S2, WR-BUSA-G1-S1": {
+    "claimed": "launch control (staging.two_step, staging.launch_rpm) in a Woolich flash",
+    "read_1": "https://www.woolichracing.com/products/suzuki/gsx-r-1000/suzuki-gsx-r-1000-ecu-flashing.aspx: Features available for Suzuki GSX-R 1000 2005-2006 [...] RPM Limiter",
+    "read_2": "the audit (24 Dec 2026): Woolich's feature list by year names launch control for the GSX-R1000 from 2012 only, and none for the first-generation Hayabusa",
+    "effect": "GSX-R1000 K5/K6 0.103 -> 0.058 s; first Hayabusa 0.069 s, unchanged"
+   }
   }
  }
 }

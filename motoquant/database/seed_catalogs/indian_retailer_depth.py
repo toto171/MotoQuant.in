@@ -268,38 +268,8 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "import_only",
                 "estimated_delivery_days": 35,
             },
-            {
-                "category": "exhaust",
-                "brand": "HP Corse",
-                "model_name": "HP Corse Slip-On BMW M1000RR (999cc)",
-                "part_number": "HPC-M1KRR-SLP",
-                "specs": {
-                    "type": "slip_on",
-                    "material": "stainless_steel",
-                    "weight_kg": 3.2,
-                },
-                "param_deltas": {
-                    "engine.peak_power_hp": 5.5,
-                    "engine.peak_torque_nm": 2.8,
-                    "chassis.dry_mass_kg": -3.0,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["BMW"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 990,
-                        "displacement_max_cc": 1010,
-                    },
-                },
-                "price_inr": 155000,
-                "mrp_inr": 180000,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 28,
-            },
+            # HP Corse 'Slip-On BMW M1000RR': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
             {
                 "category": "exhaust",
                 "brand": "Remus",
@@ -919,32 +889,8 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "in_stock",
                 "estimated_delivery_days": 2,
             },
-            {
-                "category": "chain",
-                "brand": "IRC",
-                "model_name": "IRC 520 Chain Pro Street 120L",
-                "part_number": "IRC-520-120-PS",
-                "specs": {
-                    "pitch": "520",
-                    "length_links": 120,
-                    "type": "o_ring",
-                },
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 0.35,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "chain_pitch": "520",
-                    },
-                },
-                "price_inr": 8500,
-                "mrp_inr": 10000,
-                "retailer": "IRC India (KTM OEM Partner)",
-                "retailer_url": "https://ircindia.com",
-                "availability": "in_stock",
-                "estimated_delivery_days": 3,
-            },
+            # IRC '520 Chain Pro Street 120L': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
             {
                 "category": "chain",
                 "brand": "RK Excel",
@@ -1033,8 +979,8 @@ def seed_indian_retailer_depth(db) -> int:
             },
             {
                 "category": "chain",
-                "brand": "Daido Kogyo",
-                "model_name": "Daido Kogyo 530 Chain VX2 O-Ring 120L",
+                "brand": "D.I.D",
+                "model_name": "530VX3 X-Ring Chain 120L",
                 "part_number": "DAI-530-120-VX2",
                 "specs": {
                     "pitch": "530",
@@ -1489,32 +1435,8 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "in_stock",
                 "estimated_delivery_days": 4,
             },
-            {
-                "category": "suspension",
-                "brand": "Showa",
-                "model_name": "Showa Rear Shock Royal Enfield Interceptor 650 (650cc)",
-                "part_number": "SHW-RE650-REAR",
-                "specs": {
-                    "type": "rear_shock",
-                    "damper_type": "adjustable",
-                    "preload_mm": 50,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.35},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Royal Enfield"],
-                        "displacement_min_cc": 640,
-                        "displacement_max_cc": 660,
-                    },
-                },
-                "price_inr": 18500,
-                "mrp_inr": 22000,
-                "retailer": "RE Official",
-                "retailer_url": "https://royalenfield.in",
-                "availability": "in_stock",
-                "estimated_delivery_days": 7,
-            },
+            # Showa 'Rear Shock Royal Enfield Interceptor 650': removed in mod audit
+            # section 83 (seed_catalogs/phantom_parts.py).
             {
                 "category": "suspension",
                 "brand": "Öhlins",
@@ -1598,62 +1520,10 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "in_stock",
                 "estimated_delivery_days": 5,
             },
-            {
-                "category": "suspension",
-                "brand": "KYB",
-                "model_name": "KYB Rear Shock Suzuki GSX-R1000 (999cc)",
-                "part_number": "KYB-GSXR1K-REAR",
-                "specs": {
-                    "type": "rear_shock",
-                    "damper_type": "twin_tube",
-                    "preload_mm": 62,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.4},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 990,
-                        "displacement_max_cc": 1010,
-                    },
-                },
-                "price_inr": 42000,
-                "mrp_inr": 49000,
-                "retailer": "KYB India",
-                "retailer_url": "https://kyb.com/india",
-                "availability": "order",
-                "estimated_delivery_days": 14,
-            },
-            {
-                "category": "suspension",
-                "brand": "Andreani Group",
-                "model_name": "Andreani Rear Shock Ducati Panigale V4R (1103cc)",
-                "part_number": "AND-PANIV4R-REAR",
-                "specs": {
-                    "type": "rear_shock",
-                    "damper_type": "fully_adjustable",
-                    "preload_mm": 66,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.38},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["Ducati"],
-                        "engine_configs": ["V4"],
-                        "displacement_min_cc": 1100,
-                        "displacement_max_cc": 1110,
-                    },
-                },
-                "price_inr": 78000,
-                "mrp_inr": 92000,
-                "retailer": "Powertec (Andreani Official)",
-                "retailer_url": "https://powertec.in/andreani",
-                "availability": "order",
-                "estimated_delivery_days": 24,
-            },
+            # KYB 'Rear Shock Suzuki GSX-R1000': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
+            # Andreani 'Rear Shock Ducati Panigale V4R': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
             {
                 "category": "suspension",
                 "brand": "Showa",
@@ -1779,35 +1649,8 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "in_stock",
                 "estimated_delivery_days": 3,
             },
-            {
-                "category": "brakes",
-                "brand": "Bybre",
-                "model_name": "Bybre Sintered Brake Rotors 330mm Suzuki Hayabusa (1299cc)",
-                "part_number": "BYB-HAYABUSA-330",
-                "specs": {
-                    "type": "brake_rotor",
-                    "diameter_mm": 330,
-                    "material": "stainless",
-                },
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 0.12,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1290,
-                        "displacement_max_cc": 1310,
-                    },
-                },
-                "price_inr": 8500,
-                "mrp_inr": 10000,
-                "retailer": "Bybre India (Brembo OEM Arm)",
-                "retailer_url": "https://bybreindia.com",
-                "availability": "order",
-                "estimated_delivery_days": 12,
-            },
+            # ByBre 'Sintered Brake Rotors 330mm Suzuki Hayabusa': removed in mod audit
+            # section 83 (seed_catalogs/phantom_parts.py).
             {
                 "category": "brakes",
                 "brand": "Galfer",
@@ -1868,36 +1711,8 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "order",
                 "estimated_delivery_days": 8,
             },
-            {
-                "category": "brakes",
-                "brand": "Gold Fren",
-                "model_name": "Gold Fren Brake Rotor 280mm BMW M1000RR (999cc)",
-                "part_number": "GLF-M1KRR-280",
-                "specs": {
-                    "type": "brake_rotor",
-                    "diameter_mm": 280,
-                    "material": "stainless",
-                },
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 0.10,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["BMW"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 990,
-                        "displacement_max_cc": 1010,
-                    },
-                },
-                "price_inr": 7200,
-                "mrp_inr": 8500,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 14,
-            },
+            # Goldfren 'Brake Rotor 280mm BMW M1000RR': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
             {
                 "category": "brakes",
                 "brand": "Brembo",
@@ -2338,37 +2153,8 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "order",
                 "estimated_delivery_days": 16,
             },
-            {
-                "category": "clutch_kit",
-                "brand": "Barnett",
-                "model_name": "Barnett Tool & Engineering Sintered Clutch Kit Ducati Panigale V4R (1103cc)",
-                "part_number": "BAR-PANIV4R-SIN",
-                "specs": {
-                    "type": "friction_plate_set",
-                    "material": "sintered",
-                    "plate_count": 8,
-                },
-                "param_deltas": {
-                    "clutch.engage_rpm": 180,
-                    "chassis.dry_mass_kg": 0.45,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["Ducati"],
-                        "engine_configs": ["V4"],
-                        "displacement_min_cc": 1100,
-                        "displacement_max_cc": 1110,
-                    },
-                },
-                "price_inr": 14200,
-                "mrp_inr": 16800,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 18,
-            },
+            # Barnett 'Sintered Clutch Kit Ducati Panigale V4R': removed in mod audit
+            # section 83 (seed_catalogs/phantom_parts.py).
             {
                 "category": "clutch_kit",
                 "brand": "Surflex",
@@ -2438,70 +2224,10 @@ def seed_indian_retailer_depth(db) -> int:
 
     parts.extend(
         [
-            {
-                "category": "quickshifter",
-                "brand": "Translogic",
-                "model_name": "Translogic Quickshifter Yamaha YZF-R1 (998cc)",
-                "part_number": "TRG-R1-QS",
-                "specs": {
-                    "type": "electronic_quickshifter",
-                    "shift_time_ms": 50,
-                    "data_logging": True,
-                },
-                "param_overrides": {
-                    "drivetrain.quickshifter": True,
-                    "drivetrain.total_shift_time_ms": 50.0,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.15},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "year_min": 1998,
-                        "categories": ["sport"],
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 990,
-                        "displacement_max_cc": 1010,
-                    },
-                },
-                "price_inr": 28000,
-                "mrp_inr": 33000,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 14,
-            },
-            {
-                "category": "quickshifter",
-                "brand": "Healtech",
-                "model_name": "Healtech iO Quickshifter Suzuki Hayabusa (1299cc)",
-                "part_number": "HT-IO-HAYABUSA-QS",
-                "specs": {
-                    "type": "electronic_quickshifter",
-                    "shift_time_ms": 55,
-                    "data_logging": True,
-                },
-                "param_overrides": {
-                    "drivetrain.quickshifter": True,
-                    "drivetrain.total_shift_time_ms": 55.0,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.12},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1290,
-                        "displacement_max_cc": 1310,
-                    },
-                },
-                "price_inr": 32000,
-                "mrp_inr": 37000,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 16,
-            },
+            # Translogic 'Quickshifter Yamaha YZF-R1': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
+            # HealTech 'iO Quickshifter Suzuki Hayabusa': removed in mod audit section
+            # 83 (seed_catalogs/phantom_parts.py).
             {
                 "category": "quickshifter",
                 "brand": "SP Engineering",
@@ -2566,38 +2292,8 @@ def seed_indian_retailer_depth(db) -> int:
                 "availability": "in_stock",
                 "estimated_delivery_days": 5,
             },
-            {
-                "category": "quickshifter",
-                "brand": "Translogic",
-                "model_name": "Translogic Quickshifter BMW M1000RR (999cc)",
-                "part_number": "TRG-M1KRR-QS",
-                "specs": {
-                    "type": "electronic_quickshifter",
-                    "shift_time_ms": 51,
-                    "data_logging": True,
-                },
-                "param_overrides": {
-                    "drivetrain.quickshifter": True,
-                    "drivetrain.total_shift_time_ms": 51.0,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.15},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["BMW"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 990,
-                        "displacement_max_cc": 1010,
-                    },
-                },
-                "price_inr": 29500,
-                "mrp_inr": 34500,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 18,
-            },
+            # Translogic 'Quickshifter BMW M1000RR': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
         ]
     )
 
@@ -2607,152 +2303,16 @@ def seed_indian_retailer_depth(db) -> int:
 
     parts.extend(
         [
-            {
-                "category": "fuel_system",
-                "brand": "Bosch",
-                "model_name": "Bosch High-Flow Fuel Pump Yamaha YZF-R1 (998cc)",
-                "part_number": "BSH-R1-PUMP",
-                "specs": {
-                    "type": "fuel_pump",
-                    "flow_rate_lph": 255,
-                    "pressure_bar": 4.0,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.25},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "year_min": 1998,
-                        "categories": ["sport"],
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 990,
-                        "displacement_max_cc": 1010,
-                    },
-                },
-                "price_inr": 8200,
-                "mrp_inr": 9600,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 10,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "Radium Engineering",
-                "model_name": "Radium Fuel Pressure Regulator Suzuki Hayabusa (1299cc)",
-                "part_number": "RAD-HAYABUSA-REG",
-                "specs": {
-                    "type": "fuel_regulator",
-                    "pressure_bar_min": 2.5,
-                    "pressure_bar_max": 5.0,
-                    "flow_capacity_lph": 200,
-                },
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 0.18,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 1290,
-                        "displacement_max_cc": 1310,
-                    },
-                },
-                "price_inr": 12500,
-                "mrp_inr": 14800,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 14,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "Aeromotive",
-                "model_name": "Aeromotive EFI Fuel Rail Kit Suzuki GSX-R1000 (999cc)",
-                "part_number": "ARO-GSXR1K-RAIL",
-                "specs": {
-                    "type": "fuel_rail",
-                    "max_pressure_bar": 7.0,
-                    "injector_capacity_cc": 1000,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.32},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["Suzuki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 990,
-                        "displacement_max_cc": 1010,
-                    },
-                },
-                "price_inr": 18500,
-                "mrp_inr": 22000,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 18,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "Bosch",
-                "model_name": "Bosch High-Flow Fuel Pump Ducati Panigale V4R (1103cc)",
-                "part_number": "BSH-PANIV4R-PUMP",
-                "specs": {
-                    "type": "fuel_pump",
-                    "flow_rate_lph": 255,
-                    "pressure_bar": 4.0,
-                },
-                "param_deltas": {"chassis.dry_mass_kg": 0.25},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["Ducati"],
-                        "engine_configs": ["V4"],
-                        "displacement_min_cc": 1100,
-                        "displacement_max_cc": 1110,
-                    },
-                },
-                "price_inr": 8500,
-                "mrp_inr": 10000,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 12,
-            },
-            {
-                "category": "fuel_system",
-                "brand": "Radium Engineering",
-                "model_name": "Radium Fuel Pressure Regulator BMW M1000RR (999cc)",
-                "part_number": "RAD-M1KRR-REG",
-                "specs": {
-                    "type": "fuel_regulator",
-                    "pressure_bar_min": 2.5,
-                    "pressure_bar_max": 5.0,
-                    "flow_capacity_lph": 200,
-                },
-                "param_deltas": {
-                    "chassis.dry_mass_kg": 0.18,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["BMW"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 990,
-                        "displacement_max_cc": 1010,
-                    },
-                },
-                "price_inr": 12800,
-                "mrp_inr": 15000,
-                "retailer": "Performance Racing Store",
-                "retailer_url": "https://performanceracing.in",
-                "availability": "order",
-                "estimated_delivery_days": 16,
-            },
+            # Bosch 'High-Flow Fuel Pump Yamaha YZF-R1': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
+            # Radium Engineering 'Fuel Pressure Regulator Suzuki Hayabusa': removed in
+            # mod audit section 83 (seed_catalogs/phantom_parts.py).
+            # Aeromotive 'EFI Fuel Rail Kit Suzuki GSX-R1000': removed in mod audit
+            # section 83 (seed_catalogs/phantom_parts.py).
+            # Bosch 'High-Flow Fuel Pump Ducati Panigale V4R': removed in mod audit
+            # section 83 (seed_catalogs/phantom_parts.py).
+            # Radium Engineering 'Fuel Pressure Regulator BMW M1000RR': removed in mod
+            # audit section 83 (seed_catalogs/phantom_parts.py).
         ]
     )
 

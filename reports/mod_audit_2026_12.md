@@ -5740,3 +5740,104 @@ Printed but not used:
 - MPS's RSR module: 0 to 150 ms with no setting printed.
 - DNA's Stage 2 kit and Galfer's Wave rotor: one bike each, close to what
   the rows write.
+
+## 83. 35 rows their makers do not sell, thirteen that stay unverified
+
+The Duet reads for task 4 could not find 81 rows' products under the names
+they carry. The audit searched each a second time. A row goes only when a
+source that would show the product was read and does not show it, and a second
+search found none either (the rule of section 51). Each row's reads are in
+`scripts/mod_evidence_2026_12.json`, "phantom_parts" and "product_leads".
+
+**Removed** (`phantom_parts.py`):
+
+| Kind | Rows |
+|---|---|
+| Second row for one product | `TRG-R1-QS`, `TL-QS3-BD` (Translogic sells one quickshifter, row `TL-INTELLI-I4`); `DJ-QEM-I4` (`DJ-PCQS`); `HT-IO-HAYABUSA-QS` (`HEALTECH-IQSE1-I4`) |
+| Quickshifters | `TRG-M1KRR-QS`, `TL-INT-SEA`, `DJ-QEM-ENTRY`, `QS-BON-10` |
+| Clutches | `EBC-CARBON`, `BAR-PANIV4R-SIN`, `HN-BILLET-1K`, `HINSON-BTL-KTM-390` |
+| Exhausts | `HPC-M1KRR-SLP`, `VH-ELIM-X440`, `AR-RE650-FS` |
+| Suspension | `KT-35R-COIL`, `KYB-GSXR1K-REAR`, `SHW-RE650-REAR`, `AND-PANIV4R-REAR`, `GF-LOWER-KIT` |
+| Fuel | `ARO-GSXR1K-RAIL`, `BSH-PANIV4R-PUMP`, `BSH-R1-PUMP`, `RAD-HAYABUSA-REG`, `RAD-M1KRR-REG` |
+| Brakes, chain, bodywork | `BYB-HAYABUSA-330`, `GLF-M1KRR-280`, `IRC-520-120-PS`, `CBN-CF-RC390` |
+| Wheelie bars | `BR-DRAG-14`, `SCH-WB-6IN`, `VD-WB-4IN` |
+| Air filter and reeds | `DNA-STAGE2-I4`, `BAR-REED-RX`, `MT-VF3-GP250` |
+
+Three of these had been kept as unverified because the maker's own catalogue
+could not be read (sections 52 and 54). The Duet reads opened them: Arrow's
+brand list has no Royal Enfield, Barikit's 2023 catalogue has no RX100 or
+RX135 reed, and none of Moto Tassinari's VForce3 pages for Honda and Suzuki
+names the NSR250 or RGV250.
+
+What the removals leave without a choice: 38 bikes of about 150 cc have no
+quickshifter, 41 sport bikes no lowering kit, and the RX100 no reed kit.
+Every bike keeps at least one exhaust, clutch and brake option it had before.
+
+**Unverified** (`unverified_parts.py`, `UNSETTLED_PARTS`): `SLX-NS200-ORG`,
+`SLX-RE650-ORG`, `PCR-PANIV4R-AF`, `YSS-APACHE310-REAR`, `KYB-NS200-REAR`,
+`NSF-PANIV4R-QS`, `GPTECH-QS-V4`, `SPE-GSXR1K-QS`, `HM-QS-VT`,
+`FCC-TD-RE650`, `MR-DRAG-VALVE`, `HDM-SKID-ADV` and `LIP-520-120-STD`. Two
+searches found none of them, but the maker's own site or range could not be
+read. They keep their fit and values and carry the mark.
+
+## 84. 22 rows become the product their maker sells
+
+Where the maker, or the maker the row meant, sells a real product of the same
+kind for the same bikes, the row is that product now. It keeps its part
+number, except the turbo kit, and records the old name.
+
+| Row | Was | Is |
+|---|---|---|
+| `TL-INTELLI-I4` | IntelliShift Sport I4 | Intellishift QSXi, for the bikes on Translogic's list |
+| `RB-QS4-USB` | RapidBike QS4 USB | Bazzaz QS4 USB, 15 bikes a dealer names |
+| `QS-HM-4` | HM QS Mid-Range | HM Quickshifter Plus |
+| `EBC-GSXR1K-CK-HD`, `EBC-R1-CK-HD` | EBC CK Heavy-Duty | EBC SRK (CK is plates only) |
+| `YY-DRAG-SLP` | Yoyodyne Drag Slipper Kit | Yoyodyne DR1 drag clutch, Hayabusa and B-King |
+| `PG-WING-CARBON` | Puig Carbon Winglets | Puig Downforce side spoilers |
+| `PUIG-RACE-IN-SPT` | Puig Race Windscreen Indian 200-400 | Puig Z-Racing windscreen, by bike |
+| `MPS-HBUSA-WB`, `SCH-RS3-GSX`, `OE-WHEELIE-RV` | MPS, Schnitz, Orient Express bars | Pingel bars for the Hayabusa, GSX-R1000 and R1 |
+| `DAI-530-120-VX2` | Daido 530 VX2 O-ring | D.I.D 530VX3 X-ring |
+| `BR-RCS-1516` | Brembo RCS 15x16 | Brembo 15 RCS |
+| `EBC-GG-PAD` | EBC GG organic pads | EBC FA (GG is a friction rating) |
+| `GF-SD-SOLID` | Galfer SD Solid | Galfer solid-mount DF rotor |
+| `KT-DDS-RAZOR` | K-Tech DDS Razor | K-Tech 35DDS Pro |
+| `SR-REARSETS-UNI` | Sato universal rearsets | Sato rear sets, by bike |
+| `LEO-RSV4-LVONE` | LV One full system, RSV4 | Factory S slip-on 8439S, -7.74 kg printed |
+| `YOSHI-TRC-ZX25R` | TRC slip-on, ZX-25R | Yoshimura Japan R-77S titanium full system, 8.6 to 4.1 kg printed |
+| `ARR-PANI-V4R-FULL` | full system, V4 R | Arrow 71253CP, Panigale V4 2025 only |
+| `GPR-EVO4-HIM` | GP Evo4 Himalayan | Furore Evo4 (411) or Dune (450) |
+| `SCH-TURBO-HAYA`, now `RCC-BUSA08-S1` | Schnitzer Turbo Kit | RCC Stage 1, sold by Schnitz Racing, 2008-2020 |
+
+**Values the real product contradicts are gone.** Puig prints downforce for
+the spoilers and "Without losing Cx" for the screens, so neither cuts drag
+now; the spoilers also no longer shrink the frontal area or save weight.
+Yoyodyne's DR1 is not a slipper, so its slipper ratio goes. RCC's kit runs
+the 4 psi Schnitz Racing recommends, not 12 psi, and has no intercooler.
+Woolich lists no launch control for the 2005-06 GSX-R1000 or the first
+Hayabusa, so those three flashes lose it (`map_devices.py`).
+
+Simulated gain, before and after:
+
+| Part | Bike | was (s) | is (s) |
+|---|---|---|---|
+| RCC Stage 1 turbo | Hayabusa (2008-2012) | 0.698 | 0.400 |
+| Woolich flash | GSX-R 1000 K5/K6 | 0.103 | 0.058 |
+| LeoVince Factory S | RSV4 1000 (2009-2014) | 0.068 | 0.033 |
+| Yoshimura R-77S | Ninja ZX-25R | 0.295 | 0.328 |
+| Puig side spoilers | CBR1000RR (2008-2012) | 0.009 | 0.000 |
+| Puig screen | Ninja 400 | 0.012 | 0.000 |
+
+The first Hayabusa's flash is worth the same 0.069 s without launch control.
+
+DB: parts 505 -> 470, fits 34,867 -> 32,906. 434 rows write a value, 216 of
+them marked (was 472 and 255). Stock bikes do not move: the baselines are
+bit-identical and accuracy matches its baseline.
+
+Leads (real products the catalog lacks):
+- Dynojet's stand-alone quickshifter for the Scout 2015-2019.
+- STM's slipper clutch for the KTM 390.
+- RCC's billet fuel rail for the 2007-08 GSX-R1000 and its first-generation
+  Hayabusa kit `RCC-BUSA99-S1`.
+- Pingel's wheelie bars for the ZX-14 and ZX-10R.
+- The generic 8, 10 and 12 inch wheelie bars name no maker and were not
+  looked at.
