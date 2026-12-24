@@ -979,3 +979,56 @@ item D10). The V-Rod Muscle's two labels are left as they were.
 
 **Still open.** The Rocket 3 Storm R's rev limit, a split of the Yezdi
 Adventure, and the 990 RC R's year: KTM sells it as a 2026 model.
+
+## 17. Follow-up: Classic 350 trims, Pulsar NS 200, RC30, V85 Strada (24 December 2026)
+
+Leads from the measured tests (`reports/duet_measured_tests_2026_12.md`
+section 8) that turned out to be catalog data.
+
+**Classic 350 Halcyon and Goan Classic 350.** Both are Classic 350s, yet ran
+0.6 s quicker. The gearbox and weight agreed; the drag area did not (0.84 x
+0.42 m² against 0.92 x 0.60), nor did the engine: 78 x 72 mm at 9.2:1 is not
+this one. Royal Enfield's Classic 350 sheet (India) and Goan Classic 350 sheet
+(UK) both print 72 x 85.8 mm, 9.5:1, 14.87 kW at 6,100 rpm and 27 Nm at
+4,000 rpm. Both rows carry those figures and the Classic 350's drag area. The
+Halcyon also takes the Classic's 1,390 mm wheelbase and 120/80-18 rear tyre;
+the Goan keeps its 130/90-16 (Royal Enfield India). All three now run within
+0.03 s of each other, and the two trims score OtoRider's 2022 test of the
+Classic 350, which counts once between them.
+
+**Pulsar NS 200 (2017-2020).** The widest miss of the new tests: ZigWheels'
+VBox test of February 2017 is 18.35 s at 112.9 km/h. The rating holds:
+ZigWheels itself prints 23.52 PS at 9,500 rpm and 18.3 Nm at 8,000 rpm. So does
+the gearbox, from the Malaysian owner's manual. What did not hold was the
+rest of the row. The bike is the 2012 one relaunched, with a carburettor
+(ZigWheels) and 72 x 49 mm at 11:1 (Bajaj's owner's manual), and had been
+stored with injection, 66 x 57.3 mm and a drag area 15 % smaller than the 2012
+row's. With the 2012 bike's drag area the miss falls from 1.34 to 1.17 s. The
+rest stays as a recorded miss: Otomotif's test of the 2012 bike is matched to
+0.02 s, and the two tests are 1 s apart on the same engine. The Pulsar RS 200
+had the same wrong bore and stroke (Bajaj prints 72 x 49 mm for it too).
+
+**Honda RC30.** Honda's release of 24 July 1987 prints 120/70-17 and 170/60R18
+tyres, a 1,410 mm wheelbase and carburettors; the row had 16-inch tyres, a
+rear wheel 7 % too small. The bike runs 0.04 s slower, 0.90 s quick of its two
+Cycle World tests. What is left is the start: Cycle World (June 1990) blames
+"the roadracing gearbox's ultra-tall first gear, which is taller than second
+gear on most other bikes".
+
+**Moto Guzzi V85 TT (2024-2026).** inSella timed the 2024 V85 Strada at 12.8 s
+over 400 m. It is the road version of the same bike: Moto Guzzi's 2024 table,
+as Total Motorcycle prints it, has one engine line (58.8 kW at 7,750 rpm,
+83 Nm at 5,100 rpm), one set of gears and one tyre size for both, and 226
+against 230 kg. It scores the V85 TT as a platform row (weight 0.5); the
+simulation is 0.06 s slow. The same table prints the six tooth pairs of the
+2019 manual, so the 2024 gearbox is no longer an assumption.
+
+**Not changed.** The Kawasaki 750 H2 stays one row. Later bikes are rated 71 PS
+instead of 74, but the sources put the change in 1973, 1974 or 1975 and no
+Kawasaki document was found; Cycle World's March 1975 test (13.06 s) stays
+recorded and unscored.
+
+Headline 0.2411 s over 297 to 0.2399 s over 300, bias -0.0495 to -0.0485 s.
+Adventure 0.2446 to 0.2380, entry 150-200 0.3871 to 0.3670, litre sport
+600-1000 0.1865 to 0.1861, singles 300-500 0.4011 to 0.4008. Baselines
+bit-identical. Report: `reports/acc_final_2026_12_24_followup.json`.

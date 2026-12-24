@@ -254,12 +254,11 @@ def test_no_measured_row_is_held(shipped):
 
 
 def test_known_impossible_rows_are_held(shipped):
-    # 22.5 s at 115 km/h is a mean speed of 64 km/h: a "0-100 x 1.6" time
-    # next to a real top speed.
-    # (The Classic 350 itself binds OtoRider's measured test since
-    # 2026-12-24; the Goan Classic still borrows the derived row.)
-    classic = shipped["results"]["royal enfield|goan classic 350|2024"]
-    assert classic["status"] == "held" and "ratio" in classic["failed"]
+    # 21.6 s at 123 km/h is a mean speed of 67 km/h: a "0-100 x 1.6" time
+    # next to a real top speed. (The Classic 350's 22.5 s row was the example
+    # until 2026-12-24, when its trims moved to OtoRider's measured test.)
+    xpulse = shipped["results"]["hero|xpulse 200 4v|2022"]
+    assert xpulse["status"] == "held" and "ratio" in xpulse["failed"]
     # 13.5 s at 201 km/h for 58 hp: the trap column holds a top speed.
     nc = shipped["results"]["honda|nc750x|2021"]
     assert nc["status"] == "held" and "trap" in nc["failed"]
@@ -329,7 +328,7 @@ def test_worklist_report_lists_held_and_advisory_rows(tmp_path, shipped):
     text = out.read_text(encoding="utf-8")
     assert f"## Held ({len(shipped['held'])})" in text
     assert f"## Advisory ({len(shipped['advisory'])})" in text
-    assert "Classic 350" in text
+    assert "Xpulse 200 4V" in text
 
 
 # ── unverified citations and repeated figures (2026-12-15) ─────────────────

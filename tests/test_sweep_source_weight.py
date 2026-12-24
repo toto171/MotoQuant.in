@@ -150,6 +150,9 @@ EPOCH_REWEIGHTED = {
         0.5,
     ),
     "MotoStatz (Dragy, Streetfighter V4 1103 platform, 149 mph trap)": (1.0, 0.5),
+    # 2026-12-24
+    "inSella instrumented 0-400 m test of the V85 Strada (V85 TT platform), "
+    "Leane-Suchy GPS (Italy, 2024 bike)": (1.0, 0.5),
     "MotoStatz 2022 (Dragy, XSR900 CP3 platform, 125.5 mph trap)": (1.0, 0.5),
     "MotoStatz 2022 (Dragy, Z650 platform, 105 mph trap)": (1.0, 0.5),
     "MotorBikeCatalog (estimated 1991 MC21)": (0.5, 0.1),

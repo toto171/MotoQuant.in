@@ -4458,7 +4458,7 @@ BENCHMARKS.extend(
         # The Travel 2020 page (moto-guzzi-v85-tt-travel-2020, 18 March 2021)
         # reprints the same table (193,7 km/h, 5,4 s, 13,9 s, 26,9 s, 68,1 CV):
         # one pass, not a second test. The V85 TT Strada 2024 test (12,8 s) is
-        # a different engine and model. The simulation is 1.0 s quick, all of
+        # the next engine update (row below). The simulation is 1.0 s quick, all of
         # it before 100 km/h (reports/adventure_audit_2026_12.md section 8).
         # URL: https://www.insella.it/prova/moto-guzzi-v85-tt-2019
         (
@@ -4468,6 +4468,20 @@ BENCHMARKS.extend(
             13.90,
             0.0,
             "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+        ),
+        # inSella, "Moto Guzzi V85 TT Strada 2024": "0-400 metri" 12,8 s
+        # The Strada is the road version of the 2024 V85 TT: Moto Guzzi prints
+        # one engine line (80 CV, 58.8 kW at 7,750 rpm; 83 Nm at 5,100 rpm),
+        # one set of gears and one tyre size for both, and 226 against 230 kg.
+        # A platform row (check_benchmark_market.PLATFORM_SIBLINGS).
+        # URL: https://www.insella.it/prova/moto-guzzi-v85-tt-strada-2024
+        (
+            "Moto Guzzi",
+            "V85 TT",
+            2024,
+            12.80,
+            0.0,
+            "inSella instrumented 0-400 m test of the V85 Strada (V85 TT platform), Leane-Suchy GPS (Italy, 2024 bike)",
         ),
         # inSella, "Aprilia Tuareg 660 2022": "0-400 m" 12,3 s
         # The 2023 page (aprilia-tuareg-660-2023) reprints the same table:

@@ -11,6 +11,20 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — Classic 350 trims, Pulsar NS 200, RC30 (2026-12-24)
+- The Classic 350 Halcyon and Goan Classic 350 ran 0.6 s quicker than the
+  Classic 350 they are based on. They carry Royal Enfield's printed engine and
+  rating and the Classic 350's drag area now, and score OtoRider's measured
+  Classic 350 test (one test shared by the three).
+- The 2017 Pulsar NS 200 is a carburettor bike of 72 x 49 mm with the 2012
+  bike's bodywork, so its drag area too; still 1.17 s quick of ZigWheels'
+  test, a recorded miss. The Pulsar RS 200 has the same bore and stroke.
+- The Honda RC30 has the 17 and 18-inch tyres Honda printed, not 16-inch ones.
+- inSella's test of the 2024 V85 Strada scores the 2024 V85 TT: same engine,
+  rating, gears and tyres.
+- Headline 0.2411 s over 297 -> 0.2399 s over 300, bias -0.0495 -> -0.0485 s;
+  baselines bit-identical (reports/rated_power_2026_12.md section 17).
+
 ### Changed — 31 measured tests replace estimates (2026-12-24)
 - The owner's reads of published quarter-mile and 0-400 m tests (Duet task 3)
   are in: 31 tests scored, each at its own distance and timing (22 rows and 9

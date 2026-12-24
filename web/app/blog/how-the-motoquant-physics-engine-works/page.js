@@ -143,7 +143,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'We maintain a list of 328 published drag-strip benchmarks (297 matched to a catalog bike), sourced from Cycle World, Sport Rider, MCN, Motorcycle Consumer News, MotorcycleDaily, MotoStatz, FastestLaps, inSella and Indian Autos Mag where the magazine published the actual instrumented timeslip. For each benchmark, we run the simulator at the test-day environmental conditions and compare predicted ET against measured ET. Each source is weighted by quality (instrumented timeslip 1.0, magazine 0.7, aggregator 0.5, derived 0.1) and the delta gets bucketed by class on a cylinder-aware 16-cluster taxonomy (litre-sport-195+, litre-sport-600-1000, sport-twin-600-1300, singles-300-500, entry-150-200, two-stroke, etc.) so we can see where the physics holds and where it has systematic bias.',
+    text: 'We maintain a list of 329 published drag-strip benchmarks (300 matched to a catalog bike), sourced from Cycle World, Sport Rider, MCN, Motorcycle Consumer News, MotorcycleDaily, MotoStatz, FastestLaps, inSella and Indian Autos Mag where the magazine published the actual instrumented timeslip. For each benchmark, we run the simulator at the test-day environmental conditions and compare predicted ET against measured ET. Each source is weighted by quality (instrumented timeslip 1.0, magazine 0.7, aggregator 0.5, derived 0.1) and the delta gets bucketed by class on a cylinder-aware 16-cluster taxonomy (litre-sport-195+, litre-sport-600-1000, sport-twin-600-1300, singles-300-500, entry-150-200, two-stroke, etc.) so we can see where the physics holds and where it has systematic bias.',
   },
   {
     type: 'p',
@@ -151,7 +151,7 @@ const CONTENT = [
   },
   {
     type: 'p',
-    text: 'Current state across 297 matched benchmarks (15 December 2026 sweep, each benchmark simulated under the test conditions its source states, and a bike timed by two magazines scored against the mean of their tests): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is small (−0.050 s). Across the ten cleanest validated runs the mean absolute error is ±0.004 s, and 158 of the 297 benchmarks fall within ±0.20 s. The sport classes are the tightest: 0.166 s weighted |Δ| for sport twins, 0.187 s for 600–1000 cc fours and triples. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
+    text: 'Current state across 300 matched benchmarks (15 December 2026 sweep, each benchmark simulated under the test conditions its source states, and a bike timed by two magazines scored against the mean of their tests): the overall source-quality-weighted mean absolute error is 0.24 seconds, and the weighted bias is small (−0.049 s). Across the ten cleanest validated runs the mean absolute error is ±0.004 s, and 159 of the 300 benchmarks fall within ±0.20 s. The sport classes are the tightest: 0.166 s weighted |Δ| for sport twins, 0.187 s for 600–1000 cc fours and triples. The small-cc and 2-stroke clusters have higher variance, partly because their published benchmarks are themselves uncertain (many Indian small-cc ETs are estimated from 0–100 km/h times rather than measured timeslips, and an automated review now holds the estimates that contradict the measured tests).',
   },
   {
     type: 'h2',
@@ -295,7 +295,7 @@ export default function Page() {
               ))}
             </div>
             <p className="text-white/60 text-xs mt-4">
-              The bias, mean absolute error and within-tolerance figures in this post come from the 15 December 2026 sweep against 328 published benchmarks (297 matched).
+              The bias, mean absolute error and within-tolerance figures in this post come from the 15 December 2026 sweep against 329 published benchmarks (300 matched).
             </p>
           </div>
         </footer>

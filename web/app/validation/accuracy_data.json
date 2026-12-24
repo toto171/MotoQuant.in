@@ -5,28 +5,28 @@
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 297,
- "n_benchmarks": 328,
+ "n_matched": 300,
+ "n_benchmarks": 329,
  "n_stated_conditions": 199,
  "overall": {
-  "n": 297,
-  "w_mean_abs": 0.2411,
-  "w_bias": -0.0495,
-  "raw_mean_abs": 0.2592
+  "n": 300,
+  "w_mean_abs": 0.2399,
+  "w_bias": -0.0485,
+  "raw_mean_abs": 0.2609
  },
  "distribution": {
   "within_0_05": 44,
-  "within_0_10": 83,
-  "within_0_20": 158,
-  "within_0_50": 259,
-  "within_1_00": 289
+  "within_0_10": 84,
+  "within_0_20": 159,
+  "within_0_50": 260,
+  "within_1_00": 292
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 81,
-   "w_mean_abs": 0.1865,
-   "w_bias": -0.0086,
-   "raw_mean_abs": 0.1812,
+   "w_mean_abs": 0.1861,
+   "w_bias": -0.0082,
+   "raw_mean_abs": 0.1807,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
@@ -36,6 +36,13 @@
    "raw_mean_abs": 0.1585,
    "label": "Sport twins (600-1300cc)"
   },
+  "single-300-500": {
+   "n": 25,
+   "w_mean_abs": 0.4008,
+   "w_bias": -0.1042,
+   "raw_mean_abs": 0.4364,
+   "label": "Singles (300-500cc)"
+  },
   "litre-sport-195+": {
    "n": 24,
    "w_mean_abs": 0.2176,
@@ -43,18 +50,11 @@
    "raw_mean_abs": 0.2227,
    "label": "Litre hyper-sport (195 hp+)"
   },
-  "single-300-500": {
-   "n": 23,
-   "w_mean_abs": 0.4011,
-   "w_bias": -0.1045,
-   "raw_mean_abs": 0.4126,
-   "label": "Singles (300-500cc)"
-  },
   "adventure": {
-   "n": 18,
-   "w_mean_abs": 0.2446,
-   "w_bias": -0.1751,
-   "raw_mean_abs": 0.3046,
+   "n": 19,
+   "w_mean_abs": 0.238,
+   "w_bias": -0.167,
+   "raw_mean_abs": 0.2915,
    "label": "Adventure (700cc+)"
   },
   "entry-200-300": {
@@ -80,9 +80,9 @@
   },
   "entry-150-200": {
    "n": 10,
-   "w_mean_abs": 0.3871,
-   "w_bias": -0.1497,
-   "raw_mean_abs": 0.4608,
+   "w_mean_abs": 0.367,
+   "w_bias": -0.1295,
+   "raw_mean_abs": 0.4443,
    "label": "Entry (150-200cc)"
   },
   "cruiser-700-1300": {
@@ -1530,6 +1530,27 @@
    "source": "MotoStatz (Dragy, stock instrumented Monster 1200/1200S)",
    "weight": 1.0,
    "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Moto Guzzi",
+   "model": "V85 TT",
+   "year": 2024,
+   "disp_cc": 853.0,
+   "real_et": 12.8,
+   "sim_et": 12.856,
+   "delta": 0.056,
+   "abs_delta": 0.056,
+   "real_trap": 0.0,
+   "sim_trap": 164.9,
+   "cluster": "adventure",
+   "cluster_label": "Adventure (700cc+)",
+   "source": "inSella instrumented 0-400 m test of the V85 Strada (V85 TT platform), Leane-Suchy GPS (Italy, 2024 bike)",
+   "weight": 0.5,
+   "quality": "platform_substitution",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -7509,6 +7530,27 @@
    "tests": null
   },
   {
+   "make": "Royal Enfield",
+   "model": "Goan Classic 350",
+   "year": 2024,
+   "disp_cc": 349,
+   "real_et": 19.8,
+   "sim_et": 19.1001,
+   "delta": -0.6999,
+   "abs_delta": 0.6999,
+   "real_trap": 0.0,
+   "sim_trap": 107.7,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 4/2022)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Bajaj",
    "model": "Pulsar RS 200",
    "year": 2015,
@@ -7559,6 +7601,27 @@
    "sim_et": 19.0798,
    "delta": -0.7202,
    "abs_delta": 0.7202,
+   "real_trap": 0.0,
+   "sim_trap": 107.7,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 4/2022)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Royal Enfield",
+   "model": "Classic 350 Halcyon",
+   "year": 2024,
+   "disp_cc": 349,
+   "real_et": 19.8,
+   "sim_et": 19.0795,
+   "delta": -0.7205,
+   "abs_delta": 0.7205,
    "real_trap": 0.0,
    "sim_trap": 107.7,
    "cluster": "single-300-500",
@@ -7678,11 +7741,11 @@
    "year": 1988,
    "disp_cc": 748,
    "real_et": 11.955,
-   "sim_et": 11.0204,
-   "delta": -0.9346,
-   "abs_delta": 0.9346,
+   "sim_et": 11.0588,
+   "delta": -0.8962,
+   "abs_delta": 0.8962,
    "real_trap": 193.1,
-   "sim_trap": 202.8,
+   "sim_trap": 202.2,
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
    "source": "Cycle World 2/88 (RC30 road test, first production bike, tested in Japan)",
@@ -7696,16 +7759,16 @@
      "source": "Cycle World 2/88 (RC30 road test, first production bike, tested in Japan)",
      "weight": 0.7,
      "real_et": 11.84,
-     "sim_et": 11.0204,
-     "delta": -0.8196,
+     "sim_et": 11.0588,
+     "delta": -0.7812,
      "conditions": null
     },
     {
      "source": "Cycle World 6/90 (US-model RC30, 750 comparison test, dragstrip, Pirelli MP7 tyres)",
      "weight": 0.7,
      "real_et": 12.07,
-     "sim_et": 11.0204,
-     "delta": -1.0496,
+     "sim_et": 11.0588,
+     "delta": -1.0112,
      "conditions": null
     }
    ]
@@ -7837,6 +7900,27 @@
    "tests": null
   },
   {
+   "make": "Bajaj",
+   "model": "Pulsar NS 200",
+   "year": 2017,
+   "disp_cc": 199,
+   "real_et": 18.35,
+   "sim_et": 17.1763,
+   "delta": -1.1737,
+   "abs_delta": 1.1737,
+   "real_trap": 112.9,
+   "sim_trap": 120.1,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "ZigWheels VBox instrumented road test 2/2017 (India, 2017 Pulsar NS 200)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Suzuki",
    "model": "RGV250 Gamma",
    "year": 1991,
@@ -7892,27 +7976,6 @@
    "cluster": "single-300-500",
    "cluster_label": "Singles (300-500cc)",
    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2016 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Bajaj",
-   "model": "Pulsar NS 200",
-   "year": 2017,
-   "disp_cc": 199,
-   "real_et": 18.35,
-   "sim_et": 17.0115,
-   "delta": -1.3385,
-   "abs_delta": 1.3385,
-   "real_trap": 112.9,
-   "sim_trap": 123.1,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "ZigWheels VBox instrumented road test 2/2017 (India, 2017 Pulsar NS 200)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,

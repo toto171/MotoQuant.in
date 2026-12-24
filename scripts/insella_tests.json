@@ -521,6 +521,57 @@
    }
   },
   {
+   "url": "https://www.insella.it/prova/moto-guzzi-v85-tt-strada-2024",
+   "page_model": "Moto Guzzi V85 TT Strada 2024",
+   "model_year_line": "Moto Guzzi V85 TT Strada 2024",
+   "published": "5 Marzo 2025",
+   "author": "Guido Sassi",
+   "equipment": "Leane-Suchy GPS",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 195.2,
+     "t400_s": 12.8,
+     "t1000_s": 24.8,
+     "t0_100_s": 4.4,
+     "ripresa400_s": 13.9,
+     "ripresa1000_s": 26.4,
+     "wheel_cv": 69.3,
+     "wheel_kw": 51.7,
+     "wheel_rpm": 7963,
+     "brake_100_m": 37.6,
+     "weight_kg": 218.0,
+     "declared_kg": 226
+    },
+    "second_read": {
+     "vmax_kmh": 195.2,
+     "t400_s": 12.8,
+     "t1000_s": 24.8,
+     "t0_100_s": 4.4,
+     "ripresa400_s": 13.9,
+     "ripresa1000_s": 26.4,
+     "wheel_cv": 69.3,
+     "wheel_kw": 51.7,
+     "wheel_rpm": 7963,
+     "brake_100_m": 37.6,
+     "weight_kg": 218.0,
+     "declared_kg": 226
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Moto Guzzi",
+   "model": "V85 TT",
+   "year": 2024,
+   "reason": "No test before. The V85 Strada is the road version of the 2024 V85 TT, same rating, gears and tyres, 4 kg lighter: a platform row. The 218 kg stands in the page's side panel without saying how it was weighed.",
+   "row": {
+    "et": 12.8,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the V85 Strada (V85 TT platform), Leane-Suchy GPS (Italy, 2024 bike)",
+    "test_id": null
+   }
+  },
+  {
    "url": "https://www.insella.it/prova/suzuki-v-strom-800-de-2023",
    "page_model": "Suzuki V-Strom 800 DE 2023",
    "model_year_line": "Suzuki V-Strom 800 DE 2023",

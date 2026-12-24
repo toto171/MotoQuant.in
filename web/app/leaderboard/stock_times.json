@@ -1982,17 +1982,6 @@
    "trap_kmh": 197.6
   },
   {
-   "id": 324,
-   "manufacturer": "Honda",
-   "model": "RC30 (VFR750R) (1988-1992)",
-   "year_from": 1988,
-   "year_to": 1992,
-   "category": "sport",
-   "displacement_cc": 748.0,
-   "et_s": 11.227,
-   "trap_kmh": 199.5
-  },
-  {
    "id": 794,
    "manufacturer": "BMW",
    "model": "R 1250 RT (2021-2024)",
@@ -2145,6 +2134,17 @@
    "displacement_cc": 821.0,
    "et_s": 11.342,
    "trap_kmh": 192.4
+  },
+  {
+   "id": 324,
+   "manufacturer": "Honda",
+   "model": "RC30 (VFR750R) (1988-1992)",
+   "year_from": 1988,
+   "year_to": 1992,
+   "category": "sport",
+   "displacement_cc": 748.0,
+   "et_s": 11.351,
+   "trap_kmh": 198.4
   },
   {
    "id": 250,
@@ -5095,17 +5095,6 @@
    "trap_kmh": 119.9
   },
   {
-   "id": 70,
-   "manufacturer": "Bajaj",
-   "model": "Pulsar NS 200 (2017-2020)",
-   "year_from": 2017,
-   "year_to": 2020,
-   "category": "naked",
-   "displacement_cc": 199.0,
-   "et_s": 17.053,
-   "trap_kmh": 121.0
-  },
-  {
    "id": 4631,
    "manufacturer": "Suzuki",
    "model": "Raider R150 Fi (2017-2026)",
@@ -5126,6 +5115,17 @@
    "displacement_cc": 443.0,
    "et_s": 17.213,
    "trap_kmh": 118.5
+  },
+  {
+   "id": 70,
+   "manufacturer": "Bajaj",
+   "model": "Pulsar NS 200 (2017-2020)",
+   "year_from": 2017,
+   "year_to": 2020,
+   "category": "naked",
+   "displacement_cc": 199.0,
+   "et_s": 17.214,
+   "trap_kmh": 119.0
   },
   {
    "id": 315,
@@ -5546,17 +5546,6 @@
    "trap_kmh": 110.9
   },
   {
-   "id": 310,
-   "manufacturer": "Royal Enfield",
-   "model": "Classic 350 Halcyon (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "cruiser",
-   "displacement_cc": 349.0,
-   "et_s": 18.491,
-   "trap_kmh": 113.5
-  },
-  {
    "id": 267,
    "manufacturer": "Yamaha",
    "model": "Aerox 155 (SE Asia) (2020-2026)",
@@ -5577,17 +5566,6 @@
    "displacement_cc": 149.7,
    "et_s": 18.513,
    "trap_kmh": 110.6
-  },
-  {
-   "id": 312,
-   "manufacturer": "Royal Enfield",
-   "model": "Goan Classic 350 (2024-2025)",
-   "year_from": 2024,
-   "year_to": 2025,
-   "category": "cruiser",
-   "displacement_cc": 349.0,
-   "et_s": 18.532,
-   "trap_kmh": 113.3
   },
   {
    "id": 757,
@@ -5818,6 +5796,28 @@
    "category": "cruiser",
    "displacement_cc": 349.34,
    "et_s": 19.131,
+   "trap_kmh": 105.9
+  },
+  {
+   "id": 310,
+   "manufacturer": "Royal Enfield",
+   "model": "Classic 350 Halcyon (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "cruiser",
+   "displacement_cc": 349.0,
+   "et_s": 19.131,
+   "trap_kmh": 105.9
+  },
+  {
+   "id": 312,
+   "manufacturer": "Royal Enfield",
+   "model": "Goan Classic 350 (2024-2025)",
+   "year_from": 2024,
+   "year_to": 2025,
+   "category": "cruiser",
+   "displacement_cc": 349.0,
+   "et_s": 19.154,
    "trap_kmh": 105.9
   },
   {

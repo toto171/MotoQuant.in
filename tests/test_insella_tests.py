@@ -173,7 +173,10 @@ def test_a_0_400_m_that_does_not_fit_its_own_table_is_not_used():
 @pytest.mark.parametrize("row", _corpus_rows(), ids=lambda r: f"{r[1]} {r[2]}")
 def test_rows_are_measured_first_motion_400_m_tests(row):
     src = row[5]
-    assert sweep_lib.source_quality(src) == (1.0, "instrumented")
+    if "platform" in src:  # the V85 Strada, scored on the V85 TT
+        assert sweep_lib.source_quality(src) == (0.5, "platform_substitution")
+    else:
+        assert sweep_lib.source_quality(src) == (1.0, "instrumented")
     assert sweep_lib.timing_convention_meta(src) == ("first_motion", "onboard_logger")
     assert sweep_lib.distance_for_source(src) == sweep_lib.DISTANCE_400M
     assert sweep_lib.sim_et_key(src) == "sim_et_400m_first_motion"

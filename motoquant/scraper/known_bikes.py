@@ -4253,9 +4253,11 @@ BAJAJ_PULSAR_NS200_2017 = spec_from_dict(
         "year_to": 2020,
         "category": "naked",
         "displacement_cc": 199,
-        "bore_mm": 66.0,
-        "stroke_mm": 57.3,
-        "compression_ratio": 10.5,
+        # Bajaj's owner's manual for the NS 200 and AS 200: "72.0 mm x 49.0 mm",
+        # "11 : 1" (https://manualmachine.com/bajaj/pulsarns200/19744372-manual).
+        "bore_mm": 72.0,
+        "stroke_mm": 49.0,
+        "compression_ratio": 11.0,
         "cylinders": 1,
         "rated_power": {
             "kw": 17.28,
@@ -4269,9 +4271,11 @@ BAJAJ_PULSAR_NS200_2017 = spec_from_dict(
         "peak_power_rpm": 9500,
         "peak_torque_nm": 18.3,
         "peak_torque_rpm": 8000,
-        "fuel_system": "fi",
+        # "The 199.5 cc liquid cooled single is carburetted" (ZigWheels road test,
+        # 14 February 2017); injection came with the BS VI bike.
+        "fuel_system": "carb",
         "cooling": "liquid",
-        "valve_config": "dohc",
+        "valve_config": "sohc",
         "gears": 6,  # 2026-12: was 5; the maker's manuals print six (sourced_gearing.py)
         "gear_ratios": [2.833, 2.067, 1.556, 1.238, 1.045, 0.916],
         "front_sprocket": 14,
@@ -4283,11 +4287,12 @@ BAJAJ_PULSAR_NS200_2017 = spec_from_dict(
         # (https://www.bajajauto.com/motor-bikes/pulsar-ns200/specifications). Bajaj's
         # figure for the current model; no launch-year figure is published online.
         "wet_mass_kg": 158.0,
-        "wheelbase_mm": 1337.0,
-        "front_tire_size": "100/70R17",
-        "rear_tire_size": "130/70R17",
+        "wheelbase_mm": 1363.0,
+        "front_tire_size": "100/80-17",
+        "rear_tire_size": "130/70-17",
         "cd": 0.80,
-        "frontal_area_m2": 0.47,
+        # The relaunched bike has the 2012 bike's bodywork, so its drag area.
+        "frontal_area_m2": 0.55,
     },
     source_name="spec_sheet",
 )
@@ -4301,9 +4306,12 @@ BAJAJ_PULSAR_RS200_2015 = spec_from_dict(
         "year_to": 2024,
         "category": "sport",
         "displacement_cc": 199,
-        "bore_mm": 66.0,
-        "stroke_mm": 57.3,
-        "compression_ratio": 10.5,
+        # Bajaj's owner's manual for the NS 200 and AS 200: "72.0 mm x 49.0 mm",
+        # "11 : 1" (https://manualmachine.com/bajaj/pulsarns200/19744372-manual);
+        # Bajaj Philippines prints the same bore and stroke for the RS200.
+        "bore_mm": 72.0,
+        "stroke_mm": 49.0,
+        "compression_ratio": 11.0,
         "cylinders": 1,
         "rated_power": {
             "kw": 18.0,
@@ -4319,7 +4327,7 @@ BAJAJ_PULSAR_RS200_2015 = spec_from_dict(
         "peak_torque_rpm": 8000,
         "fuel_system": "fi",
         "cooling": "liquid",
-        "valve_config": "dohc",
+        "valve_config": "sohc",
         "gears": 6,  # 2026-12: was 5; the maker's manuals print six (sourced_gearing.py)
         "gear_ratios": [2.833, 2.067, 1.556, 1.238, 1.045, 0.917],
         "front_sprocket": 14,
@@ -15753,13 +15761,22 @@ ROYAL_ENFIELD_CLASSIC_350_HALCYON_2024 = spec_from_dict(
         "year_to": 2025,
         "category": "cruiser",
         "displacement_cc": 349,
-        "bore_mm": 78.0,
-        "stroke_mm": 72.0,
-        "compression_ratio": 9.2,
+        # Royal Enfield's Classic 350 and Goan Classic 350 sheets: "72 MM X 85.8 MM",
+        # "9.5 : 1".
+        "bore_mm": 72.0,
+        "stroke_mm": 85.8,
+        "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 20.0,
+        "rated_power": {
+            "kw": 14.87,
+            "reads": [
+                "Royal Enfield, Classic 350 technical specifications India (maker PDF): 'MAXIMUM POWER 20.2 BHP @ 6100 RPM (14.87 KW) [...] MAXIMUM TORQUE 27 NM @ 4000 RPM' (https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-classic-350-technical-speifications-india.pdf)",
+                "91wheels, Classic 350 Halcyon Series Dual Channel: '20.2 bhp @ 6100 rpm', 27 Nm @ 4000 rpm (https://www.91wheels.com/bikes/royalenfield/classic-350/halcyon-series-dual-channel)",
+            ],
+        },
+        "peak_power_hp": 19.9,
         "peak_power_rpm": 6100,
-        "peak_torque_nm": 28.0,
+        "peak_torque_nm": 27.0,
         "peak_torque_rpm": 4000,
         "fuel_system": "fi",
         "cooling": "air",
@@ -15777,11 +15794,14 @@ ROYAL_ENFIELD_CLASSIC_350_HALCYON_2024 = spec_from_dict(
         # General Classic 350 sheet (2025); Halcyon is a Classic 350 trim and is not
         # named separately.
         "wet_mass_kg": 195.0,
-        "wheelbase_mm": 1400.0,
+        # Wheelbase and rear tyre from the same sheet: "1390 MM", "120/80 - 18".
+        "wheelbase_mm": 1390.0,
         "front_tire_size": "100/90-19",
-        "rear_tire_size": "130/90-16",
-        "cd": 0.84,
-        "frontal_area_m2": 0.42,
+        "rear_tire_size": "120/80-18",
+        # A trim of the Classic 350: same riding position and bodywork, so the
+        # same drag. The 0.84 x 0.42 stored before made it 0.5 s quicker.
+        "cd": 0.92,
+        "frontal_area_m2": 0.60,
     },
     source_name="spec_sheet",
 )
@@ -15851,13 +15871,22 @@ ROYAL_ENFIELD_GOAN_CLASSIC_350_2024 = spec_from_dict(
         "year_to": 2025,
         "category": "cruiser",
         "displacement_cc": 349,
-        "bore_mm": 78.0,
-        "stroke_mm": 72.0,
-        "compression_ratio": 9.2,
+        # Royal Enfield's Classic 350 and Goan Classic 350 sheets: "72 MM X 85.8 MM",
+        # "9.5 : 1".
+        "bore_mm": 72.0,
+        "stroke_mm": 85.8,
+        "compression_ratio": 9.5,
         "cylinders": 1,
-        "peak_power_hp": 20.0,
+        "rated_power": {
+            "kw": 14.87,
+            "reads": [
+                "Royal Enfield UK, Goan Classic 350 tech specs (maker PDF): '20.2 BHP @ 6100 rpm (14.87 kW)', '27 Nm @ 4000 rpm' (https://www.royalenfield.com/content/dam/royal-enfield/united-kingdom/motorcycles/technical-specifications/royal-enfield-goan-classic-350-tech-specs-uk-english.pdf)",
+                "Royal Enfield India, Goan Classic 350 product page: 'maximum torque of 27 nm and maximum power of 20.2 bhp' (https://www.royalenfield.com/in/en/motorcycles/goan-classic-350)",
+            ],
+        },
+        "peak_power_hp": 19.9,
         "peak_power_rpm": 6100,
-        "peak_torque_nm": 28.0,
+        "peak_torque_nm": 27.0,
         "peak_torque_rpm": 4000,
         "fuel_system": "fi",
         "cooling": "air",
@@ -15875,8 +15904,10 @@ ROYAL_ENFIELD_GOAN_CLASSIC_350_2024 = spec_from_dict(
         "wheelbase_mm": 1400.0,
         "front_tire_size": "100/90-19",
         "rear_tire_size": "130/90-16",
-        "cd": 0.84,
-        "frontal_area_m2": 0.42,
+        # A trim of the Classic 350: same engine and bodywork, so the
+        # same drag. The 0.84 x 0.42 stored before made it 0.5 s quicker.
+        "cd": 0.92,
+        "frontal_area_m2": 0.60,
     },
     source_name="spec_sheet",
 )
@@ -16290,7 +16321,7 @@ HONDA_RC30_VFR750R_1988 = spec_from_dict(
         "peak_power_rpm": 11000,
         "peak_torque_nm": 76.0,
         "peak_torque_rpm": 9500,
-        "fuel_system": "fi",
+        "fuel_system": "carb",
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
@@ -16299,9 +16330,12 @@ HONDA_RC30_VFR750R_1988 = spec_from_dict(
         "rear_sprocket": 43,
         "chain_pitch": "520",
         "dry_mass_kg": 185.0,
-        "wheelbase_mm": 1405.0,
-        "front_tire_size": "120/70ZR16",
-        "rear_tire_size": "150/70ZR16",
+        # Honda's release of 24 July 1987 (https://global.honda/jp/news/1987/2870724.html):
+        # wheelbase 1.410 m, tyres 120/70-17 and 170/60R18, carburettors. The
+        # 150/70ZR16 stored before turned the rear wheel 7 % too fast.
+        "wheelbase_mm": 1410.0,
+        "front_tire_size": "120/70-17",
+        "rear_tire_size": "170/60R18",
         "cd": 0.74,
         "frontal_area_m2": 0.41,
     },

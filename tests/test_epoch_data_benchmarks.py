@@ -152,6 +152,8 @@ def test_corpus_weight_changes_are_exactly_the_reviewed_set():
         ("Ducati", "Streetfighter V4S", 2024),
         ("Ducati", "Streetfighter V4 SP", 2022),
         ("Suzuki", "GSX-S1000GT", 2022),
+        # inSella's V85 Strada test, a platform row (2026-12-24)
+        ("Moto Guzzi", "V85 TT", 2024),
         # 2026-12-15: Cycle World citations found neither in print nor on
         # the web are 'unverified' (0.5), and a MotoStatz test copied to
         # the 2024 ZX-6R is a platform substitution
