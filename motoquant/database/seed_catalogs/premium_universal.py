@@ -880,33 +880,8 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
             "price_inr": 8500,
             "retailer": "MotoParts India",
         },
-        {
-            "category": "lowering_kit",
-            "brand": "Galfer",
-            "model_name": "Lowering Kit Rear",
-            "part_number": "GF-LOWER-KIT",
-            "specs": {
-                "type": "lowering_kit",
-                "drop_mm": 30,
-                "material": "aluminum",
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "manufacturers": [],
-                    "engine_configs": ["I4", "V4"],
-                    "displacement_min_cc": 600,
-                    "displacement_max_cc": 1500,
-                    "categories": ["sport"],
-                },
-            },
-            "param_deltas": {
-                "chassis.dry_mass_kg": 0.2,
-                "chassis.cog_height_mm": -15.0,
-            },
-            "price_inr": 35000,
-            "retailer": "MotoParts India",
-        },
+        # Galfer 'Lowering Kit Rear': removed in mod audit section 83
+        # (seed_catalogs/phantom_parts.py).
         {
             "category": "suspension",
             "brand": "MaxRace",
@@ -1418,8 +1393,8 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
         # ═══════════════════════════════════════════════════════════════
         {
             "category": "wheelie_bar",
-            "brand": "MPS Racing",
-            "model_name": "Hayabusa Wheelie Bar",
+            "brand": "Pingel",
+            "model_name": "Wheelie Bar Suzuki Hayabusa",
             "part_number": "MPS-HBUSA-WB",
             "specs": {
                 "length_in": 16,
@@ -1444,8 +1419,8 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
         },
         {
             "category": "wheelie_bar",
-            "brand": "Schnitz",
-            "model_name": "RS-3 Wheelie Bar (GSX-R 1000)",
+            "brand": "Pingel",
+            "model_name": "Wheelie Bar Suzuki GSX-R1000",
             "part_number": "SCH-RS3-GSX",
             "specs": {
                 "length_in": 15,
@@ -1468,36 +1443,12 @@ def seed_premium_universal(db: MotoQuantDB) -> int:
             "retailer": "Grand Pitstop",
             "availability": "order",
         },
+        # Brock's 'Drag Bar 14-inch' wheelie bar: removed in mod audit section 83
+        # (seed_catalogs/phantom_parts.py).
         {
             "category": "wheelie_bar",
-            "brand": "Brock's",
-            "model_name": "Drag Bar 14-inch",
-            "part_number": "BR-DRAG-14",
-            "specs": {
-                "length_in": 14,
-                "material": "chromoly_steel",
-                "position": "rear",
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "manufacturers": ["Suzuki", "Kawasaki"],
-                    "engine_configs": ["I4"],
-                    "displacement_min_cc": 1299,
-                    "displacement_max_cc": 1350,
-                    "categories": ["sport"],
-                },
-            },
-            "param_overrides": {"wheelie.wheelie_bar": True},
-            "param_deltas": {"chassis.dry_mass_kg": 5.5},
-            "price_inr": 75000,
-            "retailer": "Grand Pitstop",
-            "availability": "import_only",
-        },
-        {
-            "category": "wheelie_bar",
-            "brand": "Orient Express",
-            "model_name": "Wheelie Bar (R1/V-Max)",
+            "brand": "Pingel",
+            "model_name": "Wheelie Bar Yamaha YZF-R1",
             "part_number": "OE-WHEELIE-RV",
             "specs": {
                 "length_in": 16,

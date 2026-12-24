@@ -5776,24 +5776,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "availability": "in_stock",
             "retailer": "STM India",
         },
-        # Hinson billet kit (family I4 1000+)
-        {
-            "category": "clutch_kit",
-            "brand": "Hinson",
-            "model_name": "Billet Clutch Cover Kit 1000cc+",
-            "part_number": "HN-BILLET-1K",
-            "specs": {"material": "billet_aluminum", "type": "cover_hub"},
-            "param_overrides": {"clutch.slipper_ratio": 0.35},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"engine_configs": ["I4"], "displacement_min_cc": 1000},
-                "description": "Hinson billet clutch cover for 1000cc+ bikes",
-            },
-            "price_inr": 48000,
-            "availability": "import_only",
-            "retailer": "Hinson (US)",
-            "delivery_days": 45,
-        },
+        # Hinson 'Billet Clutch Cover Kit 1000cc+' with a slipper ratio: removed in mod
+        # audit section 83 (seed_catalogs/phantom_parts.py).
         # Yoyodyne family for drag (narrow family rule for litre bikes)
         {
             "category": "clutch_kit",
@@ -5882,24 +5866,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "availability": "in_stock",
             "retailer": "MotoParts India",
         },
-        # EBC Carbon (family for sports/cruiser)
-        {
-            "category": "clutch_kit",
-            "brand": "EBC",
-            "model_name": "Pro-Lite Carbon Clutch Kit",
-            "part_number": "EBC-CARBON",
-            "specs": {"material": "carbon", "plates": 8},
-            "param_overrides": {"clutch.mu_static": 0.50},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"displacement_min_cc": 300},
-                "description": "EBC Carbon clutch for 300cc+ bikes",
-            },
-            "price_inr": 18000,
-            "availability": "order",
-            "retailer": "EBC India",
-            "delivery_days": 21,
-        },
+        # EBC 'Pro-Lite Carbon Clutch Kit': removed in mod audit section 83
+        # (seed_catalogs/phantom_parts.py).
     ]
 
     # ══════════════════════════════════════════════════════════════
@@ -5925,26 +5893,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "availability": "in_stock",
             "retailer": "HM India",
         },
-        {
-            "category": "quickshifter",
-            "brand": "Translogic",
-            "model_name": "QS Pro III Bidirectional",
-            "part_number": "TL-QS3-BD",
-            "specs": {"type": "bidirectional", "sensor": "hall_effect"},
-            "param_overrides": {
-                "drivetrain.quickshifter": True,
-                "drivetrain.total_shift_time_ms": 50.0,
-            },
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"displacement_min_cc": 500},
-                "description": "Translogic bidirectional quickshifter for 500cc+ bikes",
-            },
-            "price_inr": 38000,
-            "availability": "order",
-            "retailer": "Translogic India",
-            "delivery_days": 21,
-        },
+        # Translogic 'QS Pro III Bidirectional': removed in mod audit section 83
+        # (seed_catalogs/phantom_parts.py).
         {
             "category": "quickshifter",
             "brand": "Dynojet",
@@ -6175,36 +6125,41 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # ══════════════════════════════════════════════════════════════
     parts += [
         # Hayabusa-specific turbo (family-tier narrow: Suzuki I4 1299-1341cc sport)
-        {
-            "category": "boost_kit",
-            "brand": "Schnitzer",
-            "model_name": "Schnitzer Turbo Kit Hayabusa",
-            "part_number": "SCH-TURBO-HAYA",
-            "specs": {"type": "turbocharger", "boost_psi": 12},
-            "param_overrides": {
-                "forced_induction.boost_type": "turbo",
-                "forced_induction.target_boost_bar": 0.827,
-                "forced_induction.turbo_spool_time_s": 0.55,
-                "forced_induction.intercooler_type": "a2a",
-                "forced_induction.intercooler_effectiveness": 0.75,
-            },
-            "param_deltas": {"chassis.dry_mass_kg": 13.0},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "manufacturers": ["Suzuki"],
-                    "engine_configs": ["I4"],
-                    "displacement_min_cc": 1299,
-                    "displacement_max_cc": 1341,
-                    "categories": ["sport"],
+        # No such Schnitzer kit: the row is RCC's 2008-2020 Stage 1 kit, which
+        # Schnitz Racing sells (mod audit section 84,
+        # seed_catalogs/maker_boost_kits.py).
+        replaced_seed_entry(
+            {
+                "category": "boost_kit",
+                "brand": "Schnitzer",
+                "model_name": "Schnitzer Turbo Kit Hayabusa",
+                "part_number": "SCH-TURBO-HAYA",
+                "specs": {"type": "turbocharger", "boost_psi": 12},
+                "param_overrides": {
+                    "forced_induction.boost_type": "turbo",
+                    "forced_induction.target_boost_bar": 0.827,
+                    "forced_induction.turbo_spool_time_s": 0.55,
+                    "forced_induction.intercooler_type": "a2a",
+                    "forced_induction.intercooler_effectiveness": 0.75,
                 },
-                "description": "Schnitzer turbo kit for Suzuki Hayabusa",
-            },
-            "price_inr": 350000,
-            "availability": "import_only",
-            "retailer": "TurboKit India",
-            "delivery_days": 70,
-        },
+                "param_deltas": {"chassis.dry_mass_kg": 13.0},
+                "fitment_rules": {
+                    "tier": "family",
+                    "match": {
+                        "manufacturers": ["Suzuki"],
+                        "engine_configs": ["I4"],
+                        "displacement_min_cc": 1299,
+                        "displacement_max_cc": 1341,
+                        "categories": ["sport"],
+                    },
+                    "description": "Schnitzer turbo kit for Suzuki Hayabusa",
+                },
+                "price_inr": 350000,
+                "availability": "import_only",
+                "retailer": "TurboKit India",
+                "delivery_days": 70,
+            }
+        ),
         # ZX-14R turbo (Kawasaki I4 1340-1441cc). No such Garrett kit: the row
         # is RCC's ZX14 Stage 1 kit, with these figures (mod audit section 64,
         # seed_catalogs/maker_boost_kits.py).
@@ -6381,23 +6336,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             "availability": "in_stock",
             "retailer": "Öhlins India",
         },
-        {
-            "category": "suspension",
-            "brand": "K-Tech",
-            "model_name": "K-Tech 35R Coilover Kit",
-            "part_number": "KT-35R-COIL",
-            "specs": {"type": "coilover", "adjustability": "fully_adjustable"},
-            "param_deltas": {"chassis.dry_mass_kg": -1.2},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {"displacement_min_cc": 600},
-                "description": "K-Tech 35R coilover for 600cc+ bikes",
-            },
-            "price_inr": 65000,
-            "availability": "order",
-            "retailer": "K-Tech India",
-            "delivery_days": 28,
-        },
+        # K-Tech '35R Coilover Kit': removed in mod audit section 83
+        # (seed_catalogs/phantom_parts.py).
         {
             "category": "suspension",
             "brand": "Hyperpro",
@@ -6462,52 +6402,10 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # WHEELIE BARS (5 target) — exact-tier (drag bikes only)
     # ══════════════════════════════════════════════════════════════
     parts += [
-        {
-            "category": "wheelie_bar",
-            "brand": "Voodoo Industries",
-            "model_name": "4 inch Wheelie Bar Kit",
-            "part_number": "VD-WB-4IN",
-            "specs": {"extension_mm": 101.6, "material": "chromoly_steel"},
-            "param_overrides": {"wheelie.wheelie_bar": True},
-            "param_deltas": {"chassis.dry_mass_kg": 3.2},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "categories": ["sport"],
-                    "displacement_min_cc": 900,
-                },
-                "description": 'Voodoo 4" wheelie bar for litre-class drag bikes',
-            },
-            "price_inr": 28000,
-            "availability": "import_only",
-            "retailer": "Voodoo Industries (US)",
-            "delivery_days": 45,
-        },
-        {
-            "category": "wheelie_bar",
-            "brand": "Schnitzer",
-            "model_name": "6 inch Competition Wheelie Bar",
-            "part_number": "SCH-WB-6IN",
-            "specs": {
-                "extension_mm": 152.4,
-                "material": "chromoly_steel",
-                "tip_type": "roller",
-            },
-            "param_overrides": {"wheelie.wheelie_bar": True},
-            "param_deltas": {"chassis.dry_mass_kg": 4.5},
-            "fitment_rules": {
-                "tier": "family",
-                "match": {
-                    "categories": ["sport"],
-                    "displacement_min_cc": 1000,
-                },
-                "description": 'Schnitzer 6" competition wheelie bar for 1000cc+ drag bikes',
-            },
-            "price_inr": 38000,
-            "availability": "import_only",
-            "retailer": "Schnitzer Racing (US)",
-            "delivery_days": 50,
-        },
+        # Voodoo Industries '4 inch Wheelie Bar Kit': removed in mod audit section 83
+        # (seed_catalogs/phantom_parts.py).
+        # Schnitzer '6 inch Competition Wheelie Bar': removed in mod audit section 83
+        # (seed_catalogs/phantom_parts.py).
     ]
 
     # ══════════════════════════════════════════════════════════════
@@ -7080,10 +6978,9 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
         # 280-370 cc single) removed 2026-12-15 (mod audit section 41):
         # Austin lists one of the 42 bikes and FMF none of the 30
         # (seed_catalogs/phantom_parts.py).
-        # AR-RE650-FS: no Arrow exhaust for a Royal Enfield 650 twin was found,
-        # but Arrow's own catalogue could not be read (mod audit section 54);
-        # marked unverified (seed_catalogs/unverified_parts.py).
-        ("Arrow", "RE 650 Full System", "AR-RE650-FS", 3.0, 2.0, 62000, "order", 20),
+        # Arrow 'RE 650 Full System' (AR-RE650-FS): unverified in mod audit
+        # section 54, removed in section 83 once Arrow's own brand list was read
+        # (seed_catalogs/phantom_parts.py).
         # renamed 2026-07-06: the rule always targeted HD/Indian V-twins;
         # "RE Twin" in the old name wrongly suggested Royal Enfield. Fit
         # narrowed 2026-12-16 to the 13 bikes S&S lists a Grand National
@@ -7479,42 +7376,37 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
     # 2026-11-10: five of the original seven were invented SKUs and were
     # removed (Translogic 'QS Pro V2', Dynojet 'Power Commander QS' - a
     # duplicate of the real DJ-PCQS row above, GPR 'Gear Box QS', 'Helix QS
-    # Universal', 'Shift Assist Pro' - no such brand). The two survivors keep
-    # the slot index of the original loop so part numbers, displacement bands
-    # and availability are unchanged.
-    for i, brand, model, price, shift_ms in [
-        # HM's own Super Lite (HM-QS-SLT) is the 60 ms top-tier unit in
-        # this line; the Mid-Range sits a rung below it.
-        (0, "HM", "HM QS Mid-Range", 24000, 70.0),
-        # Bonamici Racing makes a quickshifter; no functional sibling for the
-        # brand -> 60 ms band midpoint. (Kept as 'unsure', see the 2026-11-10
-        # catalog audit.)
-        (6, "Bonamici", "Racing Quick Shifter", 26000, 60.0),
-    ]:
-        qs_match = {"displacement_min_cc": 300 + i * 150}
-        parts.append(
-            {
-                "category": "quickshifter",
-                "brand": brand,
-                "model_name": model,
-                "part_number": f"QS-{brand[:3].upper()}-{i + 4}",
-                "specs": {"type": "quickshift"},
-                "param_overrides": {
-                    # honest metadata, inert in physics (kept deliberately)
-                    "drivetrain.quickshifter": True,
-                    # the knob the sim actually reads
-                    "drivetrain.total_shift_time_ms": shift_ms,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": qs_match,
-                    "description": f"{brand} quickshifter for 300cc+ bikes",
-                },
-                "price_inr": price,
-                "availability": ["in_stock", "order"][i % 2],
-                "retailer": ["HM India", f"{brand} India"][i % 2],
-            }
-        )
+    # Universal', 'Shift Assist Pro' - no such brand). The two survivors kept
+    # their part numbers, displacement bands and availability.
+    #
+    # 2026-12-25: Bonamici's 'Racing Quick Shifter' was removed in mod audit
+    # section 83 (its product menu has no quickshifter) and HM's 'Mid-Range' is
+    # its Quickshifter Plus (section 84, seed_catalogs/product_names.py).
+    parts.append(
+        {
+            "category": "quickshifter",
+            "brand": "HM Quickshifter",
+            "model_name": "Quickshifter Plus",
+            "part_number": "QS-HM-4",
+            "specs": {"type": "quickshift"},
+            "param_overrides": {
+                # honest metadata, inert in physics (kept deliberately)
+                "drivetrain.quickshifter": True,
+                # The knob the sim actually reads. HM's own Super Lite
+                # (HM-QS-SLT) is the 60 ms top-tier unit in this line; the
+                # Plus sits a rung below it.
+                "drivetrain.total_shift_time_ms": 70.0,
+            },
+            "fitment_rules": {
+                "tier": "family",
+                "match": {"displacement_min_cc": 300},
+                "description": "HM Quickshifter Plus for bikes from 300 cc",
+            },
+            "price_inr": 24000,
+            "availability": "in_stock",
+            "retailer": "HM India",
+        }
+    )
 
     # Additional Batteries
     # 2026-11-10: EnerSys 'NexSys Lithium', Yuasa 'YTX Lithium' and Interstate
@@ -7948,31 +7840,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "availability": "in_stock",
                 "retailer": "Motowheels",
             },
-            {
-                "category": "quickshifter",
-                "brand": "Translogic",
-                "model_name": "Intellishift SE Asia 150cc",
-                "part_number": "TL-INT-SEA",
-                "specs": {"type": "up-only"},
-                "param_overrides": {
-                    "drivetrain.quickshifter": True,
-                    "drivetrain.total_shift_time_ms": 65.0,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "displacement_min_cc": 140,
-                        "stroke_type": 4,
-                        "chain_pitch": "428",
-                        "displacement_max_cc": 165,
-                    },
-                    "description": "Translogic quickshifter for SE Asia 150cc underbones",
-                },
-                "price_inr": 24000,
-                "availability": "order",
-                "retailer": "Translogic UK",
-                "delivery_days": 21,
-            },
+            # Translogic 'Intellishift SE Asia 150cc': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
         ]
     )
 
@@ -8153,30 +8022,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
             # HPC-HYDRO-RE350 removed 2026-12-16 (mod audit section 53): HP
             # Corse lists exhausts for the Royal Enfield Himalayan 410 / 450 and
             # Guerrilla 450 only. Listed in seed_catalogs/phantom_parts.py.
-            {
-                "category": "exhaust",
-                "brand": "Vance & Hines",
-                "model_name": "Eliminator Slip-On HD X440",
-                "part_number": "VH-ELIM-X440",
-                "specs": {"type": "slip-on", "material": "chrome"},
-                "param_deltas": {
-                    "engine.peak_power_hp": 1.8,
-                    "chassis.dry_mass_kg": -2.0,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Harley-Davidson"],
-                        "displacement_min_cc": 430,
-                        "displacement_max_cc": 450,
-                    },
-                    "description": "Vance & Hines eliminator slip-on for HD X440",
-                },
-                "price_inr": 22000,
-                "availability": "order",
-                "retailer": "Vance & Hines India",
-                "delivery_days": 14,
-            },
+            # Vance & Hines 'Eliminator Slip-On HD X440': removed in mod audit section
+            # 83 (seed_catalogs/phantom_parts.py).
             # SS-STEALTH-X440 removed 2026-12-15 (mod audit section 27):
             # S&S sells no air cleaner for the H-D X440.
             # Listed in seed_catalogs/phantom_parts.py.
@@ -8417,29 +8264,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "retailer": "Dynojet India",
                 "delivery_days": 14,
             },
-            {
-                "category": "quickshifter",
-                "brand": "Dynojet",
-                "model_name": "QEM Entry Twins 300-500",
-                "part_number": "DJ-QEM-ENTRY",
-                "specs": {"type": "up-only"},
-                "param_overrides": {
-                    "drivetrain.quickshifter": True,
-                    "drivetrain.total_shift_time_ms": 70.0,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "engine_configs": ["I2"],
-                        "displacement_min_cc": 300,
-                        "displacement_max_cc": 500,
-                    },
-                    "description": "Dynojet QEM quickshifter for 300-500cc entry twins",
-                },
-                "price_inr": 18500,
-                "availability": "in_stock",
-                "retailer": "Dynojet India",
-            },
+            # Dynojet 'QEM Entry Twins 300-500': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
         ]
     )
 
@@ -8547,29 +8373,8 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "availability": "in_stock",
                 "retailer": "Puig India",
             },
-            {
-                "category": "bodywork",
-                "brand": "Carbonin",
-                "model_name": "Carbon Fiber Race Fairing KTM RC 390",
-                "part_number": "CBN-CF-RC390",
-                "specs": {"material": "carbon_fiber"},
-                "param_deltas": {"chassis.dry_mass_kg": -4.5, "aero.cd": -0.02},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "categories": ["sport"],
-                        "manufacturers": ["KTM"],
-                        "displacement_min_cc": 370,
-                        "displacement_max_cc": 400,
-                        "engine_configs": ["I1"],
-                    },
-                    "description": "Carbonin CF race fairing for KTM RC 390",
-                },
-                "price_inr": 48000,
-                "availability": "order",
-                "retailer": "Carbonin EU",
-                "delivery_days": 28,
-            },
+            # Carbonin 'Carbon Fiber Race Fairing KTM RC 390': removed in mod audit
+            # section 83 (seed_catalogs/phantom_parts.py).
         ]
     )
 
@@ -8970,6 +8775,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.named_fitment import apply_named_fitment
     from .seed_catalogs.premium_universal import seed_premium_universal
     from .seed_catalogs.printed_weights import apply_printed_weights
+    from .seed_catalogs.product_names import apply_product_names
     from .seed_catalogs.small_single_exhausts import apply_small_single_exhausts
     from .seed_catalogs.small_twin_exhausts import apply_small_twin_exhausts
     from .seed_catalogs.sourced_rows import apply_sourced_rows
@@ -9119,6 +8925,10 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     n_parts += len(
         apply_sourced_rows(db._conn, min_id=db.parts.protect_ids_upto or 0)["added"]
     )
+    # Rows named for a product nobody sells become the one their maker does
+    # sell (seed_catalogs/product_names.py;
+    # scripts/patch_2026_12_25_product_names.py for existing rows).
+    apply_product_names(db._conn, min_id=db.parts.protect_ids_upto or 0)
     # Exhausts whose maker prints the stock and product weights carry that
     # weight change (seed_catalogs/printed_weights.py;
     # scripts/patch_2026_12_15_printed_weights.py for existing rows).

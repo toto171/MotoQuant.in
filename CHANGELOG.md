@@ -11,6 +11,20 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — 35 parts nobody sells are gone, 22 carry their real name (2026-12-24)
+- Two searches each for 81 parts whose names matched no product. 35 are
+  removed (31 their makers do not sell, four a second row for one product),
+  thirteen are marked unverified because the maker's own list could not be
+  read, and the rest are renamed or had been settled by the last two entries.
+- 22 rows are the product their maker sells: Bazzaz's QS4, HM's Quickshifter
+  Plus, EBC's SRK clutches, Yoyodyne's DR1, Pingel's wheelie bars, LeoVince's
+  RSV4 slip-on, Yoshimura Japan's ZX-25R system and others.
+- The Hayabusa turbo kit is RCC's Stage 1 at the 4 psi printed, not 12 psi:
+  its gain falls from 0.70 s to 0.40 s. Puig's spoilers and screens no longer
+  cut drag, and Woolich's 2005-06 GSX-R1000 flash has no launch control.
+- Parts 505 -> 470, fits 36,333 -> 34,285, parts with an unsourced value
+  255 -> 216; no stock time changes (report sections 83-84).
+
 ### Changed — twenty bikes split by model year, 51 more real gearboxes (2026-12-24)
 - Twenty catalog rows covered two or three ratings (or, for the FJR1300 and
   GSX-R750 K5/K6, two gearboxes or engines). They are 42 rows now: 569 bikes,

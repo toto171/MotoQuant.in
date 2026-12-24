@@ -32,7 +32,7 @@ parts and tires catalogs. Six independent, idempotent actions:
      hard-excluded, see EXCLUDE_USD_REPRICE_IDS. Since 2026-11-10 five more
      are skipped because the rows were removed from the catalog, and since
      2026-12-15 four more, see REMOVED_FROM_CATALOG_IDS, and the rows
-     renamed to another product, see RENAMED_IN_CATALOG_IDS: 186.)
+     renamed to another product, see RENAMED_IN_CATALOG_IDS: 175.)
 
   3. Discontinued parts — 6 Bazzaz / AEM engine-management SKUs the
      manufacturers pulled from sale (Jan 2022 / May 2023, per the scrape
@@ -169,6 +169,17 @@ REMOVED_FROM_CATALOG_IDS = {
     # section 78: copies of K&N's replacement filter, which row 87 is
     91,  # K&N 'Cruiser Air Filter'
     230,  # K&N 'Replacement Air Filter Indian 150-400'
+    # section 83: products their makers do not sell, or a second row for one
+    74,  # Hinson 'Billetproof' clutch basket, litre bikes
+    79,  # EBC 'Carbon' clutch plates, road bikes
+    205,  # Bonamici 'Racing Quick Shifter'
+    237,  # Translogic 'Intellishift SE Asia 150cc'
+    257,  # Dynojet entry-class quick-shift module
+    346,  # Hinson clutch basket, KTM 390
+    359,  # Dynojet quick-shift module for fours (row DJ-PCQS is the product)
+    546,  # Translogic R1 quickshifter (row TL-INTELLI-I4 is the product)
+    547,  # HealTech Hayabusa quickshifter (row HEALTECH-IQSE1-I4)
+    550,  # Translogic M 1000 RR quickshifter
 }
 
 # 2026-12-15: rows that now name the product their maker sells for the bike,
@@ -199,6 +210,8 @@ RENAMED_IN_CATALOG_IDS = {
     #      page (mod audit section 81)
     534,  # Antigravity R1 battery -> ATZ10-RS, the 2004-2014 R1's, priced from
     #       Antigravity's page (mod audit section 81)
+    541,  # EBC 'CK Heavy-Duty' kit for the R1 -> SRK, priced from Cycle Gear's
+    #       page (mod audit section 84)
 }
 
 # ────────────────────────────────────────────────────────────────────

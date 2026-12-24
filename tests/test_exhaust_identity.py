@@ -173,7 +173,8 @@ class TestRenamed:
             elif e["type"].startswith("slip"):
                 assert pn not in full, pn
             else:
-                assert pn not in SMALL_EXHAUSTS | LARGE_SLIP_ONS, pn
+                # the small class (up to 50 hp) covers full systems too
+                assert pn not in LARGE_SLIP_ONS, pn
 
     def test_section_30_slip_ons_took_the_big_slip_on_gain(self, db_path):
         c = sqlite3.connect(db_path)
@@ -207,6 +208,7 @@ class TestRenamed:
         ev.update(data["vh_cruiser_exhausts"]["renamed"])
         ev.update(data["vh_scout_rr"]["renamed"])
         ev.update(data["ss_slash_cut"]["renamed"])
+        ev.update(data["product_leads"]["exhausts"])  # section 84
         assert set(ev) == {pn for pn in EXHAUST_IDENTITY if pn != _TIGER}
         for pn, e in ev.items():
             assert e["url"].startswith("https://"), pn

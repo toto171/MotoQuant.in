@@ -305,8 +305,9 @@ class TestShippedRows:
                 # 13: the R1 system joined once its FZ1 Fazer fit went
                 # (seed_catalogs/named_fitment.py, report section 19); 10
                 # since SC-Project's two generic 1000 cc rows were removed
-                # and the R1 row became its Oval slip-on pair (section 31)
-                10,
+                # and the R1 row became its Oval slip-on pair (section 31); 9
+                # since LeoVince's RSV4 row is its Factory S slip-on (section 84)
+                9,
             ),
         ],
     )
@@ -414,7 +415,7 @@ class TestPatchAndSeed:
             c.execute(
                 "UPDATE parts SET param_deltas=?, param_multipliers=NULL, "
                 "specifications=json_remove(specifications, '$.includes_ecu_map') "
-                "WHERE part_number='LEO-RSV4-LVONE'",
+                "WHERE part_number='AR-S1KRR-PR'",
                 (json.dumps({_HP: 8.8, _TQ: 4.1, _MASS: -3.9}),),
             )
             c.commit()

@@ -25,8 +25,8 @@ removed: a source that would show the product was read and does not. Six come
 back:
 
 * **Two Brothers' VMAX 1700 full system**, **Moto Tassinari's VForce 3 cage
-  for the RGV250 / NSR250**, **Barikit's RX100 / RX135 reeds** and **RD
-  Stuff's RX jet kit**, marked unverified: the source that would settle them
+  for the RGV250 / NSR250**, **Barikit's RX100 / RX135 reeds** (both removed
+  again in section 83) and **RD Stuff's RX jet kit**, marked unverified: the source that would settle them
   could not be read (an empty collection page, robots-refused sites, a seller
   with no web address).
 * **HPI's RS 125 ignition kit** (068K057) and **Zeeltronic's NSR250
@@ -53,7 +53,16 @@ Section 64 marks **Schnitzer's "Turbo Kit Hayabusa"** the same way. No
 Schnitzer Hayabusa turbo kit was found: AC Schnitzer's motorcycle range
 found is BMW accessories, and Schnitz Racing's products found are nitrous,
 fuel and drag parts. Schnitz Racing's own site returned only its title, so
-the row stays, with its fit and values.
+the row stayed, with its fit and values.
+
+Section 83 settles four of these rows and marks thirteen more. Arrow's brand
+list, Barikit's 2023 catalogue and Moto Tassinari's VForce3 model pages could
+now be read, and none has the product: the RE 650 system and the two reed
+rows are removed (``phantom_parts.py``). The Hayabusa turbo kit is RCC's,
+sold by Schnitz Racing: the row is that kit now (``maker_boost_kits.py``).
+Thirteen rows from the Duet reads' product leads join ``UNSETTLED_PARTS``:
+two searches found no such product, but the maker's own list could not be
+read or no page of the maker was found.
 
 A restored row keeps its fit, class gain and unsourced mass change, as it had
 before it was removed (bar the section 52 renames), and carries
@@ -139,29 +148,6 @@ UNVERIFIED_PARTS: dict[str, dict[str, str]] = {
             "1200"
         ),
     },
-    "MT-VF3-GP250": {
-        "removed_in": "mod audit section 33",
-        "audit": "mod audit section 52",
-        "searched": (
-            "Moto Tassinari's VForce3 list gives part numbers only (Honda 11, "
-            "Suzuki 7, no Aprilia); RevZilla's VForce 3 pages and two blind "
-            "readers found motocross fitments only, none named for the RGV250 or "
-            "NSR250"
-        ),
-        "not_read": (
-            "Moto Tassinari's per-make filters and site search refused automated "
-            "reads; dealer fitment tables load by script"
-        ),
-    },
-    "BAR-REED-RX": {
-        "removed_in": "mod audit section 33",
-        "audit": "mod audit section 52",
-        "searched": (
-            "Barikit reeds found in web results are for scooter engines and the "
-            "Yamaha YFZ350 Banshee; none named for the RX100 or RX135"
-        ),
-        "not_read": "barikit.com refuses automated reads (robots)",
-    },
     "RDS-JET-RX": {
         "removed_in": "mod audit section 33",
         "audit": "mod audit section 52",
@@ -183,7 +169,8 @@ UNVERIFIED_PARTS: dict[str, dict[str, str]] = {
             "1996-2005: 068K057 inner-rotor ignition kit, EUR 188 (also 210K057 "
             "ignition and lighting EUR 195, CD8101D digital CDI EUR 185, G811 "
             "generator EUR 95); its RS 250 1998-2004 page lists only the RR825 "
-            "regulator"
+            "regulator; Treatland (USA) sells it for the RS125 1996-2005 "
+            "(section 83)"
         ),
         "url": (
             "https://webshop.hpi.be/product-categorie/brand/aprilia/roadbike/"
@@ -197,7 +184,8 @@ UNVERIFIED_PARTS: dict[str, dict[str, str]] = {
         "listed": (
             "Zeeltronic's PDCI-NS1V page: programmable DC-CDI and power-valve "
             "controller, supported bikes Honda RS250 and NSR250, with a wiring "
-            "diagram for the NSR250 MC21; no price printed"
+            "diagram for the NSR250 MC21; no price printed; TYGA Performance "
+            "Europe sells it for the MC21 at EUR 319 before VAT (section 83)"
         ),
         "url": "https://www.zeeltronic.com/page/PDCI-NS1V.php",
     },
@@ -207,22 +195,6 @@ UNVERIFIED_PARTS: dict[str, dict[str, str]] = {
 # out, because the maker's own catalogue could not be read (section 54). They
 # keep their fit and values and carry the same mark, without "removed_in".
 UNSETTLED_PARTS: dict[str, dict[str, str]] = {
-    "AR-RE650-FS": {
-        "audit": "mod audit section 54",
-        "searched": (
-            "no Arrow exhaust for any Royal Enfield 650 twin found: Royal "
-            "Enfield's 2026 UK accessory catalogue (its one Arrow product is the "
-            "Himalayan 450 Rally silencer, co-developed with Arrow); Cafe Twin's "
-            "20 exhausts for the Interceptor / Continental GT 650 (Zard, Mass, "
-            "Ixil, S&S; Cafe Twin sells Arrow's Himalayan silencer); ARH "
-            "Custom's 7 Royal Enfield exhausts (S&S, V-Performance)"
-        ),
-        "not_read": (
-            "arrow.it (its robots.txt could not be read); Cycle Gear's 2023 "
-            "Interceptor 650 list counts one 'Arrow Exhaust' item that the page "
-            "did not show; the row names no product or web address"
-        ),
-    },
     "KW-C1-KIT": {
         "audit": "mod audit section 61",
         "searched": (
@@ -239,19 +211,127 @@ UNSETTLED_PARTS: dict[str, dict[str, str]] = {
             "product code or web address"
         ),
     },
-    "SCH-TURBO-HAYA": {
-        "audit": "mod audit section 64",
+    # section 83: the Duet reads' leads whose settling source could not be read
+    "SLX-NS200-ORG": {
+        "audit": "mod audit section 83",
         "searched": (
-            "no 'Schnitzer' Hayabusa turbo kit found by two searches: AC "
-            "Schnitzer's motorcycle range found is BMW accessories; Schnitz "
-            "Racing's products found are nitrous, fuel and drag parts (a "
-            "Hayabusa nitrous manifold, Lectron throttle bodies, a tail bolt "
-            "kit); the Hayabusa turbo kits found are RCC's, HTP's and DME's"
+            "no Surflex clutch kit for the Pulsar NS200 found by two searches; no "
+            "dealer page names one"
+        ),
+        "not_read": ("surflex.it (its robots.txt could not be read)"),
+    },
+    "SLX-RE650-ORG": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no Surflex clutch kit for a Royal Enfield 650 twin found by two searches;"
+            " no dealer page names one"
+        ),
+        "not_read": ("surflex.it (its robots.txt could not be read)"),
+    },
+    "PCR-PANIV4R-AF": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no Pipercross filter for the Panigale V4 or V4 R found by two searches; "
+            "the V4 filters found are BMC's, MWR's, DNA's, K&N's and Sprint Filter's"
         ),
         "not_read": (
-            "schnitzracing.com returned only its title (Schnitz Motorsports); "
-            "AC Schnitzer's own shop was not opened; the row names no product "
-            "code or web address"
+            "pipercross.com's product pages would not load, so its application list "
+            "was not read"
+        ),
+    },
+    "YSS-APACHE310-REAR": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no YSS shock for the TVS Apache RR 310 found by two searches; YSS lists "
+            "shocks for the related BMW G 310 R (MU456) and G 310 GS"
+        ),
+        "not_read": (
+            "YSS's Indian importer's product list (LRL Motors) loaded without its "
+            "products"
+        ),
+    },
+    "KYB-NS200-REAR": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "KYB Europe's 2026 motorcycle catalogue, read to the end, has no Bajaj; "
+            "the Pulsar NS200 shocks two searches found are other brands', mainly "
+            "Endurance's"
+        ),
+        "not_read": ("KYB's ranges for India and Latin America"),
+    },
+    "NSF-PANIV4R-QS": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no motorcycle quickshifter maker called Nextshift found by two searches"
+        ),
+        "not_read": ("the row's own site (nextshift.in) did not answer"),
+    },
+    "GPTECH-QS-V4": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no GP-Tech quickshifter for a Ducati V4 found by two searches; the V4 "
+            "quickshifters found are Cordona's and Domino / Tommaselli's"
+        ),
+        "not_read": (
+            "no page of the maker could be opened; the row names no web address"
+        ),
+    },
+    "SPE-GSXR1K-QS": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no quickshifter maker called SP Engineering found by two searches; SP "
+            "Electronics (Italy) makes quickshifters, and HealTech's is listed for the"
+            " GSX-R1000"
+        ),
+        "not_read": (
+            "SP Electronics' product list for the GSX-R1000; the row names no web "
+            "address"
+        ),
+    },
+    "HM-QS-VT": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no HM quickshifter kit for a V-twin cruiser found by two searches; the "
+            "kits found are for sport bikes, and Dynojet lists a stand-alone "
+            "quickshifter for the Indian Scout 2015-2019"
+        ),
+        "not_read": ("hmquickshifter.com's pages refused to load"),
+    },
+    "FCC-TD-RE650": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no FCC twin-disc clutch for a Royal Enfield 650 twin found by two "
+            "searches; the bike has a wet multi-plate slip-assist clutch, and Rekluse "
+            "sells the RadiusX and TorqDrive for it"
+        ),
+        "not_read": (
+            "FCC's own aftermarket list (a dealer's FCC list was read in part)"
+        ),
+    },
+    "MR-DRAG-VALVE": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no maker called MaxRace found by two searches; the drag fork valves found"
+            " are Race Tech's, K-Tech's and Penske's"
+        ),
+        "not_read": ("no page of the maker was found; the row names no web address"),
+    },
+    "HDM-SKID-ADV": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no maker called Heddingham found by two searches; the skid plates found "
+            "are SW-Motech's, AltRider's and Touratech's"
+        ),
+        "not_read": ("no page of the maker was found; the row names no web address"),
+    },
+    "LIP-520-120-STD": {
+        "audit": "mod audit section 83",
+        "searched": (
+            "no chain brand called LIPL or Lipi found by two searches; IndiaMART's "
+            "motorcycle chain page names DID, Rolon, DAP, SKSP and Hero Rockman"
+        ),
+        "not_read": (
+            "the seller pages of Indian marketplaces; the row names no web address"
         ),
     },
 }
@@ -502,87 +582,6 @@ ROWS: dict[str, dict] = {
         "retailer_url": None,
         "availability": "in_stock",
         "estimated_delivery_days": None,
-        "last_price_check": "2026-04-27",
-    },
-    "MT-VF3-GP250": {
-        "id": 440,
-        "category": "air_filter",
-        "brand": "Moto Tassinari",
-        "model_name": "VForce 3 Reed Cage RGV250 / NSR250",
-        "fitment_rules": {
-            "tier": "family",
-            "match": {
-                "manufacturers": ["Suzuki", "Honda"],
-                "engine_configs": ["I2", "V2"],
-                "displacement_min_cc": 245,
-                "displacement_max_cc": 260,
-                "stroke_type": 2,
-            },
-            "description": "VForce 3 for RGV250 / NSR250 V-twin 2T; throttle response + top-end",
-        },
-        "compatible_bikes": None,
-        "fitment_universal": 0,
-        "fitment_notes": "VForce 3 for RGV250 / NSR250 V-twin 2T; throttle response + top-end",
-        "specifications": {
-            "type": "reed_valve",
-            "material": "carbon_fibre_petals",
-            "cage": "vforce_3",
-            "stroke_type": 2,
-        },
-        "param_overrides": {
-            "engine.reed_valve": True,
-        },
-        "param_deltas": None,
-        "param_multipliers": {
-            "engine.peak_power_hp": 1.03,
-        },
-        "price_inr": 14622.4,
-        "price_usd": 145.0,
-        "mrp_inr": 19500.0,
-        "retailer": "Moto Tassinari USA",
-        "retailer_url": None,
-        "availability": "import_only",
-        "estimated_delivery_days": 15,
-        "last_price_check": "2026-07-13",
-    },
-    "BAR-REED-RX": {
-        "id": 443,
-        "category": "air_filter",
-        "brand": "Barikit",
-        "model_name": "Reed Kit RX100 / RX135",
-        "fitment_rules": {
-            "tier": "family",
-            "match": {
-                "manufacturers": ["Yamaha"],
-                "engine_configs": ["I1"],
-                "displacement_min_cc": 95,
-                "displacement_max_cc": 140,
-                "stroke_type": 2,
-            },
-            "description": "Barikit reed upgrade for RX100/RX135 — drag-scene mod",
-        },
-        "compatible_bikes": None,
-        "fitment_universal": 0,
-        "fitment_notes": "Barikit reed upgrade for RX100/RX135 — drag-scene mod",
-        "specifications": {
-            "type": "reed_valve",
-            "material": "stainless_petals",
-            "stroke_type": 2,
-        },
-        "param_overrides": {
-            "engine.reed_valve": True,
-        },
-        "param_deltas": None,
-        "param_multipliers": {
-            "engine.peak_power_hp": 1.02,
-        },
-        "price_inr": 3500.0,
-        "price_usd": None,
-        "mrp_inr": 3500.0,
-        "retailer": "Moto Madras Parts",
-        "retailer_url": None,
-        "availability": "in_stock",
-        "estimated_delivery_days": 4,
         "last_price_check": "2026-04-27",
     },
     "ZT-PPV-RCV-MC21": {

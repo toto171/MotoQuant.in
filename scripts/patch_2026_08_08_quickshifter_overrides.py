@@ -47,7 +47,8 @@ the twelve functional siblings sit in a 48–70 ms band):
 2026-11-10: QS-TRA-5, QS-DYN-6, QS-GPR-7, QS-HEL-8 and QS-SHI-9 were invented
 products and were removed from the catalog; their entries are gone from this
 table (the patch also reports them as ``missing`` on a database that never had
-them, which is not an error).
+them, which is not an error). 2026-12-25: so was QS-BON-10 (mod audit section
+83), and QS-HM-4 is HM's Quickshifter Plus (section 84).
 
 Absolute overrides (not deltas) are used throughout, matching the majority
 sibling convention (9 of 12) and keeping re-application idempotent.
@@ -62,8 +63,7 @@ import sqlite3
 # part_number -> (model_name for the log, total_shift_time_ms)
 SHIFT_TIMES_MS: dict[str, tuple[str, float]] = {
     "HT-QS-MOD": ("HealTech QuickShifter Controller Module", 60.0),
-    "QS-HM-4": ("HM QS Mid-Range", 70.0),
-    "QS-BON-10": ("Bonamici Racing Quick Shifter", 60.0),
+    "QS-HM-4": ("HM Quickshifter Plus", 70.0),  # was "QS Mid-Range"
 }
 
 _PATH = "drivetrain.total_shift_time_ms"

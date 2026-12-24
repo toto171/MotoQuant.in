@@ -85,6 +85,15 @@ The part number stays as the catalog's key (saved builds name it); the
 name, type and fitment wording change, and so do the product details in
 ``specs`` where the product's page prints them. The old name and type are
 kept in ``specifications["renamed_from"]``.
+
+* **Four rows from the Duet reads** (section 84). LeoVince's LV One is sold
+  for Honda and Yamaha; its RSV4 exhaust is the Factory S slip-on 8439S,
+  7.74 kg lighter than stock, so the row leaves the litre full-system class.
+  Yoshimura Japan's ZX-25R exhausts are full systems: the row is the R-77S,
+  4.1 kg against 8.6 kg. Arrow lists no full system for the Panigale V4 R or
+  the 2018-24 V4, only for the 2025-on V4, which the row now fits alone. GPR
+  sells no "GP Evo4" for the Himalayan: the 411 has the Furore Evo4, the 450
+  the Dune.
 """
 
 from __future__ import annotations
@@ -309,6 +318,51 @@ EXHAUST_IDENTITY: dict[str, dict] = {
             "Breakout 117 (2023-on)"
         ),
     },
+    # section 84: the Duet reads' exhaust leads
+    "LEO-RSV4-LVONE": {
+        "was": {
+            "model_name": "LV One Aprilia RSV4 Factory (1000cc)",
+            "type": "full_system",
+        },
+        "model_name": "Factory S Slip-On Aprilia RSV4 (8439S)",
+        "type": "slip_on",
+        "notes": (
+            "LeoVince Factory S slip-on 8439S (2.42 kg) for the Aprilia RSV4 "
+            "(2009-2015); discontinued"
+        ),
+    },
+    "YOSHI-TRC-ZX25R": {
+        "was": {"model_name": "TRC Slip-On Kawasaki ZX-25R", "type": "slip-on"},
+        "model_name": "R-77S Titanium Full System Kawasaki ZX-25R (110-238-8180)",
+        "type": "full_system",
+        "specs": {"material": "titanium", "weight_kg": 4.1},
+        "notes": (
+            "Yoshimura Japan R-77S titanium full system 110-238-8180 for the "
+            "Kawasaki Ninja ZX-25R (2021-2022)"
+        ),
+    },
+    "ARR-PANI-V4R-FULL": {
+        "was": {
+            "model_name": "Full System Ducati Panigale V4R (1103cc)",
+            "type": "full_system",
+        },
+        "model_name": "Competition Full System Ducati Panigale V4 2025 (71253CP)",
+        "type": "full_system",
+        "specs": {"material": "titanium"},
+        "notes": (
+            "Arrow Competition titanium full system 71253CP for the Ducati "
+            "Panigale V4 / V4 S (2025 on)"
+        ),
+    },
+    "GPR-EVO4-HIM": {
+        "was": {"model_name": "GP Evo4 Himalayan 411/450", "type": "slip-on"},
+        "model_name": "Slip-On Himalayan 411 / 450 (Furore Evo4 or Dune, by bike)",
+        "type": "slip-on",
+        "notes": (
+            "GPR slip-on for the Royal Enfield Himalayan: Furore Evo4 for the "
+            "411 (2021-2024), Dune for the 450 (2024 on)"
+        ),
+    },
 }
 
 
@@ -346,7 +400,7 @@ def renamed_row(
             specs.pop("includes_ecu_map", None)
         notes = e["notes"]
         # a row with a named-fitment rule keeps that rule's description
-        if rules and rules.get("description") and part_number not in NAMED_FITMENT:
+        if rules and part_number not in NAMED_FITMENT:
             rules["description"] = e["notes"]
     if part_number in MAKER_DYNO:
         specs.pop("power_source", None)

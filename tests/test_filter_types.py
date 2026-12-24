@@ -7,11 +7,11 @@ filter class follows the type.
 
 * BMC's two race rows, Sprint's P08 for the Panigale V4 and MWR's KTM 390
   filter are drop-in elements and carry the drop-in class gain;
-* DNA's Stage 2 rows are airbox-lid kits outside the class: ``DNA-S2`` keeps
-  the class factor as a stand-in, marked unsourced, and ``DNA-STAGE2-I4``
-  keeps its labelled value;
+* DNA's Stage 2 row is an airbox-lid kit outside the class: ``DNA-S2`` keeps
+  the class factor as a stand-in, marked unsourced (its second row, for
+  fours, was removed in section 83);
 * the old type is kept, and the evidence was read twice and names the type;
-* only those six rows differ from the catalog before the change; the patch is
+* only those five rows differ from the catalog before the change; the patch is
   idempotent and fixes an unpatched copy; a fresh seed carries the same rows.
 """
 
@@ -134,20 +134,6 @@ _BEFORE: dict[str, tuple] = {
         None,
         {_HP: DROP_IN_FILTER_GAIN, _TQ: DROP_IN_FILTER_GAIN},
     ),
-    "DNA-STAGE2-I4": (
-        "Stage 2 Sport Cone Filter I4 600+",
-        "DNA Stage 2 foam cone for sport I4 600cc+; +3.2% peak power, "
-        "oil service every 3k km",
-        {
-            "type": "cone",
-            "material": "foam",
-            "diameter_mm": 165,
-            "flow_improvement": 0.032,
-            "unsourced": [_HP],
-        },
-        None,
-        {_HP: 1.032},
-    ),
     "SPRINT-P08-PANI": (
         "P08 Ducati V4 Panigale",
         "Sprint Filter P08 for Ducati Panigale V4; +3.0% power, drag-track compatible",
@@ -214,22 +200,18 @@ class TestShippedRows:
             assert "unsourced" not in specs, pn
 
     def test_dna_stage_2_is_a_lid_kit_outside_the_class(self, shipped):
-        for pn in ("DNA-S2", "DNA-STAGE2-I4"):
-            row = shipped[pn]
-            specs = _j(row["specifications"])
-            assert specs["type"] == AIRBOX_KIT, pn
-            assert not is_drop_in_filter(row), pn
-            assert "power_source" not in specs, pn
-            assert _HP in specs["unsourced"], pn
         s2 = shipped["DNA-S2"]
+        specs = _j(s2["specifications"])
+        assert specs["type"] == AIRBOX_KIT
+        assert not is_drop_in_filter(s2)
+        assert "power_source" not in specs
+        assert _HP in specs["unsourced"]
         gain = STAND_IN_GAIN["DNA-S2"]
         assert gain == DROP_IN_FILTER_GAIN
         assert _j(s2["param_multipliers"]) == {_HP: gain, _TQ: gain}
         assert not _j(s2["param_deltas"])
-        specs = _j(s2["specifications"])
         assert specs["power_note"] == STAND_IN_NOTE
         assert _TQ in specs["unsourced"]
-        assert _j(shipped["DNA-STAGE2-I4"]["param_multipliers"]) == {_HP: 1.032}
 
     def test_old_type_is_kept_and_names_follow_the_product(self, shipped):
         for pn, (was, now) in FILTER_TYPES.items():

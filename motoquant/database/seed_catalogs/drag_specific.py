@@ -465,35 +465,8 @@ def seed_drag_specific(db) -> int:
     # KTM / Husqvarna small-cc clutches
     parts.extend(
         [
-            {
-                "category": "clutch_kit",
-                "brand": "Hinson BTL",
-                "model_name": "Hinson BTL Slipper KTM 390 / Husqvarna 401",
-                "part_number": "HINSON-BTL-KTM-390",
-                "specs": {
-                    "type": "slipper",
-                    "engagement_rpm": 5000,
-                    "material": "carbon",
-                },
-                "param_overrides": {"clutch.slipper_ratio": 0.40},
-                "param_multipliers": {"clutch.spring_preload_n": 1.15},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        # KTM 390 / Husqvarna 401 are I1 singles, not V2
-                        # (patch_2026_06_11 C) — a ['V2'] filter matched nothing.
-                        "manufacturers": ["KTM", "Husqvarna"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 375,
-                        "displacement_max_cc": 410,
-                    },
-                    "description": "Hinson BTL slipper for KTM 390 / Husqvarna 401; 0.40 ratio lets small singles wheelie safely",
-                },
-                "price_inr": 38000,
-                "availability": "order",
-                "retailer": "Hinson USA",
-                "delivery_days": 30,
-            },
+            # Hinson 'BTL Slipper KTM 390 / Husqvarna 401': removed in mod audit section
+            # 83 (seed_catalogs/phantom_parts.py).
         ]
     )
 
@@ -655,33 +628,8 @@ def seed_drag_specific(db) -> int:
             # KN-RC2910-R1 removed 2026-12-15 (mod audit section 27):
             # K&N sells no 'Power Kit RC-2910' for the R1.
             # Listed in seed_catalogs/phantom_parts.py.
-            {
-                "category": "air_filter",
-                "brand": "DNA",
-                "model_name": "DNA Stage 2 Sport Cone Filter I4 600+",
-                "part_number": "DNA-STAGE2-I4",
-                "specs": {
-                    "type": "cone",
-                    "material": "foam",
-                    "diameter_mm": 165,
-                    "flow_improvement": 0.032,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.032},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Honda", "Suzuki", "Yamaha", "Kawasaki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 600,
-                        "displacement_max_cc": 1350,
-                    },
-                    "description": "DNA Stage 2 foam cone for sport I4 600cc+; +3.2% peak power, oil service every 3k km",
-                },
-                "price_inr": 6800,
-                "availability": "in_stock",
-                "retailer": "DNA India",
-                "delivery_days": 2,
-            },
+            # DNA 'Stage 2 Intake Kit I4 600+': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
             {
                 "category": "air_filter",
                 "brand": "Sprint Filter",
@@ -814,37 +762,8 @@ def seed_drag_specific(db) -> int:
                 "retailer": "Translogic USA",
                 "delivery_days": 14,
             },
-            {
-                "category": "quickshifter",
-                "brand": "Dynojet",
-                "model_name": "Dynojet QEM Quickshifter Universal I4",
-                "part_number": "DJ-QEM-I4",
-                "specs": {
-                    "type": "strain_gauge",
-                    "cut_time_ms": 48,
-                    "bidirectional": True,
-                    "wireless": True,
-                    "pairs_with": "PowerCommander PCV",
-                },
-                "param_overrides": {
-                    "drivetrain.quickshifter": True,
-                    "drivetrain.total_shift_time_ms": 48,
-                },
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Honda", "Suzuki", "Yamaha", "Kawasaki"],
-                        "engine_configs": ["I4"],
-                        "displacement_min_cc": 600,
-                        "displacement_max_cc": 1350,
-                    },
-                    "description": "Dynojet QEM for litre I4 drag; 48 ms cut, wireless tunable, synergy with PowerCommander",
-                },
-                "price_inr": 22000,
-                "availability": "order",
-                "retailer": "Dynojet USA",
-                "delivery_days": 20,
-            },
+            # Dynojet 'QEM Quickshifter Universal I4': removed in mod audit section 83
+            # (seed_catalogs/phantom_parts.py).
             {
                 "category": "quickshifter",
                 "brand": "GP-Tech",
@@ -877,8 +796,8 @@ def seed_drag_specific(db) -> int:
             },
             {
                 "category": "quickshifter",
-                "brand": "RapidBike",
-                "model_name": "RapidBike QS4 USB Quickshifter",
+                "brand": "Bazzaz",
+                "model_name": "QS4 USB Stand-Alone Quickshifter (by bike)",
                 "part_number": "RB-QS4-USB",
                 "specs": {
                     "type": "pressure_sensor",
