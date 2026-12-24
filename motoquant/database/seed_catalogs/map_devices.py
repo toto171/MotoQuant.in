@@ -28,7 +28,8 @@ bikes carry their unrestricted claimed power, so that gain is not theirs.
 Other values a device row carries (a rev limit, launch control) are kept,
 unless the maker's page for the product does not list the feature
 (``UNLISTED_FEATURES``, section 76: the Rapid Bike EVO has no launch
-control; section 77: nor has the Power Commander 6). The rewrite itself is
+control; section 77: nor has the Power Commander 6; section 84: nor do Woolich's
+flashes for the 2005-06 GSX-R1000 and first Hayabusa). The rewrite itself is
 shared with the other measured classes (``class_gain.py``).
 """
 
@@ -109,6 +110,12 @@ UNLISTED_FEATURES: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     # section 77: the Power Commander 6 tunes fuel and timing; Dynojet's
     # dealers list no launch control
     "DJ-PC6": ((), ("launch_control",)),
+    # section 84: Woolich Racing's feature lists, by bike and year, name launch
+    # control for the GSX-R1000 from 2012 and for no 2005-06 GSX-R1000 or
+    # first-generation Hayabusa
+    "WR-GSXR-K5-S1": (("staging.two_step", "staging.launch_rpm"), ("two_step",)),
+    "WR-GSXR-K5-S2": (("staging.two_step", "staging.launch_rpm"), ("two_step",)),
+    "WR-BUSA-G1-S1": (("staging.two_step", "staging.launch_rpm"), ("two_step",)),
 }
 
 

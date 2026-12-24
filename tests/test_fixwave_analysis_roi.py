@@ -94,14 +94,14 @@ def _const_et(cfg):
 # ─────────────────────────── noise floor ───────────────────────────
 class TestNoiseFloorSelects:
     def test_floor_excludes_parts_below_it(self, conn, repo):
-        # Audit repro: with a 100 ms floor the knapsack still bought 359
-        # (67 ms), 289 (32 ms) and 88 (24 ms).
+        # Audit repro: with a 100 ms floor the knapsack still bought a
+        # quickshifter (67 ms; row 82 stands in for it), 289 (32 ms) and 88 (24 ms).
         cfg = _cfg(conn, 5)
         build = find_best_build(
             cfg,
             100_000,
             repo,
-            part_ids=[289, 88, 359, 375, 376],
+            part_ids=[289, 88, 82, 375, 376],
             bike_model_id=5,
             min_delta_et_ms=100.0,
         )
@@ -114,11 +114,13 @@ class TestNoiseFloorSelects:
             cfg,
             100_000,
             repo,
-            part_ids=[289, 88, 359, 375, 376],
+            part_ids=[289, 88, 82, 375, 376],
             bike_model_id=5,
-            min_delta_et_ms=50.0,
+            # row 82 gains 46 ms on this bike's sourced gearing (54 before it),
+            # row 88 gains 30
+            min_delta_et_ms=40.0,
         )
-        assert [p.part_id for p in build.selected_parts] == [359]
+        assert [p.part_id for p in build.selected_parts] == [82]
 
 
 # ─────────────────────────── candidate pool ───────────────────────────
@@ -127,8 +129,9 @@ class TestCandidatePoolNotCut:
         cfg = gsxr1000_k5()
         compatible = repo.search(bike_model_id=3, limit=10**6)
         # 149 since mod audit section 61 removed three generic boost kits;
-        # 138 since section 81 fits batteries by their case size
-        assert len(compatible) > 130
+        # 138 since section 81 fits batteries by their case size; 125 since
+        # section 83 removed parts their makers do not sell
+        assert len(compatible) > 120
         limits = []
 
         class _Spy:
@@ -154,7 +157,7 @@ class TestCandidatePoolNotCut:
 class TestPartSlots:
     def test_quickshifter_filed_under_ecu_is_a_quickshifter(self, repo):
         assert part_slot(repo.get(117)) == "quickshifter"
-        assert part_slot(repo.get(359)) == "quickshifter"
+        assert part_slot(repo.get(82)) == "quickshifter"
         # a real ECU flash stays in the ECU group
         assert part_slot(repo.get(50)) is None
 
@@ -168,7 +171,7 @@ class TestPartSlots:
             assert part_slot(repo.get(pid)) == "fuel_system:controller", pid
 
     def test_bodywork_fairings_share_one_slot(self, repo):
-        for pid in (107, 108, 265):
+        for pid in (107, 108):
             assert part_slot(repo.get(pid)) == "bodywork:fairing", pid
         assert part_slot(repo.get(423)) == "bodywork:winglets"
         assert part_slot(repo.get(264)) == "bodywork:windscreen"
@@ -183,13 +186,12 @@ class TestPartSlots:
         assert part_slot(repo.get(296)) is None  # brake fluid: no slot
 
     def test_suspension_fallbacks(self, repo):
-        assert part_slot(repo.get(105)) == "suspension:shock"  # coilover kit
-        # The Galfer kit and Brock's linkage are filed under lowering_kit since
-        # the December 2026 mod audit; a lowering part filed under suspension
-        # still takes the lowering slot.
-        for pid in (396, 398):
-            assert repo.get(pid)["category_name"] == "lowering_kit"
-            assert exclusive_slot(repo.get(pid)) == "lowering_kit"
+        assert part_slot(repo.get(252)) == "suspension:shock"  # monoshock
+        # Brock's linkage is filed under lowering_kit since the December 2026
+        # mod audit; a lowering part filed under suspension still takes the
+        # lowering slot.
+        assert repo.get(398)["category_name"] == "lowering_kit"
+        assert exclusive_slot(repo.get(398)) == "lowering_kit"
         for name, stype in (
             ("Lowering Kit Rear", "lowering_kit"),
             ("Lowering Link", ""),

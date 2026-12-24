@@ -186,8 +186,9 @@ class TestShippedRows:
         ]
         # 12, then 9: three intake rows naming no real product removed (section 27);
         # 7 after section 33 removed two reed rows; 6 after section 38 removed
-        # the KOSO cone row
-        assert len(others) >= 6
+        # the KOSO cone row; 5 after section 83 removed DNA's Stage 2 cone for
+        # fours
+        assert len(others) >= 5
         for r in others:
             assert "power_source" not in json.loads(r["specifications"] or "{}"), r[
                 "id"

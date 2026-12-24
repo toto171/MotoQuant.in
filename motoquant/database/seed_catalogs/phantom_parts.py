@@ -3,7 +3,8 @@ MotoQuant — parts rows with no real product behind them (Dec 2026)
 =================================================================
 
 The December 2026 mod audit (``reports/mod_audit_2026_12.md``, sections 27
-to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69, 74, 76, 77 and 78) found catalog rows that name a product its maker does not sell.
+to 29, 31, 33 to 39, 41, 50, 53, 61, 63, 67, 68, 69, 74, 76, 77, 78, 81 and 83) found catalog rows that name a product its maker
+does not sell.
 Each was looked for twice, the second time by a fresh reader given only the maker,
 product and bike (``scripts/mod_evidence_2026_12.json``, "phantom_parts");
 neither search found the product. Following the owner's rule for catalog
@@ -91,6 +92,16 @@ and the 62000 dry kit, which takes the row NX-40-DRY). The fourth,
 "NX V-Twin Piranha Wet Nitrous Kit" (60022P), is real but printed as a
 single-nozzle kit "for 2-cylinder engines with a single carburetor", and
 every bike the row fitted is fuel injected.
+
+Section 83 goes through the 81 product leads of the Duet reads. 35 rows go:
+the maker's own list, catalogue or product menu was read and lacks the
+product (Translogic, Bonamici, Barnett, Hinson, Carbonin, HP Corse, K-Tech,
+KYB, Showa, Aeromotive, Bosch Motorsport, Galfer, Radium, DNA, Brock's), or
+the product is one another row already stands for (Translogic's Intellishift,
+Dynojet's quick shifter module, HealTech's iQSE). Three are rows sections 52
+and 54 had left unverified: Arrow's brand list, Barikit's catalogue and Moto
+Tassinari's model pages could now be read. Rows whose maker sells the real
+product for the same bikes are renamed (``product_names.py``).
 """
 
 from __future__ import annotations
@@ -506,6 +517,197 @@ REMOVED_PARTS: dict[str, tuple[str, str]] = {
         "Amaron's two-wheeler page names one range, PRO RIDER, a 'VRLA "
         "two-wheeler battery'; the 3.5 kg it took off is also more than the "
         "1.6-2.6 kg batteries of these bikes weigh",
+    ),
+    # section 83: the Duet reads' product leads, each searched twice; where a
+    # source that would show the product could not be read, the row stays
+    # (unverified_parts.py)
+    "TRG-M1KRR-QS": (
+        "Translogic 'Quickshifter BMW M1000RR' (fitted 6 BMW fours), USD 484",
+        "Translogic's own fitment list (translogicuk.com/quickshifters.php) has one S "
+        "1000 RR kit, for 2008-2016, and no M 1000 RR",
+    ),
+    "TRG-R1-QS": (
+        "Translogic 'Quickshifter Yamaha YZF-R1' (fitted 7 R1 rows), USD 484",
+        "Translogic sells one quickshifter, the Intellishift, per bike; row "
+        "TL-INTELLI-I4 is that product and fits the R1s on Translogic's list; one row "
+        "per product per bike",
+    ),
+    "TL-INT-SEA": (
+        "Translogic 'Intellishift SE Asia 150cc' (fitted 38 bikes of 140-165 cc), USD "
+        "484",
+        "Translogic's own fitment list has no 150 cc bike; its smallest entries are "
+        "the Duke / RC 125-390, CBR250R and Ninja 250R",
+    ),
+    "TL-QS3-BD": (
+        "Translogic 'QS Pro III Bidirectional' (fitted 332 bikes from 500 cc), Rs "
+        "38,000",
+        "Translogic has no QS Pro III ('QS PRO' is Annitori's); its one quickshifter "
+        "is the Intellishift, which row TL-INTELLI-I4 is, with Translogic's own "
+        "fitment list",
+    ),
+    "QS-BON-10": (
+        "Bonamici 'Racing Quick Shifter' (fitted 56 bikes), USD 130",
+        "Bonamici Racing's own product menu lists rearsets, protections, levers, "
+        "clip-ons and mirrors, no electronic quickshifter",
+    ),
+    "DJ-QEM-ENTRY": (
+        "Dynojet 'QEM Entry Twins 300-500' (fitted 27 twins), USD 125",
+        "Dynojet's quickshifter modules are sold per bike, all for sport fours of 600 "
+        "cc and up; none for a 300-500 cc twin",
+    ),
+    "DJ-QEM-I4": (
+        "Dynojet 'QEM Quickshifter Universal I4' (fitted 86 inline fours), USD 125",
+        "no universal QEM is sold; the module is Dynojet's Power Commander quick "
+        "shifter expansion module, which row DJ-PCQS is and which fits every bike this"
+        " row did; one row per product per bike",
+    ),
+    "HT-IO-HAYABUSA-QS": (
+        "HealTech 'iO Quickshifter Suzuki Hayabusa' (fitted the Hayabusa Gen1), USD "
+        "340",
+        "HealTech has no 'iO'; its quickshifter is the QuickShifter easy (iQSE), which"
+        " row HEALTECH-IQSE1-I4 is and which fits the same bike; one row per product "
+        "per bike",
+    ),
+    "BAR-PANIV4R-SIN": (
+        "Barnett 'Sintered Clutch Kit Ducati Panigale V4R' (fitted the Panigale V4 "
+        "rows), Rs 14,200",
+        "Barnett's own Panigale V4 page has a Kevlar plate kit and a spring kit for "
+        "the V4 / V4S, no sintered kit and no V4 R",
+    ),
+    "EBC-CARBON": (
+        "EBC 'Pro-Lite Carbon Clutch Kit' (fitted 412 bikes from 300 cc), USD 150",
+        "EBC's own clutch pages: its carbon-fibre kit is the off-road DRCF; its street"
+        " kits are CK, SRC (Kevlar) and SRK",
+    ),
+    "HINSON-BTL-KTM-390": (
+        "Hinson 'BTL Slipper KTM 390 / Husqvarna 401' (fitted the 390 Duke Gen 3), USD"
+        " 1,150",
+        "Hinson's product catalogue lists the BTL slipper for off-road bikes only, no "
+        "KTM 390 or Husqvarna 401",
+    ),
+    "HN-BILLET-1K": (
+        "Hinson 'Billet Clutch Cover Kit 1000cc+' with a slipper ratio (fitted 22 "
+        "bikes), USD 200",
+        "Hinson's Billetproof cover list is off-road only (85-500 cc); a cover also "
+        "has no slipper mechanism",
+    ),
+    "CBN-CF-RC390": (
+        "Carbonin 'Carbon Fiber Race Fairing KTM RC 390' (fitted 2 RC 390s), Rs 48,000",
+        "Carbonin's own shop lists nine makes and no KTM",
+    ),
+    "HPC-M1KRR-SLP": (
+        "HP Corse 'Slip-On BMW M1000RR' (fitted 6 BMW fours), Rs 1,55,000",
+        "HP Corse's own BMW model list has no M 1000 RR; its only S 1000 RR entry is "
+        "2009-2014",
+    ),
+    "VH-ELIM-X440": (
+        "Vance & Hines 'Eliminator Slip-On HD X440', Rs 22,000",
+        "Vance & Hines's Eliminator 300 page lists Milwaukee-Eight Softails only; no "
+        "exhaust for the X440",
+    ),
+    "BYB-HAYABUSA-330": (
+        "ByBre 'Sintered Brake Rotors 330mm Suzuki Hayabusa', Rs 8,500",
+        "ByBre is Brembo's brand for bikes and scooters under 600 cc, and the "
+        "Hayabusa's front discs are 320 mm; 'sintered' describes pads",
+    ),
+    "GLF-M1KRR-280": (
+        "Goldfren 'Brake Rotor 280mm BMW M1000RR' (fitted 6 BMW fours), Rs 7,200",
+        "BMW's data sheet gives the M 1000 RR 320 mm front and 220 mm rear discs, so a"
+        " 280 mm rotor fits neither end; none listed by Goldfren",
+    ),
+    "AND-PANIV4R-REAR": (
+        "Andreani 'Rear Shock Ducati Panigale V4R' (fitted the Panigale V4 rows), Rs "
+        "78,000",
+        "Andreani's own Panigale V4 shock list has three shocks, all Öhlins; it makes "
+        "none",
+    ),
+    "KT-35R-COIL": (
+        "K-Tech '35R Coilover Kit' (fitted 319 bikes from 600 cc), Rs 65,000",
+        "K-Tech's own rear-suspension range lists TRDS, DDS and Razor shocks, no 35R "
+        "and no coilover kit",
+    ),
+    "KYB-GSXR1K-REAR": (
+        "KYB 'Rear Shock Suzuki GSX-R1000' (fitted 7 GSX-R1000s), Rs 42,000",
+        "KYB Europe's 2026 motorcycle catalogue names the GSX-R1000 for fork seals "
+        "only, no rear shock",
+    ),
+    "SHW-RE650-REAR": (
+        "Showa 'Rear Shock Royal Enfield Interceptor 650' (fitted 6 bikes), Rs 18,500",
+        "Showa's own aftermarket pages list rear shocks for the Kawasaki Z900 and "
+        "Z900RS only",
+    ),
+    "ARO-GSXR1K-RAIL": (
+        "Aeromotive 'EFI Fuel Rail Kit Suzuki GSX-R1000' (fitted 7 GSX-R1000s), Rs "
+        "18,500",
+        "Aeromotive's own fuel-rail list is for car engines (GM LS, Mitsubishi 4G63, "
+        "Acura); no motorcycle",
+    ),
+    "BSH-PANIV4R-PUMP": (
+        "Bosch 'High-Flow Fuel Pump Ducati Panigale V4R' (fitted the Panigale V4 "
+        "rows), Rs 8,500",
+        "Bosch Motorsport's fuel-pump page lists six pumps, for outside the tank, and "
+        "names no motorcycle",
+    ),
+    "BSH-R1-PUMP": (
+        "Bosch 'High-Flow Fuel Pump Yamaha YZF-R1' (fitted 7 R1 rows), Rs 8,200",
+        "Bosch Motorsport's fuel-pump page lists six pumps, for outside the tank, and "
+        "names no motorcycle",
+    ),
+    "GF-LOWER-KIT": (
+        "Galfer 'Lowering Kit Rear' (fitted 78 sport fours), Rs 35,000",
+        "Galfer makes brake parts only (pads, discs, lines); its own site lists no "
+        "suspension part",
+    ),
+    "IRC-520-120-PS": (
+        "IRC '520 Chain Pro Street 120L' (fitted 268 bikes), Rs 8,500",
+        "IRC (Inoue Rubber) makes tyres and tubes, no chains; 'Pro-Street' is D.I.D's "
+        "name for its VX chains",
+    ),
+    "RAD-HAYABUSA-REG": (
+        "Radium Engineering 'Fuel Pressure Regulator Suzuki Hayabusa', Rs 12,500",
+        "Radium's own regulator page (20-1100) is a universal car regulator and names "
+        "no motorcycle",
+    ),
+    "RAD-M1KRR-REG": (
+        "Radium Engineering 'Fuel Pressure Regulator BMW M1000RR' (fitted 6 BMW "
+        "fours), Rs 12,800",
+        "Radium's own regulator page (20-1100) is a universal car regulator and names "
+        "no motorcycle",
+    ),
+    "DNA-STAGE2-I4": (
+        "DNA 'Stage 2 Intake Kit I4 600+' (fitted 86 inline fours), Rs 6,800",
+        "DNA's Stage 2 kits are sold per bike, and its own Stage 2 & 3 lists have no "
+        "GSX-R, R6 or R1; no Stage 2 kit for a 600 cc or larger inline four was found",
+    ),
+    "BR-DRAG-14": (
+        "Brock's 'Drag Bar 14-inch' wheelie bar (fitted 4 Hayabusas), Rs 75,000",
+        "Brock's Performance buyers guide lists no wheelie or drag bar",
+    ),
+    "SCH-WB-6IN": (
+        "Schnitzer '6 inch Competition Wheelie Bar' (fitted 26 bikes), Rs 38,000",
+        "AC Schnitzer sells BMW accessories; Schnitz Racing's own store lists thirty "
+        "categories and no wheelie bar",
+    ),
+    "VD-WB-4IN": (
+        "Voodoo Industries '4 inch Wheelie Bar Kit' (fitted 80 bikes), Rs 28,000",
+        "the 47 Voodoo Industries products MotoSport lists (exhausts, triple trees, "
+        "rearsets, wheels) include no wheelie bar",
+    ),
+    "AR-RE650-FS": (
+        "Arrow 'RE 650 Full System' (fitted 6 Royal Enfield 650 twins), Rs 62,000",
+        "Arrow's own brand list has 47 makes and no Royal Enfield; its one Royal "
+        "Enfield product is the Himalayan 450 Rally silencer it made with Royal "
+        "Enfield",
+    ),
+    "BAR-REED-RX": (
+        "Barikit 'Reed Kit RX100 / RX135' (fitted 3 bikes), Rs 3,500",
+        "Barikit's 2023 catalogue: the whole reed section (pages 245-249) has no RX100"
+        " or RX135",
+    ),
+    "MT-VF3-GP250": (
+        "Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250' (fitted 2 bikes)",
+        "all 18 of Moto Tassinari's VForce3 pages for Honda and Suzuki were opened; "
+        "none lists the NSR250 or RGV250",
     ),
 }
 

@@ -239,6 +239,10 @@ listed, or where the list that would show it could not be read:
   go: Termignoni's own list of 16 Ducati models has none of them, and dealers
   sell only silencers (or, for the V4 RS, an Akrapovič system). The rule now
   names its bikes, so a new Ducati does not take the row unread.
+
+Section 84 fits **Arrow's Panigale V4 full system** (``ARR-PANI-V4R-FULL``,
+every Panigale V4 and the V4 R) to the 2025-on V4, the one V4 Arrow lists a
+full system for (``exhaust_identity.py`` names it).
 """
 
 from __future__ import annotations
@@ -1761,6 +1765,20 @@ NAMED_FITMENT: dict[str, dict] = {
             "https://www.knfilters.com/air-filters/suzuki",
             "https://www.knfilters.com/air-filters/triumph",
             "https://www.knfilters.com/air-filters/yamaha",
+        ],
+    },
+    # section 84: Arrow's Panigale V4 full systems are for the 2025-on bike
+    "ARR-PANI-V4R-FULL": {
+        "add": {"models": ["Panigale V4 (2025)"]},
+        "fits": (
+            "Arrow Competition full system 71253CP: Ducati Panigale V4 / V4 S "
+            "from 2025. None for the V4 R or the 2018-2024 V4 (two silencer kits, "
+            "71161PK and 71162PK)"
+        ),
+        "urls": [
+            "https://www.arrow.it/en/assembled/1616/Ducati-Panigale-V4-2018-2019",
+            "https://www.accessoryinternational.com/product/arrow-71253cp-"
+            "competition-racing-full-exhaust.html",
         ],
     },
 }

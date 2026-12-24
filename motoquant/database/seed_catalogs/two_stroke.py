@@ -629,38 +629,9 @@ def seed_two_stroke(db) -> int:
                 "retailer": "Boyesen USA",
                 "delivery_days": 12,
             },
-            # MT-VF3-GP250: removed in mod audit section 33, restored in section 52
-            # (unverified: Moto Tassinari's model lists could
-            # not be read). seed_catalogs/unverified_parts.py marks it.
-            {
-                "category": "air_filter",
-                "brand": "Moto Tassinari",
-                "model_name": "VForce 3 Reed Cage RGV250 / NSR250",
-                "part_number": "MT-VF3-GP250",
-                "specs": {
-                    "type": "reed_valve",
-                    "material": "carbon_fibre_petals",
-                    "cage": "vforce_3",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.030},
-                "param_overrides": {"engine.reed_valve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Suzuki", "Honda"],
-                        "engine_configs": ["I2", "V2"],
-                        "displacement_min_cc": 245,
-                        "displacement_max_cc": 260,
-                        "stroke_type": 2,
-                    },
-                    "description": "VForce 3 for RGV250 / NSR250 V-twin 2T; throttle response + top-end",
-                },
-                "price_inr": 19500,
-                "availability": "import_only",
-                "retailer": "Moto Tassinari USA",
-                "delivery_days": 15,
-            },
+            # Moto Tassinari 'VForce 3 Reed Cage RGV250 / NSR250' (MT-VF3-GP250):
+            # restored unverified in mod audit section 52, removed in section 83
+            # once its model pages were read (seed_catalogs/phantom_parts.py).
             # BOY-SS-RD-400: its maker sells this kind of part for the bike under
             # another name. The row is the product the maker sells (mod audit
             # section 35, seed_catalogs/two_stroke_renames.py); the factors
@@ -725,36 +696,9 @@ def seed_two_stroke(db) -> int:
                 "retailer": "VForce EU",
                 "delivery_days": 14,
             },
-            # BAR-REED-RX: removed in mod audit section 33, restored in section 52
-            # (unverified: barikit.com refuses automated reads). seed_catalogs/unverified_parts.py marks it.
-            {
-                "category": "air_filter",
-                "brand": "Barikit",
-                "model_name": "Barikit Reed Kit RX100 / RX135",
-                "part_number": "BAR-REED-RX",
-                "specs": {
-                    "type": "reed_valve",
-                    "material": "stainless_petals",
-                    "stroke_type": 2,
-                },
-                "param_multipliers": {"engine.peak_power_hp": 1.020},
-                "param_overrides": {"engine.reed_valve": True},
-                "fitment_rules": {
-                    "tier": "family",
-                    "match": {
-                        "manufacturers": ["Yamaha"],
-                        "engine_configs": ["I1"],
-                        "displacement_min_cc": 95,
-                        "displacement_max_cc": 140,
-                        "stroke_type": 2,
-                    },
-                    "description": "Barikit reed upgrade for RX100/RX135 — drag-scene mod",
-                },
-                "price_inr": 3500,
-                "availability": "in_stock",
-                "retailer": "Moto Madras Parts",
-                "delivery_days": 4,
-            },
+            # Barikit 'Reed Kit RX100 / RX135' (BAR-REED-RX): restored unverified
+            # in mod audit section 52, removed in section 83 once Barikit's
+            # catalogue was read (seed_catalogs/phantom_parts.py).
         ]
     )
 

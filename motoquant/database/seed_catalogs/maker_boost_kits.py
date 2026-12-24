@@ -507,6 +507,48 @@ REPLACED_BOOST_KITS: dict[str, dict] = {
         ),
         "availability": "import_only",
     },
+    # section 84: the Hayabusa kit Schnitz Racing sells is RCC's
+    "SCH-TURBO-HAYA": {
+        "section": 84,
+        "was": {
+            "brand": "Schnitzer",
+            "model_name": "Turbo Kit Hayabusa",
+            "reason": (
+                "AC Schnitzer makes BMW accessories and no turbo kit; the "
+                "Hayabusa turbo kits Schnitz Racing sells are RCC Turbos'"
+            ),
+        },
+        "part_number": "RCC-BUSA08-S1",
+        "brand": "RCC Turbos",
+        "model_name": "Stage 1 Turbo Kit Hayabusa (2008-2020)",
+        "fits": (
+            "RCC Turbos Stage 1 turbo kit RCC-BUSA08-S1 for the 2008-2020 "
+            "Suzuki Hayabusa, sold by Schnitz Racing"
+        ),
+        "match": {"models": ["Hayabusa (2008-2012)"]},
+        "overrides": {
+            "forced_induction.target_boost_bar": round(4 * PSI_TO_BAR, 3),
+            "forced_induction.intercooler_type": None,
+            "forced_induction.intercooler_effectiveness": None,
+        },
+        "specs": {
+            "boost_psi": 4.0,
+            "boost_source": (
+                "'we recommend only running 4 psi of boost as a bolt on kit' "
+                "(Schnitz Racing's page)"
+            ),
+            "claimed_gain": "230 hp on pump fuel without engine work",
+            "intercooler": "none in the kit contents",
+        },
+        "drop_specs": ["product_check"],
+        "sourced": ["forced_induction.target_boost_bar"],
+        "price_usd": 5300.0,
+        "retailer": "Schnitz Racing (USA)",
+        "retailer_url": (
+            "https://store.schnitzracing.com/turbo-kit-stage-1-suzuki-hayabusa-08-20/"
+        ),
+        "availability": "import_only",
+    },
 }
 
 _PARAMS = ("param_overrides", "param_deltas", "param_multipliers")
@@ -693,6 +735,8 @@ def replaced_values(
     specs["weight"] = "not printed; the shipped mass change stays, unsourced"
     specs["replaced_from"] = replaced_from(old_pn)
     specs.update(e.get("specs", {}))
+    for key in e.get("drop_specs", ()):
+        specs.pop(key, None)
     if e.get("sourced") and specs.get("unsourced"):
         specs["unsourced"] = [k for k in specs["unsourced"] if k not in e["sourced"]]
     overrides = _loads(current.get("param_overrides"))

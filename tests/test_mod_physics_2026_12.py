@@ -251,7 +251,9 @@ class TestEachPartHasAMechanism:
             assert not any(p.startswith("engine.") for p in _written(k)), (
                 f"#{k['id']} {k['model_name']} ({slot})"
             )
-        assert checked >= 12
+        # 9 since mod audit section 83 removed two pumps and a fuel rail
+        # their makers do not sell for the bike
+        assert checked >= 9
 
     def test_suspension_changes_no_grip_launch_or_power(self, conn):
         for k in _parts(conn, "pc.name='suspension'"):
@@ -270,13 +272,13 @@ class TestEachPartHasAMechanism:
                 )
 
     def test_lowering_parts_drop_the_cog_by_half_their_stated_drop(self, conn):
-        for pn in ("GF-LOWER-KIT", "BR-LOWER-LINK"):
-            k = _parts(conn, "p.part_number=?", (pn,))[0]
-            drop = json.loads(k["specifications"])["drop_mm"]
-            assert k["category_name"] == "lowering_kit"
-            assert _params(k)["param_deltas"]["chassis.cog_height_mm"] == pytest.approx(
-                -0.5 * drop
-            )
+        # the Galfer kit was removed in mod audit section 83
+        k = _parts(conn, "p.part_number=?", ("BR-LOWER-LINK",))[0]
+        drop = json.loads(k["specifications"])["drop_mm"]
+        assert k["category_name"] == "lowering_kit"
+        assert _params(k)["param_deltas"]["chassis.cog_height_mm"] == pytest.approx(
+            -0.5 * drop
+        )
 
     def test_steering_damper_does_not_change_the_launch(self, conn):
         """A bike with a stock two-step used to launch at the damper's 3,500 rpm."""

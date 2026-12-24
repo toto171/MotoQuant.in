@@ -15,16 +15,19 @@ Those five come back with their old ids, fit and values, marked unverified
 * a fresh seed carries the rows and the mark.
 
 Section 52 asked the same of the small-maker removals of sections 29 and 33.
-Four rows come back unverified (Two Brothers' VMAX 1700 system, Moto
-Tassinari's RGV250 / NSR250 cage, Barikit's and RD Stuff's RX parts), and two
-come back as the product the maker lists (HPI's 068K057 RS 125 ignition kit,
+Four rows came back unverified (Two Brothers' VMAX 1700 system, Moto
+Tassinari's RGV250 / NSR250 cage, Barikit's and RD Stuff's RX parts; section
+83 read Moto Tassinari's and Barikit's own catalogues and removed those two
+again), and two come back as the product the maker lists (HPI's 068K057 RS 125 ignition kit,
 Zeeltronic's PDCI-NS1V for the NSR250), marked "listed". The twenty that stay
 removed carry their section 52 re-check in the evidence file.
 
 Section 54 marks a row that was never removed: Arrow's "RE 650 Full System"
 (``UNSETTLED_PARTS``). No Arrow exhaust for a Royal Enfield 650 twin was
 found, but Arrow's own catalogue could not be read, so the row keeps its fit
-and values and carries the unverified mark, without "removed_in".
+and values and carries the unverified mark, without "removed_in". Section 83
+read Arrow's own list and removed it, and marked thirteen more rows from the
+Duet reads the same way.
 """
 
 from __future__ import annotations
@@ -73,8 +76,6 @@ N_FITTED = {
     "DYS-XTREME160-FULL": 1,
     "TSL-CB300R-SLP": 1,
     "TBR-VMAX1700-M1FS": 1,
-    "MT-VF3-GP250": 2,
-    "BAR-REED-RX": 3,
     "ZT-PPV-RCV-MC21": 1,
     "RDS-JET-RX": 3,
     "HPI-STATOR-RS-GP": 1,
@@ -282,12 +283,13 @@ class TestPatch:
         text = _MAKEFILE.read_text()
         chain = text.split("RESEED_CHAIN :=", 1)[1].split("\n\n", 1)[0]
         names = chain.replace("\\", " ").split()
-        # last until the sourced-values patch (sections 81-82) and the bike
-        # labels, which change none of these rows
-        assert names[-3:] == [
+        # last until the sourced-values patch (sections 81-82), the bike labels
+        # and the product names patch (83-84), which change none of these rows
+        assert names[-4:] == [
             _NAME,
             "patch_2026_12_24_sourced_values",
             "patch_2026_12_24_catalog_labels",
+            "patch_2026_12_25_product_names",
         ]
         res = _load_patch().apply(db_path)
         assert all(v == [] for v in res.values()), res
@@ -365,17 +367,31 @@ def test_fresh_seed_carries_the_rows_and_the_mark():
             assert _val(row, col) == stored[col], (pn, col)
 
 
-# sections 54, 61 and 64: rows never removed, marked unverified; part ->
+# sections 61 and 83: rows never removed, marked unverified; part ->
 # catalog bikes fitted, and the evidence section that holds its reads
 # KW-C1-KIT 317 -> 319: the Speed Twin 1200 split (2026-12-21) adds two rows it fits;
 # 319 -> 321: the Versys 650 and V-Strom 650 splits (2026-12-21) add two more;
 # 321 -> 322: the Monster 1200 split (2026-12-21) adds one; 322 -> 323: the XSR700 split;
 # 323 -> 338: the twenty splits of 2026-12-24.
-UNSETTLED_FITTED = {"AR-RE650-FS": 6, "KW-C1-KIT": 338, "SCH-TURBO-HAYA": 4}
+UNSETTLED_FITTED = {
+    "KW-C1-KIT": 338,
+    "SLX-NS200-ORG": 5,
+    "SLX-RE650-ORG": 6,
+    "PCR-PANIV4R-AF": 2,
+    "YSS-APACHE310-REAR": 1,
+    "KYB-NS200-REAR": 5,
+    "NSF-PANIV4R-QS": 2,
+    "GPTECH-QS-V4": 7,
+    "SPE-GSXR1K-QS": 7,
+    "HM-QS-VT": 9,
+    "FCC-TD-RE650": 6,
+    "MR-DRAG-VALVE": 4,
+    "HDM-SKID-ADV": 82,
+    "LIP-520-120-STD": 276,
+}
 UNSETTLED_EVIDENCE = {
-    "AR-RE650-FS": "re650_exhausts",
-    "KW-C1-KIT": "boost_kits",
-    "SCH-TURBO-HAYA": "boost_kits",
+    pn: "boost_kits" if pn == "KW-C1-KIT" else "product_leads"
+    for pn in UNSETTLED_FITTED
 }
 
 
@@ -413,8 +429,6 @@ class TestUnsettled:
                 assert m["not_read"] == UNSETTLED_PARTS[pn]["not_read"], pn
                 fits = [b for b in bikes if is_compatible(row, b)[0]]
                 assert len(fits) == n, (pn, len(fits))
-                if pn == "AR-RE650-FS":
-                    assert pn in SMALL_EXHAUSTS, pn
         finally:
             c.close()
 
