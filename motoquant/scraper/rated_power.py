@@ -22,6 +22,12 @@ A maker that prints no kW figure at all (Harley-Davidson and Indian quote
 SAE hp for the US) is recorded with ``"hp"`` instead of ``"kw"`` and a
 ``"hp_only"`` reason naming what was looked for.
 
+``"note"`` says which version of the bike the figure is, where the makers'
+ratings differ by market or by a year inside the row (a row is split when
+they differ by more than 2 %). ``"weak"`` says why a rating is not
+maker-sourced (a database, a magazine or the Dutch vehicle register is the
+best read found); ``scripts/check_rated_power.py`` counts those rows apart.
+
 A row without the field is listed, with its class, in
 ``tests/data/rated_power_unsourced.json``. CI fails on a row that is in
 neither place, so a new row needs a sourced rating or an explicit entry

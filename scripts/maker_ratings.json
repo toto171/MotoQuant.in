@@ -139,27 +139,27 @@
       "manufacturer": "Royal Enfield",
       "model_name": "Hunter 350",
       "year_from": 2022,
-      "power": 20.2,
-      "power_unit": "bhp",
+      "power": 14.87,
+      "power_unit": "kW",
       "power_rpm": 6100,
-      "torque_nm": 26.98,
+      "torque_nm": 27.0,
       "torque_rpm": 4000,
-      "source": "Royal Enfield Hunter 350 technical specifications (USA, English); torque printed as 19.9 lb-ft",
-      "url": "https://www.royalenfield.com/content/dam/royal-enfield/usa/motorcycles/hunter-350/royal-enfield-hunter-350-technical-specifications-english.pdf",
-      "quote": "Maximum Power 20.2 bhp @ 6100 rpm; Maximum Torque 19.9 lb-ft @ 4000 rpm"
+      "source": "Royal Enfield Hunter 350 technical specifications (its \"20.2 BHP\" is the PS figure: 14.87 kW is 20.2 PS)",
+      "url": "https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-technical-specifications-new-hunter-350.pdf",
+      "quote": "MAXIMUM POWER 20.2 BHP @ 6100 RPM (14.87 KW); MAXIMUM TORQUE 27 NM @ 4000 RPM"
     },
     {
       "manufacturer": "Royal Enfield",
       "model_name": "Meteor 350",
       "year_from": 2020,
-      "power": 20.2,
-      "power_unit": "bhp",
+      "power": 14.87,
+      "power_unit": "kW",
       "power_rpm": 6100,
       "torque_nm": 27.0,
       "torque_rpm": 4000,
-      "source": "Royal Enfield Meteor 350 technical specifications",
-      "url": "https://royalenfield.com/content/dam/open-pdf/royal-enfield-meteor-350-technical-specifications.pdf",
-      "quote": "Max power 20.2 BHP @ 6100 RPM; Max torque 27 Nm @ 4000 RPM"
+      "source": "Royal Enfield Meteor 350 technical specifications, UK (the other sheets print the same figure as \"20.2 BHP\", which is PS)",
+      "url": "https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-meteor-350-technical_specifications_uk.pdf",
+      "quote": "Maximum power (kw/bhp-rpm) 14.87kW@6100 rpm; Maximum torque (Nm @ rpm) 27Nm@4000 rpm"
     },
     {
       "manufacturer": "KTM",
@@ -191,14 +191,14 @@
       "manufacturer": "KTM",
       "model_name": "RC 390",
       "year_from": 2022,
-      "power": 44.0,
-      "power_unit": "PS",
+      "power": 32.0,
+      "power_unit": "kW",
       "power_rpm": 9000,
       "torque_nm": 37.0,
       "torque_rpm": 7000,
-      "source": "MOTORRAD, 'KTM RC 390: In Modena gefahren', 4 Sep 2021 (KTM data); reports/ktm_373_ratings_2026_12.md",
-      "url": null,
-      "quote": "44 PS bei 9000/min; 37 Nm bei 7000/min"
+      "source": "KTM India, RC 390 product page",
+      "url": "https://www.ktm.com/en-in/models/supersport/ktm-rc-390",
+      "quote": "maximum power output of 32 kW (43.5 PS) at 9,000 rpm; maximum torque of 37 Nm at 7,000 rpm"
     },
     {
       "manufacturer": "Husqvarna",

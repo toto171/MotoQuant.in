@@ -61,7 +61,7 @@ RULE = "chamber_gain"
 # and RX-Z 135 only. They keep the figures capped here, which sit inside the
 # bound on those bikes, and leave this list; the Yezdi row was removed.
 CAPS: dict[str, tuple[str, float]] = {
-    "JL-RD-350-400": ("RD350 (1973-1975)", 39.0),
+    "JL-RD-350-400": ("RD350 (1973-1975)", 38.2),
 }
 
 

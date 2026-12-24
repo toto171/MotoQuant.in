@@ -11,6 +11,19 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — 121 more ratings carry their maker's kW (2026-12-24)
+- The scored catalog rows that had never been read, and the ones left open
+  because their sources disagreed, now carry `rated_power` with two reads
+  each. 73 ratings moved, 39 by about 1 % or more, among them the 1994 ZX-9R
+  (147 to 136.8 hp), the RC30 (118 to 110.0), the Z400 (45 to 46.9) and the
+  1199 Panigale (195 to 191.8). Rated speeds follow the same documents.
+- Headline 0.2227 -> 0.2207 s over 290, bias -0.0353 -> -0.0344 s; baselines
+  bit-identical. Unsourced rows 372 -> 251 of 544.
+- `rated_power` may carry a `note` (model year or market) and a `weak` reason
+  when the reads are databases or a vehicle register; the check counts them
+  (15). Browser surrogate retrained as v2.64 (reports/rated_power_2026_12.md
+  section 15).
+
 ### Fixed — a fresh build gives five full systems the mass change that ships (2026-12-22)
 - The seed's flat stock exhaust weights put five full systems (Yoshimura and
   Akrapovič 600 cc, Yoshimura and Arrow Hayabusa, Vance & Hines Hi-Output
