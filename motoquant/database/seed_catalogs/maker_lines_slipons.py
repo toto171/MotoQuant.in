@@ -357,21 +357,17 @@ SLIPON_LINES: dict[str, dict] = {
                 "slip-on S-Y10SO7-RC, FZ 1 / FZ 1 Fazer 06-13; Slip-On Line "
                 f"1811-2983, FZ1 Fazer 06-15 ({_CATALOGUE})"
             ),
-        },
-        "unverified": {
             _GSXR_26: (
-                "Akrapovič lists slip-ons for the GSX-R1000 / R 2017-2025 and "
-                "for 2027; no page names 2026"
+                "Slip-On Line S-S10SO21-HILT, S-S10SO22-APLT and S-S10SO23-RT/TD, "
+                "GSX-R1000R 2026"
             ),
             _GSXR750_K5: (
-                "Akrapovič lists its GSX-R750 slip-on for the 2006-07 bike (K6); "
-                "the K5 is not named"
+                "Slip-On Line (Titanium) S-S7BO3-HT, GSX-R750 2005; S-S6SO3 / "
+                "S-S6SO5, GSX-R750 2006"
             ),
-            _FZ6: (
-                "the Slip-On Line listing names the FZ6 S2 and FZ6 Fazer S2 "
-                "(the 2007-on model) without years"
-            ),
+            _FZ6: "Slip-On Line (Titanium) SS-Y6SO4-HET, FZ6 / FZ6 Fazer 2004-2009",
         },
+        "unverified": {},
         "removed": {
             _GSXR_0102: _NONE,
             _GSXR_0304: _NONE,
@@ -479,6 +475,9 @@ SLIPON_LINES: dict[str, dict] = {
             "akrapovic-yamaha-fz-1-fz-1-fazer-06-13-sy10so7rc.html",
             "https://www.mecadata.com/akrapovic-yamaha/572000301-echappement-"
             "akrapovic-yamaha-fz6-fazer-s-s2-04-09-ssy6so4het.html",
+            "https://www.akrapovic.com/moto/products/Suzuki/GSX-R1000R?brandId=37&modelId=251&lineId=all",
+            "https://www.akrapovic.com/en/moto/products/Suzuki/GSX-R750/2005?brandId=37&modelId=248&yearId=1268",
+            "https://akrapovic.com/es/moto/product/1034/Yamaha/FZ-6-FZ6-FAZER/2004?brandId=41&modelId=331&yearId=1823",
         ],
     },
     "TBR-M1-SS": {
@@ -522,18 +521,14 @@ SLIPON_LINES: dict[str, dict] = {
             ),
             _Z900: "S1R slip-on, Z-900 2017-2024",
             _Z1000: "dual S1R carbon slip-on, Z-1000 2010-2016",
+            _GSXR750_K5: "M-2 flange-on, GSX-R750 2000-2005 (two dealers)",
         },
-        "unverified": {
-            _MT10SP: (
-                "Two Brothers lists its slip-ons for the MT-10 2018-2025; the SP "
-                "is not named"
-            ),
-            _GSXR750_K5: (
-                "Two Brothers lists its slip-on for the 2006-07 GSX-R600/750 "
-                "(K6); the K5 is not named"
-            ),
-        },
+        "unverified": {},
         "removed": {
+            _MT10SP: (
+                "dealers list the dB Pro and S1R for the MT-10 to 2021 or 2025, "
+                "none for the SP (section 80)"
+            ),
             _GSXR_0102: _TB_LITRE,
             _GSXR_0304: _TB_LITRE,
             _GSXR_K5: _TB_LITRE,
@@ -649,6 +644,9 @@ SLIPON_LINES: dict[str, dict] = {
             "exhaust-bmw-s1000rr-s1000r",
             "https://www.revzilla.com/motorcycle/two-brothers-comp-slip-on-exhaust-"
             "suzuki-gsx-s1000-gsx-s1000f-2016-2017",
+            "https://www.jpcycles.com/product/two-brothers-m-2-black-series-bolt-on-exhaust-suzuki-gsxr-750-2000-2005",
+            "https://sportbiketrackgear.com/two-brothers-suzuki-gsx-r750-00-05-m-2-flange-on-exhaust",
+            "https://tbrcanada.com/collections/yamaha",
         ],
     },
     "LV-10-TI-S": {
@@ -696,8 +694,8 @@ SLIPON_LINES: dict[str, dict] = {
             ),
         },
         "removed": {
-            _GSXR_K5: _LV_LITRE_U,
-            _GSXR_0911: _LV_LITRE_U,
+            _GSXR_K5: _LV_LITRE,
+            _GSXR_0911: _LV_LITRE,
             _GSXR_17: _LV_LITRE,
             _GSXR_26: _LV_LITRE_U,
             _R1_0708: _LV_LITRE,
