@@ -38,11 +38,11 @@ bike at any strip. Everything here is free under the
 
 ## How accurate it is
 
-The simulator is checked against 319 published tests (magazine road tests,
+The simulator is checked against 328 published tests (magazine road tests,
 instrumented GPS runs and timeslips: quarter-mile times, and inSella's
-standing 400 m, scored over 400 m), matched to 293 catalog bikes. Weighted by
-how trustworthy each source is, the simulated time is off by **0.22 s** on
-average, with a bias of **−0.036 s**; 162 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
+standing 400 m, scored over 400 m), matched to 297 catalog bikes. Weighted by
+how trustworthy each source is, the simulated time is off by **0.24 s** on
+average, with a bias of **−0.050 s**; 158 matches land within 0.20 s. Where a source states how its test was run (track altitude, the
 magazine's altitude correction, the tester's weight, the test bike's own
 scale weight and dyno power), the bike is simulated that way
 ([`reports/test_conditions_2026_12.md`](reports/test_conditions_2026_12.md),
@@ -55,10 +55,10 @@ scale weight and dyno power), the bike is simulated that way
 [`reports/sport_rider_sport_bikes_2026_12.md`](reports/sport_rider_sport_bikes_2026_12.md),
 [`reports/sport_rider_repeat_tests_2026_12.md`](reports/sport_rider_repeat_tests_2026_12.md)). A bike timed in
 separate sessions is scored against the weighted mean of its tests, since one pass
-carries about 0.15 s of noise of its own
-([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 14 further matches, estimates, owner
+carries about 0.2 s of noise of its own
+([`reports/noise_floor_2026_12.md`](reports/noise_floor_2026_12.md)). An automated review holds 10 further matches, estimates, owner
 runs and unverified citations that contradict the measured tests or repeat one
-source's figure for a different bike, and does not score them, and scores 9
+source's figure for a different bike, and does not score them, and scores 7
 more whose case is within its own uncertainty at part of their weight
 ([`reports/benchmark_review_2026_12.md`](reports/benchmark_review_2026_12.md),
 [`reports/unverified_citations_2026_12.md`](reports/unverified_citations_2026_12.md)),

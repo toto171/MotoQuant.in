@@ -137,6 +137,23 @@ FIRST_MOTION_ROWS = {
     ("Royal Enfield", "Meteor 350", 2021),
     # 2026-12-15: Otomotif's CBR250RR SP Quick Shifter test.
     ("Honda", "CBR250RR SP", 2020),
+    # 2026-12-24: OtoRider's Classic 350 and Otomotif's Versys 650 tests
+    # (scripts/duet_measured_tests.json).
+    ("Royal Enfield", "Classic 350", 2022),
+    ("Kawasaki", "Versys 650", 2015),
+}
+
+#: every corpus row tested by the ZigWheels / BikeDekho team in India (a
+#: Racelogic VBox, no rollout stated: the device default, first motion;
+#: 2026-12-24, scripts/duet_measured_tests.json).
+INDIA_VBOX_ROWS = {
+    ("Bajaj", "Pulsar NS 200", 2017),
+    ("Bajaj", "Dominar 400", 2019),
+    ("Honda", "CB 300R", 2019),
+    ("Bajaj", "Pulsar F250", 2021),
+    ("Suzuki", "Gixxer 250", 2019),
+    ("Yamaha", "FZ25", 2017),
+    ("KTM", "Duke 250", 2018),
 }
 
 #: every corpus row timed by inSella's on-board logger from standstill
@@ -194,6 +211,24 @@ ONBOARD_LOGGER_ROWS = {
     # 2026-12-21: the Speed Twin 1200 split binds inSella's 2023 test to the
     # 2021-2024 row (reports/rated_power_2026_12.md section 11).
     ("Triumph", "Speed Twin 1200", 2023),
+    # 2026-12-24: the R 1250 GS Exclusive test (Duet task 3).
+    ("BMW", "R 1250 GS", 2019),
+}
+
+#: Bennetts BikeSocial's runway tests with an on-board GPS datalogger: first
+#: motion on the same basis, over a quarter mile (2026-12-24).
+RUNWAY_LOGGER_ROWS = {
+    ("Suzuki", "Hayabusa", 2021),
+    ("BMW", "R 1250 GS", 2023),
+}
+
+#: print road tests that time a standing 400 m and name no convention: the
+#: default rollout, scored on the 400 m split (2026-12-24; Motociclismo and
+#: InMoto, Italy).
+PRINT_400M_ROWS = {
+    ("Yamaha", "RD500LC", 1984),
+    ("Aprilia", "RS250", 1998),
+    ("Suzuki", "RGV250 Gamma", 1991),
 }
 
 #: rows whose timing convention could NOT be established (aggregators,
@@ -202,7 +237,6 @@ ONBOARD_LOGGER_ROWS = {
 UNDOCUMENTED_ROWS = {
     ("Kawasaki", "ZZR1400", 2006),
     ("Kawasaki", "Ninja H2", 2015),
-    ("Royal Enfield", "Continental GT 650", 2019),
     ("Royal Enfield", "Continental GT 650", 2020),
     ("TVS", "Apache RR 310", 2020),
     ("Honda", "CBR 250R", 2011),
@@ -216,15 +250,16 @@ UNDOCUMENTED_ROWS = {
     ("Honda", "NS400R", 1985),
     ("Kawasaki", "Versys 650", 2017),
     ("Kawasaki", "W800", 2020),
-    ("BMW", "R1200GS", 2014),
     ("KTM", "690 Duke R", 2014),
-    ("Honda", "RC30 (VFR750R)", 1989),
     ("Yamaha", "SR400", 2015),
     ("Suzuki", "V-Strom 800DE", 2023),
     ("Suzuki", "SV650X", 2019),
     ("Indian", "Scout Bobber", 2025),
-    ("Husqvarna", "701 Supermoto", 2018),
 }
+# 2026-12-24: four rows left this list when they were re-cited to the Cycle
+# World tests their aggregators copied (R1200GS 2014, Continental GT 650
+# 2019, RC30, 701 Supermoto); the 400 m print tests join it.
+UNDOCUMENTED_ROWS |= PRINT_400M_ROWS
 
 
 def _keyed(basis=None, conv=None):
@@ -237,9 +272,16 @@ def _keyed(basis=None, conv=None):
 
 
 def test_first_motion_rows_are_exactly_the_indonesian_and_insella_tests():
-    assert _keyed(conv=FM) == FIRST_MOTION_ROWS | ONBOARD_LOGGER_ROWS
-    assert _keyed(basis="device_default") == FIRST_MOTION_ROWS
-    assert _keyed(basis="onboard_logger") == ONBOARD_LOGGER_ROWS
+    assert _keyed(conv=FM) == (
+        FIRST_MOTION_ROWS | INDIA_VBOX_ROWS | ONBOARD_LOGGER_ROWS | RUNWAY_LOGGER_ROWS
+    )
+    assert _keyed(basis="device_default") == FIRST_MOTION_ROWS | INDIA_VBOX_ROWS
+    assert _keyed(basis="onboard_logger") == ONBOARD_LOGGER_ROWS | RUNWAY_LOGGER_ROWS
+    assert INDIA_VBOX_ROWS == {
+        (b[0], b[1], b[2])
+        for b in BENCHMARKS
+        if SL.source_family(b[5]) == "ZigWheels and BikeDekho"
+    }
 
 
 def test_undocumented_rows_are_pinned():
@@ -288,13 +330,14 @@ def test_distance_for_source(src, dist, key):
     assert SL.sim_et_key(src) == key
 
 
-def test_only_insella_rows_are_timed_over_400_m():
+def test_the_400_m_rows_are_insellas_and_the_print_tests():
     rows = {
         (b[0], b[1], b[2])
         for b in BENCHMARKS
         if SL.distance_for_source(b[5]) != SL.QUARTER_MILE_M
     }
-    assert rows == ONBOARD_LOGGER_ROWS
+    # inSella's, and since 2026-12-24 three Italian print tests
+    assert rows == ONBOARD_LOGGER_ROWS | PRINT_400M_ROWS
 
 
 def test_a_400_m_row_reads_the_400_m_split_and_never_the_quarter():

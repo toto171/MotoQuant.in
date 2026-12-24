@@ -1,5 +1,5 @@
 {
- "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes: a first batch for singles, adventure bikes and mid twins, a second for cruisers, mid twins, singles, touring bikes and the ZX-4RR, a third for retro and naked twins, adventure bikes and the small triples, a fourth for adventure bikes and the V-Strom 650. Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used. In the second batch the first read missed the sidebar weight of six pages (Challenger, Scram 411, Diavel 1260 S, Rocket 3 R, 502C, FTR 1200 S). A table is a bike's only if no other bike's test prints the same top speed, times and braking: the Bear 650 page reprints the 2019 Interceptor test. A table's 0-400 m must fit its own 0-100 km/h and 0-1000 m: the guard test fits 0-400 m on those two over every other distinct table and excludes a used row more than 3.5 robust standard deviations off (the TRK 502's 14,4 s). Third batch: trims of the same machine are used (R 1300 GS Option 719 Tramuntana, CB1000R Black Edition, Bonneville T100 Black, 800NK Advanced: same engine, gearing and tyres), a test bike with its luggage or an extra-cost exhaust is not (V100 Mandello S, F 900 XR, S 1000 XR with the M pack, GSX-S1000 GT).",
+ "about": "inSella (insella.it, Italy) road tests of catalog bikes whose 'Rilevamenti' table prints a standing 0-400 m time, read in December 2026 for the weak classes: a first batch for singles, adventure bikes and mid twins, a second for cruisers, mid twins, singles, touring bikes and the ZX-4RR, a third for retro and naked twins, adventure bikes and the small triples, a fourth for adventure bikes and the V-Strom 650. Each page was read twice: 'first_read' is the first transcription, 'second_read' a blind re-read by a separate reader given only the URL and the bike. Figures are as printed (Italian decimal commas converted). 'decision': benchmark (a BENCHMARKS row), second_test (a SECOND_TESTS row, test_id 'insella'), same_pass (a reprint of another page's measurements), calibration (read for the timing-convention check, not bound in this batch), excluded (reason given). The sidebar weight was missed in the first read of two pages (Tiger 900 Rally Pro, Tuareg 660 2022); weights are not used. In the second batch the first read missed the sidebar weight of six pages (Challenger, Scram 411, Diavel 1260 S, Rocket 3 R, 502C, FTR 1200 S). A table is a bike's only if no other bike's test prints the same top speed, times and braking: the Bear 650 page reprints the 2019 Interceptor test. A table's 0-400 m must fit its own 0-100 km/h and 0-1000 m: the guard test fits 0-400 m on those two over every other distinct table and excludes a used row more than 3.5 robust standard deviations off (the TRK 502's 14,4 s). Third batch: trims of the same machine are used (R 1300 GS Option 719 Tramuntana, CB1000R Black Edition, Bonneville T100 Black, 800NK Advanced: same engine, gearing and tyres), a test bike with its luggage or an extra-cost exhaust is not (V100 Mandello S, F 900 XR, S 1000 XR with the M pack, GSX-S1000 GT). Fifth batch (24 December 2026, Duet task 3; scripts/duet_measured_tests.json): the R 1250 GS Exclusive 2019, the Benelli BN 600 R 2014 (the TNT 600i) and the CBR 250 R 2011; for these three both reads are the applying session's, made after the two reads of the Duet results, which agree on every cell they quote.",
  "method": {
   "equipment": "Each page names its data logger: 'Acquisizione dati con CORRYS-DATRON DAS1A' (an optical speed-over-ground sensor) on tests to 2023, 'sistema satellitare Leane - Suchy Data System' (GPS) from 2024; wheel power on a 'Banco prova Dynojet's 150 Dynamometer'; weight on 'Bilancia Computer Scales Longacre 7263'.",
   "not_stated": "No page states the rider, fuel load, venue, surface or weather of the runs, so no row carries test conditions.",
@@ -3912,6 +3912,159 @@
     "source": "inSella instrumented 0-400 m test of the V-Strom 650 XT, Corrsys-Datron DAS-1 (Italy, 2015 bike)",
     "test_id": "insella"
    }
+  },
+  {
+   "url": "https://www.insella.it/prova/bmw-serie-r-gs-r-1250-gs-adventure-exclusive-2019",
+   "page_model": "BMW R 1250 GS Exclusive",
+   "model_year_line": "BMW Serie R GS R 1250 GS Adventure Exclusive 2019",
+   "published": "17 Maggio 2019",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 219.4,
+     "t400_s": 11.3,
+     "t1000_s": 21.7,
+     "t0_100_s": 3.3,
+     "ripresa400_s": 11.8,
+     "ripresa1000_s": 22.4,
+     "wheel_cv": 126.6,
+     "wheel_kw": 94.4,
+     "wheel_rpm": 7755,
+     "brake_100_m": 37.9,
+     "weight_kg": 242.5,
+     "declared_kg": 249
+    },
+    "second_read": {
+     "vmax_kmh": 219.4,
+     "t400_s": 11.3,
+     "t1000_s": 21.7,
+     "t0_100_s": 3.3,
+     "ripresa400_s": 11.8,
+     "ripresa1000_s": 22.4,
+     "wheel_cv": 126.6,
+     "wheel_kw": 94.4,
+     "wheel_rpm": 7755,
+     "brake_100_m": 37.9,
+     "weight_kg": 242.5,
+     "declared_kg": 249
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "BMW",
+   "model": "R 1250 GS",
+   "year": 2019,
+   "reason": "Fifth batch (Duet task 3, 24 December 2026; both reads made that day in the applying session, after the two reads of the Duet results). The 'Allestimento' line and the address name the Adventure, which is why the page was left unread before; the page tests the R 1250 GS Exclusive: declared 249 kg, 242,5 kg on the scale and a 20-litre tank are the GS's (the Adventure is 268 kg with 30 litres). A paint and trim version of the catalog bike, which had no measured test.",
+   "row": {
+    "et": 11.3,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+    "test_id": null
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/benelli-bn-600-r-2014",
+   "page_model": "Benelli BN 600 R",
+   "model_year_line": "Benelli BN 600 R 2014",
+   "published": "01 Gennaio 2015",
+   "author": "Massimo Miliani",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 202.0,
+     "t400_s": 13.2,
+     "t1000_s": 25.2,
+     "t0_100_s": 4.8,
+     "ripresa400_s": 14.7,
+     "ripresa1000_s": 27.9,
+     "wheel_cv": 79.1,
+     "wheel_kw": 59.0,
+     "wheel_rpm": 12000,
+     "brake_100_m": 39.8,
+     "weight_kg": 217.0,
+     "declared_kg": 208
+    },
+    "second_read": {
+     "vmax_kmh": 202.0,
+     "t400_s": 13.2,
+     "t1000_s": 25.2,
+     "t0_100_s": 4.8,
+     "ripresa400_s": 14.7,
+     "ripresa1000_s": 27.9,
+     "wheel_cv": 79.1,
+     "wheel_kw": 59.0,
+     "wheel_rpm": 12000,
+     "brake_100_m": 39.8,
+     "weight_kg": 217.0,
+     "declared_kg": 208
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Benelli",
+   "model": "TNT 600i",
+   "year": 2014,
+   "reason": "Fifth batch (Duet task 3, 24 December 2026). The BN 600 R is the TNT 600i under its Italian name: the page prints the maker's 82(60)/11500 CV(kW)/giri, the catalog entry's rating. Second test: the bound row is MotorbikeCatalog's (aggregator weight 0.5), so this is the test the bike is scored on.",
+   "row": {
+    "et": 13.2,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test of the BN 600 R, Corrsys-Datron DAS-1 (Italy, 2014 bike)",
+    "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/honda_cbr_250_r",
+   "page_model": "Honda CBR 250 R",
+   "model_year_line": "Honda CBR 125/250 R CBR 250 R 2011",
+   "published": "16 Dicembre 2011",
+   "author": "Redazione online",
+   "equipment": "Corrsys-Datron DAS-1",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 156.2,
+     "t400_s": 16.5,
+     "t1000_s": 32.2,
+     "t0_100_s": 8.6,
+     "ripresa400_s": 17.4,
+     "ripresa1000_s": 33.7,
+     "wheel_cv": 23.23,
+     "wheel_kw": 17.32,
+     "wheel_rpm": 8600,
+     "brake_100_m": 41.4,
+     "weight_kg": 151.0,
+     "declared_kg": 161
+    },
+    "second_read": {
+     "vmax_kmh": 156.2,
+     "t400_s": 16.5,
+     "t1000_s": 32.2,
+     "t0_100_s": 8.6,
+     "ripresa400_s": 17.4,
+     "ripresa1000_s": 33.7,
+     "wheel_cv": 23.23,
+     "wheel_kw": 17.32,
+     "wheel_rpm": 8600,
+     "brake_100_m": 41.4,
+     "weight_kg": 151.0,
+     "declared_kg": 161
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "second_test",
+   "manufacturer": "Honda",
+   "model": "CBR 250R",
+   "year": 2011,
+   "reason": "Fifth batch (Duet task 3, 24 December 2026). The European CBR250R of 2011, the catalog entry's first year. Second test beside the Sport Rider, Cycle World, Motorcycle Consumer News and Otomotif tests of the bike.",
+   "row": {
+    "et": 16.5,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2011 bike)",
+    "test_id": "insella"
+   }
   }
  ],
  "left_out_unread": {
@@ -3930,8 +4083,8 @@
     "reason": "Model years before the catalog entries' bands; the catalog does not carry the CRF1000L."
    },
    {
-    "bike": "Triumph Scrambler 400 XC (2025), Honda Africa Twin 1100 Adventure Sports DCT, KTM 890 Adventure, BMW R 1250 GS Adventure",
-    "reason": "A variant of the catalog bike (the catalog carries the Scrambler 400 X, the 890 Adventure R, the R 1250 GS), not the same machine."
+    "bike": "Triumph Scrambler 400 XC (2025), Honda Africa Twin 1100 Adventure Sports DCT, KTM 890 Adventure",
+    "reason": "A variant of the catalog bike (the catalog carries the Scrambler 400 X, the 890 Adventure R), not the same machine. (The page listed here as 'BMW R 1250 GS Adventure' until 24 December 2026 tests the R 1250 GS Exclusive and is now a row.)"
    },
    {
     "bike": "Honda CMX 500 Rebel, 2021 page (published 2023)",

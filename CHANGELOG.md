@@ -11,6 +11,30 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — 31 measured tests replace estimates (2026-12-24)
+- The owner's reads of published quarter-mile and 0-400 m tests (Duet task 3)
+  are in: 31 tests scored, each at its own distance and timing (22 rows and 9
+  second tests), 7 that were already there, and 34 recorded but not scored
+  (`scripts/duet_measured_tests.json`). 11 bikes moved from an estimate, an
+  aggregator figure or an owner's run to a measured test, and the 2021
+  Hayabusa, the 2019 Dominar 400 and the Classic 350 are scored for the first
+  time.
+- One rule per publication, set on its stated method before the error was
+  looked at: ZigWheels and BikeDekho from first motion (full weight only where
+  the page names the VBox), Bennetts' datalogger runway tests from first
+  motion, Italian and Japanese print tests over 400 m, Dueruote recorded but
+  not scored (no timing device named, and 0.4 s slower than other tests of
+  the same bikes).
+- Removed: the Versys 1000 and Versys 1000 SE rows, whose 12.96 s is Motorcycle
+  Consumer News's 2007 Versys 650 test, and the RD500LC's Cycle figure, a
+  Japanese-market RZV500R (now Motociclismo's 1984 test).
+- No simulated time moved; baselines bit-identical. Headline 0.2234 s over
+  293 -> 0.2411 s over 297 (bias -0.0357 -> -0.0495 s): the 266 bikes with
+  unchanged tests stay at 0.2191 s, and the bikes now on measured tests count
+  for more and miss by more. Two-stroke 0.416 -> 0.591 s, entry 150-200
+  0.265 -> 0.387 s, mid twins 500-700 0.396 -> 0.452 s, entry 200-300
+  0.165 -> 0.216 s (reports/duet_measured_tests_2026_12.md).
+
 ### Fixed — 35 parts nobody sells are gone, 22 carry their real name (2026-12-24)
 - Two searches each for 81 parts whose names matched no product. 35 are
   removed (31 their makers do not sell, four a second row for one product),

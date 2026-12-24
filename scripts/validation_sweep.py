@@ -108,6 +108,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # test with these figures could be found. The 2021 bike has no benchmark
     # until a measured test is read (Cycle World, 8 June 2021, "2022 Suzuki
     # Hayabusa First Track and Performance Test", is the one to read).
+    # 2026-12-24: that Cycle World page prints only "low 10s", no exact time.
+    # Bennetts BikeSocial's launch test does: Bruce Dunn, "2D GPS datalogger",
+    # the 0.8-mile runway at Sywell Aerodrome, a stock bike, 9.89 s @
+    # 146.3 mph. Timed from first motion (on-board logger, no start beam).
+    # URL: https://www.bennetts.co.uk/bikesocial/reviews/bikes/suzuki/hayabusa-2021
+    # (scripts/duet_measured_tests.json)
+    (
+        "Suzuki",
+        "Hayabusa",
+        2021,
+        9.89,
+        235.4,
+        "Bennetts BikeSocial 2021 launch test (Bruce Dunn, 2D GPS datalogger instrumented, Sywell runway)",
+    ),
     # Kawasaki ZX / H2
     # Checked against the printed test 2026-12-10 (two reads,
     # scripts/cycle_world_tests.json).
@@ -561,6 +575,22 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     ),
     ("Honda", "NSR250R", 1990, 13.40, 162, "MotorBikeCatalog (estimated 1991 MC21)"),
     ("Aprilia", "RS250", 1996, 13.40, 160, "MotorBikeCatalog 1998 (estimated)"),
+    # 2026-12-24: InMoto's own road test of the RS 250, as its web series
+    # reprinted it on 10 January 2023 ("PRESTAZIONI RILEVATE": 400 metri
+    # 12"5 - 172,5 km/h; 155,3 kg with 5 kg of fuel; 65,57 CV at the wheel).
+    # The page gives neither the issue nor the model year (it calls the bike
+    # about 25 years old, hence 1998); the catalog has one RS250 entry,
+    # 1995-2002. No instrument named: magazine tier.
+    # URL: https://www.inmoto.it/news/approfondimenti/indimenticabili/2023/01/10-6019247/aprilia_rs_250_moto_cosi_non_se_ne_fanno_piu_/4
+    # (scripts/duet_measured_tests.json)
+    (
+        "Aprilia",
+        "RS250",
+        1998,
+        12.5,
+        172.5,
+        "InMoto magazine road test, 0-400 m (Italy; reprinted 1/2023, bike about 25 years old, c. 1998)",
+    ),
     # Indian-market small-cc (from local drag strip telemetry collected
     # by R2 Moto, Aamby Valley community runs — community logged)
     # April 24, 2026: April-24-PM cross-checked against FastestLaps,
@@ -621,13 +651,18 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         150,
         "Motorcycle Consumer News (Duke 390 14.02 @ 91.88 mph)",
     ),
+    # 2026-12-24: the 13.9 s the aggregators list is Cycle World's printed
+    # test (Issue 3 2019, panel on p. 67: 13.89 sec. @ 96.46 mph; the body
+    # text says 96.49). The row cited "FastestLaps + Mantra Racing" until
+    # then. The test bike wore the accessory single seat; its 44.4 hp dyno
+    # figure is a row condition. (scripts/duet_measured_tests.json)
     (
         "Royal Enfield",
         "Continental GT 650",
         2019,
-        13.90,
-        155,
-        "FastestLaps + Mantra Racing (verified)",
+        13.89,
+        155.2,
+        "Cycle World Issue 3 2019 (Continental GT 650 road test)",
     ),
     ("Yamaha", "R15 V3", 2020, 17.62, 118, "MotoStatz 2020 (instrumented)"),
     # Indian-market 150-400cc expansion (April 2026)
@@ -672,6 +707,22 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         16.10,
         128.7,
         "Otomotif Racelogic instrumented 402m test (Indonesia, New Duke 250 tested 2017)",
+    ),
+    # 2026-12-24: ZigWheels' 250 Duke road test (24 January 2018, "Putting
+    # the 250 Duke through the VBox performance test": 0-60 km/h 3.51 s,
+    # 0-100 km/h 8.49 s). The quarter mile of that test, 16.45 s @
+    # 124.97 km/h, is printed in BikeDekho's table of 15 July 2020 beside the
+    # same two times (one test team; the bike "tested in its BS4 avatar").
+    # URL: https://www.zigwheels.com/reviews-advice/reviews/ktm-250-duke-road-test-review/29623/
+    # URL: https://bikedekho.com/news/bajaj-dominar-250-vs-ktm-250-duke-vs-yamaha-fz-25-vs-suzuki-gixxer-250-performance-numbers-compared
+    # (scripts/duet_measured_tests.json)
+    (
+        "KTM",
+        "Duke 250",
+        2018,
+        16.45,
+        125.0,
+        "ZigWheels VBox instrumented road test 1/2018 (India; quarter mile printed by BikeDekho 7/2020)",
     ),
     (
         "KTM",
@@ -771,7 +822,22 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     ),
     # ACCURACY 2026-06-11: year 2018 -> 2019 — the Gixxer 250 launched in
     # 2019 (spec range [2019-2025]); the 2018 row never matched.
-    ("Suzuki", "Gixxer 250", 2019, 16.10, 126, "DERIVED (0-100 × 1.6, ±0.7s)"),
+    # MEASURED 2026-12-24 (was DERIVED 16.10 @ 126): BikeDekho's table of 15
+    # July 2020 prints its team's test of the BS4 Gixxer 250, quarter mile
+    # 16.98 s @ 119.94 km/h (the 0-60 and 0-100 times were first printed on
+    # 27 September 2019, so the bike is the 2019 one). No timing device is
+    # named on the page (BikeDekho and ZigWheels share a test team, which
+    # tests with a VBox), so it is weighed as a magazine test.
+    # URL: https://bikedekho.com/news/bajaj-dominar-250-vs-ktm-250-duke-vs-yamaha-fz-25-vs-suzuki-gixxer-250-performance-numbers-compared
+    # (scripts/duet_measured_tests.json)
+    (
+        "Suzuki",
+        "Gixxer 250",
+        2019,
+        16.98,
+        119.9,
+        "BikeDekho magazine test table 7/2020 (India, BS4 Gixxer 250 tested 2019; no timing device named on the page)",
+    ),
     # Ninja 300 source upgrade 2026-07-17 (scrape-consumption honesty batch):
     # the FastestLaps aggregator row carried the identical figure (14.1 @
     # 93 mph); the primary source is MotoStatz's own GPS acceleration test
@@ -810,6 +876,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # as a real Dragy measurement, not an estimate.
     ("Yamaha", "YZF-R7", 2022, 11.64, 187, "MotoStatz 2022 (Dragy instrumented)"),
     ("Yamaha", "FZ25", 2018, 16.00, 127, "DERIVED (0-100 × 1.6, ±0.7s)"),
+    # 2026-12-24: ZigWheels' FZ25 road test (31 July 2017): quarter mile
+    # 17.32 s @ 117.22 km/h. The page names no timing device (the outlet's
+    # team tests with a VBox), so it is weighed as a magazine test.
+    # URL: https://zigwheels.com/reviews-advice/reviews/yamaha-fz25-road-test-review/28471
+    # (scripts/duet_measured_tests.json)
+    (
+        "Yamaha",
+        "FZ25",
+        2017,
+        17.32,
+        117.2,
+        "ZigWheels magazine road test 7/2017 (India; no timing device named on the page)",
+    ),
     # ── 2026-05-24 benchmark-import agent ─────────────────────────────────────
     # Three high-confidence instrumented adds (all from credentialed
     # publications that already appear in this list — same source bar as
@@ -2997,13 +3076,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # coverage. CarBlogIndia stock 0-100 km/h 8.23s ×1.6 ~= 13.2s; top speed
     # 148 km/h, trap ~140 km/h. Fills the Indian 350-400 single cluster.
     # URL: https://www.carblogindia.com/bajaj-dominar-400-top-speed-0-100/
+    # MEASURED 2026-12-24 (was that DERIVED figure, 13.20 @ 140): ZigWheels'
+    # comparison of 17 April 2019 prints the 2019 Dominar 400's quarter mile,
+    # 15.53 s @ 134.48 km/h. The page names no timing device (the outlet's
+    # team tests with a VBox), so it is weighed as a magazine test.
+    # URL: https://www.zigwheels.com/reviews-advice/spec-comparo/2019-bajaj-dominar-400-vs-ktm-390-duke-comparison-review/33591/
+    # (scripts/duet_measured_tests.json)
     (
         "Bajaj",
         "Dominar 400",
         2019,
-        13.20,
-        140,
-        "DERIVED (0-100 8.23s x1.6, CarBlogIndia; top speed 148 km/h)",
+        15.53,
+        134.5,
+        "ZigWheels magazine comparison test 4/2019 (India; no timing device named on the page)",
     ),
     # Royal Enfield Classic 350 (349cc single cruiser, 2021-2026) — DERIVED
     # (0.1) for coverage. ZigWheels/350cc 0-100 km/h ~14s ×1.6 ~= 22.4s; the
@@ -3017,6 +3102,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         22.50,
         115,
         "DERIVED (0-100 ~14s x1.6, ZigWheels; top speed ~115-120 km/h)",
+    ),
+    # 2026-12-24: OtoRider's test of the All New Classic 350 (29 April 2022,
+    # "Race Logic Performance Box"): 0-402 m in 19,8 s, no speed printed.
+    # otorider.com cannot be fetched from the workspace; the page was read
+    # twice in a browser (scripts/duet_measured_tests.json).
+    # URL: https://otorider.com/berita/2022/tes-akselerasi-royal-enfield-all-new-classic-350-seberapa-kencang-tescdiegang
+    (
+        "Royal Enfield",
+        "Classic 350",
+        2022,
+        19.8,
+        0.0,
+        "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 4/2022)",
     ),
     # ── 2026-06-13 benchmark-coverage agent (pass 2) ─────────────────────────
     # More coverage rows. Same source bar. Platform-substitution rows (an "S"/
@@ -3188,17 +3286,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         148,
         "DERIVED (648 twin, heavy classic cruiser body)",
     ),
-    # Bajaj Pulsar NS 200 (199cc single naked, 2017-2024) — DERIVED (0.1).
-    # ZigWheels/TopSpeedIndia 0-100 km/h ~9.7-10s ×1.6 ~= 15.7s. (Distinct
-    # catalog spec from the "Pulsar NS200 2012" BS4 row already in list.)
-    # URL: https://www.zigwheels.com/newbikes/faqs/milege-performance/1817964/
+    # Bajaj Pulsar NS 200 (199cc single naked, 2017-2024). MEASURED
+    # 2026-12-24 (was DERIVED 15.70 @ 130, a 0-100 time x 1.6): ZigWheels'
+    # road test of the relaunched 2017 bike (14 February 2017), "Strapping on
+    # our VBox equipment": quarter mile 18.35 s @ 112.90 km/h, true top speed
+    # 125 km/h. Timed from first motion (VBox default, no rollout stated).
+    # URL: https://www.zigwheels.com/reviews-advice/reviews/2017-bajaj-pulsar-ns-200-road-test-review/27382/
+    # (scripts/duet_measured_tests.json)
     (
         "Bajaj",
         "Pulsar NS 200",
         2017,
-        15.70,
-        130,
-        "DERIVED (0-100 ~9.7-10s x1.6, ZigWheels/TopSpeedIndia)",
+        18.35,
+        112.9,
+        "ZigWheels VBox instrumented road test 2/2017 (India, 2017 Pulsar NS 200)",
     ),
     # Bajaj Pulsar NS200 BS6 (199.5cc single naked, 2020-2026) — DERIVED (0.1).
     # BikeDekho BS6 0-100 km/h ~10.3s ×1.6 ~= 16.0s (BS6 is ~0.5s slower than
@@ -3308,28 +3409,15 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         185,
         "Motorcycle Consumer-News stock QM test via Wikipedia VRSC (magazine)",
     ),
-    # Kawasaki Versys 1000 (1043cc I4 ADV-tourer, 2019-2024) — owner-logged
-    # timeslip on the Kawasaki Versys forum: 12.96s @ 99.15 mph (160 km/h).
-    # 120hp I4 in a ~257 kg tall tourer. Forum/timeslip tier (0.3).
-    # URL: https://www.kawasakiversys.com/threads/acceleration.497/
-    (
-        "Kawasaki",
-        "Versys 1000",
-        2019,
-        12.96,
-        160,
-        "KawasakiVersysForum owner timeslip (12.96s @ 99.15 mph)",
-    ),
-    # Kawasaki Versys 1000 SE (1043cc I4 ADV-tourer, 2022-2024) — same Versys
-    # 1000 platform / owner-timeslip figure (electronic suspension, same I4).
-    (
-        "Kawasaki",
-        "Versys 1000 SE",
-        2022,
-        12.96,
-        160,
-        "Versys 1000 platform (1043 I4, owner timeslip)",
-    ),
+    # (Two rows removed 2026-12-24: "Versys 1000" 2019 and "Versys 1000 SE"
+    # 2022, both 12.96 s @ 160 km/h, cited as an owner timeslip from a
+    # Kawasaki Versys forum thread. 12.96 s @ 99.15 mph is Motorcycle Consumer
+    # News's November 2007 test of the Versys 650 (58.7 rear-wheel hp, 453 lb
+    # wet), as its Performance Index prints it: another bike's time. The
+    # benchmark review had held both rows since 2026-12-01, so no bike was
+    # scored on them. The Versys 1000 has no measured test in range; Dueruote
+    # tested the SE but names no timing device
+    # (scripts/duet_measured_tests.json).)
     # Suzuki RGV250 Gamma (249cc 2-stroke V-twin sport, 1991-1996) — DERIVED
     # (0.1). FastestLaps 0-60 mph 3.7s; 62hp 2T V-twin ~140 kg, sits in the
     # NSR250 (13.40) / RS250 (13.40) 2-stroke cluster — derived ~12.8s.
@@ -3341,6 +3429,21 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         12.80,
         160,
         "DERIVED (0-60mph 3.7s FastestLaps; 62hp 2T V-twin, NSR250/RS250 cluster)",
+    ),
+    # 2026-12-24: InMoto's 1991 road test of the 1991 RGV250 Gamma, as its
+    # web series "Rewind" reprinted it (24 June 2022): "0-400 m in 12,6 sec
+    # con velocità di uscita di 167,8 Km/h". Moto.it (10 September 2015)
+    # gives the same instrumented figures for the 1991 model. No instrument
+    # named: magazine tier.
+    # URL: https://www.inmoto.it/news/approfondimenti/indimenticabili/2021/09/03-4650279/scooter
+    # (scripts/duet_measured_tests.json)
+    (
+        "Suzuki",
+        "RGV250 Gamma",
+        1991,
+        12.6,
+        167.8,
+        "InMoto magazine 1991 road test, 0-400 m (Italy; reprinted 6/2022)",
     ),
     # Kawasaki Ninja ZX-25R (Indonesia, 249.8cc I4 sport, 2020-2026) —
     # INSTRUMENTED 2026-07-17 (was DERIVED 13.80 @ 160): Otomotifnet Racelogic
@@ -3362,16 +3465,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         153.6,
         "Otomotifnet Racelogic instrumented 402m test ride (Indonesia; GridOto comparo repeats 14.1s)",
     ),
-    # Honda CB 300R (286cc single naked, 2019-2024) — DERIVED (0.1). rushlane
-    # 0-100 km/h 6.2s; MotorBikeCatalog QM estimate ~15.1s. 30hp single.
-    # URL: https://www.rushlane.com/honda-cb300r-0-100-kmph-time-12295222.html
+    # Honda CB 300R (286cc single naked, 2019-2024). MEASURED 2026-12-24 (was
+    # DERIVED 15.10 @ 140): ZigWheels' road test of 1 June 2019, whose figures
+    # it reprinted on 4 May 2020: quarter mile 15.57 s @ 132.21 km/h. The page
+    # names no timing device (the outlet's team tests with a VBox), so it is
+    # weighed as a magazine test.
+    # URL: https://www.zigwheels.com/news-features/spec-comparo/honda-cb300r-vs-honda-civic-performance-numbers-compared/38338/
+    # (scripts/duet_measured_tests.json)
     (
         "Honda",
         "CB 300R",
         2019,
-        15.10,
-        140,
-        "DERIVED (rushlane 0-100 6.2s; MotorBikeCatalog QM ~15.1s)",
+        15.57,
+        132.2,
+        "ZigWheels magazine road test 6/2019 (India; figures reprinted 5/2020, no timing device named on the page)",
     ),
     # Honda CB300F (293.5cc single naked, 2022-2025) — DERIVED (0.1). Same
     # 293cc single family as CB300R; ~15.2s.
@@ -3388,17 +3495,21 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         205,
         "DERIVED (660 triple 94hp faired; Trident 660 base 12.0s, MotoStatz)",
     ),
-    # Bajaj Pulsar F250 (249cc single sport, 2021-2024) — DERIVED (0.1). The
-    # faired sibling of the Pulsar N250 (15.45 in list); CarBlogIndia has it
-    # ~0.9s quicker to 100 km/h, so ~15.0s.
-    # URL: https://www.carblogindia.com/real-world-mileage-test-bajaj-pulsar-f250-n250/
+    # Bajaj Pulsar F250 (249cc single sport, 2021-2024). MEASURED 2026-12-24
+    # (was DERIVED 15.00 @ 130): ZigWheels' performance test of 7 November
+    # 2021 prints a quarter mile of 17.19 s (no speed) and a top speed of
+    # 135.21 km/h "on the test track". The page names no timing device; its
+    # sister article a week later speaks of "our V-BOX testing data". Weighed
+    # as a magazine test.
+    # URL: https://www.zigwheels.com/news-features/real-world-performance/bajaj-pulsar-f250-mileage-and-performance-numbers-explained/43798/
+    # (scripts/duet_measured_tests.json)
     (
         "Bajaj",
         "Pulsar F250",
         2021,
-        15.00,
-        130,
-        "DERIVED (faired N250 sibling, ~0.9s quicker than N250; CarBlogIndia)",
+        17.19,
+        0.0,
+        "ZigWheels magazine performance test 11/2021 (India; no timing device named on the page)",
     ),
     # TVS Apache RTR 310 (312.2cc single naked, 2024-2025) — DERIVED (0.1).
     # Same 312cc engine as the Apache RR 310 (verified 15.46 @ 135 in list);
@@ -3528,16 +3639,48 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         195,
         "DERIVED (ProfessCars est ~11.0s; 145hp boxer ADV, top ~120mph)",
     ),
-    # BMW R 1250 GS (1254cc boxer ADV, 2019-2025) — DERIVED (0.1). 134hp boxer,
-    # ProfessCars-class estimate; slightly slower than the 1300 GS. Top ~131mph
-    # (Bennetts dyno-and-speed test). ~11.3s.
+    # BMW R 1250 GS (1254cc boxer ADV, 2019-2025). MEASURED 2026-12-24 (was
+    # DERIVED 11.30 @ 190): three tests, each at its own distance and timing
+    # (scripts/duet_measured_tests.json).
+    # inSella, 17 May 2019: 0-400 m in 11,3 s. The 'Allestimento' line says
+    # "R 1250 GS Adventure Exclusive 2019", but the page tests the R 1250 GS
+    # Exclusive: declared weight 249 kg, 242,5 kg on inSella's scale and a
+    # 20-litre tank are the GS's (the Adventure: 268 kg, 30 litres).
+    # URL: https://www.insella.it/prova/bmw-serie-r-gs-r-1250-gs-adventure-exclusive-2019
     (
         "BMW",
         "R 1250 GS",
         2019,
-        11.30,
-        190,
-        "DERIVED (134hp boxer; ProfessCars-class, slightly slower than R1300GS)",
+        11.3,
+        0.0,
+        "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2019 bike)",
+    ),
+    # Cycle World, "2021 Big-Bore Adventure Shootout" (21 December 2021):
+    # 12.02 sec. @ 117.19 mph "at our airstrip test bed", on the standard
+    # tyres before luggage was fitted. The 2021 40 Years Edition's measured
+    # wet weight (603 lb) and dyno power (117.39 hp) are row conditions.
+    # URL: https://www.cycleworld.com/story/motorcycle-reviews/big-bore-adventure-shootout-comparison/
+    (
+        "BMW",
+        "R 1250 GS",
+        2021,
+        12.02,
+        188.6,
+        "Cycle World 12/21 (2021 R 1250 GS 40 Years Edition, Big-Bore Adventure Shootout)",
+    ),
+    # Bennetts BikeSocial, R1250GS vs R1300GS (9 April 2024): Bruce Dunn, a
+    # datalogger on a runway, 2023 R1250GS TE: 11.22 s @ 123.5 mph. Timed
+    # from first motion (on-board logger, no start beam). The same site's
+    # 2018 feature (11.7 s, author riding with a VBOX Sport, "ham-fisted at
+    # standing starts" in his words) is not scored.
+    # URL: https://www.bennetts.co.uk/bikesocial/reviews/bikes/group-tests/bmw-r1250gs-vs-r1300gs-review
+    (
+        "BMW",
+        "R 1250 GS",
+        2023,
+        11.22,
+        198.8,
+        "Bennetts BikeSocial 4/2024 (2023 R1250GS TE, Bruce Dunn, GPS datalogger instrumented, runway)",
     ),
     # Triumph Tiger 900 Rally (888cc triple ADV, 2020-2026) — DERIVED (0.1).
     # 94hp triple, MCN 0-60 ~3.5-3.7s, top 202-205 km/h. The same 888 triple
@@ -3652,13 +3795,22 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # the 64 PS Japan-domestic aluminium-frame RZV500R it was bound to (188 km/h
     # needs ~85+ hp). Largest weighted residual of the 2026-08-08 sweep
     # (+1.634 s, w 0.7) was this mis-binding.
+    # 2026-12-24: that row (1985, 11.77 s @ 188.3 km/h, "Cycle magazine
+    # 1984-85 (via Hagerty retrospective; US-market RZ500 = RD500LC export
+    # spec)") is removed. The Hagerty piece it cites says Cycle's 11.77 s @
+    # 117 mph was run on a Japanese-market RZV500R (aluminium frame, 7 kg
+    # lighter than the RD), in an unknown state of tune: neither catalog bike
+    # for certain. The RD500LC is scored on Motociclismo's own test of the
+    # European bike (issue 10-1984, 0-400 m in 11,955 s, 183,673 km/h at
+    # 400 m, as reprinted in the comparison table of its 12-1985 RG500 test).
+    # (scripts/duet_measured_tests.json)
     (
         "Yamaha",
         "RD500LC",
-        1985,
-        11.77,
-        188.3,
-        "Cycle magazine 1984-85 (via Hagerty retrospective; US-market RZ500 = RD500LC export spec)",
+        1984,
+        11.955,
+        183.7,
+        "Motociclismo magazine 10/1984 road test, 0-400 m (Italy; result as reprinted in its 12/1985 table)",
     ),
     (
         "Kawasaki",
@@ -3705,6 +3857,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     ),
     ("Ducati", "Scrambler 1100", 2019, 11.89, 180.6, "Ducati.ms owner forum timeslip"),
     ("Kawasaki", "Versys 650", 2017, 12.90, 159.3, "zeroto60times aggregator listing"),
+    # 2026-12-24: Otomotif's test ride of the updated Versys 650 (31 July
+    # 2015), "akselerasi diukur dengan Racelogic": 0-402 m in 13,9 s, no
+    # speed printed. The tester's weight (75 kg) and the test bike's Dynojet
+    # 250i power (59,57 dk) are row conditions.
+    # URL: https://otomotifnet.gridoto.com/read/231043131/data-lengkap-test-ride-kawasaki-versys-650-ada-revisi-karakter-tenaga
+    # (scripts/duet_measured_tests.json)
+    (
+        "Kawasaki",
+        "Versys 650",
+        2015,
+        13.9,
+        0.0,
+        "Otomotif Racelogic instrumented 402m test ride (Indonesia, 7/2015)",
+    ),
     (
         "Kawasaki",
         "W800",
@@ -3713,7 +3879,18 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         0.0,
         "FastestLaps (W800 Cafe; no trap published)",
     ),
-    ("BMW", "R1200GS", 2014, 11.07, 192.2, "zeroto60times aggregator (BMW list)"),
+    # 2026-12-24: the 11.07 s zeroto60times lists is Cycle World's printed
+    # test ("Class Warfare", May 2014, panel on p. 56: 11.07 sec. @
+    # 119.44 mph, 116.5 hp @ 7900 rpm). Re-cited to the test; the dyno figure
+    # is a row condition. (scripts/duet_measured_tests.json)
+    (
+        "BMW",
+        "R1200GS",
+        2014,
+        11.07,
+        192.2,
+        "Cycle World 5/14 (2014 R1200GS, Class Warfare comparison test)",
+    ),
     (
         "BMW",
         "S1000XR",
@@ -3730,6 +3907,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         178.0,
         "TriumphRat owner forum timeslip",
     ),
+    # 2026-12-24: Cycle World's riding impression of the 2016 Thruxton R
+    # (August 2016, p. 48): 11.66 sec. @ 115.45 mph, 87.4 hp on its dyno (a
+    # row condition).
+    # URL: https://www.cycleworld.com/thruxton-r/
+    # (scripts/duet_measured_tests.json)
+    (
+        "Triumph",
+        "Thruxton 1200 R",
+        2016,
+        11.66,
+        185.8,
+        "Cycle World 8/16 (2016 Thruxton R riding impression)",
+    ),
     ("KTM", "690 Duke R", 2014, 12.30, 0.0, "FastestLaps figure (no trap published)"),
     # Checked against the printed test 2026-12-22 (two reads,
     # scripts/cycle_world_tests.json): Cycle World 2/18, "The White Arrow"
@@ -3745,13 +3935,28 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         181.2,
         "Cycle World 2/18 (Vitpilen 701 road test)",
     ),
+    # 2026-12-24: the 11.8 s FastestLaps lists (the row until then, year
+    # 1989, no speed) is Cycle World's February 1988 test of a first-run
+    # Japanese production bike (panel on p. 65: 11.84 sec. @ 120 mph; "high-11
+    # second quarters" because of an 80-mph first gear). Cycle World tested
+    # the US model in June 1990 (p. 66: 12.07 sec. @ 124.13 mph at "the
+    # dragstrip", on Pirelli MP7 Sport radials in place of the standard
+    # tyres). Both are page scans read twice (scripts/duet_measured_tests.json).
     (
         "Honda",
         "RC30 (VFR750R)",
-        1989,
-        11.80,
-        0.0,
-        "FastestLaps period road-test figure (no trap published)",
+        1988,
+        11.84,
+        193.1,
+        "Cycle World 2/88 (RC30 road test, first production bike, tested in Japan)",
+    ),
+    (
+        "Honda",
+        "RC30 (VFR750R)",
+        1990,
+        12.07,
+        199.8,
+        "Cycle World 6/90 (US-model RC30, 750 comparison test, dragstrip, Pirelli MP7 tyres)",
     ),
     ("Yamaha", "SR400", 2015, 16.70, 0.0, "0to60times aggregator (no trap published)"),
     ("Suzuki", "V-Strom 800DE", 2023, 12.40, 173.9, "FastestLaps"),
@@ -3779,13 +3984,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         0.0,
         "TopSpeed.com aggregator summary (no trap published)",
     ),
+    # 2026-12-24: the 12.5 s zeroto60times lists (the row until then, year
+    # 2018, no speed) is Cycle World's comparison test of the 2016 bike with
+    # the Hypermotard 939 and 690 Duke (13 June 2016): 12.50 sec. @
+    # 105.39 mph, 61.8 hp on its dyno (a row condition).
+    # URL: https://www.cycleworld.com/ducati-hypermotard-939-vs-husqvarna-701-supermoto-vs-ktm-690-duke-comparison-test-review/
+    # (scripts/duet_measured_tests.json)
     (
         "Husqvarna",
         "701 Supermoto",
-        2018,
-        12.50,
-        0.0,
-        "zeroto60times aggregator (no trap published)",
+        2016,
+        12.5,
+        169.6,
+        "Cycle World 6/16 (2016 701 Supermoto, comparison test)",
     ),
 ]
 
@@ -5895,6 +6106,114 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         148.1,
         "MotoStatz 2017 CBR250RR GPS test (instrumented, Dragy)",
         "motostatz",
+    ),
+    # ── 2026-12-24: tests read for the Duet measured-tests task ──────────
+    # (scripts/duet_measured_tests.json, reports/duet_measured_tests_2026_12.md;
+    # each is another publication's own test of a bike whose group already
+    # holds a row for that year, at its own distance and timing).
+    # Motociclismo 12-1985, Suzuki RG 500 Gamma: 400 m in 11,402 s at
+    # 191,490 km/h on the Pirelli track at Vizzola Ticino, "Nord Electronic"
+    # timing, "carico di 80 kg (pilota 75, carburante 5)", 170 kg without
+    # petrol. Page scan, read twice.
+    (
+        "Suzuki",
+        "RG500",
+        1985,
+        11.402,
+        191.5,
+        "Motociclismo 12/1985 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy; Nord Electronic instrumented timing)",
+        "motociclismo",
+    ),
+    # Motosprint, three-bike test with the GSX-R750 and GSX-R1100 (undated
+    # scan, written after "la fine del 1985"): 0-400 m 11"23 at 193,909 km/h
+    # "con solo pilota", 1021 mb, 13 C, 65 % humidity. No instrument named.
+    (
+        "Suzuki",
+        "RG500",
+        1986,
+        11.23,
+        193.9,
+        "Motosprint magazine road test, 0-400 m (Italy, 1985-86 three-bike test)",
+        "motosprint",
+    ),
+    # Honda CBR250R: four more tests of the 2011-on single. Cycle World April
+    # 2011 (p. 74, 16.15 sec. @ 77.54 mph, 23.7 hp; its high-desert site) and
+    # March 2013 (p. 38, 15.96 sec. @ 77.69 mph, 23.7 hp); Motorcycle Consumer
+    # News April 2011 (Performance Index: 16.32 s @ 75.83 mph, "measured by
+    # Stalker radar ... corrected for altitude and barometric pressure",
+    # 366 lb wet, 21.92 rear-wheel hp); inSella, 16 December 2011 (0-400 m
+    # 16,5 s).
+    (
+        "Honda",
+        "CBR 250R",
+        2011,
+        16.15,
+        124.8,
+        "Cycle World 4/11 (CBR250R vs Ninja 250R comparison test)",
+        "cycle world 4/11",
+    ),
+    (
+        "Honda",
+        "CBR 250R",
+        2013,
+        15.96,
+        125.0,
+        "Cycle World 3/13 (CBR250R comparison test)",
+        "cycle world 3/13",
+    ),
+    (
+        "Honda",
+        "CBR 250R",
+        2011,
+        16.32,
+        122.0,
+        "Motorcycle Consumer News 4/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    (
+        "Honda",
+        "CBR 250R",
+        2011,
+        16.5,
+        0.0,
+        "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2011 bike)",
+        "insella",
+    ),
+    # inSella, Benelli BN 600 R 2014 (1 January 2015): the TNT 600i under its
+    # Italian name (82 CV / 60 kW at 11.500 giri on the page). 0-400 m 13,2 s.
+    (
+        "Benelli",
+        "TNT 600i",
+        2014,
+        13.2,
+        0.0,
+        "inSella instrumented 0-400 m test of the BN 600 R, Corrsys-Datron DAS-1 (Italy, 2014 bike)",
+        "insella",
+    ),
+    # Cycle World March 1972, Kawasaki 750 Mach IV road test (p. 37): 12.72
+    # sec., terminal speed 103.80 mph; altitude 50 ft, 56 F, 30.14 in. Hg,
+    # half a tank, test weight 595 lb (row conditions). The text says the
+    # clutch needed several adjustments during the acceleration runs.
+    (
+        "Kawasaki",
+        "750 H2 Mach IV",
+        1972,
+        12.72,
+        167.0,
+        "Cycle World 3/72 (750 Mach IV road test)",
+        "cycle world 3/72",
+    ),
+    # Young Machine, July 2021 issue: 2021 Hayabusa, 0-400 m in 10.017 s at
+    # JARI (mode A), as its all-time ranking reprints it (26 September 2021).
+    # No instrument named: magazine tier.
+    (
+        "Suzuki",
+        "Hayabusa",
+        2021,
+        10.017,
+        0.0,
+        "Young Machine magazine 7/2021, 0-400 m at JARI (Japan)",
+        "young machine",
     ),
 ]
 

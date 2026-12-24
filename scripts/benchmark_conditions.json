@@ -3249,6 +3249,300 @@
     "bike_wet_mass_kg": 164.2,
     "wheel_power_hp": 71.0
    }
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "R 1250 GS",
+   "year": 2021,
+   "profile": null,
+   "test": "Cycle World 12/21, 2021 Big-Bore Adventure Shootout",
+   "set": {
+    "bike_wet_mass_kg": 273.5,
+    "wheel_power_hp": 117.39
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, '2021 Big-Bore Adventure Shootout' (21 December 2021)",
+     "url": "https://www.cycleworld.com/story/motorcycle-reviews/big-bore-adventure-shootout-comparison/",
+     "quotes": [
+      "Cycle World Measured Wet Weight: 603 lb.",
+      "117.39 hp at 7,770 rpm",
+      "Each step of this portion of testing was executed with each model's street-focused standard tires",
+      "Once this was complete, each brand's optional off-road-focused tires were mounted and OEM panniers were installed."
+     ],
+     "reads": 2,
+     "note": "Weighed, dyno-tested and timed before the luggage and off-road tyres were fitted; the weight is the bike 'when fueled'. Test unit: 2021 R 1250 GS 40 Years Edition with the premium package."
+    }
+   ]
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "R1200GS",
+   "year": 2014,
+   "profile": null,
+   "test": "Cycle World 5/14, 'Class Warfare'",
+   "set": {
+    "wheel_power_hp": 116.5
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, May 2014, 'Class Warfare' (panel on p. 56)",
+     "url": "https://i0.wp.com/www.cycleworld.com/wp-content/uploads/2026/10/cw-20140501-page-056.jpg?ssl=1",
+     "quotes": [
+      "116.5 hp @ 7900 rpm",
+      "520 lb. (Dry weight)"
+     ],
+     "reads": 2,
+     "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json). 'Dry weight' with no fuel capacity read: weight not used."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Royal Enfield",
+   "model": "Continental GT 650",
+   "year": 2019,
+   "profile": null,
+   "test": "Cycle World Issue 3 2019",
+   "set": {
+    "wheel_power_hp": 44.4
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, Issue 3 2019, Continental GT 650 road test (panel on p. 67; text at cycleworld.com/opposed-twins-2/)",
+     "url": "https://www.cycleworld.com/opposed-twins-2/",
+     "quotes": [
+      "44.4 HP @ 6,800 RPM",
+      "440.2 LB. (Dry Weight)"
+     ],
+     "reads": 2,
+     "note": "'Dry Weight' with no fuel capacity read: weight not used. The test unit wore the accessory single seat."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 250R",
+   "year": 2011,
+   "test_id": "cycle world 4/11",
+   "profile": "cycle-world-high-desert",
+   "test": "Cycle World 4/11",
+   "set": {
+    "wheel_power_hp": 23.7
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, April 2011, Ninja 250R vs CBR250R comparison test (panel on p. 74)",
+     "url": "https://i0.wp.com/www.cycleworld.com/wp-content/uploads/2026/10/cw-20110401-page-074.jpg?ssl=1",
+     "quotes": [
+      "23.7 hp @ 9900 rpm",
+      "Dry weight 337 lb."
+     ],
+     "reads": 2,
+     "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json). The web text of the test says 'In actual instrumented testing at 2500 feet on level terrain, the CBR managed 87 mph': the magazine's high-desert site, whose profile covers March 2008 to May 2011. 'Dry weight' with no fuel capacity read: weight not used."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 250R",
+   "year": 2013,
+   "test_id": "cycle world 3/13",
+   "profile": null,
+   "test": "Cycle World 3/13",
+   "set": {
+    "wheel_power_hp": 23.7
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, March 2013, comparison test (panel on p. 38)",
+     "url": "https://i0.wp.com/www.cycleworld.com/wp-content/uploads/2026/10/cw-20130301-page-038.jpg?ssl=1",
+     "quotes": [
+      "23.7 @ 8554 rpm",
+      "Dry weight 337 lb."
+     ],
+     "reads": 2,
+     "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json). 'Dry weight' with no fuel capacity read: weight not used."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 250R",
+   "year": 2011,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 4/11 (Performance Index, Winter 14/15)",
+   "set": {
+    "bike_wet_mass_kg": 166.0,
+    "wheel_power_hp": 21.92
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News, Performance Index Winter '14/'15 Edition (January 2015), row 'CBR250R, 4/11'",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "21.92",
+      "366",
+      "16.32",
+      "75.83"
+     ],
+     "reads": 2,
+     "note": "Columns 'Rear-Wheel HP' 21.92 and 'Wet Weight' 366 lb. The times are printed corrected, so no weather or altitude is set."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "750 H2 Mach IV",
+   "year": 1972,
+   "test_id": "cycle world 3/72",
+   "profile": null,
+   "test": "Cycle World 3/72",
+   "set": {
+    "bike_wet_mass_kg": 216.6,
+    "rider_mass_kg": 59.0,
+    "fuel_fraction": 0.5,
+    "altitude_m": 15.2,
+    "ambient_temp_c": 13.3,
+    "barometric_pressure_hpa": 1020.7
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, March 1972, 'Kawasaki 750 Mach IV' road test (specifications page, p. 37)",
+     "url": "https://i0.wp.com/www.cycleworld.com/wp-content/uploads/2026/10/cw-19720301-page-037.jpg?ssl=1",
+     "quotes": [
+      "Curb weight (w/half-tank fuel), lb. 465",
+      "Test weight (fuel and rider), lb. 595",
+      "Altitude above mean sea level, ft. 50",
+      "56 F",
+      "30.14 in. hg."
+     ],
+     "reads": 2,
+     "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json)."
+    }
+   ],
+   "note": "Rider in gear = test weight minus curb weight (595 - 465 lb). The bike carries half a tank: the weight is set so that, with half the sim's tank taken out, the bike on the line weighs the printed 465 lb (210.9 kg). Humidity (55 %) and wind (8-12 mph, direction drawn only) are printed but not set, as on the RD350 2/73 row."
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Thruxton 1200 R",
+   "year": 2016,
+   "profile": null,
+   "test": "Cycle World 8/16",
+   "set": {
+    "wheel_power_hp": 87.4
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, August 2016, 'CW Riding Impression: 2016 Triumph Thruxton R' (p. 48; text at cycleworld.com/thruxton-r/)",
+     "url": "https://www.cycleworld.com/thruxton-r/",
+     "quotes": [
+      "87.4 @ 6750 rpm",
+      "469 lb. (DRY WEIGHT)"
+     ],
+     "reads": 2,
+     "note": "'Dry weight' with no fuel capacity read: weight not used."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Husqvarna",
+   "model": "701 Supermoto",
+   "year": 2016,
+   "profile": null,
+   "test": "Cycle World 6/16 (web comparison test)",
+   "set": {
+    "wheel_power_hp": 61.8
+   },
+   "evidence": [
+    {
+     "source": "Cycle World, 'Ducati Hypermotard 939 vs. Husqvarna 701 Supermoto vs. KTM 690 Duke' (13 June 2016)",
+     "url": "https://www.cycleworld.com/ducati-hypermotard-939-vs-husqvarna-701-supermoto-vs-ktm-690-duke-comparison-test-review/",
+     "quotes": [
+      "61.8 @ 7090 rpm",
+      "327 lb. (DRY WEIGHT)"
+     ],
+     "reads": 2,
+     "note": "'Dry weight' with no fuel capacity read: weight not used."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Versys 650",
+   "year": 2015,
+   "profile": null,
+   "test": "Otomotif, test ride of 31 July 2015",
+   "set": {
+    "rider_body_mass_kg": 75.0,
+    "wheel_power_hp": 59.57
+   },
+   "evidence": [
+    {
+     "source": "Otomotif, 'Data Lengkap Test Ride Kawasaki Versys 650, Ada Revisi Karakter Tenaga' (31 July 2015)",
+     "url": "https://otomotifnet.gridoto.com/read/231043131/data-lengkap-test-ride-kawasaki-versys-650-ada-revisi-karakter-tenaga",
+     "quotes": [
+      "Dengan bobot tester 75 kg, diperoleh hasil 1 liter bensin untuk jarak 17,4 km.",
+      "power puncaknya naik jadi 59,57 dk pada rpm 8.800",
+      "langsung diukur tenaganya pakai dynamometer Dynojet 250i, milik Sportisi Motorsports di Rawamangun, Jaktim.",
+      "Terbukti saat akselerasi diukur dengan Racelogic"
+     ],
+     "reads": 2,
+     "note": "The tester's weight is given with the fuel-consumption figure of the same test ride. Dynojet 250i at Sportisi Motorsports: peak rear-wheel power of the test bike, taken as hp, as the other Sportisi rows are."
+    }
+   ]
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "RG500",
+   "year": 1985,
+   "test_id": "motociclismo",
+   "profile": null,
+   "test": "Motociclismo 12-1985",
+   "set": {
+    "bike_wet_mass_kg": 179.2,
+    "rider_mass_kg": 75.0,
+    "fuel_fraction": 0.54
+   },
+   "evidence": [
+    {
+     "source": "Motociclismo, December 1985, Suzuki RG 500 Gamma road test (pp. 134-135)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/suzuki-rg500-11.jpg",
+     "quotes": [
+      "eseguita come al solito con carico di 80 kg (pilota 75, carburante 5)",
+      "170 (81+89)"
+     ],
+     "reads": 2,
+     "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json)."
+    }
+   ],
+   "note": "The magazine weighed the bike at 170 kg without petrol and ran it with 5 kg of fuel and a 75 kg rider. The sim's full tank for this bike is 9.2 kg, so the row sets a full-tank weight of 179.2 kg and 0.54 of a tank: the bike on the line then weighs the stated 175 kg. The test period's temperatures are given only as a range (+21 to +6 C) and are not set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "RG500",
+   "year": 1986,
+   "test_id": "motosprint",
+   "profile": null,
+   "test": "Motosprint, three-bike test (1985-86)",
+   "set": {
+    "ambient_temp_c": 13.0,
+    "barometric_pressure_hpa": 1021.0,
+    "relative_humidity_pct": 65.0
+   },
+   "evidence": [
+    {
+     "source": "Motosprint, RG 500 Gamma / GSX-R750 / GSX-R1100 test (undated scan, p. 69)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/suzuk-rg500-motosprint-07.jpg",
+     "quotes": [
+      "Pressione atmosferica: 1021 mb - Temperatura: 13°C - Umidità relativa: 65% Velocità del vento 0,6 m/s"
+     ],
+     "reads": 2,
+     "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json)."
+    }
+   ],
+   "note": "Wind 0,6 m/s with no direction: not set. Rider weight and fuel are not on the pages read (the times are 'con solo pilota')."
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes).",

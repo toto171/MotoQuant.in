@@ -180,7 +180,12 @@ def test_corpus_weight_changes_are_exactly_the_reviewed_set():
 
 def test_rzv500r_benchmark_rebound_to_rd500lc():
     assert not [b for b in BENCHMARKS if "RZV500R" in b[1]]
-    b = _row("Yamaha", "RD500LC", 1985)
+    # 2026-12-24: the Cycle row (1985) is gone: its own cited source says the
+    # bike was a Japanese RZV500R. The RD500LC is scored on Motociclismo's
+    # test of the European bike (scripts/duet_measured_tests.json).
+    assert not [b for b in BENCHMARKS if (b[1], b[2]) == ("RD500LC", 1985)]
+    b = _row("Yamaha", "RD500LC", 1984)
+    assert "motociclismo" in b[5].lower()
     spec = find_spec_for_benchmark(b[0], b[1], b[2], ALL_KNOWN_BIKES)
     assert spec is not None and spec.model_name == "RD500LC"
     assert spec.peak_power_hp >= 85  # the export engine, not the 64 hp RZV
@@ -241,10 +246,17 @@ def test_real_corpus_bindings():
     # at its archive figure, and MotoStatz 2003). Equal weights keep the first.
     assert bind("Kawasaki", "Ninja ZX-9R")[0] == 10.06
     assert bind("Kawasaki", "Ninja ZX-9R", "legacy")[0] == 10.06
-    # Hayabusa 25th (a Gen3): unmatched since the 2021 Gen3 row was removed
-    # (it cited a test that does not exist). It must not take the 2008 Gen2
-    # row, which the legacy first-entry fallback still picks.
-    assert bind("Suzuki", "Hayabusa 25th Anniversary") is None
+    # Hayabusa 25th (a Gen3): unmatched from 2026-12-02, when the 2021 Gen3
+    # row was removed (it cited a test that does not exist), to 2026-12-24,
+    # when Bennetts BikeSocial's 2021 test became the Gen3 row. It must not
+    # take the 2008 Gen2 row, which the legacy first-entry fallback still
+    # picks.
+    assert bind("Suzuki", "Hayabusa 25th Anniversary")[:4] == (
+        9.89,
+        235.4,
+        "Bennetts BikeSocial 2021 launch test (Bruce Dunn, 2D GPS datalogger instrumented, Sywell runway)",
+        2021,
+    )
     assert bind("Suzuki", "Hayabusa 25th Anniversary", "legacy")[3] == 2008
     # different machines are now unmatched
     for mfr, model in [

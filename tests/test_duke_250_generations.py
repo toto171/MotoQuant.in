@@ -7,6 +7,10 @@ now filed under 2016, and the 2017-2023 bike is scored on Otomotif's own test
 of the New Duke 250 in 2017 (16.1 s at 128.7 km/h), with the test bike's
 25.6 hp Dynojet reading as a row condition. Both articles were read twice,
 the second read blind (reports/second_tests_2026_12_16.md).
+
+Since 24 December 2026 the 2017-2023 bike has a second test, ZigWheels' VBox
+road test of January 2018 (16.45 s at 125.0 km/h, the quarter mile as
+BikeDekho's 2020 table prints it; reports/duet_measured_tests_2026_12.md).
 """
 
 from __future__ import annotations
@@ -38,10 +42,12 @@ def _rows():
 
 def test_each_generation_keeps_its_printed_test():
     rows = sorted((r[2], r[3], r[4]) for r in _rows())
-    assert rows == [(2016, 15.50, 132.4), (2017, 16.10, 128.7)]
+    assert rows == [(2016, 15.50, 132.4), (2017, 16.10, 128.7), (2018, 16.45, 125.0)]
     for r in _rows():
         assert source_weight(r[5]) == 1.0
-        assert source_family(r[5]) == "Indonesian press"
+        assert source_family(r[5]) == (
+            "ZigWheels and BikeDekho" if r[2] == 2018 else "Indonesian press"
+        )
         assert timing_convention(r[5]) == "first_motion"
     first_gen = next(r for r in _rows() if r[2] == 2016)
     assert "first-generation" in first_gen[5]
@@ -62,7 +68,9 @@ def test_the_catalog_bike_is_scored_on_its_own_generation():
         "year_to": spec.year_to,
     }
     tests = [(t[0], t[1]) for t in tests_for(rec, _bench_map(), HEADLINE_RULES)]
-    assert tests == [(16.10, 128.7)]
+    # Otomotif's test of the new bike and ZigWheels' of 2018, never the
+    # first-generation bike's 15.5 s
+    assert tests == [(16.10, 128.7), (16.45, 125.0)]
 
 
 def test_the_new_bike_test_runs_on_its_dyno_reading():

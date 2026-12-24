@@ -187,10 +187,6 @@ PLATFORM_SIBLINGS = {
         "sibling": ("Suzuki", "GSX-S1000", 2021),
         "why": "The GSX-S1000 row's Sport Rider test: same 999 cc engine and rating; the GT adds a fairing and 12 kg.",
     },
-    ("Kawasaki", "Versys 1000 SE", 2022): {
-        "sibling": ("Kawasaki", "Versys 1000", 2019),
-        "why": "The Versys 1000 owner timeslip: same 1043 cc engine and rating; the SE has electronic suspension.",
-    },
 }
 
 _DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
