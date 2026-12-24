@@ -794,3 +794,119 @@ Effect: baselines bit-identical. The XSR700 goes from 0.050 s quick to
 to -0.0232 s); the headline from 0.2189 s to 0.2188 s over 291, bias -0.0379
 to -0.0376 s. Bike models 546 to 547. Report
 `reports/acc_final_2026_12_21_xsr700_split.json`.
+
+
+
+## 15. The rows still "not read yet" on scored bikes (24 December 2026)
+
+The owner had three reading tasks done outside the repository (two reads of
+each maker rating, with quotes and links): the scored rows under 500 cc, the
+scored rows from 500 cc, and the rows earlier passes had left open because
+their sources disagreed. The rules were the ones above: the maker's static
+figure, the rating of the model year and market the scored test rode, two
+sources from different publishers. 121 more rows now carry the field; 251 of
+544 are still unsourced, 218 of them never read and nearly all unscored.
+Power and torque speeds were corrected where the same documents print them.
+
+73 ratings moved, 39 of them by about 1 % or more:
+
+| Row | Stored hp | Now | Scored error |
+|---|---|---|---|
+| Kawasaki ZX-9R Ninja 1994 | 147.0 | 136.8 | +0.241 -> +0.213 s |
+| Honda RC30 (VFR750R) 1988 | 118.0 | 110.0 | -0.854 -> -0.738 s |
+| Kawasaki Z400 2019 | 45.0 | 46.9 | +0.225 -> +0.115 s |
+| Yamaha YZF-R15 V2 2011 | 17.0 | 16.4 | -0.293 -> -0.298 s |
+| Honda CBR954RR Fireblade 2002 | 154.0 | 148.9 | +0.045 -> +0.030 s |
+| KTM Duke 200 2017 | 24.7 | 25.5 | +0.159 -> +0.015 s |
+| Kawasaki Ninja ZX-6R 2003 | 120.0 | 116.7 | +0.058 -> +0.057 s |
+| Indian FTR 1200 S 2019 | 123.0 | 120.0 | -0.182 -> -0.144 s |
+| Kawasaki 750 H2 Mach IV 1972 | 74.0 | 72.4 | -0.086 -> -0.024 s |
+| Harley-Davidson V-Rod Muscle 2009 | 122.0 | 119.3 | -0.268 -> -0.185 s |
+| Yamaha RD350 1973 | 39.0 | 38.2 | -0.003 -> +0.090 s |
+| Suzuki RGV250 Gamma 1991 | 62.0 | 60.7 | +0.584 -> +0.765 s |
+| Honda CL500 2023 | 47.0 | 46.0 | -0.279 -> -0.193 s |
+| TVS Apache RR 310 2018 | 34.2 | 33.5 | +0.020 -> +0.066 s |
+| Harley-Davidson Nightster 2022 | 90.0 | 88.5 | -0.046 -> -0.073 s |
+| Ducati Scrambler 1100 2018 | 86.0 | 84.5 | +0.062 -> +0.106 s |
+| Bajaj Pulsar NS200 2012 | 23.5 | 23.1 | -0.070 -> -0.114 s |
+| Honda CBR900RR Fireblade 1992 | 124.0 | 122.0 | +0.131 -> +0.115 s |
+| Honda CB300F 2022 | 24.5 | 24.1 | +1.124 -> +1.195 s |
+| Ducati 1199 Panigale 2012 | 195.0 | 191.8 | -0.006 -> +0.016 s |
+| Bajaj Pulsar N250 2021 | 24.5 | 24.1 | +1.114 -> +1.182 s |
+| Bajaj Pulsar F250 2021 | 24.5 | 24.1 | +1.495 -> +1.563 s |
+| Suzuki Gixxer SF 250 2019 | 26.5 | 26.1 | -0.444 -> -0.479 s |
+| Suzuki Gixxer 250 2019 | 26.5 | 26.1 | +0.048 -> +0.016 s |
+| Royal Enfield Meteor 350 2020 | 20.2 | 19.9 | -0.029 -> +0.041 s |
+| Royal Enfield Hunter 350 2022 | 20.2 | 19.9 | -0.271 -> -0.203 s |
+| Royal Enfield Classic 350 2021 | 20.2 | 19.9 | not scored |
+| Bajaj Dominar 400 2019 | 40.0 | 39.4 | not scored |
+| BMW G310GS 2017 | 34.0 | 33.5 | -0.481 -> -0.433 s |
+| Aprilia RS 457 2024 | 47.6 | 46.9 | -0.089 -> -0.048 s |
+| Yamaha MT-03 2020 | 42.0 | 41.4 | -0.057 -> -0.017 s |
+| Kawasaki Versys 1000 SE 2022 | 120.0 | 118.3 | not scored |
+| Kawasaki Versys 1000 2019 | 120.0 | 118.3 | not scored |
+| BMW R 1250 GS 2019 | 136.0 | 134.1 | -0.118 -> -0.101 s |
+| Benelli 302R 2017 | 38.0 | 37.5 | -0.676 -> -0.596 s |
+| Royal Enfield Himalayan 411 2016 | 24.3 | 24.0 | -0.374 -> -0.354 s |
+| KTM RC 390 2022 | 43.4 | 42.9 | +0.607 -> +0.643 s |
+| Kawasaki Ninja ZX-7R 2000 | 122.0 | 120.7 | +0.058 -> +0.106 s |
+| Kawasaki Ninja 300 2013 | 38.5 | 38.9 | +0.059 -> +0.075 s |
+
+(Error is simulated minus published time. The rows that already carry the
+test bike's own dyno power move only through the shape of their curve.)
+
+### Choices worth knowing
+
+- **GSX-R1000 2017 stays at 148.6 kW.** Suzuki contradicts itself: the
+  European launch figure is 148.6 kW (202 PS), its digital library prints
+  145 kW (197 PS). The European press figure is the catalog's rule (section 5).
+- **1199 Panigale: 143 kW (191.8 hp), was 195.** Sections 8 and 9 left it
+  alone because it falls under the 194 hp line that picks the litre-sport
+  curve shape. Measured, that is worth 0.02 s (0.006 s quick to 0.016 s slow),
+  so the rating is applied and the line stays where it was.
+- **RC30: 82 kW at 11,000 rpm, was 118 hp.** The kW is MOTORRAD's; Honda
+  prints 112 CV. Honda's 7.1 kgm of torque is less than 82 kW needs at that
+  speed, so the stored torque stays.
+- **Z400: 35 kW.** The MotoStatz test names the 48 hp type; the European A2
+  type is 33.4 kW.
+- **Duke 200: 19 kW**, the export bike the test rode; KTM India prints 25 PS.
+- **CB 300R, CL500, 450MT, FTR 1200 S and the Royal Enfield 350s** take the
+  rating of the market their test was run in.
+- Where two model years differ by less than 2 % the row keeps the year its
+  test rode and a `note` in the field says so. Above 2 % the row needs a split
+  by year; those 17 rows are listed in `rated_power_unsourced.json` and are
+  the next step.
+
+### Weak reads
+
+Fifteen of the sourced rows rest on a weaker pair than the rule wants: no
+maker document with a kW figure (two databases, or the Dutch vehicle
+register), or a second read that repeats the maker's text. They carry a
+`weak` note in the field and `scripts/check_rated_power.py` prints how many
+there are, so a better document can replace them. The register is cited by
+name only, because its pages are keyed by licence plate.
+
+### Left open
+
+- **GSX-R 750 1985:** two market versions (74 kW in central Europe, about
+  105 bhp for Canada and most of Europe); the test does not say which it rode.
+- **Ninja 400:** Canada 36 kW, Europe 33.4 kW, Japan 35 kW, one read each for
+  the test bike's market.
+- **RS250:** 41 kW and 40 kW in Germany, 47 to 52 kW elsewhere.
+- **YZF-R15M:** the row is the Indian bike and both reads are Indonesian.
+
+### Effect
+
+Baselines are bit-identical. The headline goes from 0.2227 s to 0.2207 s over
+290, bias -0.0353 to -0.0344 s. By class: entry 150-200 0.2875 to 0.2729,
+cruisers 700-1300 0.2838 to 0.2734, 300-500 cc twins 0.2848 to 0.2751,
+300-500 cc singles 0.3571 to 0.3521, 200-300 cc 0.1721 to 0.1675, two-strokes
+0.2883 to 0.2944, litre sport 600-1000 0.1788 to 0.1778, sport twins 0.1738
+to 0.1741. The two-strokes get worse: the RGV250 goes from 0.58 s to 0.77 s
+slow, because its rated speed (and with it the tuned speed of its synthetic
+curve) is 11,000 rpm, not 10,500, and its weight in the score is small. The
+FTR 1200 S's drag area, fitted to its MotoStatz trap at 123 hp, was refitted
+at 120 hp (0.532 to 0.502 m2). The JL chamber row for the RD350 is capped at
+a fixed share of its smallest bike's rating and follows it (+8.63 to
++8.45 hp). The surrogate was retrained (v2.64), because 99 of 547 bikes had moved since v2.63. Report
+`reports/acc_final_2026_12_24_rated_power.json`.

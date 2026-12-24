@@ -12,17 +12,7 @@
    "detail": "27 hp @ 8000, 23.5 Nm @ 6500: 24.0 Nm at the power peak, 1.023 x peak torque"
   },
   {
-   "key": "Bajaj|Dominar 400|2019|torque-at-power-peak-above-peak-torque",
-   "why": "Not settled by a maker document yet.",
-   "detail": "40 hp @ 8000, 35 Nm @ 6250: 35.6 Nm at the power peak, 1.017 x peak torque"
-  },
-  {
    "key": "Bajaj|Pulsar NS 200|2017|torque-at-power-peak-above-peak-torque",
-   "why": "Not settled by a maker document yet.",
-   "detail": "24.2 hp @ 9000, 18.3 Nm @ 6500: 19.1 Nm at the power peak, 1.046 x peak torque"
-  },
-  {
-   "key": "Bajaj|Pulsar RS 200|2015|torque-at-power-peak-above-peak-torque",
    "why": "Not settled by a maker document yet.",
    "detail": "24.2 hp @ 9000, 18.3 Nm @ 6500: 19.1 Nm at the power peak, 1.046 x peak torque"
   },
@@ -97,6 +87,16 @@
    "detail": "126.2 hp @ 11500, 99 Nm @ 9500: torque at the power peak 0.789 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
+   "key": "Honda|CL500|2023|engine-family-rpm",
+   "why": "Each Honda press kit prints its own torque rpm: CL500 6,250, CMX500 Rebel 6,000.",
+   "detail": "46 hp @ 8500, 43.2 Nm @ 6250 vs Honda CMX500 Rebel (2017-2026) 45.6 hp @ 8500, 43.3 Nm @ 6000: same engine and figures, different rpm"
+  },
+  {
+   "key": "Honda|CMX500 Rebel|2017|engine-family-rpm",
+   "why": "Each Honda press kit prints its own torque rpm: CL500 6,250, CMX500 Rebel 6,000.",
+   "detail": "45.6 hp @ 8500, 43.3 Nm @ 6000 vs Honda CL500 (2023-2026) 46 hp @ 8500, 43.2 Nm @ 6250: same engine and figures, different rpm"
+  },
+  {
    "key": "Honda|RS150R (Malaysia)|2017|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "16.1 hp @ 9000, 13.8 Nm @ 7500 vs Honda CB150R StreetFire (Indonesia) (2017-2024) 16 hp @ 9000, 13.8 Nm @ 7000: same engine and figures, different rpm"
@@ -162,6 +162,31 @@
    "detail": "185 hp @ 12500, 125 Nm @ 9000: torque at the power peak 0.843 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
+   "key": "Royal Enfield|Classic 650|2025|engine-family-rpm",
+   "why": "Each maker document prints its own torque rpm: Royal Enfield 5,150 for the Interceptor and Continental GT (owner's manuals, April 2019 and June 2024) and 5,650 for the Super Meteor, Shotgun and Classic.",
+   "detail": "46.4 hp @ 7250, 52.3 Nm @ 5650 vs Royal Enfield Continental GT 650 (2018-2024) 46.8 hp @ 7250, 52.3 Nm @ 5150: same engine and figures, different rpm"
+  },
+  {
+   "key": "Royal Enfield|Continental GT 650|2018|engine-family-rpm",
+   "why": "Each maker document prints its own torque rpm: Royal Enfield 5,150 for the Interceptor and Continental GT (owner's manuals, April 2019 and June 2024) and 5,650 for the Super Meteor, Shotgun and Classic.",
+   "detail": "46.8 hp @ 7250, 52.3 Nm @ 5150 vs Royal Enfield Shotgun 650 (2024-2026) 46.4 hp @ 7250, 52.3 Nm @ 5650: same engine and figures, different rpm"
+  },
+  {
+   "key": "Royal Enfield|Interceptor 650|2018|engine-family-rpm",
+   "why": "Each maker document prints its own torque rpm: Royal Enfield 5,150 for the Interceptor and Continental GT (owner's manuals, April 2019 and June 2024) and 5,650 for the Super Meteor, Shotgun and Classic.",
+   "detail": "46.8 hp @ 7250, 52.3 Nm @ 5150 vs Royal Enfield Shotgun 650 (2024-2026) 46.4 hp @ 7250, 52.3 Nm @ 5650: same engine and figures, different rpm"
+  },
+  {
+   "key": "Royal Enfield|Shotgun 650|2024|engine-family-rpm",
+   "why": "Each maker document prints its own torque rpm: Royal Enfield 5,150 for the Interceptor and Continental GT (owner's manuals, April 2019 and June 2024) and 5,650 for the Super Meteor, Shotgun and Classic.",
+   "detail": "46.4 hp @ 7250, 52.3 Nm @ 5650 vs Royal Enfield Continental GT 650 (2018-2024) 46.8 hp @ 7250, 52.3 Nm @ 5150: same engine and figures, different rpm"
+  },
+  {
+   "key": "Royal Enfield|Super Meteor 650|2023|engine-family-rpm",
+   "why": "Each maker document prints its own torque rpm: Royal Enfield 5,150 for the Interceptor and Continental GT (owner's manuals, April 2019 and June 2024) and 5,650 for the Super Meteor, Shotgun and Classic.",
+   "detail": "46.4 hp @ 7250, 52.3 Nm @ 5650 vs Royal Enfield Continental GT 650 (2018-2024) 46.8 hp @ 7250, 52.3 Nm @ 5150: same engine and figures, different rpm"
+  },
+  {
    "key": "Suzuki|GSF1250 Bandit|2007|torque-fraction-below-verified",
    "why": "4T-4cyl band (torque at the power peak / peak torque >= 0.865, the ZX-14R's documented 147.2 kW @ 10,000 / 162.5 Nm @ 7,500) became active when the litre-sport audit added its maker-document rows (2026-12-16). This row's rating has not been read against a maker document yet.",
    "detail": "96.6 hp @ 7500, 108 Nm @ 3700: torque at the power peak 0.849 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
@@ -205,11 +230,6 @@
    "key": "Triumph|Speed Twin 900|2019|torque-fraction-below-verified",
    "why": "Not settled by a maker document yet.",
    "detail": "64.1 hp @ 7700, 80 Nm @ 5900: torque at the power peak 0.741 x peak torque, below 0.771, the lowest of 17 documented 4T-2cyl ratings"
-  },
-  {
-   "key": "Yamaha|RD350|1973|torque-at-power-peak-above-peak-torque",
-   "why": "Period two-stroke claim; no readable maker document found (reports/platform_rows_2026_12.md, two-stroke section).",
-   "detail": "39 hp @ 7500, 36 Nm @ 6500: 37.0 Nm at the power peak, 1.029 x peak torque"
   },
   {
    "key": "Yamaha|RD400 Daytona|1976|torque-at-power-peak-above-peak-torque",
