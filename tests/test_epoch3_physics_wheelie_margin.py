@@ -129,10 +129,23 @@ R2_SPEC_DATA = {
         "wet_mass_kg": None,
         "peak_power_hp": 213.0,
     },
-    "Royal Enfield|Classic 350|2021": {"dry_mass_kg": 195.0, "wet_mass_kg": None},
+    # 2026-12-24: its rating moved from 20.2 hp to Royal Enfield's 14.87 kW =
+    # 19.9 hp (reports/rated_power_2026_12.md section 15).
+    "Royal Enfield|Classic 350|2021": {
+        "dry_mass_kg": 195.0,
+        "wet_mass_kg": None,
+        "peak_power_hp": 20.2,
+    },
     # 2026-12 measured kerb weights: the 1199 Panigale took Sport Rider's
     # 191.9 kg scale figure in place of 164 kg stored as dry.
-    "Ducati|1199 Panigale|2012": {"dry_mass_kg": 164.0, "wet_mass_kg": None},
+    # 2026-12-24: its rating moved from 195 hp at 11,000 rpm to Ducati's 143 kW
+    # = 191.8 hp at 10,750 (reports/rated_power_2026_12.md section 15).
+    "Ducati|1199 Panigale|2012": {
+        "dry_mass_kg": 164.0,
+        "wet_mass_kg": None,
+        "peak_power_hp": 195.0,
+        "peak_power_rpm": 11000,
+    },
     # 2026-12 published kerb weights: the Duke 390 took KTM's kerb figure in
     # place of 149 kg stored as dry (scripts/published_kerb_weights.json).
     # 2026-12-15: its rating moved from 43.5 hp at 8,000 rpm / 37 Nm at

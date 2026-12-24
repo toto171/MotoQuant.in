@@ -93,7 +93,7 @@ def test_the_evo_has_no_launch_control(shipped, fresh):
 
 def test_the_evo_fits_dimsports_list_with_marks(shipped, fresh):
     models = NAMED_FITMENT[_PN]["add"]["models"]
-    assert len(models) == len(set(models)) == 242
+    assert len(models) == len(set(models)) == 233
     for row in (shipped[_PN], fresh):
         rules = _j(row["fitment_rules"])
         assert rules["match"]["models"] == models
@@ -101,8 +101,10 @@ def test_the_evo_fits_dimsports_list_with_marks(shipped, fresh):
         mark = _j(row["specifications"])["fit_check"]
         assert set(mark["checked"]) | set(mark["unverified"]) == set(models)
     checks = FIT_CHECKS[_PN]
-    assert len(checks["unverified"]) == 17
-    assert "Thruxton 1200 R (2016-2022)" in checks["unverified"]
+    assert len(checks["unverified"]) == 6
+    assert "MT-10 SP (2022-2026)" in checks["unverified"]
+    # Dimsport lists the Thruxton to 2016, for its Easy only (section 80)
+    assert "Thruxton 1200 R (2016-2022)" not in models
     # no make Dimsport does not list
     for name in models:
         assert not name.startswith(("Iron 883", "Scout", "Dominar", "Hayabusa"))

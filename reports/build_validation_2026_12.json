@@ -67,9 +67,9 @@
    ],
    "parts_skipped": [
     {
-     "part_number": "DJ-PC6",
+     "part_number": "RB-EVO-UNIV",
      "reason": "slot_taken",
-     "detail": "Dynojet Power Commander 6 (PC6) was not fitted: Termignoni Titanium Full System already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Termignoni Titanium Full System's power figure already includes an ECU map)."
+     "detail": "Rapid Bike EVO Fuel Injection Controller was not fitted: Termignoni Titanium Full System already takes the engine map (ECU flash, piggyback or fuel controller) slot, and a bike carries one (Termignoni Titanium Full System's power figure already includes an ECU map)."
     }
    ],
    "sim_stock": {
@@ -221,39 +221,39 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 14.5497,
-    "trap_mph": 92.77,
-    "sixty_ft_s": 1.923,
-    "wheel_hp": 37.24
+    "et_s": 14.6442,
+    "trap_mph": 91.99,
+    "sixty_ft_s": 1.9236,
+    "wheel_hp": 36.47
    },
    "sim_build": {
-    "et_s": 13.7753,
-    "trap_mph": 98.19,
-    "sixty_ft_s": 1.9193,
-    "wheel_hp": 45.6
+    "et_s": 13.8598,
+    "trap_mph": 97.79,
+    "sixty_ft_s": 1.9198,
+    "wheel_hp": 44.66
    },
    "headline_stock": null,
-   "sim_wheel_gain_pct": 22.45,
+   "sim_wheel_gain_pct": 22.46,
    "stock": {
     "et_s": 14.82,
     "trap_mph": 86.35,
-    "err_et_s": -0.2703,
-    "err_trap_mph": 6.42
+    "err_et_s": -0.1758,
+    "err_trap_mph": 5.64
    },
    "build": {
     "et_s": 13.91,
     "trap_mph": 92.3,
-    "err_et_s": -0.1347,
-    "err_trap_mph": 5.89,
+    "err_et_s": -0.0502,
+    "err_trap_mph": 5.49,
     "sixty_ft_s": null
    },
    "change": {
-    "sim_et_s": -0.7744,
+    "sim_et_s": -0.7844,
     "measured_et_s": -0.91,
-    "sim_trap_mph": 5.42,
+    "sim_trap_mph": 5.8,
     "measured_trap_mph": 5.95,
-    "err_et_s": 0.1356,
-    "err_trap_mph": -0.53
+    "err_et_s": 0.1256,
+    "err_trap_mph": -0.15
    }
   },
   {

@@ -35,7 +35,8 @@ logging.getLogger("motoquant").setLevel(logging.ERROR)
 
 MOTOSTATZ_SOURCE = "MotoStatz (Dragy, stock instrumented FTR 1200 S)"
 MOTOSTATZ_TRAP_KMH = 193.0
-FITTED_CDA_M2 = 0.532
+# 0.532 until 24 December 2026, refitted when the rating went from 123 to 120 hp
+FITTED_CDA_M2 = 0.502
 
 
 @pytest.fixture(scope="module")

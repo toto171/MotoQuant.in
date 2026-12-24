@@ -257,12 +257,12 @@ LITRE_LINES: dict[str, dict] = {
                 "M4 lists its 2021-2026 full systems for the ZX-10R; the "
                 "listings do not name the ZX-10RR"
             ),
-            _S1K_19: (
-                "M4 sells a 2020-2026 S1000RR header kit and slip-ons, not one "
-                "full system"
-            ),
         },
         "removed": {
+            _S1K_19: (
+                "M4's own 2020 S1000RR page lists two slip-ons and a header kit, "
+                "no full system (section 80)"
+            ),
             _GSXR_0102: "bolt-on only",
             _GSXR_0304: "bolt-on only",
             _GSXR_K5: "GP slip-on only",
@@ -311,6 +311,8 @@ LITRE_LINES: dict[str, dict] = {
             "https://sportbiketrackgear.com/m4-exhaust-slip-on-yamaha-r1-2007-08",
             "https://hhrperformance.com/products/m4-exhaust-full-system-with-"
             "carbon-fiber-canister-ka9774.oembed",
+            "https://m4exhaust.com/bmw/bmw-s1000rr/bmw-s1000rr-2020/",
+            "https://m4exhaust.com/product/2020-2026-bmw-s1000rr-header-kit/",
         ],
     },
     "TBR-M2-1K-FS": {
@@ -444,11 +446,16 @@ LITRE_LINES: dict[str, dict] = {
                 "Z1000SX 2014-2017"
             ),
         },
-        "unverified": {
-            _ZH2: "Akrapovič sells a Z H2 SE slip-on and a Z H2 header, not one system",
-            _M1KXR: "Akrapovič sells M1000XR slip-ons and optional headers only",
-        },
+        "unverified": {},
         "removed": {
+            _ZH2: (
+                "slip-ons, optional headers and noise dampers only on "
+                "Akrapovič's Z H2 list (section 80)"
+            ),
+            _M1KXR: (
+                "a Slip-On Line and an optional header (E-B10E9) only on "
+                "Akrapovič's S 1000 XR / M 1000 XR pages (section 80)"
+            ),
             _GSXR_0102: _NONE,
             _GSXR_0304: _NONE,
             _GSXR_K5: "slip-ons only (2005-2006 fitting sheet)",
@@ -513,6 +520,8 @@ LITRE_LINES: dict[str, dict] = {
             "s1000xr-m1000xr-2020-2026",
             "https://www.mecadata.com/pdf/akrapovic/Akrapovic_Suzuki_GSXR_1000_"
             "07-08_2.pdf",
+            "https://www.akrapovic.com/en/moto/product/20904?brandId=44&modelId=723&yearId=7392",
+            "https://www.akrapovic.com/en/moto/products/Kawasaki/Z-H2?brandId=31&modelId=1065",
         ],
     },
     "AR-SLIP-1K-TI": {
@@ -723,6 +732,13 @@ LITRE_LINES: dict[str, dict] = {
             "or SBK, by bike)"
         ),
         "listed": {
+            _GSXR_K5: (
+                "SBK carbon slip-on 7522, GSX-R 1000 2005-2006 (one dealer, no "
+                "longer available)"
+            ),
+            _GSXR_0911: (
+                "GP Pro dual slip-ons 245-8169, GSX-R1000 '09-'11 (one dealer)"
+            ),
             _GSXR_17: "LV-10, GSX-R1000 2017-2025",
             _R1_0708: "SBK Factory Evo II carbon slip-on 7771, R1 2007-2008",
             _R1_4C8: "SBK Factory Evo II carbon slip-on 7771, R1 2007-2008",
@@ -750,14 +766,6 @@ LITRE_LINES: dict[str, dict] = {
         },
         "unverified": {
             _GSXR_26: "LeoVince lists the LV-10 for the GSX-R1000 2017-2025",
-            _GSXR_K5: (
-                "both reads saw an SBK carbon slip-on page for the GSX-R 1000 "
-                "without years, linking item 7503 for 2005-2006; not read"
-            ),
-            _GSXR_0911: (
-                "an SBK Unlimited dual slip-on, GSX-R1000 2009-2011, seen only "
-                "as a marketplace listing title"
-            ),
             _ZH2: "LV Pro 1811-4081 is listed for the Z H2 2020-2024; the SE is not named",
         },
         "removed": {
@@ -813,6 +821,7 @@ LITRE_LINES: dict[str, dict] = {
             "https://www.ebay.com/itm/192384099946",
             "https://www.jpcycles.com/product/leovince-factory-s-exhaust-system-"
             "kawasaki-zx10r-2011-2015",
+            "https://www.raceparts.co.za/exhausts/4713-245-8169-leo-vince-gp-pro-slip-ons-gsx-r1000-09-11.html",
         ],
     },
 }

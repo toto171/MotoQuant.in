@@ -1,10 +1,6 @@
 {
  "about": "Catalog rows whose power is not yet a sourced maker rating (no rated_power field). scripts/check_rated_power.py fails on a row that has neither; take a row off this list by giving it the field, read in two sources (motoquant/scraper/rated_power.py).",
  "rows": {
-  "Aprilia|RS 457|2024": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
   "Aprilia|RS 660 Factory|2025": {
    "class": "sport_twin_600_1300",
    "why": "sources disagree: Motorrad & Reisen '105 PS ( 77,2 kW ) bei 10.400 U/min'; moto.it '105 CV - 73,5 kW' and motorcyclespecs '105 hp / 73.5 kW' print the 2021 RS 660's kW beside 105; Piaggio gives 105 HP with no kW"
@@ -15,19 +11,15 @@
   },
   "Aprilia|RS250|1995": {
    "class": "two_stroke",
-   "why": "not read yet"
+   "why": "sources disagree by market: Germany 41 kW for 1995-97 and 40 kW for 1998-2002 (MOTORRAD, Motorrad & Reisen), moto.it 47.8 and 47 kW, Total Motorcycle 52.2 kW; no Aprilia document prints a figure"
   },
   "Aprilia|RSV4 1100 Factory FW1A|2025": {
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Aprilia|RSV4 Factory|2021": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
   "Aprilia|Tuono 1000 R|2006": {
    "class": "sport_twin_600_1300",
-   "why": "row spans the 2007 update: Motorrad & Reisen 2006 '133 PS ( 97,1 kW )', 2007 '139 PS ( 101,5 kW )', 2008-11 99,8 kW; the bound Sport Rider test is a 2007 bike; needs a split by year"
+   "why": "98 kW for 2006, 102 kW for 2007-10 (Aprilia); needs a split by year"
   },
   "Aprilia|Tuono 457 (2025-2026)|2025": {
    "class": "mid_twin_300_500",
@@ -37,15 +29,7 @@
    "class": "adventure",
    "why": "not read yet"
   },
-  "BMW|F850GS|2018": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
   "BMW|G 310 RR|2024": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "BMW|G310GS|2017": {
    "class": "single_300_500",
    "why": "not read yet"
   },
@@ -65,45 +49,13 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "BMW|M 1000 R|2023": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
   "BMW|M 1000 XR|2024": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "BMW|M1000RR|2021": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "BMW|R 1250 GS|2019": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "BMW|R 1250 RT|2021": {
-   "class": "touring",
-   "why": "not read yet"
-  },
-  "BMW|R 1300 GS|2024": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "BMW|R1200GS|2013": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "BMW|S 1000 RR|2015": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "BMW|S 1000 RR|2019": {
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
   "BMW|S1000XR|2020": {
    "class": "adventure",
-   "why": "not read yet"
+   "why": "121 kW for 2020-23, 125 kW from 2024 (BMW, two reads each); needs a split by year"
   },
   "BSA|Gold Star 650|2022": {
    "class": "single_300_500",
@@ -123,10 +75,6 @@
   },
   "Bajaj|Dominar 250|2020": {
    "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Bajaj|Dominar 400|2019": {
-   "class": "single_300_500",
    "why": "not read yet"
   },
   "Bajaj|Freedom 125|2024": {
@@ -149,10 +97,6 @@
    "class": "entry_200_300",
    "why": "not read yet"
   },
-  "Bajaj|Pulsar F250|2021": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
   "Bajaj|Pulsar N125|2024": {
    "class": "commuter_sub150",
    "why": "not read yet"
@@ -165,13 +109,9 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Bajaj|Pulsar N250|2021": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
   "Bajaj|Pulsar NS 200|2017": {
    "class": "entry_150_200",
-   "why": "not read yet"
+   "why": "23.5 PS for the BS IV bike to 2020, 18 kW for the BS VI bike, which has its own row; the row needs narrowing"
   },
   "Bajaj|Pulsar NS125|2021": {
    "class": "commuter_sub150",
@@ -181,24 +121,12 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Bajaj|Pulsar NS200 BS6|2020": {
-   "class": "entry_150_200",
-   "why": "not read yet"
-  },
-  "Bajaj|Pulsar NS200|2012": {
-   "class": "entry_150_200",
-   "why": "not read yet"
-  },
   "Bajaj|Pulsar NS400Z|2024": {
    "class": "single_300_500",
-   "why": "not read yet"
+   "why": "40 PS for 2024 to mid-2025 (Bajaj, no kW), 31.63 kW after; needs a split by year"
   },
   "Bajaj|Pulsar P150|2023": {
    "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Bajaj|Pulsar RS 200|2015": {
-   "class": "entry_150_200",
    "why": "not read yet"
   },
   "Benda|Chinchilla 500 (2024-2026)|2024": {
@@ -208,10 +136,6 @@
   "Benda|LFC 700 (2022-2026)|2022": {
    "class": "mid_twin_500_700",
    "why": "no maker kW found: Visordown prints 83 bhp at 10,000 rpm for the standard tune (90 bhp high-power), 1000PS 86 HP at 10,300; sources disagree"
-  },
-  "Benelli|302R|2017": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
   },
   "Benelli|Imperiale 400|2019": {
    "class": "single_300_500",
@@ -249,10 +173,6 @@
    "class": "entry_200_300",
    "why": "not read yet"
   },
-  "CFMoto|450MT|2024": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
   "CFMoto|450NK|2024": {
    "class": "mid_twin_300_500",
    "why": "not read yet"
@@ -277,29 +197,13 @@
    "class": "adventure",
    "why": "not read yet"
   },
-  "Ducati|1098|2007": {
-   "class": "sport_twin_600_1300",
-   "why": "sources convert 160 as mechanical hp: Motorrad & Reisen '160 PS ( 119 kW )' (no rpm), Total Motorcycle 1098 S '119.3 kw - 160 hp @ 9750rpm'; 160 PS would be 117.7 kW; no Ducati document read; not settled"
-  },
-  "Ducati|1199 Panigale|2012": {
-   "class": "sport_twin_600_1300",
-   "why": "maker figure read (motorcyclespecs 143 kW / 195 hp @ 10,750 rpm; Motorrad & Reisen 195 PS / 144 kW @ 10,750 rpm), not applied: 143-144 kW is 191.8-193.1 hp, which crosses LITRE_SPORT_MIN_HP (194) that keys the defaults.py curve shape for every category, next to the GSX-R1000R 2026 at 192.4; the line needs a decision first"
-  },
   "Ducati|996 Biposto (1999-2001)|1999": {
    "class": "sport_twin_600_1300",
    "why": "sources disagree: Motorrad & Reisen 1999 '112 PS ( 81,8 kW ) bei 8.500 U/min'; Total Motorcycle 2001 '112 hp (83.5 kW)' converts the figure as mechanical hp; no Ducati kW read"
   },
   "Ducati|999|2003": {
    "class": "sport_twin_600_1300",
-   "why": "row spans the 2005 update: the 2003-04 999 is 124 PS (Motorrad & Reisen 90,5 kW @ 9,500 rpm, 102 Nm @ 8,000; motorcyclespecs 90.4 kW) and the 2005-06 bike 140 PS (Motorrad & Reisen 102,2 kW @ 9,500 rpm, 111 Nm); the row carries 140 hp @ 9,750 and Sport Rider tests of both years ('03 and '05, each with measured wheel power) bind to it; needs a split by year"
-  },
-  "Ducati|DesertX|2022": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "Ducati|Diavel V4|2023": {
-   "class": "cruiser_700_1300",
-   "why": "not read yet"
+   "why": "91 kW for 2003-04; for 2005-06 Ducati's manual prints 100 kW and its advertising 103 kW; needs a split by year"
   },
   "Ducati|Hypermotard 698 Mono|2024": {
    "class": "single_300_500",
@@ -313,41 +217,17 @@
    "class": "adventure",
    "why": "not read yet"
   },
-  "Ducati|Multistrada V4|2021": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "Ducati|Panigale V4R|2019": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Ducati|Panigale V4|2018": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
   "Ducati|Panigale V4|2025": {
    "class": "litre_sport_195p",
    "why": "not read yet"
-  },
-  "Ducati|Scrambler 1100|2018": {
-   "class": "sport_twin_600_1300",
-   "why": "sources disagree: Ducati's 2018 owner's manual '86 CV (63 kW) a 7.500' is a roller-bench figure by its own footnote (homologation may differ); Motorrad & Reisen 2018-19 '84,5 PS ( 61,7 kW )'"
   },
   "Ducati|Scrambler Icon 800|2015": {
    "class": "sport_twin_600_1300",
    "why": "row spans the Euro 4 update: Motorrad & Reisen 2015-17 '75 PS ( 54,7 kW )' (Total Motorcycle 2015 '75 hp (55 kW)'), 2018-22 '73 PS ( 54 kW )'; the stored 73 hp and 67 Nm are the 2018 figures; needs a split by year"
   },
-  "Ducati|Streetfighter V4 SP|2022": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
   "Ducati|Streetfighter V4S|2024": {
    "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Ducati|Streetfighter V4|2020": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
+   "why": "153 kW for the 2024 bike, 157.4 kW for the 2025 generation (Ducati, Motorrad & Reisen); needs a split by year"
   },
   "EBR|1190RX (2014-2016)|2014": {
    "class": "sport_twin_600_1300",
@@ -377,10 +257,6 @@
    "class": "cruiser_1300p",
    "why": "not read yet"
   },
-  "Harley-Davidson|Nightster|2022": {
-   "class": "cruiser_700_1300",
-   "why": "not read yet"
-  },
   "Harley-Davidson|Pan America 1250|2021": {
    "class": "adventure",
    "why": "not read yet"
@@ -389,20 +265,8 @@
    "class": "cruiser_1300p",
    "why": "not read yet"
   },
-  "Harley-Davidson|Sportster S|2021": {
-   "class": "cruiser_700_1300",
-   "why": "not read yet"
-  },
   "Harley-Davidson|Street Bob 114 (2021-2026)|2021": {
    "class": "cruiser_1300p",
-   "why": "not read yet"
-  },
-  "Harley-Davidson|V-Rod Muscle|2009": {
-   "class": "cruiser_700_1300",
-   "why": "not read yet"
-  },
-  "Harley-Davidson|VRSCA V-Rod|2002": {
-   "class": "cruiser_700_1300",
    "why": "not read yet"
   },
   "Harley-Davidson|X440|2023": {
@@ -435,11 +299,11 @@
   },
   "Hero|XPulse 200T|2021": {
    "class": "entry_150_200",
-   "why": "not read yet"
+   "why": "13.3 kW for the 2-valve bike, 14.1 kW for the 4-valve one (Hero); needs a split by year"
   },
   "Hero|Xpulse 200|2019": {
    "class": "entry_150_200",
-   "why": "not read yet"
+   "why": "13.5 kW for 2019, 13.3 kW for 2020-21, 14.1 kW for the 4-valve bike (Hero); needs a split by year"
   },
   "Hero|Xpulse 210|2025": {
    "class": "entry_200_300",
@@ -465,16 +329,8 @@
    "class": "entry_200_300",
    "why": "not read yet"
   },
-  "Honda|CB 300R|2019": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
   "Honda|CB Hornet 160R|2016": {
    "class": "entry_150_200",
-   "why": "not read yet"
-  },
-  "Honda|CB1100|2013": {
-   "class": "big_road_1100p",
    "why": "not read yet"
   },
   "Honda|CB125R|2018": {
@@ -489,28 +345,12 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Honda|CB300F|2022": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Honda|CB350RS|2021": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
   "Honda|CB400X (2023-2026)|2023": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
-  "Honda|CB500F|2019": {
    "class": "mid_twin_300_500",
    "why": "not read yet"
   },
   "Honda|CB500X|2019": {
    "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
-  "Honda|CBR 250R|2011": {
-   "class": "entry_200_300",
    "why": "not read yet"
   },
   "Honda|CBR1000RR-R Fireblade SP|2020": {
@@ -541,32 +381,8 @@
    "class": "entry_200_300",
    "why": "not read yet"
   },
-  "Honda|CBR300R|2014": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Honda|CBR500R|2022": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
-  "Honda|CBR900RR Fireblade|1992": {
-   "class": "litre_sport_600_1000",
-   "why": "sources disagree: motorcyclespecs 1992 '89.7 kW / 122 hp @ 10500rpm'; Motorrad & Reisen '125 PS (92 kW) bei 10.000'; Honda's CBR history page prints no power; no Honda document read"
-  },
-  "Honda|CBR954RR Fireblade|2002": {
-   "class": "litre_sport_600_1000",
-   "why": "sources disagree: motorcyclespecs '113 kW / 154 hp @ 11250'; Motorrad & Reisen '150 PS (110 kW)'; Honda's Japanese news page is the domestic 67 kW bike"
-  },
   "Honda|CL250|2023": {
    "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Honda|CL500|2023": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
-  "Honda|CMX500 Rebel|2017": {
-   "class": "mid_twin_300_500",
    "why": "not read yet"
   },
   "Honda|CR500R|1989": {
@@ -577,20 +393,12 @@
    "class": "adventure",
    "why": "not read yet"
   },
-  "Honda|CRF1100L Africa Twin|2020": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
   "Honda|CRF250L (2021-2024)|2021": {
    "class": "entry_200_300",
    "why": "not read yet"
   },
   "Honda|CRF300L Rally|2021": {
    "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Honda|Grom MSX125|2022": {
-   "class": "commuter_sub150",
    "why": "not read yet"
   },
   "Honda|H'ness CB350|2020": {
@@ -605,14 +413,6 @@
    "class": "commuter_sub150",
    "why": "not read yet"
   },
-  "Honda|NC750X|2021": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "Honda|NS400R|1985": {
-   "class": "two_stroke",
-   "why": "not read yet"
-  },
   "Honda|NSR250R SP|1990": {
    "class": "two_stroke",
    "why": "not read yet"
@@ -625,16 +425,8 @@
    "class": "mid_twin_300_500",
    "why": "not read yet"
   },
-  "Honda|RC30 (VFR750R)|1988": {
-   "class": "litre_sport_600_1000",
-   "why": "the same 112 read as PS and as hp: Motorrad & Reisen '112 PS ( 82 kW )' (no rpm), motorcyclespecs '83.5 kW / 112 hp @ 11500 rpm'; both well under the stored 118; no Honda document read"
-  },
   "Honda|RS150R (Malaysia)|2017": {
    "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Honda|Rebel 1100|2021": {
-   "class": "cruiser_700_1300",
    "why": "not read yet"
   },
   "Honda|SP 125|2019": {
@@ -661,29 +453,17 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Honda|VTR1000 SP2 (RC51)|2002": {
-   "class": "sport_twin_600_1300",
-   "why": "sources differ: motorcyclespecs 100 kW / 136 hp @ 9,500 rpm and 105 Nm @ 8,000 against Motorrad & Reisen 135 PS (99 kW) @ 10,000 rpm and 102 Nm; no Honda document read; not settled"
-  },
   "Honda|Winner X (Vietnam)|2019": {
    "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Honda|X-ADV 750|2021": {
-   "class": "adventure",
    "why": "not read yet"
   },
   "Honda|X-Blade 160|2018": {
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Honda|XL750 Transalp|2023": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
   "Husqvarna|701 Supermoto|2016": {
    "class": "single_300_500",
-   "why": "not read yet"
+   "why": "49 kW for 2016, 55 kW from 2017; needs a split by year"
   },
   "Husqvarna|Norden 901 Expedition|2025": {
    "class": "adventure",
@@ -707,14 +487,6 @@
   },
   "Husqvarna|Vitpilen 401|2020": {
    "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Husqvarna|Vitpilen 701|2018": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Hyosung|GT250R|2008": {
-   "class": "entry_200_300",
    "why": "not read yet"
   },
   "Hyosung|GT650R|2010": {
@@ -745,18 +517,6 @@
    "class": "cruiser_1300p",
    "why": "not read yet"
   },
-  "Indian|FTR 1200 S|2019": {
-   "class": "cruiser_700_1300",
-   "why": "not read yet"
-  },
-  "Indian|Scout Bobber|2025": {
-   "class": "cruiser_700_1300",
-   "why": "not read yet"
-  },
-  "Indian|Scout|2015": {
-   "class": "cruiser_700_1300",
-   "why": "not read yet"
-  },
   "Indian|Sport Chief (2023-2026)|2023": {
    "class": "cruiser_1300p",
    "why": "not read yet"
@@ -775,7 +535,7 @@
   },
   "KTM|1190 RC8 R|2009": {
    "class": "sport_twin_600_1300",
-   "why": "row spans the 2011 update: Motorrad & Reisen 2009-10 '167,6 PS ( 122,4 kW )', 2011 '175 PS ( 128,8 kW )'; Cycle World 2010 and Sport Rider 2012 tests both bind; needs a split by year"
+   "why": "advertised 125 kW for 2009-10 and 129 kW from 2011 (type approval 121 and 125 kW); needs a split by year"
   },
   "KTM|125 Duke|2017": {
    "class": "commuter_sub150",
@@ -783,10 +543,6 @@
   },
   "KTM|1290 Super Adventure R|2021": {
    "class": "adventure",
-   "why": "not read yet"
-  },
-  "KTM|1290 Super Duke R|2022": {
-   "class": "big_road_1100p",
    "why": "not read yet"
   },
   "KTM|160 Duke (2025-2026)|2025": {
@@ -811,42 +567,18 @@
   },
   "KTM|390 Adventure|2020": {
    "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "KTM|390 Duke Gen 3|2024": {
-   "class": "single_300_500",
-   "why": "not read yet"
+   "why": "32 kW for the 373 cc bike to 2024, 33 kW for the 399 cc bike from 2025; needs a split by year"
   },
   "KTM|690 Duke R|2012": {
    "class": "single_300_500",
-   "why": "not read yet"
+   "why": "51.5 kW to 2015, 55 kW for 2016-17; needs a split by year"
   },
   "KTM|690 SMC R|2019": {
    "class": "single_300_500",
    "why": "not read yet"
   },
-  "KTM|790 Adventure|2019": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
   "KTM|890 Adventure R|2021": {
    "class": "adventure",
-   "why": "not read yet"
-  },
-  "KTM|Duke 200|2017": {
-   "class": "entry_150_200",
-   "why": "not read yet"
-  },
-  "KTM|Duke 250|2017": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "KTM|Duke 390|2013": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "KTM|Duke 390|2017": {
-   "class": "single_300_500",
    "why": "not read yet"
   },
   "KTM|RC 125|2017": {
@@ -859,14 +591,6 @@
   },
   "KTM|RC 390 Gen 3|2024": {
    "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "KTM|RC 390|2022": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Kawasaki|750 H2 Mach IV|1972": {
-   "class": "two_stroke",
    "why": "not read yet"
   },
   "Kawasaki|Eliminator 450|2024": {
@@ -889,13 +613,9 @@
    "class": "two_stroke",
    "why": "not read yet"
   },
-  "Kawasaki|Ninja 300|2013": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
   "Kawasaki|Ninja 400|2018": {
    "class": "mid_twin_300_500",
-   "why": "not read yet"
+   "why": "split by market: Kawasaki Canada 36 kW {49 PS} (Total Motorcycle's copy only), Europe 33.4 kW {45 PS}, Japan 35 kW; the row's 48.3 hp is the 36 kW, which MotoStatz's '49 hp at the crank' supports and inSella's own dyno (46.2 CV at the wheel) allows; no second kW read of it"
   },
   "Kawasaki|Ninja 500|2024": {
    "class": "mid_twin_300_500",
@@ -905,64 +625,24 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Kawasaki|Ninja H2R|2015": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
   "Kawasaki|Ninja H2|2015": {
    "class": "litre_sport_195p",
-   "why": "not read yet"
+   "why": "147.2 kW static for 2015-16, 150.8 kW for 2017-18, 170 kW from 2019 (Kawasaki); needs a split by year"
   },
   "Kawasaki|Ninja RR Mono 250 (Indonesia)|2014": {
    "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-10RR|2021": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-10R|2011": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-10R|2021": {
-   "class": "litre_sport_195p",
    "why": "not read yet"
   },
   "Kawasaki|Ninja ZX-12R (2000-2006)|2000": {
    "class": "big_road_1100p",
    "why": "not read yet"
   },
-  "Kawasaki|Ninja ZX-14R|2012": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
   "Kawasaki|Ninja ZX-25R (Indonesia)|2020": {
-   "class": "small_i4_screamer",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-4RR|2023": {
    "class": "small_i4_screamer",
    "why": "not read yet"
   },
   "Kawasaki|Ninja ZX-4R|2024": {
    "class": "small_i4_screamer",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-6R|2003": {
-   "class": "litre_sport_600_1000",
-   "why": "static rating unsettled: motorcyclespecs 2003 '86 kW / 118 hp @ 12500'; Motorrad & Reisen 2003 '125 PS (92 kW)' (no rpm, likely ram air) and 2004 '118 PS (86,8 kW) bei 13.000'; no Kawasaki document read"
-  },
-  "Kawasaki|Ninja ZX-7R|2000": {
-   "class": "litre_sport_600_1000",
-   "why": "sources disagree: motorcyclespecs 1998-99 table '83.4 kW / 111.9 hp @ 11700' vs its text '91kW (122bhp)'; no Kawasaki document read"
-  },
-  "Kawasaki|Versys 1000 SE|2022": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "Kawasaki|Versys 1000|2019": {
-   "class": "adventure",
    "why": "not read yet"
   },
   "Kawasaki|Versys-X 300|2017": {
@@ -977,14 +657,6 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Kawasaki|Z H2|2020": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Kawasaki|Z400|2019": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
   "Kawasaki|Z500|2024": {
    "class": "mid_twin_300_500",
    "why": "not read yet"
@@ -996,10 +668,6 @@
   "Kawasaki|ZRX1200R (2001-2008)|2001": {
    "class": "big_road_1100p",
    "why": "not read yet"
-  },
-  "Kawasaki|ZX-9R Ninja|1994": {
-   "class": "litre_sport_600_1000",
-   "why": "sources disagree: motorcyclespecs 1994 '139 hp / 103.6 kW @ 10500' vs Bennetts '125bhp (93.2kW) @ 10,500rpm'; Motorrad & Reisen starts at 1995 '141 PS (102,9 kW)'"
   },
   "Kove|450 Rally (2023-2026)|2023": {
    "class": "single_300_500",
@@ -1014,10 +682,6 @@
    "why": "not read yet"
   },
   "MV Agusta|Brutale 1000 RR Assen|2024": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "MV Agusta|Brutale 1000 RR|2019": {
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
@@ -1039,7 +703,7 @@
   },
   "Moto Guzzi|V85 TT|2019": {
    "class": "adventure",
-   "why": "not read yet"
+   "why": "59 kW for 2019-20, 56 kW for 2021-23, 58.8 kW from 2024 (Moto Guzzi sheets, moto.it); needs a split by year"
   },
   "Norton|Commando 961 SP|2023": {
    "class": "sport_twin_600_1300",
@@ -1065,43 +729,7 @@
    "class": "single_300_500",
    "why": "not read yet"
   },
-  "Royal Enfield|Classic 350|2021": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Royal Enfield|Continental GT 650|2018": {
-   "class": "sport_twin_600_1300",
-   "why": "sources disagree on the 2018 rating (47 PS): Motorrad & Reisen 2018 '47 PS ( 34,3 kW ) bei 7.250 U/min', its Interceptor 650 2018 '47 PS ( 35 kW )'; Royal Enfield's EU sheet '34.9 kW @ 7250 rpm' is the 2026 update"
-  },
   "Royal Enfield|Goan Classic 350|2024": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Royal Enfield|Guerrilla 450|2024": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Royal Enfield|Himalayan 411|2016": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Royal Enfield|Himalayan 450|2024": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Royal Enfield|Hunter 350|2022": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Royal Enfield|Interceptor 650|2018": {
-   "class": "sport_twin_600_1300",
-   "why": "sources disagree on the 2018 rating (47 PS): Motorrad & Reisen 2018 '47 PS ( 35 kW ) bei 7.100 U/min', its Continental GT 650 2018 '47 PS ( 34,3 kW ) bei 7.250'; Royal Enfield's EU sheet '34.9 kW @ 7250 rpm' is the 2026 update"
-  },
-  "Royal Enfield|Meteor 350|2020": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Royal Enfield|Scram 411|2022": {
    "class": "single_300_500",
    "why": "not read yet"
   },
@@ -1113,17 +741,9 @@
    "class": "single_300_500",
    "why": "not read yet"
   },
-  "Suzuki|B-King|2008": {
-   "class": "big_road_1100p",
-   "why": "not read yet"
-  },
-  "Suzuki|GSX-R 1000|2017": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
   "Suzuki|GSX-R 750|1985": {
    "class": "litre_sport_600_1000",
-   "why": "export rating unsettled: totalmotorcycle '100 hp (74.6 kW) @ 10500', Visordown '106bhp @ 10,500'; the Suzuki archive prints the Japanese 56.6 kW (77 PS)"
+   "why": "two market versions: 74 kW (100 PS) in central Europe (Suzuki Austria, the Dutch register, MOTORRAD) and about 105 bhp for Canada and most of Europe, which the scored Cycle World test names; no Suzuki document prints the second"
   },
   "Suzuki|GSX-R125|2017": {
    "class": "commuter_sub150",
@@ -1135,7 +755,7 @@
   },
   "Suzuki|GSX-S750|2015": {
    "class": "litre_sport_600_1000",
-   "why": "market/year: the 2015 US GSX-S750 was the renamed GSR750 (Suzuki archive GSR750 78 kW/106 PS; Motorrad & Reisen 2015 '106 PS (77,4 kW)'); 114 is the 2017 model's PS (archive 2017 '83kW(112PS)'). Needs a year/market split, not a unit fix"
+   "why": "78 kW for 2015-16 (GSR750 engine), 84 kW from 2017 (Suzuki press kit); needs a split by year"
   },
   "Suzuki|GSX1400 (2001-2008)|2001": {
    "class": "big_road_1100p",
@@ -1149,24 +769,12 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Suzuki|Gixxer 250|2019": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
   "Suzuki|Gixxer SF 150|2019": {
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Suzuki|Gixxer SF 250|2019": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
   "Suzuki|Hayabusa 25th Anniversary|2024": {
    "class": "big_road_1100p",
-   "why": "not read yet"
-  },
-  "Suzuki|Hayabusa|2008": {
-   "class": "litre_sport_195p",
    "why": "not read yet"
   },
   "Suzuki|Hayabusa|2021": {
@@ -1177,36 +785,16 @@
    "class": "two_stroke",
    "why": "not read yet"
   },
-  "Suzuki|RGV250 Gamma|1991": {
-   "class": "two_stroke",
-   "why": "not read yet"
-  },
   "Suzuki|Raider R150 Fi (2017-2026)|2017": {
    "class": "commuter_sub150",
    "why": "not read yet"
   },
   "Suzuki|SV650X|2018": {
    "class": "sport_twin_600_1300",
-   "why": "sources disagree: Le Repaire des Motards 2018 '76 cv à 8.500 tours/minute' (the SV650's 56 kW), Motorrad & Reisen 2018-20 '75 PS ( 54,7 kW ) bei 8.400 U/min'; no Suzuki kW for the X read"
-  },
-  "Suzuki|V-Strom 1050|2020": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "Suzuki|V-Strom 1050|2023": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "Suzuki|V-Strom 800DE|2023": {
-   "class": "adventure",
-   "why": "not read yet"
+   "why": "56 kW for 2018-20, 54 kW from 2021 (Suzuki); needs a split by year"
   },
   "Suzuki|V-Strom SX 250|2022": {
    "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "TVS|Apache RR 310|2018": {
-   "class": "single_300_500",
    "why": "not read yet"
   },
   "TVS|Apache RTR 160 2V|2018": {
@@ -1225,14 +813,6 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "TVS|Apache RTR 200 4V|2016": {
-   "class": "entry_150_200",
-   "why": "not read yet"
-  },
-  "TVS|Apache RTR 310|2024": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
   "TVS|NTorq 125 Race XP|2021": {
    "class": "commuter_sub150",
    "why": "not read yet"
@@ -1249,23 +829,11 @@
    "class": "cruiser_700_1300",
    "why": "not read yet"
   },
-  "Triumph|Daytona 955i|2002": {
-   "class": "litre_sport_600_1000",
-   "why": "the same 147 read as PS and as hp: Motorrad & Reisen 2002 '147 PS ( 108 kW ) bei 10.700', motorcyclespecs 2002 '110 kW / 147 hp @ 10700 rpm'; no Triumph document read"
-  },
-  "Triumph|Rocket 3 R|2020": {
-   "class": "cruiser_1300p",
-   "why": "not read yet"
-  },
   "Triumph|Scrambler 1200 XE|2023": {
    "class": "adventure",
    "why": "not read yet"
   },
   "Triumph|Scrambler 400X|2023": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
-  "Triumph|Speed 400|2023": {
    "class": "single_300_500",
    "why": "not read yet"
   },
@@ -1295,7 +863,7 @@
   },
   "Triumph|Tiger 900 Rally|2020": {
    "class": "adventure",
-   "why": "not read yet"
+   "why": "70 kW for 2020-23, 79.5 kW from 2024 (Triumph, Motorrad & Reisen); needs a split by year"
   },
   "Triumph|Tiger Sport 660|2022": {
    "class": "mid_twin_500_700",
@@ -1325,24 +893,12 @@
    "class": "commuter_sub150",
    "why": "not read yet"
   },
-  "Yamaha|FZ25|2017": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
   "Yamaha|FZS 25|2023": {
    "class": "entry_200_300",
    "why": "not read yet"
   },
-  "Yamaha|MT-03|2020": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
   "Yamaha|MT-125|2020": {
    "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Yamaha|MT-15 (Indonesia)|2019": {
-   "class": "entry_150_200",
    "why": "not read yet"
   },
   "Yamaha|MT-15 V1|2019": {
@@ -1353,19 +909,7 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Yamaha|MT-25|2014": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Yamaha|RD350|1973": {
-   "class": "two_stroke",
-   "why": "not read yet"
-  },
   "Yamaha|RD400 Daytona|1976": {
-   "class": "two_stroke",
-   "why": "not read yet"
-  },
-  "Yamaha|RD500LC|1984": {
    "class": "two_stroke",
    "why": "not read yet"
   },
@@ -1385,10 +929,6 @@
    "class": "two_stroke",
    "why": "not read yet"
   },
-  "Yamaha|SR400|2014": {
-   "class": "single_300_500",
-   "why": "not read yet"
-  },
   "Yamaha|Super Tenere XT1200Z|2014": {
    "class": "adventure",
    "why": "not read yet"
@@ -1397,24 +937,12 @@
    "class": "two_stroke",
    "why": "not read yet"
   },
-  "Yamaha|Tracer 9 GT|2021": {
-   "class": "touring",
-   "why": "not read yet"
-  },
   "Yamaha|VMAX 1200 (1985-2007)|1985": {
    "class": "big_road_1100p",
    "why": "not read yet"
   },
-  "Yamaha|VMAX 1700|2009": {
-   "class": "cruiser_1300p",
-   "why": "not read yet"
-  },
   "Yamaha|XSR125|2021": {
    "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Yamaha|XSR155|2019": {
-   "class": "entry_150_200",
    "why": "not read yet"
   },
   "Yamaha|Y15ZR (Malaysia)|2015": {
@@ -1433,10 +961,6 @@
    "class": "commuter_sub150",
    "why": "not read yet"
   },
-  "Yamaha|YZF-R15 V2|2011": {
-   "class": "commuter_sub150",
-   "why": "not read yet"
-  },
   "Yamaha|YZF-R15 V3|2017": {
    "class": "entry_150_200",
    "why": "not read yet"
@@ -1447,15 +971,7 @@
   },
   "Yamaha|YZF-R15M|2021": {
    "class": "entry_150_200",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R1M|2015": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R1|2015": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
+   "why": "the row is the Indian bike (18.4 PS, 14.2 Nm); the two reads in hand (Yamaha Indonesia, Otomotifnet: 14.2 kW, 14.7 Nm) are of the Indonesian one"
   },
   "Yamaha|YZF-R25 (Indonesia)|2014": {
    "class": "entry_200_300",

@@ -99,6 +99,19 @@ def test_hp_needs_a_reason_and_a_figure_is_positive():
     assert _one({"kw": 0, "reads": READS}, 0.0)[0] == ["rated-power-shape"]
 
 
+def test_an_empty_note_or_weak_reason_fails():
+    base = {"kw": 118.0, "reads": READS}
+    assert _one({**base, "weak": "two databases"}, 158.2)[0] == []
+    assert _one({**base, "weak": " "}, 158.2)[0] == ["rated-power-shape"]
+    assert _one({**base, "note": ""}, 158.2)[0] == ["rated-power-shape"]
+
+
+def test_no_licence_plate_address_in_the_reads(catalog):
+    """voertuig.net addresses carry a licence plate: cite the register."""
+    entries, _ = catalog
+    assert not [k for k, e in entries.items() if "voertuig" in str(e["rated"])]
+
+
 def test_an_unsourced_row_must_be_listed_and_a_listing_must_not_go_stale():
     entries = {KEY: {"hp": 150.0, "rated": None, "file": "f", "line": 1}}
     findings, counts = G.scan(entries, {KEY: "touring"}, {})

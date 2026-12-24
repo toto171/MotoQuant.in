@@ -103,7 +103,8 @@ def test_the_rating_is_yamahas_kilowatts_in_hp():
         if s.manufacturer == "Yamaha" and s.model_name == "MT-15 (Indonesia)"
     ]
     assert len(mt15) == 1
-    assert mt15[0].peak_power_hp == spec.peak_power_hp
+    # the same 14.2 kW through the rated_power field (kW x 1.341, one decimal)
+    assert mt15[0].peak_power_hp == round(14.2 * 1.341, 1)
 
 
 def test_the_wheel_curve_sits_between_otomotifs_dyno_readings():

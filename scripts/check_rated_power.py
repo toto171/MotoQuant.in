@@ -140,6 +140,9 @@ def check_rated(rated: dict, hp: float | None) -> list[tuple[str, str]]:
         found.append(("rated-power-reads", f"{len(sources)} read(s); two needed"))
     elif len(set(sources)) < len(sources):
         found.append(("rated-power-reads", "two reads name the same source"))
+    for extra in ("note", "weak"):
+        if extra in rated and not str(rated[extra] or "").strip():
+            found.append(("rated-power-shape", f"{extra!r} is empty"))
     derived = hp_from_rated(rated)
     if hp is None or abs(hp - derived) > HP_TOL:
         unit = f"{kw:g} kW x 1.341" if kw is not None else f"{rhp:g} hp"
@@ -265,6 +268,14 @@ def main() -> int:
     for f in findings:
         print(f"{f['code']:22} {' | '.join(map(str, f['bike']))}: {f['detail']}")
     print(residual_table(counts))
+    weak = sum(
+        1
+        for k in tags
+        if (entries.get(k) or {}).get("rated", {}) and entries[k]["rated"].get("weak")
+    )
+    print(
+        f"{weak} of the sourced rows rest on a weak read (their 'weak' note says why)"
+    )
     print(f"{len(findings)} findings")
     return 1 if findings else 0
 

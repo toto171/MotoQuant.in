@@ -26,6 +26,7 @@ anything keyed on them inside fitment rules.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import sqlite3
@@ -106,6 +107,30 @@ def _build(db: Path, order: tuple[str, ...]) -> Path:
     return db
 
 
+def _same(a, b) -> bool:
+    """Equal, except that floats may differ in their last bits.
+
+    The shipped power curves were written with one numpy; another release
+    rounds a few points of the same curve one unit in the last place apart
+    (relative 2e-16). A changed input moves a value far more than 1e-12.
+    """
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b
+    if isinstance(a, float) or isinstance(b, float):
+        return (
+            isinstance(a, (int, float))
+            and isinstance(b, (int, float))
+            and math.isclose(a, b, rel_tol=1e-12, abs_tol=0.0)
+        )
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_same(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(map(_same, a, b))
+    if isinstance(a, str) and isinstance(b, str) and a[:1] in ("[", "{"):
+        return a == b or (b[:1] == a[:1] and _same(json.loads(a), json.loads(b)))
+    return a == b
+
+
 def _norm(value):
     if isinstance(value, str) and value[:1] in "[{":
         return json.dumps(json.loads(value), sort_keys=True)
@@ -155,7 +180,7 @@ def _blob_diff(a: str, b: str) -> list[str]:
     return [
         f"{k}: shipped {x.get(k)!r}, fresh {y.get(k)!r}"
         for k in sorted(set(x) | set(y))
-        if x.get(k) != y.get(k)
+        if not _same(x.get(k), y.get(k))
     ]
 
 
@@ -167,6 +192,17 @@ ORDERS = {
     "import_then_seed": ("import --known-bikes", "db seed"),
     "seed_then_import": ("db seed", "import --known-bikes"),
 }
+
+
+def test_same_forgives_only_the_last_bits():
+    curve = '{"hp": [3.4392614072724577, 44.412455226032435], "rpm": 1200}'
+    other_numpy = '{"hp": [3.439261407272458, 44.41245522603244], "rpm": 1200}'
+    assert _same(curve, other_numpy)
+    assert not _same(curve, curve.replace("44.4124552", "44.4124553"))
+    assert not _same(curve, curve.replace("1200", "1201"))
+    assert not _same(curve, curve.replace(', "rpm": 1200', ""))
+    assert not _same('{"on": true}', '{"on": 1}')
+    assert not _same("sport", "naked")
 
 
 @pytest.fixture(scope="module", params=sorted(ORDERS))
@@ -183,7 +219,7 @@ def test_every_bike_runs_on_the_shipped_physics(fresh):
     wrong = {}
     for key, want in renamed.items():
         got = built[key]
-        cols = [c for c in PARAM_COLS if want[c] != got[c]]
+        cols = [c for c in PARAM_COLS if not _same(want[c], got[c])]
         if cols:
             wrong[key] = {
                 c: _blob_diff(want[c], got[c])[:4]
