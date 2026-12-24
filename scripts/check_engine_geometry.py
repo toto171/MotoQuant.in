@@ -56,10 +56,6 @@ KNOWN: dict[tuple[str, str, int], str] = {
     # likely not the engine's, but no reads are in yet: next geometry pass.
     ("Triumph", "Speed Twin 900", 2019): "81 x 86 mm, -1.5 %; not read yet.",
     ("Kawasaki", "Z 650", 2017): "68 x 88 mm, -1.5 %; not read yet.",
-    ("Bajaj", "Pulsar NS 200", 2017): "66 x 57.3 mm, -1.5 %; not read yet.",
-    ("Bajaj", "Pulsar RS 200", 2015): "66 x 57.3 mm, -1.5 %; not read yet.",
-    ("Royal Enfield", "Classic 350 Halcyon", 2024): "78 x 72 mm, -1.4 %; not read yet.",
-    ("Royal Enfield", "Goan Classic 350", 2024): "78 x 72 mm, -1.4 %; not read yet.",
     ("Yamaha", "YZF-R15 V1", 2008): "57.3 x 58.7 mm, +1.05 %; not read yet.",
     ("Yamaha", "YZF-R15 V2", 2011): "57.3 x 58.7 mm, +1.05 %; not read yet.",
 }

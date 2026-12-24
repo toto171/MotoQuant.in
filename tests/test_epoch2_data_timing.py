@@ -170,6 +170,7 @@ ONBOARD_LOGGER_ROWS = {
     ("Honda", "XL750 Transalp", 2023),
     ("Triumph", "Tiger 900 Rally", 2020),
     ("Moto Guzzi", "V85 TT", 2019),
+    ("Moto Guzzi", "V85 TT", 2024),  # the V85 Strada, a platform row
     ("Aprilia", "Tuareg 660", 2022),
     ("Yamaha", "Tenere 700", 2022),
     ("Yamaha", "Tenere 700", 2023),

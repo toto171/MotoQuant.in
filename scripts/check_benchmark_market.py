@@ -187,6 +187,13 @@ PLATFORM_SIBLINGS = {
         "sibling": ("Suzuki", "GSX-S1000", 2021),
         "why": "The GSX-S1000 row's Sport Rider test: same 999 cc engine and rating; the GT adds a fairing and 12 kg.",
     },
+    ("Moto Guzzi", "V85 TT", 2024): {
+        "cc": 853.0,
+        "hp": 78.9,
+        "et": 12.8,
+        "url": "https://www.insella.it/prova/moto-guzzi-v85-tt-strada-2024",
+        "why": "inSella's V85 Strada (not a catalog row): Moto Guzzi rates both at 58.8 kW (80 CV) at 7,750 rpm with the same gears and tyres; the Strada is 4 kg lighter (https://www.totalmotorcycle.com/motorcycles/2024/2024-motoguzzi-v85-strada).",
+    },
 }
 
 _DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")

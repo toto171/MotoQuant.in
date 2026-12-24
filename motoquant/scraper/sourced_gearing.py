@@ -2829,7 +2829,7 @@ SOURCED_GEARING: list[dict] = [
         "source": "Moto Guzzi V85 TT service station manual (2Q000400, 2019), transmission table: primary 18/23; gears 16/39, 18/32, 21/28, 24/26, 25/24, 27/24; cardan final drive 8/33 = 4.125. The 2021 Euro 4/Euro 5 edition prints the same teeth",
         "url": "https://www.thisoldtractor.com/mg_manuals/workshop_manual_v85_en.pdf",
         "evidence": "two_sources",
-        "note": "Shaft drive. Euro 5 edition: https://www.thisoldtractor.com/mg_manuals/workshop_manual_v85_tt_e4_e5_en.pdf. No 2024+ document read; the 2024 update is assumed to keep the gearbox.",
+        "note": "Shaft drive. Euro 5 edition: https://www.thisoldtractor.com/mg_manuals/workshop_manual_v85_tt_e4_e5_en.pdf. The 2024 bike keeps the gears: Moto Guzzi's 2024 table, as Total Motorcycle prints it, has the same six tooth pairs (https://www.totalmotorcycle.com/motorcycles/2024/2024-motoguzzi-v85-strada); no 2024 primary or final drive read.",
     },
     {
         "bikes": [
