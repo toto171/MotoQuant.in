@@ -22,8 +22,31 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 - The Hayabusa turbo kit is RCC's Stage 1 at the 4 psi printed, not 12 psi:
   its gain falls from 0.70 s to 0.40 s. Puig's spoilers and screens no longer
   cut drag, and Woolich's 2005-06 GSX-R1000 flash has no launch control.
-- Parts 505 -> 470, fits 34,867 -> 32,906, parts with an unsourced value
+- Parts 505 -> 470, fits 36,333 -> 34,285, parts with an unsourced value
   255 -> 216; no stock time changes (report sections 83-84).
+
+### Changed — twenty bikes split by model year, 51 more real gearboxes (2026-12-24)
+- Twenty catalog rows covered two or three ratings (or, for the FJR1300 and
+  GSX-R750 K5/K6, two gearboxes or engines). They are 42 rows now: 569 bikes,
+  547 before. Among them the Ninja H2 (197, 202 and 228 hp), the V85 TT, the
+  999, the 1190 RC8 R and the Xpulse 200 (reports/rated_power_2026_12.md
+  section 16).
+- Each published test scores the generation it rode. The 2005 999, 2012 RC8 R
+  and 2006 GSX-R750 tests, second tests of an older row before, score rows of
+  their own.
+- Gearboxes, primaries and sprockets of 50 scored bikes come from maker
+  documents: 268 of 293 scored runs are on sourced gearing
+  (reports/gearing_sourcing_2026_12.md, batch 22). The FZR1000 has five gears,
+  the Pulsar NS 200 and RS 200 six.
+- The 2025 MT-07's red zone starts at 10,500 rpm by its manual; the factor for
+  500-700 cc twins without a sourced limit goes 1.08 -> 1.11.
+- RSV4 1100 Factory 2025: the unsourced 168 kg dry weight is gone (Aprilia
+  prints 204 kg wet). The 990 RC R is filed as a sport bike, the Apache RTR 310
+  as a naked and the GSX-S1000GT as a sport tourer everywhere.
+- Headline 0.2207 s over 290 -> 0.2234 s over 293, bias -0.0344 -> -0.0357 s:
+  placeholder gearing had hidden errors, most of all on the RR 310, the CB350RS
+  and the RD500LC. Baselines bit-identical; browser surrogate retrained as
+  v2.65.
 
 ### Fixed — batteries fit by case size; 14 more part values are the makers' own (2026-12-24)
 - A battery sold for one case size now fits only the bikes Yuasa lists with

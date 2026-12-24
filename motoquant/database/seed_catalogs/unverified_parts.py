@@ -401,7 +401,7 @@ ROWS: dict[str, dict] = {
                 "chain_pitch": "520",
                 "models": [
                     "Pulsar NS200 (2012-2016)",
-                    "Pulsar NS 200 (2017-2024)",
+                    "Pulsar NS 200 (2017-2020)",
                     "Pulsar NS200 BS6 (2020-2026)",
                     "Pulsar RS 200 (2015-2024)",
                 ],

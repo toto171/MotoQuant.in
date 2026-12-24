@@ -5770,7 +5770,7 @@ RX135 reed, and none of Moto Tassinari's VForce3 pages for Honda and Suzuki
 names the NSR250 or RGV250.
 
 What the removals leave without a choice: 38 bikes of about 150 cc have no
-quickshifter, 41 sport bikes no lowering kit, and the RX100 no reed kit.
+quickshifter, 42 sport bikes no lowering kit, and the RX100 no reed kit.
 Every bike keeps at least one exhaust, clutch and brake option it had before.
 
 **Unverified** (`unverified_parts.py`, `UNSETTLED_PARTS`): `SLX-NS200-ORG`,
@@ -5789,7 +5789,7 @@ number, except the turbo kit, and records the old name.
 | Row | Was | Is |
 |---|---|---|
 | `TL-INTELLI-I4` | IntelliShift Sport I4 | Intellishift QSXi, for the bikes on Translogic's list |
-| `RB-QS4-USB` | RapidBike QS4 USB | Bazzaz QS4 USB, 15 bikes a dealer names |
+| `RB-QS4-USB` | RapidBike QS4 USB | Bazzaz QS4 USB, 17 catalog rows a dealer names |
 | `QS-HM-4` | HM QS Mid-Range | HM Quickshifter Plus |
 | `EBC-GSXR1K-CK-HD`, `EBC-R1-CK-HD` | EBC CK Heavy-Duty | EBC SRK (CK is plates only) |
 | `YY-DRAG-SLP` | Yoyodyne Drag Slipper Kit | Yoyodyne DR1 drag clutch, Hayabusa and B-King |
@@ -5829,8 +5829,9 @@ Simulated gain, before and after:
 
 The first Hayabusa's flash is worth the same 0.069 s without launch control.
 
-DB: parts 505 -> 470, fits 34,867 -> 32,906. 434 rows write a value, 216 of
-them marked (was 472 and 255). Stock bikes do not move: the baselines are
+DB: parts 505 -> 470, fits 36,333 -> 34,285 (counted on the
+569 bikes left by the model-year splits of the same day; 34,867 on the 547
+before them). 434 rows write a value, 216 of them marked (was 472 and 255). Stock bikes do not move: the baselines are
 bit-identical and accuracy matches its baseline.
 
 Leads (real products the catalog lacks):

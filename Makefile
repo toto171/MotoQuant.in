@@ -174,6 +174,7 @@ RESEED_CHAIN := patch_2026_12_15_market_splits patch_2026_12_16_duplicate_rows p
   patch_2026_12_16_indian_phantom_exhausts \
   patch_2026_12_16_unverified_parts \
   patch_2026_12_24_sourced_values \
+  patch_2026_12_24_catalog_labels \
   patch_2026_12_25_product_names
 
 .PHONY: reseed

@@ -17,10 +17,6 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Aprilia|Tuono 1000 R|2006": {
-   "class": "sport_twin_600_1300",
-   "why": "98 kW for 2006, 102 kW for 2007-10 (Aprilia); needs a split by year"
-  },
   "Aprilia|Tuono 457 (2025-2026)|2025": {
    "class": "mid_twin_300_500",
    "why": "not read yet"
@@ -52,10 +48,6 @@
   "BMW|M 1000 XR|2024": {
    "class": "litre_sport_195p",
    "why": "not read yet"
-  },
-  "BMW|S1000XR|2020": {
-   "class": "adventure",
-   "why": "121 kW for 2020-23, 125 kW from 2024 (BMW, two reads each); needs a split by year"
   },
   "BSA|Gold Star 650|2022": {
    "class": "single_300_500",
@@ -109,10 +101,6 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Bajaj|Pulsar NS 200|2017": {
-   "class": "entry_150_200",
-   "why": "23.5 PS for the BS IV bike to 2020, 18 kW for the BS VI bike, which has its own row; the row needs narrowing"
-  },
   "Bajaj|Pulsar NS125|2021": {
    "class": "commuter_sub150",
    "why": "not read yet"
@@ -120,10 +108,6 @@
   "Bajaj|Pulsar NS160|2017": {
    "class": "entry_150_200",
    "why": "not read yet"
-  },
-  "Bajaj|Pulsar NS400Z|2024": {
-   "class": "single_300_500",
-   "why": "40 PS for 2024 to mid-2025 (Bajaj, no kW), 31.63 kW after; needs a split by year"
   },
   "Bajaj|Pulsar P150|2023": {
    "class": "commuter_sub150",
@@ -201,10 +185,6 @@
    "class": "sport_twin_600_1300",
    "why": "sources disagree: Motorrad & Reisen 1999 '112 PS ( 81,8 kW ) bei 8.500 U/min'; Total Motorcycle 2001 '112 hp (83.5 kW)' converts the figure as mechanical hp; no Ducati kW read"
   },
-  "Ducati|999|2003": {
-   "class": "sport_twin_600_1300",
-   "why": "91 kW for 2003-04; for 2005-06 Ducati's manual prints 100 kW and its advertising 103 kW; needs a split by year"
-  },
   "Ducati|Hypermotard 698 Mono|2024": {
    "class": "single_300_500",
    "why": "not read yet"
@@ -224,10 +204,6 @@
   "Ducati|Scrambler Icon 800|2015": {
    "class": "sport_twin_600_1300",
    "why": "row spans the Euro 4 update: Motorrad & Reisen 2015-17 '75 PS ( 54,7 kW )' (Total Motorcycle 2015 '75 hp (55 kW)'), 2018-22 '73 PS ( 54 kW )'; the stored 73 hp and 67 Nm are the 2018 figures; needs a split by year"
-  },
-  "Ducati|Streetfighter V4S|2024": {
-   "class": "litre_sport_195p",
-   "why": "153 kW for the 2024 bike, 157.4 kW for the 2025 generation (Ducati, Motorrad & Reisen); needs a split by year"
   },
   "EBR|1190RX (2014-2016)|2014": {
    "class": "sport_twin_600_1300",
@@ -296,14 +272,6 @@
   "Hero|Splendor Plus|2020": {
    "class": "commuter_sub150",
    "why": "not read yet"
-  },
-  "Hero|XPulse 200T|2021": {
-   "class": "entry_150_200",
-   "why": "13.3 kW for the 2-valve bike, 14.1 kW for the 4-valve one (Hero); needs a split by year"
-  },
-  "Hero|Xpulse 200|2019": {
-   "class": "entry_150_200",
-   "why": "13.5 kW for 2019, 13.3 kW for 2020-21, 14.1 kW for the 4-valve bike (Hero); needs a split by year"
   },
   "Hero|Xpulse 210|2025": {
    "class": "entry_200_300",
@@ -461,10 +429,6 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Husqvarna|701 Supermoto|2016": {
-   "class": "single_300_500",
-   "why": "49 kW for 2016, 55 kW from 2017; needs a split by year"
-  },
   "Husqvarna|Norden 901 Expedition|2025": {
    "class": "adventure",
    "why": "not read yet"
@@ -533,10 +497,6 @@
    "class": "single_300_500",
    "why": "not read yet"
   },
-  "KTM|1190 RC8 R|2009": {
-   "class": "sport_twin_600_1300",
-   "why": "advertised 125 kW for 2009-10 and 129 kW from 2011 (type approval 121 and 125 kW); needs a split by year"
-  },
   "KTM|125 Duke|2017": {
    "class": "commuter_sub150",
    "why": "not read yet"
@@ -564,14 +524,6 @@
   "KTM|390 Adventure SW|2024": {
    "class": "single_300_500",
    "why": "not read yet"
-  },
-  "KTM|390 Adventure|2020": {
-   "class": "single_300_500",
-   "why": "32 kW for the 373 cc bike to 2024, 33 kW for the 399 cc bike from 2025; needs a split by year"
-  },
-  "KTM|690 Duke R|2012": {
-   "class": "single_300_500",
-   "why": "51.5 kW to 2015, 55 kW for 2016-17; needs a split by year"
   },
   "KTM|690 SMC R|2019": {
    "class": "single_300_500",
@@ -624,10 +576,6 @@
   "Kawasaki|Ninja H2 SX (2018-2023)|2018": {
    "class": "litre_sport_195p",
    "why": "not read yet"
-  },
-  "Kawasaki|Ninja H2|2015": {
-   "class": "litre_sport_195p",
-   "why": "147.2 kW static for 2015-16, 150.8 kW for 2017-18, 170 kW from 2019 (Kawasaki); needs a split by year"
   },
   "Kawasaki|Ninja RR Mono 250 (Indonesia)|2014": {
    "class": "entry_200_300",
@@ -701,10 +649,6 @@
    "class": "touring",
    "why": "not read yet"
   },
-  "Moto Guzzi|V85 TT|2019": {
-   "class": "adventure",
-   "why": "59 kW for 2019-20, 56 kW for 2021-23, 58.8 kW from 2024 (Moto Guzzi sheets, moto.it); needs a split by year"
-  },
   "Norton|Commando 961 SP|2023": {
    "class": "sport_twin_600_1300",
    "why": "unit unsettled: Le Repaire des Motards '76,8 ch à 7.250' and Motorrad & Reisen '76,8 PS ( 56,1 kW )' read Norton's 76.8 as PS; this row's 57.3 kW comment reads it as hp; no Norton kW read"
@@ -753,10 +697,6 @@
    "class": "commuter_sub150",
    "why": "not read yet"
   },
-  "Suzuki|GSX-S750|2015": {
-   "class": "litre_sport_600_1000",
-   "why": "78 kW for 2015-16 (GSR750 engine), 84 kW from 2017 (Suzuki press kit); needs a split by year"
-  },
   "Suzuki|GSX1400 (2001-2008)|2001": {
    "class": "big_road_1100p",
    "why": "not read yet"
@@ -788,10 +728,6 @@
   "Suzuki|Raider R150 Fi (2017-2026)|2017": {
    "class": "commuter_sub150",
    "why": "not read yet"
-  },
-  "Suzuki|SV650X|2018": {
-   "class": "sport_twin_600_1300",
-   "why": "56 kW for 2018-20, 54 kW from 2021 (Suzuki); needs a split by year"
   },
   "Suzuki|V-Strom SX 250|2022": {
    "class": "entry_200_300",
@@ -860,10 +796,6 @@
   "Triumph|Tiger 900 GT Pro (2024-2026)|2024": {
    "class": "adventure",
    "why": "not read yet"
-  },
-  "Triumph|Tiger 900 Rally|2020": {
-   "class": "adventure",
-   "why": "70 kW for 2020-23, 79.5 kW from 2024 (Triumph, Motorrad & Reisen); needs a split by year"
   },
   "Triumph|Tiger Sport 660|2022": {
    "class": "mid_twin_500_700",

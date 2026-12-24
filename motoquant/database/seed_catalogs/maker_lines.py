@@ -74,7 +74,8 @@ _GSXR600_0810 = "GSX-R 600 (2008-2010)"
 _GSXR600_11 = "GSX-R 600 (2011-2024)"
 _GSXR750_0810 = "GSX-R 750 (2008-2010)"
 _GSXR750_11 = "GSX-R 750 (2011-2024)"
-_GSXR750_K5 = "GSX-R750 K5 (2005-2006)"
+_GSXR750_K5 = "GSX-R750 K5 (2005)"
+_GSXR750_K6 = "GSX-R750 K6 (2006-2007)"
 _GSXR750_85 = "GSX-R 750 (1985-1987)"
 _R6_0305 = "YZF-R6 (5SL) (2003-2005)"
 _R6_0607 = "YZF-R6 (2006-2007)"
@@ -132,6 +133,7 @@ MAKER_LINES: dict[str, dict] = {
             _R6_0305: _NONE,
             _ZX7R: "RS-3 slip-on only",
             _GSXR750_K5: _NONE,
+            _GSXR750_K6: _NONE,
             _RC30: _NONE,
         },
         "urls": [
@@ -192,6 +194,7 @@ MAKER_LINES: dict[str, dict] = {
             _R6_0305: _NONE,
             _ZX7R: _NONE,
             _GSXR750_K5: _NONE,
+            _GSXR750_K6: _NONE,
             _GSXR750_85: _NONE,
             _RC30: _NONE,
         },

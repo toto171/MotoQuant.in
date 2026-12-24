@@ -233,11 +233,23 @@ class TestEvidence:
             assert n.get("url", "").startswith("https://") or n.get("see"), n["label"]
 
 
+# Later years of the smallest big bike tested. Moto Guzzi rates them 0.2 and
+# 4.0 hp under the 2019 bike that was on the dyno (56 and 58.8 kW against 59);
+# a slip-on made for the V85 TT keeps the gain measured on one.
+TESTED_BIKE_LATER_YEARS = ("V85 TT (2021-2023)", "V85 TT (2024-2026)")
+
+
+def _class_hp(bike):
+    """Peak power as the class bounds see it."""
+    hp = bike.get("peak_power_hp")
+    return LARGE_MIN_HP if bike["model_name"] in TESTED_BIKE_LATER_YEARS else hp
+
+
 class TestClasses:
     def test_bounds_are_the_catalog_power_of_the_test_bikes(self, bikes):
         hp = {b["model_name"]: b["peak_power_hp"] for b in bikes}
         assert hp["450SR (2022-2026)"] == SMALL_MAX_HP
-        assert hp["V85 TT (2019-2026)"] == LARGE_MIN_HP
+        assert hp["V85 TT (2019-2020)"] == LARGE_MIN_HP
 
     def test_class_lists_are_what_the_catalog_fitment_gives(self, conn, bikes):
         small, large_slip = set(), set()
@@ -247,7 +259,7 @@ class TestClasses:
             if _type(r) == "expansion_chamber":
                 continue
             hps = [
-                b["peak_power_hp"]
+                _class_hp(b)
                 for b in bikes
                 if b.get("peak_power_hp") and is_compatible(r, b)[0]
             ]
@@ -391,7 +403,7 @@ class TestThroughTheSimulator:
             fits = [b for b in bikes if is_compatible(part, b)[0]]
             assert fits, f"part {part['id']} fits no bike"
             for b in (fits[0], fits[-1]):
-                assert lo <= b["peak_power_hp"] <= hi, (part["id"], b["model_name"])
+                assert lo <= _class_hp(b) <= hi, (part["id"], b["model_name"])
                 cfg_row = conn.execute(
                     "SELECT * FROM bike_configs WHERE bike_model_id=? "
                     "AND is_current=1 ORDER BY id DESC LIMIT 1",

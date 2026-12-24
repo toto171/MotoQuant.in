@@ -196,7 +196,7 @@ class TestBands:
         assert n == {
             # 115 / 81 until the duplicate "390 Duke (2023-2024)" row was
             # removed (2026-12-16, reports/engine_ratings_2026_12.md, section 10)
-            "FMF-PC4-SM": 114,
+            "FMF-PC4-SM": 119,
             "FMF-PC4-SM-MID": 1,
             # The Tuareg 660 took Aprilia's 59 kW (79.1 hp, it had 80) and
             # crossed into the middle band (reports/engine_ratings_2026_12.md);
@@ -217,10 +217,11 @@ class TestBands:
             # 69.7 hp (section 12). The Monster 1200 split adds one large-band
             # row, the 2017-2021 bike at 147.9 hp (section 13). The XSR700
             # split adds one middle-band row, the 2021-2024 bike at 72.4 hp
-            # (section 14).
-            "ST-SLIP-U": 280,
-            "ST-SLIP-U-S": 80,
-            "ST-SLIP-U-MID": 43,
+            # (section 14). The twenty splits of 2026-12-24 (section 16) add
+            # 12, 2 and 5, and 5 more to FMF's small band.
+            "ST-SLIP-U": 292,
+            "ST-SLIP-U-S": 82,
+            "ST-SLIP-U-MID": 48,
         }
 
 

@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.64, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_64.npz` | v2.64 training dataset (9,220 rows × 26 features) | 654 KB |
+| `surrogate_numpy.npz` | **v2.65, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_65.npz` | v2.65 training dataset (9,506 rows × 26 features) | 673 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -29,6 +29,22 @@ make surrogate-web   # browser export + Python-vs-browser parity test
 `tests/test_surrogate_numpy_artifact.py` (fast tier) fails once more than a
 tenth of the catalog has a stock feature vector the shipped model was not
 trained on, and when the dataset the model names is not in the tree.
+
+## v2.65 (December 24, 2026)
+
+Regen trigger: twenty catalog rows split by model year and 51 sourced gearbox
+entries (reports/rated_power_2026_12.md section 16,
+reports/gearing_sourcing_2026_12.md batch 22), after which 182 of 569 bikes had
+a stock feature vector v2.64 was not trained on. No physics change; the pinned
+references are unchanged. Same recipe as v2.64 → 9,506 tasks, 9,506 valid
+rows; hidden 128,64, 600 epochs, 3 restarts.
+
+| Metric (ET) | v2.64 | v2.65 |
+|---|---|---|
+| Holdout MAE | 52.4 ms (n=1,375) | 48.5 ms (n=1,418) |
+| Holdout RMSE | 87.4 ms | 73.1 ms |
+| Holdout R² | 0.9992 | 0.9994 |
+| Trap MAE | 0.81 km/h | 0.79 km/h |
 
 ## v2.64 (December 24, 2026)
 

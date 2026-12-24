@@ -73,7 +73,9 @@ _ZX10_0810 = "Ninja ZX-10R (2008-2010)"
 _ZX10_1115 = "Ninja ZX-10R (2011-2015)"
 _ZX10_21 = "Ninja ZX-10R (2021-2024)"
 _ZX10RR = "Ninja ZX-10RR (2021-2024)"
-_H2 = "Ninja H2 (2015-2023)"
+_H2_15 = "Ninja H2 (2015-2016)"
+_H2_17 = "Ninja H2 (2017-2018)"
+_H2_19 = "Ninja H2 (2019-2023)"
 _H2R = "Ninja H2R (2015-2026)"
 _H2SX = "Ninja H2 SX (2018-2023)"
 _ZH2SE = "Z H2 SE (2024-2025)"
@@ -91,10 +93,12 @@ _F4RC = "F4 RC (2017-2019)"
 _SV = "Superveloce 1000 Serie Oro (2025)"
 # the 45 bikes of 600-1050 cc the litre rows did not fit
 _GSXR750_85 = "GSX-R 750 (1985-1987)"
-_GSXR750_K5 = "GSX-R750 K5 (2005-2006)"
+_GSXR750_K5 = "GSX-R750 K5 (2005)"
+_GSXR750_K6 = "GSX-R750 K6 (2006-2007)"
 _GSXR750_0810 = "GSX-R 750 (2008-2010)"
 _GSXR750_11 = "GSX-R 750 (2011-2024)"
-_GSXS750 = "GSX-S750 (2015-2021)"
+_GSXS750_15 = "GSX-S750 (2015-2016)"
+_GSXS750_17 = "GSX-S750 (2017-2021)"
 _GSXS950 = "GSX-S950 (2022-2026)"
 _GSXS1K = "GSX-S1000 (2021-2024)"
 _KATANA = "Katana (2019-2024)"
@@ -176,7 +180,9 @@ SLIPON_BIKES: tuple[str, ...] = (
     _ZX10_1115,
     _ZX10_21,
     _ZX10RR,
-    _H2,
+    _H2_15,
+    _H2_17,
+    _H2_19,
     _H2R,
     _H2SX,
     _ZH2SE,
@@ -194,9 +200,11 @@ SLIPON_BIKES: tuple[str, ...] = (
     _SV,
     _GSXR750_85,
     _GSXR750_K5,
+    _GSXR750_K6,
     _GSXR750_0810,
     _GSXR750_11,
-    _GSXS750,
+    _GSXS750_15,
+    _GSXS750_17,
     _GSXS950,
     _GSXS1K,
     _KATANA,
@@ -294,7 +302,9 @@ SLIPON_LINES: dict[str, dict] = {
             _ZX10_1115: f"Slip-On Line 1811-2300, ZX-10R 11-15 ({_CATALOGUE})",
             _ZX10_21: f"Slip-On Line 1811-4139, ZX-10R 21-24 ({_CATALOGUE})",
             _ZX10RR: f"Slip-On Line 1811-4139, ZX-10RR 21-24 ({_CATALOGUE})",
-            _H2: "Slip-On Line (Carbon) S-K10SO15-HX2C, Ninja H2 2015-2020",
+            _H2_15: "Slip-On Line (Carbon) S-K10SO15-HX2C, Ninja H2 2015-2020",
+            _H2_17: "Slip-On Line (Carbon) S-K10SO15-HX2C, Ninja H2 2015-2020",
+            _H2_19: "Slip-On Line (Carbon) S-K10SO15-HX2C, Ninja H2 2015-2020",
             _H2SX: (
                 "slip-on, H2 SX 2018-2021; Slip-On Line 1811-3509 / 1811-4315, "
                 f"H2 SX 18-24 ({_CATALOGUE})"
@@ -347,7 +357,7 @@ SLIPON_LINES: dict[str, dict] = {
             _GSXS950: (
                 f"Slip-On Line 1811-4237, GSX-S 1000 / GT / 950 21-24 ({_CATALOGUE})"
             ),
-            _GSXS750: "Slip-On Line (Carbon) S-S7SO2-HRC, GSX-S 750 17-20",
+            _GSXS750_17: "Slip-On Line (Carbon) S-S7SO2-HRC, GSX-S 750 17-20",
             _GSXR750_0810: f"Slip-On Line 1811-2235, GSX-R750 08-10 ({_CATALOGUE})",
             _GSXR750_11: (
                 "slip-on, GSXR 600 / GSXR 750 2011-2027; Slip-On Line 1811-2393, "
@@ -361,14 +371,13 @@ SLIPON_LINES: dict[str, dict] = {
                 "Slip-On Line S-S10SO21-HILT, S-S10SO22-APLT and S-S10SO23-RT/TD, "
                 "GSX-R1000R 2026"
             ),
-            _GSXR750_K5: (
-                "Slip-On Line (Titanium) S-S7BO3-HT, GSX-R750 2005; S-S6SO3 / "
-                "S-S6SO5, GSX-R750 2006"
-            ),
+            _GSXR750_K5: "Slip-On Line (Titanium) S-S7BO3-HT, GSX-R750 2005",
+            _GSXR750_K6: "slip-on S-S6SO3 / S-S6SO5, GSX-R750 2006",
             _FZ6: "Slip-On Line (Titanium) SS-Y6SO4-HET, FZ6 / FZ6 Fazer 2004-2009",
         },
         "unverified": {},
         "removed": {
+            _GSXS750_15: "Akrapovič lists the GSX-S 750 2017-2020 only",
             _GSXR_0102: _NONE,
             _GSXR_0304: _NONE,
             _R1_0203: _NONE,
@@ -523,7 +532,12 @@ SLIPON_LINES: dict[str, dict] = {
             _Z1000: "dual S1R carbon slip-on, Z-1000 2010-2016",
             _GSXR750_K5: "M-2 flange-on, GSX-R750 2000-2005 (two dealers)",
         },
-        "unverified": {},
+        "unverified": {
+            _GSXR750_K6: (
+                "the read of 24 December 2026 notes an M-2 of its own for the "
+                "2006-2007 bike; no page kept"
+            ),
+        },
         "removed": {
             _MT10SP: (
                 "dealers list the dB Pro and S1R for the MT-10 to 2021 or 2025, "
@@ -557,7 +571,9 @@ SLIPON_LINES: dict[str, dict] = {
             _FZR: _NONE,
             _RRR_20: _NONE,
             _RRR_24: _NONE,
-            _H2: _NONE,
+            _H2_15: _NONE,
+            _H2_17: _NONE,
+            _H2_19: _NONE,
             _H2R: _NONE,
             _H2SX: _NONE,
             _ZH2SE: _NONE,
@@ -578,7 +594,8 @@ SLIPON_LINES: dict[str, dict] = {
             _F4RC: _NONE,
             _SV: _NONE,
             _GSXR750_85: _NONE,
-            _GSXS750: _NONE,
+            _GSXS750_15: _NONE,
+            _GSXS750_17: _NONE,
             _GSXS950: _NONE,
             _GSXS1K: "Two Brothers lists a Comp slip-on for the GSX-S1000 2016-2017 only",
             _KATANA: _NONE,
@@ -657,10 +674,9 @@ SLIPON_LINES: dict[str, dict] = {
         ),
         "listed": {
             _GSXR750_0810: "GP Pro Evo II slip-on, GSX-R600 / GSX-R750 2008-2010",
-            _GSXS750: (
-                "LV One Evo 8543E, GSR / GSX-S 750 2011-2016; LV One Evo "
-                "1811-3828, GSX-S 750 2017-2020"
-            ),
+            _GSXR750_K6: "GP Style, GSX-R 750 2006-2007",
+            _GSXS750_15: "LV One Evo 8543E, GSR / GSX-S 750 2011-2016",
+            _GSXS750_17: "LV One Evo 1811-3828, GSX-S 750 2017-2020",
             _GSXS950: "LV-10 1811-4350, GSX-S 950 2021-2023",
             _GSXS1K: "LV-10 1811-4350, GSX-S 1000 2021-2026",
             _KATANA: (
@@ -731,7 +747,9 @@ SLIPON_LINES: dict[str, dict] = {
             _ZX10_0810: (
                 "an SBK Factory Evo II news item names the ZX-10R without years"
             ),
-            _H2: _NONE,
+            _H2_15: _NONE,
+            _H2_17: _NONE,
+            _H2_19: _NONE,
             _H2R: _NONE,
             _H2SX: _NONE,
             _TESI: _NONE,
