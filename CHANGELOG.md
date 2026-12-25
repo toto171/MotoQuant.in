@@ -11,6 +11,14 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Checked — 150 to 350 cc misses (2026-12-25)
+- No figure changed. The rise of entry 150-200 cc (0.255 to 0.367 s) is one
+  test, ZigWheels' 2017 Pulsar NS 200, the slowest of eight instrumented runs
+  of that engine to 60 and 100 km/h. No rule that rests on how a test was done
+  separates it, so it stays scored. The Apache RR 310 agrees with two
+  instrumented runs to 100 km/h; the CB350RS agrees on power and top speed and
+  its 0.4 s stays unexplained (reports/small_bike_misses_2026_12_25.md).
+
 ### Fixed — Classic 350 trims, Pulsar NS 200, RC30 (2026-12-24)
 - The Classic 350 Halcyon and Goan Classic 350 ran 0.6 s quicker than the
   Classic 350 they are based on. They carry Royal Enfield's printed engine and
