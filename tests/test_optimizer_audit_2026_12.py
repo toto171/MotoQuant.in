@@ -10,7 +10,9 @@ codebase audit (findings O1-O3):
   O2  the knapsack adds single-part gains, so two parts fixing one limit were
       both bought; refine dropped one and its budget was never re-spent (K5
       at ₹60k: 9.185 s with ₹21.6k unspent, brute force 8.663 s). The
-      optimizer now selects again without the dropped parts.
+      optimizer now selects again without the dropped parts. Since 25
+      December 2026 it also does so when the swap pass traded the redundant
+      part's rival away, which left drop-one nothing to find.
   O3  the Bayesian optimizer and Sobol scored a did-not-finish as ET 0.0 (the
       slowest runs read as the fastest), and the Bayesian power knob could
       take a sub-32 hp bike down to the 1 hp clamp.
@@ -38,6 +40,8 @@ needs_native = pytest.mark.skipif(
 )
 
 GSXR_K5 = 1
+GSXR_K7 = 8
+NINJA_H2_SX = 4584
 ZX10R_2004 = 37
 SR400 = 326
 SPLENDOR_PLUS = 716  # weakest catalog bike (7.9 hp)
@@ -185,14 +189,17 @@ class TestOptimizerOnTheCatalog:
         assert res.total_cost_inr <= 5_000_000
 
     def test_freed_budget_is_re_spent(self, db, monkeypatch):
-        cfg = _cfg(db, GSXR_K5)
+        # On the 2007-08 GSX-R1000. The K5 showed it until the 8 inch wheelie
+        # bar ran at its own length (mod audit section 88): its extension now
+        # adds to the bar (9.449 -> 9.295 s) and nothing is redundant.
+        cfg = _cfg(db, GSXR_K7)
 
         def run():
             return bo.optimize_build(
                 copy.deepcopy(cfg),
                 60_000,
                 db.parts,
-                bike_model_id=GSXR_K5,
+                bike_model_id=GSXR_K7,
                 include_next_upgrade=False,
             )
 
@@ -200,12 +207,31 @@ class TestOptimizerOnTheCatalog:
         monkeypatch.setattr(bo, "RESPEND_ROUNDS", 0)
         one_pass = run()
         # One pass drops a part that fixes the same limit as another and
-        # leaves its budget unspent (9.185 s, ₹38,430 of ₹60,000).
+        # leaves its budget unspent (9.738 s, ₹41,106 of ₹60,000).
         assert one_pass.scoring_stats["dropped_part_ids"]
         assert new.optimized_et_s < one_pass.optimized_et_s - 0.1
         assert new.total_cost_inr <= 60_000
         dropped = set(new.scoring_stats["dropped_part_ids"])
         assert not dropped & {p.part_id for p in new.parts}
+
+    def test_swap_pass_does_not_hide_a_redundant_part(self, db):
+        """The swap pass traded the wheelie bar away and kept the swingarm
+        extension, so drop-one found nothing and the build stopped at
+        9.770 s. The bar without the extension runs 9.578 s."""
+        cfg = _cfg(db, NINJA_H2_SX)
+        res = bo.optimize_build(
+            copy.deepcopy(cfg),
+            60_000,
+            db.parts,
+            bike_model_id=NINJA_H2_SX,
+            include_next_upgrade=False,
+        )
+        cats = {p.category for p in res.parts}
+        assert "wheelie_bar" in cats and "swingarm_ext" not in cats
+        assert res.optimized_et_s < 9.65
+        assert res.total_cost_inr <= 60_000
+        shipped = {p.part_id for p in res.parts}
+        assert not shipped & set(res.scoring_stats["dropped_part_ids"])
 
     def test_more_passes_never_ship_a_slower_build(self, db, monkeypatch):
         for bike_id, budget in ((GSXR_K5, 150_000), (ZX10R_2004, 400_000)):
