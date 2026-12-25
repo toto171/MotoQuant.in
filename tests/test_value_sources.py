@@ -170,8 +170,10 @@ class TestShippedMarks:
         # sections 81 and 82 (two Amaron rows out, two R1 batteries and
         # Yoshimura's AT2 system for the Hayabusa in); 434 after
         # sections 83 and 84 (35 rows removed; Puig's two aero rows and
-        # Yoyodyne's clutch write nothing now)
-        assert len(writing) == 434
+        # Yoyodyne's clutch write nothing now); 466 after sections 85
+        # to 87 (23 products and 14 batteries added, of which RCC's fuel rail
+        # writes nothing; the four battery range rows write nothing now)
+        assert len(writing) == 466
         # 320 since BMC's two race filters, Sprint's P08 for the Panigale V4
         # and MWR's KTM 390 filter joined the drop-in class and DNA's Stage 2
         # lid kit left it (report section 25); 315 after section 27's removals;
@@ -206,8 +208,10 @@ class TestShippedMarks:
         # after section 74 removed NX's 60022P row (unsourced mass); 255
         # after sections 81-82: eleven batteries and six exhausts have their
         # weight change printed, the V-Strom 650 silencer its gain, and
-        # Amaron's two rows are gone; 216 after sections 83 and 84
-        assert len(marked) == 216
+        # Amaron's two rows are gone; 216 after sections 83 and 84; 233
+        # after sections 85 to 87 (17 lowering-link rows, two quickshifters and
+        # two wheelie bars in, the four battery range rows out)
+        assert len(marked) == 233
         # 73 since the two V4 superbike systems joined a measured class
         # (report section 17); 71 since the Termignoni Ducati and SC-Project
         # V-Strom 650 systems took measured gains (section 20); 70 since
@@ -302,7 +306,7 @@ class TestPatchAndSeed:
             res = patch.apply(old)
             assert res["xtreme_160r_fitment_fixed"] is True
             assert res["small_exhaust_changed"] == 1
-            assert res["marks_changed"] == 216
+            assert res["marks_changed"] == 233
             c = sqlite3.connect(old)
             c.row_factory = sqlite3.Row
             for r in _rows(c):

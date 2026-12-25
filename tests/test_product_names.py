@@ -12,7 +12,7 @@ test_exhaust_identity.py and the Hayabusa turbo kit here:
   what changed, and the evidence was read twice;
 * the values the real product contradicts are gone, the rest are kept;
 * the narrowed rows fit exactly the bikes the maker's list names;
-* the patch runs last, changes nothing on the shipped catalog, and turns the
+* the patch runs late, changes nothing on the shipped catalog, and turns the
   old rows into the shipped ones; a fresh seed carries the same rows.
 """
 
@@ -174,10 +174,13 @@ def test_hayabusa_turbo_is_rccs_kit_at_its_printed_boost(shipped, bikes):
 
 
 class TestPatchAndSeed:
-    def test_runs_last_and_changes_nothing_on_the_shipped_catalog(self, db_path):
+    def test_runs_late_and_changes_nothing_on_the_shipped_catalog(self, db_path):
         text = (_REPO / "Makefile").read_text()
         chain = text.split("RESEED_CHAIN :=", 1)[1].split("\n\n", 1)[0]
-        assert chain.replace("\\", " ").split()[-1] == _NAME
+        # last until the gap-row patch (sections 85-88), which changes none of
+        # these rows
+        names = chain.replace("\\", " ").split()
+        assert names[-2:] == [_NAME, "patch_2026_12_26_gap_rows"]
         res = _load_patch().apply(db_path)
         assert all(v == [] for v in res.values()), res
 

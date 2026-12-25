@@ -18802,7 +18802,7 @@
   ]
  },
  "battery_fit": {
-  "_about": "Section 81 (24 Dec 2026). Batteries sold by case size: the stock battery each catalog bike carries, from Yuasa's 2023 application guide, and the printed weights of both batteries. read_1 by the owner's Duet task 4 for the battery weights and by the audit's size-first query for the bikes; read_2 by the audit opening each page again, and by a bike-first query of the guide.",
+  "_about": "Section 81 (24 Dec 2026). Batteries sold by case size: the stock battery each catalog bike carries, from Yuasa's 2023 application guide, and the printed weights of both batteries. read_1 by the owner's Duet task 4 for the battery weights and by the audit's size-first query for the bikes; read_2 by the audit opening each page again, and by a bike-first query of the guide. Section 87 (25 Dec 2026) added the eight sizes from YTX9-BS on and the RE-START rows: read_1 the guide make by make, read_2 a size-first query (YTZ and YT sizes) or a bike-first one (YTX9, YTX14, YTX14H); both battery-weight reads opened Yuasa's catalogue and Antigravity's page.",
   "stock_kg": {
    "url": "https://oleje-pema.cz/products/2/034744/yuasa-catalogue.pdf",
    "read_1": {
@@ -18817,7 +18817,15 @@
     "YT12B-BS": 4.1,
     "YT9B-BS": 3.4,
     "YTZ10S": 3.2,
-    "YTZ7S": 2.1
+    "YTZ7S": 2.1,
+    "YTX9-BS": 3.0,
+    "YTX7L-BS": 2.5,
+    "YTX14H-BS": 4.8,
+    "YT7B-BS": 2.7,
+    "YT14B-BS": 4.6,
+    "YTZ5S": 1.6,
+    "YTZ12S": 3.7,
+    "YTZ14S": 3.9
    },
    "read_2": {
     "YTX7A-BS": 2.6,
@@ -18831,7 +18839,15 @@
     "YT12B-BS": 4.1,
     "YT9B-BS": 3.4,
     "YTZ10S": 3.2,
-    "YTZ7S": 2.1
+    "YTZ7S": 2.1,
+    "YTX9-BS": 3.0,
+    "YTX7L-BS": 2.5,
+    "YTX14H-BS": 4.8,
+    "YT7B-BS": 2.7,
+    "YT14B-BS": 4.6,
+    "YTZ5S": 1.6,
+    "YTZ12S": 3.7,
+    "YTZ14S": 3.9
    }
   },
   "guide": {
@@ -18867,7 +18883,144 @@
     "YZF-R1 (2015-2019)": "YTZ7S",
     "YZF-R1M (2015-2023)": "YTZ7S",
     "Continental GT 650 (2018-2024)": "YTX14-BS",
-    "Interceptor 650 (2018-2024)": "YTX14-BS"
+    "Interceptor 650 (2018-2024)": "YTX14-BS",
+    "959 Panigale (2016-2019)": "YT7B-BS",
+    "Panigale V2 (2020-2024)": "YT7B-BS",
+    "1199 Panigale (2012-2014)": "YT9B-BS",
+    "1299 Panigale (2015-2017)": "YT9B-BS",
+    "YZF-R6 (5SL) (2003-2005)": "YT9B-BS",
+    "1098 (2007-2008)": "YT12B-BS",
+    "848 (2008-2010)": "YT12B-BS",
+    "848 EVO (2011-2013)": "YT12B-BS",
+    "999 (2003-2004)": "YT12B-BS",
+    "999 (2005-2006)": "YT12B-BS",
+    "Diavel 1260 S (2019-2022)": "YT12B-BS",
+    "Hypermotard 950 (2019-2026)": "YT12B-BS",
+    "Monster 1200 (2014-2016)": "YT12B-BS",
+    "Monster 1200 (2017-2021)": "YT12B-BS",
+    "Monster 821 (2017-2020)": "YT12B-BS",
+    "Scrambler Icon 800 (2015-2022)": "YT12B-BS",
+    "Ninja ZX-10R (2004-2005)": "YT12B-BS",
+    "Ninja ZX-10R (2006-2007)": "YT12B-BS",
+    "Ninja ZX-10R (2008-2010)": "YT12B-BS",
+    "FZ6 Fazer (2004-2009)": "YT12B-BS",
+    "FJR1300 (2013-2015)": "YT14B-BS",
+    "FJR1300 (2016-2022)": "YT14B-BS",
+    "K1300S (2008-2016)": "YTX14-BS",
+    "R 1250 GS (2019-2025)": "YTX14-BS",
+    "R nineT (2014-2023)": "YTX14-BS",
+    "XB12R Firebolt (2004-2010)": "YTX14-BS",
+    "GT250R (2008-2016)": "YTX14-BS",
+    "GT650R (2010-2017)": "YTX14-BS",
+    "Ninja ZX-12R (2000-2006)": "YTX14-BS",
+    "ZRX1200R (2001-2008)": "YTX14-BS",
+    "Hayabusa (2021-2024)": "YTX14-BS",
+    "Hayabusa 25th Anniversary (2024)": "YTX14-BS",
+    "Speed Triple 1050 (2011-2015)": "YTX14-BS",
+    "Thruxton 1200 R (2016-2022)": "YTX14-BS",
+    "VRSCA V-Rod (2002-2006)": "YTX14H-BS",
+    "FTR 1200 S (2019-2024)": "YTX14H-BS",
+    "Ninja ZX-14R (2012-2023)": "YTX14H-BS",
+    "ZZR1400 (2006-2011)": "YTX14H-BS",
+    "Grom MSX125 (2022-2026)": "YTZ5S",
+    "CBR 250R (2011-2019)": "YTX7L-BS",
+    "CBR300R (2014-2018)": "YTX7L-BS",
+    "CBR1000RR (2008-2012)": "YTZ7S",
+    "RC213V-S (2015-2016)": "YTZ7S",
+    "Ninja ZX-10R (2011-2015)": "YTZ7S",
+    "YZF-R6 (2017-2022)": "YTZ7S",
+    "YZF-R7 (2022-2026)": "YTZ7S",
+    "G310GS (2017-2026)": "YTX9-BS",
+    "G310R (2017-2026)": "YTX9-BS",
+    "CBR900RR (1998-1999)": "YTX9-BS",
+    "CBR900RR Fireblade (1992-1995)": "YTX9-BS",
+    "RC30 (VFR750R) (1988-1992)": "YTX9-BS",
+    "690 Duke R (2016-2017)": "YTX9-BS",
+    "Duke 390 (2013-2016)": "YTX9-BS",
+    "Duke 390 (2017-2023)": "YTX9-BS",
+    "KLR 650 (2022-2024)": "YTX9-BS",
+    "Ninja 1000SX (2020-2026)": "YTX9-BS",
+    "Ninja 300 (2013-2024)": "YTX9-BS",
+    "Ninja 400 (2018-2024)": "YTX9-BS",
+    "Ninja ZX-6R (2003-2004)": "YTX9-BS",
+    "Ninja ZX-6R (2009-2012)": "YTX9-BS",
+    "Ninja ZX-6R (2019-2024)": "YTX9-BS",
+    "Ninja ZX-9R (2000-2003)": "YTX9-BS",
+    "Versys 1000 (2019-2024)": "YTX9-BS",
+    "Versys-X 300 (2017-2024)": "YTX9-BS",
+    "Z H2 (2020-2025)": "YTX9-BS",
+    "Z400 (2019-2026)": "YTX9-BS",
+    "Z800 (2013-2016)": "YTX9-BS",
+    "Z900 (2020-2024)": "YTX9-BS",
+    "Z900RS (2018-2026)": "YTX9-BS",
+    "Himalayan 411 (2016-2023)": "YTX9-BS",
+    "GSX-R 600 (2006-2007)": "YTX9-BS",
+    "GSX-R 600 (2008-2010)": "YTX9-BS",
+    "GSX-R 600 (2011-2024)": "YTX9-BS",
+    "Bonneville T120 (2016-2026)": "YTX9-BS",
+    "Street Triple 675 (2007-2012)": "YTX9-BS",
+    "RSV4 1000 (2009-2014)": "YTZ10S",
+    "CB650F (2017-2018)": "YTZ10S",
+    "CBR 1000RR Fireblade (2004-2007)": "YTZ10S",
+    "CBR 600RR (2007-2012)": "YTZ10S",
+    "CBR 600RR (2013-2020)": "YTZ10S",
+    "CBR929RR Fireblade (2000-2001)": "YTZ10S",
+    "CBR954RR Fireblade (2002-2003)": "YTZ10S",
+    "701 Supermoto (2016)": "YTZ10S",
+    "701 Supermoto (2017-2023)": "YTZ10S",
+    "Vitpilen 701 (2018-2022)": "YTZ10S",
+    "690 SMC R (2019-2024)": "YTZ10S",
+    "790 Adventure (2019-2022)": "YTZ10S",
+    "790 Duke (2018-2022)": "YTZ10S",
+    "890 Adventure R (2021-2024)": "YTZ10S",
+    "890 Duke (2020-2023)": "YTZ10S",
+    "890 Duke R (2020-2024)": "YTZ10S",
+    "Ninja 650 (2020-2024)": "YTZ10S",
+    "Ninja H2 (2015-2016)": "YTZ10S",
+    "Ninja H2 (2017-2018)": "YTZ10S",
+    "Ninja H2 (2019-2023)": "YTZ10S",
+    "Ninja H2 SX (2018-2023)": "YTZ10S",
+    "Ninja H2R (2015-2026)": "YTZ10S",
+    "Ninja ZX-10R (2021-2024)": "YTZ10S",
+    "Vulcan S (2015-2026)": "YTZ10S",
+    "Z 650 (2017-2024)": "YTZ10S",
+    "F4 1000 R (2010-2018)": "YTZ10S",
+    "GSX-R 1000 (2017-2023)": "YTZ10S",
+    "MT-07 (2018-2024)": "YTZ10S",
+    "MT-09 (2021-2024)": "YTZ10S",
+    "MT-09 SP (2021-2024)": "YTZ10S",
+    "MT-10 (2016-2021)": "YTZ10S",
+    "MT-10 SP (2022-2026)": "YTZ10S",
+    "Tenere 700 (2019-2026)": "YTZ10S",
+    "Tracer 9 GT (2021-2026)": "YTZ10S",
+    "XSR700 (2018-2020)": "YTZ10S",
+    "XSR700 (2021-2024)": "YTZ10S",
+    "YZF-R6 (13S) (2008-2016)": "YTZ10S",
+    "YZF-R6 (2006-2007)": "YTZ10S",
+    "Z1000 (2014-2021)": "YT12A-BS",
+    "GSF1250 Bandit (2007-2016)": "YT12A-BS",
+    "GSX-R 1000 (2007-2008)": "YT12A-BS",
+    "GSX-R 1000 (2009-2011)": "YT12A-BS",
+    "GSX-R 1000 K5/K6": "YT12A-BS",
+    "GSX-R 750 (2008-2010)": "YT12A-BS",
+    "GSX-R 750 (2011-2024)": "YT12A-BS",
+    "GSX-R750 K5 (2005)": "YT12A-BS",
+    "GSX-R750 K6 (2006-2007)": "YT12A-BS",
+    "GSX-S750 (2015-2016)": "YT12A-BS",
+    "GSX-S750 (2017-2021)": "YT12A-BS",
+    "SV650 (2016-2026)": "YT12A-BS",
+    "TL1000R (1998-2003)": "YT12A-BS",
+    "VFR800F Interceptor (2014-2021)": "YTZ12S",
+    "VTR1000 SP2 (RC51) (2002-2006)": "YTZ12S",
+    "Super Tenere XT1200Z (2014-2021)": "YTZ12S",
+    "R 1250 RT (2021-2024)": "YTZ14S",
+    "R1200GS (2013-2018)": "YTZ14S",
+    "CB1100 (2013-2020)": "YTZ14S",
+    "1190 RC8 R (2009-2010)": "YTZ14S",
+    "1190 RC8 R (2011-2013)": "YTZ14S",
+    "1290 Super Duke R (2022-2024)": "YTZ14S",
+    "FZ1 Fazer (2006-2015)": "YTZ14S",
+    "VMAX 1700 (2009-2020)": "YTZ14S"
    },
    "note": "GSX-R 1000 '01-'04 and V-Rod '07-'17 were also read twice for section 12 ('bounds')"
   },
@@ -19102,14 +19255,365 @@
     "mass_was": 0.85,
     "mass_is": 0.4,
     "note": "Exide lists no 'Industrial' battery; the XLTX14 is the YTX14-BS size (150 x 87 x 146 mm), which Yuasa lists for the Interceptor 650 and Continental GT 650. The row's own shop link names the XLTX-14 for both"
+   },
+   "AG-AT7B-YT7B": {
+    "code": "AT7B-BS-RS",
+    "case": "YT7B-BS",
+    "kg_read_1": 0.68,
+    "kg_read_2": 0.68,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/at7b-bs-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "959 Panigale (2016-2019)",
+     "Panigale V2 (2020-2024)"
+    ],
+    "mass_was": null,
+    "mass_is": -2.0
+   },
+   "AG-AT7B-YT9B": {
+    "code": "AT7B-BS-RS",
+    "case": "YT9B-BS",
+    "kg_read_1": 0.68,
+    "kg_read_2": 0.68,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/at7b-bs-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "1199 Panigale (2012-2014)",
+     "1299 Panigale (2015-2017)",
+     "Panigale V4 (2018-2024)",
+     "YZF-R6 (5SL) (2003-2005)"
+    ],
+    "mass_was": null,
+    "mass_is": -2.7
+   },
+   "AG-AT12BS-YT12B": {
+    "code": "AT12BS-RS",
+    "case": "YT12B-BS",
+    "kg_read_1": 1.06,
+    "kg_read_2": 1.06,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/at12-bs-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "1098 (2007-2008)",
+     "848 (2008-2010)",
+     "848 EVO (2011-2013)",
+     "999 (2003-2004)",
+     "999 (2005-2006)",
+     "Diavel 1260 S (2019-2022)",
+     "FZ6 Fazer (2004-2009)",
+     "Hypermotard 950 (2019-2026)",
+     "Monster 1200 (2014-2016)",
+     "Monster 1200 (2017-2021)",
+     "Monster 821 (2017-2020)",
+     "Ninja ZX-10R (2004-2005)",
+     "Ninja ZX-10R (2006-2007)",
+     "Ninja ZX-10R (2008-2010)",
+     "Scrambler Icon 800 (2015-2022)"
+    ],
+    "mass_was": null,
+    "mass_is": -3.0
+   },
+   "AG-AT12BS-YT14B": {
+    "code": "AT12BS-RS",
+    "case": "YT14B-BS",
+    "kg_read_1": 1.06,
+    "kg_read_2": 1.06,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/at12-bs-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "FJR1300 (2013-2015)",
+     "FJR1300 (2016-2022)"
+    ],
+    "mass_was": null,
+    "mass_is": -3.5
+   },
+   "AG-ATX12-YTX14": {
+    "code": "ATX12-RS",
+    "case": "YTX14-BS",
+    "kg_read_1": 1.2,
+    "kg_read_2": 1.2,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atx12-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "Continental GT 650 (2018-2024)",
+     "GT250R (2008-2016)",
+     "GT650R (2010-2017)",
+     "Hayabusa (2021-2024)",
+     "Hayabusa 25th Anniversary (2024)",
+     "Interceptor 650 (2018-2024)",
+     "K1300S (2008-2016)",
+     "Ninja ZX-12R (2000-2006)",
+     "R 1250 GS (2019-2025)",
+     "R nineT (2014-2023)",
+     "Speed Triple 1050 (2011-2015)",
+     "Thruxton 1200 R (2016-2022)",
+     "XB12R Firebolt (2004-2010)",
+     "ZRX1200R (2001-2008)"
+    ],
+    "mass_was": null,
+    "mass_is": -3.4
+   },
+   "AG-ATX12-YTX14H": {
+    "code": "ATX12-RS",
+    "case": "YTX14H-BS",
+    "kg_read_1": 1.2,
+    "kg_read_2": 1.2,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atx12-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "FTR 1200 S (2019-2024)",
+     "Ninja ZX-14R (2012-2023)",
+     "VRSCA V-Rod (2002-2006)",
+     "ZZR1400 (2006-2011)"
+    ],
+    "mass_was": null,
+    "mass_is": -3.6
+   },
+   "AG-ATZ7-YTZ5S": {
+    "code": "ATZ7-RS",
+    "case": "YTZ5S",
+    "kg_read_1": 0.6,
+    "kg_read_2": 0.6,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz7-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "Grom MSX125 (2022-2026)"
+    ],
+    "mass_was": null,
+    "mass_is": -1.0
+   },
+   "AG-ATZ7-YTX7L": {
+    "code": "ATZ7-RS",
+    "case": "YTX7L-BS",
+    "kg_read_1": 0.6,
+    "kg_read_2": 0.6,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz7-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "CBR 250R (2011-2019)",
+     "CBR300R (2014-2018)"
+    ],
+    "mass_was": null,
+    "mass_is": -1.9
+   },
+   "AG-ATZ7-YTZ7S": {
+    "code": "ATZ7-RS",
+    "case": "YTZ7S",
+    "kg_read_1": 0.6,
+    "kg_read_2": 0.6,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz7-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "CBR1000RR (2008-2012)",
+     "Ninja ZX-10R (2011-2015)",
+     "RC213V-S (2015-2016)",
+     "YZF-R6 (2017-2022)",
+     "YZF-R7 (2022-2026)"
+    ],
+    "mass_was": null,
+    "mass_is": -1.5
+   },
+   "AG-ATZ10-YTX9": {
+    "code": "ATZ10-RS",
+    "case": "YTX9-BS",
+    "kg_read_1": 1.17,
+    "kg_read_2": 1.17,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz10-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "690 Duke R (2016-2017)",
+     "Bonneville T120 (2016-2026)",
+     "CBR900RR (1998-1999)",
+     "CBR900RR Fireblade (1992-1995)",
+     "Duke 390 (2013-2016)",
+     "Duke 390 (2017-2023)",
+     "G310GS (2017-2026)",
+     "G310R (2017-2026)",
+     "GSX-R 600 (2006-2007)",
+     "GSX-R 600 (2008-2010)",
+     "GSX-R 600 (2011-2024)",
+     "Himalayan 411 (2016-2023)",
+     "KLR 650 (2022-2024)",
+     "Ninja 1000SX (2020-2026)",
+     "Ninja 300 (2013-2024)",
+     "Ninja 400 (2018-2024)",
+     "Ninja ZX-6R (2003-2004)",
+     "Ninja ZX-6R (2009-2012)",
+     "Ninja ZX-6R (2019-2024)",
+     "Ninja ZX-9R (2000-2003)",
+     "RC30 (VFR750R) (1988-1992)",
+     "Street Triple 675 (2007-2012)",
+     "Versys 1000 (2019-2024)",
+     "Versys-X 300 (2017-2024)",
+     "Z H2 (2020-2025)",
+     "Z400 (2019-2026)",
+     "Z800 (2013-2016)",
+     "Z900 (2020-2024)",
+     "Z900RS (2018-2026)"
+    ],
+    "mass_was": null,
+    "mass_is": -1.8
+   },
+   "AG-ATZ10-YTZ10S": {
+    "code": "ATZ10-RS",
+    "case": "YTZ10S",
+    "kg_read_1": 1.17,
+    "kg_read_2": 1.17,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz10-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "690 SMC R (2019-2024)",
+     "701 Supermoto (2016)",
+     "701 Supermoto (2017-2023)",
+     "790 Adventure (2019-2022)",
+     "790 Duke (2018-2022)",
+     "890 Adventure R (2021-2024)",
+     "890 Duke (2020-2023)",
+     "890 Duke R (2020-2024)",
+     "CB650F (2017-2018)",
+     "CBR 1000RR Fireblade (2004-2007)",
+     "CBR 600RR (2007-2012)",
+     "CBR 600RR (2013-2020)",
+     "CBR929RR Fireblade (2000-2001)",
+     "CBR954RR Fireblade (2002-2003)",
+     "F4 1000 R (2010-2018)",
+     "GSX-R 1000 (2017-2023)",
+     "MT-07 (2018-2024)",
+     "MT-09 (2021-2024)",
+     "MT-09 SP (2021-2024)",
+     "MT-10 (2016-2021)",
+     "MT-10 SP (2022-2026)",
+     "Ninja 650 (2020-2024)",
+     "Ninja H2 (2015-2016)",
+     "Ninja H2 (2017-2018)",
+     "Ninja H2 (2019-2023)",
+     "Ninja H2 SX (2018-2023)",
+     "Ninja H2R (2015-2026)",
+     "Ninja ZX-10R (2021-2024)",
+     "RSV4 1000 (2009-2014)",
+     "Tenere 700 (2019-2026)",
+     "Tracer 9 GT (2021-2026)",
+     "Vitpilen 701 (2018-2022)",
+     "Vulcan S (2015-2026)",
+     "XSR700 (2018-2020)",
+     "XSR700 (2021-2024)",
+     "YZF-R6 (13S) (2008-2016)",
+     "YZF-R6 (2006-2007)",
+     "Z 650 (2017-2024)"
+    ],
+    "mass_was": null,
+    "mass_is": -2.0
+   },
+   "AG-ATZ10-YT12A": {
+    "code": "ATZ10-RS",
+    "case": "YT12A-BS",
+    "kg_read_1": 1.17,
+    "kg_read_2": 1.17,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz10-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "GSF1250 Bandit (2007-2016)",
+     "GSX-R 1000 (2007-2008)",
+     "GSX-R 1000 (2009-2011)",
+     "GSX-R 1000 K5/K6",
+     "GSX-R 750 (2008-2010)",
+     "GSX-R 750 (2011-2024)",
+     "GSX-R750 K5 (2005)",
+     "GSX-R750 K6 (2006-2007)",
+     "GSX-S750 (2015-2016)",
+     "GSX-S750 (2017-2021)",
+     "Hayabusa GSX1300R Gen1",
+     "SV650 (2016-2026)",
+     "TL1000R (1998-2003)",
+     "Z1000 (2014-2021)"
+    ],
+    "mass_was": null,
+    "mass_is": -2.3
+   },
+   "AG-ATZ10-YTZ12S": {
+    "code": "ATZ10-RS",
+    "case": "YTZ12S",
+    "kg_read_1": 1.17,
+    "kg_read_2": 1.17,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz10-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "Super Tenere XT1200Z (2014-2021)",
+     "VFR800F Interceptor (2014-2021)",
+     "VTR1000 SP2 (RC51) (2002-2006)"
+    ],
+    "mass_was": null,
+    "mass_is": -2.5
+   },
+   "AG-ATZ10-YTZ14S": {
+    "code": "ATZ10-RS",
+    "case": "YTZ14S",
+    "kg_read_1": 1.17,
+    "kg_read_2": 1.17,
+    "urls": [
+     "https://antigravitybatteries.com/products/starter-batteries/restart-oem/atz10-rs/"
+    ],
+    "fit_was": 0,
+    "bikes": [
+     "1190 RC8 R (2009-2010)",
+     "1190 RC8 R (2011-2013)",
+     "1290 Super Duke R (2022-2024)",
+     "CB1100 (2013-2020)",
+     "FZ1 Fazer (2006-2015)",
+     "R 1250 RT (2021-2024)",
+     "R1200GS (2013-2018)",
+     "VMAX 1700 (2009-2020)"
+    ],
+    "mass_was": null,
+    "mass_is": -2.7
    }
   },
   "leads": [
    "BMW R 18: the guide prints GYZ32HL / YIX30L-BS under a row labelled '2500 R18'",
-   "Antigravity's ATX12-RS also replaces the YTX14-BS (4.6 kg, -3.4 kg)",
-   "generic rows SH-LFX-SPORT, SSB-ULTRA, AG-SMALL and BL-EVO3 name a range, not a battery: their savings stay unsourced, and exceed the battery of bikes that carry a YTZ7S (2.1 kg) or smaller",
    "Triumph Rocket 3 Storm R (2024 on) is not in the 2023 guide"
-  ]
+  ],
+  "left_out": {
+   "two sizes over the row's years": [
+    "Ninja 1000 (Z1000SX) (2011-2019)",
+    "690 Duke R (2012-2015)",
+    "S 1000 RR (2015-2018) (YTZ7S, YTZ10S with the alarm)"
+   ],
+   "the two reads differ": [
+    "YZF-R3 (2015-2022)",
+    "MT-03 (2020-2025)",
+    "Monkey 125 (2022-2026)",
+    "Svartpilen 401 (2020-2024)",
+    "Vitpilen 401 (2020-2024)"
+   ],
+   "YTZ8V bikes": "CB500F, CB500X, CB300R and CMX500 Rebel: Yuasa's catalogue prints no YTZ8V weight; yuasabatteries.com lists '6 lbs', to the pound only",
+   "Panigale V4R": "Yuasa lists a YT9B-BS; Ducati's data sheet a lithium battery as standard (section 81)"
+  }
  },
  "sourced_rows": {
   "_about": "Section 82. Printed figures other than weights. read_1 by the owner's Duet task 4 (23 Dec 2026), read_2_blind by the audit opening the page again (24 Dec 2026, not blind).",
@@ -19600,6 +20104,808 @@
     "read_2": "the audit (24 Dec 2026): Woolich's feature list by year names launch control for the GSX-R1000 from 2012 only, and none for the first-generation Hayabusa",
     "effect": "GSX-R1000 K5/K6 0.103 -> 0.058 s; first Hayabusa 0.069 s, unchanged"
    }
+  }
+ },
+ "gap_rows": {
+  "_about": "Sections 85 and 86 (25 Dec 2026). Products a maker or dealer lists for catalog bikes that had none, each read twice.",
+  "rows": {
+   "HT-IQSE1-SMALL": {
+    "bikes": [
+     "300 EXC TPI (2018-2024)",
+     "GSX-R125 (2017-2026)",
+     "GSX-S125 (2017-2026)",
+     "GT250R (2008-2016)",
+     "Grom MSX125 (2022-2026)",
+     "KLX 230 (2020-2026)",
+     "KLX300 (2021-2026)",
+     "MT-125 (2020-2026)",
+     "Monkey 125 (2022-2026)",
+     "Versys-X 300 (2017-2024)",
+     "YZF-R125 (2019-2024)",
+     "YZF-R15 V1 (2008-2011)",
+     "YZF-R15 V2 (2011-2017)",
+     "YZF-R15 V3 (2017-2021)"
+    ],
+    "urls": [
+     "https://healtech-east.eu/quickshifter-easy-iqse-compatibility-list/"
+    ],
+    "read_1": "iQSE-1 rows: YZF-R15 (2008-2020), YZF-R125 [ABS] (2015-2023), MT-125 (all years), Grom / MSX125 (2014-2023), Monkey [ABS] (2019-2023), GT250 / R (all years), GSX-R125 and GSX-S125 (2017-2023), Versys-X 300 (2017-2023), KLX230 and KLX300 (2020-2023), EXC 300 FI (2017-2023)",
+    "read_2": "the same rows, quoted one by one in a second query",
+    "not_listed": [
+     "CBR150R after 2015",
+     "MT-15 after 2016 (the 2016 M-Slaz only)",
+     "CB125R",
+     "XSR125 / XSR155",
+     "YZF-R15 V4 / M",
+     "FZ-S after 2015",
+     "Ninja ZX-25R",
+     "W230",
+     "RC 125",
+     "Svartpilen 125",
+     "300NK / 300SR",
+     "every Bajaj, Hero and TVS under 195 cc",
+     "Gixxer, Raider, Sonic, Winner, RS150R, Supra, Exciter / Y15ZR"
+    ],
+    "note": "the KTM 250 SX takes the iQSE-3, whose price was not found; no shift time is printed for the bikes"
+   },
+   "DJ-4-133": {
+    "bikes": [
+     "Scout (2015-2024)"
+    ],
+    "urls": [
+     "https://www.dynojet.com/quickshifter-kit-15-18-i-m-scout-1/",
+     "https://www.revzilla.com/motorcycle/dynojet-standalone-quickshifter-kit-for-indian-scout-2015-2019"
+    ],
+    "read_1": "RevZilla and J&P Cycles: part 4-133, Indian Scout 2015-2019, USD 522.21",
+    "read_2": "dynojet.com: 4-133, USD 469.99 (522.21 struck through), Scout 2015-2019 in the summary, 2015-2023 in the fitment list; no kill time"
+   },
+   "STM-FKT-S100": {
+    "bikes": [
+     "390 Adventure (2020-2024)",
+     "Duke 390 (2017-2023)"
+    ],
+    "urls": [
+     "https://www.motostorm.it/en/accessories/motorcycle-parts/stm-s100-wet-slipper-clutch-ktm-390.html"
+    ],
+    "read_1": "motostorm.it: FKT-S100, EUR 1,029.74, 390 Adventure 2020, 390 Duke 2016 and 2017-2020; no weight",
+    "read_2": "the same page opened again: the same bikes and price"
+   },
+   "RCC-0708BFR": {
+    "bikes": [
+     "GSX-R 1000 (2007-2008)"
+    ],
+    "urls": [
+     "https://www.hardtimesparts.com/products/rcc-billet-fuel-rail-07-08-gsxr-1000",
+     "https://rccturbos.com/products/turbo-system-parts/gsxr-1000-billet-fuel-rail-for-oversize-injectors-07-08"
+    ],
+    "read_1": "RCC-0708BFROEM (stock injectors) and RCC-0708BFROS (oversize), USD 255, GSX-R1000 2007-2008",
+    "read_2": "hardtimesparts.com: the same codes, bikes and price (its meta tag says 245)"
+   },
+   "PIN-WB-ZX14": {
+    "bikes": [
+     "Ninja ZX-14R (2012-2023)",
+     "ZZR1400 (2006-2011)"
+    ],
+    "urls": [
+     "https://pingelonline.com/wheelie-bars/kzx14.asp"
+    ],
+    "read_1": "page titled 'Kawasaki ZX14 Wheelie Bars'; no years, price or weight",
+    "read_2": "the same"
+   },
+   "PIN-WB-ZX10R": {
+    "bikes": [
+     "Ninja ZX-10R (2004-2005)",
+     "Ninja ZX-10R (2006-2007)",
+     "Ninja ZX-10R (2008-2010)",
+     "Ninja ZX-10R (2011-2015)",
+     "Ninja ZX-10R (2021-2024)"
+    ],
+    "urls": [
+     "https://www.pingelonline.com/wheelie-bars/kzx10r.asp"
+    ],
+    "read_1": "page titled 'Kawasaki ZX10R Wheelie Bars'; no years, price or weight",
+    "read_2": "the same"
+   }
+  },
+  "lowering": {
+   "reads": "each collection page read twice: read_1 for title, drop and price of every links kit, read_2 the titles copied out or asked for bike by bike; the kits below agree in both (Ninja 400, 500, 650, Z650 and Z900 prices: second read)",
+   "rule": "kits titled 'Lowering Links Kit' only; not the combos, the raising links or the +1/2 kits",
+   "kits": {
+    "SOUPY-LL-APR-4": {
+     "url": "https://soupysperformance.com/collections/aprilia",
+     "drop_in": 4.0,
+     "bikes": {
+      "RSV Mille (2001-2004)": {
+       "title": "RSV1000 Mille R SP 1998-2003",
+       "usd": 119
+      },
+      "RSV4 1000 (2009-2014)": {
+       "title": "RSV4 Factory 1000 1100 All Years",
+       "usd": 213
+      },
+      "RSV4 Factory (2021-2024)": {
+       "title": "RSV4 Factory 1000 1100 All Years",
+       "usd": 213
+      },
+      "RSV4 1100 Factory FW1A (2025-2026)": {
+       "title": "RSV4 Factory 1000 1100 All Years",
+       "usd": 213
+      },
+      "Tuono V4 1100 (2021-2024)": {
+       "title": "Tuono & Factory 1000 1100 2011 And Up",
+       "usd": 213
+      },
+      "Tuono V4 Factory (2025-2026)": {
+       "title": "Tuono & Factory 1000 1100 2011 And Up",
+       "usd": 213
+      }
+     }
+    },
+    "SOUPY-LL-BMW-4": {
+     "url": "https://soupysperformance.com/bmw.html",
+     "drop_in": 4.0,
+     "bikes": {
+      "S 1000 RR (2015-2018)": {
+       "title": "S1000RR 2009-2019",
+       "usd": 170
+      }
+     }
+    },
+    "SOUPY-LL-BMW-3": {
+     "url": "https://soupysperformance.com/bmw.html",
+     "drop_in": 3.0,
+     "bikes": {
+      "K1300S (2008-2016)": {
+       "title": "K1300S",
+       "usd": 150
+      }
+     }
+    },
+    "SOUPY-LL-BMW-1.5": {
+     "url": "https://soupysperformance.com/bmw.html",
+     "drop_in": 1.5,
+     "bikes": {
+      "G310GS (2017-2026)": {
+       "title": "G310GS All Years",
+       "usd": 79
+      },
+      "G310R (2017-2026)": {
+       "title": "G310R All Years",
+       "usd": 79
+      }
+     }
+    },
+    "SOUPY-LL-BMW-1": {
+     "url": "https://soupysperformance.com/bmw.html",
+     "drop_in": 1.0,
+     "bikes": {
+      "M 1000 R (2023-2026)": {
+       "title": "M1000R All Years",
+       "usd": 133
+      },
+      "S 1000 RR (2019-2024)": {
+       "title": "S1000RR 2020 And Up",
+       "usd": 133
+      },
+      "S1000R (2021-2024)": {
+       "title": "S1000R 2021 And Up",
+       "usd": 133
+      }
+     }
+    },
+    "SOUPY-LL-DUC-4": {
+     "url": "https://soupysperformance.com/collections/ducati",
+     "drop_in": 4.0,
+     "bikes": {
+      "1098 (2007-2008)": {
+       "title": "1098 S R All Years",
+       "usd": 150
+      },
+      "848 (2008-2010)": {
+       "title": "848 Evo All Years",
+       "usd": 150
+      },
+      "848 EVO (2011-2013)": {
+       "title": "848 Evo All Years",
+       "usd": 150
+      },
+      "959 Panigale (2016-2019)": {
+       "title": "959 Panigale All Years",
+       "usd": 150
+      },
+      "996 Biposto (1999-2001)": {
+       "title": "996 S SPS R All Years",
+       "usd": 150
+      },
+      "Panigale V2 (2020-2024)": {
+       "title": "Panigale V2 V2S Up To 2024",
+       "usd": 150
+      },
+      "Panigale V4 (2018-2024)": {
+       "title": "Panigale V4 Up To 2024",
+       "usd": 157
+      },
+      "Panigale V4 (2025)": {
+       "title": "Panigale V4 V4S 2025 And Up",
+       "usd": 150
+      },
+      "Streetfighter V2 (2022-2025)": {
+       "title": "Streetfighter V2 Up To 2024",
+       "usd": 150
+      },
+      "Streetfighter V4 (2020-2024)": {
+       "title": "Streetfighter V4 V4S Up To 2024",
+       "usd": 157
+      },
+      "Streetfighter V4S (2024)": {
+       "title": "Streetfighter V4 V4S Up To 2024",
+       "usd": 157
+      },
+      "Streetfighter V4S (2025)": {
+       "title": "Streetfighter V4 V4S 2025 And Up",
+       "usd": 150
+      }
+     }
+    },
+    "SOUPY-LL-HON-4": {
+     "url": "https://soupysperformance.com/collections/honda",
+     "drop_in": 4.0,
+     "bikes": {
+      "CB1000 Hornet SP (2025-2026)": {
+       "title": "CB1000 Hornet SP All Years",
+       "usd": 155
+      },
+      "CB500F (2019-2026)": {
+       "title": "CB500F 2019 And Up",
+       "usd": 155
+      },
+      "CB500X (2019-2024)": {
+       "title": "CB500X 2019 And Up",
+       "usd": 155
+      },
+      "CB750 Hornet (2023-2026)": {
+       "title": "CB750 Hornet All Years",
+       "usd": 155
+      },
+      "CBR 1000RR Fireblade (2004-2007)": {
+       "title": "CBR1000RR 2004-2007",
+       "usd": 170
+      },
+      "CBR 1000RR Fireblade SP (2017-2019)": {
+       "title": "CBR1000RR 2008 And Up",
+       "usd": 150
+      },
+      "CBR 250R (2011-2019)": {
+       "title": "CBR250R All Years",
+       "usd": 170
+      },
+      "CBR 600RR (2007-2012)": {
+       "title": "CBR600RR 2007 And Up",
+       "usd": 150
+      },
+      "CBR 600RR (2013-2020)": {
+       "title": "CBR600RR 2007 And Up",
+       "usd": 150
+      },
+      "CBR1000RR (2008-2012)": {
+       "title": "CBR1000RR 2008 And Up",
+       "usd": 150
+      },
+      "CBR300R (2014-2018)": {
+       "title": "CBR300R All Years",
+       "usd": 170
+      },
+      "CBR500R (2022-2026)": {
+       "title": "CBR500R 2019 And Up",
+       "usd": 155
+      },
+      "CBR600RR (2024-2026)": {
+       "title": "CBR600RR 2007 And Up",
+       "usd": 150
+      },
+      "CBR954RR Fireblade (2002-2003)": {
+       "title": "CBR954RR All Years",
+       "usd": 150
+      },
+      "CRF1100L Africa Twin (2020-2026)": {
+       "title": "Africa Twin 1000 1100",
+       "usd": 180
+      },
+      "CRF1100L Africa Twin Adventure Sports (2020-2026)": {
+       "title": "Africa Twin 1000 1100",
+       "usd": 180
+      },
+      "NC750X (2021-2026)": {
+       "title": "NC750X All Years",
+       "usd": 145
+      },
+      "NT1100 (2022-2026)": {
+       "title": "NT1100",
+       "usd": 180
+      },
+      "NX500 (2024-2026)": {
+       "title": "NX500 2024 And Up",
+       "usd": 155
+      },
+      "VFR800F Interceptor (2014-2021)": {
+       "title": "VFR800 Interceptor All Years",
+       "usd": 150
+      },
+      "X-ADV 750 (2021-2026)": {
+       "title": "X-ADV",
+       "usd": 137
+      },
+      "XL750 Transalp (2023-2026)": {
+       "title": "Transalp 750 XL750",
+       "usd": 180
+      }
+     }
+    },
+    "SOUPY-LL-KAW-4": {
+     "url": "https://soupysperformance.com/collections/kawasaki",
+     "drop_in": 4.0,
+     "bikes": {
+      "Ninja 400 (2018-2024)": {
+       "title": "Ninja 400 All Years",
+       "usd": 156
+      },
+      "Ninja 500 (2024-2026)": {
+       "title": "Ninja 500 2024 And Up",
+       "usd": 166
+      },
+      "Ninja H2 (2015-2016)": {
+       "title": "H2 H2R H2SX ZH2 All Years",
+       "usd": 137
+      },
+      "Ninja H2 (2017-2018)": {
+       "title": "H2 H2R H2SX ZH2 All Years",
+       "usd": 137
+      },
+      "Ninja H2 (2019-2023)": {
+       "title": "H2 H2R H2SX ZH2 All Years",
+       "usd": 137
+      },
+      "Ninja H2 SX (2018-2023)": {
+       "title": "H2 H2R H2SX ZH2 All Years",
+       "usd": 137
+      },
+      "Ninja H2 SX SE+ (2024-2026)": {
+       "title": "H2 H2R H2SX ZH2 All Years",
+       "usd": 137
+      },
+      "Ninja H2R (2015-2026)": {
+       "title": "H2 H2R H2SX ZH2 All Years",
+       "usd": 137
+      },
+      "Ninja ZX-10R (2004-2005)": {
+       "title": "ZX-10R 2004-2010",
+       "usd": 137
+      },
+      "Ninja ZX-10R (2006-2007)": {
+       "title": "ZX-10R 2004-2010",
+       "usd": 137
+      },
+      "Ninja ZX-10R (2008-2010)": {
+       "title": "ZX-10R 2004-2010",
+       "usd": 137
+      },
+      "Ninja ZX-10R (2021-2024)": {
+       "title": "ZX-10R 2016-2025",
+       "usd": 150
+      },
+      "Ninja ZX-12R (2000-2006)": {
+       "title": "ZX-12 2000-2005",
+       "usd": 137
+      },
+      "Ninja ZX-6R (2003-2004)": {
+       "title": "ZX-6R 636 2003-2006",
+       "usd": 137
+      },
+      "Ninja ZX-6R (2009-2012)": {
+       "title": "ZX-6R 1995-2012",
+       "usd": 137
+      },
+      "Ninja ZX-6R (2019-2024)": {
+       "title": "ZX-6R 2013-2020",
+       "usd": 137
+      },
+      "Ninja ZX-7R (2000-2003)": {
+       "title": "ZX-7R All Years",
+       "usd": 137
+      },
+      "Ninja ZX-9R (2000-2003)": {
+       "title": "ZX-9R 1998-2003",
+       "usd": 137
+      },
+      "Versys-X 300 (2017-2024)": {
+       "title": "Versys-X 300 2017 And Up",
+       "usd": 147
+      },
+      "Z H2 (2020-2025)": {
+       "title": "H2 H2R H2SX ZH2 All Years",
+       "usd": 137
+      },
+      "Z H2 SE (2024-2025)": {
+       "title": "H2 H2R H2SX ZH2 All Years",
+       "usd": 137
+      },
+      "Z750 (2007-2012)": {
+       "title": "Z750 All Years",
+       "usd": 137
+      },
+      "Z800 (2013-2016)": {
+       "title": "Z800 2013 And Up",
+       "usd": 137
+      },
+      "Z900 (2020-2024)": {
+       "title": "Z900 2017 And Up",
+       "usd": 155
+      },
+      "Z900 (2025-2026)": {
+       "title": "Z900 2017 And Up",
+       "usd": 155
+      },
+      "ZX-9R Ninja (1994-1997)": {
+       "title": "ZX-9R 1994-1997",
+       "usd": 137
+      }
+     }
+    },
+    "SOUPY-LL-KAW-2": {
+     "url": "https://soupysperformance.com/collections/kawasaki",
+     "drop_in": 2.0,
+     "bikes": {
+      "Ninja 650 (2020-2024)": {
+       "title": "Ninja 650 2017 And Up",
+       "usd": 155
+      },
+      "Z 650 (2017-2024)": {
+       "title": "Z650 2017 And Up",
+       "usd": 155
+      }
+     }
+    },
+    "SOUPY-LL-KAW-1.4": {
+     "url": "https://soupysperformance.com/collections/kawasaki",
+     "drop_in": 1.4,
+     "bikes": {
+      "Versys 650 (2015-2020)": {
+       "title": "Versys 650 2015 And Up",
+       "usd": 69
+      },
+      "Versys 650 (2021-2024)": {
+       "title": "Versys 650 2015 And Up",
+       "usd": 69
+      }
+     }
+    },
+    "SOUPY-LL-SUZ-4": {
+     "url": "https://soupysperformance.com/collections/suzuki",
+     "drop_in": 4.0,
+     "bikes": {
+      "GSX-8R (2024-2026)": {
+       "title": "GSX-8R All Years",
+       "usd": 180
+      },
+      "GSX-8S (2023-2026)": {
+       "title": "GSX-8S All Years",
+       "usd": 180
+      },
+      "GSX-R 1000 (2001-2002)": {
+       "title": "GSXR1000 2001-2006",
+       "usd": 137
+      },
+      "GSX-R 1000 (2003-2004)": {
+       "title": "GSXR1000 2001-2006",
+       "usd": 137
+      },
+      "GSX-R 1000 (2007-2008)": {
+       "title": "GSXR1000 2007-2008",
+       "usd": 170
+      },
+      "GSX-R 1000 (2009-2011)": {
+       "title": "GSXR1000 2009 And Up",
+       "usd": 198
+      },
+      "GSX-R 1000 (2017-2023)": {
+       "title": "GSXR1000 2009 And Up",
+       "usd": 198
+      },
+      "GSX-R 1000 K5/K6": {
+       "title": "GSXR1000 2001-2006",
+       "usd": 137
+      },
+      "GSX-R 600 (2006-2007)": {
+       "title": "GSXR600 2006-2010",
+       "usd": 170
+      },
+      "GSX-R 600 (2008-2010)": {
+       "title": "GSXR600 2006-2010",
+       "usd": 170
+      },
+      "GSX-R 600 (2011-2024)": {
+       "title": "GSXR600 2011 And Up",
+       "usd": 198
+      },
+      "GSX-R 750 (2008-2010)": {
+       "title": "GSXR750 2006-2010",
+       "usd": 170
+      },
+      "GSX-R 750 (2011-2024)": {
+       "title": "GSXR750 2011 And Up",
+       "usd": 198
+      },
+      "GSX-R1000R (2026)": {
+       "title": "GSXR1000 2009 And Up",
+       "usd": 198
+      },
+      "GSX-R750 K6 (2006-2007)": {
+       "title": "GSXR750 2006-2010",
+       "usd": 170
+      },
+      "GSX-S1000 (2021-2024)": {
+       "title": "GSX-S1000 2015 And Up",
+       "usd": 201
+      },
+      "GSX-S750 (2015-2016)": {
+       "title": "GSX-S750 All Years",
+       "usd": 158
+      },
+      "GSX-S750 (2017-2021)": {
+       "title": "GSX-S750 All Years",
+       "usd": 158
+      },
+      "SV650 (2016-2026)": {
+       "title": "SV650 2017 And Up",
+       "usd": 137
+      },
+      "SV650X (2018-2020)": {
+       "title": "SV650X All Years",
+       "usd": 137
+      },
+      "SV650X (2021-2024)": {
+       "title": "SV650X All Years",
+       "usd": 137
+      },
+      "V-Strom 650 (DL650) (2012-2016)": {
+       "title": "V-Strom 650 DL650 All Years",
+       "usd": 137
+      },
+      "V-Strom 650 (DL650) (2017-2023)": {
+       "title": "V-Strom 650 DL650 All Years",
+       "usd": 137
+      },
+      "V-Strom 800DE (2023-2026)": {
+       "title": "V-Strom 800 DL800 All Years",
+       "usd": 170
+      }
+     }
+    },
+    "SOUPY-LL-SUZ-3": {
+     "url": "https://soupysperformance.com/collections/suzuki",
+     "drop_in": 3.0,
+     "bikes": {
+      "V-Strom 1050 (2020-2022)": {
+       "title": "V-Strom 1050 DL1050 All Years",
+       "usd": 150
+      },
+      "V-Strom 1050 (2023-2026)": {
+       "title": "V-Strom 1050 DL1050 All Years",
+       "usd": 150
+      }
+     }
+    },
+    "SOUPY-LL-TRI-4": {
+     "url": "https://soupysperformance.com/collections/triumph",
+     "drop_in": 4.0,
+     "bikes": {
+      "Daytona 675 (2013-2017)": {
+       "title": "Daytona 675 R 2006-2019",
+       "usd": 157
+      },
+      "Street Triple 675 (2007-2012)": {
+       "title": "Street Triple 2008-2017",
+       "usd": 157
+      },
+      "Street Triple 765 R (2023-2026)": {
+       "title": "Street Triple 765 S R RS 2018 And Up",
+       "usd": 157
+      },
+      "Street Triple 765 RS (2020-2024)": {
+       "title": "Street Triple 765 S R RS 2018 And Up",
+       "usd": 157
+      }
+     }
+    },
+    "SOUPY-LL-TRI-3": {
+     "url": "https://soupysperformance.com/collections/triumph",
+     "drop_in": 3.0,
+     "bikes": {
+      "Tiger 900 GT Pro (2024-2026)": {
+       "title": "Tiger 900 GT & Pro",
+       "usd": 157
+      },
+      "Tiger 900 Rally (2020-2023)": {
+       "title": "Tiger 900 Rally / Pro All Years",
+       "usd": 157
+      },
+      "Tiger 900 Rally Pro (2024-2026)": {
+       "title": "Tiger 900 Rally / Pro All Years",
+       "usd": 157
+      }
+     }
+    },
+    "SOUPY-LL-YAM-4": {
+     "url": "https://soupysperformance.com/collections/yamaha-star",
+     "drop_in": 4.0,
+     "bikes": {
+      "FJR1300 (2013-2015)": {
+       "title": "FJR1300 2006 And Up",
+       "usd": 145
+      },
+      "FJR1300 (2016-2022)": {
+       "title": "FJR1300 2006 And Up",
+       "usd": 145
+      },
+      "FZ1 Fazer (2006-2015)": {
+       "title": "FZ1 2006-2017",
+       "usd": 150
+      },
+      "MT-07 (2018-2024)": {
+       "title": "MT-07 All Years",
+       "usd": 193
+      },
+      "MT-07 (2025-2026)": {
+       "title": "MT-07 All Years",
+       "usd": 193
+      },
+      "MT-09 (2021-2024)": {
+       "title": "MT-09 2021 And Up",
+       "usd": 150
+      },
+      "MT-09 SP (2021-2024)": {
+       "title": "MT-09 2021 And Up",
+       "usd": 150
+      },
+      "MT-09 Y-AMT (2024-2026)": {
+       "title": "MT-09 2021 And Up",
+       "usd": 150
+      },
+      "MT-10 (2016-2021)": {
+       "title": "MT-10 2016 And Up",
+       "usd": 137
+      },
+      "MT-10 SP (2022-2026)": {
+       "title": "MT-10 2016 And Up",
+       "usd": 137
+      },
+      "Tenere 700 (2019-2026)": {
+       "title": "Tenere 700 T7 2019-2024 / 2025 And Up",
+       "usd": 145
+      },
+      "Tracer 9 GT (2021-2026)": {
+       "title": "Tracer 9 GT 2021 And Up",
+       "usd": 150
+      },
+      "XSR700 (2018-2020)": {
+       "title": "XSR700 All Years",
+       "usd": 193
+      },
+      "XSR700 (2021-2024)": {
+       "title": "XSR700 All Years",
+       "usd": 193
+      },
+      "XSR900 (2022-2026)": {
+       "title": "XSR900 2022 And Up",
+       "usd": 150
+      },
+      "YZF-R1 (2002-2003)": {
+       "title": "R1 2002-2003",
+       "usd": 150
+      },
+      "YZF-R1 (2004-2006)": {
+       "title": "R1 2004-2006",
+       "usd": 150
+      },
+      "YZF-R1 (2007-2008)": {
+       "title": "R1 2007-2008",
+       "usd": 150
+      },
+      "YZF-R1 (2009-2014)": {
+       "title": "R1 2009-2014",
+       "usd": 150
+      },
+      "YZF-R1 (2015-2019)": {
+       "title": "R1 2015 And Up",
+       "usd": 137
+      },
+      "YZF-R1 4C8": {
+       "title": "R1 2007-2008",
+       "usd": 150
+      },
+      "YZF-R1M (2015-2023)": {
+       "title": "R1M 2015 And Up",
+       "usd": 137
+      },
+      "YZF-R6 (13S) (2008-2016)": {
+       "title": "R6 2006-2020",
+       "usd": 137
+      },
+      "YZF-R6 (2006-2007)": {
+       "title": "R6 2006-2020",
+       "usd": 137
+      },
+      "YZF-R6 (2017-2022)": {
+       "title": "R6 2006-2020",
+       "usd": 137
+      },
+      "YZF-R6 (5SL) (2003-2005)": {
+       "title": "R6 2003-2005",
+       "usd": 150
+      },
+      "YZF-R9 (2025)": {
+       "title": "R9 YZF-R9 All Years",
+       "usd": 150
+      }
+     }
+    },
+    "SOUPY-LL-YAM-3": {
+     "url": "https://soupysperformance.com/collections/yamaha-star",
+     "drop_in": 3.0,
+     "bikes": {
+      "Super Tenere XT1200Z (2014-2021)": {
+       "title": "Super Tenere ES XTZ1200 All Years",
+       "usd": 157
+      },
+      "YZF-R7 (2022-2026)": {
+       "title": "R7 All Years",
+       "usd": 193
+      }
+     }
+    },
+    "SOUPY-LL-YAM-1.5": {
+     "url": "https://soupysperformance.com/collections/yamaha-star",
+     "drop_in": 1.5,
+     "bikes": {
+      "MT-03 (2020-2025)": {
+       "title": "MT-03 All Years",
+       "usd": 149
+      },
+      "YZF-R3 (2015-2022)": {
+       "title": "R3 YZF-R3 All Years",
+       "usd": 149
+      }
+     }
+    }
+   },
+   "also_read": [
+    "https://soupysperformance.com/collections/lowering-links (Ninja 400, 500, 650, Z650, Z900)",
+    "https://soupysperformance.com/products/zx10r-2016-2025-soupys-adjustable-lowering-link"
+   ],
+   "notes": [
+    "the collection pages mark nearly every kit 'Sold out' while the product pages say it ships the same day",
+    "R7: the title prints 3 in, the page address 4 in; the title is used",
+    "MT-09 2014-2020, XSR900 2016-2021, FZ6 and B-King kits print no drop and are left out",
+    "kits whose title names a variant the catalog row is not (Speed Triple R, ZX-10R for the ZX-10RR) are left out",
+    "seen in one read only and left out: GSX-S1000GT, KLX300, Ninja 300 (raising and lowering)"
+   ],
+   "no_kit_seen": [
+    "CBR650R",
+    "CB650R",
+    "CBR929RR",
+    "VTR1000 SP2",
+    "CBR1000RR-R",
+    "ZX-10R 2011-2015",
+    "Ninja 1000",
+    "1199 and 1299 Panigale",
+    "999",
+    "TL1000R",
+    "MV Agusta",
+    "KTM RC and Duke",
+    "RS 660",
+    "Daytona 660",
+    "every 150 cc bike"
+   ]
   }
  }
 }
