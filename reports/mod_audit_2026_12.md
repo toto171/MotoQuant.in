@@ -5666,9 +5666,8 @@ Road Glide 0.063 s (0.022), the 2015 R1 0.002 s (0.004).
 
 Leads:
 - The range rows save more than the stock battery weighs on bikes with a
-  YTZ7S (2.1 kg) or smaller. They need the size each bike carries.
-- Yuasa's guide could fill a "stock battery" field per bike, which would
-  settle the range rows at once.
+  YTZ7S (2.1 kg) or smaller. Section 87 takes that saving out and adds a row
+  per stock size instead.
 
 ## 82. Values their makers print: seven weights, two power gains, three boosts, two shift kits
 
@@ -5842,3 +5841,105 @@ Leads (real products the catalog lacks):
 - Pingel's wheelie bars for the ZX-14 and ZX-10R.
 - The generic 8, 10 and 12 inch wheelie bars name no maker and were not
   looked at.
+
+## 85. Six products the catalog lacked
+
+Section 84 left these as leads. Each was read twice on a maker's or dealer's
+page (`scripts/mod_evidence_2026_12.json`, "gap_rows"; module `gap_rows.py`).
+
+| Row | Product | Fits | Price | Simulated gain (s) |
+|---|---|---|---|---|
+| `HT-IQSE1-SMALL` | HealTech iQSE-1 | 14 small bikes HealTech lists | USD 367.99 | 0.050 to 0.104 |
+| `DJ-4-133` | Dynojet stand-alone quickshifter 4-133 | Scout 2015-2024 | USD 469.99 | 0.043 |
+| `STM-FKT-S100` | STM S100 slipper clutch | 390 Adventure, Duke 390 (2017-2023) | EUR 1,029.74 | 0 |
+| `RCC-0708BFR` | RCC billet fuel rail | GSX-R 1000 2007-2008 | USD 255 | 0 |
+| `PIN-WB-ZX14` | Pingel wheelie bar | ZX-14R, ZZR1400 | estimated | 0.34 to 0.37 |
+| `PIN-WB-ZX10R` | Pingel wheelie bar | five ZX-10R rows | estimated | 0.33 to 0.56 |
+
+What is not printed stays marked: both quickshifters' shift times (HealTech
+and Dynojet print none) and the weight of both Pingel bars. The slipper clutch
+sets only the clutch type and the rail sets nothing, and neither moves the
+simulated time. Pingel's
+prices are estimates, because its pages print none.
+
+Bikes with no quickshifter: 92 -> 78. HealTech's list does
+not name the rest: every Bajaj, Hero and TVS under 195 cc, the Gixxers, the
+Indonesian and Vietnamese 150s, the YZF-R15 V4 and the ZX-25R among them.
+They keep the gap. The KTM 250 SX takes HealTech's iQSE-3, whose price was not
+found.
+
+## 86. Lowering links, by bike
+
+Soupy's Performance prints each kit's drop, price and bikes. Seventeen rows,
+one per maker and drop, cover 141 bikes. Each row's price is one kit's; the
+evidence file has every bike's.
+
+| Drop | Centre of mass | Rows (bikes) |
+|---|---|---|
+| 4 in | -40 mm | Aprilia 6, BMW 1, Ducati 12, Honda 22, Kawasaki 26, Suzuki 24, Triumph 4, Yamaha 27 |
+| 3 in | -30 mm | BMW 1, Suzuki 2, Triumph 3, Yamaha 2 |
+| 2 in | -25 mm | Kawasaki 2 |
+| 1.4 or 1.5 in | -18 or -20 mm | BMW 2, Kawasaki 2, Yamaha 2 |
+| 1 in | -12.5 mm | BMW 3 |
+
+The drop is printed; the centre-of-mass change is the catalog's convention for
+such a drop and is marked unsourced. The links are fitted at the rear only.
+
+Bikes with no lowering kit: 527 -> 411; sport bikes 163 -> 111. The rest were
+not found in either read, and keep the gap.
+
+A lower bike gains where the front wheel limits the launch: about 0.07 to
+0.14 s on sport bikes. On the Transalp, V-Strom, Tiger 900 and FJR1300 the kit
+costs 0.04 to 0.05 s, because the rear tyre limits them and a lower bike puts
+less weight on it.
+
+## 87. Batteries by stock size; four range savings withdrawn
+
+`SH-LFX-SPORT`, `SSB-ULTRA`, `AG-SMALL` and `BL-EVO3` name a battery range, fit
+68 to 431 bikes each and took 2.5 to 3.5 kg off every one. Some of those bikes
+carry a battery of 1.6 to 2.7 kg. The four rows stay to choose, and their mass
+change is withdrawn (`withdrawn_values.py`, "battery_range_saving").
+
+Fourteen rows replace it, one per lead-acid size and Antigravity RE-START
+battery, on 141 bikes. As in section 81, Yuasa's guide says which bike has
+which size, and both weights are printed.
+
+| Row | Replaces | Fits | Mass change (kg) |
+|---|---|---|---|
+| `AG-AT7B-YT7B` | YT7B-BS | 2 | -2.0 |
+| `AG-AT7B-YT9B` | YT9B-BS | 4 | -2.7 |
+| `AG-AT12BS-YT12B` | YT12B-BS | 15 | -3.0 |
+| `AG-AT12BS-YT14B` | YT14B-BS | 2 | -3.5 |
+| `AG-ATX12-YTX14` | YTX14-BS | 14 | -3.4 |
+| `AG-ATX12-YTX14H` | YTX14H-BS | 4 | -3.6 |
+| `AG-ATZ7-YTZ5S` | YTZ5S | 1 | -1.0 |
+| `AG-ATZ7-YTX7L` | YTX7L-BS | 2 | -1.9 |
+| `AG-ATZ7-YTZ7S` | YTZ7S | 5 | -1.5 |
+| `AG-ATZ10-YTX9` | YTX9-BS | 29 | -1.8 |
+| `AG-ATZ10-YTZ10S` | YTZ10S | 38 | -2.0 |
+| `AG-ATZ10-YT12A` | YT12A-BS | 14 | -2.3 |
+| `AG-ATZ10-YTZ12S` | YTZ12S | 3 | -2.5 |
+| `AG-ATZ10-YTZ14S` | YTZ14S | 8 | -2.7 |
+
+## 88. The generic wheelie bars run at their own length
+
+`WB-8IN`, `WB-10IN` and `WB-12IN` never wrote their length, so all three ran at
+the simulator's default of 450 mm and the shortest, being lightest, was the
+best of them. Each now writes the length it is sold as (203, 254 and 305 mm).
+Over the bikes each fits, the simulated gain falls on 36 of 96, 9 of 27 and 1
+of 10. The most is the 8 inch bar on the 2005-06 GSX-R1000: 0.85 -> 0.62 s.
+
+The three rows name no maker and keep the "Generic" label, with their weight
+marked unsourced. The Pingel rows write no length, because Pingel's pages
+print none, so they still run at the default.
+
+DB: parts 470 -> 507, fits 34,285 -> 34,592 (569 bikes). 466 rows write a
+value, 233 of them marked (was 434 and 216). Stock bikes do not move.
+
+Leads:
+- HealTech iQSE-3 for the KTM 250 SX (no price found).
+- HTP fuel rail HTP-S1078-FR for the 2007-08 GSX-R1000 (USD 269); Vortex
+  lowering links such as LL483 for the 2011-15 ZX-10R; Mizu 25 mm kit for the
+  RS 660 and Tuono 660; RCC's first-generation Hayabusa kit `RCC-BUSA99-S1`.
+- Batteries left out: YTZ8V bikes (Yuasa prints only "6 lbs"), and the YZF-R3,
+  MT-03, Monkey and 401s, where the two reads differ.

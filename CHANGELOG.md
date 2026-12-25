@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — quickshifters, lowering links and batteries for bikes that had none (2026-12-25)
+- 23 products a maker or dealer lists by bike: HealTech's iQSE-1 for 14 small
+  bikes, Dynojet's quickshifter for the Scout, STM's slipper clutch for the KTM
+  390s, RCC's fuel rail for the 2007-08 GSX-R1000, Pingel's wheelie bars for the
+  ZX-14 and ZX-10R, and Soupy's lowering links for 141 bikes. Bikes with no
+  quickshifter 92 -> 78, with no lowering kit 527 -> 411. Where no page lists
+  a product for the bike, the gap stays.
+- Fourteen Antigravity batteries, each for one stock battery size with both
+  weights printed (141 bikes). Four rows that took 2.5 to 3.5 kg off every bike
+  for a whole battery range no longer change its weight.
+- The generic 8, 10 and 12 inch wheelie bars run at their own length, not all
+  at 450 mm. The 8 inch bar on the 2005-06 GSX-R1000 gains 0.62 s, was 0.85 s.
+- Parts 470 -> 507, fits 34,285 -> 34,592; no stock time changes (report
+  sections 85-88).
+
 ### Checked — 150 to 350 cc misses (2026-12-25)
 - No figure changed. The rise of entry 150-200 cc (0.255 to 0.367 s) is one
   test, ZigWheels' 2017 Pulsar NS 200, the slowest of eight instrumented runs

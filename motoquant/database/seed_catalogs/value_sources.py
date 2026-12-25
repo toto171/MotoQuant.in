@@ -54,6 +54,7 @@ PRODUCT_PATHS: frozenset[str] = frozenset(
         "clutch.plate_count",
         "chassis.swingarm_extension_mm",
         "wheelie.wheelie_bar",
+        "wheelie.bar_length_mm",
         "engine.expansion_chamber",
         "engine.reed_valve",
         "engine.powervalve",

@@ -6879,7 +6879,12 @@ def seed_parts_catalog(db: MotoQuantDB) -> int:
                 "model_name": f'{length}" Wheelie Bar',
                 "part_number": f"WB-{length}IN",
                 "specs": {"extension_mm": length * 25.4},
-                "param_overrides": {"wheelie.wheelie_bar": True},
+                # the bar's length is its product: how far behind the axle it
+                # reaches (seed_catalogs/gap_rows.py, mod audit section 88)
+                "param_overrides": {
+                    "wheelie.wheelie_bar": True,
+                    "wheelie.bar_length_mm": round(length * 25.4, 1),
+                },
                 "param_deltas": {"chassis.dry_mass_kg": 2.0 + i * 1.5},
                 "fitment_rules": {
                     "tier": "family",
@@ -8760,6 +8765,7 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     from .seed_catalogs.filter_types import apply_filter_types
     from .seed_catalogs.fit_checks import apply_fit_checks
     from .seed_catalogs.full_systems import apply_full_system_gain
+    from .seed_catalogs.gap_rows import apply_gap_rows
     from .seed_catalogs.indian_retailer_depth import seed_indian_retailer_depth
     from .seed_catalogs.layout_proxies import apply_layout_proxies
     from .seed_catalogs.maker_boost_kits import (
@@ -8949,6 +8955,12 @@ def _seed_all(db: MotoQuantDB, preserve_existing: bool) -> dict:
     # scripts/patch_2026_12_24_sourced_values.py for existing rows).
     n_parts += len(
         apply_battery_fit(db._conn, min_id=db.parts.protect_ids_upto or 0)["added"]
+    )
+    # Real products for bikes the audit left without a quickshifter, a
+    # lowering kit or one named part (seed_catalogs/gap_rows.py;
+    # scripts/patch_2026_12_26_gap_rows.py for existing rows).
+    n_parts += len(
+        apply_gap_rows(db._conn, min_id=db.parts.protect_ids_upto or 0)["added"]
     )
     # Last over the parts: every row lists, in specifications["unsourced"],
     # the values it writes that are neither the product itself nor covered by
