@@ -1,7 +1,7 @@
 """
 tests/test_battery_fit.py
 =========================
-December 2026 mod audit (reports/mod_audit_2026_12.md, section 81): a
+December 2026 mod audit (reports/mod_audit_2026_12.md, sections 81 and 87): a
 battery sold by case size fits the bikes that carry the battery it replaces
 and saves that battery's weight less its own (seed_catalogs/battery_fit.py).
 

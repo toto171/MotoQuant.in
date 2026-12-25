@@ -30,6 +30,13 @@ Antigravity row becomes three.
 Two rows are gone instead (``phantom_parts.py``): Amaron sells no lithium
 two-wheeler battery.
 
+Section 87 adds Antigravity's RE-START batteries for the other sizes
+(``RESTART_SIZES``), one row per stock size, for every catalog bike whose size
+both reads of the guide agree on. The four range rows (Shorai LFX Sport, SSB
+Ultra, Antigravity small-case, Ballistic EVO3) name no size and saved more
+than some of their bikes' batteries weigh, so their saving is withdrawn
+(``withdrawn_values.py``).
+
 Every figure was read twice (``scripts/mod_evidence_2026_12.json``,
 "battery_fit"). ``scripts/patch_2026_12_24_sourced_values.py`` writes the same
 rows to an existing database. Idempotent.
@@ -41,7 +48,6 @@ import json
 
 from .chamber_makers import FX_TO_INR
 
-SECTION = "mod audit section 81"
 _MASS = "chassis.dry_mass_kg"
 
 # Yuasa's catalogue: weight with acid, kg.
@@ -58,6 +64,14 @@ STOCK_KG: dict[str, float] = {
     "YT9B-BS": 3.4,
     "YTZ10S": 3.2,
     "YTZ7S": 2.1,
+    "YTX9-BS": 3.0,
+    "YTX7L-BS": 2.5,
+    "YTX14H-BS": 4.8,
+    "YT7B-BS": 2.7,
+    "YT14B-BS": 4.6,
+    "YTZ5S": 1.6,
+    "YTZ12S": 3.7,
+    "YTZ14S": 3.9,
 }
 
 # part number -> the battery it is.
@@ -67,6 +81,7 @@ STOCK_KG: dict[str, float] = {
 #   model_name, price_usd: only where the row's name or price was wrong
 #   drop: specification keys that described another product
 #   like: for a new row, the row its category and retailer are copied from
+#   section: the audit section, where it is not 81
 BATTERY_FIT: dict[str, dict] = {
     "SH-LFX09A2": {
         "maker": "Shorai",
@@ -220,6 +235,253 @@ BATTERY_FIT: dict[str, dict] = {
 }
 
 
+# Antigravity RE-START battery -> (printed weight in kg, price in USD).
+RESTART_BATTERIES: dict[str, tuple[float, float]] = {
+    "AT7B-BS-RS": (0.68, 144.99),
+    "AT12BS-RS": (1.06, 249.99),
+    "ATX12-RS": (1.2, 249.99),
+    "ATZ7-RS": (0.6, 144.99),
+    "ATZ10-RS": (1.17, 224.99),
+}
+
+# (RE-START battery, stock size its page says it replaces) -> make -> bikes
+# Yuasa's guide lists with that size. A bike with two sizes over its years, or
+# whose two reads differ, is left out; so is one redesigned after the guide.
+RESTART_SIZES: dict[tuple[str, str], dict[str, tuple[str, ...]]] = {
+    ("AT7B-BS-RS", "YT7B-BS"): {
+        "Ducati": ("959 Panigale (2016-2019)", "Panigale V2 (2020-2024)"),
+    },
+    ("AT7B-BS-RS", "YT9B-BS"): {
+        "Ducati": (
+            "1199 Panigale (2012-2014)",
+            "1299 Panigale (2015-2017)",
+            "Panigale V4 (2018-2024)",
+        ),
+        "Yamaha": ("YZF-R6 (5SL) (2003-2005)",),
+    },
+    ("AT12BS-RS", "YT12B-BS"): {
+        "Ducati": (
+            "1098 (2007-2008)",
+            "848 (2008-2010)",
+            "848 EVO (2011-2013)",
+            "999 (2003-2004)",
+            "999 (2005-2006)",
+            "Diavel 1260 S (2019-2022)",
+            "Hypermotard 950 (2019-2026)",
+            "Monster 1200 (2014-2016)",
+            "Monster 1200 (2017-2021)",
+            "Monster 821 (2017-2020)",
+            "Scrambler Icon 800 (2015-2022)",
+        ),
+        "Kawasaki": (
+            "Ninja ZX-10R (2004-2005)",
+            "Ninja ZX-10R (2006-2007)",
+            "Ninja ZX-10R (2008-2010)",
+        ),
+        "Yamaha": ("FZ6 Fazer (2004-2009)",),
+    },
+    ("AT12BS-RS", "YT14B-BS"): {
+        "Yamaha": ("FJR1300 (2013-2015)", "FJR1300 (2016-2022)"),
+    },
+    ("ATX12-RS", "YTX14-BS"): {
+        "BMW": (
+            "K1300S (2008-2016)",
+            "R 1250 GS (2019-2025)",
+            "R nineT (2014-2023)",
+        ),
+        "Buell": ("XB12R Firebolt (2004-2010)",),
+        "Hyosung": ("GT250R (2008-2016)", "GT650R (2010-2017)"),
+        "Kawasaki": ("Ninja ZX-12R (2000-2006)", "ZRX1200R (2001-2008)"),
+        "Royal Enfield": (
+            "Continental GT 650 (2018-2024)",
+            "Interceptor 650 (2018-2024)",
+        ),
+        "Suzuki": (
+            "Hayabusa (2021-2024)",
+            "Hayabusa 25th Anniversary (2024)",
+        ),
+        "Triumph": (
+            "Speed Triple 1050 (2011-2015)",
+            "Thruxton 1200 R (2016-2022)",
+        ),
+    },
+    ("ATX12-RS", "YTX14H-BS"): {
+        "Harley-Davidson": ("VRSCA V-Rod (2002-2006)",),
+        "Indian": ("FTR 1200 S (2019-2024)",),
+        "Kawasaki": ("Ninja ZX-14R (2012-2023)", "ZZR1400 (2006-2011)"),
+    },
+    ("ATZ7-RS", "YTZ5S"): {
+        "Honda": ("Grom MSX125 (2022-2026)",),
+    },
+    ("ATZ7-RS", "YTX7L-BS"): {
+        "Honda": ("CBR 250R (2011-2019)", "CBR300R (2014-2018)"),
+    },
+    ("ATZ7-RS", "YTZ7S"): {
+        "Honda": ("CBR1000RR (2008-2012)", "RC213V-S (2015-2016)"),
+        "Kawasaki": ("Ninja ZX-10R (2011-2015)",),
+        "Yamaha": ("YZF-R6 (2017-2022)", "YZF-R7 (2022-2026)"),
+    },
+    ("ATZ10-RS", "YTX9-BS"): {
+        "BMW": ("G310GS (2017-2026)", "G310R (2017-2026)"),
+        "Honda": (
+            "CBR900RR (1998-1999)",
+            "CBR900RR Fireblade (1992-1995)",
+            "RC30 (VFR750R) (1988-1992)",
+        ),
+        "KTM": (
+            "690 Duke R (2016-2017)",
+            "Duke 390 (2013-2016)",
+            "Duke 390 (2017-2023)",
+        ),
+        "Kawasaki": (
+            "KLR 650 (2022-2024)",
+            "Ninja 1000SX (2020-2026)",
+            "Ninja 300 (2013-2024)",
+            "Ninja 400 (2018-2024)",
+            "Ninja ZX-6R (2003-2004)",
+            "Ninja ZX-6R (2009-2012)",
+            "Ninja ZX-6R (2019-2024)",
+            "Ninja ZX-9R (2000-2003)",
+            "Versys 1000 (2019-2024)",
+            "Versys-X 300 (2017-2024)",
+            "Z H2 (2020-2025)",
+            "Z400 (2019-2026)",
+            "Z800 (2013-2016)",
+            "Z900 (2020-2024)",
+            "Z900RS (2018-2026)",
+        ),
+        "Royal Enfield": ("Himalayan 411 (2016-2023)",),
+        "Suzuki": (
+            "GSX-R 600 (2006-2007)",
+            "GSX-R 600 (2008-2010)",
+            "GSX-R 600 (2011-2024)",
+        ),
+        "Triumph": (
+            "Bonneville T120 (2016-2026)",
+            "Street Triple 675 (2007-2012)",
+        ),
+    },
+    ("ATZ10-RS", "YTZ10S"): {
+        "Aprilia": ("RSV4 1000 (2009-2014)",),
+        "Honda": (
+            "CB650F (2017-2018)",
+            "CBR 1000RR Fireblade (2004-2007)",
+            "CBR 600RR (2007-2012)",
+            "CBR 600RR (2013-2020)",
+            "CBR929RR Fireblade (2000-2001)",
+            "CBR954RR Fireblade (2002-2003)",
+        ),
+        "Husqvarna": (
+            "701 Supermoto (2016)",
+            "701 Supermoto (2017-2023)",
+            "Vitpilen 701 (2018-2022)",
+        ),
+        "KTM": (
+            "690 SMC R (2019-2024)",
+            "790 Adventure (2019-2022)",
+            "790 Duke (2018-2022)",
+            "890 Adventure R (2021-2024)",
+            "890 Duke (2020-2023)",
+            "890 Duke R (2020-2024)",
+        ),
+        "Kawasaki": (
+            "Ninja 650 (2020-2024)",
+            "Ninja H2 (2015-2016)",
+            "Ninja H2 (2017-2018)",
+            "Ninja H2 (2019-2023)",
+            "Ninja H2 SX (2018-2023)",
+            "Ninja H2R (2015-2026)",
+            "Ninja ZX-10R (2021-2024)",
+            "Vulcan S (2015-2026)",
+            "Z 650 (2017-2024)",
+        ),
+        "MV Agusta": ("F4 1000 R (2010-2018)",),
+        "Suzuki": ("GSX-R 1000 (2017-2023)",),
+        "Yamaha": (
+            "MT-07 (2018-2024)",
+            "MT-09 (2021-2024)",
+            "MT-09 SP (2021-2024)",
+            "MT-10 (2016-2021)",
+            "MT-10 SP (2022-2026)",
+            "Tenere 700 (2019-2026)",
+            "Tracer 9 GT (2021-2026)",
+            "XSR700 (2018-2020)",
+            "XSR700 (2021-2024)",
+            "YZF-R6 (13S) (2008-2016)",
+            "YZF-R6 (2006-2007)",
+        ),
+    },
+    ("ATZ10-RS", "YT12A-BS"): {
+        "Kawasaki": ("Z1000 (2014-2021)",),
+        "Suzuki": (
+            "GSF1250 Bandit (2007-2016)",
+            "GSX-R 1000 (2007-2008)",
+            "GSX-R 1000 (2009-2011)",
+            "GSX-R 1000 K5/K6",
+            "GSX-R 750 (2008-2010)",
+            "GSX-R 750 (2011-2024)",
+            "GSX-R750 K5 (2005)",
+            "GSX-R750 K6 (2006-2007)",
+            "GSX-S750 (2015-2016)",
+            "GSX-S750 (2017-2021)",
+            "Hayabusa GSX1300R Gen1",
+            "SV650 (2016-2026)",
+            "TL1000R (1998-2003)",
+        ),
+    },
+    ("ATZ10-RS", "YTZ12S"): {
+        "Honda": (
+            "VFR800F Interceptor (2014-2021)",
+            "VTR1000 SP2 (RC51) (2002-2006)",
+        ),
+        "Yamaha": ("Super Tenere XT1200Z (2014-2021)",),
+    },
+    ("ATZ10-RS", "YTZ14S"): {
+        "BMW": ("R 1250 RT (2021-2024)", "R1200GS (2013-2018)"),
+        "Honda": ("CB1100 (2013-2020)",),
+        "KTM": (
+            "1190 RC8 R (2009-2010)",
+            "1190 RC8 R (2011-2013)",
+            "1290 Super Duke R (2022-2024)",
+        ),
+        "Yamaha": ("FZ1 Fazer (2006-2015)", "VMAX 1700 (2009-2020)"),
+    },
+}
+
+
+def restart_part_number(code: str, case: str) -> str:
+    """``AG-ATZ10-YTX9`` for Antigravity's ATZ10-RS on a YTX9-BS bike."""
+    return f"AG-{_name(code)}-{case.removesuffix('-BS')}"
+
+
+def _name(code: str) -> str:
+    return code.removesuffix("-RS").removesuffix("-BS")
+
+
+BATTERY_FIT.update(
+    {
+        restart_part_number(code, case): {
+            "maker": "Antigravity",
+            "code": code,
+            "case": case,
+            "kg": RESTART_BATTERIES[code][0],
+            "makes": tuple(bikes),
+            "bikes": tuple(b for group in bikes.values() for b in group),
+            "model_name": f"{_name(code)} RE-START Lithium Battery (for {case})",
+            "price_usd": RESTART_BATTERIES[code][1],
+            "like": "AGV-R1-RESTART",
+            "section": 87,
+        }
+        for (code, case), bikes in RESTART_SIZES.items()
+    }
+)
+
+
+def section(part_number: str) -> str:
+    """The audit section that wrote the row."""
+    return f"mod audit section {BATTERY_FIT[part_number].get('section', 81)}"
+
+
 def mass_change_kg(part_number: str) -> float:
     """The battery's weight less the stock battery's, kg, to 0.1 kg."""
     e = BATTERY_FIT[part_number]
@@ -230,7 +492,7 @@ def source_text(part_number: str) -> str:
     e = BATTERY_FIT[part_number]
     return (
         f"{e['maker']} prints {e['code']} {e['kg']:g} kg; Yuasa prints the "
-        f"{e['case']} it replaces {STOCK_KG[e['case']]:g} kg ({SECTION})"
+        f"{e['case']} it replaces {STOCK_KG[e['case']]:g} kg ({section(part_number)})"
     )
 
 
@@ -272,7 +534,7 @@ def row_values(part_number: str, current: dict) -> dict:
     deltas = _loads(current["param_deltas"])
     new_mass = mass_change_kg(part_number)
     if "like" in e:
-        specs = {"type": "lithium", "voltage_v": 12, "added": SECTION}
+        specs = {"type": "lithium", "voltage_v": 12, "added": section(part_number)}
     elif specs.get("battery_code") != e["code"]:
         # first write: keep what the row said
         specs["mass_was"] = deltas.get(_MASS)
@@ -317,7 +579,7 @@ _SHARED = (
 
 
 def apply_battery_fit(conn, *, min_id: int = 0, dry_run: bool = False) -> dict:
-    """Write each battery's fit, saving and name, and add the two R1 rows.
+    """Write each battery's fit, saving and name, and add the new rows.
 
     Only rows with ``id > min_id`` are touched. Idempotent. Returns
     ``{"added", "changed", "unchanged", "missing"}`` (part numbers).

@@ -11,6 +11,21 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — quickshifters, lowering links and batteries for bikes that had none (2026-12-25)
+- 23 products a maker or dealer lists by bike: HealTech's iQSE-1 for 14 small
+  bikes, Dynojet's quickshifter for the Scout, STM's slipper clutch for the KTM
+  390s, RCC's fuel rail for the 2007-08 GSX-R1000, Pingel's wheelie bars for the
+  ZX-14 and ZX-10R, and Soupy's lowering links for 141 bikes. Bikes with no
+  quickshifter 92 -> 78, with no lowering kit 527 -> 411. Where no page lists
+  a product for the bike, the gap stays.
+- Fourteen Antigravity batteries, each for one stock battery size with both
+  weights printed (141 bikes). Four rows that took 2.5 to 3.5 kg off every bike
+  for a whole battery range no longer change its weight.
+- The generic 8, 10 and 12 inch wheelie bars run at their own length, not all
+  at 450 mm. The 8 inch bar on the 2005-06 GSX-R1000 gains 0.62 s, was 0.85 s.
+- Parts 470 -> 507, fits 34,285 -> 34,592; no stock time changes (report
+  sections 85-88).
+
 ### Fixed — Classic 350 trims, Pulsar NS 200, RC30 (2026-12-24)
 - The Classic 350 Halcyon and Goan Classic 350 ran 0.6 s quicker than the
   Classic 350 they are based on. They carry Royal Enfield's printed engine and

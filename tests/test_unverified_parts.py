@@ -284,12 +284,14 @@ class TestPatch:
         chain = text.split("RESEED_CHAIN :=", 1)[1].split("\n\n", 1)[0]
         names = chain.replace("\\", " ").split()
         # last until the sourced-values patch (sections 81-82), the bike labels
-        # and the product names patch (83-84), which change none of these rows
-        assert names[-4:] == [
+        # and the product names patch (83-84) and the gap-row patch (85-88),
+        # which change none of these rows
+        assert names[-5:] == [
             _NAME,
             "patch_2026_12_24_sourced_values",
             "patch_2026_12_24_catalog_labels",
             "patch_2026_12_25_product_names",
+            "patch_2026_12_26_gap_rows",
         ]
         res = _load_patch().apply(db_path)
         assert all(v == [] for v in res.values()), res

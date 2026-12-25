@@ -28,6 +28,12 @@ Rules:
   YTZ10S on GSX-R1000s whose batteries weigh 3.2-4.2 kg; 2.0 kg for a 6.5 kg
   Motobatt on bikes whose 20 Ah batteries weigh 6.3-7.1 kg. See
   ``battery_rows.py``, which also corrects their fitment and type.
+* ``battery_range_saving``: four rows name a battery range, not a size, fit
+  68 to 431 bikes each and took 2.5 to 3.5 kg off every one. Yuasa's 2023
+  application guide puts batteries of 1.6 to 2.7 kg in some of those bikes
+  (YTZ5S, YTZ7S, YTX7L-BS, YT7B-BS), and a battery cannot save more than the
+  one it replaces weighs. ``battery_fit.py`` carries one row per stock size
+  instead, with both weights printed.
 """
 
 from __future__ import annotations
@@ -98,6 +104,17 @@ WITHDRAWALS: dict[str, Withdrawal] = {
         why=(
             "a battery saving larger than the battery it replaces allows on "
             "the bikes the row fits (seed_catalogs/battery_rows.py)"
+        ),
+    ),
+    "battery_range_saving": Withdrawal(
+        path="chassis.dry_mass_kg",
+        column="param_deltas",
+        parts=("SH-LFX-SPORT", "SSB-ULTRA", "AG-SMALL", "BL-EVO3"),
+        catalog_wide=False,
+        why=(
+            "one saving for a whole battery range, larger than the stock "
+            "battery of some bikes the row fits (seed_catalogs/battery_fit.py "
+            "has a row per stock size)"
         ),
     ),
 }
