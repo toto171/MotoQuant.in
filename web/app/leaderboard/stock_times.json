@@ -1949,17 +1949,6 @@
    "trap_kmh": 196.2
   },
   {
-   "id": 280,
-   "manufacturer": "Suzuki",
-   "model": "RG500 Gamma (1985-1987)",
-   "year_from": 1985,
-   "year_to": 1987,
-   "category": "sport",
-   "displacement_cc": 498.0,
-   "et_s": 11.189,
-   "trap_kmh": 201.4
-  },
-  {
    "id": 235,
    "manufacturer": "Ducati",
    "model": "Monster 937 (2021-2026)",
@@ -2090,6 +2079,17 @@
    "displacement_cc": 659.0,
    "et_s": 11.3,
    "trap_kmh": 200.1
+  },
+  {
+   "id": 280,
+   "manufacturer": "Suzuki",
+   "model": "RG500 Gamma (1985-1987)",
+   "year_from": 1985,
+   "year_to": 1987,
+   "category": "sport",
+   "displacement_cc": 498.0,
+   "et_s": 11.313,
+   "trap_kmh": 196.7
   },
   {
    "id": 4618,
@@ -2818,6 +2818,17 @@
    "trap_kmh": 180.8
   },
   {
+   "id": 273,
+   "manufacturer": "Yamaha",
+   "model": "RD500LC (1984-1986)",
+   "year_from": 1984,
+   "year_to": 1986,
+   "category": "sport",
+   "displacement_cc": 499.0,
+   "et_s": 11.907,
+   "trap_kmh": 185.7
+  },
+  {
    "id": 4597,
    "manufacturer": "Indian",
    "model": "Sport Chief (2023-2026)",
@@ -3038,17 +3049,6 @@
    "trap_kmh": 176.1
   },
   {
-   "id": 283,
-   "manufacturer": "Kawasaki",
-   "model": "750 H2 Mach IV (1972-1975)",
-   "year_from": 1972,
-   "year_to": 1975,
-   "category": "sport",
-   "displacement_cc": 748.0,
-   "et_s": 12.147,
-   "trap_kmh": 177.2
-  },
-  {
    "id": 4667,
    "manufacturer": "Suzuki",
    "model": "SV650X (2021-2024)",
@@ -3113,6 +3113,17 @@
    "displacement_cc": 660.0,
    "et_s": 12.234,
    "trap_kmh": 175.6
+  },
+  {
+   "id": 345,
+   "manufacturer": "Honda",
+   "model": "NS400R (1985-1987)",
+   "year_from": 1985,
+   "year_to": 1987,
+   "category": "sport",
+   "displacement_cc": 387.0,
+   "et_s": 12.26,
+   "trap_kmh": 178.6
   },
   {
    "id": 4604,
@@ -3201,6 +3212,17 @@
    "displacement_cc": 645.0,
    "et_s": 12.355,
    "trap_kmh": 170.8
+  },
+  {
+   "id": 283,
+   "manufacturer": "Kawasaki",
+   "model": "750 H2 Mach IV (1972-1975)",
+   "year_from": 1972,
+   "year_to": 1975,
+   "category": "sport",
+   "displacement_cc": 748.0,
+   "et_s": 12.362,
+   "trap_kmh": 174.0
   },
   {
    "id": 4641,
@@ -3368,17 +3390,6 @@
    "trap_kmh": 168.7
   },
   {
-   "id": 281,
-   "manufacturer": "Suzuki",
-   "model": "GT750 'Water Buffalo' (1971-1977)",
-   "year_from": 1971,
-   "year_to": 1977,
-   "category": "sport",
-   "displacement_cc": 738.0,
-   "et_s": 12.592,
-   "trap_kmh": 169.0
-  },
-  {
    "id": 343,
    "manufacturer": "Aprilia",
    "model": "Tuareg 660 (2022-2026)",
@@ -3467,6 +3478,17 @@
    "trap_kmh": 166.8
   },
   {
+   "id": 286,
+   "manufacturer": "Aprilia",
+   "model": "RS250 (1995-2002)",
+   "year_from": 1995,
+   "year_to": 2002,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 12.712,
+   "trap_kmh": 176.2
+  },
+  {
    "id": 135,
    "manufacturer": "CFMoto",
    "model": "700CL-X Sport (2022-2026)",
@@ -3476,6 +3498,28 @@
    "displacement_cc": 693.0,
    "et_s": 12.713,
    "trap_kmh": 167.8
+  },
+  {
+   "id": 282,
+   "manufacturer": "Kawasaki",
+   "model": "KR-1S (1990-1992)",
+   "year_from": 1990,
+   "year_to": 1992,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 12.718,
+   "trap_kmh": 169.3
+  },
+  {
+   "id": 281,
+   "manufacturer": "Suzuki",
+   "model": "GT750 'Water Buffalo' (1971-1977)",
+   "year_from": 1971,
+   "year_to": 1977,
+   "category": "sport",
+   "displacement_cc": 738.0,
+   "et_s": 12.751,
+   "trap_kmh": 166.1
   },
   {
    "id": 3125,
@@ -3533,6 +3577,17 @@
    "trap_kmh": 162.4
   },
   {
+   "id": 279,
+   "manufacturer": "Suzuki",
+   "model": "RGV250 Gamma (1991-1996)",
+   "year_from": 1991,
+   "year_to": 1996,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 12.952,
+   "trap_kmh": 167.9
+  },
+  {
    "id": 214,
    "manufacturer": "Kawasaki",
    "model": "Versys 650 (2015-2020)",
@@ -3566,17 +3621,6 @@
    "trap_kmh": 163.1
   },
   {
-   "id": 273,
-   "manufacturer": "Yamaha",
-   "model": "RD500LC (1984-1986)",
-   "year_from": 1984,
-   "year_to": 1986,
-   "category": "sport",
-   "displacement_cc": 499.0,
-   "et_s": 13.012,
-   "trap_kmh": 171.6
-  },
-  {
    "id": 4596,
    "manufacturer": "Yamaha",
    "model": "Tenere 700 World Raid (2022-2026)",
@@ -3586,6 +3630,28 @@
    "displacement_cc": 689.0,
    "et_s": 13.037,
    "trap_kmh": 163.1
+  },
+  {
+   "id": 285,
+   "manufacturer": "Honda",
+   "model": "CR500R (1989-2001)",
+   "year_from": 1989,
+   "year_to": 2001,
+   "category": "adventure",
+   "displacement_cc": 491.0,
+   "et_s": 13.047,
+   "trap_kmh": 140.6
+  },
+  {
+   "id": 274,
+   "manufacturer": "Yamaha",
+   "model": "RZV500R (Japan) (1984-1986)",
+   "year_from": 1984,
+   "year_to": 1986,
+   "category": "sport",
+   "displacement_cc": 499.0,
+   "et_s": 13.07,
+   "trap_kmh": 168.5
   },
   {
    "id": 4661,
@@ -3654,6 +3720,17 @@
    "trap_kmh": 157.6
   },
   {
+   "id": 288,
+   "manufacturer": "KTM",
+   "model": "300 EXC TPI (2018-2024)",
+   "year_from": 2018,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 293.0,
+   "et_s": 13.28,
+   "trap_kmh": 145.8
+  },
+  {
    "id": 793,
    "manufacturer": "Indian",
    "model": "Chieftain Dark Horse (2023-2026)",
@@ -3687,6 +3764,17 @@
    "trap_kmh": 160.5
   },
   {
+   "id": 289,
+   "manufacturer": "KTM",
+   "model": "250 SX (2020-2024)",
+   "year_from": 2020,
+   "year_to": 2024,
+   "category": "adventure",
+   "displacement_cc": 249.0,
+   "et_s": 13.461,
+   "trap_kmh": 141.6
+  },
+  {
    "id": 725,
    "manufacturer": "BMW",
    "model": "R 18 (2020-2026)",
@@ -3707,6 +3795,17 @@
    "displacement_cc": 900.0,
    "et_s": 13.475,
    "trap_kmh": 161.1
+  },
+  {
+   "id": 278,
+   "manufacturer": "Yamaha",
+   "model": "TZR250 Reverse-Cylinder (1989-1991)",
+   "year_from": 1989,
+   "year_to": 1991,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 13.479,
+   "trap_kmh": 159.1
   },
   {
    "id": 774,
@@ -3751,6 +3850,17 @@
    "displacement_cc": 457.3,
    "et_s": 13.575,
    "trap_kmh": 157.9
+  },
+  {
+   "id": 284,
+   "manufacturer": "Honda",
+   "model": "NSR250R SP (1990-1993)",
+   "year_from": 1990,
+   "year_to": 1993,
+   "category": "sport",
+   "displacement_cc": 249.0,
+   "et_s": 13.597,
+   "trap_kmh": 158.8
   },
   {
    "id": 4633,
@@ -3808,17 +3918,6 @@
    "trap_kmh": 154.2
   },
   {
-   "id": 345,
-   "manufacturer": "Honda",
-   "model": "NS400R (1985-1987)",
-   "year_from": 1985,
-   "year_to": 1987,
-   "category": "sport",
-   "displacement_cc": 387.0,
-   "et_s": 13.702,
-   "trap_kmh": 161.8
-  },
-  {
    "id": 134,
    "manufacturer": "Harley-Davidson",
    "model": "Road Glide (2023-2026)",
@@ -3861,17 +3960,6 @@
    "displacement_cc": 451.0,
    "et_s": 13.767,
    "trap_kmh": 152.9
-  },
-  {
-   "id": 286,
-   "manufacturer": "Aprilia",
-   "model": "RS250 (1995-2002)",
-   "year_from": 1995,
-   "year_to": 2002,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 13.833,
-   "trap_kmh": 165.3
   },
   {
    "id": 715,
@@ -3951,17 +4039,6 @@
    "trap_kmh": 152.8
   },
   {
-   "id": 282,
-   "manufacturer": "Kawasaki",
-   "model": "KR-1S (1990-1992)",
-   "year_from": 1990,
-   "year_to": 1992,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 13.971,
-   "trap_kmh": 162.3
-  },
-  {
    "id": 201,
    "manufacturer": "Honda",
    "model": "CB500F (2019-2026)",
@@ -3995,17 +4072,6 @@
    "trap_kmh": 147.5
   },
   {
-   "id": 288,
-   "manufacturer": "KTM",
-   "model": "300 EXC TPI (2018-2024)",
-   "year_from": 2018,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 293.0,
-   "et_s": 14.094,
-   "trap_kmh": 141.1
-  },
-  {
    "id": 67,
    "manufacturer": "KTM",
    "model": "RC 390 (2022-2024)",
@@ -4015,17 +4081,6 @@
    "displacement_cc": 373.0,
    "et_s": 14.098,
    "trap_kmh": 150.2
-  },
-  {
-   "id": 279,
-   "manufacturer": "Suzuki",
-   "model": "RGV250 Gamma (1991-1996)",
-   "year_from": 1991,
-   "year_to": 1996,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 14.099,
-   "trap_kmh": 161.3
   },
   {
    "id": 92,
@@ -4048,17 +4103,6 @@
    "displacement_cc": 321.0,
    "et_s": 14.121,
    "trap_kmh": 150.8
-  },
-  {
-   "id": 289,
-   "manufacturer": "KTM",
-   "model": "250 SX (2020-2024)",
-   "year_from": 2020,
-   "year_to": 2024,
-   "category": "adventure",
-   "displacement_cc": 249.0,
-   "et_s": 14.131,
-   "trap_kmh": 125.7
   },
   {
    "id": 4648,
@@ -4092,17 +4136,6 @@
    "displacement_cc": 373.0,
    "et_s": 14.167,
    "trap_kmh": 146.2
-  },
-  {
-   "id": 285,
-   "manufacturer": "Honda",
-   "model": "CR500R (1989-2001)",
-   "year_from": 1989,
-   "year_to": 2001,
-   "category": "adventure",
-   "displacement_cc": 491.0,
-   "et_s": 14.167,
-   "trap_kmh": 123.2
   },
   {
    "id": 799,
@@ -4281,6 +4314,17 @@
    "trap_kmh": 145.3
   },
   {
+   "id": 271,
+   "manufacturer": "Yamaha",
+   "model": "RD350 (1973-1975)",
+   "year_from": 1973,
+   "year_to": 1975,
+   "category": "sport",
+   "displacement_cc": 347.0,
+   "et_s": 14.537,
+   "trap_kmh": 145.8
+  },
+  {
    "id": 183,
    "manufacturer": "Benelli",
    "model": "502C (2020-2025)",
@@ -4312,17 +4356,6 @@
    "displacement_cc": 373.3,
    "et_s": 14.64,
    "trap_kmh": 142.6
-  },
-  {
-   "id": 271,
-   "manufacturer": "Yamaha",
-   "model": "RD350 (1973-1975)",
-   "year_from": 1973,
-   "year_to": 1975,
-   "category": "sport",
-   "displacement_cc": 347.0,
-   "et_s": 14.651,
-   "trap_kmh": 146.5
   },
   {
    "id": 4602,
@@ -4358,6 +4391,17 @@
    "trap_kmh": 143.7
   },
   {
+   "id": 272,
+   "manufacturer": "Yamaha",
+   "model": "RD400 Daytona (1976-1979)",
+   "year_from": 1976,
+   "year_to": 1979,
+   "category": "sport",
+   "displacement_cc": 398.0,
+   "et_s": 14.717,
+   "trap_kmh": 146.0
+  },
+  {
    "id": 4092,
    "manufacturer": "Royal Enfield",
    "model": "Super Meteor 650 (2023-2026)",
@@ -4378,17 +4422,6 @@
    "displacement_cc": 249.7,
    "et_s": 14.818,
    "trap_kmh": 144.8
-  },
-  {
-   "id": 284,
-   "manufacturer": "Honda",
-   "model": "NSR250R SP (1990-1993)",
-   "year_from": 1990,
-   "year_to": 1993,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 14.851,
-   "trap_kmh": 150.8
   },
   {
    "id": 726,
@@ -4433,39 +4466,6 @@
    "displacement_cc": 373.3,
    "et_s": 14.94,
    "trap_kmh": 139.2
-  },
-  {
-   "id": 278,
-   "manufacturer": "Yamaha",
-   "model": "TZR250 Reverse-Cylinder (1989-1991)",
-   "year_from": 1989,
-   "year_to": 1991,
-   "category": "sport",
-   "displacement_cc": 249.0,
-   "et_s": 14.947,
-   "trap_kmh": 149.1
-  },
-  {
-   "id": 274,
-   "manufacturer": "Yamaha",
-   "model": "RZV500R (Japan) (1984-1986)",
-   "year_from": 1984,
-   "year_to": 1986,
-   "category": "sport",
-   "displacement_cc": 499.0,
-   "et_s": 14.952,
-   "trap_kmh": 133.8
-  },
-  {
-   "id": 272,
-   "manufacturer": "Yamaha",
-   "model": "RD400 Daytona (1976-1979)",
-   "year_from": 1976,
-   "year_to": 1979,
-   "category": "sport",
-   "displacement_cc": 398.0,
-   "et_s": 14.96,
-   "trap_kmh": 147.5
   },
   {
    "id": 268,
@@ -4785,6 +4785,17 @@
    "displacement_cc": 398.15,
    "et_s": 15.965,
    "trap_kmh": 128.2
+  },
+  {
+   "id": 287,
+   "manufacturer": "Aprilia",
+   "model": "RS125 (1995-2012)",
+   "year_from": 1995,
+   "year_to": 2012,
+   "category": "sport",
+   "displacement_cc": 124.0,
+   "et_s": 16.036,
+   "trap_kmh": 140.1
   },
   {
    "id": 84,
@@ -5348,17 +5359,6 @@
    "trap_kmh": 113.7
   },
   {
-   "id": 287,
-   "manufacturer": "Aprilia",
-   "model": "RS125 (1995-2012)",
-   "year_from": 1995,
-   "year_to": 2012,
-   "category": "sport",
-   "displacement_cc": 124.0,
-   "et_s": 18.121,
-   "trap_kmh": 114.8
-  },
-  {
    "id": 258,
    "manufacturer": "Honda",
    "model": "Supra GTR 150 (Indonesia) (2019-2024)",
@@ -5876,6 +5876,17 @@
    "trap_kmh": 107.8
   },
   {
+   "id": 277,
+   "manufacturer": "Yamaha",
+   "model": "RXZ135 (Malaysia) (1985-2000)",
+   "year_from": 1985,
+   "year_to": 2000,
+   "category": "naked",
+   "displacement_cc": 133.0,
+   "et_s": 19.222,
+   "trap_kmh": 106.9
+  },
+  {
    "id": 306,
    "manufacturer": "Bajaj",
    "model": "Pulsar P150 (2023-2024)",
@@ -5909,17 +5920,6 @@
    "trap_kmh": 106.6
   },
   {
-   "id": 277,
-   "manufacturer": "Yamaha",
-   "model": "RXZ135 (Malaysia) (1985-2000)",
-   "year_from": 1985,
-   "year_to": 2000,
-   "category": "naked",
-   "displacement_cc": 133.0,
-   "et_s": 19.332,
-   "trap_kmh": 103.9
-  },
-  {
    "id": 728,
    "manufacturer": "Yamaha",
    "model": "YZF-R125 (2019-2024)",
@@ -5929,6 +5929,17 @@
    "displacement_cc": 125.0,
    "et_s": 19.348,
    "trap_kmh": 108.4
+  },
+  {
+   "id": 276,
+   "manufacturer": "Yamaha",
+   "model": "RX135 (5-speed India) (1997-2005)",
+   "year_from": 1997,
+   "year_to": 2005,
+   "category": "naked",
+   "displacement_cc": 132.0,
+   "et_s": 19.452,
+   "trap_kmh": 106.0
   },
   {
    "id": 749,
@@ -6006,17 +6017,6 @@
    "displacement_cc": 124.7,
    "et_s": 19.732,
    "trap_kmh": 106.0
-  },
-  {
-   "id": 276,
-   "manufacturer": "Yamaha",
-   "model": "RX135 (5-speed India) (1997-2005)",
-   "year_from": 1997,
-   "year_to": 2005,
-   "category": "naked",
-   "displacement_cc": 132.0,
-   "et_s": 19.739,
-   "trap_kmh": 104.3
   },
   {
    "id": 736,
@@ -6129,6 +6129,17 @@
    "trap_kmh": 96.0
   },
   {
+   "id": 275,
+   "manufacturer": "Yamaha",
+   "model": "RX100 (1985-1996)",
+   "year_from": 1985,
+   "year_to": 1996,
+   "category": "naked",
+   "displacement_cc": 98.0,
+   "et_s": 21.101,
+   "trap_kmh": 97.1
+  },
+  {
    "id": 717,
    "manufacturer": "Honda",
    "model": "SP 125 (2019-2026)",
@@ -6206,17 +6217,6 @@
    "trap_kmh": 95.4
   },
   {
-   "id": 275,
-   "manufacturer": "Yamaha",
-   "model": "RX100 (1985-1996)",
-   "year_from": 1985,
-   "year_to": 1996,
-   "category": "naked",
-   "displacement_cc": 98.0,
-   "et_s": 21.484,
-   "trap_kmh": 98.2
-  },
-  {
    "id": 789,
    "manufacturer": "Honda",
    "model": "Monkey 125 (2022-2026)",
@@ -6235,8 +6235,8 @@
    "year_to": 1996,
    "category": "naked",
    "displacement_cc": 246.0,
-   "et_s": 22.89,
-   "trap_kmh": 83.9
+   "et_s": 21.542,
+   "trap_kmh": 83.6
   },
   {
    "id": 1260,

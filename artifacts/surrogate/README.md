@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.65, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_65.npz` | v2.65 training dataset (9,506 rows × 26 features) | 673 KB |
+| `surrogate_numpy.npz` | **v2.66, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_66.npz` | v2.66 training dataset (9,506 rows × 26 features) | 673 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -29,6 +29,23 @@ make surrogate-web   # browser export + Python-vs-browser parity test
 `tests/test_surrogate_numpy_artifact.py` (fast tier) fails once more than a
 tenth of the catalog has a stock feature vector the shipped model was not
 trained on, and when the dataset the model names is not in the tree.
+
+## v2.66 (December 25, 2026)
+
+Regen trigger: the two-stroke torque curve changed
+(reports/two_stroke_band_2026_12.md): it passes through both rated points,
+the exhaust-valve band is wider and the two-stroke crank factor is 1.00, so
+the 21 two-stroke bikes' simulated times moved (the RS250 by more than a
+second). No four-stroke moved; the pinned references are unchanged. Same
+recipe as v2.65 → 9,506 tasks, 9,506 valid rows; hidden 128,64, 600 epochs,
+3 restarts.
+
+| Metric (ET) | v2.65 | v2.66 |
+|---|---|---|
+| Holdout MAE | 48.5 ms (n=1,418) | 47.0 ms (n=1,418) |
+| Holdout RMSE | 73.1 ms | 67.7 ms |
+| Holdout R² | 0.9994 | 0.9995 |
+| Trap MAE | 0.79 km/h | 0.73 km/h |
 
 ## v2.65 (December 24, 2026)
 

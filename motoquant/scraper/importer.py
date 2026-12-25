@@ -979,6 +979,7 @@ def _build_engine_from_spec(spec: BikeSpec) -> EngineParams:
                 displacement_cc=float(cc),
                 points=100,
                 is_at_wheel=False,
+                peak_torque_rpm=float(peak_tq_rpm),
             )
         else:
             dyno = _synthetic_torque_curve(

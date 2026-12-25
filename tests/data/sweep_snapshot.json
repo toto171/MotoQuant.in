@@ -111,12 +111,12 @@
     },
     "NSR250R SP (1990-1993)|1990": {
       "cluster": "two_stroke",
-      "eighth_s": 9.505491,
-      "et_s": 14.850847,
+      "eighth_s": 8.639001,
+      "et_s": 13.597317,
       "finished": true,
-      "sixty_ft_s": 1.949879,
-      "trap_kmh": 150.8194,
-      "trap_ms": 41.894282
+      "sixty_ft_s": 2.028191,
+      "trap_kmh": 158.8444,
+      "trap_ms": 44.12344
     },
     "Ninja 400 (2018-2024)|2018": {
       "cluster": "entry_300",
@@ -183,30 +183,30 @@
     },
     "RD350 (1973-1975)|1973": {
       "cluster": "two_stroke",
-      "eighth_s": 9.256043,
-      "et_s": 14.650649,
+      "eighth_s": 9.148006,
+      "et_s": 14.536585,
       "finished": true,
-      "sixty_ft_s": 1.924193,
-      "trap_kmh": 146.548,
-      "trap_ms": 40.707784
+      "sixty_ft_s": 1.957535,
+      "trap_kmh": 145.763,
+      "trap_ms": 40.489714
     },
     "RG500 Gamma (1985-1987)|1985": {
       "cluster": "two_stroke",
-      "eighth_s": 7.257839,
-      "et_s": 11.188706,
+      "eighth_s": 7.30341,
+      "et_s": 11.313327,
       "finished": true,
-      "sixty_ft_s": 1.800414,
-      "trap_kmh": 201.4293,
-      "trap_ms": 55.95257
+      "sixty_ft_s": 1.800478,
+      "trap_kmh": 196.7498,
+      "trap_ms": 54.652719
     },
     "RGV250 Gamma (1991-1996)|1991": {
       "cluster": "two_stroke",
-      "eighth_s": 9.039299,
-      "et_s": 14.099257,
+      "eighth_s": 8.235984,
+      "et_s": 12.952456,
       "finished": true,
-      "sixty_ft_s": 1.847369,
-      "trap_kmh": 161.3078,
-      "trap_ms": 44.807721
+      "sixty_ft_s": 1.852643,
+      "trap_kmh": 167.9431,
+      "trap_ms": 46.650851
     },
     "RS 660 (2021-2026)|2021": {
       "cluster": "mid_twin",
@@ -228,12 +228,12 @@
     },
     "RX100 (1985-1996)|1985": {
       "cluster": "two_stroke",
-      "eighth_s": 13.493135,
-      "et_s": 21.484147,
+      "eighth_s": 13.106161,
+      "et_s": 21.100852,
       "finished": true,
-      "sixty_ft_s": 2.691268,
-      "trap_kmh": 98.1509,
-      "trap_ms": 27.264136
+      "sixty_ft_s": 2.787923,
+      "trap_kmh": 97.1273,
+      "trap_ms": 26.979819
     },
     "Rebel 1100 (2021-2026)|2021": {
       "cluster": "cruiser",
@@ -439,28 +439,28 @@
       "trap_ms": 34.899795
     },
     "250 Classic (1978-1996)|1978": {
-      "eighth_s": 14.142263,
-      "et_s": 22.889544,
+      "eighth_s": 12.838567,
+      "et_s": 21.541858,
       "finished": true,
-      "sixty_ft_s": 2.713362,
-      "trap_kmh": 83.925,
-      "trap_ms": 23.312487
+      "sixty_ft_s": 2.71626,
+      "trap_kmh": 83.6345,
+      "trap_ms": 23.231802
     },
     "250 SX (2020-2024)|2020": {
-      "eighth_s": 8.363345,
-      "et_s": 14.13094,
+      "eighth_s": 8.144353,
+      "et_s": 13.460878,
       "finished": true,
-      "sixty_ft_s": 1.853328,
-      "trap_kmh": 125.7225,
-      "trap_ms": 34.922921
+      "sixty_ft_s": 1.859144,
+      "trap_kmh": 141.5808,
+      "trap_ms": 39.327991
     },
     "300 EXC TPI (2018-2024)|2018": {
-      "eighth_s": 8.86992,
-      "et_s": 14.094382,
+      "eighth_s": 8.205376,
+      "et_s": 13.279502,
       "finished": true,
-      "sixty_ft_s": 1.898589,
-      "trap_kmh": 141.0804,
-      "trap_ms": 39.188991
+      "sixty_ft_s": 1.872367,
+      "trap_kmh": 145.8273,
+      "trap_ms": 40.507575
     },
     "300NK (2024-2026)|2024": {
       "eighth_s": 9.835699,
@@ -647,12 +647,12 @@
       "trap_ms": 51.422404
     },
     "750 H2 Mach IV (1972-1975)|1972": {
-      "eighth_s": 7.704529,
-      "et_s": 12.147157,
+      "eighth_s": 7.836773,
+      "et_s": 12.361796,
       "finished": true,
-      "sixty_ft_s": 1.782542,
-      "trap_kmh": 177.2116,
-      "trap_ms": 49.225431
+      "sixty_ft_s": 1.82272,
+      "trap_kmh": 174.0365,
+      "trap_ms": 48.343476
     },
     "790 Adventure (2019-2022)|2019": {
       "eighth_s": 7.634237,
@@ -1327,12 +1327,12 @@
       "trap_ms": 40.289375
     },
     "CR500R (1989-2001)|1989": {
-      "eighth_s": 8.287988,
-      "et_s": 14.167442,
+      "eighth_s": 7.880629,
+      "et_s": 13.04733,
       "finished": true,
-      "sixty_ft_s": 1.884373,
-      "trap_kmh": 123.2185,
-      "trap_ms": 34.227349
+      "sixty_ft_s": 1.86943,
+      "trap_kmh": 140.5855,
+      "trap_ms": 39.051533
     },
     "CRF1100L Africa Twin (2020-2026)|2020": {
       "eighth_s": 7.547689,
@@ -2023,12 +2023,12 @@
       "trap_ms": 47.561829
     },
     "GT750 'Water Buffalo' (1971-1977)|1971": {
-      "eighth_s": 7.97078,
-      "et_s": 12.591984,
+      "eighth_s": 8.034469,
+      "et_s": 12.75058,
       "finished": true,
-      "sixty_ft_s": 1.753136,
-      "trap_kmh": 168.9636,
-      "trap_ms": 46.934345
+      "sixty_ft_s": 1.756416,
+      "trap_kmh": 166.1467,
+      "trap_ms": 46.151866
     },
     "Gixxer 155 (2014-2024)|2014": {
       "eighth_s": 12.2531,
@@ -2271,12 +2271,12 @@
       "trap_ms": 36.658835
     },
     "KR-1S (1990-1992)|1990": {
-      "eighth_s": 8.972366,
-      "et_s": 13.970712,
+      "eighth_s": 8.082688,
+      "et_s": 12.717679,
       "finished": true,
-      "sixty_ft_s": 1.851952,
-      "trap_kmh": 162.3299,
-      "trap_ms": 45.091645
+      "sixty_ft_s": 1.851761,
+      "trap_kmh": 169.3265,
+      "trap_ms": 47.035127
     },
     "Karizma R (2003-2014)|2003": {
       "eighth_s": 11.48544,
@@ -2575,20 +2575,20 @@
       "trap_ms": 42.737503
     },
     "NS400R (1985-1987)|1985": {
-      "eighth_s": 8.652225,
-      "et_s": 13.702186,
+      "eighth_s": 7.850018,
+      "et_s": 12.260101,
       "finished": true,
-      "sixty_ft_s": 1.816503,
-      "trap_kmh": 161.8171,
-      "trap_ms": 44.949186
+      "sixty_ft_s": 1.878602,
+      "trap_kmh": 178.6257,
+      "trap_ms": 49.618236
     },
     "NSR250R SP (1990-1993)|1990": {
-      "eighth_s": 9.505491,
-      "et_s": 14.850847,
+      "eighth_s": 8.639001,
+      "et_s": 13.597317,
       "finished": true,
-      "sixty_ft_s": 1.949879,
-      "trap_kmh": 150.8194,
-      "trap_ms": 41.894282
+      "sixty_ft_s": 2.028191,
+      "trap_kmh": 158.8444,
+      "trap_ms": 44.12344
     },
     "NT1100 (2022-2026)|2022": {
       "eighth_s": 7.486714,
@@ -3215,44 +3215,44 @@
       "trap_ms": 55.115151
     },
     "RD350 (1973-1975)|1973": {
-      "eighth_s": 9.256043,
-      "et_s": 14.650649,
+      "eighth_s": 9.148006,
+      "et_s": 14.536585,
       "finished": true,
-      "sixty_ft_s": 1.924193,
-      "trap_kmh": 146.548,
-      "trap_ms": 40.707784
+      "sixty_ft_s": 1.957535,
+      "trap_kmh": 145.763,
+      "trap_ms": 40.489714
     },
     "RD400 Daytona (1976-1979)|1976": {
-      "eighth_s": 9.529071,
-      "et_s": 14.960387,
+      "eighth_s": 9.358199,
+      "et_s": 14.717147,
       "finished": true,
-      "sixty_ft_s": 1.997284,
-      "trap_kmh": 147.4548,
-      "trap_ms": 40.959669
+      "sixty_ft_s": 2.200668,
+      "trap_kmh": 146.0424,
+      "trap_ms": 40.567321
     },
     "RD500LC (1984-1986)|1984": {
-      "eighth_s": 8.250838,
-      "et_s": 13.012159,
+      "eighth_s": 7.668199,
+      "et_s": 11.906964,
       "finished": true,
-      "sixty_ft_s": 1.818443,
-      "trap_kmh": 171.5948,
-      "trap_ms": 47.665212
+      "sixty_ft_s": 1.89043,
+      "trap_kmh": 185.6608,
+      "trap_ms": 51.572431
     },
     "RG500 Gamma (1985-1987)|1985": {
-      "eighth_s": 7.257839,
-      "et_s": 11.188706,
+      "eighth_s": 7.30341,
+      "et_s": 11.313327,
       "finished": true,
-      "sixty_ft_s": 1.800414,
-      "trap_kmh": 201.4293,
-      "trap_ms": 55.95257
+      "sixty_ft_s": 1.800478,
+      "trap_kmh": 196.7498,
+      "trap_ms": 54.652719
     },
     "RGV250 Gamma (1991-1996)|1991": {
-      "eighth_s": 9.039299,
-      "et_s": 14.099257,
+      "eighth_s": 8.235984,
+      "et_s": 12.952456,
       "finished": true,
-      "sixty_ft_s": 1.847369,
-      "trap_kmh": 161.3078,
-      "trap_ms": 44.807721
+      "sixty_ft_s": 1.852643,
+      "trap_kmh": 167.9431,
+      "trap_ms": 46.650851
     },
     "RS 457 (2024-2026)|2024": {
       "eighth_s": 8.574098,
@@ -3287,12 +3287,12 @@
       "trap_ms": 53.960635
     },
     "RS125 (1995-2012)|1995": {
-      "eighth_s": 10.736337,
-      "et_s": 18.120868,
+      "eighth_s": 10.400964,
+      "et_s": 16.036095,
       "finished": true,
-      "sixty_ft_s": 2.56357,
-      "trap_kmh": 114.8354,
-      "trap_ms": 31.898713
+      "sixty_ft_s": 2.668516,
+      "trap_kmh": 140.1374,
+      "trap_ms": 38.927047
     },
     "RS150R (Malaysia) (2017-2026)|2017": {
       "eighth_s": 11.441094,
@@ -3303,12 +3303,12 @@
       "trap_ms": 31.32059
     },
     "RS250 (1995-2002)|1995": {
-      "eighth_s": 8.888241,
-      "et_s": 13.832966,
+      "eighth_s": 8.187947,
+      "et_s": 12.711515,
       "finished": true,
-      "sixty_ft_s": 1.841391,
-      "trap_kmh": 165.3486,
-      "trap_ms": 45.930162
+      "sixty_ft_s": 1.841495,
+      "trap_kmh": 176.2482,
+      "trap_ms": 48.957837
     },
     "RSV Mille (2001-2004)|2001": {
       "eighth_s": 7.05908,
@@ -3343,36 +3343,36 @@
       "trap_ms": 68.100833
     },
     "RX100 (1985-1996)|1985": {
-      "eighth_s": 13.493135,
-      "et_s": 21.484147,
+      "eighth_s": 13.106161,
+      "et_s": 21.100852,
       "finished": true,
-      "sixty_ft_s": 2.691268,
-      "trap_kmh": 98.1509,
-      "trap_ms": 27.264136
+      "sixty_ft_s": 2.787923,
+      "trap_kmh": 97.1273,
+      "trap_ms": 26.979819
     },
     "RX135 (5-speed India) (1997-2005)|1997": {
-      "eighth_s": 12.294271,
-      "et_s": 19.738998,
+      "eighth_s": 12.136958,
+      "et_s": 19.451552,
       "finished": true,
-      "sixty_ft_s": 2.635793,
-      "trap_kmh": 104.2624,
-      "trap_ms": 28.96179
+      "sixty_ft_s": 2.739825,
+      "trap_kmh": 105.9765,
+      "trap_ms": 29.437925
     },
     "RXZ135 (Malaysia) (1985-2000)|1985": {
-      "eighth_s": 12.058682,
-      "et_s": 19.332414,
+      "eighth_s": 12.011741,
+      "et_s": 19.221906,
       "finished": true,
-      "sixty_ft_s": 2.660474,
-      "trap_kmh": 103.8762,
-      "trap_ms": 28.854489
+      "sixty_ft_s": 2.768057,
+      "trap_kmh": 106.9023,
+      "trap_ms": 29.695074
     },
     "RZV500R (Japan) (1984-1986)|1984": {
-      "eighth_s": 9.129707,
-      "et_s": 14.951608,
+      "eighth_s": 8.385123,
+      "et_s": 13.07011,
       "finished": true,
-      "sixty_ft_s": 1.958945,
-      "trap_kmh": 133.8252,
-      "trap_ms": 37.173662
+      "sixty_ft_s": 2.037638,
+      "trap_kmh": 168.4766,
+      "trap_ms": 46.799046
     },
     "Raider 125 (2021-2026)|2021": {
       "eighth_s": 12.815242,
@@ -3951,12 +3951,12 @@
       "trap_ms": 38.170077
     },
     "TZR250 Reverse-Cylinder (1989-1991)|1989": {
-      "eighth_s": 9.506069,
-      "et_s": 14.946508,
+      "eighth_s": 8.562342,
+      "et_s": 13.479424,
       "finished": true,
-      "sixty_ft_s": 1.915627,
-      "trap_kmh": 149.0909,
-      "trap_ms": 41.41415
+      "sixty_ft_s": 1.99262,
+      "trap_kmh": 159.1414,
+      "trap_ms": 44.205936
     },
     "Tenere 700 (2019-2026)|2019": {
       "eighth_s": 8.172668,

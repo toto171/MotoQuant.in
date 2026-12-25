@@ -14045,11 +14045,15 @@ YAMAHA_RD350_1974 = spec_from_dict(
         },
         "peak_power_hp": 38.2,
         "peak_power_rpm": 7500,
-        # Torque left as-is (unsourced, open): motorcyclespecs' 24.1 lb-ft /
-        # 32.6 Nm @ 7,000 cannot be adopted — it is inconsistent with the
-        # same page's 39 hp @ 7,500 (needs >= 37 Nm at 7,500 rpm).
-        "peak_torque_nm": 36.0,
-        "peak_torque_rpm": 6500,
+        # Torque: 37.5 Nm at 7,000 rpm, the Motorrad & Reisen figure quoted
+        # under rated_power; Cycle World's February 1973 test panel prints the
+        # same claim in its own units ("[Claimed] torque @ rpm, lb.-ft.: 28.0
+        # @ 7000", scripts/cycle_world_tests.json, two reads). It was 36.0 Nm
+        # at 6,500 rpm, unsourced. motorcyclespecs' 24.1 lb-ft / 32.6 Nm @
+        # 7,000 cannot be right: the same page's 39 hp @ 7,500 needs 37 Nm
+        # at 7,500 rpm.
+        "peak_torque_nm": 37.5,
+        "peak_torque_rpm": 7000,
         "fuel_system": "carb",
         "cooling": "air",
         "valve_config": "2T_reed",
@@ -14099,15 +14103,28 @@ YAMAHA_RD400_1978 = spec_from_dict(
         "stroke_mm": 62.0,
         "compression_ratio": 6.6,
         "cylinders": 2,
-        "peak_power_hp": 44.0,
-        "peak_power_rpm": 7000,
-        "peak_torque_nm": 41.0,
-        "peak_torque_rpm": 6500,
+        "rated_power": {
+            "kw": 31.4,
+            "reads": [
+                "Motorrad & Reisen Datenbank, RD 400 (1978-1979): '43 PS ( 31,4 kW ) bei 7.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/yamaha/rd-400-25960.html)",
+                "German Wikipedia, Yamaha RD 400: 'Die Hoechstleistung von 32 kW wird bei einer Drehzahl von 7500 min-1 erreicht' (https://de.wikipedia.org/wiki/Yamaha_RD_400)",
+            ],
+            "weak": "two databases, both for the European bike; the US RD400F's own power claim was not found. Cycle World's July 1979 test of the F prints only the torque claim (29.7 ft. lb. @ 6000 rpm), which a 7,500 rpm power peak of this size matches (40.0 Nm at 7,500 rpm), and says the engine 'makes good power from 4500 or 5000 rpm up to 7500' with 'a definite falling off of power at 7500 rpm'",
+        },
+        # Was 44.0 hp at 7,000 rpm with 41.0 Nm at 6,500 rpm (the English
+        # Wikipedia figures, unsourced here): 44 hp at 7,000 rpm needs
+        # 44.8 Nm there, more than the torque peak it was paired with.
+        "peak_power_hp": 42.1,
+        "peak_power_rpm": 7500,
+        # Cycle World 7/79 (RD400F test panel, scripts/cycle_world_tests.json,
+        # two reads): "Claimed torque: 29.7 ft. lb. @ 6000 rpm".
+        "peak_torque_nm": 40.3,
+        "peak_torque_rpm": 6000,
         "fuel_system": "carb",
         "cooling": "air",
         "valve_config": "2T_reed",
         "stroke_type": 2,
-        "tuned_rpm": 7000,
+        "tuned_rpm": 7500,
         "expansion_chamber": True,
         "reed_valve": True,
         "powervalve": False,
@@ -14411,8 +14428,13 @@ SUZUKI_RGV250_VJ22_1992 = spec_from_dict(
         },
         "peak_power_hp": 60.7,
         "peak_power_rpm": 11000,
-        "peak_torque_nm": 42.0,
-        "peak_torque_rpm": 9500,
+        # Torque: 39.2 Nm at 11,000 rpm, the maker's figure in both reads
+        # under rated_power (and Suzuki's export sheet for the RGV250M:
+        # "39.2 Nm (4.0 kg-m) @ 11 000 r/min"). It was 42.0 Nm at 9,500 rpm,
+        # unsourced. InMoto's dyno of its 1991 test bike agrees on where the
+        # peak sits ("coppia 3,8 Kgm a 10.900 giri").
+        "peak_torque_nm": 39.2,
+        "peak_torque_rpm": 11000,
         "fuel_system": "carb",
         "cooling": "liquid",
         "valve_config": "2T_reed",
@@ -14426,7 +14448,12 @@ SUZUKI_RGV250_VJ22_1992 = spec_from_dict(
         "front_sprocket": 14,
         "rear_sprocket": 39,
         "chain_pitch": "520",
-        "dry_mass_kg": 128.0,
+        # Kerb weight: InMoto road test of the 1991 Suzuki RGV 250 Gamma
+        # (August 1991), measured figures as reprinted in its 'Rewind' series,
+        # 24 June 2022 prints "Peso ODM: 162,3 Kg (138 Kg a secco)". Replaces
+        # the 128 kg this entry stored as dry mass.
+        # scripts/published_kerb_weights.json.
+        "wet_mass_kg": 162.3,
         "wheelbase_mm": 1380.0,
         "front_tire_size": "110/70-17",
         "rear_tire_size": "150/60-17",
@@ -14669,8 +14696,23 @@ APRILIA_RS250_1998 = spec_from_dict(
         "cylinders": 2,  # V-twin — uses Suzuki RGV250 engine
         "peak_power_hp": 70.0,  # Italian/UK full-power spec
         "peak_power_rpm": 11000,
+        # Torque rpm: 10,800, where the maker's figures for the 41 kW German
+        # version put it (Motorrad & Reisen Datenbank, RS 250 1994-1997:
+        # "55,7 PS ( 41 kW ) bei 11.000 U/min", "36 Nm bei 10.800 U/min",
+        # https://www.motorradundreisen.de/motorraddatenbank/aprilia/rs-250-13540.html,
+        # one read). InMoto's dyno of its full-power test bike agrees
+        # ("Coppia massima alla ruota 4,25 kgm a 11.000 giri/min", with
+        # "65,57 CV a 11.100 giri/min"), and so does the maker's rating of
+        # the Suzuki RGV250 this engine comes from (39.2 Nm at 11,000 rpm).
+        # It was 10,000 rpm, unsourced. The 45.0 Nm is unsourced too and is
+        # left: it is what 70 hp at 11,000 rpm needs (45.3 Nm), and no maker
+        # torque figure for the full-power bike was found. Moto.it's listino
+        # prints "65 CV - 47,8 kW - 11.100 rpm" and "4,25 kgm - 41,7 Nm -
+        # 11.000 rpm" (https://www.moto.it/listino/aprilia/rs-250/rs-250-1995-98/jdQ7D0),
+        # the figures InMoto measured at the wheel, so they are not used as
+        # the rating.
         "peak_torque_nm": 45.0,
-        "peak_torque_rpm": 10000,
+        "peak_torque_rpm": 10800,
         "fuel_system": "carb",
         "cooling": "liquid",
         "valve_config": "2T_reed",

@@ -1293,9 +1293,19 @@
    "read_2": "IL CONFRONTO [...] Accelerazione sui 400 m (sec.) 12\"06 (p.47, image honda-ns400-85-motosprint-10.jpg); also p.44 text: \"dopo poco più 12\" netti si sono coperti 400 metri e si viaggia ad oltre 178 km/h\"",
    "duet_note": "RIGHT BIKE AND YEAR; TIMING DEVICE NOT NAMED ON THE PAGE. Magazine scan hosted at motorcyclespecs.co.za; figures read from the page images. Metric 400 m. Best of five: \"Dati riscontrati con un pilota di 80 kg (più l'eventuale passeggero di 55 kg) e 10 litri di carburante nel serbatoio. Di ogni prova vengono effettuati cinque tentativi fra i quali si sceglie il risultato migliore.\" CONFLICT: the site's own table for this bike gives 13.03 sec / 164.2 km/h and credits Motosprint, but the Motosprint page itself prints 12\"06 / 178,133 km/h; any 13.0 s benchmark taken from that table should be checked. No US test found: the NS400R was not sold in the US.",
    "rule": "italian_print",
-   "decision": "not_scored",
-   "reason": "Conflicts with the row the bike is scored on (13.03 s @ 164.2 km/h from the same archive's table): 12,06 s at 178,133 km/h needs about 74 % of the bike's own dyno peak as mean power, where the same magazine's RG500 test needs 65 %. A lead, not a row, until one of the two is traced to its issue.",
-   "reread": "Not re-read here: the source is a page scan (image) that this workspace cannot open. Rests on the two Duet reads."
+   "decision": "scored",
+   "reason": "Right bike and year, the magazine's own printed result with its stated load (80 kg rider, 10 litres, best of five). Left out on 2026-12-24 because it conflicted with the row the bike was scored on (13.03 s @ 164.2 km/h, a figure of the same archive's summary table that credits Motosprint but is not what the Motosprint page prints). Scored on 2026-12-25 in that row's place: the summary figure has no printed source, and the exit speed printed here (178.1 km/h) is 3 to 4 km/h above what the two other Italian tests of 1984-86 two-strokes give when scaled by rated power over weight with rider (RD500LC 183.7 km/h -> 175.6, RG500 193.9 -> 174.5), where the summary figure (164.2) is 10 to 11 km/h below; the time is 0.4 s quicker than the same scaling (12.5 s), the summary figure 0.5 s slower (reports/two_stroke_band_2026_12.md section 5). No instrument named: magazine tier.",
+   "reread": "Not re-read here: the source is a page scan (image) that this workspace cannot open. Rests on the two Duet reads.",
+   "row": {
+    "kind": "benchmark",
+    "manufacturer": "Honda",
+    "model": "NS400R",
+    "year": 1985,
+    "et": 12.06,
+    "trap_kmh": 178.1,
+    "source": "Motosprint magazine 1985 road test, 0-400 m (Italy; best of five runs, 80 kg rider)",
+    "test_id": null
+   }
   },
   {
    "duet_row": 77,
@@ -2029,7 +2039,6 @@
   "Settled 24 December 2026 (reports/rated_power_2026_12.md section 17): inSella's 2024 V85 Strada (12,8 s) scores the 2024-2026 V85 TT as a platform row. Three tests of the 2019-2023 bike agree on 13,5 to 14,0 s.",
   "Kawasaki 750 H2: Cycle World's March 1975 test (13.06 s) is of the later 71 bhp version; the catalog has one entry at 74 hp.",
   "Honda RC30: the sim is 0.8 to 1.0 s quick of both printed Cycle World tests (catalog 110 hp since the 24 December rating pass; the panels give a claimed 112 bhp) with a finish speed 2 to 9 km/h high. The text blames an 80-mph first gear: the launch, not the power, is the gap. Honda's printed tyre sizes (24 December 2026) close 0.04 s of it.",
-  "Honda NS400R: Motosprint's 12,06 s at 178,133 km/h against the 13.03 s @ 164.2 km/h the bike is scored on; neither is traced to an issue.",
   "Motorcycle Consumer News Performance Index (Winter 14/15) lists an R1200GS '13 test (8/13, 11.8 s @ 116.69 mph) and a Versys 650 '12 test (6/12, 12.66 s @ 100.62 mph). Read once only, and the R1200GS row repeats its neighbours' power and weight cells: not used.",
   "BikeDekho's 15 July 2020 table also prints a Dominar 250 quarter mile (17.70 s @ 118.46 km/h); the catalog's Dominar 250 has no test. Read once here and not in the results: not used.",
   "The three UK MCN rows (ZZR1400 2006, Ninja H2 2015, Diavel V4 2023) are by the tester whose Bennetts pages name an on-board GPS datalogger. If their MCN pages name it too, they belong on first motion like the Bennetts rows.",

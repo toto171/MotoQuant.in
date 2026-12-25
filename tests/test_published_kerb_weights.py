@@ -57,14 +57,21 @@ def _ids(row):
 
 
 def _number_in(text: str, number: str) -> bool:
-    return re.search(r"(?<![\d.])" + re.escape(number) + r"(?![\d])", text) is not None
+    # A quote stays as printed: an Italian page prints 162,3 for 162.3.
+    forms = {number, number.replace(".", ",")}
+    return any(
+        re.search(r"(?<![\d.,])" + re.escape(form) + r"(?![\d])", text) is not None
+        for form in forms
+    )
 
 
 def test_the_list_is_the_size_it_was_reviewed_at():
     # 136 when reviewed; the KTM "390 Duke (2023-2024)" duplicate's row went
     # with the entry on 2026-12-16 (its figure stays on the Duke 390 2017),
     # and the S 1000 XR 2020 joined from the adventure audit the same day.
-    assert len(ROWS) == 136
+    # 137 on 2026-12-25: the 1991 RGV250 Gamma, weighed by the test it is
+    # scored on (its 128 kg dry figure had no source).
+    assert len(ROWS) == 137
     assert len({_key(r) for r in ROWS}) == len(ROWS)
 
 

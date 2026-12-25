@@ -3211,6 +3211,29 @@
     "figure": "226 kg"
    },
    "reads": 2
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "RGV250 Gamma",
+   "year_from": 1991,
+   "figure": "162.3 kg",
+   "label": "Peso ODM (in ordine di marcia: running order), InMoto's own scale",
+   "fuel_state": "unspecified_wet",
+   "tank_l": null,
+   "added_fuel_kg": null,
+   "kerb_kg": 162.3,
+   "replaced_dry_kg": 128.0,
+   "source": "InMoto road test of the 1991 Suzuki RGV 250 Gamma (August 1991), measured figures as reprinted in its 'Rewind' series, 24 June 2022",
+   "url": "https://www.inmoto.it/news/approfondimenti/indimenticabili/2021/09/03-4650279/scooter",
+   "quote": "Peso ODM: 162,3 Kg (138 Kg a secco)",
+   "second_read": {
+    "url": "https://www.inmoto.it/news/approfondimenti/indimenticabili/2021/09/03-4650279/scooter",
+    "quote": "Peso ODM: 162,3 Kg (138 Kg a secco)",
+    "footnote": "ODM = in ordine di marcia (running order)",
+    "figure": "162.3 kg"
+   },
+   "reads": 2,
+   "note": "The weight of the bike InMoto timed over 400 m (the row this bike is scored on), read twice on 2026-12-25. The quotes print a decimal comma (162,3). The entry's old 128 kg dry figure had no source: InMoto gives 138 kg dry, and Suzuki's export specification 139 kg (suzukicycles.org, RGV250M 1991-1992: 'Dry mass: 139 kg (306 lbs)')."
   }
  ]
 }

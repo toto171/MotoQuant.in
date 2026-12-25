@@ -1,9 +1,11 @@
 """2026-10 data epoch — curated spec corrections.
 
 * Every ALL_KNOWN_BIKES spec passes the validator's power/torque physical
-  consistency check, except the one documented case whose MANUFACTURER
-  figures are themselves inconsistent (Yamaha RD400 Daytona: 44 bhp @ 7000
-  with 41.1 Nm @ 6500 — Wikipedia; Motoplanete quotes 40 ch / 4.2 mkg).
+  consistency check. The one exception this file carried, the Yamaha RD400
+  Daytona (44 bhp @ 7000 with 41.1 Nm @ 6500, the English Wikipedia's
+  figures), went on 2026-12-25: the row now holds the 31.4 kW at 7,500 rpm
+  two databases print and the 29.7 ft. lb. at 6,000 rpm Cycle World's
+  July 1979 test prints, which agree with each other.
 * The cited corrections stay in place (values + sources in the spec
   comments in known_bikes*.py).
 """
@@ -20,7 +22,7 @@ from motoquant.scraper.validator import INCONSISTENT_TAG, validate_spec
 
 logging.getLogger("motoquant").setLevel(logging.ERROR)
 
-DOCUMENTED_INCONSISTENT = {("Yamaha", "RD400 Daytona")}
+DOCUMENTED_INCONSISTENT: set[tuple[str, str]] = set()
 
 
 #: Several catalog rows under one name; the corrections below are on the first.
