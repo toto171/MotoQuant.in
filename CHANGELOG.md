@@ -11,6 +11,17 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Fixed — the build optimizer could trade the better launch part away (2026-12-25)
+- Its swap pass could remove a wheelie bar and keep a swingarm extension that
+  fixes the same limit, and then find nothing left to improve. It now checks
+  the first pick for redundant parts too, and spends the budget again without
+  them. The Ninja H2 SX at ₹60,000 goes from 9.77 to 9.58 s. Of 372 builds
+  (186 bikes, ₹60,000 and ₹200,000), 20 are quicker and none is slower, for
+  about 8 % more simulations.
+- `test_freed_budget_is_re_spent` uses the 2007-08 GSX-R1000. The K5 it used
+  has no redundant part since the 8 inch wheelie bar runs at its own length:
+  the old 9.02 s build runs 9.39 s, and the optimizer picks one of 9.29 s.
+
 ### Added — quickshifters, lowering links and batteries for bikes that had none (2026-12-25)
 - 23 products a maker or dealer lists by bike: HealTech's iQSE-1 for 14 small
   bikes, Dynojet's quickshifter for the Scout, STM's slipper clutch for the KTM

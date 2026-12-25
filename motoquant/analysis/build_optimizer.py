@@ -1027,6 +1027,7 @@ def optimize_build(
 
         if not picked:
             break
+        knapsack_pick = picked
 
         # Joint-sim swap repair: the knapsack adds up INDIVIDUAL gains, but
         # parts overlap, so the additive optimum is not always the
@@ -1087,16 +1088,46 @@ def optimize_build(
             refinement, best_value = this, value
             selected = this.selected
             combined_et, combined_trap_ms = this.et_s, this.trap_ms
-        dropped_ids += [r.part_id for r in this.dropped]
+        redundant = this.dropped
+        if not redundant and {r.part_id for r in picked} != {
+            r.part_id for r in knapsack_pick
+        }:
+            # The swap pass can trade a redundant part away for a weak one and
+            # stop at a build no single swap improves, with nothing left to
+            # drop (Ninja H2 SX at ₹60k: a swingarm extension kept, the
+            # wheelie bar traded away, 9.770 s; 9.578 s the other way round).
+            # Ask the knapsack's own pick what was redundant instead.
+            try:
+                probe = refine_build(
+                    base_config,
+                    knapsack_pick,
+                    pool,
+                    float(budget_inr),
+                    parts_repo,
+                    full_et,
+                    objective=goal,
+                    group_key=group_key,
+                    on_sim=_on_ref_sim,
+                )
+            except Exception as exc:  # noqa: BLE001 — keep the swapped build
+                warnings.warn(f"optimize_build: re-check failed ({exc}); skipped")
+            else:
+                redundant = probe.dropped
+                value = _build_value(goal, probe.et_s, probe.trap_ms)
+                if value > best_value + 1e-9:
+                    refinement, best_value = probe, value
+                    selected = probe.selected
+                    combined_et, combined_trap_ms = probe.et_s, probe.trap_ms
+        dropped_ids += [r.part_id for r in redundant]
         # Re-spend the budget the drop-one pass freed: a dropped part fixed
         # the same limit as a part the build keeps (a swingarm extension
         # under a wheelie bar), so the knapsack, which adds single-part gains,
         # bought both. Select again without the dropped parts and keep
         # whichever pass sims faster (audit 2026-12-22 O2: K5 at ₹60k went
         # 9.185 s with ₹21.6k unspent; brute force found 8.663 s).
-        if not this.dropped:
+        if not redundant:
             break
-        excluded |= {r.part_id for r in this.dropped}
+        excluded |= {r.part_id for r in redundant}
 
     # Never worse than the best single part on its own (after refine, so a
     # stacked build is judged on what it ships as, not before its redundant
@@ -1174,7 +1205,10 @@ def optimize_build(
     stats["single_part_guard_sims"] = guard_sims
     if refinement is not None:
         stats["gearing_rechosen"] = refinement.gearing_changed
-        stats["dropped_part_ids"] = dropped_ids
+        # A part one pass found redundant can be in the build another pass won
+        # with; it was not dropped from what ships.
+        shipped = {x.part_id for x in selected}
+        stats["dropped_part_ids"] = [i for i in dropped_ids if i not in shipped]
 
     return OptimizedBuild(
         bike_name=base_config.name,
