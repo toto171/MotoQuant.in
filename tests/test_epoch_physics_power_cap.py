@@ -4,8 +4,10 @@ test_epoch_physics_power_cap.py
 2026-10 physics epoch, item 8: synthetic torque curves.
 
 * 4-stroke crank-mode recal 1.08 → 1.00 (``defaults._CRANK_MODE_RECAL``);
-  the 2-stroke recal stays 1.08 as its own constant
-  (``defaults._CRANK_MODE_RECAL_2T``).
+  the 2-stroke recal stayed 1.08 as its own constant
+  (``defaults._CRANK_MODE_RECAL_2T``) until 2026-12-25, when the band shape
+  it was paying for was fixed and it went to 1.00 too
+  (reports/two_stroke_band_2026_12.md).
 * Rated-power cap: a synthetic 4T curve never makes more than its rated power
   (× the small-cc ladder × recal). The post-peak-power falloff starts with
   zero slope, so power used to keep rising past peak_power_rpm — +16 % on the
@@ -47,7 +49,8 @@ def _max_power_hp(curve) -> float:
 
 def test_recal_constants():
     assert defaults._CRANK_MODE_RECAL == 1.00
-    assert defaults._CRANK_MODE_RECAL_2T == 1.08
+    # 1.08 until 2026-12-25: a crank curve 8 % above the maker's claim
+    assert defaults._CRANK_MODE_RECAL_2T == 1.00
 
 
 def test_two_stroke_crank_curve_keeps_its_own_recal():
@@ -65,7 +68,7 @@ def test_two_stroke_crank_curve_keeps_its_own_recal():
     crank = defaults._synthetic_2stroke_torque_curve(is_at_wheel=False, **kw)
     assert np.allclose(
         np.asarray(crank.torque_nm),
-        np.asarray(wheel.torque_nm) * 1.08,
+        np.asarray(wheel.torque_nm) * defaults._CRANK_MODE_RECAL_2T,
         rtol=0,
         atol=1e-12,
     )
@@ -171,9 +174,10 @@ def test_two_stroke_catalog_curves_carry_no_claim_boost():
 
     Until December 2026 the builder also multiplied the curve by 1.10 under
     50 hp and 1.07 from 50 to 80 hp, so the RD350 made 43 hp at the wheel
-    from a 39 hp crank claim (reports/two_stroke_power_2026_12.md). The band
-    is Gaussian around the tuned rpm and scaled to the rated power at
-    peak_power_rpm, so its peak can sit a little above it: 2 % is allowed.
+    from a 39 hp crank claim (reports/two_stroke_power_2026_12.md). The
+    curve holds the rated power at peak_power_rpm and falls away above it as
+    a Gaussian, so its peak sits a little above the rating (1.5 % at most,
+    on the wide band of the triples): 2 % is allowed.
     """
     from motoquant.scraper.importer import spec_to_bike_config
     from motoquant.scraper.known_bikes import ALL_KNOWN_BIKES

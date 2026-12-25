@@ -221,39 +221,39 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 14.3927,
-    "trap_mph": 92.28,
-    "sixty_ft_s": 1.9228,
-    "wheel_hp": 36.47
+    "et_s": 14.2501,
+    "trap_mph": 91.67,
+    "sixty_ft_s": 1.9252,
+    "wheel_hp": 33.75
    },
    "sim_build": {
-    "et_s": 13.642,
-    "trap_mph": 97.67,
-    "sixty_ft_s": 1.9198,
-    "wheel_hp": 44.66
+    "et_s": 13.5433,
+    "trap_mph": 96.96,
+    "sixty_ft_s": 1.9207,
+    "wheel_hp": 41.31
    },
    "headline_stock": null,
-   "sim_wheel_gain_pct": 22.46,
+   "sim_wheel_gain_pct": 22.4,
    "stock": {
     "et_s": 14.82,
     "trap_mph": 86.35,
-    "err_et_s": -0.4273,
-    "err_trap_mph": 5.93
+    "err_et_s": -0.5699,
+    "err_trap_mph": 5.32
    },
    "build": {
     "et_s": 13.91,
     "trap_mph": 92.3,
-    "err_et_s": -0.268,
-    "err_trap_mph": 5.37,
+    "err_et_s": -0.3667,
+    "err_trap_mph": 4.66,
     "sixty_ft_s": null
    },
    "change": {
-    "sim_et_s": -0.7507,
+    "sim_et_s": -0.7068,
     "measured_et_s": -0.91,
-    "sim_trap_mph": 5.39,
+    "sim_trap_mph": 5.29,
     "measured_trap_mph": 5.95,
-    "err_et_s": 0.1593,
-    "err_trap_mph": -0.56
+    "err_et_s": 0.2032,
+    "err_trap_mph": -0.66
    }
   },
   {
@@ -265,27 +265,27 @@
    ],
    "parts_skipped": [],
    "sim_stock": {
-    "et_s": 14.0558,
-    "trap_mph": 78.09,
-    "sixty_ft_s": 1.8536,
-    "wheel_hp": 46.51
+    "et_s": 13.3322,
+    "trap_mph": 88.8,
+    "sixty_ft_s": 1.8605,
+    "wheel_hp": 43.25
    },
    "sim_build": {
-    "et_s": 13.9708,
-    "trap_mph": 78.21,
-    "sixty_ft_s": 1.8553,
-    "wheel_hp": 49.49
+    "et_s": 13.2063,
+    "trap_mph": 89.17,
+    "sixty_ft_s": 1.8614,
+    "wheel_hp": 46.02
    },
    "headline_stock": null,
-   "sim_wheel_gain_pct": 6.41,
+   "sim_wheel_gain_pct": 6.4,
    "dyno": {
     "stock_hp": 52.12,
     "build_hp": 53.38,
     "measured_gain_pct": 2.42,
-    "sim_gain_pct": 6.41,
+    "sim_gain_pct": 6.4,
     "err_pp": 3.99
    },
-   "sim_et_change_s": -0.085
+   "sim_et_change_s": -0.1259
   }
  ]
 }

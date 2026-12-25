@@ -230,6 +230,8 @@ PRINT_400M_ROWS = {
     ("Yamaha", "RD500LC", 1984),
     ("Aprilia", "RS250", 1998),
     ("Suzuki", "RGV250 Gamma", 1991),
+    # 2026-12-25: Motosprint's own 0-400 m in place of an archive table figure
+    ("Honda", "NS400R", 1985),
 }
 
 #: rows whose timing convention could NOT be established (aggregators,
@@ -248,7 +250,6 @@ UNDOCUMENTED_ROWS = {
     ("Suzuki", "V-Strom 1050", 2020),
     ("Kawasaki", "750 H2 Mach IV", 1972),
     ("KTM", "990 RC R", 2025),
-    ("Honda", "NS400R", 1985),
     ("Kawasaki", "Versys 650", 2017),
     ("Kawasaki", "W800", 2020),
     ("KTM", "690 Duke R", 2014),

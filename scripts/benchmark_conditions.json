@@ -3543,6 +3543,54 @@
     }
    ],
    "note": "Wind 0,6 m/s with no direction: not set. Rider weight and fuel are not on the pages read (the times are 'con solo pilota')."
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "RS250",
+   "year": 1998,
+   "profile": null,
+   "test": "InMoto road test (reprinted 10 January 2023)",
+   "set": {
+    "bike_wet_mass_kg": 157.5,
+    "fuel_fraction": 0.69,
+    "wheel_power_hp": 64.67
+   },
+   "evidence": [
+    {
+     "source": "InMoto, Aprilia RS 250 road test, 'PRESTAZIONI RILEVATE' (web reprint of 10 January 2023, page 4)",
+     "url": "https://www.inmoto.it/news/approfondimenti/indimenticabili/2023/01/10-6019247/aprilia_rs_250_moto_cosi_non_se_ne_fanno_piu_/4",
+     "quotes": [
+      "Potenza massima alla ruota 65,57 CV a 11.100 giri/min.",
+      "Peso effettivo con 5 kg carburante: 155,3 kg."
+     ],
+     "reads": 2,
+     "note": "Read for the Duet results (scripts/duet_measured_tests.json, row 65) and again from the page on 2026-12-25. The same block prints the torque (4,25 kgm a 11.000 giri/min), the top speed (209,3 km/h) and a sixth-gear roll-on from 50 km/h over 400 m (17\"66, 118,1 km/h), which set the powervalve band of the two-stroke curve (reports/two_stroke_band_2026_12.md)."
+    }
+   ],
+   "note": "The magazine weighed its bike at 155,3 kg with 5 kg of fuel and measured 65,57 CV (64.67 hp) at the rear wheel. The sim's full tank for this bike is 7.2 kg, so the row sets a full-tank weight of 157.5 kg and 0.69 of a tank: the bike on the line then weighs the stated 155.3 kg. Rider, venue and weather are not printed."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "NS400R",
+   "year": 1985,
+   "profile": null,
+   "test": "Motosprint 1985 road test",
+   "set": {
+    "rider_mass_kg": 80.0,
+    "fuel_fraction": 0.89
+   },
+   "evidence": [
+    {
+     "source": "Motosprint, Honda NS 400 R road test (1985, pp. 44-47)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/honda-ns400-85-motosprint-07.jpg",
+     "quotes": [
+      "Dati riscontrati con un pilota di 80 kg (più l'eventuale passeggero di 55 kg) e 10 litri di carburante nel serbatoio. Di ogni prova vengono effettuati cinque tentativi fra i quali si sceglie il risultato migliore."
+     ],
+     "reads": 2,
+     "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json, row 76)."
+    }
+   ],
+   "note": "An 80 kg rider and 10 litres of fuel (7.4 kg at 0.74 kg/L); the sim's full tank for this bike is 8.3 kg, so 0.89 of a tank. The printed time is the best of five runs. Weather and venue are not on the pages read."
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes).",

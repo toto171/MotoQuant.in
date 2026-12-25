@@ -61,7 +61,7 @@ const TIMESLIP_URL = `${REPO_URL}/issues/new?template=submit-timeslip.yml`;
 // Per the 15 December 2026 weighted sweep, each benchmark simulated under the
 // test conditions its source states, a bike with several measured tests
 // scored against their weighted mean
-// (reports/acc_final_2026_12_24_followup.json).
+// (reports/acc_final_2026_12_25_two_stroke_band.json).
 // Small-bike / two-stroke / cruiser groups are limited partly by the quality
 // of published tests and, for small bikes, by a known gearing limitation
 // (reports/session_2026_11_10_epoch.md, reports/data_audit_2026_12_01.md);
@@ -70,7 +70,7 @@ const HONEST_CLUSTERS = [
   { name: 'Litre sport bikes, 195 hp and up', bias: -0.0782, mae: 0.2176, n: 24 },
   { name: 'Sport bikes, 600–1000 cc', bias: -0.0082, mae: 0.1861, n: 81 },
   { name: 'Sport twins, 600–1300 cc', bias: -0.0286, mae: 0.1662, n: 51 },
-  { name: 'All bikes, weighted overall', bias: -0.0485, mae: 0.2399, n: 300 },
+  { name: 'All bikes, weighted overall', bias: -0.0602, mae: 0.2311, n: 300 },
 ];
 
 // The ten smallest differences among benchmarks that are not derived
@@ -90,8 +90,8 @@ const STAT_WORDS = { BIKES: 'bikes', PARTS: 'parts', TIRES: 'tyres', VENUES: 've
 // Aggregate accuracy tiles (15 December 2026 sweep).
 const ACCURACY_TILES = [
   { num: '248',     label: 'published tests checked' },
-  { num: '84',      label: 'within 0.10 s' },
-  { num: '159',     label: 'within 0.20 s' },
+  { num: '86',      label: 'within 0.10 s' },
+  { num: '163',     label: 'within 0.20 s' },
   { num: '±0.004 s', label: 'average error, 10 best' },
 ];
 

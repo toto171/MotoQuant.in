@@ -734,6 +734,16 @@ SOURCED_REV_LIMITS: list[dict] = [
         "evidence": "oem_document",
         "note": "The start of the red zone, not the fuel cut, which BikeReview (Australia) puts at 'around 11,000rpm'. European manual of the 2025 bike; no 2026 manual was found. The earlier MT-07 prints 10,000.",
     },
+    {
+        "bikes": [("Aprilia", "RS250", 1995)],
+        "rpm": 12000,
+        "kind": "redline",
+        "source": "Cycle World, February 1995, 'Stroke of Genius' (Aprilia RS250 riding impression)",
+        "url": "https://issues.cycleworld.com/article/1995/2/1/stroke-of-genius",
+        "quote": "Drop to 8000 rpm and the resultant waiting period seems never-ending, while the engine stops dead at its 12,000-rpm redline.",
+        "evidence": "magazine",
+        "note": "A two-stroke: the derived redline was 13,860 rpm (1.26 x the rated 11,000). InMoto's measured top speed of 209,3 km/h is 12,000 rpm in sixth gear on this bike's gearing. The Suzuki RGV250 has the same engine but another maker and rating, so it keeps the derived figure until its own is read.",
+    },
 ]
 
 # Found and not used.

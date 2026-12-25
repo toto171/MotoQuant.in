@@ -217,6 +217,11 @@
    "detail": "93.9 hp @ 9250, 92 Nm @ 7250: torque at the power peak 0.786 x peak torque, below 0.865, the lowest of 24 documented 4T-4cyl ratings"
   },
   {
+   "key": "Suzuki|RGV250 Gamma|1991|power-rpm-not-above-torque-rpm",
+   "why": "What the maker prints: both reads under rated_power give 62 PS and 39.2 Nm at the same 11,000 rpm (Suzuki's export sheet for the RGV250M too). 39.2 Nm at 11,000 rpm is 45.2 kW, the rated figure, so the two are one point of the curve.",
+   "detail": "60.7 hp @ 11000, 39.2 Nm @ 11000"
+  },
+  {
    "key": "Triumph|Speed Twin 900|2019|power-at-torque-peak-above-peak-power",
    "why": "Not settled by a maker document yet.",
    "detail": "64.1 hp @ 7700, 80 Nm @ 5900: 66.3 hp at the torque peak, 1.034 x peak power"
@@ -225,11 +230,6 @@
    "key": "Triumph|Speed Twin 900|2019|torque-fraction-below-verified",
    "why": "Not settled by a maker document yet.",
    "detail": "64.1 hp @ 7700, 80 Nm @ 5900: torque at the power peak 0.741 x peak torque, below 0.771, the lowest of 17 documented 4T-2cyl ratings"
-  },
-  {
-   "key": "Yamaha|RD400 Daytona|1976|torque-at-power-peak-above-peak-torque",
-   "why": "Period two-stroke claim; no readable maker document found (reports/platform_rows_2026_12.md, two-stroke section).",
-   "detail": "44 hp @ 7000, 41 Nm @ 6500: 44.8 Nm at the power peak, 1.092 x peak torque"
   },
   {
    "key": "Yezdi|250 Classic|1978|power-at-torque-peak-above-peak-power",

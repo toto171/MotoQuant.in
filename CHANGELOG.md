@@ -36,6 +36,33 @@ re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
   at 450 mm. The 8 inch bar on the 2005-06 GSX-R1000 gains 0.62 s, was 0.85 s.
 - Parts 470 -> 507, fits 34,285 -> 34,592; no stock time changes (report
   sections 85-88).
+### Fixed — two-stroke power band (2026-12-25)
+- The synthetic two-stroke curve passes through both points of a maker's
+  rating, the rated torque at its rpm and the rated power at its rpm. It was
+  one band centred on the power peak, and on every exhaust-valve engine it
+  held 42 to 74 % of the rated torque at the maker's own torque rpm while
+  making 8 % more than the rated power.
+- The exhaust-valve band (0.18 / 0.12 / 0.20, narrower than the piston-port
+  twin's) is 0.30 / 0.20 / 0.55, set from a sixth-gear roll-on and a top speed
+  InMoto measured on its Aprilia RS250 test bike. No standing-start time was
+  used. The two-stroke crank factor is 1.00 (was 1.08).
+- Catalog: RD350 and RD400 ratings, RGV250 torque and kerb weight (162.3 kg
+  for 128 kg dry), RS250 torque rpm and a 12,000 rpm rev limit. Motosprint's
+  printed NS400R result (12.06 s) replaces an archive table figure (13.03 s)
+  that Motosprint's page does not print.
+- Two-stroke class 0.591 s to 0.212 s; headline 0.2399 s to 0.2311 s over 300
+  bikes. No four-stroke's time moved and the references are bit-identical.
+  The rows now trap 3 to 11 km/h high, and the RD350 is 0.13 s further quick:
+  drag areas and period power claims, recorded as leads. Instant-estimate
+  model v2.66 (reports/two_stroke_band_2026_12.md).
+
+### Checked — RC30 launch (2026-12-25)
+- No figure changed. The RC30 is 0.9 s quick with its speed close. Forcing
+  the clutch to lock after 1.5 s fixes it and makes the 32 other bikes that
+  lean on a long slip 0.36 s slow as a group (they were not quick before), so
+  a slip limit is not supported. Cycle World's 1990 bike took 4.6 s to 60 mph
+  against 3.3 s simulated: a gentle launch on those runs
+  (reports/two_stroke_band_2026_12.md section 7).
 
 ### Checked — 150 to 350 cc misses (2026-12-25)
 - No figure changed. The rise of entry 150-200 cc (0.255 to 0.367 s) is one

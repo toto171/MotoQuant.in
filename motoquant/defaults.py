@@ -47,11 +47,22 @@ from .models import (
 # synthetic curve built from the manufacturer's crank claim now delivers
 # exactly that claim (x the small-cc ladder rungs below) at the crank.
 _CRANK_MODE_RECAL = 1.00
-# 2-strokes keep the calibrated 1.08 as a SEPARATE constant: every benchmarked
-# 2T is a vintage/race machine whose quoted output is a period claim, and the
-# corpus-tuned 2T curves degrade badly at 1.00 (RZV500R trap -29 -> -62 km/h,
-# NSR250R -16 -> -26.5; accuracy brief 2026-10-23). Re-tune it separately.
-_CRANK_MODE_RECAL_2T = 1.08
+# 2-strokes carried a calibrated 1.08 until 2026-12-25, a SEPARATE constant
+# kept in October 2026 because the corpus-tuned 2T curves degraded at 1.00
+# (RZV500R trap -29 -> -62 km/h, NSR250R -16 -> -26.5; accuracy brief
+# 2026-10-23). That was the band shape, not the power: with the powervalve
+# band set from measured roll-on and top-speed figures and the curve passing
+# through the rated torque point (_synthetic_2stroke_torque_curve), every
+# measured two-stroke row runs quick and traps high at 1.08 (class bias
+# -0.37 s, +10 km/h), and a crank curve above its own claim puts the claim
+# itself on the rear wheel. 1.00: a two-stroke curve delivers its rated
+# power at the crank, as the four-stroke one does
+# (reports/two_stroke_band_2026_12.md).
+_CRANK_MODE_RECAL_2T = 1.00
+# A two-stroke rating is taken as consistent, and both of its points are put
+# on the curve, when the rated torque is at least this share of the torque
+# the rated power needs at the power peak (_synthetic_2stroke_torque_curve).
+_RATED_TORQUE_TOLERANCE_2T = 0.98
 
 # The small-cc claim-to-truth ladder rungs (see the Apr-27-2026 comment block
 # inside _synthetic_torque_curve). Promoted to module constants 2026-08-08 so
@@ -287,6 +298,7 @@ def _synthetic_2stroke_torque_curve(
     displacement_cc: float | None = None,
     points: int = 100,
     is_at_wheel: bool = True,
+    peak_torque_rpm: float | None = None,
 ) -> DynoCurve:
     """
     Generate a 2-stroke expansion-chamber torque curve.
@@ -309,6 +321,20 @@ def _synthetic_2stroke_torque_curve(
     When peak_power_hp + peak_power_rpm are provided we enforce that
     T(peak_power_rpm) produces exactly the rated HP — same constraint the
     4-stroke helper uses — so synthetic curves match published dyno sheets.
+
+    When ``peak_torque_rpm`` is given as well, lies below the power peak and
+    the rated torque is at least the torque the rated power needs there, the
+    curve passes through BOTH rated points (2026-12-25): the rated torque at
+    its rpm, a straight line to the torque of the rated power at the power
+    peak, the low-side band below the torque peak and the high-side band
+    above the power peak, and never more than the rated power below the
+    power peak ("at least" allows the 2 % of
+    ``_RATED_TORQUE_TOLERANCE_2T``). Until then
+    the band was centred on the power peak alone and the rated torque point
+    was not used: the RD500LC curve held 58 % of Yamaha's 67 Nm at its own
+    8,500 rpm. A rating whose torque is below what its own power needs is
+    inconsistent, and keeps the single band
+    (reports/two_stroke_band_2026_12.md).
     """
     rpms = np.linspace(idle_rpm, redline_rpm, points)
     torque = np.zeros_like(rpms)
@@ -325,9 +351,26 @@ def _synthetic_2stroke_torque_curve(
     # show ~50 % of peak from 3 500 rpm and >75 % from 4 500 rpm — nothing
     # like a YZ125's hit-in-the-arse pipe.
     if powervalve:
-        band_lo = 0.18  # narrower — RAVE/YPVS still widens the band
-        band_hi = 0.12  # was 0.16
-        baseline = 0.20  # was 0.30 — powervalve delivers good off-pipe still
+        # 2026-12-25: 0.18 / 0.12 / 0.20 -> 0.30 / 0.20 / 0.55. The old
+        # powervalve band was narrower and lower off the pipe than the
+        # piston-port twin's below, the opposite of what an exhaust valve
+        # does, and it failed every measurement InMoto printed for its
+        # Aprilia RS250 test bike (65,57 CV at the wheel, 155,3 kg): the
+        # roll-on from 50 km/h in sixth over 400 m took 29.7 s and LOST
+        # speed in the sim (17,66 s to 118,1 km/h measured), and the bike
+        # could not reach its measured 209,3 km/h, which is 12,000 rpm in
+        # sixth. Off-pipe level 0.55 gives 17.9 s / 119 km/h; the high side
+        # 0.20 gives 209.8 km/h (RGV250, same engine: 204.7 against 205,4).
+        # The low side takes the piston-port twin's 0.30: the curve comes
+        # down to the off-pipe level at about 8,700 rpm on that engine,
+        # between Cycle World 2/95 ("Above 9000 rpm, the motor is responsive
+        # and very lively. Drop to 8000 rpm and the resultant waiting period
+        # seems never-ending") and InMoto 8/91 on the RGV ("entrati in
+        # coppia verso i 7500-8000 giri"). No quarter-mile or 400 m time
+        # was used (reports/two_stroke_band_2026_12.md).
+        band_lo = 0.30
+        band_hi = 0.20
+        baseline = 0.55
     elif cylinders >= 3:
         # Vintage multi-cylinder piston-port triple (GT750, H2 Mach IV):
         # overlapping pipes smooth the resonance, so the curve is much
@@ -379,31 +422,61 @@ def _synthetic_2stroke_torque_curve(
     if peak_power_hp is not None and peak_power_rpm is not None:
         required_pp_T = peak_power_hp * 745.7 / (peak_power_rpm * 2.0 * np.pi / 60.0)
 
+    # Both rated points on the curve (see the docstring): only where the
+    # rating is consistent, i.e. the torque peak sits below the power peak
+    # and is at least the torque the rated power needs at its own rpm
+    # (within the 2 % that rounded ratings in mixed units leave: the RD350's
+    # 37.5 Nm and 39 PS, the CR500R's 66 Nm and 65 hp).
+    two_point = (
+        required_pp_T is not None
+        and peak_power_rpm is not None
+        and peak_torque_rpm is not None
+        and 0.0 < peak_torque_rpm < peak_power_rpm
+        and peak_torque_nm >= _RATED_TORQUE_TOLERANCE_2T * required_pp_T
+    )
+
     for i, rpm in enumerate(rpms):
-        if rpm <= tuned_rpm:
-            x = (tuned_rpm - rpm) / max(1.0, tuned_rpm * band_lo)
+        if two_point:
+            if rpm < peak_torque_rpm:
+                x = (peak_torque_rpm - rpm) / max(1.0, tuned_rpm * band_lo)
+                level = peak_torque_nm * max(baseline, np.exp(-1.5 * x * x))
+            elif rpm <= peak_power_rpm:
+                share = (rpm - peak_torque_rpm) / (peak_power_rpm - peak_torque_rpm)
+                level = peak_torque_nm + (required_pp_T - peak_torque_nm) * share
+            else:
+                x = (rpm - peak_power_rpm) / max(1.0, tuned_rpm * band_hi)
+                level = required_pp_T * max(baseline, np.exp(-1.5 * x * x))
+            if rpm <= peak_power_rpm:
+                # Never more power than the rating on the way up. A rating
+                # whose torque peak alone is worth more than its power (the
+                # Yezdi 250 Classic: 20 Nm at 4,750 rpm is 13.3 hp against
+                # 13 hp rated) keeps its power.
+                level = min(level, required_pp_T * peak_power_rpm / rpm)
         else:
-            x = (rpm - tuned_rpm) / max(1.0, tuned_rpm * band_hi)
-        factor = np.exp(-1.5 * x * x)
-        factor = max(baseline, factor)
+            if rpm <= tuned_rpm:
+                x = (tuned_rpm - rpm) / max(1.0, tuned_rpm * band_lo)
+            else:
+                x = (rpm - tuned_rpm) / max(1.0, tuned_rpm * band_hi)
+            level = peak_torque_nm * max(baseline, np.exp(-1.5 * x * x))
         # Smooth low-rev ramp (below 40 % of tuned, 2T engines aren't running
         # usefully — simulate a soft stumble)
         if rpm < tuned_rpm * 0.40:
             ramp = max(0.0, (rpm - idle_rpm) / max(1.0, tuned_rpm * 0.40 - idle_rpm))
-            factor *= ramp
-        torque[i] = peak_torque_nm * factor
+            level *= ramp
+        torque[i] = level
 
-    # Scale so that T(peak_power_rpm) delivers the rated HP (if provided)
-    if required_pp_T is not None and peak_power_rpm is not None:
-        T_at_pp = float(np.interp(peak_power_rpm, rpms, torque))
-        if T_at_pp > 1.0:
-            scale = required_pp_T / T_at_pp
-            # Guard runaway: cap scale in ±40 % (prevents weird specs from
-            # blowing up the curve)
-            scale = max(0.70, min(1.40, scale))
-            torque = torque * scale
+    if not two_point:
+        # Scale so that T(peak_power_rpm) delivers the rated HP (if provided)
+        if required_pp_T is not None and peak_power_rpm is not None:
+            T_at_pp = float(np.interp(peak_power_rpm, rpms, torque))
+            if T_at_pp > 1.0:
+                scale = required_pp_T / T_at_pp
+                # Guard runaway: cap scale in ±40 % (prevents weird specs from
+                # blowing up the curve)
+                scale = max(0.70, min(1.40, scale))
+                torque = torque * scale
 
-    torque = np.clip(torque, 0.0, peak_torque_nm * 1.10)
+        torque = np.clip(torque, 0.0, peak_torque_nm * 1.10)
 
     # 2026-12-15: the Apr-27 calibration that multiplied this curve by 1.10
     # (under 50 hp) or 1.07 (50-80 hp) is gone. It was set when mid-cc 2Ts ran
@@ -415,11 +488,10 @@ def _synthetic_2stroke_torque_curve(
     # Cycle World's 1978 RD350 test, which nothing was fitted to, is 0.20 s
     # off instead of 0.63 (reports/two_stroke_power_2026_12.md).
 
-    # 2026-08-08 epoch: same crank-mode recalibration as the 4T builder —
-    # restores the calibrated wheel-power level under crank semantics so the
-    # 2T rungs above keep their documented meanings. 2026-10 epoch: the 2T
-    # value is now its own constant (_CRANK_MODE_RECAL_2T, kept at 1.08)
-    # while the 4T recal dropped to 1.00.
+    # 2026-08-08 epoch: same crank-mode recalibration as the 4T builder.
+    # 2026-10 epoch: the 2T value became its own constant
+    # (_CRANK_MODE_RECAL_2T) when the 4T recal dropped to 1.00; it followed
+    # on 2026-12-25 (see the constant).
     if not is_at_wheel:
         torque *= _CRANK_MODE_RECAL_2T
 

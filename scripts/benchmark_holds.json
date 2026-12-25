@@ -1,50 +1,46 @@
 {
  "about": "Benchmark bindings flagged by scripts/benchmark_review.py. 'held': estimates and owner runs that contradict the measured corpus; sweep_lib.bind_benchmark_for_record skips them, so the bike has no benchmark until a measured test replaces the row. 'weighted': estimates and owner runs whose score sits within the reference fit's own uncertainty of the cut; they score at 'factor' times their source weight, the probability under that uncertainty that they pass. 'advisory': measured rows that sit far from the corpus; they still score, and the catalog entry is the thing to check. Keys are manufacturer|model|year_from in lower case. 'outliers': measured tests far from the other measured tests of the same engine (scripts/outlier_review.py); keyed by row (manufacturer|model|year[|test id] @ time), each is left out of binding and scoring, and the bike keeps its other tests. Regenerate with `python scripts/check_benchmark_review.py --write`.",
  "z_limit": 3.5,
- "n_reference": 195,
+ "n_reference": 194,
  "factor_tolerance": 0.1,
  "held": {
   "hero|xpulse 200 4v|2022": "21.60 s at 123 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.0 spreads); the finish-line speed is too high for the time (+14.4 spreads)",
-  "hero|xpulse 200t 4v|2023": "21.60 s at 120 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.2 spreads); the finish-line speed is too high for the time (+12.9 spreads)",
+  "hero|xpulse 200t 4v|2023": "21.60 s at 120 km/h: the time is slower than measured bikes of this power-to-weight ratio show (+4.3 spreads); the finish-line speed is too high for the time (+12.9 spreads)",
   "honda|cbr1000rr-r fireblade sp|2020": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
   "honda|cbr1000rr-r fireblade sp|2024": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
-  "honda|nc750x|2021": "13.50 s at 201 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+7.5 spreads); the finish-line speed is too high for the time (+15.0 spreads)",
+  "honda|nc750x|2021": "13.50 s at 201 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+7.2 spreads); the finish-line speed is too high for the time (+14.9 spreads)",
   "kawasaki|z h2 se|2024": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
   "kawasaki|z h2|2020": "9.95 s at 240 km/h: the same time and speed appear for different bikes in the same source (Honda CBR1000RR-R 2020; Kawasaki Z H2 2020)",
-  "yamaha|tracer 7|2020": "12.40 s at 195 km/h: the finish-line speed is too high for the time (+6.9 spreads)"
+  "yamaha|tracer 7|2020": "12.40 s at 195 km/h: the finish-line speed is too high for the time (+6.8 spreads)"
  },
  "weighted": {
   "bajaj|pulsar n250|2021": {
-   "factor": 0.65,
-   "reason": "15.45 s at 135 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+3.36 spreads, uncertain by 0.36); scored at 0.65 of its source weight"
+   "factor": 0.78,
+   "reason": "15.45 s at 135 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+3.23 spreads, uncertain by 0.34); scored at 0.78 of its source weight"
   },
   "bajaj|pulsar ns400z|2024": {
-   "factor": 0.98,
-   "reason": "14.10 s at 155 km/h: the finish-line speed is too high for the time (+2.87 spreads, uncertain by 0.29); scored at 0.98 of its source weight"
-  },
-  "bajaj|pulsar rs 200|2015": {
-   "factor": 0.98,
-   "reason": "15.70 s at 132 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+2.83 spreads, uncertain by 0.32); scored at 0.98 of its source weight"
+   "factor": 0.99,
+   "reason": "14.10 s at 155 km/h: the finish-line speed is too high for the time (+2.86 spreads, uncertain by 0.29); scored at 0.99 of its source weight"
   },
   "honda|cb300f|2022": {
-   "factor": 0.44,
-   "reason": "15.20 s at 138 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+3.56 spreads, uncertain by 0.37); scored at 0.44 of its source weight"
+   "factor": 0.6,
+   "reason": "15.20 s at 138 km/h: the finish-line speed is higher than measured bikes of this power-to-weight ratio show (+3.41 spreads, uncertain by 0.35); scored at 0.60 of its source weight"
   },
   "honda|crf1100l africa twin adventure sports|2020": {
-   "factor": 0.47,
-   "reason": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.53 spreads, uncertain by 0.33); scored at 0.47 of its source weight"
+   "factor": 0.57,
+   "reason": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.45 spreads, uncertain by 0.32); scored at 0.57 of its source weight"
   },
   "honda|crf1100l africa twin|2020": {
-   "factor": 0.14,
-   "reason": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.90 spreads, uncertain by 0.36); scored at 0.14 of its source weight"
+   "factor": 0.2,
+   "reason": "12.70 s at 166 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.80 spreads, uncertain by 0.35); scored at 0.20 of its source weight"
   },
   "triumph|tiger 900 gt pro (2024-2026)|2024": {
-   "factor": 0.42,
-   "reason": "11.60 s at 202 km/h: the finish-line speed is too high for the time (+3.57 spreads, uncertain by 0.33); scored at 0.42 of its source weight"
+   "factor": 0.43,
+   "reason": "11.60 s at 202 km/h: the finish-line speed is too high for the time (+3.56 spreads, uncertain by 0.33); scored at 0.43 of its source weight"
   }
  },
  "advisory": {
-  "benelli|302r|2017": "15.80 s at 120 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.9 spreads); the finish-line speed is too low for the time (-3.8 spreads)"
+  "benelli|302r|2017": "15.80 s at 120 km/h: the finish-line speed is lower than measured bikes of this power-to-weight ratio show (-3.8 spreads); the finish-line speed is too low for the time (-3.8 spreads)"
  },
  "outlier_k": 5.0,
  "outlier_spread_s": 0.262,

@@ -41,9 +41,11 @@ def test_the_file_covers_the_results():
     assert len(TESTS) == 72
     assert len({t["duet_row"] for t in TESTS}) == 72
     counts = {d: sum(t["decision"] == d for t in TESTS) for d in ("scored",)}
-    assert counts == {"scored": 31}
+    # 2026-12-25: Motosprint's NS400R test scored in place of the summary
+    # table figure the bike was scored on (31 -> 32, 34 -> 33)
+    assert counts == {"scored": 32}
     assert sum(t["decision"] == "already_scored" for t in TESTS) == 7
-    assert sum(t["decision"] == "not_scored" for t in TESTS) == 34
+    assert sum(t["decision"] == "not_scored" for t in TESTS) == 33
     for t in TESTS:
         assert t["rule"] in DATA["rules"], t["duet_row"]
         assert t["reason"].strip(), t["duet_row"]

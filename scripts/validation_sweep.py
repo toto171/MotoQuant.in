@@ -3828,13 +3828,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         0.0,
         "Corner Speed Blog road test (magazine tier; no trap published)",
     ),
+    # 2026-12-25: the row was 13.03 s @ 164.2 km/h, "period magazine road
+    # test (via motorcyclespecs.co.za archive)". That archive's table credits
+    # Motosprint, whose own page prints 12"06 and 178,133 km/h for 0-400 m
+    # with one rider (scripts/duet_measured_tests.json row 76, two reads).
+    # The printed figure replaces the table's; the stated load (80 kg rider,
+    # 10 litres) is a row condition. reports/two_stroke_band_2026_12.md.
     (
         "Honda",
         "NS400R",
         1985,
-        13.03,
-        164.2,
-        "period magazine road test (via motorcyclespecs.co.za archive)",
+        12.06,
+        178.1,
+        "Motosprint magazine 1985 road test, 0-400 m (Italy; best of five runs, 80 kg rider)",
     ),
     # Checked against the printed test 2026-12-10 (two reads,
     # scripts/cycle_world_tests.json). The test bike is a 2013 K1600 GT; the
