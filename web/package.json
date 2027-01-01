@@ -11,10 +11,10 @@
     "prebuild": "node scripts/verify-web.mjs"
   },
   "dependencies": {
-    "animejs": "^4.4.1",
-    "framer-motion": "^14.14.0",
-    "lucide-react": "^1.85.0",
-    "next": "16.4.6",
+    "animejs": "^5.1.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "recharts": "^3.11.3",
@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.5.4",
-    "postcss": "^8.5.26",
-    "tailwindcss": "^3.4.19"
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5"
   }
 }
