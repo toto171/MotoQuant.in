@@ -1,137 +1,137 @@
 {
- "generated": "2026-12-25",
+ "generated": "2027-01-02",
  "references": {
   "K5": 10.0798,
   "R1": 10.1155,
   "Hayabusa": 10.0834
  },
- "n_matched": 300,
- "n_benchmarks": 329,
- "n_stated_conditions": 201,
+ "n_matched": 309,
+ "n_benchmarks": 338,
+ "n_stated_conditions": 287,
  "overall": {
-  "n": 300,
-  "w_mean_abs": 0.2311,
-  "w_bias": -0.0602,
-  "raw_mean_abs": 0.2475
+  "n": 309,
+  "w_mean_abs": 0.2229,
+  "w_bias": -0.0723,
+  "raw_mean_abs": 0.2437
  },
  "distribution": {
-  "within_0_05": 44,
-  "within_0_10": 86,
-  "within_0_20": 163,
-  "within_0_50": 264,
-  "within_1_00": 295
+  "within_0_05": 52,
+  "within_0_10": 93,
+  "within_0_20": 172,
+  "within_0_50": 270,
+  "within_1_00": 303
  },
  "clusters": {
   "litre-sport-600-1000": {
    "n": 81,
-   "w_mean_abs": 0.1861,
-   "w_bias": -0.0082,
-   "raw_mean_abs": 0.1807,
+   "w_mean_abs": 0.1787,
+   "w_bias": 0.0021,
+   "raw_mean_abs": 0.1783,
    "label": "600-1000 sport (I4/triple)"
   },
   "sport-twin-600-1300": {
    "n": 51,
-   "w_mean_abs": 0.1662,
-   "w_bias": -0.0286,
-   "raw_mean_abs": 0.1585,
+   "w_mean_abs": 0.1411,
+   "w_bias": -0.0282,
+   "raw_mean_abs": 0.1384,
    "label": "Sport twins (600-1300cc)"
   },
   "single-300-500": {
-   "n": 25,
-   "w_mean_abs": 0.4008,
-   "w_bias": -0.1042,
-   "raw_mean_abs": 0.4364,
+   "n": 26,
+   "w_mean_abs": 0.3643,
+   "w_bias": -0.1249,
+   "raw_mean_abs": 0.4065,
    "label": "Singles (300-500cc)"
   },
   "litre-sport-195+": {
    "n": 24,
-   "w_mean_abs": 0.2176,
-   "w_bias": -0.0782,
-   "raw_mean_abs": 0.2227,
+   "w_mean_abs": 0.1861,
+   "w_bias": -0.1181,
+   "raw_mean_abs": 0.2001,
    "label": "Litre hyper-sport (195 hp+)"
   },
   "adventure": {
    "n": 19,
-   "w_mean_abs": 0.2391,
-   "w_bias": -0.1683,
+   "w_mean_abs": 0.2381,
+   "w_bias": -0.1671,
    "raw_mean_abs": 0.2915,
    "label": "Adventure (700cc+)"
   },
   "entry-200-300": {
    "n": 17,
-   "w_mean_abs": 0.2183,
-   "w_bias": -0.1276,
-   "raw_mean_abs": 0.3314,
+   "w_mean_abs": 0.2324,
+   "w_bias": -0.1582,
+   "raw_mean_abs": 0.3449,
    "label": "Entry (200-300cc)"
   },
   "mid-twin-300-500": {
-   "n": 12,
-   "w_mean_abs": 0.276,
-   "w_bias": -0.127,
-   "raw_mean_abs": 0.2436,
+   "n": 14,
+   "w_mean_abs": 0.3176,
+   "w_bias": -0.2302,
+   "raw_mean_abs": 0.3044,
    "label": "Mid twins (300-500cc)"
   },
-  "big-road-1100+": {
-   "n": 11,
-   "w_mean_abs": 0.1878,
-   "w_bias": 0.0893,
-   "raw_mean_abs": 0.1932,
-   "label": "Big-bore road (1100cc+)"
-  },
   "entry-150-200": {
-   "n": 10,
-   "w_mean_abs": 0.3671,
-   "w_bias": -0.1293,
-   "raw_mean_abs": 0.4443,
+   "n": 13,
+   "w_mean_abs": 0.3519,
+   "w_bias": -0.1179,
+   "raw_mean_abs": 0.42,
    "label": "Entry (150-200cc)"
   },
   "cruiser-700-1300": {
-   "n": 10,
-   "w_mean_abs": 0.2775,
-   "w_bias": 0.0337,
-   "raw_mean_abs": 0.301,
+   "n": 12,
+   "w_mean_abs": 0.2662,
+   "w_bias": -0.0084,
+   "raw_mean_abs": 0.2868,
    "label": "Cruiser (700-1300cc)"
   },
+  "big-road-1100+": {
+   "n": 11,
+   "w_mean_abs": 0.1763,
+   "w_bias": 0.0583,
+   "raw_mean_abs": 0.183,
+   "label": "Big-bore road (1100cc+)"
+  },
   "mid-twin-500-700": {
-   "n": 10,
-   "w_mean_abs": 0.4517,
-   "w_bias": -0.1196,
-   "raw_mean_abs": 0.4674,
+   "n": 11,
+   "w_mean_abs": 0.3669,
+   "w_bias": -0.1507,
+   "raw_mean_abs": 0.3963,
    "label": "Mid twins (500-700cc)"
   },
   "commuter-sub150": {
    "n": 9,
-   "w_mean_abs": 0.2748,
-   "w_bias": -0.2478,
-   "raw_mean_abs": 0.2771,
+   "w_mean_abs": 0.329,
+   "w_bias": -0.302,
+   "raw_mean_abs": 0.3271,
    "label": "Commuter (under 150cc)"
   },
   "two-stroke": {
    "n": 9,
-   "w_mean_abs": 0.2121,
-   "w_bias": -0.1523,
-   "raw_mean_abs": 0.2049,
+   "w_mean_abs": 0.211,
+   "w_bias": -0.0855,
+   "raw_mean_abs": 0.2079,
    "label": "Two-stroke"
   },
   "touring": {
    "n": 6,
-   "w_mean_abs": 0.1797,
-   "w_bias": 0.0291,
-   "raw_mean_abs": 0.2013,
+   "w_mean_abs": 0.1701,
+   "w_bias": 0.0285,
+   "raw_mean_abs": 0.19,
    "label": "Touring"
   },
   "cruiser-1300+": {
    "n": 4,
-   "w_mean_abs": 0.2191,
-   "w_bias": -0.2191,
-   "raw_mean_abs": 0.2326,
+   "w_mean_abs": 0.2018,
+   "w_bias": -0.2018,
+   "raw_mean_abs": 0.2159,
    "label": "Cruiser (1300cc+)"
   },
   "small-i4-screamer": {
    "n": 2,
-   "w_mean_abs": 0.2319,
-   "w_bias": -0.0483,
-   "raw_mean_abs": 0.2319,
+   "w_mean_abs": 0.3321,
+   "w_bias": -0.1485,
+   "raw_mean_abs": 0.3321,
    "label": "Small-cc I4 screamers"
   }
  },
@@ -196,25 +196,96 @@
    ]
   },
   {
-   "make": "Buell",
-   "model": "1125R",
-   "year": 2008,
-   "disp_cc": 1125.0,
-   "real_et": 10.45,
-   "sim_et": 10.4519,
-   "delta": 0.0019,
-   "abs_delta": 0.0019,
-   "real_trap": 215,
-   "sim_trap": 217.1,
+   "make": "Suzuki",
+   "model": "TL1000R",
+   "year": 1998,
+   "disp_cc": 996,
+   "real_et": 10.767,
+   "sim_et": 10.7676,
+   "delta": 0.0009,
+   "abs_delta": 0.0009,
+   "real_trap": 209.6,
+   "sim_trap": 206.0,
    "cluster": "sport-twin-600-1300",
    "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)",
+   "source": "Sport Rider 12/98 (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.5618,
-   "n_tests": 1,
-   "tests": null
+   "sim_et_generic": 10.7195,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 12/98 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.75,
+     "sim_et": 10.7623,
+     "delta": 0.0123,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 10/98, TL1000R ('98) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.76,
+     "sim_et": 10.6476,
+     "delta": -0.1124,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 8/98 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.79,
+     "sim_et": 10.893,
+     "delta": 0.103,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Suzuki",
+   "model": "GSX-8R",
+   "year": 2024,
+   "disp_cc": 776,
+   "real_et": 11.845,
+   "sim_et": 11.8427,
+   "delta": -0.0023,
+   "abs_delta": 0.0023,
+   "real_trap": 0.0,
+   "sim_trap": 184.2,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
+     "weight": 1.0,
+     "real_et": 11.6,
+     "sim_et": 11.9703,
+     "delta": 0.3703,
+     "conditions": null
+    },
+    {
+     "source": "Cycle World 7/24 (GSX-8R, Daytona 660, YZF-R7 comparison test, 1-ft rollout)",
+     "weight": 0.7,
+     "real_et": 11.9,
+     "sim_et": 11.7606,
+     "delta": -0.1394,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle News (UK) magazine 2024 middleweight sportsbike group test (airfield)",
+     "weight": 0.7,
+     "real_et": 12.14,
+     "sim_et": 11.7424,
+     "delta": -0.3976,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Kawasaki",
@@ -427,27 +498,6 @@
    "tests": null
   },
   {
-   "make": "Indian",
-   "model": "Scout",
-   "year": 2015,
-   "disp_cc": 1133,
-   "real_et": 11.93,
-   "sim_et": 11.9191,
-   "delta": -0.0109,
-   "abs_delta": 0.0109,
-   "real_trap": 0.0,
-   "sim_trap": 180.3,
-   "cluster": "cruiser-700-1300",
-   "cluster_label": "Cruiser (700-1300cc)",
-   "source": "Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "MV Agusta",
    "model": "Brutale 1000 RR",
    "year": 2019,
@@ -490,6 +540,44 @@
    "tests": null
   },
   {
+   "make": "Aprilia",
+   "model": "Tuareg 660",
+   "year": 2022,
+   "disp_cc": 659,
+   "real_et": 12.596,
+   "sim_et": 12.5821,
+   "delta": -0.0144,
+   "abs_delta": 0.0144,
+   "real_trap": 0.0,
+   "sim_trap": 170.4,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+     "weight": 1.0,
+     "real_et": 12.3,
+     "sim_et": 12.6994,
+     "delta": 0.3994,
+     "conditions": null
+    },
+    {
+     "source": "Moto.it magazine road test, 0-400 m (Italy, 1/2022; device not named)",
+     "weight": 0.7,
+     "real_et": 13.02,
+     "sim_et": 12.4146,
+     "delta": -0.6054,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "KTM",
    "model": "1190 RC8 R",
    "year": 2009,
@@ -530,6 +618,60 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2015,
+   "disp_cc": 998,
+   "real_et": 10.208,
+   "sim_et": 10.1929,
+   "delta": -0.0154,
+   "abs_delta": 0.0154,
+   "real_trap": 241.3,
+   "sim_trap": 238.7,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Sport Rider 9/15, YZF-R1 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 10.0291,
+   "n_tests": 4,
+   "tests": [
+    {
+     "source": "Cycle World 7/15 (2015 YZF-R1 road test)",
+     "weight": 0.7,
+     "real_et": 9.83,
+     "sim_et": 10.1055,
+     "delta": 0.2755,
+     "conditions": "row"
+    },
+    {
+     "source": "Sport Rider 9/15, YZF-R1 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.31,
+     "sim_et": 10.1613,
+     "delta": -0.1487,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Sport Rider 9/16, YZF-R1 ('16) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.36,
+     "sim_et": 10.1735,
+     "delta": -0.1865,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Bennetts BikeSocial 6/16 (Bruce Dunn, datalogger instrumented, Bruntingthorpe runway)",
+     "weight": 1.0,
+     "real_et": 10.22,
+     "sim_et": 10.3052,
+     "delta": 0.0852,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Bajaj",
@@ -658,6 +800,244 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "CBR900RR",
+   "year": 1998,
+   "disp_cc": 918.5,
+   "real_et": 10.635,
+   "sim_et": 10.6547,
+   "delta": 0.0197,
+   "abs_delta": 0.0197,
+   "real_trap": 212,
+   "sim_trap": 213.3,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 1998 SC33)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.6707,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 1998 SC33)",
+     "weight": 1.0,
+     "real_et": 10.54,
+     "sim_et": 10.5782,
+     "delta": 0.0382,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 5/98 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.73,
+     "sim_et": 10.7311,
+     "delta": 0.0011,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja 300",
+   "year": 2013,
+   "disp_cc": 296,
+   "real_et": 14.384,
+   "sim_et": 14.3635,
+   "delta": -0.0205,
+   "abs_delta": 0.0205,
+   "real_trap": 150,
+   "sim_trap": 150.1,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "MotoStatz GPS test (instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 5,
+   "tests": [
+    {
+     "source": "MotoStatz GPS test (instrumented)",
+     "weight": 1.0,
+     "real_et": 14.1,
+     "sim_et": 14.1008,
+     "delta": 0.0008,
+     "conditions": null
+    },
+    {
+     "source": "Sport Rider 4/13, Ninja 300 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 14.01,
+     "sim_et": 14.4491,
+     "delta": 0.4391,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Sport Rider 8/13, Ninja 300 ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 14.23,
+     "sim_et": 14.4491,
+     "delta": 0.2191,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Sport Rider 9/15, Ninja 300 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 14.91,
+     "sim_et": 14.5502,
+     "delta": -0.3598,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 12/12 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 14.67,
+     "sim_et": 14.2686,
+     "delta": -0.4014,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Triumph",
+   "model": "Daytona 955i",
+   "year": 2002,
+   "disp_cc": 955,
+   "real_et": 10.54,
+   "sim_et": 10.5625,
+   "delta": 0.0225,
+   "abs_delta": 0.0225,
+   "real_trap": 210,
+   "sim_trap": 213.6,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.5595,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002)",
+     "weight": 1.0,
+     "real_et": 10.61,
+     "sim_et": 10.5261,
+     "delta": -0.0839,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Triumph Daytona 955i ('04), last tested 5/04 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 10.41,
+     "sim_et": 10.4173,
+     "delta": 0.0073,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Motorcycle Consumer News 12/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.6,
+     "sim_et": 10.744,
+     "delta": 0.144,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Yamaha",
+   "model": "FZ6 Fazer",
+   "year": 2004,
+   "disp_cc": 600.0,
+   "real_et": 11.463,
+   "sim_et": 11.4388,
+   "delta": -0.0237,
+   "abs_delta": 0.0237,
+   "real_trap": 189,
+   "sim_trap": 193.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 2004 (Sport Rider sportbike-performance-numbers, timing-strip 2004)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 11.5741,
+   "n_tests": 4,
+   "tests": [
+    {
+     "source": "Cycle World 2004 (Sport Rider sportbike-performance-numbers, timing-strip 2004)",
+     "weight": 1.0,
+     "real_et": 11.53,
+     "sim_et": 11.1978,
+     "delta": -0.3322,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Yamaha FZ6 ('04), last tested 4/04 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 11.3,
+     "sim_et": 11.4478,
+     "delta": 0.1478,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Motorcycle Consumer News 3/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.32,
+     "sim_et": 11.5468,
+     "delta": 0.2268,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle Consumer News 5/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.7,
+     "sim_et": 11.5629,
+     "delta": -0.1371,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "KTM",
+   "model": "390 Adventure",
+   "year": 2020,
+   "disp_cc": 373.2,
+   "real_et": 14.435,
+   "sim_et": 14.4111,
+   "delta": -0.0239,
+   "abs_delta": 0.0239,
+   "real_trap": 0.0,
+   "sim_trap": 143.9,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
+     "weight": 1.0,
+     "real_et": 13.97,
+     "sim_et": 14.3819,
+     "delta": 0.4119,
+     "conditions": null
+    },
+    {
+     "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 12/2020)",
+     "weight": 1.0,
+     "real_et": 14.9,
+     "sim_et": 14.4403,
+     "delta": -0.4597,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "Aprilia",
    "model": "Tuono V4 1100",
    "year": 2021,
@@ -721,6 +1101,52 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "VFR800F Interceptor",
+   "year": 2014,
+   "disp_cc": 782.0,
+   "real_et": 11.547,
+   "sim_et": 11.5203,
+   "delta": -0.0264,
+   "abs_delta": 0.0264,
+   "real_trap": 188.9,
+   "sim_trap": 188.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Motorcycle Consumer News 11/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 11.5289,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Cycle World 7/14 (VFR800F road test)",
+     "weight": 0.7,
+     "real_et": 11.37,
+     "sim_et": 11.5225,
+     "delta": 0.1525,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcyclist road test (US), VFR800F (corrected quarter mile)",
+     "weight": 0.7,
+     "real_et": 11.69,
+     "sim_et": 11.5124,
+     "delta": -0.1776,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle Consumer News 11/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.57,
+     "sim_et": 11.5242,
+     "delta": -0.0458,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Kawasaki",
    "model": "Z650RS",
    "year": 2022,
@@ -738,27 +1164,6 @@
    "quality": "platform_substitution",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Triumph",
-   "model": "Street Triple 675 (2007-2012)",
-   "year": 2007,
-   "disp_cc": 675,
-   "real_et": 11.11,
-   "sim_et": 11.0833,
-   "delta": -0.0267,
-   "abs_delta": 0.0267,
-   "real_trap": 195.2,
-   "sim_trap": 199.0,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 5/08, Street Triple ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 11.1731,
    "n_tests": 1,
    "tests": null
   },
@@ -863,6 +1268,52 @@
    ]
   },
   {
+   "make": "Kawasaki",
+   "model": "Z 650",
+   "year": 2017,
+   "disp_cc": 649,
+   "real_et": 12.588,
+   "sim_et": 12.6192,
+   "delta": 0.0314,
+   "abs_delta": 0.0314,
+   "real_trap": 165.6,
+   "sim_trap": 170.5,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 9/2017)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 12.7544,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 9/2017)",
+     "weight": 1.0,
+     "real_et": 13.1,
+     "sim_et": 12.677,
+     "delta": -0.423,
+     "conditions": "row"
+    },
+    {
+     "source": "Cycle World 5/17 (Z650 vs SV650 vs FZ-07 comparison test)",
+     "weight": 0.7,
+     "real_et": 12.41,
+     "sim_et": 12.4142,
+     "delta": 0.0042,
+     "conditions": "row"
+    },
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+     "weight": 1.0,
+     "real_et": 12.2,
+     "sim_et": 12.7048,
+     "delta": 0.5048,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "Hyosung",
    "model": "GT250R",
    "year": 2008,
@@ -918,44 +1369,6 @@
      "sim_et": 13.5137,
      "delta": -0.1863,
      "conditions": null
-    }
-   ]
-  },
-  {
-   "make": "Honda",
-   "model": "CBR1100XX Super Blackbird (1997-1998)",
-   "year": 1997,
-   "disp_cc": 1137,
-   "real_et": 10.364,
-   "sim_et": 10.399,
-   "delta": 0.0349,
-   "abs_delta": 0.0349,
-   "real_trap": 219.6,
-   "sim_trap": 216.4,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Sport Rider 2/97, CBR1100XX ('97) (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 10.288,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World 1/97 (CBR1100XX road test)",
-     "weight": 0.7,
-     "real_et": 10.27,
-     "sim_et": 10.4726,
-     "delta": 0.2026,
-     "conditions": "row"
-    },
-    {
-     "source": "Sport Rider 2/97, CBR1100XX ('97) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.43,
-     "sim_et": 10.3476,
-     "delta": -0.0824,
-     "conditions": "sport-rider-hpcc"
     }
    ]
   },
@@ -1023,65 +1436,6 @@
    "tests": null
   },
   {
-   "make": "Honda",
-   "model": "CBR900RR",
-   "year": 1998,
-   "disp_cc": 918.5,
-   "real_et": 10.54,
-   "sim_et": 10.5782,
-   "delta": 0.0382,
-   "abs_delta": 0.0382,
-   "real_trap": 212,
-   "sim_trap": 213.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 1998 SC33)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.6707,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Triumph",
-   "model": "Daytona 955i",
-   "year": 2002,
-   "disp_cc": 955,
-   "real_et": 10.51,
-   "sim_et": 10.4717,
-   "delta": -0.0383,
-   "abs_delta": 0.0383,
-   "real_trap": 210,
-   "sim_trap": 213.6,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.5595,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002)",
-     "weight": 1.0,
-     "real_et": 10.61,
-     "sim_et": 10.5261,
-     "delta": -0.0839,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Triumph Daytona 955i ('04), last tested 5/04 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 10.41,
-     "sim_et": 10.4173,
-     "delta": 0.0073,
-     "conditions": "motorcyclist-lacr"
-    }
-   ]
-  },
-  {
    "make": "Royal Enfield",
    "model": "Meteor 350",
    "year": 2020,
@@ -1101,6 +1455,52 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CB500F",
+   "year": 2019,
+   "disp_cc": 471.0,
+   "real_et": 13.767,
+   "sim_et": 13.8075,
+   "delta": 0.0409,
+   "abs_delta": 0.0409,
+   "real_trap": 157.7,
+   "sim_trap": 151.5,
+   "cluster": "mid-twin-300-500",
+   "cluster_label": "Mid twins (300-500cc)",
+   "source": "MotoStatz (GPS instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "MotoStatz (GPS instrumented)",
+     "weight": 1.0,
+     "real_et": 13.36,
+     "sim_et": 13.7253,
+     "delta": 0.3653,
+     "conditions": null
+    },
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+     "weight": 1.0,
+     "real_et": 13.8,
+     "sim_et": 13.9596,
+     "delta": 0.1596,
+     "conditions": null
+    },
+    {
+     "source": "Cycle World 6/22 (CB500F and CBR500R road test)",
+     "weight": 0.7,
+     "real_et": 14.3,
+     "sim_et": 13.7077,
+     "delta": -0.5923,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Honda",
@@ -1246,63 +1646,80 @@
    ]
   },
   {
-   "make": "Suzuki",
-   "model": "TL1000R",
-   "year": 1998,
-   "disp_cc": 996,
-   "real_et": 10.755,
-   "sim_et": 10.7049,
-   "delta": -0.0501,
-   "abs_delta": 0.0501,
-   "real_trap": 209.6,
-   "sim_trap": 206.0,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider 12/98 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "make": "Triumph",
+   "model": "Street Triple 675 (2007-2012)",
+   "year": 2007,
+   "disp_cc": 675,
+   "real_et": 11.14,
+   "sim_et": 11.1885,
+   "delta": 0.0485,
+   "abs_delta": 0.0485,
+   "real_trap": 195.2,
+   "sim_trap": 199.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 5/08, Street Triple ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.7195,
+   "sim_et_generic": 11.1731,
    "n_tests": 2,
    "tests": [
     {
-     "source": "Sport Rider 12/98 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "Sport Rider 5/08, Street Triple ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
      "weight": 1.0,
-     "real_et": 10.75,
-     "sim_et": 10.7623,
-     "delta": 0.0123,
+     "real_et": 11.11,
+     "sim_et": 11.0833,
+     "delta": -0.0267,
      "conditions": "sport-rider-hpcc"
     },
     {
-     "source": "Sport Rider 10/98, TL1000R ('98) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "Motorcycle Consumer News 8/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
      "weight": 1.0,
-     "real_et": 10.76,
-     "sim_et": 10.6476,
-     "delta": -0.1124,
-     "conditions": "sport-rider-hpcc"
+     "real_et": 11.17,
+     "sim_et": 11.2937,
+     "delta": 0.1237,
+     "conditions": "row"
     }
    ]
   },
   {
-   "make": "Yamaha",
-   "model": "MT-09",
-   "year": 2021,
-   "disp_cc": 889,
-   "real_et": 10.95,
-   "sim_et": 11.0004,
-   "delta": 0.0504,
-   "abs_delta": 0.0504,
-   "real_trap": 204,
-   "sim_trap": 199.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 2021 (timing-strip); unverified: not in Cycle World's print archive and no readable web copy",
-   "weight": 0.5,
-   "quality": "unverified",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
+   "make": "Buell",
+   "model": "1125R",
+   "year": 2008,
+   "disp_cc": 1125.0,
+   "real_et": 10.48,
+   "sim_et": 10.5287,
+   "delta": 0.0487,
+   "abs_delta": 0.0487,
+   "real_trap": 215,
+   "sim_trap": 217.1,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.5618,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 2008 (Sport Rider sportbike-performance-numbers, timing-strip 2008)",
+     "weight": 1.0,
+     "real_et": 10.45,
+     "sim_et": 10.4519,
+     "delta": 0.0019,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 8/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.51,
+     "sim_et": 10.6055,
+     "delta": 0.0955,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "MV Agusta",
@@ -1404,52 +1821,6 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R1",
-   "year": 2015,
-   "disp_cc": 998,
-   "real_et": 10.204,
-   "sim_et": 10.1514,
-   "delta": -0.0527,
-   "abs_delta": 0.0527,
-   "real_trap": 241.3,
-   "sim_trap": 238.7,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Sport Rider 9/15, YZF-R1 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 10.0291,
-   "n_tests": 3,
-   "tests": [
-    {
-     "source": "Cycle World 7/15 (2015 YZF-R1 road test)",
-     "weight": 0.7,
-     "real_et": 9.83,
-     "sim_et": 10.1055,
-     "delta": 0.2755,
-     "conditions": "row"
-    },
-    {
-     "source": "Sport Rider 9/15, YZF-R1 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.31,
-     "sim_et": 10.1613,
-     "delta": -0.1487,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    },
-    {
-     "source": "Sport Rider 9/16, YZF-R1 ('16) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.36,
-     "sim_et": 10.1735,
-     "delta": -0.1865,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
   },
   {
    "make": "MV Agusta",
@@ -1557,27 +1928,6 @@
    "tests": null
   },
   {
-   "make": "Yamaha",
-   "model": "MT-09 SP",
-   "year": 2021,
-   "disp_cc": 889,
-   "real_et": 10.95,
-   "sim_et": 11.0063,
-   "delta": 0.0563,
-   "abs_delta": 0.0563,
-   "real_trap": 204,
-   "sim_trap": 199.0,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 2021 (timing-strip); unverified: not in Cycle World's print archive and no readable web copy",
-   "weight": 0.5,
-   "quality": "unverified",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Kawasaki",
    "model": "Ninja ZX-6R",
    "year": 2003,
@@ -1679,42 +2029,25 @@
    "tests": null
   },
   {
-   "make": "Honda",
-   "model": "VTR1000 SP2 (RC51)",
-   "year": 2002,
-   "disp_cc": 999.0,
-   "real_et": 10.465,
-   "sim_et": 10.5304,
-   "delta": 0.0654,
-   "abs_delta": 0.0654,
-   "real_trap": 214,
-   "sim_trap": 213.4,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider 10/02 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.6865,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider 10/02 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.49,
-     "sim_et": 10.517,
-     "delta": 0.027,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 7/05, RC51 ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.44,
-     "sim_et": 10.5437,
-     "delta": 0.1037,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
+   "make": "Harley-Davidson",
+   "model": "Forty-Eight (2016-2022)",
+   "year": 2016,
+   "disp_cc": 1202,
+   "real_et": 13.23,
+   "sim_et": 13.1645,
+   "delta": -0.0655,
+   "abs_delta": 0.0655,
+   "real_trap": 158.0,
+   "sim_trap": 161.6,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "Cycle World 3/16 (cruiser comparison test)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 13.4335,
+   "n_tests": 1,
+   "tests": null
   },
   {
    "make": "Triumph",
@@ -1734,27 +2067,6 @@
    "quality": "magazine",
    "conditions": "row",
    "sim_et_generic": 11.6605,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Honda",
-   "model": "NS400R",
-   "year": 1985,
-   "disp_cc": 387.0,
-   "real_et": 12.06,
-   "sim_et": 11.9943,
-   "delta": -0.0657,
-   "abs_delta": 0.0657,
-   "real_trap": 178.1,
-   "sim_trap": 181.0,
-   "cluster": "two-stroke",
-   "cluster_label": "Two-stroke",
-   "source": "Motosprint magazine 1985 road test, 0-400 m (Italy; best of five runs, 80 kg rider)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "row",
-   "sim_et_generic": 11.9425,
    "n_tests": 1,
    "tests": null
   },
@@ -1805,6 +2117,44 @@
    ]
   },
   {
+   "make": "BMW",
+   "model": "M 1000 R",
+   "year": 2023,
+   "disp_cc": 999,
+   "real_et": 10.018,
+   "sim_et": 10.0876,
+   "delta": 0.0693,
+   "abs_delta": 0.0693,
+   "real_trap": 0.0,
+   "sim_trap": 234.8,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "MCN dragstrip test (instrumented; no trap published)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "MCN dragstrip test (instrumented; no trap published)",
+     "weight": 1.0,
+     "real_et": 9.8,
+     "sim_et": 10.0865,
+     "delta": 0.2865,
+     "conditions": null
+    },
+    {
+     "source": "Cycle World 9/23 (hyper-naked comparison test)",
+     "weight": 0.7,
+     "real_et": 10.33,
+     "sim_et": 10.0891,
+     "delta": -0.2409,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Ducati",
    "model": "1098",
    "year": 2007,
@@ -1841,27 +2191,6 @@
      "conditions": "sport-rider-hpcc"
     }
    ]
-  },
-  {
-   "make": "Suzuki",
-   "model": "RGV250 Gamma",
-   "year": 1991,
-   "disp_cc": 249.0,
-   "real_et": 12.6,
-   "sim_et": 12.6708,
-   "delta": 0.0708,
-   "abs_delta": 0.0708,
-   "real_trap": 167.8,
-   "sim_trap": 171.2,
-   "cluster": "two-stroke",
-   "cluster_label": "Two-stroke",
-   "source": "InMoto magazine 1991 road test, 0-400 m (Italy; reprinted 6/2022)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
   },
   {
    "make": "Honda",
@@ -1902,56 +2231,40 @@
    ]
   },
   {
-   "make": "Honda",
-   "model": "CBR 600RR",
+   "make": "Aprilia",
+   "model": "Tuono 1000 R",
    "year": 2007,
-   "disp_cc": 599,
-   "real_et": 10.746,
-   "sim_et": 10.8194,
-   "delta": 0.0734,
-   "abs_delta": 0.0734,
-   "real_trap": 206,
-   "sim_trap": 210.9,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
+   "disp_cc": 998.0,
+   "real_et": 11.074,
+   "sim_et": 11.0017,
+   "delta": -0.0723,
+   "abs_delta": 0.0723,
+   "real_trap": 203,
+   "sim_trap": 200.8,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
    "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.8582,
-   "n_tests": 4,
+   "sim_et_generic": 10.7958,
+   "n_tests": 2,
    "tests": [
     {
      "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
      "weight": 1.0,
-     "real_et": 10.844,
-     "sim_et": 10.7159,
-     "delta": -0.1281,
+     "real_et": 11.048,
+     "sim_et": 10.9281,
+     "delta": -0.1199,
      "conditions": "sport-rider-hpcc"
     },
     {
-     "source": "Sport Rider 7/08, CBR600RR ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "Motorcycle Consumer News 12/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
      "weight": 1.0,
-     "real_et": 10.52,
-     "sim_et": 10.7826,
-     "delta": 0.2626,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 6/09, CBR600RR ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.8,
-     "sim_et": 10.8132,
-     "delta": 0.0132,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 8/11, CBR600RR ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.82,
-     "sim_et": 10.9658,
-     "delta": 0.1458,
-     "conditions": "sport-rider-fontana-buttonwillow"
+     "real_et": 11.1,
+     "sim_et": 11.0753,
+     "delta": -0.0247,
+     "conditions": "row"
     }
    ]
   },
@@ -1975,122 +2288,6 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja 300",
-   "year": 2013,
-   "disp_cc": 296,
-   "real_et": 14.312,
-   "sim_et": 14.3873,
-   "delta": 0.0748,
-   "abs_delta": 0.0748,
-   "real_trap": 150,
-   "sim_trap": 150.1,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "MotoStatz GPS test (instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 4,
-   "tests": [
-    {
-     "source": "MotoStatz GPS test (instrumented)",
-     "weight": 1.0,
-     "real_et": 14.1,
-     "sim_et": 14.1008,
-     "delta": 0.0008,
-     "conditions": null
-    },
-    {
-     "source": "Sport Rider 4/13, Ninja 300 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 14.01,
-     "sim_et": 14.4491,
-     "delta": 0.4391,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    },
-    {
-     "source": "Sport Rider 8/13, Ninja 300 ('13) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 14.23,
-     "sim_et": 14.4491,
-     "delta": 0.2191,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    },
-    {
-     "source": "Sport Rider 9/15, Ninja 300 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 14.91,
-     "sim_et": 14.5502,
-     "delta": -0.3598,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-12R (2000-2006)",
-   "year": 2000,
-   "disp_cc": 1199,
-   "real_et": 9.995,
-   "sim_et": 10.0716,
-   "delta": 0.0769,
-   "abs_delta": 0.0769,
-   "real_trap": 231.4,
-   "sim_trap": 227.0,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Motorcyclist Hard Numbers, Kawasaki ZX-12R Ninja ('03), last tested 9/02 (timing-strip, LACR, corrected to sea level)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 10.1705,
-   "n_tests": 5,
-   "tests": [
-    {
-     "source": "Cycle World 6/00 (ZX-12R road test)",
-     "weight": 0.7,
-     "real_et": 10.04,
-     "sim_et": 10.1799,
-     "delta": 0.1399,
-     "conditions": "row"
-    },
-    {
-     "source": "Motorcyclist 2002",
-     "weight": 0.7,
-     "real_et": 9.87,
-     "sim_et": 10.1705,
-     "delta": 0.3005,
-     "conditions": null
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Kawasaki ZX-12R Ninja ('03), last tested 9/02 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 9.92,
-     "sim_et": 10.0139,
-     "delta": 0.0939,
-     "conditions": "motorcyclist-lacr"
-    },
-    {
-     "source": "Sport Rider 10/02, ZX-12R ('01) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.95,
-     "sim_et": 10.0461,
-     "delta": 0.0961,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 10/05, ZX-12R ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.17,
-     "sim_et": 10.0099,
-     "delta": -0.1601,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
   },
   {
    "make": "BMW",
@@ -2173,6 +2370,114 @@
    ]
   },
   {
+   "make": "Honda",
+   "model": "CBR 600RR",
+   "year": 2007,
+   "disp_cc": 599,
+   "real_et": 10.775,
+   "sim_et": 10.8545,
+   "delta": 0.0797,
+   "abs_delta": 0.0797,
+   "real_trap": 206,
+   "sim_trap": 210.9,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.8582,
+   "n_tests": 5,
+   "tests": [
+    {
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
+     "weight": 1.0,
+     "real_et": 10.844,
+     "sim_et": 10.7159,
+     "delta": -0.1281,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 7/08, CBR600RR ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.52,
+     "sim_et": 10.7826,
+     "delta": 0.2626,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 6/09, CBR600RR ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.8,
+     "sim_et": 10.8132,
+     "delta": 0.0132,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 8/11, CBR600RR ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.82,
+     "sim_et": 10.9658,
+     "delta": 0.1458,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.89,
+     "sim_et": 10.9951,
+     "delta": 0.1051,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Suzuki",
+   "model": "GSX-R 750 (2011-2024)",
+   "year": 2011,
+   "disp_cc": 750,
+   "real_et": 10.46,
+   "sim_et": 10.5423,
+   "delta": 0.0823,
+   "abs_delta": 0.0823,
+   "real_trap": 216.8,
+   "sim_trap": 218.9,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 9/11, GSX-R750 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-fontana-buttonwillow",
+   "sim_et_generic": 10.3826,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 9/11, GSX-R750 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.4,
+     "sim_et": 10.5761,
+     "delta": 0.1761,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Sport Rider 5/14, GSX-R750 ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.45,
+     "sim_et": 10.5015,
+     "delta": 0.0515,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 8/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.53,
+     "sim_et": 10.5492,
+     "delta": 0.0192,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "BMW",
    "model": "R 1250 RT",
    "year": 2021,
@@ -2192,6 +2497,44 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja H2",
+   "year": 2015,
+   "disp_cc": 998,
+   "real_et": 10.255,
+   "sim_et": 10.1711,
+   "delta": -0.0842,
+   "abs_delta": 0.0842,
+   "real_trap": 244.6,
+   "sim_trap": 235.5,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 1/2015, Sentul circuit)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 10.0112,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 11/15 (Ninja H2 road test)",
+     "weight": 0.7,
+     "real_et": 9.62,
+     "sim_et": 10.0166,
+     "delta": 0.3966,
+     "conditions": "row"
+    },
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 1/2015, Sentul circuit)",
+     "weight": 1.0,
+     "real_et": 10.7,
+     "sim_et": 10.2793,
+     "delta": -0.4207,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Kawasaki",
@@ -2274,6 +2617,44 @@
    "tests": null
   },
   {
+   "make": "Harley-Davidson",
+   "model": "V-Rod Muscle",
+   "year": 2009,
+   "disp_cc": 1247,
+   "real_et": 11.803,
+   "sim_et": 11.7154,
+   "delta": -0.0871,
+   "abs_delta": 0.0871,
+   "real_trap": 183.7,
+   "sim_trap": 182.9,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "Rider Magazine 2/2009 (instrumented, Infineon dragstrip timed runs)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Rider Magazine 2/2009 (instrumented, Infineon dragstrip timed runs)",
+     "weight": 1.0,
+     "real_et": 11.875,
+     "sim_et": 11.6899,
+     "delta": -0.1851,
+     "conditions": null
+    },
+    {
+     "source": "Motorcycle Consumer News 1/10 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.73,
+     "sim_et": 11.7409,
+     "delta": 0.0109,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Yamaha",
    "model": "YZF-R25 (Indonesia)",
    "year": 2014,
@@ -2308,50 +2689,12 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "DERIVED (888 triple road-spec, Tiger 900 platform)",
-   "weight": 0.043000000000000003,
+   "weight": 0.026000000000000002,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "FZ6 Fazer",
-   "year": 2004,
-   "disp_cc": 600.0,
-   "real_et": 11.415,
-   "sim_et": 11.3228,
-   "delta": -0.0922,
-   "abs_delta": 0.0922,
-   "real_trap": 189,
-   "sim_trap": 193.1,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 2004 (Sport Rider sportbike-performance-numbers, timing-strip 2004)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 11.5741,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World 2004 (Sport Rider sportbike-performance-numbers, timing-strip 2004)",
-     "weight": 1.0,
-     "real_et": 11.53,
-     "sim_et": 11.1978,
-     "delta": -0.3322,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Yamaha FZ6 ('04), last tested 4/04 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 11.3,
-     "sim_et": 11.4478,
-     "delta": 0.1478,
-     "conditions": "motorcyclist-lacr"
-    }
-   ]
   },
   {
    "make": "KTM",
@@ -2373,6 +2716,44 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "BMW",
+   "model": "R nineT",
+   "year": 2014,
+   "disp_cc": 1170.0,
+   "real_et": 11.18,
+   "sim_et": 11.2739,
+   "delta": 0.0939,
+   "abs_delta": 0.0939,
+   "real_trap": 193.6,
+   "sim_trap": 190.5,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Cycle World 12/14 (timing-strip, retro comparison)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 11.4145,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 12/14 (timing-strip, retro comparison)",
+     "weight": 1.0,
+     "real_et": 11.05,
+     "sim_et": 11.318,
+     "delta": 0.268,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle Consumer News 10/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.31,
+     "sim_et": 11.2298,
+     "delta": -0.0802,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Ducati",
@@ -2417,6 +2798,52 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "GSX-R750 K6",
+   "year": 2006,
+   "disp_cc": 749.0,
+   "real_et": 10.504,
+   "sim_et": 10.4062,
+   "delta": -0.0981,
+   "abs_delta": 0.0981,
+   "real_trap": 218.2,
+   "sim_trap": 222.4,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 12/06, GSX-R750 ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.4195,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 12/06, GSX-R750 ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.443,
+     "sim_et": 10.3495,
+     "delta": -0.0935,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Suzuki GSX-R750 ('06), last tested 6/06 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 10.47,
+     "sim_et": 10.2406,
+     "delta": -0.2294,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Motorcycle Consumer News 11/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.6,
+     "sim_et": 10.6286,
+     "delta": 0.0286,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Yamaha",
    "model": "MT-10",
    "year": 2016,
@@ -2436,6 +2863,52 @@
    "sim_et_generic": 10.3883,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Triumph",
+   "model": "Speed Triple 1050 (2005-2010)",
+   "year": 2005,
+   "disp_cc": 1050,
+   "real_et": 10.98,
+   "sim_et": 10.88,
+   "delta": -0.1,
+   "abs_delta": 0.1,
+   "real_trap": 197.5,
+   "sim_trap": 205.8,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 12/05 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.9387,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 12/05 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 11.01,
+     "sim_et": 10.7698,
+     "delta": -0.2402,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Triumph Speed Triple ('05), last tested 9/05 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 11.11,
+     "sim_et": 10.8389,
+     "delta": -0.2711,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Motorcycle Consumer News 2/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.82,
+     "sim_et": 11.0314,
+     "delta": 0.2114,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "BMW",
@@ -2480,6 +2953,168 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "RG500 Gamma",
+   "year": 1985,
+   "disp_cc": 498.0,
+   "real_et": 11.342,
+   "sim_et": 11.2405,
+   "delta": -0.102,
+   "abs_delta": 0.102,
+   "real_trap": 193,
+   "sim_trap": 200.2,
+   "cluster": "two-stroke",
+   "cluster_label": "Two-stroke",
+   "source": "Motociclismo 12/1985 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy; Nord Electronic instrumented timing)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Cycle magazine 12/1985 (11.37s @ 193 km/h; Rider Magazine 2015 retrospective corroborates ~120 mph trap)",
+     "weight": 0.7,
+     "real_et": 11.37,
+     "sim_et": 11.1776,
+     "delta": -0.1924,
+     "conditions": null
+    },
+    {
+     "source": "Motociclismo 12/1985 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy; Nord Electronic instrumented timing)",
+     "weight": 1.0,
+     "real_et": 11.402,
+     "sim_et": 11.3331,
+     "delta": -0.0689,
+     "conditions": "row"
+    },
+    {
+     "source": "Motosprint magazine road test, 0-400 m (Italy, 1985-86 three-bike test)",
+     "weight": 0.7,
+     "real_et": 11.23,
+     "sim_et": 11.171,
+     "delta": -0.059,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Honda",
+   "model": "VTR1000 SP2 (RC51)",
+   "year": 2002,
+   "disp_cc": 999.0,
+   "real_et": 10.5,
+   "sim_et": 10.6023,
+   "delta": 0.1023,
+   "abs_delta": 0.1023,
+   "real_trap": 214,
+   "sim_trap": 213.4,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Sport Rider 10/02 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.6865,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 10/02 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.49,
+     "sim_et": 10.517,
+     "delta": 0.027,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 7/05, RC51 ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.44,
+     "sim_et": 10.5437,
+     "delta": 0.1037,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 4/03 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.57,
+     "sim_et": 10.7462,
+     "delta": 0.1762,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-12R (2000-2006)",
+   "year": 2000,
+   "disp_cc": 1199,
+   "real_et": 9.977,
+   "sim_et": 10.0805,
+   "delta": 0.1032,
+   "abs_delta": 0.1032,
+   "real_trap": 231.4,
+   "sim_trap": 227.0,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Motorcyclist Hard Numbers, Kawasaki ZX-12R Ninja ('03), last tested 9/02 (timing-strip, LACR, corrected to sea level)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 10.1705,
+   "n_tests": 6,
+   "tests": [
+    {
+     "source": "Cycle World 6/00 (ZX-12R road test)",
+     "weight": 0.7,
+     "real_et": 10.04,
+     "sim_et": 10.1799,
+     "delta": 0.1399,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcyclist 2002",
+     "weight": 0.7,
+     "real_et": 9.87,
+     "sim_et": 10.1705,
+     "delta": 0.3005,
+     "conditions": null
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Kawasaki ZX-12R Ninja ('03), last tested 9/02 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 9.92,
+     "sim_et": 10.0139,
+     "delta": 0.0939,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Sport Rider 10/02, ZX-12R ('01) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.95,
+     "sim_et": 10.0461,
+     "delta": 0.0961,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 10/05, ZX-12R ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.17,
+     "sim_et": 10.0099,
+     "delta": -0.1601,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 5/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.9,
+     "sim_et": 10.1194,
+     "delta": 0.2194,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Kawasaki",
    "model": "ZX-6R",
    "year": 2024,
@@ -2522,25 +3157,58 @@
    "tests": null
   },
   {
-   "make": "Honda",
-   "model": "CBR 1000RR Fireblade SP",
-   "year": 2017,
-   "disp_cc": 999,
-   "real_et": 10.17,
-   "sim_et": 10.0647,
-   "delta": -0.1053,
-   "abs_delta": 0.1053,
-   "real_trap": 243.0,
-   "sim_trap": 239.4,
+   "make": "Kawasaki",
+   "model": "Ninja 1000 (Z1000SX)",
+   "year": 2011,
+   "disp_cc": 1043.0,
+   "real_et": 10.822,
+   "sim_et": 10.7174,
+   "delta": -0.1051,
+   "abs_delta": 0.1051,
+   "real_trap": 198.7,
+   "sim_trap": 206.0,
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotoStatz 2017 CBR1000RR (10.17 @ 151 mph in the text; the page's table says 10.09)",
-   "weight": 0.5,
-   "quality": "aggregator",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
+   "source": "Sport Rider 4/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-fontana-buttonwillow",
+   "sim_et_generic": 10.7063,
+   "n_tests": 4,
+   "tests": [
+    {
+     "source": "Sport Rider 4/11 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 11.3,
+     "sim_et": 10.7914,
+     "delta": -0.5086,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Sport Rider 1/16, Ninja 1000 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 11.0,
+     "sim_et": 10.7361,
+     "delta": -0.2639,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 1/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.5,
+     "sim_et": 10.6912,
+     "delta": 0.1912,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle Consumer News 1/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.49,
+     "sim_et": 10.6508,
+     "delta": 0.1608,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Ducati",
@@ -2783,6 +3451,44 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "GSF1250 Bandit",
+   "year": 2007,
+   "disp_cc": 1255.0,
+   "real_et": 11.263,
+   "sim_et": 11.3765,
+   "delta": 0.1135,
+   "abs_delta": 0.1135,
+   "real_trap": 193,
+   "sim_trap": 188.2,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007 Bandit 1250S)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 11.8615,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007 Bandit 1250S)",
+     "weight": 1.0,
+     "real_et": 11.186,
+     "sim_et": 11.387,
+     "delta": 0.201,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 8/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.34,
+     "sim_et": 11.3659,
+     "delta": 0.0259,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Triumph",
    "model": "Street Triple 765 RS",
    "year": 2020,
@@ -2804,44 +3510,6 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "GSX-R 750 (2011-2024)",
-   "year": 2011,
-   "disp_cc": 750,
-   "real_et": 10.425,
-   "sim_et": 10.5388,
-   "delta": 0.1138,
-   "abs_delta": 0.1138,
-   "real_trap": 216.8,
-   "sim_trap": 218.9,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 9/11, GSX-R750 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-fontana-buttonwillow",
-   "sim_et_generic": 10.3826,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider 9/11, GSX-R750 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.4,
-     "sim_et": 10.5761,
-     "delta": 0.1761,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    },
-    {
-     "source": "Sport Rider 5/14, GSX-R750 ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.45,
-     "sim_et": 10.5015,
-     "delta": 0.0515,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
-  },
-  {
    "make": "Kawasaki",
    "model": "Z400",
    "year": 2019,
@@ -2861,6 +3529,52 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CBR1100XX Super Blackbird (1997-1998)",
+   "year": 1997,
+   "disp_cc": 1137,
+   "real_et": 10.318,
+   "sim_et": 10.4337,
+   "delta": 0.1156,
+   "abs_delta": 0.1156,
+   "real_trap": 219.6,
+   "sim_trap": 216.4,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Sport Rider 2/97, CBR1100XX ('97) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 10.288,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Cycle World 1/97 (CBR1100XX road test)",
+     "weight": 0.7,
+     "real_et": 10.27,
+     "sim_et": 10.4726,
+     "delta": 0.2026,
+     "conditions": "row"
+    },
+    {
+     "source": "Sport Rider 2/97, CBR1100XX ('97) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.43,
+     "sim_et": 10.3476,
+     "delta": -0.0824,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 4/97 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.24,
+     "sim_et": 10.4927,
+     "delta": 0.2527,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Suzuki",
@@ -2909,6 +3623,90 @@
    ]
   },
   {
+   "make": "Yamaha",
+   "model": "XSR900",
+   "year": 2022,
+   "disp_cc": 890,
+   "real_et": 11.076,
+   "sim_et": 10.9586,
+   "delta": -0.1173,
+   "abs_delta": 0.1173,
+   "real_trap": 202,
+   "sim_trap": 199.5,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "MotoStatz 2022 (Dragy, stock instrumented, SC-Project decat noted as neutral)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "MotoStatz 2022 (Dragy, stock instrumented, SC-Project decat noted as neutral)",
+     "weight": 1.0,
+     "real_et": 11.15,
+     "sim_et": 10.9662,
+     "delta": -0.1838,
+     "conditions": null
+    },
+    {
+     "source": "Cycle World 5/22 (XSR900 first ride, measured)",
+     "weight": 0.7,
+     "real_et": 10.97,
+     "sim_et": 10.9477,
+     "delta": -0.0223,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Kawasaki",
+   "model": "ZRX1200R (2001-2008)",
+   "year": 2001,
+   "disp_cc": 1164,
+   "real_et": 10.794,
+   "sim_et": 10.9119,
+   "delta": 0.1175,
+   "abs_delta": 0.1175,
+   "real_trap": 202.3,
+   "sim_trap": 202.2,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Motorcyclist Hard Numbers, Kawasaki ZRX1200R ('01), last tested 7/01 (timing-strip, LACR, corrected to sea level)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 11.0167,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Cycle World 6/01 (ZRX1200R road test)",
+     "weight": 0.7,
+     "real_et": 10.85,
+     "sim_et": 10.9263,
+     "delta": 0.0763,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Kawasaki ZRX1200R ('01), last tested 7/01 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 10.7,
+     "sim_et": 10.87,
+     "delta": 0.17,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Motorcycle Consumer News 6/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.85,
+     "sim_et": 10.9437,
+     "delta": 0.0937,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Ducati",
    "model": "Streetfighter V2",
    "year": 2022,
@@ -2930,25 +3728,71 @@
    "tests": null
   },
   {
-   "make": "Aprilia",
-   "model": "Tuono 1000 R",
-   "year": 2007,
-   "disp_cc": 998.0,
-   "real_et": 11.048,
-   "sim_et": 10.9281,
-   "delta": -0.1199,
-   "abs_delta": 0.1199,
-   "real_trap": 203,
-   "sim_trap": 200.8,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.7958,
+   "make": "Yamaha",
+   "model": "RD500LC",
+   "year": 1984,
+   "disp_cc": 499.0,
+   "real_et": 11.955,
+   "sim_et": 11.8361,
+   "delta": -0.1189,
+   "abs_delta": 0.1189,
+   "real_trap": 183.7,
+   "sim_trap": 185.6,
+   "cluster": "two-stroke",
+   "cluster_label": "Two-stroke",
+   "source": "Motociclismo magazine 10/1984 road test, 0-400 m (Italy; result as reprinted in its 12/1985 table)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 11.58,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "YZF-R7",
+   "year": 2022,
+   "disp_cc": 689,
+   "real_et": 12.098,
+   "sim_et": 11.9767,
+   "delta": -0.1212,
+   "abs_delta": 0.1212,
+   "real_trap": 187,
+   "sim_trap": 180.8,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "MotoStatz 2022 (Dragy instrumented)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "MotoStatz 2022 (Dragy instrumented)",
+     "weight": 1.0,
+     "real_et": 11.64,
+     "sim_et": 11.9929,
+     "delta": 0.3529,
+     "conditions": null
+    },
+    {
+     "source": "Cycle World 7/24 (GSX-8R, Daytona 660, YZF-R7 comparison test, 1-ft rollout)",
+     "weight": 0.7,
+     "real_et": 12.12,
+     "sim_et": 11.9374,
+     "delta": -0.1826,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle News (UK) magazine 2024 middleweight sportsbike group test (airfield)",
+     "weight": 0.7,
+     "real_et": 12.73,
+     "sim_et": 11.9929,
+     "delta": -0.7371,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Honda",
@@ -3094,44 +3938,6 @@
    "tests": null
   },
   {
-   "make": "Kawasaki",
-   "model": "ZRX1200R (2001-2008)",
-   "year": 2001,
-   "disp_cc": 1164,
-   "real_et": 10.762,
-   "sim_et": 10.8932,
-   "delta": 0.1314,
-   "abs_delta": 0.1314,
-   "real_trap": 202.3,
-   "sim_trap": 202.2,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Motorcyclist Hard Numbers, Kawasaki ZRX1200R ('01), last tested 7/01 (timing-strip, LACR, corrected to sea level)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 11.0167,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World 6/01 (ZRX1200R road test)",
-     "weight": 0.7,
-     "real_et": 10.85,
-     "sim_et": 10.9263,
-     "delta": 0.0763,
-     "conditions": "row"
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Kawasaki ZRX1200R ('01), last tested 7/01 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 10.7,
-     "sim_et": 10.87,
-     "delta": 0.17,
-     "conditions": "motorcyclist-lacr"
-    }
-   ]
-  },
-  {
    "make": "Ducati",
    "model": "Panigale V2",
    "year": 2020,
@@ -3174,60 +3980,6 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "Hayabusa",
-   "year": 2008,
-   "disp_cc": 1340,
-   "real_et": 9.826,
-   "sim_et": 9.9607,
-   "delta": 0.135,
-   "abs_delta": 0.135,
-   "real_trap": 236.6,
-   "sim_trap": 235.9,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Sport Rider 4/08, Hayabusa ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "cycle-world-high-desert",
-   "sim_et_generic": 9.943,
-   "n_tests": 4,
-   "tests": [
-    {
-     "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)",
-     "weight": 0.7,
-     "real_et": 9.75,
-     "sim_et": 9.8295,
-     "delta": 0.0795,
-     "conditions": "cycle-world-high-desert"
-    },
-    {
-     "source": "Sport Rider 4/08, Hayabusa ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.68,
-     "sim_et": 9.9026,
-     "delta": 0.2226,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 9/09, GSX1300R Hayabusa ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.96,
-     "sim_et": 9.9651,
-     "delta": 0.0051,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 6/12, GSX1300R Hayabusa ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.89,
-     "sim_et": 10.1061,
-     "delta": 0.2161,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
-  },
-  {
    "make": "Royal Enfield",
    "model": "Interceptor 650",
    "year": 2018,
@@ -3262,6 +4014,44 @@
      "sim_et": 14.5896,
      "delta": -0.1104,
      "conditions": null
+    }
+   ]
+  },
+  {
+   "make": "Ducati",
+   "model": "848",
+   "year": 2008,
+   "disp_cc": 849,
+   "real_et": 10.725,
+   "sim_et": 10.5856,
+   "delta": -0.1394,
+   "abs_delta": 0.1394,
+   "real_trap": 209.9,
+   "sim_trap": 214.3,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Sport Rider 7/08, 848 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.6114,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider 7/08, 848 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.71,
+     "sim_et": 10.5444,
+     "delta": -0.1656,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 3/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.74,
+     "sim_et": 10.6268,
+     "delta": -0.1132,
+     "conditions": "row"
     }
    ]
   },
@@ -3418,9 +4208,9 @@
    "year": 2009,
    "disp_cc": 998,
    "real_et": 10.05,
-   "sim_et": 10.1963,
-   "delta": 0.1463,
-   "abs_delta": 0.1463,
+   "sim_et": 10.1952,
+   "delta": 0.1452,
+   "abs_delta": 0.1452,
    "real_trap": 232.1,
    "sim_trap": 227.1,
    "cluster": "litre-sport-600-1000",
@@ -3430,7 +4220,7 @@
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
    "sim_et_generic": 10.1153,
-   "n_tests": 3,
+   "n_tests": 4,
    "tests": [
     {
      "source": "Sport Rider 7/09 (Cycle World sportbike-performance-numbers, timing-strip)",
@@ -3455,6 +4245,14 @@
      "sim_et": 10.3,
      "delta": -0.21,
      "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 2/10 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.05,
+     "sim_et": 10.1919,
+     "delta": 0.1419,
+     "conditions": "row"
     }
    ]
   },
@@ -3543,6 +4341,73 @@
    "tests": null
   },
   {
+   "make": "Suzuki",
+   "model": "RGV250 Gamma",
+   "year": 1991,
+   "disp_cc": 249.0,
+   "real_et": 12.59,
+   "sim_et": 12.4378,
+   "delta": -0.1522,
+   "abs_delta": 0.1522,
+   "real_trap": 167.8,
+   "sim_trap": 175.9,
+   "cluster": "two-stroke",
+   "cluster_label": "Two-stroke",
+   "source": "Motosprint magazine 1991 road test, 0-400 m (Italy; InMoto printed the same test)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 12.6708,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "FJR1300",
+   "year": 2013,
+   "disp_cc": 1298.0,
+   "real_et": 11.003,
+   "sim_et": 11.1558,
+   "delta": 0.1529,
+   "abs_delta": 0.1529,
+   "real_trap": 196.8,
+   "sim_trap": 194.9,
+   "cluster": "touring",
+   "cluster_label": "Touring",
+   "source": "Motorcycle Consumer News 2/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 11.153,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Cycle World 2/13 (FJR1300A riding impression)",
+     "weight": 0.7,
+     "real_et": 10.98,
+     "sim_et": 11.2266,
+     "delta": 0.2466,
+     "conditions": "row"
+    },
+    {
+     "source": "Cycle World 7/13 (sport-touring comparison test)",
+     "weight": 0.7,
+     "real_et": 10.93,
+     "sim_et": 11.1349,
+     "delta": 0.2049,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle Consumer News 2/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.07,
+     "sim_et": 11.1208,
+     "delta": 0.0508,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "MV Agusta",
    "model": "F3 800",
    "year": 2014,
@@ -3564,78 +4429,64 @@
    "tests": null
   },
   {
-   "make": "BMW",
-   "model": "K1300S",
+   "make": "Suzuki",
+   "model": "Hayabusa",
    "year": 2008,
-   "disp_cc": 1293.0,
-   "real_et": 10.34,
-   "sim_et": 10.1807,
-   "delta": -0.1593,
-   "abs_delta": 0.1593,
-   "real_trap": 217,
-   "sim_trap": 218.8,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Motorcycle Consumer News 2009 (stock instrumented)",
+   "disp_cc": 1340,
+   "real_et": 9.814,
+   "sim_et": 9.9738,
+   "delta": 0.16,
+   "abs_delta": 0.16,
+   "real_trap": 236.6,
+   "sim_trap": 235.9,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Sport Rider 4/08, Hayabusa ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 2,
+   "conditions": "cycle-world-high-desert",
+   "sim_et_generic": 9.943,
+   "n_tests": 5,
    "tests": [
     {
-     "source": "Motorcycle Consumer News 2009 (stock instrumented)",
-     "weight": 1.0,
-     "real_et": 10.22,
-     "sim_et": 10.2217,
-     "delta": 0.0017,
-     "conditions": null
+     "source": "Cycle World 3/08 (road test, high-desert site, corrected to sea level)",
+     "weight": 0.7,
+     "real_et": 9.75,
+     "sim_et": 9.8295,
+     "delta": 0.0795,
+     "conditions": "cycle-world-high-desert"
     },
     {
-     "source": "Sport Rider 9/09, K1300S ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "Sport Rider 4/08, Hayabusa ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
      "weight": 1.0,
-     "real_et": 10.46,
-     "sim_et": 10.1397,
-     "delta": -0.3203,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-10R",
-   "year": 2004,
-   "disp_cc": 998,
-   "real_et": 9.85,
-   "sim_et": 10.0109,
-   "delta": 0.1609,
-   "abs_delta": 0.1609,
-   "real_trap": 237.2,
-   "sim_trap": 236.3,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.2185,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.92,
-     "sim_et": 9.9844,
-     "delta": 0.0644,
+     "real_et": 9.68,
+     "sim_et": 9.9026,
+     "delta": 0.2226,
      "conditions": "sport-rider-hpcc"
     },
     {
-     "source": "Sport Rider 5/05, ZX-10R ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "Sport Rider 9/09, GSX1300R Hayabusa ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
      "weight": 1.0,
-     "real_et": 9.78,
-     "sim_et": 10.0373,
-     "delta": 0.2573,
+     "real_et": 9.96,
+     "sim_et": 9.9651,
+     "delta": 0.0051,
      "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 6/12, GSX1300R Hayabusa ('12) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.89,
+     "sim_et": 10.1061,
+     "delta": 0.2161,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 2/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.77,
+     "sim_et": 10.0224,
+     "delta": 0.2524,
+     "conditions": "row"
     }
    ]
   },
@@ -3661,40 +4512,78 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "GSX-R750 K6",
-   "year": 2006,
-   "disp_cc": 749.0,
-   "real_et": 10.457,
-   "sim_et": 10.295,
+   "make": "Yamaha",
+   "model": "VMAX 1700",
+   "year": 2009,
+   "disp_cc": 1679,
+   "real_et": 10.284,
+   "sim_et": 10.122,
    "delta": -0.1615,
    "abs_delta": 0.1615,
-   "real_trap": 218.2,
-   "sim_trap": 222.4,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 12/06, GSX-R750 ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "real_trap": 218.5,
+   "sim_trap": 222.9,
+   "cluster": "cruiser-1300+",
+   "cluster_label": "Cruiser (1300cc+)",
+   "source": "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.4195,
+   "conditions": "cycle-world-high-desert",
+   "sim_et_generic": 10.2077,
    "n_tests": 2,
    "tests": [
     {
-     "source": "Sport Rider 12/06, GSX-R750 ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.443,
-     "sim_et": 10.3495,
-     "delta": -0.0935,
-     "conditions": "sport-rider-hpcc"
+     "source": "Cycle World 12/08 (road test, high-desert site, corrected for altitude)",
+     "weight": 0.7,
+     "real_et": 10.26,
+     "sim_et": 10.0319,
+     "delta": -0.2281,
+     "conditions": "cycle-world-high-desert"
     },
     {
-     "source": "Motorcyclist Hard Numbers, Suzuki GSX-R750 ('06), last tested 6/06 (timing-strip, LACR, corrected to sea level)",
+     "source": "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
      "weight": 1.0,
-     "real_et": 10.47,
-     "sim_et": 10.2406,
-     "delta": -0.2294,
-     "conditions": "motorcyclist-lacr"
+     "real_et": 10.3,
+     "sim_et": 10.1851,
+     "delta": -0.1149,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Benelli",
+   "model": "Leoncino 500",
+   "year": 2018,
+   "disp_cc": 500,
+   "real_et": 14.925,
+   "sim_et": 14.7631,
+   "delta": -0.1619,
+   "abs_delta": 0.1619,
+   "real_trap": 0.0,
+   "sim_trap": 147.8,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+     "weight": 1.0,
+     "real_et": 15.05,
+     "sim_et": 14.3753,
+     "delta": -0.6747,
+     "conditions": null
+    },
+    {
+     "source": "GridOto Racelogic instrumented 402m test (Indonesia, 3/2019)",
+     "weight": 1.0,
+     "real_et": 14.8,
+     "sim_et": 15.1509,
+     "delta": 0.3509,
+     "conditions": "row"
     }
    ]
   },
@@ -3741,25 +4630,58 @@
    "tests": null
   },
   {
-   "make": "Ducati",
-   "model": "848",
-   "year": 2008,
-   "disp_cc": 849,
-   "real_et": 10.71,
-   "sim_et": 10.5444,
-   "delta": -0.1656,
-   "abs_delta": 0.1656,
-   "real_trap": 209.9,
-   "sim_trap": 214.3,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider 7/08, 848 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "make": "Yamaha",
+   "model": "FZ1 Fazer",
+   "year": 2006,
+   "disp_cc": 998.0,
+   "real_et": 10.787,
+   "sim_et": 10.621,
+   "delta": -0.1657,
+   "abs_delta": 0.1657,
+   "real_trap": 206,
+   "sim_trap": 209.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.6114,
-   "n_tests": 1,
-   "tests": null
+   "sim_et_generic": 10.6053,
+   "n_tests": 4,
+   "tests": [
+    {
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
+     "weight": 1.0,
+     "real_et": 10.957,
+     "sim_et": 10.6466,
+     "delta": -0.3104,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Yamaha FZ1 ('06), last tested 7/06 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 10.58,
+     "sim_et": 10.4316,
+     "delta": -0.1484,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Sport Rider 8/11, FZ1 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.87,
+     "sim_et": 10.701,
+     "delta": -0.169,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 6/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.74,
+     "sim_et": 10.7048,
+     "delta": -0.0352,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Kawasaki",
@@ -3800,79 +4722,42 @@
    ]
   },
   {
-   "make": "Kawasaki",
-   "model": "ZZR1400",
-   "year": 2006,
-   "disp_cc": 1352,
-   "real_et": 9.77,
-   "sim_et": 9.9386,
-   "delta": 0.1688,
-   "abs_delta": 0.1688,
-   "real_trap": 242,
-   "sim_trap": 230.3,
-   "cluster": "touring",
-   "cluster_label": "Touring",
-   "source": "MCN 2006",
+   "make": "KTM",
+   "model": "RC 390",
+   "year": 2022,
+   "disp_cc": 373,
+   "real_et": 13.502,
+   "sim_et": 13.6694,
+   "delta": 0.1676,
+   "abs_delta": 0.1676,
+   "real_trap": 159,
+   "sim_trap": 153.1,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "MotoStatz (Dragy, RC 390 373cc, 99 mph trap)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 4,
+   "n_tests": 2,
    "tests": [
     {
-     "source": "MCN 2006",
+     "source": "MotoStatz (Dragy, RC 390 373cc, 99 mph trap)",
      "weight": 1.0,
-     "real_et": 9.9,
-     "sim_et": 10.0515,
-     "delta": 0.1515,
+     "real_et": 13.16,
+     "sim_et": 13.8032,
+     "delta": 0.6432,
      "conditions": null
     },
     {
-     "source": "Motorcyclist Hard Numbers, Kawasaki ZX-14 ('06), last tested 7/06 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 9.76,
-     "sim_et": 9.8953,
-     "delta": 0.1353,
-     "conditions": "motorcyclist-lacr"
-    },
-    {
-     "source": "Sport Rider 8/06, ZX-14R ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.689,
-     "sim_et": 9.867,
-     "delta": 0.178,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 4/08, ZX-14 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.73,
-     "sim_et": 9.9404,
-     "delta": 0.2104,
-     "conditions": "sport-rider-hpcc"
+     "source": "Cycle World 6/22 (RC 390 road test)",
+     "weight": 0.7,
+     "real_et": 13.99,
+     "sim_et": 13.4782,
+     "delta": -0.5118,
+     "conditions": "row"
     }
    ]
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R1",
-   "year": 2002,
-   "disp_cc": 998,
-   "real_et": 10.1,
-   "sim_et": 10.2692,
-   "delta": 0.1692,
-   "abs_delta": 0.1692,
-   "real_trap": 228.1,
-   "sim_trap": 223.1,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002 5PW)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.4119,
-   "n_tests": 1,
-   "tests": null
   },
   {
    "make": "KTM",
@@ -3892,48 +4777,6 @@
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Honda",
-   "model": "CBR929RR Fireblade",
-   "year": 2000,
-   "disp_cc": 929.0,
-   "real_et": 10.31,
-   "sim_et": 10.4794,
-   "delta": 0.1694,
-   "abs_delta": 0.1694,
-   "real_trap": 216,
-   "sim_trap": 216.4,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2000 SC44)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.3923,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Ducati",
-   "model": "999",
-   "year": 2003,
-   "disp_cc": 998.0,
-   "real_et": 10.29,
-   "sim_et": 10.4598,
-   "delta": 0.1698,
-   "abs_delta": 0.1698,
-   "real_trap": 215,
-   "sim_trap": 216.0,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2003)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.7518,
    "n_tests": 1,
    "tests": null
   },
@@ -4030,60 +4873,6 @@
   },
   {
    "make": "Honda",
-   "model": "CBR 1000RR Fireblade",
-   "year": 2004,
-   "disp_cc": 998,
-   "real_et": 9.988,
-   "sim_et": 10.1613,
-   "delta": 0.1735,
-   "abs_delta": 0.1735,
-   "real_trap": 228.7,
-   "sim_trap": 226.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.2721,
-   "n_tests": 4,
-   "tests": [
-    {
-     "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.16,
-     "sim_et": 10.2023,
-     "delta": 0.0423,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Honda CBR1000RR ('06), last tested 10/06 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 9.898,
-     "sim_et": 10.0819,
-     "delta": 0.1839,
-     "conditions": "motorcyclist-lacr"
-    },
-    {
-     "source": "Sport Rider 5/05, CBR1000RR ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.95,
-     "sim_et": 10.1354,
-     "delta": 0.1854,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 7/07, CBR1000RR ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.943,
-     "sim_et": 10.2255,
-     "delta": 0.2825,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
-  },
-  {
-   "make": "Honda",
    "model": "CB650R",
    "year": 2021,
    "disp_cc": 649,
@@ -4105,39 +4894,85 @@
   },
   {
    "make": "Yamaha",
-   "model": "YZF-R1",
-   "year": 2004,
-   "disp_cc": 998,
-   "real_et": 9.851,
-   "sim_et": 10.0261,
-   "delta": 0.1751,
-   "abs_delta": 0.1751,
-   "real_trap": 237.2,
-   "sim_trap": 233.7,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "model": "VMAX 1200 (1985-2007)",
+   "year": 1985,
+   "disp_cc": 1198,
+   "real_et": 11.116,
+   "sim_et": 10.9392,
+   "delta": -0.1768,
+   "abs_delta": 0.1768,
+   "real_trap": 207.2,
+   "sim_trap": 202.3,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Motorcyclist Hard Numbers, Yamaha V-Max ('03), last tested 1/03 (timing-strip, LACR, corrected to sea level)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.2326,
+   "conditions": "row",
+   "sim_et_generic": 10.8701,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Cycle World 5/85 (V-Max road test)",
+     "weight": 0.7,
+     "real_et": 10.89,
+     "sim_et": 10.8809,
+     "delta": -0.0091,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Yamaha V-Max ('03), last tested 1/03 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 11.3,
+     "sim_et": 10.7717,
+     "delta": -0.5283,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Motorcycle Consumer News 4/97 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.09,
+     "sim_et": 11.1473,
+     "delta": 0.0573,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "BMW",
+   "model": "K1300S",
+   "year": 2008,
+   "disp_cc": 1293.0,
+   "real_et": 10.34,
+   "sim_et": 10.1581,
+   "delta": -0.1819,
+   "abs_delta": 0.1819,
+   "real_trap": 217.3,
+   "sim_trap": 220.5,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Motorcycle Consumer News 6/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 10.2217,
    "n_tests": 2,
    "tests": [
     {
-     "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "Motorcycle Consumer News 6/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
      "weight": 1.0,
-     "real_et": 9.93,
-     "sim_et": 10.0238,
-     "delta": 0.0938,
-     "conditions": "sport-rider-hpcc"
+     "real_et": 10.22,
+     "sim_et": 10.1765,
+     "delta": -0.0435,
+     "conditions": "row"
     },
     {
-     "source": "Motorcyclist Hard Numbers, Yamaha YZF-R1 ('06), last tested 10/06 (timing-strip, LACR, corrected to sea level)",
+     "source": "Sport Rider 9/09, K1300S ('09) (Cycle World sportbike-performance-numbers, timing-strip)",
      "weight": 1.0,
-     "real_et": 9.772,
-     "sim_et": 10.0283,
-     "delta": 0.2563,
-     "conditions": "motorcyclist-lacr"
+     "real_et": 10.46,
+     "sim_et": 10.1397,
+     "delta": -0.3203,
+     "conditions": "sport-rider-hpcc"
     }
    ]
   },
@@ -4164,60 +4999,6 @@
   },
   {
    "make": "Kawasaki",
-   "model": "Ninja ZX-9R",
-   "year": 2000,
-   "disp_cc": 899,
-   "real_et": 10.258,
-   "sim_et": 10.441,
-   "delta": 0.1835,
-   "abs_delta": 0.1835,
-   "real_trap": 223.6,
-   "sim_trap": 219.0,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 4/00 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.5619,
-   "n_tests": 4,
-   "tests": [
-    {
-     "source": "Sport Rider 4/00 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.06,
-     "sim_et": 10.3713,
-     "delta": 0.3113,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "MotoStatz 2025 (Dragy, stock 2003 F-gen)",
-     "weight": 1.0,
-     "real_et": 10.62,
-     "sim_et": 10.5619,
-     "delta": -0.0581,
-     "conditions": null
-    },
-    {
-     "source": "Motorcyclist Hard Numbers, Kawasaki ZX-9R Ninja ('02), last tested 6/02 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 10.16,
-     "sim_et": 10.4138,
-     "delta": 0.2538,
-     "conditions": "motorcyclist-lacr"
-    },
-    {
-     "source": "Sport Rider 8/02, ZX-9R ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.19,
-     "sim_et": 10.417,
-     "delta": 0.227,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
-  },
-  {
-   "make": "Kawasaki",
    "model": "Ninja ZX-25R (Indonesia)",
    "year": 2020,
    "disp_cc": 249.8,
@@ -4234,48 +5015,6 @@
    "quality": "instrumented",
    "conditions": "row",
    "sim_et_generic": 13.9192,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "XSR900",
-   "year": 2022,
-   "disp_cc": 890,
-   "real_et": 11.15,
-   "sim_et": 10.9662,
-   "delta": -0.1838,
-   "abs_delta": 0.1838,
-   "real_trap": 202,
-   "sim_trap": 199.5,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotoStatz 2022 (Dragy, stock instrumented, SC-Project decat noted as neutral)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Harley-Davidson",
-   "model": "V-Rod Muscle",
-   "year": 2009,
-   "disp_cc": 1247,
-   "real_et": 11.875,
-   "sim_et": 11.6899,
-   "delta": -0.1851,
-   "abs_delta": 0.1851,
-   "real_trap": 183.7,
-   "sim_trap": 182.9,
-   "cluster": "cruiser-700-1300",
-   "cluster_label": "Cruiser (700-1300cc)",
-   "source": "Rider Magazine 2/2009 (instrumented, Infineon dragstrip timed runs)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },
@@ -4299,52 +5038,6 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Suzuki",
-   "model": "RG500 Gamma",
-   "year": 1985,
-   "disp_cc": 498.0,
-   "real_et": 11.342,
-   "sim_et": 11.1556,
-   "delta": -0.1869,
-   "abs_delta": 0.1869,
-   "real_trap": 193,
-   "sim_trap": 200.2,
-   "cluster": "two-stroke",
-   "cluster_label": "Two-stroke",
-   "source": "Motociclismo 12/1985 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy; Nord Electronic instrumented timing)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 3,
-   "tests": [
-    {
-     "source": "Cycle magazine 12/1985 (11.37s @ 193 km/h; Rider Magazine 2015 retrospective corroborates ~120 mph trap)",
-     "weight": 0.7,
-     "real_et": 11.37,
-     "sim_et": 11.1776,
-     "delta": -0.1924,
-     "conditions": null
-    },
-    {
-     "source": "Motociclismo 12/1985 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy; Nord Electronic instrumented timing)",
-     "weight": 1.0,
-     "real_et": 11.402,
-     "sim_et": 11.1916,
-     "delta": -0.2104,
-     "conditions": "row"
-    },
-    {
-     "source": "Motosprint magazine road test, 0-400 m (Italy, 1985-86 three-bike test)",
-     "weight": 0.7,
-     "real_et": 11.23,
-     "sim_et": 11.0821,
-     "delta": -0.1479,
-     "conditions": "row"
-    }
-   ]
   },
   {
    "make": "Suzuki",
@@ -4406,44 +5099,6 @@
    ]
   },
   {
-   "make": "Kawasaki",
-   "model": "Z1000",
-   "year": 2014,
-   "disp_cc": 1043,
-   "real_et": 10.57,
-   "sim_et": 10.7605,
-   "delta": 0.1905,
-   "abs_delta": 0.1905,
-   "real_trap": 209.0,
-   "sim_trap": 207.1,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 10.754,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.38,
-     "sim_et": 10.7255,
-     "delta": 0.3455,
-     "conditions": "row"
-    },
-    {
-     "source": "Sport Rider 7/14, Z 1000 ABS ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.76,
-     "sim_et": 10.7955,
-     "delta": 0.0355,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
-  },
-  {
    "make": "KTM",
    "model": "1190 RC8 R",
    "year": 2011,
@@ -4463,44 +5118,6 @@
    "sim_et_generic": 10.1338,
    "n_tests": 1,
    "tests": null
-  },
-  {
-   "make": "Suzuki",
-   "model": "GSX-R 1000",
-   "year": 2001,
-   "disp_cc": 999,
-   "real_et": 10.01,
-   "sim_et": 10.2015,
-   "delta": 0.1915,
-   "abs_delta": 0.1915,
-   "real_trap": 228.0,
-   "sim_trap": 226.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 6/01 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.3415,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider 6/01 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 10.1,
-     "sim_et": 10.2229,
-     "delta": 0.1229,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 8/02, GSX-R1000 ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.92,
-     "sim_et": 10.1802,
-     "delta": 0.2602,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
   },
   {
    "make": "Honda",
@@ -4545,25 +5162,158 @@
    "tests": null
   },
   {
-   "make": "Ducati",
-   "model": "996 Biposto (1999-2001)",
-   "year": 1999,
-   "disp_cc": 996,
-   "real_et": 10.61,
-   "sim_et": 10.804,
-   "delta": 0.194,
-   "abs_delta": 0.194,
-   "real_trap": 209.5,
-   "sim_trap": 208.3,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Sport Rider 4/99, 996 ('99) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "make": "Kawasaki",
+   "model": "ZZR1400",
+   "year": 2006,
+   "disp_cc": 1352,
+   "real_et": 9.8,
+   "sim_et": 9.9943,
+   "delta": 0.1945,
+   "abs_delta": 0.1945,
+   "real_trap": 242,
+   "sim_trap": 230.3,
+   "cluster": "touring",
+   "cluster_label": "Touring",
+   "source": "MCN 2006",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 6,
+   "tests": [
+    {
+     "source": "MCN 2006",
+     "weight": 1.0,
+     "real_et": 9.9,
+     "sim_et": 10.0515,
+     "delta": 0.1515,
+     "conditions": null
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Kawasaki ZX-14 ('06), last tested 7/06 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 9.76,
+     "sim_et": 9.8953,
+     "delta": 0.1353,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Sport Rider 8/06, ZX-14R ('06) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.689,
+     "sim_et": 9.867,
+     "delta": 0.178,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 4/08, ZX-14 ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.73,
+     "sim_et": 9.9404,
+     "delta": 0.2104,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 2/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.83,
+     "sim_et": 10.1095,
+     "delta": 0.2795,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle Consumer News 7/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.89,
+     "sim_et": 10.1021,
+     "delta": 0.2121,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Suzuki",
+   "model": "GSX-S750",
+   "year": 2015,
+   "disp_cc": 749,
+   "real_et": 11.31,
+   "sim_et": 11.1153,
+   "delta": -0.1947,
+   "abs_delta": 0.1947,
+   "real_trap": 193,
+   "sim_trap": 197.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2015)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-fontana-buttonwillow",
+   "sim_et_generic": 11.2162,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2015)",
+     "weight": 1.0,
+     "real_et": 11.52,
+     "sim_et": 11.1328,
+     "delta": -0.3872,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Cycle World 7/15 (GSX-S750 vs FZ-09 comparison test)",
+     "weight": 0.7,
+     "real_et": 11.01,
+     "sim_et": 11.0904,
+     "delta": 0.0804,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2004,
+   "disp_cc": 998,
+   "real_et": 9.907,
+   "sim_et": 10.1026,
+   "delta": 0.1959,
+   "abs_delta": 0.1959,
+   "real_trap": 237.2,
+   "sim_trap": 236.3,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 11.1262,
-   "n_tests": 1,
-   "tests": null
+   "sim_et_generic": 10.2185,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.92,
+     "sim_et": 9.9844,
+     "delta": 0.0644,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 5/05, ZX-10R ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.78,
+     "sim_et": 10.0373,
+     "delta": 0.2573,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 11/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.02,
+     "sim_et": 10.2861,
+     "delta": 0.2661,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "MV Agusta",
@@ -4583,6 +5333,27 @@
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
    "sim_et_generic": 10.0563,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Triumph",
+   "model": "Bonneville Bobber",
+   "year": 2017,
+   "disp_cc": 1200.0,
+   "real_et": 12.47,
+   "sim_et": 12.2717,
+   "delta": -0.1983,
+   "abs_delta": 0.1983,
+   "real_trap": 166.3,
+   "sim_trap": 175.1,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "Cycle World 5/17 (cruiser comparison test)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 12.5304,
    "n_tests": 1,
    "tests": null
   },
@@ -4608,25 +5379,42 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "GSF1250 Bandit",
-   "year": 2007,
-   "disp_cc": 1255.0,
-   "real_et": 11.186,
-   "sim_et": 11.387,
-   "delta": 0.201,
-   "abs_delta": 0.201,
-   "real_trap": 193,
-   "sim_trap": 188.2,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007 Bandit 1250S)",
+   "make": "Kawasaki",
+   "model": "Ninja 400",
+   "year": 2018,
+   "disp_cc": 399,
+   "real_et": 13.49,
+   "sim_et": 13.2893,
+   "delta": -0.2007,
+   "abs_delta": 0.2007,
+   "real_trap": 0.0,
+   "sim_trap": 161.8,
+   "cluster": "mid-twin-300-500",
+   "cluster_label": "Mid twins (300-500cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 11.8615,
-   "n_tests": 1,
-   "tests": null
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
+     "weight": 1.0,
+     "real_et": 13.7,
+     "sim_et": 13.3576,
+     "delta": -0.3424,
+     "conditions": null
+    },
+    {
+     "source": "Cycle World 4/19 (Ninja 400 vs YZF-R3 comparison test)",
+     "weight": 0.7,
+     "real_et": 13.19,
+     "sim_et": 13.1917,
+     "delta": 0.0017,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Kawasaki",
@@ -4675,27 +5463,6 @@
    ]
   },
   {
-   "make": "Honda",
-   "model": "CB1100",
-   "year": 2013,
-   "disp_cc": 1140.0,
-   "real_et": 11.79,
-   "sim_et": 11.9929,
-   "delta": 0.2029,
-   "abs_delta": 0.2029,
-   "real_trap": 178.4,
-   "sim_trap": 176.1,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 12.1924,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Royal Enfield",
    "model": "Hunter 350",
    "year": 2022,
@@ -4715,6 +5482,52 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Kawasaki",
+   "model": "Z1000",
+   "year": 2014,
+   "disp_cc": 1043,
+   "real_et": 10.563,
+   "sim_et": 10.7678,
+   "delta": 0.2045,
+   "abs_delta": 0.2045,
+   "real_trap": 209.0,
+   "sim_trap": 207.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 10.754,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Cycle World 8/14 (Z1000 road test, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.38,
+     "sim_et": 10.7255,
+     "delta": 0.3455,
+     "conditions": "row"
+    },
+    {
+     "source": "Sport Rider 7/14, Z 1000 ABS ('14) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.76,
+     "sim_et": 10.7955,
+     "delta": 0.0355,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 3/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.55,
+     "sim_et": 10.7824,
+     "delta": 0.2324,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "CFMoto",
@@ -4797,48 +5610,86 @@
    "tests": null
   },
   {
-   "make": "Yamaha",
-   "model": "FZ1 Fazer",
-   "year": 2006,
-   "disp_cc": 998.0,
-   "real_et": 10.802,
-   "sim_et": 10.5931,
-   "delta": -0.2093,
-   "abs_delta": 0.2093,
-   "real_trap": 206,
-   "sim_trap": 209.1,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
+   "make": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2017,
+   "disp_cc": 999,
+   "real_et": 10.246,
+   "sim_et": 10.0392,
+   "delta": -0.2069,
+   "abs_delta": 0.2069,
+   "real_trap": 232.0,
+   "sim_trap": 231.3,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "MotoStatz (Dragy, 2017-on GSX-R1000R, 153 mph trap)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.6053,
+   "conditions": "row",
+   "sim_et_generic": 9.9945,
    "n_tests": 3,
    "tests": [
     {
-     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2007)",
-     "weight": 1.0,
-     "real_et": 10.957,
-     "sim_et": 10.6466,
-     "delta": -0.3104,
-     "conditions": "sport-rider-hpcc"
+     "source": "Cycle World 11/17 (GSX-R1000R road test)",
+     "weight": 0.7,
+     "real_et": 10.44,
+     "sim_et": 10.1824,
+     "delta": -0.2576,
+     "conditions": "row"
     },
     {
-     "source": "Motorcyclist Hard Numbers, Yamaha FZ1 ('06), last tested 7/06 (timing-strip, LACR, corrected to sea level)",
-     "weight": 1.0,
-     "real_et": 10.58,
-     "sim_et": 10.4316,
-     "delta": -0.1484,
-     "conditions": "motorcyclist-lacr"
+     "source": "Young Machine magazine 0-400 m ranking, 2017 GSX-R1000R at JARI (Japan)",
+     "weight": 0.7,
+     "real_et": 10.261,
+     "sim_et": 9.9598,
+     "delta": -0.3012,
+     "conditions": null
     },
     {
-     "source": "Sport Rider 8/11, FZ1 ('11) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "MotoStatz (Dragy, 2017-on GSX-R1000R, 153 mph trap)",
      "weight": 1.0,
-     "real_et": 10.87,
-     "sim_et": 10.701,
-     "delta": -0.169,
-     "conditions": "sport-rider-fontana-buttonwillow"
+     "real_et": 10.1,
+     "sim_et": 9.9945,
+     "delta": -0.1055,
+     "conditions": null
+    }
+   ]
+  },
+  {
+   "make": "Honda",
+   "model": "CB1100",
+   "year": 2013,
+   "disp_cc": 1140.0,
+   "real_et": 12.155,
+   "sim_et": 11.9455,
+   "delta": -0.2095,
+   "abs_delta": 0.2095,
+   "real_trap": 178.4,
+   "sim_trap": 176.1,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 12.1924,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World 2013 July (Don Canet road test, timing-strip 110.87 mph)",
+     "weight": 1.0,
+     "real_et": 11.79,
+     "sim_et": 11.9929,
+     "delta": 0.2029,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle Consumer News 7/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 12.52,
+     "sim_et": 11.898,
+     "delta": -0.622,
+     "conditions": "row"
     }
    ]
   },
@@ -4864,6 +5715,68 @@
    "tests": null
   },
   {
+   "make": "Kawasaki",
+   "model": "Ninja ZX-9R",
+   "year": 2000,
+   "disp_cc": 899,
+   "real_et": 10.272,
+   "sim_et": 10.4861,
+   "delta": 0.2141,
+   "abs_delta": 0.2141,
+   "real_trap": 223.6,
+   "sim_trap": 219.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 4/00 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.5619,
+   "n_tests": 5,
+   "tests": [
+    {
+     "source": "Sport Rider 4/00 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.06,
+     "sim_et": 10.3713,
+     "delta": 0.3113,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "MotoStatz 2025 (Dragy, stock 2003 F-gen)",
+     "weight": 1.0,
+     "real_et": 10.62,
+     "sim_et": 10.5619,
+     "delta": -0.0581,
+     "conditions": null
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Kawasaki ZX-9R Ninja ('02), last tested 6/02 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 10.16,
+     "sim_et": 10.4138,
+     "delta": 0.2538,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Sport Rider 8/02, ZX-9R ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.19,
+     "sim_et": 10.417,
+     "delta": 0.227,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 12/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.33,
+     "sim_et": 10.6665,
+     "delta": 0.3365,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Yamaha",
    "model": "YZF-R15 V2",
    "year": 2011,
@@ -4881,27 +5794,6 @@
    "quality": "instrumented",
    "conditions": "row",
    "sim_et_generic": 18.1952,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "BMW",
-   "model": "S 1000 RR",
-   "year": 2015,
-   "disp_cc": 999,
-   "real_et": 10.19,
-   "sim_et": 9.9726,
-   "delta": -0.2174,
-   "abs_delta": 0.2174,
-   "real_trap": 243.8,
-   "sim_trap": 240.1,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Sport Rider 9/15, S 1000 RR ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-fontana-buttonwillow",
-   "sim_et_generic": 9.9878,
    "n_tests": 1,
    "tests": null
   },
@@ -4967,6 +5859,76 @@
    "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2004,
+   "disp_cc": 998,
+   "real_et": 10.034,
+   "sim_et": 10.2536,
+   "delta": 0.2201,
+   "abs_delta": 0.2201,
+   "real_trap": 228.7,
+   "sim_trap": 226.2,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.2721,
+   "n_tests": 6,
+   "tests": [
+    {
+     "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.16,
+     "sim_et": 10.2023,
+     "delta": 0.0423,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcyclist Hard Numbers, Honda CBR1000RR ('06), last tested 10/06 (timing-strip, LACR, corrected to sea level)",
+     "weight": 1.0,
+     "real_et": 9.898,
+     "sim_et": 10.0819,
+     "delta": 0.1839,
+     "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Sport Rider 5/05, CBR1000RR ('05) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.95,
+     "sim_et": 10.1354,
+     "delta": 0.1854,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 7/07, CBR1000RR ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.943,
+     "sim_et": 10.2255,
+     "delta": 0.2825,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 11/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.26,
+     "sim_et": 10.4991,
+     "delta": 0.2391,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcycle Consumer News 7/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.99,
+     "sim_et": 10.3776,
+     "delta": 0.3876,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Royal Enfield",
@@ -5120,27 +6082,6 @@
    "tests": null
   },
   {
-   "make": "Yamaha",
-   "model": "VMAX 1700",
-   "year": 2009,
-   "disp_cc": 1679,
-   "real_et": 10.26,
-   "sim_et": 10.0319,
-   "delta": -0.2281,
-   "abs_delta": 0.2281,
-   "real_trap": 218.5,
-   "sim_trap": 222.9,
-   "cluster": "cruiser-1300+",
-   "cluster_label": "Cruiser (1300cc+)",
-   "source": "Cycle World 12/08 (road test, high-desert site, corrected for altitude)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "cycle-world-high-desert",
-   "sim_et_generic": 10.2077,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Ducati",
    "model": "Streetfighter V4 SP",
    "year": 2022,
@@ -5156,65 +6097,6 @@
    "source": "MotoStatz (Dragy, Streetfighter V4 1103 platform, 149 mph trap)",
    "weight": 0.5,
    "quality": "platform_substitution",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R1",
-   "year": 2007,
-   "disp_cc": 998,
-   "real_et": 9.83,
-   "sim_et": 10.0605,
-   "delta": 0.2305,
-   "abs_delta": 0.2305,
-   "real_trap": 237,
-   "sim_trap": 228.7,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2008 4C8)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.1298,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2008 4C8)",
-     "weight": 1.0,
-     "real_et": 9.8,
-     "sim_et": 10.0816,
-     "delta": 0.2816,
-     "conditions": "sport-rider-hpcc"
-    },
-    {
-     "source": "Sport Rider 3/07, YZF-R1 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 9.86,
-     "sim_et": 10.0394,
-     "delta": 0.1794,
-     "conditions": "sport-rider-hpcc"
-    }
-   ]
-  },
-  {
-   "make": "Honda",
-   "model": "Supra GTR 150 (Indonesia)",
-   "year": 2019,
-   "disp_cc": 149.16,
-   "real_et": 18.3,
-   "sim_et": 18.0673,
-   "delta": -0.2327,
-   "abs_delta": 0.2327,
-   "real_trap": 107.5,
-   "sim_trap": 114.9,
-   "cluster": "commuter-sub150",
-   "cluster_label": "Commuter (under 150cc)",
-   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 2/2020)",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -5301,6 +6183,44 @@
    ]
   },
   {
+   "make": "BMW",
+   "model": "S 1000 RR",
+   "year": 2015,
+   "disp_cc": 999,
+   "real_et": 10.207,
+   "sim_et": 9.9645,
+   "delta": -0.2428,
+   "abs_delta": 0.2428,
+   "real_trap": 243.8,
+   "sim_trap": 240.1,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Sport Rider 9/15, S 1000 RR ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-fontana-buttonwillow",
+   "sim_et_generic": 9.9878,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider 9/15, S 1000 RR ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.19,
+     "sim_et": 9.9726,
+     "delta": -0.2174,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Young Machine magazine 0-400 m ranking, 2018 S1000RR at JARI (Japan)",
+     "weight": 0.7,
+     "real_et": 10.232,
+     "sim_et": 9.9529,
+     "delta": -0.2791,
+     "conditions": null
+    }
+   ]
+  },
+  {
    "make": "Suzuki",
    "model": "GSX-R 750",
    "year": 2008,
@@ -5344,24 +6264,49 @@
   },
   {
    "make": "Yamaha",
-   "model": "FJR1300",
-   "year": 2013,
-   "disp_cc": 1298.0,
-   "real_et": 10.98,
-   "sim_et": 11.2266,
-   "delta": 0.2466,
-   "abs_delta": 0.2466,
-   "real_trap": 196.8,
-   "sim_trap": 194.9,
-   "cluster": "touring",
-   "cluster_label": "Touring",
-   "source": "Cycle World 2/13 (FJR1300A riding impression)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "row",
-   "sim_et_generic": 11.153,
-   "n_tests": 1,
-   "tests": null
+   "model": "YZF-R1",
+   "year": 2007,
+   "disp_cc": 998,
+   "real_et": 9.847,
+   "sim_et": 10.0968,
+   "delta": 0.2502,
+   "abs_delta": 0.2502,
+   "real_trap": 237,
+   "sim_trap": 228.7,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2008 4C8)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.1298,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2008 4C8)",
+     "weight": 1.0,
+     "real_et": 9.8,
+     "sim_et": 10.0816,
+     "delta": 0.2816,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 3/07, YZF-R1 ('07) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.86,
+     "sim_et": 10.0394,
+     "delta": 0.1794,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 3/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.88,
+     "sim_et": 10.1696,
+     "delta": 0.2896,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Honda",
@@ -5385,63 +6330,96 @@
    "tests": null
   },
   {
-   "make": "Triumph",
-   "model": "Speed Triple 1050 (2005-2010)",
-   "year": 2005,
-   "disp_cc": 1050,
-   "real_et": 11.06,
-   "sim_et": 10.8043,
-   "delta": -0.2557,
-   "abs_delta": 0.2557,
-   "real_trap": 197.5,
-   "sim_trap": 205.8,
+   "make": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2004,
+   "disp_cc": 998,
+   "real_et": 9.867,
+   "sim_et": 10.1218,
+   "delta": 0.2545,
+   "abs_delta": 0.2545,
+   "real_trap": 237.2,
+   "sim_trap": 233.7,
    "cluster": "litre-sport-600-1000",
    "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 12/05 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
-   "sim_et_generic": 10.9387,
-   "n_tests": 2,
+   "sim_et_generic": 10.2326,
+   "n_tests": 3,
    "tests": [
     {
-     "source": "Sport Rider 12/05 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "Sport Rider 6/04 (Cycle World sportbike-performance-numbers, timing-strip)",
      "weight": 1.0,
-     "real_et": 11.01,
-     "sim_et": 10.7698,
-     "delta": -0.2402,
+     "real_et": 9.93,
+     "sim_et": 10.0238,
+     "delta": 0.0938,
      "conditions": "sport-rider-hpcc"
     },
     {
-     "source": "Motorcyclist Hard Numbers, Triumph Speed Triple ('05), last tested 9/05 (timing-strip, LACR, corrected to sea level)",
+     "source": "Motorcyclist Hard Numbers, Yamaha YZF-R1 ('06), last tested 10/06 (timing-strip, LACR, corrected to sea level)",
      "weight": 1.0,
-     "real_et": 11.11,
-     "sim_et": 10.8389,
-     "delta": -0.2711,
+     "real_et": 9.772,
+     "sim_et": 10.0283,
+     "delta": 0.2563,
      "conditions": "motorcyclist-lacr"
+    },
+    {
+     "source": "Motorcycle Consumer News 6/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.9,
+     "sim_et": 10.3133,
+     "delta": 0.4133,
+     "conditions": "row"
     }
    ]
   },
   {
    "make": "Suzuki",
    "model": "GSX-R 1000",
-   "year": 2017,
+   "year": 2001,
    "disp_cc": 999,
-   "real_et": 10.44,
-   "sim_et": 10.1824,
-   "delta": -0.2576,
-   "abs_delta": 0.2576,
-   "real_trap": 232.0,
-   "sim_trap": 231.3,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World 11/17 (GSX-R1000R road test)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "row",
-   "sim_et_generic": 9.9945,
-   "n_tests": 1,
-   "tests": null
+   "real_et": 10.003,
+   "sim_et": 10.2605,
+   "delta": 0.2571,
+   "abs_delta": 0.2571,
+   "real_trap": 228.0,
+   "sim_trap": 226.2,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider 6/01 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.3415,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 6/01 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 10.1,
+     "sim_et": 10.2229,
+     "delta": 0.1229,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Sport Rider 8/02, GSX-R1000 ('02) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.92,
+     "sim_et": 10.1802,
+     "delta": 0.2602,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 4/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.99,
+     "sim_et": 10.3783,
+     "delta": 0.3883,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Ducati",
@@ -5465,40 +6443,82 @@
    "tests": null
   },
   {
-   "make": "Honda",
-   "model": "CB500F",
-   "year": 2019,
-   "disp_cc": 471.0,
-   "real_et": 13.58,
-   "sim_et": 13.8424,
-   "delta": 0.2624,
-   "abs_delta": 0.2624,
-   "real_trap": 157.7,
-   "sim_trap": 151.5,
-   "cluster": "mid-twin-300-500",
-   "cluster_label": "Mid twins (300-500cc)",
-   "source": "MotoStatz (GPS instrumented)",
+   "make": "Yamaha",
+   "model": "MT-09",
+   "year": 2021,
+   "disp_cc": 889,
+   "real_et": 11.22,
+   "sim_et": 10.9603,
+   "delta": -0.2597,
+   "abs_delta": 0.2597,
+   "real_trap": 202.4,
+   "sim_trap": 201.6,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 1/22 (MT-09 SP first ride, measured)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 11.0004,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "MT-09 SP",
+   "year": 2021,
+   "disp_cc": 889,
+   "real_et": 11.22,
+   "sim_et": 10.9603,
+   "delta": -0.2597,
+   "abs_delta": 0.2597,
+   "real_trap": 202.4,
+   "sim_trap": 201.6,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 1/22 (MT-09 SP first ride, measured)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 11.0063,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Ducati",
+   "model": "999",
+   "year": 2003,
+   "disp_cc": 998.0,
+   "real_et": 10.325,
+   "sim_et": 10.5875,
+   "delta": 0.2625,
+   "abs_delta": 0.2625,
+   "real_trap": 215,
+   "sim_trap": 216.0,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2003)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.7518,
    "n_tests": 2,
    "tests": [
     {
-     "source": "MotoStatz (GPS instrumented)",
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2003)",
      "weight": 1.0,
-     "real_et": 13.36,
-     "sim_et": 13.7253,
-     "delta": 0.3653,
-     "conditions": null
+     "real_et": 10.29,
+     "sim_et": 10.4598,
+     "delta": 0.1698,
+     "conditions": "sport-rider-hpcc"
     },
     {
-     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
+     "source": "Motorcycle Consumer News 2/03 (Performance Index, Stalker radar, corrected for altitude and pressure)",
      "weight": 1.0,
-     "real_et": 13.8,
-     "sim_et": 13.9596,
-     "delta": 0.1596,
-     "conditions": null
+     "real_et": 10.36,
+     "sim_et": 10.7152,
+     "delta": 0.3552,
+     "conditions": "row"
     }
    ]
   },
@@ -5541,25 +6561,42 @@
    ]
   },
   {
-   "make": "BMW",
-   "model": "R nineT",
-   "year": 2014,
-   "disp_cc": 1170.0,
-   "real_et": 11.05,
-   "sim_et": 11.318,
-   "delta": 0.268,
-   "abs_delta": 0.268,
-   "real_trap": 193.6,
-   "sim_trap": 190.5,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Cycle World 12/14 (timing-strip, retro comparison)",
+   "make": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2002,
+   "disp_cc": 998,
+   "real_et": 10.135,
+   "sim_et": 10.3985,
+   "delta": 0.2635,
+   "abs_delta": 0.2635,
+   "real_trap": 228.1,
+   "sim_trap": 223.1,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002 5PW)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 11.4145,
-   "n_tests": 1,
-   "tests": null
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.4119,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2002 5PW)",
+     "weight": 1.0,
+     "real_et": 10.1,
+     "sim_et": 10.2692,
+     "delta": 0.1692,
+     "conditions": "sport-rider-hpcc"
+    },
+    {
+     "source": "Motorcycle Consumer News 8/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 10.17,
+     "sim_et": 10.5279,
+     "delta": 0.3579,
+     "conditions": "row"
+    }
+   ]
   },
   {
    "make": "Royal Enfield",
@@ -5621,14 +6658,35 @@
    ]
   },
   {
+   "make": "BMW",
+   "model": "G310R",
+   "year": 2017,
+   "disp_cc": 313.0,
+   "real_et": 15.9,
+   "sim_et": 15.6252,
+   "delta": -0.2748,
+   "abs_delta": 0.2748,
+   "real_trap": 133.9,
+   "sim_trap": 134.1,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 7/2017)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 15.4759,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Honda",
    "model": "CBR1000RR",
    "year": 2008,
    "disp_cc": 999,
-   "real_et": 9.875,
-   "sim_et": 10.1503,
-   "delta": 0.2753,
-   "abs_delta": 0.2753,
+   "real_et": 9.888,
+   "sim_et": 10.1643,
+   "delta": 0.2763,
+   "abs_delta": 0.2763,
    "real_trap": 237.9,
    "sim_trap": 230.7,
    "cluster": "litre-sport-600-1000",
@@ -5638,7 +6696,7 @@
    "quality": "instrumented",
    "conditions": "sport-rider-hpcc",
    "sim_et_generic": 10.1297,
-   "n_tests": 4,
+   "n_tests": 5,
    "tests": [
     {
      "source": "Sport Rider 6/08 (Cycle World sportbike-performance-numbers, timing-strip)",
@@ -5671,6 +6729,14 @@
      "sim_et": 10.3067,
      "delta": 0.1067,
      "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 10/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.94,
+     "sim_et": 10.2201,
+     "delta": 0.2801,
+     "conditions": "row"
     }
    ]
   },
@@ -5738,27 +6804,6 @@
    "tests": null
   },
   {
-   "make": "Kawasaki",
-   "model": "Ninja ZX-4RR",
-   "year": 2023,
-   "disp_cc": 399,
-   "real_et": 12.7,
-   "sim_et": 12.4198,
-   "delta": -0.2802,
-   "abs_delta": 0.2802,
-   "real_trap": 0.0,
-   "sim_trap": 181.5,
-   "cluster": "small-i4-screamer",
-   "cluster_label": "Small-cc I4 screamers",
-   "source": "inSella instrumented 0-400 m test, logger not named (Italy, 2026 article)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Suzuki",
    "model": "GSX-S1000GT",
    "year": 2022,
@@ -5778,6 +6823,44 @@
    "sim_et_generic": 10.3248,
    "n_tests": 1,
    "tests": null
+  },
+  {
+   "make": "Suzuki",
+   "model": "B-King",
+   "year": 2008,
+   "disp_cc": 1340.0,
+   "real_et": 9.915,
+   "sim_et": 10.1974,
+   "delta": 0.2824,
+   "abs_delta": 0.2824,
+   "real_trap": 222.8,
+   "sim_trap": 221.2,
+   "cluster": "big-road-1100+",
+   "cluster_label": "Big-bore road (1100cc+)",
+   "source": "Motorcycle Consumer News 3/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 10.2502,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Motorcycle Consumer News 3/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.99,
+     "sim_et": 10.2328,
+     "delta": 0.2428,
+     "conditions": "row"
+    },
+    {
+     "source": "Sport Rider 3/08, B-King ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 9.84,
+     "sim_et": 10.1621,
+     "delta": 0.3221,
+     "conditions": "sport-rider-hpcc"
+    }
+   ]
   },
   {
    "make": "Yamaha",
@@ -5818,61 +6901,78 @@
    ]
   },
   {
-   "make": "BMW",
-   "model": "M 1000 R",
-   "year": 2023,
-   "disp_cc": 999,
-   "real_et": 9.8,
-   "sim_et": 10.0865,
-   "delta": 0.2865,
-   "abs_delta": 0.2865,
-   "real_trap": 0.0,
-   "sim_trap": 234.8,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "MCN dragstrip test (instrumented; no trap published)",
+   "make": "Ducati",
+   "model": "996 Biposto (1999-2001)",
+   "year": 1999,
+   "disp_cc": 996,
+   "real_et": 10.595,
+   "sim_et": 10.8781,
+   "delta": 0.2831,
+   "abs_delta": 0.2831,
+   "real_trap": 209.5,
+   "sim_trap": 208.3,
+   "cluster": "sport-twin-600-1300",
+   "cluster_label": "Sport twins (600-1300cc)",
+   "source": "Sport Rider 4/99, 996 ('99) (Cycle World sportbike-performance-numbers, timing-strip)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Suzuki",
-   "model": "B-King",
-   "year": 2008,
-   "disp_cc": 1340.0,
-   "real_et": 9.915,
-   "sim_et": 10.2061,
-   "delta": 0.2911,
-   "abs_delta": 0.2911,
-   "real_trap": 223,
-   "sim_trap": 220.6,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Motorcycle Consumer News 2008 (stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 11.1262,
    "n_tests": 2,
    "tests": [
     {
-     "source": "Motorcycle Consumer News 2008 (stock instrumented)",
+     "source": "Sport Rider 4/99, 996 ('99) (Cycle World sportbike-performance-numbers, timing-strip)",
      "weight": 1.0,
-     "real_et": 9.99,
-     "sim_et": 10.2502,
-     "delta": 0.2602,
-     "conditions": null
+     "real_et": 10.61,
+     "sim_et": 10.804,
+     "delta": 0.194,
+     "conditions": "sport-rider-hpcc"
     },
     {
-     "source": "Sport Rider 3/08, B-King ('08) (Cycle World sportbike-performance-numbers, timing-strip)",
+     "source": "Motorcycle Consumer News 10/00 (Performance Index, Stalker radar, corrected for altitude and pressure)",
      "weight": 1.0,
-     "real_et": 9.84,
-     "sim_et": 10.1621,
-     "delta": 0.3221,
-     "conditions": "sport-rider-hpcc"
+     "real_et": 10.58,
+     "sim_et": 10.9521,
+     "delta": 0.3721,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Indian",
+   "model": "Scout",
+   "year": 2015,
+   "disp_cc": 1133,
+   "real_et": 12.222,
+   "sim_et": 11.9373,
+   "delta": -0.285,
+   "abs_delta": 0.285,
+   "real_trap": 177.1,
+   "sim_trap": 183.6,
+   "cluster": "cruiser-700-1300",
+   "cluster_label": "Cruiser (700-1300cc)",
+   "source": "Motorcycle Consumer News 12/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 11.9191,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Motorcycle Consumer News 12/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 11.93,
+     "sim_et": 11.7039,
+     "delta": -0.2261,
+     "conditions": "row"
+    },
+    {
+     "source": "Cycle World 5/17 (cruiser comparison test)",
+     "weight": 0.7,
+     "real_et": 12.64,
+     "sim_et": 12.2709,
+     "delta": -0.3691,
+     "conditions": "row"
     }
    ]
   },
@@ -5915,6 +7015,27 @@
    "quality": "instrumented",
    "conditions": "row",
    "sim_et_generic": 10.2365,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Honda",
+   "model": "Hornet 2.0",
+   "year": 2020,
+   "disp_cc": 184.4,
+   "real_et": 18.87,
+   "sim_et": 19.1721,
+   "delta": 0.3021,
+   "abs_delta": 0.3021,
+   "real_trap": 107.7,
+   "sim_trap": 109.2,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "BikeDekho VBox instrumented performance test (India, 12/2020)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },
@@ -5965,10 +7086,10 @@
    "model": "Ninja ZX-14R",
    "year": 2012,
    "disp_cc": 1441,
-   "real_et": 9.599,
-   "sim_et": 9.9113,
-   "delta": 0.3118,
-   "abs_delta": 0.3118,
+   "real_et": 9.607,
+   "sim_et": 9.9128,
+   "delta": 0.3058,
+   "abs_delta": 0.3058,
    "real_trap": 246.0,
    "sim_trap": 238.2,
    "cluster": "litre-sport-195+",
@@ -5978,7 +7099,7 @@
    "quality": "instrumented",
    "conditions": "row",
    "sim_et_generic": 9.9529,
-   "n_tests": 2,
+   "n_tests": 3,
    "tests": [
     {
      "source": "Cycle World 3/12 (road test)",
@@ -5995,6 +7116,106 @@
      "sim_et": 9.9245,
      "delta": 0.2345,
      "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Motorcycle Consumer News 7/12 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 9.62,
+     "sim_et": 9.9155,
+     "delta": 0.2955,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Honda",
+   "model": "CBR300R",
+   "year": 2014,
+   "disp_cc": 286,
+   "real_et": 15.44,
+   "sim_et": 15.1312,
+   "delta": -0.3088,
+   "abs_delta": 0.3088,
+   "real_trap": 133,
+   "sim_trap": 135.8,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "Sport Rider 2015 (Cycle World sportbike-performance-numbers, timing-strip)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "sport-rider-fontana-buttonwillow",
+   "sim_et_generic": 15.2394,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Sport Rider 2015 (Cycle World sportbike-performance-numbers, timing-strip)",
+     "weight": 1.0,
+     "real_et": 15.79,
+     "sim_et": 15.3605,
+     "delta": -0.4295,
+     "conditions": "sport-rider-fontana-buttonwillow"
+    },
+    {
+     "source": "Cycle World 5/15 (four-bike entry-level sportbike comparison test)",
+     "weight": 0.7,
+     "real_et": 15.15,
+     "sim_et": 14.9768,
+     "delta": -0.1732,
+     "conditions": "row"
+    },
+    {
+     "source": "Motorcyclist 9/15 (US) small sportbike comparison test (corrected quarter mile)",
+     "weight": 0.7,
+     "real_et": 15.23,
+     "sim_et": 14.958,
+     "delta": -0.272,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "TVS",
+   "model": "Apache RTR 200 4V",
+   "year": 2016,
+   "disp_cc": 197,
+   "real_et": 18.44,
+   "sim_et": 18.1278,
+   "delta": -0.3122,
+   "abs_delta": 0.3122,
+   "real_trap": 0.0,
+   "sim_trap": 118.8,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "Otomotif Racelogic instrumented 402m comparo vs Pulsar 200NS (Indonesia, carb)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": "row",
+   "sim_et_generic": 18.4883,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "Otomotif Racelogic instrumented 402m comparo vs Pulsar 200NS (Indonesia, carb)",
+     "weight": 1.0,
+     "real_et": 18.1,
+     "sim_et": 17.4066,
+     "delta": -0.6934,
+     "conditions": "row"
+    },
+    {
+     "source": "BikeDekho VBox instrumented performance test (India, BS6 bike, 6/2020)",
+     "weight": 1.0,
+     "real_et": 18.72,
+     "sim_et": 18.4883,
+     "delta": -0.2317,
+     "conditions": null
+    },
+    {
+     "source": "BikeDekho VBox instrumented performance test (India, BS4 fuel-injected bike, 6/2020)",
+     "weight": 1.0,
+     "real_et": 18.5,
+     "sim_et": 18.4883,
+     "delta": -0.0117,
+     "conditions": null
     }
    ]
   },
@@ -6020,40 +7241,40 @@
    "tests": null
   },
   {
-   "make": "Yamaha",
-   "model": "VMAX 1200 (1985-2007)",
-   "year": 1985,
-   "disp_cc": 1198,
-   "real_et": 11.131,
-   "sim_et": 10.8167,
-   "delta": -0.3145,
-   "abs_delta": 0.3145,
-   "real_trap": 207.2,
-   "sim_trap": 202.3,
-   "cluster": "big-road-1100+",
-   "cluster_label": "Big-bore road (1100cc+)",
-   "source": "Motorcyclist Hard Numbers, Yamaha V-Max ('03), last tested 1/03 (timing-strip, LACR, corrected to sea level)",
+   "make": "Honda",
+   "model": "CBR929RR Fireblade",
+   "year": 2000,
+   "disp_cc": 929.0,
+   "real_et": 10.215,
+   "sim_et": 10.5298,
+   "delta": 0.3148,
+   "abs_delta": 0.3148,
+   "real_trap": 216,
+   "sim_trap": 216.4,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2000 SC44)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 10.8701,
+   "conditions": "sport-rider-hpcc",
+   "sim_et_generic": 10.3923,
    "n_tests": 2,
    "tests": [
     {
-     "source": "Cycle World 5/85 (V-Max road test)",
-     "weight": 0.7,
-     "real_et": 10.89,
-     "sim_et": 10.8809,
-     "delta": -0.0091,
-     "conditions": "row"
+     "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2000 SC44)",
+     "weight": 1.0,
+     "real_et": 10.31,
+     "sim_et": 10.4794,
+     "delta": 0.1694,
+     "conditions": "sport-rider-hpcc"
     },
     {
-     "source": "Motorcyclist Hard Numbers, Yamaha V-Max ('03), last tested 1/03 (timing-strip, LACR, corrected to sea level)",
+     "source": "Motorcycle Consumer News 5/00 (Performance Index, Stalker radar, corrected for altitude and pressure)",
      "weight": 1.0,
-     "real_et": 11.3,
-     "sim_et": 10.7717,
-     "delta": -0.5283,
-     "conditions": "motorcyclist-lacr"
+     "real_et": 10.12,
+     "sim_et": 10.5802,
+     "delta": 0.4602,
+     "conditions": "row"
     }
    ]
   },
@@ -6180,27 +7401,6 @@
    "tests": null
   },
   {
-   "make": "Kawasaki",
-   "model": "Ninja 400",
-   "year": 2018,
-   "disp_cc": 399,
-   "real_et": 13.7,
-   "sim_et": 13.3576,
-   "delta": -0.3424,
-   "abs_delta": 0.3424,
-   "real_trap": 0.0,
-   "sim_trap": 161.8,
-   "cluster": "mid-twin-300-500",
-   "cluster_label": "Mid twins (300-500cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Triumph",
    "model": "Daytona 660",
    "year": 2024,
@@ -6222,6 +7422,27 @@
    "tests": null
   },
   {
+   "make": "Honda",
+   "model": "NS400R",
+   "year": 1985,
+   "disp_cc": 387.0,
+   "real_et": 12.06,
+   "sim_et": 12.4123,
+   "delta": 0.3523,
+   "abs_delta": 0.3523,
+   "real_trap": 178.1,
+   "sim_trap": 175.3,
+   "cluster": "two-stroke",
+   "cluster_label": "Two-stroke",
+   "source": "Motosprint magazine 1985 road test, 0-400 m (Italy; best of five runs, 80 kg rider)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 11.9425,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "KTM",
    "model": "990 RC R",
    "year": 2025,
@@ -6234,30 +7455,9 @@
    "sim_trap": 205.0,
    "cluster": "sport-twin-600-1300",
    "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Corner Speed Blog road test (magazine tier; no trap published)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "YZF-R7",
-   "year": 2022,
-   "disp_cc": 689,
-   "real_et": 11.64,
-   "sim_et": 11.9929,
-   "delta": 0.3529,
-   "abs_delta": 0.3529,
-   "real_trap": 187,
-   "sim_trap": 180.8,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "MotoStatz 2022 (Dragy instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented",
+   "source": "Corner Speed Blog prose estimate (~11.2 s @ 128 mph, estimated; not a timed run)",
+   "weight": 0.1,
+   "quality": "estimate",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -6442,107 +7642,6 @@
   },
   {
    "make": "Suzuki",
-   "model": "GSX-8R",
-   "year": 2024,
-   "disp_cc": 776,
-   "real_et": 11.6,
-   "sim_et": 11.9703,
-   "delta": 0.3703,
-   "abs_delta": 0.3703,
-   "real_trap": 0.0,
-   "sim_trap": 184.2,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2025 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "RD500LC",
-   "year": 1984,
-   "disp_cc": 499.0,
-   "real_et": 11.955,
-   "sim_et": 11.58,
-   "delta": -0.375,
-   "abs_delta": 0.375,
-   "real_trap": 183.7,
-   "sim_trap": 188.8,
-   "cluster": "two-stroke",
-   "cluster_label": "Two-stroke",
-   "source": "Motociclismo magazine 10/1984 road test, 0-400 m (Italy; result as reprinted in its 12/1985 table)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja 1000 (Z1000SX)",
-   "year": 2011,
-   "disp_cc": 1043.0,
-   "real_et": 11.15,
-   "sim_et": 10.7637,
-   "delta": -0.3863,
-   "abs_delta": 0.3863,
-   "real_trap": 198.7,
-   "sim_trap": 206.0,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider 4/11 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-fontana-buttonwillow",
-   "sim_et_generic": 10.7063,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Sport Rider 4/11 (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 11.3,
-     "sim_et": 10.7914,
-     "delta": -0.5086,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    },
-    {
-     "source": "Sport Rider 1/16, Ninja 1000 ('15) (Cycle World sportbike-performance-numbers, timing-strip)",
-     "weight": 1.0,
-     "real_et": 11.0,
-     "sim_et": 10.7361,
-     "delta": -0.2639,
-     "conditions": "sport-rider-fontana-buttonwillow"
-    }
-   ]
-  },
-  {
-   "make": "Suzuki",
-   "model": "GSX-S750",
-   "year": 2015,
-   "disp_cc": 749,
-   "real_et": 11.52,
-   "sim_et": 11.1328,
-   "delta": -0.3872,
-   "abs_delta": 0.3872,
-   "real_trap": 193,
-   "sim_trap": 197.1,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Sport Rider (Cycle World sportbike-performance-numbers, timing-strip 2015)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-fontana-buttonwillow",
-   "sim_et_generic": 11.2162,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Suzuki",
    "model": "GSX-R 1000",
    "year": 2007,
    "disp_cc": 999,
@@ -6580,27 +7679,6 @@
    ]
   },
   {
-   "make": "Honda",
-   "model": "VFR800F Interceptor",
-   "year": 2014,
-   "disp_cc": 782.0,
-   "real_et": 11.14,
-   "sim_et": 11.5289,
-   "delta": 0.3889,
-   "abs_delta": 0.3889,
-   "real_trap": 198,
-   "sim_trap": 188.0,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "MotoStatz (Dragy, stock instrumented)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Harley-Davidson",
    "model": "Fat Bob 114 (2018-2026)",
    "year": 2018,
@@ -6616,27 +7694,6 @@
    "source": "Australian Motorcycle News dragstrip test (magazine; no trap published)",
    "weight": 0.7,
    "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Kawasaki",
-   "model": "Ninja H2",
-   "year": 2015,
-   "disp_cc": 998,
-   "real_et": 9.62,
-   "sim_et": 10.0112,
-   "delta": 0.3912,
-   "abs_delta": 0.3912,
-   "real_trap": 247,
-   "sim_trap": 235.8,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "MCN 2015",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -6664,21 +7721,21 @@
    "tests": null
   },
   {
-   "make": "Aprilia",
-   "model": "Tuareg 660",
-   "year": 2022,
-   "disp_cc": 659,
-   "real_et": 12.3,
-   "sim_et": 12.6994,
-   "delta": 0.3994,
-   "abs_delta": 0.3994,
+   "make": "Honda",
+   "model": "CBR 1000RR Fireblade SP",
+   "year": 2017,
+   "disp_cc": 999,
+   "real_et": 10.436,
+   "sim_et": 10.0295,
+   "delta": -0.4065,
+   "abs_delta": 0.4065,
    "real_trap": 0.0,
-   "sim_trap": 170.4,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2022 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
+   "sim_trap": 239.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Young Machine magazine 0-400 m ranking, 2017 CBR1000RR SP at JARI (Japan)",
+   "weight": 0.7,
+   "quality": "magazine",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -6723,23 +7780,23 @@
    ]
   },
   {
-   "make": "KTM",
-   "model": "390 Adventure",
-   "year": 2020,
-   "disp_cc": 373.2,
-   "real_et": 13.97,
-   "sim_et": 14.3819,
-   "delta": 0.4119,
-   "abs_delta": 0.4119,
-   "real_trap": 0.0,
-   "sim_trap": 143.9,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2021 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
+   "make": "Triumph",
+   "model": "Tiger Sport 660",
+   "year": 2022,
+   "disp_cc": 660,
+   "real_et": 12.9,
+   "sim_et": 12.4861,
+   "delta": -0.4139,
+   "abs_delta": 0.4139,
+   "real_trap": 166.4,
+   "sim_trap": 169.7,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "Cycle World 1/23 (middleweight adventure-touring comparison test)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 12.3331,
    "n_tests": 1,
    "tests": null
   },
@@ -6786,27 +7843,6 @@
    "tests": null
   },
   {
-   "make": "Kawasaki",
-   "model": "Z 650",
-   "year": 2017,
-   "disp_cc": 649,
-   "real_et": 13.1,
-   "sim_et": 12.677,
-   "delta": -0.423,
-   "abs_delta": 0.423,
-   "real_trap": 165.6,
-   "sim_trap": 170.5,
-   "cluster": "sport-twin-600-1300",
-   "cluster_label": "Sport twins (600-1300cc)",
-   "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 9/2017)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 12.7544,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Royal Enfield",
    "model": "Guerrilla 450",
    "year": 2024,
@@ -6845,48 +7881,6 @@
    "quality": "instrumented",
    "conditions": "sport-rider-fontana-buttonwillow",
    "sim_et_generic": 9.8455,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Honda",
-   "model": "CBR300R",
-   "year": 2014,
-   "disp_cc": 286,
-   "real_et": 15.79,
-   "sim_et": 15.3605,
-   "delta": -0.4295,
-   "abs_delta": 0.4295,
-   "real_trap": 133,
-   "sim_trap": 135.8,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "Sport Rider 2015 (Cycle World sportbike-performance-numbers, timing-strip)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "sport-rider-fontana-buttonwillow",
-   "sim_et_generic": 15.2394,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "KTM",
-   "model": "390 Duke Gen 3",
-   "year": 2024,
-   "disp_cc": 399,
-   "real_et": 13.3,
-   "sim_et": 13.7299,
-   "delta": 0.4299,
-   "abs_delta": 0.4299,
-   "real_trap": 155,
-   "sim_trap": 155.7,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "MotoStatz 2024 (Dragy, stock instrumented, 96.3 mph trap)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
    "n_tests": 1,
    "tests": null
   },
@@ -6996,6 +7990,27 @@
    "tests": null
   },
   {
+   "make": "Bajaj",
+   "model": "Pulsar NS160",
+   "year": 2017,
+   "disp_cc": 160.3,
+   "real_et": 19.53,
+   "sim_et": 19.0684,
+   "delta": -0.4616,
+   "abs_delta": 0.4616,
+   "real_trap": 104.2,
+   "sim_trap": 108.5,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "BikeDekho VBox instrumented road test (India, 7/2017)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "Yamaha",
    "model": "Tenere 700",
    "year": 2019,
@@ -7097,25 +8112,42 @@
    "tests": null
   },
   {
-   "make": "Suzuki",
-   "model": "Gixxer SF 250",
-   "year": 2019,
-   "disp_cc": 249.0,
-   "real_et": 16.7,
-   "sim_et": 16.2208,
-   "delta": -0.4792,
-   "abs_delta": 0.4792,
-   "real_trap": 124.6,
-   "sim_trap": 131.3,
-   "cluster": "entry-200-300",
-   "cluster_label": "Entry (200-300cc)",
-   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 5/2022)",
+   "make": "Kawasaki",
+   "model": "Ninja ZX-4RR",
+   "year": 2023,
+   "disp_cc": 399,
+   "real_et": 12.799,
+   "sim_et": 12.3182,
+   "delta": -0.4806,
+   "abs_delta": 0.4806,
+   "real_trap": 0.0,
+   "sim_trap": 181.5,
+   "cluster": "small-i4-screamer",
+   "cluster_label": "Small-cc I4 screamers",
+   "source": "inSella instrumented 0-400 m test, logger not named (Italy, 2026 article)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, logger not named (Italy, 2026 article)",
+     "weight": 1.0,
+     "real_et": 12.7,
+     "sim_et": 12.4198,
+     "delta": -0.2802,
+     "conditions": null
+    },
+    {
+     "source": "Motorcycle News (UK) magazine 2024 middleweight sportsbike group test (airfield)",
+     "weight": 0.7,
+     "real_et": 12.94,
+     "sim_et": 12.1732,
+     "delta": -0.7668,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Husqvarna",
@@ -7194,7 +8226,7 @@
    "cluster": "single-300-500",
    "cluster_label": "Singles (300-500cc)",
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.099,
+   "weight": 0.096,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7286,27 +8318,6 @@
    "tests": null
   },
   {
-   "make": "BMW",
-   "model": "M1000RR",
-   "year": 2021,
-   "disp_cc": 999,
-   "real_et": 10.43,
-   "sim_et": 9.8749,
-   "delta": -0.5551,
-   "abs_delta": 0.5551,
-   "real_trap": 236.8,
-   "sim_trap": 247.3,
-   "cluster": "litre-sport-195+",
-   "cluster_label": "Litre hyper-sport (195 hp+)",
-   "source": "Cycle World Issue 2 2022 (M 1000 RR first ride review)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": "row",
-   "sim_et_generic": 9.872,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Aprilia",
    "model": "RSV4 Factory",
    "year": 2021,
@@ -7328,32 +8339,70 @@
    "tests": null
   },
   {
+   "make": "BMW",
+   "model": "M1000RR",
+   "year": 2021,
+   "disp_cc": 999,
+   "real_et": 10.485,
+   "sim_et": 9.9052,
+   "delta": -0.5798,
+   "abs_delta": 0.5798,
+   "real_trap": 236.8,
+   "sim_trap": 247.3,
+   "cluster": "litre-sport-195+",
+   "cluster_label": "Litre hyper-sport (195 hp+)",
+   "source": "Cycle World Issue 2 2022 (M 1000 RR first ride review)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 9.872,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "Cycle World Issue 2 2022 (M 1000 RR first ride review)",
+     "weight": 0.7,
+     "real_et": 10.43,
+     "sim_et": 9.8749,
+     "delta": -0.5551,
+     "conditions": "row"
+    },
+    {
+     "source": "Cycle World 4/22 (M 1000 RR, RSV4 Factory, Panigale V4 SP2 comparison test)",
+     "weight": 0.7,
+     "real_et": 10.54,
+     "sim_et": 9.9355,
+     "delta": -0.6045,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
    "make": "Harley-Davidson",
    "model": "VRSCA V-Rod",
    "year": 2002,
    "disp_cc": 1130.0,
-   "real_et": 11.339,
-   "sim_et": 11.9328,
-   "delta": 0.594,
-   "abs_delta": 0.594,
-   "real_trap": 185,
+   "real_et": 11.345,
+   "sim_et": 11.9308,
+   "delta": 0.5858,
+   "abs_delta": 0.5858,
+   "real_trap": 191.6,
    "sim_trap": 182.3,
    "cluster": "cruiser-700-1300",
    "cluster_label": "Cruiser (700-1300cc)",
-   "source": "Motorcyclist Hard Numbers, H-D V-Rod ('02), last tested 4/02 (timing-strip, LACR, corrected to sea level)",
+   "source": "Motorcycle Consumer News 11/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
    "weight": 1.0,
    "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
+   "conditions": "row",
+   "sim_et_generic": 11.9084,
    "n_tests": 2,
    "tests": [
     {
-     "source": "Motorcycle Consumer-News stock QM test via Wikipedia VRSC (magazine)",
-     "weight": 0.7,
+     "source": "Motorcycle Consumer News 11/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
      "real_et": 11.38,
-     "sim_et": 11.9084,
-     "delta": 0.5284,
-     "conditions": null
+     "sim_et": 11.9116,
+     "delta": 0.5316,
+     "conditions": "row"
     },
     {
      "source": "Motorcyclist Hard Numbers, H-D V-Rod ('02), last tested 4/02 (timing-strip, LACR, corrected to sea level)",
@@ -7408,6 +8457,27 @@
    "tests": null
   },
   {
+   "make": "QJ Motor",
+   "model": "SRK 400",
+   "year": 2022,
+   "disp_cc": 400,
+   "real_et": 14.71,
+   "sim_et": 14.1034,
+   "delta": -0.6066,
+   "abs_delta": 0.6066,
+   "real_trap": 141.8,
+   "sim_trap": 146.8,
+   "cluster": "mid-twin-300-500",
+   "cluster_label": "Mid twins (300-500cc)",
+   "source": "MOTO magazine (Greece) issue 643 road test, 0-400 m (device not named)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 13.9818,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
    "make": "TVS",
    "model": "Apache RTR 310",
    "year": 2024,
@@ -7450,21 +8520,21 @@
    "tests": null
   },
   {
-   "make": "KTM",
-   "model": "RC 390",
-   "year": 2022,
-   "disp_cc": 373,
-   "real_et": 13.16,
-   "sim_et": 13.8032,
-   "delta": 0.6432,
-   "abs_delta": 0.6432,
-   "real_trap": 159,
-   "sim_trap": 153.1,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "MotoStatz (Dragy, RC 390 373cc, 99 mph trap)",
-   "weight": 1.0,
-   "quality": "instrumented",
+   "make": "TVS",
+   "model": "Apache RTR 180",
+   "year": 2009,
+   "disp_cc": 177.4,
+   "real_et": 18.47,
+   "sim_et": 17.8352,
+   "delta": -0.6348,
+   "abs_delta": 0.6348,
+   "real_trap": 0.0,
+   "sim_trap": 114.7,
+   "cluster": "entry-150-200",
+   "cluster_label": "Entry (150-200cc)",
+   "source": "Bike India magazine road test (India, 2010)",
+   "weight": 0.7,
+   "quality": "magazine",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -7513,27 +8583,6 @@
    "tests": null
   },
   {
-   "make": "Benelli",
-   "model": "Leoncino 500",
-   "year": 2018,
-   "disp_cc": 500,
-   "real_et": 15.05,
-   "sim_et": 14.3753,
-   "delta": -0.6747,
-   "abs_delta": 0.6747,
-   "real_trap": 0.0,
-   "sim_trap": 147.8,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2018 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
    "make": "Yamaha",
    "model": "Y15ZR (Malaysia)",
    "year": 2015,
@@ -7572,46 +8621,42 @@
    ]
   },
   {
-   "make": "Benelli",
-   "model": "502C",
-   "year": 2020,
-   "disp_cc": 500.0,
-   "real_et": 15.2,
-   "sim_et": 14.5123,
-   "delta": -0.6877,
-   "abs_delta": 0.6877,
-   "real_trap": 0.0,
-   "sim_trap": 143.3,
-   "cluster": "mid-twin-500-700",
-   "cluster_label": "Mid twins (500-700cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+   "make": "Honda",
+   "model": "Supra GTR 150 (Indonesia)",
+   "year": 2019,
+   "disp_cc": 149.16,
+   "real_et": 18.75,
+   "sim_et": 18.0673,
+   "delta": -0.6827,
+   "abs_delta": 0.6827,
+   "real_trap": 107.5,
+   "sim_trap": 114.9,
+   "cluster": "commuter-sub150",
+   "cluster_label": "Commuter (under 150cc)",
+   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 2/2020)",
    "weight": 1.0,
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "TVS",
-   "model": "Apache RTR 200 4V",
-   "year": 2016,
-   "disp_cc": 197,
-   "real_et": 18.1,
-   "sim_et": 17.4066,
-   "delta": -0.6934,
-   "abs_delta": 0.6934,
-   "real_trap": 0.0,
-   "sim_trap": 118.8,
-   "cluster": "entry-150-200",
-   "cluster_label": "Entry (150-200cc)",
-   "source": "Otomotif Racelogic instrumented 402m comparo vs Pulsar 200NS (Indonesia, carb)",
-   "weight": 1.0,
-   "quality": "instrumented",
-   "conditions": "row",
-   "sim_et_generic": 18.4883,
-   "n_tests": 1,
-   "tests": null
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "GridOto Racelogic instrumented 402m test (Indonesia, 2/2020)",
+     "weight": 1.0,
+     "real_et": 18.3,
+     "sim_et": 18.0673,
+     "delta": -0.2327,
+     "conditions": null
+    },
+    {
+     "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 9/2020)",
+     "weight": 1.0,
+     "real_et": 19.2,
+     "sim_et": 18.0673,
+     "delta": -1.1327,
+     "conditions": null
+    }
+   ]
   },
   {
    "make": "Royal Enfield",
@@ -7648,7 +8693,7 @@
    "cluster": "entry-150-200",
    "cluster_label": "Entry (150-200cc)",
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.1,
+   "weight": 0.098,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7758,6 +8803,144 @@
   },
   {
    "make": "Honda",
+   "model": "RC30 (VFR750R)",
+   "year": 1988,
+   "disp_cc": 748,
+   "real_et": 11.855,
+   "sim_et": 11.1212,
+   "delta": -0.7338,
+   "abs_delta": 0.7338,
+   "real_trap": 193.1,
+   "sim_trap": 202.0,
+   "cluster": "litre-sport-600-1000",
+   "cluster_label": "600-1000 sport (I4/triple)",
+   "source": "Cycle World 2/88 (RC30 road test, first production bike, tested in Japan)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 11.0588,
+   "n_tests": 4,
+   "tests": [
+    {
+     "source": "Cycle World 2/88 (RC30 road test, first production bike, tested in Japan)",
+     "weight": 0.7,
+     "real_et": 11.84,
+     "sim_et": 11.0745,
+     "delta": -0.7655,
+     "conditions": "row"
+    },
+    {
+     "source": "Cycle World 6/90 (US-model RC30, 750 comparison test, dragstrip, Pirelli MP7 tyres)",
+     "weight": 0.7,
+     "real_et": 12.07,
+     "sim_et": 11.269,
+     "delta": -0.801,
+     "conditions": "row"
+    },
+    {
+     "source": "Motociclismo magazine 1/1989 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy)",
+     "weight": 0.7,
+     "real_et": 11.92,
+     "sim_et": 10.9963,
+     "delta": -0.9237,
+     "conditions": "row"
+    },
+    {
+     "source": "Motosprint magazine 1988 road test, 0-400 m (Italy, group test with the Ducati 851)",
+     "weight": 0.7,
+     "real_et": 11.59,
+     "sim_et": 11.1448,
+     "delta": -0.4452,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Benelli",
+   "model": "502C",
+   "year": 2020,
+   "disp_cc": 500.0,
+   "real_et": 15.367,
+   "sim_et": 14.5098,
+   "delta": -0.8568,
+   "abs_delta": 0.8568,
+   "real_trap": 0.0,
+   "sim_trap": 143.3,
+   "cluster": "mid-twin-500-700",
+   "cluster_label": "Mid twins (500-700cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 3,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2020 bike)",
+     "weight": 1.0,
+     "real_et": 15.2,
+     "sim_et": 14.5123,
+     "delta": -0.6877,
+     "conditions": null
+    },
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 2/2020)",
+     "weight": 1.0,
+     "real_et": 15.4,
+     "sim_et": 14.4462,
+     "delta": -0.9538,
+     "conditions": "row"
+    },
+    {
+     "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 6/2020)",
+     "weight": 1.0,
+     "real_et": 15.5,
+     "sim_et": 14.571,
+     "delta": -0.929,
+     "conditions": null
+    }
+   ]
+  },
+  {
+   "make": "Suzuki",
+   "model": "Gixxer SF 250",
+   "year": 2019,
+   "disp_cc": 249.0,
+   "real_et": 17.2,
+   "sim_et": 16.3167,
+   "delta": -0.8833,
+   "abs_delta": 0.8833,
+   "real_trap": 124.6,
+   "sim_trap": 131.3,
+   "cluster": "entry-200-300",
+   "cluster_label": "Entry (200-300cc)",
+   "source": "GridOto Racelogic instrumented 402m test (Indonesia, 5/2022)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "GridOto Racelogic instrumented 402m test (Indonesia, 5/2022)",
+     "weight": 1.0,
+     "real_et": 16.7,
+     "sim_et": 16.2208,
+     "delta": -0.4792,
+     "conditions": null
+    },
+    {
+     "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 12/2021)",
+     "weight": 1.0,
+     "real_et": 17.7,
+     "sim_et": 16.4126,
+     "delta": -1.2874,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Honda",
    "model": "CRF1100L Africa Twin Adventure Sports",
    "year": 2020,
    "disp_cc": 1084,
@@ -7770,8 +8953,29 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
-   "weight": 0.17099999999999999,
+   "weight": 0.141,
    "quality": "forum_or_timeslip",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Zontes",
+   "model": "GK350 (2022-2026)",
+   "year": 2022,
+   "disp_cc": 348,
+   "real_et": 14.9,
+   "sim_et": 15.7856,
+   "delta": 0.8856,
+   "abs_delta": 0.8856,
+   "real_trap": 0.0,
+   "sim_trap": 140.5,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2022 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,
@@ -7800,44 +9004,6 @@
   },
   {
    "make": "Honda",
-   "model": "RC30 (VFR750R)",
-   "year": 1988,
-   "disp_cc": 748,
-   "real_et": 11.955,
-   "sim_et": 11.0588,
-   "delta": -0.8962,
-   "abs_delta": 0.8962,
-   "real_trap": 193.1,
-   "sim_trap": 202.2,
-   "cluster": "litre-sport-600-1000",
-   "cluster_label": "600-1000 sport (I4/triple)",
-   "source": "Cycle World 2/88 (RC30 road test, first production bike, tested in Japan)",
-   "weight": 0.7,
-   "quality": "magazine",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 2,
-   "tests": [
-    {
-     "source": "Cycle World 2/88 (RC30 road test, first production bike, tested in Japan)",
-     "weight": 0.7,
-     "real_et": 11.84,
-     "sim_et": 11.0588,
-     "delta": -0.7812,
-     "conditions": null
-    },
-    {
-     "source": "Cycle World 6/90 (US-model RC30, 750 comparison test, dragstrip, Pirelli MP7 tyres)",
-     "weight": 0.7,
-     "real_et": 12.07,
-     "sim_et": 11.0588,
-     "delta": -1.0112,
-     "conditions": null
-    }
-   ]
-  },
-  {
-   "make": "Honda",
    "model": "CRF1100L Africa Twin",
    "year": 2020,
    "disp_cc": 1084.0,
@@ -7850,7 +9016,7 @@
    "cluster": "adventure",
    "cluster_label": "Adventure (700cc+)",
    "source": "AfricaTwinForum timeslip 2020 (drag strip, 103 mph trap)",
-   "weight": 0.06,
+   "weight": 0.042,
    "quality": "forum_or_timeslip",
    "conditions": null,
    "sim_et_generic": null,
@@ -7875,6 +9041,65 @@
    "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
+   "n_tests": 1,
+   "tests": null
+  },
+  {
+   "make": "Yamaha",
+   "model": "SR400",
+   "year": 2014,
+   "disp_cc": 399,
+   "real_et": 17.98,
+   "sim_et": 16.947,
+   "delta": -1.033,
+   "abs_delta": 1.033,
+   "real_trap": 0.0,
+   "sim_trap": 123.1,
+   "cluster": "single-300-500",
+   "cluster_label": "Singles (300-500cc)",
+   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2016 bike)",
+   "weight": 1.0,
+   "quality": "instrumented",
+   "conditions": null,
+   "sim_et_generic": null,
+   "n_tests": 2,
+   "tests": [
+    {
+     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2016 bike)",
+     "weight": 1.0,
+     "real_et": 18.6,
+     "sim_et": 17.3596,
+     "delta": -1.2404,
+     "conditions": null
+    },
+    {
+     "source": "Motorcycle Consumer News 12/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "weight": 1.0,
+     "real_et": 17.36,
+     "sim_et": 16.5343,
+     "delta": -0.8257,
+     "conditions": "row"
+    }
+   ]
+  },
+  {
+   "make": "Honda",
+   "model": "CB500X",
+   "year": 2019,
+   "disp_cc": 471,
+   "real_et": 15.1,
+   "sim_et": 14.0046,
+   "delta": -1.0954,
+   "abs_delta": 1.0954,
+   "real_trap": 143.4,
+   "sim_trap": 147.4,
+   "cluster": "mid-twin-300-500",
+   "cluster_label": "Mid twins (300-500cc)",
+   "source": "MOTO magazine (Greece) road test, 0-400 m (2019 bike; device not named)",
+   "weight": 0.7,
+   "quality": "magazine",
+   "conditions": "row",
+   "sim_et_generic": 13.7245,
    "n_tests": 1,
    "tests": null
   },
@@ -7913,7 +9138,7 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (293cc CB300R platform, ~15.2s)",
-   "weight": 0.06,
+   "weight": 0.04000000000000001,
    "quality": "derived",
    "conditions": null,
    "sim_et_generic": null,
@@ -7955,29 +9180,8 @@
    "cluster": "entry-200-300",
    "cluster_label": "Entry (200-300cc)",
    "source": "DERIVED (0-100 \u00d7 1.6, \u00b10.7s)",
-   "weight": 0.07800000000000001,
+   "weight": 0.062,
    "quality": "derived",
-   "conditions": null,
-   "sim_et_generic": null,
-   "n_tests": 1,
-   "tests": null
-  },
-  {
-   "make": "Yamaha",
-   "model": "SR400",
-   "year": 2014,
-   "disp_cc": 399,
-   "real_et": 18.6,
-   "sim_et": 17.3596,
-   "delta": -1.2404,
-   "abs_delta": 1.2404,
-   "real_trap": 0.0,
-   "sim_trap": 123.1,
-   "cluster": "single-300-500",
-   "cluster_label": "Singles (300-500cc)",
-   "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2016 bike)",
-   "weight": 1.0,
-   "quality": "instrumented",
    "conditions": null,
    "sim_et_generic": null,
    "n_tests": 1,

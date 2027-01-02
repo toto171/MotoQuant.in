@@ -168,6 +168,9 @@ def test_corpus_weight_changes_are_exactly_the_reviewed_set():
         ("KTM", "1290 Super Duke R", 2022),
         ("MV Agusta", "Brutale 1000 RR", 2019),
         ("Kawasaki", "ZX-6R", 2024),
+        # 2027-01-02: the 990 RC R's Corner Speed figure is labelled the
+        # estimate its page says it is
+        ("KTM", "990 RC R", 2025),
         # 2026-12-15 platform check (scripts/check_benchmark_market.py): the
         # Multistrada V4 RS, RC 390 Gen 3, 890 SMT and Tuono 660 Factory
         # rows (another engine or tune than the bike timed) were removed,

@@ -99,7 +99,8 @@ def test_nothing_but_the_rating_differs():
 def test_each_entry_is_scored_on_its_own_test():
     old, new = _supras()
     assert _tests(old) == [(18.20, 111.5)]
-    assert _tests(new) == [(18.30, 107.5)]
+    # Otomotif's test, and (January 2027) OtoRider's test of the 2020 bike
+    assert _tests(new) == [(18.30, 107.5), (19.20, 108.4)]
     assert not any("supra" in key[1] for key in SAME_PLATFORM_FALLBACKS)
 
 

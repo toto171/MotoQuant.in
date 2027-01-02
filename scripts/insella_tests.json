@@ -1098,9 +1098,9 @@
    "weight_basis_quote": null,
    "decision": "excluded",
    "manufacturer": "Kawasaki",
-   "model": "Z650",
+   "model": "Z 650",
    "year": 2017,
-   "reason": "The catalog carries no Z650 (its Z650RS is the retro sibling), so there is no bike to score."
+   "reason": "Excluded on 2026-12-15 because the catalog seemed to carry no Z650; it does ('Z 650', 2017-2024). 2027-01-02: still not scored. Duet's January read covered the 2023 table only, and this table is 1.1 s slower over 400 m than inSella's 2023 test of the same engine and 0.9 s slower than Cycle World's 5/17 test (12.41 s): a lead, not a test to add unread (scripts/duet_measured_tests_2027_01.json)."
   },
   {
    "url": "https://www.insella.it/prova/kawasaki-z650-2023-0",
@@ -1141,11 +1141,17 @@
    },
    "measured_figures_agree": true,
    "weight_basis_quote": null,
-   "decision": "excluded",
+   "decision": "second_test",
    "manufacturer": "Kawasaki",
-   "model": "Z650",
+   "model": "Z 650",
    "year": 2023,
-   "reason": "The catalog carries no Z650 (its Z650RS is the retro sibling), so there is no bike to score. CV and kW printed disagree (60,4 CV against 45,6 kW)."
+   "reason": "Right bike and year (Duet January 2027, 2-1#83, read twice). Left out on 2026-12-15 because the catalog seemed to carry no Z650; it does ('Z 650', 2017-2024), whose bound row is MotoStatz's 2017 figure. CV and kW printed disagree slightly (60,4 CV against 45,6 kW = 62,0 CV); neither is used as a condition.",
+   "row": {
+    "et": 12.2,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+    "test_id": "insella"
+   }
   },
   {
    "url": "https://www.insella.it/prova/kawasaki-z900rs-se-2023",
@@ -4115,6 +4121,57 @@
     "trap_kmh": 0.0,
     "source": "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2011 bike)",
     "test_id": "insella"
+   }
+  },
+  {
+   "url": "https://www.insella.it/prova/zontes-zt-gk-zt-350-gk-2022",
+   "page_model": "Zontes ZT 350 GK 2022",
+   "model_year_line": "Zontes ZT 350 GK 2022 (page name)",
+   "published": "19 Dicembre 2024",
+   "author": "Massimo Miliani",
+   "equipment": "Leane-Suchy Data System (satellite)",
+   "reads": {
+    "first_read": {
+     "vmax_kmh": 150.9,
+     "t400_s": 14.9,
+     "t1000_s": 29.8,
+     "t0_100_s": 6.4,
+     "ripresa400_s": null,
+     "ripresa1000_s": null,
+     "wheel_cv": 33.3,
+     "wheel_kw": 24.9,
+     "wheel_rpm": 8624,
+     "brake_100_m": null,
+     "weight_kg": null,
+     "declared_kg": 188
+    },
+    "second_read": {
+     "vmax_kmh": 150.9,
+     "t400_s": 14.9,
+     "t1000_s": 29.8,
+     "t0_100_s": 6.4,
+     "ripresa400_s": null,
+     "ripresa1000_s": null,
+     "wheel_cv": 33.3,
+     "wheel_kw": 24.9,
+     "wheel_rpm": 8624,
+     "brake_100_m": null,
+     "weight_kg": null,
+     "declared_kg": 188
+    }
+   },
+   "measured_figures_agree": true,
+   "weight_basis_quote": null,
+   "decision": "benchmark",
+   "manufacturer": "Zontes",
+   "model": "GK350 (2022-2026)",
+   "year": 2022,
+   "reason": "Catalog GK350 (2022-2026), no measured test before. Read by Duet (January 2027, 2-5a#58, marked CLEAN): '0-400 metri | 14,9 Acquisizione dati con sistema satellitare Leane – Suchy Data System.' The page prints no roll-on, braking or measured weight figures (null); declared dry weight 188 kg.",
+   "row": {
+    "et": 14.9,
+    "trap_kmh": 0.0,
+    "source": "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2022 bike)",
+    "test_id": null
    }
   }
  ],

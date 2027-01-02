@@ -134,7 +134,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "Cycle World 3/12 (road test)",
     ),
     ("Kawasaki", "ZZR1400", 2006, 9.90, 242, "MCN 2006"),
-    ("Kawasaki", "Ninja H2", 2015, 9.62, 247, "MCN 2015"),
+    # 2027-01: was "MCN 2015" at 247 km/h. 9.62 s is Cycle World's own test
+    # (11/15, 152.01 mph; MCN's page prints 9.87 s), read twice by Duet
+    # (scripts/duet_measured_tests_2027_01.json, 2-1#54). The 529 lb
+    # tank-full weight is a row condition.
+    # URL: https://www.cycleworld.com/2015/11/06/2015-kawasaki-ninja-h2-sportbike-motorcycle-road-test-review-photos-specifications
+    (
+        "Kawasaki",
+        "Ninja H2",
+        2015,
+        9.62,
+        244.6,
+        "Cycle World 11/15 (Ninja H2 road test)",
+    ),
     # Kawasaki Ninja H2 SX (998 cc supercharged I4 sport-tourer, 2018-2023) —
     # Cycle World web article "Best Open-Class Streetbike—2018 Kawasaki Ninja
     # H2 SX SE" (Justin Dawes, 13 Dec 2018, Ten Best): 10.04 s, "crossing the
@@ -1400,13 +1412,19 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
     # tokens).
     # URL: https://motostatz.com/honda-vfr800-acceleration-top-speed/
     # Methodology URL: https://motostatz.com/how-we-test-motorcycles/
+    # 2027-01: the row was MotoStatz's 11.14 s @ 198 km/h (2016), whose page
+    # gives no model year and calls the bike the "800 VTEC" (the 2002-2013
+    # VFR800). It is now Cycle World's 2014 test, read twice by Duet
+    # (scripts/duet_measured_tests_2027_01.json, 2-1#75); the 531 lb
+    # tank-full weight is a row condition.
+    # URL: https://www.cycleworld.com/2014/07/16/2014-honda-vfr800f-interceptor-sportbike-motorcycle-review-photos-specifications-performance-numbers/
     (
         "Honda",
         "VFR800F Interceptor",
-        2016,
-        11.14,
-        198,
-        "MotoStatz (Dragy, stock instrumented)",
+        2014,
+        11.37,
+        188.9,
+        "Cycle World 7/14 (VFR800F road test)",
     ),
     # Aprilia Tuono 660 (659 cc parallel-twin naked, 2021-2026) — MotoStatz Dragy
     # instrumented stock test: 11.33s @ 120 mph (193.12 km/h, rounded to 193).
@@ -1769,16 +1787,20 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "B-King",
         2008,
         9.99,
-        223,
-        "Motorcycle Consumer News 2008 (stock instrumented)",
+        222.8,
+        # 2027-01: the Performance Index prints this test (3/08, 138.44 mph,
+        # 578 lb wet, 163.9 rear-wheel hp; scripts/duet_measured_tests_2027_01.json)
+        "Motorcycle Consumer News 3/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
     ),
     (
         "BMW",
         "K1300S",
         2008,
         10.22,
-        217,
-        "Motorcycle Consumer News 2009 (stock instrumented)",
+        217.3,
+        # 2027-01: the Performance Index prints this test (6/09, 563 lb wet,
+        # 151.99 rear-wheel hp; scripts/duet_measured_tests_2027_01.json)
+        "Motorcycle Consumer News 6/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
     ),
     # ── 2026-05-30 benchmark-import agent (third pass) ────────────────────────
     # Six high-confidence instrumented adds, all sourced from the Cycle World /
@@ -2998,19 +3020,10 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         169,
         "MotoStatz 2022 (Dragy, Z650 platform, 105 mph trap)",
     ),
-    # KTM 390 Duke Gen 3 (399cc single naked, 2024-2026) — MotoStatz Dragy
-    # instrumented: 13.30s @ 96.3 mph (155 km/h). The new 399cc Gen-3 engine
-    # (45 hp) — a distinct catalog row from the 373cc "Duke 390" (13-14s).
-    # Same Dragy source bar; KTM-claimed 0-100 5.9s corroborates.
-    # URL: https://motostatz.com/ktm-390-duke-acceleration/
-    (
-        "KTM",
-        "390 Duke Gen 3",
-        2024,
-        13.30,
-        155,
-        "MotoStatz 2024 (Dragy, stock instrumented, 96.3 mph trap)",
-    ),
+    # (Row removed 2027-01: "390 Duke Gen 3" 2024, MotoStatz 13.30 s @ 155
+    # km/h. The MotoStatz page describes a 373 cc bike "introduced in 2013",
+    # never the 399 cc Gen 3 (Duet, read twice; scripts/
+    # duet_measured_tests_2027_01.json, 2-1#15).)
     # Honda CRF1100L Africa Twin (1084cc parallel-twin ADV, 2020-2026) —
     # AfricaTwinForum drag-strip timeslip: 12.7s @ 103 mph (166 km/h), a real
     # tune-event pass (forum/timeslip tier, 0.3). MotorBikeCatalog ProfessCars
@@ -3406,8 +3419,10 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "VRSCA V-Rod",
         2002,
         11.38,
-        185,
-        "Motorcycle Consumer-News stock QM test via Wikipedia VRSC (magazine)",
+        191.6,
+        # 2027-01: the Performance Index prints this test (11/01, 619 lb wet,
+        # 103.2 rear-wheel hp; scripts/duet_measured_tests_2027_01.json)
+        "Motorcycle Consumer News 11/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
     ),
     # (Two rows removed 2026-12-24: "Versys 1000" 2019 and "Versys 1000 SE"
     # 2022, both 12.96 s @ 160 km/h, cited as an owner timeslip from a
@@ -3441,9 +3456,13 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "Suzuki",
         "RGV250 Gamma",
         1991,
-        12.6,
+        # 2027-01: Motosprint's own print of the same test, 12"59 at 167,818
+        # km/h, with its weather, weight and wheel power (Duet, read twice;
+        # scripts/duet_measured_tests_2027_01.json, A#6)
+        # URL: https://www.motorcyclespecs.co.za/roadtest-galley/suzuki-rgv250-91-10.jpg
+        12.59,
         167.8,
-        "InMoto magazine 1991 road test, 0-400 m (Italy; reprinted 6/2022)",
+        "Motosprint magazine 1991 road test, 0-400 m (Italy; InMoto printed the same test)",
     ),
     # Kawasaki Ninja ZX-25R (Indonesia, 249.8cc I4 sport, 2020-2026) —
     # INSTRUMENTED 2026-07-17 (was DERIVED 13.80 @ 160): Otomotifnet Racelogic
@@ -3755,8 +3774,10 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         "Scout",
         2015,
         11.93,
-        0.0,
-        "Motorcycle Consumer-News 2015 Scout test figure (magazine, secondhand)",
+        177.1,
+        # 2027-01: the Performance Index prints this test (12/14, 563 lb wet,
+        # 93.75 rear-wheel hp; scripts/duet_measured_tests_2027_01.json)
+        "Motorcycle Consumer News 12/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
     ),
     # Checked against the printed test 2026-12-10 (two reads,
     # scripts/cycle_world_tests.json). The test bike is a 2006 GT650R; the
@@ -3826,7 +3847,9 @@ BENCHMARKS: list[tuple[str, str, int, float, float, str]] = [
         2025,
         11.20,
         0.0,
-        "Corner Speed Blog road test (magazine tier; no trap published)",
+        # 2027-01: the page calls it an estimate, "~11.2 seconds @ 128 mph
+        # trap (estimated)" (Duet, read twice; 2-1#89), not a timed run.
+        "Corner Speed Blog prose estimate (~11.2 s @ 128 mph, estimated; not a timed run)",
     ),
     # 2026-12-25: the row was 13.03 s @ 164.2 km/h, "period magazine road
     # test (via motorcyclespecs.co.za archive)". That archive's table credits
@@ -4999,6 +5022,115 @@ BENCHMARKS.extend(
     ]
 )
 
+
+# ── Duet's January 2027 measured tests: first tests ───────────────────────
+# Bikes with no measured test until January 2027. Each figure was read twice
+# by Duet (scripts/duet_measured_tests_2027_01.json, which also lists the
+# tests left out and why; reports/duet_measured_tests_2027_01.md).
+BENCHMARKS.extend(
+    [
+        # Duet January 2027, 2-5a#8: Quarter-Mile: 12.90 sec. @ 103.42 mph
+        # URL: https://www.cycleworld.com/motorcycle-reviews/middleweight-adventure-touring-motorcycle-comparison-test/
+        (
+            "Triumph",
+            "Tiger Sport 660",
+            2023,
+            12.9,
+            166.4,
+            "Cycle World 1/23 (middleweight adventure-touring comparison test)",
+        ),
+        # Duet January 2027, 2-5a#15: 0 – 402 meter: 15,9 detik (133,9 km/j)
+        # URL: https://otomotifnet.gridoto.com/read/231143017/data-lengkap-test-ride-bmw-g310-r-tes-dyno-dan-data-akselerasi?page=all
+        (
+            "BMW",
+            "G310R",
+            2017,
+            15.9,
+            133.9,
+            "Otomotif Racelogic instrumented 402m test (Indonesia, 7/2017)",
+        ),
+        # Duet January 2027, 2-5a#58: 0-400 metri ... 14,9
+        # URL: https://www.insella.it/prova/zontes-zt-gk-zt-350-gk-2022
+        (
+            "Zontes",
+            "GK350 (2022-2026)",
+            2022,
+            14.9,
+            0.0,
+            "inSella instrumented 0-400 m test, Leane-Suchy GPS (Italy, 2022 bike)",
+        ),
+        # Duet January 2027, 2-5a#62: The quarter mile run took 19.53 seconds at 104.15kmph.
+        # URL: https://bikedekho.com/bajaj/pulsar-150-ns/road-test-bajaj-pulsar-ns-160-performance-review
+        (
+            "Bajaj",
+            "Pulsar NS160",
+            2017,
+            19.53,
+            104.2,
+            "BikeDekho VBox instrumented road test (India, 7/2017)",
+        ),
+        # Duet January 2027, 2-5a#73: 18.87sec @ 107.68kmph
+        # URL: https://bikedekho.com/news/honda-hornet-20-performance-and-mileage-numbers-explained
+        (
+            "Honda",
+            "Hornet 2.0",
+            2020,
+            18.87,
+            107.7,
+            "BikeDekho VBox instrumented performance test (India, 12/2020)",
+        ),
+        # Duet January 2027, 2-5a#87: During testing, the bike took just 18.47 seconds for the quarter mile run.
+        # URL: https://bikeindia.in/versatility-defined/
+        (
+            "TVS",
+            "Apache RTR 180",
+            2010,
+            18.47,
+            0.0,
+            "Bike India magazine road test (India, 2010)",
+        ),
+        # Duet January 2027, 2-5a#95: 1/4 MILE | 13.23 sec. @ 98.18 mph
+        # URL: https://www.cycleworld.com/2016/03/24/harley-forty-eight-vs-kawasaki-vulcan-s-cafe-vs-star-bolt-c-spec-cruiser-comparison-motorcycle-review/
+        (
+            "Harley-Davidson",
+            "Forty-Eight (2016-2022)",
+            2016,
+            13.23,
+            158.0,
+            "Cycle World 3/16 (cruiser comparison test)",
+        ),
+        # Duet January 2027, 2-5a#101: 1/4 mile: 12.47 sec. @ 103.33 mph
+        # URL: https://www.cycleworld.com/california-cruising-on-harley-davidson-street-bob-triumph-bonneville-bobber-and-indian-scout/
+        (
+            "Triumph",
+            "Bonneville Bobber",
+            2017,
+            12.47,
+            166.3,
+            "Cycle World 5/17 (cruiser comparison test)",
+        ),
+        # Duet January 2027, 2-5a#114: ΑΠΟΣΤΑΣΗ ΑΠΟ ΣΤΑΣΗ | 0-400 | 15.10 | 143.37
+        # URL: https://www.motomag.gr/news/dokimes-moto/dokimi-honda-cb500x-2019-2021-eidika-shediasmeno-gia-tin-a2-kai-oloys-toys-alloys
+        (
+            "Honda",
+            "CB500X",
+            2019,
+            15.1,
+            143.4,
+            "MOTO magazine (Greece) road test, 0-400 m (2019 bike; device not named)",
+        ),
+        # Duet January 2027, 2-5a#123: ΑΠΟΣΤΑΣΗ ΑΠΟ ΣΤΑΣΗ | Μέτρα, Sec, km/h | 0-400 m: 14,71 sec, 141,79 km/h
+        # URL: https://qjmotor.gr/wp-content/uploads/MOTOmag_643_QJMOTOR_SRK_400_7p.pdf
+        (
+            "QJ Motor",
+            "SRK 400",
+            2023,
+            14.71,
+            141.8,
+            "MOTO magazine (Greece) issue 643 road test, 0-400 m (device not named)",
+        ),
+    ]
+)
 
 # ── Second tests (2026-12-09) ──────────────────────────────────────────────
 # A bike timed by another source in a separate session is scored against the
@@ -6234,6 +6366,946 @@ SECOND_TESTS: list[tuple[str, str, int, float, float, str, str]] = [
         0.0,
         "Young Machine magazine 7/2021, 0-400 m at JARI (Japan)",
         "young machine",
+    ),
+    # ── Duet's January 2027 measured tests (scripts/duet_measured_tests_2027_01.json;
+    # reports/duet_measured_tests_2027_01.md). Motorcycle Consumer News's
+    # Performance Index (winter 2007/08 and 2014/15 editions): Stalker radar,
+    # times and speeds corrected for altitude and pressure; a test printed in
+    # both editions is one row.
+    # Duet January 2027, A#1: | Quarter Mile | 18.72 secs @ 109.26kmph | 18.50s @ 109.40kmph |
+    # URL: https://www.bikedekho.com/news/tvs-apache-rtr-200-4v-bs4-vs-bs6-performance-numbers-compared
+    (
+        "TVS",
+        "Apache RTR 200 4V",
+        2020,
+        18.72,
+        109.3,
+        "BikeDekho VBox instrumented performance test (India, BS6 bike, 6/2020)",
+        "bikedekho",
+    ),
+    # Duet January 2027, A#2: | Quarter Mile | 18.72 secs @ 109.26kmph | 18.50s @ 109.40kmph |
+    # URL: https://www.bikedekho.com/news/tvs-apache-rtr-200-4v-bs4-vs-bs6-performance-numbers-compared
+    (
+        "TVS",
+        "Apache RTR 200 4V",
+        2019,
+        18.5,
+        109.4,
+        "BikeDekho VBox instrumented performance test (India, BS4 fuel-injected bike, 6/2020)",
+        "bikedekho",
+    ),
+    # Duet January 2027, A#4: metri 100 200 300 400 [...] secondi 5,185 7,845 9,95 11,920 [...] kmh 113,68 157,52 179,5 192,47
+    # URL: https://www.motorcyclespecs.co.za/roadtest-galley/bimota-yb4-honda-rc30-motociclismo-13.jpg
+    (
+        "Honda",
+        "RC30 (VFR750R)",
+        1988,
+        11.92,
+        192.5,
+        "Motociclismo magazine 1/1989 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy)",
+        "motociclismo",
+    ),
+    # Duet January 2027, A#5: CON SOLO PILOTA [...] 0-400 m 11"59 191,346 [...] 0-1000 m 21"86 222,805
+    # URL: https://www.motorcyclespecs.co.za/roadtest-galley/ducati-851-88-motosprint-28.jpg
+    (
+        "Honda",
+        "RC30 (VFR750R)",
+        1988,
+        11.59,
+        191.3,
+        "Motosprint magazine 1988 road test, 0-400 m (Italy, group test with the Ducati 851)",
+        "motosprint",
+    ),
+    # Duet January 2027, 2-1#1: 0-402 m : 15,4 Detik (@132,7 km/jam)
+    # URL: https://otomotifnet.gridoto.com/read/232027806/test-ride-benelli-502c-performa-handling-hingga-konsumsi-bensin?page=all
+    (
+        "Benelli",
+        "502C",
+        2020,
+        15.4,
+        132.7,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, 2/2020)",
+        "otomotif",
+    ),
+    # Duet January 2027, 2-1#2: 402 meter hanya dalam kurun waktu 15,5 detik
+    # URL: https://otorider.com/berita/2020/akselerasi-benelli-502c-cruiser-100-kmjam-di-bawah-10-detik-aksbiagatik
+    (
+        "Benelli",
+        "502C",
+        2020,
+        15.5,
+        132.2,
+        "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 6/2020)",
+        "otorider",
+    ),
+    # Duet January 2027, 2-1#3: 0-100 m ditempuh 6 detik, 0-201 m dengan waktu 9,3 detik, dan 0-402 cukup 14,8 detik.
+    # URL: https://www.gridoto.com/read/221674033/ulasan-lengkap-benelli-leoncino-500-moge-menengah-ramah-buat-pemula?page=all
+    (
+        "Benelli",
+        "Leoncino 500",
+        2019,
+        14.8,
+        0.0,
+        "GridOto Racelogic instrumented 402m test (Indonesia, 3/2019)",
+        "gridoto",
+    ),
+    # Duet January 2027, 2-1#4: Accelerazione 0-400 metri: 13,02 secondi
+    # URL: https://www.moto.it/prove/aprilia-tuareg-660-vs-yamaha-tenere-700-test-completo-strada-fuoristrada-e-pista.html
+    (
+        "Aprilia",
+        "Tuareg 660",
+        2022,
+        13.02,
+        0.0,
+        "Moto.it magazine road test, 0-400 m (Italy, 1/2022; device not named)",
+        "moto.it",
+    ),
+    # Duet January 2027, 2-1#9: 13.99 sec. @ 94.29 mph
+    # URL: https://www.cycleworld.com/story/motorcycle-reviews/ktm-rc-390-review-2022/
+    (
+        "KTM",
+        "RC 390",
+        2022,
+        13.99,
+        151.7,
+        "Cycle World 6/22 (RC 390 road test)",
+        "cycle world 6/22",
+    ),
+    # Duet January 2027, 2-1#17: 402 meter membutuhkan waktu hingga 14,9 detik saja.
+    # URL: https://otorider.com/berita/2020/akselerasi-ktm-390-adventure-100-kmjam-cuma-6-detik-aksbjhadtik
+    (
+        "KTM",
+        "390 Adventure",
+        2020,
+        14.9,
+        0.0,
+        "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 12/2020)",
+        "otorider",
+    ),
+    # Duet January 2027, 2-1#27: 13.19 SEC. @ 102.5 MPH
+    # URL: https://i0.wp.com/www.cycleworld.com/wp-content/uploads/2026/10/cw-20190401-page-065.jpg?ssl=1
+    (
+        "Kawasaki",
+        "Ninja 400",
+        2019,
+        13.19,
+        165.0,
+        "Cycle World 4/19 (Ninja 400 vs YZF-R3 comparison test)",
+        "cycle world 4/19",
+    ),
+    # Duet January 2027, 2-1#34: 0-402 meter… 19,2 detik saja… 108,4 km/jam
+    # URL: https://otorider.com/berita/2020/bermesin-besar-seberapa-kencang-akselerasi-honda-supra-gtr-150-berbijjh150
+    (
+        "Honda",
+        "Supra GTR 150",
+        2020,
+        19.2,
+        108.4,
+        "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 9/2020)",
+        "otorider",
+    ),
+    # Duet January 2027, 2-1#39: 10.54 Sec. @ 150.10 MPH
+    # URL: https://www.cycleworld.com/racing-into-a-new-realm/
+    (
+        "BMW",
+        "M1000RR",
+        2021,
+        10.54,
+        241.6,
+        "Cycle World 4/22 (M 1000 RR, RSV4 Factory, Panigale V4 SP2 comparison test)",
+        "cycle world 4/22",
+    ),
+    # Duet January 2027, 2-1#43: Standing quarter mile 12.94s @ 107.49mph
+    # URL: https://www.motorcyclenews.com/advice/group-tests/2024-middleweight-sportsbike-comparison-sporty-with-a-softer-punch/
+    (
+        "Kawasaki",
+        "Ninja ZX-4RR",
+        2024,
+        12.94,
+        173.0,
+        "Motorcycle News (UK) magazine 2024 middleweight sportsbike group test (airfield)",
+        "motorcycle news",
+    ),
+    # Duet January 2027, 2-1#47: 201 meter membutuhkan 11,2 detik dan 402 meter membutuhkan waktu 17,7 detik.
+    # URL: https://otorider.com/berita/2021/akselerasi-suzuki-gixxer-sf-250-100-km-jam-lebih-dari-10-detik-akscciggtik
+    (
+        "Suzuki",
+        "Gixxer SF 250",
+        2021,
+        17.7,
+        0.0,
+        "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 12/2021)",
+        "otorider",
+    ),
+    # Duet January 2027, 2-1#48: 15.15 sec. @ 82.89 mph
+    # URL: https://www.cycleworld.com/2015/05/18/four-affordable-sub-400cc-entry-level-sportbike-motorcycle-review-comparison-test-photos-specifications
+    (
+        "Honda",
+        "CBR300R",
+        2015,
+        15.15,
+        133.4,
+        "Cycle World 5/15 (four-bike entry-level sportbike comparison test)",
+        "cycle world 5/15",
+    ),
+    # Duet January 2027, 2-1#49: CORRECTED 1/4-MILE 15.23 sec. @ 84.3 mph
+    # URL: https://www.motorcyclistonline.com/small-sportbike-comparison-four-entry-level-sportbikes-review-motorcyclist-magazine/
+    (
+        "Honda",
+        "CBR300R",
+        2015,
+        15.23,
+        135.7,
+        "Motorcyclist 9/15 (US) small sportbike comparison test (corrected quarter mile)",
+        "motorcyclist 9/15",
+    ),
+    # Duet January 2027, 2-1#53: 0-402 m: 10,7 detik
+    # URL: https://otomotifnet.gridoto.com/read/231043180/test-ride-kawasaki-ninja-h2-mencapai-100-kmjam-dalam-3-detik
+    (
+        "Kawasaki",
+        "Ninja H2",
+        2015,
+        10.7,
+        0.0,
+        "Otomotif Racelogic instrumented 402m test (Indonesia, 1/2015, Sentul circuit)",
+        "otomotif",
+    ),
+    # Duet January 2027, 2-1#61: It'll cover a standing ¼ mile in 10.22 seconds
+    # URL: https://www.bennetts.co.uk/bikesocial/reviews/bikes/group-tests/kawasaki-zx10r-bmw-s1000rr-yamaha-r1
+    (
+        "Yamaha",
+        "YZF-R1",
+        2016,
+        10.22,
+        0.0,
+        "Bennetts BikeSocial 6/16 (Bruce Dunn, datalogger instrumented, Bruntingthorpe runway)",
+        "bennetts",
+    ),
+    # Duet January 2027, 2-1#62: 10.33 sec. @ 145.39 mph
+    # URL: https://www.cycleworld.com/motorcycle-reviews/hyper-naked-motorcycles-comparison-test-review-part-2-2023/
+    (
+        "BMW",
+        "M 1000 R",
+        2023,
+        10.33,
+        234.0,
+        "Cycle World 9/23 (hyper-naked comparison test)",
+        "cycle world 9/23",
+    ),
+    # Duet January 2027, 2-1#63: 第4位［10.261秒］スズキ GSX-R1000R(’17)
+    # URL: https://young-machine.com/2020/10/11/129113/
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2017,
+        10.261,
+        0.0,
+        "Young Machine magazine 0-400 m ranking, 2017 GSX-R1000R at JARI (Japan)",
+        "young machine",
+    ),
+    # Duet January 2027, 2-1#64: SS/QM | 10.10 @153 mph
+    # URL: https://motostatz.com/2017-plus-suzuki-gsx-r1000-acceleration-top-peed-review/
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2017,
+        10.1,
+        246.2,
+        "MotoStatz (Dragy, 2017-on GSX-R1000R, 153 mph trap)",
+        "motostatz",
+    ),
+    # Duet January 2027, 2-1#66: 第3位［10.232秒］BMW S1000RR(’18)
+    # URL: https://young-machine.com/2020/10/11/129113/
+    (
+        "BMW",
+        "S 1000 RR",
+        2018,
+        10.232,
+        0.0,
+        "Young Machine magazine 0-400 m ranking, 2018 S1000RR at JARI (Japan)",
+        "young machine",
+    ),
+    # Duet January 2027, 2-1#71: 1/4 mile | 10.86 sec. @ 122.86 mph | 11.62 sec. @ 115.15 mph | 10.93 sec. @ 122.60 mph
+    # URL: https://www.cycleworld.com/2013/06/25/2013-sport-touring-motorcycle-comparison-test-review-photos-specs/
+    (
+        "Yamaha",
+        "FJR1300",
+        2013,
+        10.93,
+        197.3,
+        "Cycle World 7/13 (sport-touring comparison test)",
+        "cycle world 7/13",
+    ),
+    # Duet January 2027, 2-1#76: Corrected 1/4-mile 11.69 sec. @ 119.55 mph
+    # URL: https://motorcyclistonline.com/reviews/honda-vfr800-interceptor-road-test
+    (
+        "Honda",
+        "VFR800F Interceptor",
+        2014,
+        11.69,
+        192.4,
+        "Motorcyclist road test (US), VFR800F (corrected quarter mile)",
+        "motorcyclist road test",
+    ),
+    # Duet January 2027, 2-1#77: 1/4 MILE|11.01 sec. @ 119.75 mph|10.66 sec. @ 125.37 mph
+    # URL: https://www.cycleworld.com/2015/07/20/2015-suzuki-gsx-s750-vs-yamaha-fz-09-naked-middleweight-motorcycle-comparison-test-review-photos-specifications
+    (
+        "Suzuki",
+        "GSX-S750",
+        2015,
+        11.01,
+        192.7,
+        "Cycle World 7/15 (GSX-S750 vs FZ-09 comparison test)",
+        "cycle world 7/15",
+    ),
+    # Duet January 2027, 2-1#82: 1/4 mile | 12.41 sec. @ 102.96 mph
+    # URL: https://www.cycleworld.com/kawasaki-z650-vs-suzuki-sv650-vs-yamaha-fz-07-comparison-test
+    (
+        "Kawasaki",
+        "Z 650",
+        2017,
+        12.41,
+        165.7,
+        "Cycle World 5/17 (Z650 vs SV650 vs FZ-07 comparison test)",
+        "cycle world 5/17",
+    ),
+    # Duet January 2027, 2-1#83: [figures only] 0-400 m 12,2; 0-1000 m 24,2; 0-100 km/h 3,7
+    # URL: https://www.insella.it/prova/kawasaki-z650-2023-0
+    (
+        "Kawasaki",
+        "Z 650",
+        2023,
+        12.2,
+        0.0,
+        "inSella instrumented 0-400 m test, Corrsys-Datron DAS-1 (Italy, 2023 bike)",
+        "insella",
+    ),
+    # Duet January 2027, 2-1#85: Quarter-Mile 1 ft. Rollout: 11.90 sec. @ 111.36 mph ; Quarter-Mile From 0 mph: 12.20 sec. @ 111.22 mph
+    # URL: https://www.cycleworld.com/motorcycle-reviews/suzuki-gsx-8r-vs-triumph-daytona-660-vs-yamaha-yzf-r7-comparison-test
+    (
+        "Suzuki",
+        "GSX-8R",
+        2024,
+        11.9,
+        179.2,
+        "Cycle World 7/24 (GSX-8R, Daytona 660, YZF-R7 comparison test, 1-ft rollout)",
+        "cycle world 7/24",
+    ),
+    # Duet January 2027, 2-1#86: 12.14 @ 111.41
+    # URL: https://www.motorcyclenews.com/advice/group-tests/2024-middleweight-sportsbike-comparison-sporty-with-a-softer-punch/
+    (
+        "Suzuki",
+        "GSX-8R",
+        2024,
+        12.14,
+        179.3,
+        "Motorcycle News (UK) magazine 2024 middleweight sportsbike group test (airfield)",
+        "motorcycle news",
+    ),
+    # Duet January 2027, 2-1#87: Quarter Mile 1 ft. Rollout: 12.12 sec. @ 110.42 mph ; Quarter Mile From 0 mph: 12.41 sec. @ 110.40 mph
+    # URL: https://www.cycleworld.com/motorcycle-reviews/suzuki-gsx-8r-vs-triumph-daytona-660-vs-yamaha-yzf-r7-comparison-test
+    (
+        "Yamaha",
+        "YZF-R7",
+        2024,
+        12.12,
+        177.7,
+        "Cycle World 7/24 (GSX-8R, Daytona 660, YZF-R7 comparison test, 1-ft rollout)",
+        "cycle world 7/24",
+    ),
+    # Duet January 2027, 2-1#88: 12.73 @ 111.3
+    # URL: https://www.motorcyclenews.com/advice/group-tests/2024-middleweight-sportsbike-comparison-sporty-with-a-softer-punch/
+    (
+        "Yamaha",
+        "YZF-R7",
+        2024,
+        12.73,
+        179.1,
+        "Motorcycle News (UK) magazine 2024 middleweight sportsbike group test (airfield)",
+        "motorcycle news",
+    ),
+    # Duet January 2027, 2-2#15: "10.97 sec. @ 126.41 mph"; 0–60 mph: "3.03 sec."
+    # URL: https://www.cycleworld.com/story/motorcycle-reviews/yamaha-xsr900-first-ride-2022/
+    (
+        "Yamaha",
+        "XSR900",
+        2022,
+        10.97,
+        203.4,
+        "Cycle World 5/22 (XSR900 first ride, measured)",
+        "cycle world 5/22",
+    ),
+    # Duet January 2027, 2-2#17: 〈10.436秒*〉ホンダ CBR1000RR SP（’17）
+    # URL: https://young-machine.com/2020/10/11/129113/
+    (
+        "Honda",
+        "CBR 1000RR Fireblade SP",
+        2017,
+        10.436,
+        0.0,
+        "Young Machine magazine 0-400 m ranking, 2017 CBR1000RR SP at JARI (Japan)",
+        "young machine",
+    ),
+    # Duet January 2027, 2-2#20: Quarter-mile: "11.22 sec. @ 125.77 mph"; 0–60: "3.32 sec."
+    # URL: https://www.cycleworld.com/story/motorcycle-reviews/2021-yamaha-mt-09-sp-first-ride-review/
+    (
+        "Yamaha",
+        "MT-09",
+        2021,
+        11.22,
+        202.4,
+        "Cycle World 1/22 (MT-09 SP first ride, measured)",
+        "cycle world 1/22",
+    ),
+    # Duet January 2027, 2-2#26: CB500F: "14.30 sec. @ 94.19 mph"; 0–60 "5.44 sec."
+    # URL: https://www.cycleworld.com/story/motorcycle-reviews/honda-cbr500r-abs-cb500f-abs-review-2022/
+    (
+        "Honda",
+        "CB500F",
+        2022,
+        14.3,
+        151.6,
+        "Cycle World 6/22 (CB500F and CBR500R road test)",
+        "cycle world 6/22",
+    ),
+    # Duet January 2027, 2-5a#101-scout: 1/4 mile: 12.47 sec. @ 103.33 mph
+    # URL: https://www.cycleworld.com/california-cruising-on-harley-davidson-street-bob-triumph-bonneville-bobber-and-indian-scout/
+    (
+        "Indian",
+        "Scout",
+        2017,
+        12.64,
+        169.0,
+        "Cycle World 5/17 (cruiser comparison test)",
+        "cycle world 5/17",
+    ),
+    # Duet January 2027, 2-3#1: "Tuono '09 12/08 $12,999 V-2 6 108.3 62.9 471 39.6 157 3.47 7.48 11.10 124.35 110.8 1:4.34 Open Standard"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Aprilia",
+        "Tuono 1000 R",
+        2009,
+        11.1,
+        200.1,
+        "Motorcycle Consumer News 12/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#2: "R nineT 10/14 $14,900 O-2 6 99.64 74.68 486 44.7 135.3 3.41 8.28 11.31 117.13 126.26 1:4.88 Open-Class Naked"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "BMW",
+        "R nineT",
+        2014,
+        11.31,
+        188.5,
+        "Motorcycle Consumer News 10/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#3: "1125R 8/08 $11,995 V-2 6 127.1 71.1 466 32.6 158 3.15 6.47 10.51 134.32 133.53 1:3.66 Open Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Buell",
+        "1125R",
+        2008,
+        10.51,
+        216.2,
+        "Motorcycle Consumer News 8/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#4: "848 3/08 $12,995 L-2 6 117.0 62.6 428 41.3 156 3.28 6.93 10.74 129.75 114.0 1:3.66 Open Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Ducati",
+        "848",
+        2008,
+        10.74,
+        208.8,
+        "Motorcycle Consumer News 3/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#5: "996 10/00 $16,495 L-2 6 108.4 68.3 484 42.8 160 3.11 6.42 10.58 129.26 115.6 1:4.46 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Ducati",
+        "996 Biposto",
+        2000,
+        10.58,
+        208.0,
+        "Motorcycle Consumer News 10/00 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#7: "999 2/03 $17,695 L-2 6 112.2 68.2 477 44.9 172 2.90 6.20 10.36 132.89 111.6 1:4.25 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Ducati",
+        "999",
+        2003,
+        10.36,
+        213.9,
+        "Motorcycle Consumer News 2/03 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#9: "VRSCF V-Rod Muscle 1/10 $18,299 V-2 5 105.0 73.1 677.5 26.8 137.6 3.73 9.06 11.73 113.79 113.7 1:6.45 Heavyweight Cruiser"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Harley-Davidson",
+        "V-Rod Muscle",
+        2010,
+        11.73,
+        183.1,
+        "Motorcycle Consumer News 1/10 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#10: "CB1100 '13 7/13 $9999 I-4 5 84.16 64.62 540 46.0 110* 4.58 10.73 12.52 110.16 136.0 1:6.41 Open Standard"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Honda",
+        "CB1100",
+        2013,
+        12.52,
+        177.3,
+        "Motorcycle Consumer News 7/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#11: "CBR900RR 3&5/98 $9999 I-4 6 111.2 62.5 460 41.0 158 3.13 6.83 10.73 124.56 113.8 1:4.14 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Honda",
+        "CBR900RR",
+        1998,
+        10.73,
+        200.5,
+        "Motorcycle Consumer News 5/98 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#13: "CBR929RR 5/00 $9999 I-4 6 123.8 64.9 438 39.2 165 2.88 6.63 10.12 135.86 113.6 1:3.54 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Honda",
+        "CBR929RR Fireblade",
+        2000,
+        10.12,
+        218.6,
+        "Motorcycle Consumer News 5/00 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#15: "VFR800F '14 11/14 $12.499 V-4 6 93.9 51.0 536 37.3 140.77 3.60 8.70 11.57 114.25 130.53 1:5.71 Middleweight Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Honda",
+        "VFR800F Interceptor",
+        2014,
+        11.57,
+        183.9,
+        "Motorcycle Consumer News 11/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#17: "Bandit 1250S 8/07 $8299 I-4 6 99.2 77.1 560 39.3 152 3.36 8.40 11.34 115.92 116.5 1:5.65 Open Standard"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Suzuki",
+        "GSF1250 Bandit",
+        2007,
+        11.34,
+        186.6,
+        "Motorcycle Consumer News 8/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#19: "Street Triple 8/08 $7999 I-3 6 90.6 43.5 441 38.7 141 3.41 7.98 11.17 120.06 118.0 1:4.56 Middleweight Standard"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Triumph",
+        "Street Triple 675",
+        2008,
+        11.17,
+        193.2,
+        "Motorcycle Consumer News 8/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#20: "FJR1300A '13 2/13 $15,890 I-4 5 129.3 91.1 669 41.2 150.7 3.18 7.61 11.07 118.83 126.5 1:5.2 Open Sport-Tourer"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Yamaha",
+        "FJR1300",
+        2013,
+        11.07,
+        191.2,
+        "Motorcycle Consumer News 2/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#21: "SR400 12/14 $5990 1 5 22.83 19.78 380.5 49.0 80.9 11.16 n/a 17.36 72.70 127.1 1:16.7 Middleweight Standard"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Yamaha",
+        "SR400",
+        2014,
+        17.36,
+        117.0,
+        "Motorcycle Consumer News 12/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#22: "VMax 7/09 $17,999 V-4 5 173.3 110.92 694 28.3 137.6 3.00 6.00 10.30 136.44 124.8 1:4.00 Heavyweight Cruiser"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Yamaha",
+        "VMAX 1700",
+        2009,
+        10.3,
+        219.6,
+        "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#23: "YZF-R1 ’02 8/02 $10,299 I-4 6 127.2 70.4 439 41.5 173 2.99 5.79 10.17 136.56 115.3 1:3.45 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Yamaha",
+        "YZF-R1",
+        2002,
+        10.17,
+        219.8,
+        "Motorcycle Consumer News 8/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#29: "CBR1000RR 11/04 $10,999 I-4 6 136.1 71.4 463 41.0 177 3.19 5.90 10.26 139.82 114.4 1:3.40 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Honda",
+        "CBR 1000RR Fireblade",
+        2004,
+        10.26,
+        225.0,
+        "Motorcycle Consumer News 11/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#31: "CBR1000RR 7/06 $11,299 I-4 6 142.6 73.3 449 37.7 177 3.00 5.54 9.99 143.39 117.5 1:3.15 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Honda",
+        "CBR 1000RR Fireblade",
+        2006,
+        9.99,
+        230.8,
+        "Motorcycle Consumer News 7/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#34: "CBR600RR C-ABS 7/09 $10,799 I-4 6 99.61 43.01 435 43.1 158.3 3.18 7.03 10.89 125.53 126.0 1:4.36 Middleweight Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Honda",
+        "CBR 600RR",
+        2009,
+        10.89,
+        202.0,
+        "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#35: "CBR1000RR '08 10/08 $11,599 I-4 6 150.9 75.7 440 38.5 178 2.95 5.50 9.94 143.12 122.8 1:2.91 Open Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Honda",
+        "CBR1000RR",
+        2008,
+        9.94,
+        230.3,
+        "Motorcycle Consumer News 10/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#36: "CBR1100XX ’97 4/97 $11,499 I-4 6 132.9 76.4 555 41.7 170 2.91 6.06 10.24 134.52 112.4 1:4.18 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Honda",
+        "CBR1100XX",
+        1997,
+        10.24,
+        216.5,
+        "Motorcycle Consumer News 4/97 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#38: "RC51 ’03 4/03 $10,999 V-2 6 115.9 69.8 482 35.5 168 3.10 6.55 10.57 132.79 115.2 1:4.16 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Honda",
+        "VTR1000 SP2 (RC51)",
+        2003,
+        10.57,
+        213.7,
+        "Motorcycle Consumer News 4/03 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#40: "Ninja 1000 1/11 $10,999 I-4 6 122.48 72.68 498 41.4 152.8 2.91 6.28 10.50 129.11 116.5 1:4.07 Open Sport-Tourer"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Kawasaki",
+        "Ninja 1000",
+        2011,
+        10.5,
+        207.8,
+        "Motorcycle Consumer News 1/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#41: "Ninja 1000 ABS 1/14 $11,999 I-4 6 126.5 74.9 512.5 41.6 149.29 3.01 6.28 10.49 130.38 124.2 1:4.05 Open Sport-Tourer"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Kawasaki",
+        "Ninja 1000",
+        2014,
+        10.49,
+        209.8,
+        "Motorcycle Consumer News 1/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#42: "Ninja 300 12/12 $4799 I-2 6 34.77 17.45 385 54.1 106 6.41 n/a 14.67 87.70 124.6 1:11.07 Lightweight Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Kawasaki",
+        "Ninja 300",
+        2013,
+        14.67,
+        141.1,
+        "Motorcycle Consumer News 12/12 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#43: "ZX-10R 11/04 $10,999 I-4 6 148.2 76.1 432 42.0 184 3.12 5.65 10.02 145.58 115.5 1:2.91 Open Sport-Touring"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Kawasaki",
+        "Ninja ZX-10R",
+        2004,
+        10.02,
+        234.3,
+        "Motorcycle Consumer News 11/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#45: "ZX-12R 5/02 $10,999 I-4 6 161.2 91.2 545 32.1 186 2.91 5.49 9.90 143.59 110.9 1:3.38 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Kawasaki",
+        "Ninja ZX-12R",
+        2002,
+        9.9,
+        231.1,
+        "Motorcycle Consumer News 5/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#47: "Ninja ZX-14R 7/12 $14,699 I-4 6 189.34 112.09 584 32.9 186 2.77 5.08 9.62 149.00 116.03 1:3.09 Open Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Kawasaki",
+        "Ninja ZX-14R",
+        2012,
+        9.62,
+        239.8,
+        "Motorcycle Consumer News 7/12 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#48: "ZX-9R ’02 12/02 $9499 I-4 6 121.2 66.4 470 41.8 168 3.04 5.98 10.33 134.93 117.1 1:3.88 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Kawasaki",
+        "Ninja ZX-9R",
+        2002,
+        10.33,
+        217.1,
+        "Motorcycle Consumer News 12/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#50: "Z1000 ABS '14 3/14 $11,999 I-4 6 122.8 70.8 475.5 39.2 143.9 3.24 6.48 10.55 126.33 122.2 1:3.87 Open Standard"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Kawasaki",
+        "Z1000",
+        2014,
+        10.55,
+        203.3,
+        "Motorcycle Consumer News 3/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#51: "ZRX-1200R 6/01 $7899 I-4 5 111.7 80.7 535 46.8 147 3.00 7.15 10.85 121.13 117.6 1:4.79 Open Standard"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Kawasaki",
+        "ZRX1200R",
+        2001,
+        10.85,
+        194.9,
+        "Motorcycle Consumer News 6/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#53: "Ninja ZX-14 '08 2/08 $11,699 I-4 6 163.1 101.6 563 35.2 186 2.78 5.35 9.83 143.44 119.8 1:3.45 Open Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Kawasaki",
+        "ZZR1400",
+        2008,
+        9.83,
+        230.8,
+        "Motorcycle Consumer News 2/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#54: "Ninja ZX-14 7/06 $11,499 I-4 6 163.3 100.6 560 35.6 186 2.90 5.41 9.89 143.76 117.5 1:3.43 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Kawasaki",
+        "ZZR1400",
+        2006,
+        9.89,
+        231.4,
+        "Motorcycle Consumer News 7/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#57: "GSX-R1000 ’02 4/02 $10,399 I-4 6 139.0 75.4 435 38.6 173 2.95 5.58 9.99 142.52 121.4 1:3.13 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Suzuki",
+        "GSX-R 1000",
+        2002,
+        9.99,
+        229.4,
+        "Motorcycle Consumer News 4/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#59: "GSX-R750 '11 8/11 $11,999 I-4 6 121.2 52.69 415.5 44.0 170.1 3.13 6.42 10.53 130.93 123.36 1:3.43 Middleweight Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Suzuki",
+        "GSX-R 750",
+        2011,
+        10.53,
+        210.7,
+        "Motorcycle Consumer News 8/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#60: "GSX-R750 ’07 11/06 $9999 I-4 6 118.91 51.24 437 41.3 174 3.25 6.50 10.60 132.41 119.2 1:3.68 Middleweight Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Suzuki",
+        "GSX-R750 K6",
+        2007,
+        10.6,
+        213.1,
+        "Motorcycle Consumer News 11/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#62: "GSX1300R Hayabusa '08 2/08 $11,999 I-4 6 171.0 102.3 577 42.5 186 2.78 5.30 9.77 145.97 111.7 1:3.37 Open Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Suzuki",
+        "Hayabusa",
+        2008,
+        9.77,
+        234.9,
+        "Motorcycle Consumer News 2/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#63: "TL1000R 8/98 $9499 V-2 6 112.0 67.9 509 39.1 166 3.22 6.93 10.79 129.54 115.8 1:4.54 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Suzuki",
+        "TL1000R",
+        1998,
+        10.79,
+        208.5,
+        "Motorcycle Consumer News 8/98 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#65: "Daytona 955 12/01 $10,999 I-3 6 121.4 64.4 483 47.5 161 3.07 6.60 10.60 129.52 116.6 1:3.98 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Triumph",
+        "Daytona 955i",
+        2002,
+        10.6,
+        208.4,
+        "Motorcycle Consumer News 12/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#67: "Speed Triple 1050 ’06 2/06 $9999 I-3 6 110.4 69.5 488 40.6 143 3.25 6.98 10.82 125.01 104.8 1:4.42 Open Standard"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Triumph",
+        "Speed Triple 1050",
+        2006,
+        10.82,
+        201.2,
+        "Motorcycle Consumer News 2/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#71: "FZ1 ’06 6/06 $9099 I-4 6 126.6 65.7 494 37.4 154 3.23 6.68 10.74 123.22 114.4 1:3.90 Open Standard"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Yamaha",
+        "FZ1 Fazer",
+        2006,
+        10.74,
+        198.3,
+        "Motorcycle Consumer News 6/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#73: "FZ6 3/04 $6499 I-4 6 85.8 41.5 460 39.4 136 3.44 8.05 11.32 118.01 116.5 1:5.36 Middleweight Standard"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Yamaha",
+        "FZ6",
+        2004,
+        11.32,
+        189.9,
+        "Motorcycle Consumer News 3/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#75: "FZ6 ’07 5/07 $6849 I-4 6 85.6 42.0 464 52.8 141 3.65 9.05 11.70 114.19 114.9 1:5.42 Middleweight Standard"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Yamaha",
+        "FZ6",
+        2007,
+        11.7,
+        183.8,
+        "Motorcycle Consumer News 5/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#77: "V-Max 4/97 $10,499 V-4 5 113.5 83.1 631 34.2 145 3.33 7.74 11.09 121.49 122.3 1:5.56 Heavyweight Cruiser"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Yamaha",
+        "VMAX 1200",
+        1997,
+        11.09,
+        195.5,
+        "Motorcycle Consumer News 4/97 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#79: "YZF-R1S 6/04 $10,599 I-4 6 144.5 68.9 446 41.6 179 3.04 5.42 9.90 144.98 117.3 1:3.09 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Yamaha",
+        "YZF-R1",
+        2004,
+        9.9,
+        233.3,
+        "Motorcycle Consumer News 6/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#81: "YZF-R1 ’07 3/07 $11,599 I-4 6 156.7 75.5 459 36.0 182 2.94 5.46 9.88 145.50 117.9 1:2.93 Open Sportbike"
+    # URL: https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news
+    (
+        "Yamaha",
+        "YZF-R1",
+        2007,
+        9.88,
+        234.2,
+        "Motorcycle Consumer News 3/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
+    ),
+    # Duet January 2027, 2-3#83: "YZF-R1 '10 2/10 $13,290 I-4 6 153.77 76.28 471.5 29.4 176.7 2.88 5.60 10.05 138.51 124.0 1:3.06 Open Sportbike"
+    # URL: https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf
+    (
+        "Yamaha",
+        "YZF-R1",
+        2010,
+        10.05,
+        222.9,
+        "Motorcycle Consumer News 2/10 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+        "motorcycle consumer news",
     ),
 ]
 

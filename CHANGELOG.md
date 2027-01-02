@@ -11,6 +11,28 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Added — Duet's January measured tests (2027-01-02)
+- 95 measured tests from Duet's January results, each read twice: 10 first
+  tests (Tiger Sport 660, G 310 R, GK350, Pulsar NS160, Hornet 2.0, Apache
+  RTR 180, Forty-Eight, Bonneville Bobber, CB500X, SRK 400) and 85 second
+  tests, 48 of them from Motorcycle Consumer News's Performance Index
+  (Stalker radar, corrected; the test bike's wet weight and rear-wheel power
+  as row conditions). New rules for MCN (UK) 2024, Motorcyclist, MOTO
+  (Greece), Moto.it and Bike India, all at magazine weight.
+- Held rows corrected: the Ninja H2's "MCN" 9.62 s is Cycle World's 11/15
+  test; the VFR800F moves from an undated MotoStatz figure to Cycle World's
+  2014 test; the 990 RC R's Corner Speed figure is an estimate; the 390 Duke
+  Gen 3 row (the 373 cc bike's page) is removed; the RGV250 row cites
+  Motosprint's print with its weather, weight and wheel power; four
+  second-hand Performance Index rows cite the Index.
+- inSella's 2023 Z650 test scores the catalog's "Z 650" (it had been left
+  out as "no Z650 in the catalog").
+- Headline 0.2311 s over 300 bikes -> 0.2229 s over 309, bias -0.060 ->
+  -0.072 s; no simulated time moved and the references are bit-identical.
+  Four small classes widen on new tests the sim is quick of (commuter,
+  200-300, 300-500 twins, small I4), recorded with ALLOW_REGRESSION
+  (reports/duet_measured_tests_2027_01.md).
+
 ### Fixed — the build optimizer could trade the better launch part away (2026-12-25)
 - Its swap pass could remove a wheelie bar and keep a swingarm extension that
   fixes the same limit, and then find nothing left to improve. It now checks
