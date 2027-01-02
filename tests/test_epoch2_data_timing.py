@@ -141,6 +141,8 @@ FIRST_MOTION_ROWS = {
     # (scripts/duet_measured_tests.json).
     ("Royal Enfield", "Classic 350", 2022),
     ("Kawasaki", "Versys 650", 2015),
+    # 2027-01-02: Otomotif's G 310 R test (scripts/duet_measured_tests_2027_01.json).
+    ("BMW", "G310R", 2017),
 }
 
 #: every corpus row tested by the ZigWheels / BikeDekho team in India (a
@@ -154,6 +156,9 @@ INDIA_VBOX_ROWS = {
     ("Suzuki", "Gixxer 250", 2019),
     ("Yamaha", "FZ25", 2017),
     ("KTM", "Duke 250", 2018),
+    # 2027-01-02 (scripts/duet_measured_tests_2027_01.json)
+    ("Bajaj", "Pulsar NS160", 2017),
+    ("Honda", "Hornet 2.0", 2020),
 }
 
 #: every corpus row timed by inSella's on-board logger from standstill
@@ -214,6 +219,8 @@ ONBOARD_LOGGER_ROWS = {
     ("Triumph", "Speed Twin 1200", 2023),
     # 2026-12-24: the R 1250 GS Exclusive test (Duet task 3).
     ("BMW", "R 1250 GS", 2019),
+    # 2027-01-02: the GK350 test (Duet, scripts/duet_measured_tests_2027_01.json).
+    ("Zontes", "GK350 (2022-2026)", 2022),
 }
 
 #: Bennetts BikeSocial's runway tests with an on-board GPS datalogger: first
@@ -232,6 +239,10 @@ PRINT_400M_ROWS = {
     ("Suzuki", "RGV250 Gamma", 1991),
     # 2026-12-25: Motosprint's own 0-400 m in place of an archive table figure
     ("Honda", "NS400R", 1985),
+    # 2027-01-02: MOTO (Greece) road tests, which time 0-400 m and name no
+    # device (scripts/duet_measured_tests_2027_01.json)
+    ("Honda", "CB500X", 2019),
+    ("QJ Motor", "SRK 400", 2023),
 }
 
 #: rows whose timing convention could NOT be established (aggregators,
@@ -239,7 +250,6 @@ PRINT_400M_ROWS = {
 #: they carry the default rollout_1ft. Pinned so a change is deliberate.
 UNDOCUMENTED_ROWS = {
     ("Kawasaki", "ZZR1400", 2006),
-    ("Kawasaki", "Ninja H2", 2015),
     ("Royal Enfield", "Continental GT 650", 2020),
     ("TVS", "Apache RR 310", 2020),
     ("Honda", "CBR 250R", 2011),
@@ -249,7 +259,6 @@ UNDOCUMENTED_ROWS = {
     ("Ducati", "Diavel V4", 2023),
     ("Suzuki", "V-Strom 1050", 2020),
     ("Kawasaki", "750 H2 Mach IV", 1972),
-    ("KTM", "990 RC R", 2025),
     ("Kawasaki", "Versys 650", 2017),
     ("Kawasaki", "W800", 2020),
     ("KTM", "690 Duke R", 2014),
@@ -257,7 +266,13 @@ UNDOCUMENTED_ROWS = {
     ("Suzuki", "V-Strom 800DE", 2023),
     ("Suzuki", "SV650X", 2019),
     ("Indian", "Scout Bobber", 2025),
+    # 2027-01-02: Bike India's 2010 road test names no device
+    ("TVS", "Apache RTR 180", 2010),
 }
+# 2027-01-02: the Ninja H2 2015 row left this list when it was re-cited to
+# Cycle World's 11/15 test (a US magazine), and the 990 RC R's when its
+# Corner Speed figure was relabelled as the estimate the page says it is
+# (scripts/duet_measured_tests_2027_01.json).
 # 2026-12-24: four rows left this list when they were re-cited to the Cycle
 # World tests their aggregators copied (R1200GS 2014, Continental GT 650
 # 2019, RC30, 701 Supermoto); the 400 m print tests join it.

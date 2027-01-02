@@ -3503,7 +3503,8 @@
    "set": {
     "bike_wet_mass_kg": 179.2,
     "rider_mass_kg": 75.0,
-    "fuel_fraction": 0.54
+    "fuel_fraction": 0.54,
+    "wheel_power_hp": 80.1
    },
    "evidence": [
     {
@@ -3515,9 +3516,18 @@
      ],
      "reads": 2,
      "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json)."
+    },
+    {
+     "source": "Motociclismo 12-1985, RG500 road test (p.134)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/suzuki-rg500-11.jpg",
+     "quotes": [
+      "Alla ruota 81,25-10000"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-4 row 1 (scripts/duet_measured_tests_2027_01.json)."
     }
    ],
-   "note": "The magazine weighed the bike at 170 kg without petrol and ran it with 5 kg of fuel and a 75 kg rider. The sim's full tank for this bike is 9.2 kg, so the row sets a full-tank weight of 179.2 kg and 0.54 of a tank: the bike on the line then weighs the stated 175 kg. The test period's temperatures are given only as a range (+21 to +6 C) and are not set."
+   "note": "The magazine weighed the bike at 170 kg without petrol and ran it with 5 kg of fuel and a 75 kg rider. The sim's full tank for this bike is 9.2 kg, so the row sets a full-tank weight of 179.2 kg and 0.54 of a tank: the bike on the line then weighs the stated 175 kg. The test period's temperatures are given only as a range (+21 to +6 C) and are not set. 81,25 CV at the wheel is 80.1 hp (Duet January 2027)."
   },
   {
    "manufacturer": "Suzuki",
@@ -3529,7 +3539,8 @@
    "set": {
     "ambient_temp_c": 13.0,
     "barometric_pressure_hpa": 1021.0,
-    "relative_humidity_pct": 65.0
+    "relative_humidity_pct": 65.0,
+    "wheel_power_hp": 81.9
    },
    "evidence": [
     {
@@ -3540,9 +3551,18 @@
      ],
      "reads": 2,
      "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json)."
+    },
+    {
+     "source": "Motosprint, three-bike test (1985-86), p.68",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/suzuk-rg500-motosprint-07.jpg",
+     "quotes": [
+      "Potenza massima alla ruota (CV/giri) 83,07/10000"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-4 row 2 (scripts/duet_measured_tests_2027_01.json)."
     }
    ],
-   "note": "Wind 0,6 m/s with no direction: not set. Rider weight and fuel are not on the pages read (the times are 'con solo pilota')."
+   "note": "Wind 0,6 m/s with no direction: not set. Rider weight and fuel are not on the pages read (the times are 'con solo pilota'). 83,07 CV at the wheel is 81.9 hp (Duet January 2027)."
   },
   {
    "manufacturer": "Aprilia",
@@ -3577,7 +3597,12 @@
    "test": "Motosprint 1985 road test",
    "set": {
     "rider_mass_kg": 80.0,
-    "fuel_fraction": 0.89
+    "fuel_fraction": 0.89,
+    "ambient_temp_c": 27.0,
+    "barometric_pressure_hpa": 1030.0,
+    "relative_humidity_pct": 40.0,
+    "bike_wet_mass_kg": 182.1,
+    "wheel_power_hp": 58.0
    },
    "evidence": [
     {
@@ -3588,9 +3613,2144 @@
      ],
      "reads": 2,
      "note": "A page scan read twice for the Duet results (scripts/duet_measured_tests.json, row 76)."
+    },
+    {
+     "source": "Motosprint, Honda NS 400 R road test (1985, p.45)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/honda-ns400-85-motosprint-07.jpg",
+     "quotes": [
+      "CONDIZIONI METEOROLOGICHE: Pressione atmosferica: 1030 mb. Temperatura: 27 °C. Umidità relativa: 40%.",
+      "In ordine di marcia effettivo: kg 178,800 kg / Nota: dato riscontrato col pieno di lubrificante più 5 kg di carburante.",
+      "Potenza massima alla ruota: Cv 58,82 a giri 9500"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-4 row 76 (scripts/duet_measured_tests_2027_01.json)."
     }
    ],
-   "note": "An 80 kg rider and 10 litres of fuel (7.4 kg at 0.74 kg/L); the sim's full tank for this bike is 8.3 kg, so 0.89 of a tank. The printed time is the best of five runs. Weather and venue are not on the pages read."
+   "note": "An 80 kg rider and 10 litres of fuel (7.4 kg at 0.74 kg/L); the sim's full tank for this bike is 8.3 kg, so 0.89 of a tank. The printed time is the best of five runs. Weather and venue are not on the pages read. Duet January 2027: 1030 mb, 27 °C, 40 % printed; 178.8 kg with lubricants and 5 kg of fuel, so the full-tank weight is 182.1 kg (178.8 - 5 + 8.33, as the sim's tank); 58,82 CV at the wheel is 58.0 hp."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "RC30 (VFR750R)",
+   "year": 1988,
+   "test_id": "motociclismo",
+   "profile": null,
+   "test": "Motociclismo magazine 1/1989 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy)",
+   "set": {
+    "ambient_temp_c": 6.0,
+    "relative_humidity_pct": 65.0,
+    "barometric_pressure_hpa": 1022.0,
+    "wind_speed_ms": 2.0,
+    "wind_direction_deg": 0.0,
+    "rider_mass_kg": 75.0,
+    "bike_wet_mass_kg": 211.3,
+    "fuel_fraction": 0.44,
+    "wheel_power_hp": 97.6
+   },
+   "evidence": [
+    {
+     "source": "Motociclismo magazine 1/1989 road test, 0-400 m, Pirelli track Vizzola Ticino (Italy)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/bimota-yb4-honda-rc30-motociclismo-13.jpg",
+     "quotes": [
+      "temperatura 6°C, umidità 65%, pressione 1022 mbar, vento contrario 2 m/s",
+      "carico di 80 kg. (pilota 75, carburante 5)",
+      "Peso senza benzina 200 kg",
+      "98,93 CV at 11.000 rpm at the wheel"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, A#4 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Headwind ('vento contrario') of 2 m/s: wind_direction_deg 0 is a headwind. The bike weighed 200 kg without petrol and ran with 5 kg of fuel and a 75 kg rider; the sim's full tank for this bike is 11.27 kg, so the full-tank weight is 211.3 kg and 0.44 of a tank is on board. 98,93 CV at the wheel is 97.6 hp."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "RC30 (VFR750R)",
+   "year": 1988,
+   "test_id": "motosprint",
+   "profile": null,
+   "test": "Motosprint magazine 1988 road test, 0-400 m (Italy, group test with the Ducati 851)",
+   "set": {
+    "wheel_power_hp": 95.9
+   },
+   "evidence": [
+    {
+     "source": "Motosprint magazine 1988 road test, 0-400 m (Italy, group test with the Ducati 851)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/ducati-851-88-motosprint-28.jpg",
+     "quotes": [
+      "CON SOLO PILOTA [...] 0-400 m 11\"59 191,346",
+      "71,48 kW (97,21 CV) at 11.200 rpm at the wheel (p.90)"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, A#5 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "97,21 CV at the wheel is 95.9 hp. The 201,3 kg 'in ordine di marcia' is not set: the fuel on board when it was weighed is not printed. The page says the clutch burnt at the sixth attempt."
+  },
+  {
+   "manufacturer": "Benelli",
+   "model": "502C",
+   "year": 2020,
+   "test_id": "otomotif",
+   "profile": null,
+   "test": "Otomotif Racelogic instrumented 402m test (Indonesia, 2/2020)",
+   "set": {
+    "rider_body_mass_kg": 60.0
+   },
+   "evidence": [
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 2/2020)",
+     "url": "https://otomotifnet.gridoto.com/read/232027806/test-ride-benelli-502c-performa-handling-hingga-konsumsi-bensin?page=all",
+     "quotes": [
+      "0-402 m : 15,4 Detik (@132,7 km/jam)",
+      "60 kg (170 cm)"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#1 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "The tester's stated body weight; riding gear is added."
+  },
+  {
+   "manufacturer": "Benelli",
+   "model": "Leoncino 500",
+   "year": 2019,
+   "test_id": "gridoto",
+   "profile": null,
+   "test": "GridOto Racelogic instrumented 402m test (Indonesia, 3/2019)",
+   "set": {
+    "wheel_power_hp": 37.67
+   },
+   "evidence": [
+    {
+     "source": "GridOto Racelogic instrumented 402m test (Indonesia, 3/2019)",
+     "url": "https://www.gridoto.com/read/221674033/ulasan-lengkap-benelli-leoncino-500-moge-menengah-ramah-buat-pemula?page=all",
+     "quotes": [
+      "0-402 cukup 14,8 detik",
+      "37,67 Hp/8.370 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#3 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Wheel power on GridOto's dyno. The 186 kg in the text is not set: the page does not say it was weighed."
+  },
+  {
+   "manufacturer": "KTM",
+   "model": "RC 390",
+   "year": 2022,
+   "test_id": "cycle world 6/22",
+   "profile": null,
+   "test": "Cycle World 6/22 (RC 390 road test)",
+   "set": {
+    "bike_wet_mass_kg": 165.6,
+    "wheel_power_hp": 40.2
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 6/22 (RC 390 road test)",
+     "url": "https://www.cycleworld.com/story/motorcycle-reviews/ktm-rc-390-review-2022/",
+     "quotes": [
+      "13.99 sec. @ 94.29 mph",
+      "Cycle World Measured Wet Weight: 365 lb.",
+      "40.2 hp @ 8,850 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#9 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 400",
+   "year": 2019,
+   "test_id": "cycle world 4/19",
+   "profile": null,
+   "test": "Cycle World 4/19 (Ninja 400 vs YZF-R3 comparison test)",
+   "set": {
+    "wheel_power_hp": 43.4
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 4/19 (Ninja 400 vs YZF-R3 comparison test)",
+     "url": "https://i0.wp.com/www.cycleworld.com/wp-content/uploads/2026/10/cw-20190401-page-065.jpg?ssl=1",
+     "quotes": [
+      "13.19 SEC. @ 102.5 MPH",
+      "43.4 HP @ 9,900 RPM"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#27 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "The panel prints a dry weight (371 lb), which is not used."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "M1000RR",
+   "year": 2021,
+   "test_id": "cycle world 4/22",
+   "profile": null,
+   "test": "Cycle World 4/22 (M 1000 RR, RSV4 Factory, Panigale V4 SP2 comparison test)",
+   "set": {
+    "bike_wet_mass_kg": 196.4,
+    "wheel_power_hp": 179.2
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 4/22 (M 1000 RR, RSV4 Factory, Panigale V4 SP2 comparison test)",
+     "url": "https://www.cycleworld.com/racing-into-a-new-realm/",
+     "quotes": [
+      "10.54 Sec. @ 150.10 MPH",
+      "433 lb.",
+      "179.2 HP @ 13,960 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#39 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Gixxer SF 250",
+   "year": 2021,
+   "test_id": "otorider",
+   "profile": null,
+   "test": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 12/2021)",
+   "set": {
+    "rider_body_mass_kg": 80.0
+   },
+   "evidence": [
+    {
+     "source": "OtoRider Racelogic Performance Box instrumented 402m test (Indonesia, 12/2021)",
+     "url": "https://otorider.com/berita/2021/akselerasi-suzuki-gixxer-sf-250-100-km-jam-lebih-dari-10-detik-akscciggtik",
+     "quotes": [
+      "402 meter membutuhkan waktu 17,7 detik",
+      "80 kg"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#47 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "The tester's stated weight, taken as body weight; riding gear is added."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR300R",
+   "year": 2015,
+   "test_id": "cycle world 5/15",
+   "profile": null,
+   "test": "Cycle World 5/15 (four-bike entry-level sportbike comparison test)",
+   "set": {
+    "wheel_power_hp": 27.7
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 5/15 (four-bike entry-level sportbike comparison test)",
+     "url": "https://www.cycleworld.com/2015/05/18/four-affordable-sub-400cc-entry-level-sportbike-motorcycle-review-comparison-test-photos-specifications",
+     "quotes": [
+      "15.15 sec. @ 82.89 mph",
+      "27.7 hp @ 8390 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#48 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR300R",
+   "year": 2015,
+   "test_id": "motorcyclist 9/15",
+   "profile": null,
+   "test": "Motorcyclist 9/15 (US) small sportbike comparison test (corrected quarter mile)",
+   "set": {
+    "bike_wet_mass_kg": 162.8,
+    "wheel_power_hp": 27.8
+   },
+   "evidence": [
+    {
+     "source": "Motorcyclist 9/15 (US) small sportbike comparison test (corrected quarter mile)",
+     "url": "https://www.motorcyclistonline.com/small-sportbike-comparison-four-entry-level-sportbikes-review-motorcyclist-magazine/",
+     "quotes": [
+      "CORRECTED 1/4-MILE 15.23 sec. @ 84.3 mph",
+      "359/339 lb.",
+      "27.8 hp"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#49 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Measured weight tank full / empty; the full-tank figure is set. The correction's basis is not printed, so no altitude is set."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "M 1000 R",
+   "year": 2023,
+   "test_id": "cycle world 9/23",
+   "profile": null,
+   "test": "Cycle World 9/23 (hyper-naked comparison test)",
+   "set": {
+    "bike_wet_mass_kg": 198.2,
+    "wheel_power_hp": 185.1
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 9/23 (hyper-naked comparison test)",
+     "url": "https://www.cycleworld.com/motorcycle-reviews/hyper-naked-motorcycles-comparison-test-review-part-2-2023/",
+     "quotes": [
+      "10.33 sec. @ 145.39 mph",
+      "437 lb. wet weight",
+      "185.1 hp at 13,400 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#62 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FJR1300",
+   "year": 2013,
+   "test_id": "cycle world 7/13",
+   "profile": null,
+   "test": "Cycle World 7/13 (sport-touring comparison test)",
+   "set": {
+    "wheel_power_hp": 124.9
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 7/13 (sport-touring comparison test)",
+     "url": "https://www.cycleworld.com/2013/06/25/2013-sport-touring-motorcycle-comparison-test-review-photos-specs/",
+     "quotes": [
+      "10.86 sec. @ 122.86 mph | 11.62 sec. @ 115.15 mph | 10.93 sec. @ 122.60 mph",
+      "124.9 @ 8200 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#71 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "The Yamaha is the last column of three."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VFR800F Interceptor",
+   "year": 2014,
+   "test_id": "motorcyclist road test",
+   "profile": null,
+   "test": "Motorcyclist road test (US), VFR800F (corrected quarter mile)",
+   "set": {
+    "bike_wet_mass_kg": 243.1,
+    "wheel_power_hp": 94.3
+   },
+   "evidence": [
+    {
+     "source": "Motorcyclist road test (US), VFR800F (corrected quarter mile)",
+     "url": "https://motorcyclistonline.com/reviews/honda-vfr800-interceptor-road-test",
+     "quotes": [
+      "Corrected 1/4-mile 11.69 sec. @ 119.55 mph",
+      "536/502 lbs",
+      "94.3 hp at 10,000 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#76 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Tank full / empty; the full-tank figure is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-S750",
+   "year": 2015,
+   "test_id": "cycle world 7/15",
+   "profile": null,
+   "test": "Cycle World 7/15 (GSX-S750 vs FZ-09 comparison test)",
+   "set": {
+    "wheel_power_hp": 99.1
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 7/15 (GSX-S750 vs FZ-09 comparison test)",
+     "url": "https://www.cycleworld.com/2015/07/20/2015-suzuki-gsx-s750-vs-yamaha-fz-09-naked-middleweight-motorcycle-comparison-test-review-photos-specifications",
+     "quotes": [
+      "1/4 MILE|11.01 sec. @ 119.75 mph|10.66 sec. @ 125.37 mph",
+      "99.1 hp @ 10,170 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#77 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Z 650",
+   "year": 2017,
+   "test_id": "cycle world 5/17",
+   "profile": null,
+   "test": "Cycle World 5/17 (Z650 vs SV650 vs FZ-07 comparison test)",
+   "set": {
+    "wheel_power_hp": 59.9
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 5/17 (Z650 vs SV650 vs FZ-07 comparison test)",
+     "url": "https://www.cycleworld.com/kawasaki-z650-vs-suzuki-sv650-vs-yamaha-fz-07-comparison-test",
+     "quotes": [
+      "1/4 mile | 12.41 sec. @ 102.96 mph",
+      "59.9 @ 7960 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#82 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-8R",
+   "year": 2024,
+   "test_id": "cycle world 7/24",
+   "profile": null,
+   "test": "Cycle World 7/24 (GSX-8R, Daytona 660, YZF-R7 comparison test, 1-ft rollout)",
+   "set": {
+    "bike_wet_mass_kg": 205.5,
+    "wheel_power_hp": 72.7
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 7/24 (GSX-8R, Daytona 660, YZF-R7 comparison test, 1-ft rollout)",
+     "url": "https://www.cycleworld.com/motorcycle-reviews/suzuki-gsx-8r-vs-triumph-daytona-660-vs-yamaha-yzf-r7-comparison-test",
+     "quotes": [
+      "Quarter-Mile 1 ft. Rollout: 11.90 sec. @ 111.36 mph",
+      "453 lb",
+      "72.7 hp @ 8,125 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#85 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R7",
+   "year": 2024,
+   "test_id": "cycle world 7/24",
+   "profile": null,
+   "test": "Cycle World 7/24 (GSX-8R, Daytona 660, YZF-R7 comparison test, 1-ft rollout)",
+   "set": {
+    "bike_wet_mass_kg": 189.6,
+    "wheel_power_hp": 64.8
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 7/24 (GSX-8R, Daytona 660, YZF-R7 comparison test, 1-ft rollout)",
+     "url": "https://www.cycleworld.com/motorcycle-reviews/suzuki-gsx-8r-vs-triumph-daytona-660-vs-yamaha-yzf-r7-comparison-test",
+     "quotes": [
+      "Quarter Mile 1 ft. Rollout: 12.12 sec. @ 110.42 mph",
+      "418 lb",
+      "64.8 hp @ 8,500 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#87 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "XSR900",
+   "year": 2022,
+   "test_id": "cycle world 5/22",
+   "profile": null,
+   "test": "Cycle World 5/22 (XSR900 first ride, measured)",
+   "set": {
+    "bike_wet_mass_kg": 194.1,
+    "wheel_power_hp": 106.0
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 5/22 (XSR900 first ride, measured)",
+     "url": "https://www.cycleworld.com/story/motorcycle-reviews/yamaha-xsr900-first-ride-2022/",
+     "quotes": [
+      "10.97 sec. @ 126.41 mph",
+      "Cycle World Measured Wet Weight: 428 lb.",
+      "Cycle World Measured Horsepower: 106 hp @ 10,000 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-2#15 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "MT-09",
+   "year": 2021,
+   "test_id": "cycle world 1/22",
+   "profile": null,
+   "test": "Cycle World 1/22 (MT-09 SP first ride, measured)",
+   "set": {
+    "bike_wet_mass_kg": 191.4,
+    "wheel_power_hp": 107.21
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 1/22 (MT-09 SP first ride, measured)",
+     "url": "https://www.cycleworld.com/story/motorcycle-reviews/2021-yamaha-mt-09-sp-first-ride-review/",
+     "quotes": [
+      "11.22 sec. @ 125.77 mph",
+      "Cycle World Measured Wet Weight: 422 lb.",
+      "Cycle World Measured Horsepower: 107.21 hp @ 9,930 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-2#20 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CB500F",
+   "year": 2022,
+   "test_id": "cycle world 6/22",
+   "profile": null,
+   "test": "Cycle World 6/22 (CB500F and CBR500R road test)",
+   "set": {
+    "bike_wet_mass_kg": 189.1,
+    "wheel_power_hp": 43.14
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 6/22 (CB500F and CBR500R road test)",
+     "url": "https://www.cycleworld.com/story/motorcycle-reviews/honda-cbr500r-abs-cb500f-abs-review-2022/",
+     "quotes": [
+      "CB500F: \"14.30 sec. @ 94.19 mph\"",
+      "Cycle World Measured Wet Weight: 417 lb. (CB500F)",
+      "43.14 hp @ 8,270 rpm (CB500F)"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-2#26 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Tiger Sport 660",
+   "year": 2023,
+   "profile": null,
+   "test": "Cycle World 1/23 (middleweight adventure-touring comparison test)",
+   "set": {
+    "bike_wet_mass_kg": 222.7,
+    "wheel_power_hp": 71.82
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 1/23 (middleweight adventure-touring comparison test)",
+     "url": "https://www.cycleworld.com/motorcycle-reviews/middleweight-adventure-touring-motorcycle-comparison-test/",
+     "quotes": [
+      "Quarter-Mile: 12.90 sec. @ 103.42 mph",
+      "Cycle World Measured Wet Weight: 491 lb.",
+      "71.82 hp @ 10,100 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-5a#8 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "G310R",
+   "year": 2017,
+   "profile": null,
+   "test": "Otomotif Racelogic instrumented 402m test (Indonesia, 7/2017)",
+   "set": {
+    "rider_body_mass_kg": 57.0,
+    "wheel_power_hp": 27.6
+   },
+   "evidence": [
+    {
+     "source": "Otomotif Racelogic instrumented 402m test (Indonesia, 7/2017)",
+     "url": "https://otomotifnet.gridoto.com/read/231143017/data-lengkap-test-ride-bmw-g310-r-tes-dyno-dan-data-akselerasi?page=all",
+     "quotes": [
+      "0 – 402 meter: 15,9 detik (133,9 km/j)",
+      "57 kg",
+      "27,98 dk at 9800 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-5a#15 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "'dk' (daya kuda) is metric horsepower: 27,98 dk is 27.6 hp. The tester's stated body weight; riding gear is added."
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "Forty-Eight (2016-2022)",
+   "year": 2016,
+   "profile": null,
+   "test": "Cycle World 3/16 (cruiser comparison test)",
+   "set": {
+    "wheel_power_hp": 61.6
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 3/16 (cruiser comparison test)",
+     "url": "https://www.cycleworld.com/2016/03/24/harley-forty-eight-vs-kawasaki-vulcan-s-cafe-vs-star-bolt-c-spec-cruiser-comparison-motorcycle-review/",
+     "quotes": [
+      "1/4 MILE | 13.23 sec. @ 98.18 mph",
+      "61.6 @ 5550 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-5a#95 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Bonneville Bobber",
+   "year": 2017,
+   "profile": null,
+   "test": "Cycle World 5/17 (cruiser comparison test)",
+   "set": {
+    "wheel_power_hp": 72.5
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 5/17 (cruiser comparison test)",
+     "url": "https://www.cycleworld.com/california-cruising-on-harley-davidson-street-bob-triumph-bonneville-bobber-and-indian-scout/",
+     "quotes": [
+      "1/4 mile: 12.47 sec. @ 103.33 mph",
+      "72.5 @ 6130 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-5a#101 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Indian",
+   "model": "Scout",
+   "year": 2017,
+   "test_id": "cycle world 5/17",
+   "profile": null,
+   "test": "Cycle World 5/17 (cruiser comparison test)",
+   "set": {
+    "wheel_power_hp": 82.7
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 5/17 (cruiser comparison test)",
+     "url": "https://www.cycleworld.com/california-cruising-on-harley-davidson-street-bob-triumph-bonneville-bobber-and-indian-scout/",
+     "quotes": [
+      "Indian Scout 12.64 sec. @ 105.03 mph",
+      "82.7 hp"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-5a#101-scout (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Printed with the test; the figures were read twice by Duet."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CB500X",
+   "year": 2019,
+   "profile": null,
+   "test": "MOTO magazine (Greece) road test, 0-400 m (2019 bike; device not named)",
+   "set": {
+    "bike_wet_mass_kg": 201.0,
+    "wheel_power_hp": 41.9
+   },
+   "evidence": [
+    {
+     "source": "MOTO magazine (Greece) road test, 0-400 m (2019 bike; device not named)",
+     "url": "https://www.motomag.gr/news/dokimes-moto/dokimi-honda-cb500x-2019-2021-eidika-shediasmeno-gia-tin-a2-kai-oloys-toys-alloys",
+     "quotes": [
+      "ΑΠΟΣΤΑΣΗ ΑΠΟ ΣΤΑΣΗ | 0-400 | 15.10 | 143.37",
+      "201 kg",
+      "41.9 hp at 8,700 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-5a#114 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "201 kg measured with fuel (187.25 kg without)."
+  },
+  {
+   "manufacturer": "QJ Motor",
+   "model": "SRK 400",
+   "year": 2023,
+   "profile": null,
+   "test": "MOTO magazine (Greece) issue 643 road test, 0-400 m (device not named)",
+   "set": {
+    "bike_wet_mass_kg": 190.0,
+    "wheel_power_hp": 39.35
+   },
+   "evidence": [
+    {
+     "source": "MOTO magazine (Greece) issue 643 road test, 0-400 m (device not named)",
+     "url": "https://qjmotor.gr/wp-content/uploads/MOTOmag_643_QJMOTOR_SRK_400_7p.pdf",
+     "quotes": [
+      "0-400 m: 14,71 sec, 141,79 km/h",
+      "190 kg",
+      "39.35 hp @ 9,700 rpm"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-5a#123 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "190 kg on a scale with the 13.5 l tank full."
+  },
+  {
+   "manufacturer": "Aprilia",
+   "model": "Tuono 1000 R",
+   "year": 2009,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 12/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 213.6,
+    "wheel_power_hp": 108.3
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 12/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Tuono '09 12/08 $12,999 V-2 6 108.3 62.9 471 39.6 157 3.47 7.48 11.10 124.35 110.8 1:4.34 Open Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#1 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 108.3 and 'Wet Weight' 471 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "R nineT",
+   "year": 2014,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 10/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 220.4,
+    "wheel_power_hp": 99.64
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 10/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "R nineT 10/14 $14,900 O-2 6 99.64 74.68 486 44.7 135.3 3.41 8.28 11.31 117.13 126.26 1:4.88 Open-Class Naked"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#2 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 99.64 and 'Wet Weight' 486 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Buell",
+   "model": "1125R",
+   "year": 2008,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 8/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 211.4,
+    "wheel_power_hp": 127.1
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 8/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "1125R 8/08 $11,995 V-2 6 127.1 71.1 466 32.6 158 3.15 6.47 10.51 134.32 133.53 1:3.66 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#3 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 127.1 and 'Wet Weight' 466 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "848",
+   "year": 2008,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 3/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 194.1,
+    "wheel_power_hp": 117.0
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 3/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "848 3/08 $12,995 L-2 6 117.0 62.6 428 41.3 156 3.28 6.93 10.74 129.75 114.0 1:3.66 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#4 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 117.0 and 'Wet Weight' 428 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "996 Biposto",
+   "year": 2000,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 10/00 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 219.5,
+    "wheel_power_hp": 108.4
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 10/00 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "996 10/00 $16,495 L-2 6 108.4 68.3 484 42.8 160 3.11 6.42 10.58 129.26 115.6 1:4.46 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#5 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 108.4 and 'Wet Weight' 484 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Ducati",
+   "model": "999",
+   "year": 2003,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 2/03 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 216.4,
+    "wheel_power_hp": 112.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 2/03 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "999 2/03 $17,695 L-2 6 112.2 68.2 477 44.9 172 2.90 6.20 10.36 132.89 111.6 1:4.25 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#7 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 112.2 and 'Wet Weight' 477 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "V-Rod Muscle",
+   "year": 2010,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 1/10 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 307.3,
+    "wheel_power_hp": 105.0
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 1/10 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "VRSCF V-Rod Muscle 1/10 $18,299 V-2 5 105.0 73.1 677.5 26.8 137.6 3.73 9.06 11.73 113.79 113.7 1:6.45 Heavyweight Cruiser"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#9 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 105.0 and 'Wet Weight' 677.5 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CB1100",
+   "year": 2013,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 7/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 244.9,
+    "wheel_power_hp": 84.16
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 7/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "CB1100 '13 7/13 $9999 I-4 5 84.16 64.62 540 46.0 110* 4.58 10.73 12.52 110.16 136.0 1:6.41 Open Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#10 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 84.16 and 'Wet Weight' 540 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR900RR",
+   "year": 1998,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 5/98 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 208.7,
+    "wheel_power_hp": 111.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 5/98 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "CBR900RR 3&5/98 $9999 I-4 6 111.2 62.5 460 41.0 158 3.13 6.83 10.73 124.56 113.8 1:4.14 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#11 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 111.2 and 'Wet Weight' 460 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR929RR Fireblade",
+   "year": 2000,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 5/00 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 198.7,
+    "wheel_power_hp": 123.8
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 5/00 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "CBR929RR 5/00 $9999 I-4 6 123.8 64.9 438 39.2 165 2.88 6.63 10.12 135.86 113.6 1:3.54 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#13 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 123.8 and 'Wet Weight' 438 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VFR800F Interceptor",
+   "year": 2014,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 11/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 243.1,
+    "wheel_power_hp": 93.9
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 11/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "VFR800F '14 11/14 $12.499 V-4 6 93.9 51.0 536 37.3 140.77 3.60 8.70 11.57 114.25 130.53 1:5.71 Middleweight Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#15 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 93.9 and 'Wet Weight' 536 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSF1250 Bandit",
+   "year": 2007,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 8/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 254.0,
+    "wheel_power_hp": 99.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 8/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Bandit 1250S 8/07 $8299 I-4 6 99.2 77.1 560 39.3 152 3.36 8.40 11.34 115.92 116.5 1:5.65 Open Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#17 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 99.2 and 'Wet Weight' 560 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Street Triple 675",
+   "year": 2008,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 8/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 200.0,
+    "wheel_power_hp": 90.6
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 8/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Street Triple 8/08 $7999 I-3 6 90.6 43.5 441 38.7 141 3.41 7.98 11.17 120.06 118.0 1:4.56 Middleweight Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#19 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 90.6 and 'Wet Weight' 441 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FJR1300",
+   "year": 2013,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 2/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 303.5,
+    "wheel_power_hp": 129.3
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 2/13 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "FJR1300A '13 2/13 $15,890 I-4 5 129.3 91.1 669 41.2 150.7 3.18 7.61 11.07 118.83 126.5 1:5.2 Open Sport-Tourer"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#20 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 129.3 and 'Wet Weight' 669 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "SR400",
+   "year": 2014,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 12/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 172.6,
+    "wheel_power_hp": 22.83
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 12/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "SR400 12/14 $5990 1 5 22.83 19.78 380.5 49.0 80.9 11.16 n/a 17.36 72.70 127.1 1:16.7 Middleweight Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#21 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 22.83 and 'Wet Weight' 380.5 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "VMAX 1700",
+   "year": 2009,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 314.8,
+    "wheel_power_hp": 173.3
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "VMax 7/09 $17,999 V-4 5 173.3 110.92 694 28.3 137.6 3.00 6.00 10.30 136.44 124.8 1:4.00 Heavyweight Cruiser"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#22 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 173.3 and 'Wet Weight' 694 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2002,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 8/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 199.1,
+    "wheel_power_hp": 127.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 8/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "YZF-R1 ’02 8/02 $10,299 I-4 6 127.2 70.4 439 41.5 173 2.99 5.79 10.17 136.56 115.3 1:3.45 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#23 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 127.2 and 'Wet Weight' 439 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2004,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 11/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 210.0,
+    "wheel_power_hp": 136.1
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 11/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "CBR1000RR 11/04 $10,999 I-4 6 136.1 71.4 463 41.0 177 3.19 5.90 10.26 139.82 114.4 1:3.40 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#29 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 136.1 and 'Wet Weight' 463 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 1000RR Fireblade",
+   "year": 2006,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 7/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 203.7,
+    "wheel_power_hp": 142.6
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 7/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "CBR1000RR 7/06 $11,299 I-4 6 142.6 73.3 449 37.7 177 3.00 5.54 9.99 143.39 117.5 1:3.15 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#31 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 142.6 and 'Wet Weight' 449 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR 600RR",
+   "year": 2009,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 197.3,
+    "wheel_power_hp": 99.61
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 7/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "CBR600RR C-ABS 7/09 $10,799 I-4 6 99.61 43.01 435 43.1 158.3 3.18 7.03 10.89 125.53 126.0 1:4.36 Middleweight Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#34 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 99.61 and 'Wet Weight' 435 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1000RR",
+   "year": 2008,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 10/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 199.6,
+    "wheel_power_hp": 150.9
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 10/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "CBR1000RR '08 10/08 $11,599 I-4 6 150.9 75.7 440 38.5 178 2.95 5.50 9.94 143.12 122.8 1:2.91 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#35 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 150.9 and 'Wet Weight' 440 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "CBR1100XX",
+   "year": 1997,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 4/97 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 251.7,
+    "wheel_power_hp": 132.9
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 4/97 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "CBR1100XX ’97 4/97 $11,499 I-4 6 132.9 76.4 555 41.7 170 2.91 6.06 10.24 134.52 112.4 1:4.18 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#36 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 132.9 and 'Wet Weight' 555 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VTR1000 SP2 (RC51)",
+   "year": 2003,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 4/03 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 218.6,
+    "wheel_power_hp": 115.9
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 4/03 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "RC51 ’03 4/03 $10,999 V-2 6 115.9 69.8 482 35.5 168 3.10 6.55 10.57 132.79 115.2 1:4.16 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#38 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 115.9 and 'Wet Weight' 482 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 1000",
+   "year": 2011,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 1/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 225.9,
+    "wheel_power_hp": 122.48
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 1/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Ninja 1000 1/11 $10,999 I-4 6 122.48 72.68 498 41.4 152.8 2.91 6.28 10.50 129.11 116.5 1:4.07 Open Sport-Tourer"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#40 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 122.48 and 'Wet Weight' 498 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 1000",
+   "year": 2014,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 1/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 232.5,
+    "wheel_power_hp": 126.5
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 1/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Ninja 1000 ABS 1/14 $11,999 I-4 6 126.5 74.9 512.5 41.6 149.29 3.01 6.28 10.49 130.38 124.2 1:4.05 Open Sport-Tourer"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#41 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 126.5 and 'Wet Weight' 512.5 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja 300",
+   "year": 2013,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 12/12 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 174.6,
+    "wheel_power_hp": 34.77
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 12/12 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Ninja 300 12/12 $4799 I-2 6 34.77 17.45 385 54.1 106 6.41 n/a 14.67 87.70 124.6 1:11.07 Lightweight Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#42 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 34.77 and 'Wet Weight' 385 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-10R",
+   "year": 2004,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 11/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 196.0,
+    "wheel_power_hp": 148.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 11/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "ZX-10R 11/04 $10,999 I-4 6 148.2 76.1 432 42.0 184 3.12 5.65 10.02 145.58 115.5 1:2.91 Open Sport-Touring"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#43 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 148.2 and 'Wet Weight' 432 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-12R",
+   "year": 2002,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 5/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 247.2,
+    "wheel_power_hp": 161.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 5/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "ZX-12R 5/02 $10,999 I-4 6 161.2 91.2 545 32.1 186 2.91 5.49 9.90 143.59 110.9 1:3.38 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#45 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 161.2 and 'Wet Weight' 545 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-14R",
+   "year": 2012,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 7/12 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 264.9,
+    "wheel_power_hp": 189.34
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 7/12 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Ninja ZX-14R 7/12 $14,699 I-4 6 189.34 112.09 584 32.9 186 2.77 5.08 9.62 149.00 116.03 1:3.09 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#47 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 189.34 and 'Wet Weight' 584 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja ZX-9R",
+   "year": 2002,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 12/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 213.2,
+    "wheel_power_hp": 121.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 12/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "ZX-9R ’02 12/02 $9499 I-4 6 121.2 66.4 470 41.8 168 3.04 5.98 10.33 134.93 117.1 1:3.88 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#48 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 121.2 and 'Wet Weight' 470 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Z1000",
+   "year": 2014,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 3/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 215.7,
+    "wheel_power_hp": 122.8
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 3/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Z1000 ABS '14 3/14 $11,999 I-4 6 122.8 70.8 475.5 39.2 143.9 3.24 6.48 10.55 126.33 122.2 1:3.87 Open Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#50 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 122.8 and 'Wet Weight' 475.5 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZRX1200R",
+   "year": 2001,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 6/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 242.7,
+    "wheel_power_hp": 111.7
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 6/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "ZRX-1200R 6/01 $7899 I-4 5 111.7 80.7 535 46.8 147 3.00 7.15 10.85 121.13 117.6 1:4.79 Open Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#51 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 111.7 and 'Wet Weight' 535 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZZR1400",
+   "year": 2008,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 2/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 255.4,
+    "wheel_power_hp": 163.1
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 2/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Ninja ZX-14 '08 2/08 $11,699 I-4 6 163.1 101.6 563 35.2 186 2.78 5.35 9.83 143.44 119.8 1:3.45 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#53 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 163.1 and 'Wet Weight' 563 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "ZZR1400",
+   "year": 2006,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 7/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 254.0,
+    "wheel_power_hp": 163.3
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 7/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Ninja ZX-14 7/06 $11,499 I-4 6 163.3 100.6 560 35.6 186 2.90 5.41 9.89 143.76 117.5 1:3.43 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#54 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 163.3 and 'Wet Weight' 560 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 1000",
+   "year": 2002,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 4/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 197.3,
+    "wheel_power_hp": 139.0
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 4/02 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "GSX-R1000 ’02 4/02 $10,399 I-4 6 139.0 75.4 435 38.6 173 2.95 5.58 9.99 142.52 121.4 1:3.13 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#57 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 139.0 and 'Wet Weight' 435 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R 750",
+   "year": 2011,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 8/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 188.5,
+    "wheel_power_hp": 121.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 8/11 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "GSX-R750 '11 8/11 $11,999 I-4 6 121.2 52.69 415.5 44.0 170.1 3.13 6.42 10.53 130.93 123.36 1:3.43 Middleweight Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#59 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 121.2 and 'Wet Weight' 415.5 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "GSX-R750 K6",
+   "year": 2007,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 11/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 198.2,
+    "wheel_power_hp": 118.91
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 11/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "GSX-R750 ’07 11/06 $9999 I-4 6 118.91 51.24 437 41.3 174 3.25 6.50 10.60 132.41 119.2 1:3.68 Middleweight Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#60 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 118.91 and 'Wet Weight' 437 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "Hayabusa",
+   "year": 2008,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 2/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 261.7,
+    "wheel_power_hp": 171.0
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 2/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "GSX1300R Hayabusa '08 2/08 $11,999 I-4 6 171.0 102.3 577 42.5 186 2.78 5.30 9.77 145.97 111.7 1:3.37 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#62 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 171.0 and 'Wet Weight' 577 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "TL1000R",
+   "year": 1998,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 8/98 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 230.9,
+    "wheel_power_hp": 112.0
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 8/98 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "TL1000R 8/98 $9499 V-2 6 112.0 67.9 509 39.1 166 3.22 6.93 10.79 129.54 115.8 1:4.54 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#63 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 112.0 and 'Wet Weight' 509 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Daytona 955i",
+   "year": 2002,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 12/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 219.1,
+    "wheel_power_hp": 121.4
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 12/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Daytona 955 12/01 $10,999 I-3 6 121.4 64.4 483 47.5 161 3.07 6.60 10.60 129.52 116.6 1:3.98 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#65 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 121.4 and 'Wet Weight' 483 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Triumph",
+   "model": "Speed Triple 1050",
+   "year": 2006,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 2/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 221.4,
+    "wheel_power_hp": 110.4
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 2/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Speed Triple 1050 ’06 2/06 $9999 I-3 6 110.4 69.5 488 40.6 143 3.25 6.98 10.82 125.01 104.8 1:4.42 Open Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#67 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 110.4 and 'Wet Weight' 488 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ1 Fazer",
+   "year": 2006,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 6/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 224.1,
+    "wheel_power_hp": 126.6
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 6/06 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "FZ1 ’06 6/06 $9099 I-4 6 126.6 65.7 494 37.4 154 3.23 6.68 10.74 123.22 114.4 1:3.90 Open Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#71 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 126.6 and 'Wet Weight' 494 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ6",
+   "year": 2004,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 3/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 208.7,
+    "wheel_power_hp": 85.8
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 3/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "FZ6 3/04 $6499 I-4 6 85.8 41.5 460 39.4 136 3.44 8.05 11.32 118.01 116.5 1:5.36 Middleweight Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#73 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 85.8 and 'Wet Weight' 460 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "FZ6",
+   "year": 2007,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 5/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 210.5,
+    "wheel_power_hp": 85.6
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 5/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "FZ6 ’07 5/07 $6849 I-4 6 85.6 42.0 464 52.8 141 3.65 9.05 11.70 114.19 114.9 1:5.42 Middleweight Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#75 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 85.6 and 'Wet Weight' 464 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "VMAX 1200",
+   "year": 1997,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 4/97 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 286.2,
+    "wheel_power_hp": 113.5
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 4/97 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "V-Max 4/97 $10,499 V-4 5 113.5 83.1 631 34.2 145 3.33 7.74 11.09 121.49 122.3 1:5.56 Heavyweight Cruiser"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#77 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 113.5 and 'Wet Weight' 631 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2004,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 6/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 202.3,
+    "wheel_power_hp": 144.5
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 6/04 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "YZF-R1S 6/04 $10,599 I-4 6 144.5 68.9 446 41.6 179 3.04 5.42 9.90 144.98 117.3 1:3.09 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#79 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 144.5 and 'Wet Weight' 446 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2007,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 3/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 208.2,
+    "wheel_power_hp": 156.7
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 3/07 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "YZF-R1 ’07 3/07 $11,599 I-4 6 156.7 75.5 459 36.0 182 2.94 5.46 9.88 145.50 117.9 1:2.93 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#81 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 156.7 and 'Wet Weight' 459 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "YZF-R1",
+   "year": 2010,
+   "test_id": "motorcycle consumer news",
+   "profile": null,
+   "test": "Motorcycle Consumer News 2/10 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 213.9,
+    "wheel_power_hp": 153.77
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News 2/10 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "YZF-R1 '10 2/10 $13,290 I-4 6 153.77 76.28 471.5 29.4 176.7 2.88 5.60 10.05 138.51 124.0 1:3.06 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#83 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 153.77 and 'Wet Weight' 471.5 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Kawasaki",
+   "model": "Ninja H2",
+   "year": 2015,
+   "profile": null,
+   "test": "Cycle World 11/15 (Ninja H2 road test)",
+   "set": {
+    "bike_wet_mass_kg": 240.0
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 11/15, 2015 Kawasaki Ninja H2 road test",
+     "url": "https://www.cycleworld.com/2015/11/06/2015-kawasaki-ninja-h2-sportbike-motorcycle-road-test-review-photos-specifications",
+     "quotes": [
+      "1/4 MILE | 9.62 sec. @ 152.01 mph",
+      "501 lb. tank empty; 529 lb. tank full"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#54 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "529 lb with the tank full is 240.0 kg. Cycle World prints no dyno figure for this test."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "VFR800F Interceptor",
+   "year": 2014,
+   "profile": null,
+   "test": "Cycle World 7/14 (VFR800F road test)",
+   "set": {
+    "bike_wet_mass_kg": 240.9
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 7/14, 2014 Honda VFR800F Interceptor road test",
+     "url": "https://www.cycleworld.com/2014/07/16/2014-honda-vfr800f-interceptor-sportbike-motorcycle-review-photos-specifications-performance-numbers/",
+     "quotes": [
+      "1/4 MILE: 11.37 sec. @ 117.40 mph",
+      "496 lb. tank empty; 531 lb. tank full"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-1#75 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "531 lb with the tank full is 240.9 kg."
+  },
+  {
+   "manufacturer": "Indian",
+   "model": "Scout",
+   "year": 2015,
+   "profile": null,
+   "test": "Motorcycle Consumer News 12/14 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 255.4,
+    "wheel_power_hp": 93.75
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News Performance Index, Winter '14/'15 Edition (January 2015)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "Scout '15 12/14 $10,999 V-2 6 93.75 70.61 563 36.0 125.07 3.81 9.72 11.93 110.05 132.49 1:6.01 Middleweight Cruiser"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#16 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 93.75 and 'Wet Weight' 563 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "BMW",
+   "model": "K1300S",
+   "year": 2008,
+   "profile": null,
+   "test": "Motorcycle Consumer News 6/09 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 255.4,
+    "wheel_power_hp": 151.99
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News Performance Index, Winter '14/'15 Edition (January 2015)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "K1300S 6/09 $15,250 I-4 6 151.99 91.6 563 35.0 174.5 2.79 5.98 10.22 135.04 113.0 1:3.70 Open Sportbike"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#25 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 151.99 and 'Wet Weight' 563 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Harley-Davidson",
+   "model": "VRSCA V-Rod",
+   "year": 2002,
+   "profile": null,
+   "test": "Motorcycle Consumer News 11/01 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 280.8,
+    "wheel_power_hp": 103.2
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News Performance Index, Winter '07/'08 Edition (January 2008)",
+     "url": "https://www.yumpu.com/en/document/view/3097744/performance-index-06-07-motorcycle-consumer-news",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "VRSC V-Rod 11/01 $16,999 V-2 5 103.2 72.0 619 34.1 137 3.52 8.22 11.38 119.07 109.5 1:6.00 Heavyweight Cruiser"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#27 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 103.2 and 'Wet Weight' 619 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "B-King",
+   "year": 2008,
+   "profile": null,
+   "test": "Motorcycle Consumer News 3/08 (Performance Index, Stalker radar, corrected for altitude and pressure)",
+   "set": {
+    "bike_wet_mass_kg": 262.2,
+    "wheel_power_hp": 163.9
+   },
+   "evidence": [
+    {
+     "source": "Motorcycle Consumer News Performance Index, Winter '14/'15 Edition (January 2015)",
+     "url": "https://www.badweatherbikers.com/buell/messages/290431/MCNews_Performance_Chart-873433.pdf",
+     "quotes": [
+      "1/4-mile times and mph, measured by Stalker radar, are corrected for altitude and barometric pressure.",
+      "B-King 3/08 $12,889 I-4 6 163.9 97.2 578 33.8 158 2.86 5.51 9.99 138.42 119.6 1:3.53 Open Standard"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-3#56 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "Columns 'Rear-Wheel HP' 163.9 and 'Wet Weight' 578 lb. The times are printed corrected, so no weather or altitude is set."
+  },
+  {
+   "manufacturer": "Suzuki",
+   "model": "RGV250 Gamma",
+   "year": 1991,
+   "profile": null,
+   "test": "Motosprint magazine 1991 road test, 0-400 m (Italy; InMoto printed the same test)",
+   "set": {
+    "ambient_temp_c": 16.0,
+    "barometric_pressure_hpa": 1016.0,
+    "relative_humidity_pct": 46.0,
+    "bike_wet_mass_kg": 164.5,
+    "wheel_power_hp": 57.1
+   },
+   "evidence": [
+    {
+     "source": "Motosprint, Suzuki RGV 250 Gamma road test (1991)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/suzuki-rgv250-91-10.jpg",
+     "quotes": [
+      "0-400 [...] 12\"59 167,818",
+      "162,300 kg \"Con tutti i liquidi più 5 kg di carburante\"",
+      "T = 16°C; P = 1016 mb; U = 46%; Velocità vento 1,4 m/s",
+      "42,57 kW (57,90 CV) at 11.000 rpm at the wheel"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, A#6 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "162.3 kg with all fluids and 5 kg of fuel; the sim's full tank for this bike is 7.21 kg, so the full-tank weight is 164.5 kg. 57,90 CV at the wheel is 57.1 hp. The wind's direction is not printed, so no wind is set; the fuel carried during the runs is not stated."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "RC30 (VFR750R)",
+   "year": 1990,
+   "profile": null,
+   "test": "Cycle World 6/90 (US-model RC30, 750 comparison test)",
+   "set": {
+    "bike_wet_mass_kg": 215.5
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 6/90, 750 comparison test",
+     "url": "https://i0.wp.com/www.cycleworld.com/wp-content/uploads/2026/10/cw-19900601-page-066.jpg",
+     "quotes": [
+      "12.07 sec. @ 124.13 mph",
+      "Tank empty 449 lb.",
+      "Tank full 475 lb."
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-4 row 77 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "475 lb with the tank full is 215.5 kg. No dyno figure is printed."
+  },
+  {
+   "manufacturer": "Honda",
+   "model": "RC30 (VFR750R)",
+   "year": 1988,
+   "profile": null,
+   "test": "Cycle World 2/88 (RC30 road test)",
+   "set": {
+    "bike_wet_mass_kg": 200.9
+   },
+   "evidence": [
+    {
+     "source": "Cycle World 2/88, RC30 road test",
+     "url": "https://i0.wp.com/www.cycleworld.com/wp-content/uploads/2026/10/cw-19880201-page-065.jpg",
+     "quotes": [
+      "11.84 sec. @ 120 mph",
+      "Tank empty 416 lb.",
+      "Tank full 443 lb."
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-4 row 78 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "443 lb with the tank full is 200.9 kg (Japanese-market bike). No dyno figure is printed."
+  },
+  {
+   "manufacturer": "Yamaha",
+   "model": "RD500LC",
+   "year": 1984,
+   "profile": null,
+   "test": "Motociclismo 10/1984 road test",
+   "set": {
+    "bike_wet_mass_kg": 209.2,
+    "wheel_power_hp": 76.9
+   },
+   "evidence": [
+    {
+     "source": "Motociclismo 12-1985 table (RD500LC, tested 10/1984)",
+     "url": "https://www.motorcyclespecs.co.za/roadtest-galley/suzuki-rg500-12.jpg",
+     "quotes": [
+      "11,955 183,673",
+      "Peso senza benzina kg 200 (93+107)",
+      "77,93-10250 (CV at rpm, al la ruota)"
+     ],
+     "reads": 2,
+     "note": "Duet January 2027, 2-4 row 88 (scripts/duet_measured_tests_2027_01.json)."
+    }
+   ],
+   "note": "200 kg without fuel; the sim's full tank for this bike is 9.24 kg, so the full-tank weight is 209.2 kg. 77,93 CV at the wheel is 76.9 hp. The run's weather is not on the page."
   }
  ],
  "measured_bike": "Sport Rider weighed and dyno-tested the bikes it ran. Where a row's test appears in the magazine's dyno and weight table (scripts/sport_rider_tables.json, 'dyno_and_weight', the row named by 'printed' and 'issue'), the full-tank scale weight and the peak rear-wheel horsepower are that row's conditions. A weight is left out where the full and empty figures cannot both be right, a power where the table's horsepower and torque cells are swapped. Checked by tests/test_benchmark_conditions.py. Motorcyclist weighed the bikes it ran on an Intercomp scale (scripts/motorcyclist_tables.json, the row named by 'printed' and 'last_tested'); its 'wet weight' is taken as full-tank, as 17 of the 22 bikes both magazines weighed carry the same figure in Sport Rider's full-tank column. Its dyno figures are not used (see the rows' notes).",

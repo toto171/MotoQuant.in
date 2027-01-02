@@ -58,6 +58,10 @@ def test_the_file_covers_the_results():
 def test_every_scored_test_is_a_corpus_row():
     corpus = _corpus()
     for t in SCORED:
+        if t.get("superseded_by"):
+            # re-cited by a later batch (the RGV250's InMoto row is now
+            # Motosprint's print of the same test, January 2027)
+            continue
         r = t["row"]
         row = (
             r["manufacturer"],

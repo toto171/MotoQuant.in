@@ -1736,6 +1736,7 @@
    "rule": "italian_print",
    "decision": "scored",
    "reason": "Right bike and year (the 1991 model, InMoto's 1991 test). No instrument named: magazine tier.",
+   "superseded_by": "2027-01-02: the corpus row now cites Motosprint's own print of the same test, 12\"59 at 167,818 km/h, with its weather, weight and wheel power (scripts/duet_measured_tests_2027_01.json, A#6).",
    "reread": "Re-read from the page on 2026-12-24 in this workspace: figures match.",
    "row": {
     "kind": "benchmark",
