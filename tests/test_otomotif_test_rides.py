@@ -104,10 +104,12 @@ def test_each_catalog_bike_is_scored_on_both_tests():
     assert _tests("Royal Enfield", "Himalayan 411") == [(17.70, 121.0), (18.10, 0.0)]
     assert _tests("BMW", "G310GS") == [(16.30, 125.7)]
     # MotoStatz's 2017 Z650 row is an aggregator figure (weight 0.5), so the
-    # measured test is the one the bike is scored against
-    assert _tests("Kawasaki", "Z 650") == [(13.10, 165.6)]
+    # measured tests are the ones the bike is scored against: Otomotif's,
+    # and since January 2027 Cycle World's 5/17 and inSella's 2023 tests
+    assert _tests("Kawasaki", "Z 650") == [(12.20, 0.0), (12.41, 165.7), (13.10, 165.6)]
     assert _tests("Honda", "CB650F") == [(12.50, 177.5)]
-    assert _tests("Suzuki", "Gixxer SF 250") == [(16.70, 124.6)]
+    # GridOto's test and (January 2027) OtoRider's
+    assert _tests("Suzuki", "Gixxer SF 250") == [(16.70, 124.6), (17.70, 0.0)]
     # the naked Gixxer 250 keeps its own row (BikeDekho's test of it since
     # 2026-12-24, a derived figure before)
     assert _tests("Suzuki", "Gixxer 250") == [(16.98, 119.9)]

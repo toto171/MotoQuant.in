@@ -1,4 +1,5 @@
 {
+ "_doc": "Weighted sweep (metric version 7) after Duet's January 2027 measured tests (reports/duet_measured_tests_2027_01.md, scripts/duet_measured_tests_2027_01.json). 95 tests are scored, each at its own distance and timing: 10 first tests as rows and 85 second tests, 48 of them Motorcycle Consumer News Performance Index tests run at the test bike's wet weight and rear-wheel power. Nine held rows are corrected (Ninja H2 and VFR800F re-cited to Cycle World, RGV250 to Motosprint's print with its conditions, four second-hand Performance Index rows to the Index, the 990 RC R figure relabelled an estimate, the 390 Duke Gen 3 row removed). No simulated time moved and the references are bit-identical. Against acc_final_2026_12_25_two_stroke_band.json: headline 0.2311 over 300 -> 0.2229 over 309, bias -0.0602 -> -0.0723; stated conditions 201 -> 287 tests. topspeed and plateau_count as in the previous stamp (no simulated time moved).",
  "generated_at": "2027-01-02T10:06:39Z",
  "references": {
   "K5": 10.0798,
@@ -1451,5 +1452,15 @@
     }
    }
   }
+ },
+ "topspeed": {
+  "benchmarks_matched": 82,
+  "mean_abs_delta_kmh": 9.7,
+  "median_abs_delta_kmh": 7.8,
+  "bias_kmh": 2.6,
+  "within_10_kmh": 49,
+  "within_20_kmh": 79,
+  "within_30_kmh": 80,
+  "plateau_count": 537
  }
 }

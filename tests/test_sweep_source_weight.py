@@ -170,6 +170,10 @@ EPOCH_REWEIGHTED = {
     "archive and no readable web copy": (1.0, 0.5),
     "MotoStatz (Dragy, stock 636 test with 2021 photos, not a 2024 bike; "
     "platform: same engine)": (1.0, 0.5),
+    # 2027-01-02: the 990 RC R's Corner Speed figure is the estimate its page
+    # says it is (scripts/duet_measured_tests_2027_01.json)
+    "Corner Speed Blog prose estimate (~11.2 s @ 128 mph, estimated; "
+    "not a timed run)": (0.5, 0.1),
 }
 
 

@@ -103,14 +103,19 @@ def test_no_second_test_repeats_a_pass_already_listed():
 
 # ── which tests a bike is scored against ───────────────────────────────────
 
+ZRX_TESTS = [
+    "kawasaki|zrx1200r|2001",
+    "kawasaki|zrx1200r|2001|motorcyclist",
+    "kawasaki|zrx1200r|2001|motorcycle consumer news",
+]
 
-def test_a_bike_with_two_measured_tests_takes_both():
+
+def test_a_bike_with_several_measured_tests_takes_them_all():
+    # Cycle World 6/01, Motorcyclist's Hard Numbers and (since January 2027)
+    # Motorcycle Consumer News's Performance Index
     _spec, rec = _spec_rec("Kawasaki", "ZRX1200R (2001-2008)")
     tests = pws.tests_for(rec, pws._bench_map())
-    assert [t[4] for t in tests] == [
-        "kawasaki|zrx1200r|2001",
-        "kawasaki|zrx1200r|2001|motorcyclist",
-    ]
+    assert [t[4] for t in tests] == ZRX_TESTS
     assert all(t[3] >= pws.AVERAGE_MIN_WEIGHT for t in tests)
 
 
@@ -162,7 +167,7 @@ def test_a_duplicate_row_in_a_group_is_dropped():
     # the heavier copy binds; the other is the same pass and is dropped
     same = [t for t in tests if (t[0], t[1]) == (first[1], first[2])]
     assert [t[4] for t in same] == ["kawasaki|zrx1200r|2002"]
-    assert len(tests) == 2
+    assert len(tests) == len(ZRX_TESTS)
 
 
 # ── the score ──────────────────────────────────────────────────────────────
@@ -176,10 +181,12 @@ def zrx():
 
 def test_every_test_is_run_under_its_own_conditions(zrx):
     by_row = zrx["conditions_by_row"]
-    assert set(by_row) == {
-        "kawasaki|zrx1200r|2001",
-        "kawasaki|zrx1200r|2001|motorcyclist",
-    }
+    assert set(by_row) == set(ZRX_TESTS)
+    # the Performance Index row runs on the test bike's wet weight and
+    # rear-wheel power (January 2027)
+    assert (
+        by_row["kawasaki|zrx1200r|2001|motorcycle consumer news"]["conditions"] == "row"
+    )
     # Cycle World 6/01 states no venue, but its panel prints the test bike's
     # dyno power (2026-12-15): the row is run on that power
     cw = by_row["kawasaki|zrx1200r|2001"]
@@ -194,21 +201,22 @@ def test_every_test_is_run_under_its_own_conditions(zrx):
 
 def test_the_score_is_the_weighted_mean_of_the_tests(zrx):
     s = pws.scored_deltas([zrx])[0]
-    assert s["n_tests"] == 2
-    t1, t2 = s["tests"]
+    assert s["n_tests"] == len(ZRX_TESTS)
+    t1, t2, t3 = s["tests"]
     # Cycle World 2001 states the test bike's dyno power only; Motorcyclist's
     # run is made at LACR and corrected the way the magazine printed it
     assert t1["conditions"] == "row" and t2["conditions"] == "motorcyclist-lacr"
-    for t in (t1, t2):
+    for t in (t1, t2, t3):
         run = zrx["conditions_by_row"][t["key"]]
         assert t["sim_et"] == run["sim_et_conditions"]
-    w = t1["weight"] + t2["weight"]
+    w = sum(t["weight"] for t in s["tests"])
     assert s["delta_s"] == pytest.approx(
-        (t1["delta_s"] * t1["weight"] + t2["delta_s"] * t2["weight"]) / w
+        sum(t["delta_s"] * t["weight"] for t in s["tests"]) / w
     )
     # the bike counts at its best-sourced test's weight (codebase audit G4:
     # it took the first row's, 0.7 for a magazine row ahead of a 1.0 test)
-    assert t1["weight"] < t2["weight"]
+    assert t1["weight"] < t2["weight"] == t3["weight"]
+    # the first of the heaviest
     assert s["weight"] == t2["weight"] and s["src"] == t2["src"]
     traps = [t for t in s["tests"] if t["delta_trap_kmh"] is not None]
     assert s["delta_trap_kmh"] == pytest.approx(
@@ -228,7 +236,7 @@ def test_the_older_comparisons_score_the_bound_row_alone(zrx):
         assert pws.scored_deltas([zrx], **kwargs)[0]["n_tests"] == 1, kwargs
     # the test day is the headline's day with the catalog's bike: averaged
     day = pws.scored_deltas([zrx], conditions=pws.CONDITIONS_TEST_DAY)[0]
-    assert day["n_tests"] == 2
+    assert day["n_tests"] == len(ZRX_TESTS)
 
 
 def test_the_conditions_check_compares_test_by_test(zrx):
