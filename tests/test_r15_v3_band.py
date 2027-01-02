@@ -94,9 +94,11 @@ def test_the_sourced_figures_follow_the_entry():
 def test_the_rating_is_yamahas_kilowatts_in_hp():
     # Yamaha India prints "19.3 PS" and Yamaha Indonesia 14.2 kW; the row
     # carried the PS figure as hp until 16 December 2026
-    # (reports/r15_v3_siblings_2026_12_16.md).
+    # (reports/r15_v3_siblings_2026_12_16.md). Since January 2027 the row
+    # carries the 14.2 kW in its rated_power field (kW x 1.341, one decimal;
+    # it was 14.2 / 0.7457 = 19.04).
     spec = _spec()
-    assert spec.peak_power_hp == round(14.2 / 0.745699872, 2)
+    assert spec.peak_power_hp == round(14.2 * 1.341, 1)
     mt15 = [
         s
         for s in ALL_KNOWN_BIKES

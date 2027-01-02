@@ -124,6 +124,14 @@ APRILIA_RSV4_FACTORY_FW1A_2025 = spec_from_dict(
         # RSV4 Factory: motofichas '220 CV (161,81 kW) a 13.100 rpm', '125 Nm a 10.800
         # rpm'; Cycle News '220 hp at 13,100 rpm', '92 lb-ft at 10,800 rpm'. 161.8 kW =
         # 217.0 hp. (Aprilia India's sheet prints 13,000 rpm and 127 Nm.)
+        "rated_power": {
+            "kw": 161.8,
+            "reads": [
+                "Aprilia RSV4 Factory tech sheet: 'MAX. POWER 220 HP (161.8 kW) @ 13,000 rpm', 'MAX. TORQUE 127 Nm @ 10,800 rpm' (https://wlassets.aprilia.com/wlassets/aprilia/master/tech_spec/RSV4/RSV4_Factory_tech_spec_EN/original/RSV4_Factory_tech_spec_EN.pdf)",
+                "Moto.it, RSV4 1100 Factory (2025-27): '220 CV - 161,8 kW - 13.100 rpm', '125 Nm - 10.800 rpm' (https://www.moto.it/listino/aprilia/rsv4-1100/rsv4-1100-factory-2025/Pa6tol)",
+            ],
+            "note": "Aprilia's Nov 2024 press release prints 13,100 rpm and 125 Nm (kept), its tech sheet 13,000 rpm and 127 Nm",
+        },
         "peak_power_hp": 217.0,
         "peak_power_rpm": 13100,
         "peak_torque_nm": 125.0,
@@ -5715,7 +5723,15 @@ HONDA_CRF1100L_AS_2020 = spec_from_dict(
         "stroke_mm": 81.4,
         "compression_ratio": 10.0,
         "cylinders": 2,
-        "peak_power_hp": 101.0,  # 101 hp @ 7,500 rpm — Honda EU spec sheet 2020
+        "rated_power": {
+            "kw": 75.0,
+            "reads": [
+                "Honda Motor Europe press release, 2020 Africa Twin Adventure Sports: 'Max. Power Output 75kW at 7500rpm', 'Max. Torque 105Nm at 6250rpm' (https://hondanews.eu/eu/cs/motorcycles/media/pressreleases/186736/2020-honda-africa-twin-adventure-sports)",
+                "Motorrad & Reisen, 2024 Africa Twin Adventure Sports: '102 PS (75 kW) bei 7.500 U/min', '112 Nm bei 5.500 U/min', '112 Nm (statt vorher 105 Nm)' (https://www.motorradundreisen.de/motorraeder/honda-africa-twin-adventure-sports-reiseenduro-tourer/7877/)",
+            ],
+            "note": "75 kW in every year; from 2024 the torque is 112 Nm at 5,500 rpm (Honda's 24YM press release), the stored 105 Nm at 6,250 is the 2020-2023 bike, as the scored 2020 test",
+        },
+        "peak_power_hp": 100.6,
         "peak_power_rpm": 7500,
         "peak_torque_nm": 105.0,  # 105 Nm @ 6,250 rpm — Honda EU spec sheet 2020
         "peak_torque_rpm": 6250,
@@ -10398,8 +10414,15 @@ MV_AGUSTA_BRUTALE_1000_RR_ASSEN_2024 = spec_from_dict(
         # 2026-12 litre-sport 195+ audit: power rpm was 13,250. moto-data Assen SE 2024
         # and motorcyclespecs Assen 2023 '153 kW / 208 hp @ 13000 rpm', '116.5 Nm @
         # 11000'; the Brutale 1000 RR MY24 sheet the same.
-        "peak_power_hp": 205.2,  # 208 hp (153 kW) @ 13250 rpm
-        # MV press kit EICMA 2023
+        "rated_power": {
+            "kw": 153.0,
+            "reads": [
+                "MV Agusta MY24 data sheet, Brutale 1000 RR Assen (17/09/24): '153.0 kW (208 hp) at 13.000 rpm', '116,5 Nm (11,9 kgm) at 11.000 rpm' (https://mvagusta.com/media/723c92eb-3cb7-4cd7-9ee9-2fc44c7e5504/Brutale_1000_RR_Assen_my24_en.pdf)",
+                "inSella, Brutale 1000 RR Assen 2025: '208,02/153,00 CV/kW', '116.5 Nm a 11000 giri min' (https://www.insella.it/fuori-listino-moto/mv-agusta-brutale-1000/rr-assen-2025)",
+            ],
+            "note": "the 156 kW (212 hp) in some databases is the exhaust-kit figure",
+        },
+        "peak_power_hp": 205.2,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 116.5,  # 116.5 Nm @ 11000 rpm — MV spec
         "peak_torque_rpm": 11000,
@@ -11065,8 +11088,15 @@ KAWASAKI_NINJA_H2_SX_2018 = spec_from_dict(
         "cylinders": 4,
         # 2026-12 power-unit pass: was 200. 200 was PS: 147.1 kW (mcnews.com.au 2018
         # launch, 147.1kW[200hp]; entry's 147 kW) = 197.3 hp.
-        "peak_power_hp": 197.3,  # 200 PS (147 kW) @ 11000 rpm
-        # Kawasaki global spec sheet 2018
+        "rated_power": {
+            "kw": 147.1,
+            "reads": [
+                "Kawasaki Motors Europe, 2020 Sport Tourer brochure, p. 35: '147.1 kW {200 PS} / 11,000 rpm', '137.3 N•m {14 kgf•m} / 9,500 rpm' (https://storage.kawasaki.eu/repository/nl/nl-NL/Brochures_MY20/Sport_Tourer_brochure_2020_270120.pdf)",
+                "Motorrad & Reisen, Ninja H2 SX SE 2018-2027: 2018, 2019 '200 PS ( 147 kW ) bei 11.000 U/min', '137 Nm bei 9.500 U/min'; 2022, 2023 '137 Nm bei 8.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/ninja-h2-sx-se-11641.html)",
+            ],
+            "note": "static figure (ram air 154.1 kW not used); the torque peak moves to 8,500 rpm in 2022, the stored 9,500 is the 2018-2021 bike, as the scored test",
+        },
+        "peak_power_hp": 197.3,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 137.0,  # 137 Nm @ 9500 rpm — Kawasaki spec
         "peak_torque_rpm": 9500,
@@ -11539,10 +11569,15 @@ TRIUMPH_TIGER_900_GT_PRO_2024 = spec_from_dict(
         "cylinders": 3,  # T-plane inline triple (270/360
         # firing offset for twin-like
         # torque feel below 5000 rpm)
-        "peak_power_hp": 108.0,  # 108 hp (80.5 kW) @ 9500 rpm —
-        # 2024 spec (was 95 hp on 2020-2023
-        # Tiger 900; +13 hp from cam +
-        # airbox update for 2024)
+        # Rated power (Duet 2-7a, Jan 2027): 108 was the PS figure.
+        "rated_power": {
+            "kw": 79.5,
+            "reads": [
+                "Triumph media kit, 2024 Tiger 900 range: '108 PS / 106.5 bhp (79.5 kW) @ 9,500 rpm', '90 Nm (66 ft lb) @ 6,850 rpm' (https://triumph-mediakits.com/en/all-motorcycles/adventure/2024-tiger-900-range.html)",
+                "Moto.it, Tiger 900 GT Pro (2024-26): '108 CV - 79,5 kW - 9.500 rpm', '90 Nm - 6.850 rpm' (https://www.moto.it/listino/triumph/tiger-900/tiger-900-gt-pro-2024-26/8CMUtw)",
+            ],
+        },
+        "peak_power_hp": 106.6,
         "peak_power_rpm": 9500,
         "peak_torque_nm": 90.0,  # 90 Nm @ 6850 rpm — Triumph spec
         # (was 87 Nm @ 7250 on 2020-2023)
@@ -11690,9 +11725,14 @@ APRILIA_TUONO_457_2025 = spec_from_dict(
         "cylinders": 2,  # parallel twin, 270° crank
         # 2026-12 power-unit pass: was 47.6. 47.6 was CV: 35 kW (Piaggio Group release,
         # 35 kW (47.6 hp) at 9,400 rpm) = 46.9 hp.
-        "peak_power_hp": 46.9,  # 47.6 hp (35 kW) @ 9400 rpm —
-        # Aprilia 2025 spec sheet (matches
-        # RS 457 — same engine internals)
+        "rated_power": {
+            "kw": 35.0,
+            "reads": [
+                "Piaggio Group, Tuono 457 article: 'a maximum power output of 35 kW (47.6 hp) at 9,400 rpm', 'a torque of 43.5 Nm at 6,700 rpm' (https://wide.piaggiogroup.com/en/articles/products/aprilia-tuono-457-the-ultimate-funbike-arrives-on-the-457-platform/index.html)",
+                "Moto.it, Tuono 457 (2025-26): '47,6 CV - 35 kW - 9.400 rpm', '43,5 Nm - 6.700 rpm' (https://www.moto.it/listino/aprilia/tuono-457/tuono-457-2025/QOZHWm)",
+            ],
+        },
+        "peak_power_hp": 46.9,
         "peak_power_rpm": 9400,
         "peak_torque_nm": 43.5,  # 43.5 Nm @ 6700 rpm — Aprilia
         # spec (1 Nm under RS 457 from
@@ -11850,11 +11890,17 @@ CFMOTO_675SR_R_2024 = spec_from_dict(
         "cylinders": 3,  # inline triple, 120° firing
         # (conventional crank — NOT
         # T-plane like Tiger 900)
-        "peak_power_hp": 95.0,  # 95 hp (70 kW) @ 11000 rpm —
-        # CFMoto 2024 spec (was 87 hp on
-        # 800NK naked sibling; +8 hp from
-        # taller intake cam timing per
-        # service manual CF800-3US)
+        # Rated power (Duet 2-7a, Jan 2027): was 95 hp, which fits neither market.
+        "rated_power": {
+            "kw": 66.0,
+            "reads": [
+                "CFMOTO UK, 675SR-R page: 'Maximum Power: 89hp (66kW) / 11,000 rpm', 'Maximum Torque: 70 Nm / 8,250 rpm' (https://www.cfmoto.co.uk/motorcycles/675sr-r/)",
+                "CFMOTO Germany data sheet 675SR-R (15.10.2025): '66 / 90 @ 11000 rpm', '68 @ 8250' (https://www.cfmoto.de/wp-content/uploads/2025/10/CFMOTO_Datenblatt_675SR-R-1.pdf)",
+                "Le Repaire des Motards, CFMoto 675 SR-R 2025: '89,7 cv (66 kW) à 11.000 tours/minute', '68 Nm à 8.250 tours/minute' (https://www.lerepairedesmotards.com/technique/fiches/tech-cfmoto-675-sr-r.php)",
+            ],
+            "note": "the European rating, as the scored Italian test; CFMOTO Australia prints 70 kW and 70 Nm at the same rpm",
+        },
+        "peak_power_hp": 88.5,
         "peak_power_rpm": 11000,
         "peak_torque_nm": 68.0,  # 68 Nm @ 8250 rpm — CFMoto spec
         # (peaks higher than Daytona 660

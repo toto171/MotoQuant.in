@@ -1,25 +1,13 @@
 {
  "about": "Catalog rows whose power is not yet a sourced maker rating (no rated_power field). scripts/check_rated_power.py fails on a row that has neither; take a row off this list by giving it the field, read in two sources (motoquant/scraper/rated_power.py).",
  "rows": {
-  "Aprilia|RS 660 Factory|2025": {
-   "class": "sport_twin_600_1300",
-   "why": "sources disagree: Motorrad & Reisen '105 PS ( 77,2 kW ) bei 10.400 U/min'; moto.it '105 CV - 73,5 kW' and motorcyclespecs '105 hp / 73.5 kW' print the 2021 RS 660's kW beside 105; Piaggio gives 105 HP with no kW"
-  },
   "Aprilia|RS125|1995": {
    "class": "two_stroke",
    "why": "not read yet"
   },
   "Aprilia|RS250|1995": {
    "class": "two_stroke",
-   "why": "sources disagree by market: Germany 41 kW for 1995-97 and 40 kW for 1998-2002 (MOTORRAD, Motorrad & Reisen), moto.it 47.8 and 47 kW, Total Motorcycle 52.2 kW; no Aprilia document prints a figure"
-  },
-  "Aprilia|RSV4 1100 Factory FW1A|2025": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Aprilia|Tuono 457 (2025-2026)|2025": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
+   "why": "sources disagree by market: Germany 41 kW for 1995-97 and 40 kW for 1998-2002 (MOTORRAD, Motorrad & Reisen), moto.it 47.8 and 47 kW, Total Motorcycle 52.2 kW; no Aprilia document prints a figure; Aprilia's workshop manual prints no power either (January 2027), Dueruote 46 kW, MOTORRAD's German brochure 55 PS"
   },
   "BMW|F 900 GS (2024-2026)|2024": {
    "class": "adventure",
@@ -169,10 +157,6 @@
    "class": "sport_twin_600_1300",
    "why": "row spans the 2024 update: Motorrad & Reisen 2022 '60,4 PS ( 44,1 kW ) bei 8.750 U/min', 2024 '61,2 PS ( 45 kW ) bei 8.250'; no CFMoto kW read"
   },
-  "CFMoto|675SR-R (2024-2026)|2024": {
-   "class": "litre_sport_600_1000",
-   "why": "maker figures differ by market: 66 kW at 11,000 rpm (Motorrad & Reisen 66,2 kW, Le Repaire des Motards 66 kW, motofichas 66,93 kW) against 70 kW at 10,250 rpm (Bennetts UK) and 70.8 kW at 11,000 rpm (motorcyclespecs); not settled"
-  },
   "CFMoto|700CL-X Sport|2022": {
    "class": "sport_twin_600_1300",
    "why": "one read only: Motorrad & Reisen 2022-24 '70 PS ( 52 kW ) bei 8.750 U/min' (stored 72.6 hp, 68 Nm against its 61 Nm); no CFMoto kW read"
@@ -180,10 +164,6 @@
   "CFMoto|800MT Sport (2022-2026)|2022": {
    "class": "adventure",
    "why": "not read yet"
-  },
-  "Ducati|996 Biposto (1999-2001)|1999": {
-   "class": "sport_twin_600_1300",
-   "why": "sources disagree: Motorrad & Reisen 1999 '112 PS ( 81,8 kW ) bei 8.500 U/min'; Total Motorcycle 2001 '112 hp (83.5 kW)' converts the figure as mechanical hp; no Ducati kW read"
   },
   "Ducati|Hypermotard 698 Mono|2024": {
    "class": "single_300_500",
@@ -210,10 +190,6 @@
    "why": "not read yet"
   },
   "Harley-Davidson|Breakout 117 (2023-2026)|2023": {
-   "class": "cruiser_1300p",
-   "why": "not read yet"
-  },
-  "Harley-Davidson|Fat Bob 114 (2018-2026)|2018": {
    "class": "cruiser_1300p",
    "why": "not read yet"
   },
@@ -305,10 +281,6 @@
    "class": "commuter_sub150",
    "why": "not read yet"
   },
-  "Honda|CB150R StreetFire (Indonesia)|2017": {
-   "class": "commuter_sub150",
-   "why": "not read yet"
-  },
   "Honda|CB200X|2022": {
    "class": "entry_150_200",
    "why": "not read yet"
@@ -329,22 +301,6 @@
    "class": "litre_sport_195p",
    "why": "not read yet"
   },
-  "Honda|CBR1100XX Super Blackbird (1997-1998)|1997": {
-   "class": "big_road_1100p",
-   "why": "not read yet"
-  },
-  "Honda|CBR150R (Indonesia)|2021": {
-   "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Honda|CBR250RR (Indonesia)|2017": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Honda|CBR250RR SP (Indonesia)|2020": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
   "Honda|CBR250RR SP (Indonesia)|2023": {
    "class": "entry_200_300",
    "why": "not read yet"
@@ -355,10 +311,6 @@
   },
   "Honda|CR500R|1989": {
    "class": "two_stroke",
-   "why": "not read yet"
-  },
-  "Honda|CRF1100L Africa Twin Adventure Sports|2020": {
-   "class": "adventure",
    "why": "not read yet"
   },
   "Honda|CRF250L (2021-2024)|2021": {
@@ -379,10 +331,6 @@
   },
   "Honda|Monkey 125|2022": {
    "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Honda|NSR250R SP|1990": {
-   "class": "two_stroke",
    "why": "not read yet"
   },
   "Honda|NT1100|2022": {
@@ -410,10 +358,6 @@
    "why": "not read yet"
   },
   "Honda|Shine 125|2019": {
-   "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Honda|Sonic 150R (Indonesia)|2015": {
    "class": "commuter_sub150",
    "why": "not read yet"
   },
@@ -463,10 +407,6 @@
   },
   "Indian|101 Scout (2025-2026)|2025": {
    "class": "cruiser_700_1300",
-   "why": "not read yet"
-  },
-  "Indian|Challenger (2020-2026)|2020": {
-   "class": "cruiser_1300p",
    "why": "not read yet"
   },
   "Indian|Chief Bobber Dark Horse (2022-2026)|2022": {
@@ -565,28 +505,8 @@
    "class": "two_stroke",
    "why": "not read yet"
   },
-  "Kawasaki|Ninja 400|2018": {
-   "class": "mid_twin_300_500",
-   "why": "split by market: Kawasaki Canada 36 kW {49 PS} (Total Motorcycle's copy only), Europe 33.4 kW {45 PS}, Japan 35 kW; the row's 48.3 hp is the 36 kW, which MotoStatz's '49 hp at the crank' supports and inSella's own dyno (46.2 CV at the wheel) allows; no second kW read of it"
-  },
   "Kawasaki|Ninja 500|2024": {
    "class": "mid_twin_300_500",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja H2 SX (2018-2023)|2018": {
-   "class": "litre_sport_195p",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja RR Mono 250 (Indonesia)|2014": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-12R (2000-2006)|2000": {
-   "class": "big_road_1100p",
-   "why": "not read yet"
-  },
-  "Kawasaki|Ninja ZX-25R (Indonesia)|2020": {
-   "class": "small_i4_screamer",
    "why": "not read yet"
   },
   "Kawasaki|Ninja ZX-4R|2024": {
@@ -613,10 +533,6 @@
    "class": "litre_sport_600_1000",
    "why": "market split: Kawasaki Australia 2025 '92.2 kW {125 PS} / 9,500 rpm' vs Motorrad & Reisen 2025 '124 PS ( 91,3 kW )' (Euro 5+); stored 123.0 matches neither"
   },
-  "Kawasaki|ZRX1200R (2001-2008)|2001": {
-   "class": "big_road_1100p",
-   "why": "not read yet"
-  },
   "Kove|450 Rally (2023-2026)|2023": {
    "class": "single_300_500",
    "why": "not read yet"
@@ -627,10 +543,6 @@
   },
   "Kove|800X (2023-2026)|2023": {
    "class": "adventure",
-   "why": "not read yet"
-  },
-  "MV Agusta|Brutale 1000 RR Assen|2024": {
-   "class": "litre_sport_195p",
    "why": "not read yet"
   },
   "MV Agusta|F4 RC|2017": {
@@ -679,7 +591,7 @@
   },
   "Suzuki|GSX-R 750|1985": {
    "class": "litre_sport_600_1000",
-   "why": "two market versions: 74 kW (100 PS) in central Europe (Suzuki Austria, the Dutch register, MOTORRAD) and about 105 bhp for Canada and most of Europe, which the scored Cycle World test names; no Suzuki document prints the second"
+   "why": "two market versions: Suzuki's export leaflet GSX-R750G (Dec 1985) prints 73.6 kW (100 ps) DIN at 10,500 rpm for the general export bike (Suzuki Austria, the Dutch register and MOTORRAD agree); the stronger version for Canada and most of Europe, about 105 bhp in the scored Cycle World test and 106 hp (77.4 kW, inconsistent) on suzukicycles.org, has no Suzuki document. Stored 105 is Cycle World's figure"
   },
   "Suzuki|GSX-R125|2017": {
    "class": "commuter_sub150",
@@ -705,21 +617,9 @@
    "class": "entry_150_200",
    "why": "not read yet"
   },
-  "Suzuki|Hayabusa 25th Anniversary|2024": {
-   "class": "big_road_1100p",
-   "why": "not read yet"
-  },
-  "Suzuki|Hayabusa|2021": {
-   "class": "big_road_1100p",
-   "why": "not read yet"
-  },
   "Suzuki|RG500 Gamma|1985": {
    "class": "two_stroke",
-   "why": "not read yet"
-  },
-  "Suzuki|Raider R150 Fi (2017-2026)|2017": {
-   "class": "commuter_sub150",
-   "why": "not read yet"
+   "why": "export bike 70 kW (95 bhp) at 9,500 rpm and 71.3 Nm at 9,000 in Bennetts UK ('Suzuki claimed 95bhp') and Motorrad & Reisen, not a maker document; Suzuki's digital archive prints only the Japanese 47.1 kW (64 PS). Lead: page 8 of Suzuki's 1985 RG500 brochure on suzukicycles.org (image refused)"
   },
   "Suzuki|V-Strom SX 250|2022": {
    "class": "entry_200_300",
@@ -777,15 +677,7 @@
    "class": "big_road_1100p",
    "why": "not read yet"
   },
-  "Triumph|Street Triple 675 (2007-2012)|2007": {
-   "class": "litre_sport_600_1000",
-   "why": "market split: Motorrad & Reisen 2007 '106 PS ( 78 kW )' and motorcyclespecs '78 kW' match the French 106 ch version; moto-net's maker sheet prints the full version at 108 ch @ 11,700"
-  },
   "Triumph|Tiger 1200 GT Pro|2022": {
-   "class": "adventure",
-   "why": "not read yet"
-  },
-  "Triumph|Tiger 900 GT Pro (2024-2026)|2024": {
    "class": "adventure",
    "why": "not read yet"
   },
@@ -859,13 +751,9 @@
   },
   "Yamaha|VMAX 1200 (1985-2007)|1985": {
    "class": "big_road_1100p",
-   "why": "not read yet"
+   "why": "no Yamaha document with the full-power figure: Webike 145 PS (107.0 kW) at 9,000 rpm and 121.6 Nm at 7,500 (1985), Motorrad & Reisen 'offizielle Leistung 145 PS (107 kW)' for the US bike, Cycle World 5/85 143 hp; Yamaha's archive prints only the Japanese 71.3 kW (97 PS); California certificates and VMX12 service manuals print no power"
   },
   "Yamaha|XSR125|2021": {
-   "class": "commuter_sub150",
-   "why": "not read yet"
-  },
-  "Yamaha|Y15ZR (Malaysia)|2015": {
    "class": "commuter_sub150",
    "why": "not read yet"
   },
@@ -881,25 +769,13 @@
    "class": "commuter_sub150",
    "why": "not read yet"
   },
-  "Yamaha|YZF-R15 V3|2017": {
-   "class": "entry_150_200",
-   "why": "not read yet"
-  },
   "Yamaha|YZF-R15 V4|2021": {
    "class": "entry_150_200",
    "why": "not read yet"
   },
   "Yamaha|YZF-R15M|2021": {
    "class": "entry_150_200",
-   "why": "the row is the Indian bike (18.4 PS, 14.2 Nm); the two reads in hand (Yamaha Indonesia, Otomotifnet: 14.2 kW, 14.7 Nm) are of the Indonesian one"
-  },
-  "Yamaha|YZF-R25 (Indonesia)|2014": {
-   "class": "entry_200_300",
-   "why": "not read yet"
-  },
-  "Yamaha|YZF-R3|2015": {
-   "class": "mid_twin_300_500",
-   "why": "not read yet"
+   "why": "market mismatch: the row is the Indian bike, which Yamaha India rates at 13.5 kW (18.4 PS) at 10,000 rpm and 14.2 Nm at 7,500 (detikOto agrees); the scored GridOto test is of the Indonesian bike (detikOto: 14.3 kW, 14.7 Nm; Yamaha Indonesia 14.2 kW, 14.7 Nm), so neither figure fits both"
   },
   "Yezdi|250 Classic|1978": {
    "class": "two_stroke",

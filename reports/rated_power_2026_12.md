@@ -1032,3 +1032,52 @@ Headline 0.2411 s over 297 to 0.2399 s over 300, bias -0.0495 to -0.0485 s.
 Adventure 0.2446 to 0.2380, entry 150-200 0.3871 to 0.3670, litre sport
 600-1000 0.1865 to 0.1861, singles 300-500 0.4011 to 0.4008. Baselines
 bit-identical. Report: `reports/acc_final_2026_12_24_followup.json`.
+
+## 18. Duet's January ratings (2 January 2027)
+
+Claude Duet read the maker's rating for 36 scored rows (round 2 task 2-7a).
+31 rows now carry a `rated_power` field; the 18 where the stored figure was a
+PS number, a launch figure or another market's moved:
+
+| Bike | Was | Now | Why |
+|---|---|---|---|
+| Kawasaki Ninja 400 2018 | 48.3 hp | 44.8 hp (33.4 kW) | Canada's 36 kW; the scored test is inSella's Italian bike |
+| CFMoto 675SR-R | 95 hp | 88.5 hp (66 kW), 68 Nm | fits no market; CFMoto UK and Germany print 66 kW, Australia 70 |
+| Honda CBR250RR 2017 | 36.3 hp | 38.2 hp (28.5 kW), 23.3 Nm at 11,000 | the launch figure, later replaced by Honda's corrected rating |
+| Honda CB150R StreetFire | 16.0 | 16.6 (12.4 kW) | Astra Honda |
+| Fat Bob 114 | 94 hp, 160 Nm | 92.5 hp (69 kW), 155 Nm | the European rating beside the North American torque |
+| Indian Challenger | 122 hp, 173.6 Nm | 120.8 hp (90.1 kW), 178 Nm | Indian's EMEA release, as the Italian test |
+| Aprilia RS 660 Factory | 105 hp at 10,500 | 103.5 hp (77.2 kW) at 10,400, torque at 8,400 | PS figure |
+| Tiger 900 GT Pro, ZRX1200R, CBR150R, Sonic 150R, Y15ZR, YZF-R3, Street Triple 675, 996 Biposto, ZX-25R | PS figure | maker kW | the same fix as sections 5-16 |
+| Honda NSR250R SP 1990 | 45.0 hp, 38 Nm | 44.4 hp (45 PS, Honda prints PS only), 36.3 Nm | 3.7 kgm = 36.3 Nm |
+
+Agreeing rows given the field: Africa Twin Adventure Sports, CBR1100XX 1997
+(PS only), ZX-12R, Hayabusa 2021 and 25th Anniversary, Raider R150 Fi,
+CBR250RR SP, RR Mono, YZF-R25, RSV4 1100 Factory 2025, H2 SX, Brutale 1000 RR
+Assen, Tuono 457, YZF-R15 V3 (19.04 to 19.0; it runs on a measured curve).
+
+**Market and year notes kept in the field, not split:** Africa Twin AS torque
+112 Nm from 2024; H2 SX torque peak 8,500 rpm from 2022; ZX-25R 34.5 kW from
+2025; CBR250RR SP 31 kW from September 2022; R15 V3 Indian BS6 bike 18.6 PS;
+Challenger PowerPlus 112 from 2025 (no Indian kW read). Fat Bob 114 and ZX-25R
+are marked weak (reprints of the maker's tables).
+
+**Still unsourced, reasons rewritten:** GSX-R750 1985 (Suzuki's export
+leaflet prints 73.6 kW, 100 PS; the stronger North American bike has no Suzuki
+document; stored 108 hp had no support and is now Cycle World's 105 bhp for the
+scored Canadian-spec test), RG500 (export 70 kW only in Bennetts and
+Motorrad & Reisen), VMAX 1200 (full power only in Webike and Motorrad &
+Reisen), RS250 (no Aprilia figure), YZF-R15M (the row is the Indian bike,
+13.5 kW; the scored GridOto test is the Indonesian one, 14.3 kW).
+
+**Kawasaki 750 H2.** Kawasaki's own 1973 H2A and 1974 H2B brochures print
+71 hp, so the change came with the 1973 bike. The row stays at the 1972
+figure, as both scored tests; splitting off 1973-1975 would let Cycle World's
+March 1975 test score.
+
+Headline 0.2229 s to 0.2222 s over 309 bikes (on top of the January measured
+tests) with the gearing of `reports/gearing_sourcing_2026_12.md` batch 23.
+Entry 200-300 0.2324 to 0.2546 s (the CBR250RR's corrected rating), commuter
+0.3290 to 0.3178, mid twins 300-500 0.3176 to 0.3190, two-strokes 0.2110 to
+0.1990, litre sport 600-1000 0.1787 to 0.1755, cruiser 1300+ 0.2018 to 0.1888.
+The Ninja 400 moves from 0.20 s to 0.11 s quick on the mean of its tests. Report: `reports/acc_final_2027_01_02_gearing_ratings.json`.

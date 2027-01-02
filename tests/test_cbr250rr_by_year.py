@@ -32,12 +32,14 @@ from scripts.sweep_lib import (  # noqa: E402
 )
 from scripts.validation_sweep import BENCHMARKS  # noqa: E402
 
-# (model_name, year_from): (year_to, PS stated by Astra Honda, first gear,
-# second gear, rear sprocket)
+# (model_name, year_from): (year_to, catalog hp, first gear, second gear,
+# rear sprocket). The 2017 and 2020 entries carry Honda's rated kW x 1.341
+# since January 2027 (28.5 kW and 30 kW; they were Astra Honda's 36.8 and
+# 41.0 PS x 0.98632); the 2023 SP keeps 42.0 PS x 0.98632.
 ENTRIES = {
-    ("CBR250RR (Indonesia)", 2017): (2019, 36.8, 3.272, 2.187, 41),
-    ("CBR250RR SP (Indonesia)", 2020): (2022, 41.0, 3.181, 2.187, 41),
-    ("CBR250RR SP (Indonesia)", 2023): (2026, 42.0, 3.272, 2.285, 42),
+    ("CBR250RR (Indonesia)", 2017): (2019, 38.2, 3.272, 2.187, 41),
+    ("CBR250RR SP (Indonesia)", 2020): (2022, 40.2, 3.181, 2.187, 41),
+    ("CBR250RR SP (Indonesia)", 2023): (2026, 41.4, 3.272, 2.285, 42),
 }
 
 
@@ -64,11 +66,10 @@ def test_the_catalog_carries_three_entries_and_no_more():
 
 @pytest.mark.parametrize("key", sorted(ENTRIES))
 def test_each_year_runs_its_own_power_and_gearbox(key):
-    year_to, ps, first, second, rear = ENTRIES[key]
+    year_to, hp, first, second, rear = ENTRIES[key]
     spec = _spec(*key)
     assert spec.year_to == year_to
-    # catalog convention: hp = PS x 0.98632
-    assert spec.peak_power_hp == pytest.approx(ps * 0.98632, abs=0.05)
+    assert spec.peak_power_hp == pytest.approx(hp, abs=0.05)
     entry = sourced_gearing_for("Honda", *key)
     assert entry is not None and entry["evidence"] == "other_market"
     assert entry["primary"] == 2.781

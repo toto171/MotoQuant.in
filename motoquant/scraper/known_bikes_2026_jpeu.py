@@ -65,9 +65,15 @@ KAWASAKI_ZX12R_2000 = spec_from_dict(
         "cylinders": 4,
         # 2026-12 power-unit pass: was 178. 178 was PS: 131 kW (motorcyclespecs 2000
         # table, 178 hp / 131 kW) = 175.7 hp.
-        "peak_power_hp": 175.7,  # 178 PS @ 10,500 static (no ram air);
-        # ~190 hp at speed — sim's static crank
-        # figure per catalogue convention
+        "rated_power": {
+            "kw": 131.0,
+            "reads": [
+                "Kawasaki service manual ZX1200-B1 to B3 (2002-04), p. 1-6: 'Maximum Horsepower (H) 131 kW (178 PS) @9 500 r/min (rpm)', 'Maximum Torque (H, AU) 134 N·m (13.7 kgf·m, 99 ft·lb) @7 500 r/min' (https://s3.firstvds.ru/manual-box/pdfs/k/kawasaki_manual_x1200_2002_2004.pdf)",
+                "Motorrad & Reisen, Ninja ZX-12 R 2000-2006: 2000, 2001 '178 PS ( 131 kW ) bei 10.500 U/min', '134 Nm bei 7.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/ninja-zx-12-r-18596.html)",
+            ],
+            "note": "static figure; Kawasaki's European manual puts the peak at 9,500 rpm, Kawasaki Australia and Motorrad & Reisen at 10,500 (kept)",
+        },
+        "peak_power_hp": 175.7,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 134.0,  # 134 Nm @ 7,500 — MCN / Kawasaki spec
         "peak_torque_rpm": 7500,
@@ -337,7 +343,15 @@ KAWASAKI_ZRX1200R_2001 = spec_from_dict(
         "stroke_mm": 59.4,
         "compression_ratio": 10.1,
         "cylinders": 4,
-        "peak_power_hp": 122.0,
+        # Rated power (Duet 2-7a, Jan 2027): 122 was the PS figure.
+        "rated_power": {
+            "kw": 90.0,
+            "reads": [
+                "Kawasaki German owner's handbook ZRX1200R/S (2005), p. 12: 'Höchstleistung 90 kW (122 PS) bei 8.500 U/min', 'Max. Drehmoment 112 N·m (11.4 kg·m) bei 7.000 U/min' (https://www.manualslib.de/manual/475724/Kawasaki-Zrx1200R.html)",
+                "Motorrad & Reisen, ZRX1200R 2003-2006: '122 PS ( 90 kW ) bei 8.500 U/min', '112 Nm bei 7.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/kawasaki/zrx1200r-10779.html)",
+            ],
+        },
+        "peak_power_hp": 120.7,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 112.0,
         "peak_torque_rpm": 7000,
@@ -600,7 +614,16 @@ TRIUMPH_STREET_TRIPLE_675_2007 = spec_from_dict(
         "stroke_mm": 52.3,
         "compression_ratio": 12.65,
         "cylinders": 3,
-        "peak_power_hp": 106.0,
+        # Rated power (Duet 2-7a, Jan 2027): 106 was the PS figure.
+        "rated_power": {
+            "kw": 78.1,
+            "reads": [
+                "Triumph owner's handbook, Street Triple and Street Triple R, p. 124: '78. 1 kW (106.2 PS/104.7 bhp) at 11,750 rpm', '68 Nm (50. 1 ft.lbf) at 9,750 rpm' (https://www.manualslib.com/manual/895406/Triumph-Street-Triple.html?page=124)",
+                "Motorrad & Reisen, Street Triple 675 2007-2012: '106 PS ( 78 kW ) bei 11.700 U/min'; 2008 '107 PS ( 78,1 kW )' (https://www.motorradundreisen.de/motorraddatenbank/triumph/street-triple-675-10579.html)",
+            ],
+            "note": "Triumph's own 95/1/EC figure; its 2008 UK sheet prints 79 kW (108 PS) at 11,700 rpm, probably an older test standard",
+        },
+        "peak_power_hp": 104.7,
         "peak_power_rpm": 11700,
         "peak_torque_nm": 68.0,
         "peak_torque_rpm": 9200,
@@ -663,7 +686,16 @@ DUCATI_996_BIPOSTO_1999 = spec_from_dict(
         "compression_ratio": 11.5,
         "cylinders": 2,  # 90-deg L-twin → importer infers V2
         # (Ducati is in _V_TWIN_2CYL_MAKES)
-        "peak_power_hp": 112.0,
+        # Rated power (Duet 2-7a, Jan 2027): 112 was the PS figure.
+        "rated_power": {
+            "kw": 82.3,
+            "reads": [
+                "Ducati 748/996 owner's manual, p. 59: '82.3 kW - 112HP at 8500 rpm (996).', '93 Nm (68.6 ft.lbs.) at 8000 rpm (996).' (https://www.manualslib.com/manual/617296/Ducati-996.html?page=59)",
+                "Motorrad & Reisen, 996 Biposto 1999: '112 PS ( 81,8 kW ) bei 8.500 U/min', '93 Nm bei 8.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/ducati/996-biposto-15814.html)",
+            ],
+            "note": "crankshaft power to 95/1/CE; the manual says 996, not Biposto; the two reads agree within 0.6 %",
+        },
+        "peak_power_hp": 110.4,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 93.0,
         "peak_torque_rpm": 8000,

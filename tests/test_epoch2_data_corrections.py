@@ -55,7 +55,8 @@ PRIMARY_ONLY = {
     "Vitpilen 701": 2.194,
     "701 Supermoto": 2.194,
     "RD350": 2.869,  # Yamaha's RD350(B) supplement; was 3.490
-    "750 H2 Mach IV": 2.085,
+    # Kawasaki's 1971 handbook and shop manual, 60/32 (January 2027); was 2.085
+    "750 H2 Mach IV": 1.875,
 }
 
 
@@ -85,8 +86,9 @@ def test_primary_no_longer_the_tier2_default(model):
 @pytest.mark.parametrize(
     "model,published_overall_1st,tol",
     [
-        # Kawasaki official: 2.900 x 2.929 x 48/14
-        ("Ninja ZX-25R (Indonesia)", 2.900 * 2.929 * 48 / 14, 1e-9),
+        # Kawasaki official: 2.900 x 2.929 x 48/14; the sourced entry (January
+        # 2027) carries the tooth pairs to 4 places, 0.014 % under it
+        ("Ninja ZX-25R (Indonesia)", 2.900 * 2.929 * 48 / 14, 5e-4),
         # Kawasaki official: 2.219 x 2.929 x 2.929
         ("Ninja 400", 2.219 * 2.929 * 41 / 14, 1e-9),
         # period road-test overall ratios (motorcyclespecs); the RD350's
@@ -142,7 +144,8 @@ def test_dry_entry_is_curb_minus_fuel(model, curb_kg, fuel_l):
 
 def test_rated_power_and_torque_corrections():
     n4 = _spec("Ninja 400")
-    assert (n4.peak_power_hp, n4.peak_torque_nm) == (48.3, 38.0)
+    # Kawasaki's European 33.4 kW x 1.341 (January 2027); was 48.3
+    assert (n4.peak_power_hp, n4.peak_torque_nm) == (44.8, 38.0)
     duke = _spec("690 Duke R")
     assert (duke.peak_power_hp, duke.peak_power_rpm) == (69.1, 7500)
     assert (duke.peak_torque_nm, duke.peak_torque_rpm) == (70.0, 5500)

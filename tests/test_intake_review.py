@@ -288,9 +288,10 @@ def test_cassette_from_another_bike_trips_the_road_speed_check():
 
 # --- figures copied from another engine (2026-12 engine-platform pass) ---
 #
-# The Kawasaki 750 H2 Mach IV and the 1997 CBR1100XX have no sourced gearing;
-# the MT-07 2018 has (Yamaha's documents). Each review gets an explicit peer
-# pool so the test sees only the bikes it names.
+# The 2021 Bonneville T100 and the Benda LFC 700 have no sourced gearing (the
+# 750 H2 and the 1997 CBR1100XX served here until their maker documents were
+# found in January 2027); the MT-07 2018 has (Yamaha's documents). Each
+# review gets an explicit peer pool so the test sees only the bikes it names.
 
 _COPY_CODES = {
     "gear-set-of-another-engine",
@@ -305,28 +306,28 @@ def _copy_codes(spec, peers):
 
 
 def test_catalog_test_bikes_start_without_copy_findings():
-    mach = _spec("Kawasaki", "750 H2 Mach IV", 1972)
-    cbr = _spec("Honda", "CBR1100XX Super Blackbird (1997-1998)", 1997)
+    t100 = _spec("Triumph", "Bonneville T100", 2021)
+    lfc = _spec("Benda", "LFC 700 (2022-2026)", 2022)
     mt07 = _spec("Yamaha", "MT-07", 2018)
-    for spec in (mach, cbr):
-        assert _copy_codes(spec, [mach, cbr, mt07]) == set()
+    for spec in (t100, lfc):
+        assert _copy_codes(spec, [t100, lfc, mt07]) == set()
 
 
 def test_documented_gear_set_of_another_engine_is_flagged():
     mt07 = _spec("Yamaha", "MT-07", 2018)
     doc = [2.846, 2.125, 1.631, 1.3, 1.09, 0.964]  # Yamaha's MT-07 gearbox
-    copied = _mined(_spec("Kawasaki", "750 H2 Mach IV", 1972), gear_ratios=doc)
+    copied = _mined(_spec("Triumph", "Bonneville T100", 2021), gear_ratios=doc)
     assert "gear-set-of-another-engine" in _copy_codes(copied, [copied, mt07])
 
 
 def test_gear_set_shared_by_two_undocumented_engines_is_flagged_on_both():
-    mach = _spec("Kawasaki", "750 H2 Mach IV", 1972)
-    cbr = _mined(
-        _spec("Honda", "CBR1100XX Super Blackbird (1997-1998)", 1997),
-        gear_ratios=list(mach.gear_ratios),
+    t100 = _spec("Triumph", "Bonneville T100", 2021)
+    lfc = _mined(
+        _spec("Benda", "LFC 700 (2022-2026)", 2022),
+        gear_ratios=list(t100.gear_ratios),
     )
-    for spec in (mach, cbr):
-        assert "gear-set-shared-across-engines" in _copy_codes(spec, [mach, cbr])
+    for spec in (t100, lfc):
+        assert "gear-set-shared-across-engines" in _copy_codes(spec, [t100, lfc])
 
 
 def test_one_gearbox_in_several_models_of_one_engine_is_not_flagged():
@@ -348,15 +349,15 @@ def test_one_gearbox_in_several_models_of_one_engine_is_not_flagged():
 
 def test_primary_of_another_engine_is_flagged_but_a_round_one_is_not():
     mt07 = _spec("Yamaha", "MT-07", 2018)
-    mach = _spec("Kawasaki", "750 H2 Mach IV", 1972)
-    copied = _mined(mach, primary_ratio=1.925)  # Yamaha's MT-07 primary
+    t100 = _spec("Triumph", "Bonneville T100", 2021)
+    copied = _mined(t100, primary_ratio=1.925)  # Yamaha's MT-07 primary
     assert "primary-of-another-engine" in _copy_codes(copied, [copied, mt07])
-    cbr = _mined(
-        _spec("Honda", "CBR1100XX Super Blackbird (1997-1998)", 1997),
+    lfc = _mined(
+        _spec("Benda", "LFC 700 (2022-2026)", 2022),
         primary_ratio=2.0,
     )
-    round_one = _mined(mach, primary_ratio=2.0)
-    assert "primary-of-another-engine" not in _copy_codes(round_one, [round_one, cbr])
+    round_one = _mined(t100, primary_ratio=2.0)
+    assert "primary-of-another-engine" not in _copy_codes(round_one, [round_one, lfc])
 
 
 def test_power_figures_of_another_engine_are_flagged():
