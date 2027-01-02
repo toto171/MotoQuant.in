@@ -127,9 +127,20 @@ HD_FAT_BOB_114_2018 = spec_from_dict(
         "stroke_mm": 114.3,  # 4.5 in
         "compression_ratio": 10.5,  # H-D spec (ME-114)
         "cylinders": 2,  # 45° V-twin, 4v/cyl pushrod
-        "peak_power_hp": 94.0,  # EU homologation via MCN review
+        # Rated power (Duet 2-7a, Jan 2027): was 94 (the PS figure) beside the North
+        # American 160 Nm.
+        "rated_power": {
+            "kw": 69.0,
+            "reads": [
+                "Total Motorcycle, 2023 Fat Bob 114 (reprint of Harley-Davidson's regional tables): Europe '93 HP / 69 kW @ 5020 rpm', '155 Nm', 'EC 134/2014'; Canada '95 HP / 71 kW @ 4750 rpm', '160 Nm', 'J1349' (https://www.totalmotorcycle.com/motorcycles/2023/2023-harley-davidson-fat-bob-114)",
+                "Motorrad & Reisen, Fat Bob 114 2018-2025: every year '94 PS ( 69 kW ) bei 5.020 U/min'; 2021-2025 '155 Nm bei 3.500 U/min' (https://www.motorradundreisen.de/motorraddatenbank/harley-davidson/fat-bob-114-11227.html)",
+            ],
+            "note": "the European (EC 134/2014) rating, with its 155 Nm (Dueruote also prints 69 kW and 155 Nm); North America prints 71 kW and 160 Nm under J1349. The scored test is Australian, whose rating was not read",
+            "weak": "no Harley-Davidson page read directly: its EU pages now show other models and its EU spec PDF would not open as text; the first read reprints Harley's tables",
+        },
+        "peak_power_hp": 92.5,
         "peak_power_rpm": 5020,  # H-D EU sheet power peak
-        "peak_torque_nm": 160.0,  # 118 lb-ft @ 3,500 — H-D 2018 spec
+        "peak_torque_nm": 155.0,
         "peak_torque_rpm": 3500,
         "fuel_system": "fi",
         "cooling": "oil",  # precision oil-cooled M8 heads
@@ -433,9 +444,18 @@ INDIAN_CHALLENGER_2020 = spec_from_dict(
         "stroke_mm": 96.5,
         "compression_ratio": 11.0,
         "cylinders": 2,  # 60° V-twin, liquid-cooled
-        "peak_power_hp": 122.0,  # Indian claim @ 5,500
+        # Rated power (Duet 2-7a, Jan 2027): was 122 (the US figure).
+        "rated_power": {
+            "kw": 90.1,
+            "reads": [
+                "Indian Motorcycle EMEA press release, 22 Oct 2019: 'Power: 120.6 hp / 90.1 kW at 5,500 RPM', 'Torque: 178 Nm / 131.3 ft-lbs at 3,800 RPM' (https://www.indianmotorcycle.media/indian-motorcycle-delivers-most-powerful-engine-in-its-class-with-new-powerplus-a-new-level-of-v-twin-performance-from-americas-first-motorcycle-company-133590/)",
+                "Le Repaire des Motards, Indian Challenger 2024: '121 ch (90 kW) à 5.500 tours/minute', '178 Nm à 3.800 tours/minute' (https://www.lerepairedesmotards.com/technique/fiches/tech-indian-challenger.php)",
+            ],
+            "note": "PowerPlus 108, 2020-2024, as the scored 2021 Italian test; the 2025 PowerPlus 112 is 92.7 kW and 181.4 Nm in databases (no Indian kW read); Europe prints 178 Nm where the US prints 128 lb-ft (173.6 Nm)",
+        },
+        "peak_power_hp": 120.8,
         "peak_power_rpm": 5500,
-        "peak_torque_nm": 173.6,  # 128 lb-ft @ 3,800 — Indian claim
+        "peak_torque_nm": 178.0,
         "peak_torque_rpm": 3800,
         "fuel_system": "fi",  # ride-by-wire
         "cooling": "liquid",
@@ -787,6 +807,14 @@ HONDA_CBR1100XX_1997 = spec_from_dict(
         # Cycle World 10/96 "claimed ... 162 horsepower at 10,000 revs". This
         # entry had 164 hp at 9,500 rpm: 164 PS is 161.8 hp, and the peak sits
         # 500 rpm higher (2026-12-15, reports/rev_limits_2026_12.md).
+        "rated_power": {
+            "hp": 161.8,
+            "hp_only": "Honda prints PS only: 164 PS (DIN) = 161.8 hp. The one kW read, Motorrad & Reisen 1997 (120.7 kW), is a database; its 1998 line carries the 152 PS bike's 112 kW",
+            "reads": [
+                "Honda Japan press factbook, CBR1100XX, July 1996: '最高出力：164PS/10,000rpm(DIN)', '最大トルク：12.7kg-m/7,250rpm(DIN)' (https://www.honda.co.jp/factbook/motor/CBR1100/199607/cbr96-004.html)",
+                "Motorrad & Reisen, CBR 1100 XX 1997: '164 PS ( 120,7 kW ) bei 9.500 U/min', '125 Nm bei 7.300 U/min' (https://www.motorradundreisen.de/motorraddatenbank/honda/cbr-1100xx-super-blackbird-10484.html)",
+            ],
+        },
         "peak_power_hp": 161.8,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 124.0,  # Honda claim @ 7,250

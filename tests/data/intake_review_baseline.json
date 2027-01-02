@@ -2,7 +2,7 @@
  "about": "Intake-review findings on the curated catalog, pinned so a new one fails CI. Regenerate with `python scripts/check_intake_review.py --write-baseline`.",
  "counts": {
   "dry-mass-from-kerb-only-oem": 2,
-  "gear-set-of-another-engine": 3,
+  "gear-set-of-another-engine": 2,
   "gear-set-shared-across-engines": 31,
   "mass-off-peers": 6,
   "power-figures-of-another-engine": 4,
@@ -79,9 +79,6 @@
   ],
   "Kawasaki|Ninja H2R|2015-2026": [
    "power-to-weight-high"
-  ],
-  "Kawasaki|Ninja ZX-25R (Indonesia)|2020-2026": [
-   "gear-set-of-another-engine"
   ],
   "Kove|450 Rally (2023-2026)|2023-2026": [
    "gear-set-shared-across-engines"

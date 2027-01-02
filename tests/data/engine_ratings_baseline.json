@@ -4,7 +4,7 @@
   {
    "key": "Aprilia|RS 660 Factory|2025|torque-at-power-peak-above-peak-torque",
    "why": "Not settled by a maker document yet.",
-   "detail": "105 hp @ 10500, 70 Nm @ 8000: 71.2 Nm at the power peak, 1.017 x peak torque"
+   "detail": "103.5 hp @ 10400, 70 Nm @ 8400: 70.9 Nm at the power peak, 1.012 x peak torque"
   },
   {
    "key": "Bajaj|Dominar 250|2020|torque-at-power-peak-above-peak-torque",
@@ -47,21 +47,6 @@
    "detail": "205.2 hp @ 12750, 123 Nm @ 11500 vs Ducati Streetfighter V4S (2024-2024) 205.2 hp @ 13000, 123 Nm @ 9500: same engine and figures, different rpm"
   },
   {
-   "key": "Harley-Davidson|Fat Bob 114 (2018-2026)|2018|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "94 hp @ 5020, 160 Nm @ 3500 vs Harley-Davidson Street Bob 114 (2021-2026) (2021-2026) 94 hp @ 5020, 161 Nm @ 3000: same engine and figures, different rpm"
-  },
-  {
-   "key": "Harley-Davidson|Street Bob 114 (2021-2026)|2021|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "94 hp @ 5020, 161 Nm @ 3000 vs Harley-Davidson Fat Bob 114 (2018-2026) (2018-2026) 94 hp @ 5020, 160 Nm @ 3500: same engine and figures, different rpm"
-  },
-  {
-   "key": "Honda|CB150R StreetFire (Indonesia)|2017|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "16 hp @ 9000, 13.8 Nm @ 7000 vs Honda RS150R (Malaysia) (2017-2026) 16.1 hp @ 9000, 13.8 Nm @ 7500: same engine and figures, different rpm"
-  },
-  {
    "key": "Honda|CB650R|2021|engine-family-rpm",
    "why": "Different model years, both read: Honda Motor Europe's 24YM CBR650R press kit prints 63 Nm at 9,500 rpm for the 2024 engine; motorcyclespecs prints 63 Nm at 8,500 rpm for the 2021 CB650R (the 2019 CBR650R press kit: 64 Nm at 8,500 rpm).",
    "detail": "93.9 hp @ 12000, 63 Nm @ 8500 vs Honda CBR650R E-Clutch (2024-2026) 93.9 hp @ 12000, 63 Nm @ 9500: same engine and figures, different rpm"
@@ -100,11 +85,6 @@
    "key": "Honda|CMX500 Rebel|2017|engine-family-rpm",
    "why": "Each Honda press kit prints its own torque rpm: CL500 6,250, CMX500 Rebel 6,000.",
    "detail": "45.6 hp @ 8500, 43.3 Nm @ 6000 vs Honda CL500 (2023-2026) 46 hp @ 8500, 43.2 Nm @ 6250: same engine and figures, different rpm"
-  },
-  {
-   "key": "Honda|RS150R (Malaysia)|2017|engine-family-rpm",
-   "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
-   "detail": "16.1 hp @ 9000, 13.8 Nm @ 7500 vs Honda CB150R StreetFire (Indonesia) (2017-2024) 16 hp @ 9000, 13.8 Nm @ 7000: same engine and figures, different rpm"
   },
   {
    "key": "Honda|SP160|2023|torque-fraction-below-verified",
@@ -205,11 +185,6 @@
    "key": "Suzuki|GSX-R 1000|2009|engine-family-rpm",
    "why": "Same engine and figures at different rpm; neither row has been read against a maker document yet.",
    "detail": "182.4 hp @ 12000, 115.5 Nm @ 9500 vs Suzuki GSX-R 1000 (2007-2008) 182.4 hp @ 11250, 115 Nm @ 9500: same engine and figures, different rpm"
-  },
-  {
-   "key": "Suzuki|GSX-R 750|1985|torque-at-power-peak-above-peak-torque",
-   "why": "Not settled by a maker document yet.",
-   "detail": "108 hp @ 10500, 71 Nm @ 8500: 73.2 Nm at the power peak, 1.032 x peak torque"
   },
   {
    "key": "Suzuki|GSX-S950 (2022-2026)|2022|torque-fraction-below-verified",

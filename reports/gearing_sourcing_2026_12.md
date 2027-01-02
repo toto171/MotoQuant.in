@@ -1354,3 +1354,73 @@ out: it is the catalog twin of the pinned reference bike.
 700 cc it moves that class's median, so the factor for bikes without a sourced
 limit goes from 1.08 to 1.11 (`importer.MID_TWIN_REDLINE_FACTOR`). The scored
 twins it touches get 0.03 to 0.04 s quicker.
+
+### Batch 23: Duet's January gearing and maker documents (2 January 2027)
+
+Source reading by Claude Duet (round 2 task 2-6a, 26 scored bikes, and the
+maker-document batch of 1 January), every figure read twice; applied here
+after checking each row's note. Entries at the end of `sourced_gearing.py`.
+
+| Bike | Document | What was wrong |
+|---|---|---|
+| Aprilia RS 660 Extrema 2024 | RS 660 service manual 2Q000453; Extrema sheet prints 17/43 | 16/43 and a 2.846 first |
+| Aprilia RS 660 Factory 2025 | the same manual (no Factory document) | 17/46 was the manual's first-gear pair |
+| Aprilia Tuono 457 | RS 457 manuals; Piaggio: one more rear tooth (44) | every gear (first 2.769 against 3.308) |
+| Bajaj Pulsar NS200 BS6 | export training notes (overall ratios), Indian BS6 parts catalogue 14/39 | 43-tooth rear |
+| CFMoto 675SR-R | owner's manual, 675NK manual | 15/45 and five gears |
+| Harley-Davidson V-Rod Muscle | H-D service information, overall ratios and 28/72 | 32/68 and every gear |
+| Honda CB150R StreetFire | Honda parts catalogue K15G (2015), press 15/46 for 2019 and 2021 | 41-tooth rear, every gear |
+| Honda CBR1100XX 1997 | US service manual (as the US tests) | nothing: figures now cited |
+| KTM 990 RC R | 2026 owner's manual, 990 Duke manual | 17/45, every gear |
+| Kawasaki 750 H2 | 1972 rider's handbook, H series shop manual | 39-tooth rear, every gear (overall first was right) |
+| Kawasaki Ninja H2 SX 2018 / SE+ 2024 | 2018 and 2021 manuals / Kawasaki Australia 2024 and 2026 | 17/41 and 17/42, every gear |
+| Kawasaki Ninja RR Mono | Kawasaki's sheet as reprinted twice | every gear |
+| Kawasaki Ninja ZX-25R | Kawasaki Indonesia table as reprinted, Kawasaki Thailand | nothing: figures now cited |
+| Suzuki GSX-R600 and GSX-R750 2011-2024 | L1 and L7 owner's manuals | GSX-R600 sixth (1.208, the 750's) |
+| Suzuki GSX-S750 2015 | US parts catalogue, GSR750 sheet | nothing: figures now cited |
+| Suzuki Hayabusa 2021, 25th Anniversary | M2 and M3 owner's manuals | nothing: figures now cited |
+| Suzuki RG500 Gamma | service manual, Suzuki digital library | every gear |
+| Yamaha RD400 | RD400C service manual, RD400(D) owner's manual | every gear and the 16-tooth front |
+| BMW R 1200 GS 2013-2018 | US and EU rider's manuals | the 1.061 output stage (final 2.91 to 3.085) |
+
+Two rows take maker figures as specification values rather than a sourced
+entry, because one figure is still missing: the Hyosung GT250R (gears and the
+46-tooth rear from two service manuals; no primary is printed, so the importer
+keeps the sourced band median) and the Pulsar NS400Z 2024 (the Dominar 400's
+gearbox and primary by shared part numbers; the 46-tooth rear is two parts
+sellers' reading of Bajaj part JG141002, not a maker count).
+
+**Year and market differences kept in one row.** Each entry carries the
+version its scored test is: the CBR1100XX is the US bike (Europe 44/17), the
+Ninja H2 SX 2018-2023 the 2018-2021 box (2022 on has a 2.429 second), the
+ZX-25R the 2020-2022 bike (48-tooth rear; 50 from 2023), the RD400 the
+1976-1977 US bike (Europe 1978 35/17; no Yamaha document for the 1979 RD400F
+Daytona Special that Cycle World tested, whose rear a parts seller lists as
+37T).
+
+**Not applied.** BMW R 1300 GS: BMW's R 1300 GS Adventure media information
+prints a further 1.184 stage with the same gears, and 1.479 x 1.184 equals the
+R 1250 GS's 1.650 x 1.061, but no document for the standard GS prints it. It
+would move the scored inSella test from +0.10 to +0.21 s, so the entry stays
+at the printed figures with the stage in its note. Pulsar F250 and N250 (only
+the 44-tooth rear is printed) and the Benelli 302R (only the 40-tooth rear)
+stay on their specification gearing.
+
+**Effect.** Weighted ET error 0.2229 s to 0.2222 s over 309 bikes (on top of
+the January measured tests), with the
+ratings of `reports/rated_power_2026_12.md` section 18
+(`reports/acc_final_2027_01_02_gearing_ratings.json`). The larger moves:
+RD400 +0.186 to -0.110 s, CB150R StreetFire +0.112 to -0.145 s, Tuono 457
++0.200 to +0.318 s (first gear 20 % shorter), Pulsar NS200 BS6 +0.890 to
++0.432 s (weight 0.1). The R 1200 GS output stage moves it +0.112 to +0.131 s.
+
+**Band-median primary.** The new entries move the median primaries that bikes
+with no gearing document take (`importer._SOURCED_PRIMARY_BANDS`, regenerated
+by `tests/test_band_primary.py`): four-stroke twins 500-800 cc 1.9875 to 2.05,
+triples to 800 cc 1.895 to 1.864, twins over 800 cc 1.77 to 1.7878, singles to
+200 cc 3.25 to 3.26, and a first two-stroke triple band (2.2308, the RZV500R's
+fallback). 70 undocumented bikes move by up to 3 %; among scored bikes only
+the Benelli 302R moves (-0.606 to -0.589 s). The Tiger Sport 660 is newly
+flagged tall-by-design by the gearing plausibility gate (baselined). The
+Versys 650 2021 and V-Strom 650 2017 split rows take a new config version, as
+the market-splits patch re-imports them on every reseed.

@@ -9,8 +9,8 @@ category profiles, importer, catalog data).
 
 | Name | What it is | Size |
 |---|---|---|
-| `surrogate_numpy.npz` | **v2.66, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
-| `motoquant_surrogate_v2_66.npz` | v2.66 training dataset (9,506 rows × 26 features) | 673 KB |
+| `surrogate_numpy.npz` | **v2.67, the shipped model**: a numpy MLP served by the API and exported to the browser | 54 KB |
+| `motoquant_surrogate_v2_67.npz` | v2.67 training dataset (9,506 rows × 26 features) | 673 KB |
 
 Earlier models and datasets are in the git history; every version is
 regenerable from the recipe below.
@@ -29,6 +29,23 @@ make surrogate-web   # browser export + Python-vs-browser parity test
 `tests/test_surrogate_numpy_artifact.py` (fast tier) fails once more than a
 tenth of the catalog has a stock feature vector the shipped model was not
 trained on, and when the dataset the model names is not in the tree.
+
+## v2.67 (January 2, 2027)
+
+Regen trigger: 20 sourced gearbox entries, a corrected R 1200 GS entry, 31 maker ratings and two
+catalog gearboxes from Duet's January results (reports/gearing_sourcing_2026_12.md
+batch 23, reports/rated_power_2026_12.md section 18), which moved the stock
+feature vectors of about 40 bikes, and the band-median primary that
+70 bikes with no gearing document take moved with the new entries. No physics change; the pinned references are
+unchanged. Same recipe as v2.66 → 9,506 tasks, 9,506 valid rows; hidden 128,64,
+600 epochs, 3 restarts.
+
+| Metric (ET) | v2.66 | v2.67 |
+|---|---|---|
+| Holdout MAE | 47.0 ms (n=1,418) | 43.8 ms (n=1,418) |
+| Holdout RMSE | 67.7 ms | 66.0 ms |
+| Holdout R² | 0.9995 | 0.9995 |
+| Trap MAE | 0.73 km/h | 0.74 km/h |
 
 ## v2.66 (December 25, 2026)
 

@@ -292,6 +292,13 @@ SUZUKI_HAYABUSA_GEN3 = spec_from_dict(
         # 2026-12 data audit: Suzuki rates the Gen3 at 140 kW @ 9,700 rpm
         # (globalsuzuki.com/globalnews/2021/0205a.html) = 187.7 hp; "190"
         # is the PS figure.
+        "rated_power": {
+            "kw": 140.0,
+            "reads": [
+                "Suzuki global news release, 5 Feb 2021: '140kW/9,700rpm', '150Nm/7,000rpm' (https://www.globalsuzuki.com/globalnews/2021/0205a.html)",
+                "Motorrad & Reisen, Hayabusa 2021 and 2022: '190 PS ( 140 kW ) bei 9.700 U/min', '150 Nm bei 7.000 U/min' (https://www.motorradundreisen.de/motorraddatenbank/suzuki/hayabusa-2021-2022-2023-3129.html)",
+            ],
+        },
         "peak_power_hp": 187.7,
         "peak_power_rpm": 9700,
         "peak_torque_nm": 150.0,
@@ -5259,7 +5266,16 @@ KAWASAKI_NINJA_400_2018 = spec_from_dict(
         # (https://www.totalmotorcycle.com/motorcycles/2018/2018-kawasaki-ninja-400abs-krt-review;
         # the EU A2 version is 33.4 kW {45 PS}). MotoStatz (US) tested the
         # North-American bike.
-        "peak_power_hp": 48.3,
+        # Rated power (Duet 2-7a, Jan 2027): was 48.3, the Canadian figure.
+        "rated_power": {
+            "kw": 33.4,
+            "reads": [
+                "Kawasaki Motors Europe, 2018 Supersport & Sport brochure, p. 39: '33.4 kW {45 PS} / 10,000 rpm', '38 N•m {3.9 kgf•m} / 8,000 rpm' (https://storage.kawasaki.eu/repository/Global%20Repository/Brochures/MY18/18MY_Ninja_supersport-_sport_brochure.pdf)",
+                "Bennetts UK, 2018 Ninja 400 road test: '44bhp (33.4KW) @ 10,000rpm', '29.9 lb-ft (38Nm) @ 8000rpm' (https://www.bennetts.co.uk/bikesocial/reviews/bikes/kawasaki/2018-kawasaki-ninja-400-road-test-review)",
+            ],
+            "note": "the European rating, as the scored Italian test; Canada's is 36 kW {49 PS} (Total Motorcycle, motorcyclespecs; no Kawasaki page read), Europe 2023 37 Nm",
+        },
+        "peak_power_hp": 44.8,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 38.0,
         "peak_torque_rpm": 8000,
@@ -7359,9 +7375,19 @@ BAJAJ_PULSAR_NS400Z_2024 = spec_from_dict(
         "cooling": "liquid",
         "valve_config": "dohc",
         "gears": 6,
-        "gear_ratios": [2.714, 1.938, 1.526, 1.261, 1.091, 0.958],
+        # Bajaj's NS-400Z parts catalogue (B1JLFBZZ) lists the Dominar 400
+        # UG's gearbox part numbers (JY551212 primary drive, JY551228-236 drive
+        # and driven gears); Modenas' Dominar 400 UG owner's manual
+        # 99922-L069-00 prints primary 2.67 (80T/30T) and gears 2.67 (32/12),
+        # 1.86 (26/14), 1.42 (27/19), 1.14 (24/21), 0.96 (22/23), 0.84
+        # (21/25), front 15T. 4th and 6th driven were not visible in the
+        # NS-400Z catalogue. Rear: Bajaj prints only "JG141002 Sprocket
+        # Driven"; two parts sellers list JG141002 as 46 teeth
+        # (mufaddalautoparts.com, mittalautospares.in). Not a maker count.
+        "gear_ratios": [2.6667, 1.8571, 1.4211, 1.1429, 0.9565, 0.84],
+        "primary_ratio": 2.6667,
         "front_sprocket": 15,
-        "rear_sprocket": 40,
+        "rear_sprocket": 46,
         "chain_pitch": "520",
         # 2026-12 kerb-weight fix: the 172 kg previously stored as dry mass is the
         # published kerb figure. Source: Bajaj Auto Sri Lanka model page
@@ -7680,7 +7706,15 @@ YAMAHA_R15_V3_2017 = spec_from_dict(
         # printed by Otomotif, 23 January 2017): the row carried the PS figure
         # as hp. The sim runs this bike on the measured wheel curve
         # (dyno_curves.dyno_yamaha_r15_v4), so no simulated time moves.
-        "peak_power_hp": 19.04,
+        "rated_power": {
+            "kw": 14.2,
+            "reads": [
+                "Yamaha Indonesia press release, Jan 2017: 'Maximum Power : 14.2 kW / 10000 rpm', 'Maximum Torque : 14.7 Nm / 8500 rpm' (https://www.yamaha-motor.co.id/archives/news/corporate/2017/01/all-new-r15-live-in-the-racing-spirit-meluncur-bersama-maverick-vinales/)",
+                "Otomotifnet, Jan 2017: 'Maximum Power : 14.2 kW / 10000 rpm', 'Maximum Torque : 14.7 Nm / 8500 rpm' (https://otomotifnet.gridoto.com/read/231135148/spesifikasi-lengkap-all-new-yamaha-r15-power-naik-2-dk-ini-sebabnya?page=all)",
+            ],
+            "note": "Indonesia from 2017 and India BS4; the Indian BS6 bike (Dec 2019 on) is 18.6 PS and 14.1 Nm (Yamaha India), 13.7 kW in a leaked document",
+        },
+        "peak_power_hp": 19.0,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 14.7,
         "peak_torque_rpm": 8500,
@@ -7733,7 +7767,15 @@ YAMAHA_R3_2015 = spec_from_dict(
         "stroke_mm": 44.1,
         "compression_ratio": 11.2,
         "cylinders": 2,
-        "peak_power_hp": 42.0,
+        # Rated power (Duet 2-7a, Jan 2027): 42.0 was the PS figure.
+        "rated_power": {
+            "kw": 30.9,
+            "reads": [
+                "Yamaha Europe factsheet, 2019 YZF-R3: 'Maximum power 30.9kW (42.0PS) @ 10,750 rpm', 'Maximum Torque 29.6Nm (3.0kg-m) @ 9,000 rpm' (https://cdn2.yamaha-motor.eu/prod/product-assets/2019/YZF/Factsheets/2019-YZF-R320_en.pdf)",
+                "Motorrad & Reisen, YZF-R3 2015-2022: 2015 '42 PS ( 30,9 kW ) bei 10.750 U/min' (https://www.motorradundreisen.de/motorraddatenbank/yamaha/yzf-r3-26471.html)",
+            ],
+        },
+        "peak_power_hp": 41.4,
         "peak_power_rpm": 10750,
         "peak_torque_nm": 29.6,
         "peak_torque_rpm": 9000,
@@ -8104,9 +8146,16 @@ HYOSUNG_GT250R_2008 = spec_from_dict(
         "cooling": "oil",
         "valve_config": "dohc",
         "gears": 5,
-        "gear_ratios": [2.667, 1.875, 1.428, 1.190, 1.020],
+        # Hyosung GT250R / GT125R service manual 99000HR8310 (Jul 2006) p. 1-8
+        # and service manual 99000-95610 (Oct 2008): gears 2.460, 1.560,
+        # 1.190, 0.960, 0.840; "Reduction ratio 3.290" (the final drive: with
+        # the 14T front it is 46/14 = 3.286); GT250R EFI parts list: "14T(#520)".
+        # The GT250 REi owner's manual prints the same. No Hyosung document
+        # prints the primary, so none is set here (the importer takes the
+        # sourced band median).
+        "gear_ratios": [2.460, 1.560, 1.190, 0.960, 0.840],
         "front_sprocket": 14,
-        "rear_sprocket": 42,
+        "rear_sprocket": 46,
         "chain_pitch": "520",
         # Measured kerb weight: Sport Rider put its GT250R '11 test bike
         # (issue 5/11) on a scale with a full tank, 414 lb. Replaces the 168 kg
@@ -13397,7 +13446,15 @@ HONDA_SONIC_150R_2015 = spec_from_dict(
         "stroke_mm": 57.8,
         "compression_ratio": 11.3,
         "cylinders": 1,
-        "peak_power_hp": 16.0,
+        # Rated power (Duet 2-7a, Jan 2027): 16.0 was the PS figure.
+        "rated_power": {
+            "kw": 11.8,
+            "reads": [
+                "Astra Honda Motor, Sonic 150R page (read 1 Jan 2027): 'Daya Maksimum 11.8 kW (16.0 PS) / 9,000 rpm', 'Torsi Maksimum 13.5 Nm (1.38 kgf.m) / 6,500 rpm' (https://www.astra-honda.com/product/sonic-150-r)",
+                "Cermati, Honda Sonic 150R spec table: 'Power Maksimum | 11,8 kW (16 PS) / 9.000 rpm', 'Torsi Maksimum | 13,5 Nm / 6.500 rpm' (https://www.cermati.com/kredit-motor/honda-sonic-150r)",
+            ],
+        },
+        "peak_power_hp": 15.8,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 13.5,
         "peak_torque_rpm": 6500,
@@ -13442,7 +13499,16 @@ HONDA_CB150R_STREETFIRE_2017 = spec_from_dict(
         "stroke_mm": 57.8,
         "compression_ratio": 11.3,
         "cylinders": 1,
-        "peak_power_hp": 16.0,
+        # Rated power (Duet 2-7a, Jan 2027): was 16.0.
+        "rated_power": {
+            "kw": 12.4,
+            "reads": [
+                "Astra Honda Motor, CB150R Streetfire page (read 1 Jan 2027): 'Daya Maksimum 12,4 kW (16,9 PS) / 9.000 rpm', 'Torsi Maksimum 14,5 Nm (1,48 kgf.m) / 7.000 rpm' (https://www.astra-honda.com/product/cb-150-r)",
+                "Cermati, Honda CB150R Streetfire spec table: 'Daya maksimum | 12,4 kW (16.9 PS) / 9.000 rpm', 'Torsi maksimum | 13.8 Nm (1.41 kgf.m) / 7.000 rpm' (https://www.cermati.com/kredit-motor/honda-cb150r-streetfire)",
+            ],
+            "note": "torque is 13.8 Nm in the older specs (kept) and 14.5 Nm on Honda's current page; the year it changed was not found",
+        },
+        "peak_power_hp": 16.6,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 13.8,
         "peak_torque_rpm": 7000,
@@ -13484,7 +13550,15 @@ HONDA_CBR150R_2021 = spec_from_dict(
         "stroke_mm": 57.8,
         "compression_ratio": 11.3,
         "cylinders": 1,
-        "peak_power_hp": 17.1,
+        # Rated power (Duet 2-7a, Jan 2027): 17.1 was the PS figure.
+        "rated_power": {
+            "kw": 12.6,
+            "reads": [
+                "Astra Honda Motor, CBR150R page (read 1 Jan 2027): 'Daya Maksimum 12,6 kW (17,1 PS / 9.000 rpm )', 'Torsi Maksimum 14,4 Nm (1.47 kgf.m / 7.000 rpm )' (https://www.astra-honda.com/product/cbr-150-r)",
+                "detikOto, Jan 2021: '12,6 kW (17,1 PS) @9.000 rpm', 'torsi puncak 14,4 Nm @7.000 rpm' (https://oto.detik.com/motor/d-5331181/spesifikasi-honda-cbr150r-terbaru-fitur-mesin-varian-dan-harga)",
+            ],
+        },
+        "peak_power_hp": 16.9,
         "peak_power_rpm": 9000,
         "peak_torque_nm": 14.4,
         "peak_torque_rpm": 7000,
@@ -13544,10 +13618,19 @@ HONDA_CBR250RR_2017 = spec_from_dict(
         # (https://oto.detik.com/motor/d-3328745/ini-spesifikasi-resmi-honda-cbr250rr)
         # and Otomotifnet, 26 Oct 2016, "36,4 dk/12.500 rpm", "22,5 Nm/10.500
         # rpm" (article 231133410). 27.1 kW = 36.3 hp.
-        "peak_power_hp": 36.3,
+        # Rated power (Duet 2-7a, Jan 2027): was 36.3, the launch figure.
+        "rated_power": {
+            "kw": 28.5,
+            "reads": [
+                "Honda world news, Jakarta, Aug 2017: 'The CBR250RR outputs up to 28.5kW (38.7PS) / 12.500rpm', 'maximum torque of up to 23.3Nm (2.4kgf.m) / 11.000rpm' (https://global.honda/en/newsroom/worldnews/2017/2170811CBR250RR.html)",
+                "CNN Indonesia, Sep 2022, standard version: '28,5 kw (38,7 ps) pada 12.500 rpm', 'torsi 23,3 nm pada 11.000 rpm' (https://www.cnnindonesia.com/otomotif/20220921163530-579-850869/daftar-perubahan-honda-cbr250rr)",
+            ],
+            "note": "Honda's corrected rating of the same engine: the October 2016 launch figure, 27.1 kW and 22.5 Nm at 10,500 rpm (detikOto), was later replaced",
+        },
+        "peak_power_hp": 38.2,
         "peak_power_rpm": 12500,
-        "peak_torque_nm": 22.5,
-        "peak_torque_rpm": 10500,
+        "peak_torque_nm": 23.3,
+        "peak_torque_rpm": 11000,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -13595,7 +13678,15 @@ HONDA_CBR250RR_SP_2020 = spec_from_dict(
         # https://oto.detik.com/motor/d-5106934); Otomotifnet, 5 Oct 2020,
         # "40,4 dk pada 13.000 rpm", 25 Nm at 11,000 rpm (article 232367475).
         # 41 PS = 40.4 hp.
-        "peak_power_hp": 40.4,
+        "rated_power": {
+            "kw": 30.0,
+            "reads": [
+                "Astra Honda Motor, CBR250RR SP Quick Shifter article: 'tenaga maksimal 30 kW (41 PS) / 13.000 rpm', 'torsi maksimum hingga 25 Nm (2,5kgf.m) / 11.000 rpm' (https://www.astra-honda.com/article/jadi-varian-tertinggi-honda-cbr250rr-sp-quick-shifter-diluncurkan-dengan-performa-terbaik)",
+                "detikOto, July 2020: '30 kW (41 PS) /13.000 rpm', '25 Nm (2,5 kgf.m)/11.000 rpm' (https://oto.detik.com/motor/d-5106934/spesifikasi-lengkap-honda-cbr250rr-sp-quick-shifter-power-tembus-41-ps)",
+            ],
+            "note": "from the September 2022 update the SP is 31 kW (42 PS) at 13,000 rpm (CNN Indonesia)",
+        },
+        "peak_power_hp": 40.2,
         "peak_power_rpm": 13000,
         "peak_torque_nm": 25.0,
         "peak_torque_rpm": 11000,
@@ -13680,7 +13771,14 @@ YAMAHA_Y15ZR_2015 = spec_from_dict(
         "stroke_mm": 58.7,
         "compression_ratio": 10.4,
         "cylinders": 1,
-        "peak_power_hp": 15.3,
+        "rated_power": {
+            "kw": 11.3,
+            "reads": [
+                "Hong Leong Yamaha Motor (Malaysia), Y15ZR page: 'Maximum Horsepower | 11.3kW (8500rpm)', 'Maximum Torque | 13.8Nm(7000rpm)' (https://www.yamaha-motor.com.my/products/y15zr)",
+                "BikesRepublic, 2015 Y15ZR launch: '11.3 kW (15.4 PS) / 8,500 RPM', '13.8 N·m (1.4 kgf·m) / 7,000 RPM' (https://www.bikesrepublic.com/bm/gallery-2015-yamaha-y15zr-launched-at-berjaya-times-square-rm8000-ish-incl-gst/)",
+            ],
+        },
+        "peak_power_hp": 15.2,
         "peak_power_rpm": 8500,
         "peak_torque_nm": 13.8,
         "peak_torque_rpm": 7000,
@@ -13880,6 +13978,13 @@ YAMAHA_R25_2014 = spec_from_dict(
         # 26.5 kW (36 PS) @ 12,000; 22.6 N.m @ 10,000 (was 22.1); berat isi
         # (curb) 166 kg; tank 14.3 L. Gearing UNVERIFIED (open): no primary
         # is published, so the importer uses the Tier-2 1.9.
+        "rated_power": {
+            "kw": 26.5,
+            "reads": [
+                "Yamaha Motor global news, 20 May 2014, YZF-R25 for Indonesia: '26.5kW (36.0PS)/12,000rpm', '22.6N･m (2.30kgf･m)/10,000rpm' (https://global.yamaha-motor.com/news/2014/0520/yzf-r25.html)",
+                "Otomotifnet, May 2014: '26,5 KW / 36 PS /35,54 hp @ 12.000 rpm', '22,6 N.m @ 10.000 rpm' (https://otomotifnet.gridoto.com/read/231067308/ini-spesifikasi-lengkap-yamaha-r25-powernya-capai-355-dk)",
+            ],
+        },
         "peak_power_hp": 35.5,
         "peak_power_rpm": 12000,
         "peak_torque_nm": 22.6,
@@ -13923,7 +14028,16 @@ KAWASAKI_ZX25R_2020 = spec_from_dict(
         "stroke_mm": 31.8,
         "compression_ratio": 12.5,
         "cylinders": 4,
-        "peak_power_hp": 50.0,
+        "rated_power": {
+            "kw": 36.8,
+            "reads": [
+                "detikOto, 10 July 2020, quoting Kawasaki Indonesia: 'tanpa ram air 36,8 kW (50 PS/49,3 dk) pada 15.500 rpm', 'torsi maksimum 22,9 Nm pada 14.500 rpm' (https://oto.detik.com/motor/d-5088388/edan-tenaga-kawasaki-ninja-zx-25r-indonesia-tembus-50-3-dk)",
+                "Motor-Fan, the Indonesian-built bike of 2020: '36.8kW（50PS）/15,500rpm' (https://motor-fan.jp/bikes/article/12152/)",
+            ],
+            "note": "2020-2024 static figure, as the scored 2020 test; from 2025 Kawasaki rates it 34.5 kW at 15,500 and 22.0 Nm at 12,500 rpm (Kawasaki Thailand 2024; Indonesia prints only the 35.2 kW ram-air figure)",
+            "weak": "no Kawasaki page for 2020-2024 is left to read; both are press reprints of Kawasaki Indonesia's figure",
+        },
+        "peak_power_hp": 49.3,
         "peak_power_rpm": 15500,
         "peak_torque_nm": 22.9,
         "peak_torque_rpm": 14500,
@@ -13980,7 +14094,15 @@ KAWASAKI_NINJA_RR_MONO_2014 = spec_from_dict(
         "stroke_mm": 61.2,
         "compression_ratio": 11.3,
         "cylinders": 1,
-        "peak_power_hp": 27.8,
+        "rated_power": {
+            "kw": 20.6,
+            "reads": [
+                "Kawasaki Motors Thailand, Ninja 250SL (the same bike under its Thai name): 'Maximum power is 20.6 kW (28 PS).' (https://www.kawasaki.co.th/en/motorcycle/ninja250sl)",
+                "Otomotifnet, Indonesian launch, Feb 2014: 'Maximum power 20.6 kW / 9,700 rpm', 'Maximum torque 22,6 N·m / 8,200 rpm' (https://otomotifnet.gridoto.com/read/231067697/spesifikasi-ninja-250-rr-mono-tenaga-tembus-28-dk)",
+            ],
+            "note": "the maker read is Kawasaki Thailand's page for the sister model; Kawasaki Indonesia's own page is gone",
+        },
+        "peak_power_hp": 27.6,
         "peak_power_rpm": 9700,
         "peak_torque_nm": 22.6,
         "peak_torque_rpm": 8200,
@@ -14602,7 +14724,7 @@ KAWASAKI_H2_MACH_IV_1973 = spec_from_dict(
                 "MOTORRAD, Finale Kawasaki 750 H2: 'Nennleistung 54 kW (74 PS) bei 6800/min, Max. Drehmoment 78 Nm bei 6500/min'",
                 "MCNews.com.au, 1972 table: 'Power | 74 hp (55 kW) @ 6800 rpm', 'Torque | 77.4 Nm @ 6500 rpm' (the same 74 PS, 54.4 kW, rounded up)",
             ],
-            "note": "1972 bike, as the test; later bikes are 71 PS, from 1973 or 1974 (sources disagree)",
+            "note": "1972 bike, as both scored tests; Kawasaki's own brochures for the 1973 H2A and 1974 H2B print 71 hp at the same rpm (kawatriple.net scans), so the change came with the 1973 bike; Kawasaki's later Recognition Manual prints 71 HP even for 1972",
         },
         "peak_power_hp": 72.4,
         "peak_power_rpm": 6800,
@@ -14654,9 +14776,20 @@ HONDA_NSR250R_MC21_1991 = spec_from_dict(
         "stroke_mm": 54.5,
         "compression_ratio": 7.4,
         "cylinders": 2,  # V-twin
-        "peak_power_hp": 45.0,  # Japan 45 HP limit; de-restricted ~65 HP
+        # Rated power (Duet 2-7a, Jan 2027): was 45.0 (the PS figure) and 38 Nm; 3.7
+        # kgm = 36.3 Nm.
+        "rated_power": {
+            "hp": 44.4,
+            "hp_only": "Honda Japan prints PS only: 45 PS = 44.4 hp",
+            "reads": [
+                "Honda Japan press release, NSR250R SP, 20 Feb 1990: '最高出力(PS/rpm) 45/9,500', '最大トルク(kgm/rpm) 3.7/8,500' (https://global.honda/jp/news/1990/2900220n.html)",
+                "motorcyclespecs.co.za, NSR250R SP 1990: '45 hp / 32.8 kW @ 9500 rpm', '35 Nm / 25.8 ft-lb @ 8500 rpm' (https://www.motorcyclespecs.co.za/model/Honda/honda_nsr250sp_90.html)",
+            ],
+            "note": "Honda prints the same 45/9,500 and 3.7/8,500 for the 1992 SP; the SP on sale from Dec 1993 is 40 PS at 9,000 (Honda Japan, 19 Oct 1993)",
+        },
+        "peak_power_hp": 44.4,
         "peak_power_rpm": 9500,
-        "peak_torque_nm": 38.0,
+        "peak_torque_nm": 36.3,
         "peak_torque_rpm": 8500,
         "fuel_system": "carb",
         "cooling": "liquid",
@@ -15253,10 +15386,19 @@ APRILIA_RS660_FACTORY_2025 = spec_from_dict(
         "stroke_mm": 63.9,
         "compression_ratio": 11.5,
         "cylinders": 2,
-        "peak_power_hp": 105.0,
-        "peak_power_rpm": 10500,
+        # Rated power (Duet 2-7a, Jan 2027): 105 was the PS figure.
+        "rated_power": {
+            "kw": 77.2,
+            "reads": [
+                "Aprilia India, RS 660 tech specs: '105 HP (77.2 kW) @ 10,400 rpm', '70 Nm @ 8,400 rpm' (https://apriliaindia.com/images/rs-660/tech_specs.pdf)",
+                "Motorrad & Reisen, RS 660 Factory: '105 PS ( 77,2 kW ) bei 10.400 U/min', '70 Nm bei 8.400 U/min' (https://www.motorradundreisen.de/motorraddatenbank/aprilia/rs-660-factory-30828.html)",
+            ],
+            "note": "the maker sheet names the RS 660, which shares the engine; a data sheet titled 'RS 660 Factory - SCHEDA TECNICA' on moto.it prints the same. Aprilia's 2025 brochure prints 105 CV beside 73.5 kW, which contradicts itself",
+        },
+        "peak_power_hp": 103.5,
+        "peak_power_rpm": 10400,
         "peak_torque_nm": 70.0,
-        "peak_torque_rpm": 8000,
+        "peak_torque_rpm": 8400,
         "fuel_system": "fi",
         "cooling": "liquid",
         "valve_config": "dohc",
@@ -15438,6 +15580,14 @@ SUZUKI_HAYABUSA_25TH_ANNIVERSARY_2024 = spec_from_dict(
         # (suzukicycles.org GSX1300R Hayabusa 3). The old 199 hp had no
         # source and put the bike in a different physics class from the
         # identical base Gen3.
+        "rated_power": {
+            "kw": 140.0,
+            "reads": [
+                "Suzuki global news release, 5 Feb 2021 (the same engine): '140kW/9,700rpm', '150Nm/7,000rpm' (https://www.globalsuzuki.com/globalnews/2021/0205a.html)",
+                "ADAC motorcycle catalogue, Hayabusa 25th Anniversary Edition: 'Max. Leistung | 140,0 kW', 'Drehzahl der max. Leistung | 9.700 U/min', 'Max. Drehmoment | 150,0 Nm', '7.000 U/min' (https://www.adac.de/rund-ums-fahrzeug/zweirad/motorrad-roller/motorradkatalog/marken/suzuki/suzuki-hayabusa-25th-anniversary-edition-gsx1300r-10792/)",
+            ],
+            "note": "Suzuki GB's page for this edition prints 190 PS and 150 Nm only",
+        },
         "peak_power_hp": 187.7,
         "peak_power_rpm": 9700,
         "peak_torque_nm": 150.0,
@@ -16230,7 +16380,13 @@ SUZUKI_GSXR750_1985 = spec_from_dict(
         "stroke_mm": 48.7,
         "compression_ratio": 11.0,
         "cylinders": 4,
-        "peak_power_hp": 108.0,
+        # 2027-01: 105, not 108. Cycle World's June 1985 test, the one this
+        # row scores on, names the Canadian-spec bike at 105 bhp; nothing read
+        # supports 108. Suzuki's December 1985 export leaflet (GSX-R750G)
+        # prints "73.6 kW (100 ps) at 10,500 r.p.m. (DIN)" for the general
+        # export bike; no Suzuki document prints the stronger version
+        # (tests/data/rated_power_unsourced.json).
+        "peak_power_hp": 105.0,
         "peak_power_rpm": 10500,
         "peak_torque_nm": 71.0,
         "peak_torque_rpm": 8500,

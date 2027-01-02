@@ -583,7 +583,15 @@ SUZUKI_RAIDER_R150_FI_2017 = spec_from_dict(
         "stroke_mm": 48.8,
         "compression_ratio": 11.5,
         "cylinders": 1,
-        "peak_power_hp": 18.2,  # 13.6 kW @ 10,000 rpm — Suzuki PH spec
+        "rated_power": {
+            "kw": 13.5,
+            "reads": [
+                "Suzuki Philippines, 13 Nov 2025 launch article: 'Max Power of 13.5kW/10,000rpm | Max Torque 13.8Nm/8,500rpm' (https://mc.suzuki.com.ph/?p=76215)",
+                "Wheeltek (Philippine dealer), Raider R150 FI: '13.6KW /10,000RPM', '13.8NM/ 8,500RPM' (https://wheeltek.com.ph/motorcycles/raider-r150-fi/)",
+            ],
+            "note": "the dealer's 13.6 kW is within 1 % of Suzuki's 13.5",
+        },
+        "peak_power_hp": 18.1,
         "peak_power_rpm": 10000,
         "peak_torque_nm": 13.8,  # 13.8 Nm @ 8,500 rpm
         "peak_torque_rpm": 8500,

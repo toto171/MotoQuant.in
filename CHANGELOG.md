@@ -11,6 +11,27 @@ simulated times; the physics-core change below re-pins them, the
 wheel-dyno power change re-pins them again, and the clutch-basket referral
 re-pins them a third time (10.0798 / 10.1155 / 10.0834 s).
 
+### Changed — maker gearing and ratings for 52 scored bikes (2027-01-02)
+- Gearing from maker documents for 20 scored bikes that ran on placeholders or
+  uncited figures: RS 660 Extrema and Factory, Tuono 457, Pulsar NS200 BS6,
+  CFMoto 675SR-R, V-Rod Muscle, CB150R StreetFire, CBR1100XX, 990 RC R,
+  750 H2, Ninja H2 SX and SE+, RR Mono, ZX-25R, GSX-R600 and GSX-R750
+  2011-2024, GSX-S750 2015, Hayabusa Gen3 and 25th Anniversary, RG500 and
+  RD400. The R 1200 GS 2013-2018 gets the 1.061 output stage its rider's
+  manuals print. GT250R and NS400Z take maker gears as specification values.
+- The band-median primary for bikes with no gearing document is recomputed
+  from the new entries; 70 undocumented bikes move by up to 3 %.
+- 31 rows carry their maker's rated power: the Ninja 400 and 675SR-R move to
+  the European rating of their Italian tests, the CBR250RR to Honda's
+  corrected 28.5 kW, and 15 rows that stored a PS figure as hp to kW x 1.341.
+- Weighted ET error 0.2229 s to 0.2222 s over 309 bikes. K5, R1 and Hayabusa
+  are bit-identical (`reports/gearing_sourcing_2026_12.md` batch 23,
+  `reports/rated_power_2026_12.md` section 18). Entry 200-300 widens 0.232
+  to 0.255 s on the 2017 CBR250RR's corrected rating, recorded with
+  ALLOW_REGRESSION.
+- Instant estimate retrained on the new catalog (surrogate v2.67, holdout ET
+  MAE 43.8 ms).
+
 ### Added — Duet's January measured tests (2027-01-02)
 - 95 measured tests from Duet's January results, each read twice: 10 first
   tests (Tiger Sport 660, G 310 R, GK350, Pulsar NS160, Hornet 2.0, Apache
